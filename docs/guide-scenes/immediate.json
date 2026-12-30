@@ -644,32 +644,27 @@
   },
   "cold-water": {
     "version": 1,
-    "content": "6508899a70c9d6f7",
+    "content": "ff3426fb5c808879",
     "steps": [
-      ["body", "After a sudden gasp the person leans back and floats with the head tilted back. The face stays clear as breathing settles.", "Check the mouth and nose against the waterline from the side. No hard swim, thrashing or countdown precedes the float."],
+      ["body", "The person leans back to float during the initial gasp. Breathing slows with the face above water.", "Pause during the tilt to inspect the nose and mouth. The example shows no attempt to swim hard."],
       ["body", "The trunk reclines, arms and legs spread and the head goes back until the ears are in the water while the face stays clear as breathing settles.", "Compare the spread of the limbs from above with the head position from the side. Check that the ears are in the water and that the clothes and shoes stay on."],
       ["body", "Once breathing is calm the person can call for help or hold a floating support. The object takes part of the load as the chest rises out of the water.", "Switch from calling to the support. Check which parts move above the surface after contact."],
       ["terrain", "A shore section separates an immediately accessible exit from a route that requires swimming. The latter appears only with calm breathing and a reachable safe destination.", "Toggle each condition alone. Check that an unreachable exit never attracts the marker across open water."],
-      ["body", "If escape is out of reach, a person in a life jacket draws the knees together and up, arms close to the sides, only while the head stays clear. Alternatives show a back float, floating support and a group huddle.", "Remove the jacket or lower the head clearance. Check that the tucked position disappears and every face in the group stays above water."],
+      ["body", "When escape is out of reach, a person in a life jacket waits for help. The knees draw up together and the arms close against the sides. The head stays out. A group view shows people close together.", "Check that every tucked figure wears a life jacket. Inspect leg spacing and head clearance, then count the faces that remain above water in the group."],
       ["supplies", "After exit, a call symbol leads to dry shelter and a change from wet clothing to dry layers or blankets. The warm bath stays excluded. Cooling may continue.", "Slide the outer layer away. Identify the wet items outside the dry cover and find the hypothermia reference without a rising temperature claim."],
       ["equipment", "A life jacket fits over clothing selected for the water temperature before the boat or water edge comes into reach. An air reading sits apart.", "Vary only air temperature. Check which reading controls the clothing example and when the jacket is already on."]
     ]
   },
   "fell-through-ice": {
-    "version": 2,
-    "content": "35fdd9b930296f8a",
+    "version": 3,
+    "content": "1815695412850811",
     "steps": [
-      ["communication", "The person in the hole holds the edge and controls breathing. From shore a witness calls immediately with the location or shouts if the call fails. Separate paths cover self-rescue and care after exit.", "Switch between a pet and a person. Keep the witness off the ice and out of the water. Check the separate entries to steps 6 and 10."],
-      ["pair", "From the shore the caller shouts. The person in the hole first controls the breathing, holds the edge of the ice, kicks and slides out flat to the side from which they came. The back float is the second choice.", "Compare the way out over the edge with the back float. The caller stays on land, nobody stands on the ice and the float appears only after the way out does not work."],
+      ["communication", "A witness calls from land beside a striped post and watches the person in the opening.", "Compare the caller’s feet with the bank boundary. Locate the fixed landmark without going onto the ice."],
+      ["pair", "The witness shouts from shore. The person faces the incoming tracks, braces with both arms and kicks to slide onto the ice.", "Break the lip of the ice. Check that the pieces separate from the arms and that neither person stands on the ice."],
       ["pair", "A low helper on solid ground extends a loose pole across the ice edge. A pull toward land and release under an inward pull are separate outcomes.", "Follow the helper’s grip when the load reverses. Confirm that neither knee slides onto the sheet."],
       ["pair", "Floating objects and a rope are alternative throws. The far end lands past the person. The retained end stays with the low helper. The rope rests across the chest on the back float.", "Trace the rope over the water opening. Find the retained end and the moment the slack comes out before the pull."],
-      ["decision", "From the bank, the helper keeps the person afloat and waits for assistance before lifting. Loss of response requires an immediate update to the emergency operator. Exit leads directly to the breathing check.", "Remove the response while help is still far away. Check the urgent update and continued support from land. Select the exit to step 10 without going through self-rescue."],
-      ["body", "The view switches to the person in the water. Breathing settles before a call for help. A coat section shows air still inside the winter layers.", "Watch the fast initial gasp and locate the trapped air. Check that clothing remains on throughout."],
-      ["body", "The person turns toward the incoming tracks, braces both arms on intact ice and kicks to slide out. If the edge breaks, the hands clear loose pieces for slow progress toward shore.", "Compare the arm supports before and after a break. The tracks give no strength guarantee. If exit fails, go to the float in step 9 without showing a roll."],
-      ["body", "Once out, the person rolls flat away from the hole along the incoming tracks. The emergency call appears on shore.", "Check that the load stays spread until the bank. Follow the successful exit to step 10 without a return to the water."],
-      ["body", "If exit fails, the face tilts up and the abdomen rises. Arms and legs extend while small hand and foot movements support the float.", "Check both air openings against the waterline during the movement. Find the path that stays in the water."],
-      ["decision", "On land, check response and confirm the call. Open the airway and check normal breathing promptly. If necessary, initial breaths lead directly to compressions.", "Compare both ages and inability to give breaths. Check the time limit and the first compression step. Do not repeat the initial set."],
-      ["decision", "A person who breathes normally but does not respond needs the card for that condition before the hypothermia card. A person who responds needs the hypothermia card. Everyone who was in the water goes to hospital.", "Text first. Select a self-rescue with normal breathing. The immediate hospital requirement must stay visible."]
+      ["decision", "A float supports the shoulders at the bank. The helper stays low on land with the phone close.", "Inspect the mouth above the water throughout the call. The model stops before any lift. Check the instruction about loss of response."],
+      ["decision", "Out of the water, the helper checks response and breathing. Compare dry cover for the responsive person with immediate resuscitation guidance for no response and no normal breathing.", "Switch breathing conditions. No clothing change delays resuscitation. Read the instruction for immediate hospital assessment."]
     ]
   },
   "intruder-at-home": {
@@ -745,16 +740,15 @@
     ]
   },
   "person-in-water": {
-    "version": 2,
-    "content": "bce0c9fc565ac6a7",
+    "version": 3,
+    "content": "d554652a072177b3",
     "steps": [
-      ["communication", "A witness stays on the bank or pier and calls immediately with the exact location. Without a signal the witness shouts and continues. A separate entry covers a person already out.", "Use the water-level view to check the location and the dry position of the witness. Follow the direct path to the response and breathing check."],
-      ["body", "A call from shore directs a back float with arms and legs apart. Once breathing settles, the person can call for help or swim to reachable safety.", "Keep the exit visible but breathing unsettled. Check that the person still floats. Remove the exit and verify that no swim or standing position appears."],
+      ["communication", "A witness on the bank watches the person and calls with a fixed location.", "Follow the sight line past the striped post. The caller remains on the bank."],
+      ["body", "The person leans back in response to a call from land. Arms and legs spread as the face turns upwards.", "Compare still limbs with gentle movements. In neither case does a foot reach a riverbed."],
       ["pair", "A low rescuer on firm ground extends a releasable pole or branch. A steady pull brings the other person closer. A pull toward the edge triggers release.", "Switch the direction of load. Check the rescuer can let go without a tether or entering the water."],
-      ["pair", "A floating object reaches the person. With a rope the free end goes past them. The rescuer keeps the other end and pulls low after the person lies back with the rope across the chest.", "Compare a capped empty bottle, ball or life ring with the rope case. Check the order of throw, hold and pull."],
-      ["pair", "A helper stays on firm ground and offers a buoy or other support while waiting for assistance before a lift. If the person stops responding, the helper updates the emergency operator at once.", "Change response while assistance is still far away. Check that the emergency update is immediate and that the helper neither enters the water nor lifts alone."],
-      ["decision", "On land, check response and confirm the call. Open the airway and check normal breathing promptly. If necessary, initial breaths lead directly to compressions.", "Text first. Compare both ages and inability to give breaths. Check the time limit and the first compression step. Do not repeat the initial set."],
-      ["pair", "An unresponsive person with normal breathing needs airway protection before care for cold.", "Check for injury before a turn. Continue observation. Apparent recovery after near-drowning still needs medical advice."]
+      ["pair", "The rescuer retains one end of the throw line. The bag lands past the person, who grips the line across the chest.", "Compare the ring and the line. Inspect the position of the rope and the timing of the pull."],
+      ["pair", "The person at the bank has a float under the shoulders. Another helper approaches on land.", "Locate the support and check that the face remains clear. No lifting technique appears."],
+      ["decision", "Response and normal breathing determine which care is needed after removal from water.", "Text first. Check the urgent route for an unresponsive person with absent or abnormal breathing and the instruction for breathing problems that have stopped."]
     ]
   },
   "radiation-emergency": {
@@ -789,14 +783,14 @@
   },
   "rip-current": {
     "version": 1,
-    "content": "be53268dde3535bb",
+    "content": "5bb2de7517eac0ee",
     "steps": [
-      ["terrain", "The current carries the person away from shore along the surface. A gasping or exhausted person floats back and steadies breathing. The board stays in reach and the person signals when able.", "Compare drift with depth. Check the grip on the board and the raised hand. No swim against the current or hard effort precedes recovery of breathing."],
+      ["terrain", "A surface marker drifts seaward in the current as the beach recedes. A side view retains the waterline throughout the drift.", "Compare horizontal travel with depth. The marker stays afloat and there is no effort against the current."],
       ["body", "Where the bottom is within reach, the person stands and wades out of the water.", "Change the depth. Walking requires actual foot support and does not become a swimming motion."],
-      ["terrain", "Without footing, a strong swimmer with calm breathing moves parallel to the beach until the pull ends, then diagonally toward shore away from the current. Others float and signal.", "Remove strength or calm breathing separately. Both cases must keep the float and signal. Trace the change of direction outside the stream in the swimming case."],
+      ["terrain", "A marker shows a possible route for a swimmer with calm breathing and enough strength. It moves parallel to the beach before turning diagonally back outside the current.", "Check the bend against the drift markers. The source gives the alternative if the swimmer tires."],
       ["body", "If shore is out of reach, the person floats with the head back, the ears in the water and the arms and legs stretched out, faces the beach and raises a hand to call.", "Check that the call does not depend on standing, reaching land or lifting the whole head."],
       ["communication", "A shore witness alerts lifeguards or uses the emergency number while the person remains offshore. The water rescue reference stays beside the call.", "Hide the lifeguards. Verify the call option remains and no path follows the swimmer into the current."],
-      ["terrain", "A flat, darker strip can interrupt the breakers. Where waves break, the swimmer stays within standing depth. Piers, breakwaters and rocks stay separate from the supervised area with beach signs, flags and a companion.", "Remove the dark strip. Check that this never proves safe water or cancels a flag, a sign or the need for company and lifeguards."]
+      ["terrain", "Compare a smooth dark channel in the surf with waves above the same offshore flow.", "Remove the gap in the breakers. The current continues in both cases. Neither image confirms a safe swimming area."]
     ]
   },
   "road-crash": {
@@ -1023,25 +1017,21 @@
     ]
   },
   "swept-downstream": {
-    "version": 2,
-    "content": "d1a1f0a0adeafe7a",
+    "version": 3,
+    "content": "2ec54ceaf14552b1",
     "steps": [
       ["terrain", "A person floats on the back with the feet up and downstream.", "Compare the feet with the current markers from above. Check face and foot clearance at water level."],
-      ["decision", "Look ahead.", "Text first. Avoid trees, tangles of branches and rocks. In cold water, float until the initial shock passes and you can control your breathing. Once you can control your breathing, shout for help. Use your arms and legs to reach a clear, safe exit. Only if the current forces you into tangled roots or branches and you cannot avoid them, roll onto your stomach, keep your feet up, swim headfirst downstream towards a low point and pull yourself up over it quickly to avoid being trapped underneath. In cold water, if no safe exit is within reach, keep floating, avoid obstacles and save energy and body heat while you wait for rescue."],
-      ["decision", "If the pack helps you float, lean back on it.", "Text first. If it catches, release the chest strap if fastened and undo the waist belt. Raise your arms and slip out of the shoulder straps."],
-      ["decision", "Keep your feet up until you reach calm water or your bottom touches firm ground.", "Text first. Get out as soon as you can do so safely."],
-      ["communication", "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit.", "Text first. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Use the card “Hypothermia”. Helping someone else on shore? Check for a response. If unresponsive and help is unconfirmed, call emergency services immediately on speaker. Check breathing without waiting for an answer. If there is no response and breathing is not normal, open “Rescue breaths and CPR on shore” immediately. If unresponsive but breathing normally, keep the airway open and keep checking breathing. Do not turn them on their side if injury is possible. Use “Unconscious but breathing”."]
+      ["decision", "The route depends on hazards and breathing.", "Text first. Check the warnings about obstacles and a trapped pack before choosing an exit."],
+      ["decision", "Wait for a safe place to stand before leaving the water.", "Text first. Check the conditions for standing and the actions after leaving the current."]
     ]
   },
   "river-rescue": {
-    "version": 2,
-    "content": "6fac027f8e1b54aa",
+    "version": 3,
+    "content": "a036373f36a01ca8",
     "steps": [
       ["communication", "One witness watches the person in the current. A second witness calls from the bank.", "Follow the gaze of the observer. Both witnesses stay on dry ground. A phone movement does not prove a connection."],
-      ["communication", "Shout for help.", "Text first. Call out to the person to float on their back with their feet up and pointing downstream. Tell them not to stand in the current."],
-      ["communication", "From a safe place throw a lifebuoy or something else that floats.", "Text first. Stay out of the river. Check that help is on the way. If necessary, ask someone else to call. Wait for assistance before trying to lift the person out."],
-      ["communication", "If you lose sight of the person, fix your eyes on the last place you saw them.", "Text first. Tell the operator and point it out to rescuers."],
-      ["communication", "On land, check for a response.", "Text first. If help is unconfirmed, call emergency services now on speaker. No response? Tilt the head back gently, only slightly for infants. Lift the chin. Check breathing immediately for up to 10 seconds. Gasps are abnormal. If unresponsive and not breathing normally, give 5 rescue breaths on land if possible, even after breaths in water. Start chest compressions immediately afterwards or now if breaths are impossible. Dry the chest before defibrillation. If unresponsive but breathing normally, keep the airway open. Do not turn them on their side if injury is possible. Use the card “Unconscious but breathing”. Keep checking breathing and protect against cold. After a near-drowning, seek medical advice even if the person seems well."]
+      ["decision", "The witness can throw flotation and call out from the bank.", "Text first. Check the position of the feet and the warning against entry."],
+      ["decision", "The last visible position matters if the person disappears.", "Text first. Check the next action if the person is out of the river."]
     ]
   },
   "stranded-injury": {
@@ -1315,6 +1305,174 @@
       ["decision", "Wash the sting and seek poison advice. Get care for a spider bite.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Separate US spider care from local advice and scorpion care.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Monitor response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "ice-self-rescue": {
+    "version": 1,
+    "content": "a9512f0398f92515",
+    "steps": [
+      ["body", "The view switches to the person in the water. Breathing settles before a call for help. A coat section shows air still inside the winter layers.", "Watch the fast initial gasp and locate the trapped air. Check that clothing remains on throughout."],
+      ["body", "The person turns toward the incoming tracks, braces both arms on intact ice and kicks to slide out. If the edge breaks, the hands clear loose pieces and progress shifts slowly toward shore.", "Compare the forearm supports before and after fracture. Tracks show the approach direction and give no strength guarantee."],
+      ["body", "Once out, the person stays flat and rolls away from the opening back the way the person came. A contact patch follows the supporting side.", "Look along the ice surface during a full roll. Confirm that the load never shifts to standing feet."],
+      ["body", "If exit fails, the face tilts up and the abdomen rises. Arms and legs extend while small hand and foot movements support the float.", "Check both air openings against the waterline during the movement. Find the path that stays in the water."]
+    ]
+  },
+  "self-rescue-water": {
+    "version": 1,
+    "content": "79ca8f0e7f045fa7",
+    "steps": [
+      ["body", "The head tilts back, the mouth stays clear and the arms open while the person floats.", "Follow the ears down to the water and compare their height with the mouth and nose."],
+      ["decision", "Gentle movement and available flotation can help maintain the position.", "Text first. Check that a float is optional and that a hard kick is unnecessary."],
+      ["decision", "A call or signal follows control of breathing.", "Text first. Check that a wave requires the ability to stay afloat and that phone use must be safe."],
+      ["decision", "A reachable exit and calm breathing determine whether to swim.", "Text first. Keep the option to float and signal when swimming is unsafe."]
+    ]
+  },
+  "spot-drowning": {
+    "version": 1,
+    "content": "0853e92b66b0d190",
+    "steps": [
+      ["body", "The mouth barely clears the water while the hands press down instead of waving.", "Check the waterline and both palms. This example cannot exclude other signs of distress."],
+      ["decision", "A swimmer who can signal may also be in distress.", "Text first. Check what the witness should report to rescuers."],
+      ["decision", "The witness keeps watch and can throw flotation from a safe position.", "Text first. Check that the witness stays out of the water."]
+    ]
+  },
+  "submerged-person": {
+    "version": 1,
+    "content": "a31647b37c798930",
+    "steps": [
+      ["decision", "The first report includes the place where the person disappeared.", "Text first. Check that calling for help takes priority over a search."],
+      ["communication", "A stationary witness lines up the last visible position with a striped post on the far bank.", "Follow the line after the ripple fades. This marks the last sighting only and gives no route into the water."],
+      ["decision", "A person who resurfaces may respond to the witness.", "Text first. Check the instruction to throw flotation from a safe position and the next step after rescue."]
+    ]
+  },
+  "after-drowning": {
+    "version": 1,
+    "content": "a8c8dc384e866326",
+    "steps": [
+      ["decision", "Response and breathing determine the immediate action.", "Text first. Check what to do if normal breathing is absent or uncertain."],
+      ["pair", "After rescue, a responsive person with normal breathing receives dry cover while a helper watches the chest.", "Follow the dry layer over the trunk. Confirm that it leaves the face visible and that observation continues."],
+      ["decision", "The person does not respond but breathes normally.", "Text first. Locate the instructions for positioning and repeated breathing checks."],
+      ["decision", "A person who responds can still have breathing difficulty.", "Text first. Check when the caller must get urgent care."],
+      ["decision", "Adult resuscitation after drowning has specific breathing guidance.", "Text first. Check the age, initial breaths and what to do if those breaths have already been attempted."],
+      ["decision", "Children and infants have separate resuscitation guidance.", "Text first. Check the initial breaths, the option if breaths are impossible and the instruction for a lone helper."]
+    ]
+  },
+  "man-overboard": {
+    "version": 1,
+    "content": "b56467a543bd2113",
+    "steps": [
+      ["pair", "The witness calls out and keeps one arm pointed towards the person as the position changes.", "Compare the direction of the arm with the person at the start and the end. The witness stays aboard."],
+      ["decision", "A distress report gives rescuers the position and circumstances.", "Text first. Locate the radio and phone choices."],
+      ["decision", "The propeller and engine can endanger a person alongside the boat.", "Text first. Check the engine state before recovery."]
+    ]
+  },
+  "capsized-boat": {
+    "version": 1,
+    "content": "b225f572578ee6f4",
+    "steps": [
+      ["decision", "Breathing and immediate flotation come first.", "Text first. Check that the mouth stays clear during the first response."],
+      ["body", "The hull and the person rise together as both hands keep hold of the rail.", "Inspect both grips through the wave cycle. Read the condition for leaving an unsafe boat."],
+      ["decision", "A distress call describes the people and the overturned boat.", "Text first. Check what details to give the rescue service."],
+      ["decision", "Staying with the boat can be unsafe in a current.", "Text first. Find the instruction to release the boat if it causes danger."]
+    ]
+  },
+  "sinking-car": {
+    "version": 2,
+    "content": "303382816cb49917",
+    "steps": [
+      ["equipment", "A cutaway shows the latch leaving the seat belt buckle and the side glass lowering into the door.", "Check that the glass moves as soon as the belt releases. Read the full step for jammed belts, passengers who need help and the order of exit for children."],
+      ["decision", "A jammed window changes the escape options.", "Text first. Check the glass type, the options with and without a tool and the alternative opening."],
+      ["decision", "Water pressure can block the doors.", "Text first. Locate the window exit, the route to the surface and the time to call for help."]
+    ]
+  },
+  "drifting-ice": {
+    "version": 1,
+    "content": "b67e6277256df6c9",
+    "steps": [
+      ["decision", "A separated floe requires an immediate location report.", "Text first. Check what details the rescue service needs."],
+      ["decision", "People on the floe coordinate their actions but keep apart.", "Text first. Check the change of posture if the ice starts to crack."],
+      ["communication", "One person signals near the middle of a floe as the gap from shore widens.", "Check the position of both feet relative to the edges. No jump or crossing appears."]
+    ]
+  },
+  "pet-in-water": {
+    "version": 1,
+    "content": "390e7e939684c766",
+    "steps": [
+      ["decision", "The owner stays on firm ground and calls the dog from a safe place.", "Text first. Keep the warning about water and ice together."],
+      ["communication", "The caller stays on the bank and reports the dog in an opening in the ice.", "Check that the person remains on land. The view gives no human route onto the ice."],
+      ["decision", "Use a lead near hazards on future walks.", "Text first. Check the warning about frozen ponds and fast water."]
+    ]
+  },
+  "cut-off-by-tide": {
+    "version": 1,
+    "content": "c8218677f972f6ee",
+    "steps": [
+      ["decision", "The safe route to higher ground and the emergency call take priority.", "Text first. Check what to do if that route is blocked."],
+      ["terrain", "The tide covers a low path between two areas of high ground. The person stays on the same side.", "Inspect the flooded gap from above. No route across the water opens."]
+    ]
+  },
+  "swept-off-rocks": {
+    "version": 1,
+    "content": "439a45f85db1a328",
+    "steps": [
+      ["decision", "The person in the water floats while breathing settles.", "Text first. Check the first action after a sudden wave."],
+      ["decision", "A reachable safe exit determines whether to swim.", "Text first. Check the alternative when no safe route is available."],
+      ["decision", "The witness reports the location from shore.", "Text first. Check the option to throw flotation without going into the water."]
+    ]
+  },
+  "cracking-ice": {
+    "version": 1,
+    "content": "4cf6305d63ecbec2",
+    "steps": [
+      ["decision", "Cracking ice calls for immediate retreat along the approach.", "Text first. Check the direction of travel and foot movement."],
+      ["decision", "People in a group keep apart.", "Text first. Check the warning against gathering on one spot."],
+      ["decision", "A break can separate the group from shore.", "Text first. Locate the emergency report and the warning about the edge."]
+    ]
+  },
+  "storm-on-water": {
+    "version": 1,
+    "content": "6761c1c4e3b4bfb0",
+    "steps": [
+      ["decision", "Thunder changes the plan for swimmers and people in boats.", "Text first. Check which shelter can be reached safely."],
+      ["decision", "A boat that cannot reach shore may have an enclosed cabin.", "Text first. Keep the life jacket and the warning about conductive equipment together."],
+      ["decision", "A person in an open boat needs a low position away from metal fittings.", "Text first. Check the information needed for a distress call."]
+    ]
+  },
+  "marine-injury": {
+    "version": 1,
+    "content": "668e5a719b9ebca5",
+    "steps": [
+      ["decision", "Get out of the water safely and identify urgent symptoms.", "Text first. Check the signs that require an ambulance."],
+      ["decision", "The animal and location affect the choice of treatment.", "Text first. Keep the restriction on vinegar with the local advice."],
+      ["decision", "Stings and deep wounds can need urgent care.", "Text first. Check the warning for a suspected stonefish sting and the emergency operator’s role."],
+      ["decision", "Check response and breathing after a sting.", "Text first. Continue to the correct compression step without repeating initial breaths."]
+    ]
+  },
+  "drowning-symptoms": {
+    "version": 1,
+    "content": "3b783a59fd45455c",
+    "steps": [
+      ["decision", "Severe symptoms require urgent action. A child can have different warning signs.", "Text first. Check the emergency call and response to absent or abnormal breathing."],
+      ["decision", "Persistent or recurrent symptoms after leaving the water need medical assessment.", "Text first. Check the advice if breathing has returned to normal."],
+      ["decision", "A brief cough without breathing difficulty has separate observation criteria.", "Text first. Verify every condition before using this advice and check when to get help."]
+    ]
+  },
+  "diving-injury": {
+    "version": 1,
+    "content": "cc89ed4238cb2787",
+    "steps": [
+      ["decision", "The witness reports a possible neck injury after a dive.", "Text first. Check when movement is necessary and what is safe from shore."],
+      ["decision", "When the person is out, assess the airway and breathing immediately.", "Text first. Keep the airway priority with the restrictions on movement."],
+      ["decision", "Alertness and breathing affect the choice of support.", "Text first. Check the exception for airway obstruction and the need for continuous observation."]
+    ]
+  },
+  "water-seizure": {
+    "version": 1,
+    "content": "2c5fc46d270057bb",
+    "steps": [
+      ["decision", "A seizure in water needs emergency help.", "Text first. Check the limit on reaching the person and keeping the face clear."],
+      ["decision", "Active convulsions and the end of a seizure require different actions.", "Text first. Check the restrictions during convulsions and the conditions for getting the person out."],
+      ["decision", "Check response and normal breathing after removal from water.", "Text first. Locate the immediate action for abnormal breathing and the need to keep watching."]
     ]
   }
 }

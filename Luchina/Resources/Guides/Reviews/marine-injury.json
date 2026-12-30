@@ -1,0 +1,897 @@
+{
+  "content": "668e5a719b9ebca5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "54506166ff69bd64",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54506166ff69bd64",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU: the instruction to leave the spine in place is limited to suspected stonefish stings. The Healthdirect passage applies it to fish and stingray injuries generally, unless the ambulance operator says to remove it. The card's scope includes fish spines and stingrays, so users with those injuries are not warned against pulling the spine out.",
+          "resolution": "ANZCOR section 3 covers embedded fish and stingray spines. Step 3 tells the rescuer to leave them in place. The full Healthdirect page limits the dispatcher exception to stonefish."
+        },
+        {
+          "text": "Step 3, EN and RU: a stingray sting is not listed as a reason for urgent medical help in its own right. The NHS passage lists being stung by a stingray separately from severe pain, sensitive sites and tropical locations. A stingray injury outside the tropics without the card's other triggers would be under-triaged.",
+          "resolution": "Step 1 calls for an ambulance for any stingray injury under ANZCOR section 3. Step 3 also lists stingray injury on its own."
+        },
+        {
+          "text": "Steps 1 to 3, EN and RU, text and speech where supplied: the card never says to watch breathing and response or to start CPR if cardiac arrest occurs. ANZCOR calls watching for cardiac arrest and treating it with CPR the most important part of first aid for a potentially fatal jellyfish sting. Links to CPR cards do not replace this instruction and are not spoken.",
+          "resolution": "Step 1 now directs the rescuer to monitor breathing and response and to call an ambulance and start resuscitation for an unresponsive person without normal breathing."
+        },
+        {
+          "text": "Step 2, EN and RU: the card warns against touching tentacles with bare hands but never says to remove them. ANZCOR and Healthdirect both include tentacle removal, in tropical and non-tropical care. The card also omits the seawater rinse for non-tropical stings and ANZCOR's warning not to use fresh water.",
+          "resolution": "Step 2 covers removal of tentacles, seawater outside the tropics, the fresh water warning and local advice for tropical species. It excludes vinegar for bluebottles."
+        },
+        {
+          "text": "Step 1, EN and RU, text and speech: chest pain, seizures, severe bleeding and vomiting are listed as ambulance triggers, but none appears in the supplied marine passages. The NHS excerpt supports difficulty breathing, severe swelling, and lightheadedness or loss of consciousness. This is an evidence gap in the supplied material, not proof that the triggers are wrong.",
+          "resolution": "The complete NHS emergency list confirms chest pain, seizures, severe bleeding and vomiting. The new source extract includes these entries."
+        },
+        {
+          "text": "Step 3, RU: \"при любом таком контакте в тропиках\" is ambiguous because \"таком\" can refer back to the listed injuries near the eyes or in the mouth or throat. The English and the NHS passage mean any sea creature sting in a tropical country. The Russian should say this explicitly.",
+          "resolution": "Step 3 now states in both languages that any sea creature sting in a tropical country needs medical attention."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2075302833fc064d",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: The emergency symptom instructions omit immediate use of an available adrenaline autoinjector for suspected anaphylaxis. Healthdirect specifies using it before calling an ambulance. An optional allergy link does not preserve that action order.",
+          "resolution": "For suspected anaphylaxis step 1 now uses an available adrenaline auto-injector immediately before the ambulance call."
+        },
+        {
+          "text": "Steps 1–2, EN/RU text and speech: The geographical split omits ANZCOR's warning that potentially lethal jellyfish also occur in subtropical and occasionally temperate waters. An unidentified sting outside the tropics is routed to routine rinsing without the source's precaution to assume potentially fatal envenomation, maintain close observation and expedite definitive care.",
+          "resolution": "Step 2 warns of potentially fatal stings even outside the tropics and directs close observation and emergency care when identification is uncertain."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: For fish or stingray injuries, hospital care is limited to deep wounds or severe pain that persists. Healthdirect advises hospital care for a deep wound or marked pain without requiring persistence.",
+          "resolution": "Step 3 now calls for hospital care for a deep wound or severe pain without waiting for the pain to persist."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: The card omits the NHS warning to seek medical advice for fever or a wound that fails to improve after a sea creature sting while travelling abroad.",
+          "resolution": "Step 3 adds medical care for fever or a wound that fails to improve after a sting abroad."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2075302833fc064d",
+      "findings": [
+        {
+          "text": "Step 2, English and Russian (text, also used as speech): in the tropics, both tentacle removal and vinegar wait for local emergency advice. For tropical Australia the supplied sources give these as direct first aid. Healthdirect says to remove any tentacles, pour vinegar on the sting site and go to hospital. ANZCOR says to consider dousing with vinegar for 30 seconds for potentially lethal species (not bluebottles), then remove remaining tentacles, and notes that picking them off is not harmful to the rescuer. Species differences support caution elsewhere, but step 1 already has a tropical Australia branch, and step 2 gives that group no direct action, which may delay treatment of a possible box jellyfish sting.",
+          "resolution": "Step 2 applies the ANZCOR sequence in tropical Australia for a potentially lethal jellyfish. It gives the sourced vinegar interval before tentacle removal, an alternative without vinegar and a bluebottle exclusion."
+        },
+        {
+          "text": "Step 3, English and Russian (text, also used as speech): the urgent-care trigger is limited to a sting 'in the mouth or throat' ('во рту или горле'). The NHS passage says 'on your mouth or throat or near your eyes'. The card wording can exclude stings on the lips or the outside of the throat, so it narrows an urgent criterion.",
+          "resolution": "Step 3 explicitly includes lips and the areas in and around the mouth and throat in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "30b6defb9a67439d",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU text and speech fallback: The vinegar instruction omits the household-strength qualification in ANZCOR's recommendation. The duration alone does not identify the preparation to use.",
+          "resolution": "Step 2 specifies household vinegar for the tropical Australian indication. The bluebottle exclusion comes first."
+        },
+        {
+          "text": "Step 2, EN/RU text and speech fallback: The card omits hot-water treatment for confirmed non-tropical jellyfish stings. Healthdirect specifies it after seawater rinsing and tentacle removal. ANZCOR's warning about potentially lethal species makes the species distinction important.",
+          "resolution": "Step 2 adds the Healthdirect limb soak after seawater and tentacle removal for confirmed non-tropical species only. Both the temperature and duration come from Healthdirect. The step warns against burns."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech fallback: The instruction to go to hospital omits the NHS warning against driving yourself to emergency care. The NHS advises having someone else drive or calling an ambulance.",
+          "resolution": "Step 3 tells the person not to drive to hospital and to ask for a driver or an ambulance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "30b6defb9a67439d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cf5d73d630d8da1e",
+      "findings": [
+        {
+          "text": "Steps 1–2, EN/RU: A known potentially lethal jellyfish sting outside tropical Australia can receive only local medical advice if severe symptoms have not yet appeared. The emergency-care instruction is conditional on uncertainty. ANZCOR calls for expedited definitive care and close observation whenever a potentially lethal sting is possible, including in temperate waters.",
+          "resolution": "Steps 1 and 2 call an ambulance immediately for a potentially lethal or unidentified jellyfish sting anywhere, with close observation even outside the tropics."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cf5d73d630d8da1e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ee1eba5d397261d9",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU: Offering private transport for a deep wound or severe pain conflicts with step 1 for fish-spine and stingray injuries. ANZCOR specifies ambulance transport for these injuries.",
+          "resolution": "The hospital route now requires ambulance transport for fish spine and stingray injuries."
+        },
+        {
+          "text": "Step 3, EN/RU: The instruction to seek care for fever or a wound that fails to improve after a sting abroad omits the NHS requirement for urgent assessment.",
+          "resolution": "The last sentence explicitly requires urgent assessment in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ee1eba5d397261d9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8fb29356cf431033",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): The hot-water instruction requires a confirmed non-tropical sting but does not explicitly exclude potentially lethal species. ANZCOR reports that dangerous species can occur in temperate waters and warns that heat may increase venom absorption or distribution. Restrict the heat instruction to clearly identified harmless species or bluebottles.",
+          "resolution": "The heat option applies only to a confirmed bluebottle sting. Unknown or potentially lethal species are explicitly excluded."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8fb29356cf431033",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "12b0d68c50ef54b9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "12b0d68c50ef54b9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "83b36d24ea2160d4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "83b36d24ea2160d4",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): The opening instruction tells the reader to leave the water but does not explicitly tell a rescuer to get the injured person out safely. ANZCOR specifies removing the person from the water, which is critical when they cannot get out unaided.",
+          "resolution": "The first action now covers safe assistance from land, with a call for rescue if the casualty cannot get out."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "80f990dba4f5e2dc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "80f990dba4f5e2dc",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU: Severe bleeding triggers an ambulance call, but there is no instruction or link to control life-threatening bleeding immediately. RCUK prioritises this during initial assessment. Waiting for the ambulance without addressing bleeding is particularly dangerous after a penetrating stingray injury.",
+          "resolution": "Added immediate pressure around a retained spine, an emergency call and the link to the severe bleeding guide."
+        },
+        {
+          "text": "Step 1 scope, EN/RU: The scope excludes sea urchin injuries without severe symptoms, although Healthdirect recommends urgent care for any sea urchin sting. Users may dismiss the card before reaching that instruction in step 3.",
+          "resolution": "The scope now includes a sea urchin puncture even without severe symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3ce63133ffa40afb",
+      "findings": [
+        {
+          "text": "Title, English: \"Emergency after a sea sting or spine injury\" can be read as a spinal (backbone) injury at sea. The card covers only punctures by animal spines and gives no spinal care, while the supplied first aid source treats suspected cervical spine injury separately, with neck movement minimised. Someone choosing by title after a dive or neck injury could open the wrong card, and the scope corrects this only after opening. The Russian title (\"укол морского животного\") is unambiguous. Use wording such as \"puncture by a sea animal's spine\".",
+          "resolution": "The title now identifies a puncture by a marine animal and avoids confusion with spinal injuries."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3ce63133ffa40afb",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU: For a person who is unresponsive but breathing normally after a sting, the card gives no airway or positioning instruction. RCUK recommends the recovery position unless trauma is suspected. The card directs users to start resuscitation only when breathing is abnormal, so the linked CPR instructions do not reliably cover this case.",
+          "resolution": "The first step now covers airway protection and recovery position for an unresponsive person breathing normally, with a trauma exception."
+        },
+        {
+          "text": "Steps 1 and 3, EN/RU: Step 3 permits private transport for severe pain or a deep wound whenever the injury is not from a fish spine or stingray. This can override the ambulance instruction for an unidentified or potentially lethal jellyfish sting. ANZCOR prioritises rapid transfer and continuous observation for possible cardiac arrest. Preserve the earlier ambulance indications when offering private transport.",
+          "resolution": "Private transport now requires that none of the previous ambulance indications apply."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a82d70a843a76318",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a82d70a843a76318",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): Bleeding control is limited to limbs. A severe puncture elsewhere receives only an ambulance call, although RCUK and NHS advise immediate pressure on the wound or on either side of an embedded object.",
+          "resolution": "Keep the example for limbs. Other sites include eye, chest and abdominal injuries for which blanket pressure can be unsafe. The text now points to the dispatcher and the site-specific severe bleeding guide."
+        },
+        {
+          "text": "Step 1 (EN/RU, text and speech): If the person also drowned, the adult CPR link leads directly to compressions without the five initial rescue breaths required by RCUK after retrieval. The supplied after-drowning instructions cover this situation but are not linked here.",
+          "resolution": "The drowning link comes first. The guide now describes initial rescue breaths out of water before compressions after drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b359b8a61719cd6f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b359b8a61719cd6f",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU, text and speech: The recovery-position instruction covers only unresponsive people. RCUK also recommends it for people with reduced responsiveness who breathe normally and have no suspected trauma. A drowsy person who still responds is left without this airway protection.",
+          "resolution": "The recovery position also covers reduced responsiveness with normal breathing and no suspected injury."
+        },
+        {
+          "text": "Step 1, EN and RU, text and speech: The drowning instruction directs immediate compressions after the initial breaths without accounting for a child who shows clear signs of life but still lacks normal breathing. The linked drowning and child CPR instructions require continued rescue breaths in that situation.",
+          "resolution": "The instruction distinguishes movements and coughing in a child with no normal breathing from gasping. Continue rescue breaths when signs of life are present without normal breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "854119c207eafe6d",
+      "findings": [
+        {
+          "text": "Step 1, English (text and speech): 'use the recovery position unless injury is suspected' is ambiguous on this card. Every puncture casualty has an injury, and the same step uses the phrase 'fish spine or stingray injury'. Read literally, a person with reduced or absent response who is breathing normally after a spine puncture or stingray wound would not be placed on their side, although vomiting is a listed symptom. The Resuscitation Council UK passage makes the lateral position the default for decreased responsiveness without CPR criteria, and excepts agonal breathing or trauma. Its separate spinal guidance describes falls, dives, crush injuries and road or sporting accidents. Clarify that the exception means major trauma or a possible neck or spine injury, not the sting or puncture itself. The Russian 'травма' is less ambiguous because the card calls the sting 'укол' or 'рана', but should be aligned with the clarified wording.",
+          "resolution": "Use the term trauma and a neck injury as an example in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "854119c207eafe6d",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): The five initial rescue breaths are not explicitly limited to drowning or paediatric CPR. An adult whose cardiac arrest follows envenomation without drowning could receive five breaths before compressions, delaying the immediate compressions indicated by the linked adult CPR instructions. RCUK specifies five initial breaths for drowning.",
+          "resolution": "Initial breaths apply explicitly to drowning or paediatric resuscitation. An adult without drowning starts with compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d1ba0d996a268a73",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d1ba0d996a268a73",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: The ambulance call for an unidentified or potentially lethal jellyfish sting or fish spine injury comes after lengthy bleeding, CPR and anaphylaxis instructions. This delays the call for a conscious casualty, particularly during speech playback. ANZCOR prioritises rapid transfer for potentially fatal jellyfish stings and ambulance transport for fish stings.",
+          "resolution": "The emergency indications now precede bleeding technique and CPR detail. The immediate anaphylaxis instruction remains at the start."
+        },
+        {
+          "text": "Step 1, EN/RU text and speech: Both ambulance-call branches require a breathing classification first. An unresponsive person whose breathing is uncertain has no explicit immediate instruction. RCUK requires calling as soon as unresponsiveness is established, assessing breathing while calling and treating uncertain breathing as abnormal. The linked CPR cards cover this, but the initial decision can delay access to them.",
+          "resolution": "No response triggers a call before classification. Check breathing while calling and treat doubt or gasping as abnormal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b00e21eeae906799",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b00e21eeae906799",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU, text and speech: The CPR instruction comes after lengthy anaphylaxis, species, ambulance and bleeding instructions. Someone who has already identified an unresponsive person with abnormal breathing must wait through unrelated guidance during playback. ANZCOR and RCUK require immediate resuscitation once these signs are recognised.",
+          "resolution": "The opening sentences now instruct immediate CPR on recognising absent response and abnormal breathing, before the condition-specific branches."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a30db28b180a8b3c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a30db28b180a8b3c",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: The instruction to start CPR immediately is separated from the five initial rescue breaths for drowning, children and infants by lengthy unrelated instructions. A listener may begin compressions before hearing the required breathing sequence. RCUK specifies five initial breaths before compressions in these cases.",
+          "resolution": "The age and drowning instructions now immediately follow the instruction to start CPR, before other conditions, in both text and speech."
+        },
+        {
+          "text": "Steps 1–3, EN/RU text and speech: The instruction to leave an embedded fish or stingray spine in place appears only in step 3, after bleeding control and tentacle removal instructions. ANZCOR warns that removing a penetrating spine can increase bleeding. Give this warning alongside the initial bleeding instructions.",
+          "resolution": "The first bleeding instructions now warn against both removing an embedded spine and pressing on it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f7582fd5e71d2e08",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f7582fd5e71d2e08",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): Instructions to control severe bleeding come after lengthy CPR, anaphylaxis and species-specific guidance. RCUK requires immediate attention to life-threatening bleeding. This order can delay direct pressure on a severely bleeding puncture wound, especially during speech playback.",
+          "resolution": "Put the severe bleeding action directly after safe exit, before all other conditions. The text and the voice use the same order."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9921d2edbcd6136c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9921d2edbcd6136c",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): The immediate ambulance instructions for potentially lethal or unidentified jellyfish stings and fish or stingray injuries come after the full CPR and recovery-position instructions. This delays the emergency call for a responsive casualty, especially during speech playback. ANZCOR prioritises rapid transfer for potentially lethal stings and ambulance transport for fish injuries.",
+          "resolution": "Put ambulance indications for responsive casualties before the CPR details. Shorten the opening and group emergency actions by symptom in both languages and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b01511dd23a9dd1c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b01511dd23a9dd1c",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): After instructing the rescuer to check breathing, the card interposes bleeding instructions, anaphylaxis treatment and a long list of ambulance indications before giving the CPR trigger. This delays recognition and treatment of cardiac arrest, especially during speech playback. ANZCOR and RCUK require immediate CPR when the person is unresponsive and not breathing normally.",
+          "resolution": "The instruction to assess breathing during the call now leads directly to the CPR trigger and the initial breaths and compression sequence. The initial alarm and severe bleeding action stay at the top."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e52873df63f0906d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e52873df63f0906d",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: The breathing check and CPR instructions come after extensive bleeding, anaphylaxis and species-specific advice. An unresponsive person's rescuer following the sequence, especially in audio, may delay recognising cardiac arrest. RCUK requires checking breathing while the emergency call connects and starting CPR immediately if breathing is abnormal.",
+          "resolution": "Move the breathing check and immediate CPR action directly after rescue and the call. Separate CPR details from treatment of a responsive person. Add direct access to compressions after initial breaths."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5a9fd219eac7b71a",
+      "findings": [
+        {
+          "text": "Step 3, English and Russian: this step covers potentially lethal jellyfish and tells the rescuer to watch breathing and response continuously, but it does not say what to do if the person deteriorates. It also has no CPR link or choice leading to step 2. ANZCOR says the most important first aid for a potentially fatal jellyfish sting is to watch for cardiac arrest and treat it with CPR if it occurs. Someone who chose 'Responsive, jellyfish sting' and then sees the person collapse must go back to step 1, or continue to step 4, which is mainly about punctures, to find the CPR links. Add a short instruction to start CPR if the person becomes unresponsive and is not breathing normally, with a link to CPR or a route to step 2.",
+          "resolution": "The jellyfish branch gives the immediate CPR trigger and a choice that goes directly to the resuscitation step if the person deteriorates."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5a9fd219eac7b71a",
+      "findings": [
+        {
+          "text": "Step 2, EN, adult CPR continuation label: “without a response or normal breathing” can direct rescuers to start compressions on an unresponsive adult who breathes normally. RCUK requires both unresponsiveness and abnormal breathing. The Russian label correctly requires both.",
+          "resolution": "The English shortcut now requires both absent response and no normal breathing."
+        },
+        {
+          "text": "Steps 1–2, EN/RU: For a lone rescuer without a phone or signal and nobody coming, the adult CPR continuation skips the instructions to summon help and return promptly. In a non-drowning arrest, following this route can leave emergency services uncalled, contrary to RCUK adult basic life support.",
+          "resolution": "The resuscitation step gives the actions for a lone rescuer without access to a call for both adults and children before the shortcuts."
+        },
+        {
+          "text": "Steps 1 and 4, EN/RU: The warning against touching spines with bare hands appears only in the jellyfish branch. The direct puncture branch bypasses it, including when handling a stonefish spine under dispatcher instructions. NHS explicitly warns against bare-handed contact with spines.",
+          "resolution": "Both immediate bleeding care and the puncture branch warn against bare hand contact with spines."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4e17efbfbe509d7b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4e17efbfbe509d7b",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU): The puncture branch ends without instructing rescuers to keep monitoring breathing and responsiveness while awaiting the ambulance. ANZCOR calls for monitoring and immediate resuscitation after fish stings. The CPR trigger alone does not tell rescuers to watch for deterioration.",
+          "resolution": "The puncture branch now directs continuous monitoring of breathing and response."
+        },
+        {
+          "text": "Step 4 (EN/RU): The branch accepts reduced responsiveness, but its emergency instructions cover only complete unresponsiveness or reduced responsiveness with normal breathing. A person who still responds weakly and breathes abnormally falls through both conditions. The NHS identifies breathing difficulty as an emergency.",
+          "resolution": "The first action of the reduced response branch tells the rescuer to call an ambulance if the person still responds but breathes abnormally."
+        },
+        {
+          "text": "Steps 1 and 4 (EN/RU, including speech): For a child or baby without drowning, the instructions require five initial breaths but provide no applicable route to the age-specific airway and rescue-breath instructions. The child CPR continuation starts at step 7, bypassing steps 3–6. RCUK specifies a neutral infant head position, a mouth-and-nose seal for infants and visible chest rise to confirm effective breaths. This matters especially when the rescuer cannot reach a dispatcher.",
+          "resolution": "A separate shortcut before any attempts opens the reviewed airway and breathing instructions for a child or baby. After the initial attempts the shortcut goes to compressions instead."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1de564a84f8c921d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1de564a84f8c921d",
+      "findings": [
+        {
+          "text": "Step 4, EN/RU: The direct adult and child CPR continuations bypass the instruction to dry a wet chest before applying AED pads. The linked CPR cards omit this precaution, which RCUK explicitly requires after drowning.",
+          "resolution": "Add explicit chest drying before pad placement in both languages and speech on the resuscitation step before the shortcuts."
+        },
+        {
+          "text": "Step 4, EN/RU: The continuation for a child who has not yet received initial breaths leads to unconditional compressions after five attempts. If the child starts moving or coughing but still breathes abnormally, NHS guidance requires continued rescue breathing instead. The linked sequence bypasses this distinction at the point of decision.",
+          "resolution": "Keep the age-specific breathing technique in the step itself. Remove the pre-breath shortcut so the signs-of-life check is on the same path as the initial attempts."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9612846c6852f7fc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9612846c6852f7fc",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): The breathing check omits opening the child's airway, checking airflow and limiting assessment to 10 seconds. RCUK warns that chest movement without airflow can indicate an obstructed airway. The step 4 continuation enters child CPR at step 7, bypassing these checks.",
+          "resolution": "The first step now covers opening the airway, the infant position, airflow, the assessment limit and correction when the chest moves without airflow."
+        },
+        {
+          "text": "Step 4 (EN/RU, text and speech): The AED instruction immediately follows the normal-breathing recovery position instruction and is conditional only on device availability. This can direct rescuers to attach an AED to someone breathing normally. RCUK places AED use in the cardiac arrest pathway.",
+          "resolution": "Place the AED action in the CPR paragraph and explicitly limit it to CPR."
+        },
+        {
+          "text": "Step 4 (EN/RU, text and speech): The normal-breathing branch ends without instructing rescuers to keep checking breathing. RCUK requires continuous checks or checks at least every minute for a child in the recovery position. ANZCOR also stresses close observation for cardiac arrest after potentially lethal jellyfish stings. The direct route from step 1 bypasses the monitoring instructions in steps 2 and 3.",
+          "resolution": "The normal breathing branch now requires continuous monitoring and gives the immediate CPR trigger if breathing changes."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6e4a66af3a91665d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6e4a66af3a91665d",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): The instruction to tilt the head back has no exception for suspected neck injury. RCUK advises minimising neck movement and trying a jaw thrust first, with airway opening taking priority if necessary. The linked drowning guide gives this precaution only after the initial instruction.",
+          "resolution": "The first airway instruction now includes suspected neck injury, a jaw thrust and priority of opening the airway if it fails. The later child instruction also has a neck warning."
+        },
+        {
+          "text": "Step 1 (EN/RU, speech): The lengthy CPR sequence precedes the emergency instructions for severe bleeding and anaphylaxis. Listeners must wait through unrelated instructions before hearing how to control life-threatening bleeding or use adrenaline immediately, contrary to the urgency specified by RCUK and Healthdirect.",
+          "resolution": "Give brief immediate bleeding and anaphylaxis actions before the detailed assessment. The call control and direct links remain available."
+        },
+        {
+          "text": "Step 3 (EN/RU): The terminal step addresses deterioration only when both responsiveness and normal breathing are lost. A person who becomes unresponsive but continues breathing normally has no instruction here to call immediately, maintain the airway or use the recovery position unless trauma is suspected. RCUK requires immediate escalation for unresponsiveness, and this step has no route to step 4.",
+          "resolution": "Both treatment paths now include immediate escalation for absent response and airway care for normal breathing with the trauma exception."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5e41f4a503f4aa39",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5e41f4a503f4aa39",
+      "findings": [
+        {
+          "text": "Steps 2–3, EN and RU, text and speech: Both responsive paths say to start CPR for abnormal breathing without explicitly requiring loss of response. RCUK and ANZCOR require both conditions. A responsive person with breathing difficulty needs emergency help and monitoring, as step 4 correctly states.",
+          "resolution": "Both deterioration instructions repeat both conditions in the same question before CPR. Recovery positioning also requires absent response."
+        },
+        {
+          "text": "Step 2, EN and RU, text and speech: The instruction to seek local medical advice for other stings conflicts with step 1 for an identified, non-lethal jellyfish sting in tropical Australia. Healthdirect calls for an ambulance for any jellyfish sting in tropical Australian waters.",
+          "resolution": "The jellyfish branch repeats the ambulance indication for every jellyfish sting in tropical Australia. Local care alone applies only in the absence of emergency indications."
+        },
+        {
+          "text": "Step 4, EN and RU, text and speech: When a child's chest does not rise, the card only instructs airway adjustment. RCUK also directs removal of an easily accessible visible obstruction and prohibits blind finger sweeps. The child CPR continuation starts at step 7, bypassing these instructions in step 6.",
+          "resolution": "The child breathing instruction now covers removal of visible reachable obstructions and excludes blind sweeps."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "156763047b4bd547",
+      "findings": [
+        {
+          "text": "Step 2, en and ru: For tropical Australia, tentacle removal and vinegar are left entirely to the dispatcher or a lifeguard, with no fallback if neither can be reached. This is an offline card, and no linked card supplied gives the missing treatment. Healthdirect says that for tropical stings the tentacles should be removed, vinegar poured on the site and the person taken to hospital. ANZCOR says to consider dousing with household vinegar for 30 seconds for potentially lethal species, but not bluebottles, and then removing remaining tentacles. The card gives full treatment for a bluebottle sting but no usable local treatment for the potentially lethal one. Add the sourced sequence as a fallback, limited to tropical Australia and excluding bluebottles, after calling an ambulance and without delaying CPR.",
+          "resolution": "Link to the offline regional guide marine-sting. It covers the tropical Australian sequence for a major box jellyfish, unknown jellyfish in the north, hospital transfer and the bluebottle exception. Do not mix two different regional protocols in the urgent step."
+        },
+        {
+          "text": "Step 1, en and ru, text and speech: The instruction to call immediately for a responsive person with breathing trouble, chest pain, seizures, severe swelling or collapse, or after a dangerous or unknown jellyfish sting or a fish spine or stingray injury, comes last. It follows the long airway, breathing check and CPR passage, which does not apply to a responsive person. Someone listening to the speech hears the main ambulance triggers for this card only after all of that. NHS lists these symptoms as requiring immediate action, Healthdirect says to call an ambulance for tropical jellyfish stings, and ANZCOR prioritises rapid transfer to definitive care for potentially fatal stings. Move these call triggers ahead of the detailed airway and CPR instructions.",
+          "resolution": "Bring the indications for a responsive person ahead of the detailed airway instructions in text and speech. The opening still calls for help immediately if the person does not respond."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "156763047b4bd547",
+      "findings": [
+        {
+          "text": "Steps 1 and 4, EN/RU, text and speech: Step 1 directs immediate CPR before explaining what to do if a lone rescuer cannot call and nobody is coming. The adult BLS source requires getting help first, returning and reassessing before starting CPR in this situation. The exception appears only in step 4, after the instruction to start CPR, which can delay emergency activation.",
+          "resolution": "The opening step now gives the lone rescuer exception before the adult CPR action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "07d6cb04a95bc6ac",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "07d6cb04a95bc6ac",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU, text and speech: The airway check and CPR instructions come after a long list of unrelated emergency indications. This delays breathing assessment for an unresponsive person, especially during audio playback. RCUK calls for assessment while the emergency call connects and immediate CPR for abnormal breathing.",
+          "resolution": "A short immediate check and the initial action now come directly after the call. Airway details are in the response branch."
+        },
+        {
+          "text": "Step 1, EN/RU: Firm pressure for severe bleeding is limited to limb wounds. The NHS bleeding guidance also covers other external wounds, with pressure on either side of an embedded object. A person with a severely bleeding non-limb puncture receives no bleeding-control instruction here.",
+          "resolution": "Explicitly direct non-limb bleeding to the linked severe bleeding instructions and dispatcher. A blanket pressure instruction would conflict with the eye, chest and abdominal exceptions in the linked guide."
+        },
+        {
+          "text": "Steps 1 and 4, EN/RU: A lone rescuer without a working phone is told to leave an unresponsive adult to get help before assessing breathing. RCUK directs the rescuer to shout for help and assess breathing before leaving if nobody will come.",
+          "resolution": "The steps now require shouting and checking breathing before leaving when no one comes."
+        },
+        {
+          "text": "Step 4, EN/RU: The instruction to seek help after one minute of CPR applies only to children without signs of life. A lone rescuer without a phone who is giving rescue breaths to a child who moves or coughs but cannot breathe normally is never directed to leave to summon help. RCUK gives the one-minute rule for a lone rescuer performing CPR, and the NHS requires help to be summoned even when signs of life are present.",
+          "resolution": "The lone rescuer instruction includes the child who needs rescue breaths because signs of life remain without normal breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cf9fce5af5241b15",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cf9fce5af5241b15",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): Severe bleeding from a non-limb wound is deferred to an unavailable bleeding guide and the dispatcher. The NHS passage supports immediate pressure on the wound or on either side of an embedded object. The card gives no immediate bleeding-control action for these wounds.",
+          "resolution": "The offline severe-bleeding guide is bundled and linked directly on this step. It explicitly covers non-limb injuries. Do not generalise pressure to an injured eye or an open abdomen. The emergency call is available even if the guide is withdrawn."
+        },
+        {
+          "text": "Step 4 (EN/RU, text and speech): The instructions repeat the airway and breathing assessment without distinguishing someone already receiving CPR after step 1. This can interrupt compressions despite RCUK guidance to minimise interruptions and continue CPR unless clear signs of life return or the AED directs a pause.",
+          "resolution": "The branch opens with an explicit instruction to keep CPR going and not to repeat the check or the initial breaths."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6f21c9482491ed18",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6f21c9482491ed18",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU (text and speech): The immediate ambulance instructions for breathing difficulty, chest pain, seizures and potentially lethal jellyfish stings come after the full CPR, bleeding and anaphylaxis instructions. This delays emergency activation for responsive casualties, contrary to NHS emergency guidance and ANZCOR’s priority of rapid transfer for potentially fatal stings.",
+          "resolution": "Keep the rapid response check before the list of species. A previous review found that the reverse order delayed recognition of cardiac arrest. The first action calls for a lifeguard, the call control is available throughout, and the full CPR sequence is in the separate response branch."
+        },
+        {
+          "text": "Step 4, EN/RU (text and speech): The lone-rescuer instruction tells users to give a child or baby with abnormal breathing one minute of CPR or rescue breaths before leaving to call, without specifying that the child must be unresponsive. This branch also accepts responsive children with reduced alertness. RCUK limits the one-minute CPR rule to children who need resuscitation.",
+          "resolution": "The lone rescuer condition now explicitly requires both absent response and no normal breathing for the child or baby."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "71eac2f1659c8d99",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "71eac2f1659c8d99",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU speech: The immediate ambulance instructions for breathing difficulty, chest pain, seizures and potentially lethal stings come after the scope, detailed CPR instructions and bleeding advice. A responsive casualty with these symptoms may wait through unrelated instructions before hearing the emergency call directive. NHS and Healthdirect require immediate escalation.",
+          "resolution": "The first action precedes scope in this format. The speech test checks that order. Keep the time-critical unresponsive check first and the immediate indications for a responsive person in their own paragraph. The full CPR details are in a separate choice. Moving the list before the check delayed the unresponsive route in the earlier review. Direct lifeguard help is first and the emergency call remains available without playing speech."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "86d9e2820362c97a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "86d9e2820362c97a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0537b6dba7575729",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0537b6dba7575729",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "65d0796348b7ef29",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "65d0796348b7ef29",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "09debdef7ba41c61",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "09debdef7ba41c61",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "668e5a719b9ebca5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "668e5a719b9ebca5",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

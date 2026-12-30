@@ -1,0 +1,51 @@
+{
+  "content": "ecded98b2a269122",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "14491f2d139e681c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6e47b414ef5ad2c0",
+      "findings": [
+        {
+          "text": "Step 2 (Russian): “закрывает подбородок или уши” says the jacket covers the chin or ears, while the English/source test is that it rises above them. This changes the fit failure cue.",
+          "resolution": "Step 2 now uses the USCG criterion of rising above the chin or ears in Russian."
+        },
+        {
+          "text": "Step 3: The supplied USCG source recommends testing foam life jackets for wear and buoyancy at least once a year. The card says to replace visibly damaged, faded or waterlogged jackets but omits this scheduled check, so hidden wear may go unnoticed.",
+          "resolution": "Added the annual check for wear and buoyancy in step 3, as specified in USCG Life jacket wear and inspection."
+        },
+        {
+          "text": "Speech: Step 1 speech narrows the instruction to a foam life jacket, while the displayed text applies generally. The spoken and visual scope should match.",
+          "resolution": "The displayed scope already covers foam jackets. Removed the redundant spoken qualifier. The reader speaks the scope first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ecded98b2a269122",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ecded98b2a269122",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

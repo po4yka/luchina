@@ -1,13 +1,22 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "person-in-water",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "figure.open.water.swim",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "cheswater": {
       "title": "What to do in a water emergency",
       "publisher": "Cheshire Fire and Rescue Service",
@@ -17,39 +26,48 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
+    "coastbeach": {
+      "title": "Beach safety",
+      "publisher": "HM Coastguard",
+      "url": "https://hmcoastguard.uk/on-the-beach",
+      "region": "GB",
+      "published": "2026-12-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "dnrthin": {
+      "title": "Danger! Thin Ice",
+      "publisher": "Minnesota Department of Natural Resources",
+      "url": "https://files.dnr.state.mn.us/education_safety/safety/ice/dangerthinice.pdf",
+      "region": "US",
+      "published": "2017-11-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "facts": {
+      "title": "Facts About Drowning",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/local/pennsylvania/southeastern-pennsylvania/about-us/news-and-events/news/facts-about-drowning.html",
+      "region": "US",
+      "published": "2026-08-13",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "lfb": {
+      "title": "Water safety",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/media/4897/f5341-lfb-water-safety-booklet-june-2019.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "metcold": {
       "title": "Cold water shock: what it is and how to stay safe",
       "publisher": "UK Met Office",
       "url": "https://www.metoffice.gov.uk/blog/2025/cold-water-shock-how-to-stay-safe",
       "region": "GB",
       "published": "2025-07-10",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "nwscold": {
-      "title": "Cold Water Hazards and Safety",
-      "publisher": "US National Weather Service",
-      "url": "https://www.weather.gov/safety/coldwater",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
-    "rcuk": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "abls": {
-      "title": "Adult basic life support Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -62,16 +80,16 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "rnfloat": {
-      "title": "Float to Live",
-      "publisher": "Royal National Lifeboat Institution",
-      "url": "https://rnli.org/water-safety/float",
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
-      "published": "2026-12-29",
+      "published": "2025-10-27",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "sjarescue": {
+    "sjahelp": {
       "title": "Drowning",
       "publisher": "St John Ambulance",
       "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
@@ -80,40 +98,13 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "ahadrown": {
-      "title": "2025 AHA Guidelines, Part 10. Adult and Pediatric Special Circumstances of Resuscitation",
-      "publisher": "American Heart Association",
-      "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/",
-      "region": "US",
-      "published": "2025-10-22",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "las": {
-      "title": "How to save a life - seven steps to learn",
-      "publisher": "London Ambulance Service NHS Trust",
-      "url": "https://www.londonambulance.nhs.uk/getting-involved/become-a-london-lifesaver/remember-these-steps-to-learn-how-to-save-a-life/",
-      "region": "GB",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "drowning": {
-      "title": "Drowning first aid: what to do in an emergency",
-      "publisher": "British Red Cross",
-      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
-      "region": "GB",
-      "published": "2026-12-30",
-      "checked": "2026-12-30",
-      "license": "Facts only, in our own words."
-    },
-    "nhs": {
+    "nhschild": {
       "title": "How to resuscitate a child",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
       "region": "GB",
       "published": "2026-05-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
@@ -128,67 +119,13 @@
       "amount": 10,
       "unit": "second",
       "source": "pls",
-      "quote": "no longer than 10 s"
+      "quote": "look for signs of life for no longer than 10 s"
     },
     "alone": {
       "amount": 1,
       "unit": "minute",
-      "source": "drowning",
-      "quote": "one minute giving them rescue breaths and chest compressions"
-    },
-    "breath": {
-      "amount": 1,
-      "unit": "second",
       "source": "pls",
-      "quote": "for about 1 s"
-    },
-    "rate-min": {
-      "amount": 100,
-      "unit": "per-minute",
-      "source": "abls",
-      "quote": "rate of 100"
-    },
-    "rate-max": {
-      "amount": 120,
-      "unit": "per-minute",
-      "source": "abls",
-      "quote": "120 min-1"
-    },
-    "depth-min": {
-      "amount": 5,
-      "unit": "cm",
-      "source": "abls",
-      "quote": "at least 5 cm"
-    },
-    "depth-max": {
-      "amount": 6,
-      "unit": "cm",
-      "source": "abls",
-      "quote": "not more than 6 cm"
-    },
-    "pair": {
-      "amount": 2,
-      "unit": "count",
-      "source": "pls",
-      "quote": "30:2"
-    },
-    "standard": {
-      "amount": 30,
-      "unit": "count",
-      "source": "pls",
-      "quote": "30:2"
-    },
-    "trained": {
-      "amount": 15,
-      "unit": "count",
-      "source": "pls",
-      "quote": "15:2"
-    },
-    "weight": {
-      "amount": 25,
-      "unit": "kilogram",
-      "source": "pls",
-      "quote": "less than 25 kg"
+      "quote": "CPR for 1 min"
     }
   },
   "title": {
@@ -196,76 +133,76 @@
     "ru": "Человек тонет"
   },
   "scope": {
-    "en": "For a bystander on shore or on a pier. For a fast river, use the card “Someone swept down a river”. If you fell in, use the card “You are in cold water” or the card “Rip current”.",
-    "ru": "Для очевидца на берегу или причале. На быстрой реке откройте карточку «Человека уносит рекой». Если в воду упали вы, откройте карточку «Вы в холодной воде» или карточку «Отбойное течение»."
+    "en": "For a bystander on the bank or a pier.",
+    "ru": "Для очевидца на берегу или причале."
   },
   "terms": {
-    "en": "drowning drown swimmer water river lake sea help rescue life ring",
-    "ru": "тонет утопающий утонул вода река озеро море бассейн спасти спасательный круг захлебнулся"
+    "en": "drowning swimmer lake sea pool struggling rescue throw ring cannot shout silent",
+    "ru": "тонет утопающий пловец спасательный круг бассейн озеро молча захлёбывается не может крикнуть"
   },
   "steps": [
     {
       "text": {
-        "en": "Stay out of the water. Call the emergency number now and give the exact location. If you cannot get through, shout for help and ask someone else to call. Keep helping from shore.",
-        "ru": "Не входите в воду. Сразу звоните в экстренную службу и назовите точное место. Если не дозвонились, кричите о помощи и просите других вызвать спасателей. Продолжайте помогать с берега."
+        "en": "Stay out of the water. Alert a lifeguard. Call emergency services now. Use speakerphone if possible. Give your exact location. Watch the person. Shout to them. No response? Tell the operator at once. Stay on land, keep watching and follow their instructions. If they disappear, watch and point to the last place you saw them. If you cannot call, shout and send someone for help. If nobody answers and the person is still in the water, go for help.",
+        "ru": "Не входите в воду. Позовите спасателя. Сразу вызовите экстренную помощь. По возможности включите громкую связь. Назовите точное место. Следите за человеком. Окликните человека. Нет реакции — сразу сообщите оператору. Оставайтесь на берегу, следите за человеком и выполняйте указания оператора. Если человек скрылся, смотрите и указывайте туда, где видели его в последний раз. Нет связи — кричите и пошлите кого-нибудь за помощью. Если никто не откликается, а человек ещё в воде, сходите за помощью."
       },
       "support": [
         {
           "source": "cheswater",
           "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Rip currents"
         },
         {
           "source": "abls",
-          "passage": "Alerting the ambulance service, shout for help if no phone or signal"
-        }
-      ],
-      "shortcuts": [
-        {
-          "step": 6,
-          "label": {
-            "en": "Already out of the water",
-            "ru": "Человек уже на берегу"
-          }
-        }
-      ],
-      "links": [
-        "river-rescue",
-        "cold-water",
-        "rip-current"
-      ]
-    },
-    {
-      "text": {
-        "en": "Shout to the person to lean back, spread their arms and legs, float and get their breathing under control. Once calm, they can call for help or swim to safety if they can reach it.",
-        "ru": "Крикните человеку, чтобы он откинулся на спину, раскинул руки и ноги, держался на воде и выровнял дыхание. Когда дыхание успокоится, пусть зовёт на помощь или плывёт к безопасному месту, если может до него добраться."
-      },
-      "support": [
-        {
-          "source": "cheswater",
-          "passage": "Shout, Reach, Throw, Don’t Go"
+          "passage": "Alerting the emergency services"
         },
         {
-          "source": "rnfloat",
-          "passage": "How to float"
+          "source": "rcuk",
+          "passage": "Drowning, responsive person"
         }
-      ]
-    },
-    {
-      "text": {
-        "en": "Reach: lie down or crouch on firm ground. Hold out a pole, a branch or another long object that you can let go, and pull the person towards you. If you feel that you are being pulled in, let go.",
-        "ru": "Дотянитесь: лягте или присядьте на твёрдом берегу. Протяните шест, ветку или другой длинный предмет, который можно отпустить, и подтяните человека к себе. Если вас самих тянет в воду, отпустите предмет."
-      },
-      "support": [
+      ],
+      "choices": [
         {
-          "source": "cheswater",
-          "passage": "Shout, Reach, Throw, Don’t Go"
+          "label": {
+            "en": "I can see them in the water",
+            "ru": "Вижу человека в воде"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "I lost sight of them",
+            "ru": "Больше не вижу человека"
+          },
+          "guide": "submerged-person"
+        },
+        {
+          "label": {
+            "en": "They are out of the water",
+            "ru": "Человек уже вне воды"
+          },
+          "step": 6
+        },
+        {
+          "label": {
+            "en": "I am in the water",
+            "ru": "Я сам в воде"
+          },
+          "guide": "self-rescue-water"
         }
       ]
     },
     {
       "text": {
-        "en": "Throw a floating object, such as a life ring. With a throw line, keep one end and throw the bag past the person. Shout “Grab the rope, not the bag! Hold it across your chest and lie on your back!” Stay low. Get a firm grip before pulling the person to safety.",
-        "ru": "Бросьте плавучий предмет, например спасательный круг. Если есть спасательный конец в мешке, удерживайте конец верёвки и бросьте мешок за человека. Крикните «Хватайтесь за верёвку, не за мешок! Положите верёвку поперёк груди и лягте на спину!» Пригнитесь. Крепко возьмитесь за верёвку и только потом тяните человека в безопасное место."
+        "en": "Shout, “Float on your back. Spread your arms and legs. Control your breathing.” In a rip current tell them, “Do not fight it. Stand and wade to shore if you can. Otherwise swim parallel to shore until free, if able. Then head for shore.” In calm water, ask them to come towards you only when calm and safe. They may be silent or unable to grip. If they disappear, point to the last spot.",
+        "ru": "Крикните «Лягте на спину. Раскиньте руки и ноги. Выровняйте дыхание». При отбойном течении крикните «Не плывите против течения. Если можете, встаньте и выйдите на берег пешком. Иначе, если есть силы, плывите вдоль берега до выхода из течения, потом к берегу». В спокойной воде зовите к себе, только когда человек успокоился и путь безопасен. Он может не отвечать или не удержать шест. Если скрылся, укажите место."
       },
       "support": [
         {
@@ -274,192 +211,195 @@
         },
         {
           "source": "metcold",
-          "passage": "Look for public rescue equipment"
+          "passage": "What to do if you fall into cold water"
         },
         {
-          "source": "cheswater",
-          "passage": "Throw, line across the chest, grip on the rope before pulling"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Support the person with a float from firm ground. Stay out of the water. Check that help is on the way. If the call failed, shout for others to call. Alone and unable to connect? Mark the location. Seek help as soon as you can safely do so. Let go immediately if you are pulled towards the water. Wait for assistance before lifting. Report any loss of response to the operator immediately.",
-        "ru": "С твёрдого берега подайте плавучий предмет. Не входите в воду. Убедитесь, что помощь в пути. Если не дозвонились, криком попросите других вызвать спасателей. Вы одни и связи нет? Запомните ориентиры. Как только это станет безопасно, отправляйтесь за помощью. Если вас тянет в воду, сразу отпустите верёвку или предмет. Для подъёма из воды дождитесь помощи. Если человек перестал реагировать, сразу сообщите диспетчеру."
-      },
-      "support": [
-        {
-          "source": "cheswater",
-          "passage": "Shout, Reach, Throw, Don’t Go, assistance before lifting"
+          "source": "facts",
+          "passage": "Aquatic Distress Isn't the Same as Drowning"
         },
         {
-          "source": "rcuk",
-          "passage": "Drowning, untrained rescuers and assessment on land"
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
         },
         {
-          "source": "abls",
-          "passage": "Call for any unresponsive person, dispatcher instructions"
-        },
-        {
-          "source": "cheswater",
-          "passage": "Don’t Go, confirm the emergency service is on the way"
-        },
-        {
-          "source": "abls",
-          "passage": "Alerting the ambulance service when no phone works"
-        },
-        {
-          "source": "cheswater",
-          "passage": "Reach from firm ground. Let go if pulled towards the water"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "On land, check for a response. If help is unconfirmed, call emergency services now on speaker. No response? Carefully turn onto the back if needed. Keep head, neck and body aligned. Ask for help if available. Tilt the head back gently, only slightly for infants. Lift the chin. Check breathing immediately for up to {check} seconds. Watch the chest. Listen and feel for airflow. Chest moving but no airflow? Reopen the airway immediately. Gasps are abnormal.\nNo response and breathing absent, abnormal or uncertain? If possible, try {breaths} initial rescue breaths on land, even after breaths in water. Pinch the nose and seal over the mouth. For infants, cover mouth and nose together instead. Blow for about {breath} second until the chest just rises. Let it fall. No rise? Remove only visible obstructions that are easy to reach. Adjust the head and chin for the next attempt.\nVomit blocking the airway? Roll onto the side with head, neck and body aligned. Clear only visible material that is easy to remove. Never sweep blindly. Return to the back and resume care immediately.\nUnless there are clear signs of life, start compressions immediately after these attempts or now if breaths are impossible.\nPress the lower half of the breastbone with the heel of your hand. Use both hands for adults, one or both for children. For infants encircle the chest and press with both thumbs. Let the chest recoil fully.\nPress {rate-min}–{rate-max} times per minute. For adults and adolescents press {depth-min}–{depth-max} cm deep. For children and infants press at least a third of chest depth. Never exceed {depth-max} cm.\nIf you can, alternate {standard} compressions with {pair} breaths. If trained in child CPR, use {trained} compressions for children and infants. Try only {pair} breaths between sets. If you cannot give breaths, press continuously.\nSend a helper for a defibrillator. Do not leave to fetch one. Use it as soon as available. Quickly dry the chest before applying pads and follow its prompts. Below {weight} kg use child mode if available. For adult pads below {weight} kg place one mid-chest just left of the breastbone and one between the shoulder blades. Keep pads apart. Continue CPR while a helper attaches pads. Do not touch during analysis or shock. Resume compressions immediately afterwards, even if no shock is advised.\nContinue CPR until clear signs of life such as normal breathing, professionals take over or tell you to stop, or you are exhausted.\nChild or infant with definite signs of life but no normal breathing? Continue rescue breaths. Restart compressions if signs stop.\nStill needs CPR and you are alone with no connection or help? Give CPR for {alone} minute before leaving to call. Return immediately. Check response and breathing again. If still unresponsive and not breathing normally, resume CPR without repeating the initial breaths. For a child with clear signs of life but no normal breathing continue breaths alone.",
-        "ru": "На берегу проверьте реакцию. Если вызов помощи не подтверждён, сразу звоните в экстренную службу по громкой связи. Если реакции нет, при необходимости осторожно поверните на спину. Держите голову, шею и туловище на одной линии. По возможности действуйте с помощником. Осторожно запрокиньте голову, младенцу лишь слегка. Приподнимите подбородок. Не дожидаясь ответа диспетчера, проверяйте дыхание не дольше {check} секунд. Смотрите на грудь, слушайте и ощущайте поток воздуха. Грудь движется, но потока нет? Сразу снова откройте дыхательные пути. Судорожные вздохи не считаются нормальным дыханием.\nНет реакции, а дыхание отсутствует, ненормальное или под сомнением? Если можете, сделайте на берегу {breaths} попыток искусственного вдоха, даже если в воде уже делали вдохи. Зажмите нос и охватите губами рот. У младенца не зажимайте нос, охватите губами рот и нос вместе. Вдувайте около {breath} секунды до лёгкого подъёма груди. Дайте ей опуститься. Не поднялась? Уберите только видимые препятствия, которые легко достать. Перед следующей попыткой поправьте положение головы и подбородка.\nРвота перекрыла дыхательные пути? Поверните на бок, держа голову, шею и туловище на одной линии. Уберите только то, что видно и легко достать. Не ищите пальцами вслепую. Сразу верните на спину и продолжайте помощь.\nЕсли явных признаков жизни нет, сразу после этих попыток начинайте нажатия. Если вдохи невозможны, начинайте нажатия сразу.\nНажимайте на нижнюю половину грудины основанием ладони. Взрослому — двумя руками, ребёнку — одной или двумя. Младенцу обхватите грудь и нажимайте большими пальцами. Давайте груди полностью расправиться.\nНажимайте {rate-min}–{rate-max} раз в минуту. Взрослым и подросткам на глубину {depth-min}–{depth-max} см, детям и младенцам минимум на треть глубины груди. Не глубже {depth-max} см.\nЕсли можете, чередуйте {standard} нажатий и {pair} вдоха. Обучены детской реанимации? Детям и младенцам делайте по {trained} нажатий. Между сериями нажатий делайте только {pair} попытки вдоха. Если вдохи невозможны, нажимайте непрерывно.\nПошлите помощника за дефибриллятором. Сами не уходите за ним. Как только он появится, включите его. Перед наклеиванием электродов быстро вытрите грудь насухо. Следуйте подсказкам прибора. При весе менее {weight} кг включите детский режим, если есть. При весе менее {weight} кг взрослые электроды наклейте посередине груди сразу слева от грудины и на спине между лопатками. Электроды не должны касаться друг друга. Пока помощник клеит электроды, продолжайте реанимацию. При анализе и разряде не касайтесь человека. Сразу после этого возобновите нажатия, даже если разряд не нужен.\nПродолжайте до явных признаков жизни, например нормального дыхания, смены медиками, их команды остановиться или полного истощения сил.\nУ ребёнка или младенца есть явные признаки жизни, но нет нормального дыхания? Продолжайте вдохи. Если признаки исчезли, возобновите нажатия.\nРеанимация всё ещё нужна, а вы одни, связи нет и никто не придёт? Проводите реанимацию {alone} минуту, затем идите за помощью. Сразу вернитесь. Снова проверьте реакцию и дыхание. Если реакции и нормального дыхания по-прежнему нет, возобновите реанимацию без повторения начальной серии вдохов. Ребёнку с явными признаками жизни без нормального дыхания продолжайте только вдохи."
-      },
-      "support": [
-        {
-          "source": "abls",
-          "passage": "Alerting the ambulance service, immediate speaker call before breathing check. Recognising cardiac arrest, gasps"
-        },
-        {
-          "source": "las",
-          "passage": "Open the airway and check for normal breathing for up to ten seconds"
-        },
-        {
-          "source": "pls",
-          "passage": "Recommendations for PBLS in paediatric OHCA, emergency call. Airway and assessment of breathing, infant head position and time limit"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Drowning, initial rescue breaths followed by standard CPR and dry chest before defibrillation"
-        },
-        {
-          "source": "ahadrown",
-          "passage": "Drowning, CPR after drowning, recommendations 2 and 3 for rescuers unable to give breaths to adults or children"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Drowning, check again on land or a rescue boat after any in-water breaths by a trained rescuer"
-        },
-        {
-          "source": "drowning",
-          "passage": "First aid for drowning. CPR before leaving to call when alone without a phone."
-        },
-        {
-          "source": "pls",
-          "passage": "Paediatric basic life support. Rescue breaths, mouth seal, chest rise and duration"
-        },
-        {
-          "source": "abls",
-          "passage": "Defibrillation and recognition of cardiac arrest on return"
-        },
-        {
-          "source": "pls",
-          "passage": "Paediatric basic life support. Rescue breaths, compression method, ratio and pads"
-        },
-        {
-          "source": "abls",
-          "passage": "High-quality chest compressions and AED use"
-        },
-        {
-          "source": "nhs",
-          "passage": "Assess the circulation. Signs of life without normal breathing"
-        },
-        {
-          "source": "sjarescue",
-          "passage": "Airway clearance during resuscitation and medical assessment after rescue"
-        },
-        {
-          "source": "pls",
-          "passage": "Remove visible obstructions only. No blind finger sweep"
-        },
-        {
-          "source": "sjarescue",
-          "passage": "Ask a helper to get a defibrillator, stay with the casualty"
-        },
-        {
-          "source": "pls",
-          "passage": "Watch the chest, listen and feel for airflow"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Airway opening in a face-down person with possible spinal injury"
+          "source": "coastbeach",
+          "passage": "Rip currents"
         }
       ],
-      "entries": [
+      "choices": [
         {
-          "guide": "cpr-adult",
-          "step": 4,
           "label": {
-            "en": "Chest compressions for an adult",
-            "ru": "Нажатия на грудь взрослому"
+            "en": "They can grip a pole",
+            "ru": "Человек может ухватиться за шест"
           },
-          "content": "da75573b549b08e8"
+          "step": 3
         },
         {
-          "guide": "cpr-child",
-          "step": 7,
           "label": {
-            "en": "Chest compressions for a child or infant",
-            "ru": "Нажатия на грудь ребёнку или младенцу"
+            "en": "Out of reach or cannot grip",
+            "ru": "Не дотянуться или не удержать шест"
           },
-          "content": "a814fa43e639e259"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If breathing is normal but the person does not respond, keep the airway open. If no injury is suspected, place the person on their side. If injury is possible, keep the head and neck steady and turn only if needed to keep the airway clear, for example when vomiting. Keep head, neck and body aligned. Get help if available. Use the card “Unconscious but breathing” first. Keep checking breathing and protect against cold. Use the card “Hypothermia”. After a near-drowning, seek medical advice even if the person seems well.\nBreathing normally but unresponsive and no way to call or get help? Leave only to summon help. Return immediately and check response and breathing again. Monitor breathing continuously. No response and breathing stops, becomes abnormal or is uncertain? Start CPR immediately as described above. Give the initial breaths on land only once. If breathing normally, shelter from wind, replace wet clothes with dry layers if safe and warm slowly.",
-        "ru": "Если дыхание нормальное, но человек не реагирует, следите, чтобы дыхательные пути оставались открыты. Если травму не подозреваете, положите человека на бок. При возможной травме придерживайте голову и шею и поворачивайте только для защиты дыхательных путей, например при рвоте. Держите голову, шею и туловище на одной линии. По возможности действуйте с помощником. Сначала откройте карточку «Без сознания, но дышит». Продолжайте проверять дыхание и защищайте от холода. Используйте карточку «Переохлаждение». Если человек тонул, обратитесь к врачу, даже если он кажется здоровым.\nЧеловек дышит нормально, но не реагирует, связи нет и никто не придёт? Отойдите только для вызова помощи. Сразу вернитесь, снова проверьте реакцию и дыхание. Непрерывно следите за дыханием. Нет реакции, а дыхание прекратилось, стало ненормальным или под сомнением? Сразу начните реанимацию, как описано выше. Начальную серию вдохов на берегу делайте только один раз. При нормальном дыхании укройте от ветра, если безопасно, смените мокрую одежду на сухую и согревайте постепенно."
-      },
-      "support": [
-        {
-          "source": "rcuk",
-          "passage": "Recovery position, no CPR indication and no trauma"
+          "step": 4
         },
         {
-          "source": "rcuk",
-          "passage": "Cervical spinal motion restriction, airway priority"
-        },
-        {
-          "source": "nwscold",
-          "passage": "Take Action, monitor breathing and prevent further cooling"
-        },
-        {
-          "source": "sjarescue",
-          "passage": "What to do, medical advice after near-drowning even after apparent recovery"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Cervical spinal motion restriction. Airway opening takes priority"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Recovery position for an unresponsive person breathing normally without trauma"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Hypothermia prevention. Insulate the person, remove wet clothing and protect from wind"
-        },
-        {
-          "source": "abls",
-          "passage": "Recognising cardiac arrest"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Drowning. Initial rescue breaths on land"
-        },
-        {
-          "source": "abls",
-          "passage": "Alerting the ambulance service when alone without a connection"
+          "label": {
+            "en": "They reached the bank",
+            "ru": "Человек добрался до берега"
+          },
+          "step": 6
         }
       ],
       "links": [
-        "recovery-position",
-        "hypothermia"
+        "submerged-person",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Extend a pole or branch. Pull only when they grip it. Let go as soon as you feel a pull towards the water. Wait for help before lifting them out.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Протяните шест или ветку. Тяните, только если человек ухватился. Сразу отпустите, как только вас потянет к воде. Для подъёма из воды дождитесь помощи."
+      },
+      "speech": {
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Extend a pole or branch. Pull only when they grip it. Let go as soon as you feel a pull towards the water. Wait for help before lifting them out.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Протяните шест или ветку. Тяните, только если человек ухватился. Сразу отпустите, как только вас потянет к воде. Для подъёма из воды дождитесь помощи."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Preach, reach, throw, row, don’t go — Reach"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "They are out",
+            "ru": "Человека достали"
+          },
+          "step": 6
+        },
+        {
+          "label": {
+            "en": "A pole did not work or is unsafe",
+            "ru": "Шест не помог или это опасно"
+          },
+          "step": 4
+        }
+      ],
+      "links": [
+        "submerged-person"
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw a life ring, ball or other float. With a throw bag, pull out an arm’s length of rope. Hold the end. Show the bag and throw it beyond the person. Shout, “Grab the rope, not the bag. Hold it across your chest and lie back.”",
+        "ru": "Бросьте круг, мяч или другой плавучий предмет. Из спасательного мешка вытяните верёвку на длину руки. Держите конец. Покажите мешок и бросьте его за человека. Крикните, чтобы он ухватился за верёвку, а не за мешок, прижал её поперёк груди и лёг на спину."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Pull the rope only when both grips are firm. Let go as soon as you feel a pull towards the water. Help them float. Wait for help before lifting. Report any loss of response to the operator immediately.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Тяните, только если и вы, и человек в воде крепко держитесь за верёвку. Сразу отпустите, как только вас потянет к воде. Подайте плавучий предмет. Для подъёма дождитесь помощи. Если человек перестал реагировать, сразу сообщите оператору."
+      },
+      "speech": {
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Pull the rope only when both grips are firm. Let go as soon as you feel a pull towards the water. Help them float. Wait for help before lifting. Report any loss of response to the operator immediately.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Тяните, только если и вы, и человек в воде крепко держитесь за верёвку. Сразу отпустите, как только вас потянет к воде. Подайте плавучий предмет. Для подъёма дождитесь помощи. Если человек перестал реагировать, сразу сообщите оператору."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Preach, reach, throw, row, don’t go — Reach"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "On land, check for a response. No response? Open the airway. Look, listen and feel for normal breathing for up to {check} seconds. Gasps or doubt count as abnormal. Alone, unable to call and no one coming? For a child or baby needing CPR, give CPR for {alone} minute before going for help. Otherwise get help immediately. Return and recheck. No response and no normal breathing? If possible, attempt a total of {breaths} initial breaths on land or in a rescue boat, counting earlier attempts there. Watch for chest rise. During CPR, if a child or baby remains unresponsive with abnormal breathing but is clearly coughing or moving, continue rescue breaths without compressions. Gasps alone do not count. Otherwise, if still unresponsive without normal breathing, start chest compressions immediately, even if breaths are impossible. Continue CPR with breaths if possible until signs of life or help takes over. Once help is on the way, stay and follow the operator. Send someone for a defibrillator. Dry the chest and follow its prompts. If they vomit, turn to the side, clear the airway, recheck breathing and resume CPR if needed. With normal breathing, keep the airway open and monitor. Only if breathing normally, not fully alert and no injury suspected, turn onto the side. Shelter from wind, gently replace wet clothes if possible and insulate above and below. Get medical advice after drowning even if they seem well.",
+        "ru": "На суше проверьте реакцию. Нет реакции — откройте дыхательные пути. До {check} секунд смотрите на грудь, слушайте и ощущайте дыхание. Судорожные вздохи или сомнения — дыхание не в норме. Вы одни, связи нет и никто не идёт? Если ребёнку или младенцу нужна реанимация, проводите её {alone} минуту, затем идите за помощью. В остальных случаях идите за помощью сразу. Вернитесь и проверьте снова. Нет реакции и нормального дыхания? По возможности сделайте в общей сложности {breaths} начальных вдохов на суше или в спасательной лодке. Учитывайте уже сделанные там попытки. Следите за подъёмом груди. Если во время реанимации ребёнок или младенец по-прежнему не реагирует и дыхание не в норме, но он явно кашляет или двигается, продолжайте искусственные вдохи без нажатий. Одни судорожные вздохи не считаются признаками жизни. В остальных случаях, если по-прежнему нет реакции и нормального дыхания, сразу нажимайте на грудь, даже если вдохи невозможны. Продолжайте реанимацию, по возможности со вдохами, до признаков жизни или смены спасателями. После вызова оставайтесь рядом и слушайте оператора. Пошлите кого-нибудь за дефибриллятором. Вытрите грудь и следуйте его подсказкам. При рвоте поверните на бок, очистите дыхательные пути, проверьте дыхание и при необходимости возобновите реанимацию. Дыхание нормальное — следите за ним и держите дыхательные пути открытыми. Если сознание нарушено, поверните на бок только при нормальном дыхании и без подозрения на травму. Защитите от ветра, по возможности осторожно смените мокрую одежду, утеплите сверху и снизу. После утопления нужна медицинская помощь даже при хорошем самочувствии."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "abls",
+          "passage": "Role of ambulance service 999 call handlers"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the emergency services when alone without a phone"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, single rescuer without a mobile phone"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Assess the circulation (signs of life)"
+        }
+      ],
+      "links": [
+        "after-drowning",
+        "hypothermia",
+        "recovery-position"
       ]
     }
   ]

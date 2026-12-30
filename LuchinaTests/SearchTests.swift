@@ -33,6 +33,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
 @Suite struct GuideSearchTests {
     @Test(arguments: [(AppLanguage.english, "electric shock not breathing"), (.russian, "Ребёнка ударило током, не дышит"),
+                      (.english, "electric shock, child pulled from pool not breathing"),
                       (.german, "Stromschlag, Kind atmet nicht"), (.french, "choc électrique, ne respire plus"),
                       (.spanish, "descarga eléctrica, no respira"), (.italian, "scossa elettrica non respira"),
                       (.polish, "porażenie prądem, nie oddycha"), (.ukrainian, "вдарило струмом не дихає"),
@@ -42,6 +43,30 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(search.find(query).first?.id == "electric-shock")
         #expect(search.near(query).first?.guide.id == "electric-shock")
         #expect(search.urgent(query, certain: [])?.id == "electric-shock")
+    }
+
+    @Test(arguments: [(AppLanguage.english, "child pulled from pool not breathing"), (.english, "baby not breathing after drowning"),
+                      (.russian, "Ребёнок не дышит после утопления"), (.russian, "Достали из реки, ребёнок не дышит"),
+                      (.german, "Kind aus dem Wasser gezogen, atmet nicht"), (.french, "bébé ne respire plus après une noyade"),
+                      (.spanish, "niño no respira tras un ahogamiento"), (.italian, "bambino non respira dopo un annegamento"),
+                      (.polish, "dziecko nie oddycha po podtopieniu"), (.ukrainian, "дитина не дихає після утоплення"),
+                      (.georgian, "ჩვილი წყლიდან ამოიყვანეს, არ სუნთქავს")])
+    func drowningCarePrecedesGeneralChildCPR(_ language: AppLanguage, _ query: String) {
+        let search = GuideSearch(app(language), library: complete)
+        #expect(search.find(query).first?.id == "after-drowning")
+        #expect(search.near(query).first?.guide.id == "after-drowning")
+        #expect(search.urgent(query, certain: [])?.id == "after-drowning")
+        #expect(search.subjects(query).first?.guide.id == "after-drowning")
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        #expect(hidden.isUnavailableEmergency(query))
+        #expect(hidden.find(query).map(\.id) == [SearchTerms.call])
+    }
+
+    @Test func aPetAfterDrowningKeepsTheAnimalRoute() {
+        let search = GuideSearch(app(.english), library: complete)
+        let question = "dog not breathing after drowning"
+        #expect(search.find(question).first?.id == "pet-in-water")
+        #expect(search.urgent(question, certain: [])?.id == "pet-in-water")
     }
 
     @Test func aFerryNeedsASignOfDanger() {
@@ -78,6 +103,23 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test(arguments: [
+        (AppLanguage.english, "I fell into rapids", "my friend fell into rapids"),
+        (.russian, "меня уносит река", "друга уносит река"),
+        (.french, "emporté par le courant du fleuve", "personne emportée par la rivière"),
+        (.ukrainian, "мене несе річкою", "людину відносить річкою")
+    ])
+    func riverRescueDependsOnWhoIsInTheWater(_ language: AppLanguage, _ swimmer: String, _ witness: String) {
+        let search = GuideSearch(app(language), library: complete)
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        for (query, id) in [(swimmer, "swept-downstream"), (witness, "river-rescue")] {
+            #expect(search.find(query).first?.id == id)
+            #expect(search.near(query).first?.guide.id == id)
+            #expect(search.urgent(query, certain: [])?.id == id)
+            #expect(hidden.find(query).map(\.id) == [SearchTerms.call])
+        }
+    }
+
     @Test func animalBitesLeadToHumanCareAndRespectWithdrawal() {
         for (language, query) in [(AppLanguage.english, "My dog bit me!"), (.russian, "Меня укусила кошка")] {
             let full = GuideSearch(app(language), library: complete)
@@ -109,7 +151,8 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         ("ru", "бабушка не узнаёт меня", "sudden-confusion"), ("ru", "бабушка упала не может встать", "older-fall"),
         ("ru", "младенец не ест и вялый", "newborn-ill"), ("ru", "у малыша понос", "child-dehydration"),
         ("en", "seizure after fever", "febrile-seizure"), ("ru", "у ребёнка жар и судороги", "febrile-seizure"),
-        ("en", "a dog bit me", "animal-bite"), ("ru", "меня укусила собака", "animal-bite")
+        ("en", "a dog bit me", "animal-bite"), ("ru", "меня укусила собака", "animal-bite"),
+        ("ru", "собака укусила меня!", "animal-bite"), ("en", "a cat bit me", "animal-bite")
     ])
     func familyQuestions(_ language: String, _ query: String, _ id: String) throws {
         let locale = app(try #require(AppLanguage(rawValue: language)))

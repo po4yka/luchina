@@ -1,5 +1,5 @@
 {
-  "content": "6508899a70c9d6f7",
+  "content": "ff3426fb5c808879",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -265,6 +265,51 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "6508899a70c9d6f7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7ca847d83655717",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU text and speech: The supplied Coastguard and Cheshire passages do not contain the detailed Float to Live technique cited here. The Met Office supports extending the limbs, but the supplied passages do not establish immersing the ears or gently moving the hands and feet.",
+          "resolution": "HM Coastguard, Float to Live, explicitly includes ears under water and gentle movements of extended limbs. Cheshire, Float to Live, specifies hand and foot movements."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: The claim that body cooling can continue after leaving the water is not present in the supplied NWS or RCUK passages. The cited NWS section on understanding cold-water danger is absent from the supplied extract.",
+          "resolution": "Step 6 now focuses on actions after leaving the water. NWS, Take Action, covers slow warming and insulation. Removed the additional explanation about cooling."
+        },
+        {
+          "text": "Step 7, EN/RU text and speech: The preparation branch omits checking the weather and water temperature before departure and considering staying out if the water is too cold. Both NWS and the Met Office identify checking conditions as a pre-trip safety decision.",
+          "resolution": "Step 7 now includes the weather, water temperature and option to postpone per NWS, Know Before You Go."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7ca847d83655717",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ff3426fb5c808879",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ff3426fb5c808879",
       "findings": []
     }
   ],

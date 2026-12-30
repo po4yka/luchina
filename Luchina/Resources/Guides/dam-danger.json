@@ -1,0 +1,119 @@
+{
+  "format": 2,
+  "id": "dam-danger",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "exclamationmark.triangle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "low": {
+      "title": "Low Head Dams",
+      "publisher": "Indiana Department of Natural Resources",
+      "url": "https://www.in.gov/dnr/state-parks/recreation/water-trails/water-trail-safety/low-head-dams/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pa": {
+      "title": "Paddlesports Safety",
+      "publisher": "Pennsylvania Fish and Boat Commission",
+      "url": "https://www.pa.gov/agencies/fishandboat/boating/paddlesports/safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "exit": {
+      "title": "Low Head Dams",
+      "publisher": "South Dakota Department of Agriculture and Natural Resources",
+      "url": "https://danr.sd.gov/OfficeOfWater/WaterRights/Dams/LowHeadDams.aspx",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scot": {
+      "title": "Helping someone in the water",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/outdoors/water-safety/helping-someone-in-the-water/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Low dams and weirs",
+    "ru": "Низкие плотины и водосливы"
+  },
+  "scope": {
+    "en": "For people on the river or bank near a low dam that water flows over.",
+    "ru": "Для тех, кто на реке или берегу возле низкой плотины, через которую переливается вода."
+  },
+  "terms": {
+    "en": "weir low head dam spillway hydraulic recirculating current drowning kayak portage",
+    "ru": "плотина водослив водосброс порог обратный вал бочка водоворот течение лодка обнос"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check your route for dams. Keep away from the water just above and below a low dam. Even if it looks calm, the current below can pull you under and back towards the dam repeatedly. A life jacket cannot guarantee escape.",
+        "ru": "Проверьте, есть ли на пути плотины. Держитесь подальше от воды перед низкой плотиной и за ней. Даже если вода кажется спокойной, течение за плотиной может раз за разом затягивать под воду и возвращать к плотине. Жилет не гарантирует спасения."
+      },
+      "speech": {
+        "en": "Find dams before you set out. Stay away on both sides of a low dam. Even in a life jacket, a current can pull you under and back to the dam again and again.",
+        "ru": "Заранее найдите плотины на маршруте. Держитесь подальше с обеих сторон низкой плотины. Даже в жилете течение может снова и снова затягивать вас под воду и возвращать к плотине."
+      },
+      "support": [
+        {
+          "source": "low",
+          "passage": "Low head dams, recirculating currents"
+        },
+        {
+          "source": "pa",
+          "passage": "Paddling Safe Practices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never paddle over a dam. Land well upstream. Carry the boat around the dam and launch again far downstream, beyond the turbulent water.",
+        "ru": "Не проходите через плотину на лодке. Причальте заблаговременно выше по течению. Обнесите лодку по суше. Спускайте её на воду далеко ниже плотины, за пределами бурлящей воды."
+      },
+      "support": [
+        {
+          "source": "exit",
+          "passage": "Portage around a low head dam"
+        },
+        {
+          "source": "pa",
+          "passage": "Paddling Safe Practices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone is trapped, call the emergency number at once. Give the location of the dam. Stay on the bank. Do not go into the water or take a boat into the current to attempt a rescue.",
+        "ru": "Если человека затянуло, сразу звоните в экстренную службу. Скажите, где находится плотина. Оставайтесь на берегу. Не входите в воду и не приближайтесь к потоку на лодке ради спасения."
+      },
+      "support": [
+        {
+          "source": "low",
+          "passage": "What to do if someone is trapped"
+        },
+        {
+          "source": "scot",
+          "passage": "Call for the emergency services"
+        }
+      ],
+      "links": [
+        "river-rescue",
+        "swept-downstream"
+      ]
+    }
+  ]
+}

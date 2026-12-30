@@ -1,0 +1,107 @@
+{
+  "content": "390e7e939684c766",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c32e0f48e13806e7",
+      "findings": [
+        {
+          "text": "Scope, Steps 1 and 3, English and Russian: the card covers any pet but calls the animal a dog and gives dog-specific recall/lead advice; this does not fit other pets.",
+          "resolution": "The instruction to stay on land applies to any pet. Steps 1 and 3 now limit the RNLI recall and lead advice explicitly to dogs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a67f941ff44cb64c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a67f941ff44cb64c",
+      "findings": [
+        {
+          "text": "Step 2, EN and RU: the call for rescue is tied only to the animal being 'stuck' ('застряло'). The card also covers a pet in open water, which may be struggling, tiring or being swept away without being stuck. The cited RNLI passage has a broader trigger: call 999 or 112 for the Coastguard if you are worried about the dog. As written, an owner whose pet is in difficulty in the water but not stuck gets no instruction to call.",
+          "resolution": "The call now covers any animal in difficulty, including a pet in open water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "73544c75dd337808",
+      "findings": [
+        {
+          "text": "Steps 1–2, EN/RU: When a person has already entered the water after the pet, the immediate emergency call is deferred until after the dog-recall instruction and a separate navigation step. Scottish Fire and Rescue directs an immediate emergency call for a person in danger.",
+          "resolution": "Step one now puts the immediate emergency call, location and observation of a person in danger before calling the dog back, in text and speech."
+        },
+        {
+          "text": "Step 2, RU: «Опасаетесь за его жизнь» narrows the English concern for the animal's safety to fear for its life. RNLI advises calling when worried about the dog, without requiring a perceived threat to life.",
+          "resolution": "The Russian instruction now advises calling if concerned for the safety of the animal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "73544c75dd337808",
+      "findings": [
+        {
+          "text": "Step 2, RU: 'опасаетесь за его жизнь' (fear for its life) sets a higher threshold for calling than EN 'worried about its safety' and the RNLI passage 'If you're worried about me, call 999 or 112'. This could delay a call. Use wording such as 'беспокоитесь за его безопасность'.",
+          "resolution": "The Russian text now uses concern for the safety of the animal as the threshold for calling, in line with RNLI advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d437ee20fcaf82be",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU, text and speech: The instruction to call the dog back is conditional on the dog being in trouble. London Fire Brigade advises calling it back immediately whenever it ventures onto ice, before it becomes stranded.",
+          "resolution": "The first written and spoken step now tells the owner to call the dog back at once from a safe place, without waiting for signs of distress. A person in danger still takes priority."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d437ee20fcaf82be",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "390e7e939684c766",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "390e7e939684c766",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

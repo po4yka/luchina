@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 195 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. All 197 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 200 movement storyboards in 85 guides. The original 145 models and the additional groups below describe the design history. All 202 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -14,11 +14,13 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 195 mo
 | Family | New steps | All steps | Linked models | Available in the gallery |
 | --- | ---: | ---: | ---: | ---: |
 | Hands and objects | 6 | 43 | 43 | 43 |
-| Body position and movement | 21 | 83 | 86 | 86 |
-| People together | 23 | 69 | 68 | 68 |
-| Total | 50 | 195 | 197 | 197 |
+| Body position and movement | 24 | 86 | 89 | 89 |
+| People together | 25 | 71 | 70 | 70 |
+| Total | 55 | 200 | 202 | 202 |
 
 One storyboard has no model link. The step on consent in `after-sexual-assault/9` keeps the text first. For `fell-through-ice/2`, check the position of the caller on land and compare both paths in the water. In [Fire and smoke](../README.md#fire-and-smoke), the complete clothing fire sequence and three detail views refer to the same step.
+
+The [water and ice studies](../README.md#water-and-ice-safety) add three body positions and two interactions. The new comparison for `fell-through-ice/2` also restores the call from the bank. The rescuer stays on dry land in both conditions. The four self-rescue movements now have their own source in `ice-self-rescue`.
 
 The first additional hand models show the gap above ash, paper around broken glass and separate pads around an object. The three body models show a change of posture after a wave, the path of a coat and a warning with both feet fixed. For the two models with a helper, check the knee supports, the response before the breathing check and the release of the cover.
 

@@ -1,0 +1,147 @@
+{
+  "content": "b225f572578ee6f4",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b5a450834fc36862",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b5a450834fc36862",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 (EN and RU), branch: 'Someone is missing' jumps to step 3 and then continues to step 4, so this user never sees step 2. They are not told to hold on to the floating hull, avoid a long swim or reboard if stable. The Texas source gives 'Stay with the boat' to everyone after a head count and before signalling, and the Pennsylvania source also says to hold on to the boat. Step 3 should include staying with the boat, or the path should pass through step 2.",
+          "resolution": "Both paths now include a safe hold on the hull before the call, a warning against a long swim and the conditions for getting back on board."
+        },
+        {
+          "text": "Step 1 (EN and RU), ambiguous choices: the question is 'Is anyone missing?', but one answer is 'I am next to the boat'. That does not answer the question, and both choices can be true at once. A user beside the boat with someone missing could pick step 2 and delay the call. The first choice should say that everyone is accounted for.",
+          "resolution": "Step 1 now gives separate choices for a complete head count and a missing person. The latter goes directly to the distress call."
+        },
+        {
+          "text": "Scope (RU), translation: 'canoe' is missing. English lists boat, canoe or kayak, but Russian says 'лодкой, байдаркой или каяком', which names two kayak-type craft and no canoe. 'Каноэ' appears only in the search terms.",
+          "resolution": "The Russian scope now explicitly includes a canoe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "aabd946cd08cc94f",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU interface: The missing-person choice says 'Call for rescue' but only navigates to step 3. It can be mistaken for the actual call control.",
+          "resolution": "The second choice now states only that someone is missing. It no longer looks like a call button."
+        },
+        {
+          "text": "Step 3, EN/RU: The warning against a 'long swim' loses the Texas manual's more restrictive instruction to swim for shore only when very close and its explicit warning that staying with the boat is safer beyond 100 metres.",
+          "resolution": "Step 3 now allows a swim from a safe boat only when shore is very close. The Texas manual gives this stricter condition first. Its distance example is not a safe swimming limit."
+        },
+        {
+          "text": "Steps 1–4, EN/RU: The immediate action for a dangerous current appears only after the head count, branch selection and rescue instructions. Pennsylvania advises keeping feet at the surface and swimming to shore when falling into a current. Someone who cannot safely hold the boat needs that instruction immediately.",
+          "resolution": "Step 1 now gives the dangerous current escape action in both languages and speech before the head count or any choice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "aabd946cd08cc94f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "48f1efd123689d78",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): The instruction to swim to a safe bank is a separate, apparently unconditional command. Explicitly limit it to situations where the current makes staying with the boat dangerous. Texas guidance advises staying with a floating boat unless shore is very close.",
+          "resolution": "Steps 1 and 4 now limit letting go and swimming to the bank to a dangerous current. Step 1 first advises holding on to the boat when safe."
+        },
+        {
+          "text": "Step 3 (EN/RU, text and speech): Both choices reach this step, but it instructs everyone to report who is missing. Make that part conditional so the 'Everyone is here' branch does not imply a missing passenger.",
+          "resolution": "Step 3 now asks for the location and total head count on both paths. Report a missing person only if someone is missing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "48f1efd123689d78",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "70cd88a9cf93a10c",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU (text and speech): The instruction to climb back aboard omits the explicit Texas safety warning against boarding while the engine is running. The card covers powered boats as well as paddlecraft.",
+          "resolution": "The engine must be off before boarding. The same instruction is read aloud."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "70cd88a9cf93a10c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "164a76b856d9b48c",
+      "findings": [
+        {
+          "text": "Steps 1–3 (EN/RU): The card tells people to hold the boat without warning them to stay clear of a running propeller. The warning in step 3 covers boarding only. Texas Parks and Wildlife also requires the engine to be off when swimmers are in the water.",
+          "resolution": "The warning to stay away from the propeller and keep the engine off precedes contact with the boat."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "164a76b856d9b48c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b225f572578ee6f4",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b225f572578ee6f4",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

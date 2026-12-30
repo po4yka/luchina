@@ -92,6 +92,20 @@ WILDFIRE_MOVES = {
 }
 
 
+# A split can move a reviewed study to a new card. Match both step numbers
+# and the same model. A hidden, replaced or previously present target cannot
+# compensate for a lost study, and public guide sequences cannot move.
+STUDY_TRANSFERS = {
+    **{("wildfire-near-home", number, scene): (target, step)
+       for scene, (number, target, step) in WILDFIRE_MOVES.items()},
+    ("fell-through-ice", 6, "iceCollar"): ("ice-self-rescue", 1),
+    ("fell-through-ice", 7, "iceLip"): ("ice-self-rescue", 2),
+    ("fell-through-ice", 8, "iceRoll"): ("ice-self-rescue", 3),
+    ("fell-through-ice", 9, "iceScull"): ("ice-self-rescue", 4),
+    ("person-in-water", 7, "bankLayers"): ("after-drowning", 2),
+}
+
+
 def compare(before, after):
     """A new study cannot compensate for the loss of a different one."""
     print("## 3D guide scenes\n")
@@ -115,21 +129,20 @@ def compare(before, after):
             print(f"- {kind} `{name}/{step}` · `{scene}` ({state})")
         print("\n</details>")
 
-    transfers = {}
-    for scene, (old_step, guide, step) in WILDFIRE_MOVES.items():
-        old = ("Study", "wildfire-near-home", scene)
-        new = ("Study", guide, scene)
-        if (old not in after and new not in before and before.get(old) == (old_step, "available")
-                and after.get(new) == (step, "available")):
-            transfers[old] = new
-    if transfers:
-        print("\n### Wildfire guide split\n")
-        for old, new in transfers.items():
-            print(f"- {old[0]} `{old[1]}/{before[old][0]}` → `{new[1]}/{after[new][0]}` · `{old[2]}` (available)")
-        print()
-
     withdrawn = {k for k in hidden if after[k][1] == "withdrawn"}
+    transfers = {}
+    for (old, step, scene), (new, destination) in STUDY_TRANSFERS.items():
+        source = "Study", old, scene
+        target = "Study", new, scene
+        if (source not in after and target not in before and before.get(source) == (step, "available")
+                and after.get(target) == (destination, "available")):
+            transfers[source] = target
     lost = previous - current - withdrawn - transfers.keys()
+    if transfers:
+        print(f"\n<details><summary>Transferred ({len(transfers)})</summary>\n")
+        for source, target in sorted(transfers.items()):
+            print(f"- Study `{source[1]}/{before[source][0]}` → `{target[1]}/{after[target][0]}` · `{source[2]}`")
+        print("\n</details>")
     details("Lost", lost)
     details("Withdrawn", previous & withdrawn)
     details("New", after.keys() - before.keys() - set(transfers.values()))

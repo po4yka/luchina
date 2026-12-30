@@ -14,6 +14,12 @@ The results are in sections. The order is fixed:
 
 Books are always last. If no guide matches, the app says that there are no results in the guides, and the notice above the books stays. The search does not show a distance to a place, because it does not know the position of the user. A place opens on its map. Its details show a distance from the middle of the visible map until the user selects a position there. This map is separate from the map tab, which keeps its area and its route.
 
+## Water and ice
+
+[WaterSearch](../Luchina/Features/Search/WaterSearch.swift) checks short reports before the general index removes pronouns. It uses the complete phrases in the two guide languages and the names in all nine interface languages. Additional English and Russian rules distinguish a swimmer from a witness, a river from a rip current, and a missing person from someone already out of the water. A known urgent match has the same destination in the list and in answers. If the card is hidden, show the regional call when available. Without a verified number, do not substitute a similar guide.
+
+[WaterGuideTests](../LuchinaTests/WaterGuideTests.swift) checks roles, changed conditions, hidden destinations and the absence of a regional number. Keep the general [query controls](../LuchinaTests/Fixtures/search-queries.json) when adding a more specific water term.
+
 ## Guides and urgent terms
 
 The [outdoor collections](GUIDES.md#outdoor-survival) share this index. **Outdoor survival** is a navigation entry. A search still covers the full visible catalog. Each outdoor guide has search words in all nine interface languages and sample questions in English and Russian.
