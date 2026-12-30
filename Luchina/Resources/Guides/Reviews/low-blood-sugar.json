@@ -1,5 +1,5 @@
 {
-  "content": "7f90984f70445a47",
+  "content": "acf60ac6cfc6adda",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1235,6 +1235,69 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "77089fdace8ea29a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7f90984f70445a47",
+      "findings": [
+        {
+          "text": "Step 5 (also step 4 \"fully awake\"/RU \"в ясном сознании\"): \"If alertness changes… give nothing by mouth\" withholds sugar from a confused but awake person who can swallow, risking progression to unconsciousness, and conflicts with steps 1 and 6; evidence: RCUK treats \"sudden impaired responsiveness or behavioural change\" with oral glucose \"if the person is awake and able to swallow\".",
+          "resolution": "Steps 4 to 7 use the same condition. Give oral sugar only when awake and able to swallow safely."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3cc638f3b81faa6",
+      "findings": [
+        {
+          "text": "Step 6: Both spoken versions omit the safe-swallowing condition when repeating sugar without a measurement, risking aspiration contrary to RCUK’s requirement that the person be awake and able to swallow.",
+          "resolution": "Derived spoken step 6 from the full instruction with units in words."
+        },
+        {
+          "text": "Step 7: Both spoken versions omit the awake and safe-swallowing requirement before giving food, risking choking contrary to NHS guidance on severe hypoglycaemia.",
+          "resolution": "Derived spoken step 7 from the full instruction with units in words."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3cc638f3b81faa6",
+      "findings": [
+        {
+          "text": "Step 6: EN and RU speech say to give sugar again without a measurement but drop the on-screen \"only if awake and able to swallow safely\", with a risk of aspiration; RCUK: give by mouth \"if the person is awake and able to swallow\".",
+          "resolution": "Updated both spoken variants of the repeat instruction."
+        },
+        {
+          "text": "Step 7: EN and RU speech tell the rescuer to give food but omit the on-screen condition that the person is awake and can swallow safely, with a risk of choking; NHS allows food or drink after a severe hypo only if they \"can swallow safely\".",
+          "resolution": "The spoken food instruction now requires safe swallowing and wakefulness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "acf60ac6cfc6adda",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "acf60ac6cfc6adda",
       "findings": []
     }
   ],

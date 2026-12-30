@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "person.fill.turn.right",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "sjababy": {
       "title": "How to put a baby in the recovery position",
@@ -333,13 +333,21 @@
     },
     {
       "text": {
-        "en": "Keep that hand against the cheek and pull the far leg to roll the person towards you onto their side. Bend the top leg at a right angle. If the person is not injured, gently tilt the head back and lift the chin.",
-        "ru": "Не отпуская руку у щеки, потяните за дальнюю ногу и поверните человека к себе на бок. Согните верхнюю ногу под прямым углом. Если травмы нет, осторожно запрокиньте ему голову и поднимите подбородок."
+        "en": "Keep that hand against the cheek and pull the far leg to roll the person towards you onto their side. Bend the top leg at a right angle. If the person is not injured, gently tilt the head back and lift the chin. With suspected injury, keep the neck aligned. If the airway is blocked, lift the chin and gently tilt the head only as much as necessary to open it.",
+        "ru": "Не отпуская руку у щеки, потяните за дальнюю ногу и поверните человека к себе на бок. Согните верхнюю ногу под прямым углом. Если травмы нет, осторожно запрокиньте ему голову и поднимите подбородок. При подозрении на травму держите шею на одной линии с туловищем. Если дыхательные пути закрыты, поднимите подбородок и осторожно запрокиньте голову лишь настолько, чтобы их открыть."
       },
       "support": [
         {
           "source": "sja",
           "passage": "What to do: steps 6 and 7"
+        },
+        {
+          "source": "sja",
+          "passage": "Spinal recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
         }
       ],
       "links": [
@@ -399,8 +407,8 @@
     },
     {
       "text": {
-        "en": "Stay until help arrives; leave only if there is no other way to get help. Monitor breathing and response continuously. For a child check at least every minute. If the person does not respond and does not breathe normally, start CPR. After {turn} minutes, turn an uninjured adult or child aged {infant} year or older into the same position on the other side. If the child’s position is unstable or breathing is uncertain, turn them onto their back, tilt the head and lift the chin. For an infant keep the head neutral.",
-        "ru": "Будьте рядом до приезда помощи; отойдите, только если иначе её не вызвать. Непрерывно следите за дыханием и реакцией. У ребёнка проверяйте дыхание как минимум каждую минуту. Если человек не реагирует и не дышит нормально, начинайте СЛР. Если взрослый или ребёнок от {infant} года без травмы лежит так {turn} минут, переверните его в такое же положение на другом боку. Если положение ребёнка неустойчиво или сомневаетесь в дыхании, поверните его на спину, запрокиньте голову и поднимите подбородок. У младенца держите голову ровно."
+        "en": "Stay until help arrives; leave only if there is no other way to get help. Monitor breathing and response continuously. For a child check at least every minute. If the person does not respond and does not breathe normally, start CPR. After {turn} minutes, turn an uninjured adult or child aged {infant} year or older into the same position on the other side. If the child’s position is unstable or breathing is uncertain, turn them onto their back, tilt the head and lift the chin. For an infant keep the head neutral. After opening the airway, if there is still no response and breathing is abnormal or in doubt, start CPR immediately.",
+        "ru": "Будьте рядом до приезда помощи; отойдите, только если иначе её не вызвать. Непрерывно следите за дыханием и реакцией. У ребёнка проверяйте дыхание как минимум каждую минуту. Если человек не реагирует и не дышит нормально, начинайте СЛР. Если взрослый или ребёнок от {infant} года без травмы лежит так {turn} минут, переверните его в такое же положение на другом боку. Если положение ребёнка неустойчиво или сомневаетесь в дыхании, поверните его на спину, запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. После открытия дыхательных путей, если реакции по-прежнему нет, а дыхание ненормальное или под сомнением, немедленно начинайте СЛР."
       },
       "support": [
         {
@@ -414,6 +422,10 @@
         {
           "source": "child",
           "passage": "Recovery position"
+        },
+        {
+          "source": "child",
+          "passage": "PBLS assessment of breathing"
         }
       ],
       "timer": "turn",
@@ -421,7 +433,7 @@
         {
           "guide": "cpr-adult",
           "version": 2,
-          "step": 1,
+          "step": 4,
           "label": {
             "en": "CPR for an adult",
             "ru": "СЛР взрослому"
@@ -430,10 +442,19 @@
         {
           "guide": "cpr-child",
           "version": 2,
-          "step": 1,
+          "step": 5,
           "label": {
-            "en": "CPR for a child or an infant",
-            "ru": "СЛР ребёнку или младенцу"
+            "en": "Child CPR · initial breaths if not yet given",
+            "ru": "СЛР ребёнку · начальные вдохи, если ещё не сделаны"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child · breaths given or impossible, start compressions",
+            "ru": "Ребёнок · вдохи сделаны или невозможны, начать нажатия"
           }
         }
       ],

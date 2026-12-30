@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "staroflife.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nhssnake": {
       "title": "Snake bites",
@@ -24,6 +24,24 @@
       "region": "AU",
       "published": "2025-01-23",
       "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -43,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Keep clear of the snake. Call an ambulance immediately. Keep the person still and bring help to them. Do not catch or kill the snake. Follow local advice as techniques differ by region. Immobilise the bitten limb.",
-        "ru": "Держитесь подальше от змеи. Сразу вызывайте скорую к месту укуса. Пострадавшему нужно не двигаться. Не ловите и не убивайте змею. Следуйте местным указаниям, способы помощи различаются по регионам. Обездвижьте укушенную конечность."
+        "en": "Keep clear of the snake. If the person is still within reach, help them get away from it without putting yourself at risk. Call an ambulance immediately. Keep the person still and bring help to them. Do not catch or kill the snake. Follow local advice as techniques differ by region. Immobilise the bitten limb.",
+        "ru": "Держитесь подальше от змеи. Если она ещё может укусить пострадавшего, помогите ему отдалиться от неё, не рискуя собой. Сразу вызывайте скорую к месту укуса. Пострадавшему нужно не двигаться. Не ловите и не убивайте змею. Следуйте местным указаниям, способы помощи различаются по регионам. Обездвижьте укушенную конечность."
       },
       "support": [
         {
@@ -168,8 +186,8 @@
     },
     {
       "text": {
-        "en": "For suspected anaphylaxis, use the person’s adrenaline auto-injector immediately if available. Do not take aspirin or ibuprofen: they can make bleeding worse. If breathing is difficult or the tongue or throat swells, use the card “Severe allergic reaction”. If the person does not respond, check the breathing. If it is not normal, use the card “CPR for an adult” or “CPR for a child or an infant”. If it is normal, use the card “Unconscious but breathing”.",
-        "ru": "При подозрении на анафилаксию сразу примените автоинъектор с адреналином пострадавшего, если он есть. Не принимайте ни аспирин, ни ибупрофен: они могут усилить кровотечение. Если трудно дышать или отекли язык или горло, откройте карточку «Тяжёлая аллергическая реакция». Если человек не реагирует, проверьте дыхание. Если нормального дыхания нет, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте «Без сознания, но дышит»."
+        "en": "For suspected anaphylaxis, use the person’s adrenaline auto-injector immediately if available. Do not take aspirin or ibuprofen: they can make bleeding worse. If breathing is difficult or the tongue or throat swells, use the card “Severe allergic reaction”. If the person does not respond, check the breathing. If breathing is abnormal or uncertain, start CPR immediately. Use the card “CPR for an adult” or “CPR for a child or an infant”. If it is normal, use the card “Unconscious but breathing”.",
+        "ru": "При подозрении на анафилаксию сразу примените автоинъектор с адреналином пострадавшего, если он есть. Не принимайте ни аспирин, ни ибупрофен: они могут усилить кровотечение. Если трудно дышать или отекли язык или горло, откройте карточку «Тяжёлая аллергическая реакция». Если человек не реагирует, проверьте дыхание. Если дыхание ненормальное или под сомнением, немедленно начинайте СЛР. Откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -183,6 +201,14 @@
         {
           "source": "hdsnake",
           "passage": "difficult or noisy breathing"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support"
         }
       ]
     },

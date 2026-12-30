@@ -1,5 +1,5 @@
 {
-  "content": "241ff153fa6b0d77",
+  "content": "8764b01cf5652342",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -401,6 +401,85 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "241ff153fa6b0d77",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "241ff153fa6b0d77",
+      "findings": [
+        {
+          "text": "Step 7: head tilt and chin lift are limited to uninjured people, but step 9 sends lone rescuers here to turn an injured person with a blocked airway, who may be left obstructed; SJA says to use \"the normal technique\" while \"maintaining an open airway\".",
+          "resolution": "Step 7 now gives the airway priority after a necessary turn with suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d85c97c5596d6233",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d85c97c5596d6233",
+      "findings": [
+        {
+          "text": "Step 10: Explicitly restart CPR if an unresponsive child’s breathing remains uncertain after reopening the airway, as RCUK states “If you have any doubt whether breathing is normal, act as if it were not normal.”",
+          "resolution": "The instruction now specifies CPR if normal breathing remains uncertain after opening the airway."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d85c97c5596d6233",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "760ed7c51e33e4d2",
+      "findings": [
+        {
+          "text": "Step 10: The child CPR link restarts assessment at step 1 despite confirmed abnormal breathing, delaying the five initial rescue breaths required by RCUK.",
+          "resolution": "After reassessment the shortcuts lead to adult compressions or initial child breaths. A separate shortcut leads to child compressions if the initial breaths have already been given."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "760ed7c51e33e4d2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8764b01cf5652342",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8764b01cf5652342",
       "findings": []
     }
   ],

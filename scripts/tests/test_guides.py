@@ -66,6 +66,18 @@ class GuideTests(unittest.TestCase):
         data = b'{"discreet": true}'
         self.assertEqual(verifier["content"](data), verifier["digest"](data, around + discreet))
 
+    def test_hypoglycaemia_speech_keeps_the_swallowing_conditions(self):
+        guide = verifier["load"](GUIDES / "low-blood-sugar.json")
+        units = {
+            "en": ("mmol/L ({lowmg} mg/dL)", "millimoles per litre, or {lowmg} milligrams per decilitre"),
+            "ru": ("ммоль/л ({lowmg} мг/дл)", "миллимолей на литр, или {lowmg} миллиграммов на децилитр"),
+        }
+        for index in (5, 6):
+            step = guide["steps"][index]
+            for language, (written, spoken) in units.items():
+                with self.subTest(step=index + 1, language=language):
+                    self.assertEqual(step["speech"][language], step["text"][language].replace(written, spoken))
+
     def test_elapsed_time_label_only_affects_cards_that_use_it(self):
         clock = verifier["interface"](table="GuideBrowser", keys=["Elapsed time"])
         around = verifier["interface"]()
@@ -144,6 +156,15 @@ class GuideTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "destination"):
                     verifier["check_references"](guides, set(guides) - verifier["APP_GUIDES"])
                 link[field] = previous
+        step["links"].append(copy.deepcopy(step["links"][0]))
+        with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
+            verifier["check_references"](guides)
+        step["links"].pop()
+        # Check the source before a different guide can reject its own link to it.
+        source = guides["recovery-position"]
+        source["discreet"] = True
+        with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
+            verifier["check_references"]({"recovery-position": source, **guides})
         self.reject("missing or unknown language", lambda guide: guide["steps"][0].update(timerAction={"en": "Stop"}))
         self.reject("invalid link", lambda guide: guide["steps"][0]["links"][0].update(step=0))
 

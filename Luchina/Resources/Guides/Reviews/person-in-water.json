@@ -1,5 +1,5 @@
 {
-  "content": "5d8cfc1d0f47ec30",
+  "content": "a023693341118c2c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -500,6 +500,150 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "5d8cfc1d0f47ec30",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5d8cfc1d0f47ec30",
+      "findings": [
+        {
+          "text": "Step 6: a lone rescuer whose step 1 call failed for lack of signal is linked to adult CPR step 4, bypassing the instruction to go and call, so help may never be summoned; RCUK says \"If you think no one will come to help, then you will have to leave the person and call 999\".",
+          "resolution": "Added a failed call branch before the CPR shortcuts for a lone adult or child rescuer."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f4070e625033a8ca",
+      "findings": [
+        {
+          "text": "Step 6: Check breathing before directing a lone rescuer without a connection to leave, or they may miss the RCUK requirement for one minute of CPR before leaving a child in arrest.",
+          "resolution": "Moved the breathing assessment before the decision on how to call."
+        },
+        {
+          "text": "Step 6: Explicitly treat uncertain breathing as abnormal to prevent delayed CPR, as RCUK states “If there is any doubt, assume cardiac arrest and start CPR.”",
+          "resolution": "Specified that doubt about breathing requires CPR in the absence of response."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "88106f8fc68c048e",
+      "findings": [
+        {
+          "text": "Step 5: Give a lone rescuer without signal a way to summon help if extraction is impossible, since Cheshire requires ensuring emergency assistance is on the way before waiting for a lift.",
+          "resolution": "Added a call for nearby help and a way to get rescue assistance when alone without a signal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "88106f8fc68c048e",
+      "findings": [
+        {
+          "text": "Step 6: \"In all other cases go to call now\" makes a lone rescuer leave an unresponsive, normally breathing person unpositioned, with a risk of aspiration; RCUK First Aid: \"Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position\" (not in trauma).",
+          "resolution": "Added airway protection before a lone rescuer leaves a casualty who breathes normally."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9102bbfcb15e834",
+      "findings": [
+        {
+          "text": "Step 6: Identify gasping as abnormal and limit the breathing check to 10 seconds to prevent delayed resuscitation, as SJA states 'Do this for 10 seconds' and identifies agonal gasping as cardiac arrest.",
+          "resolution": "Added the time limit for checking breathing and explained that gasping is not normal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9102bbfcb15e834",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): \"Otherwise go to call now\" sends a lone rescuer without a connection away from an unresponsive, non-breathing drowned adult before any rescue breaths, risking prolonged untreated hypoxia; evidence: RCUK First Aid 2025, Drowning, \"immediately give five rescue breaths, then begin standard CPR\" (the RCUK Adult BLS leave-to-call rule is general, not drowning-specific).",
+          "resolution": "Use the specific British Red Cross drowning rule for a lone rescuer with no connection. Start rescue breaths and compressions for any age before leaving to call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbc8af0daafb55dd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbc8af0daafb55dd",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): after the initial 5 breaths the text says only \"start compressions and continue CPR\" and \"Do not repeat the initial breaths\", never stating that breaths continue between compressions, so if the optional CPR links are not installed a lay rescuer may give compressions only to a drowned person; evidence, British Red Cross drowning: \"continue giving breaths and chest compressions\" and \"giving rescue breaths is especially important to provide them with oxygen\".",
+          "resolution": "Clarified that CPR includes continued breaths between sets of compressions. Only the initial group of breaths is not repeated."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "12feea7e48940bca",
+      "findings": [
+        {
+          "text": "Step 6: The one-minute CPR delay before seeking help for all ages conflicts with RCUK adult guidance for a lone rescuer without a connection, which says to leave and call “as quickly as possible.”",
+          "resolution": "The British Red Cross gives a specific lone rescuer rule for drowning. Use it when a call has failed and nobody can come. The initial call is still immediate."
+        },
+        {
+          "text": "Step 6: Both CPR links lead directly to compressions without stating that initial breaths must already have been given or be impossible, risking omission of RCUK’s five immediate rescue breaths.",
+          "resolution": "Both shortcuts now require that initial breaths were given or were impossible."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "12feea7e48940bca",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a023693341118c2c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a023693341118c2c",
       "findings": []
     }
   ],

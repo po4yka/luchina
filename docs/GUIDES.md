@@ -68,13 +68,12 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
-| `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
+| `links` | Use one format per step. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before release. For a link to a specific version, use labelled shortcuts. Each has a bilingual `label`, a target `guide`, its exact `version` and a one-based `step`. Include essential instructions in the step itself. A shortcut cannot make a withdrawn guide available. |
 | `choice` | Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
 | `timerAction` | Optional reminder in English and Russian. Include the event that starts the interval and the action at the end. The content code also covers the elapsed time control. |
-| `links` | Optional shortcuts. Each has a bilingual `label`, a target `guide`, its exact `version` and a one-based `step`. Include essential instructions in the step itself. A shortcut cannot make a hidden guide available. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `shortcuts` | Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
 | `regional` | Optional map from current country code to bilingual `text` and `support`. The default text applies elsewhere. Do not use the default speech, image or study for a regional instruction. |

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.vial.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "rcuk": {
       "title": "First Aid Guidelines 2025",
@@ -148,8 +148,8 @@
     },
     {
       "text": {
-        "en": "If responses are abnormal, call emergency services first. Only if fully awake and able to swallow safely, give fast-acting sugar for low or suspected low blood sugar. Use a small glass of fruit juice or a sugary drink, or glucose tablets according to the person’s diabetes plan. Do not use diet drinks.",
-        "ru": "Если реакции необычные, сразу звоните в экстренную службу. Только если человек в ясном сознании и безопасно глотает, при низком сахаре или подозрении на него сразу дайте небольшой стакан сока или сладкого напитка с сахаром либо таблетки глюкозы по личному плану при диабете. Напитки без сахара не подходят."
+        "en": "If responses are abnormal, call emergency services first. Only if awake and able to swallow safely, give fast-acting sugar for low or suspected low blood sugar. Use a small glass of fruit juice or a sugary drink, or glucose tablets according to the person’s diabetes plan. Do not use diet drinks.",
+        "ru": "Если реакции необычные, сразу звоните в экстренную службу. Только если человек в сознании и безопасно глотает, при низком сахаре или подозрении на него сразу дайте небольшой стакан сока или сладкого напитка с сахаром либо таблетки глюкозы по личному плану при диабете. Напитки без сахара не подходят."
       },
       "support": [
         {
@@ -180,24 +180,28 @@
     },
     {
       "text": {
-        "en": "If alertness changes or swallowing is unsafe, give nothing by mouth. Tell the dispatcher about alcohol or whether glucagon is available.",
-        "ru": "При нарушении сознания или глотания ничего не давайте в рот. Сообщите оператору, был ли алкоголь и есть ли глюкагон."
+        "en": "If the person is not awake or cannot swallow safely, give nothing by mouth. Tell the dispatcher about alcohol or whether glucagon is available.",
+        "ru": "Если человек без сознания или не может безопасно глотать, ничего не давайте в рот. Сообщите оператору, был ли алкоголь и есть ли глюкагон."
       },
       "support": [
         {
           "source": "hypo",
           "passage": "Call 999 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Hypoglycaemia (low blood sugar value)"
         }
       ]
     },
     {
       "text": {
-        "en": "After {again} minutes, measure again. If they are no better, call at once. If the sugar is still below {low} mmol/L ({lowmg} mg/dL), give sugar again if they are awake and can swallow safely. Give it too if you cannot measure and they are no better. Check after {recheck} minutes; if they are no better, call. If they stop responding or cannot swallow safely, go to step one.",
-        "ru": "Через {again} минут измерьте снова. Не лучше — звоните. Если сахар меньше {low} ммоль/л ({lowmg} мг/дл), снова дайте сладкое, если человек в сознании и может безопасно глотать. Дайте и без измерения, если не лучше. Проверьте через {recheck} минут; не лучше — звоните. Не реагирует или не может безопасно глотать — снова первый шаг."
+        "en": "After {again} minutes, measure again. If they are no better, call at once. If the sugar is still below {low} mmol/L ({lowmg} mg/dL), give sugar again if they are awake and can swallow safely. If you cannot measure and they are no better, give sugar again only if awake and able to swallow safely. Check after {recheck} minutes; if they are no better, call. If they stop responding or cannot swallow safely, go to step one.",
+        "ru": "Через {again} минут измерьте снова. Не лучше — звоните. Если сахар меньше {low} ммоль/л ({lowmg} мг/дл), снова дайте сладкое, если человек в сознании и может безопасно глотать. Если измерить не удаётся и улучшения нет, снова дайте сладкое только человеку в сознании, который может безопасно глотать. Проверьте через {recheck} минут; не лучше — звоните. Не реагирует или не может безопасно глотать — снова первый шаг."
       },
       "speech": {
-        "en": "After {again} minutes, measure again. If they are no better, call at once. If the sugar is still below {low} millimoles per litre, or {lowmg} milligrams per decilitre, give sugar again if they are awake and can swallow safely. Give it too if you cannot measure and they are no better. Check after {recheck} minutes; if they are no better, call. If they stop responding or cannot swallow safely, go to step one.",
-        "ru": "Через {again} минут измерьте снова. Не лучше — звоните. Если сахар меньше {low} миллимолей на литр, или {lowmg} миллиграммов на децилитр, снова дайте сладкое, если человек в сознании и может безопасно глотать. Дайте и без измерения, если не лучше. Проверьте через {recheck} минут; не лучше — звоните. Не реагирует или не может безопасно глотать — снова первый шаг."
+        "en": "After {again} minutes, measure again. If they are no better, call at once. If the sugar is still below {low} millimoles per litre, or {lowmg} milligrams per decilitre, give sugar again if they are awake and can swallow safely. If you cannot measure and they are no better, give sugar again only if awake and able to swallow safely. Check after {recheck} minutes; if they are no better, call. If they stop responding or cannot swallow safely, go to step one.",
+        "ru": "Через {again} минут измерьте снова. Не лучше — звоните. Если сахар меньше {low} миллимолей на литр, или {lowmg} миллиграммов на децилитр, снова дайте сладкое, если человек в сознании и может безопасно глотать. Если измерить не удаётся и улучшения нет, снова дайте сладкое только человеку в сознании, который может безопасно глотать. Проверьте через {recheck} минут; не лучше — звоните. Не реагирует или не может безопасно глотать — снова первый шаг."
       },
       "support": [
         {
@@ -212,12 +216,12 @@
     },
     {
       "text": {
-        "en": "When they are better and the sugar, if you can measure it, is above {low} mmol/L ({lowmg} mg/dL), give food, such as biscuits or a sandwich.",
-        "ru": "Когда станет лучше и сахар, если его можно измерить, будет выше {low} ммоль/л ({lowmg} мг/дл), дайте поесть, например печенье или бутерброд."
+        "en": "When they are better and the sugar, if you can measure it, is above {low} mmol/L ({lowmg} mg/dL), give food such as biscuits or a sandwich only if the person is awake and can swallow safely.",
+        "ru": "Когда станет лучше и сахар, если его можно измерить, будет выше {low} ммоль/л ({lowmg} мг/дл), дайте печенье или бутерброд, только если человек в сознании и может безопасно глотать."
       },
       "speech": {
-        "en": "When they are better and the sugar, if you can measure it, is above {low} millimoles per litre, or {lowmg} milligrams per decilitre, give food, such as biscuits or a sandwich.",
-        "ru": "Когда станет лучше и сахар, если его можно измерить, будет выше {low} миллимолей на литр, или {lowmg} миллиграммов на децилитр, дайте поесть, например печенье или бутерброд."
+        "en": "When they are better and the sugar, if you can measure it, is above {low} millimoles per litre, or {lowmg} milligrams per decilitre, give food such as biscuits or a sandwich only if the person is awake and can swallow safely.",
+        "ru": "Когда станет лучше и сахар, если его можно измерить, будет выше {low} миллимолей на литр, или {lowmg} миллиграммов на децилитр, дайте печенье или бутерброд, только если человек в сознании и может безопасно глотать."
       },
       "support": [
         {

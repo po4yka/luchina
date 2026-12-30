@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "stroller.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "pls": {
       "title": "Paediatric Life Support Guidelines 2025",
@@ -18,11 +18,11 @@
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nhs": {
-      "title": "How to stop a child from choking",
+      "title": "How to resuscitate a child",
       "publisher": "NHS",
-      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
       "region": "GB",
-      "published": "2024-10-28",
+      "published": "2026-05-21",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
@@ -45,6 +45,66 @@
       "unit": "count",
       "source": "pls",
       "quote": "up to 5 chest/abdominal thrusts"
+    },
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "CPR instructions with 5 initial rescue breaths"
+    },
+    "compressions": {
+      "amount": 30,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 30:2"
+    },
+    "breaths": {
+      "amount": 2,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 30:2"
+    },
+    "trained-compressions": {
+      "amount": 15,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 15:2"
+    },
+    "breath": {
+      "amount": 1,
+      "unit": "second",
+      "source": "pls",
+      "quote": "for about 1 s"
+    },
+    "rate-min": {
+      "amount": 100,
+      "unit": "per-minute",
+      "source": "pls",
+      "quote": "rate of 100"
+    },
+    "rate-max": {
+      "amount": 120,
+      "unit": "per-minute",
+      "source": "pls",
+      "quote": "120 min-1"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "pls",
+      "quote": "CPR for 1 min"
+    },
+    "depth-max": {
+      "amount": 6,
+      "unit": "cm",
+      "source": "pls",
+      "quote": "depth of 6 cm at any age"
+    },
+    "infant-depth": {
+      "amount": 4,
+      "unit": "cm",
+      "source": "nhs",
+      "quote": "Push down 4cm (for a baby or infant)"
     }
   },
   "title": {
@@ -73,10 +133,6 @@
         {
           "source": "pls",
           "passage": "Recommendations for PBLS in paediatric OHCA"
-        },
-        {
-          "source": "pls",
-          "passage": "Foreign body airway obstruction"
         },
         {
           "source": "nhs",
@@ -209,8 +265,8 @@
     },
     {
       "text": {
-        "en": "If the infant is or becomes unconscious, shout for help, call with the speaker on if nobody has called yet, and lay the infant on a firm, flat surface. Remove an object from the mouth only if you clearly see it and can grasp it easily. Keep the head level and lift the chin. If the infant now breathes normally, use the card “Unconscious but breathing”. If not, open the card “CPR for a child or an infant” and start there with the rescue breaths.",
-        "ru": "Если младенец без сознания, зовите на помощь, позвоните по громкой связи, если ещё не звонили, и положите его на твёрдую ровную поверхность. Уберите предмет изо рта, только если хорошо видите и легко достанете. Держите голову ровно, приподнимите подбородок. Если младенец уже дышит нормально, действуйте по карточке «Без сознания, но дышит». Если нет, откройте карточку «СЛР ребёнку или младенцу» и начните там с искусственных вдохов."
+        "en": "If the choking infant loses consciousness, shout for help. Have someone call an ambulance now, or call on speaker if nobody has called. Start CPR immediately. Lay the infant on their back on a firm, flat surface if immediately available. Remove only an object you can see clearly and grasp easily. Do not sweep with a finger. Keep the head neutral and lift the chin.\n\nGive {first-breaths} initial rescue breaths if possible. Seal your mouth over the mouth and nose. Blow for about {breath} second until the chest rises. Let it fall. If it does not rise, remove only an easily accessible visible object and adjust the head and chin. Start compressions immediately after these attempts or if breaths are impossible.",
+        "ru": "Если подавившийся младенец теряет сознание, зовите на помощь. Если скорую ещё не вызвали, поручите это помощнику или звоните по громкой связи. Немедленно начинайте СЛР. Положите младенца на спину на твёрдую ровную поверхность, если она сразу доступна. Уберите только предмет, который хорошо видите и легко достанете. Не проводите пальцем вслепую. Держите голову ровно, приподнимите подбородок.\n\nЕсли можете, сделайте {first-breaths} начальных искусственных вдохов. Обхватите ртом рот и нос младенца. Вдувайте воздух около {breath} секунды до подъёма груди. Дайте ей опуститься. Если грудь не поднимается, уберите только видимый и легко доступный предмет, поправьте положение головы и подбородка. После этих попыток или если вдохи невозможны, сразу начинайте нажатия."
       },
       "support": [
         {
@@ -224,6 +280,18 @@
         {
           "source": "pls",
           "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "Airway, breathing assessment and initial rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Chest compressions on a firm surface if immediately available"
+        },
+        {
+          "source": "pls",
+          "passage": "Rescue breaths in infants and chest compression technique"
         }
       ],
       "links": [
@@ -232,8 +300,123 @@
           "version": 2,
           "step": 5,
           "label": {
-            "en": "CPR for a child or an infant",
-            "ru": "СЛР ребёнку или младенцу"
+            "en": "Child CPR · initial breaths if not yet given",
+            "ru": "СЛР ребёнку · начальные вдохи, если ещё не сделаны"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child · breaths given or impossible, start compressions",
+            "ru": "Ребёнок · вдохи сделаны или невозможны, начать нажатия"
+          }
+        },
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 9,
+          "label": {
+            "en": "Signs of life return",
+            "ru": "Появились признаки жизни"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Start compressions immediately after these attempts or if breaths are impossible. Encircle the chest with your hands. Press with both thumbs on the lower half of the breastbone at {rate-min} to {rate-max} per minute, at least one third of the chest depth (about {infant-depth} cm). Never go deeper than {depth-max} cm. Allow full recoil. Continue with {breaths} breaths after each set of {compressions} compressions, or {trained-compressions} if trained in child CPR. If breaths are impossible, continue compressions. Do not repeat the initial set of breaths.\n\nIf alone without a phone or signal and nobody can help, perform CPR for {alone} minute before leaving to call. Return immediately and continue CPR. After the call, send a helper for a defibrillator (AED). Keep doing CPR until help takes over or there are clear signs of life. Follow the AED prompts.",
+        "ru": "После этих попыток или если вдохи невозможны, сразу начинайте нажатия. Обхватите грудную клетку руками. Двумя большими пальцами нажимайте на нижнюю половину грудины с частотой {rate-min}–{rate-max} в минуту на глубину не менее трети толщины грудной клетки (около {infant-depth} см). Никогда не давите глубже {depth-max} см. Давайте груди полностью расправиться. Продолжайте, делая {breaths} вдоха после каждых {compressions} нажатий, а если обучены детской СЛР — после каждых {trained-compressions} нажатий. Если вдохи невозможны, продолжайте нажатия. Начальную серию вдохов не повторяйте.\n\nЕсли вы одни без телефона или связи и некому помочь, проводите СЛР {alone} минуту, затем идите за помощью. Сразу вернитесь и продолжайте СЛР. После вызова отправьте помощника за дефибриллятором. Продолжайте СЛР, пока помощь не возьмут на себя специалисты или не появятся явные признаки жизни. Следуйте подсказкам прибора."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS compression to ventilation ratio"
+        },
+        {
+          "source": "pls",
+          "passage": "Chest compressions on a firm surface if immediately available"
+        },
+        {
+          "source": "pls",
+          "passage": "Rescue breaths in infants and chest compression technique"
+        },
+        {
+          "source": "pls",
+          "passage": "Single rescuer without a mobile phone and use of an AED"
+        },
+        {
+          "source": "nhs",
+          "passage": "Chest compressions for babies less than 1 year old"
+        }
+      ],
+      "links": [
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 9,
+          "label": {
+            "en": "Signs of life return",
+            "ru": "Появились признаки жизни"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Have a helper attach the AED while you continue CPR. Use child mode if available. With adult pads, place one in the middle of the chest just left of the breastbone and the other on the back between the shoulder blades. Do not let the pads touch. Follow the pictures and prompts. Stand clear during analysis and shock. Immediately resume compressions after a shock or a no-shock decision.",
+        "ru": "Пока вы проводите СЛР, помощник подключает дефибриллятор. Включите детский режим, если есть. Один взрослый электрод наклейте посередине груди чуть левее грудины, другой — на спине между лопатками. Электроды не должны соприкасаться. Следуйте рисункам и подсказкам. При анализе и разряде не касайтесь младенца. Сразу после разряда или сообщения, что разряд не нужен, возобновите нажатия."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "Single rescuer without a mobile phone and use of an AED"
+        }
+      ],
+      "links": [
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 9,
+          "label": {
+            "en": "Signs of life return",
+            "ru": "Появились признаки жизни"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If clear signs of life return, such as purposeful movement or coughing, reassess breathing. Gasping is abnormal. If there are clear signs of life but no normal breathing, continue rescue breaths. If signs stop, resume compressions. If normal breathing clearly returns, stop CPR, keep the airway open and monitor breathing continuously. Use the card “Unconscious but breathing”.",
+        "ru": "При явных признаках жизни, например целенаправленных движениях или кашле, снова проверьте дыхание. Судорожные вздохи ненормальны. Если признаки жизни есть, но дыхание ненормальное, продолжайте искусственные вдохи. Если признаки жизни исчезли, возобновите нажатия. Если явно вернулось нормальное дыхание, прекратите СЛР, держите дыхательные пути открытыми и непрерывно следите за дыханием. Действуйте по карточке «Без сознания, но дышит»."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "Airway, breathing assessment and initial rescue breaths"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child · breaths given or impossible, start compressions",
+            "ru": "Ребёнок · вдохи сделаны или невозможны, начать нажатия"
           }
         }
       ]

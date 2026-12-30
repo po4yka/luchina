@@ -1,5 +1,5 @@
 {
-  "content": "a3ee1c46ee3b9cdc",
+  "content": "0a4905c672fa271b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -861,6 +861,94 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "a3ee1c46ee3b9cdc",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a3ee1c46ee3b9cdc",
+      "findings": [
+        {
+          "text": "Step 4 (RU): panting is rendered as «прерывистое» (broken) breathing, so fast panting may be taken as normal and CPR delayed, although RCUK adult BLS says \"agonal gasping or panting, must be recognised as signs of cardiac arrest\".",
+          "resolution": "The Russian step now includes fast panting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "524d6e99d083a7de",
+      "findings": [
+        {
+          "text": "Step 3: Do not require full head extension in adolescents with suspected neck injury, as NHS says to tilt gradually only “until the airway is open”.",
+          "resolution": "The suspected injury branch now stops at the minimum tilt needed to open the airway."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "45e0415328642e3d",
+      "findings": [
+        {
+          "text": "Step 3: Avoid automatically turning a child with suspected spinal injury onto their back because RCUK requires checking the airway first and rolling only if needed to open it.",
+          "resolution": "Check the airway before rolling a child with possible spine injury. Roll only for airway care or CPR."
+        },
+        {
+          "text": "Step 4: Include instructions to maintain the airway and monitor normal breathing when the recovery card is unavailable, as RCUK requires continuous checks or checks at least every minute.",
+          "resolution": "Added airway and breathing monitoring to the normal breathing branch."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "45e0415328642e3d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a3f6aa92d1e48d52",
+      "findings": [
+        {
+          "text": "Step 4: Tell a lone rescuer without a connection to seek help for an unresponsive child breathing normally, as NHS says 'Send or go for help'.",
+          "resolution": "Added a route to summon help if the child breathes normally and there is no connection."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a3f6aa92d1e48d52",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0a4905c672fa271b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0a4905c672fa271b",
       "findings": []
     }
   ],

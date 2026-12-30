@@ -1,5 +1,5 @@
 {
-  "content": "89fd571e20b57605",
+  "content": "cee8ca585f8aef30",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -230,6 +230,98 @@
           "resolution": "Added a call for nearby help before checking breathing when alone without a connection."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "89fd571e20b57605",
+      "findings": [
+        {
+          "text": "Step 2: With suspected neck injury the card says the airway comes first but limits head tilt to people without neck injury and gives no other way to open a blocked airway (EN and RU); RCUK First Aid: \"Consider the need to open the person's airway using the 'jaw-thrust' technique.\"",
+          "resolution": "Added an airway opening method for suspected neck injury. Minimise neck movement and give airway care priority."
+        },
+        {
+          "text": "Step 5: The card says to monitor breathing but not what to do if it becomes abnormal or doubtful, which can delay CPR (EN and RU); RCUK Paediatric: \"If in doubt about... the quality of the breathing, turn the child onto their back and open the airway\"; RCUK Adult: \"If there is any doubt, assume cardiac arrest and start CPR.\"",
+          "resolution": "Added immediate action for abnormal or doubtful breathing during observation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "13fef86fc928cca3",
+      "findings": [
+        {
+          "text": "Step 4: Specify continued rescue breaths with compressions when possible for children, as RCUK requires 15:2 for PBLS-trained rescuers and 30:2 otherwise.",
+          "resolution": "Added the child compression and ventilation cycles for both levels of training."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "da5ad6b55df9abfd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "da5ad6b55df9abfd",
+      "findings": [
+        {
+          "text": "Step 3: A lone rescuer without a connection is told to \"go to call now\" even if the person is breathing normally, leaving them unpositioned with a risk of airway obstruction or aspiration; RCUK First Aid: \"Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position\" (not in trauma).",
+          "resolution": "Added airway protection for normal breathing before a lone helper leaves to call."
+        },
+        {
+          "text": "Step 5: \"Only... no suspected injury\" rules out side-turning even when vomit blocks an injured person's airway; SJA: \"If you suspect someone has a spinal injury and they cannot maintain an open airway, you need to place them in the recovery position.\"",
+          "resolution": "Added the emergency turn when the airway cannot be kept open after injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fed8fe9c90661f2c",
+      "findings": [
+        {
+          "text": "Step 3: Put the child exception before 'go to call' to prevent premature departure, as RCUK requires 'CPR for 1 min before going to seek help'.",
+          "resolution": "Placed the child CPR exception before any instruction to leave."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fed8fe9c90661f2c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cee8ca585f8aef30",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cee8ca585f8aef30",
+      "findings": []
     }
   ],
   "decision": null

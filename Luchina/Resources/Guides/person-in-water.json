@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.open.water.swim",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cheswater": {
       "title": "What to do in a water emergency",
@@ -79,6 +79,24 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. Original wording."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "drowning": {
+      "title": "Drowning first aid: what to do in an emergency",
+      "publisher": "British Red Cross",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -87,6 +105,18 @@
       "unit": "count",
       "source": "rcuk",
       "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "drowning",
+      "quote": "one minute giving them rescue breaths and chest compressions"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "assessment",
+      "quote": "Do this for 10 seconds."
     }
   },
   "title": {
@@ -156,8 +186,8 @@
     },
     {
       "text": {
-        "en": "Stay on firm ground. Keep the person supported and get assistance to lift them out safely. Do not attempt a lift alone. Tell rescuers immediately if the person stops responding.",
-        "ru": "Оставайтесь на твёрдом берегу. Помогайте человеку удержаться на воде и зовите на помощь, чтобы безопасно поднять его. Не поднимайте в одиночку. Если человек перестал реагировать, сразу сообщите спасателям."
+        "en": "Stay on firm ground. Keep the person supported and get assistance to lift them out safely. Do not attempt a lift alone. Tell rescuers immediately if the person stops responding. If the call failed, shout for help. Send someone to call. Go to call yourself only if there is no other way to get help. Never enter the water.",
+        "ru": "Оставайтесь на твёрдом берегу. Помогайте человеку удержаться на воде и зовите на помощь, чтобы безопасно поднять его. Не поднимайте в одиночку. Если человек перестал реагировать, сразу сообщите спасателям. Если не дозвонились, громко зовите на помощь. Пошлите кого-нибудь вызвать спасателей. Отойдите за помощью сами, только если иначе её не вызвать. Не входите в воду."
       },
       "support": [
         {
@@ -167,13 +197,17 @@
         {
           "source": "rcuk",
           "passage": "remove the person from the water, and provide immediate care"
+        },
+        {
+          "source": "adult",
+          "passage": "Calling for help without a phone connection"
         }
       ]
     },
     {
       "text": {
-        "en": "When the person is out of the water, check response. If unresponsive, open the airway. Gently tilt the head and lift the chin. For an infant keep the head neutral. Check breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR. Use the card “CPR for an adult” or “CPR for a child or an infant”. If you have a defibrillator (AED), dry the chest quickly before you use it. If you cannot give breaths, start compressions immediately. Do not repeat the initial breaths.",
-        "ru": "Когда человека достали из воды, проверьте реакцию. Нет реакции? Откройте дыхательные пути. Осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Проверьте дыхание. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР. Откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если есть дефибриллятор (АНД), перед использованием быстро вытрите грудь. Если не можете делать вдохи, немедленно начинайте нажатия. Начальные вдохи не повторяйте."
+        "en": "Once out of the water, check response. If your call failed, send a helper to call now. If unresponsive, open the airway. Gently tilt the head and lift the chin. For an infant keep the head neutral. Check breathing for up to {check} seconds. Gasping is abnormal.\n\nNo response and breathing abnormal or uncertain? Give {breaths} initial rescue breaths immediately if possible. Then start compressions. Continue CPR with rescue breaths between sets of compressions if you can. If breaths are impossible, start compressions immediately. Alone without a connection and nobody can come? Perform CPR for {alone} minute before going to call, for any age. Return immediately and resume CPR. Do not repeat the initial breaths. Dry the chest quickly before applying a defibrillator (AED) and follow its prompts.\n\nNormal breathing without a response? Keep the airway open. Place on the side unless injury is suspected. Monitor breathing. Leave only if there is no other way to call. Return immediately.",
+        "ru": "Когда человека достали из воды, проверьте реакцию. Если не дозвонились, отправьте помощника вызвать помощь. Нет реакции? Откройте дыхательные пути. Осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Проверяйте дыхание не дольше {check} секунд. Судорожные вздохи ненормальны.\n\nНет реакции, а дыхание ненормальное или под сомнением? Если можете, сразу сделайте {breaths} начальных искусственных вдохов. Затем начинайте нажатия. Продолжайте СЛР, по возможности делайте искусственные вдохи между сериями нажатий. Если вдохи невозможны, сразу начинайте нажатия. Одни без связи и никто не придёт? Независимо от возраста пострадавшего проводите СЛР {alone} минуту, затем идите за помощью. Немедленно вернитесь и продолжайте СЛР. Начальные вдохи не повторяйте. Перед подключением дефибриллятора (АНД) быстро вытрите грудь и следуйте подсказкам прибора.\n\nНет реакции, но дыхание нормальное? Держите дыхательные пути открытыми. При отсутствии подозрения на травму положите человека на бок. Следите за дыханием. Отойдите, только если иначе не вызвать помощь. Сразу вернитесь."
       },
       "support": [
         {
@@ -199,6 +233,26 @@
         {
           "source": "child",
           "passage": "Head tilt and chin lift in an infant"
+        },
+        {
+          "source": "adult",
+          "passage": "Calling the ambulance service when alone without a signal"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "drowning",
+          "passage": "First aid advice for drowning, lone rescuer"
+        },
+        {
+          "source": "assessment",
+          "passage": "Breathing and agonal gasping"
+        },
+        {
+          "source": "drowning",
+          "passage": "First aid advice for drowning, rescue breaths and compressions"
         }
       ],
       "links": [
@@ -207,8 +261,8 @@
           "version": 2,
           "step": 4,
           "label": {
-            "en": "Adult · start compressions",
-            "ru": "Взрослый · начать нажатия"
+            "en": "Adult · initial breaths given or impossible, start compressions",
+            "ru": "Взрослый · начальные вдохи сделаны или невозможны, начать нажатия"
           }
         },
         {
@@ -216,8 +270,8 @@
           "version": 2,
           "step": 7,
           "label": {
-            "en": "Child or infant · start compressions",
-            "ru": "Ребёнок или младенец · начать нажатия"
+            "en": "Child or infant · initial breaths given or impossible, start compressions",
+            "ru": "Ребёнок или младенец · начальные вдохи сделаны или невозможны, начать нажатия"
           }
         }
       ]

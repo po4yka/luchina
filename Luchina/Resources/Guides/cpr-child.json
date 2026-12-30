@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.and.child.holdinghands",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "pls": {
       "title": "Paediatric Life Support Guidelines 2025",
@@ -215,8 +215,8 @@
     },
     {
       "text": {
-        "en": "Gently turn the child onto the back. Lift the chin with your fingertips on the bone, not on the soft part under it. Tilt the head: for an infant only slightly, in line with the neck; for an older child more; for an adolescent fully. Even if the neck may be injured, do this, but carefully and a little at a time.",
-        "ru": "Осторожно поверните ребёнка на спину. Поднимите подбородок пальцами за кость, не давите на мягкую часть под ним. Запрокиньте голову: младенцу совсем немного, на одной линии с шеей, ребёнку постарше сильнее, подростку полностью. Делайте это, даже если возможна травма шеи, но осторожно и понемногу."
+        "en": "If neck injury is possible, check the airway first. Turn onto the back only to open the airway or perform CPR. Keep the neck aligned. Otherwise gently turn the child onto the back. Lift the chin with your fingertips on the bone, not on the soft part under it. If a neck injury is possible, minimise movement and tilt gradually only until the airway opens. Otherwise tilt the head: for an infant only slightly, in line with the neck; for an older child more; for an adolescent fully.",
+        "ru": "При возможной травме шеи сначала проверьте дыхательные пути. Поворачивайте на спину только для их открытия или СЛР. Удерживайте шею на одной линии с туловищем. Если травма маловероятна, осторожно поверните ребёнка на спину. Поднимите подбородок пальцами за кость, не давите на мягкую часть под ним. При возможной травме шеи сведите движения к минимуму. Осторожно запрокидывайте голову лишь до открытия дыхательных путей. Если травмы не предполагаете, запрокиньте голову: младенцу совсем немного, на одной линии с шеей, ребёнку постарше сильнее, подростку полностью."
       },
       "support": [
         {
@@ -230,13 +230,17 @@
         {
           "source": "nhs",
           "passage": "If your child does not respond"
+        },
+        {
+          "source": "aid",
+          "passage": "Cervical spinal motion restriction"
         }
       ]
     },
     {
       "text": {
-        "en": "For no more than {check} seconds, look for signs of life and chest movement, listen and feel for breathing on your cheek. If the chest moves but you feel no air, correct the head position. Slow, laboured, irregular, gasping or panting breathing is not normal. If the child does not breathe normally or you are in doubt, start CPR. If the breathing is clearly normal, use the card “Unconscious but breathing”.",
-        "ru": "Не дольше {check} секунд проверяйте признаки жизни, следите за движением груди, слушайте и ловите дыхание щекой. Если грудь движется, а воздуха нет, поправьте голову. Медленное, трудное, неровное, прерывистое дыхание и судорожные вздохи ненормальны. Если ребёнок не дышит нормально или вы сомневаетесь, начинайте СЛР. Если дыхание явно нормальное, откройте карточку «Без сознания, но дышит»."
+        "en": "For no more than {check} seconds, look for signs of life and chest movement, listen and feel for breathing on your cheek. If the chest moves but you feel no air, correct the head position. Slow, laboured, irregular, gasping or panting breathing is not normal. If the child does not breathe normally or you are in doubt, start CPR. If the breathing is clearly normal, keep the airway open and monitor breathing continuously. If help has not been called, send someone. If you must leave to call, keep the airway open and place the child on their side unless injury is suspected. Return immediately. Use the card “Unconscious but breathing”.",
+        "ru": "Не дольше {check} секунд проверяйте признаки жизни, следите за движением груди, слушайте и ловите дыхание щекой. Если грудь движется, а воздуха нет, поправьте голову. Медленное, трудное, неровное или частое прерывистое дыхание и судорожные вздохи ненормальны. Если ребёнок не дышит нормально или вы сомневаетесь, начинайте СЛР. Если дыхание явно нормальное, держите дыхательные пути открытыми и непрерывно следите за дыханием. Если помощь ещё не вызвана, пошлите кого-нибудь за ней. Если приходится уйти самому, обеспечьте проходимость дыхательных путей и при отсутствии подозрения на травму положите ребёнка на бок. Сразу вернитесь. Откройте карточку «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -258,6 +262,10 @@
         {
           "source": "nhs",
           "passage": "If your child is breathing normally"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
         }
       ],
       "links": [

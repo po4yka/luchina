@@ -1,5 +1,5 @@
 {
-  "content": "8da6eef90d315959",
+  "content": "9e8d33293b798d46",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -214,6 +214,90 @@
           "resolution": "Limited removal to a sting in the skin."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8da6eef90d315959",
+      "findings": [
+        {
+          "text": "Step 1: \"Lie down\" omits the pregnancy exception, so a pregnant person with anaphylaxis may lie flat on their back and their circulation may worsen (EN and RU); NHS Anaphylaxis: \"if you're pregnant, lie on your left side.\"",
+          "resolution": "Added the NHS left side position during pregnancy."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6c24acb66f7dc204",
+      "findings": [
+        {
+          "text": "Step 1: Specify the outer thigh and follow the injector instructions to prevent ineffective administration, as directed by RCUK and NHS.",
+          "resolution": "Specified the outer thigh and use of the instructions on the device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7f8a2111b73dbc91",
+      "findings": [
+        {
+          "text": "Step 1: Add airway protection and continuous breathing monitoring for an unresponsive person breathing normally, as RCUK recommends the recovery position for reduced responsiveness without CPR indications.",
+          "resolution": "Added airway care and monitoring during normal breathing without a response."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7f8a2111b73dbc91",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8518eeb6bde9f036",
+      "findings": [
+        {
+          "text": "Step 1: Add hoarseness and wheezing as possible anaphylaxis signs to prevent delayed emergency treatment, as NHS lists 'a hoarse voice' and 'wheezing, coughing or noisy breathing'.",
+          "resolution": "Added hoarseness and wheezing in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8518eeb6bde9f036",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9e8d33293b798d46",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9e8d33293b798d46",
+      "findings": []
     }
   ],
   "decision": null

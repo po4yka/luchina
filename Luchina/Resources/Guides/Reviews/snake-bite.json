@@ -1,5 +1,5 @@
 {
-  "content": "aff67578f454b9df",
+  "content": "d367e951750c40f5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -289,6 +289,64 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "b59405ca4050b916",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "aff67578f454b9df",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "aff67578f454b9df",
+      "findings": [
+        {
+          "text": "Step 6: Explicitly start CPR immediately if the person is unresponsive and breathing abnormally, since directing rescuers only to another card can delay resuscitation required by Healthdirect.",
+          "resolution": "Added immediate CPR when breathing is abnormal or uncertain after loss of response."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f40e8eb9c7b07225",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f40e8eb9c7b07225",
+      "findings": [
+        {
+          "text": "Step 1: \"Keep the person still and bring help to them\" (RU: the casualty must not move) omits first moving the casualty out of the snake's reach, risking another bite; Healthdirect's first step: \"Get the person away from the snake.\"",
+          "resolution": "Specified moving out of reach of the snake before keeping still."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d367e951750c40f5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d367e951750c40f5",
       "findings": []
     }
   ],

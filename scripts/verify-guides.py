@@ -117,9 +117,14 @@ def check_references(guides, withdrawn=frozenset()):
     visible = set(guides) - withdrawn
     for name, guide in guides.items():
         for index, step in enumerate(guide["steps"]):
+            destinations = set()
             for link in step.get("links", []):
                 if isinstance(link, dict):
                     target = guides.get(link["guide"])
+                    key = (link["guide"], link["step"])
+                    require(key not in destinations and not guide.get("discreet") and not (target or {}).get("discreet"),
+                            f"{name}/{index + 1} has a duplicate or discreet destination")
+                    destinations.add(key)
                     require(target and target["version"] == link["version"] and link["step"] <= len(target["steps"])
                             and (link["guide"], link["step"]) != (name, index + 1),
                             f"{name}/{index + 1} has a missing, stale or circular destination {link}")

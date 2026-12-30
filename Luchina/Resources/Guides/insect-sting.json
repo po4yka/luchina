@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "allergy": {
       "title": "Anaphylaxis",
@@ -68,8 +68,8 @@
   "steps": [
     {
       "text": {
-        "en": "No response? Call an ambulance now. Check breathing. If unresponsive and breathing is abnormal or uncertain, start CPR immediately.\n\nSudden swelling of the mouth, lips, tongue or throat, throat tightness, difficult swallowing, fast or difficult breathing, feeling faint, severe dizziness, confusion, drowsiness or collapse can mean anaphylaxis. After a sting, stomach pain, vomiting or diarrhoea can also signal anaphylaxis. Other signs include pale, grey or blue skin, lips or tongue or a child who is limp or responds poorly.\n\nFor suspected anaphylaxis, if no injection has been given, use the person’s adrenaline auto-injector now if available. Call an ambulance at once even without an injector. Do not stand or walk. Lie down. If breathing is difficult, raise the shoulders or sit up slowly. If anaphylaxis signs persist {second} minutes after the first injection, use a second auto-injector if available.",
-        "ru": "Нет реакции? Сразу вызывайте скорую. Проверьте дыхание. Нет реакции, а дыхание ненормальное или под сомнением — сразу начинайте СЛР.\n\nВнезапный отёк рта, губ, языка или горла, сжатие горла, трудности с глотанием, частое или затруднённое дыхание, предобморочное состояние, сильное головокружение, спутанность, сонливость или обморок могут означать анафилаксию. После ужаления боль в животе, рвота или понос тоже могут указывать на анафилаксию. Другие признаки — бледные, серые или синие кожа, губы или язык, ребёнок обмяк или слабо реагирует.\n\nПри подозрении на анафилаксию, если укола ещё не было, сразу примените автоинъектор пострадавшего с адреналином, если есть. Немедленно вызывайте скорую даже без инъектора. Не вставайте и не ходите. Лягте. Если трудно дышать, приподнимите плечи или медленно сядьте. Если через {second} минут после первого укола признаки анафилаксии сохраняются, используйте второй автоинъектор, если он есть."
+        "en": "No response? Call an ambulance now. Check breathing. If unresponsive and breathing is abnormal or uncertain, start CPR immediately.\n\nNo response but normal breathing? Keep the airway open. If no injury is suspected, place on the side. Watch breathing continuously. If it becomes abnormal or doubtful, start CPR.\n\nSudden swelling of the mouth, lips, tongue or throat, throat tightness, hoarseness, wheezing, difficult swallowing, fast or difficult breathing, feeling faint, severe dizziness, confusion, drowsiness or collapse can mean anaphylaxis. After a sting, stomach pain, vomiting or diarrhoea can also signal anaphylaxis. Other signs include pale, grey or blue skin, lips or tongue or a child who is limp or responds poorly.\n\nFor suspected anaphylaxis, if no injection has been given, use the person’s adrenaline auto-injector now if available. Inject into the outer thigh as shown on the device. Call an ambulance at once even without an injector. Do not stand or walk. Lie down. If pregnant, lie on your left side. If breathing is difficult, raise the shoulders or sit up slowly. If anaphylaxis signs persist {second} minutes after the first injection, use a second auto-injector if available.",
+        "ru": "Нет реакции? Сразу вызывайте скорую. Проверьте дыхание. Нет реакции, а дыхание ненормальное или под сомнением — сразу начинайте СЛР.\n\nНет реакции, но дыхание нормальное? Держите дыхательные пути открытыми. Если нет подозрения на травму, положите на бок. Непрерывно следите за дыханием. При ненормальном или сомнительном дыхании начинайте СЛР.\n\nВнезапный отёк рта, губ, языка или горла, сжатие горла, осиплость, свистящее дыхание, трудности с глотанием, частое или затруднённое дыхание, предобморочное состояние, сильное головокружение, спутанность, сонливость или обморок могут означать анафилаксию. После ужаления боль в животе, рвота или понос тоже могут указывать на анафилаксию. Другие признаки — бледные, серые или синие кожа, губы или язык, ребёнок обмяк или слабо реагирует.\n\nПри подозрении на анафилаксию, если укола ещё не было, сразу примените автоинъектор пострадавшего с адреналином, если есть. Место укола — наружная сторона бедра. Следуйте инструкции на устройстве. Немедленно вызывайте скорую даже без инъектора. Не вставайте и не ходите. Лягте. При беременности лягте на левый бок. Если трудно дышать, приподнимите плечи или медленно сядьте. Если через {second} минут после первого укола признаки анафилаксии сохраняются, используйте второй автоинъектор, если он есть."
       },
       "support": [
         {
@@ -83,6 +83,10 @@
         {
           "source": "aid",
           "passage": "Anaphylaxis"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
         }
       ],
       "links": [
