@@ -73,12 +73,37 @@ struct GuideDocument: Decodable {
         let speech: [String: String]?
         let support: [Support]?
         let illustration: Illustration?
+        struct StepLink: Decodable {
+            let guide: String
+            let version: Int
+            let step: Int
+            let label: [String: String]
+        }
+
+        /// A step uses either named entry points or versioned, labelled destinations.
+        struct Links: Decodable {
+            let names: [String]
+            let destinations: [StepLink]
+
+            init(from decoder: Decoder) throws {
+                let values = try decoder.singleValueContainer()
+                if let names = try? values.decode([String].self) {
+                    self.names = names
+                    destinations = []
+                } else {
+                    names = []
+                    destinations = try values.decode([StepLink].self)
+                }
+            }
+        }
+
+        let links: Links?
+        let timerAction: [String: String]?
         let timer: String?
         let timerEnd: [String: String]?
         let rhythm: String?
         /// A named entry point remains valid when a new version moves the step.
         let anchor: String?
-        let links: [String]?
         /// A choice starts an alternative path. It ends before the next choice.
         let choice: [String: String]?
     }
@@ -136,7 +161,7 @@ struct GuideDocument: Decodable {
             guard reachable.contains(index), valid(step, at: index) else { return false }
             if format == 1, step.choices != nil || step.end != nil { return false }
             if let end = step.end, !end || step.choices != nil { return false }
-            var links = step.links ?? []
+            var links = step.links?.names ?? []
             if let choices = step.choices {
                 guard choices.count >= 2, choices.contains(where: { $0.step != nil }) else { return false }
                 for choice in choices {
@@ -169,10 +194,10 @@ struct GuideDocument: Decodable {
                   steps[(index + 1)..<next].allSatisfy({ $0.choice == nil }) else { return false }
         }
         if let entries = step.entries {
-            let linked = Set((step.links ?? []).map { $0.prefix { $0 != "#" } })
+            let linked = Set((step.links?.names ?? []).map { String($0.prefix { $0 != "#" }) } + (step.links?.destinations ?? []).map(\.guide))
             guard !entries.isEmpty, Set(entries.map(\.guide)).count == entries.count,
                   entries.allSatisfy({ entry in
-                      entry.guide != id && !linked.contains(entry.guide[...]) && entry.step > 1 &&
+                      entry.guide != id && !linked.contains(entry.guide) && entry.step > 1 &&
                       entry.guide.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil &&
                       entry.content.wholeMatch(of: /[0-9a-f]{16}/) != nil && readable(entry.label) &&
                       !entry.label.values.contains { $0.contains("{") }
@@ -196,13 +221,17 @@ struct GuideDocument: Decodable {
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
         if let choice = step.choice, !readable(choice) { return false }
         if let anchor = step.anchor, anchor.wholeMatch(of: /[a-z]+(-[a-z]+)*/) == nil { return false }
-        if let links = step.links {
+        if let links = step.links?.names, step.links?.destinations.isEmpty == true {
             guard !links.isEmpty,
                   links.allSatisfy({ $0 != id && !$0.hasPrefix(id + "#") && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?/) != nil }) else { return false }
         }
         if let message = step.timerEnd, step.timer == nil || !readable(message) { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
+        if let action = step.timerAction, step.timer == nil || !readable(action) { return false }
+        for link in step.links?.destinations ?? [] {
+            guard !link.guide.isEmpty, link.step > 0, link.version > 0, readable(link.label) else { return false }
+        }
         if let timer = step.timer, seconds(timer) == nil { return false }
         if let rhythm = step.rhythm, values[rhythm]?.unit != "per-minute" { return false }
         return true
@@ -242,13 +271,16 @@ enum GuideReview {
     /// Identifies the guide file and the interface text around the steps in all languages. Only a discreet guide shows the text of the second catalog.
     static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
         struct Mark: Decodable {
+            struct Step: Decodable { let timerAction: [String: String]? }
             let discreet: Bool?
             let digitalSection: String?
+            let steps: [Step]?
         }
         let mark = try? JSONDecoder().decode(Mark.self, from: guide)
         var data = guide + interface
         if mark?.discreet == true { data += discreet }
         if mark?.digitalSection != nil { data += digitalInterface }
+        if mark?.steps?.contains(where: { $0.timerAction != nil }) == true { data += timerInterface }
         return SHA256.hash(data: data).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
@@ -257,11 +289,14 @@ enum GuideReview {
     static let discreetInterface = catalog("DiscreetGuides")
     static let digitalInterface = catalog("DigitalSafety")
 
-    private static func catalog(_ table: String) -> Data {
+    static let timerInterface = catalog("GuideBrowser", key: "Elapsed time")
+
+    private static func catalog(_ table: String, key: String? = nil) -> Data {
         let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
             let strings = Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: language)
                 .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
-            return [language] + strings.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
+            let included = strings.filter { key == nil || $0.key == key }
+            return [language] + included.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
         }
         return Data(lines.joined(separator: "\n").utf8)
     }
@@ -274,7 +309,8 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "tourniquet", "amputation",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "unresponsive", "difficulty-breathing", "opioid-overdose",
+        "tourniquet", "amputation",
         "open-chest", "abdominal-injury", "internal-bleeding", "embedded-object", "spine-injury", "crush-injury",
         "person-in-water", "swept-away", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "cannot-call-safely", "unsafe-at-home-child", "child-discloses-abuse",
@@ -299,7 +335,8 @@ struct GuideLibrary {
         "stroke", "seizure", "febrile-seizure",
         "swallowed-battery-magnet", "fall-alone", "poisoning", "snake-bite",
         "insect-sting", "spider-scorpion", "marine-sting", "low-blood-sugar", "head-injury", "sudden-confusion", "dislocation",
-        "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk",
+        "sepsis", "meningitis", "maternal-emergency", "ketoacidosis", "chemical-burn", "abdominal-pain",
+        "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk", "suicide-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
         "missing-child", "lost-child", "lost-child-outdoors", "separated-hiker", "missing-vulnerable-adult", "dementia-missing", "child-abducted", "family-abduction", "relative-abducted",

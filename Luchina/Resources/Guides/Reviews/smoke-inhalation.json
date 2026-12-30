@@ -1,5 +1,5 @@
 {
-  "content": "e5aa5b1e303694fd",
+  "content": "8f96954c2e469a77",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -648,6 +648,243 @@
           "resolution": "Step 1 now explicitly includes the reader in the choice for someone safe and responsive. Step 3 already calls for assessment even if well and warns about delayed symptoms. The route is unchanged."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6d02ce8057fbf448",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6d02ce8057fbf448",
+      "findings": [
+        {
+          "text": "Step 1: Add airway protection for an unresponsive person breathing normally, as RCUK recommends the recovery position unless trauma is suspected.",
+          "resolution": "Added the recovery position for normal breathing without trauma."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6c03baab9d6ad1c8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6c03baab9d6ad1c8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb7b2d6691b1384a",
+      "findings": [
+        {
+          "text": "Step 1 (RU only): «придайте безопасное положение» (\"put in a safe position\") does not say side-lying, unlike EN \"recovery position\", and the link label does not name it either, so an unresponsive breathing person may be left on their back with airway risk; use «устойчивое боковое положение» (RCUK First Aid 2025, Recovery position: \"into a lateral (side-lying) recovery position\").",
+          "resolution": "Specified the side-lying position and how to support an infant. The conditions for breathing and injury apply to both."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb7b2d6691b1384a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "772404d8eed8ec81",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "772404d8eed8ec81",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0f9ebb7725cf2a50",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (EN/RU): \"Get urgent care for any other symptoms\" sends chest pain, irregular heartbeat, fainting, seizures and hallucinations to non-ambulance care, but Healthdirect lists these as a severe reaction to an inhaled substance and says to \"call triple zero (000) and ask for an ambulance\".",
+          "resolution": "Added the severe reaction signs to each call decision."
+        },
+        {
+          "text": "Steps 2, 3 and 4 (EN/RU): the CPR instructions say only \"press\", with no depth or speed, risking ineffective compressions; RCUK requires \"at least 5 cm, but not more than 6 cm\" for adults, \"at least one third\" of chest depth for children, and 100-120 per minute.",
+          "resolution": "Added rate and depth by age to all three paths."
+        },
+        {
+          "text": "Step 4 (EN/RU): sealing gaps \"without delaying first aid\" lets a lone rescuer leave smoke entering the room while giving care, but Ready.gov says to \"cover vents and cracks around doors\" to keep smoke out and RCUK says \"Ensure the safety of yourself\".",
+          "resolution": "Seal the gaps before giving care. Delegate if possible."
+        },
+        {
+          "text": "Step 4 (RU): the EN condition \"Help only if safe\" before airway care and CPR is missing, so only the response check depends on safety and a rescuer may start care in danger; RCUK says \"Ensure the safety of yourself\".",
+          "resolution": "Both languages now require safety before airway care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0f9ebb7725cf2a50",
+      "findings": [
+        {
+          "text": "Steps 1, 3 and 4: Add chest pain, irregular heartbeat and seizures to ambulance triggers, as Healthdirect identifies these as severe reactions requiring an ambulance.",
+          "resolution": "Added the other severe reaction signs to the call criteria."
+        },
+        {
+          "text": "Steps 2–4: Specify 100–120 compressions per minute and depth of 5–6 cm for adults and adolescents or at least one-third of chest depth for younger children, never exceeding 6 cm, to prevent ineffective CPR (RCUK abls L119–129, pls L363–370).",
+          "resolution": "Added compression depth and rate for each age group in the three paths."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c596d9917fc8b93c",
+      "findings": [
+        {
+          "text": "Steps 2, 3, 4 (EN/RU): the defibrillator instructions never say to put pads on bare skin, so a lay rescuer may stick them over clothing and the shock may fail; evidence: abls 'When and how to use an AED': 'Attach the electrode pads to the person’s bare chest'.",
+          "resolution": "Both languages specify bare skin on every AED path."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c596d9917fc8b93c",
+      "findings": [
+        {
+          "text": "Steps 1, 3, 4: Add ambulance escalation for severe gastrointestinal reactions, as Healthdirect lists “nausea, vomiting or diarrhoea” among severe reactions requiring an ambulance.",
+          "resolution": "Added nausea, vomiting and diarrhoea to the ambulance criteria in both languages."
+        },
+        {
+          "text": "Steps 2–4: Specify applying AED pads directly to bare skin to prevent ineffective defibrillation, as RCUK requires attachment to the “bare chest”.",
+          "resolution": "All paths specify bare skin when applying pads."
+        },
+        {
+          "text": "Step 4: Check responsiveness and breathing as soon as safe, before window signalling can delay CPR, as RCUK requires immediate attention to responsiveness (First Aid L76).",
+          "resolution": "Check response and breathing as soon as it is safe. Delegate the signal or give it without delaying care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4d056ccfc0861605",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4d056ccfc0861605",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly call the fire service immediately once outside, even without medical symptoms, to avoid delaying rescue (escape L62, high L98).",
+          "resolution": "Moved the fire report to the escape line. Call as soon as you are out."
+        },
+        {
+          "text": "Step 1: Require unresponsiveness as well as abnormal or uncertain breathing before starting CPR to prevent compressions on a conscious person (abls L84–95).",
+          "resolution": "Made both criteria explicit in the first step."
+        },
+        {
+          "text": "Steps 3–4: Limit rescue breaths after each compression cycle to two attempts even if unsuccessful, to prevent prolonged interruptions (sja L179–184).",
+          "resolution": "Marked the limit of two attempts per cycle on both paths."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bd3eed382a78b1db",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bd3eed382a78b1db",
+      "findings": [
+        {
+          "text": "Step 1: Tell rescuers to alert others while escaping so occupants are not left unaware of the fire (high L93: “Alert your household by shouting and get out quickly.”).",
+          "resolution": "Added a shout to warn others during escape. Do not stop or go back inside."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ee60ce8750bd8e0c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ee60ce8750bd8e0c",
+      "findings": [
+        {
+          "text": "Steps 2–4 (RU): Explicitly exempt infants from nose pinching to prevent ineffective ventilation, as RCUK PLS L358–361 requires covering the infant’s mouth and nose together.",
+          "resolution": "The Russian instructions distinguish the infant technique before the nose pinch on all three paths."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8f96954c2e469a77",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8f96954c2e469a77",
+      "findings": []
     }
   ],
   "decision": null

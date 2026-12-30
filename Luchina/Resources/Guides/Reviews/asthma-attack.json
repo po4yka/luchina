@@ -1,5 +1,5 @@
 {
-  "content": "e76c2349bacfd3f9",
+  "content": "56eb1ace57536ce4",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -266,6 +266,43 @@
           "resolution": "No change, left out on purpose. The step names three colours and other signs; the last round adds no detail."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "63929ad8292eda28",
+      "findings": [
+        {
+          "text": "Step 1: Add immediate ambulance calls for a limp, floppy or unusually unresponsive child. NHS treats reduced responsiveness as an emergency before complete loss of response.",
+          "resolution": "Added reduced response in children."
+        },
+        {
+          "text": "Steps 3 and 6: Starting the repeat timer from an early emergency call can trigger another inhaler course before the first is complete. NHS places repeat treatment after initial reliever treatment and persistent symptoms.",
+          "resolution": "Moved the reminder after initial treatment. Follow the personal plan or dispatcher before repeating."
+        },
+        {
+          "text": "Step 5: Instruct rescuers to check breathing immediately after calling and treat uncertain breathing as abnormal. RCUK requires this assessment before choosing CPR or recovery positioning.",
+          "resolution": "Added the immediate check for uncertain breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "56eb1ace57536ce4",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "56eb1ace57536ce4",
+      "findings": []
     }
   ],
   "decision": null

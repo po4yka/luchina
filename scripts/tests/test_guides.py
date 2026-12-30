@@ -35,6 +35,12 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, message):
             verifier["check_review"](review, self.guide, code)
 
+    def test_each_search_resource_has_unique_keys(self):
+        # A repeated ID hides one language's phrases when the app decodes the dictionary.
+        for name in ("GuidePhrases.json", "SearchTerms.json"):
+            with self.subTest(resource=name):
+                verifier["load"](GUIDES.parent / name)
+
     def test_bundled_guides(self):
         with redirect_stdout(io.StringIO()):
             verifier["main"]()
@@ -83,6 +89,26 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "open finding"):
             verifier["check_review"](self.review, guide, "code")
 
+    def test_hypoglycaemia_speech_keeps_the_swallowing_conditions(self):
+        guide = verifier["load"](GUIDES / "low-blood-sugar.json")
+        units = {
+            "en": ("mmol/L ({lowmg} mg/dL)", "millimoles per litre, or {lowmg} milligrams per decilitre"),
+            "ru": ("ммоль/л ({lowmg} мг/дл)", "миллимолей на литр, или {lowmg} миллиграммов на децилитр"),
+        }
+        for index in (5, 6):
+            step = guide["steps"][index]
+            for language, (written, spoken) in units.items():
+                with self.subTest(step=index + 1, language=language):
+                    self.assertEqual(step["speech"][language], step["text"][language].replace(written, spoken))
+
+    def test_elapsed_time_label_only_affects_cards_that_use_it(self):
+        clock = verifier["interface"](table="GuideBrowser", keys=["Elapsed time"])
+        around = verifier["interface"]()
+        timed = (GUIDES / "burns.json").read_bytes()
+        self.assertEqual(verifier["content"](timed), verifier["digest"](timed, around + clock))
+        plain = (GUIDES / "cpr-adult.json").read_bytes()
+        self.assertEqual(verifier["content"](plain), verifier["digest"](plain, around))
+
     def test_discreet_is_an_optional_boolean(self):
         for value in (True, False):
             verifier["check_guide"](self.guide | {"discreet": value}, "burns")
@@ -90,7 +116,8 @@ class GuideTests(unittest.TestCase):
             self.reject("true or false in discreet", lambda guide: guide.update(discreet=value))
 
     def test_a_card_can_only_name_a_visible_card(self):
-        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child", "recovery-position", "severe-bleeding")}
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child", "recovery-position", "severe-bleeding",
+                                                                                 "embedded-object", "open-chest", "amputation")}
         verifier["check_references"](guides)
         with self.assertRaisesRegex(ValueError, "withdrawn card cpr-child"):
             verifier["check_references"](guides, {"cpr-child"})
@@ -153,6 +180,31 @@ class GuideTests(unittest.TestCase):
             with self.subTest(source=source):
                 with self.assertRaisesRegex(ValueError, f"withdrawn card {target}"):
                     verifier["check_references"](guides, {target})
+
+    def test_links_are_versioned_and_bounded(self):
+        guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
+        step = guides["recovery-position"]["steps"][2]
+        for field, value in [("version", 3), ("step", 99), ("step", 3), ("guide", "missing")]:
+            with self.subTest(field=field, value=value):
+                link = step["links"][0]
+                previous, link[field] = link[field], value
+                with self.assertRaisesRegex(ValueError, "destination"):
+                    verifier["check_references"](guides, set(guides) - verifier["APP_GUIDES"])
+                link[field] = previous
+        step["links"].append(copy.deepcopy(step["links"][0]))
+        with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
+            verifier["check_references"](guides)
+        step["links"].pop()
+        # Check the source before a different guide can reject its own link to it.
+        source = guides["recovery-position"]
+        source["discreet"] = True
+        with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
+            verifier["check_references"]({"recovery-position": source, **guides})
+        self.reject("missing or unknown language", lambda guide: guide["steps"][0].update(timerAction={"en": "Stop"}))
+        source["discreet"] = False
+        step["links"][0]["step"] = 0
+        with self.assertRaisesRegex(ValueError, "invalid link"):
+            verifier["check_guide"](source, source["id"])
 
     def test_navigation_and_regional_text(self):
         choice = {"label": {"en": "Outside", "ru": "Снаружи"}, "step": 2}

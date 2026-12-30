@@ -1,5 +1,5 @@
 {
-  "content": "7959a22dee9a919b",
+  "content": "bbb0e6b4d4b71ddb",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -488,6 +488,216 @@
           "resolution": "No change, the card already covers this. The step about water stands in the list of the emergency call and holds the rescue breaths."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "158b3ef1c96531dd",
+      "findings": [
+        {
+          "text": "Step 1 timer: A full five-minute countdown started after seizure onset can delay the emergency call. Account for time already elapsed and instruct users not to wait for the timer if the onset-based threshold is reached. NHS and CDC measure seizure duration from onset.",
+          "resolution": "The onset reminder and elapsed time control include time before opening the card."
+        },
+        {
+          "text": "Step 9: The water-rescue shortcut bypasses step 6 and omits care for an unresponsive person breathing normally. Include recovery positioning unless trauma is suspected, warmth and continued observation, per Epilepsy Action and RCUK.",
+          "resolution": "Added warmth, observation and recovery position after immersion."
+        },
+        {
+          "text": "Step 9: The drowning CPR links bypass chest drying before AED use. RCUK requires quickly drying the chest before applying the AED.",
+          "resolution": "Added chest drying before AED use."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb5b4980816ada8b",
+      "findings": [
+        {
+          "text": "Step 1: Include children under five among immediate emergency triggers because NHS guidance requires emergency care for an under-five who is having a seizure.",
+          "resolution": "Added the emergency criterion for a child under five."
+        },
+        {
+          "text": "Step 5: Call immediately for persistent unresponsiveness before assessing breathing, as RCUK states 'Call 999 for any unresponsive person.'",
+          "resolution": "Added a call before checking breathing for no response."
+        },
+        {
+          "text": "Step 9: Include airway opening before the five rescue breaths because both CPR links bypass this essential ventilation step.",
+          "resolution": "Added airway opening before rescue breaths."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "558f6e9040fb28b5",
+      "findings": [
+        {
+          "text": "Step 5: Open the airway before checking breathing after a seizure to avoid mistaking airway obstruction for cardiac arrest (St John Primary Survey: “Keep the airway held open”).",
+          "resolution": "Added airway opening before the breathing check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0d3d672bd468d38c",
+      "findings": [
+        {
+          "text": "Step 5: Explicitly start CPR if the unresponsive person's breathing is uncertain, as RCUK states “If there is any doubt, assume cardiac arrest and start CPR.”",
+          "resolution": "Included uncertain breathing in the CPR criterion."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "14e186308a2e1499",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "14e186308a2e1499",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "af05ca3963ec9108",
+      "findings": [
+        {
+          "text": "Step 9: Readers sent here from step 5 miss its uncertain-breathing and gasping rule, as step 9 says only \"do not breathe normally\" (EN/RU), risking delayed rescue breaths and CPR (RCUK child: \"If you have any doubt whether breathing is normal, act as if it were not normal\").",
+          "resolution": "Treat gasping and uncertain breathing as abnormal in the water branch."
+        },
+        {
+          "text": "Step 9: An unresponsive, normally breathing person with suspected injury is excluded from the side position but gets no instruction to keep the airway open (EN/RU), risking airway obstruction (RCUK child: \"keep the airway open by continued head tilt, chin lift\"; RCUK first aid: \"Airway opening, if required, always has priority over in-line immobilisation\").",
+          "resolution": "Keep the airway open even after injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "af05ca3963ec9108",
+      "findings": [
+        {
+          "text": "Step 9 (EN/RU): Waiting for convulsions to stop can delay drowning resuscitation when breathing is absent, whereas RCUK Drowning requires retrieval as soon as possible.",
+          "resolution": "Distinguish suspected drowning from a supported face above water. Prioritise safe retrieval for suspected drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2b4c910db0122381",
+      "findings": [
+        {
+          "text": "Step 9: says to remove a possibly drowning person while still seizing and give 5 rescue breaths at once, but step 3 bans breaths during the seizure with no drowning exception, so breaths may be withheld (RCUK Drowning: 'immediately give five rescue breaths').",
+          "resolution": "Added the drowning exception and the safe retrieval rule before the general prohibition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2b4c910db0122381",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ceb9b60a517547be",
+      "findings": [
+        {
+          "text": "Step 9 (conflicts with step 3), EN and RU: step 9 says to retrieve a possibly drowning person without waiting for the seizure to end, then give 5 rescue breaths and CPR \"at once\" if unresponsive and not breathing normally, but does not say what to do if convulsions continue on land, while step 3 forbids mouth-to-mouth during convulsions, so the rescuer may give breaths during a seizure or wrongly delay drowning resuscitation. Evidence: CDC \"Don't give mouth-to-mouth breaths during the seizure\"; RCUK adult \"Once the seizure stops, assess breathing\"; RCUK drowning \"immediately give five rescue breaths, then begin standard CPR\" (does not address ongoing convulsions).",
+          "resolution": "Separate safe retrieval from breathing assessment. Follow the dispatcher if convulsions continue on land. Assess as soon as they stop. No mouth-to-mouth during convulsions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ceb9b60a517547be",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "34e05d892e5b9ace",
+      "findings": [
+        {
+          "text": "Step 3 (EN+RU): The instruction to give 5 initial rescue breaths is not limited to drowning or children, so on dry land it delays compressions for an adult in cardiac arrest and conflicts with the adult CPR route in step 5; evidence: RCUK Adult BLS \"Start chest compressions as soon as possible\", while \"immediately give five rescue breaths\" appears only under RCUK Drowning (paediatric BLS separately has \"Give five initial rescue breaths\").",
+          "resolution": "Removed the duplicate drowning sequence from the general step. The shortcut leads to the water branch."
+        },
+        {
+          "text": "Step 6 (EN+RU): The dry-land steps never say to turn a normally breathing, poorly responsive person onto their side, and step 6 only names another card without a link (step 9 has one), risking airway blockage or aspiration; evidence: NHS \"turn them on to their side after their convulsions stop\".",
+          "resolution": "Added recovery positioning and a direct link for the land branch."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "34e05d892e5b9ace",
+      "findings": [
+        {
+          "text": "Steps 3 and 9: Open and hold the airway before assessing breathing after retrieval, as St John specifies, to avoid mistaking airway obstruction for absent breathing.",
+          "resolution": "Concentrated post-retrieval actions in the water branch. Open the airway first."
+        },
+        {
+          "text": "Steps 3 and 9: Qualify 'Do not repeat the initial breaths' because RCUK requires five breaths on land if still unresponsive and not breathing, even after in-water breaths.",
+          "resolution": "The single initial set is on land."
+        },
+        {
+          "text": "Steps 5 and 9: Identify slow, laboured breathing and panting as abnormal because RCUK recognises these as cardiac arrest signs that rescuers may mistake for normal breathing.",
+          "resolution": "Added slow, laboured breathing and panting to both branches."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bbb0e6b4d4b71ddb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bbb0e6b4d4b71ddb",
+      "findings": []
     }
   ],
   "decision": null

@@ -148,7 +148,7 @@ def compare_with_commit(ref):
     sha = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options", ref + "^{commit}"],
                                   cwd=root, text=True).strip()
     files = ["Guides", "Guides.xcstrings", "DiscreetGuides.xcstrings", "GuideWithdrawals.json",
-             "StudySources.json", "GuideScenes.json"]
+             "StudySources.json", "GuideScenes.json", "GuideBrowser.xcstrings"]
     # Older revisions do not have the digital warning catalog.
     if subprocess.check_output(["git", "ls-tree", sha, "--", "DigitalSafety.xcstrings"], cwd=RESOURCES):
         files.append("DigitalSafety.xcstrings")

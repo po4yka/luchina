@@ -153,7 +153,7 @@
   },
   "cpr-adult": {
     "version": 2,
-    "content": "541371e7e8d9a996",
+    "content": "fc3afcc6bf15e6dd",
     "steps": [
       ["pair", "The helper kneels beside the adult, touches both shoulders and watches for a reply.", "Pause at the touch and find both hands on the shoulders. The adult does not move by themselves."],
       ["pair", "The helper calls, turns on the speaker, puts the phone down and checks the breathing.", "Find the phone beside the head while both hands of the helper hold the head."],
@@ -242,7 +242,7 @@
   },
   "febrile-seizure": {
     "version": 1,
-    "content": "2b104f481f90b205",
+    "content": "d5614060ee50fd43",
     "steps": [
       ["decision", "First seizure or breathing problem", "Text first. Find immediate help without waiting for the duration limit."],
       ["home", "Hard objects move away and a soft layer protects the head.", "Check that the helper does not restrain the child or put anything in the mouth."],
@@ -360,10 +360,12 @@
   },
   "hypothermia": {
     "version": 1,
-    "content": "d4b78cfeea710722",
+    "content": "f0878d096a55f0ba",
     "steps": [
       ["body", "The cold exposure view isolates the listed signs, including persistent shivering and drowsiness. Any single sign or lack of response reveals the emergency call.", "Compare drowsiness alone with persistent shivering and lack of response. Check that all three examples show the same call option."],
-      ["decision", "In the absence of a response, normal breathing reveals the recovery guide. Abnormal breathing reveals age-specific CPR regardless of appearance. Warmth stays visible until a response or medical help arrives.", "Switch breathing only in the unresponsive view. Trace the CPR path to either endpoint and check that appearance alone never ends it."],
+      ["decision", "Check response and breathing. Keep the airway open. Identify who needs initial breaths.", "Text first. Compare normal breathing, gasps and failed breaths. Find the shortcut for each result."],
+      ["decision", "Chest compressions for each age", "Text first. Follow the two compression links. Do not repeat the initial breaths."],
+      ["decision", "AED use during CPR", "Text first. Check pad separation, the pause and the immediate return to compressions."],
       ["body", "The infant view separates cold skin, limpness, unusual quietness with sleepiness, refusal to feed and bright red cold skin. Each case reveals the emergency call.", "Compare refusal to feed alone with unusual quietness and sleepiness together. Locate the call option in each view."],
       ["pair", "The helper moves the person promptly and gently to a warm room. Only when no warm room is available does the route lead to shelter from wind.", "Remove the warm room from the example and rotate around the alternate shelter. Locate where the assisted path leaves the wind."],
       ["supplies", "Wet clothing moves aside. Blankets, a sleeping bag or dry towels cover the figure and head.", "Compare the blanket and sleeping bag views from above. Check the head after the wet layers leave."],
@@ -542,7 +544,7 @@
   },
   "sudden-confusion": {
     "version": 1,
-    "content": "7881d761f104ec58",
+    "content": "85f6a5d15c8a5318",
     "steps": [
       ["decision", "Possible carbon monoxide", "Text first. Place the call outdoors when exposure is possible."],
       ["decision", "Reduced response", "Text first. Distinguish trauma and abnormal breathing before side positioning."],
@@ -554,7 +556,7 @@
   },
   "swallowed-battery-magnet": {
     "version": 1,
-    "content": "4aeaa9a1c91816f6",
+    "content": "2cb276253101e194",
     "steps": [
       ["decision", "A suspected swallowed battery or magnet", "Text first. Find immediate hospital care even without symptoms."],
       ["decision", "A possible button battery", "Text first. Identify what the hospital must learn immediately."],
@@ -655,7 +657,7 @@
   },
   "fell-through-ice": {
     "version": 2,
-    "content": "d1d88d3cb921a03f",
+    "content": "82f3f7724708f87c",
     "steps": [
       ["communication", "The person in the hole holds the edge and controls breathing. From shore a witness calls immediately with the location or shouts if the call fails. Separate paths cover self-rescue and care after exit.", "Switch between a pet and a person. Keep the witness off the ice and out of the water. Check the separate entries to steps 6 and 10."],
       ["pair", "From the shore the caller shouts. The person in the hole first controls the breathing, holds the edge of the ice, kicks and slides out flat to the side from which they came. The back float is the second choice.", "Compare the way out over the edge with the back float. The caller stays on land, nobody stands on the ice and the float appears only after the way out does not work."],
@@ -744,7 +746,7 @@
   },
   "person-in-water": {
     "version": 2,
-    "content": "223e867caa33d55f",
+    "content": "751ae67426e0e982",
     "steps": [
       ["communication", "A witness stays on the bank or pier and calls immediately with the exact location. Without a signal the witness shouts and continues. A separate entry covers a person already out.", "Use the water-level view to check the location and the dry position of the witness. Follow the direct path to the response and breathing check."],
       ["body", "A call from shore directs a back float with arms and legs apart. Once breathing settles, the person can call for help or swim to reachable safety.", "Keep the exit visible but breathing unsettled. Check that the person still floats. Remove the exit and verify that no swim or standing position appears."],
@@ -940,7 +942,7 @@
   },
   "smoke-inhalation": {
     "version": 1,
-    "content": "e5aa5b1e303694fd",
+    "content": "8f96954c2e469a77",
     "steps": [
       ["decision", "A person has breathed fire smoke.", "Text first. Locate safe fresh air and the criteria for an immediate call. Do not send a rescuer into smoke."],
       ["decision", "A person does not respond.", "Text first. Find the call and breathing check. No diagram can confirm normal breathing."],
@@ -1022,7 +1024,7 @@
   },
   "swept-downstream": {
     "version": 2,
-    "content": "fab28869190a30b5",
+    "content": "e97e545567773ebb",
     "steps": [
       ["terrain", "A person floats on the back with the feet up and downstream.", "Compare the feet with the current markers from above. Check face and foot clearance at water level."],
       ["decision", "Look ahead.", "Text first. Avoid trees, tangles of branches and rocks. In cold water, float until the initial shock passes and you can control your breathing. Once you can control your breathing, shout for help. Use your arms and legs to reach a clear, safe exit. Only if the current forces you into tangled roots or branches and you cannot avoid them, roll onto your stomach, keep your feet up, swim headfirst downstream towards a low point and pull yourself up over it quickly to avoid being trapped underneath. In cold water, if no safe exit is within reach, keep floating, avoid obstacles and save energy and body heat while you wait for rescue."],
@@ -1033,7 +1035,7 @@
   },
   "river-rescue": {
     "version": 2,
-    "content": "9f4df035d3c74c5a",
+    "content": "8fa4ebe368548e15",
     "steps": [
       ["communication", "One witness watches the person in the current. A second witness calls from the bank.", "Follow the gaze of the observer. Both witnesses stay on dry ground. A phone movement does not prove a connection."],
       ["communication", "Shout for help.", "Text first. Call out to the person to float on their back with their feet up and pointing downstream. Tell them not to stand in the current."],

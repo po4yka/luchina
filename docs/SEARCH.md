@@ -52,6 +52,8 @@ An optional `exact` array gives whole queries for one guide. The app ignores cas
 
 An exact match selects the same guide in the list, in question suggestions and in subject detection. An unavailable urgent guide gives the regional call if there is one. An unavailable nonurgent guide or a missing call gives no guide for that exact query. A situation filter in Extreme weather has no effect on search.
 
+For first aid, a unique exact name can select the guide before general ranking. For an explicit electric shock with absent breathing, show electrical safety before CPR, including for a child. Otherwise, a child or infant with an explicit report of absent breathing needs the child CPR guide even if the choking guide is hidden. Use the same route for search, related questions and urgent answers. If the CPR guide is unavailable, show the emergency call if the region has a verified number. Otherwise report that the guide is unavailable. Never substitute adult CPR.
+
 ### Fire and smoke
 
 Keep separate entries for a burning vehicle and a wildfire around a vehicle,

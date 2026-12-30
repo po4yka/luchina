@@ -1,0 +1,374 @@
+{
+  "format": 1,
+  "id": "difficulty-breathing",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "breath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "allergy": {
+      "title": "Anaphylaxis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "region": "GB",
+      "published": "2023-06-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nlm": {
+      "title": "Choking - adult or child over 1 year",
+      "publisher": "MedlinePlus, US National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/000047.htm",
+      "region": "US",
+      "published": "2026-02-17",
+      "checked": "2026-12-26",
+      "license": "Copyright A.D.A.M. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "second": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "allergy",
+      "quote": "symptoms have not improved after 5 minutes"
+    },
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "child",
+      "quote": "CPR instructions with 5 initial rescue breaths"
+    },
+    "blows": {
+      "amount": 5,
+      "unit": "count",
+      "source": "child",
+      "quote": "up to 5 back blows"
+    },
+    "thrusts": {
+      "amount": 5,
+      "unit": "count",
+      "source": "child",
+      "quote": "up to 5 chest/abdominal thrusts"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
+    },
+    "infant": {
+      "amount": 1,
+      "unit": "year",
+      "source": "child",
+      "quote": "children older than 1 year"
+    },
+    "compressions": {
+      "amount": 30,
+      "unit": "count",
+      "source": "child",
+      "quote": "ratio of 30:2"
+    },
+    "breaths": {
+      "amount": 2,
+      "unit": "count",
+      "source": "child",
+      "quote": "ratio of 30:2"
+    },
+    "trained-compressions": {
+      "amount": 15,
+      "unit": "count",
+      "source": "child",
+      "quote": "ratio of 15:2"
+    }
+  },
+  "title": {
+    "en": "Severe difficulty breathing",
+    "ru": "Человеку трудно дышать"
+  },
+  "scope": {
+    "en": "For sudden or severe breathlessness. You do not need to know the cause.",
+    "ru": "При внезапной или сильной одышке. Причину знать не обязательно."
+  },
+  "terms": {
+    "en": "shortness of breath breathless gasping blue lips cannot speak",
+    "ru": "одышка задыхается хватает воздух синеют губы не может говорить"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Make sure it is safe to approach. Check response. No response? Call now on speaker. Open the airway, check breathing for no more than {check} seconds and start CPR immediately if unresponsive with abnormal or uncertain breathing. For any child or infant needing CPR, including after choking, start with {first-breaths} rescue breaths. After these attempts or if you cannot give breaths, start compressions now. Call an ambulance for suspected anaphylaxis. Suddenly unable to speak, cough or, for a baby or small child, cry aloud, especially while eating? Suspect choking and give choking first aid at once. Have a helper call.\n\nCall an ambulance now for very fast breathing, any severe breathing difficulty, pale, blue or grey lips, tongue or skin, throat tightness, trouble swallowing, sudden swelling of the lips, mouth, tongue or throat or if the person gasps, cannot get words out, has a heavy or tight chest, becomes confused, suddenly drowsy or dizzy. Do not drive yourself. Also call for pain spreading to an arm, back, neck or jaw, or a child grunting or sucking in below the ribs. For other new breathlessness seek urgent medical advice. Call immediately for any child struggling to breathe, going floppy or responding poorly.",
+        "ru": "Подходите только если это безопасно. Проверьте реакцию. Нет реакции? Сразу звоните по громкой связи. Откройте дыхательные пути и проверяйте дыхание не дольше {check} секунд. Если реакции нет, а дыхание ненормальное или под сомнением, сразу начинайте СЛР. У любого ребёнка или младенца, которому нужна СЛР, в том числе при потере сознания после удушья, начните с {first-breaths} спасательных вдохов. После этих попыток или если не можете сделать вдохи, сразу начинайте нажатия. При подозрении на анафилаксию вызывайте скорую. Внезапно не может говорить или кашлять, а младенец или маленький ребёнок не может громко плакать, особенно во время еды? Возможно, подавился. Немедленно начните помощь при удушье. Попросите помощника позвонить.\n\nСразу вызывайте скорую при очень частом дыхании, любом тяжёлом нарушении дыхания, если губы, язык или кожа побледнели, посинели или посерели, при сжатии горла, трудностях с глотанием, внезапном отёке губ, рта, языка или горла или если человек хватает воздух, не может говорить, чувствует тяжесть или сжатие в груди, сознание спутано, внезапно возникли сонливость или головокружение. Не садитесь за руль сами. Также вызывайте скорую, если боль отдаёт в руку, спину, шею или челюсть либо ребёнок стонет при дыхании или втягивает живот под рёбрами. При иной новой одышке срочно обратитесь к врачу. Если ребёнок с трудом дышит, обмяк или слабо реагирует, сразу вызывайте скорую."
+      },
+      "support": [
+        {
+          "source": "breath",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "aid",
+          "passage": "Adult choking"
+        },
+        {
+          "source": "allergy",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "aid",
+          "passage": "Structured approach to first aid"
+        }
+      ],
+      "links": [
+        {
+          "guide": "choking",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Choking: adult or child",
+            "ru": "Подавился взрослый или ребёнок"
+          }
+        },
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Choking: infant",
+            "ru": "Подавился младенец"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child or infant after initial breaths or if unable to give them",
+            "ru": "Ребёнок или младенец после начальных вдохов или если они невозможны"
+          }
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "Choking, conscious, age {infant} year or older",
+            "ru": "Подавился, в сознании, от {infant} года"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Choking, conscious infant under {infant} year",
+            "ru": "Подавился младенец до {infant} года, в сознании"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "No response",
+            "ru": "Нет реакции"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the dispatcher about sudden throat swelling, asthma or food stuck in the airway. Follow the instructions for that emergency immediately. Suspect anaphylaxis if breathing suddenly becomes difficult after exposure to an allergen such as food or an insect sting. For suspected anaphylaxis help the person immediately use their own adrenaline auto-injector if available. Follow the device instructions. Inject into the outer thigh. If trained, you can give the injection. In anaphylaxis lie down. If breathing is difficult sit up slowly with legs extended. If pregnant lie on your left side. Do not stand or walk even if better. For asthma help them use their own reliever inhaler now. If anaphylaxis signs persist {second} minutes after the first injection, use a second auto-injector if available.",
+        "ru": "Скажите оператору, если внезапно отекло горло, у человека астма или он подавился едой. Сразу действуйте по инструкции для этого случая. Если после контакта с аллергеном, например после еды или укуса насекомого, внезапно стало трудно дышать, возможна анафилаксия. При подозрении на анафилаксию сразу помогите человеку применить его автоинъектор с адреналином, если он есть. Следуйте инструкции к устройству. Место укола — наружная сторона бедра. Если вы обучены, можете сделать укол сами. При анафилаксии лягте. Если трудно дышать, медленно сядьте, вытянув ноги. При беременности лягте на левый бок. Не вставайте и не ходите даже при улучшении. При астме сразу помогите применить собственный ингалятор для снятия приступа. Если через {second} минут после первого укола признаки анафилаксии сохраняются, используйте второй автоинъектор, если он есть."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Asthma, anaphylaxis and choking"
+        },
+        {
+          "source": "allergy",
+          "passage": "What to do"
+        },
+        {
+          "source": "aid",
+          "passage": "Asthma"
+        },
+        {
+          "source": "allergy",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "aid",
+          "passage": "Anaphylaxis"
+        }
+      ],
+      "links": [
+        {
+          "guide": "allergic-reaction",
+          "version": 3,
+          "step": 1,
+          "label": {
+            "en": "Severe allergic reaction",
+            "ru": "Тяжёлая аллергическая реакция"
+          }
+        },
+        {
+          "guide": "asthma-attack",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Asthma attack",
+            "ru": "Приступ астмы"
+          }
+        },
+        {
+          "guide": "heart-attack",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Chest pain or heart attack",
+            "ru": "Боль в груди или инфаркт"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response? Call an ambulance now on speaker. Open the airway and check breathing for no more than {check} seconds. Gasping is abnormal. If the person stops responding and breathing is not normal, start CPR now. For an adult start chest compressions immediately. Follow the dispatcher. If unresponsive and you are unsure about breathing, start CPR. If breathing normally, keep the airway open and keep watching breathing. If unresponsive but breathing normally and not injured, turn the person onto their side. When starting CPR on a child or infant, give {first-breaths} initial rescue breaths. After these attempts or if unable to give breaths, start compressions immediately. Do not repeat the initial set. Continue with {compressions} compressions and {breaths} breaths per cycle. Use {trained-compressions} compressions per cycle if specifically trained in child CPR. If unable to give breaths, keep compressing. For anyone needing CPR attach an AED as soon as available and follow its instructions.",
+        "ru": "Нет реакции? Сразу вызывайте скорую по громкой связи. Откройте дыхательные пути и проверяйте дыхание не дольше {check} секунд. Редкие судорожные вздохи ненормальны. Если человек перестал реагировать и не дышит нормально, сразу начинайте СЛР. У взрослого сразу начните нажатия на грудную клетку. Слушайте оператора. Если нет реакции и вы сомневаетесь в нормальном дыхании, начинайте СЛР. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Если человек не реагирует, но дышит нормально и травмы нет, поверните его на бок. В начале СЛР ребёнку или младенцу сделайте {first-breaths} спасательных вдохов. После этих попыток или если вдохи невозможны, сразу начинайте нажатия. Не повторяйте начальную серию. Продолжайте циклами по {compressions} нажатий и {breaths} вдоха. Если специально обучены детской СЛР, делайте по {trained-compressions} нажатий за цикл. Если вдохи невозможны, продолжайте нажатия. При СЛР в любом возрасте как можно скорее подключите автоматический наружный дефибриллятор и следуйте его указаниям."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "adult",
+          "passage": "Use of an automated external defibrillator"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Child or infant before initial breaths",
+            "ru": "Ребёнок или младенец до начальных вдохов"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child or infant after initial breaths or if unable to give them",
+            "ru": "Ребёнок или младенец после начальных вдохов или если они невозможны"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only for a choking adult or child aged {infant} year or older. Send a helper to call. For a child call immediately on speaker without delaying care. If coughing strongly, encourage coughing. If conscious but unable to cough well, lean the person forward with chest supported. Give up to {blows} sharp blows between the shoulder blades with the heel of your hand. If ineffective, stand or kneel behind. For pregnancy or obesity give up to {thrusts} chest thrusts, pulling back at the middle of the breastbone. Otherwise put your fist between the navel and breastbone, grasp it with your other hand and pull in and upwards, up to {thrusts} times. If not relieved, call now if nobody has called and alternate the series. Check after each action. Stop if the object comes out, effective coughing or normal breathing resumes, a child breathes loudly or cries, or the person loses consciousness. Never sweep blindly. Remove an object from a child’s mouth in one sweep only if clearly visible and easy to reach. If unresponsive, ensure emergency services have been called and start CPR immediately. For children start with {first-breaths} rescue breaths, then compressions. If unable to give breaths, start compressions now. Get medical assessment after thrusts.",
+        "ru": "Только если подавился взрослый или ребёнок от {infant} года. Попросите помощника вызвать скорую. Для ребёнка сразу звоните по громкой связи, не прерывая помощь. При сильном кашле поощряйте кашель. Если человек в сознании, но кашель слабый или невозможен, наклоните его вперёд, поддерживая грудь. Нанесите основанием ладони до {blows} резких ударов между лопатками. Не помогло? Встаньте сзади, при необходимости на колени. При беременности или ожирении сделайте до {thrusts} толчков в грудь, потянув кулак на себя с середины грудины. В остальных случаях положите кулак между пупком и грудиной, обхватите его второй рукой и сделайте до {thrusts} толчков внутрь и вверх. Если не помогло, сразу вызовите скорую, если ещё не вызвали, и чередуйте серии. Проверяйте после каждого действия. Остановитесь, если предмет вышел, вернулись сильный кашель или нормальное дыхание, ребёнок громко задышал или заплакал либо человек потерял сознание. Не ищите предмет пальцем вслепую. Уберите предмет изо рта ребёнка одним движением, только если его хорошо видно и легко достать. Если нет реакции, убедитесь, что скорую вызвали, и немедленно начните СЛР. Детям сначала сделайте {first-breaths} спасательных вдохов, затем нажатия. Если вдохи невозможны, сразу начинайте нажатия. После толчков нужен осмотр врача."
+      },
+      "support": [
+        {
+          "source": "nlm",
+          "passage": "For pregnant or obese people"
+        },
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        },
+        {
+          "source": "child",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only for a choking infant under {infant} year old. Have someone call emergency services immediately or call on speaker without delaying care. Encourage effective coughing. If the infant is conscious but cannot cough well, sit down and lay the infant face down on your forearm, resting on your leg. Support the head and neck, with the head lower than the chest if you can. Give up to {blows} sharp blows between the shoulder blades with the heel of your hand. Check after each blow. Stop if the object is out or the infant coughs well, cries or breathes loudly. If blows do not help and the infant is still conscious, lay the infant face up on your knees, with the head lower than the body. Put your hands around the chest and both thumbs on the lower half of the breastbone. Give up to {thrusts} sharp thrusts. Check after each; stop if the object is out or the infant coughs well, cries or breathes loudly. Stop as soon as effective coughing, loud breathing or crying returns. While the infant is conscious, alternate up to {blows} back blows and up to {thrusts} chest thrusts until the airway is clear. Do not give abdominal thrusts to an infant. Do not search the mouth blindly with a finger: remove the object with one movement, only if you clearly see it and can grasp it easily. If unresponsive, start CPR with {first-breaths} rescue breaths, then compressions. If breaths are impossible, start compressions now. Get medical assessment after thrusts.",
+        "ru": "Только если подавился младенец до {infant} года. Попросите вызвать скорую или сразу звоните по громкой связи, не прерывая помощь. Не мешайте сильному кашлю. Младенец в сознании, но хорошо кашлять не может: сядьте, положите его лицом вниз на предплечье, опёртое о ногу. Поддержите голову и шею, по возможности голова ниже груди. Основанием ладони резко ударьте между лопатками, до {blows} раз, проверяя после каждого. Стоп, если предмет вышел, младенец хорошо кашляет, плачет или громко дышит. Если удары не помогли, а младенец в сознании, положите его к себе на колени лицом вверх, головой ниже туловища. Обхватите грудную клетку и поставьте большие пальцы на нижнюю половину грудины. Резко надавите до {thrusts} раз. После каждого толчка проверяйте. Остановитесь, если предмет вышел или младенец хорошо кашляет, плачет или громко дышит. Остановитесь, как только младенец начнёт хорошо кашлять, громко дышать или плакать. Пока младенец в сознании, чередуйте до {blows} ударов по спине и до {thrusts} толчков в грудь, пока дыхательные пути не освободятся. Младенцу нельзя толкать в живот. Не ищите предмет во рту пальцем вслепую. Уберите его одним движением, только если хорошо видите и легко можете захватить. Если нет реакции, начните СЛР с {first-breaths} спасательных вдохов, затем нажатия. Если вдохи невозможны, сразу начинайте нажатия. После толчков нужен осмотр врача."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        }
+      ]
+    }
+  ]
+}

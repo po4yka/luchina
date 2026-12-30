@@ -58,6 +58,24 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         #expect(!moldova.helplines(for: "car-tracking").contains { $0.digits == "116111" })
     }
 
+    @Test func firstAidIncludesEveryHealthGuideAndOnlyVisibleLinks() throws {
+        let app = AppLocale(language: .russian, region: "001")
+        let full = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let catalog = Guide.catalog(app, library: full)
+        let sections = FirstAidSection.sections(in: catalog)
+        let ids = sections.flatMap { $0.cards.map(\.id) }
+        #expect(sections.count == 11)
+        #expect(ids.count == Set(ids).count)
+        #expect(Set(ids) == FirstAidSection.identifiers)
+        #expect(Set(ids).isSuperset(of: ["child-danger", "newborn-ill", "fall-alone", "hot-car"]))
+        let topics = GuideTopics(catalog)
+        #expect(Set((topics[.health] + topics[.injuries]).map(\.id)).isSubset(of: Set(ids)))
+        #expect(FirstAidSection.sections(in: []).isEmpty)
+        let partial = FirstAidSection.sections(in: catalog.filter { $0.id == "child-fever" })
+        #expect(partial.map(\.id) == ["children"])
+        #expect(partial.first?.cards.map(\.id) == ["child-fever"])
+    }
+
     @Test func familyCoverage() {
         let groups = GuideTopics.membership.filter { $0.value.contains(.family) }
         #expect(groups.count == 45)
@@ -142,7 +160,7 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let index = GuideTopics(Guide.catalog(AppLocale(language: .english, region: "001"), library: library))
         let guides = index[.psychology]
-        let crisis = ["suicidal-thoughts", "suicide-concern", "self-harm-risk"]
+        let crisis = ["suicidal-thoughts", "suicide-concern", "self-harm-risk", "suicide-risk"]
         for id in crisis {
             #expect(guides.contains { $0.id == id && $0.discreet && $0.medical && !$0.showsViolenceNotice })
         }
