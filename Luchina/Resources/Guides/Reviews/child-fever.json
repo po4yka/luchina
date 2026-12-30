@@ -1,5 +1,5 @@
 {
-  "content": "1dcbe16320215222",
+  "content": "02b7db353a46b9ef",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -305,6 +305,166 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
+      "content": "9ca517aecf233d6a",
+      "findings": [
+        {
+          "text": "Step 1: Breathing difficulty lacks recognizable examples. Add grunting and the abdomen pulling in below the ribs.",
+          "resolution": "Step 1 includes grunting and retractions. The NHS under-five emergency list also covers swelling that interferes with speech or swallowing."
+        },
+        {
+          "text": "Step 2: The NHS passages give different escalation routes for measured infant fever. Identify the stricter under-5 emergency guidance as the basis and distinguish suspected fever requiring urgent advice.",
+          "resolution": "Step 2 uses the more urgent NHS under-five route for measured infant fever. Suspected fever at these ages needs urgent advice."
+        },
+        {
+          "text": "Step 3: Bright light narrows the NHS warning about sensitivity to light. Use discomfort with light in both languages.",
+          "resolution": "Step 3 uses discomfort with light without a brightness limit, as in NHS Fever."
+        },
+        {
+          "text": "Step 4: English treats any lip or tongue colour change as an emergency. Specify blue, grey or unusually pale, matching Russian and the NHS.",
+          "resolution": "Step 4 lists the specific colour changes and the palms and soles to check, following the NHS."
+        },
+        {
+          "text": "Step 4: Colour changes can be difficult to detect on darker skin. Add a check of palms and soles.",
+          "resolution": "Step 4 lists the specific colour changes and the palms and soles to check, following the NHS."
+        },
+        {
+          "text": "Step 5: Calling for every suspected seizure at every age exceeds the supplied criteria and conflicts with the seizure guide. Distinguish any active seizure under 5 from the specific emergency criteria for older children.",
+          "resolution": "Steps 3 and 5 distinguish first seizures, seizures under five and the NHS duration, recurrence and one-sided stiffness with jerking criteria."
+        },
+        {
+          "text": "Steps 5–6: Opening another guide precedes immediate seizure protection. Put head protection, clearing hazards, avoiding movement or restraint and keeping objects out of the mouth before navigation.",
+          "resolution": "Steps 5–7 put timing, head protection, clearing hazards and the restriction on moving before navigation. The first seizure needs a hospital check and each seizure needs advice."
+        },
+        {
+          "text": "Step 6: Post-seizure care omits checking for airway obstruction and continued breathing monitoring. Add both and direct caregivers to follow emergency dispatcher instructions for CPR.",
+          "resolution": "Step 6 distinguishes poor response with normal breathing from arrest and retains airway monitoring and the trauma exception from RCUK."
+        },
+        {
+          "text": "Step 7: Reduced urine is treated only as urgent. For children under 5, distinguish no urine for 12 hours as an emergency.",
+          "resolution": "Steps 3–4 include fainting, skin temperature, clamminess, shivering, unusual cries and 12 hours without urine from the NHS under-five list."
+        },
+        {
+          "text": "Step 8: Specify the top of the armpit and repeat the measurement after a few minutes if the child was just bathed or wrapped in blankets.",
+          "resolution": "Step 9 uses the top of the armpit and includes the NHS pause after a bath or wrapping."
+        },
+        {
+          "text": "Step 11: The NHS ibuprofen exclusions for children under 3 months or weighing under 5 kg are missing. State them explicitly and retain local product restrictions.",
+          "resolution": "Step 12 states the UK age, weight and illness exclusions for ibuprofen. The US rule separately requires the child's doctor to direct use below six months."
+        },
+        {
+          "text": "Step 11: The US source advises against ibuprofen under 6 months unless directed by the child's doctor. Distinguish this regional restriction from UK guidance.",
+          "resolution": "Step 12 states the UK age, weight and illness exclusions for ibuprofen. The US rule separately requires the child's doctor to direct use below six months."
+        },
+        {
+          "text": "Step 12: Generic infant consultation omits the NHS prohibition on paracetamol under 2 months and the eligibility restrictions at 2–3 months. State the UK age, weight and gestational restrictions without dosing.",
+          "resolution": "Step 13 follows the NHS minimum age and conditions for infants aged two to three months. A doctor must advise on any infant."
+        },
+        {
+          "text": "Step 12: The warning against alternating medicines does not address simultaneous use. Say to use one medicine at a time unless a clinician advises otherwise.",
+          "resolution": "Steps 12–13 restrict use to discomfort, refer selection to a pharmacist and cover combined or alternating treatment and the NHS three-day review limit. No dose is inferred."
+        },
+        {
+          "text": "Step 12: The NHS paracetamol passage requires professional advice before continuing beyond 3 days. Add this limit so caregivers do not wait for the 5-day fever threshold.",
+          "resolution": "Steps 12–13 restrict use to discomfort, refer selection to a pharmacist and cover combined or alternating treatment and the NHS three-day review limit. No dose is inferred."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "45d7da65fb9d5942",
+      "findings": [
+        {
+          "text": "Step 4 omits weak or high-pitched crying, clammy skin and shivering as independent emergency signs in children under 5. Include them alongside continuous crying.",
+          "resolution": "Steps 3–4 include fainting, skin temperature, clamminess, shivering, unusual cries and 12 hours without urine from the NHS under-five list."
+        },
+        {
+          "text": "Steps 5–6 omit the instruction to avoid moving a child during a seizure unless in danger. Include it with the immediate protective actions.",
+          "resolution": "Steps 5–7 put timing, head protection, clearing hazards and the restriction on moving before navigation. The first seizure needs a hospital check and each seizure needs advice."
+        },
+        {
+          "text": "Step 6 limits recovery positioning to complete unresponsiveness. Include reduced responsiveness with normal breathing, unless trauma is suspected.",
+          "resolution": "Step 6 distinguishes poor response with normal breathing from arrest and retains airway monitoring and the trauma exception from RCUK."
+        },
+        {
+          "text": "Steps 12–13 omit the indication for fever medicines. Specify distress or discomfort and checking product suitability before use.",
+          "resolution": "Steps 12–13 restrict use to discomfort, refer selection to a pharmacist and cover combined or alternating treatment and the NHS three-day review limit. No dose is inferred."
+        },
+        {
+          "text": "Step 13 omits the NHS paracetamol eligibility conditions for babies aged 2–3 months. State that they must weigh over 4 kg and have been born after 37 weeks of pregnancy.",
+          "resolution": "Step 13 follows the NHS minimum age and conditions for infants aged two to three months. A doctor must advise on any infant."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "00895dfff1bc8142",
+      "findings": [
+        {
+          "text": "Steps 3–5: A repeat seizure in a child under 5 requires immediate emergency help, but the first seizure warning mentions only a first seizure. Include any ongoing seizure under 5 at the first warning.",
+          "resolution": "Steps 3 and 5 distinguish first seizures, seizures under five and the NHS duration, recurrence and one-sided stiffness with jerking criteria."
+        },
+        {
+          "text": "Step 4: For children under 5, cold skin and fainting independently require emergency help. Add both signs rather than limiting coldness to unusually cold hands and feet.",
+          "resolution": "Steps 3–4 include fainting, skin temperature, clamminess, shivering, unusual cries and 12 hours without urine from the NHS under-five list."
+        },
+        {
+          "text": "Step 12: The English asthma wording can imply that ibuprofen treats asthma. State that a child with asthma must not receive ibuprofen unless a doctor recommends it.",
+          "resolution": "Step 12 states the UK age, weight and illness exclusions for ibuprofen. The US rule separately requires the child's doctor to direct use below six months."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ab842665e80703c5",
+      "findings": [
+        {
+          "text": "Step 1: Both languages omit the under-5 emergency sign of swollen lips, tongue or throat with difficulty swallowing or speaking. Add it to the immediate call criteria.",
+          "resolution": "Step 1 includes grunting and retractions. The NHS under-five emergency list also covers swelling that interferes with speech or swallowing."
+        },
+        {
+          "text": "Step 5: One-sided jerking alone replaces the NHS criterion of stiffness and twitching on one side. Restore both signs to match the seizure guide.",
+          "resolution": "Steps 3 and 5 distinguish first seizures, seizures under five and the NHS duration, recurrence and one-sided stiffness with jerking criteria."
+        },
+        {
+          "text": "Steps 5–7: A recurrent seizure without emergency signs can lead directly to routine fever care. Advise medical assessment after any seizure and hospital assessment after the first.",
+          "resolution": "Steps 5–7 put timing, head protection, clearing hazards and the restriction on moving before navigation. The first seizure needs a hospital check and each seizure needs advice."
+        },
+        {
+          "text": "Step 12: The UK ibuprofen age and weight restrictions appear universal, and the US exception does not explicitly name ibuprofen. Identify the UK limits and state that US guidance prohibits ibuprofen under 6 months unless the child's doctor directs its use.",
+          "resolution": "Step 12 states the UK age, weight and illness exclusions for ibuprofen. The US rule separately requires the child's doctor to direct use below six months."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0c0b48b990454aa2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0c0b48b990454aa2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
       "content": "300f2646a25c18e7",
       "findings": [
         {
@@ -551,6 +711,51 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "1dcbe16320215222",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5942b49d0e7a414f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5942b49d0e7a414f",
+      "findings": [
+        {
+          "text": "Step 5: Add an immediate ambulance call for serious injury during a seizure or a seizure lasting longer than usual, as NHS seizure guidance requires.",
+          "resolution": "Added both reasons to call."
+        },
+        {
+          "text": "Step 10: Withhold food and drink after a seizure until full recovery to prevent aspiration, as NHS seizure guidance specifies.",
+          "resolution": "Added the recovery condition before oral intake and on the seizure step."
+        },
+        {
+          "text": "Step 13: Separate the prohibition on simultaneous use from medically advised alternation because NHS states “Do not give ibuprofen and paracetamol at the same time.”",
+          "resolution": "Separated simultaneous use and medically directed alternation."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "02b7db353a46b9ef",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "02b7db353a46b9ef",
       "findings": []
     }
   ],

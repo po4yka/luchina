@@ -52,6 +52,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "seizure": {
+      "title": "What to do if someone has a seizure (fit)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/",
+      "region": "GB",
+      "published": "2023-12-19",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -78,6 +87,12 @@
       "unit": "year",
       "source": "ill",
       "quote": "A baby or child under 5 years old"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
     }
   },
   "title": {
@@ -95,8 +110,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call an ambulance now for a first seizure, breathing problems or age under {child} years. Time it, protect the head and remove hazards. Call if it continues for more than {seizure} minutes. Call immediately for jerking and stiffness on one side or a repeat within {day} hours.",
-        "ru": "Сразу вызывайте скорую при первых судорогах, проблемах с дыханием или возрасте до {child} лет. Засеките время, защитите голову, уберите опасные предметы. Если судороги длятся больше {seizure} минут, вызывайте скорую. При напряжении и подёргиваниях с одной стороны или повторе за {day} часа вызывайте скорую немедленно."
+        "en": "Call an ambulance now for a first seizure, breathing problems or age under {child} years. Time it, protect the head and remove hazards. Call if it continues for more than {seizure} minutes. Call immediately for jerking and stiffness on one side or a repeat within {day} hours. Also call now for serious injury or if the seizure lasts longer than usual for this child.",
+        "ru": "Сразу вызывайте скорую при первых судорогах, проблемах с дыханием или возрасте до {child} лет. Засеките время, защитите голову, уберите опасные предметы. Если судороги длятся больше {seizure} минут, вызывайте скорую. При напряжении и подёргиваниях с одной стороны или повторе за {day} часа вызывайте скорую немедленно. Также сразу вызывайте скорую при серьёзной травме или если приступ длится дольше обычного для этого ребёнка."
       },
       "support": [
         {
@@ -106,6 +121,10 @@
         {
           "source": "ill",
           "passage": "Immediate action required"
+        },
+        {
+          "source": "seizure",
+          "passage": "When to call an ambulance"
         }
       ],
       "timer": "seizure",
@@ -116,20 +135,24 @@
     },
     {
       "text": {
-        "en": "Protect the head with something soft. Clear dangerous objects away. Do not hold the child down, put anything in the mouth, undress them or use cold water. Do not move the child unless in danger.",
-        "ru": "Защитите голову чем-нибудь мягким. Уберите опасные предметы. Не удерживайте ребёнка, ничего не кладите в рот, не раздевайте и не охлаждайте холодной водой. Не перемещайте ребёнка, если ему ничто не угрожает."
+        "en": "Protect the head with something soft. Clear dangerous objects away. Do not hold the child down, put anything in the mouth, undress them or use cold water. Do not move the child unless in danger. Give nothing by mouth until fully recovered.",
+        "ru": "Защитите голову чем-нибудь мягким. Уберите опасные предметы. Не удерживайте ребёнка, ничего не кладите в рот, не раздевайте и не охлаждайте холодной водой. Не перемещайте ребёнка, если ему ничто не угрожает. До полного восстановления ничего не давайте через рот."
       },
       "support": [
         {
           "source": "febrile",
           "passage": "What to do during a febrile seizure"
+        },
+        {
+          "source": "seizure",
+          "passage": "Keep the person safe"
         }
       ]
     },
     {
       "text": {
-        "en": "After the seizure, check response. No response? Call emergency services immediately on speaker. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Only remove an easily reached visible obstruction. Never sweep blindly. Check breathing immediately. If unresponsive and breathing is abnormal, gasping or uncertain, start child CPR immediately. Follow the dispatcher. Note when the seizure stopped.",
-        "ru": "После судорог проверьте реакцию. Нет реакции? Сразу вызовите скорую по громкой связи. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Уберите только видимый предмет, который легко достать. Не ищите вслепую. Сразу проверьте дыхание. Если реакции нет, а дыхание ненормальное, есть только редкие судорожные вздохи или вы сомневаетесь, сразу начинайте детскую СЛР. Слушайте диспетчера. Запишите время окончания судорог."
+        "en": "After the seizure, check response. No response? Call emergency services immediately on speaker. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Only remove an easily reached visible obstruction. Never sweep blindly. Check breathing immediately for no more than {check} seconds. If unresponsive and breathing is abnormal, gasping or uncertain, start child CPR immediately. Follow the dispatcher. Note when the seizure stopped.",
+        "ru": "После судорог проверьте реакцию. Нет реакции? Сразу вызовите скорую по громкой связи. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Уберите только видимый предмет, который легко достать. Не ищите вслепую. Сразу проверьте дыхание. Тратьте на проверку не больше {check} секунд. Если реакции нет, а дыхание ненормальное, есть только редкие судорожные вздохи или вы сомневаетесь, сразу начинайте детскую СЛР. Слушайте диспетчера. Запишите время окончания судорог."
       },
       "support": [
         {
@@ -163,8 +186,8 @@
     },
     {
       "text": {
-        "en": "If breathing normally but hard to wake, call an ambulance immediately. Keep the airway open. Unless injury is suspected, cradle an infant with the head supported slightly lower than the body or turn an older child on their side. Monitor breathing continuously.",
-        "ru": "При нормальном дыхании, если трудно разбудить, сразу вызывайте скорую. Держите дыхательные пути открытыми. Если нет подозрения на травму, младенца держите на руках, поддерживая голову чуть ниже туловища, ребёнка постарше поверните на бок. Постоянно следите за дыханием."
+        "en": "If breathing normally but not fully conscious, call an ambulance immediately. Keep the airway open. Unless injury is suspected, cradle an infant with the head supported slightly lower than the body or turn an older child on their side. Monitor breathing continuously.",
+        "ru": "Если дыхание нормальное, но ребёнок не полностью пришёл в сознание, сразу вызывайте скорую. Держите дыхательные пути открытыми. Если нет подозрения на травму, младенца держите на руках, поддерживая голову чуть ниже туловища, ребёнка постарше поверните на бок. Постоянно следите за дыханием."
       },
       "support": [
         {
@@ -178,6 +201,10 @@
         {
           "source": "baby",
           "passage": "Recovery position for a baby"
+        },
+        {
+          "source": "seizure",
+          "passage": "When to call an ambulance"
         }
       ],
       "links": [

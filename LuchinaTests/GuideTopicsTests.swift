@@ -16,12 +16,23 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         #expect(sections.count == 11)
         #expect(ids.count == Set(ids).count)
         #expect(Set(ids) == FirstAidSection.identifiers)
+        #expect(Set(ids).isSuperset(of: ["child-danger", "newborn-ill", "fall-alone", "hot-car"]))
         let topics = GuideTopics(catalog)
         #expect(Set((topics[.health] + topics[.injuries]).map(\.id)).isSubset(of: Set(ids)))
         #expect(FirstAidSection.sections(in: []).isEmpty)
         let partial = FirstAidSection.sections(in: catalog.filter { $0.id == "child-fever" })
         #expect(partial.map(\.id) == ["children"])
         #expect(partial.first?.cards.map(\.id) == ["child-fever"])
+    }
+
+    @Test func familyCoverage() {
+        let groups = GuideTopics.membership.filter { $0.value.contains(.family) }
+        #expect(groups.count == 45)
+        #expect(groups.values.filter { $0.contains(.pet) }.count == 12)
+        #expect(groups["sudden-confusion"]?.contains(.older) == true)
+        #expect(groups["infant-feeding"]?.contains(.noPower) == true)
+        #expect(groups["child-support"]?.contains(.disability) == true)
+        #expect(GuideTopics.membership["older-fall"]?.contains(.injuries) == true)
     }
 
     @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
@@ -168,6 +179,10 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         #expect(library.withdrawals.contains("missing-child", 1))
         let corrected = try #require(library.guides.first { $0.id == "missing-child" })
         #expect(corrected.version > 1)
+        #expect(GuideSearch(app, library: library).find("пропал ребёнок").first?.id == corrected.id)
+        let recall = Data(#"{"format":1,"withdrawn":[{"id":"missing-child","versions":[1,\#(corrected.version)]}]}"#.utf8)
+        let revoked = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: recall)
+        #expect(GuideSearch(app, library: revoked).find("пропал ребёнок").first?.id == SearchTerms.call)
         let locked = GuideLibrary(files: appFiles, withdrawals: list)
         #expect(GuideSearch(app, library: locked).find("пропал ребёнок").first?.id == SearchTerms.call)
     }

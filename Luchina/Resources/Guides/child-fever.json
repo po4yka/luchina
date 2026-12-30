@@ -8,23 +8,59 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
-    "fever": {
-      "title": "High temperature (fever) in children",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/symptoms/fever-in-children/",
-      "region": "GB",
-      "published": "2024-01-03",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "febrile": {
       "title": "Febrile seizures",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/febrile-seizures/",
       "region": "GB",
       "published": "2026-11-26",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fever": {
+      "title": "High temperature (fever) in children",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fever-in-children/",
+      "region": "GB",
+      "published": "2024-01-03",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ibu": {
+      "title": "Ibuprofen for Fever and Pain",
+      "publisher": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "ill": {
+      "title": "When to get urgent medical help for babies and children under 5",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "region": "GB",
+      "published": "2026-08-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "para": {
+      "title": "Paracetamol for children",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/medicines/paracetamol-for-children/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "child": {
       "title": "Paediatric Life Support Guidelines 2025",
@@ -44,15 +80,6 @@
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "aid": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "baby": {
       "title": "How to put a baby in the recovery position",
       "publisher": "St John Ambulance",
@@ -61,15 +88,6 @@
       "published": "2025-04-28",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "ill": {
-      "title": "When to get urgent medical help for babies and children under 5",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
-      "region": "GB",
-      "published": "2026-08-06",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -115,6 +133,12 @@
       "source": "fever",
       "quote": "a high temperature that's lasted for 5 days or more"
     },
+    "aspirin": {
+      "amount": 16,
+      "unit": "year",
+      "source": "fever",
+      "quote": "do not give aspirin to children under 16 years of age"
+    },
     "paracetamol": {
       "amount": 2,
       "unit": "month",
@@ -132,12 +156,6 @@
       "unit": "kilogram",
       "source": "fever",
       "quote": "who is under 3 months, weighs under 5kg"
-    },
-    "aspirin": {
-      "amount": 16,
-      "unit": "year",
-      "source": "fever",
-      "quote": "do not give aspirin to children under 16 years of age"
     },
     "seizure": {
       "amount": 5,
@@ -157,12 +175,6 @@
       "source": "febrile",
       "quote": "for more than 1 hour after the seizure stops"
     },
-    "check": {
-      "amount": 10,
-      "unit": "second",
-      "source": "child",
-      "quote": "no longer than 10 s"
-    },
     "child": {
       "amount": 5,
       "unit": "year",
@@ -174,6 +186,42 @@
       "unit": "hour",
       "source": "ill",
       "quote": "has not had a pee in the past 12 hours"
+    },
+    "us": {
+      "amount": 6,
+      "unit": "month",
+      "source": "ibu",
+      "quote": "less than 6 months old unless your child’s doctor tells you to"
+    },
+    "days": {
+      "amount": 3,
+      "unit": "day",
+      "source": "para",
+      "quote": "more than 3 days without speaking to a doctor or pharmacist"
+    },
+    "baby": {
+      "amount": 3,
+      "unit": "month",
+      "source": "para",
+      "quote": "Babies aged 2 to 3 months old"
+    },
+    "kg": {
+      "amount": 4,
+      "unit": "kilogram",
+      "source": "para",
+      "quote": "weigh over 4kg"
+    },
+    "weeks": {
+      "amount": 37,
+      "unit": "count",
+      "source": "para",
+      "quote": "born after 37 weeks of pregnancy"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
     }
   },
   "title": {
@@ -181,8 +229,8 @@
     "ru": "Высокая температура у ребёнка"
   },
   "scope": {
-    "en": "For infants and children with a high temperature: {fever} °C or more, or you think that it is high.",
-    "ru": "Для младенцев и детей с высокой температурой: {fever} °C и выше или если вы думаете, что она высокая."
+    "en": "Children with a temperature of {fever} °C or more, or suspected fever.",
+    "ru": "У ребёнка {fever} °C и выше или вы подозреваете жар."
   },
   "terms": {
     "en": "fever temperature child baby infant hot rash meningitis paracetamol ibuprofen seizure thermometer armpit",
@@ -191,8 +239,8 @@
   "steps": [
     {
       "text": {
-        "en": "No response? Call emergency services on speaker now. During convulsions protect the head. Do not restrain or put anything in the mouth. As soon as convulsions stop, or immediately if none, check breathing as follows. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Check breathing for up to {check} seconds. If abnormal, gasping or uncertain, start child CPR immediately and follow the dispatcher. If unresponsive but breathing normally, keep the airway open and check breathing continuously. Call the emergency number if the child is hard to wake, confused or not responding as usual, not interested in breast or bottle feeding or usual activities, has a stiff neck, is bothered by light, or has a rash that does not fade under a pressed glass. Also call immediately if a child under {child} years has fainted, even if now awake.",
-        "ru": "Нет реакции? Сразу вызовите скорую по громкой связи. При судорогах защищайте голову. Не удерживайте ребёнка, ничего не кладите в рот. Сразу после судорог, а если их нет, то немедленно проверьте дыхание. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Проверяйте дыхание не дольше {check} секунд. При ненормальном дыхании, редких судорожных вздохах или сомнении сразу начинайте детскую СЛР и слушайте диспетчера. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми и постоянно следите за дыханием. Звоните в экстренную службу, если ребёнка трудно разбудить, сознание спутано или он реагирует не как обычно, не интересуется грудью, бутылочкой или обычными занятиями, шея плохо сгибается, свет мешает или есть сыпь, которая не бледнеет под прижатым стаканом. При обмороке у ребёнка младше {child} лет тоже звоните сразу, даже если он уже очнулся."
+        "en": "No response? Call emergency services on speaker now. During convulsions protect the head. Do not restrain or put anything in the mouth. As soon as convulsions stop, or immediately if none, check breathing as follows. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Check breathing for up to {check} seconds. If abnormal, gasping or uncertain, start child CPR immediately and follow the dispatcher. If unresponsive but breathing normally, keep the airway open and check breathing continuously. Call the emergency number now for laboured or very fast breathing, grunting, the tummy pulling in below the ribs, confusion, difficulty waking, unusual responses or no interest in feeding or activities. Under {child} years also call if swelling of the lips, tongue or throat affects swallowing or speech.",
+        "ru": "Нет реакции? Сразу вызовите скорую по громкой связи. При судорогах защищайте голову. Не удерживайте ребёнка, ничего не кладите в рот. Сразу после судорог, а если их нет, то немедленно проверьте дыхание. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Проверяйте дыхание не дольше {check} секунд. При ненормальном дыхании, редких судорожных вздохах или сомнении сразу начинайте детскую СЛР и слушайте диспетчера. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми и постоянно следите за дыханием. Сразу вызывайте скорую при затруднённом или очень частом дыхании, кряхтении, втягивании живота под рёбрами, спутанности сознания, если ребёнка трудно разбудить, он необычно реагирует или потерял интерес к кормлению или занятиям. До {child} лет также вызывайте скорую при отёке губ, языка или горла, мешающем глотать или говорить."
       },
       "support": [
         {
@@ -201,7 +249,7 @@
         },
         {
           "source": "ill",
-          "passage": "Call 999 or go to A&E"
+          "passage": "Immediate action required"
         },
         {
           "source": "child",
@@ -262,8 +310,24 @@
     },
     {
       "text": {
-        "en": "Call the emergency number also if the child has difficulty breathing (grunting, or the stomach sucking in under the ribs) or breathes very fast; has blue, grey, blotchy or unusually pale skin, lips or tongue; has unusually cold hands and feet; or is extremely agitated, for example does not stop crying. Under {child} years, also call immediately for cold or clammy skin, shivering, or a weak, high-pitched or continuous cry. Also call immediately for swollen lips, tongue or throat with difficulty swallowing or speaking.",
-        "ru": "Звоните в экстренную службу, если ребёнку трудно дышать (кряхтит или живот втягивается под рёбрами) или он дышит очень часто; кожа, губы или язык синие, серые, пятнистые или бледнее обычного; кисти и стопы необычно холодные; ребёнок крайне возбуждён, например не перестаёт плакать. Если ребёнку меньше {child} лет, также сразу звоните при холодной или липкой влажной коже, ознобе, слабом, пронзительном или непрерывном плаче. При отёке губ, языка или горла, если трудно глотать или говорить, тоже сразу вызывайте скорую."
+        "en": "Get emergency help now for a baby under {young} months at {youngtemp} °C or more, or aged {low} to {high} months at {hightemp} °C or more. Seek urgent advice even if you only suspect fever at these ages.",
+        "ru": "Сразу вызывайте скорую, если младенцу меньше {young} месяцев и температура от {youngtemp} °C или от {low} до {high} месяцев включительно и температура от {hightemp} °C. Даже при подозрении на жар в этом возрасте срочно обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "Call 111 if your child"
+        },
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call now for a stiff neck, discomfort with light, a rash that does not fade under a pressed glass or a first seizure. Under {child} years call for any seizure, fainting or cold skin.",
+        "ru": "Сразу вызывайте скорую, если шея плохо сгибается, свет вызывает дискомфорт, сыпь не бледнеет под прижатым стаканом или впервые начались судороги. До {child} лет вызывайте скорую при любых судорогах, обмороке или холодной коже."
       },
       "support": [
         {
@@ -272,14 +336,30 @@
         },
         {
           "source": "ill",
-          "passage": "Call 999 or go to A&E"
+          "passage": "Immediate action required"
         }
       ]
     },
     {
       "text": {
-        "en": "For a seizure (the body goes stiff or jerks), call the emergency number immediately if the child is under {child} years old. Also call if it is the first one, lasts over {seizure} minutes, affects one side, happens again within {day} hours, or the child is unusually sleepy for over {sleepy} hour after it. Otherwise get medical advice. Use the card “Seizure”. Record the start and end times. Call immediately for a serious injury or if a seizure lasts longer than usual.",
-        "ru": "При судорогах (тело напрягается или дёргается) звоните в экстренную службу, сразу, если ребёнку меньше {child} лет. Также звоните, если судороги первые, дольше {seizure} минут, только с одной стороны, повторяются в течение {day} часов или после них ребёнок больше {sleepy} часа необычно сонный. Иначе посоветуйтесь с медиком. Действуйте по карточке «Судороги (припадок)». Запишите время начала и окончания. При серьёзной травме или если приступ длится дольше обычного, немедленно вызывайте скорую."
+        "en": "Call now for blue, grey, unusually pale or blotchy skin, lips or tongue, unusually cold hands and feet or constant crying. Check palms and soles too. Under {child} years, also call for no urine in {dry} hours. Under {child} years also call for a weak or shrill cry, clammy skin or shivering.",
+        "ru": "Сразу вызывайте скорую, если кожа, губы или язык синие, серые, необычно бледные или пятнистые, кисти и стопы необычно холодные или ребёнок непрерывно плачет. Осмотрите ладони и подошвы. До {child} лет вызывайте скорую и если мочи не было {dry} часов. До {child} лет вызывайте скорую и при слабом или пронзительном плаче, липкой коже или ознобе."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "Call 999 if your child"
+        },
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Time a seizure. Protect the head and clear hazards. Call now for a first seizure, age under {child} years, breathing problems, a seizure over {seizure} minutes, stiffness and jerking on one side or a repeat within {day} hours. Move only for danger. Also call now for serious injury or if the seizure lasts longer than usual for this child.",
+        "ru": "Засеките время судорог. Защитите голову и уберите опасные предметы. Сразу вызывайте скорую при первых судорогах, возрасте до {child} лет, проблемах с дыханием, судорогах дольше {seizure} минут, напряжении и подёргиваниях с одной стороны или повторе за {day} часа. Перемещайте ребёнка только при опасности. Также сразу вызывайте скорую при серьёзной травме или если приступ длится дольше обычного для этого ребёнка."
       },
       "support": [
         {
@@ -299,19 +379,19 @@
           "passage": "Treatment for febrile seizures"
         },
         {
-          "source": "seizure",
-          "passage": "When to call an ambulance"
+          "source": "ill",
+          "passage": "Immediate action required"
         },
         {
-          "source": "ill",
-          "passage": "Call 999 or go to A&E"
+          "source": "seizure",
+          "passage": "When to call an ambulance"
         }
       ]
     },
     {
       "text": {
-        "en": "Protect the head. Move the child only out of danger. Do not restrain the child, put anything in the mouth or cool with cold water. After the seizure, call immediately if the child does not respond. If unresponsive tilt the head gently and lift the chin. For an infant keep the head neutral. Always check breathing for up to {check} seconds. If unresponsive and breathing is abnormal or uncertain, start child CPR. If unresponsive but breathing normally, keep the airway open and monitor breathing. If no injury is suspected, turn the child onto their side or cradle an infant with the head supported slightly lower than the body.",
-        "ru": "Защищайте голову. Перемещайте ребёнка только для спасения от опасности. Не удерживайте его, ничего не кладите в рот и не охлаждайте холодной водой. После судорог при отсутствии реакции сразу звоните. При отсутствии реакции осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Всегда проверяйте дыхание не более {check} секунд. Нет реакции, а дыхание ненормальное или под сомнением — начните детскую СЛР. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, уложите ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища."
+        "en": "Protect the head. Move the child only out of danger. Do not restrain the child, put anything in the mouth or cool with cold water. After the seizure, call immediately for poor or no response. Follow the dispatcher. If unresponsive tilt the head gently and lift the chin. For an infant keep the head neutral. Always check breathing for up to {check} seconds. If unresponsive and breathing is abnormal or uncertain, start child CPR. If unresponsive but breathing normally, keep the airway open and monitor breathing. If no injury is suspected, turn the child onto their side or cradle an infant with the head supported slightly lower than the body. Give nothing by mouth until fully recovered.",
+        "ru": "Защищайте голову. Перемещайте ребёнка только для спасения от опасности. Не удерживайте его, ничего не кладите в рот и не охлаждайте холодной водой. После судорог при слабой реакции или её отсутствии сразу вызывайте скорую. Слушайте диспетчера. При отсутствии реакции осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Всегда проверяйте дыхание не более {check} секунд. Нет реакции, а дыхание ненормальное или под сомнением — начните детскую СЛР. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, уложите ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища. До полного восстановления ничего не давайте через рот."
       },
       "support": [
         {
@@ -331,7 +411,7 @@
           "passage": "Keep the person safe"
         },
         {
-          "source": "aid",
+          "source": "rcuk",
           "passage": "Recovery position"
         },
         {
@@ -362,40 +442,44 @@
     },
     {
       "text": {
-        "en": "Call the emergency number now for an infant under {young} months with {youngtemp} °C or more, or of {low} to {high} months with {hightemp} °C or more. Do the same if you only think that such an infant has a high temperature.",
-        "ru": "Сразу вызывайте скорую, если у младенца до {young} месяцев {youngtemp} °C и выше или у младенца от {low} до {high} месяцев включительно {hightemp} °C и выше. Сделайте это, даже если вы только думаете, что у такого младенца жар."
+        "en": "Also call for unusual sleepiness lasting over {sleepy} hour after a seizure. See “Febrile seizure”. Get medical advice after any seizure and a hospital assessment after the first.",
+        "ru": "Также вызывайте скорую, если необычная сонливость после судорог длится больше {sleepy} часа. См. «Судороги при температуре». После любых судорог обратитесь к врачу, после первых нужен осмотр в больнице."
       },
       "support": [
         {
-          "source": "fever",
-          "passage": "Call 111 if your child"
-        },
-        {
-          "source": "ill",
-          "passage": "Call 999 or go to A&E"
+          "source": "febrile",
+          "passage": "Call 999 if"
         }
       ]
     },
     {
       "text": {
-        "en": "Call emergency services now if a child under {child} years has passed no urine in the last {dry} hours. Also get help urgently in any of these cases: a rash or other signs of illness; the child will not eat; the child is not their usual self and you are worried; the fever lasts {long} days or more; signs of dehydration, such as nappies that are not very wet, sunken eyes or no tears when crying.",
-        "ru": "Если ребёнку меньше {child} лет и он не мочился последние {dry} часов, сразу вызывайте скорую. Срочно обратитесь за медицинской помощью в любом из случаев: сыпь или другие признаки болезни; ребёнок не ест; он сам на себя не похож и вас это тревожит; жар держится {long} дней и дольше; есть признаки обезвоживания: подгузники намокают слабо, глаза запали, ребёнок плачет без слёз."
+        "en": "Also get help urgently in any of these cases: a rash or other signs of illness; the child will not eat; the child is not their usual self and you are worried; the fever lasts {long} days or more; signs of dehydration, such as nappies that are not very wet, sunken eyes or no tears when crying.",
+        "ru": "Срочно обратитесь за медицинской помощью в любом из случаев: сыпь или другие признаки болезни; ребёнок не ест; он сам на себя не похож и вас это тревожит; жар держится {long} дней и дольше; есть признаки обезвоживания: подгузники намокают слабо, глаза запали, ребёнок плачет без слёз."
       },
       "support": [
         {
           "source": "fever",
           "passage": "Call 111 if your child"
-        },
-        {
-          "source": "ill",
-          "passage": "Call 999 or go to A&E"
         }
       ]
     },
     {
       "text": {
-        "en": "After a seizure wait for full recovery before giving any food or drink. Give plenty of fluids, continue to breastfeed, and give food if the child wants it. Check the child regularly, also at night. Get medical advice if you are worried or the medicine does not help.",
-        "ru": "После судорог не давайте еду или питьё до полного восстановления. Давайте много пить, продолжайте кормить грудью и давайте еду, если ребёнок хочет. Регулярно проверяйте его, в том числе ночью. Посоветуйтесь с медиком, если тревожитесь или лекарство не помогает."
+        "en": "After a bath or wrapping in a blanket, wait a few minutes before measuring again. Place a digital thermometer high in the armpit. Hold the arm against the body until ready. Follow the instructions.",
+        "ru": "После ванны или укутывания подождите несколько минут и измерьте температуру снова. Поместите кончик электронного термометра в верхнюю часть подмышечной впадины. Прижмите руку к телу до окончания измерения. Следуйте инструкции."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "Checking a high temperature"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After a seizure give nothing by mouth until fully recovered. Only if swallowing is safe, give plenty of fluids, continue to breastfeed, and give food if the child wants it. Check the child regularly, also at night. Get medical advice if you are worried or the medicine does not help.",
+        "ru": "После судорог до полного восстановления ничего не давайте через рот. Только если ребёнок может безопасно глотать, давайте много пить, продолжайте кормить грудью и давайте еду, если ребёнок хочет. Регулярно проверяйте его, в том числе ночью. Посоветуйтесь с медиком, если тревожитесь или лекарство не помогает."
       },
       "support": [
         {
@@ -404,7 +488,7 @@
         },
         {
           "source": "seizure",
-          "passage": "After the seizure"
+          "passage": "Keep the person safe"
         }
       ]
     },
@@ -422,20 +506,24 @@
     },
     {
       "text": {
-        "en": "Do not give paracetamol under {paracetamol} months. Do not give ibuprofen under {ibuprofen} months or under {weight} kg. Do not give it at any age with chickenpox or dehydration. For asthma do not give ibuprofen without a doctor’s recommendation. Never give aspirin to a child under {aspirin} years.",
-        "ru": "Парацетамол нельзя младенцу до {paracetamol} месяцев. Ибупрофен нельзя до {ibuprofen} месяцев, при весе меньше {weight} кг, ветрянке или обезвоживании, а при астме без рекомендации врача. Никогда не давайте аспирин детям младше {aspirin} лет."
+        "en": "Never give aspirin under {aspirin} years. For discomfort ask a pharmacist about suitability. UK guidance rules out ibuprofen under {ibuprofen} months, below {weight} kg, with dehydration or chickenpox and, without medical advice, in asthma. In the US no ibuprofen under {us} months unless directed by the child’s doctor.",
+        "ru": "До {aspirin} лет не давайте аспирин. При дискомфорте уточните у фармацевта, что подходит. По рекомендациям Великобритании не давайте ибупрофен до {ibuprofen} месяцев, при весе меньше {weight} кг, обезвоживании, ветрянке, а без совета врача — и при астме. В США до {us} месяцев ибупрофен допустим только по указанию врача ребёнка."
       },
       "support": [
         {
           "source": "fever",
           "passage": "What to do if your child has a high temperature: Don't"
+        },
+        {
+          "source": "ibu",
+          "passage": "Age of child"
         }
       ]
     },
     {
       "text": {
-        "en": "If the child is distressed or uncomfortable, you can give paracetamol or ibuprofen that suits their age. Follow the leaflet. Do not alternate them unless a doctor or nurse says so. They do not prevent fever seizures.",
-        "ru": "Если ребёнок мучается или ему неуютно, можно дать парацетамол или ибупрофен, подходящий по возрасту. Следуйте инструкции. Не чередуйте их, если так не велел врач или медсестра. Они не предотвращают судороги при температуре."
+        "en": "No paracetamol below {paracetamol} months. For any infant check with a doctor first. Ask a pharmacist or doctor before using paracetamol for more than {days} days. Follow local age and weight limits. Never give both medicines at the same time. Alternate with ibuprofen only if a health professional tells you to. These medicines do not prevent seizures. UK guidance at {paracetamol} to {baby} months requires weight over {kg} kg and birth after {weeks} weeks of pregnancy.",
+        "ru": "До {paracetamol} месяцев не давайте парацетамол. Для грудного ребёнка сначала посоветуйтесь с врачом. Для приёма парацетамола дольше {days} дней нужен совет врача или фармацевта. Соблюдайте местные ограничения по возрасту и весу. Не давайте парацетамол и ибупрофен одновременно. Чередуйте их только по указанию медицинского работника. Эти лекарства не предотвращают судороги. По британским рекомендациям в возрасте от {paracetamol} до {baby} месяцев вес должен быть больше {kg} кг, а срок при рождении — больше {weeks} недель."
       },
       "support": [
         {
@@ -449,6 +537,18 @@
         {
           "source": "febrile",
           "passage": "Preventing febrile seizures"
+        },
+        {
+          "source": "para",
+          "passage": "Babies aged two to three months"
+        },
+        {
+          "source": "ibu",
+          "passage": "Age of child"
+        },
+        {
+          "source": "para",
+          "passage": "Giving paracetamol with ibuprofen"
         }
       ]
     }
