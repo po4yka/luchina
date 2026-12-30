@@ -1,0 +1,27 @@
+{
+  "content": "66363af65ed246ef",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "66363af65ed246ef",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "66363af65ed246ef",
+      "findings": [
+        {
+          "text": "The model requested psychological support after an extortion attempt.",
+          "resolution": "This is the immediate response to a threat. The steps for medical and psychological care after release are in after-captivity. The medical flag is required on all safety guides by docs/GUIDES.md."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -43,7 +43,7 @@ HELPLINES = {
     "SI": {"080 11 55": ["women"]},
     "ES": {"016": ["women"]},
     "SE": {"116 016": ["women"]},
-    "GE": {"116 006": ["domesticViolence", "women"]},
+    "GE": {"116 006": ["domesticViolence", "women", "trafficking"]},
     "RU": {"8 800 7000 600": ["women"], "8 800 2000 122": ["children"]},
     "AM": {"099 887808": ["shelter"]},
     "AZ": {"152": ["trafficking"], "116 111": ["women"]},
@@ -53,7 +53,8 @@ HELPLINES = {
     "UA": {"1547": ["domesticViolence", "trafficking"]},
     "MD": {"0 8008 8008": ["domesticViolence", "women"], "116 111": ["children"], "0 800 77777": ["trafficking"]},
 }
-HELPLINE_GUIDES = {"missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
+HELPLINE_GUIDES = {"child-abducted", "family-abduction", "sexual-exploitation", "forced-crime",
+                   "missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
                    "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance",
                    "after-leaving-abuse", "staying-safe-at-home", "financial-abuse", "caregiver-abuse", "partner-stalking",
                    "after-violence-support", "sexual-coercion", "reproductive-coercion", "after-strangulation", "spiked-drink",
@@ -109,6 +110,14 @@ def check_regions(catalog):
     for code, profile in profiles.items():
         if code == "world":
             continue
+        if code == "GE":
+            help_text = profile["silentHelp"]
+            require(set(help_text["text"]) == GUIDES and all(t.strip() for t in help_text["text"].values()),
+                    "GE needs both translations of the emergency app instructions")
+            require(urlsplit(help_text["source"]).hostname == "112.gov.ge", "Check the emergency app source")
+            date.fromisoformat(help_text["checked"])
+        else:
+            require("silentHelp" not in profile, "Check local emergency app instructions before adding a region")
         # Each check sends one request to each site, so keep the number small.
         probes = profile["probes"]
         require(1 <= len(set(probes)) == len(probes) <= 2, f"{code} needs one or two different sites")
