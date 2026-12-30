@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "amputation",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
@@ -74,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "Ensure safety. Call an ambulance. Check response, breathing and bleeding. If unresponsive and not breathing normally start CPR. Press firmly on the bleeding wound with clean cloth, around any suspected fracture or object. Do not remove objects. If pressure fails for life-threatening limb bleeding use a tourniquet now if trained or under dispatcher direction. Keep pressing until bleeding stops. Treat bleeding before collecting the part.",
-        "ru": "Убедитесь в безопасности. Вызовите скорую. Проверьте реакцию, дыхание и кровотечение. Если нет реакции и нормального дыхания, начните СЛР. Сильно прижмите кровоточащую рану чистой тканью, обходя возможный перелом или предмет. Не вынимайте предметы. Если давление не остановило опасное для жизни кровотечение из конечности, сразу примените жгут, если обучены или по указанию диспетчера. Давите до остановки крови. Сначала остановите кровь, затем подберите отделившуюся часть."
+        "en": "Press firmly on the bleeding wound with clean cloth now; with a possible fracture or stuck object, press around it. Do not remove objects. Call an ambulance. If the person does not respond and does not breathe normally, start CPR. Stop the bleeding first, then collect the severed part.",
+        "ru": "Сразу сильно прижмите кровоточащую рану чистой тканью, а при возможном переломе или застрявшем предмете давите вокруг. Предмет не вынимайте. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Сначала остановите кровь, потом подберите отделившуюся часть."
       },
       "support": [
         {
@@ -123,8 +123,8 @@
     },
     {
       "text": {
-        "en": "If not already done call an ambulance now. For life-threatening limb bleeding despite pressure apply a tourniquet immediately if trained or as the dispatcher directs. Maintain pressure with clean cloth around fractures or objects during application. Leave objects in place. Place the tourniquet {above-min}–{above-max} cm above the wound, above any object and off joints. Tighten until bleeding stops. Record time. Never loosen. If needed apply a second above the first. Once controlled, secure the dressing and watch for fresh bleeding.",
-        "ru": "Если скорую ещё не вызвали, вызовите сейчас. Если давление не остановило опасное для жизни кровотечение из конечности, немедленно наложите жгут, если обучены или по указанию диспетчера. Во время наложения продолжайте давить чистой тканью вокруг перелома или предмета. Предметы не извлекайте. Наложите жгут на {above-min}–{above-max} см выше раны, выше предмета, вне сустава. Затяните до остановки крови. Запишите время. Не ослабляйте. При необходимости наложите второй выше первого. После остановки крови закрепите повязку и следите, не возобновилось ли кровотечение."
+        "en": "If pressure does not stop life-threatening arm or leg bleeding, apply a tourniquet now if trained or if the dispatcher tells you. Keep pressing meanwhile. Place it {above-min}–{above-max} cm above the wound, toward the body, above any object, not on a joint. Tighten until bleeding stops. Note the time. Never loosen it. If blood still flows, add a second one above the first. Bandage the wound only when bleeding stops, then watch it.",
+        "ru": "Прижатие не останавливает опасное для жизни кровотечение из руки или ноги? Сразу наложите жгут, если обучены или так велит диспетчер. Пока накладываете, давите. Наложите его на {above-min}–{above-max} см выше раны, ближе к туловищу, выше предмета, не на сустав. Затяните до остановки крови. Запишите время. Не ослабляйте. Если кровь ещё идёт, наложите второй выше первого. Перевяжите рану, только когда кровь остановится, и следите за ней."
       },
       "support": [
         {
@@ -171,8 +171,8 @@
     },
     {
       "text": {
-        "en": "Put the sealed container in a bag with ice or ice water. Keep it cold without freezing or direct ice contact. Mark the patient’s name and storage time. Send it with them to the same hospital immediately.",
-        "ru": "Положите закрытую ёмкость в пакет со льдом или ледяной водой. Держите в холоде без замораживания и контакта со льдом. Укажите имя пострадавшего и время упаковки. Сразу отправьте вместе с ним в ту же больницу."
+        "en": "Put the sealed container in a bag with ice or ice water. Keep the part cold; do not let it freeze or touch ice. Write the person's name and the packing time on the container. Send it with them to the same hospital immediately.",
+        "ru": "Положите закрытую ёмкость в пакет со льдом или ледяной водой. Держите часть в холоде, но она не должна замёрзнуть или касаться льда. Напишите на ёмкости имя пострадавшего и время упаковки. Сразу отправьте вместе с ним в ту же больницу."
       },
       "support": [
         {
@@ -183,8 +183,8 @@
     },
     {
       "text": {
-        "en": "After injury do not routinely turn the person. If less responsive or vomiting with normal breathing, turn onto the side only if needed to protect the airway, keeping the spine aligned. If alert and safe lie flat unless another position helps breathing or comfort. Do not raise legs. Avoid heat and cold. Give nothing by mouth. Watch response and breathing. If unresponsive and not breathing normally call emergency services and start CPR.",
-        "ru": "После травмы не поворачивайте человека без необходимости. При снижении реакции или рвоте и нормальном дыхании поверните на бок только для защиты дыхательных путей, удерживая позвоночник ровно. В ясном сознании можно лечь ровно, если безопасно и в другой позе не удобнее или легче дышать. Не поднимайте ноги. Берегите от жары и холода. Не давайте есть или пить. Следите за реакцией и дыханием. При отсутствии реакции и нормального дыхания вызовите экстренную помощь и начните СЛР."
+        "en": "Help an alert person lie on the back if safe, or as breathing is easiest. Do not raise the legs. If they breathe normally but do not respond, are drowsy or vomit, turn them onto the side only if the airway cannot otherwise stay open; keep head, neck and body in line. Protect from heat and cold. Give nothing to eat or drink. Watch breathing and response.",
+        "ru": "Человеку в ясном сознании помогите лечь на спину, если это безопасно, или занять позу, в которой легче дышать. Ноги не поднимайте. Если он дышит нормально, но не реагирует, вялый или его рвёт, поворачивайте на бок, только если иначе дыхательные пути не удержать открытыми; голову, шею и туловище держите на одной линии. Берегите от холода и жары. Не давайте есть и пить. Следите за дыханием и реакцией."
       },
       "support": [
         {

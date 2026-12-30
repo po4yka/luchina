@@ -133,8 +133,165 @@
       "date": "2026-12-30",
       "content": "8859399a236e22a8",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1c703a0ce0fe9f09",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | Gloves are mentioned only after the rescuer has already handled blood. Washing hands in step 3 occurs after this contact. NHS Cuts and grazes, lines 11–14, places hand hygiene and available gloves before touching the wound. The pressure instruction also lacks a bleeding condition. Move the final sentence to the beginning and replace the opening instruction. Shorten 'If blood soaks through, add another' to 'Add a cloth if soaked'.",
+          "resolution": "Step 1 now asks for bleeding and puts gloves with the pressure; handwashing was not added because it delays pressure."
+        },
+        {
+          "text": "Step 1 | language | medium | English explicitly prohibits pressure on an embedded object. Russian only says to press on either side. NHS Cuts and grazes, line 14, gives both instructions. Replace the Russian object sentence.",
+          "resolution": "Step 1: the Russian now forbids pressure on the stuck object."
+        },
+        {
+          "text": "Step 1 | language | medium | Russian omits 'bad' from the face or palm cut criterion and weakens 'emergency help' to 'помощь'. Both versions leave the location of movement difficulty unclear. NHS Cuts and grazes, lines 39–48, specifies a bad cut and difficulty moving the injured area. Replace the emergency sentence and shorten the soaked-cloth sentence to 'Промокла — добавьте вторую'.",
+          "resolution": "Step 1 now says \"скорую\", a bad cut and difficulty moving the injured part (NHS)."
+        },
+        {
+          "text": "Step 2 | wording | low | English 'soil or body fluids in it' can sound conditional on the cut being longer than 5 cm. Russian correctly separates the conditions. NHS Cuts and grazes, lines 33–36, lists contamination independently of size. Replace the first sentence.",
+          "resolution": "Step 2: soil or body fluids now come first as a separate condition."
+        },
+        {
+          "text": "Step 4 | wording | low | Russian 'Протирайте от раны' is incomplete when heard alone. It does not clearly identify the direction of each stroke. NHS Cuts and grazes, line 25, specifies wiping away from the wound with a clean swab for every stroke. Replace this sentence.",
+          "resolution": "Step 4: the Russian now says to wipe from the wound outwards."
+        },
+        {
+          "text": "Step 5 | wording | medium | English 'pus or dirt that stays after washing' can mean that pus must remain after washing before urgent advice is needed. Russian correctly treats any pus as a reason. NHS Cuts and grazes, lines 33–35, separates pus from residual dirt. Replace the sentence.",
+          "resolution": "Step 5: pus is now a reason of its own."
+        },
+        {
+          "text": "Step 5 | language | low | The Russian list makes worsening pain sound independent of redness and swelling. English and NHS Cuts and grazes, line 35, describe the combination of swelling, redness and increasing pain. Replace the middle clause.",
+          "resolution": "Step 5: redness, swelling and increasing pain are now one combined sign, as in the NHS page."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1c703a0ce0fe9f09",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | English 'a bad face or palm cut', Russian 'порезаны лицо или ладонь' without 'сильно'. Source cuts-and-grazes: 'a bad cut on your face or the palm of your hand'. In Russian any small cut on the palm needs emergency help, which contradicts the card's scope.",
+          "resolution": "Step 1: \"сильно порезаны\" was added."
+        },
+        {
+          "text": "Step 1 | wording | low | The gloves come last, after the pressing and the emergency list, when the person already has hands on the wound. Source order (What to do if the wound is bleeding a lot): gloves first, then pressure. Uncertain: the order may be deliberate so that pressure is first. If so, delete the last sentence, or join it to the first.",
+          "resolution": "Step 1: gloves are now part of the first sentence."
+        },
+        {
+          "text": "Step 5 | language | low | English 'pus or dirt that stays after washing' can mean pus only if it stays after washing. Russian correctly separates 'появился гной' from dirt left after washing. Source: 'a wound has soil, pus or body fluids in it, or it's still dirty after cleaning it'.",
+          "resolution": "Step 5: the English now separates pus from dirt that remains."
+        },
+        {
+          "text": "Step 4 | wording | low | 'Протирайте от раны' is not clear Russian for 'Wipe away from the wound'; the direction is lost.",
+          "resolution": "Step 4: the Russian now says to wipe from the wound outwards."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9289a23c3d10951e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9289a23c3d10951e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9289a23c3d10951e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9289a23c3d10951e",
+      "findings": [
+        {
+          "text": "Step 2 | harm | medium | Uncertain, because the scope is cuts and grazes and not bites. The step names wild and stray animal bites, but no step of the card mentions rabies, animal scratches, licks or bats, or sends the reader to the bite card. A person with a small animal bite or scratch would only rinse with water (step 3) and could miss the 15-minute wash with soap and, for a scratch or a pet bite abroad, the immediate medical help. WHO: 'If a person is bitten or scratched by a potentially rabid animal, they should immediately and always wash the wound with water and soap for at least 15 minutes and seek medical attention.' The puncture-wound card step 2 already has such a pointer. Step 2 is short, so no words need to be removed.",
+          "resolution": "Step 2 now sends a bite, scratch or lick to the card about bites."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "481695426d28a703",
+      "findings": [
+        {
+          "text": "Step 2 | wording | medium | When heard once, 'животное поцарапало или облизало рану' can mean that the animal scratched or licked an existing wound. English explicitly includes an animal scratching the person. Someone with a new scratch could miss the rabies advice. WHO, Exposure risk and indications for PEP, includes 'minor scratches or abrasions without bleeding'. Replace the first sentence.",
+          "resolution": "The Russian text of step 2 now separates a scratch by an animal from licking of a wound."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "481695426d28a703",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e10e2d038ce36cbc",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | English allows emergency care by either route. Russian specifically requires an ambulance. NHS Cuts and grazes, Immediate action, says «Call 999 or go to A&E» and allows someone else to drive the injured person.",
+          "resolution": "The Russian text of step 1 now says emergency help."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e10e2d038ce36cbc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ed3463046490a507",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ed3463046490a507",
+      "findings": []
     }
   ],
-  "content": "8859399a236e22a8",
+  "content": "ed3463046490a507",
   "decision": null
 }

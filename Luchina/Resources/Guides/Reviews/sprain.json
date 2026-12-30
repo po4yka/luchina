@@ -123,8 +123,137 @@
       "date": "2026-12-30",
       "content": "22ccb19bf424f1a6",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "72155e77a6f8dd48",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | The long list makes it difficult to hear which signs concern the injured part and which concern the surrounding skin. Russian «при хрусте» also omits when the crack occurred. NHS Sprains and strains, Immediate action required, specifies a crack heard at the time of injury and cold skin around the injury. Replace the first sentence.",
+          "resolution": "Step 1 now gives the signs of the injured part and of the skin in two sentences and says that the crack was at the time of the injury."
+        },
+        {
+          "text": "Step 2 | wording | low | The Russian list is difficult to follow aloud, especially «при ... трудности движения» and «невозможности опереться». The final sentence about feeling hot or cold has an unclear antecedent. NHS Sprains and strains, Urgent advice, lists difficulty moving, inability to bear weight, and feeling hot, cold or shivery as independent warning signs. Replace both sentences.",
+          "resolution": "Step 2 now has short sentences and gives fever, feeling hot, cold or shivery as a separate sign of infection."
+        },
+        {
+          "text": "Step 3 | wording | low | Russian «защитите место травмы, обеспечьте покой, не опирайтесь на него» has an unclear pronoun and gives no concrete meaning to protection. NHS Sprains and strains, How to treat sprains and strains yourself, describes support, rest and avoiding weight on the injury.",
+          "resolution": "Step 3 now says to rest the part and not to put weight on it. The vague word protect was removed."
+        },
+        {
+          "text": "Step 4 | wording | low | The timing of heat and massage avoidance is vague in both languages. 'At first' or «вначале» could mean only the first cooling session. NHS Sprains and strains, How to treat sprains and strains yourself, says to avoid heat, alcohol and massage for the first couple of days. Combine the two existing avoidance sentences.",
+          "resolution": "Step 4 now has one sentence: during the first days avoid heat, massage and alcohol."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "72155e77a6f8dd48",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | The Russian first sentence has seven signs in nouns before the action 'нужна экстренная помощь'. When heard once, the action is lost. In EN, 'or skin nearby changed colour, for example to blue or grey, or feels cold' is also hard to parse.",
+          "resolution": "Step 1 now starts with the action in Russian and splits the signs."
+        },
+        {
+          "text": "Step 2 | wording | medium | 'This includes feeling hot or cold' / 'Это касается и ощущения жара или холода' has no clear reference; it can be about the joint or the skin. NHS: 'you also have a very high temperature, or feel hot, cold or shivery – this could be an infection'.",
+          "resolution": "Step 2 now says that a very high temperature or feeling hot, cold or shivery can mean an infection."
+        },
+        {
+          "text": "Step 2 | wording | low | The Russian sentence is a chain of about ten nouns ('выраженной скованности, трудности движения, невозможности опереться') and is not natural speech.",
+          "resolution": "The Russian text of step 2 now uses verbs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "7368985b617a480a",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | Both languages restrict the emergency colour warning to blue or grey. NHS Sprains and strains, Immediate action required, specifies a change in skin colour and gives blue and grey as examples. Someone with another abnormal colour change could miss the emergency indication.",
+          "resolution": "Step 1 now names any change of colour, with blue and grey as examples."
+        },
+        {
+          "text": "Step 2 | language | medium | English and NHS Sprains and strains, Urgent advice, refer to inability to put weight on the injured part. Russian limits this to a leg. The source also covers wrist and thumb injuries. Russian additionally omits feeling cold without shivering from the infection warning. Replace the last two sentences.",
+          "resolution": "The Russian text of step 2 now names the injured part and feeling hot, cold or shivery."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "7368985b617a480a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9a3a479291a7b496",
+      "findings": [
+        {
+          "text": "Step 2 | language | low | English says 'very stiff', while Russian says 'скован' without the degree of stiffness. NHS, Sprains and strains, Urgent advice, says 'it feels very stiff or is difficult to move'. The Russian version makes even slight stiffness an urgent-care indication. Remove 'То же самое' by joining the next sentence if space is needed.",
+          "resolution": "The Russian text of step 2 now says very stiff."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9a3a479291a7b496",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d96af517e49a8816",
+      "findings": [
+        {
+          "text": "Step 2 | error | medium | Both languages restrict the stiffness and movement warning to a joint. NHS Sprains and strains, Urgent advice, says the injured area 'feels very stiff or is difficult to move'. This also applies to muscle strains, including back injuries. Someone with marked muscle stiffness but no affected joint could miss urgent assessment.",
+          "resolution": "Step 2 now names the injured area and not only a joint."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d96af517e49a8816",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "def21291dabd3e89",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "def21291dabd3e89",
+      "findings": []
     }
   ],
-  "content": "22ccb19bf424f1a6",
+  "content": "def21291dabd3e89",
   "decision": null
 }

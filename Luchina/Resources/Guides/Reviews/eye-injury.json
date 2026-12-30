@@ -1,5 +1,5 @@
 {
-  "content": "03793a596154881c",
+  "content": "d9987a42ae208489",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -703,6 +703,190 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "03793a596154881c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "fe85d1290d41782d",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The general instruction to hold the eyelids open for about an hour comes before the super glue exception. A listener could force bonded eyelids apart before hearing the warning, injuring the eye. Poison Control, What is the treatment for super glue in your eye, says never to force the eye open and specifies 15 minutes of rinsing. The one-hour timer also lacks an explicit exclusion for glue and shampoo. Replace the opening and exception sentences and remove the separate question.",
+          "resolution": "Step 1 now says never to force glued lids apart before it says to hold the lids open, and it limits the timer to other chemicals."
+        },
+        {
+          "text": "Step 1 | error | high | The phrase 'about 1 hour or until medical help takes over' permits stopping at one hour even if help has not arrived. The timer message says to continue, creating conflicting instructions. NHS Eye injuries, Immediate action required, says to keep rinsing while waiting for help. NHS Acid and chemical burns gives about one hour as the rinsing target. Replace the duration sentence.",
+          "resolution": "Step 1 now says to keep rinsing until medical help takes over, about the time in the value table."
+        },
+        {
+          "text": "Step 1 | language | medium | English says until medical help takes over. Russian «до приезда медиков» permits stopping when they arrive, before they take over. The Russian timer message itself gives the later endpoint. NHS Eye injuries says to keep rinsing while waiting for medical help.",
+          "resolution": "The Russian text of step 1 now says until the medical staff take over."
+        },
+        {
+          "text": "Step 1 | error | medium | The head position has lost the sideways direction. MedlinePlus Eye emergencies, Chemical in the eye, specifies that the affected eye must be down and to the side. Simply lowering the injured eye is less precise and may allow contaminated water to reach the other eye.",
+          "resolution": "Step 1 now says down and to the side."
+        },
+        {
+          "text": "Step 1 | first | low | The first spoken sentence is a question. MedlinePlus Eye emergencies, Chemical in the eye, says to flush immediately. A conditional command can identify the situation and give the urgent action in one sentence.",
+          "resolution": "Step 1 now starts with one sentence that has the condition and the action."
+        },
+        {
+          "text": "Step 2 | error | high | This step no longer excludes super glue and shampoo. It tells anyone with a chemical splash to continue for about an hour and remove lenses, contradicting the special routes in steps 1 and 5. Poison Control specifies 15 minutes for super glue. NHS Eye injuries treats shampoo as a minor exposure with at least 20 minutes of rinsing. Replace the opening sentence.",
+          "resolution": "Step 2 now starts by excluding shampoo and super glue."
+        },
+        {
+          "text": "Step 2 | harm | medium | The card gives only a one-eye position. It no longer explains how to rinse when both eyes are affected or the chemical is also on the body. A helper could rinse one eye while the other remains exposed, prolonging chemical injury. MedlinePlus Eye emergencies, Chemical in the eye, directs the person to use a shower in these cases. Shorten the contact-lens sentence to make room.",
+          "resolution": "Step 2 now says to use a shower if both eyes or the skin are affected."
+        },
+        {
+          "text": "Step 2 | harm | medium | The unconditional instruction to take off contaminated clothing omits protecting the helper and handling dry chemical on the skin. NHS Acid and chemical burns, First aid, says to wear gloves if possible, carefully remove clothing if possible and brush dry chemicals off the skin. A helper could suffer secondary exposure. Replace the clothing sentence and shorten 'You need a hospital now' to 'Get hospital care now'.",
+          "resolution": "Step 2 now says to wear gloves if possible and to brush off dry powder."
+        },
+        {
+          "text": "Step 3 | harm | high | The emergency list no longer explicitly includes an object that pierced the eye but did not remain stuck. A small penetrating wound may not be recognised as a cut. The final instruction then permits a compress whenever nothing is stuck. NHS Eye injuries, Immediate action required, separately identifies penetration by a sharp object. MedlinePlus Eye emergencies describes potentially severe penetrating trauma. Replace the emergency and compress sentences.",
+          "resolution": "Step 3 now names an object that is stuck or pierced the eye."
+        },
+        {
+          "text": "Step 3 | wording | medium | English 'lay on a clean, cool compress' can be heard as an instruction to lie on the compress. That interpretation would put pressure on the eye. MedlinePlus Eye emergencies, Eye cut, scratch, or blow, specifies gentle application without pressure.",
+          "resolution": "Step 3 now says to hold a compress gently on the eye without pressure."
+        },
+        {
+          "text": "Step 3 | language | low | English explicitly says to tape the paper cup in place. Russian only says «закрепите» and does not identify how. MedlinePlus Eye emergencies, Object stuck or embedded in the eye, specifies taping the cup in place to protect the object from pressure.",
+          "resolution": "The Russian text of step 3 now says to attach the cup with tape."
+        },
+        {
+          "text": "Step 4 | language | high | English separates severe eye pain from headache of any intensity. Russian «сильно болит глаз или голова» requires severe pain in either location. NHS Eye injuries, Immediate action required, lists severe eye pain and headache separately. A person with a mild headache after eye injury could miss emergency care.",
+          "resolution": "The Russian text of step 4 now gives severe eye pain and any headache as separate signs."
+        },
+        {
+          "text": "Step 4 | language | low | Russian «больно смотреть на свет» is narrower than sensitivity to light. NHS Eye injuries, Immediate action required, says 'sensitivity to light', which can include marked discomfort without pain.",
+          "resolution": "The Russian text of step 4 now says that light irritates the eyes."
+        },
+        {
+          "text": "Step 5 | harm | high | The instruction to rinse dust comes before determining whether the particle is loose or embedded. Someone following the direct Dust or shampoo button can start a 20-minute wash before hearing the emergency exception. MedlinePlus Eye emergencies distinguishes loose surface particles from embedded objects, which must be left alone and treated immediately. NHS Eye injuries also requires immediate care after high-speed impact. Replace the opening and the reference to the previous steps.",
+          "resolution": "Step 5 now starts with the condition: only loose dust or shampoo."
+        },
+        {
+          "text": "Step 5 | wording | medium | The phrase 'any sign from the two steps before this one' is unusable for someone who reached step 5 directly from step 1 or is listening without seeing the other screens. NHS Eye injuries, Immediate action required, lists concrete emergency signs. Remove the redundant opening 'Rinse out dust or shampoo' and replace the cross-reference with the most important signs and an explicit step number.",
+          "resolution": "Step 5 now lists the main emergency signs and has no reference to other steps."
+        },
+        {
+          "text": "Step 5 | harm | medium | The last sentence permits ordinary medical review for persistent pain or redness without distinguishing the combination of a painful and red eye. MedlinePlus Eye emergencies, When to Contact a Medical Professional, lists a painful and red eye as requiring emergency care. Neither step 3 nor step 4 explicitly covers this combination when pain is not severe. Replace the last sentence.",
+          "resolution": "No change. Step 5 sends a painful or red eye after dust to a doctor, which is the NHS advice for a minor injury, and severe pain to emergency care. MedlinePlus names emergency care for a painful red eye in general; step 4 has the severe signs."
+        },
+        {
+          "text": "Step 6 | wording | low | Russian «срочно получите медицинский совет» is an unnatural literal translation. NHS Eye injuries, Urgent advice, directs the person to obtain urgent medical advice if the injury is not improving after 24 hours or causes concern.",
+          "resolution": "The Russian text of step 6 now says to ask a doctor for advice urgently."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "fe85d1290d41782d",
+      "findings": [
+        {
+          "text": "Step 1 | harm | low | Uncertain. 'Hold the lids open' comes before the super glue exception, so a person with glued lids can pull them apart before they hear 'never force the lids apart'. Poison Control: 'Do not force the eye open'.",
+          "resolution": "Step 1 now gives the rule for glued lids before it says to hold the lids open."
+        },
+        {
+          "text": "Step 2 | wording | medium | The step says to rinse for about 1 hour and also 'You need a hospital now'. A listener can stop rinsing to travel, or not know which comes first. Step 1 says to rinse until medical help takes over, but this step does not. NHS (eye injuries): 'keep rinsing your eye with water while waiting for medical help'. Replace 'You need a hospital now'.",
+          "resolution": "Step 2 now says to rinse until medical help takes over. The sentence about the hospital no longer says now."
+        },
+        {
+          "text": "Step 4 | language | medium | EN 'severe pain, headache'; RU 'сильно болит глаз или голова' limits the headache to a severe one. NHS: 'you have a headache or sensitivity to light'.",
+          "resolution": "The Russian text of step 4 now gives severe eye pain and any headache as separate signs."
+        },
+        {
+          "text": "Step 5 | harm | medium | 'any sign from the two steps before this one' / 'признаки из двух предыдущих шагов'. The button in step 1 opens this step directly, so the reader has not seen steps 3 and 4 and does not know the signs. A person with a penetrating or high-speed injury can only rinse and wait. NHS: go to A&E for high-speed impact, sight changes, severe pain, headache or light sensitivity. To make room, remove 'For shampoo, also follow the label'.",
+          "resolution": "Step 5 now lists the main emergency signs, because the button of step 1 opens it directly."
+        },
+        {
+          "text": "Step 6 | wording | low | 'Срочно получите медицинский совет' is a literal translation and is not natural Russian.",
+          "resolution": "The Russian text of step 6 now says to ask a doctor for advice urgently."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "7263ede3e3567f59",
+      "findings": [
+        {
+          "text": "Step 1 | wording | high | The instruction to call emergency services and rinse for about an hour comes before the shampoo and super glue exceptions. Heard once, it sounds applicable to both. 'Otherwise' also leaves it unclear whether opening the lids applies to nonchemical injuries. Poison Control, What is the treatment for super glue in your eye, specifies 15 minutes without forcing the eye open. NHS Eye injuries treats shampoo separately. Replace the whole step to make the branches explicit without adding words.",
+          "resolution": "Step 1 now gives shampoo and super glue first, then the call and the long rinse for any other chemical."
+        },
+        {
+          "text": "Step 2 | error | high | The shower comes before removal of contaminated clothing and dry powder. The instruction also fails to say that brushing applies to skin, which is particularly dangerous on an eye card. NHS Acid and chemical burns, First aid, specifies removing contaminated clothing and carefully brushing dry chemicals off the skin before applying water to that area. MedlinePlus 000054 requires immediate eye irrigation. Replace the shower, gloves and powder sentences, keeping eye irrigation uninterrupted.",
+          "resolution": "Step 2 now says to brush powder off the skin and to take off the clothes before the shower."
+        },
+        {
+          "text": "Step 2 | language | high | English explicitly restricts this step to chemicals. Russian says only 'Если это не шампунь и не суперклей', which also describes a stuck object or a penetrating injury. A listener could continue rinsing or attempt to remove contact lenses in those cases. MedlinePlus 000054, Chemical in the eye and DO NOT, limits routine lens removal after flushing to chemical injuries. Remove 'даже если стало лучше' from this sentence if space is needed, retaining that condition in the hospital instruction.",
+          "resolution": "Step 2 now starts with the words only for chemicals in both languages."
+        },
+        {
+          "text": "Step 5 | harm | medium | MedlinePlus 000054, When to Contact a Medical Professional, lists a painful red eye as an indication for emergency care. The card directs persistent pain or redness after dust to unspecified medical help. Neither this step nor step 4 identifies the combination of redness and pain as an emergency when pain is not severe. This could delay treatment of an eye injury. Replace the final sentence and shorten 'something is stuck or hit the eye at high speed' to 'a stuck object or high-speed impact' if space is needed.",
+          "resolution": "Step 5 now sends a red and painful eye to emergency care, and only one of the two signs to a doctor."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "7263ede3e3567f59",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "3aa546dd476a432d",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English says to tilt the injured eye, which a listener could interpret as looking down and sideways without turning the head. Russian correctly instructs the listener to tilt the head. MedlinePlus, Eye emergencies, Chemical in the eye, says 'Turn the person's head so the injured eye is down and to the side.' Remove 'Use the timer for this' if space is needed.",
+          "resolution": "The English text of step 1 now says to tilt the head."
+        },
+        {
+          "text": "Step 2 | error | medium | Both languages reverse the NHS sequence for contaminated clothing and dry chemicals. NHS, Acid and chemical burns, First aid, says to remove contaminated clothing, then brush dry chemicals off the skin, then apply water. Brushing first can leave powder concealed under clothing when the shower starts.",
+          "resolution": "Step 2 now has the clothes before the powder."
+        },
+        {
+          "text": "Step 2 | wording | low | The Russian sentence 'Глазу нужна помощь в больнице' is unnatural and does not clearly tell the listener to obtain hospital care. NHS, Acid and chemical burns, Treatment, says chemical burns need hospital assessment and treatment.",
+          "resolution": "The Russian text of step 2 now says that hospital care is needed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "3aa546dd476a432d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "d9987a42ae208489",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "d9987a42ae208489",
       "findings": []
     }
   ],

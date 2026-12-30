@@ -1,5 +1,5 @@
 {
-  "content": "c65ba243a4ecc787",
+  "content": "bf7880ad5c2dcc90",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -618,6 +618,179 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "c65ba243a4ecc787",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "884f443c3b276539",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | An alert person with severe bleeding is told to stop it, but the card never explicitly says to call an ambulance for severe bleeding alone. The other emergency lists do not cover every severely bleeding scalp wound. This could delay treatment for major blood loss. RCUK, Control of life-threatening bleeding, starts with calling 999. Replace the existing bleeding sentence.",
+          "resolution": "Step 1 now says to call an ambulance for severe bleeding (RCUK)."
+        },
+        {
+          "text": "Step 1 | language | high | English says a child refuses food or feeds. Russian «отказе от груди и еды» uses a conjunction that can require both and fails to clearly include bottle feeding. A caregiver could miss an emergency in a formula-fed infant. The supplied long steps 1 and 5 use alternative criteria and refer to feeding. The cited CDC danger-sign page is missing, so its exact wording is uncertain. Replace the child sentence.",
+          "resolution": "Russian step 1 now says a child refuses food or feeding, as two separate signs."
+        },
+        {
+          "text": "Step 1 | wording | medium | «Разных зрачках» does not tell the listener that the difference is in pupil size. «Даже позднее» can sound like permission to call later rather than an instruction to call immediately if signs develop later. «Берегите шею от движения» is unnatural. The long step specifies unequal pupil sizes and minimising neck movement. RCUK, Cervical spinal motion restriction, says to minimise neck movement. The additional CDC criteria are uncertain because the page is missing. Replace those phrases and shorten «нарастающей непрекращающейся» to «постоянной и усиливающейся».",
+          "resolution": "Russian step 1 now says pupils of different size, that a later sign also needs a call, and to move the neck less."
+        },
+        {
+          "text": "Step 2 | wording | medium | The instruction to open the airway comes before explaining how to handle a face-down casualty. «Держа шею на одной линии» does not say what to align it with. RCUK, Cervical spinal motion restriction, says to check the airway while supporting the neck, roll onto the back if needed, and keep the neck aligned with the body. Reorder the existing instructions and remove the repeated call wording if necessary.",
+          "resolution": "Step 2 now supports the neck and checks the airway before the face-down roll, and aligns the neck with the body."
+        },
+        {
+          "text": "Step 3 | wording | medium | «Если дышать мешает, например, рвота» is awkward. The instruction to follow the dispatcher precedes the instruction to turn immediately and can sound as though permission is required. SJA, Spinal recovery position, says to turn someone who cannot maintain an open airway, including when the helper is alone. Replace both sentences with a single action-first instruction.",
+          "resolution": "Step 3 now puts the side turn before the dispatcher sentence and keeps the vomit example."
+        },
+        {
+          "text": "Step 4 | wording | medium | The jaw-thrust instruction follows the CPR instruction and is not restricted to a person lying on their back who needs airway opening. A listener could interpret it as the next action after starting CPR or manipulate an already open airway. RCUK, Cervical spinal motion restriction, describes considering a jaw thrust for an unresponsive person on their back when airway opening is needed. Move this sentence before the monitoring and CPR instructions.",
+          "resolution": "Step 4 now limits the jaw thrust to a person on their back who needs the airway opened, before monitoring and CPR."
+        },
+        {
+          "text": "Step 5 | wording | medium | The ambulance instruction is grammatically attached to symptoms after a blow. The following mechanisms lead only to «suspect a neck injury». Step 8 contains the ambulance instruction for a possible neck injury, but the wording here can sound as if keeping still is sufficient. RCUK, Cervical spinal motion restriction, lists these mechanisms. The supplied long step 5 explicitly calls for an ambulance. Add the action to the existing mechanism sentence and shorten «cannot keep the eyes open» in Russian to «глаза закрываются».",
+          "resolution": "Step 5 now says to call an ambulance after the neck injury mechanisms."
+        },
+        {
+          "text": "Step 6 | wording | medium | The qualification «without a blow to the eye» can be heard as applying to bruises behind the ears as well as a black eye, especially in Russian. NHS, Call 999 if, lists bruising behind the ears independently. It also treats falls and high-speed impacts as separate emergency triggers. Separate these conditions and replace the last Russian «и после» with «или после».",
+          "resolution": "Step 6 now separates the black eye without an eye blow from bruises behind the ears."
+        },
+        {
+          "text": "Step 7 | language | low | English and NHS, Call 999 if, specify a large cut. Russian «большая рана» is broader and does not identify the cut. The age threshold is correct.",
+          "resolution": "Russian step 7 now says a large cut, as in the English and NHS text."
+        },
+        {
+          "text": "Step 8 | language | high | English says a possible neck injury is enough to call and avoid transporting the person. Russian says «при травме шеи», which can imply a confirmed injury. The later instruction to take someone who regained consciousness to hospital does not repeat the exception. A helper could transport a person with an unrecognised spinal injury. RCUK, Cervical spinal motion restriction, says to suspect injury from the mechanism and minimise neck movement. Remove the redundant «Без сознания — тоже» by combining it with the first sentence.",
+          "resolution": "Step 8 now says a neck injury may be present and excludes transport by the helper first."
+        },
+        {
+          "text": "Step 8 | language | high | Russian omits the explicit medication and medical-condition triggers and replaces them with «кровь плохо свёртывается». Someone taking blood thinners may not know that their clotting is affected and may miss urgent assessment. It also omits the timing of alcohol or drug use. NHS, Get help from NHS 111 if, explicitly lists a condition or medicine that thins blood and alcohol or drugs at the time of injury. Remove «Без сознания — тоже» and shorten «из прошлых шагов» to «выше».",
+          "resolution": "Step 8 now names blood-thinning medicine or a bleeding disorder and alcohol or drugs at the time of injury (NHS)."
+        },
+        {
+          "text": "Step 8 | wording | medium | «Call or go» and «сразу звоните» do not identify whom to call. The supplied long step uses the same wording. The urgency of recovered loss of consciousness is uncertain from the available primary sources because the NHS emergency list explicitly describes failure to wake up and the CDC file is missing. Retain the existing urgency while identifying the destination.",
+          "resolution": "Step 8 now says to call an ambulance or go to emergency care, after the neck injury condition."
+        },
+        {
+          "text": "Step 9 | wording | low | «Трудно думать или помнить», «эмоции необычны» and «прекратите спорт и нагрузки» are unnatural Russian. RCUK, Concussion, describes difficulty thinking or remembering, emotional changes and removal from physical activities.",
+          "resolution": "Russian step 9 was rewritten with natural wording."
+        },
+        {
+          "text": "Step 10 | wording | low | «Помогает холод через ткань, ненадолго» is ambiguous about whether the relief is brief or the application must be brief. NHS, How to care for a minor head injury, says to apply a wrapped ice pack for short periods. Replace the final sentence.",
+          "resolution": "Russian step 10 now says to apply cold in cloth for short periods."
+        },
+        {
+          "text": "Step 11 | wording | low | «Нельзя алкоголь, наркотики и руль», «Контактный спорт нельзя» and «нельзя грубые игры» are unnatural Russian. «К делам» also loses the explicit work and school references in the final sentence. NHS, How to care for a minor head injury and See a GP if, names driving, work, school and sport. Replace the step with direct verbs, retaining the time limits.",
+          "resolution": "Russian step 11 now uses direct verbs with the same time limits."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "884f443c3b276539",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | 'Разных зрачках' is not complete: the pupils differ in size. English 'unequal pupils'.",
+          "resolution": "Russian step 1 now says pupils of different size."
+        },
+        {
+          "text": "Step 1 | language | low | English 'refuses food or feeds'; Russian 'отказе от груди и еды' can mean both together.",
+          "resolution": "Russian step 1 now lists refusing food or feeding as an alternative."
+        },
+        {
+          "text": "Step 8 | language | medium | English 'may have a neck injury'; Russian 'при ... травме шеи' means a known injury. RCUK: 'Suspect a cervical spine injury ...'. A family can drive a person whose neck may be injured.",
+          "resolution": "Russian step 8 now says the neck may be injured."
+        },
+        {
+          "text": "Step 8 | language | medium | Russian 'кровь плохо свёртывается' names a disease and drops the medicine. NHS: 'have a condition that thins your blood or take medicine that thins your blood'. An older person who takes an anticoagulant will not recognise himself and can miss a bleed. English 'thinned blood from a condition or medicine' is also not natural. To make room, remove 'Без сознания — тоже.' and put 'без сознания' into the first sentence.",
+          "resolution": "Russian step 8 now names the blood-thinning medicine as well as poor clotting (NHS)."
+        },
+        {
+          "text": "Step 8 | wording | low | 'Без сознания — тоже.' is too short: 'also' what? English: 'Do not drive an unconscious person'.",
+          "resolution": "Russian step 8 now puts 'unconscious' into the first sentence with the no-driving rule."
+        },
+        {
+          "text": "Step 11 | wording | low | 'Нельзя алкоголь, наркотики и руль' is not good Russian.",
+          "resolution": "Russian step 11 now says not to drink alcohol, take drugs or drive."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "94faeb6720e22dd7",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | “Берегите шею, меньше ею двигайте” sounds like an instruction for the listener to limit movement of their own neck. RCUK, Cervical spinal motion restriction, directs the rescuer to minimise movement of the injured person’s neck. The replacement is the same length.",
+          "resolution": "The Russian text of step 1 now names the neck of the injured person."
+        },
+        {
+          "text": "Step 5 | language | medium | Russian “засыпает, у него закрываются глаза” can describe ordinary falling asleep. English specifies repeatedly falling asleep or being unable to keep the eyes open. NHS, Head injury and concussion, says “cannot stay awake or keep their eyes open” and separately permits sleep after a minor injury. Replace those two Russian clauses and remove “после удара” if space is needed.",
+          "resolution": "The Russian text of step 5 now says that the person falls asleep all the time or cannot keep the eyes open."
+        },
+        {
+          "text": "Step 5 | wording | low | “Шею силой не удерживайте, попросите не двигать” leaves the second verb without a clear object and is unnatural Russian. RCUK, Cervical spinal motion restriction, asks the alert person to maintain their own neck position without force.",
+          "resolution": "The Russian text of step 5 now has a clear object for the verb."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "94faeb6720e22dd7",
+      "findings": [
+        {
+          "text": "Step 5 | language | low | Uncertain. English 'keeps falling asleep' is an abnormal sign. Russian 'засыпает' means simply 'is falling asleep', and step 10 says that sleep is allowed ('спать можно'), so a listener cannot tell the danger sign from normal sleep. Source head: 'cannot stay awake or keep their eyes open'.",
+          "resolution": "The Russian text of step 5 now says that the person falls asleep all the time."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "6d21ffed59a6d27e",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | The English trigger is a child who cannot be comforted. Russian specifies inconsolable crying, which can exclude a distressed child who cannot be calmed but is not crying. The clinical significance is uncertain because the cited CDC Danger signs page is unavailable. The English passage in long/head-injury.md also says “cannot be comforted”. Replace the final Russian sentence.",
+          "resolution": "The Russian text of step 1 now says a child who cannot be calmed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "6d21ffed59a6d27e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "bf7880ad5c2dcc90",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "bf7880ad5c2dcc90",
       "findings": []
     }
   ],

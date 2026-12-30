@@ -455,8 +455,200 @@
       "date": "2026-12-30",
       "content": "eeec8c15e5f77f5d",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a0c446c595a353ba",
+      "findings": [
+        {
+          "text": "Step 1 | wording | high | «Press hard on heavy bleeding» and «сильное кровотечение крепко прижмите» do not identify where to press when a spine is embedded. The negative instruction alone may make a rescuer avoid pressure altogether. Red Cross, Embedded objects, says to apply pressure around the object. Replace the pressure sentence.",
+          "resolution": "Step 1 now says to press on the wound and around a stuck spine."
+        },
+        {
+          "text": "Step 1 | wording | medium | «Severe swelling or bleeding» and «сильном отёке или кровотечении» can sound as though any bleeding requires an ambulance. NHS Jellyfish and other sea creature stings, Immediate action required, specifies severe swelling and severe bleeding separately.",
+          "resolution": "Step 1 now says severe swelling or severe bleeding in both languages."
+        },
+        {
+          "text": "Step 2 | error | high | «If breathing stops being normal, start CPR» drops the requirement for no response. This could lead to chest compressions on a conscious person with breathing difficulty. Step 1 states both conditions, but step 2 contradicts it. RCUK, Recognition and Recovery position, distinguishes CPR from other breathing problems. Replace this sentence.",
+          "resolution": "Step 2 now requires no response and no normal breathing before CPR."
+        },
+        {
+          "text": "Step 2 | wording | medium | The Russian expressions «сильное кровотечение прижимайте дальше» and «кровь из руки или ноги угрожает жизни» are unnatural. «Место ожога» also excludes puncture injuries from spines and stingrays. Red Cross, Applying direct pressure, and RCUK, Control of life-threatening bleeding, refer to pressure on the wound and bleeding from a limb. Replace the two bleeding clauses.",
+          "resolution": "Step 2 bleeding sentences are rewritten and no longer mention a burn site only."
+        },
+        {
+          "text": "Step 2 | wording | medium | «Have no injury» can be read literally as excluding every sting injury, and «respond poorly» may exclude complete unresponsiveness. RCUK, Recovery position, excludes trauma and agonal breathing. The previous marine step explicitly distinguished other injuries.",
+          "resolution": "Step 2 now covers poor or no response and no other injury."
+        },
+        {
+          "text": "Step 3 | language | medium | English says near the eyes, mouth or throat. Russian requires the eyes, mouth or throat themselves to be affected. NHS Jellyfish and other sea creature stings, Non-urgent advice, specifies near the eyes and on the mouth or throat. Russian could exclude an injury close to the eye.",
+          "resolution": "Russian step 3 now says near the eye."
+        },
+        {
+          "text": "Step 3 | wording | medium | «Также после ската или любого морского животного в тропиках» is incomplete and can make the tropical restriction apply to stingray injuries. NHS Non-urgent advice lists stingray injury anywhere separately from any sea sting in a tropical country. Replace the fragment.",
+          "resolution": "Russian step 3 now keeps the stingray and the tropical stings as two separate cases."
+        },
+        {
+          "text": "Step 3 | wording | low | «Elsewhere» has no clear geographical reference on this screen. Russian «если совета для вашего здесь нет» leaves out the noun and sounds unnatural. NHS What to do recommends prompt local medical advice. Replace the final sentence.",
+          "resolution": "Step 3 now names the UK and Australia before it sends other places to local medics."
+        },
+        {
+          "text": "Step 4 | error | high | The 30-minute soak now comes before spine assessment, removal of superficial spines and emergency help for deep spines. NHS What to do puts spine removal before soaking. Red Cross, Embedded objects, says to leave embedded objects in place and seek medical care. A listener could wait through the timer before seeking help. Move both spine sentences before the soak.",
+          "resolution": "Step 4 now puts both spine sentences before the soak, in the NHS order."
+        },
+        {
+          "text": "Step 4 | language | low | English prohibits cold packs. Russian «не используйте ... холод» broadens this to all cold and sounds unnatural. NHS What to do specifically excludes ice and cold packs.",
+          "resolution": "Russian step 4 now forbids only ice and cold packs."
+        },
+        {
+          "text": "Step 5 | wording | high | «North of Bundaberg and Geraldton» can sound as though both geographical tests must be met, especially without the states. Healthdirect Jellyfish stings, When to seek urgent care, identifies Bundaberg in Queensland and Geraldton in Western Australia. The previous text used the coast-specific alternatives. Incorrect classification changes vinegar and heat treatment. Remove «Australia only» as a separate sentence and integrate the location.",
+          "resolution": "Step 5 now names Queensland and Western Australia with the two towns."
+        },
+        {
+          "text": "Step 5 | error | high | «Then ice» and «затем лёд» replace ice packs with unspecified ice, which can be applied directly to skin. Healthdirect, First aid and treatment for major box jellyfish stings, specifies ice packs after vinegar. Replace the ice clause.",
+          "resolution": "Step 5 now says ice packs after vinegar, in Russian too."
+        },
+        {
+          "text": "Step 5 | language | high | Russian specifies washing off tentacles before vinegar. English «rinse off with seawater» does not say what must be removed. Healthdirect, First aid and treatment for major box jellyfish stings, specifies vinegar once the tentacles have been removed. Replace the first treatment clause.",
+          "resolution": "Step 5 now says to rinse the tentacles off."
+        },
+        {
+          "text": "Step 5 | wording | high | «No vinegar for bluebottle or any other jellyfish» can override the preceding box-jellyfish instruction when heard once. Russian «Физалии и остальным медузам уксус нельзя» is also unnatural and unclear about the exception. Healthdirect gives separate instructions for major box jellyfish, bluebottles and other jellyfish. Replace the prohibition with an explicit exception.",
+          "resolution": "Step 5 now says \"all other jellyfish\" for the vinegar ban, after the box jellyfish instruction."
+        },
+        {
+          "text": "Step 5 | wording | medium | «Chironex» alone is difficult to recognise when read aloud, particularly in Russian. Healthdirect uses the common name major box jellyfish and identifies Chironex fleckeri in its sources. Replace the Latin shorthand with the common name.",
+          "resolution": "Step 5 now says major box jellyfish instead of the Latin name."
+        },
+        {
+          "text": "Step 5 | language | medium | «Racing heart» becomes «сердцебиение», which does not specify an increased heart rate. The Russian final fragment is also difficult to parse when spoken. Healthdirect, Other box jellyfish, lists increased heart rate, severe pain, agitation and nausea among delayed symptoms. Replace the final sentence.",
+          "resolution": "Step 5 now says severe pain, agitation and a fast heart rate in Russian."
+        },
+        {
+          "text": "Step 5 | error | medium | uncertain — Healthdirect's Key facts recommends vinegar for tropical stings generally, while its species-specific sections prohibit vinegar for bluebottles and other jellyfish and explicitly prescribe it for major box jellyfish. The card extends the major-box protocol to all tropical box jellyfish. The supplied passage does not resolve treatment for an identified smaller tropical box jellyfish. Avoid presenting the extrapolation as certain. Remove the generic «tropical box jellyfish» label.",
+          "resolution": "No change. Step 5 keeps vinegar and hospital care for tropical box jellyfish as the long text has it; Healthdirect also advises vinegar for tropical stings, and only ice is limited to the major species."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a0c446c595a353ba",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | 'При любом ожоге медузы' is not correct Russian: it means that the jellyfish has a burn.",
+          "resolution": "Russian step 1 now says a sting by a jellyfish."
+        },
+        {
+          "text": "Step 3 | wording | medium | 'Если совета для вашего здесь нет' has no noun ('вашего' what?). It is not grammatical. English 'elsewhere' also has no reference: the listener has not yet heard which coasts the card covers.",
+          "resolution": "Step 3 now names the UK and Australia before \"elsewhere\"."
+        },
+        {
+          "text": "Step 3 | wording | medium | 'Также после ската или любого морского животного в тропиках' is not a complete thought: after what? It can also be heard as 'a stingray in the tropics' only. NHS: 'you've been stung by a stingray' (anywhere) and 'stung by a sea creature in a tropical country'.",
+          "resolution": "Russian step 3 now gives the stingray and tropical sea animal cases as full phrases."
+        },
+        {
+          "text": "Step 4 | error | low | Changed order: the 30-minute soak comes before the removal of spines. NHS order: rinse with seawater, 'remove any spines from the skin', then 'soak the area in very warm water'. A person would start the timer with the spines still in. Fix: move the soak sentence after 'Remove shallow ones with tweezers or a card edge'; no extra words.",
+          "resolution": "Step 4 now removes shallow spines before the soak."
+        },
+        {
+          "text": "Step 5 | harm | medium | For a tropical box jellyfish the step says only 'go to hospital' / 'езжайте в больницу'. Healthdirect warning: 'If you are stung by jellyfish in tropical waters call triple zero (000) and ask for an ambulance'; the heart can stop 'in 20 to 30 minutes'. Step 1 says ambulance, but this step contradicts it and the button leads here directly. The Russian verb tells people to drive. Same length.",
+          "resolution": "Step 5 now says to call an ambulance, as Healthdirect does for tropical stings."
+        },
+        {
+          "text": "Step 5 | wording | medium | 'Физалии и остальным медузам уксус нельзя' says that vinegar is bad for the jellyfish, not for the sting. A frightened listener can lose the prohibition.",
+          "resolution": "Russian step 5 now says that vinegar must not be used for the other jellyfish and to rinse with seawater."
+        },
+        {
+          "text": "Step 5 | language | low | English 'rinse off with seawater' has no object; Russian says 'смойте щупальца'. Healthdirect: remove the tentacles first, and 'once the tentacles are removed' put vinegar on.",
+          "resolution": "Step 5 now says to rinse the tentacles off."
+        },
+        {
+          "text": "Step 5 | wording | medium | 'For Chironex or unknown there, then ice' / 'При Chironex или неизвестной там — затем лёд' cannot be understood when heard once: a Latin name, 'there' and 'then' refer to the sentence before. Healthdirect uses 'major box jellyfish'.",
+          "resolution": "Step 5 now says major box jellyfish and puts the ice after the vinegar."
+        },
+        {
+          "text": "Step 5 | language | low | Uncertain. Delayed signs of Irukandji syndrome: healthdirect has 'severe pain in your back, abdomen (tummy), chest and muscles'. Chest pain and 'severe' are not in this step. Chest pain is in step 1.",
+          "resolution": "No change. Chest pain is already an ambulance sign in step 1; step 5 now says severe pain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8ffdcdac3b3bb60b",
+      "findings": [
+        {
+          "text": "Step 2 | wording | medium | Russian 'прижимать сильное кровотечение' gives the wrong object for the action. A rescuer applies pressure to the wound. Red Cross, Applying Direct Pressure, line 156, specifies firm pressure directly over the wound, with pressure around an embedded object in lines 178–180. Replace the sentence without increasing its length.",
+          "resolution": "The Russian text of step 2 now says to press on the wound."
+        },
+        {
+          "text": "Step 5 | language | medium | Russian 'крупная кубомедуза' sounds like a size criterion. The English 'major box jellyfish' names a particular species. Healthdirect, lines 80–85 and 115, identifies it as Chironex fleckeri and specifies ice packs after vinegar. The long Russian version retained the species name. Replace 'Крупная кубомедуза' and shorten 'приложите пакет со льдом' to 'приложите лёд'.",
+          "resolution": "Step 5 now has the species name in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8ffdcdac3b3bb60b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "20538a7651c5d5f1",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English says to press around any embedded spine. Russian «если торчит шип» limits this to a protruding spine. A known embedded spine can remain below the surface. The Red Cross bleeding source, lines 178–180, says to apply pressure around an embedded object. Direct pressure on it could worsen the injury.",
+          "resolution": "The Russian text of step 1 now says a stuck spine."
+        },
+        {
+          "text": "Step 4 | wording | low | Heard once, 'water that will not burn for at least 30 minutes' can attach the duration to the burn warning instead of the soaking instruction. NHS Jellyfish and other sea creature stings, line 15, specifies at least 30 minutes of soaking.",
+          "resolution": "Step 4 now ties the time to the soak."
+        },
+        {
+          "text": "Step 5 | wording | high | The instruction 'All other jellyfish: no vinegar' immediately follows the narrower Chironex and unknown-species ice instruction. It can therefore be heard as reversing the earlier vinegar instruction for other tropical box jellyfish. The same ambiguity exists in Russian. Healthdirect Jellyfish stings, lines 16–18 and 80–91, distinguishes tropical care from the specific major box jellyfish treatment. Remove 'Australia only' and «Только Австралия» if the step heading already identifies Australia. Otherwise shorten the final symptom list by removing 'Later' and «Позже» and retain the regional heading.",
+          "resolution": "Step 5 now names the two kinds that are the exception before it says no vinegar."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "20538a7651c5d5f1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dee8b8f50da61ece",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dee8b8f50da61ece",
+      "findings": []
     }
   ],
-  "content": "eeec8c15e5f77f5d",
+  "content": "dee8b8f50da61ece",
   "decision": null
 }
