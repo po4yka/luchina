@@ -66,7 +66,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
 
     @Test func aPoolSafetyStepDoesNotConfirmThatACampHasAPool() async throws {
         let camp = try await ask("Is there a swimming pool in the camp?", books: [book("en")])
-        #expect(!camp.isEnough && camp.evidence.isEmpty)
+        #expect(!camp.isUrgent && !camp.isEnough && camp.evidence.isEmpty)
         let safety = try await ask("pool fence for kids", books: [])
         #expect(safety.isEnough && safety.evidence.isEmpty)
         guard case let .step(guide, index) = safety.passages.first?.target else { Issue.record("Missing pool safety guide"); return }

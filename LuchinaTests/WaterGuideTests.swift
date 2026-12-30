@@ -195,6 +195,7 @@ import Testing
             "вдохнул воды и кашляет": "drowning-symptoms", "малыша достали из воды не дышит": "after-drowning",
             "судороги в воде": "water-seizure", "тонет машина в реке": "sinking-car",
             "How to spot drowning?": "spot-drowning", "Как понять, что человек тонет?": "spot-drowning",
+            "coughing after swimming": "drowning-symptoms", "thunderstorm while swimming": "storm-on-water",
             "help I'm drowning": "self-rescue-water", "my child is drowning": "person-in-water",
             "I fell through ice": "ice-self-rescue", "dog fell through ice": "pet-in-water",
             "child pulled from pool not breathing": "after-drowning", "he dived but never resurfaced": "submerged-person",

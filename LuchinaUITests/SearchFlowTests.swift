@@ -83,7 +83,8 @@ final class SearchFlowTests: XCTestCase {
         tap(any("guide.choice.4"))
         XCTAssertFalse(any("guide.choice.3").exists)
         tap(any("guide.previous"))
-        XCTAssertTrue(any("guide.choice.3").appears())
+        XCTAssertTrue(any("guide.instruction").label.contains("Шаг 2 из 4"))
+        XCTAssertTrue(app.reach(any("guide.choice.3")))
         XCTAssertFalse(any("inventory.add").exists)
     }
 
