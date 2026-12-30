@@ -138,8 +138,9 @@ final class AnswerFinder {
             let ranked = search.best(question)
             let nearIDs = ranked.map { Set($0.filter { $0.score >= Self.nearStep }.map(\.guide.id)) }
             // An urgent guide is not an answer to an ordinary question: "How much is a ferry ticket?" is not about an accident. It is in `danger`.
+            // If the nearest guide is not an answer, a guide after it is about a part of the question only.
             // Two guides leave the third place for a book.
-            let answers = ranked.map { isUrgent ? [] : $0.filter { $0.isAnswer && $0.guide.urgency != .immediate }.prefix(2).map(\.guide.id) }
+            let answers = ranked.map { isUrgent || $0.first?.isAnswer != true ? [] : $0.filter { $0.isAnswer && $0.guide.urgency != .immediate }.prefix(2).map(\.guide.id) }
             let guides = Guide.catalog(app, library: library).filter {
                 relevant($0) && nearIDs?.contains($0.id) != false && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id) || answers?.contains($0.id) == true)
             }
