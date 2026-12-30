@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "id": "forced-unlock",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Someone is forcing me to unlock my phone",
+    "ru": "Меня заставляют разблокировать телефон"
+  },
+  "scope": {
+    "en": "Someone demands access to your device or accounts under threat.",
+    "ru": "У вас под угрозой требуют доступ к устройству или аккаунтам."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "values": {},
+  "sources": {
+    "applecare": {
+      "title": "Safety considerations",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/safety-considerations-ips84b821dd3/web",
+      "region": "001",
+      "published": "2026-03-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bank": {
+      "title": "Protect your phone",
+      "publisher": "Police.uk",
+      "url": "https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "lost": {
+      "title": "If your iPhone or iPad has been stolen",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/120837",
+      "region": "001",
+      "published": "2026-06-30",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Protect yourself first. If someone threatens violence to make you hand over or unlock your phone or give the passcode, do not risk injury by resisting. Leave if safe. Call emergency services as soon as safe, even if you cannot leave. Seek care for injuries. Secure accounts once safe.",
+        "ru": "Ваша безопасность важнее телефона. Если под угрозой насилия требуют отдать или разблокировать телефон или назвать код, избегайте сопротивления, которое может привести к травме. Уйдите, если это безопасно. Как только безопасно, вызовите экстренную помощь, даже если уйти нельзя. При травмах обратитесь за медицинской помощью. Защитите аккаунты, когда будете в безопасности."
+      },
+      "support": [
+        {
+          "source": "toronto",
+          "passage": "If you are a victim"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        }
+      ],
+      "links": [
+        "robbery",
+        "silent-help"
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, alert your bank from a trusted device. Do not give codes or passwords to callers. Locking a stolen phone and suspending its SIM can alert the person. If this puts you at risk, plan for safety first. When safe, lock it remotely and have your carrier suspend the SIM. Report the crime to police.",
+        "ru": "Когда безопасно, свяжитесь с банком с надёжного устройства. Не сообщайте пароли и коды звонящим. Блокировка украденного телефона и сим-карты может насторожить человека. При таком риске сначала составьте план безопасности. Когда безопасно, заблокируйте телефон удалённо и попросите оператора заблокировать сим-карту. Сообщите в полицию."
+      },
+      "support": [
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        },
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
+        }
+      ],
+      "links": [
+        "stolen-phone"
+      ]
+    },
+    {
+      "text": {
+        "en": "Changes can alert someone monitoring you remotely. When safe, use a safer device to change exposed passwords and check access. Do not use those accounts on a device you suspect is monitored, even if already signed in.",
+        "ru": "Изменения могут насторожить того, кто следит за вами удалённо. Когда безопасно, с надёжного устройства смените раскрытые пароли и проверьте доступ. Если подозреваете, что за устройством следят, не пользуйтесь на нём этими аккаунтами, даже если вход уже выполнен."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
+        },
+        {
+          "source": "applecare",
+          "passage": "Consider your safety before making changes"
+        }
+      ],
+      "links": [
+        "phone-surveillance",
+        "danger-at-home"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "passcode PIN unlock transfer coercion",
+    "ru": "пинкод пароль разблокировка перевод принуждают"
+  }
+}

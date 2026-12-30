@@ -110,7 +110,7 @@ def check_review(review, guide, code):
         date.fromisoformat(decision["date"])
 
 def check_references(guides, withdrawn=frozenset()):
-    """A card can send the reader to another card. That card must exist, and its version must not be withdrawn."""
+    """Check every button. A card can send the reader to another card. That card must exist, and its version must not be withdrawn."""
     visible = set(guides) - withdrawn
     for name, guide in guides.items():
         for index, step in enumerate(guide["steps"]):
@@ -120,7 +120,8 @@ def check_references(guides, withdrawn=frozenset()):
             for link in links:
                 target, _, anchor = link.partition("#")
                 require(target in guides and target != name, f"{name} links to an unknown card or itself: {link}")
-                require(not guide.get("discreet") and not guides[target].get("discreet"),
+                # A format 1 link keeps quick close until the reader returns.
+                require(guide.get("format", 1) == 1 or not guide.get("discreet") and not guides[target].get("discreet"),
                         f"{name} has an invalid guide link to {target}")
                 require(not anchor or any(s.get("anchor") == anchor for s in guides[target]["steps"]),
                         f"{name}: missing step {link}")
@@ -134,7 +135,7 @@ def check_references(guides, withdrawn=frozenset()):
             required = targets.copy() if guide.get("format", 1) == 1 else set()
             for language, prefix, quote in (("en", r"\bcards?\s+", r"“([^”]+)”"), ("ru", r"\bкарточ\w+\s+", r"«([^»]+)»")):
                 titles = {other["title"][language]: key for key, other in guides.items()}
-                pattern = prefix + quote + r"(?:\s*(?:,|or|and|или|и)\s*" + quote + r")*"
+                pattern = prefix + quote + r"(?:\s*(?:,(?:\s*(?:or|and|или|и)(?=\s))?|or|and|или|и)\s*" + quote + r")*"
                 for text in texts:
                     for match in re.finditer(pattern, text.get(language, ""), re.I):
                         for title in re.findall(quote, match[0]):

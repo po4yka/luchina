@@ -1,0 +1,52 @@
+{
+  "content": "fd74dac25a9ce90f",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "240c6a3d1e29224e",
+      "findings": [
+        {
+          "text": "Step 1: English asks how the person wants to give directions, while Russian asks how they want to receive route instructions. Make both versions ask how to receive warnings and directions and communicate needs.",
+          "resolution": "Step 1 aligns receiving directions, communicating needs, a backup communication method and a replacement helper in both languages."
+        },
+        {
+          "text": "Step 3: An unspecified audio list is ambiguous and does not provide emergency warnings. Identify it as a recorded supply list and separately arrange an accessible warning method for vision loss.",
+          "resolution": "Step 3 distinguishes an audible warning from a recorded list of supplies."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bac1778ed672a812",
+      "findings": [
+        {
+          "text": "Step 1: English calls for a helper and a backup, while Russian specifies only a backup communication method with one helper. Clarify in both languages who will provide assistance if the primary helper is unavailable.",
+          "resolution": "Step 1 aligns receiving directions, communicating needs, a backup communication method and a replacement helper in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fd74dac25a9ce90f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "fd74dac25a9ce90f",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

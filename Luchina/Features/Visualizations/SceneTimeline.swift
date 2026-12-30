@@ -25,7 +25,8 @@ struct SceneKeyPose {
 extension VisualScene {
     /// The scene must be at rest in each of these poses. Both variants of a comparison use the same times.
     func keyPoses(alternate: Bool = false) -> [SceneKeyPose]? {
-        switch self {
+        if let story { return story.keyPoses }
+        return switch self {
         case .height: [
             .init(0, hold: 1, "The phone points at the base of the tower."),
             .init(1, travel: 2.6, "The phone points at the top of the tower."),

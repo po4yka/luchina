@@ -32,6 +32,9 @@ struct AnswerPassage: Identifiable, Equatable {
     /// VoiceOver reads the text with a voice for its language.
     var spoken: AttributedString {
         var value = AttributedString(text)
+        if case let .step(guide, _) = target, guide.discreet, let scope = guide.scope {
+            value += AttributedString(" " + scope)
+        }
         value.languageIdentifier = language
         return value
     }
@@ -70,7 +73,8 @@ final class AnswerFinder {
 
         /// The first row that gives help: a number, or a guide if the region has no number.
         func help(_ contacts: [EmergencyContact]) -> String {
-            contacts.first?.id ?? (urgent == nil ? danger.first?.id ?? EmergencyCall.noNumber : Self.firstGuide)
+            if urgent?.isAnimal == true { return Self.firstGuide }
+            return contacts.first?.id ?? (urgent == nil ? danger.first?.id ?? EmergencyCall.noNumber : Self.firstGuide)
         }
 
         /// The first passage is a step of a guide about the subject of the question, with the example phrases as a second sign.
@@ -183,11 +187,15 @@ final class AnswerFinder {
     nonisolated static func steps(_ guides: [Guide], _ app: AppLocale) -> [AnswerPassage] {
         let languages = [app.language, app.guides.language].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
         return guides.flatMap { guide in
-            let terms = guide.keywords + " " + SearchTerms.join(guide.id, languages, \.names) + " " + SearchTerms.join(guide.id, languages, \.terms)
+            let names = SearchTerms.join(guide.id, languages, \.names)
+            // A hotel room or a parked car alone must not supply an answer about fire.
+            let terms = GuideTopics.fireIDs.contains(guide.id) ? names
+                : guide.keywords + " " + names + " " + SearchTerms.join(guide.id, languages, \.terms)
             // Never present a treatment quantity without the source exclusions or the applicable warning.
             // Match the whole water guide but open it at the first decision.
             let startAtBeginning = guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding"
-            let entries = startAtBeginning ? guide.steps.prefix(1) : guide.steps[...]
+            let hasRoutes = guide.steps.contains { !$0.choices.isEmpty || $0.end }
+            let entries = startAtBeginning || hasRoutes ? guide.steps.prefix(1) : guide.steps[...]
             let searchTerms = startAtBeginning ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
             return entries.enumerated().map { index, step in
                 let text = startAtBeginning ? [guide.scope, step.text].compactMap { $0 }.joined(separator: " ") : step.text

@@ -1,5 +1,5 @@
 {
-  "content": "a99d8bdca104fd31",
+  "content": "a34f46e077760712",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -22,7 +22,7 @@
         },
         {
           "text": "Step 4, both, medium: The 3-litre daily figure follows the UK guidance, but the US source recommends one gallon per person per day for drinking and sanitation. The card does not acknowledge the different recommendations or explain whether the stated supply covers sanitation. Be Ready: 3 litres per person per day of bottled water. Ready.gov kit: one gallon per person per day for drinking and sanitation. The card keeps 3 litres. The owner decides.",
-          "resolution": "Corrected. Step 4 now says \"at least\" 3 litres of bottled drinking water and that washing and cooking need extra water. 3 litres is the UK drinking figure; the Ready.gov gallon covers drinking and sanitation."
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
         },
         {
           "text": "Step 4, both, low: The card makes 3 litres a daily minimum. The UK passage specifies 3 litres per person per day and explicitly applies 'at least' to the number of days.",
@@ -75,7 +75,7 @@
         },
         {
           "text": "Step 4, 8, both, 1 medium, 1 low: Water quantity and the limit for dented cans differ between sources. Same decisions as before: 3 litres (Be Ready) and the stricter can rule (Ready.gov).",
-          "resolution": "Corrected. Step 4 now states that 3 litres (Be Ready) is for drinking and that washing and cooking need more. Step 8 keeps the stricter Ready.gov rule to discard any dented can."
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets. Step 8 follows the FDA precaution on damaged cans."
         },
         {
           "text": "Step 5, both, low: The card specifically lists infant formula but omits the broader recommendation to stock food for infants. Readers may overlook infant food other than formula.",
@@ -140,7 +140,7 @@
         },
         {
           "text": "Step 4, both, medium: The 3-litre daily allowance follows the UK passage, but the US passage recommends one gallon per person per day for drinking and sanitation. The card does not distinguish these recommendations or say whether the supply must cover sanitation when tap water is unavailable. Be Ready and Ready.gov give different water amounts; open owner point.",
-          "resolution": "Corrected. Step 4 now says that the 3 litres is drinking water, a minimum, and that washing and cooking need extra water."
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
         },
         {
           "text": "Step 5, ru, low: “Диетическое питание” can mean food marketed for dieting rather than food that meets a person's specific dietary requirements. The English version more clearly indicates a special diet.",
@@ -232,37 +232,100 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "a99d8bdca104fd31",
+      "content": "756c30733186551a",
       "findings": [
         {
-          "text": "Step 1, low: \"Does not spoil\" sounds like food with no expiry.",
-          "resolution": "No change. Step 7 says to check expiry dates and replace expired food."
+          "text": "Step 1: The three-day value is sourced from a bottled-water quotation, not a food recommendation. Supply evidence for the food minimum or remove the numerical minimum.",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
         },
         {
-          "text": "Step 4, low: Sources give different amounts of water, and the extra amount is not set.",
-          "resolution": "No change. The card gives the UK minimum for drinking and says that washing and cooking need more."
+          "text": "Step 4: The embedded quotations support 3 litres per person per day for at least 3 days as UK guidance, but the underlying passage is absent. Verify the figures and identify their regional context rather than presenting them as universal.",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
         },
         {
-          "text": "Step 5, high: Bottles are listed without the condition of safe water to wash them.",
-          "resolution": "No change. Step 5 names the card \"Feed an infant without safe water\", which says to use a disposable cup if bottles cannot be washed and sanitized."
+          "text": "Step 5: Bottles are recommended without warning that unsafe cleaning water makes bottle feeding hazardous. Include disposable feeding cups and the cleaning restriction on this screen.",
+          "resolution": "Step 5 now includes disposable cups if bottles cannot be cleaned safely. See CDC Cup feeding."
         },
         {
-          "text": "Step 5, low: The Russian words for special diet food can read as ordinary diet products.",
-          "resolution": "No change. The words are used for food for a diet that a person needs, and the step starts with \"if needed\"."
-        },
-        {
-          "text": "Step 6, medium: Airtight containers for food in cardboard boxes are missing.",
-          "resolution": "No change. This protects stored food but is not needed on a short card; steps 7 and 8 cover checking and discarding."
-        },
-        {
-          "text": "Step 8, medium: Not tasting doubtful food and not eating food reached by flood water are missing.",
-          "resolution": "No change. Step 8 says to discard food you are not sure about and names the card \"Food after a flood\"."
-        },
-        {
-          "text": "Step 8, low: Covered containers, clean utensils, rubbish and the two-hour rule are missing.",
-          "resolution": "No change. These concern handling food during an emergency, not keeping a supply."
+          "text": "Steps 6–8: The cited food-storage, flood-contamination and can-disposal passages are absent. Verify these rules, particularly the blanket rejection of all dented or rusty cans, before approval.",
+          "resolution": "The storage and can checks retain the FDA outage and flood source. A missing excerpt from the first check is not a change to the safety rule."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "99ee9f8e7f4629ac",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: The three-day minimum and 3 litres per person per day are UK power-cut guidance. Presenting them without that context can understate other regional recommendations. Identify the UK basis and follow applicable local guidance.",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3b470b8fb769e044",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "628d3c1384360945",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): Ready-to-feed formula is listed without specifying single-serving containers. Larger opened containers may require refrigeration during an outage. Specify single-serving cans or bottles as recommended by CDC.",
+          "resolution": "Step 5 specifies single servings."
+        },
+        {
+          "text": "Step 7 (EN/RU): Annual household review is insufficient for infant formula supplies. CDC recommends checking monthly that the supply meets the growing baby's current needs for several days. Add this exception to the annual review.",
+          "resolution": "Step 7 adds the monthly check of formula needs from the CDC checklist."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "97e81c7ef540f4a3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "97e81c7ef540f4a3",
+      "findings": [
+        {
+          "text": "Step 5: Disposable feeding cups are packed only \"if you cannot wash bottles safely\", which may be unknown when the kit is prepared. In EN and RU, say to pack cups in case safe washing becomes impossible.",
+          "resolution": "Step 5 packs cups before an outage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a34f46e077760712",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a34f46e077760712",
+      "findings": []
     }
   ],
   "decision": null

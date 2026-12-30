@@ -31,8 +31,8 @@
     "check": "Trace the rinse back to the clean source. Neither the hands nor the other figures enter the floodwater.",
     "scene": "floodSkin"
   },
-  "home-fire/3": {
-    "content": "93db62defb4550af",
+  "home-fire/2": {
+    "content": "8135f39596af50e0",
     "view": "Edge view along the closed door with an inset on its far edge and hinges.",
     "start": "The door is closed. The back of the hand approaches the panel and then the handle.",
     "motion": "Show both contacts before a grip. Compare smoke around the closed door with smoke that appears only after the door starts to open.",
@@ -127,8 +127,8 @@
     "check": "Look underneath. The sheet must not form a loop. Remove the film option and verify that no wrap appears.",
     "scene": "filmEdges"
   },
-  "child-dehydration/8": {
-    "content": "d103f71734b7e151",
+  "child-dehydration/13": {
+    "content": "7b7b9c4ba2853883",
     "view": "View of the caregiver’s hands at a basin, with the laundry visible beyond it.",
     "start": "Keep soap within reach. Separate soiled clothing and bedding from the other laundry.",
     "motion": "Follow the caregiver’s wrists as the hands turn during washing. Route the soiled textiles to their own wash.",
@@ -207,8 +207,16 @@
     "check": "Select redness, swelling or fluid. Each opens the urgent care path even with the plaster in place. Show no water exposure test.",
     "scene": "waterproofPatch"
   },
+  "infant-feeding/16": {
+    "content": "8f58350b4c89a6fa",
+    "view": "Profile of the caregiver’s wrist, bottle tip and space between them.",
+    "start": "Keep the bottle above the wrist and away from the infant. Leave the temperature result unknown.",
+    "motion": "Tilt the bottle until drops touch the wrist. Return it upright and compare the reported warm and hot results.",
+    "check": "The hot branch blocks feeding. No colour, drop count or animation speed determines the temperature.",
+    "scene": "wristDrops"
+  },
   "stuck-in-lift/1": {
-    "content": "e03bab799cb4328f",
+    "content": "85c374680c4b4f5d",
     "view": "Oblique view along the button axis showing the index fingertip, button rim and speaker.",
     "start": "Keep the cabin panel fixed. Hold the fingertip clear of the raised alarm button. Show no incoming response.",
     "motion": "Move the finger to the button. The cap travels inward with the fingertip, then returns as the hand withdraws. Pause at the panel.",
@@ -232,23 +240,15 @@
     "scene": "wipeAndGel"
   },
   "assisted-evacuation/2": {
-    "content": "a937a5379818c3bd",
+    "content": "526413a0d7e1552e",
     "view": "View from the trusted helper’s side, with a close view of the key and a wider view of the supplies.",
     "start": "Distinguish the owner’s hand from the helper’s open hand. Keep the supply location and device visible.",
     "motion": "Transfer the key only between the two hands. Follow the owner’s pointing hand to the supplies and then to the device controls.",
     "check": "Check who holds the key and who demonstrates the controls. Do not simulate operation of an unspecified medical device.",
     "scene": "keyPass"
   },
-  "cook-without-power/5": {
-    "content": "0e6f6e213291ce2c",
-    "view": "Bench view with the can rim, moving label and separate heat control visible.",
-    "start": "Keep the can upright, the lid attached and the heat control inactive.",
-    "motion": "The fingers lift the label clear. Show washing and disinfection as separate stages. Reveal the opened lid before the heating stage.",
-    "check": "Seek back from the heat control. The lid must already be open and both cleaning stages must precede opening. Show no chemical recipe.",
-    "scene": "tinBeforeHeat"
-  },
   "food-supply/3": {
-    "content": "de77abf620d16367",
+    "content": "a34f46e077760712",
     "view": "High three-quarter view of the crank, fixed axle and food shelf.",
     "start": "Keep the manual opener on a tray near the cans. Show the gap between the hand and the offset crank knob.",
     "motion": "The thumb and index finger grasp the knob and carry it around the axle. The hand releases it before the tray slides back beside the cans.",
@@ -319,14 +319,6 @@
     "check": "Inspect thumb and fingertip contact. No gap, grip through the wood or unsupported claim of rescue appears.",
     "scene": "coastTimber"
   },
-  "infant-feeding/9": {
-    "content": "d55a1726e321025e",
-    "view": "Profile of the caregiver’s wrist, bottle tip and space between them.",
-    "start": "Keep the bottle above the wrist and away from the infant. Leave the temperature result unknown.",
-    "motion": "Tilt the bottle until drops touch the wrist. Return it upright and compare the reported warm and hot results.",
-    "check": "The hot branch blocks feeding. No colour, drop count or animation speed determines the temperature.",
-    "scene": "wristDrops"
-  },
   "sewage-spill/13": {
     "content": "43a08e507b4be4f7",
     "view": "Wide view of the wash area, then a close view of the hands and work clothes.",
@@ -342,5 +334,13 @@
     "motion": "For the first two branches, show the request for official guidance before any handwashing. Keep the hands clear of the tap on the all-use branch.",
     "check": "Compare all three notices. No water flows without permission. The all-use restriction never permits this wash.",
     "scene": "tapDecision"
+  },
+  "cook-without-power/7": {
+    "content": "283b1e1da48e5137",
+    "view": "Bench view with the can rim, moving label and separate heat control visible.",
+    "start": "Keep the can upright, the lid attached and the heat control inactive.",
+    "motion": "The fingers lift the label clear. Show washing and disinfection as separate stages. Open the lid after disinfection. Keep the heat off throughout.",
+    "check": "Seek back from the open lid. Both cleaning stages must precede opening. No flame or chemical recipe appears.",
+    "scene": "tinBeforeHeat"
   }
 }

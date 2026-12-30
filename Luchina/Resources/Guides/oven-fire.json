@@ -1,0 +1,253 @@
+{
+  "format": 2,
+  "id": "oven-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "oven.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "oven": {
+      "title": "Cooking Safety",
+      "publisher": "City of Overland Park",
+      "url": "https://www.opkansas.gov/cooking-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "escapeplan": {
+      "title": "Escape Routes and Bedtime Checks",
+      "publisher": "Leicestershire Fire and Rescue Service",
+      "url": "https://leics-fire.gov.uk/escape-routes-bedtime-checks",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nidirect": {
+      "title": "Burns and scalds",
+      "publisher": "nidirect",
+      "url": "https://www.nidirect.gov.uk/conditions/burns-and-scalds",
+      "region": "GB",
+      "published": "2025-06-02",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "high": {
+      "title": "Fire Safety Guidance for High-Rise Residents",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/high-rise/",
+      "region": "GB",
+      "published": "2026-11-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Oven or microwave fire",
+    "ru": "Пожар в духовке или микроволновке"
+  },
+  "scope": {
+    "en": "For fire inside an oven or microwave.",
+    "ru": "Когда горит внутри духовки или микроволновой печи."
+  },
+  "terms": {
+    "en": "oven microwave kitchen fire smoke flames food burning inside appliance door",
+    "ru": "загорелась горит духовка внутри духовки духовой шкаф микроволновая печь микроволновка дым микроволновки искрит свч пламя"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep the appliance door shut. Shout “Fire!” Leave now. Switch it off only if safe without delay. Call the emergency number outside or immediately if trapped. Do not fight the fire. Crawl low under smoke. If a door is warm or leaks smoke, keep it shut and try another exit. Use stairs, never lifts. Close doors behind you.",
+        "ru": "Не открывайте дверцу. Крикните «Пожар!» Сразу выходите. Выключите прибор только без риска и задержки. С улицы вызовите экстренную службу. Если выход отрезан, звоните сразу. Не тушите сами. В дыму ползите низко. Если дверь тёплая или из щелей идёт дым, не открывайте её. Ищите другой выход. Идите по лестнице, не на лифте. Закрывайте за собой двери."
+      },
+      "support": [
+        {
+          "source": "oven",
+          "passage": "Kitchen Fire"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "escape",
+          "passage": "Identify escape routes and If you’re escaping through smoke"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "high",
+          "passage": "If a fire is in your flat"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "We are outside",
+            "ru": "Мы на улице"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Выход отрезан"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Closed door on the way out",
+            "ru": "Закрытая дверь на пути к выходу"
+          },
+          "step": 2
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the appliance shut. If smoke comes around a door on your escape route, try another exit. Otherwise check the door and handle with the back of your hand. If either is warm, keep it shut and try another exit. If both are cool, open slowly. Shut it at once if you see fire or thick smoke.",
+        "ru": "Дверцу прибора не открывайте. Если из щелей двери на пути к выходу идёт дым, ищите другой путь. Иначе проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая, не открывайте. Ищите другой выход. Если обе холодные, открывайте медленно. При огне или густом дыме сразу закройте дверь."
+      },
+      "support": [
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "oven",
+          "passage": "Kitchen Fire"
+        }
+      ],
+      "links": [
+        "trapped-by-fire"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "We are outside",
+            "ru": "Мы на улице"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Выход отрезан"
+          },
+          "step": 4
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once outside, call the emergency number if you have not called. Say who is trapped and where. Stay out. Meet away from the building. Count everyone. Tell firefighters at once who is missing, where they may be and if pets are inside. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
+        "ru": "С улицы позвоните в экстренную службу, если ещё не звонили. Скажите, кто внутри и где. Не возвращайтесь. Соберитесь подальше от здания. Пересчитайте людей. Сразу скажите пожарным, кого не хватает, где эти люди могут быть и остались ли внутри животные. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        }
+      ],
+      "end": true,
+      "links": [
+        "smoke-inhalation",
+        "burns"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get out safely, gather in a room away from the fire, with a window if possible. Close the door. Call the emergency number now. Say where you are trapped. Block door gaps and vents with cloth. Signal from the window. Do not jump. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
+        "ru": "Если безопасного выхода нет, соберитесь в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы и что выход отрезан. Закройте тканью щели у двери и вентиляционные отверстия. Подайте сигнал из окна. Не прыгайте. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
+      },
+      "support": [
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "nidirect",
+          "passage": "When to get medical attention, breathing in smoke or fumes"
+        }
+      ],
+      "end": true,
+      "links": [
+        "trapped-by-fire"
+      ]
+    }
+  ]
+}

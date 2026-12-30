@@ -64,7 +64,10 @@
    "terms": "pobili obrażenia zgłoszenie policja"
   },
   "ru": {
-   "names": "избили побои"
+   "names": "избили побои",
+   "exact": [
+    "меня избили"
+   ]
   },
   "uk": {
    "names": "побили побої",
@@ -459,7 +462,10 @@
   },
   "en": {
    "names": "shooting shooter gunman stabbing terrorist knife stabwound stabbed",
-   "terms": "stab stabbed"
+   "terms": "stab stabbed",
+   "exact": [
+    "shooting in the mall"
+   ]
   },
   "es": {
    "names": "tiroteo atentado terrorista apuñalamiento cuchillo",
@@ -483,7 +489,10 @@
   },
   "ru": {
    "names": "стрельба стреляют стрелок теракт террорист нож ножом",
-   "terms": "ножевое пырнули"
+   "terms": "ножевое пырнули",
+   "exact": [
+    "стреляют в торговом центре"
+   ]
   },
   "uk": {
    "names": "стрілянина стріляють теракт терорист ніж ножем",
@@ -568,7 +577,7 @@
    "terms": "Asthma Asthmaanfall Inhalator Atemnot Pfeifen keuchen Atmung Spray Salbutamol"
   },
   "en": {
-   "names": "asthma"
+   "names": "asthma inhaler"
   },
   "es": {
    "names": "asma asmática",
@@ -702,7 +711,7 @@
    "terms": "Lithium Akku Batterie brennt Akkubrand Rauch aufgebläht E-Bike E-Scooter Handy Laptop Ladegerät"
   },
   "en": {
-   "names": "battery lithium"
+   "names": "battery fire smoking burning lithium powerbank"
   },
   "es": {
    "names": "batería litio",
@@ -725,7 +734,7 @@
    "terms": "bateria litowa akumulator pożar pali dym spuchnięta rower elektryczny hulajnoga telefon laptop ładowarka"
   },
   "ru": {
-   "names": "аккумулятор литиевый батарея"
+   "names": "аккумулятор литиевый батарея дымит горит пауэрбанк"
   },
   "uk": {
    "names": "акумулятор літієвий батарея",
@@ -1321,7 +1330,7 @@
    "names": "car in flood flooded road water"
   },
   "es": {
-   "names": "coche inundación carretera inundada en el agua",
+   "names": "coche inundación inundada",
    "terms": "coche inundación carretera inundada ventanilla atrapado"
   },
   "fr": {
@@ -1642,6 +1651,12 @@
   },
   "uk": {
    "terms": "дитина немовля малюк пронос діарея блювання зневоднення підгузок регідратація"
+  },
+  "ru": {
+   "names": "рвёт тошнит вырвало малыша"
+  },
+  "en": {
+   "names": "child vomiting throwing up"
   }
  },
  "child-fever": {
@@ -1687,7 +1702,10 @@
   },
   "en": {
    "names": "choking choke",
-   "terms": "not breathing no pulse"
+   "terms": "not breathing no pulse",
+   "exact": [
+    "my friend is choking"
+   ]
   },
   "es": {
    "names": "atragantamiento atragantado",
@@ -1893,7 +1911,7 @@
    "terms": "Küchenbrand Küche brennt Fettbrand Öl Fett Pfanne Herd Fritteuse Toaster Mikrowelle"
   },
   "en": {
-   "names": "kitchen cooking pan fire"
+   "names": "kitchen pan skillet grease oil fire frying saucepan"
   },
   "es": {
    "names": "cocina aceite sartén incendio",
@@ -1916,7 +1934,7 @@
    "terms": "pożar w kuchni olej tłuszcz patelnia kuchenka frytownica toster mikrofalówka"
   },
   "ru": {
-   "names": "кухня масло сковорода пожар"
+   "names": "кухня масло сковорода сковородка кастрюля пожар загорелась"
   },
   "uk": {
    "names": "кухня олія сковорода пожежа",
@@ -2525,7 +2543,10 @@
   },
   "fr": {
    "names": "électrocution électrocuté électrisé",
-   "terms": "électrocution choc électrique électrocuté prise fil câble courant"
+   "terms": "électrocution choc électrique électrocuté prise fil câble courant",
+   "exact": [
+    "électrisé"
+   ]
   },
   "it": {
    "names": "folgorazione folgorato scossa elettrica",
@@ -2544,7 +2565,11 @@
   },
   "uk": {
    "names": "удар струмом вдарило",
-   "terms": "удар струмом вдарило струмом розетка дріт кабель напруга"
+   "terms": "удар струмом вдарило струмом розетка дріт кабель напруга",
+   "exact": [
+    "ударило струмом",
+    "б'є струмом"
+   ]
   }
  },
  "electric-vehicle-crash": {
@@ -2599,7 +2624,11 @@
    "names": "alarmowy telefon pomoc pomocy ratunku SOS ratownicy pogotowie karetka lekarz policja straż pożarna pożar ogień pali dym wybuch wypadek uraz ranny rana krwotok krwawienie krwawi krew nieprzytomny omdlenie zemdlał oddycha dusi dławi krztusi zadławienie zakrztuszenie resuscytacja RKO zatrzymanie krążenia serca zawał ból klatce piersiowej udar paraliż drgawki napad padaczka anafilaksja wstrząs anafilaktyczny alergia astma zatrucie trucizna przedawkowanie tlenek węgla czad zaczadzenie gaz ulatnia wyciek porażenie prądem oparzenie poparzenie hipoglikemia niedocukrzenie wstrząśnienie majaczenie tonie utonął napaść uwięziony trzęsienie powódź"
   },
   "ru": {
-   "names": "экстренный вызов звонок помощь помогите спасите спасатели скорая врач полиция пожар пожарные горит дым взрыв авария дтп травма ранен ранение кровотечение кровь сознание обморок упал дышит дыхание задыхается подавился поперхнулся слр реанимация остановка сердца инфаркт приступ боль в груди инсульт паралич судороги припадок эпилепсия анафилаксия аллергический шок аллергия астма отравление отравился яд передозировка проглотил угарный газ утечка запах газа ток ударило ожог обжёгся гипогликемия сотрясение спутанность бред тонет утонул нападение заблокированы землетрясение наводнение"
+   "names": "экстренный вызов звонок помощь помогите спасите спасатели скорая врач полиция пожар пожарные горит дым взрыв авария дтп травма ранен ранение кровотечение кровь сознание обморок упал дышит дыхание задыхается подавился поперхнулся слр реанимация остановка сердца инфаркт приступ боль в груди инсульт паралич судороги припадок эпилепсия анафилаксия аллергический шок аллергия астма отравление отравился яд передозировка проглотил угарный газ утечка запах газа ток ударило ожог обжёгся гипогликемия сотрясение спутанность бред тонет утонул нападение заблокированы землетрясение наводнение",
+   "exact": [
+    "мужу плохо",
+    "жене плохо"
+   ]
   },
   "uk": {
    "names": "екстрений виклик дзвінок допомога допоможіть рятуйте рятувальники швидка лікар поліція пожежа пожежники горить дим вибух аварія ДТП травма поранення поранений кровотеча кров непритомний непритомність знепритомнів дихає дихання задихається вдавився подавився похлинувся СЛР реанімація зупинка серця інфаркт напад біль у грудях інсульт параліч судоми епілепсія анафілаксія алергічний шок алергія астма отруєння отруївся отрута передозування чадний газ витік запах газу струмом вдарило опік обпікся гіпоглікемія струс сплутаність марення тоне втопився заблоковані землетрус повінь"
@@ -4302,7 +4331,8 @@
    "terms": "Feuer Brand Hausbrand brennt Rauch Haus Wohnung Rauchmelder fliehen Flammen"
   },
   "en": {
-   "names": "fire"
+   "names": "fire",
+   "terms": "home house"
   },
   "es": {
    "names": "incendio fuego",
@@ -4325,7 +4355,8 @@
    "terms": "pożar ogień pali się dym dom mieszkanie czujnik ewakuacja płomienie"
   },
   "ru": {
-   "names": "пожар"
+   "names": "пожар горит",
+   "terms": "дома квартира дом"
   },
   "uk": {
    "names": "пожежа пожар вогонь",
@@ -4634,6 +4665,12 @@
   },
   "uk": {
    "terms": "немовля годування суміш молоко пляшечка грудне вигодовування вода"
+  },
+  "ru": {
+   "names": "развести смесь приготовить детскую смесь"
+  },
+  "en": {
+   "names": "mix prepare baby formula"
   }
  },
  "intimate-image-threats": {
@@ -5149,25 +5186,38 @@
  },
  "medical-devices-without-power": {
   "de": {
-   "terms": "medizinisches Gerät Beatmungsgerät Sauerstoff Sauerstoffkonzentrator Insulin Medikamente Stromausfall Batterie"
+   "names": "Beatmungsgerät Sauerstoffkonzentrator",
+   "terms": "Beatmungsgerät Sauerstoffkonzentrator"
+  },
+  "en": {
+   "names": "ventilator concentrator"
   },
   "es": {
-   "terms": "aparato médico respirador oxígeno concentrador insulina medicamento apagón batería"
+   "names": "respirador concentrador oxígeno",
+   "terms": "respirador concentrador oxígeno"
   },
   "fr": {
-   "terms": "appareil médical respirateur oxygène concentrateur insuline médicament coupure batterie"
+   "names": "respirateur concentrateur oxygène",
+   "terms": "respirateur concentrateur oxygène"
   },
   "it": {
-   "terms": "dispositivo medico ventilatore ossigeno concentratore insulina farmaci blackout batteria"
+   "names": "ventilatore concentratore ossigeno",
+   "terms": "ventilatore concentratore ossigeno"
   },
   "ka": {
-   "terms": "სამედიცინო აპარატი ჟანგბადი კონცენტრატორი ინსულინი წამალი შუქის გათიშვა ბატარეა"
+   "names": "ვენტილატორი ჟანგბადის კონცენტრატორი",
+   "terms": "ვენტილატორი ჟანგბადის კონცენტრატორი"
   },
   "pl": {
-   "terms": "urządzenie medyczne respirator tlen koncentrator insulina leki brak prądu bateria"
+   "names": "respirator koncentrator tlenu",
+   "terms": "respirator koncentrator tlenu"
+  },
+  "ru": {
+   "names": "ИВЛ концентратор"
   },
   "uk": {
-   "terms": "медичний прилад апарат ШВЛ кисень концентратор інсулін ліки відключення батарея"
+   "names": "ШВЛ концентратор кисню",
+   "terms": "ШВЛ концентратор кисню"
   }
  },
  "meeting-point": {
@@ -5584,10 +5634,10 @@
    "terms": "upadek starsza osoba senior babcia dziadek wstać biodro podłoga"
   },
   "ru": {
-   "names": "упал упала встать лестницы лестница лестнице"
+   "names": "упал упала встать лестницы лестница лестнице неможетвстать невстаёт"
   },
   "uk": {
-   "names": "впав впала встати сходів сходи",
+   "names": "впав впала встати сходів сходи неможевстати",
    "terms": "впав впала падіння літня людина бабуся дідусь встати стегно підлога"
   }
  },
@@ -6934,7 +6984,10 @@
   },
   "ru": {
    "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение хлещеткровь идеткровь",
-   "terms": "удар ударили ножом"
+   "terms": "удар ударили ножом",
+   "exact": [
+    "сильно идет кровь"
+   ]
   },
   "uk": {
    "names": "кровотеча кров джгут ножове ножова рана поранення течекров йдекров",
@@ -7393,7 +7446,10 @@
  },
  "stuck-in-lift": {
   "de": {
-   "terms": "Aufzug Fahrstuhl Lift steckengeblieben eingeschlossen Tür"
+   "terms": "Aufzug Fahrstuhl Lift steckengeblieben eingeschlossen Tür",
+   "exact": [
+    "im Aufzug stecken geblieben"
+   ]
   },
   "en": {
    "names": "trapped in lift stuck elevator"
@@ -7762,7 +7818,7 @@
    "terms": "eingeschlossen Feuer Rauch Ausgang versperrt Fenster Rettung"
   },
   "en": {
-   "names": "trapped fire"
+   "names": "trapped fire blocked exit escape"
   },
   "es": {
    "names": "atrapado incendio",
@@ -7785,7 +7841,7 @@
    "terms": "uwięziony pożar ogień dym zablokowane wyjście okno ratunek"
   },
   "ru": {
-   "names": "пожар отрезал"
+   "names": "пожар отрезал выход заблокирован не могу выйти горит"
   },
   "uk": {
    "names": "пожежа відрізала",
@@ -7893,7 +7949,10 @@
    "terms": "napadnięto pobił bije złapał bójka obrona"
   },
   "ru": {
-   "names": "напали нападающий"
+   "names": "напали нападающий",
+   "exact": [
+    "меня ударили"
+   ]
   },
   "uk": {
    "names": "напали нападник",
@@ -8445,7 +8504,8 @@
    "terms": "Waldbrand Feuer nähert sich Haus Evakuierung Wiese brennt"
   },
   "en": {
-   "names": "wildfire forest fire"
+   "names": "wildfire forest fire",
+   "terms": "near home"
   },
   "es": {
    "names": "incendio forestal",
@@ -8468,7 +8528,8 @@
    "terms": "pożar lasu ogień blisko domu ewakuacja trawa"
   },
   "ru": {
-   "names": "лесной пожар горит лес"
+   "names": "лесной пожар горит лес",
+   "terms": "рядом домом"
   },
   "uk": {
    "names": "лісова пожежа ліс",
@@ -8483,7 +8544,8 @@
    ]
   },
   "en": {
-   "names": "wildfire outdoors forest fire hiking"
+   "names": "outdoors hiking trail campsite",
+   "terms": "wildfire forest fire camp flames trapped outside"
   },
   "es": {
    "names": "senderismoincendio",
@@ -8505,16 +8567,20 @@
    ]
   },
   "ka": {
-   "names": "ხანძარი ტყეში"
+   "names": "ტყეში ლაშქრობა",
+   "terms": "ხანძარი"
   },
   "pl": {
-   "names": "pożar w lesie"
+   "names": "lesie szlaku",
+   "terms": "pożar w"
   },
   "ru": {
-   "names": "пожар в лесу огонь в походе"
+   "names": "походе тропа палатка поход",
+   "terms": "пожар в лесу огонь горит лес лагерь трава склон"
   },
   "uk": {
-   "names": "пожежа в лісі"
+   "names": "лісі поході",
+   "terms": "пожежа в"
   }
  },
  "wildfire-smoke": {
@@ -8522,7 +8588,7 @@
    "terms": "Waldbrand Rauch Smog Luftqualität Atemschutzmaske Dunst"
   },
   "en": {
-   "names": "wildfire smoke"
+   "names": "wildfire smoke haze air quality"
   },
   "es": {
    "terms": "incendio forestal humo smog calidad del aire mascarilla calima"
@@ -8540,7 +8606,7 @@
    "terms": "pożar lasu dym smog jakość powietrza maska torf"
   },
   "ru": {
-   "names": "дым от природного пожара"
+   "names": "смог лесной дым задымление гарь качество воздуха природного пожара"
   },
   "uk": {
    "terms": "лісова пожежа дим смог гар якість повітря респіратор торф"
@@ -8580,6 +8646,336 @@
   "uk": {
    "names": "піч камін",
    "terms": "піч камін дрова димохід попіл"
+  }
+ },
+ "after-fire": {
+  "de": {
+   "names": "nach Brand Rückkehr Reinigung Asche"
+  },
+  "en": {
+   "names": "after fire return cleanup ashes debris cleaning"
+  },
+  "es": {
+   "names": "después incendio volver limpieza ceniza"
+  },
+  "fr": {
+   "names": "après incendie retour nettoyage cendres"
+  },
+  "it": {
+   "names": "dopo incendio ritorno pulizia cenere"
+  },
+  "ka": {
+   "names": "ხანძრის შემდეგ დაბრუნება დასუფთავება ფერფლი"
+  },
+  "pl": {
+   "names": "po pożarze powrót sprzątanie popiół"
+  },
+  "ru": {
+   "names": "после пожара возвращение уборка зола пепел пепелище"
+  },
+  "uk": {
+   "names": "після пожежі повернення прибирання попіл"
+  }
+ },
+ "battery-warning": {
+  "de": {
+   "names": "Akku aufgebläht überhitzt zischt heiß",
+   "terms": "Akku aufgebläht zischt heiß"
+  },
+  "en": {
+   "names": "swollen bulging overheating hissing leaking hot battery"
+  },
+  "es": {
+   "names": "batería hinchada sobrecalentada silba caliente",
+   "terms": "batería hinchada silba caliente"
+  },
+  "fr": {
+   "names": "batterie gonflée surchauffe siffle brûlante",
+   "terms": "batterie gonflée siffle brûlante"
+  },
+  "it": {
+   "names": "batteria gonfia surriscaldata sibila calda",
+   "terms": "batteria gonfia sibila calda"
+  },
+  "ka": {
+   "names": "ბატარეა გაიბერა გახურდა შიშინი გაბერილი ცხელია შიშინებს",
+   "terms": "ბატარეა გაბერილი ცხელია შიშინებს"
+  },
+  "pl": {
+   "names": "spuchnięta bateria syczy przegrzany akumulator gorąca",
+   "terms": "bateria spuchnięta syczy gorąca"
+  },
+  "ru": {
+   "names": "вздулся вздулась распух шипит перегрелся греется аккумулятор батарея"
+  },
+  "uk": {
+   "names": "здувся акумулятор батарея шипить перегрілась гарячий",
+   "terms": "акумулятор здувся шипить гарячий"
+  }
+ },
+ "electrical-fire": {
+  "de": {
+   "names": "Kabelbrand Elektrobrand Steckdose Funken Sicherungskasten",
+   "terms": "Steckdose Funken Kabelbrand"
+  },
+  "en": {
+   "names": "wires wiring socket outlet fusebox sparks appliance arcing switchboard"
+  },
+  "es": {
+   "names": "incendio eléctrico enchufe chispas cables aparato",
+   "terms": "enchufe chispas incendio eléctrico"
+  },
+  "fr": {
+   "names": "incendie prise étincelles câblage appareil feu électrique",
+   "terms": "prise étincelles feu électrique"
+  },
+  "it": {
+   "names": "incendio elettrico presa scintille cavi apparecchio",
+   "terms": "presa scintille incendio elettrico"
+  },
+  "ka": {
+   "names": "ელექტრო ხანძარი სადენი როზეტი ნაპერწკლები გაყვანილობა იწვის",
+   "terms": "როზეტი ნაპერწკლები გაყვანილობა იწვის"
+  },
+  "pl": {
+   "names": "pożar instalacji elektrycznej gniazdko iskrzy kable",
+   "terms": "gniazdko iskrzy pożar instalacji"
+  },
+  "ru": {
+   "names": "электропроводка проводка горит искрит розетка щиток электроприбор удлинитель"
+  },
+  "uk": {
+   "names": "пожежа електропроводка розетка іскрить проводка горить",
+   "terms": "розетка іскрить проводка горить"
+  }
+ },
+ "home-fire-plan": {
+  "de": {
+   "names": "Brandschutz Fluchtplan Rauchmelder Übung"
+  },
+  "en": {
+   "names": "fire drill smoke alarm escape plan detectors"
+  },
+  "es": {
+   "names": "plan evacuación detector humo simulacro"
+  },
+  "fr": {
+   "names": "plan évacuation détecteur fumée exercice"
+  },
+  "it": {
+   "names": "piano evacuazione rilevatore fumo esercitazione"
+  },
+  "ka": {
+   "names": "ევაკუაციის გეგმა კვამლის დეტექტორი წვრთნა"
+  },
+  "pl": {
+   "names": "plan ewakuacji czujnik dymu ćwiczenia"
+  },
+  "ru": {
+   "names": "план выхода при пожаре пожарная безопасность тренировка датчик извещатель сигнализация"
+  },
+  "uk": {
+   "names": "план евакуації датчик диму тренування"
+  }
+ },
+ "oven-fire": {
+  "de": {
+   "names": "Backofen Mikrowelle brennt Ofenbrand"
+  },
+  "en": {
+   "names": "oven microwave toaster oven fire burning"
+  },
+  "es": {
+   "names": "horno microondas fuego ardiendo"
+  },
+  "fr": {
+   "names": "four micro-ondes feu brûle"
+  },
+  "it": {
+   "names": "forno microonde fuoco brucia"
+  },
+  "ka": {
+   "names": "ღუმელი მიკროტალღური იწვის"
+  },
+  "pl": {
+   "names": "piekarnik mikrofalówka pali ogień"
+  },
+  "ru": {
+   "names": "горит духовка духовке духовки микроволновка микроволновке свч"
+  },
+  "uk": {
+   "names": "духовка мікрохвильовка горить"
+  }
+ },
+ "public-building-fire": {
+  "de": {
+   "names": "HotelbrandFeueralarm",
+   "terms": "Hotel Schule Büro Hotelbrand Feueralarm",
+   "exact": [
+    "Hotelbrand Feueralarm"
+   ]
+  },
+  "en": {
+   "names": "firealarm",
+   "terms": "hotel hostel school office shop public building",
+   "exact": [
+    "fire alarm"
+   ]
+  },
+  "es": {
+   "names": "incendioalarma",
+   "terms": "hotel escuela oficina comercial incendio alarma",
+   "exact": [
+    "incendio alarma"
+   ]
+  },
+  "fr": {
+   "names": "incendiealarme",
+   "terms": "hôtel école bureau incendie alarme",
+   "exact": [
+    "incendie alarme"
+   ]
+  },
+  "it": {
+   "names": "incendio",
+   "terms": "albergo hotel scuola ufficio"
+  },
+  "ka": {
+   "names": "ხანძარი",
+   "terms": "სასტუმროში სკოლაში ოფისში"
+  },
+  "pl": {
+   "names": "pożar",
+   "terms": "hotelu szkole biurze"
+  },
+  "ru": {
+   "names": "пожар",
+   "terms": "гостинице отеле школе офисе кинотеатре общественное здание"
+  },
+  "uk": {
+   "names": "пожежа",
+   "terms": "готелі школі офісі"
+  }
+ },
+ "smoke-inhalation": {
+  "de": {
+   "names": "Rauchvergiftung Rauch eingeatmet"
+  },
+  "en": {
+   "names": "smoke fumes soot hoarse",
+   "terms": "inhaled inhaling inhalation"
+  },
+  "es": {
+   "names": "inhalación humo inhalé respiré"
+  },
+  "fr": {
+   "names": "fumée respiré"
+  },
+  "it": {
+   "names": "inalazione fumo respirato inalato"
+  },
+  "ka": {
+   "names": "კვამლით კვამლი ჩავისუნთქე"
+  },
+  "pl": {
+   "names": "dymem wdychanie nawdychałem"
+  },
+  "ru": {
+   "names": "надышался надышалась наглотался вдохнул вдыхание дымом гарью"
+  },
+  "uk": {
+   "names": "надихався надихалась вдихнув димом"
+  }
+ },
+ "stairwell-smoke": {
+  "de": {
+   "names": "Rauch Treppenhaus Flur Nachbarwohnung"
+  },
+  "en": {
+   "names": "smoke stairwell stairway corridor hallway",
+   "exact": [
+    "smoke stairwell stairway corridor hallway neighbour apartment block"
+   ]
+  },
+  "es": {
+   "names": "humo escalera pasillo vecinos edificio"
+  },
+  "fr": {
+   "names": "fumée escalier couloir voisins immeuble"
+  },
+  "it": {
+   "names": "fumo scale corridoio condominio",
+   "terms": "vicini"
+  },
+  "ka": {
+   "names": "სადარბაზოში კვამლი კიბეზე მეზობელთან"
+  },
+  "pl": {
+   "names": "dym klatce schodowej korytarzu sąsiadów"
+  },
+  "ru": {
+   "names": "дым подъезде подъезд лестнице лестничная площадка соседи соседей коридоре"
+  },
+  "uk": {
+   "names": "дим підʼїзді сходах сусідів коридор"
+  }
+ },
+ "wildfire-preparation": {
+  "de": {
+   "names": "Waldbrand Vorsorge Vorbereitung Vegetation"
+  },
+  "en": {
+   "names": "prepare wildfire season defensible space vegetation"
+  },
+  "es": {
+   "names": "prevención incendios forestales vegetación preparación"
+  },
+  "fr": {
+   "names": "prévention feux forêt débroussaillage"
+  },
+  "it": {
+   "names": "prevenzione incendi boschivi vegetazione"
+  },
+  "ka": {
+   "names": "ტყის ხანძრის პრევენცია მომზადება მცენარეულობა"
+  },
+  "pl": {
+   "names": "przygotowanie pożar lasu roślinność"
+  },
+  "ru": {
+   "names": "подготовка сезон лесных пожаров расчистка участок"
+  },
+  "uk": {
+   "names": "підготовка лісових пожеж ділянка"
+  }
+ },
+ "wildfire-trapped": {
+  "de": {
+   "names": "eingeschlossen Fluchtweg abgeschnitten"
+  },
+  "en": {
+   "names": "wildfire trapped forest escape blocked surrounded"
+  },
+  "es": {
+   "names": "atrapado rodeado salida bloqueada"
+  },
+  "fr": {
+   "names": "encerclé bloqué piégé"
+  },
+  "it": {
+   "names": "intrappolato circondato strada bloccata"
+  },
+  "ka": {
+   "names": "გზა ჩაკეტილია ალყაში"
+  },
+  "pl": {
+   "names": "odcięta droga uwięziony"
+  },
+  "ru": {
+   "names": "лесной пожар отрезал дорогу окружил огонь лесу ловушка"
+  },
+  "uk": {
+   "names": "відрізала шлях оточив вогонь"
   }
  },
  "abdominal-injury": {
@@ -9722,11 +10118,11 @@
  },
  "sexual-coercion": {
   "de": {
-   "names": "sexuelle Nötigung",
+   "names": "sexuelle Nötigung sexueller Zwang",
    "terms": "erzwingt Sex Druck Zustimmung Ehe Nein"
   },
   "en": {
-   "names": "sexual coercion pressure",
+   "names": "sexual coercion coerced",
    "terms": "forced sex partner consent marriage refusal"
   },
   "es": {
@@ -10257,35 +10653,35 @@
    "phrase": "Entführungsversuch"
   },
   "en": {
-   "names": "grab drag snatch",
+   "names": "grab drag snatch abducting abducted",
    "phrase": "abduction attempt"
   },
   "es": {
-   "names": "rapto",
+   "names": "rapto intento de secuestro",
    "phrase": "intento de secuestro"
   },
   "fr": {
-   "names": "enlèvement",
+   "names": "enlèvement tentative",
    "phrase": "tentative d’enlèvement"
   },
   "it": {
-   "names": "rapimento",
+   "names": "rapimento tentato",
    "phrase": "tentato rapimento"
   },
   "ka": {
-   "names": "გატაცება",
+   "names": "გატაცება გატაცების მცდელობა",
    "phrase": "გატაცების მცდელობა"
   },
   "pl": {
-   "names": "porwanie",
+   "names": "porwanie próba porwania",
    "phrase": "próba porwania"
   },
   "ru": {
-   "names": "тащат заталкивают схватили",
+   "names": "тащат заталкивают схватили похищают",
    "phrase": "пытаются похитить"
   },
   "uk": {
-   "names": "викрасти",
+   "names": "викрасти спроба викрадення",
    "phrase": "спроба викрадення"
   }
  },
@@ -10451,7 +10847,10 @@
   },
   "en": {
    "names": "forcedtravel takenabroad",
-   "phrase": "forced travel"
+   "phrase": "forced travel",
+   "exact": [
+    "i am at the airport being forced to travel"
+   ]
   },
   "es": {
    "names": "viajeforzado",
@@ -10563,39 +10962,39 @@
  },
  "kidnap-travel": {
   "de": {
-   "names": "Entführungsrisiko",
+   "names": "Entführungsrisiko Reise",
    "phrase": "Entführungsrisiko im Ausland"
   },
   "en": {
-   "names": "kidnapping abroad",
+   "names": "kidnapping abroad abduction prevention",
    "phrase": "kidnapping risk abroad"
   },
   "es": {
-   "names": "secuestro",
+   "names": "secuestro viaje",
    "phrase": "riesgo de secuestro en viaje"
   },
   "fr": {
-   "names": "enlèvement",
+   "names": "enlèvement voyage",
    "phrase": "risque d’enlèvement à l’étranger"
   },
   "it": {
-   "names": "rapimento",
+   "names": "rapimento viaggio",
    "phrase": "rischio rapimento in viaggio"
   },
   "ka": {
-   "names": "გატაცება",
+   "names": "გატაცება მოგზაურობისას",
    "phrase": "გატაცების რისკი საზღვარგარეთ"
   },
   "pl": {
-   "names": "porwanie",
+   "names": "porwanie w podróży",
    "phrase": "ryzyko porwania za granicą"
   },
   "ru": {
-   "names": "похищение поездка",
+   "names": "похищение поездка за рубежом",
    "phrase": "риск похищения в поездке"
   },
   "uk": {
-   "names": "викрадення",
+   "names": "викрадення в подорожі",
    "phrase": "ризик викрадення за кордоном"
   }
  },
@@ -10677,39 +11076,46 @@
  },
  "silent-help": {
   "de": {
-   "names": "gehörlos",
+   "names": "gehörlos stiller Notruf",
    "phrase": "kann nicht sprechen"
   },
   "en": {
-   "names": "silent deaf",
+   "names": "silent deaf SOS",
    "phrase": "cannot speak"
   },
   "es": {
-   "names": "sordo",
+   "names": "sordo llamar sin hablar",
    "phrase": "no puedo hablar"
   },
   "fr": {
-   "names": "muet",
+   "names": "muet appel silencieux",
    "phrase": "je ne peux pas parler"
   },
   "it": {
-   "names": "sordo",
+   "names": "sordo chiamata silenziosa",
    "phrase": "non posso parlare"
   },
   "ka": {
-   "names": "უხმოდ",
+   "names": "უხმოდ ჩუმი გამოძახება",
    "phrase": "ვერ ვლაპარაკობ"
   },
   "pl": {
-   "names": "niesłyszący",
-   "phrase": "nie mogę mówić"
+   "names": "niesłyszący cichewezwanie",
+   "phrase": "nie mogę mówić",
+   "exact": [
+    "ciche wezwanie pomocy"
+   ],
+   "terms": "ciche wezwanie pomocy"
   },
   "ru": {
-   "names": "молча глухой",
-   "phrase": "не могу говорить"
+   "names": "молча глухой беззвучныйвызов",
+   "phrase": "не могу говорить",
+   "exact": [
+    "беззвучный вызов"
+   ]
   },
   "uk": {
-   "names": "мовчки",
+   "names": "мовчки не можу говорити",
    "phrase": "не можу говорити"
   }
  },
@@ -10787,6 +11193,2192 @@
   "uk": {
    "names": "інсценувати",
    "phrase": "віртуальне викрадення"
+  }
+ },
+ "backfeed": {
+  "de": {
+   "terms": "Rückspeisung Generator Steckdose"
+  },
+  "es": {
+   "terms": "retroalimentación generador enchufe"
+  },
+  "fr": {
+   "terms": "retour courant générateur prise"
+  },
+  "it": {
+   "terms": "ritorno corrente generatore presa"
+  },
+  "ka": {
+   "terms": "უკუდენი გენერატორი როზეტი"
+  },
+  "pl": {
+   "terms": "zasilanie zwrotne agregat gniazdo"
+  },
+  "uk": {
+   "terms": "зворотне живлення генератор розетка"
+  }
+ },
+ "cold-medicines": {
+  "de": {
+   "terms": "Medikamente Kühlung Kühlschrank"
+  },
+  "es": {
+   "terms": "medicamentos frío nevera"
+  },
+  "fr": {
+   "terms": "médicaments froid réfrigérateur"
+  },
+  "it": {
+   "terms": "farmaci freddo frigorifero"
+  },
+  "ka": {
+   "terms": "წამლები სიცივე მაცივარი"
+  },
+  "pl": {
+   "terms": "leki chłodzenie lodówka"
+  },
+  "uk": {
+   "terms": "ліки холод холодильник"
+  }
+ },
+ "electricity-water": {
+  "de": {
+   "names": "Strom Wasser nasse Steckdose",
+   "terms": "Strom Wasser nasse Steckdose"
+  },
+  "en": {
+   "names": "live puddle"
+  },
+  "es": {
+   "names": "electricidad agua enchufe mojado",
+   "terms": "electricidad agua enchufe mojado"
+  },
+  "fr": {
+   "names": "électricité eau prise mouillée",
+   "terms": "électricité eau prise mouillée"
+  },
+  "it": {
+   "names": "corrente acqua presa bagnata",
+   "terms": "corrente acqua presa bagnata"
+  },
+  "ka": {
+   "names": "დენი წყალი სველი როზეტი",
+   "terms": "დენი წყალი სველი როზეტი"
+  },
+  "pl": {
+   "names": "prąd woda mokre gniazdko",
+   "terms": "prąd woda mokre gniazdko"
+  },
+  "ru": {
+   "names": "ток лужа"
+  },
+  "uk": {
+   "names": "струм вода мокра розетка",
+   "terms": "струм вода мокра розетка"
+  }
+ },
+ "extension-cords": {
+  "de": {
+   "terms": "Verlängerungskabel Mehrfachsteckdose Überlast"
+  },
+  "es": {
+   "terms": "alargador regleta sobrecarga"
+  },
+  "fr": {
+   "terms": "rallonge multiprise surcharge"
+  },
+  "it": {
+   "terms": "prolunga ciabatta sovraccarico"
+  },
+  "ka": {
+   "terms": "დამაგრძელებელი გადატვირთვა"
+  },
+  "pl": {
+   "terms": "przedłużacz listwa przeciążenie"
+  },
+  "uk": {
+   "terms": "подовжувач трійник перевантаження"
+  }
+ },
+ "generator-fuel": {
+  "de": {
+   "terms": "Generator Benzin tanken Kanister"
+  },
+  "es": {
+   "terms": "generador gasolina combustible bidón"
+  },
+  "fr": {
+   "terms": "groupe électrogène carburant bidon"
+  },
+  "it": {
+   "terms": "generatore carburante tanica"
+  },
+  "ka": {
+   "terms": "გენერატორი საწვავი კანისტრა"
+  },
+  "pl": {
+   "terms": "agregat paliwo kanister"
+  },
+  "uk": {
+   "terms": "генератор пальне каністра"
+  }
+ },
+ "insulin-outage": {
+  "de": {
+   "terms": "Insulin Pumpe Kühlschrank"
+  },
+  "es": {
+   "terms": "insulina bomba nevera"
+  },
+  "fr": {
+   "terms": "insuline pompe réfrigérateur"
+  },
+  "it": {
+   "terms": "insulina pompa frigorifero"
+  },
+  "ka": {
+   "terms": "ინსულინი ტუმბო მაცივარი"
+  },
+  "pl": {
+   "terms": "insulina pompa lodówka"
+  },
+  "uk": {
+   "terms": "інсулін помпа холодильник"
+  }
+ },
+ "local-outage": {
+  "de": {
+   "terms": "Sicherung ausgelöst Wohnung Stromausfall"
+  },
+  "es": {
+   "terms": "saltó automático casa apagón"
+  },
+  "fr": {
+   "terms": "disjoncteur saute appartement panne"
+  },
+  "it": {
+   "terms": "scattato salvavita casa blackout"
+  },
+  "ka": {
+   "terms": "ავტომატი გაითიშა ბინა შუქი"
+  },
+  "pl": {
+   "terms": "wybiło bezpiecznik mieszkanie prąd"
+  },
+  "uk": {
+   "terms": "вибило автомат квартира світло"
+  }
+ },
+ "outage-communications": {
+  "de": {
+   "terms": "Stromausfall Internet Funk Verbindung"
+  },
+  "es": {
+   "terms": "apagón internet comunicación radio"
+  },
+  "fr": {
+   "terms": "panne internet communication radio"
+  },
+  "it": {
+   "terms": "blackout internet comunicazione radio"
+  },
+  "ka": {
+   "terms": "გათიშვა ინტერნეტი კავშირი რადიო"
+  },
+  "pl": {
+   "terms": "awaria internet łączność radio"
+  },
+  "uk": {
+   "terms": "відключення інтернет зв’язок радіо"
+  }
+ },
+ "outage-plan": {
+  "de": {
+   "terms": "Stromausfall Vorbereitung Vorrat"
+  },
+  "es": {
+   "terms": "apagón preparación reservas"
+  },
+  "fr": {
+   "terms": "coupure préparation réserves"
+  },
+  "it": {
+   "terms": "blackout preparazione scorte"
+  },
+  "ka": {
+   "terms": "გათიშვა მზადება მარაგი"
+  },
+  "pl": {
+   "terms": "brak prądu plan zapasy"
+  },
+  "uk": {
+   "terms": "відключення світла запаси план"
+  }
+ },
+ "power-bank": {
+  "de": {
+   "terms": "Powerbank Handy laden"
+  },
+  "es": {
+   "terms": "batería externa móvil cargar"
+  },
+  "fr": {
+   "terms": "batterie externe téléphone recharge"
+  },
+  "it": {
+   "terms": "batteria esterna cellulare ricarica"
+  },
+  "ka": {
+   "terms": "პაუერბანკი ტელეფონის დატენვა"
+  },
+  "pl": {
+   "terms": "powerbank telefon ładowanie"
+  },
+  "uk": {
+   "terms": "павербанк телефон зарядка"
+  }
+ },
+ "power-budget": {
+  "de": {
+   "terms": "Wattstunden Laufzeit Verbrauch"
+  },
+  "es": {
+   "terms": "autonomía vatios consumo"
+  },
+  "fr": {
+   "terms": "autonomie watts consommation"
+  },
+  "it": {
+   "terms": "autonomia watt consumo"
+  },
+  "ka": {
+   "terms": "ვატი მოხმარება ხანგრძლივობა"
+  },
+  "pl": {
+   "terms": "czas pracy waty zużycie"
+  },
+  "uk": {
+   "terms": "ват години споживання вистачить"
+  }
+ },
+ "power-restored": {
+  "de": {
+   "terms": "Strom wieder da flackert"
+  },
+  "es": {
+   "terms": "vuelve luz parpadea"
+  },
+  "fr": {
+   "terms": "courant rétabli clignote"
+  },
+  "it": {
+   "terms": "tornata corrente lampeggia"
+  },
+  "ka": {
+   "terms": "დენი დაბრუნდა ციმციმებს"
+  },
+  "pl": {
+   "terms": "wrócił prąd miga"
+  },
+  "uk": {
+   "terms": "дали світло блимає"
+  }
+ },
+ "power-saving": {
+  "de": {
+   "terms": "Strom sparen Priorität"
+  },
+  "es": {
+   "terms": "ahorrar energía prioridad"
+  },
+  "fr": {
+   "terms": "économiser énergie priorité"
+  },
+  "it": {
+   "terms": "risparmiare energia priorità"
+  },
+  "ka": {
+   "terms": "ენერგიის დაზოგვა პრიორიტეტი"
+  },
+  "pl": {
+   "terms": "oszczędzać energię priorytet"
+  },
+  "uk": {
+   "terms": "економія енергії пріоритет"
+  }
+ },
+ "power-station": {
+  "de": {
+   "terms": "Powerstation tragbar Wechselrichter"
+  },
+  "es": {
+   "terms": "estación portátil inversor"
+  },
+  "fr": {
+   "terms": "station électrique portable onduleur"
+  },
+  "it": {
+   "terms": "stazione portatile inverter"
+  },
+  "ka": {
+   "terms": "პორტატული სადგური ინვერტორი"
+  },
+  "pl": {
+   "terms": "przenośna stacja zasilania falownik"
+  },
+  "uk": {
+   "terms": "портативна станція інвертор"
+  }
+ },
+ "solar-outage": {
+  "de": {
+   "terms": "Solar Photovoltaik Inselbetrieb"
+  },
+  "es": {
+   "terms": "paneles solares apagón"
+  },
+  "fr": {
+   "terms": "panneaux solaires panne"
+  },
+  "it": {
+   "terms": "pannelli solari blackout"
+  },
+  "ka": {
+   "terms": "მზის პანელები გათიშვა"
+  },
+  "pl": {
+   "terms": "fotowoltaika awaria zasilania"
+  },
+  "uk": {
+   "terms": "сонячні панелі відключення"
+  }
+ },
+ "storage-fire": {
+  "de": {
+   "names": "Batteriespeicher Haus Rauch",
+   "terms": "Batteriespeicher Haus Rauch"
+  },
+  "en": {
+   "names": "BESS",
+   "terms": "storage solar garage cabinet vapour"
+  },
+  "es": {
+   "names": "batería doméstica humo",
+   "terms": "batería doméstica humo"
+  },
+  "fr": {
+   "names": "batterie domestique fumée",
+   "terms": "batterie domestique fumée"
+  },
+  "it": {
+   "names": "accumulo domestico fumo",
+   "terms": "accumulo domestico fumo"
+  },
+  "ka": {
+   "names": "სახლის ენერგიის საცავი კვამლი",
+   "terms": "სახლის ენერგიის საცავი კვამლი"
+  },
+  "pl": {
+   "names": "magazyn energii dym",
+   "terms": "magazyn energii dym"
+  },
+  "ru": {
+   "names": "накопитель",
+   "terms": "энергии солнечная гараж"
+  },
+  "uk": {
+   "names": "домашній накопичувач дим",
+   "terms": "домашній накопичувач дим"
+  }
+ },
+ "ups": {
+  "de": {
+   "terms": "USV Router unterbrechungsfrei"
+  },
+  "es": {
+   "terms": "SAI router ininterrumpida"
+  },
+  "fr": {
+   "terms": "onduleur routeur secours"
+  },
+  "it": {
+   "terms": "gruppo continuità router"
+  },
+  "ka": {
+   "terms": "უწყვეტი კვება როუტერი"
+  },
+  "pl": {
+   "terms": "UPS zasilacz awaryjny router"
+  },
+  "uk": {
+   "terms": "ДБЖ безперебійник роутер"
+  }
+ },
+ "vehicle-charging": {
+  "de": {
+   "terms": "Auto laden Starterbatterie"
+  },
+  "es": {
+   "terms": "coche cargar batería arranque"
+  },
+  "fr": {
+   "terms": "voiture recharge batterie démarrage"
+  },
+  "it": {
+   "terms": "auto ricarica batteria avviamento"
+  },
+  "ka": {
+   "terms": "მანქანა დატენვა აკუმულატორი"
+  },
+  "pl": {
+   "terms": "samochód ładowanie akumulator"
+  },
+  "uk": {
+   "terms": "машина зарядка акумулятор"
+  }
+ },
+ "after-leaving": {
+  "de": {
+   "names": "nach Trennung"
+  },
+  "en": {
+   "names": "separation abuse"
+  },
+  "es": {
+   "names": "tras separación"
+  },
+  "fr": {
+   "names": "après séparation"
+  },
+  "it": {
+   "names": "dopo separazione"
+  },
+  "ka": {
+   "names": "განშორების შემდეგ"
+  },
+  "pl": {
+   "names": "po rozstaniu"
+  },
+  "ru": {
+   "names": "уход от агрессора"
+  },
+  "uk": {
+   "names": "після розставання"
+  }
+ },
+ "after-trauma": {
+  "de": {
+   "names": "Traumafolgen"
+  },
+  "en": {
+   "names": "traumatic stress"
+  },
+  "es": {
+   "names": "estrés postraumático"
+  },
+  "fr": {
+   "names": "stress post-traumatique"
+  },
+  "it": {
+   "names": "stress post-traumatico"
+  },
+  "ka": {
+   "names": "პოსტტრავმული სტრესი"
+  },
+  "pl": {
+   "names": "stres pourazowy"
+  },
+  "ru": {
+   "names": "посттравматический стресс"
+  },
+  "uk": {
+   "names": "посттравматичний стрес"
+  }
+ },
+ "aggressive-person": {
+  "de": {
+   "names": "aggressiv Aggression"
+  },
+  "en": {
+   "names": "aggression aggressive"
+  },
+  "es": {
+   "names": "persona agresiva"
+  },
+  "fr": {
+   "names": "personne agressive"
+  },
+  "it": {
+   "names": "persona aggressiva"
+  },
+  "ka": {
+   "names": "აგრესიული ადამიანი"
+  },
+  "pl": {
+   "names": "agresywna osoba"
+  },
+  "ru": {
+   "names": "буянит агрессия"
+  },
+  "uk": {
+   "names": "агресивна людина"
+  }
+ },
+ "blocked-exit": {
+  "de": {
+   "names": "Ausgang blockiert"
+  },
+  "en": {
+   "names": "cornered surrounded"
+  },
+  "es": {
+   "names": "salida bloqueada"
+  },
+  "fr": {
+   "names": "sortie bloquée"
+  },
+  "it": {
+   "names": "uscita bloccata"
+  },
+  "ka": {
+   "names": "გასასვლელი ჩაკეტილია"
+  },
+  "pl": {
+   "names": "zablokowane wyjście"
+  },
+  "ru": {
+   "names": "окружили заблокировали"
+  },
+  "uk": {
+   "names": "перекрили вихід"
+  }
+ },
+ "child-disclosure": {
+  "de": {
+   "names": "Kind berichtet Missbrauch"
+  },
+  "en": {
+   "names": "child disclosure"
+  },
+  "es": {
+   "names": "menor revela abuso"
+  },
+  "fr": {
+   "names": "enfant révèle violences"
+  },
+  "it": {
+   "names": "bambino racconta abusi"
+  },
+  "ka": {
+   "names": "ბავშვი ძალადობაზე საუბრობს"
+  },
+  "pl": {
+   "names": "dziecko ujawnia przemoc"
+  },
+  "ru": {
+   "names": "насилие над ребёнком"
+  },
+  "uk": {
+   "names": "дитина розповіла про насильство"
+  }
+ },
+ "confined-space": {
+  "de": {
+   "names": "GefahrAufzug",
+   "terms": "Gefahr Aufzug Parkhaus",
+   "exact": [
+    "Gefahr Aufzug"
+   ]
+  },
+  "en": {
+   "names": "elevatorentrapment",
+   "exact": [
+    "elevator entrapment"
+   ]
+  },
+  "es": {
+   "names": "peligroascensor",
+   "terms": "peligro ascensor garaje",
+   "exact": [
+    "peligro ascensor"
+   ]
+  },
+  "fr": {
+   "names": "dangerascenseur",
+   "terms": "danger ascenseur parking",
+   "exact": [
+    "danger ascenseur"
+   ]
+  },
+  "it": {
+   "names": "pericoloascensore",
+   "terms": "pericolo ascensore garage",
+   "exact": [
+    "pericolo ascensore"
+   ]
+  },
+  "ka": {
+   "names": "საფრთხელიფტში",
+   "exact": [
+    "საფრთხე ლიფტში"
+   ],
+   "terms": "საფრთხე ლიფტში"
+  },
+  "pl": {
+   "names": "zagrożeniewwindzie",
+   "exact": [
+    "zagrożenie w windzie"
+   ],
+   "terms": "zagrożenie windzie"
+  },
+  "ru": {
+   "names": "опасностьвлифте",
+   "exact": [
+    "опасность в лифте"
+   ]
+  },
+  "uk": {
+   "names": "небезпекавліфті",
+   "exact": [
+    "небезпека в ліфті"
+   ],
+   "terms": "небезпека ліфті"
+  }
+ },
+ "de-escalation": {
+  "de": {
+   "names": "Streit entschärfen"
+  },
+  "en": {
+   "names": "de-escalation"
+  },
+  "es": {
+   "names": "desescalar conflicto"
+  },
+  "fr": {
+   "names": "désamorcer conflit"
+  },
+  "it": {
+   "names": "evitare lite"
+  },
+  "ka": {
+   "names": "კონფლიქტის განმუხტვა"
+  },
+  "pl": {
+   "names": "załagodzić konflikt"
+  },
+  "ru": {
+   "names": "деэскалация"
+  },
+  "uk": {
+   "names": "залагодити конфлікт"
+  }
+ },
+ "doxing": {
+  "de": {
+   "names": "Adresse veröffentlicht Doxing"
+  },
+  "en": {
+   "names": "doxxing doxing"
+  },
+  "es": {
+   "names": "doxing dirección filtrada"
+  },
+  "fr": {
+   "names": "doxing adresse publiée"
+  },
+  "it": {
+   "names": "doxing indirizzo diffuso"
+  },
+  "ka": {
+   "names": "დოქსინგი"
+  },
+  "pl": {
+   "names": "doksing ujawnienie adresu"
+  },
+  "ru": {
+   "names": "доксинг деанон"
+  },
+  "uk": {
+   "names": "доксинг оприлюднили адресу"
+  }
+ },
+ "followed-driving": {
+  "de": {
+   "names": "Verfolgungsfahrt",
+   "terms": "Verfolgung beim Fahren"
+  },
+  "en": {
+   "names": "tailgating tailing"
+  },
+  "es": {
+   "names": "me siguen conduciendo"
+  },
+  "fr": {
+   "names": "poursuite",
+   "terms": "suivi en voiture"
+  },
+  "it": {
+   "names": "inseguito alla guida"
+  },
+  "ka": {
+   "names": "მანქანით მომდევენ"
+  },
+  "pl": {
+   "names": "pościg",
+   "terms": "jadą za mną"
+  },
+  "ru": {
+   "names": "автопогоня"
+  },
+  "uk": {
+   "names": "автопереслідування",
+   "terms": "переслідують за кермом"
+  }
+ },
+ "forced-unlock": {
+  "de": {
+   "names": "Entsperren erzwungen"
+  },
+  "en": {
+   "names": "forced unlock"
+  },
+  "es": {
+   "names": "desbloqueo forzado"
+  },
+  "fr": {
+   "names": "déverrouillage forcé"
+  },
+  "it": {
+   "names": "sblocco forzato"
+  },
+  "ka": {
+   "names": "იძულებითი განბლოკვა"
+  },
+  "pl": {
+   "names": "wymuszone odblokowanie"
+  },
+  "ru": {
+   "names": "вымогают пароль"
+  },
+  "uk": {
+   "names": "змушують розблокувати"
+  }
+ },
+ "public-harassment": {
+  "de": {
+   "names": "Belästigung"
+  },
+  "en": {
+   "names": "harassment groping"
+  },
+  "es": {
+   "names": "acoso callejero"
+  },
+  "fr": {
+   "names": "harcèlement",
+   "terms": "harcèlement de rue"
+  },
+  "it": {
+   "names": "molestie",
+   "terms": "molestie in strada"
+  },
+  "ka": {
+   "names": "შევიწროება",
+   "terms": "შევიწროება ქუჩაში"
+  },
+  "pl": {
+   "names": "molestowanie",
+   "terms": "molestowanie w autobusie"
+  },
+  "ru": {
+   "names": "домогательства пристают"
+  },
+  "uk": {
+   "names": "домагання",
+   "terms": "домагання у транспорті"
+  }
+ },
+ "safety-tools": {
+  "de": {
+   "names": "Taschenalarm"
+  },
+  "en": {
+   "names": "personal alarm"
+  },
+  "es": {
+   "names": "alarma personal"
+  },
+  "fr": {
+   "names": "alarme personnelle"
+  },
+  "it": {
+   "names": "allarme personale"
+  },
+  "ka": {
+   "names": "პირადი სიგნალიზაცია"
+  },
+  "pl": {
+   "names": "alarm osobisty"
+  },
+  "ru": {
+   "names": "личная сирена"
+  },
+  "uk": {
+   "names": "персональна сирена"
+  }
+ },
+ "stalking": {
+  "de": {
+   "names": "Stalking Nachstellung"
+  },
+  "en": {
+   "names": "stalking stalker"
+  },
+  "es": {
+   "names": "acecho reiterado"
+  },
+  "fr": {
+   "names": "harcèlementrépété",
+   "exact": [
+    "harcèlement répété"
+   ],
+   "terms": "harcèlement"
+  },
+  "it": {
+   "names": "atti persecutori"
+  },
+  "ka": {
+   "names": "ადევნება"
+  },
+  "pl": {
+   "names": "uporczywe nękanie"
+  },
+  "ru": {
+   "names": "сталкинг сталкер"
+  },
+  "uk": {
+   "names": "сталкінг"
+  }
+ },
+ "stolen-phone": {
+  "de": {
+   "names": "Handy gestohlen"
+  },
+  "en": {
+   "names": "stolen phone"
+  },
+  "es": {
+   "names": "móvil robado"
+  },
+  "fr": {
+   "names": "téléphone volé"
+  },
+  "it": {
+   "names": "telefono rubato"
+  },
+  "ka": {
+   "names": "მოპარული ტელეფონი"
+  },
+  "pl": {
+   "names": "skradziony telefon"
+  },
+  "ru": {
+   "names": "кража телефона"
+  },
+  "uk": {
+   "names": "вкрали телефон"
+  }
+ },
+ "threat-now": {
+  "de": {
+   "names": "Bedrohung"
+  },
+  "en": {
+   "names": "threatening threatened"
+  },
+  "es": {
+   "names": "amenaza directa"
+  },
+  "fr": {
+   "names": "menace directe"
+  },
+  "it": {
+   "names": "minaccia diretta"
+  },
+  "ka": {
+   "names": "მემუქრებიან"
+  },
+  "pl": {
+   "names": "grożą mi"
+  },
+  "ru": {
+   "names": "угрожают угроза"
+  },
+  "uk": {
+   "names": "залякування погрози"
+  }
+ },
+ "threats-family": {
+  "de": {
+   "names": "Familie bedroht"
+  },
+  "en": {
+   "names": "blackmail intimidation"
+  },
+  "es": {
+   "names": "amenazan familia"
+  },
+  "fr": {
+   "names": "menaces famille"
+  },
+  "it": {
+   "names": "minacce familiari"
+  },
+  "ka": {
+   "names": "ოჯახს ემუქრებიან"
+  },
+  "pl": {
+   "names": "grożą rodzinie"
+  },
+  "ru": {
+   "names": "шантаж расправа"
+  },
+  "uk": {
+   "names": "погрожують родині"
+  }
+ },
+ "unsafe-ride": {
+  "de": {
+   "names": "Taxifahrer bedroht"
+  },
+  "en": {
+   "names": "rideshare taxi"
+  },
+  "es": {
+   "names": "taxi peligroso"
+  },
+  "fr": {
+   "names": "taxi dangereux"
+  },
+  "it": {
+   "names": "taxi pericoloso"
+  },
+  "ka": {
+   "names": "საფრთხე ტაქსიში"
+  },
+  "pl": {
+   "names": "niebezpieczna taksówka"
+  },
+  "ru": {
+   "names": "опасное такси"
+  },
+  "uk": {
+   "names": "небезпека в таксі"
+  }
+ },
+ "weapon-threat": {
+  "de": {
+   "names": "Waffenbedrohung"
+  },
+  "en": {
+   "names": "weapon gunpoint"
+  },
+  "es": {
+   "names": "amenaza armada"
+  },
+  "fr": {
+   "names": "menace armée"
+  },
+  "it": {
+   "names": "minaccia armata"
+  },
+  "ka": {
+   "names": "იარაღით მუქარა"
+  },
+  "pl": {
+   "names": "groźba bronią"
+  },
+  "ru": {
+   "names": "угрожают оружием"
+  },
+  "uk": {
+   "names": "погроза зброєю"
+  }
+ },
+ "witness-attack": {
+  "de": {
+   "names": "Angriff beobachtet"
+  },
+  "en": {
+   "names": "bystander witness"
+  },
+  "es": {
+   "names": "presencio agresión"
+  },
+  "fr": {
+   "names": "témoin agression"
+  },
+  "it": {
+   "names": "testimone aggressione"
+  },
+  "ka": {
+   "names": "თავდასხმის მოწმე"
+  },
+  "pl": {
+   "names": "świadek napaści"
+  },
+  "ru": {
+   "names": "свидетель очевидец"
+  },
+  "uk": {
+   "names": "свідок нападу"
+  }
+ },
+ "accessible-alerts": {
+  "de": {
+   "names": "barrierefreie Warnungen"
+  },
+  "fr": {
+   "names": "alertes accessibles"
+  },
+  "es": {
+   "names": "alertas accesibles"
+  },
+  "it": {
+   "names": "avvisi accessibili"
+  },
+  "pl": {
+   "names": "dostępne alerty"
+  },
+  "uk": {
+   "names": "доступні сповіщення"
+  },
+  "ka": {
+   "names": "ხელმისაწვდომი გაფრთხილებები"
+  },
+  "en": {
+   "names": "accessible alerts"
+  },
+  "ru": {
+   "names": "доступные оповещения"
+  }
+ },
+ "care-interrupted": {
+  "de": {
+   "names": "Pflege ausgefallen"
+  },
+  "fr": {
+   "names": "aidant absent"
+  },
+  "es": {
+   "names": "cuidador ausente"
+  },
+  "it": {
+   "names": "assistente assente"
+  },
+  "pl": {
+   "names": "opiekun nieobecny"
+  },
+  "uk": {
+   "names": "доглядальниця відсутня"
+  },
+  "ka": {
+   "names": "მომვლელი არ მოვიდა"
+  },
+  "en": {
+   "names": "caregiver absent"
+  },
+  "ru": {
+   "names": "нет сиделки"
+  }
+ },
+ "child-coping": {
+  "de": {
+   "names": "KindAngstKatastrophe",
+   "exact": [
+    "Kind Angst Katastrophe"
+   ],
+   "terms": "Kind Angst Katastrophe"
+  },
+  "fr": {
+   "names": "enfantpeurcatastrophe",
+   "exact": [
+    "enfant peur catastrophe"
+   ],
+   "terms": "enfant peur catastrophe"
+  },
+  "es": {
+   "names": "niñomiedodesastre",
+   "exact": [
+    "niño miedo desastre"
+   ],
+   "terms": "niño miedo desastre"
+  },
+  "it": {
+   "names": "bambinopauradisastro",
+   "exact": [
+    "bambino paura disastro"
+   ],
+   "terms": "bambino paura disastro"
+  },
+  "pl": {
+   "names": "dzieckostrachkatastrofa",
+   "exact": [
+    "dziecko strach katastrofa"
+   ],
+   "terms": "dziecko strach katastrofa"
+  },
+  "uk": {
+   "names": "дитинастрахкатастрофа",
+   "exact": [
+    "дитина страх катастрофа"
+   ],
+   "terms": "дитина страх катастрофа"
+  },
+  "ka": {
+   "names": "ბავშვიშიშისტიქია",
+   "exact": [
+    "ბავშვი შიში სტიქია"
+   ],
+   "terms": "ბავშვი შიში სტიქია"
+  },
+  "en": {
+   "names": "childstresstrauma",
+   "exact": [
+    "child stress trauma"
+   ]
+  },
+  "ru": {
+   "names": "детскийстресс",
+   "exact": [
+    "детский стресс"
+   ]
+  }
+ },
+ "child-danger": {
+  "de": {
+   "names": "Kindschwerkrank",
+   "exact": [
+    "Kind schwer krank"
+   ],
+   "terms": "Kind schwer krank"
+  },
+  "fr": {
+   "names": "enfantgravementmalade",
+   "exact": [
+    "enfant gravement malade"
+   ],
+   "terms": "enfant gravement malade"
+  },
+  "es": {
+   "names": "niñomuyenfermo",
+   "exact": [
+    "niño muy enfermo"
+   ],
+   "terms": "niño muy enfermo"
+  },
+  "it": {
+   "names": "bambinomoltomalato",
+   "exact": [
+    "bambino molto malato"
+   ],
+   "terms": "bambino molto malato"
+  },
+  "pl": {
+   "names": "ciężkochoredziecko",
+   "exact": [
+    "ciężko chore dziecko"
+   ],
+   "terms": "ciężko chore dziecko"
+  },
+  "uk": {
+   "names": "дитинідужепогано",
+   "exact": [
+    "дитині дуже погано"
+   ],
+   "terms": "дитині дуже погано"
+  },
+  "ka": {
+   "names": "ბავშვიმძიმედაა",
+   "exact": [
+    "ბავშვი მძიმედაა"
+   ],
+   "terms": "ბავშვი მძიმედაა"
+  },
+  "en": {
+   "names": "seriouslyillchild",
+   "exact": [
+    "seriously ill child"
+   ]
+  },
+  "ru": {
+   "names": "ребёнкуоченьплохо",
+   "exact": [
+    "ребёнку очень плохо"
+   ]
+  }
+ },
+ "child-separated": {
+  "de": {
+   "names": "im Laden verirrt"
+  },
+  "fr": {
+   "names": "perdu au magasin"
+  },
+  "es": {
+   "names": "perdido en la tienda"
+  },
+  "it": {
+   "names": "perso nel negozio"
+  },
+  "pl": {
+   "names": "zgubiłem się w sklepie"
+  },
+  "uk": {
+   "names": "загубився в магазині"
+  },
+  "ka": {
+   "names": "მაღაზიაში დავიკარგე"
+  },
+  "en": {
+   "names": "lost in a shop"
+  },
+  "ru": {
+   "names": "потерялся в магазине"
+  }
+ },
+ "child-support": {
+  "de": {
+   "names": "Autismus Kind Evakuierung"
+  },
+  "fr": {
+   "names": "autisme enfant évacuation"
+  },
+  "es": {
+   "names": "autismo niño evacuación"
+  },
+  "it": {
+   "names": "autismo bambino evacuazione"
+  },
+  "pl": {
+   "names": "autyzm dziecko ewakuacja"
+  },
+  "uk": {
+   "names": "аутизм дитина евакуація"
+  },
+  "ka": {
+   "names": "აუტიზმი ბავშვი ევაკუაცია"
+  },
+  "en": {
+   "names": "autism sensory overload"
+  },
+  "ru": {
+   "names": "аутизм сенсорная нагрузка"
+  }
+ },
+ "cup-feeding": {
+  "de": {
+   "names": "Becherfütterung Baby"
+  },
+  "fr": {
+   "names": "nourrir bébé au gobelet"
+  },
+  "es": {
+   "names": "bebé alimentar vaso"
+  },
+  "it": {
+   "names": "neonato bicchierino"
+  },
+  "pl": {
+   "names": "karmienie kubeczkiem"
+  },
+  "uk": {
+   "names": "годування з чашки"
+  },
+  "ka": {
+   "names": "ჩვილის ჭიქით კვება"
+  },
+  "en": {
+   "names": "cup feeding baby"
+  },
+  "ru": {
+   "names": "кормление из чашки"
+  }
+ },
+ "dementia-evacuation": {
+  "de": {
+   "names": "Demenz Evakuierung"
+  },
+  "fr": {
+   "names": "démence évacuation"
+  },
+  "es": {
+   "names": "demencia evacuación"
+  },
+  "it": {
+   "names": "demenza evacuazione"
+  },
+  "pl": {
+   "names": "demencja ewakuacja"
+  },
+  "uk": {
+   "names": "деменція евакуація"
+  },
+  "ka": {
+   "names": "დემენცია ევაკუაცია"
+  },
+  "en": {
+   "names": "dementia evacuation"
+  },
+  "ru": {
+   "names": "деменция эвакуация"
+  }
+ },
+ "dementia-missing": {
+  "de": {
+   "names": "Demenz vermisst"
+  },
+  "fr": {
+   "names": "démence disparu"
+  },
+  "es": {
+   "names": "demencia desaparecido"
+  },
+  "it": {
+   "names": "demenza scomparsa"
+  },
+  "pl": {
+   "names": "demencja zaginiony"
+  },
+  "uk": {
+   "names": "деменція зник"
+  },
+  "ka": {
+   "names": "დემენცია დაკარგული"
+  },
+  "en": {
+   "names": "missing dementia"
+  },
+  "ru": {
+   "names": "деменция пропал"
+  }
+ },
+ "expressed-milk": {
+  "de": {
+   "names": "Muttermilch aufgetaut"
+  },
+  "fr": {
+   "names": "lait maternel décongelé"
+  },
+  "es": {
+   "names": "leche materna descongelada"
+  },
+  "it": {
+   "names": "latte materno scongelato"
+  },
+  "pl": {
+   "names": "rozmrożone mleko matki"
+  },
+  "uk": {
+   "names": "розморожене грудне молоко"
+  },
+  "ka": {
+   "names": "დედის რძის შენახვა"
+  },
+  "en": {
+   "names": "expressed milk thawed"
+  },
+  "ru": {
+   "names": "сцеженное молоко разморозилось"
+  }
+ },
+ "fall-alone": {
+  "de": {
+   "names": "ichbingestürzt",
+   "exact": [
+    "ich bin gestürzt"
+   ],
+   "terms": "gestürzt"
+  },
+  "fr": {
+   "names": "jesuistombé",
+   "exact": [
+    "je suis tombé seul"
+   ],
+   "terms": "tombé seul"
+  },
+  "es": {
+   "names": "mecaí",
+   "exact": [
+    "me caí solo"
+   ],
+   "terms": "caí solo"
+  },
+  "it": {
+   "names": "solocaduto",
+   "exact": [
+    "sono caduto da solo"
+   ],
+   "terms": "caduto solo"
+  },
+  "pl": {
+   "names": "upadłemsam",
+   "exact": [
+    "upadłem sam"
+   ],
+   "terms": "upadłem sam"
+  },
+  "uk": {
+   "names": "неможувстати",
+   "exact": [
+    "я впав на підлогу"
+   ],
+   "terms": "впав підлогу"
+  },
+  "ka": {
+   "names": "დავეცივერვდგები",
+   "exact": [
+    "დავეცი ვერ ვდგები"
+   ],
+   "terms": "დავეცი ვერ ვდგები"
+  },
+  "en": {
+   "names": "aloneandfell",
+   "exact": [
+    "I fell alone"
+   ]
+  },
+  "ru": {
+   "names": "немогувстать",
+   "exact": [
+    "я упал не встаю"
+   ]
+  }
+ },
+ "fall-prevention": {
+  "de": {
+   "names": "Stürze vermeiden"
+  },
+  "fr": {
+   "names": "prévenir chutes"
+  },
+  "es": {
+   "names": "prevenir caídas"
+  },
+  "it": {
+   "names": "prevenire cadute"
+  },
+  "pl": {
+   "names": "zapobieganie upadkom"
+  },
+  "uk": {
+   "names": "запобігання падінню"
+  },
+  "ka": {
+   "names": "დაცემის პრევენცია"
+  },
+  "en": {
+   "names": "fall prevention"
+  },
+  "ru": {
+   "names": "профилактика падений"
+  }
+ },
+ "febrile-seizure": {
+  "de": {
+   "names": "Fieberkrampf"
+  },
+  "fr": {
+   "names": "convulsion fébrile"
+  },
+  "es": {
+   "names": "convulsión febril"
+  },
+  "it": {
+   "names": "convulsioni febbrili"
+  },
+  "pl": {
+   "names": "drgawki gorączkowe"
+  },
+  "uk": {
+   "names": "фебрильні судоми"
+  },
+  "ka": {
+   "names": "ფებრილური კრუნჩხვა"
+  },
+  "en": {
+   "names": "fever seizure"
+  },
+  "ru": {
+   "names": "судороги при температуре"
+  }
+ },
+ "infant-sleep": {
+  "de": {
+   "names": "Baby sicher schlafen"
+  },
+  "fr": {
+   "names": "sommeil sûr bébé"
+  },
+  "es": {
+   "names": "sueño seguro bebé"
+  },
+  "it": {
+   "names": "sonno sicuro neonato"
+  },
+  "pl": {
+   "names": "bezpieczny sen niemowlęcia"
+  },
+  "uk": {
+   "names": "безпечний сон немовляти"
+  },
+  "ka": {
+   "names": "ჩვილის უსაფრთხო ძილი"
+  },
+  "en": {
+   "names": "safe infant sleep"
+  },
+  "ru": {
+   "names": "безопасный сон младенца"
+  }
+ },
+ "medicine-shortage": {
+  "de": {
+   "names": "Medikamente fehlen"
+  },
+  "fr": {
+   "names": "médicaments manquants"
+  },
+  "es": {
+   "names": "faltan medicamentos"
+  },
+  "it": {
+   "names": "farmaci finiti"
+  },
+  "pl": {
+   "names": "brak leków"
+  },
+  "uk": {
+   "names": "закінчуються ліки"
+  },
+  "ka": {
+   "names": "წამალი მთავრდება"
+  },
+  "en": {
+   "names": "medicine shortage"
+  },
+  "ru": {
+   "names": "заканчиваются лекарства"
+  }
+ },
+ "newborn-ill": {
+  "de": {
+   "names": "Neugeborenes krank"
+  },
+  "fr": {
+   "names": "nouveau né malade"
+  },
+  "es": {
+   "names": "recién nacido enfermo"
+  },
+  "it": {
+   "names": "neonato malato"
+  },
+  "pl": {
+   "names": "chory noworodek"
+  },
+  "uk": {
+   "names": "захворіло немовля"
+  },
+  "ka": {
+   "names": "ახალშობილი ავადაა"
+  },
+  "en": {
+   "names": "sick newborn"
+  },
+  "ru": {
+   "names": "новорождённыйвялый",
+   "exact": [
+    "новорождённому плохо"
+   ]
+  }
+ },
+ "older-weather": {
+  "de": {
+   "names": "Senioren Hitze Kälte"
+  },
+  "fr": {
+   "names": "seniors chaleur froid"
+  },
+  "es": {
+   "names": "mayores calor frío"
+  },
+  "it": {
+   "names": "anziani caldo freddo"
+  },
+  "pl": {
+   "names": "seniorzy upał mróz"
+  },
+  "uk": {
+   "names": "літні люди спека холод"
+  },
+  "ka": {
+   "names": "ხანდაზმული სიცხე სიცივე"
+  },
+  "en": {
+   "names": "older adults heat cold"
+  },
+  "ru": {
+   "names": "пожилые жара холод"
+  }
+ },
+ "pet-breathing": {
+  "de": {
+   "names": "HundAtemnot",
+   "exact": [
+    "Hund Katze Atemnot"
+   ],
+   "terms": "Hund Katze Atemnot"
+  },
+  "fr": {
+   "names": "chienrespiremal",
+   "exact": [
+    "chien chat détresse respiratoire"
+   ],
+   "terms": "chien chat détresse respiratoire"
+  },
+  "es": {
+   "names": "perronorespira",
+   "exact": [
+    "perro gato dificultad respirar"
+   ],
+   "terms": "perro gato dificultad respirar"
+  },
+  "it": {
+   "names": "canenonrespira gattononrespira",
+   "exact": [
+    "cane gatto non respira"
+   ],
+   "terms": "cane gatto respira"
+  },
+  "pl": {
+   "names": "piesdusisię",
+   "exact": [
+    "pies kot duszność"
+   ],
+   "terms": "pies kot duszność"
+  },
+  "uk": {
+   "names": "собакакітзадихається",
+   "exact": [
+    "собака кіт задихається"
+   ],
+   "terms": "собака кіт задихається"
+  },
+  "ka": {
+   "names": "ძაღლისუნთქვა",
+   "exact": [
+    "ძაღლი კატა სუნთქვა უჭირს"
+   ],
+   "terms": "ძაღლი კატა სუნთქვა უჭირს"
+  },
+  "en": {
+   "names": "petbreathingcollapse",
+   "exact": [
+    "pet breathing collapse"
+   ]
+  },
+  "ru": {
+   "names": "животноезадыхается",
+   "exact": [
+    "животное задыхается"
+   ]
+  }
+ },
+ "pet-evacuate": {
+  "de": {
+   "names": "Hund Katze Evakuierung"
+  },
+  "fr": {
+   "names": "évacuation chien chat"
+  },
+  "es": {
+   "names": "evacuación perro gato"
+  },
+  "it": {
+   "names": "evacuazione cane gatto"
+  },
+  "pl": {
+   "names": "ewakuacja psa kota"
+  },
+  "uk": {
+   "names": "евакуація тварини"
+  },
+  "ka": {
+   "names": "ცხოველის ევაკუაცია"
+  },
+  "en": {
+   "names": "evacuatepets",
+   "exact": [
+    "evacuate pets now"
+   ]
+  },
+  "ru": {
+   "names": "эвакуация с животными"
+  }
+ },
+ "pet-heat": {
+  "de": {
+   "names": "Hundüberhitzt",
+   "exact": [
+    "Hund Katze Hitzschlag"
+   ],
+   "terms": "Hund Katze Hitzschlag"
+  },
+  "fr": {
+   "names": "chientropchaud",
+   "exact": [
+    "chien chat coup de chaleur"
+   ],
+   "terms": "chien chat coup chaleur"
+  },
+  "es": {
+   "names": "perromuchocalor",
+   "exact": [
+    "perro gato golpe de calor"
+   ],
+   "terms": "perro gato golpe calor"
+  },
+  "it": {
+   "names": "caneaccaldato",
+   "exact": [
+    "cane gatto colpo di calore"
+   ],
+   "terms": "cane gatto colpo calore"
+  },
+  "pl": {
+   "names": "piesprzegrzany",
+   "exact": [
+    "pies kot udar cieplny"
+   ],
+   "terms": "pies kot udar cieplny"
+  },
+  "uk": {
+   "names": "собакакітперегрів",
+   "exact": [
+    "собака кіт перегрів"
+   ],
+   "terms": "собака кіт перегрів"
+  },
+  "ka": {
+   "names": "ძაღლიკატაგადახურება",
+   "exact": [
+    "ძაღლი კატა გადახურება"
+   ],
+   "terms": "ძაღლი კატა გადახურება"
+  },
+  "en": {
+   "names": "petoverheating",
+   "exact": [
+    "pet overheating"
+   ]
+  },
+  "ru": {
+   "names": "перегревпитомца",
+   "exact": [
+    "перегрев питомца"
+   ]
+  }
+ },
+ "pet-injury": {
+  "de": {
+   "names": "HundKatzeverletzt",
+   "exact": [
+    "Hund Katze verletzt"
+   ],
+   "terms": "Hund Katze verletzt"
+  },
+  "fr": {
+   "names": "chienchatblessé",
+   "exact": [
+    "chien chat blessé"
+   ],
+   "terms": "chien chat blessé"
+  },
+  "es": {
+   "names": "perrogatoherido",
+   "exact": [
+    "perro gato herido"
+   ],
+   "terms": "perro gato herido"
+  },
+  "it": {
+   "names": "canegattoferito",
+   "exact": [
+    "cane gatto ferito"
+   ],
+   "terms": "cane gatto ferito"
+  },
+  "pl": {
+   "names": "pieskotranny",
+   "exact": [
+    "pies kot ranny"
+   ],
+   "terms": "pies kot ranny"
+  },
+  "uk": {
+   "names": "собакакіттравма",
+   "exact": [
+    "собака кіт травма"
+   ],
+   "terms": "собака кіт травма"
+  },
+  "ka": {
+   "names": "ძაღლიკატატრავმა",
+   "exact": [
+    "ძაღლი კატა ტრავმა"
+   ],
+   "terms": "ძაღლი კატა ტრავმა"
+  },
+  "en": {
+   "names": "petbleedinginjury",
+   "exact": [
+    "pet bleeding injury"
+   ]
+  },
+  "ru": {
+   "names": "травмаживотного",
+   "exact": [
+    "травма животного"
+   ]
+  }
+ },
+ "pet-livestock": {
+  "de": {
+   "names": "Pferde Vieh Evakuierung"
+  },
+  "fr": {
+   "names": "chevaux bétail évacuation"
+  },
+  "es": {
+   "names": "caballos ganado evacuación"
+  },
+  "it": {
+   "names": "cavalli bestiame evacuazione"
+  },
+  "pl": {
+   "names": "konie bydło ewakuacja"
+  },
+  "uk": {
+   "names": "коні худоба евакуація"
+  },
+  "ka": {
+   "names": "ცხენები პირუტყვი ევაკუაცია"
+  },
+  "en": {
+   "names": "livestock horses"
+  },
+  "ru": {
+   "names": "эвакуация скота"
+  }
+ },
+ "pet-lost": {
+  "de": {
+   "names": "Haustier vermisst"
+  },
+  "fr": {
+   "names": "animal perdu"
+  },
+  "es": {
+   "names": "mascota perdida"
+  },
+  "it": {
+   "names": "animale smarrito"
+  },
+  "pl": {
+   "names": "zaginione zwierzę"
+  },
+  "uk": {
+   "names": "зник улюбленець"
+  },
+  "ka": {
+   "names": "დაკარგული ცხოველი"
+  },
+  "en": {
+   "names": "lost pet"
+  },
+  "ru": {
+   "names": "потерялся питомец"
+  }
+ },
+ "pet-poisoning": {
+  "de": {
+   "names": "Hund Katze Vergiftung"
+  },
+  "fr": {
+   "names": "chien chat empoisonnement"
+  },
+  "es": {
+   "names": "perro gato intoxicación"
+  },
+  "it": {
+   "names": "cane gatto avvelenamento"
+  },
+  "pl": {
+   "names": "pies kot zatrucie"
+  },
+  "uk": {
+   "names": "собака кіт отруєння"
+  },
+  "ka": {
+   "names": "ძაღლი კატა მოწამვლა"
+  },
+  "en": {
+   "names": "pet poisoning"
+  },
+  "ru": {
+   "names": "отравление животного"
+  }
+ },
+ "pet-return": {
+  "de": {
+   "names": "Haustiere Heimkehr"
+  },
+  "fr": {
+   "names": "retour animaux maison"
+  },
+  "es": {
+   "names": "regreso mascotas casa"
+  },
+  "it": {
+   "names": "rientro animali casa"
+  },
+  "pl": {
+   "names": "powrót zwierząt do domu"
+  },
+  "uk": {
+   "names": "повернення тварин додому"
+  },
+  "ka": {
+   "names": "ცხოველის სახლში დაბრუნება"
+  },
+  "en": {
+   "names": "pet return home"
+  },
+  "ru": {
+   "names": "возвращение с питомцем"
+  }
+ },
+ "pet-shelter": {
+  "de": {
+   "names": "Haustiere Notunterkunft"
+  },
+  "fr": {
+   "names": "animaux abri"
+  },
+  "es": {
+   "names": "mascotas refugio"
+  },
+  "it": {
+   "names": "animali rifugio"
+  },
+  "pl": {
+   "names": "zwierzęta schronienie"
+  },
+  "uk": {
+   "names": "тварини укриття"
+  },
+  "ka": {
+   "names": "ცხოველები თავშესაფარი"
+  },
+  "en": {
+   "names": "pets shelter"
+  },
+  "ru": {
+   "names": "питомцы в укрытии"
+  }
+ },
+ "pet-small": {
+  "de": {
+   "names": "Vögel Reptilien Nager"
+  },
+  "fr": {
+   "names": "oiseaux reptiles rongeurs"
+  },
+  "es": {
+   "names": "aves reptiles roedores"
+  },
+  "it": {
+   "names": "uccelli rettili roditori"
+  },
+  "pl": {
+   "names": "ptaki gady gryzonie"
+  },
+  "uk": {
+   "names": "птахи рептилії гризуни"
+  },
+  "ka": {
+   "names": "ფრინველები ქვეწარმავლები მღრღნელები"
+  },
+  "en": {
+   "names": "birds reptiles rodents"
+  },
+  "ru": {
+   "names": "птицы рептилии грызуны"
+  }
+ },
+ "pet-supplies": {
+  "de": {
+   "names": "TierfutterMedikamente",
+   "exact": [
+    "Tierfutter Medikamente"
+   ],
+   "terms": "Tierfutter Medikamente"
+  },
+  "fr": {
+   "names": "nourrituremédicamentsanimaux",
+   "exact": [
+    "nourriture médicaments animaux"
+   ],
+   "terms": "nourriture médicaments animaux"
+  },
+  "es": {
+   "names": "alimentomedicamentosmascotas",
+   "exact": [
+    "alimento medicamentos mascotas"
+   ],
+   "terms": "alimento medicamentos mascotas"
+  },
+  "it": {
+   "names": "cibofarmacianimali",
+   "exact": [
+    "cibo farmaci animali"
+   ],
+   "terms": "cibo farmaci animali"
+  },
+  "pl": {
+   "names": "karmalekizwierząt",
+   "exact": [
+    "karma leki zwierząt"
+   ],
+   "terms": "karma leki zwierząt"
+  },
+  "uk": {
+   "names": "кормлікитварини",
+   "exact": [
+    "корм ліки тварини"
+   ],
+   "terms": "корм ліки тварини"
+  },
+  "ka": {
+   "names": "ცხოველისსაკვებიწამლები",
+   "exact": [
+    "ცხოველის საკვები წამლები"
+   ]
+  },
+  "en": {
+   "names": "petfoodmedicine",
+   "exact": [
+    "pet food medicine"
+   ]
+  },
+  "ru": {
+   "names": "кормлекарствапитомца",
+   "exact": [
+    "корм лекарства питомца"
+   ]
+  }
+ },
+ "school-pickup": {
+  "de": {
+   "names": "Abholplan Schule"
+  },
+  "fr": {
+   "names": "plan de sortie scolaire en urgence"
+  },
+  "es": {
+   "names": "plan de recogida escolar"
+  },
+  "it": {
+   "names": "piano ritiro da scuola"
+  },
+  "pl": {
+   "names": "plan odbioru ze szkoły"
+  },
+  "uk": {
+   "names": "план отримання дитини зі школи"
+  },
+  "ka": {
+   "names": "სკოლიდან წამოყვანის გეგმა"
+  },
+  "en": {
+   "names": "school pickup plan"
+  },
+  "ru": {
+   "names": "план встречи у школы"
+  }
+ },
+ "swallowed-battery-magnet": {
+  "de": {
+   "names": "KnopfzelleMagnetverschluckt",
+   "exact": [
+    "Knopfzelle Magnet verschluckt"
+   ],
+   "terms": "Knopfzelle Magnet verschluckt"
+  },
+  "fr": {
+   "names": "pileavalée",
+   "exact": [
+    "pile bouton aimant avalé"
+   ],
+   "terms": "pile bouton aimant avalé"
+  },
+  "es": {
+   "names": "tragópila tragóimán",
+   "exact": [
+    "pila botón imán tragado"
+   ],
+   "terms": "pila botón imán tragado"
+  },
+  "it": {
+   "names": "pilaingerita",
+   "exact": [
+    "pila bottone magnete ingerito"
+   ],
+   "terms": "pila bottone magnete ingerito"
+  },
+  "pl": {
+   "names": "połknąłbaterię połknąłmagnes",
+   "exact": [
+    "połknięty magnes bateria guzikowa"
+   ],
+   "terms": "połknięty magnes bateria guzikowa"
+  },
+  "uk": {
+   "names": "проковтнувбатарейкумагніт",
+   "exact": [
+    "проковтнув батарейку магніт"
+   ]
+  },
+  "ka": {
+   "names": "ბატარეამაგნიტიგადაყლაპა",
+   "exact": [
+    "ბატარეა მაგნიტი გადაყლაპა"
+   ],
+   "terms": "ბატარეა მაგნიტი გადაყლაპა"
+  },
+  "en": {
+   "names": "swallowedbattery swallowedmagnet",
+   "exact": [
+    "swallowed magnet button battery"
+   ]
+  },
+  "ru": {
+   "names": "проглотилмагнитбатарейку",
+   "exact": [
+    "проглотил магнит батарейку"
+   ]
   }
  }
 }

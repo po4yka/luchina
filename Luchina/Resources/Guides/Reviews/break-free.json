@@ -1,5 +1,5 @@
 {
-  "content": "d915e9a27c76bc22",
+  "content": "81af41dbc1f82137",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1295,13 +1295,107 @@
           "resolution": "No change in this guide. The text belongs to the interface of all guides."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "061f0d21ca4c32f0",
+      "findings": [
+        {
+          "text": "Step 2. EN and RU limit the emergency-call signs after neck pressure to trouble breathing, weakness and speech changes. The cited sources also list confusion, fainting or any loss of consciousness, and difficulty swallowing as needing urgent or immediate care. A user with one of these omitted signs may not call. Sources: ifas, glos.",
+          "resolution": "Separated voice and speech changes, included swallowing problems and loss of consciousness, and added help for delayed or worsening symptoms."
+        },
+        {
+          "text": "Step 2. The source sign 'voice changes' has become 'changes in speech' in EN and 'нарушениях речи' (speech impairment) in RU. A hoarse or altered voice after neck pressure may not be recognised as a warning sign. Use 'voice changes' and 'изменении голоса'. Source: glos.",
+          "resolution": "Separated voice and speech changes, included swallowing problems and loss of consciousness, and added help for delayed or worsening symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "061f0d21ca4c32f0",
+      "findings": [
+        {
+          "text": "Step 2. ifas, glos: The symptom list omits difficulty swallowing, confusion and loss of consciousness, and speech changes do not clearly cover voice changes. Identify these urgent warning signs and distinguish urgent assessment from the emergency-call threshold supported by the excerpts.",
+          "resolution": "Separated voice and speech changes, included swallowing problems and loss of consciousness, and added help for delayed or worsening symptoms."
+        },
+        {
+          "text": "Step 2. ifas, glos: Both languages omit the risk of delayed deterioration. Direct users to seek immediate medical help for worsening symptoms in the following days even if a doctor has already examined them.",
+          "resolution": "Separated voice and speech changes, included swallowing problems and loss of consciousness, and added help for delayed or worsening symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3ad811d25fd9630b",
+      "findings": [
+        {
+          "text": "Step 1. The EN shortcut 'Pressure on the neck' can mean pressure happening now, but it leads to step 2, which covers only care 'After neck pressure' and gives no action for getting free. RU 'Сдавили шею' is in the past tense, so the languages differ. ifas says strangulation 'can lead to death very quickly'. Make the EN label clearly past tense and direct ongoing neck pressure to the step on getting free.",
+          "resolution": "The shortcut now explicitly describes care after neck pressure."
+        },
+        {
+          "text": "Step 3. EN says 'get away', but RU 'отойдите' can mean only stepping back or aside. A Russian reader may stay within the attacker's reach. lmpd says to flee and run toward an open business or a group of people. Use wording that means escape, such as 'уходите' or 'убегайте'.",
+          "resolution": "Both versions now tell the person to get away when possible and to call as soon as safe, even if restrained."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3ad811d25fd9630b",
+      "findings": [
+        {
+          "text": "Step 2. Both languages make every voice change an automatic emergency-call trigger. The excerpts specify urgent care for voice changes and distinguish them from stroke-related speech problems requiring an emergency call. Preserve that distinction (glos, ifas).",
+          "resolution": "A voice change requires hospital assessment. The emergency call symptoms distinguish speech changes."
+        },
+        {
+          "text": "Step 4. Both languages defer calling for help until the person reaches safety. Someone still restrained who can safely call may delay contacting police. Direct them to call as soon as safely possible, including during the attack (met, lmpd).",
+          "resolution": "Both versions now tell the person to get away when possible and to call as soon as safe, even if restrained."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fc427a13a27df7e2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fc427a13a27df7e2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "81af41dbc1f82137",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "81af41dbc1f82137",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-29",
-    "version": 1,
-    "content": "d915e9a27c76bc22"
-  }
+  "decision": null
 }

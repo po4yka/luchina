@@ -85,7 +85,7 @@ class GuideTests(unittest.TestCase):
         original = verifier["load"](GUIDES / "power-line-down.json")
         for target in (0, 1, True, len(original["steps"]) + 1, 6):
             guide = copy.deepcopy(original)
-            guide["steps"][0]["choices"][0]["step"] = target
+            guide["steps"][0]["choices"][2]["step"] = target
             with self.assertRaisesRegex(ValueError, "invalid step destination|unreachable step"):
                 verifier["check_guide"](guide, guide["id"])
         choices = original["steps"][0]["choices"]
@@ -99,7 +99,7 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown step field"):
             verifier["check_guide"](guide, guide["id"])
 
-    def test_links_are_optional_and_never_point_to_discreet_guides(self):
+    def test_format_two_links_are_optional_and_never_point_to_discreet_guides(self):
         guide = verifier["load"](GUIDES / "suspicious-item.json")
         target = verifier["load"](GUIDES / "unexploded-device.json")
         guides = {item["id"]: item for item in (guide, target)}
@@ -107,6 +107,18 @@ class GuideTests(unittest.TestCase):
         target["discreet"] = True
         with self.assertRaisesRegex(ValueError, "invalid guide link"):
             verifier["check_references"](guides)
+
+    def test_discreet_safety_link_requires_a_visible_destination(self):
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("intruder-at-home", "silent-help")}
+        source = guides["intruder-at-home"]
+        self.assertIn("silent-help", source["steps"][0]["links"])
+        self.assertTrue(source["discreet"] and guides["silent-help"]["discreet"])
+        # Only the first step of each card is relevant to this link.
+        for guide in guides.values():
+            guide["steps"] = guide["steps"][:1]
+        verifier["check_references"](guides)
+        with self.assertRaisesRegex(ValueError, "intruder-at-home.*withdrawn card silent-help"):
+            verifier["check_references"](guides, {"silent-help"})
 
     def test_both_titles_in_a_spoken_reference_must_be_visible(self):
         guides = {name: verifier["load"](GUIDES / f"{name}.json")
@@ -143,7 +155,7 @@ class GuideTests(unittest.TestCase):
             verifier["check_guide"](guide, "tap-water-notice")
 
     def test_links_and_the_second_title_must_be_visible(self):
-        guides = {key: {"title": {"en": key, "ru": key}, "scope": None, "steps": [{"text": {}}]}
+        guides = {key: {"format": 1, "title": {"en": key, "ru": key}, "scope": None, "steps": [{"text": {}}]}
                   for key in ("start", "one", "two")}
         step = guides["start"]["steps"][0]
         for field in ({"links": ["two"]}, {"text": {"en": "Use cards “one” or “two”."}},
@@ -158,9 +170,9 @@ class GuideTests(unittest.TestCase):
             verifier["check_references"](guides)
 
     def test_a_step_link_needs_a_visible_target_and_a_real_anchor(self):
-        source = {"id": "start", "title": {"en": "Start", "ru": "Начало"}, "scope": None,
+        source = {"format": 1, "id": "start", "title": {"en": "Start", "ru": "Начало"}, "scope": None,
                   "steps": [{"text": {"en": "Read", "ru": "Читайте"}, "links": ["target#wash"]}]}
-        target = {"id": "target", "title": {"en": "Target", "ru": "Цель"}, "scope": None,
+        target = {"format": 1, "id": "target", "title": {"en": "Target", "ru": "Цель"}, "scope": None,
                   "steps": [{"text": {"en": "Wash", "ru": "Вымойте"}, "anchor": "wash"}]}
         cards = {"start": source, "target": target}
         verifier["check_references"](cards)
@@ -244,6 +256,8 @@ class GuideTests(unittest.TestCase):
             "household-diarrhoea": {"wash": wash, "wait": ("hour", cdc + "norovirus/prevention/index.html")},
             "hygiene-without-water": {"wash": wash, "alcohol": alcohol},
             "infant-feeding": {
+                "hands": ("second", cdc + "hygiene/about/clean-sanitize-store-infant-feeding-items.html"),
+                "sanitize": ("minute", cdc + "hygiene/about/clean-sanitize-store-infant-feeding-items.html"),
                 **altitude, "boil": ("minute", special), "boil-high": ("minute", special), "off": ("hour", special),
                 "wait": ("minute", formula), "premature": ("month", formula), "weeks": ("week", formula),
                 "begin": ("hour", formula), "use": ("hour", formula), "chilled": ("hour", formula), "hot": ("celsius", formula),
@@ -295,7 +309,7 @@ class GuideTests(unittest.TestCase):
             guide = verifier["load"](path)
             texts = [guide["title"], guide.get("scope")] + [step.get(kind) for step in guide["steps"] for kind in ("text", "choice", "timerEnd")]
             texts += [item["text"] for step in guide["steps"] for item in step.get("regional", {}).values()]
-            texts += [item["label"] for step in guide["steps"] for item in step.get("shortcuts", [])]
+            texts += [item["label"] for step in guide["steps"] for field in ("shortcuts", "choices") for item in step.get(field, [])]
             speech = [step["speech"] for step in guide["steps"] if "speech" in step]
             for text, spoken in [(t, False) for t in texts] + [(t, True) for t in speech]:
                 for language, words in (text or {}).items():
@@ -360,3 +374,62 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete withdrawal"):
             verifier["check_withdrawals"]({"format": 1, "withdrawn": [
                 {"id": "burns", "versions": [1], "date": "2026-12-26", "reason": ""}]})
+
+    def test_routes_cannot_skip_the_review_or_fall_through(self):
+        self.guide = verifier["load"](GUIDES / "vehicle-fire.json")
+        self.guide["steps"][0]["choices"] = [
+            {"label": {"en": "First", "ru": "Первый"}, "step": 2},
+            {"label": {"en": "Other", "ru": "Другой"}, "step": 3}
+        ]
+        verifier["check_guide"](self.guide, "vehicle-fire")
+        self.reject("unknown step field", lambda g: g.update(format=1))
+        self.reject("invalid end", lambda g: g["steps"][0].update(end=True))
+        for bad in (1, 0, 900, True, 1.5):
+            self.reject("invalid step destination", lambda g: g["steps"][0]["choices"][0].update(step=bad))
+        self.reject("one destination", lambda g: g["steps"][0]["choices"][0].update(guide="home-fire"))
+        self.reject("unreachable", lambda g: g["steps"][0]["choices"][0].update(step=3))
+        self.reject("duplicate choice", lambda g: g["steps"][0]["choices"][0]["label"].update(ru="Другой"))
+        self.reject("choice inside", lambda g: g["steps"][0].update(choices=[]))
+
+    def test_step_fields_cannot_mix_navigation_formats(self):
+        self.reject("unknown step field", lambda g: g["steps"][-1].update(end=True))
+        self.guide = verifier["load"](GUIDES / "vehicle-fire.json")
+        self.reject("invalid choices", lambda g: g["steps"][0].update(choice=self.guide["title"]))
+        self.reject("unknown step field", lambda g: g["steps"][0].update(shortcuts=[]))
+        self.reject("invalid guide link", lambda g: g["steps"][0].update(choices=[
+            {"label": {"en": "First", "ru": "Первый"}, "step": 2},
+            {"label": {"en": "Other", "ru": "Другой"}, "guide": "hygiene-without-water#wash"}
+        ]))
+
+    def test_regional_text_keeps_the_same_choices_in_format_two(self):
+        self.guide = verifier["load"](GUIDES / "vehicle-fire.json")
+        step = self.guide["steps"][0]
+        step["choices"] = [{"label": {"en": "First", "ru": "Первый"}, "step": 2},
+                           {"label": {"en": "Other", "ru": "Другой"}, "step": 3}]
+        step["regional"] = {"GE": {"text": step["text"], "support": step["support"]}}
+        verifier["check_guide"](self.guide, "vehicle-fire")
+        self.reject("unknown step field", lambda g: g["steps"][0].update(shortcuts=[step["choices"][0]]))
+        self.reject("wrong regional step", lambda g: g["steps"][0]["regional"]["GE"].update(choices=step["choices"]))
+        self.reject("wrong regional step", lambda g: g["steps"][0]["regional"]["GE"].update(support=[]))
+
+    def test_regional_text_cannot_depend_on_an_optional_hidden_button(self):
+        source = {"format": 2, "title": {"en": "Start", "ru": "Начало"}, "scope": None,
+                  "steps": [{"text": {}, "links": ["target"], "regional": {"GE": {"text": {}}}}]}
+        target = {"format": 1, "title": {"en": "Target", "ru": "Цель"}, "scope": None, "steps": [{"text": {}}]}
+        cards = {"start": source, "target": target}
+        verifier["check_references"](cards, set(cards) - {"start"} - verifier["APP_GUIDES"])
+        source["steps"][0]["regional"]["GE"]["text"]["ru"] = "См. карточку «Цель»."
+        with self.assertRaisesRegex(ValueError, "withdrawn card target"):
+            verifier["check_references"](cards, set(cards) - {"start"} - verifier["APP_GUIDES"])
+
+    def test_optional_buttons_require_known_public_destinations(self):
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("home-fire-plan", "home-fire")}
+        guide = guides["home-fire-plan"]
+        # No target is required to understand the instruction. A hidden target gives no button.
+        guides["home-fire"]["steps"] = [{"text": {"en": "Test", "ru": "Проверка"}}]
+        verifier["check_references"](guides, set(guides) - {"home-fire-plan"} - verifier["APP_GUIDES"])
+        for target in ("missing", "home-fire-plan", "home-fire"):
+            guides["home-fire"]["discreet"] = True
+            guide["steps"][0]["links"] = [target]
+            with self.assertRaisesRegex(ValueError, "invalid guide link|unknown card or itself"):
+                verifier["check_references"](guides, set(guides) - verifier["APP_GUIDES"])

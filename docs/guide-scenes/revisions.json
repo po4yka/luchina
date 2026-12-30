@@ -12,12 +12,11 @@
   "cabinBreath": {
     "guide": "stuck-in-lift",
     "step": 6,
-    "check": "The occupant waits in the closed cabin and breathes. The vents stay open. There is no smoke or water.",
-    "designStep": 5
+    "check": "The occupant waits in the closed cabin and breathes. The vents stay open. There is no smoke or water."
   },
   "floorReach": {
     "guide": "older-fall",
-    "step": 9,
+    "step": 6,
     "check": "The hand reaches the alarm from the floor. There is no attempt to rise."
   },
   "petExit": {
@@ -99,7 +98,7 @@
   },
   "coverAtRest": {
     "guide": "older-fall",
-    "step": 6,
+    "step": 7,
     "check": "The cover settles without a lift or a change of position."
   },
   "conversationCheck": {
@@ -110,8 +109,7 @@
   "introduction": {
     "guide": "sudden-confusion",
     "step": 6,
-    "check": "The first gesture identifies the speaker. A pause precedes the gesture towards the room.",
-    "designStep": 5
+    "check": "The first gesture identifies the speaker. A pause precedes the gesture towards the room."
   },
   "rinseAndCall": {
     "guide": "eye-injury",
@@ -120,7 +118,7 @@
   },
   "feedingPause": {
     "guide": "infant-feeding",
-    "step": 1,
+    "step": 4,
     "check": "The adult stays with the infant during the pause in feeding."
   },
   "freshAir": {
@@ -136,8 +134,7 @@
   "watchPan": {
     "guide": "cook-without-power",
     "step": 5,
-    "check": "Smoke precedes the switch turning off. Check the burner, handle, lid and child separately.",
-    "designStep": 4
+    "check": "Smoke precedes the switch turning off. Check the burner, handle, lid and child separately."
   },
   "petCarer": {
     "guide": "pets",
@@ -157,8 +154,7 @@
   "smokeCrawl": {
     "guide": "home-fire",
     "step": 3,
-    "check": "Inspect the face below the smoke and the alternating knee and palm contacts. The door has a separate model.",
-    "companion": "doorBackCheck"
+    "check": "Inspect the face below the smoke and the alternating knee and palm contacts. The door has a separate model."
   },
   "strideStop": {
     "guide": "clothes-on-fire",
@@ -167,14 +163,13 @@
   },
   "faceCoverDrop": {
     "guide": "clothes-on-fire",
-    "step": 2,
+    "step": 1,
     "check": "The hips descend as both hands cover the face. Compare the final pose with the roll."
   },
   "coveredRoll": {
     "guide": "clothes-on-fire",
-    "step": 2,
-    "check": "The shoulders and hips turn together. The hands stay over the face.",
-    "designStep": 3
+    "step": 1,
+    "check": "The shoulders and hips turn together. The hands stay over the face."
   },
   "soleShuffle": {
     "guide": "power-line-down",
@@ -184,28 +179,26 @@
   "sillJump": {
     "guide": "power-line-down",
     "step": 9,
-    "check": "The hands stay at the chest. Both shoes clear the sill before either reaches the ground.",
-    "designStep": 8
+    "check": "The hands stay at the chest. Both shoes clear the sill before either reaches the ground."
   },
   "landingShuffle": {
     "guide": "power-line-down",
     "step": 10,
-    "check": "After landing, one foot slides at a time. Compare the heel with the opposite toe. The feet finish together.",
-    "designStep": 9
+    "check": "After landing, one foot slides at a time. Compare the heel with the opposite toe. The feet finish together."
   },
   "restAfterFall": {
     "guide": "older-fall",
-    "step": 5,
+    "step": 3,
     "check": "Follow the inspection marks. The person remains down while checking for injury."
   },
   "rollToSupport": {
     "guide": "older-fall",
-    "step": 7,
+    "step": 8,
     "check": "In the able and uninjured branch, the body rolls to the side and the knees approach stable furniture."
   },
   "riseToSeat": {
     "guide": "older-fall",
-    "step": 8,
+    "step": 9,
     "check": "The foot loads before the rise. The hands retain support until the seat takes the weight."
   },
   "hipLandmarks": {
@@ -242,9 +235,8 @@
   },
   "mouthCorner": {
     "guide": "sudden-confusion",
-    "step": 4,
-    "check": "One mouth corner drops relative to a fixed line. Compare both sides of the face.",
-    "designStep": 3
+    "step": 3,
+    "check": "One mouth corner drops relative to a fixed line. Compare both sides of the face."
   },
   "droopingLids": {
     "guide": "unsafe-cans",
@@ -283,20 +275,18 @@
   },
   "childEyeContour": {
     "guide": "child-dehydration",
-    "step": 4,
-    "check": "Inspect both eye contours against the fixed reference on the child model.",
-    "designStep": 2
+    "step": 7,
+    "check": "Inspect both eye contours against the fixed reference on the child model."
   },
   "childBreathing": {
     "guide": "child-fever",
-    "step": 2,
+    "step": 1,
     "check": "Short chest excursions repeat above a fixed back. Playback gives no clinical rate."
   },
   "feverLayers": {
     "guide": "child-fever",
-    "step": 8,
-    "check": "The child keeps a light layer. The sponge and extra covers stay aside.",
-    "designStep": 7
+    "step": 11,
+    "check": "The child keeps a light layer. The sponge and extra covers stay aside."
   },
   "eyeFlow": {
     "guide": "poisoning",
@@ -316,9 +306,8 @@
   },
   "coolPatch": {
     "guide": "clothes-on-fire",
-    "step": 5,
-    "check": "The flames are already out. Water passes over the mark without making it disappear.",
-    "designStep": 6
+    "step": 3,
+    "check": "The flames are already out. Water passes over the mark without making it disappear."
   },
   "looseCuff": {
     "guide": "burns",
@@ -348,12 +337,11 @@
   "tinBeforeHeat": {
     "guide": "cook-without-power",
     "step": 7,
-    "check": "Label removal, washing and disinfection precede opening. The heat stays off.",
-    "designStep": 5
+    "check": "Label removal, washing and disinfection precede opening. The heat stays off."
   },
   "wristDrops": {
     "guide": "infant-feeding",
-    "step": 9,
+    "step": 16,
     "check": "Drops reach the wrist. They cannot establish the temperature."
   },
   "stingClear": {
@@ -424,9 +412,8 @@
   },
   "separateBedding": {
     "guide": "child-dehydration",
-    "step": 10,
-    "check": "After hand washing, the soiled clothes and bedding move into a separate load.",
-    "designStep": 8
+    "step": 13,
+    "check": "After hand washing, the soiled clothes and bedding move into a separate load."
   },
   "roomSurvey": {
     "guide": "missing-child",
@@ -578,5 +565,10 @@
     "guide": "intimate-image-threats",
     "step": 7,
     "check": "For adults the image stays local. Only its fingerprint moves to participating services."
+  },
+  "vehicleExit": {
+    "guide": "vehicle-fire",
+    "step": 2,
+    "check": "Both people move away from the car and out of the traffic lane. Neither goes back to the hood or the trunk."
   }
 }

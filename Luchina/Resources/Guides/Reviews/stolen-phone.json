@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "608700485889d35a",
+      "findings": [
+        {
+          "text": "Step 1. Missing emergency threshold: [bank] says to call 999 if you have been hurt, feel unsafe or the crime has only just happened, and [toronto] says robbery victims should call 911 immediately. The card covers robbery but only says to 'contact police'. State when to call the emergency services in EN and RU.",
+          "resolution": "An injury, danger or a theft that just happened now requires an immediate emergency call."
+        },
+        {
+          "text": "Step 4. Changed condition: [lost] says that if Find My was not turned on, the phone cannot be marked as lost and you should change your Apple Account password straight away. Step 2 gives no fallback when the finder is unavailable, and step 4 limits changes to 'compromised' passwords (RU 'раскрытые', disclosed). A user who cannot lock the phone may leave the account password unchanged. Add this fallback.",
+          "resolution": "Added Lost Mode without contact details and the password change when Find My was off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "608700485889d35a",
+      "findings": [
+        {
+          "text": "Step 1. Both versions merely suggest borrowing a phone to contact police. bank requires an emergency call if the user is hurt, feels unsafe or the theft has just happened. toronto also requires immediate emergency contact after robbery and medical attention for injuries. State these conditions and actions explicitly.",
+          "resolution": "An injury, danger or a theft that just happened now requires an immediate emergency call."
+        },
+        {
+          "text": "Step 2. Both versions omit the immediate fallback when Find My was disabled before theft. lost says the device cannot then be marked as lost and the Apple Account password must be changed straight away. Step 4's instruction to change compromised passwords does not cover this condition.",
+          "resolution": "Added Lost Mode without contact details and the password change when Find My was off."
+        },
+        {
+          "text": "Step 2. Both versions omit lost's warning not to enter contact information when activating Lost Mode for a stolen device. The setup offers this option, and the thief could use the information for social engineering.",
+          "resolution": "Added Lost Mode without contact details and the password change when Find My was off."
+        },
+        {
+          "text": "Step 4. Both versions limit the warning about sharing credentials to offers to return the phone. lost prohibits sharing device passcodes, passwords or verification codes with anyone, including callers posing as support. Extend the warning to those requests.",
+          "resolution": "The credentials warning now applies to other contacts as well."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d2944b3206ee683f",
+      "findings": [
+        {
+          "text": "Step 1. Changed threshold and language mismatch. Source 'bank' says to call 999 if you are hurt, feel unsafe or 'the crime has only just happened'. EN limits the last condition to 'just robbed', then says 'Otherwise report the theft to police', so someone whose phone was just stolen without force is sent to the non-urgent route. RU correctly covers a phone just stolen or taken ('только что украли или отобрали'). EN should say 'or the phone was just stolen or taken'.",
+          "resolution": "The opening covers any theft that just happened in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d2944b3206ee683f",
+      "findings": [
+        {
+          "text": "Step 1. bank: English limits the recent-crime emergency trigger to being 'just robbed', while the source covers any theft that has just happened. Russian correctly includes both theft and robbery. Align English so a victim of a recent nonviolent theft does not delay the emergency call.",
+          "resolution": "The opening covers any theft that just happened in both languages."
+        },
+        {
+          "text": "Step 2. lost, bank: Both languages place remote locking after even a non-emergency police report and omit its urgency. Once physically safe and any emergency call is made, mark the device as lost as quickly as possible without waiting to complete a routine report.",
+          "resolution": "Moved ordinary reporting after urgent remote locking. Physical safety and emergency contact come first."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51f5c6b43f8daf32",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51f5c6b43f8daf32",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51f5c6b43f8daf32",
+      "findings": [
+        {
+          "text": "Step 4. The condition for changing passwords is narrower than the source in both languages. The card says to change only 'compromised' ('скомпрометированные') passwords. Source 'bank' says to change passwords for any sensitive apps or accounts on the stolen phone, starting with email, social media and banking. A victim who sees no suspicious activity may change nothing, leaving signed-in email and accounts open to takeover. Remove the 'compromised' condition and tell the user to change passwords for sensitive accounts on the phone, with email and banking among the first.",
+          "resolution": "Change passwords for sensitive accounts and end sessions on all devices. Restrict the warning about requests for codes to callers and messages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51f5c6b43f8daf32",
+      "findings": [
+        {
+          "text": "Step 4. Both languages limit password changes to compromised passwords and omit forced sign-out. Source bank advises changing passwords for sensitive accounts on the stolen phone, prioritizing email, social media and banking, and signing out all devices and apps. A thief could retain access through existing sessions even without knowing the passwords.",
+          "resolution": "Change passwords for sensitive accounts and end sessions on all devices. Restrict the warning about requests for codes to callers and messages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3334e76590e5273e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3334e76590e5273e",
+      "findings": []
+    }
+  ],
+  "content": "3334e76590e5273e",
+  "decision": null
+}

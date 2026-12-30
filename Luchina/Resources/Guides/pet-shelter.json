@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "pet-shelter",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "petcdc": {
+      "title": "Be Prepared: Pet Safety in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+      "region": "US",
+      "published": "2024-04-09",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Pets in temporary shelter",
+    "ru": "Питомец в убежище или временном жилье"
+  },
+  "scope": {
+    "en": "At home under a shelter order or in temporary accommodation.",
+    "ru": "Если нужно укрыться дома или во временном жилье."
+  },
+  "terms": {
+    "en": "animal shelter isolation hygiene room bites dog cat",
+    "ru": "укрытие приют животные гигиена укусы временное жильё"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If sheltering at home, choose a safe interior room with few windows. Remove toxic plants and chemicals. Block small spaces where a frightened animal could get stuck.",
+        "ru": "Если укрываетесь дома, выберите безопасную внутреннюю комнату с минимумом окон. Уберите ядовитые растения и химикаты. Закройте узкие щели, где испуганное животное может застрять."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Sheltering in place"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask staff where pets are permitted. If necessary contact a boarding facility or a vet clinic. Keep the animal in a carrier or on a leash and separate from other animals.",
+        "ru": "Спросите у сотрудников, где разрешены животные. При необходимости обратитесь на передержку или в ветклинику. Держите питомца в переноске или на поводке отдельно от других животных."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Evacuation centers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Avoid standing and contaminated water. Wash hands after animal contact. Wash bites and scratches with soap and water immediately and seek medical help. See “Animal or human bite”.",
+        "ru": "Избегайте стоячей и загрязнённой воды. Мойте руки после контакта с животными. Сразу промойте укусы и царапины водой с мылом и обратитесь за медицинской помощью. См. «Укус животного или человека»."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Rabies and leptospirosis"
+        }
+      ]
+    }
+  ]
+}

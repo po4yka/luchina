@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c4855bd8d97c9009",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c4855bd8d97c9009",
+      "findings": [
+        {
+          "text": "Step 2. btp: Russian says the reader need not argue, whereas English says they need not confront the person. Make clear in Russian that direct confrontation is unnecessary, including confrontation without an argument.",
+          "resolution": "Both versions allow the reader to avoid direct confrontation."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "77f325fec05aaabd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "77f325fec05aaabd",
+      "findings": []
+    }
+  ],
+  "content": "77f325fec05aaabd",
+  "decision": null
+}

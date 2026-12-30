@@ -1,13 +1,13 @@
 {
   "format": 1,
   "id": "abuse-warning-signs",
-  "version": 2,
+  "version": 3,
   "urgency": "plan",
   "medical": true,
   "discreet": true,
   "symbol": "list.bullet.clipboard.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nhsabuse": {
       "title": "Getting help for domestic violence and abuse",
@@ -98,8 +98,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you are in danger now, call emergency services as soon as you safely can. Take threats to kill or use a weapon seriously. If you suspect monitoring, try to use a device the person cannot access and has never accessed, in person or remotely.",
-        "ru": "Если вам грозит опасность сейчас, звоните в экстренную службу, как только это безопасно. Отнеситесь всерьёз к угрозам убийством или оружием. Если подозреваете слежку, по возможности используйте устройство, к которому у человека нет и никогда не было доступа, даже удалённого."
+        "en": "If you are in danger now, call emergency services as soon as you safely can. Take threats to kill or use a weapon seriously. If you suspect monitoring, try to use a device the person cannot access and has never accessed, in person or remotely. Do not delay an emergency call to look for another phone.",
+        "ru": "Если вам грозит опасность сейчас, звоните в экстренную службу, как только это безопасно. Отнеситесь всерьёз к угрозам убийством или оружием. Если подозреваете слежку, по возможности используйте устройство, к которому у человека нет и никогда не было доступа, даже удалённого. Не откладывайте вызов помощи ради поиска другого телефона."
       },
       "support": [
         {
@@ -118,12 +118,28 @@
           "source": "nnedvplan",
           "passage": "Prioritize Safety"
         }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Pressure on the neck or blocked breathing",
+            "ru": "Сдавили шею или перекрыли дыхание"
+          }
+        },
+        {
+          "step": 10,
+          "label": {
+            "en": "Ask for support",
+            "ru": "Обратиться за поддержкой"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "After pressure on the neck or blocked breathing, get urgent medical help even if you feel well and see no marks. Symptoms may appear later. After neck compression, a stroke can also occur later. For trouble breathing, facial droop, arm weakness or trouble speaking or understanding speech, call emergency services now.",
-        "ru": "Если вам сдавили шею или не давали дышать, срочно обратитесь к врачу даже без следов и жалоб. Симптомы могут появиться позже. После сдавливания шеи возможен и отсроченный инсульт. Если трудно дышать, перекосило лицо, ослабла рука, трудно говорить или понимать речь, сразу звоните в экстренную службу."
+        "en": "After pressure on the neck or blocked breathing, get urgent medical help even if you feel well and see no marks. Symptoms may appear later. After neck compression, a stroke can also occur later. For trouble breathing, facial droop, arm weakness or trouble speaking or understanding speech, call emergency services now. If symptoms get worse in the first few days, get medical help immediately, even after an examination.",
+        "ru": "Если вам сдавили шею или не давали дышать, срочно обратитесь к врачу даже без следов и жалоб. Симптомы могут появиться позже. После сдавливания шеи возможен и отсроченный инсульт. Если трудно дышать, перекосило лицо, ослабла рука, трудно говорить или понимать речь, сразу звоните в экстренную службу. Если в первые дни симптомы усилились, сразу обратитесь за медицинской помощью, даже после осмотра."
       },
       "support": [
         {
@@ -141,6 +157,10 @@
         {
           "source": "ifas",
           "passage": "What physical signs might you notice?"
+        },
+        {
+          "source": "ifas",
+          "passage": "In the first few days"
         }
       ]
     },

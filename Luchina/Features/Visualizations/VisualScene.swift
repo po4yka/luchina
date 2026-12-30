@@ -8,7 +8,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case alarmPress, pipeTap, canOpener, sealPouch
     case seatedCover, pillowCover, cabinBreath, floorReach
     case exitRehearsal, quietCorner, petExit, waterOffer
-    case adultResponse, adultHeel, adultRecoil
+    case adultResponse, adultCall, adultStart, adultHeel, adultRecoil, adultBreaths, adultBlocked
+    case adultDefibrillator, adultPads, adultClear, adultResume, adultUntil
     case recoveryArm, recoveryCheek, recoveryRoll
     case childResponse, childAirway, childPalm, childPads
     case infantSupport, infantBack, infantTurn, infantHold
@@ -61,6 +62,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case fuelBasket, stoveService, ashLid
     case wildfireLeave, wildfireLights, smokeRoom, shelterBulletin, clearLot
     case wildfireDrill, buriedHeat, wetRubble
+    case stopDropRoll, sealDoor, windowSignal, panExit, ovenClosed, packExit, vehicleExit, recirculation
     case spillExit, spreadBlocks, shardWrap, beadLift, absorbentPatch
     case wasteLayers, airAfterSpill
     case innerShelter, coverThenMove, dustyCoat, washAfterDust, shelterWait
@@ -120,6 +122,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case lateSymptoms
     case listeningPause, offerChoices, supportRemains
     case imageFingerprint, otherDevice
+    case groundGradient, reverseSupply, wetPanel, exhaustPath, cableHeating, swollenCell, usableCharge, daylightArray, coolerSeal
 
     var id: String { rawValue }
 
@@ -346,6 +349,9 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot, .wildfireDrill,
             .buriedHeat, .wetRubble,
         ]),
+        ("Fire and smoke", [
+            .stopDropRoll, .sealDoor, .windowSignal, .panExit, .ovenClosed, .packExit, .vehicleExit, .recirculation,
+        ]),
         ("Mercury spill", [
             .spillExit, .spreadBlocks, .shardWrap, .beadLift, .absorbentPatch, .wasteLayers,
             .airAfterSpill,
@@ -366,6 +372,9 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .fieldBoundaries,
         ]),
         ("Water and sanitation", [.waterCircuits, .separateWater, .washStation, .linedBucket, .cleanBoundary]),
+        ("Power outage", [
+            .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal,
+        ]),
     ]
 
     func isDiscreetStudy(in library: GuideLibrary) -> Bool {
@@ -624,7 +633,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
 
     var firstAidStudy: Bool {
         switch self {
-        case .adultResponse, .adultHeel, .adultRecoil,
+        case .adultResponse, .adultCall, .adultStart, .adultHeel, .adultRecoil, .adultBreaths, .adultBlocked,
+             .adultDefibrillator, .adultPads, .adultClear, .adultResume, .adultUntil,
              .recoveryArm, .recoveryCheek, .recoveryRoll,
              .childResponse, .childAirway, .childPalm, .childPads,
              .infantSupport, .infantBack, .infantTurn, .infantHold,
@@ -665,7 +675,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    // Kept separate from guideScene and available. A study can illustrate only part of a step.
+    // A study can illustrate only part of a step. Keep the gallery order when two share a step.
+    private static let studiesByGuide: [String: [Int: [Self]]] = {
+        var index: [String: [Int: [Self]]] = [:]
+        for scene in allCases {
+            guard let source = studySources[scene.id] else { continue }
+            index[source.guide, default: [:]][source.step, default: []].append(scene)
+        }
+        return index
+    }()
+
+    var isStudy: Bool { Self.studySources[id] != nil }
+
     static func studies(in library: GuideLibrary) -> [Self] {
         allCases.filter { scene in
             guard let source = studySources[scene.id] else { return false }
@@ -674,12 +695,17 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     }
 
     // Check the open snapshot and the current library. A signed update can replace the guide during playback.
-    static func guideScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
+    static func guideScenes(for guide: Guide, step: Int, in library: GuideLibrary) -> [Self] {
         guard guide.steps.indices.contains(step), !guide.steps[step].isRegional,
               let current = library.guides.first(where: { $0.id == guide.id }),
-              guide.version == current.version, guide.bundledContent == current.bundledContent else { return nil }
+              let content = current.bundledContent, guide.bundledContent == content,
+              guide.version == current.version, guide.steps.count == current.steps.count else { return [] }
+        if current.medical {
+            let candidates = studiesByGuide[guide.id]?[step + 1] ?? []
+            return candidates.filter { studySources[$0.id]?.matches(current) == true }
+        }
         let steps = scenes(for: current)
-        return steps.indices.contains(step) ? steps[step] : nil
+        return steps.indices.contains(step) ? [steps[step]] : []
     }
 
     var symbol: String {
@@ -713,6 +739,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .waterOffer: "drop"
         case .adultResponse: "person.wave.2"
         case .adultHeel: "hand.raised"
+        case .adultCall: "phone.badge.waveform"
+        case .adultStart: "lungs"
+        case .adultBreaths: "wind"
+        case .adultDefibrillator: "heart.text.square"
+        case .adultPads: "bolt.heart"
+        case .adultClear: "hand.raised.slash"
+        case .adultResume: "arrow.clockwise.heart"
+        case .adultUntil: "figure.wave"
+        case .adultBlocked: "exclamationmark.triangle"
         case .adultRecoil: "arrow.up.and.down"
         case .recoveryArm: "figure.arms.open"
         case .recoveryCheek: "hand.raised"
@@ -883,6 +918,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wildfireDrill: "point.topleft.down.to.point.bottomright.curvepath"
         case .buriedHeat: "tree"
         case .wetRubble: "tshirt"
+        case .stopDropRoll: "flame"
+        case .sealDoor: "door.left.hand.closed"
+        case .windowSignal: "flashlight.on.fill"
+        case .panExit: "frying.pan"
+        case .ovenClosed: "oven"
+        case .packExit: "battery.25"
+        case .vehicleExit: "car.fill"
+        case .recirculation: "arrow.triangle.2.circlepath"
         case .spillExit: "door.left.hand.open"
         case .spreadBlocks: "nosign"
         case .shardWrap: "hand.raised.fill"
@@ -1094,6 +1137,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: "person.2"
         case .imageFingerprint: "doc.on.doc"
         case .otherDevice: "iphone"
+        case .groundGradient: "bolt"
+        case .reverseSupply: "arrow.left"
+        case .wetPanel: "drop"
+        case .exhaustPath: "wind"
+        case .cableHeating: "cable.connector"
+        case .swollenCell: "iphone"
+        case .usableCharge: "battery.50"
+        case .daylightArray: "sun.max"
+        case .coolerSeal: "snowflake"
         }
     }
 
@@ -1128,6 +1180,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .waterOffer: app.text("A neighbour’s offer", table: "Visualizations")
         case .adultResponse: app.text("Adult response", table: "Visualizations")
         case .adultHeel: app.text("Two hands", table: "Visualizations")
+        case .adultCall: app.text("Call and check breathing", table: "Visualizations")
+        case .adultStart: app.text("Start CPR", table: "Visualizations")
+        case .adultBreaths: app.text("Rescue breaths", table: "Visualizations")
+        case .adultBlocked: app.text("No chest rise", table: "Visualizations")
+        case .adultDefibrillator: app.text("Bring the defibrillator", table: "Visualizations")
+        case .adultPads: app.text("Pads on the chest", table: "Visualizations")
+        case .adultClear: app.text("Nobody touches the person", table: "Visualizations")
+        case .adultResume: app.text("Resume compressions at once", table: "Visualizations")
+        case .adultUntil: app.text("When to stop CPR", table: "Visualizations")
         case .adultRecoil: app.text("Chest recoil", table: "Visualizations")
         case .recoveryArm: app.text("Near arm", table: "Visualizations")
         case .recoveryCheek: app.text("Cheek and knee", table: "Visualizations")
@@ -1320,6 +1381,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wildfireDrill: app.text("Two practice routes", table: "Visualizations")
         case .buriedHeat: app.text("Heat below ground", table: "Visualizations")
         case .wetRubble: app.text("Clothing and dust", table: "Visualizations")
+        case .stopDropRoll: app.text("Stop, drop and roll", table: "Visualizations")
+        case .sealDoor: app.text("Seal the door gap", table: "Visualizations")
+        case .windowSignal: app.text("Signal at a window", table: "Visualizations")
+        case .panExit: app.text("Leave the pan in place", table: "Visualizations")
+        case .ovenClosed: app.text("Closed oven door", table: "Visualizations")
+        case .packExit: app.text("Move away from the battery", table: "Visualizations")
+        case .vehicleExit: app.text("Away from the car and traffic", table: "Visualizations")
+        case .recirculation: app.text("Air recirculation", table: "Visualizations")
         case .spillExit: app.text("Clear of the spill", table: "Visualizations")
         case .spreadBlocks: app.text("How mercury spreads", table: "Visualizations")
         case .shardWrap: app.text("Glass in a towel", table: "Visualizations")
@@ -1531,6 +1600,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: app.text("Staying in touch", table: "Visualizations")
         case .imageFingerprint: app.text("Digital fingerprint", table: "Visualizations")
         case .otherDevice: app.text("Another phone", table: "Visualizations")
+        case .groundGradient: app.text("Step voltage", table: "Visualizations")
+        case .reverseSupply: app.text("Backfeed", table: "Visualizations")
+        case .wetPanel: app.text("Flooded approach", table: "Visualizations")
+        case .exhaustPath: app.text("Exhaust direction", table: "Visualizations")
+        case .cableHeating: app.text("Cable reel", table: "Visualizations")
+        case .swollenCell: app.text("Swollen cell", table: "Visualizations")
+        case .usableCharge: app.text("Battery reserve", table: "Visualizations")
+        case .daylightArray: app.text("Solar panels", table: "Visualizations")
+        case .coolerSeal: app.text("Fridge door", table: "Visualizations")
         }
     }
 
@@ -1575,9 +1653,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .quietCorner: app.text("The two people stay together with a familiar blanket, away from the exit.", table: "Visualizations")
         case .petExit: app.text("The person and the pets cross the threshold together.", table: "Visualizations")
         case .waterOffer: app.text("The neighbours talk before one of them offers to bring water.", table: "Visualizations")
-        case .adultResponse: app.text("The helper looks around, then addresses the adult in a safe setting.", table: "Visualizations")
-        case .adultHeel: app.text("Adult CPR model. The heels of the hands meet over the marker. The fingers interlock.", table: "Visualizations")
-        case .adultRecoil: app.text("The adult model’s chest returns to the fixed line after one movement.", table: "Visualizations")
+        case .adultResponse: app.text("In a safe place, the helper gently shakes the shoulders of the adult and asks loudly.", table: "Visualizations")
+        case .adultCall: app.text("The helper calls, turns on the speaker and checks the breathing.", table: "Visualizations")
+        case .adultStart: app.text("The breathing is not normal. The helper starts CPR.", table: "Visualizations")
+        case .adultBreaths: app.text("Two breaths between two sets of compressions.", table: "Visualizations")
+        case .adultBlocked: app.text("Neither breath raises the chest. The helper starts compressions again at once.", table: "Visualizations")
+        case .adultDefibrillator: app.text("One helper continues CPR. The other one brings and opens the defibrillator.", table: "Visualizations")
+        case .adultPads: app.text("One pad goes below the right collarbone, the other one on the left side.", table: "Visualizations")
+        case .adultClear: app.text("Both helpers move away from the person before the shock.", table: "Visualizations")
+        case .adultResume: app.text("After a shock, or if the AED says that no shock is needed, the helper starts compressions again at once.", table: "Visualizations")
+        case .adultUntil: app.text("The helper continues CPR until professionals take over, or the person responds or breathes normally.", table: "Visualizations")
+        case .adultHeel: app.text("The heels of the hands meet on the lower half of the breastbone. The fingers interlock.", table: "Visualizations")
+        case .adultRecoil: app.text("The chest rises completely after each compression. The hands do not lean on it.", table: "Visualizations")
         case .recoveryArm:
             app.text("Adult with no response, normal breathing and no injury.", table: "Visualizations")
                 + " " + app.text("The near arm moves out. The elbow bends and the palm turns up.", table: "Visualizations")
@@ -1769,12 +1856,20 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .ashLid: app.text("Ash enters the metal container before the lid meets the rim.", table: "Visualizations")
         case .wildfireLeave: app.text("Both departures start at once, even with the bag out of reach.", table: "Visualizations")
         case .wildfireLights: app.text("The caller stays in the closed building and gives the exact location. Lights mark the house.", table: "Visualizations")
-        case .smokeRoom: app.text("Staying inside applies to smoke alone without an order to leave.", table: "Visualizations")
+        case .smokeRoom: app.text("An air cleaner runs in the closed room. An evacuation order means leave now.", table: "Visualizations")
         case .shelterBulletin: app.text("The cable connects independently of the shelter notice.", table: "Visualizations")
         case .clearLot: app.text("The marks start at the wall. The hose unwinds from the reel and reaches all four corners.", table: "Visualizations")
         case .wildfireDrill: app.text("Both practice routes lead the household and pet to one place.", table: "Visualizations")
         case .buriedHeat: app.text("Heat can remain below the surface even after permission to return.", table: "Visualizations")
-        case .wetRubble: app.text("The clothing is in place before the water reaches the debris.", table: "Visualizations")
+        case .wetRubble: app.text("A damp cloth wipes a light layer of cold ash from a hard surface.", table: "Visualizations")
+        case .stopDropRoll: app.text("The person stops, covers the face, lies down and rolls until the flames go out.", table: "Visualizations")
+        case .sealDoor: app.text("The door closes before the towel covers the gap at the bottom.", table: "Visualizations")
+        case .windowSignal: app.text("The light moves behind the closed window to signal for help.", table: "Visualizations")
+        case .panExit: app.text("The person leaves. The burning pan stays on the stove. Do not add water.", table: "Visualizations")
+        case .ovenClosed: app.text("The person leaves with the oven door still closed.", table: "Visualizations")
+        case .packExit: app.text("The person leaves without touching or carrying the burning battery.", table: "Visualizations")
+        case .vehicleExit: app.text("After getting out, both people move away from the car and traffic. Distances are not to scale.", table: "Visualizations")
+        case .recirculation: app.text("The outside air intake closes. Indoor air circulates inside the room.", table: "Visualizations")
         case .spillExit: app.text("The family and pet leave without crossing the beads.", table: "Visualizations")
         case .spreadBlocks: app.text("Bars mark four things to avoid. The beads stay still.", table: "Visualizations")
         case .shardWrap: app.text("Gloved hands fold the paper around the glass before it enters the bag.", table: "Visualizations")
@@ -1986,12 +2081,25 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: app.text("Support remains possible whether the person stays or returns.", table: "Visualizations")
         case .imageFingerprint: app.text("StopNCII requires you to be over 18 now and at least 18 in the image. Partners get a digital fingerprint. The image stays on the device.", table: "Visualizations")
         case .otherDevice: app.text("If someone can check the first phone, the help prompt appears only on the other phone.", table: "Visualizations")
+        case .groundGradient: app.text("The bars show the difference between two points. No ring marks a safe distance.", table: "Visualizations")
+        case .reverseSupply: app.text("The markers move from the home to the power line.", table: "Visualizations")
+        case .wetPanel: app.text("Water blocks the way to the panel. Stay out.", table: "Visualizations")
+        case .exhaustPath: app.text("Dots indicate direction only. Carbon monoxide is invisible.", table: "Visualizations")
+        case .cableHeating: app.text("Heat builds up in the wound cable.", table: "Visualizations")
+        case .swollenCell: app.text("Swelling lifts the screen. Do not press it.", table: "Visualizations")
+        case .usableCharge: app.text("With a larger load the charge reaches the reserve sooner.", table: "Visualizations")
+        case .daylightArray: app.text("Sunlight can energize panels during a power cut.", table: "Visualizations")
+        case .coolerSeal: app.text("Keep the door closed to retain cold air.", table: "Visualizations")
         }
     }
 
     func drawing(at progress: Float, alternate: Bool = false, showsJoints: Bool = false) -> SceneDrawing {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
+        if let story {
+            drawing.draw(story.stage(at: p))
+            return drawing
+        }
         // These scenes ease each reach, hold and release on its own interval.
         let t = keyPoses() != nil || interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy || outdoorStudy || protectionStudy ? p : p * p * (3 - 2 * p)
         switch self {
@@ -2022,9 +2130,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .quietCorner: drawing.quietCorner(t)
         case .petExit: drawing.petExit(t)
         case .waterOffer: drawing.waterOffer(t)
-        case .adultResponse: drawing.adultResponse(t)
-        case .adultHeel: drawing.adultHeel(t)
-        case .adultRecoil: drawing.adultRecoil(t)
+        case .adultResponse, .adultCall, .adultStart, .adultHeel, .adultRecoil, .adultBreaths, .adultBlocked,
+             .adultDefibrillator, .adultPads, .adultClear, .adultResume, .adultUntil: break
         case .recoveryArm: drawing.recoveryArm(t)
         case .recoveryCheek: drawing.recoveryCheek(t)
         case .recoveryRoll: drawing.recoveryRoll(t)
@@ -2216,6 +2323,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wildfireDrill: drawing.wildfireDrill(t, alternate: alternate)
         case .buriedHeat: drawing.buriedHeat(t, alternate: alternate)
         case .wetRubble: drawing.wetRubble(t)
+        case .stopDropRoll: drawing.stopDropRoll(t)
+        case .sealDoor: drawing.sealDoor(t)
+        case .windowSignal: drawing.windowSignal(t)
+        case .panExit: drawing.panExit(t)
+        case .ovenClosed: drawing.ovenClosed(t)
+        case .packExit: drawing.packExit(t)
+        case .vehicleExit: drawing.vehicleExit(t)
+        case .recirculation: drawing.recirculation(t)
         case .spillExit: drawing.spillExit(t)
         case .spreadBlocks: drawing.spreadBlocks(t)
         case .shardWrap: drawing.shardWrap(t)
@@ -2427,6 +2542,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: drawing.supportRemains(t, alternate: alternate)
         case .imageFingerprint: drawing.imageFingerprint(t)
         case .otherDevice: drawing.otherDevice(t)
+        case .groundGradient: drawing.groundGradient(t)
+        case .reverseSupply: drawing.reverseSupply(t)
+        case .wetPanel: drawing.wetPanel(t)
+        case .exhaustPath: drawing.exhaustPath(t)
+        case .cableHeating: drawing.cableHeating(t)
+        case .swollenCell: drawing.swollenCell(t)
+        case .usableCharge: drawing.usableCharge(t)
+        case .daylightArray: drawing.daylightArray(t)
+        case .coolerSeal: drawing.coolerSeal(t)
         }
         return drawing
     }

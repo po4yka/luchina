@@ -139,3 +139,24 @@ The following comparison uses the [source steps](../../Luchina/Resources/Guides)
 | `car-in-snow/8` | `sharedSeat` | Occupants stay close for warmth while the car is safe. |
 | `car-in-snow/9` | `cabinMobility` | Occupants move their limbs only while safe inside. Suspected carbon monoxide requires immediate exit. |
 | `flood-at-home/9` | `floodSkin` | Soap and clean water remove contamination from the skin. |
+
+## Revised family guides
+
+On 30 December 2026 we checked these 14 studies again against the revised instructions. The earlier step is the step in `2de5d890`. The register uses the current guide codes. The two infant feeding studies follow their actions to new steps. All six public scenes stay available. This comparison checks the sources and step assignments. It does not test playback on an iPhone.
+
+| Guide | Earlier step | Current step | Study |
+| --- | ---: | ---: | --- |
+| `child-dehydration` | 4 | 7 | `childEyeContour` |
+| `child-dehydration` | 10 | 13 | `separateBedding` |
+| `child-fever` | 2 | 1 | `childBreathing` |
+| `child-fever` | 8 | 11 | `feverLayers` |
+| `food-supply` | 3 | 3 | `canOpener` |
+| `infant-feeding` | 1 | 4 | `feedingPause` |
+| `infant-feeding` | 9 | 16 | `wristDrops` |
+| `older-fall` | 6 | 7 | `coverAtRest` |
+| `older-fall` | 9 | 6 | `floorReach` |
+| `older-fall` | 5 | 3 | `restAfterFall` |
+| `older-fall` | 8 | 9 | `riseToSeat` |
+| `older-fall` | 7 | 8 | `rollToSupport` |
+| `sudden-confusion` | 6 | 6 | `introduction` |
+| `sudden-confusion` | 4 | 3 | `mouthCorner` |

@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "kidnap-travel",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "symbol": "airplane",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "canabroad": {
       "title": "Kidnappings outside Canada",
@@ -77,6 +77,15 @@
           "source": "bka",
           "passage": "Travelling safely, pp. 17–18"
         }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Check the driver",
+            "ru": "Проверить водителя"
+          }
+        }
       ]
     },
     {
@@ -92,6 +101,10 @@
         {
           "source": "canabroad",
           "passage": "If someone you know has been kidnapped abroad and Engaging with media"
+        },
+        {
+          "source": "bka",
+          "passage": "If a kidnapping is suspected, p. 45"
         }
       ]
     },
@@ -135,5 +148,6 @@
         }
       ]
     }
-  ]
+  ],
+  "discreet": true
 }
