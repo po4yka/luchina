@@ -2525,7 +2525,10 @@
   },
   "fr": {
    "names": "électrocution électrocuté électrisé",
-   "terms": "électrocution choc électrique électrocuté prise fil câble courant"
+   "terms": "électrocution choc électrique électrocuté prise fil câble courant",
+   "exact": [
+    "électrisé"
+   ]
   },
   "it": {
    "names": "folgorazione folgorato scossa elettrica",
@@ -2544,7 +2547,11 @@
   },
   "uk": {
    "names": "удар струмом вдарило",
-   "terms": "удар струмом вдарило струмом розетка дріт кабель напруга"
+   "terms": "удар струмом вдарило струмом розетка дріт кабель напруга",
+   "exact": [
+    "ударило струмом",
+    "б'є струмом"
+   ]
   }
  },
  "electric-vehicle-crash": {
@@ -5149,25 +5156,38 @@
  },
  "medical-devices-without-power": {
   "de": {
-   "terms": "medizinisches Gerät Beatmungsgerät Sauerstoff Sauerstoffkonzentrator Insulin Medikamente Stromausfall Batterie"
+   "names": "Beatmungsgerät Sauerstoffkonzentrator",
+   "terms": "Beatmungsgerät Sauerstoffkonzentrator"
+  },
+  "en": {
+   "names": "ventilator concentrator"
   },
   "es": {
-   "terms": "aparato médico respirador oxígeno concentrador insulina medicamento apagón batería"
+   "names": "respirador concentrador oxígeno",
+   "terms": "respirador concentrador oxígeno"
   },
   "fr": {
-   "terms": "appareil médical respirateur oxygène concentrateur insuline médicament coupure batterie"
+   "names": "respirateur concentrateur oxygène",
+   "terms": "respirateur concentrateur oxygène"
   },
   "it": {
-   "terms": "dispositivo medico ventilatore ossigeno concentratore insulina farmaci blackout batteria"
+   "names": "ventilatore concentratore ossigeno",
+   "terms": "ventilatore concentratore ossigeno"
   },
   "ka": {
-   "terms": "სამედიცინო აპარატი ჟანგბადი კონცენტრატორი ინსულინი წამალი შუქის გათიშვა ბატარეა"
+   "names": "ვენტილატორი ჟანგბადის კონცენტრატორი",
+   "terms": "ვენტილატორი ჟანგბადის კონცენტრატორი"
   },
   "pl": {
-   "terms": "urządzenie medyczne respirator tlen koncentrator insulina leki brak prądu bateria"
+   "names": "respirator koncentrator tlenu",
+   "terms": "respirator koncentrator tlenu"
+  },
+  "ru": {
+   "names": "ИВЛ концентратор"
   },
   "uk": {
-   "terms": "медичний прилад апарат ШВЛ кисень концентратор інсулін ліки відключення батарея"
+   "names": "ШВЛ концентратор кисню",
+   "terms": "ШВЛ концентратор кисню"
   }
  },
  "meeting-point": {
@@ -10787,6 +10807,518 @@
   "uk": {
    "names": "інсценувати",
    "phrase": "віртуальне викрадення"
+  }
+ },
+ "backfeed": {
+  "de": {
+   "terms": "Rückspeisung Generator Steckdose"
+  },
+  "es": {
+   "terms": "retroalimentación generador enchufe"
+  },
+  "fr": {
+   "terms": "retour courant générateur prise"
+  },
+  "it": {
+   "terms": "ritorno corrente generatore presa"
+  },
+  "ka": {
+   "terms": "უკუდენი გენერატორი როზეტი"
+  },
+  "pl": {
+   "terms": "zasilanie zwrotne agregat gniazdo"
+  },
+  "uk": {
+   "terms": "зворотне живлення генератор розетка"
+  }
+ },
+ "battery-warning": {
+  "de": {
+   "names": "Akku aufgebläht zischt heiß",
+   "terms": "Akku aufgebläht zischt heiß"
+  },
+  "en": {
+   "names": "swollen hissing"
+  },
+  "es": {
+   "names": "batería hinchada silba caliente",
+   "terms": "batería hinchada silba caliente"
+  },
+  "fr": {
+   "names": "batterie gonflée siffle brûlante",
+   "terms": "batterie gonflée siffle brûlante"
+  },
+  "it": {
+   "names": "batteria gonfia sibila calda",
+   "terms": "batteria gonfia sibila calda"
+  },
+  "ka": {
+   "names": "ბატარეა გაბერილი ცხელია შიშინებს",
+   "terms": "ბატარეა გაბერილი ცხელია შიშინებს"
+  },
+  "pl": {
+   "names": "bateria spuchnięta syczy gorąca",
+   "terms": "bateria spuchnięta syczy gorąca"
+  },
+  "ru": {
+   "names": "вздулся шипит"
+  },
+  "uk": {
+   "names": "акумулятор здувся шипить гарячий",
+   "terms": "акумулятор здувся шипить гарячий"
+  }
+ },
+ "cold-medicines": {
+  "de": {
+   "terms": "Medikamente Kühlung Kühlschrank"
+  },
+  "es": {
+   "terms": "medicamentos frío nevera"
+  },
+  "fr": {
+   "terms": "médicaments froid réfrigérateur"
+  },
+  "it": {
+   "terms": "farmaci freddo frigorifero"
+  },
+  "ka": {
+   "terms": "წამლები სიცივე მაცივარი"
+  },
+  "pl": {
+   "terms": "leki chłodzenie lodówka"
+  },
+  "uk": {
+   "terms": "ліки холод холодильник"
+  }
+ },
+ "electrical-fire": {
+  "de": {
+   "names": "Steckdose Funken Kabelbrand",
+   "terms": "Steckdose Funken Kabelbrand"
+  },
+  "en": {
+   "names": "socket arcing"
+  },
+  "es": {
+   "names": "enchufe chispas incendio eléctrico",
+   "terms": "enchufe chispas incendio eléctrico"
+  },
+  "fr": {
+   "names": "prise étincelles feu électrique",
+   "terms": "prise étincelles feu électrique"
+  },
+  "it": {
+   "names": "presa scintille incendio elettrico",
+   "terms": "presa scintille incendio elettrico"
+  },
+  "ka": {
+   "names": "როზეტი ნაპერწკლები გაყვანილობა იწვის",
+   "terms": "როზეტი ნაპერწკლები გაყვანილობა იწვის"
+  },
+  "pl": {
+   "names": "gniazdko iskrzy pożar instalacji",
+   "terms": "gniazdko iskrzy pożar instalacji"
+  },
+  "ru": {
+   "names": "искрит розетка"
+  },
+  "uk": {
+   "names": "розетка іскрить проводка горить",
+   "terms": "розетка іскрить проводка горить"
+  }
+ },
+ "electricity-water": {
+  "de": {
+   "names": "Strom Wasser nasse Steckdose",
+   "terms": "Strom Wasser nasse Steckdose"
+  },
+  "en": {
+   "names": "live puddle"
+  },
+  "es": {
+   "names": "electricidad agua enchufe mojado",
+   "terms": "electricidad agua enchufe mojado"
+  },
+  "fr": {
+   "names": "électricité eau prise mouillée",
+   "terms": "électricité eau prise mouillée"
+  },
+  "it": {
+   "names": "corrente acqua presa bagnata",
+   "terms": "corrente acqua presa bagnata"
+  },
+  "ka": {
+   "names": "დენი წყალი სველი როზეტი",
+   "terms": "დენი წყალი სველი როზეტი"
+  },
+  "pl": {
+   "names": "prąd woda mokre gniazdko",
+   "terms": "prąd woda mokre gniazdko"
+  },
+  "ru": {
+   "names": "ток лужа"
+  },
+  "uk": {
+   "names": "струм вода мокра розетка",
+   "terms": "струм вода мокра розетка"
+  }
+ },
+ "extension-cords": {
+  "de": {
+   "terms": "Verlängerungskabel Mehrfachsteckdose Überlast"
+  },
+  "es": {
+   "terms": "alargador regleta sobrecarga"
+  },
+  "fr": {
+   "terms": "rallonge multiprise surcharge"
+  },
+  "it": {
+   "terms": "prolunga ciabatta sovraccarico"
+  },
+  "ka": {
+   "terms": "დამაგრძელებელი გადატვირთვა"
+  },
+  "pl": {
+   "terms": "przedłużacz listwa przeciążenie"
+  },
+  "uk": {
+   "terms": "подовжувач трійник перевантаження"
+  }
+ },
+ "generator-fuel": {
+  "de": {
+   "terms": "Generator Benzin tanken Kanister"
+  },
+  "es": {
+   "terms": "generador gasolina combustible bidón"
+  },
+  "fr": {
+   "terms": "groupe électrogène carburant bidon"
+  },
+  "it": {
+   "terms": "generatore carburante tanica"
+  },
+  "ka": {
+   "terms": "გენერატორი საწვავი კანისტრა"
+  },
+  "pl": {
+   "terms": "agregat paliwo kanister"
+  },
+  "uk": {
+   "terms": "генератор пальне каністра"
+  }
+ },
+ "insulin-outage": {
+  "de": {
+   "terms": "Insulin Pumpe Kühlschrank"
+  },
+  "es": {
+   "terms": "insulina bomba nevera"
+  },
+  "fr": {
+   "terms": "insuline pompe réfrigérateur"
+  },
+  "it": {
+   "terms": "insulina pompa frigorifero"
+  },
+  "ka": {
+   "terms": "ინსულინი ტუმბო მაცივარი"
+  },
+  "pl": {
+   "terms": "insulina pompa lodówka"
+  },
+  "uk": {
+   "terms": "інсулін помпа холодильник"
+  }
+ },
+ "local-outage": {
+  "de": {
+   "terms": "Sicherung ausgelöst Wohnung Stromausfall"
+  },
+  "es": {
+   "terms": "saltó automático casa apagón"
+  },
+  "fr": {
+   "terms": "disjoncteur saute appartement panne"
+  },
+  "it": {
+   "terms": "scattato salvavita casa blackout"
+  },
+  "ka": {
+   "terms": "ავტომატი გაითიშა ბინა შუქი"
+  },
+  "pl": {
+   "terms": "wybiło bezpiecznik mieszkanie prąd"
+  },
+  "uk": {
+   "terms": "вибило автомат квартира світло"
+  }
+ },
+ "outage-communications": {
+  "de": {
+   "terms": "Stromausfall Internet Funk Verbindung"
+  },
+  "es": {
+   "terms": "apagón internet comunicación radio"
+  },
+  "fr": {
+   "terms": "panne internet communication radio"
+  },
+  "it": {
+   "terms": "blackout internet comunicazione radio"
+  },
+  "ka": {
+   "terms": "გათიშვა ინტერნეტი კავშირი რადიო"
+  },
+  "pl": {
+   "terms": "awaria internet łączność radio"
+  },
+  "uk": {
+   "terms": "відключення інтернет зв’язок радіо"
+  }
+ },
+ "outage-plan": {
+  "de": {
+   "terms": "Stromausfall Vorbereitung Vorrat"
+  },
+  "es": {
+   "terms": "apagón preparación reservas"
+  },
+  "fr": {
+   "terms": "coupure préparation réserves"
+  },
+  "it": {
+   "terms": "blackout preparazione scorte"
+  },
+  "ka": {
+   "terms": "გათიშვა მზადება მარაგი"
+  },
+  "pl": {
+   "terms": "brak prądu plan zapasy"
+  },
+  "uk": {
+   "terms": "відключення світла запаси план"
+  }
+ },
+ "power-bank": {
+  "de": {
+   "terms": "Powerbank Handy laden"
+  },
+  "es": {
+   "terms": "batería externa móvil cargar"
+  },
+  "fr": {
+   "terms": "batterie externe téléphone recharge"
+  },
+  "it": {
+   "terms": "batteria esterna cellulare ricarica"
+  },
+  "ka": {
+   "terms": "პაუერბანკი ტელეფონის დატენვა"
+  },
+  "pl": {
+   "terms": "powerbank telefon ładowanie"
+  },
+  "uk": {
+   "terms": "павербанк телефон зарядка"
+  }
+ },
+ "power-budget": {
+  "de": {
+   "terms": "Wattstunden Laufzeit Verbrauch"
+  },
+  "es": {
+   "terms": "autonomía vatios consumo"
+  },
+  "fr": {
+   "terms": "autonomie watts consommation"
+  },
+  "it": {
+   "terms": "autonomia watt consumo"
+  },
+  "ka": {
+   "terms": "ვატი მოხმარება ხანგრძლივობა"
+  },
+  "pl": {
+   "terms": "czas pracy waty zużycie"
+  },
+  "uk": {
+   "terms": "ват години споживання вистачить"
+  }
+ },
+ "power-restored": {
+  "de": {
+   "terms": "Strom wieder da flackert"
+  },
+  "es": {
+   "terms": "vuelve luz parpadea"
+  },
+  "fr": {
+   "terms": "courant rétabli clignote"
+  },
+  "it": {
+   "terms": "tornata corrente lampeggia"
+  },
+  "ka": {
+   "terms": "დენი დაბრუნდა ციმციმებს"
+  },
+  "pl": {
+   "terms": "wrócił prąd miga"
+  },
+  "uk": {
+   "terms": "дали світло блимає"
+  }
+ },
+ "power-saving": {
+  "de": {
+   "terms": "Strom sparen Priorität"
+  },
+  "es": {
+   "terms": "ahorrar energía prioridad"
+  },
+  "fr": {
+   "terms": "économiser énergie priorité"
+  },
+  "it": {
+   "terms": "risparmiare energia priorità"
+  },
+  "ka": {
+   "terms": "ენერგიის დაზოგვა პრიორიტეტი"
+  },
+  "pl": {
+   "terms": "oszczędzać energię priorytet"
+  },
+  "uk": {
+   "terms": "економія енергії пріоритет"
+  }
+ },
+ "power-station": {
+  "de": {
+   "terms": "Powerstation tragbar Wechselrichter"
+  },
+  "es": {
+   "terms": "estación portátil inversor"
+  },
+  "fr": {
+   "terms": "station électrique portable onduleur"
+  },
+  "it": {
+   "terms": "stazione portatile inverter"
+  },
+  "ka": {
+   "terms": "პორტატული სადგური ინვერტორი"
+  },
+  "pl": {
+   "terms": "przenośna stacja zasilania falownik"
+  },
+  "uk": {
+   "terms": "портативна станція інвертор"
+  }
+ },
+ "solar-outage": {
+  "de": {
+   "terms": "Solar Photovoltaik Inselbetrieb"
+  },
+  "es": {
+   "terms": "paneles solares apagón"
+  },
+  "fr": {
+   "terms": "panneaux solaires panne"
+  },
+  "it": {
+   "terms": "pannelli solari blackout"
+  },
+  "ka": {
+   "terms": "მზის პანელები გათიშვა"
+  },
+  "pl": {
+   "terms": "fotowoltaika awaria zasilania"
+  },
+  "uk": {
+   "terms": "сонячні панелі відключення"
+  }
+ },
+ "storage-fire": {
+  "de": {
+   "names": "Batteriespeicher Haus Rauch",
+   "terms": "Batteriespeicher Haus Rauch"
+  },
+  "en": {
+   "names": "BESS"
+  },
+  "es": {
+   "names": "batería doméstica humo",
+   "terms": "batería doméstica humo"
+  },
+  "fr": {
+   "names": "batterie domestique fumée",
+   "terms": "batterie domestique fumée"
+  },
+  "it": {
+   "names": "accumulo domestico fumo",
+   "terms": "accumulo domestico fumo"
+  },
+  "ka": {
+   "names": "სახლის ენერგიის საცავი კვამლი",
+   "terms": "სახლის ენერგიის საცავი კვამლი"
+  },
+  "pl": {
+   "names": "magazyn energii dym",
+   "terms": "magazyn energii dym"
+  },
+  "ru": {
+   "names": "накопитель"
+  },
+  "uk": {
+   "names": "домашній накопичувач дим",
+   "terms": "домашній накопичувач дим"
+  }
+ },
+ "ups": {
+  "de": {
+   "terms": "USV Router unterbrechungsfrei"
+  },
+  "es": {
+   "terms": "SAI router ininterrumpida"
+  },
+  "fr": {
+   "terms": "onduleur routeur secours"
+  },
+  "it": {
+   "terms": "gruppo continuità router"
+  },
+  "ka": {
+   "terms": "უწყვეტი კვება როუტერი"
+  },
+  "pl": {
+   "terms": "UPS zasilacz awaryjny router"
+  },
+  "uk": {
+   "terms": "ДБЖ безперебійник роутер"
+  }
+ },
+ "vehicle-charging": {
+  "de": {
+   "terms": "Auto laden Starterbatterie"
+  },
+  "es": {
+   "terms": "coche cargar batería arranque"
+  },
+  "fr": {
+   "terms": "voiture recharge batterie démarrage"
+  },
+  "it": {
+   "terms": "auto ricarica batteria avviamento"
+  },
+  "ka": {
+   "terms": "მანქანა დატენვა აკუმულატორი"
+  },
+  "pl": {
+   "terms": "samochód ładowanie akumulator"
+  },
+  "uk": {
+   "terms": "машина зарядка акумулятор"
   }
  }
 }

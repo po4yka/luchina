@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "id": "ups",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "power",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "telecom": {
+      "title": "Ensuring Continuity of 911 Communications",
+      "publisher": "FCC",
+      "region": "US",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-15-98A1_Rcd.pdf",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "ups": {
+      "title": "Installation and Operation",
+      "publisher": "APC",
+      "region": "US",
+      "url": "https://www.apc.com/salestools/JGNY-9X784R/JGNY-9X784R_R0_EN.pdf",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "watts": {
+      "title": "What wattage generator do I need?",
+      "publisher": "Honda Power Equipment",
+      "region": "US",
+      "url": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Use a UPS",
+    "ru": "Как пользоваться ИБП"
+  },
+  "scope": {
+    "en": "For an uninterruptible power supply for electronics. Check the manual for your model.",
+    "ru": "Для источника бесперебойного питания электроники. Сверьтесь с инструкцией модели."
+  },
+  "terms": {
+    "en": "UPS uninterruptible battery backup router modem computer",
+    "ru": "ИБП бесперебойник роутер модем компьютер оптический терминал батарея"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If life depends on a medical device and power fails, call emergency services now, even on backup. Follow the manual for placement and ventilation. Identify the outlets that have battery backup. Surge protection alone does not supply power during an outage. Check the battery connection as instructed.",
+        "ru": "Если от медприбора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Соблюдайте требования инструкции к размещению и вентиляции. Найдите выходы с резервным питанием от батареи. Одна лишь защита от скачков напряжения при отключении сети питания не даст. Проверьте подключение батареи по инструкции."
+      },
+      "support": [
+        {
+          "source": "ups",
+          "passage": "Installation, battery operation and overload troubleshooting"
+        },
+        {
+          "source": "devices",
+          "passage": "General Safety, Power Outage and generator exhaust"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the total load against every limit on the UPS label. Watts and volt-amperes are different ratings. Use only equipment the UPS manual permits.",
+        "ru": "Сверьте общую нагрузку со всеми ограничениями на табличке ИБП. Ватты и вольт-амперы обозначают разные величины. Подключайте только технику, разрешённую инструкцией."
+      },
+      "support": [
+        {
+          "source": "ups",
+          "passage": "Installation, battery operation and overload troubleshooting"
+        },
+        {
+          "source": "watts",
+          "passage": "Starting and running wattage, power management"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If overloaded, disconnect nonessential loads. Check battery condition and the runtime chart for the actual load. Use the built-in test as instructed. An overload may leave you with no backup. For repeated battery test failure after charging, arrange replacement as instructed. After installation or battery replacement, calibrate runtime if the manual requires it.",
+        "ru": "При перегрузке отключите необязательные приборы. Проверьте состояние батареи и время работы по таблице для своей нагрузки. Выполните штатную проверку по инструкции. При перегрузке резерв может не сработать. При повторном отказе батареи на тесте после зарядки организуйте замену по инструкции. После установки или замены батареи выполните калибровку времени работы, если того требует инструкция."
+      },
+      "support": [
+        {
+          "source": "ups",
+          "passage": "Installation, battery operation and overload troubleshooting"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Save work and shut down the computer before the battery runs out. A router may need a powered modem or optical terminal. The provider network can still fail.",
+        "ru": "Сохраните работу и выключите компьютер до разряда. Кроме роутера питание может понадобиться модему или оптическому терминалу. Сеть провайдера всё равно может отказать."
+      },
+      "support": [
+        {
+          "source": "ups",
+          "passage": "Installation, battery operation and overload troubleshooting"
+        },
+        {
+          "source": "telecom",
+          "passage": "Backup power, broadband equipment and mobile alternatives"
+        }
+      ],
+      "links": [
+        "outage-communications"
+      ]
+    },
+    {
+      "text": {
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Never assume a computer UPS is suitable for life support. Check the approved backup with the medical device supplier.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Не рассчитывайте на компьютерный бесперебойник для поддержания жизни. Согласуйте резерв с поставщиком медицинского прибора."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        }
+      ],
+      "links": [
+        "medical-devices-without-power"
+      ]
+    }
+  ]
+}

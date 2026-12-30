@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "id": "battery-warning",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "battery.25",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "region": "GB",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "lithium": {
+      "title": "Lithium-ion batteries",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "signs": {
+      "title": "Lithium-Ion Battery Fire Warning Signs",
+      "publisher": "New York State Division of Homeland Security and Emergency Services",
+      "url": "https://www.dhses.ny.gov/lithium-ion-battery-fire-warning-signs",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Hot, swollen or hissing battery",
+    "ru": "Аккумулятор вздулся, нагрелся или шипит"
+  },
+  "scope": {
+    "en": "For a lithium battery in a phone, power bank, laptop, bike or scooter.",
+    "ru": "Для литиевого аккумулятора телефона, пауэрбанка, ноутбука, велосипеда или самоката."
+  },
+  "terms": {
+    "en": "battery hissing swollen leaking popping power bank overheated smell",
+    "ru": "пауэрбанк вздулся аккумулятор шипит горячий течёт хлопки запах перегрев самокат"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For battery smoke, flames, extreme heat, swelling, leaks, unusual smell, hissing, cracking or popping, stop use. Warn others. Get out now. Close doors as you leave. Call emergency services outside and stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery.",
+        "ru": "При дыме, огне, чрезмерном нагреве, вздутии, течи, необычном запахе, шипении, треске или хлопках батареи прекратите использование. Предупредите других и сразу выйдите. Закрывайте за собой двери. Снаружи вызовите экстренную службу. Не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. Не подходите к горящей батарее, не переносите и не тушите её."
+      },
+      "support": [
+        {
+          "source": "signs",
+          "passage": "If you notice any of these warning signs"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        },
+        {
+          "source": "escape",
+          "passage": "Leaving a fire, smoke, trapped occupants and missing people"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Smoke or flames mean fire. Warn others as you escape. Close doors behind you, call outside and stay out. If trapped close the door, call now and signal at a window. Do not try to fight the fire.",
+        "ru": "Дым или пламя означают пожар. Предупреждайте других по пути к выходу. Закрывайте за собой двери, звоните снаружи и не возвращайтесь. Если выход отрезан, закройте дверь, звоните сразу и подайте сигнал из окна. Не пытайтесь тушить пожар."
+      },
+      "support": [
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
+        }
+      ],
+      "links": [
+        "battery-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "For damage, unusual heat, slow or incomplete charging stop use. Switch off and unplug only if safe, without approaching danger or delaying escape. Never open, repair, reuse or charge a suspect battery. Contact the manufacturer from safety.",
+        "ru": "При повреждении, необычном нагреве, медленной или неполной зарядке прекратите использование. Выключите прибор и выньте вилку, только если это безопасно, без приближения к опасности и задержки выхода. Не вскрывайте, не чините, не используйте и не заряжайте подозрительную батарею. Из безопасного места свяжитесь с производителем."
+      },
+      "support": [
+        {
+          "source": "signs",
+          "passage": "If you notice any of these warning signs"
+        },
+        {
+          "source": "charging",
+          "passage": "Charging, storage and signs of failure"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the local waste service what to do before moving a damaged battery. Do not put it in household waste or ordinary recycling. After a fire wait for responders to confirm safety before returning.",
+        "ru": "До перемещения повреждённого аккумулятора спросите местную службу приёма отходов, что делать. Не кладите его в бытовой мусор или обычный контейнер для вторсырья. После пожара возвращайтесь только с разрешения спасателей."
+      },
+      "support": [
+        {
+          "source": "lithium",
+          "passage": "Warning signs, storage and charging"
+        },
+        {
+          "source": "escape",
+          "passage": "Leaving a fire, smoke, trapped occupants and missing people"
+        }
+      ]
+    }
+  ]
+}

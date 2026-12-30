@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "id": "cold-medicines",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "insulin": {
+      "title": "Information Regarding Insulin Storage and Switching Between Products in an Emergency",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency",
+      "region": "US",
+      "published": "2026-09-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Refrigerated medicines without power",
+    "ru": "Лекарства без холодильника"
+  },
+  "scope": {
+    "en": "For medicines that need cooling. Use the specific instructions for each product.",
+    "ru": "Для лекарств, которым нужен холод. У каждого препарата свои условия хранения."
+  },
+  "terms": {
+    "en": "refrigerated medicines storage pharmacy temperature",
+    "ru": "лекарства холодильник холод хранение температура аптечка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If missing a medicine could put a life at risk, seek urgent medical help before skipping it or throwing it away. Call emergency services for immediate danger.",
+        "ru": "Если без лекарства есть угроза жизни, срочно получите медицинскую помощь, прежде чем пропустить приём или выбросить препарат. При непосредственной опасности вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "During a power outage"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the fridge closed. Record the outage time and temperature if known. Before an outage, ask a pharmacist how long each product can stay warm and how to replace it. Keep a copy of each label handy. Arrange alternative refrigeration before the product gets too warm. Protect medicines from freezing as the label requires.",
+        "ru": "Держите холодильник закрытым. Запишите время отключения и температуру, если она известна. Заранее узнайте у фармацевта, сколько каждый препарат можно держать в тепле и как получить замену. Храните копии этикеток под рукой. Обеспечьте другое охлаждение до того, как температура превысит допустимую для препарата. Учитывайте запрет на замораживание в инструкции."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "During a power outage"
+        },
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the label and ask a pharmacist about cooling and replacement. Food rules do not apply. Keep insulin away from direct heat, sunlight and ice. Never use insulin that has frozen, even after thawing.",
+        "ru": "Сверьтесь с этикеткой и уточните у фармацевта условия охлаждения и замены. Правила для еды здесь не подходят. Берегите инсулин от нагрева, солнца и контакта со льдом. Замёрзший инсулин нельзя использовать даже после оттаивания."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "During a power outage"
+        },
+        {
+          "source": "insulin",
+          "passage": "Insulin for injection, extreme temperatures and special storage for pumps"
+        }
+      ],
+      "links": [
+        "insulin-outage"
+      ]
+    },
+    {
+      "text": {
+        "en": "If a life depends on the medicine, get urgent medical advice about its use and replacement before discarding it. Call emergency services for immediate danger. After more than a day without power to the refrigerator, discard medicines that require refrigeration unless the label says otherwise. For alternative storage check the temperature history with a pharmacist. Arrange replacement immediately.",
+        "ru": "Если от препарата зависит жизнь, до утилизации срочно уточните у врача, как поступить с приёмом и заменой. При прямой опасности вызовите экстренную службу. Если холодильник был без электричества больше суток, выбросьте требующие холода лекарства, если инструкция не разрешает иное. Если хранили их в другом месте, обсудите с фармацевтом, какой там была температура. Сразу запросите замену."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Returning After A Power Outage"
+        }
+      ]
+    }
+  ]
+}
