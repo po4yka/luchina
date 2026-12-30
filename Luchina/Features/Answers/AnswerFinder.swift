@@ -114,7 +114,7 @@ final class AnswerFinder {
         let number = number
         (result, isSearching) = (nil, !question.isEmpty)
         guard !question.isEmpty else { return }
-        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, String?) in
+        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, GuideSearch.Near?) in
             let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
             let near = search.near(question), certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             let urgent = isUrgent ? search.urgent(question, certain: certain) : nil
@@ -123,7 +123,7 @@ final class AnswerFinder {
                 .prefix(2).map(\.guide)
             let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
                                 guides: Array(near.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
-            let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
+            let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0 : nil }
             // A place and a means of transport can match several steps without indicating coercion.
             // Keep emergency routing independent of this filter for ordinary answers.
             let guides = Guide.catalog(app, library: library).filter {
@@ -155,7 +155,10 @@ final class AnswerFinder {
         next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
         guard number == self.number else { return }
         if case let .step(guide, _) = next.passages.first?.target { next.hasGuide = found.2.contains(guide.id) }
-        if !next.isEnough, let best = found.3 {
+        // A passage about the same words can rank above a complete guide query.
+        // Keep explicit destinations first without changing emergency or evidence checks.
+        if let match = found.3, !next.isEnough || (match.isExact && !next.isUrgent) {
+            let best = match.guide.id
             let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == best } else { false } }
             if let step = Self.rank(question, steps).first ?? steps.first {
                 next.passages = Array(([step] + next.passages.filter { $0 != step }).prefix(Self.limit))

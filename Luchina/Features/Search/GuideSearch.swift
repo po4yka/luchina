@@ -381,13 +381,14 @@ struct GuideSearch: Sendable {
         let guide: Guide
         let isDanger: Bool
         let score: Float
+        var isExact = false
     }
 
     /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
     func near(_ text: String) -> [Near] {
         if let id = exact[Self.key(text)] {
             guard let guide = exactGuide(id, text: text) else { return [] }
-            return [Near(guide: guide, isDanger: guide.urgency == .immediate || injuries[Self.key(text)]?.danger == true, score: 1)]
+            return [Near(guide: guide, isDanger: guide.urgency == .immediate || injuries[Self.key(text)]?.danger == true, score: 1, isExact: true)]
         }
         if let match = rolePhrase(text) {
             if let guide = guides[match] {
