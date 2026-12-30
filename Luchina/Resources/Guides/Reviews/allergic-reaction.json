@@ -1,6 +1,51 @@
 {
-  "content": "714e38a6a33170d0",
+  "content": "131a17dcb767e88d",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "70c512672b13f5bb",
+      "findings": [
+        {
+          "text": "Step 1 | High | EN/RU | Move immediate injector and ambulance instructions ahead of the lengthy read-aloud symptom list to reduce treatment delay (NHS Anaphylaxis L45–47,92, RCUK L103).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 | High | EN/RU | Include the device instructions and outer-thigh injection site on the screen that first directs injection (NHS Anaphylaxis L46,56, RCUK L103).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–4 | High | EN/RU | Give immediate positioning and no-standing precautions before the timer and additional symptom discussion (NHS Anaphylaxis L48–51, RCUK L101).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 2 and 8 | Moderate | EN/RU | Clarify the source difference because persistent symptoms support repeat dosing under RCUK while the cited NHS threshold requires no improvement (RCUK L104, NHS Anaphylaxis L50).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 2 and 8 | High | EN/RU | Repeat the silent-timer warning and first-injection timing rule on the second-injector shortcut so users do not wait for an audible alert (NHS Anaphylaxis L50, RCUK L104, supplied timer UI).",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 | High | EN/RU | Repeat the prohibition on standing or walking because the position shortcut bypasses that warning (NHS Anaphylaxis L51).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 6–8 | High | EN/RU | Explicitly prevent navigation to repeat dosing from interrupting ongoing CPR (RCUK L69–71).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "70c512672b13f5bb",
+      "findings": []
+    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",

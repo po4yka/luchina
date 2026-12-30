@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "face-injury",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "broken-nose": {
+      "title": "Broken nose",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/broken-nose/",
+      "region": "GB",
+      "published": "2023-08-17",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "face": {
+      "title": "Broken or dislocated jaw",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000019.htm",
+      "region": "US",
+      "published": "2025-04-03",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Nose, face or jaw injury",
+    "ru": "Травма носа, лица или челюсти"
+  },
+  "scope": {
+    "en": "After a blow to the face.",
+    "ru": "После удара по лицу."
+  },
+  "terms": {
+    "en": "broken nose facial jaw crooked teeth",
+    "ru": "нос сломан лицо скулы челюсть прикус кривой"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call emergency services for breathing difficulty, bleeding that will not stop, a deep wound, clear nasal fluid, collapse, vomiting, double vision or neck pain with tingling arms. Also get emergency care for a large open wound, an embedded object, purple swelling inside the nose, speech difficulty or severe headache with blurred vision.",
+        "ru": "Вызовите экстренную помощь при затруднении дыхания, неостановленном кровотечении, глубокой ране, прозрачной жидкости из носа, потере сознания, рвоте, двоении в глазах или боли в шее с покалыванием в руках. Также нужна экстренная помощь при большой открытой ране, застрявшем предмете, багровой припухлости внутри носа, нарушении речи или сильной головной боли с нечётким зрением."
+      },
+      "support": [
+        {
+          "source": "broken-nose",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "face",
+          "passage": "First Aid"
+        },
+        {
+          "source": "broken-nose",
+          "passage": "Immediate action"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get immediate hospital care for purple swelling inside the nose or a suspected jaw fracture. Signs include teeth that no longer line up or trouble closing the mouth.",
+        "ru": "При фиолетовой припухлости внутри носа или возможном переломе челюсти сразу обратитесь в больницу. Признаки перелома — зубы смыкаются иначе или трудно закрыть рот."
+      },
+      "support": [
+        {
+          "source": "broken-nose",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "face",
+          "passage": "Symptoms and First Aid"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not straighten the nose or jaw. Support the jaw gently with your hands. Do not blow your nose. Get urgent medical advice if the shape of the nose has changed.",
+        "ru": "Не выпрямляйте нос и не вправляйте челюсть. Осторожно поддерживайте челюсть руками. Не сморкайтесь. Если нос изменил форму, срочно обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "broken-nose",
+          "passage": "How to treat a broken nose yourself"
+        },
+        {
+          "source": "face",
+          "passage": "First Aid"
+        }
+      ]
+    }
+  ]
+}

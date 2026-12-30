@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "id": "marine-sting",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "jellyfish-and-other-sea-creature-stings": {
+      "title": "Jellyfish and other sea creature stings",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sea": {
+      "title": "Jellyfish stings",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/jellyfish-stings",
+      "region": "AU",
+      "published": "2024-10-01",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {
+    "soak": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "jellyfish-and-other-sea-creature-stings",
+      "quote": "at least 30 minutes"
+    }
+  },
+  "title": {
+    "en": "Jellyfish and other sea stings",
+    "ru": "Медуза, морской ёж или ядовитая рыба"
+  },
+  "scope": {
+    "en": "Care depends on the species and coast.",
+    "ru": "Помощь зависит от вида животного и побережья."
+  },
+  "terms": {
+    "en": "jellyfish sea urchin weever stingray spine tentacle bluebottle",
+    "ru": "медуза щупальца морской ёж скат ядовитая рыба дракончик"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get out of the water safely. Alert a lifeguard. Call an ambulance for breathing problems, chest pain, collapse, dizziness, seizures, vomiting, severe swelling or bleeding. In tropical Australia call for every jellyfish sting. If unresponsive and not breathing normally start CPR now. Care depends on species and location.",
+        "ru": "Безопасно выйдите из воды. Позовите спасателя. При нарушении дыхания, боли в груди, обмороке, головокружении, судорогах, рвоте, сильном отёке или кровотечении вызовите скорую. В тропиках Австралии вызывайте скорую при любом ожоге медузы. Если человек не реагирует и не дышит нормально, сразу начните СЛР. Помощь зависит от вида и места."
+      },
+      "support": [
+        {
+          "source": "jellyfish-and-other-sea-creature-stings",
+          "passage": "What to do and when to get medical help"
+        },
+        {
+          "source": "sea",
+          "passage": "When to seek urgent care"
+        },
+        {
+          "source": "sea",
+          "passage": "Urgent care"
+        },
+        {
+          "source": "jellyfish-and-other-sea-creature-stings",
+          "passage": "Immediate action"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 5,
+          "label": {
+            "en": "Jellyfish in Australia",
+            "ru": "Медуза в Австралии"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not rub the sting or touch spines or tentacles with bare hands. Get medical help for persistent severe pain or stings near the eyes, mouth or throat. Also get medical care for a stingray injury.",
+        "ru": "Не трите кожу, не беритесь за иглы или щупальца голыми руками. При сохраняющейся сильной боли, поражении около глаз, во рту или горле обратитесь за медицинской помощью. Обратитесь к врачу и при травме от ската."
+      },
+      "support": [
+        {
+          "source": "jellyfish-and-other-sea-creature-stings",
+          "passage": "What to do and when to get medical help"
+        },
+        {
+          "source": "jellyfish-and-other-sea-creature-stings",
+          "passage": "Urgent advice"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "UK coasts only. On UK coasts, rinse with seawater, not fresh water. Use very warm water that will not burn for at least {soak} minutes. Do not use urine.",
+        "ru": "Только для побережья Великобритании. На побережье Великобритании промойте морской водой, не пресной. Держите поражённое место в очень тёплой воде без риска ожога не менее {soak} минут. Не используйте мочу."
+      },
+      "support": [
+        {
+          "source": "jellyfish-and-other-sea-creature-stings",
+          "passage": "What to do and when to get medical help"
+        }
+      ],
+      "timer": "soak"
+    },
+    {
+      "text": {
+        "en": "In northern Australia treat an unknown jellyfish as a box jellyfish. For a major box jellyfish wash tentacles off with seawater, then apply vinegar and go to hospital. Never use vinegar for a bluebottle. Follow local rescue advice.",
+        "ru": "На севере Австралии при неизвестном виде действуйте как при ожоге кубомедузы. При поражении большой кубомедузой смойте щупальца морской водой, затем полейте уксусом и отправляйтесь в больницу. При контакте с физалией уксус нельзя. Следуйте указаниям местных спасателей."
+      },
+      "support": [
+        {
+          "source": "sea",
+          "passage": "First aid for bluebottle and major box jellyfish stings"
+        },
+        {
+          "source": "sea",
+          "passage": "Major box jellyfish and bluebottles"
+        }
+      ]
+    }
+  ]
+}

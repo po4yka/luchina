@@ -6,6 +6,39 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
+      "content": "ff3c7200e5b1bd9f",
+      "findings": [
+        {
+          "text": "Step 1 | High | Both languages tell users to stop bleeding first immediately after directing CPR, obscuring that bleeding control takes priority over retrieving the detached part (RCUK 69–71, 203–204).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–2 | High | Both languages condition tourniquet use on failed direct pressure without clarifying that pressure must remain around a suspected fracture (St John Fractures 160, RCUK 187).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 | Moderate | Russian specifies a watertight container but does not explicitly instruct users to seal it before cooling, unlike English (RCUK 206–208).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 3–4 | Moderate | Both languages give no care instructions for the partially attached part included in scope, and the supplied preservation excerpt does not establish such care (RCUK 203–209).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ff3c7200e5b1bd9f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
       "content": "ca81a91038bb651c",
       "findings": [
         {

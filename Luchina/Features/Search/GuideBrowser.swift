@@ -36,7 +36,8 @@ struct GuideBrowser: View {
             }
         }
         .discreetExit(page == .collection(.violence), identifier: "browse.quickClose")
-        .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
+        .navigationTitle(page == .collection(.health) ? app.text("First aid", table: "GuideBrowser")
+                         : textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
@@ -105,12 +106,17 @@ struct GuideBrowser: View {
 
     @ViewBuilder private func guides(_ cards: [Guide], in group: GuideGroup, catalog: [Guide]) -> some View {
         let label = group.label(app)
-        Section {
-            rowTitle(label.title, symbol: label.symbol)
-                .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
-                .accessibilityAddTraits(.isHeader)
-            if app.guides.language != app.language {
-                LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+        if group != .health || app.guides.language != app.language {
+            Section {
+                if group != .health {
+                    rowTitle(label.title, symbol: label.symbol)
+                        .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
+                        .accessibilityAddTraits(.isHeader)
+                }
+                if app.guides.language != app.language {
+                    LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+                        .font(group == .health ? .footnote : .body)
+                }
             }
         }
         if group == .health, FirstAidSection.hasGuides(in: catalog) {
@@ -186,15 +192,17 @@ struct FirstAidSection: Identifiable {
                                      "choking", "choking-infant",
                                      "heart-attack", "stroke", "seizure", "allergic-reaction", "poisoning"]),
         ("breathing", "Breathing and CPR", ["recovery-position", "person-in-water", "asthma-attack", "after-strangulation"]),
-        ("blood", "Bleeding and wounds", ["internal-bleeding", "open-chest", "amputation", "embedded-object", "nosebleed", "minor-wound"]),
+        ("blood", "Bleeding and wounds", ["internal-bleeding", "tourniquet", "open-chest", "abdominal-injury", "amputation",
+                                        "embedded-object", "nosebleed", "minor-wound", "puncture-wound", "splinter", "wound-infection"]),
         ("illness", "Sudden illness", ["sudden-confusion", "sepsis", "meningitis", "low-blood-sugar", "ketoacidosis", "abdominal-pain",
                                      "suicide-risk", "fainting", "dehydration", "medical-devices-without-power"]),
-        ("injury", "Injuries and fractures", ["head-injury", "spine-injury", "crush-injury", "broken-bone", "older-fall", "eye-injury", "sprain", "tooth-injury"]),
-        ("burns", "Burns and electricity", ["burns", "chemical-burn", "electric-shock"]),
+        ("injury", "Injuries and fractures", ["head-injury", "spine-injury", "crush-injury", "broken-bone", "older-fall",
+                                              "eye-injury", "sprain", "dislocation", "rib-injury", "face-injury", "finger-injury", "tooth-injury"]),
+        ("burns", "Burns and electricity", ["burns", "chemical-burn", "electric-shock", "sunburn"]),
         ("toxins", "Poisoning and smoke", ["opioid-overdose", "carbon-monoxide", "smoke-inhalation"]),
         ("children", "Children and infants", ["febrile-seizure", "swallowed-battery-magnet", "child-fever", "child-dehydration"]),
         ("pregnancy", "Pregnancy and after birth", ["maternal-emergency"]),
-        ("bites", "Bites and stings", ["snake-bite", "animal-bite", "insect-sting", "tick-bite"]),
+        ("bites", "Bites and stings", ["snake-bite", "animal-bite", "insect-sting", "tick-bite", "marine-sting", "spider-scorpion"]),
         ("temperature", "Heat and cold", ["heatstroke", "heat-exhaustion", "hypothermia", "frostbite"]),
     ]
 

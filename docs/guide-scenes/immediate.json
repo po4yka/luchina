@@ -16,14 +16,16 @@
     ]
   },
   "allergic-reaction": {
-    "version": 1,
-    "content": "03c42317f70dd2a3",
+    "version": 2,
+    "content": "70c512672b13f5bb",
     "steps": [
       ["body", "The adult and child views compare possible face, throat and skin signs. The child view also shows a change in response. Suspicion opens the next step without requiring a rash.", "Compare the adult and child views and find the child response change without requiring a rash."],
       ["equipment", "If present, the person's adrenaline injector aligns with the outer thigh. Its own instructions remain in focus.", "Rotate from the front to the side to identify the outer thigh relative to the knee."],
       ["communication", "The phone shows the same report of suspected anaphylaxis with or without an injector.", "Remove the injector from the scenario and verify that the emergency call still appears."],
       ["decision", "A lying figure branches to optional leg elevation, slow sitting with legs out for difficult breathing, or left side for pregnancy. Standing stays blocked.", "Compare the breathing and pregnancy branches from the foot of the bed. Check leg position and the person's left side."],
       ["hand", "The camera isolates a retained sting and shows separation only when removal is possible.", "Magnify the contact point and compare a removable sting with a cause that cannot be removed."],
+      ["decision", "If at any time the person does not respond and does not breathe normally, call if you have not, start CPR and follow the operator.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "For CPR, use the card “CPR for an adult” or “CPR for a child or an infant”.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "At the guide interval, no improvement and a spare injector reveal the other thigh as the preferred site.", "Replay with no spare and then with a spare. Check the preferred side against the first site."],
       ["decision", "Hospital care stays in the sequence after improvement. Without a response, normal breathing opens the recovery guide. Abnormal breathing opens age-specific CPR.", "Switch to reported improvement and verify that the hospital path remains available."]
     ]
@@ -203,14 +205,16 @@
     ]
   },
   "electric-shock": {
-    "version": 1,
-    "content": "96031d92292dfad6",
+    "version": 2,
+    "content": "e63d941d206a9567",
     "steps": [
       ["home", "A barrier blocks direct contact. Focus moves to the fuse box or plug while nearby water remains marked.", "Compare plug and fuse box positions with the water edge. Check that no hand reaches the person."],
       ["equipment", "Only the household power branch without a shutoff shows a dry nonconductive handle separating the contact. Direct touch stays blocked.", "Make household shutoff unavailable and inspect the gap between the helper and the person."],
-      ["terrain", "The exclusion zone extends around the line and connected water, fences and cars. The person stays still as a call marker appears pending utility clearance.", "Trace the boundary along the wire, fence, water and car. Find which surfaces extend the blocked area."],
+      ["terrain", "The exclusion area includes everything touching a fallen line.", "No rescue or approach before official clearance."],
       ["decision", "Power isolation reveals response and breathing checks, then the emergency call with recovery or age-specific CPR branches.", "Scrub across power isolation and identify the first point at which the breathing check appears."],
+      ["decision", "If someone does not respond but breathes normally, call the emergency number.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["communication", "A case timeline retains even brief loss of consciousness. The listed breathing or heartbeat changes, a burn or a fall from height each lead to an emergency call.", "Rewind a brief loss of consciousness and verify that it still leads to the emergency call."],
+      ["decision", "After a fall, ask the person not to move their head and neck.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["supplies", "Only after power isolation does running water appear. The guide interval ends with a loose nonstick cover.", "Replay the interval from shutoff to loose cover. Check that running water follows isolation."],
       ["communication", "Each figure exposed to the shock retains a route to a doctor, with or without visible injury.", "Hide external injury cues and verify that every affected figure still has a care path."]
     ]
@@ -259,17 +263,20 @@
     ]
   },
   "head-injury": {
-    "version": 1,
-    "content": "1317c30fb3871414",
+    "version": 2,
+    "content": "aabac06601624ac7",
     "steps": [
       ["body", "The same neck position remains visible from the accident view through the emergency call. No forced change follows a fall, dive, collision or crush.", "Change the accident type and inspect head position from the side before and after the helper arrives."],
       ["decision", "No response reveals a call and breathing check. Abnormal breathing highlights CPR. With normal breathing and an open airway, a kneeling helper holds alignment without turning.", "Rotate behind the head to inspect hand support and alignment without a side turn."],
       ["decision", "A closing airway shifts focus from neck support to the unconscious but breathing guide.", "Change airway status while holding the injury constant. Check where the view switches to the recovery guide."],
+      ["decision", "If the person does not respond but breathes normally, do not turn them while the airway stays open.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["body", "After a blow, the view compares alertness, movement, senses, speech and behaviour with the earlier state. A seizure or any listed change opens an emergency call.", "Select a change in behaviour alone and compare its call path with a movement problem."],
       ["body", "The view rotates around the head to locate warning signs. Fall thresholds and high speed impact also highlight the emergency call.", "Rotate behind the ears to find hidden warning sites and compare them with the front view."],
       ["body", "The infant view locates a bruise, swelling or large cut on the head. Each opens the emergency call option.", "Select the infant view and locate the head findings separately from the adult assessment."],
       ["communication", "The injury timeline separates current vomiting or dizziness, blood thinner use and alcohol or drug use at impact. Each leads to urgent advice.", "Move substance exposure onto the injury timeline and compare its advice path with current dizziness."],
-      ["pair", "For a minor injury, an adult stays through the watch period. A wrapped cold pack briefly touches the resting figure. Alcohol and driving stay blocked.", "Follow the adult through the watch interval. Check that the wrapped pack makes only brief contact."]
+      ["decision", "If thinking or memory is poor, or there is headache, nausea, sensitivity to light or noise, or unusual emotions, this may be concussion.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["pair", "For a minor injury, an adult stays through the watch period. A wrapped cold pack briefly touches the resting figure. Alcohol and driving stay blocked.", "Follow the adult through the watch interval. Check that the wrapped pack makes only brief contact."],
+      ["decision", "Until recovered, no alcohol and no driving, and sleeping pills only if a doctor advises them.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
   "heart-attack": {
@@ -398,15 +405,17 @@
     ]
   },
   "severe-bleeding": {
-    "version": 1,
-    "content": "b1c9058986c59319",
+    "version": 2,
+    "content": "a8e333076711e756",
     "steps": [
-      ["hand", "After the safety check, the palm contacts the bleeding point on a forearm. Contact continues during the call.", "Compare the hand and marker from above and from the side. The model shows no outcome, force or chest wound."],
-      ["decision", "The open chest branch blocks covering and isolates any necessary pressure to the bleeding site. Other sites reveal dressings or clean material and possible packing.", "Switch from a limb wound to an open chest wound. Check where the covering disappears."],
+      ["hand", "The palm reaches the mark on an unobstructed forearm after the safety and response check.", "Keep the eye, open chest, abdomen, fractures and embedded objects out of this example."],
+      ["decision", "Separate the pressure exclusions from local control of chest bleeding.", "Keep the opening clear and leave the object in place."],
       ["supplies", "The pressure dressing appears only after control of the bleeding. The open chest case excludes it.", "Check both conditions before the dressing appears."],
       ["equipment", "Only uncontrolled life-threatening limb bleeding reveals the tourniquet position. Without the device, pressure continues.", "Locate the distance band in the guide. Check that it excludes the joint and compare the branch without a device."],
-      ["equipment", "The view follows the tightening mechanism with the guide stop condition and pain warning visible. The example record keeps the time of application.", "Freeze the mechanism at the guide stop condition and locate the application time in the record."],
-      ["equipment", "Release stays blocked except for a healthcare professional. Continued bleeding reveals a possible additional band above the first.", "Select continued bleeding and compare the possible second band with the unchanged first band."]
+      ["equipment", "Only persistent bleeding after application reveals the second band.", "Check that the second band is above the first."],
+      ["equipment", "Each device has a separate application time.", "Text first. No countdown or release action is available."],
+      ["decision", "Stay and monitor response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
   "stroke": {
@@ -688,14 +697,14 @@
     ]
   },
   "snake-bite": {
-    "version": 1,
-    "content": "b5fb0f11d701d1dc",
+    "version": 2,
+    "content": "8f7be76c5c556b80",
     "steps": [
       ["terrain", "The observer and the bitten person move away from the snake’s location. A wider view shows the increasing separation without a capture route.", "Track the gap over time. The camera never follows the observer closer for identification or intervention."],
       ["decision", "Suspected bite alone opens urgent care. An ambulance leaves the hospital after the call. A journey to the hospital with another driver is only for the case when no ambulance can come.", "Hide symptoms. The call stays immediate. Check that the ambulance leaves the hospital only after the call and that no part of the scene sends the bitten person to the hospital."],
-      ["body", "Keep the affected limb supported and still. A separate example shows a stable side position only if possible.", "Compare the two supported positions. The limb stays quiet and a turn is never required."],
+      ["body", "The UK example shows a person who can lie on their side with the limb still.", "Keep the support fixed. Other locations do not inherit this position."],
       ["hand", "A helper releases a loose fastener and removes free jewellery beside a stationary limb. A separate outline explains possible loss of clearance.", "Change the outline size without changing the limb position. Never pull a stuck item or represent swelling as certain."],
-      ["decision", "Keep the bite marker untouched. Group the warnings against cutting, suction and tight bands, including a tourniquet, belt or dressing.", "Text first. Do not demonstrate any of the prohibited methods, even as a crossed-out moving example."],
+      ["decision", "Compare local guidance for the UK and Australia.", "Text first. Keep compression instructions inside the Australian case."],
       ["decision", "Keep the two named medicines and the reason for the restriction together in the guide text.", "Text first. No dose, substitute, tablet identification by appearance or treatment choice is inferred."],
       ["decision", "A distant observer can recall a colour or pattern. A photo remains conditional on distance and safety.", "Disable the photo branch. No approach, species identification or risk estimate should replace the observations."]
     ]
@@ -770,6 +779,95 @@
       ["terrain", "A fictional home has several exit routes and a chosen destination. The household rehearses with a prepared bag and pets.", "Switch exits in the rehearsal. Follow all household and pet markers to the planned destination without using saved locations."],
       ["terrain", "Return waits for official permission. After clearance the view still marks ash, burned trees, smouldering debris and embers. The text adds fallen wires. A section shows heat below the surface.", "Remove visible smoke. Find the buried heat and verify that permission has not removed the local hazards."],
       ["equipment", "A clothing view checks long sleeves, trousers, work gloves, thick soles and a respirator. A separate debris close-up compares dust before and after wetting.", "Rotate from cuffs to soles before the water reaches the rubble. Check that reduced dust does not imply clean air."]
+    ]
+  },
+  "internal-bleeding": {
+    "version": 1,
+    "content": "0476d817672f9425",
+    "steps": [
+      ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Look for severe chest or belly pain, bruising, a swollen belly or blood when coughing or vomiting.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "If alert, help them lie flat if comfortable.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Stay with the person.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "open-chest": {
+    "version": 1,
+    "content": "beed19d88f2b0339",
+    "steps": [
+      ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["equipment", "Mark the opening and a separate bleeding point.", "The pressure marker must never seal the opening."],
+      ["decision", "Report sucking sounds, worse breathing, uneven chest movement, blue or grey skin or coughing blood.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Stay with the person.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "abdominal-injury": {
+    "version": 1,
+    "content": "f33e63a3a9472504",
+    "steps": [
+      ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["supplies", "Place a loose dressing above a raised reference surface.", "There must be no compression or inward motion."],
+      ["decision", "For suspected head, neck or back injury leave in place unless safety, CPR or bleeding control requires movement.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Stay with the person.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "embedded-object": {
+    "version": 1,
+    "content": "2fdca4cdfd530d0d",
+    "steps": [
+      ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["equipment", "Mark the bleeding edges beside the object.", "The object stays fixed. The pressure area excludes the object."],
+      ["decision", "Only if direct pressure fails to stop life-threatening limb bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Get emergency department care even if the bleeding stops.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Stay with the person.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "amputation": {
+    "version": 1,
+    "content": "ff3c7200e5b1bd9f",
+    "steps": [
+      ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Only if direct pressure fails to stop life-threatening limb bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["supplies", "Wrap the detached part and seal the inner container.", "The part must not touch ice."],
+      ["supplies", "Place the sealed container in the cooling bag.", "Verify separation of tissue, water and ice throughout the move."],
+      ["decision", "Stay with the person.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "tourniquet": {
+    "version": 1,
+    "content": "6e81b936759266f2",
+    "steps": [
+      ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["equipment", "Place the strap on the limb with the injury and joint in view.", "Check the guide distance, joint exclusion and direction toward the body."],
+      ["equipment", "Show the first and possible second band with separate time records.", "No release control or countdown may appear."],
+      ["decision", "Do not loosen or remove a tourniquet.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Stay with the person.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "spine-injury": {
+    "version": 1,
+    "content": "21725d9b47dd9d83",
+    "steps": [
+      ["decision", "Check safety, response, breathing and severe bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "If unresponsive and face down, check the airway.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "If unresponsive but breathing normally, support the head and neck.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "crush-injury": {
+    "version": 1,
+    "content": "907ab5790ea41a4d",
+    "steps": [
+      ["decision", "Stay clear of hazards.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Only for actual or expected life-threatening limb bleeding, apply a tourniquet before or immediately after release.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "For anticipated bleeding follow emergency instructions.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Only if safe and physically possible, remove the pressure as soon as possible, regardless of how long the person was trapped.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Stay with the person.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
   "suicidal-thoughts": {

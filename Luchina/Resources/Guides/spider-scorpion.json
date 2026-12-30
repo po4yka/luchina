@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "id": "spider-scorpion",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scorp": {
+      "title": "Are scorpions venomous?",
+      "publisher": "Poison Control",
+      "url": "https://www.poison.org/articles/scorpions",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "venom": {
+      "title": "Venomous Spiders",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/niosh/outdoor-workers/about/venomous-spiders.html",
+      "region": "US",
+      "published": "2026-09-28",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Spider bite or scorpion sting",
+    "ru": "Укус паука или скорпиона"
+  },
+  "scope": {
+    "en": "Risk depends on the animal and where the bite happened.",
+    "ru": "Риск зависит от вида животного и места происшествия."
+  },
+  "terms": {
+    "en": "spider widow recluse venom scorpion sting",
+    "ru": "паук каракурт скорпион тарантул яд ужалил"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call an ambulance for trouble breathing, severe cramps, unusual muscle movements, widespread symptoms or prolonged pain after a scorpion sting. Check safety, major bleeding and response. If unresponsive and not breathing normally, call for help and start CPR.",
+        "ru": "При затруднении дыхания, сильных спазмах, необычных движениях мышц, общих симптомах или длительной боли после ужаления скорпиона вызовите скорую. Проверьте безопасность, сильное кровотечение и реакцию. Если человек не реагирует и не дышит нормально, зовите на помощь и начинайте СЛР."
+      },
+      "support": [
+        {
+          "source": "scorp",
+          "passage": "Symptoms and medical treatment after a scorpion sting"
+        },
+        {
+          "source": "venom",
+          "passage": "Symptoms and first aid for spider bites"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get local poison centre advice now after a scorpion sting. Get medical care immediately for a suspected venomous spider bite. Report where it happened.",
+        "ru": "После ужаления скорпиона сразу обратитесь в местный токсикологический центр. При подозрении на укус ядовитого паука немедленно обратитесь за медицинской помощью. Скажите, где это произошло."
+      },
+      "support": [
+        {
+          "source": "scorp",
+          "passage": "Symptoms and medical treatment after a scorpion sting"
+        },
+        {
+          "source": "venom",
+          "passage": "Symptoms and first aid for spider bites"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a spider bite in the US, wash with soap and water, apply a cold damp cloth and raise the area if possible. Follow local instructions elsewhere. For scorpion stings wash with soap and water. Never use a tourniquet.",
+        "ru": "При укусе паука в США промойте место водой с мылом, приложите холодную влажную ткань, по возможности приподнимите конечность. В других странах следуйте местным указаниям. При укусе скорпиона промойте кожу водой с мылом. Не накладывайте жгут."
+      },
+      "support": [
+        {
+          "source": "venom",
+          "passage": "Symptoms and first aid for spider bites"
+        },
+        {
+          "source": "scorp",
+          "passage": "Treatment"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ]
+    }
+  ]
+}

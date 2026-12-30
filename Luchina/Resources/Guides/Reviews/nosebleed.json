@@ -1,6 +1,31 @@
 {
-  "content": "c36a4ceae13bd4af",
+  "content": "8c51629d8f8d8fe7",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "6fa3dc28782a58dd",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages defer the warning against driving to a later screen despite directing emergency care immediately (NHS Nosebleed L24–39).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 — Moderate — Both languages should measure the emergency threshold from bleeding onset, since starting a fresh timer can delay care for an existing nosebleed (NHS Nosebleed L28, L66).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "6fa3dc28782a58dd",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",

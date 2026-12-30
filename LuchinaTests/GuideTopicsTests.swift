@@ -16,7 +16,8 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         #expect(sections.count == 11)
         #expect(ids.count == Set(ids).count)
         #expect(Set(ids) == FirstAidSection.identifiers)
-        #expect(Set(GuideTopics(catalog)[.health].map(\.id)).isSubset(of: Set(ids)))
+        let topics = GuideTopics(catalog)
+        #expect(Set((topics[.health] + topics[.injuries]).map(\.id)).isSubset(of: Set(ids)))
         #expect(FirstAidSection.sections(in: []).isEmpty)
         let partial = FirstAidSection.sections(in: catalog.filter { $0.id == "child-fever" })
         #expect(partial.map(\.id) == ["children"])
@@ -59,6 +60,9 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
             "spiked-drink", "staying-safe-at-home", "unsafe-at-home-child", "violence-at-home-now",
         ])
         #expect(index[.violence].allSatisfy { $0.discreet })
+        #expect(index[.injuries].count == 34)
+        #expect(index[.injuries].contains { $0.id == "severe-bleeding" })
+        #expect(index[.injuries].contains { $0.id == "marine-sting" })
         #expect(index[.infant].contains { $0.id == "cpr-child" })
         #expect(!index[.infant].contains { $0.id == "cpr-adult" })
         #expect(index[.noPower].contains { $0.id == "power-cut" })
@@ -183,6 +187,55 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         #expect(updated.groups(in: .topic) == [.digital, .other])
         #expect(updated[.other].map(\.id) == [extra.id])
         #expect(updated[.prepare].map(\.id) == ["share-status", extra.id])
+    }
+
+    @Test(arguments: [AppLanguage.russian, .english])
+    func injuryStepsAndTimers(_ language: AppLanguage) throws {
+        let files = GuideLibrary.bundledFiles
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+        func guide(_ id: String) throws -> Guide {
+            Guide(try #require(library.guides.first { $0.id == id }), language)
+        }
+        let locale = AppLocale(language: language, region: "GE")
+        let bleeding = try guide("severe-bleeding")
+        #expect(bleeding.steps.first?.shortcuts.first?.step == 3)
+        #expect(bleeding.steps[3].text.contains("5") && bleeding.steps[3].text.contains("7"))
+        #expect(!bleeding.steps.contains { $0.timer != nil })
+        #expect(bleeding.related(at: 0, in: locale, library: library).contains { $0.id == "tourniquet" })
+        let revoked = Data(#"{"format":1,"withdrawn":[{"id":"severe-bleeding","versions":[\#(bleeding.version)]}]}"#.utf8)
+        let restricted = GuideLibrary(files: files, withdrawals: revoked)
+        #expect(bleeding.related(at: 0, in: locale, library: restricted).isEmpty)
+        let tourniquet = try guide("tourniquet")
+        let removed = Data(#"{"format":1,"withdrawn":[{"id":"tourniquet","versions":[\#(tourniquet.version)]}]}"#.utf8)
+        let remaining = GuideLibrary(files: files, withdrawals: removed)
+        let routes = bleeding.related(at: 0, in: locale, library: remaining)
+        #expect(!routes.contains { $0.id == "tourniquet" })
+        #expect(routes.contains { $0.id == "open-chest" })
+        let burns = try guide("burns")
+        #expect(burns.steps.compactMap(\.timer) == [1200, 3600, 1200])
+        #expect(try guide("nosebleed").steps[1].timer == 600)
+        #expect(try guide("animal-bite").steps[3].timer == 900)
+        #expect(try guide("marine-sting").steps[3].timer == 1800)
+        #expect(try guide("sprain").steps[3].timer == 1200)
+        #expect(burns.instruction(at: 0).hasPrefix(burns.steps[0].text))
+        let scope = try #require(burns.scope)
+        #expect(burns.instruction(at: 0).hasSuffix(scope))
+        for item in library.guides {
+            let card = Guide(item, language)
+            for shortcut in card.steps[0].shortcuts {
+                #expect(!shortcut.label.isEmpty && shortcut.step > 0 && card.steps.indices.contains(shortcut.step))
+            }
+        }
+    }
+
+    @Test func badShortcutCannotOpenAnotherStep() throws {
+        let data = try #require(GuideLibrary.bundledFiles["burns"])
+        let source = String(decoding: data, as: UTF8.self)
+        for target in [0, 1, 4, 999] {
+            let changed = source.replacingOccurrences(of: #""step": 3"#, with: "\"step\": \(target)")
+            #expect(source != changed)
+            #expect(throws: (any Error).self) { try GuideDocument.load(Data(changed.utf8), id: "burns") }
+        }
     }
 
     @Test(arguments: AppLanguage.allCases)

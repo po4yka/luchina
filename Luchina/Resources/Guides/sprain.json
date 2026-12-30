@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "sprains-and-strains": {
       "title": "Sprains and strains",
@@ -27,7 +27,14 @@
       "license": "Facts only. Original wording."
     }
   },
-  "values": {},
+  "values": {
+    "cold": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "sprains-and-strains",
+      "quote": "up to 20 minutes"
+    }
+  },
   "title": {
     "en": "Sprain or possible dislocation",
     "ru": "Растяжение или возможный вывих"
@@ -59,7 +66,7 @@
       "links": [
         {
           "guide": "broken-bone",
-          "version": 1,
+          "version": 2,
           "step": 1,
           "label": {
             "en": "Broken bone",
@@ -91,6 +98,23 @@
           "passage": "Self-care and urgent advice"
         }
       ]
+    },
+    {
+      "text": {
+        "en": "Apply a cold pack wrapped in cloth for up to {cold} minutes at a time. Avoid heat and massage at first. Move gently when pain permits. Seek advice if it does not improve.",
+        "ru": "Прикладывайте холод через ткань не дольше {cold} минут за раз. Вначале избегайте тепла и массажа. Осторожно двигайте суставом, когда позволит боль. Если лучше не становится, обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "sprains-and-strains",
+          "passage": "How to treat sprains and strains yourself"
+        },
+        {
+          "source": "sprains-and-strains",
+          "passage": "Urgent advice"
+        }
+      ],
+      "timer": "cold"
     }
   ]
 }

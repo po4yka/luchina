@@ -1,6 +1,100 @@
 {
-  "content": "d367e951750c40f5",
+  "content": "d20c08fc1f822dd8",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8f7be76c5c556b80",
+      "findings": [
+        {
+          "text": "High — Steps 1 and 5, EN/RU: Explicitly restrict the entire pressure-bandaging procedure to Australia because the country qualifier currently attaches directly to washing and subsequent commands can sound universal (RCUK L260–262, Healthdirect L146–157).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 1, RU: Specify pressure immobilisation in the Australian instruction because the Russian wording only requests bandages and immobilisation (Healthdirect L141 and L153–156).",
+          "resolution": null
+        },
+        {
+          "text": "High — Steps 1 and 5, EN/RU: Add an immediate response and breathing check before the bandaging shortcut, which bypasses the CPR assessment in step 3 (RCUK L66–76, Healthdirect L142).",
+          "resolution": null
+        },
+        {
+          "text": "Moderate — Step 2, EN/RU: The restriction permitting assisted hospital transport only when an ambulance cannot come lacks support in the UK excerpt, which permits either route immediately (NHS Snake bites L20–27).",
+          "resolution": null
+        },
+        {
+          "text": "Moderate — Step 5, EN/RU: Specify that the second bandage covers the bitten arm or leg and include the supplied tightness check to make Australian pressure immobilisation actionable (Healthdirect L154–156).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 6, EN/RU: Explicitly require unresponsiveness before directing a normally breathing person to the unconscious-person guide (RCUK L80–83).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8f7be76c5c556b80",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1b92978b6dca4cfe",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 | Critical | EN/RU defer breathing assessment and CPR instructions to a later screen while directing Australian users straight to bandaging (RCUK L68–77, Healthdirect AU L142).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 | High | EN/RU place the immediate bandaging command in a separate sentence without explicitly limiting it to Australia, and RU omits the pressure requirement (RCUK L261, Healthdirect AU L151–156).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 | High | EN/RU omit the explicit warning against approaching or killing the snake (NHS Snake L49, Healthdirect AU L150).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 | High | EN/RU restrict assisted hospital transport to ambulance unavailability despite NHS guidance allowing immediate assisted transport, and RU omits the emergency department destination (NHS Snake L20–27).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 | High | EN/RU recommend the recovery position before assessing an unresponsive person's breathing and omit the exclusion for agonal breathing or trauma (RCUK L74–83, NHS Snake L40).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 | Medium | EN/RU request one unspecified time instead of recording both the bite time and bandage application time (Healthdirect AU L157).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 | Medium | EN/RU extend the Australian no-washing instruction and venom-identification rationale worldwide without supporting evidence from the supplied UK excerpts (Healthdirect AU L146, NHS Snake L47–55, RCUK L260–262).",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 | High | EN/RU leave the CPR trigger ambiguous for responsive people with abnormal breathing, and the supplied Healthdirect and RCUK excerpts differ on CPR for unresponsive people breathing normally (Healthdirect AU L142, RCUK L69–83).",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 | Medium | EN/RU place the aspirin and ibuprofen warning on the breathing-emergency screen, where users with stable breathing can miss it (NHS Snake L55).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1b92978b6dca4cfe",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",

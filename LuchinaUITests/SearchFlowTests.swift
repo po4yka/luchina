@@ -48,22 +48,64 @@ final class SearchFlowTests: XCTestCase {
             ("pl-PL", "Zdrowie i pierwsza pomoc"), ("uk-UA", "Здоров’я та перша допомога"),
             ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება"),
         ]
+        let injuryTitles = [
+            "en": "Injuries, wounds and bites",
+            "ru": "Травмы, ранения и укусы",
+            "de": "Verletzungen, Wunden und Bisse",
+            "fr": "Traumatismes, plaies et morsures",
+            "es": "Lesiones, heridas y mordeduras",
+            "it": "Traumi, ferite e morsi",
+            "pl": "Urazy, rany i ukąszenia",
+            "uk": "Травми, поранення й укуси",
+            "ka": "ტრავმები, ჭრილობები და ნაკბენები",
+        ]
         for (locale, title) in languages {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            openGuideMenu("guides.browse")
             let health = any("browse.group.health")
             XCTAssertTrue(app.reach(health), locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
-            XCTAssertTrue(app.reach(any("browse.group.psychology")), locale)
+            let injuries = any("browse.group.injuries")
+            XCTAssertTrue(app.reach(injuries), locale)
+            XCTAssertEqual(injuryTitles[String(locale.prefix(2))].map { injuries.label.contains($0) }, true, locale)
             capture("Topics \(locale)")
+            XCTAssertTrue(app.reach(any("browse.group.psychology")), locale)
+            capture("Psychological support \(locale)")
+            app.terminate()
+        }
+    }
+
+    func testInjuryStepsAndRelatedGuides() {
+        for locale in ["ru-GE", "en-001"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            openGuideMenu("guides.browse")
+            tap(any("browse.group.injuries"))
+            tap(any("guide.severe-bleeding"))
+            XCTAssertTrue(any("guide.instruction").appears())
+            capture("Bleeding first step \(locale)")
+            tap(any("guide.jump.4"))
+            let action = any("guide.instruction")
+            XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            tap(any("guide.severe-bleeding"))
+            tap(any("guide.related.tourniquet"))
+            let russian = locale.hasPrefix("ru")
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 5" : "Step 1 of 5"].appears())
+            XCTAssertTrue(any("guide.instruction").appears())
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            // Back restores the scroll position at the link, below the step shortcuts.
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 8" : "Step 1 of 8"].appears())
+            XCTAssertTrue(any("guide.related.tourniquet").appears())
+            XCTAssertTrue(any("guide.jump.4").exists)
             app.terminate()
         }
     }
 
     /// On the smallest phone, a full swipe can move an entire row behind the navigation bar.
-    private func openFirstAid(_ locale: String) {
-        let link = any("guides.firstAid")
+    private func openGuideMenu(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let link = any(id)
         for _ in 0 ..< 10 {
             if link.exists && link.isHittable && link.frame.midY < app.tabBars.firstMatch.frame.minY {
                 link.tap()
@@ -71,24 +113,39 @@ final class SearchFlowTests: XCTestCase {
             }
             app.dragUp()
         }
-        capture("First aid entry \(locale)")
-        XCTFail("First aid entry is unreachable in \(locale)")
+        capture("Guide menu \(id)")
+        XCTFail("Cannot reach \(id)", file: file, line: line)
+    }
+
+    /// A full swipe can skip a short row between the instruction and the sources.
+    private func followStepLink(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let link = any(id)
+        let next = any("guide.next")
+        for _ in 0 ..< 12 {
+            if link.exists && link.isHittable && (!next.exists || link.frame.midY < next.frame.minY) {
+                link.tap()
+                return
+            }
+            app.dragUp()
+        }
+        capture("Missing step link \(id)")
+        XCTFail("Cannot reach \(id)", file: file, line: line)
     }
 
     func testFirstAidBranches() {
         launch("ru-GE")
         app.openTab(4)
-        tap(any("guides.firstAid"))
+        openGuideMenu("guides.firstAid")
         capture("First aid")
         tap(any("guide.recovery-position"))
         tap(any("guide.next"))
         tap(any("guide.next"))
-        tap(any("guide.jump.recovery-position.8"))
+        followStepLink("guide.jump.recovery-position.8")
         XCTAssertTrue(any("guide.instruction").label.contains("8"))
         tap(any("guide.previous"))
         XCTAssertTrue(any("guide.instruction").label.contains("3"))
         tap(any("guide.previous"))
-        tap(any("guide.jump.cpr-child.1"))
+        followStepLink("guide.jump.cpr-child.1")
         XCTAssertTrue(any("guide.instruction").label.contains("младен"))
         capture("Child CPR")
     }
@@ -97,7 +154,7 @@ final class SearchFlowTests: XCTestCase {
         for locale in ["en-001", "ru-GE", "ru-KZ", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            openFirstAid(locale)
+            openGuideMenu("guides.firstAid")
             XCTAssertTrue(app.reach(any("guide.cpr-adult")), locale)
             capture("First aid \(locale)")
             tap(any("guide.cpr-adult"))
@@ -113,7 +170,7 @@ final class SearchFlowTests: XCTestCase {
         tap(any("guide.emergency-call"))
         XCTAssertTrue(any("guide.instruction").appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        tap(any("guides.browse"))
+        openGuideMenu("guides.browse")
         tap(any("browse.group.evacuation"))
         tap(any("guide.meeting-point"))
         XCTAssertTrue(any("guide.next").appears())
@@ -159,7 +216,7 @@ final class SearchFlowTests: XCTestCase {
     func testBrowseGuidesWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)
-        tap(any("guides.browse"))
+        openGuideMenu("guides.browse")
         capture("Topics")
         tap(any("browse.group.health"))
         tap(any("guide.cpr-adult"))
@@ -181,7 +238,7 @@ final class SearchFlowTests: XCTestCase {
         for locale in ["ru-GE", "en-001"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            openGuideMenu("guides.browse")
             tap(any("browse.grouping"))
             tap(any("browse.by.evacuationFamily"))
             capture("Family tasks " + locale)
@@ -200,7 +257,7 @@ final class SearchFlowTests: XCTestCase {
     func testBoilWaterNoticeReturnsFromRelatedGuideAndEndsBeforeNextNotice() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)
-        tap(any("guides.browse"))
+        openGuideMenu("guides.browse")
 
         // A full swipe can move a short row past the screen. Keep its centre above the fixed step controls.
         func openRow(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -249,7 +306,7 @@ final class SearchFlowTests: XCTestCase {
     func testBrowseGroupsAndReturnToGlobalSearch() {
         launch("en-001")
         app.openTab(4)
-        tap(any("guides.browse"))
+        openGuideMenu("guides.browse")
         for (choice, group) in [("place", "home"), ("stage", "prepare"), ("resources", "noPower")] {
             tap(any("browse.grouping"))
             any("browse.by." + choice).tap()

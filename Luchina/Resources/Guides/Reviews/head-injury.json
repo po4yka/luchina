@@ -1,6 +1,59 @@
 {
-  "content": "c1b6eca918b9d6f6",
+  "content": "7dc5589dc9e4c105",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "aabac06601624ac7",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages request a severe bleeding check without directing immediate bleeding control when found (RCUK L76, L183–186).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High — Russian omits explicit refusal to breastfeed and describes unequal pupils without specifying unequal size (CDC L82, L90–91).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–2 — High — Both languages should direct rescuers to follow emergency dispatcher CPR instructions instead of relying on navigation to another guide (RCUK L68–71).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High — Both languages redirect an unresponsive person with an unmaintainable airway to another guide without stating the immediate side-position action or explaining the conflicting trauma guidance (St John Ambulance L172–179, RCUK L82–83, L177).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 — Moderate — Both languages should tell alert people to maintain their own neck in a comfortable stable position (RCUK L175–176).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 6–7 — High — Both languages leave the emergency call destination implicit on standalone screens, particularly when entering through the infant shortcut (NHS Head injury L19–34).",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 — Moderate — Both languages omit that alcohol or drug use must relate to the time of injury for this urgent assessment criterion (NHS Head injury L43).",
+          "resolution": null
+        },
+        {
+          "text": "Step 10 — High — Both languages allow home observation and sleep based on perceived minor severity without first excluding injuries requiring hospital assessment (NHS Head injury L52–65).",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 — Moderate — Both languages omit medical review for symptoms lasting over two weeks or uncertainty about returning to driving, work, school or sport (NHS Head injury L79–82).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "aabac06601624ac7",
+      "findings": []
+    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",

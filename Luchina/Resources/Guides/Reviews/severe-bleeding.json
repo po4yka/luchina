@@ -1,6 +1,76 @@
 {
-  "content": "4494f0fb2aaa5226",
+  "content": "8b707fdeff085ce3",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a8e333076711e756",
+      "findings": [
+        {
+          "text": "Scope — Moderate — Both languages omit the approximate half-can blood-loss threshold and shock as independent emergency signs (Red Cross bleeding, L89–116).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High — Both languages place immediate bleeding control last in a long spoken sequence, delaying pressure during read-aloud (Red Cross bleeding, L91 and RCUK, L76).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 — Moderate — Both languages prohibit all pressure around an injured eye, although gentle pressure can control eyelid bleeding without pressing the eyeball (MedlinePlus, L130–132).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 — Moderate — Both languages limit moist dressings to exposed organs, leaving other open abdominal wounds without covering instructions (Red Cross abdomen, L142–148).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High — Both languages give dressing and pressure instructions on a separate screen without repeating the eye, abdominal and open-chest exceptions (MedlinePlus, L126 and Red Cross abdomen, L145 and RCUK, L197–198).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Moderate — Both languages request circulation checks without explaining when to loosen an excessively tight ordinary bandage (NHS cuts and grazes, L29).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — Moderate — Both languages omit instructions to retain the original dressing and avoid stacking pads when blood soaks through during ongoing pressure (Red Cross bleeding, L165–167).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 3–4 — Moderate — Both languages omit the Red Cross tourniquet training condition, which RCUK does not specify, so the cited protocols differ (Red Cross bleeding, L132 and RCUK, L187–192).",
+          "resolution": null
+        },
+        {
+          "text": "Step 7 — Moderate — Both languages omit lying flat when appropriate and give only selected injury exclusions for leg elevation despite the broader trauma restriction (Red Cross shock, L132).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 7–8 — High — Both languages omit positioning for reduced responsiveness with normal breathing and the trauma exception to recovery positioning (RCUK, L78–83 and Red Cross shock, L133).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1 and 8 — High — Both languages instruct users to start CPR without explaining when to continue or stop, leaving the Next control potentially misleading during resuscitation (RCUK, L69–71).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a8e333076711e756",
+      "findings": [
+        {
+          "text": "Steps 4-6, medium, Tourniquet instructions repeat across three consecutive screens without a skip shortcut, delaying shock care in Step 7 for non-tourniquet users in a one-step-per-screen UI (source: aid, rcuk).",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, low, Warns not to raise the legs for hip, pelvic or leg injury without first stating when to lay the person flat or raise legs for shock, which is unclear wording (source: shock, fracture).",
+          "resolution": null
+        }
+      ]
+    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",

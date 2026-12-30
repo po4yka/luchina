@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "burns",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "flame.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nhs": {
       "title": "Burns and scalds",
@@ -52,6 +52,33 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. Original wording."
+    },
+    "bhc": {
+      "title": "Electric shock",
+      "publisher": "Better Health Channel, Victoria Department of Health",
+      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock",
+      "region": "AU",
+      "published": "2021-12-17",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hd": {
+      "title": "Electric shocks and burns",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/electric-shocks-and-burns",
+      "region": "AU",
+      "published": "2025-09-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -96,6 +123,12 @@
       "unit": "week",
       "source": "nidirect",
       "quote": "after two weeks"
+    },
+    "line": {
+      "amount": 10,
+      "unit": "metre",
+      "source": "bhc",
+      "quote": "stay more than 8-10 metres away"
     }
   },
   "title": {
@@ -113,8 +146,8 @@
   "steps": [
     {
       "text": {
-        "en": "For heat burns only, move away from heat and cool under cool running water for {cooling} minutes. Start now, within {window} hours. If necessary use cool bottled water or a wet towel. No ice. Call an ambulance now for inhaled smoke, a deep, white or charred burn, one larger than the person’s hand or on the face, genitals or buttocks. Stop cooling if a child starts shivering.",
-        "ru": "Только при термическом ожоге отведите человека от источника жара и охлаждайте ожог прохладной проточной водой {cooling} минут. Начните сразу, не позже чем через {window} часа. Если нужно, возьмите прохладную воду из бутылки или мокрое полотенце. Не используйте лёд. Немедленно вызывайте скорую, если человек вдохнул дым, ожог глубокий, белый, обугленный, больше кисти пострадавшего, на лице, половых органах или ягодицах. Если ребёнок начал дрожать, прекратите охлаждение."
+        "en": "Stay safe. Do not touch anyone under current. Stay over {line} metres from fallen lines and anything they touch. Call an ambulance now for electrical or chemical burns, inhaled smoke, deep, white or charred burns, burns larger than the person’s hand or on the face, genitals or buttocks. When safe check response and breathing. No response and no normal breathing? Start CPR and follow the dispatcher. For heat burns start cooling now and go to the next step during cooling. For heat burns only, move away from heat and cool under cool running water for {cooling} minutes. Start now, within {window} hours. If necessary use cool bottled water or a wet towel. No ice.",
+        "ru": "Помните о безопасности. Не касайтесь человека под током. Держитесь дальше {line} метров от упавших проводов и всего, чего они касаются. Сразу вызовите скорую при электрическом или химическом ожоге, вдыхании дыма, глубоком, белом или обугленном ожоге, ожоге больше ладони пострадавшего или на лице, половых органах или ягодицах. Когда безопасно, проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Начните СЛР и слушайте оператора. При термическом ожоге сразу начните охлаждение и во время него перейдите к следующему шагу. Только при термическом ожоге отведите человека от источника жара и охлаждайте ожог прохладной проточной водой {cooling} минут. Начните сразу, не позже чем через {window} часа. Если нужно, возьмите прохладную воду из бутылки или мокрое полотенце. Не используйте лёд. Немедленно вызывайте скорую, если человек вдохнул дым, ожог глубокий, белый, обугленный, больше кисти пострадавшего, на лице, половых органах или ягодицах. Если ребёнок начал дрожать, прекратите охлаждение."
       },
       "support": [
         {
@@ -143,37 +176,55 @@
         },
         {
           "source": "nidirect",
-          "passage": "Treating burns and scalds"
-        },
-        {
-          "source": "nidirect",
           "passage": "When to get medical attention"
         },
         {
           "source": "face",
           "passage": "Cool the burn but keep the person warm"
+        },
+        {
+          "source": "nhs-chemical",
+          "passage": "Immediate action"
+        },
+        {
+          "source": "hd",
+          "passage": "Electric shock first aid"
+        },
+        {
+          "source": "nhs",
+          "passage": "Immediate action"
+        },
+        {
+          "source": "bhc",
+          "passage": "Fallen powerlines"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "nidirect",
+          "passage": "Treating burns and electrical burns"
+        },
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock or burn"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I see a doctor?"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance?"
+        },
+        {
+          "source": "bhc",
+          "passage": "First aid for electric shock"
         }
       ],
       "timer": "cooling",
       "links": [
-        {
-          "guide": "burns",
-          "version": 1,
-          "step": 3,
-          "label": {
-            "en": "Chemical burn",
-            "ru": "Химический ожог"
-          }
-        },
-        {
-          "guide": "electric-shock",
-          "version": 1,
-          "step": 1,
-          "label": {
-            "en": "Electric shock",
-            "ru": "Удар током"
-          }
-        },
         {
           "guide": "smoke-inhalation",
           "version": 1,
@@ -195,7 +246,37 @@
       "timerAction": {
         "en": "Count from cooling the burn. Keep the person warm. If a child shivers, stop cooling immediately.",
         "ru": "Считайте от начала охлаждения ожога. Согревайте остальное тело. Если ребёнок дрожит, сразу прекратите охлаждение."
-      }
+      },
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Chemical on skin or in eyes",
+            "ru": "Химикат на коже или в глазах"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "When to call for help",
+            "ru": "Когда вызывать помощь"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Electrical burn",
+            "ru": "Электрический ожог"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "Children and people at risk",
+            "ru": "Дети и группы риска"
+          }
+        }
+      ]
     },
     {
       "text": {
@@ -219,7 +300,7 @@
       "links": [
         {
           "guide": "burns",
-          "version": 1,
+          "version": 2,
           "step": 4,
           "label": {
             "en": "Thermal burn · assess severity",
@@ -242,7 +323,8 @@
           "source": "nidirect",
           "passage": "Chemical burns"
         }
-      ]
+      ],
+      "timer": "rinse"
     },
     {
       "text": {
@@ -274,8 +356,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number for every chemical or electrical burn. If the face or eyes are burned, the person should sit up if possible. The injured person must not drive: somebody else drives, or call an ambulance.",
-        "ru": "При любом химическом или электрическом ожоге звоните в экстренную службу. Если обожжены лицо или глаза, пострадавшему лучше по возможности сидеть. Самому за руль ему нельзя: пусть отвезёт кто-то другой, или вызовите скорую."
+        "en": "Electrical injury only. Never approach high voltage. Report it. Do not touch the person. Switch off household power only if safe. Call an ambulance for any burn, loss of consciousness even briefly, abnormal breathing or heartbeat or a fall from height. When safe check response and breathing. If unresponsive and not breathing normally start CPR now. Follow the dispatcher. Avoid moving someone after a fall unless safety, airway or CPR requires it. With power off, normal response and breathing, cool under cool running water for at least {cooling} minutes. Get medical assessment after every shock.",
+        "ru": "Только при электротравме. Не приближайтесь к высокому напряжению. Сообщите о нём. Не трогайте человека. Отключите бытовой ток, если безопасно. При любом ожоге, даже краткой потере сознания, нарушении дыхания или сердцебиения, падении с высоты вызовите скорую. Когда безопасно, проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, сразу начните СЛР. Слушайте оператора. После падения перемещайте человека только ради безопасности, проходимости дыхательных путей или СЛР. Когда ток отключён, реакция и дыхание нормальные, охлаждайте ожог прохладной проточной водой не меньше {cooling} минут. После любого удара током нужен осмотр врача."
       },
       "support": [
         {
@@ -297,8 +379,29 @@
         {
           "source": "nidirect",
           "passage": "When to get medical attention"
+        },
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock or burn"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I see a doctor?"
+        },
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance?"
+        },
+        {
+          "source": "bhc",
+          "passage": "First aid for electric shock"
         }
-      ]
+      ],
+      "timer": "cooling"
     },
     {
       "text": {
