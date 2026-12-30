@@ -213,7 +213,7 @@ private extension SceneDrawing {
                     draw.box(tile + [0, y, 0.014], [0.087, 0.007, 0.007], .slate, radius: 0.003)
                 }
             }
-        case .lids:
+        case .lids, .dust:
             // Two pads touch the lid margins. Neither tip traverses the eye.
             let hand = p(0.264, 0.014, 0.162)
             ball(hand, [0.141, 0.126, 0.081], .skin, rotation: pose)
@@ -230,11 +230,16 @@ private extension SceneDrawing {
                 let tip = p(0.168, 0.01 + Float(j) * 0.021, 0.125)
                 limb(start, tip, width: 0.027, overlap: 0.018, profile: .knuckle, tint: .skin)
             }
-        case .dust:
-            let retreat = phase(t, 0.023, 0.699)
-            let wrist = V3(0.287 + 0.079 * retreat, 0.182 - 0.047 * retreat, 0.191)
-            let axis = simd_normalize(V3(-0.387 + 0.341 * retreat, 1, 0))
-            fingers(wrist: wrist, forward: axis, palm: -near, side: 1, flex: 0.172 + retreat * 0.366)
+            if mode == .dust {
+                // The water carries the specks away. No finger moves them.
+                for j in 0 ... 3 {
+                    let away = phase(t, 0.12 + 0.13 * Float(j), 0.42 + 0.13 * Float(j))
+                    let start = p(0.047 + 0.006 * Float(j), 0.014 - 0.005 * Float(j), 0.177)
+                    group(visible: away < 1) { draw in
+                        draw.ball(start + (edge - start) * away, V3(repeating: 0.006), .leather)
+                    }
+                }
+            }
         }
     }
 }

@@ -1,5 +1,5 @@
 {
-  "content": "51c844c4aff542c1",
+  "content": "552bac5ff463a72a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -611,6 +611,221 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "51c844c4aff542c1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "91332b8bc5e68ca1",
+      "findings": [
+        {
+          "text": "Step 1 | first | high | The first sentence prioritises keeping the fracture still. This card also covers major accidents, severe bleeding and cardiac arrest. RCUK, Structured first aid assessment, says to give immediate attention to responsiveness and life-threatening bleeding. Move the existing CPR and bleeding instructions forward and remove the repeated prohibition on pushing the bone back, which is also in step 5.",
+          "resolution": "No change. This card is for a possible break, so keeping the part still is the first action. Step 1 then gives the ambulance signs, heavy bleeding and CPR. The repeated rule about pushing the bone back was removed; step 5 has it."
+        },
+        {
+          "text": "Step 1 | error | high | The ambulance criteria narrow possible head, neck or back injury to a possible fracture of the head or spine. They also omit unconsciousness with normal breathing. Healthdirect, Fractures, explicitly requires an ambulance if the person is unconscious or there may be a back, neck or head injury. The CPR condition does not cover an unconscious person who is breathing normally. Replace the existing ambulance sentence.",
+          "resolution": "Step 1 now names any possible head, neck or back injury and loss of consciousness, as the healthdirect warning does."
+        },
+        {
+          "text": "Step 1 | language | low | English says a major accident. Russian «серьёзная авария» can suggest a vehicle or machinery accident and exclude a serious fall. Healthdirect, Fractures, uses the broader expression 'major accident'.",
+          "resolution": "The Russian text of step 1 now says a serious injury, which also covers a bad fall."
+        },
+        {
+          "text": "Step 1 | wording | medium | Pressing 'around the break' does not identify where to press if the wound is beside the fracture. St John Ambulance, What to do, specifies pressure around the wound while avoiding the protruding bone and suspected fracture site. Step 6 is clearer, but the first spoken instruction should also identify the wound.",
+          "resolution": "Step 1 says to press firmly around the wound and not on the break."
+        },
+        {
+          "text": "Step 2 | harm | high | The instruction permits moving the person once the injured part is supported. A helper could move someone with a possible spinal injury after supporting an arm or leg, causing further injury. Healthdirect, When should I call for an ambulance, explicitly prohibits movement with suspected spinal injury unless there is danger. RCUK, Cervical spinal motion restriction, gives airway opening priority. No other step restores the spinal precaution. Replace the first sentence.",
+          "resolution": "Step 2 starts with the possible spine injury: do not move the person except for danger, the airway or CPR."
+        },
+        {
+          "text": "Step 2 | language | medium | English permits movement when help with breathing is needed. Russian «дыханию ничто не мешает» describes an absence of obstruction and does not clearly cover CPR. RCUK, Cervical spinal motion restriction and Cardiac arrest, prioritises opening the airway and performing CPR.",
+          "resolution": "Both languages of step 2 now give the same exceptions: danger, breathing or CPR."
+        },
+        {
+          "text": "Step 3 | language | medium | English lists fast or shallow breathing separately. Russian requires breathing to be both fast and shallow. NHS Broken leg, Immediate action required, says 'difficulty breathing, or your breathing is fast and shallow'. English also separates cold and sweaty skin, which the same source combines. Replace the signs sentence.",
+          "resolution": "Both languages of step 3 now say cold and sweaty skin, and breathing that is difficult or fast and shallow, as the NHS does."
+        },
+        {
+          "text": "Step 3 | harm | medium | The colour warning covers only skin. NHS Broken leg, Immediate action required, also names the lips and tongue and explains that colour changes can be harder to see on darker skin. A helper could miss a visible sign of shock. Remove the introductory words 'Watch for shock and call an ambulance if you see it' and introduce the signs directly.",
+          "resolution": "Step 3 now names the lips and tongue. It starts with the call and the signs."
+        },
+        {
+          "text": "Step 3 | language | low | English says to continue until help takes over. Russian says until the medical team arrives. These are different endpoints. RCUK, Cardiac arrest, distinguishes arrival from taking over. St John Ambulance, What to do, also instructs continued monitoring.",
+          "resolution": "The Russian text of step 3 now says to continue until the medical staff take over."
+        },
+        {
+          "text": "Step 4 | language | medium | Russian narrows a possible hip fracture to «перелом шейки бедра». NHS Broken hip refers to a hip fracture generally and does not require the helper to identify the femoral neck. The Russian sentence can exclude other fractures near the hip.",
+          "resolution": "The Russian text of step 4 now says a break of the thigh bone at the joint, not only of its neck."
+        },
+        {
+          "text": "Step 4 | language | medium | English includes inability to walk or stand on the leg. Russian only says «на неё нельзя опереться». NHS Broken hip, Immediate action required, lists inability to walk or bear weight as separate indications. Replace the existing signs sentence.",
+          "resolution": "The Russian text of step 4 now says that the person cannot walk or put weight on the leg."
+        },
+        {
+          "text": "Step 4 | wording | low | Russian «верх ноги» is an imprecise anatomical description, and «боль здесь» depends on remembering several locations. NHS Broken hip, Symptoms and When and where to get medical help, identifies the upper leg and specifically requires urgent help for hip pain after a fall.",
+          "resolution": "The Russian text of step 4 names the thigh and repeats the hip joint in the sentence about mild pain."
+        },
+        {
+          "text": "Step 6 | harm | medium | The circulation instruction can be understood as waiting 15 minutes before the first check. It then gives only a tight bandage as a possible cause of abnormal circulation. St John Ambulance, What to do, checks sensation during initial care. Healthdirect, What should I do while waiting for the ambulance, requires subsequent checks every 15 minutes. A cold, discoloured or numb hand or foot could indicate impaired blood supply that needs prompt attention even without a tight bandage. Replace the final two sentences.",
+          "resolution": "Step 6 now tells the reader to check now and then at the interval, and to tell the emergency services if it gets worse."
+        },
+        {
+          "text": "Step 6 | wording | low | The joints 'above and below' have no stated reference point. The preceding sentences discuss a wound and a tourniquet. St John Ambulance, What to do, specifies the joints above and below the injured area.",
+          "resolution": "Step 6 now says the joints above and below the injury."
+        },
+        {
+          "text": "Step 7 | wording | low | Russian «пока нет отёка» can sound as though jewellery should only be removed if swelling has not started. St John Ambulance, What to do, says to remove constricting items as soon as possible. NHS Broken arm or wrist explains the risk of swelling.",
+          "resolution": "Step 7 now says to take the jewellery off as soon as possible, because the arm can swell."
+        },
+        {
+          "text": "Step 9 | wording | low | Russian «сломанную ногу не двигайте» is awkward. The source, NHS Broken leg, While you're waiting to get medical help, also applies when a fracture is only suspected.",
+          "resolution": "The Russian text of step 9 now says if the leg may be broken."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "91332b8bc5e68ca1",
+      "findings": [
+        {
+          "text": "Step 1 | harm | medium | Loss of consciousness was removed from the reasons to call an ambulance. A person who passed out, or who does not respond but breathes normally, is not covered in any step. healthdirect (Warning): call 000 'if the person is unconscious or if there may be a back, neck or head injury'. To make room, remove 'possible' forms: 'a wound on or near a break' is repeated in step 6.",
+          "resolution": "Step 1 now names loss of consciousness and a possible head, neck or back injury."
+        },
+        {
+          "text": "Step 2 | harm | medium | 'Do not move the person until the injury is supported' lets a reader move a person with a possible spine injury after an arm or leg is supported. No step says to leave such a person still. healthdirect: 'Do not move a person if you think they may have a spinal injury, unless they are in danger'. To make room, shorten 'Also call an ambulance for' to 'Call an ambulance for'.",
+          "resolution": "Step 2 starts with the rule for a possible spine injury."
+        },
+        {
+          "text": "Step 2 | wording | low | RU 'Не перемещайте ..., пока место травмы не закреплено, если нет опасности и дыханию ничто не мешает' has three negatives and is hard to understand when heard once.",
+          "resolution": "Step 2 was rewritten: first support the injury, then move the person."
+        },
+        {
+          "text": "Step 4 | wording | low | RU 'на неё нельзя опереться' can be heard as a prohibition and not as a sign. EN: 'the person cannot walk or stand on the leg'. NHS (broken hip): 'unable to walk or put weight on your leg'.",
+          "resolution": "The Russian text of step 4 now describes the sign: the person cannot walk or put weight on the leg."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "abeec9861a362727",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English says to call after a major accident. Russian says to call if the injury is serious, which requires the listener to judge its severity. Healthdirect, When should I call for an ambulance, explicitly lists a major accident as an independent reason to call. A serious injury may not be apparent yet.",
+          "resolution": "The Russian text of step 1 now says a major accident."
+        },
+        {
+          "text": "Step 2 | error | high | Both languages instruct the rescuer to move the person after supporting the injury. St John Ambulance, What to do, says not to move the casualty until the injury is secured. Healthdirect says to keep the person as still as possible. Securing the injury is a prerequisite for necessary movement, not an instruction to move. Unnecessary movement could worsen a fracture.",
+          "resolution": "Step 2 now says to move the person only if necessary, after the injury is supported."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "abeec9861a362727",
+      "findings": [
+        {
+          "text": "Step 4 | language | low | EN: \"Even mild hip pain after a fall needs urgent help.\" RU drops \"after a fall\" and says that any mild pain in this joint needs urgent help. Source: hip, When and where to get medical help (\"hip pain after a fall\").",
+          "resolution": "The Russian text of step 4 now says after a fall."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "f72b656cc6622602",
+      "findings": [
+        {
+          "text": "Step 2 | error | high | For injuries other than possible head, neck or back injuries, the instruction to support the injury first has no emergency exception. This could delay escape from immediate danger or CPR. St John Ambulance, What to do, step 4, says 'unless they are in immediate danger'. RCUK, Cervical spinal motion restriction, also gives airway opening priority. Replace the first two English sentences and the corresponding Russian instructions.",
+          "resolution": "Step 2 now says to support the injury first only if there is no danger and no need for CPR."
+        },
+        {
+          "text": "Step 4 | wording | low | The Russian phrase 'перелом бедра у сустава' does not identify which joint. The thigh bone also meets the knee. NHS, Broken hip, specifically describes the hip. Remove 'обычной' from the following sentence to make room.",
+          "resolution": "The Russian text of step 4 now names the hip joint."
+        },
+        {
+          "text": "Step 6 | harm | high | Uncertain whether listeners will distinguish a tight bandage from the tourniquet just mentioned. A tourniquet can make the hand or foot cold and change its colour. Loosening it could restart life-threatening bleeding. RCUK, Control of life-threatening bleeding, says 'Do not release the tourniquet.' Replace the last sentence and remove 'now and' and 'Сейчас и потом' from the preceding sentence only if necessary for space.",
+          "resolution": "Step 6 now says never to loosen a tourniquet."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "f72b656cc6622602",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "84c6f0e1b6200ea2",
+      "findings": [
+        {
+          "text": "Step 2 | language | medium | English requires only support before moving the person, while Russian requires securing the injury. St John Ambulance, What to do, steps 2 and 4, distinguishes holding the injury for support from securing it before moving the person. Manual support alone may allow the fracture to move during transport.",
+          "resolution": "The English text of step 2 now says to secure the injured part. The Russian exception now names the airway."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "84c6f0e1b6200ea2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "b27777bffdf29dcd",
+      "findings": [
+        {
+          "text": "Step 2 | harm | high | For injuries other than head, neck or back injuries, the instruction requires securing the fracture before moving the person even when movement is needed to open the airway. This can delay breathing. RCUK, Cervical spinal motion restriction, states that 'Airway opening, if required, always has priority over in-line immobilisation.' The previous text preserved this exception for all injuries. Replace the movement instructions for other injuries with the shorter sentences below.",
+          "resolution": "Step 2 now has the same exceptions for other injuries, with the airway."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "b27777bffdf29dcd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "552bac5ff463a72a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "552bac5ff463a72a",
       "findings": []
     }
   ],

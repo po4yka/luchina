@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "spine-injury",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
@@ -52,8 +52,8 @@
   "steps": [
     {
       "text": {
-        "en": "Ensure safety. Call an ambulance. Check for severe bleeding now and control it immediately as in the severe bleeding guide. Move the person only for danger, airway, CPR or bleeding control. If alert ask the person to keep the neck comfortably still. Do not force alignment. If unresponsive support the neck and check the airway. If face down and breathing is obstructed roll onto the back as one unit with help if available. Check breathing. If unresponsive and not breathing normally start CPR. Press firmly on an ordinary bleeding wound. Follow the dispatcher.",
-        "ru": "Убедитесь в безопасности. Вызовите скорую. Сразу проверьте, нет ли сильного кровотечения. Немедленно остановите его по карточке о кровотечении. Перемещайте только ради безопасности, проходимости дыхательных путей, СЛР или остановки крови. Человека в ясном сознании попросите держать шею неподвижно в удобном положении. Не выпрямляйте силой. При отсутствии реакции поддержите шею и проверьте проходимость дыхательных путей. Если человек лежит лицом вниз и дыханию что-то мешает, поверните на спину, удерживая голову и тело на одной линии, по возможности с помощниками. Проверьте дыхание. Если нет реакции и нормального дыхания, начните СЛР. Обычную кровоточащую рану сильно прижмите. Слушайте диспетчера."
+        "en": "Make sure it is safe for you. Call an ambulance. Move the person only to escape danger, to open the airway, to do CPR or to control bleeding. Ask a fully alert person to keep the neck still and comfortable. Do not force it straight. Stop severe bleeding now: card “Severe bleeding”. If the person does not respond, go to the next step at once.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Вызовите скорую. Перемещайте человека только ради спасения от опасности, открытия дыхательных путей, СЛР или остановки крови. Если он в ясном сознании, попросите держать шею неподвижно в удобном положении. Силой не выпрямляйте. Сильное кровотечение остановите сразу: карточка «Сильное кровотечение». Нет реакции — сразу переходите к следующему шагу."
       },
       "support": [
         {
@@ -87,8 +87,8 @@
     },
     {
       "text": {
-        "en": "Stabilise the neck during airway checks and throughout any turn. If unresponsive and face down, check the airway. To open it if necessary, roll the whole body onto the back with helpers if possible. Keep the neck aligned. If unresponsive and not breathing normally, start CPR immediately. Support the neck while checking the airway. An open airway takes priority. If unresponsive on the back if trained use a jaw thrust to open the airway with minimal neck movement. Follow the dispatcher. If untrained ask the dispatcher to guide you immediately. Do not wait to protect the airway.",
-        "ru": "Поддерживайте шею при проверке дыхательных путей и на протяжении всего поворота. Если человек без сознания лежит лицом вниз, проверьте дыхательные пути. Если нужно их открыть, поверните его всем телом на спину, лучше с помощниками. Держите шею на линии туловища. Если человек не реагирует и не дышит нормально, сразу начните СЛР. Проверяя дыхательные пути, поддерживайте шею. Прежде всего обеспечьте проходимость дыхательных путей. Если человек на спине и не реагирует, для открытия дыхательных путей если обучены, можно выдвинуть нижнюю челюсть, минимально двигая шею. Слушайте оператора. Если не обучены, сразу попросите диспетчера подсказать действия. Не откладывайте защиту дыхательных путей."
+        "en": "No response: the airway comes first. Support the neck and check the airway. If they lie face down and you must open the airway, roll the whole body onto the back, with help if possible, keeping the neck in line. If they are on their back, the airway is not open and you are trained, use a jaw thrust with little neck movement. If untrained, ask the dispatcher to guide you now.",
+        "ru": "Если человек не реагирует, главное — дыхательные пути. Поддерживая шею, проверьте их. Если он лежит лицом вниз и пути надо открыть, поверните всё тело на спину, по возможности с помощниками, держа шею на одной линии с туловищем. Если он лежит на спине, пути закрыты и вы обучены, выдвиньте ему нижнюю челюсть, почти не двигая шею. Не умеете — сразу попросите диспетчера подсказать."
       },
       "support": [
         {
@@ -111,8 +111,8 @@
     },
     {
       "text": {
-        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher. Continue CPR until professionals take over or direct stopping, normal breathing or response returns, or you are exhausted.",
-        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте диспетчера. Продолжайте СЛР до передачи помощи медикам, команды остановиться, восстановления нормального дыхания или реакции либо полного истощения сил."
+        "en": "Check response and breathing. If the person does not respond and does not breathe normally, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте диспетчера."
       },
       "support": [
         {
@@ -127,8 +127,8 @@
     },
     {
       "text": {
-        "en": "If unresponsive but breathing normally support the head and neck. Turn onto the side only if the airway will not stay open. Have a helper steady the head and neck if available. Do not wait for help to protect the airway. Keep head and spine aligned as far as possible and monitor breathing. Turn the head and body together. Recheck the airway immediately.",
-        "ru": "При отсутствии реакции и нормальном дыхании поддерживайте голову и шею. Поверните на бок только если не удаётся сохранить проходимость дыхательных путей. Если есть помощник, попросите его удерживать голову и шею. Не ждите помощи для защиты дыхательных путей. По возможности держите голову и позвоночник на одной линии и следите за дыханием. Поворачивайте голову вместе с телом. Сразу снова проверьте проходимость дыхательных путей."
+        "en": "No response but normal breathing: support the head and neck, with a helper if there is one. Do not turn the person if the airway stays open. If it will not stay open, turn them onto the side at once, even without a helper, with head and body together, in line. Then check the airway again and watch the breathing.",
+        "ru": "Нет реакции, но дыхание нормальное — поддерживайте голову и шею, по возможности с помощником. Пока дыхательные пути открыты, человека не поворачивайте. Если они не остаются открытыми, сразу поверните его на бок, даже без помощника. Поворачивайте голову и туловище вместе, на одной линии. Затем снова проверьте дыхательные пути и следите за дыханием."
       },
       "support": [
         {

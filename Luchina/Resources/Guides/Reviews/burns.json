@@ -1,5 +1,5 @@
 {
-  "content": "88f093623dd038bb",
+  "content": "5e42992f13ea940f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1022,6 +1022,245 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "88f093623dd038bb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "0eadef50b95f0de9",
+      "findings": [
+        {
+          "text": "Step 1 | first | high | The opening assumes a heat burn, although the card also covers electricity and chemicals. The electrical warning comes after the water instructions. A listener could approach a live casualty or start using water before hearing the warning. Better Health Channel, First aid for electric shock, says to check for danger and disconnect power before touching the person. NHS, Acid and chemical burns, says to protect yourself and brush off dry chemicals before rinsing. Move the existing electrical warning and chemical routing to the beginning. Remove the separate timer explanation to make room.",
+          "resolution": "Step 1 now says not to touch a live person and sends chemical and electrical cases to their step before the water instruction; this matches Better Health and the long text. The timer sentence was removed."
+        },
+        {
+          "text": "Step 1 | harm | high | The card gives an unconditional 20-minute cooling instruction before mentioning CPR. It never explicitly tells the user to call an ambulance for an unresponsive heat-burn casualty without another listed emergency sign. This can delay resuscitation or leave an unconscious person without emergency help. RCUK, Structured first aid assessment, prioritises responsiveness, and Cardiac arrest says to call 999. Move the existing CPR sentence before cooling and replace it with the following. Remove the separate timer explanation.",
+          "resolution": "The CPR sentence in step 1 now comes before cooling and says to call an ambulance (RCUK). A separate response check sentence was not added."
+        },
+        {
+          "text": "Step 1 | wording | medium | The instruction can sound as if the user should finish the 20-minute timer before opening the next step. Step 2 correctly says to remove nearby items during cooling, but the listener may reach it too late to remove jewellery before swelling. SJA, What to do, step 2, says to remove jewellery or clothing before swelling. Replace the timer explanation.",
+          "resolution": "Step 1 now ends with 'Continue to the next step while cooling', so jewellery removal in step 2 is reached early (SJA step 2)."
+        },
+        {
+          "text": "Step 1 | wording | low | The bottled-water alternative loses the temperature qualifier. NHS, What to do if you have a burn or scald, specifies cool bottled water. The Russian phrase «Нет крана» also describes the absence of a tap rather than the absence of running water.",
+          "resolution": "Step 1 now says cool bottled water and no running water (NHS)."
+        },
+        {
+          "text": "Step 1 | error | low | uncertain: the supplied sources disagree on cooling duration. NHS specifies 20 minutes within 3 hours, SJA says at least 20 minutes or until pain improves, and nidirect, Treating burns and scalds, specifies 30 minutes. The card follows NHS and SJA. There is no demonstrated numerical error against those sources, but the nidirect citation does not support the same duration.",
+          "resolution": "No change. The card follows NHS and SJA for the cooling time, as the finding itself confirms; a placeholder value is not changed here."
+        },
+        {
+          "text": "Step 3 | harm | high | The eye instruction says to rinse while opening another card, then assigns the only stated duration to skin. A listener can stop rinsing the eye as soon as the other card opens. Continued chemical exposure can damage the eye. MedlinePlus, Chemical in the eye, says to flush immediately and continue for at least 15 minutes. NHS, Acid and chemical burns, gives about an hour for the affected area without distinguishing eyes. The exact preferred eye duration is uncertain because the other card is unavailable. State at least the explicit eye-specific minimum. Remove «For chemical burns only» and shorten the card title reference.",
+          "resolution": "Step 3 now applies the rinsing time to eye and skin, as long step 3 does, and keeps rinsing while the eye card opens. The new shorter minimum from MedlinePlus is not added, because the longer time is more cautious."
+        },
+        {
+          "text": "Step 3 | language | medium | English specifies cool or lukewarm running water for skin. Russian says only «прохладной водой», omitting both the flow and the lukewarm alternative. NHS, First aid for an acid or chemical burn, specifies cool or lukewarm running water or pouring large amounts of water. A small amount of still water may leave chemical on the skin. Remove the awkward «С кожи» before the clothing instruction.",
+          "resolution": "Russian step 3 now says cool or lukewarm running water and the unnatural clothing phrase was rewritten."
+        },
+        {
+          "text": "Step 3 | wording | low | «Берегитесь вещества» does not clearly tell the helper what to avoid. «До передачи медикам» leaves the object of the handover unclear, and «Нужна больница» is unnatural. NHS, First aid and Treatment for an acid or chemical burn, requires protection from the chemical and hospital assessment.",
+          "resolution": "Russian step 3 now says not to touch the substance, to rinse until medics arrive, and that a hospital is needed."
+        },
+        {
+          "text": "Step 4 | language | high | The English sitting instruction is restricted to an alert person with a heat burn. Russian omits the heat restriction and uses «в сознании», which includes people who are not fully alert. The same step covers electrical burns and possible falls. Sitting up someone with a suspected spinal injury can worsen it. nidirect places this advice under heat burns, and Better Health Channel, Treating burns, warns against moving someone who fell from a height. Shorten «Не садитесь за руль сами» to «Не садитесь за руль».",
+          "resolution": "The sitting sentence in step 4 now puts the heat burn condition first in both languages and requires full alertness."
+        },
+        {
+          "text": "Step 4 | wording | low | «Вызовите и при ожоге больше кисти пострадавшего, глубоком, белом, обугленном» is awkward aloud. The separate criteria can sound cumulative. nidirect, When to get medical attention, lists large or deep burns and white or charred skin of any size as independent indications.",
+          "resolution": "The Russian call criteria in step 4 were split so they read as independent reasons to call (nidirect)."
+        },
+        {
+          "text": "Step 5 | harm | high | The electrical branch goes from calling for help to cooling an alert person. It never tells the user to check responsiveness and breathing once power is isolated, or how to protect an unresponsive, normally breathing casualty after a possible fall. Step 1 mentions CPR but does not direct an assessment. An electrical arrest or obstructed airway could be missed, and moving a fallen casualty could worsen spinal injury. Healthdirect, First aid for an electric shock or burn, requires checking consciousness and breathing when safe. Better Health Channel, Treating burns, warns about falls. Replace the final two sentences with the assessment and fall instruction, and shorten the opening label and cooling sentence.",
+          "resolution": "Step 5 now says to start CPR when safe if there is no response and no normal breathing. Fall movement rules stay with the spine card; step 5 asks to report the fall."
+        },
+        {
+          "text": "Step 5 | language | medium | English says to report fainting, heartbeat or breathing changes, or a fall. Russian says «Скажите ему», referring to the doctor mentioned immediately before it. This can postpone reporting emergency signs until a later medical visit. «Сбои сердца, дыхания» is also unclear. Healthdirect, When should I call an ambulance, identifies even brief loss of consciousness, abnormal breathing or heartbeat and a fall as ambulance indications. Combine this with the existing emergency call sentence.",
+          "resolution": "Step 5 now puts the fainting, heartbeat, breathing and fall report into the emergency call sentence (Healthdirect)."
+        },
+        {
+          "text": "Step 5 | wording | low | «Не подходите к высокому напряжению» is an unnatural instruction about an abstract quantity. The electrical hazard is the live source or line. nidirect, Electrical burns, says never to approach a person connected to a high-voltage source. Better Health Channel, Fallen powerlines, also includes objects touching a line.",
+          "resolution": "Russian step 5 now names high-voltage equipment and fallen wires as the hazards."
+        },
+        {
+          "text": "Step 6 | wording | medium | In English, «except on the face» is buried between the cooling condition and the action. Russian gives the facial exception only after telling the listener to cover the burn. Someone acting immediately could put film over the face. The exception is explicit in the supplied long step 6, although its exact source basis is uncertain because the supplied NHS and SJA covering passages do not mention it. Put the existing exception first.",
+          "resolution": "Step 6 now puts the face exception first in both languages."
+        },
+        {
+          "text": "Step 7 | wording | low | «Растительное, сливочное или любое другое масло и жир» is grammatically awkward and difficult to parse aloud. NHS, Things you can do while burns heal, excludes creams, oils and butter. SJA also excludes gels.",
+          "resolution": "Step 7 now has a simple list of creams, gels, oils and other fats in both languages."
+        },
+        {
+          "text": "Step 8 | wording | low | «Ожог требует медицинской помощи у ребёнка» is unnatural Russian. «Это, например, болезни» has an unclear antecedent. nidirect, People at greater risk, lists the age groups, pregnancy, medical conditions and immune-system problems separately. Retain the exact age limits.",
+          "resolution": "Russian step 8 was rewritten as a natural list with the same age limits and conditions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "0eadef50b95f0de9",
+      "findings": [
+        {
+          "text": "Step 1 | harm | medium | Uncertain. The warning 'Do not touch anyone in contact with electricity' is the seventh sentence, after the instruction to cool the burn with water. Better Health: 'Do not touch the person until you are sure power is turned off', 'water conducts electricity'. The scope includes electrical burns, so a helper who acts sentence by sentence can touch or wet a person who is still live. Fix: move this sentence to the second place; no extra words.",
+          "resolution": "The warning about a live person is now the second sentence of step 1 (Better Health)."
+        },
+        {
+          "text": "Step 1 | wording | low | 'При химикате или электричестве откройте нужный шаг' is not natural Russian.",
+          "resolution": "Step 1 now says in Russian: if the burn is chemical or electrical, open the needed step."
+        },
+        {
+          "text": "Step 3 | language | low | Russian 'Глаз сразу промывайте' has no condition; English says 'a splashed eye'.",
+          "resolution": "Russian step 3 now has the condition: if the substance got into an eye."
+        },
+        {
+          "text": "Step 3 | language | low | English 'cool or lukewarm running water'; Russian only 'прохладной водой'. NHS chemical burns: 'cool or lukewarm running water'. One hour of cold water can chill a person, above all a child. 'Running' is also missing.",
+          "resolution": "Russian step 3 now says cool or lukewarm running water (NHS chemical burns)."
+        },
+        {
+          "text": "Step 5 | language | low | English says 'When safe' before cooling; Russian does not. The earlier sentence 'Не трогайте человека, пока ток не отключён' limits the risk.",
+          "resolution": "Russian step 5 now says 'when safe' before the check and cooling."
+        },
+        {
+          "text": "Step 5 | wording | low | 'Скажите ему про обморок, сбои сердца, дыхания, падение' is a broken list, and 'ему' can be heard as the injured person.",
+          "resolution": "The broken Russian list in step 5 is now a report to the emergency service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "a1df5e9d280b37a4",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | Both languages tell the listener to move away, which can leave the injured person exposed to heat. NI Direct, Treating burns and scalds, says to “immediately get the person away from the heat source to stop the burning”.",
+          "resolution": "Step 1 now says to get the person away from the heat if it is safe."
+        },
+        {
+          "text": "Step 1 | harm | high | The CPR instruction comes before the electrical safety step. A rescuer may approach a fallen line or start CPR before power is disconnected. Better Health Channel, First aid for electric shock, says “Do not touch the person until you are sure power is turned off”. Its Fallen powerlines section also warns against standing near them. Move the electrical instruction before CPR and replace the existing combined chemical and electrical instruction.",
+          "resolution": "Step 1 now gives the electrical rule before CPR and says not to go near."
+        },
+        {
+          "text": "Step 1 | error | medium | The three-hour window is retained but the instruction to start immediately is lost. A listener could wait. NHS, Burns and scalds, says “Do this as soon as possible, within 3 hours of it happening”. St John Ambulance also says to start cooling as quickly as possible. Remove “Continue to the next step while cooling” if space is needed for this and the safety correction.",
+          "resolution": "Step 1 now says to start cooling at once."
+        },
+        {
+          "text": "Step 3 | language | medium | Russian says to rinse both the eye and skin and permits stopping when medical staff arrive. English specifies the affected site and when medical staff take over. Arrival alone does not mean treatment has started. NHS, Acid and chemical burns, says to rinse “the affected area” for “about 1 hour”. The previous text also specified transfer of care. Replace the current duration sentence and shorten “Только при химическом ожоге” to “Химический ожог”.",
+          "resolution": "The Russian text of step 3 now says the eye or the skin, until the medical staff take over."
+        },
+        {
+          "text": "Step 3 | wording | low | “С кожи снимите загрязнённую одежду” is unnatural Russian and obscures the sequence for skin exposure. NHS, Acid and chemical burns, specifies removing contaminated clothing and then brushing dry chemicals off the skin.",
+          "resolution": "The Russian text of step 3 now says if the chemical is on the skin."
+        },
+        {
+          "text": "Step 5 | language | high | Russian drops the household-power restriction and replaces the explicit requirement to wait until power is off with “не трогайте человека под током”. NI Direct, Electrical burns, limits switching off the supply to low voltage and says “Never approach a person connected to a high-voltage source”. Replace the opening two sentences.",
+          "resolution": "The Russian text of step 5 now says to wait until the power is off and to switch off only household power."
+        },
+        {
+          "text": "Step 5 | language | medium | Russian specifies only water, whereas English requires cool running water. Better Health Channel, Treating burns, says “Cool the burn area with cool running water for 20 minutes”. The Russian heat-burn instruction in step 1 does not cover electrical burns. Shorten “Человеку в сознании с нормальным дыханием” to “При ясном сознании и нормальном дыхании”.",
+          "resolution": "The Russian text of step 5 now says cool running water and an alert person."
+        },
+        {
+          "text": "Step 5 | language | medium | “Перебоях сердца или дыхания” suggests interruptions or irregularity and can exclude a sustained fast or slow rate. English asks for any change. Healthdirect, When should I call an ambulance, includes very fast or slow breathing and heartbeat. Replace the existing reporting sentence.",
+          "resolution": "The Russian text of step 5 now says changes of heartbeat or breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "a1df5e9d280b37a4",
+      "findings": [
+        {
+          "text": "Step 5 | language | low | English says to cool the electrical burn under 'cool running water'. Russian says only 'охлаждайте ожог водой' (with water), so a listener who jumped here from step 1 does not hear that the water must be cool and running. Source nhs: 'Hold the burn or scald under cool running water for 20 minutes'; bhc: 'Cool the burn area with cool running water for 20 minutes'. The Russian fix adds two words; remove 'даже' and 'затем' from the same step.",
+          "resolution": "The Russian text of step 5 now says cool running water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "0e37f96f69ff4b5b",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The only instruction to call for an unresponsive person requires abnormal breathing too. With a small heat burn and unconsciousness despite normal breathing, a helper could continue cooling without calling. No other step covers this case. SJA, Recovery position, lines 14 and 30, requires emergency help for an unresponsive person who is breathing. Replace the existing CPR sentence.",
+          "resolution": "Step 1 now says to call for a person who does not respond, also if the breathing is normal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "0e37f96f69ff4b5b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "3c2e1ba99cb05462",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "3c2e1ba99cb05462",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "674be18618ab38ed",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | The timer instruction to stop cooling immediately if a child shivers introduces an exception to the stated minimum cooling time. NHS says to cool for 20 minutes, and nidirect says to keep the person warm. Neither gives shivering as a stopping condition. It is uncertain whether this exception is medically justified from the supplied sources.",
+          "resolution": "No source of the card supports the instruction to stop cooling when a child shivers. The timer text now only says to count from the start of cooling and to keep the rest of the body warm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "674be18618ab38ed",
+      "findings": [
+        {
+          "text": "Step 1 | error | low | Uncertain. Timer action of step 1: 'If a child shivers, stop cooling immediately' / 'Если ребёнок дрожит, сразу прекратите охлаждение'. None of the supplied burn sources (nhs, sja, nidirect, hd, bhc) has this stop rule: a search for 'shiver' finds nothing in them. They say to cool for 20 minutes (nhs: 'Hold the burn or scald under cool running water for 20 minutes'; sja: 'at least 20 minutes or until the pain feels better') and to keep the person warm (nidirect). The precaution against chilling a child is plausible, and English and Russian agree, so this is a missing source and not a proven error. Add a source for the rule, or remove the sentence.",
+          "resolution": "The timer text no longer has this instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "5e42992f13ea940f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "5e42992f13ea940f",
       "findings": []
     }
   ],

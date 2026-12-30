@@ -8,7 +8,7 @@ private extension SceneDrawing {
         riverTorso(body, gaze: 0.094)
         for side: Float in [-1, 1] {
             let beat = sin(t * 4.2 * .pi) * side
-            riverKick(body, side, beat: beat * side)
+            riverKick(body, side, beat: beat * side, feetUp: true)
             let hand = body.at(side * (0.753 + 0.075 * beat), 0.266 + 0.211 * beat, -0.065)
             riverReach(body, side, hand, direction: body.frame.act([-side, 0, 0]),
                        palm: body.frame.act([0, 0, -1]))

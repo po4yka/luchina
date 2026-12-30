@@ -1,5 +1,5 @@
 {
-  "content": "82f3f7724708f87c",
+  "content": "1815695412850811",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -750,6 +750,527 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "82f3f7724708f87c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "35fdd9b930296f8a",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 10 | contradiction | high | Для взрослого после утопления исходный шаг предписывает: «Если можете, чередуйте 30 нажатий и 2 вдоха». В cpr-adult на шаге 6 сказано: «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов». Необученный спасатель, способный делать вдохи и уже выполнивший начальные вдохи, может прекратить искусственное дыхание, усугубив нехватку кислорода у пострадавшего.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "35fdd9b930296f8a",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 10 | contradiction | low | Button \"Chest compressions for an adult\". For the same drowned adult, the two cards tell an untrained but able helper different things about rescue breaths. This card, step 10: \"If you can, alternate 30 compressions with 2 breaths.\" / «Если можете, чередуйте 30 нажатий и 2 вдоха.» The target card, step 6, which the reader reaches two screens after the button: \"If you are not trained to give rescue breaths, or you cannot or do not want to give them, continue compressions without pauses for breaths.\" / «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов.» Harm: a helper without training who could give breaths stops giving them, although cardiac arrest after drowning is caused by lack of oxygen. Severity is low because step 4 itself and the compressions are correct and compression-only CPR is still useful help.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "481e87a6d918b25e",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: The failed-call fallback assumes another person is available. London Fire Brigade also advises going to get help if necessary when a lone witness cannot call or attract help.",
+          "resolution": "Step 1 now includes going for help if shouting fails, as in London Fire Brigade, Another person or pet needs rescuing from the water."
+        },
+        {
+          "text": "Step 1, RU choice: “Человек скрылся под водой” excludes loss of sight without confirmed submersion. London Fire Brigade advises watching the last known position whenever the person disappears.",
+          "resolution": "Both choices now cover losing sight for any reason. London Fire Brigade uses the last known position."
+        },
+        {
+          "text": "Step 2, EN/RU text and speech: The supplied ice passages do not instruct the person to push broken ice aside towards shore. Minnesota DNR directs them back towards the ice they came from. Both speech versions also drop the condition that the edge keeps breaking.",
+          "resolution": "Cheshire, If you fall through the ice, gives this alternative for ice that keeps breaking. Both speech versions now retain the condition after the turn back."
+        },
+        {
+          "text": "Step 2, EN/RU: The instructions end when the person slides onto the ice. Cheshire and Minnesota DNR advise remaining flat and moving or rolling away from the hole. Neither choice covers someone who has climbed onto the ice but has not reached the bank.",
+          "resolution": "Step 2 includes rolling away and staying flat to shore. The bank choice leads to step 6. See Minnesota DNR, If you fall through the ice, and Cheshire, Ice safety."
+        },
+        {
+          "text": "Steps 2–3, EN/RU choices: There is no clear route for a person within reach who cannot grip a pole. Minnesota DNR identifies loss of grip from cold, and Cheshire recommends throwing flotation to support the head.",
+          "resolution": "Both choices now offer flotation if the person cannot grip, as in Cheshire, Throw."
+        },
+        {
+          "text": "Step 3, EN speech: “Let go if you are pulled in” can delay release. Minnesota DNR says to release the object when the person starts pulling the rescuer in.",
+          "resolution": "Step 3 now says to release at the first pull towards water, in both languages and speech, as in Cheshire, Reach."
+        },
+        {
+          "text": "Steps 4–5, EN/RU text and speech: The cited Cheshire ice passage mentions a throw line but does not describe the bag, chest placement or pulling technique. Those details appear in Cheshire’s separate water-emergency passage. Minnesota DNR gives different ice-specific rope instructions. The card does not establish which technique applies.",
+          "resolution": "Cheshire, Ice safety, Throw, explicitly gives the throw bag technique. Step 4 names the bag, preparation and grip. Step 5 gives the low pull from land. No loose rope technique is mixed in."
+        },
+        {
+          "text": "Step 5, RU text and speech: “Не вставайте” assumes the rescuer is already down. The direct route through step 4 never tells them to get low before pulling.",
+          "resolution": "Step 5 now gives the low starting position on every route, as in Cheshire, Throw."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: Mandatory immediate hospital assessment for everyone who falls through ice is unsupported by the supplied Cheshire ice passage. The Minnesota excerpt also does not establish this universal requirement.",
+          "resolution": "The final instruction in Cheshire, If you fall through the ice, calls for an immediate hospital check once safe."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: “Start resuscitation” omits the drowning-specific five initial rescue breaths when able, followed by CPR, and the use of an available AED after drying the chest. RCUK specifies these actions. The follow-up link is conditional.",
+          "resolution": "Step 6 now includes opening the airway, the single initial set of rescue breaths, compressions and drying the chest before defibrillation. RCUK, Drowning and basic life support, support the sequence and compression-only fallback."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: No action is given for an unresponsive person breathing normally or for preventing further cooling. RCUK advises airway protection, appropriate recovery positioning when trauma is absent, monitoring, wind protection and dry insulation.",
+          "resolution": "Step 6 adds airway protection, recovery position only without trauma and monitoring as in RCUK, Recovery position and paediatric basic life support. Wind protection and dry layers follow RCUK, Prevention of hypothermia."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "481e87a6d918b25e",
+      "findings": [
+        {
+          "text": "Step 6, English and Russian: For an unresponsive person without normal breathing, the instruction moves directly to resuscitation and omits the five initial rescue breaths specified for drowning by the cited Resuscitation Council UK passage.",
+          "resolution": "Step 6 now includes the RCUK initial rescue breaths and the transition to compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c27412b57b27821a",
+      "findings": [
+        {
+          "text": "Step 4, EN speech: It omits the text's instruction to grab the rope, not the bag; the Cheshire Fire ice-safety passage explicitly distinguishes the rope from the bag, so a listener may grab the wrong part.",
+          "resolution": "Speech now uses the full step, including the Cheshire warning to take the rope instead of the bag."
+        },
+        {
+          "text": "Step 4, RU speech: It omits the text's instruction to take the rope, not the bag; the Cheshire Fire ice-safety passage explicitly distinguishes the rope from the bag, so a listener may grab the wrong part.",
+          "resolution": "Speech now uses the full step, including the Cheshire warning to take the rope instead of the bag."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fddd35c1f93ec8cf",
+      "findings": [
+        {
+          "text": "Step 2: The fallback instruction for someone unable to get out says only to float on their back. The cited Cheshire passage specifies keeping the airways clear, pushing the stomach up, extending the limbs, and moving hands and feet to stay afloat. Omitting those actions leaves the trapped-person branch materially underspecified.",
+          "resolution": "Added the airway, stomach and limb cues from Cheshire Ice safety to both languages and to the spoken instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d828295098465817",
+      "findings": [
+        {
+          "text": "Step 2: The cited ice passages support controlling breathing, turning back, kicking onto solid ice and lying flat, but they do not support pushing broken ice aside or floating on the back with limbs spread and moving gently. The DNR passage also says to keep winter clothing on and use ice picks for traction; omitting both removes material cold-water survival guidance.",
+          "resolution": "Cheshire Ice safety explicitly supports moving broken ice aside and floating with the face clear, arms and legs spread. Added the Minnesota DNR clothing and ice pick cues."
+        },
+        {
+          "text": "Step 2: “If trapped” is ambiguous and can sound like the person is trapped under the ice; the following floating advice may not fit that situation. Clarify the condition before giving the action.",
+          "resolution": "Step 2 now specifies a person at the surface who cannot climb out."
+        },
+        {
+          "text": "Steps 3 and 5: “Wait for help before lifting them out” conflicts with the cited RCUK drowning passage, which says to retrieve the person to land or a rescue boat as soon as possible. This delay could prolong submersion; give the safe retrieval action for a shore rescuer instead.",
+          "resolution": "Cheshire instructs witnesses on the bank to wait for assistance before lifting. RCUK specifies rapid retrieval for trained rescuers. The witness pulls to safety immediately and avoids a solo lift."
+        },
+        {
+          "text": "Step 5 (Russian): “когда оба крепко держите верёвку” is unclear and grammatically awkward; it does not clearly state whose two grips must be secure.",
+          "resolution": "Step 5 now names both the helper and the person in the water."
+        },
+        {
+          "text": "Speech: Steps 2 and 4 have no speech field, so the app reads their full text. Step 2 becomes a long shouted script with several conditional actions; split or shorten the spoken instructions while retaining the immediate survival actions.",
+          "resolution": "The spoken fallback is now a separate sentence about the person at the surface. The throw instruction uses the full wording to preserve the rope warning."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2dab77566590cb15",
+      "findings": [
+        {
+          "text": "Step 2: “Turn back” does not say to turn toward the direction the person came from, and “Arms on firm ice” is unclear as a shouted instruction. The cited ice guidance says to turn toward the direction of entry and place hands and arms on unbroken ice.",
+          "resolution": "The witness now tells the person to face the direction of entry and put both arms on unbroken ice."
+        },
+        {
+          "text": "Step 2: “Roll away and stay flat to shore” is awkward and can sound like rolling all the way to shore; the source says to lie flat and move toward the nearest bank after getting onto ice.",
+          "resolution": "The instruction separates rolling away from the hole and moving flat to the nearest bank."
+        },
+        {
+          "text": "Step 2 speech: it omits “stay flat” while moving to shore and shortens “firm ice” to “ice,” losing two useful safety details present in the text.",
+          "resolution": "The reader now speaks the full instruction in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2bd137a38e5e60ef",
+      "findings": [
+        {
+          "text": "Step 1 says to call emergency services but gives no region-specific number or direct route to the app's regional emergency-call guide. In a time-critical rescue, this leaves the witness to find or recall the local number; link the regional call guide or include the verified local number.",
+          "resolution": "The app already shows CallItem on each step, with a direct call or service menu for the selected region. EmergencyCall also follows the instruction. A fixed number in the text could be wrong in another region. The interface test checks the regional call without making a call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2bd137a38e5e60ef",
+      "findings": [
+        {
+          "text": "Step 6, EN and RU, text and speech: the hypothermia advice says to shelter the person and cover them with dry layers, but never says to remove wet clothing. The cited RCUK 'Prevention of hypothermia' passage says to gently remove wet clothing and replace it with dry garments to prevent further cooling. Someone pulled from an ice hole is soaked, so a reader could simply cover the wet clothes. The ice-self-rescue card does include changing into dry clothes.",
+          "resolution": "The normal breathing branch now includes sheltered, gentle replacement of wet clothing when dry clothes are available."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c384495291d5e4bd",
+      "findings": [
+        {
+          "text": "Steps 1–5, EN/RU: There is no inline instruction to keep watching the last visible spot if the person disappears. London Fire Brigade specifically requires this to guide rescuers. The separate submerged-person guide may be unavailable.",
+          "resolution": "Step 1 keeps the last seen point in view."
+        },
+        {
+          "text": "Step 2, EN/RU: The instructions to face the approach route and move toward the nearest bank omit the strong-current exception. EMERCOM advises avoiding the side where water flows under the ice and climbing out against the current or sideways.",
+          "resolution": "The strong current exception now precedes the ordinary direction."
+        },
+        {
+          "text": "Steps 2–5, EN/RU: A visible but unresponsive person is routed through grip and throwing instructions. Immediate notification of lost responsiveness appears only in step 5, and the pole branch can bypass it entirely. RCUK limits cooperative reaching to responsive people and calls for immediate action on unresponsiveness.",
+          "resolution": "Report loss of response at once. Only the responsive branch offers the pole."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: Breathing is assessed before opening the airway. The paediatric guidance requires opening the airway first and assessing breathing for no more than 10 seconds. The card also omits that gasping is abnormal and doubt should trigger CPR.",
+          "resolution": "Open the airway before checking breathing. The paediatric source gives the upper time limit. Gasping and doubt trigger CPR."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: The instruction to start compressions after five breaths omits continued CPR with ventilations when possible, dispatcher guidance and when to stop. RCUK specifies continued CPR until signs of life or professional takeover, with 30:2 for ordinary bystanders and 15:2 for those specifically trained in paediatric BLS.",
+          "resolution": "Continue CPR with breaths if possible until signs of life or handover. Follow dispatcher guidance. Age and training dependent ratios stay in the linked CPR instructions."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: «Already attempted» and «Уже пробовали» do not specify what was attempted or how many breaths were given. They can be read as permission to abandon the five initial breaths after a single attempt. The supplied drowning guidance calls for five on land when indicated.",
+          "resolution": "The exception now explicitly refers to the initial breaths."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: Drying the chest is the only AED instruction. RCUK also calls for prompt application and following the device prompts, with CPR continuing as directed.",
+          "resolution": "Send another person for a defibrillator and follow the prompts after drying the chest."
+        },
+        {
+          "text": "Step 6, EN/RU: Cold-ground insulation is missing from the hypothermia precautions. RCUK explicitly recommends placing insulation beneath the casualty as well as covering them.",
+          "resolution": "Insulate above and below."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c384495291d5e4bd",
+      "findings": [
+        {
+          "text": "Step 6, EN and RU, text and speech: the CPR instruction stops at 'then chest compressions'. It does not say to continue until there are signs of life or help takes over, and gives no compression rate or compression-to-breath ratio. The RCUK drowning passage says to begin standard CPR and continue CPR and AED use until signs of life or handover. The paediatric and St John passages give 100-120 per minute and 30:2. At minimum, add the instruction to continue.",
+          "resolution": "Continue CPR with breaths if possible until signs of life or handover. Follow dispatcher guidance. Age and training dependent ratios stay in the linked CPR instructions."
+        },
+        {
+          "text": "Step 6, EN and RU, text and speech: the defibrillator is mentioned only as 'dry the chest before using'. The card never tells the user to send someone for one. The RCUK adult passage says an AED should be located, retrieved and used as early as possible, and St John says to ask a helper to bring one.",
+          "resolution": "Send another person for a defibrillator and follow the prompts after drying the chest."
+        },
+        {
+          "text": "Step 6, EN and RU, text and speech: the warming advice omits insulation from the ground. The RCUK hypothermia passage lists placing blankets or pads between the person and the cold ground as a separate measure. This matters for someone lying on a frozen bank, and covering them with dry layers does not address it.",
+          "resolution": "Insulate above and below."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7621a4c9c0e6322a",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU: The response choice gates all flotation instructions before the witness is told to shout to the person. A visible person who does not respond has no route to the shore-based flotation advice supported by Cheshire Fire and London Fire Brigade.",
+          "resolution": "Call out first. The visible-person path now includes a person who cannot answer."
+        },
+        {
+          "text": "Step 1, EN/RU: The out-of-water choice depends entirely on after-drowning being available. If unavailable, choices replace Next and the witness cannot directly reach step 6. The choice also bypasses the ice-specific immediate hospital assessment instruction.",
+          "resolution": "The choice now goes to local step 6, including the assessment and medical follow-up."
+        },
+        {
+          "text": "Step 2, EN/RU: The instruction to move to the nearest bank follows Cheshire guidance but omits the conflicting EMERCOM instruction to crawl back along one's own tracks. Minnesota DNR identifies the approach direction as probably the strongest ice. The nearest bank may require crossing unfamiliar ice.",
+          "resolution": "Return along the approach if safe. Preserve the strong current exception."
+        },
+        {
+          "text": "Steps 3 and 5, EN/RU: The card directs the witness to work from the bank without warning that its edge may be unstable, slippery or concealed. Cheshire specifically warns about these hazards, and step 5 omits even step 3's solid-ground condition.",
+          "resolution": "Both steps require stable ground away from a hazardous edge."
+        },
+        {
+          "text": "Step 3, EN/RU: After releasing the pole because the witness is being pulled in, neither choice necessarily applies if the person remains within reach and can grip. Minnesota DNR explicitly advises releasing and starting over.",
+          "resolution": "The alternative now includes failed and unsafe attempts."
+        },
+        {
+          "text": "Step 6, EN/RU: The instruction to skip initial breaths if already attempted does not distinguish attempts on land from breaths given in the water. RCUK specifies reassessment and five initial breaths on land if the person remains unresponsive and not breathing.",
+          "resolution": "Only previous attempts on land count."
+        },
+        {
+          "text": "Step 6, EN/RU: The card gives no practical instructions for opening the airway, checking airflow or delivering effective rescue breaths. St John Ambulance and RCUK describe airway positioning, a seal and visible chest rise, with age-specific techniques for infants.",
+          "resolution": "Check airflow and chest movement. Keep age-specific technique in the linked assessment and CPR guides."
+        },
+        {
+          "text": "Step 6, EN/RU: The CPR instructions omit compression placement, rate and the compression-to-breath sequence. St John Ambulance specifies 100–120 compressions per minute and 30 compressions followed by two breaths. RCUK also distinguishes paediatric techniques and specifically trained rescuers.",
+          "resolution": "The linked after-drowning guide covers the compression sequence and connects to the reviewed adult and child techniques. The witness step retains immediate CPR and dispatcher guidance."
+        },
+        {
+          "text": "Step 6, RU: «Нет реакции и признаков травмы — поверните на бок» gives a standalone instruction without explicitly requiring normal breathing and substitutes absence of injury signs for absence of suspected injury. RCUK excludes agonal breathing and trauma from recovery positioning.",
+          "resolution": "Both languages now explicitly require normal breathing, no response and no suspected injury."
+        },
+        {
+          "text": "Step 6, EN/RU: The card does not tell a lone rescuer to use speakerphone and stay with the casualty instead of leaving to find an AED. St John Ambulance explicitly gives both safeguards.",
+          "resolution": "Use speakerphone when possible, stay and send another person for the device."
+        },
+        {
+          "text": "Step 6, EN/RU: After vomiting, the instructions end at turning the person and clearing the airway. They do not direct the witness to reassess breathing and resume CPR if necessary, as supported by St John Ambulance and RCUK.",
+          "resolution": "Recheck breathing after clearing the airway. Resume CPR if required."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7621a4c9c0e6322a",
+      "findings": [
+        {
+          "text": "Step 2, English: \"If ice breaks, tell them to push pieces aside slowly towards shore\" attaches \"slowly towards shore\" to the ice pieces and never clearly tells the person to move to shore. Cheshire Fire says to push broken ice aside and make your way slowly to the shore. The Russian conveys the movement correctly, so the two languages also differ.",
+          "resolution": "The instruction separates moving the ice from moving towards shore."
+        },
+        {
+          "text": "Step 6, Russian: \"Нет реакции и признаков травмы — поверните на бок\" requires an absence of signs of injury, while the English says \"without suspected injury\". RCUK says not to use the recovery position in trauma and bases suspicion of cervical spine injury on mechanism, not only visible signs. The Russian wording could lead to turning someone whose injury is suspected but not visible. Use wording equivalent to \"нет подозрения на травму\".",
+          "resolution": "The Russian recovery position now requires normal breathing and no suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ba8978cecbaeda13",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU: The instruction to go for help if nobody responds also applies when a child is already out of the water. Paediatric life support specifies one minute of CPR before a lone rescuer without a phone leaves to seek help.",
+          "resolution": "Leaving for help only applies while the person is still in the water. The onshore path starts the assessment and links to age-specific help."
+        },
+        {
+          "text": "Steps 1 and 3, EN/RU: The choices for someone who is out of the water lead directly to land-based care in step 6, even if the person is still on the ice. This bypasses the instruction to stay flat and move away from the hole toward shore. Cheshire explicitly warns witnesses to stay off the ice.",
+          "resolution": "Only a person on shore goes straight to land-based care. Someone still on ice gets low escape instructions."
+        },
+        {
+          "text": "Step 6, EN/RU: The instruction to start compressions immediately if breaths were already attempted or are impossible does not explicitly retain the condition that the person is unresponsive and not breathing normally. This can override the preceding breathing assessment.",
+          "resolution": "The condition for immediate compressions is explicit even if breaths were already attempted or cannot be given."
+        },
+        {
+          "text": "Step 6, EN/RU: The recovery-position instruction requires complete unresponsiveness. RCUK also recommends it for people with reduced responsiveness who do not need CPR and have no suspected trauma.",
+          "resolution": "Include reduced responsiveness. Keep the requirements for normal breathing and no suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ba8978cecbaeda13",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c4fa79ef12ac63a5",
+      "findings": [
+        {
+          "text": "Steps 1 and 6, EN/RU: The no-phone fallback covers only someone still in the water. Once on shore, a lone rescuer without a connection or help is told to stay with the casualty. Adult BLS requires leaving briefly to summon help if nobody will come. Paediatric BLS specifies one minute of CPR before leaving to seek help.",
+          "resolution": "The onshore path now covers a lone helper without a phone. The paediatric exception specifies CPR before leaving for help."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c4fa79ef12ac63a5",
+      "findings": [
+        {
+          "text": "Steps 1 and 6, EN and RU: a lone rescuer with no phone, whose shouts go unanswered, has no route to summon help once the person is on shore. Step 1 limits going for help to when 'the person is still in the water' ('а человек ещё в воде'), and step 6 says 'Stay with them' ('Оставайтесь рядом') without exception, so an unresponsive person could receive CPR with emergency services never alerted. The RCUK adult guideline says that if no one will come, you must leave the person and call as quickly as possible, then start CPR on return if they are still unresponsive and not breathing normally. The RCUK paediatric guideline says a single rescuer without a mobile phone should perform CPR for 1 min before going for help. Neither visible card text nor any supplied linked text covers this branch.",
+          "resolution": "The onshore path now covers a lone helper without a phone. The paediatric exception specifies CPR before leaving for help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ab9a1abf2ac8ed1a",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU, text and speech): The instruction to leave immediately for help comes before the child and infant exception. A lone rescuer following the spoken instructions could leave before giving the one minute of CPR required by the paediatric guidelines. State the age distinction before directing anyone to leave.",
+          "resolution": "The spoken and visible instruction distinguishes a child or baby before directing the helper to leave."
+        },
+        {
+          "text": "Step 6 (EN/RU, text and speech): The instruction to give five breaths precedes the exception for breaths already attempted on land, and the exception does not distinguish a partial attempt from a completed set. This can cause a repeated set or premature compressions. RCUK specifies five initial breaths followed immediately by compressions.",
+          "resolution": "Skip only if breaths are impossible or the full set was attempted on land. The stated total includes any initial breaths already given on land."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ab9a1abf2ac8ed1a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "49966188efccb3e8",
+      "findings": [
+        {
+          "text": "Step 6, EN/RU: Only initial breaths attempted on land count toward the five. If the full set was already attempted aboard a rescue boat, this directs another set on shore and delays compressions. RCUK treats land and a rescue boat equivalently, as does the linked after-drowning card.",
+          "resolution": "Count the initial set on a rescue boat as well as on land. Do not repeat that set on shore."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "49966188efccb3e8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ab04b7c2474ea347",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ab04b7c2474ea347",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "7927b7bc1a46d42c",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The self-rescue choice leads to ice-self-rescue step 2, which unconditionally directs the person back the way they came. This loses the strong-current exception in witness step 2. EMERCOM warns that exiting on the downstream side can pull the person under the ice and directs them upstream or sideways.",
+          "resolution": "The second step of ice-self-rescue now gives the same upstream or sideways exit for a strong current before the usual return direction. Both languages and speech use the EMERCOM exception."
+        },
+        {
+          "text": "Step 6 (EN/RU): The instruction to start compressions whenever the person remains unresponsive without normal breathing conflicts with after-drowning step 6 for a child or baby with clear signs of life. The linked guidance calls for continued rescue breaths in that case.",
+          "resolution": "In both languages the step now continues rescue breaths for a child or baby with clear signs of life and abnormal breathing. It distinguishes gasps from signs of life, in line with NHS guidance and after-drowning step 6."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "7927b7bc1a46d42c",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU, choice \"I fell through the ice\" / \"Я провалился под лёд\" (handoff to ice-self-rescue): the witness and self routes conflict for a river with a strong current. Step 2 of this card tells the witness to direct the person to climb out upstream or to the side, away from where water flows under the ice, and to face the way they came only otherwise. The linked ice-self-rescue step 2 tells the person in the water, without exception, to turn back the way they came, and no supplied step of that guide mentions current. If they came from the downstream side, this sends them to the edge where they can be pulled under. The EMERCOM passage says that in rivers with a strong current the side where the water flows away must be avoided, and that the exit should be made against the current or to the side, however difficult. The witness wording is correct. The gap is in the linked self-rescue guide, which needs the same strong-current exception in text and speech in both languages.",
+          "resolution": "The second step of ice-self-rescue now gives the same upstream or sideways exit for a strong current before the usual return direction. Both languages and speech use the EMERCOM exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6b7ac7ea59a40e29",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6b7ac7ea59a40e29",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1815695412850811",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1815695412850811",
       "findings": []
     }
   ],

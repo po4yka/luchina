@@ -1,0 +1,174 @@
+{
+  "format": 2,
+  "id": "self-rescue-water",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.open.water.swim",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cheswater": {
+      "title": "What to do in a water emergency",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "coastbeach": {
+      "title": "Beach safety",
+      "publisher": "HM Coastguard",
+      "url": "https://hmcoastguard.uk/on-the-beach",
+      "region": "GB",
+      "published": "2026-12-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "metcold": {
+      "title": "Cold water shock: what it is and how to stay safe",
+      "publisher": "UK Met Office",
+      "url": "https://www.metoffice.gov.uk/blog/2025/cold-water-shock-how-to-stay-safe",
+      "region": "GB",
+      "published": "2025-07-10",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwscold": {
+      "title": "Cold Water Hazards and Safety",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/coldwater",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nwsripmain": {
+      "title": "Before You Go in the Water",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/ripcurrent-surviving",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "I am struggling in the water",
+    "ru": "Я тону или не могу доплыть до берега"
+  },
+  "scope": {
+    "en": "For you in open water, away from river rapids.",
+    "ru": "Если вы в открытой воде вне речных порогов."
+  },
+  "terms": {
+    "en": "I am drowning cannot swim tired exhausted sinking cannot reach shore panic cramps float help",
+    "ru": "я тону тонем не могу плыть доплыть до берега устал нет сил вода паника держаться на воде"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Lean back and float. Tilt your head back, with your ears in the water. Keep your mouth and nose clear. Relax and control your breathing. Do not struggle or swim hard.",
+        "ru": "Лягте на спину и держитесь на воде. Откиньте голову, погрузите уши в воду. Держите рот и нос над водой. Расслабьтесь и выровняйте дыхание. Не барахтайтесь и не пытайтесь плыть изо всех сил."
+      },
+      "speech": {
+        "en": "Float on your back. Head back, ears in the water. Keep your mouth and nose above water. Relax. Control your breathing. Do not thrash.",
+        "ru": "Лягте на спину. Голову назад, уши в воду. Рот и нос держите над водой. Расслабьтесь. Выровняйте дыхание. Не барахтайтесь."
+      },
+      "support": [
+        {
+          "source": "coastbeach",
+          "passage": "Float to Live"
+        },
+        {
+          "source": "cheswater",
+          "passage": "Float to Live"
+        }
+      ],
+      "links": [
+        "rip-current",
+        "swept-downstream",
+        "cold-water",
+        "person-in-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Spread your arms and legs. Lift your belly. Move your hands and feet gently if needed to stay afloat. Hold on to something that floats if you can.",
+        "ru": "Раскиньте руки и ноги. Приподнимите живот. Если нужно, слегка шевелите кистями и стопами, чтобы удержаться на воде. Если можете, ухватитесь за плавучий предмет."
+      },
+      "speech": {
+        "en": "Arms and legs apart, belly up. Gently move hands and feet to float. Hold on to a float if you can.",
+        "ru": "Руки и ноги в стороны, живот вверх. Слегка двигайте кистями и стопами. Если можете, держитесь за плавучий предмет."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Float to Live"
+        },
+        {
+          "source": "metcold",
+          "passage": "What to do if you fall into cold water"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Float to Live"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once your breathing settles, shout for help. Wave towards shore only if you can stay afloat.",
+        "ru": "Когда дыхание выровняется, зовите на помощь. Помашите в сторону берега, только если удерживаетесь на плаву."
+      },
+      "speech": {
+        "en": "Once your breathing settles, shout for help. Wave towards shore only if you can stay afloat.",
+        "ru": "Когда дыхание выровняется, зовите на помощь. Помашите в сторону берега, только если удерживаетесь на плаву."
+      },
+      "support": [
+        {
+          "source": "coastbeach",
+          "passage": "Float to Live"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Rip currents"
+        },
+        {
+          "source": "nwsripmain",
+          "passage": "How to Survive a Rip Current"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Swim only if your breathing is calm and you can reach safety. If you cannot, keep floating, save your strength and signal for help. Do not swim against a current pulling you away from the beach.",
+        "ru": "Плывите, только если дыхание успокоилось и вы можете добраться до безопасного места. Иначе держитесь на воде, берегите силы и подавайте сигналы о помощи. Не плывите против течения, которое уносит вас от пляжа."
+      },
+      "speech": {
+        "en": "Swim only if calm and able to reach safety. Otherwise float and signal. Do not swim against a rip current.",
+        "ru": "Плывите, только если дыхание ровное и безопасное место достижимо. Иначе оставайтесь на плаву и зовите на помощь. Не плывите против отбойного течения."
+      },
+      "support": [
+        {
+          "source": "nwscold",
+          "passage": "Take Action"
+        },
+        {
+          "source": "metcold",
+          "passage": "What to do if you fall into cold water"
+        },
+        {
+          "source": "nwsripmain",
+          "passage": "How to Survive a Rip Current"
+        }
+      ],
+      "links": [
+        "drowning-symptoms",
+        "hypothermia"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "content": "51b1c5159a9e956b",
+  "content": "b65a90f3e8a8dcd0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -199,6 +199,114 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "51b1c5159a9e956b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "59290f81e3b5924d",
+      "findings": [
+        {
+          "text": "Step 2 | wording | medium | The step mixes two intervals without clearly explaining what to do if bleeding started several minutes ago. 'Pinch continuously for 10 to 15 minutes' can be heard as permission to finish a fresh interval before seeking help. NHS Nosebleed, How to stop a nosebleed yourself and Immediate action required, gives a compression duration and an emergency threshold based on total bleeding duration. Replace the two introductory timer sentences and the repeated timer restriction.",
+          "resolution": "Step 2 now starts with the pinch, then says to count from the start of the bleeding and not to wait for the timer if the bleeding began earlier."
+        },
+        {
+          "text": "Step 2 | error | low | uncertain: The timer instructs emergency care at exactly 10 minutes. NHS Nosebleed, Immediate action required, says bleeding lasting longer than 10 to 15 minutes. Ten minutes is the lower end of the stated range, so earlier escalation is conservative, but the timer message is more definite than the source and differs from step 3. Clarify the timer message without starting a second wait.",
+          "resolution": "No change. The timer ends at the lower limit of the NHS range, so the message leads to care earlier, not later. It also says to count from the start of the bleeding."
+        },
+        {
+          "text": "Step 3 | language | low | English says vomiting caused by swallowing blood. Russian «его рвёт проглоченной кровью» describes the contents of the vomit and can imply that visible blood in the vomit is required. NHS Nosebleed, Immediate action required, refers to swallowing enough blood to cause vomiting. Step 1 already gives the clearer Russian meaning.",
+          "resolution": "The Russian text of step 3 now says vomiting because of swallowed blood."
+        },
+        {
+          "text": "Step 3 | wording | low | Russian «человек ослаб» can suggest a general decline rather than the current feeling of weakness. NHS Nosebleed, Immediate action required, says 'feeling weak or dizzy'.",
+          "resolution": "The Russian text of step 3 now says that the person feels weak."
+        },
+        {
+          "text": "Step 4 | wording | low | Russian «не ложитесь плашмя» is unusual and can be heard as a warning against falling or lying face down. NHS Nosebleed, When a nosebleed stops, says to avoid lying flat for 24 hours.",
+          "resolution": "The Russian text of step 4 now says to lie with the head raised and not flat."
+        },
+        {
+          "text": "Step 5 | wording | medium | The non-urgent advice includes shortness of breath without saying that it concerns possible anaemia rather than breathing difficulty during active bleeding. Steps 1 and 3 correctly give emergency advice, but the final spoken instruction can sound like a downgrade. NHS Nosebleed separates anaemia symptoms under Non-urgent advice from difficulty breathing under Immediate action required. Shorten the medicine phrase to make room.",
+          "resolution": "Step 5 now applies when there is no bleeding and repeats that trouble breathing during a nosebleed needs emergency care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "59290f81e3b5924d",
+      "findings": [
+        {
+          "text": "Step 2 | wording | high | The step starts with rules for time and the timer: 'Count from when bleeding began. Do not restart the wait with the silent timer ... Use the timer only if starting at onset.' The action, to pinch the nose, comes third, and the timer rules are not clear when heard once in either language. A frightened person can delay the pinch. NHS: 'pinch your nose just above your nostrils for 10 to 15 minutes'; A&E if it 'lasts longer than 10 to 15 minutes'.",
+          "resolution": "Step 2 now starts with the pinch. The rules for time follow in short sentences."
+        },
+        {
+          "text": "Step 2 | language | low | RU says 'мягкую часть носа', EN does not. The Russian is clearer; NHS has only 'just above your nostrils'.",
+          "resolution": "The English text of step 2 now also says the soft part of the nose."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "348222543c9f0d2d",
+      "findings": [
+        {
+          "text": "Step 4 | wording | low | The Russian phrase 'а не на плоском' is incomplete and sounds like a prohibition on a flat surface rather than lying flat. NHS Nosebleed, When a nosebleed stops, advises avoiding lying flat for 24 hours.",
+          "resolution": "The Russian text of step 4 now says to raise the head with pillows when lying down."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "348222543c9f0d2d",
+      "findings": [
+        {
+          "text": "Step 4 | wording | low | Russian only: \"Лежите с приподнятой головой, а не на плоском\" sounds like an instruction to lie down for 24 hours, and \"на плоском\" is not natural Russian. EN and the source (nhsnose, When a nosebleed stops) only say not to lie down flat.",
+          "resolution": "The Russian text of step 4 now says to raise the head with pillows when lying down."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "b65a90f3e8a8dcd0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "b65a90f3e8a8dcd0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "b65a90f3e8a8dcd0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "b65a90f3e8a8dcd0",
       "findings": []
     }
   ],

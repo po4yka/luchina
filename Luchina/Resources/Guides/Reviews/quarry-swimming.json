@@ -1,0 +1,64 @@
+{
+  "content": "08f37f3fd03fb4aa",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf7a04f9aef6d86a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bf7a04f9aef6d86a",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU, text and speech: The prohibition is limited to 'unguarded water supply reservoirs' / 'неохраняемых водохранилищах питьевой воды'. The cited North Yorkshire Fire and Rescue passage warns about reservoirs generally and does not limit the danger to drinking water supply. The card scope also covers all reservoirs outside designated swimming areas. A reader could conclude that a hydroelectric, irrigation or other reservoir is not covered. Remove the water supply qualifier.",
+          "resolution": "The restriction now covers all unguarded reservoirs in the stated scope, in speech and text."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d8e5d4432d9dc816",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d8e5d4432d9dc816",
+      "findings": [
+        {
+          "text": "Step 2, EN and RU: 'hidden just below the surface' / 'Под самой поверхностью' is not supported. HSENI says machinery 'may also be submerged below the surface' and that the quarry bottom may have faces or steps. It gives no shallow depth for either. Remove 'just' / 'самой'.",
+          "resolution": "The guide now states that ledges and machinery can be under water. It gives no depth for either hazard."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "08f37f3fd03fb4aa",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "08f37f3fd03fb4aa",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

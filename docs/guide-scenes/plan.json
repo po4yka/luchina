@@ -302,16 +302,16 @@
   },
   "river-crossing": {
     "version": 1,
-    "content": "d2e1b6a5085c479f",
+    "content": "5ff3533e26c313a7",
     "steps": [
-      ["terrain", "Flood, cloudy or brown water, excessive speed, debris, a roar or moving rocks each stop entry. Rain upstream can raise the water. The route needs safe entry, exit and return.", "Try a sound alone, then block only the return. Both must stop the crossing. Check the connection between upstream rain and rising water at the site."],
-      ["decision", "An unsafe crossing leaves three choices visible from dry ground. Wait for lower water, turn back or take another route. A delay notice goes to the contact.", "Text first. Change the choice while the river is still high. No path enters it, and the notice has no delivery claim."],
-      ["terrain", "An overhead survey shows the bed, steep banks, trees, merging channels, downstream rapids and falls. A section compares depth with the shortest person's thighs. A stick in the fastest flow moves beside a walker on the bank.", "Make the stick outpace the walker, raise the depth or block the exit. Each change rules out the site. Check downstream hazards beyond the crossing line."],
+      ["terrain", "Separate examples interrupt a crossing for speed, discoloured water, debris, flood, roaring or moving stones. Entry and exit each require a usable bank.", "Try a clear river with only a sound cue, then a blocked exit. Verify that either condition alone stops the crossing."],
+      ["decision", "Skills, confidence and support for every child affect the group decision. Alternatives include a bridge, return and shelter.", "Text first. Check that a lower river still requires a fresh decision and that the contact knows about a change of plan."],
+      ["terrain", "An overhead survey shows banks, bed, rapids, trees and confluences. A section compares depth to the shortest person's thighs. A stick in the fastest flow is compared with walking along the bank.", "Make the stick outpace the walker, then block the far exit or raise depth. Each change must rule out the candidate even with an even bed."],
       ["equipment", "A pack detail separates the open chest strap from the fastened waist belt. The beacon or phone stays on clothing. The contents of the pack are in a waterproof bag. Shoes stay on and loose garments come off.", "Turn the wearer around. Check both buckle states and verify that removing the pack would leave the device on the person."],
-      ["pair", "On land the group agrees on a signal and practises the return. The strongest person leads upstream with another strong person at the far end. Children stand between skilled adults. Hands reach behind adjacent backs to hip belts or grip clothing without a pack.", "Check the line limit and adult to child ratio against the card. Reverse the flow and verify both end positions. Inspect each grip between the back and the pack."],
-      ["body", "A child never crosses alone. A lone adult can wait or change route. Only a trained, confident adult with a suitable pole uses both hands to plant it firmly ahead and upstream.", "Remove training, confidence or the pole. Check the alternatives on land. Compare pole length with the guide and move it only after both feet are secure."],
-      ["body", "A wide stance stays sideways to the flow. Low steps follow a downstream diagonal. The line stops for lost footing. The leader signals retreat in unsafe conditions. If turning is unsafe, the group backs out.", "Interrupt a step and check the pause for balance. Compare a safe turn with a retreat without turning. Verify the signal before the return."],
-      ["body", "A swept person leans back on the pack with feet raised downstream and uses arms and legs toward a safe bank. A snag triggers hip belt release, raised arms and escape from the pack.", "Compare drift with and without a snag. Keep feet off the bed in fast water. Check the order of release and the reference to the river self-rescue card."],
+      ["pair", "A group practises on land, agrees on a turn signal and forms a close line. The strongest person is upstream. Children remain between adults: two children need three adults, and the line has no more than five people. Adjacent hands grip clothes or hip belts.", "Reverse flow direction. Check who takes the upstream position, where children stand and whether every grip reaches the correct neighbour."],
+      ["body", "Alone, both hands load a strong pole planted ahead and upstream. Its length comes from the card. If unsure or without a pole the person waits for company or changes route.", "Inspect the order of support. Only a stable stance permits movement of the pole."],
+      ["body", "A wide stance stays sideways to the flow. Small low steps follow a downstream diagonal. Danger changes the direction back toward the starting bank. A person who cannot turn in the current backs out.", "Compare foot clearance and downstream drift with the fixed bed. Check the return case before reaching the far bank."],
+      ["body", "The pack supports the person on the back, feet up and downstream. A trapped pack stays in place while the person releases the waist belt, raises both arms and slips free.", "Follow the soles above the bed. Check the belt before the shoulders move past the straps."],
       ["supplies", "On the far bank the wet outer layer gives way to a dry layer and warm cover immediately after the crossing.", "Trace the change from the water to dry ground. No drying step begins midstream or promises a time to recover."]
     ]
   },
@@ -699,6 +699,89 @@
       ["decision", "An emergency at school", "Text first. Find the instruction to wait for school directions."],
       ["communication", "Staff confirm the collection point before departure.", "Compare the school address and the designated pickup site."],
       ["communication", "The family names a backup adult for pickup.", "Check that the school knows who can collect the child."]
+    ]
+  },
+  "life-jacket": {
+    "version": 1,
+    "content": "ecded98b2a269122",
+    "steps": [
+      ["decision", "The label gives the approved use and the size range.", "Text first. Check the fit for the person now and the warning about pool toys."],
+      ["pair", "The wearer raises and lowers both arms. The helper then lifts the jacket gently at the shoulders.", "Inspect the buckle and the gap below the chin. Read what to do if the jacket rides up."],
+      ["decision", "Condition and continued use affect protection.", "Text first. Check the signs for replacement and the need for supervision."]
+    ]
+  },
+  "ice-safety": {
+    "version": 1,
+    "content": "0f3e6baa6abfbd97",
+    "steps": [
+      ["terrain", "A section cuts through a level cover of snow. Ice above a current is thinner than the adjacent ice.", "Compare the lower surface of the ice at the centre and edges. The drawing gives no safe thickness."],
+      ["decision", "Snow can conceal thin ice and a thaw can weaken it.", "Text first. Locate the warning about testing with a foot."],
+      ["decision", "Keep children and pets close to shore.", "Text first. Check how to call for rescue without entering the ice."]
+    ]
+  },
+  "bath-safety": {
+    "version": 1,
+    "content": "92426fa7e4624f64",
+    "steps": [
+      ["decision", "Prepare supplies within reach before bathing the child.", "Text first. Check the distance between the adult and the child."],
+      ["decision", "The adult must stay with the child even during a brief interruption.", "Text first. Check the response to a phone call or a need to leave."],
+      ["decision", "Empty the bath and containers after use.", "Text first. Include buckets and small pools in the check."]
+    ]
+  },
+  "children-near-water": {
+    "version": 1,
+    "content": "a228e52119965d35",
+    "steps": [
+      ["decision", "An adult takes direct responsibility for each child near water.", "Text first. Check the reach and attention needed for each child."],
+      ["decision", "Distractions can hide a silent emergency.", "Text first. Check the transfer of responsibility before a break."],
+      ["decision", "A suitable life jacket is part of protection near open water.", "Text first. Check the need for adult supervision while wearing a jacket."],
+      ["decision", "A barrier separates the pool from the home.", "Text first. Check every side and the gate."]
+    ]
+  },
+  "boating-safety": {
+    "version": 1,
+    "content": "7a64cc7a8c98afd9",
+    "steps": [
+      ["decision", "A trip plan gives a contact the route and expected return.", "Text first. Check the weather and the information left on shore."],
+      ["decision", "Inspect the boat and equipment before departure.", "Text first. Locate the limits for load and the personal safety equipment."],
+      ["decision", "Brief the group before leaving.", "Text first. Check that everyone knows how to call for help and respond to a fall overboard."]
+    ]
+  },
+  "safe-swimming": {
+    "version": 1,
+    "content": "31d1bb63f9608b91",
+    "steps": [
+      ["decision", "Lifeguards and local information guide site selection.", "Text first. Check weather and signs before entering."],
+      ["decision", "Arrange a companion and a contact on shore.", "Text first. Locate the information needed for a late return."],
+      ["decision", "Enter gradually at a place where conditions permit swimming.", "Text first. Check the restrictions on jumping and diving."],
+      ["decision", "Leave unsafe water or float and signal if in trouble.", "Text first. Check which action is possible if the swimmer cannot get out."]
+    ]
+  },
+  "quarry-swimming": {
+    "version": 1,
+    "content": "08f37f3fd03fb4aa",
+    "steps": [
+      ["decision", "Avoid flooded quarries and unguarded reservoirs.", "Text first. Find the safer alternative for swimming."],
+      ["decision", "Hidden ledges and abrupt changes of depth can make a jump dangerous.", "Text first. Check the warning before any entry or dive."],
+      ["decision", "Intakes can create an unseen current and banks may prevent exit.", "Text first. Do not infer safety from a calm surface."]
+    ]
+  },
+  "dam-danger": {
+    "version": 1,
+    "content": "cc9bc09bc19f9cea",
+    "steps": [
+      ["decision", "The route can pass a low dam with dangerous flow on both sides.", "Text first. Identify the two areas to avoid."],
+      ["decision", "A land route can bypass the dam well away from the water.", "Text first. Check where the boat must leave the water."],
+      ["decision", "A trapped person needs urgent rescue.", "Text first. Check the location report and the need to stay out of the flow."]
+    ]
+  },
+  "ice-fishing": {
+    "version": 1,
+    "content": "c4557df8b5006904",
+    "steps": [
+      ["decision", "Closures, fresh cracks and strong winds can prevent a trip.", "Text first. Check the partner and return plan before departure."],
+      ["decision", "Keep ice picks and flotation equipment accessible.", "Text first. Check which items must be within reach during a fall."],
+      ["decision", "Thickness and strength can change along the route.", "Text first. Check the spacing around holes and the need to return if ice weakens."]
     ]
   },
   "gas-cylinder-safety": {

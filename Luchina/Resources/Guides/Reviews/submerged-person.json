@@ -1,0 +1,72 @@
+{
+  "content": "a31647b37c798930",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b41e18bac8f18bd3",
+      "findings": [
+        {
+          "text": "Step 3, English and Russian: The no-response and abnormal-breathing branch says to start resuscitation without the five initial rescue breaths specified for drowning by the cited Resuscitation Council UK passage.",
+          "resolution": "Step 3 now gives the RCUK priority to initial breaths after drowning and calls for compressions after attempts or if breathing assistance is impossible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "72dc132395d03cdf",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "72dc132395d03cdf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bd2b2e69fe9f8c09",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bd2b2e69fe9f8c09",
+      "findings": [
+        {
+          "text": "Step 3, English and Russian, text and speech: the same branch, 'A child or baby is clearly coughing or moving but not breathing normally? Continue rescue breaths' / 'Ребёнок или младенец явно кашляет или двигается, но дыхание не в норме? Продолжайте искусственные вдохи', does not repeat the condition that the child is unresponsive and already receiving rescue breaths. A child just pulled from the water is often responsive, coughing and breathing with difficulty, and the step gives no other instruction for that state, so the wording can be read as telling the rescuer to give breaths to a responsive child. The NHS passage applies continued rescue breathing to a child already being resuscitated, and RCUK requires the person to be unresponsive and not breathing before the five breaths. Limit the branch to a child being resuscitated and direct a responsive child with abnormal breathing to the operator and the after-drowning guide.",
+          "resolution": "The step now separates a responsive person with breathing difficulty from an unresponsive child during resuscitation. Call, monitor and follow the dispatcher for a responsive person. Both translations and speech explicitly exclude breaths for that person."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a31647b37c798930",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a31647b37c798930",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
