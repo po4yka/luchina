@@ -103,7 +103,7 @@ The files are in `Application Support/Packages`. This folder is not in backups. 
 - The transfer continues when the user leaves the app or the system ends it. If the user closes the app in the app switcher, iOS stops the transfer. The app then shows it as paused.
 - Pause keeps the received part of each file. If the file on the server changed, the server sends the full file again. The hash check then accepts or refuses it.
 - iOS can start the app in the background when a download finishes. If this occurs before the first unlock after a restart, the saved language and region are not readable. The app then waits and reads them again after the unlock. It does not open the setup, because the setup would replace them.
-- The app asks for the catalog only when the user taps Check for packages.
+- The app asks for the catalog only when the user taps Check for packages, or Download speech recognition on a screen with [speech input](SPEECH.md).
 
 ## Guide updates and withdrawal
 

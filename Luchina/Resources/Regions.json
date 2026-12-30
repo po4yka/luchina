@@ -76,7 +76,9 @@
             "missingChild"
           ],
           "guides": [
-            "missing-child"
+            "missing-child",
+            "child-abducted",
+            "family-abduction"
           ],
           "source": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/rights-child/combating-violence-against-children-and-ensuring-child-protection_en",
           "checked": "2026-12-27"
@@ -882,7 +884,9 @@
             "assault-medical-follow-up",
             "unsafe-at-home-child",
             "child-discloses-abuse",
-            "cannot-call-safely"
+            "cannot-call-safely",
+            "sexual-exploitation",
+            "forced-crime"
           ],
           "source": "https://anes.gov.ro/",
           "checked": "2026-12-27",
@@ -1098,7 +1102,9 @@
             "assault-medical-follow-up",
             "unsafe-at-home-child",
             "child-discloses-abuse",
-            "cannot-call-safely"
+            "cannot-call-safely",
+            "sexual-exploitation",
+            "forced-crime"
           ],
           "source": "https://animusassociation.org/programi-uslugi/goreshta-linia/",
           "checked": "2026-12-27",
@@ -1117,11 +1123,11 @@
       "instructions": {
         "en": [
           "In Georgia, call 112 if you need urgent help from police, rescue or medical services. Mobile calls require network coverage.",
-          "Explain what happened. Speak clearly and answer the operator’s questions."
+          "If safe to speak, explain what happened and answer the operator’s questions."
         ],
         "ru": [
           "Если в Грузии срочно нужны спасатели, полиция или скорая помощь, позвоните 112. Для звонка с мобильного нужна зона покрытия оператора.",
-          "Объясните, что произошло. Говорите чётко и отвечайте на вопросы оператора."
+          "Если говорить безопасно, объясните, что произошло, и отвечайте на вопросы оператора."
         ]
       },
       "probes": [
@@ -1133,7 +1139,8 @@
           "number": "116 006",
           "audience": [
             "domesticViolence",
-            "women"
+            "women",
+            "trafficking"
           ],
           "guides": [
             "danger-at-home",
@@ -1156,10 +1163,13 @@
             "assault-medical-follow-up",
             "unsafe-at-home-child",
             "child-discloses-abuse",
-            "cannot-call-safely"
+            "cannot-call-safely",
+            "forced-labour",
+            "sexual-exploitation",
+            "forced-crime"
           ],
           "source": "https://112.gov.ge/?page_id=7650&lang=en",
-          "checked": "2026-12-27",
+          "checked": "2026-12-29",
           "hours": "24",
           "languages": [
             "ka",
@@ -1172,7 +1182,15 @@
             "fa"
           ]
         }
-      ]
+      ],
+      "silentHelp": {
+        "source": "https://112.gov.ge/?lang=en&page_id=22696",
+        "checked": "2026-12-29",
+        "text": {
+          "en": "In Georgia only, if safe, use Chat in the official 112Georgia app. Silent SOS requires GPS and sends your location for police dispatch. With GPS on, Chat sends your location, by SMS if data runs out. Video calls are for deaf and hard of hearing people only. Do not assume it works without coverage.",
+          "ru": "Только в Грузии, если безопасно, используйте чат официального приложения 112Georgia. Для тихого сигнала SOS нужен GPS. Координаты передаются для выезда полиции. При включённом GPS чат отправляет координаты, а если закончился интернет-трафик, передаёт их по СМС. Видеозвонок доступен только глухим и слабослышащим людям. Не рассчитывайте на работу без связи."
+        }
+      }
     },
     "RU": {
       "contacts": [
@@ -1327,7 +1345,9 @@
             "trafficking"
           ],
           "guides": [
-            "forced-labour"
+            "forced-labour",
+            "sexual-exploitation",
+            "forced-crime"
           ],
           "source": "https://mia.gov.az/en/menu/153/",
           "checked": "2026-12-27"
@@ -1588,7 +1608,9 @@
             "assault-medical-follow-up",
             "unsafe-at-home-child",
             "child-discloses-abuse",
-            "cannot-call-safely"
+            "cannot-call-safely",
+            "sexual-exploitation",
+            "forced-crime"
           ],
           "source": "https://ihma.uz/en/contact/boglanish",
           "checked": "2026-12-27",
@@ -1645,7 +1667,9 @@
             "assault-medical-follow-up",
             "unsafe-at-home-child",
             "child-discloses-abuse",
-            "cannot-call-safely"
+            "cannot-call-safely",
+            "sexual-exploitation",
+            "forced-crime"
           ],
           "source": "https://1547.ukc.gov.ua",
           "checked": "2026-12-27"
@@ -1728,7 +1752,9 @@
             "trafficking"
           ],
           "guides": [
-            "forced-labour"
+            "forced-labour",
+            "sexual-exploitation",
+            "forced-crime"
           ],
           "source": "https://anpcv.gov.md/en/asistenta.html",
           "checked": "2026-12-27",

@@ -118,6 +118,9 @@ struct GuideBrowser: View {
                 LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
             }
         }
+        if group == .safety, CoercionGuides.hasGuides(in: cards) {
+            Section { CoercionLink() }
+        }
         if cards.isEmpty {
             empty
         } else if group == .waterSafety {
