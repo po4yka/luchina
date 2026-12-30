@@ -1,5 +1,5 @@
 {
-  "content": "77a7db41c2385575",
+  "content": "dc191edea47e680e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -753,6 +753,48 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "77a7db41c2385575",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77a7db41c2385575",
+      "findings": [
+        {
+          "text": "Step 1. GB variant, English and Russian: 'call 999 on a mobile' / 'наберите 999 с мобильного' attaches the mobile condition to the 999 call itself. The govuk excerpt says to call 999 in immediate danger with no phone restriction, and limits only the 55 step to mobiles. Someone who can reach only a landline could think it will not work and lose time looking for a mobile, and the later line about not delaying help to find another phone only partly offsets this. Remove the mobile condition from the 999 instruction and attach it to the 55 step. Sources: govuk, ukcall.",
+          "resolution": "Allow the emergency call from any phone. Restrict the key sequence to a mobile prompt and make any sound conditional on safety in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77a7db41c2385575",
+      "findings": [
+        {
+          "text": "Step 1. In the GB variant, Russian «По возможности кашляните или постучите по телефону» conditions making noise on ability, whereas English explicitly requires safety. An audible response could alert a nearby abuser. Use «Если это безопасно, кашляните или постучите по телефону» for the optional response described in ukcall.",
+          "resolution": "Allow the emergency call from any phone. Restrict the key sequence to a mobile prompt and make any sound conditional on safety in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dc191edea47e680e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dc191edea47e680e",
       "findings": []
     }
   ],

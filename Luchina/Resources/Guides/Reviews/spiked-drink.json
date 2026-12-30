@@ -1,5 +1,5 @@
 {
-  "content": "09a79b59d29af566",
+  "content": "ff654cf679827050",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -932,6 +932,52 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "09a79b59d29af566",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "09a79b59d29af566",
+      "findings": [
+        {
+          "text": "Step 7. EN and RU both say helpers need the person's consent before collecting or handing over evidence. The cited passages do not support this and point the other way. southwark \"Help collect evidence\" says to keep the glass or bottle safe, cover it and hand any evidence to the police when they arrive; it ties consent only to asking for the police on the 999 call. spiking \"If you're with someone who has been spiked\" says the person may be unable to make decisions and that you can report to the police for them. Risk: a helper with an unconscious or confused person may leave or discard the drink, and evidence is lost. Remove the consent condition for securing and covering the drink. Do not make consent an absolute condition for handing it over when the person is too unwell to decide.",
+          "resolution": "Page 6 of the venue guide makes consent specific to requesting police on the ambulance call. Preserve the glass without delaying care and hand it to police if they attend."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "09a79b59d29af566",
+      "findings": [
+        {
+          "text": "Step 1. Both languages place reporting suspected spiking before checking breathing. abls requires assessing breathing while waiting for the emergency call to be answered. Move the breathing check immediately after initiating the call to avoid delaying CPR.",
+          "resolution": "Check breathing while waiting for the operator. Put the cause of the emergency after the breathing decision."
+        },
+        {
+          "text": "Step 7. Both languages require consent before helpers preserve any evidence. southwark requires consent for requesting police involvement on the emergency call but separately directs staff to preserve the glass or bottle. Distinguish preservation from reporting so evidence is not lost when the person cannot consent.",
+          "resolution": "Page 6 of the venue guide makes consent specific to requesting police on the ambulance call. Preserve the glass without delaying care and hand it to police if they attend."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ff654cf679827050",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ff654cf679827050",
       "findings": []
     }
   ],

@@ -363,6 +363,11 @@ func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
         #expect(other.steps.count == uk.steps.count && !other.steps[1].isRegional)
         #expect(!other.steps.contains { $0.text.contains("55") || $0.text.contains("GPS") })
         #expect(!georgia.steps.contains { $0.text.contains("55") })
+        let sweden = try guide("after-assault", "SE")
+        let outside = try guide("after-assault", "001")
+        #expect(sweden.steps[0].isRegional && !outside.steps[0].isRegional)
+        #expect(sweden.steps[0].text.contains(language == .russian ? "В Швеции" : "In Sweden"))
+        #expect(!outside.steps[0].text.contains(language == .russian ? "В Швеции" : "In Sweden"))
         let law = try guide("self-defence-law", "001")
         for country in ["GE", "RU", "BY", "UA", "AM", "AZ", "KZ", "UZ", "TJ", "TM", "KG", "DE", "FR", "GB"] {
             let local = try guide("self-defence-law", country)

@@ -1,5 +1,5 @@
 {
-  "content": "03e417012135c32a",
+  "content": "f62f5c374b3b891a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -129,6 +129,51 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "03e417012135c32a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "acf55438b9fe41a9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "acf55438b9fe41a9",
+      "findings": [
+        {
+          "text": "Step 1. Both languages warn that the operator's voice may reveal the caller but omit that a silent call can trigger a callback. Warn that the phone may ring afterward, as this could expose someone hiding from an attacker (callback).",
+          "resolution": "Warn about a call back at the start. Add the example from Surrey Police."
+        },
+        {
+          "text": "Step 2. The UK variant directs all callers to request police or use 55, although this guide covers emergencies generally. Limit these instructions to emergencies requiring police. The 55 procedure transfers callers specifically to police and could delay medical or fire assistance (ukcall, govuk).",
+          "resolution": "Ask for the service that is needed. Limit the mobile key sequence to police assistance."
+        },
+        {
+          "text": "Step 4. Both languages omit the requirement to consider past device access when privately arranging a distress signal. If monitoring is suspected, recommend a device the person has never accessed physically or remotely, since earlier access may have enabled ongoing surveillance and exposed the plan (nnedvplan).",
+          "resolution": "Make the precaution cover past physical and remote access to the device and account."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f62f5c374b3b891a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f62f5c374b3b891a",
       "findings": []
     }
   ],

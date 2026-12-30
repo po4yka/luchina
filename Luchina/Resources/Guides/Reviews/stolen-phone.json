@@ -87,8 +87,50 @@
       "date": "2026-12-30",
       "content": "51f5c6b43f8daf32",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51f5c6b43f8daf32",
+      "findings": [
+        {
+          "text": "Step 4. The condition for changing passwords is narrower than the source in both languages. The card says to change only 'compromised' ('скомпрометированные') passwords. Source 'bank' says to change passwords for any sensitive apps or accounts on the stolen phone, starting with email, social media and banking. A victim who sees no suspicious activity may change nothing, leaving signed-in email and accounts open to takeover. Remove the 'compromised' condition and tell the user to change passwords for sensitive accounts on the phone, with email and banking among the first.",
+          "resolution": "Change passwords for sensitive accounts and end sessions on all devices. Restrict the warning about requests for codes to callers and messages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51f5c6b43f8daf32",
+      "findings": [
+        {
+          "text": "Step 4. Both languages limit password changes to compromised passwords and omit forced sign-out. Source bank advises changing passwords for sensitive accounts on the stolen phone, prioritizing email, social media and banking, and signing out all devices and apps. A thief could retain access through existing sessions even without knowing the passwords.",
+          "resolution": "Change passwords for sensitive accounts and end sessions on all devices. Restrict the warning about requests for codes to callers and messages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3334e76590e5273e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3334e76590e5273e",
+      "findings": []
     }
   ],
-  "content": "51f5c6b43f8daf32",
+  "content": "3334e76590e5273e",
   "decision": null
 }

@@ -1,5 +1,5 @@
 {
-  "content": "ed5784d7dee4312b",
+  "content": "e006208bbbd011a1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1269,6 +1269,77 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "ed5784d7dee4312b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ed5784d7dee4312b",
+      "findings": [
+        {
+          "text": "Step 1. Both languages omit the separate emergency-call trigger for children present during domestic violence. The Swedish police guidance (polisennara) directs victims to call 112 if the situation is acute or children are present. Preserve this distinction for Sweden to avoid delaying assistance to children.",
+          "resolution": "Add the Swedish emergency call condition for children present during violence or threats from a person close to the victim. Keep the local condition in Sweden only."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e7ade0636eae4268",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e7ade0636eae4268",
+      "findings": [
+        {
+          "text": "Step 1. The Swedish variant in both languages limits the emergency call instruction when children are present to assaults or threats by a partner or relative. Source polisennara also covers other people in a close relationship with the victim. Restore that broader condition to avoid delaying police assistance.",
+          "resolution": "Use the broader condition of a close relationship in both versions of the Swedish step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f8bf37b80cbf002d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f8bf37b80cbf002d",
+      "findings": [
+        {
+          "text": "Step 1. In the Swedish regional variant, the Russian wording implies that children must have been present during the assault or threat. The English text and polisennara require an emergency call if children are present now, even if they did not witness the incident. Clarify this condition in Russian to prevent a delayed emergency call.",
+          "resolution": "State in both languages that the Swedish guidance applies when children are present now. They need not have witnessed the attack."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e006208bbbd011a1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e006208bbbd011a1",
       "findings": []
     }
   ],
