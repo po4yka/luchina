@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "21725d9b47dd9d83",
+      "findings": [
+        {
+          "text": "Step 1 | High | Both languages introduce manual alignment before distinguishing alert patients, who should maintain their own comfortable and stable neck position (RCUK 175–177).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 | High | Both languages tell users to check for severe bleeding without giving an immediate action when it is found (RCUK 76, 183–187).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 | High | Both languages omit how to open the airway while limiting neck movement in an unresponsive person already lying on their back (RCUK 177).",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 | Moderate | Both languages omit the helper’s role in stabilising the head and neck during an essential airway turn (St John Recovery Position 176–179).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "21725d9b47dd9d83",
+      "findings": []
+    }
+  ],
+  "content": "21725d9b47dd9d83",
+  "decision": null
+}

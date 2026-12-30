@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cde3fe908a2187f9",
+      "findings": [
+        {
+          "text": "Step 1, High, EN/RU: Separate shared emergency symptoms from scorpion-specific prolonged pain so breathing difficulty after a spider bite is clearly covered (CDC Venomous Spiders L66–72 and Poison Control L37).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, High, EN/RU: Include difficulty swallowing, abnormal eye movements and slurred speech as recognizable systemic scorpion effects, especially in young children (Poison Control L66–70).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–4, High, EN/RU: Put the explicit emergency-services call and dispatcher instructions beside the initial CPR direction instead of deferring them to the last screen (RCUK L66–71).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, Moderate, EN/RU: The CDC excerpt advises immediate professional assessment after a spider bite without requiring identification as venomous (CDC Venomous Spiders L94–105).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, Moderate, EN/RU: Add the warning against attempting to extract spider venom (CDC Venomous Spiders L103).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cde3fe908a2187f9",
+      "findings": [
+        {
+          "text": "Step 4 (low): Duplicates the unresponsiveness check and CPR instruction already given in Step 1 (source rcuk).",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "content": "cde3fe908a2187f9",
+  "decision": null
+}

@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "crush-injury",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "crush": {
+      "title": "Guideline 9.1.7 - First Aid Management of Crush Injury",
+      "publisher": "ANZCOR",
+      "url": "https://www.anzcor.org/home/first-aid/guideline-9-1-7-first-aid-management-of-crush-injury",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {
+    "above-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "rcuk",
+      "quote": "5-7cm above the injury"
+    },
+    "above-max": {
+      "amount": 7,
+      "unit": "cm",
+      "source": "rcuk",
+      "quote": "5-7cm above the injury"
+    }
+  },
+  "title": {
+    "en": "Person trapped under a heavy object",
+    "ru": "Человека придавило"
+  },
+  "scope": {
+    "en": "Even after release or prolonged pressure from body weight.",
+    "ru": "Даже после освобождения или долгого сдавления весом собственного тела."
+  },
+  "terms": {
+    "en": "crushed compression trapped heavy rubble machinery",
+    "ru": "придавило зажало сдавление завал плита станок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay clear of hazards. Call rescuers and an ambulance even after release. If safe, check response and breathing. If unresponsive and not breathing normally begin CPR now. Prepare for severe limb bleeding. Release promptly if safe and possible regardless of duration. Emergency hospital assessment is essential even without pain or visible injury.",
+        "ru": "Избегайте опасности. Вызовите спасателей и скорую даже после освобождения. Если безопасно, проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, начните СЛР. Будьте готовы к сильному кровотечению из конечности. Если безопасно и вам по силам, освободите сразу независимо от длительности сдавления. Нужна экстренная помощь в больнице даже без боли или видимой травмы."
+      },
+      "support": [
+        {
+          "source": "crush",
+          "passage": "Management and use of tourniquets"
+        },
+        {
+          "source": "crush",
+          "passage": "Management and use of tourniquets"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "crush",
+          "passage": "Recognition"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Actual or expected life-threatening limb bleeding",
+            "ru": "Опасное для жизни кровотечение из конечности или его угроза"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only for actual or expected life-threatening limb bleeding, apply a tourniquet before or immediately after release. Do not delay safe release. Control bleeding. Apply firm pressure to bleeding wounds unless a tourniquet has stopped the bleeding.",
+        "ru": "Только при явном или ожидаемом опасном для жизни кровотечении из конечности наложите жгут до освобождения или сразу после. Не задерживайте безопасное освобождение. Остановите кровотечение. Прижимайте кровоточащие раны, если кровь не остановлена жгутом."
+      },
+      "support": [
+        {
+          "source": "crush",
+          "passage": "Management and use of tourniquets"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For anticipated bleeding follow emergency instructions. For active life-threatening limb bleeding place the tourniquet around the limb {above-min}–{above-max} cm above the injury, off joints and above any stuck object. Tighten until bleeding stops. Record time. Do not loosen. Never delay safe release.",
+        "ru": "При угрозе кровотечения следуйте указаниям спасателей. При опасном для жизни кровотечении из конечности наложите жгут вокруг неё на {above-min}–{above-max} см выше травмы, вне сустава и выше застрявшего предмета. Затяните до остановки крови. Запишите время. Не ослабляйте. Не задерживайте безопасное освобождение."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Emergency Steps and How to Stop Bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "crush",
+          "passage": "Use of tourniquets"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if safe and physically possible, remove the pressure as soon as possible, regardless of how long the person was trapped. Otherwise wait for rescuers.",
+        "ru": "Только если это безопасно и вам по силам, устраните сдавление как можно скорее независимо от его длительности. Иначе дождитесь спасателей."
+      },
+      "support": [
+        {
+          "source": "crush",
+          "passage": "Management and use of tourniquets"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
+        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Giving First Aid Care"
+        }
+      ]
+    }
+  ]
+}
