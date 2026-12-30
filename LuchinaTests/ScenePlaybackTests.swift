@@ -365,7 +365,7 @@ import UIKit
                     "Check the current step for \(scene.id)")
         }
         // All steps of after-sexual-assault keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 58)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 72)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
