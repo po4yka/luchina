@@ -7,14 +7,6 @@ import Testing
 
 private let noWithdrawals = Data(#"{"format":1,"withdrawn":[]}"#.utf8)
 
-@Test func `revised guides keep their quantities`() {
-    let quantities = Dictionary(uniqueKeysWithValues: GuideLibrary.bundled.guides.map { ($0.id, $0.values.mapValues(\.amount)) })
-    #expect(quantities["after-sexual-assault"] == ["early": 24, "hiv": 72, "contraception": 120])
-    #expect(quantities["spiked-drink"] == ["watch": 24, "trace": 12])
-    #expect(quantities["intimate-image-threats"] == ["minor": 18])
-    #expect(quantities["after-strangulation"]?["drive"] == 24)
-}
-
 private func object(_ id: String) throws -> [String: Any] {
     let data = try #require(GuideLibrary.bundledFiles[id])
     return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -271,7 +263,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("unexploded-device", ["phone": 100]),
     ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
     ("wood-stove", ["clear": 1]),
-    ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["hiv": 72, "contraception": 120]),
+    ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["early": 24, "hiv": 72, "contraception": 120]),
+    ("intimate-image-threats", ["minor": 18]),
     ("spiked-drink", ["watch": 24, "trace": 12]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {

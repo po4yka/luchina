@@ -34,7 +34,7 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
         let topics = index.groups(in: .topic)
-        #expect(topics.count == 14)
+        #expect(topics == GuideGrouping.topic.groups.filter { $0 != .psychology && $0 != .other })
         #expect(Set(index[.violence].map(\.id)) == [
             "abuse-warning-signs", "after-leaving-abuse", "after-sexual-assault", "after-strangulation",
             "after-violence-support", "assault-medical-follow-up", "cannot-call-safely", "caregiver-abuse",
