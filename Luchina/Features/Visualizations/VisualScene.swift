@@ -11,11 +11,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case adultResponse, adultCall, adultStart, adultHeel, adultRecoil, adultBreaths, adultBlocked
     case adultDefibrillator, adultPads, adultClear, adultResume, adultUntil
     case recoveryArm, recoveryCheek, recoveryRoll
-    case childResponse, childAirway, childPalm, childPads
+    case childResponse, childCall, childAirway, infantAirway, childCheck, childBreaths, infantBreaths, childObject
+    case childPalm, infantThumbs, childDepth, infantDepth, childCycle, childDefibrillator, childMode, childPads, childClear
+    case childUntil, childGasps
     case infantSupport, infantBack, infantTurn, infantHold
     case bleedContact, clothContact, clearWrist, legSupport
     case coughExchange, backSupport, abdominalGrip, chestGrip
-    case breathingSeal, alignedRoll, clearHazards
+    case alignedRoll, clearHazards
     case freeSpace, wakingCheck, coolPack, coverAtRest
     case uprightSeat, responseWatch, conversationCheck, introduction
     case coolingWatch, rinseAndCall, handSupervision
@@ -32,7 +34,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case lipContour, irritationSites, armDrift, oneBodySide
     case mouthCorner, droopingLids, chestPaths, chestToBack
     case neckReference, wakefulness, earLandmarks, biteLocations
-    case ribReturn, infantScalp, infantTone, childEyeContour
+    case infantScalp, infantTone, childEyeContour
     case childBreathing, feverLayers, spongeWash
     case eyewearAside, eyeFlow, openEye, dustRinse
     case coolPatch, looseCuff, heatSkin, coolCloth
@@ -42,7 +44,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case tinBeforeHeat, storedWater, wristDrops
     case stingClear, bitePressure, biteWash, biteDressing
     case filmEdges, waterproofPatch, powderAway, chemicalCall
-    case visibleAtLip, protectEye, freeFinger, waterCheck
+    case protectEye, freeFinger, waterCheck
     case careWash, soapBetweenFingers, gelCoverage, soapInstead
     case tapDecision, wipeAndGel
     case floodSkin, cleanupHands, separateBedding, workClothes
@@ -199,7 +201,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .neckReference, .wakefulness, .earLandmarks, .biteLocations,
         ]),
         ("Children and infants", [
-            .ribReturn, .infantScalp, .infantTone, .childEyeContour,
+            .infantScalp, .infantTone, .childEyeContour,
             .childBreathing, .feverLayers, .spongeWash,
         ]),
         ("Water and skin", [
@@ -426,7 +428,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .filmEdges, .waterproofPatch, .powderAway, .chemicalCall,
         ]),
         ("Contact and clearance", [
-            .visibleAtLip, .protectEye, .freeFinger, .waterCheck,
+            .protectEye, .freeFinger, .waterCheck,
         ]),
         ("Washing and drying", [
             .careWash, .soapBetweenFingers, .gelCoverage, .soapInstead,
@@ -460,7 +462,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     var interactionStudy: Bool {
         switch self {
         case .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
-             .breathingSeal, .alignedRoll, .clearHazards,
+             .alignedRoll, .clearHazards,
              .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
              .uprightSeat, .responseWatch, .conversationCheck, .introduction,
              .coolingWatch, .rinseAndCall, .handSupervision,
@@ -493,7 +495,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .biteWash: "Small scratch"
         case .filmEdges: "No film available"
         case .chemicalCall: "Eye exposure"
-        case .visibleAtLip: "No object in reach"
         case .freeFinger: "Remove a mitten"
         case .waterCheck: "Water too hot"
         case .careWash: "Before a meal"
@@ -655,11 +656,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .adultResponse, .adultCall, .adultStart, .adultHeel, .adultRecoil, .adultBreaths, .adultBlocked,
              .adultDefibrillator, .adultPads, .adultClear, .adultResume, .adultUntil,
              .recoveryArm, .recoveryCheek, .recoveryRoll,
-             .childResponse, .childAirway, .childPalm, .childPads,
+             .childResponse, .childCall, .childAirway, .infantAirway, .childCheck, .childBreaths, .infantBreaths, .childObject,
+             .childPalm, .infantThumbs, .childDepth, .infantDepth, .childCycle, .childDefibrillator, .childMode, .childPads, .childClear,
+             .childUntil, .childGasps,
              .infantSupport, .infantBack, .infantTurn, .infantHold,
              .bleedContact, .clothContact, .clearWrist, .legSupport,
              .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
-             .breathingSeal, .alignedRoll, .clearHazards,
+             .alignedRoll, .clearHazards,
              .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
              .uprightSeat, .responseWatch, .conversationCheck, .introduction,
              .coolingWatch, .rinseAndCall, .handSupervision,
@@ -668,7 +671,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .hipLandmarks, .supportedRest, .mealAtRest, .lipContour,
              .irritationSites, .armDrift, .oneBodySide, .mouthCorner,
              .droopingLids, .chestPaths, .chestToBack, .neckReference,
-             .wakefulness, .earLandmarks, .biteLocations, .ribReturn,
+             .wakefulness, .earLandmarks, .biteLocations,
              .infantScalp, .infantTone, .childEyeContour, .childBreathing,
              .feverLayers, .spongeWash, .eyewearAside, .eyeFlow,
              .openEye, .dustRinse, .coolPatch, .looseCuff,
@@ -676,7 +679,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .feetAtRest: true
         case .wristDrops, .stingClear, .bitePressure, .biteWash,
              .biteDressing, .filmEdges, .waterproofPatch, .powderAway,
-             .chemicalCall, .visibleAtLip, .protectEye, .freeFinger,
+             .chemicalCall, .protectEye, .freeFinger,
              .waterCheck, .careWash, .soapBetweenFingers, .gelCoverage,
              .soapInstead, .tapDecision, .wipeAndGel, .floodSkin,
              .cleanupHands, .separateBedding, .workClothes: true
@@ -772,8 +775,23 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .recoveryCheek: "hand.raised"
         case .recoveryRoll: "arrow.turn.down.right"
         case .childResponse: "person.wave.2"
+        case .childCall: "phone"
         case .childAirway: "person.crop.circle"
+        case .infantAirway: "person.crop.circle"
+        case .childCheck: "ear"
+        case .childBreaths: "lungs"
+        case .infantBreaths: "lungs"
+        case .childObject: "eye"
         case .childPalm: "hand.raised"
+        case .infantThumbs: "hand.thumbsup"
+        case .childDepth: "arrow.up.and.down"
+        case .infantDepth: "arrow.up.and.down"
+        case .childCycle: "repeat"
+        case .childDefibrillator: "bolt.heart"
+        case .childMode: "switch.2"
+        case .childClear: "hand.raised.slash"
+        case .childUntil: "figure.wave"
+        case .childGasps: "waveform.path"
         case .childPads: "square.on.square"
         case .infantSupport: "hand.raised"
         case .infantBack: "hand.tap"
@@ -784,7 +802,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clearWrist: "watch.analog"
         case .legSupport: "figure.stand"
         case .coughExchange, .backSupport, .abdominalGrip, .chestGrip: "person.2"
-        case .breathingSeal, .alignedRoll, .clearHazards: "hands.sparkles"
+        case .alignedRoll, .clearHazards: "hands.sparkles"
         case .freeSpace, .wakingCheck, .coolPack, .coverAtRest: "hand.raised"
         case .uprightSeat, .responseWatch, .conversationCheck, .introduction: "bubble.left"
         case .coolingWatch, .rinseAndCall, .handSupervision: "person.2"
@@ -825,7 +843,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wakefulness: "eye"
         case .earLandmarks: "ear"
         case .biteLocations: "scope"
-        case .ribReturn: "lungs"
         case .infantScalp: "figure.child"
         case .infantTone: "figure.child"
         case .childEyeContour: "eye"
@@ -862,7 +879,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .waterproofPatch: "bandage"
         case .powderAway: "hand.raised"
         case .chemicalCall: "phone"
-        case .visibleAtLip: "person.crop.circle"
         case .protectEye: "eye"
         case .freeFinger: "hand.raised"
         case .waterCheck: "drop"
@@ -1237,8 +1253,23 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .recoveryCheek: app.text("Cheek and knee", table: "Visualizations")
         case .recoveryRoll: app.text("Side turn", table: "Visualizations")
         case .childResponse: app.text("Child response", table: "Visualizations")
-        case .childAirway: app.text("Forehead and chin", table: "Visualizations")
-        case .childPalm: app.text("One hand", table: "Visualizations")
+        case .childCall: app.text("Call for the child", table: "Visualizations")
+        case .childAirway: app.text("Open the airway of a child", table: "Visualizations")
+        case .infantAirway: app.text("Open the airway of an infant", table: "Visualizations")
+        case .childCheck: app.text("Check the breathing of the child", table: "Visualizations")
+        case .childBreaths: app.text("Rescue breaths for a child", table: "Visualizations")
+        case .infantBreaths: app.text("Rescue breaths for an infant", table: "Visualizations")
+        case .childObject: app.text("The chest does not rise", table: "Visualizations")
+        case .childPalm: app.text("Hands on the chest of a child", table: "Visualizations")
+        case .infantThumbs: app.text("Thumbs on the chest of an infant", table: "Visualizations")
+        case .childDepth: app.text("Compressions for a child", table: "Visualizations")
+        case .infantDepth: app.text("Compressions for an infant", table: "Visualizations")
+        case .childCycle: app.text("Breaths and compressions", table: "Visualizations")
+        case .childDefibrillator: app.text("A helper brings the defibrillator", table: "Visualizations")
+        case .childMode: app.text("Child mode of the defibrillator", table: "Visualizations")
+        case .childClear: app.text("Nobody touches the child", table: "Visualizations")
+        case .childUntil: app.text("When to stop CPR", table: "Visualizations")
+        case .childGasps: app.text("Gasps and signs of life", table: "Visualizations")
         case .childPads: app.text("Front and back", table: "Visualizations")
         case .infantSupport: app.text("Infant support", table: "Visualizations")
         case .infantBack: app.text("Between the shoulder blades", table: "Visualizations")
@@ -1252,7 +1283,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .backSupport: app.text("Support during a lean", table: "Visualizations")
         case .abdominalGrip: app.text("Abdominal hold", table: "Visualizations")
         case .chestGrip: app.text("Chest hold", table: "Visualizations")
-        case .breathingSeal: app.text("Two contact areas", table: "Visualizations")
         case .alignedRoll: app.text("Supported turn after injury", table: "Visualizations")
         case .clearHazards: app.text("Space around the head", table: "Visualizations")
         case .freeSpace: app.text("Freedom of movement", table: "Visualizations")
@@ -1312,7 +1342,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wakefulness: app.text("Eyes closing", table: "Visualizations")
         case .earLandmarks: app.text("Around the ear", table: "Visualizations")
         case .biteLocations: app.text("Four sites on the body", table: "Visualizations")
-        case .ribReturn: app.text("Two chest profiles", table: "Visualizations")
         case .infantScalp: app.text("Infant scalp", table: "Visualizations")
         case .infantTone: app.text("Infant posture", table: "Visualizations")
         case .childEyeContour: app.text("A child’s eye sockets", table: "Visualizations")
@@ -1349,7 +1378,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .waterproofPatch: app.text("Wash and cover", table: "Visualizations")
         case .powderAway: app.text("Dry particles", table: "Visualizations")
         case .chemicalCall: app.text("Chemical burn", table: "Visualizations")
-        case .visibleAtLip: app.text("Visible at the lip", table: "Visualizations")
         case .protectEye: app.text("Clear of the eye", table: "Visualizations")
         case .freeFinger: app.text("A loose ring", table: "Visualizations")
         case .waterCheck: app.text("Two hands in turn", table: "Visualizations")
@@ -1741,9 +1769,24 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .recoveryRoll:
             app.text("Adult with no response, normal breathing and no injury.", table: "Visualizations")
                 + " " + app.text("The adult rolls towards the helper. The hand stays at the cheek.", table: "Visualizations")
-        case .childResponse: app.text("In a safe setting, the helper speaks, then gently touches the child’s shoulder.", table: "Visualizations")
-        case .childAirway: app.text("School-age model. The forehead and chin move together. This is not the infant position.", table: "Visualizations")
-        case .childPalm: app.text("One-hand CPR example on a child model. Only the contact point is shown.", table: "Visualizations")
+        case .childResponse: app.text("In a safe place, the helper speaks to the child, touches the child gently and watches for a response.", table: "Visualizations")
+        case .childCall: app.text("The helper calls the emergency number, turns on the speaker and stays with the child.", table: "Visualizations")
+        case .childAirway: app.text("The helper tilts the head of a child and lifts the chin on the bone.", table: "Visualizations")
+        case .infantAirway: app.text("The helper tilts the head of an infant only slightly, until it is in line with the neck.", table: "Visualizations")
+        case .childCheck: app.text("For no more than 10 seconds, the helper looks, listens and feels for breathing.", table: "Visualizations")
+        case .childBreaths: app.text("The helper closes the nose of the child, gives 5 rescue breaths and watches the chest.", table: "Visualizations")
+        case .infantBreaths: app.text("The helper covers the mouth and the nose of the infant, gives 5 rescue breaths and watches the chest.", table: "Visualizations")
+        case .childObject: app.text("The helper removes a visible object that is easy to take out, corrects the position of the head and blows again.", table: "Visualizations")
+        case .childPalm: app.text("The helper presses on the chest of a child with one hand, then with both hands.", table: "Visualizations")
+        case .infantThumbs: app.text("The hands of the helper are around the chest of the infant. Both thumbs press on the breastbone.", table: "Visualizations")
+        case .childDepth: app.text("The helper presses the chest of a child down about 5 cm and lets it rise completely.", table: "Visualizations")
+        case .infantDepth: app.text("Both thumbs press the chest of an infant down about 4 cm and let it rise completely.", table: "Visualizations")
+        case .childCycle: app.text("The helper gives 2 breaths between the compressions.", table: "Visualizations")
+        case .childDefibrillator: app.text("One helper continues CPR. The other makes sure that help is called and brings a defibrillator.", table: "Visualizations")
+        case .childMode: app.text("The second helper turns on the device and selects the mode for the weight of the child.", table: "Visualizations")
+        case .childClear: app.text("Both helpers move away from the child before the shock. Then the compressions start again.", table: "Visualizations")
+        case .childUntil: app.text("Continue CPR until professionals take over or the child shows clear signs of life.", table: "Visualizations")
+        case .childGasps: app.text("Gasps or irregular breaths alone are not signs of life. Continue CPR.", table: "Visualizations")
         case .childPads: app.text("This example uses adult-size pads on a child in the lower weight group in the guide. Both views show the same child.", table: "Visualizations")
         case .infantSupport: app.text("Ineffective or absent cough. The adult’s thigh supports the forearm. The hand supports the infant’s head.", table: "Visualizations")
         case .infantBack: app.text("Infant with no effective cough. The hand shows the contact point only. No blow is simulated.", table: "Visualizations")
@@ -1757,7 +1800,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .backSupport: app.text("Ineffective cough. The chest is supported. One contact, no blow.", table: "Visualizations")
         case .abdominalGrip: app.text("Back blows failed. Adult without pregnancy or obesity. The fist moves in and up.", table: "Visualizations")
         case .chestGrip: app.text("Back blows failed. Pregnancy or obesity. The fist moves back at chest level.", table: "Visualizations")
-        case .breathingSeal: app.text("Compare the outline at the child’s mouth with the one around the infant’s nose and mouth.", table: "Visualizations")
         case .alignedRoll: app.text("Serious injury. The model turns only if the airway cannot stay open. The head and back move together.", table: "Visualizations")
         case .clearHazards: app.text("A hazard moves away. Soft support goes under the head. The collar opens.", table: "Visualizations")
         case .freeSpace: app.text("The helper’s hands stay clear of the mouth and moving limbs.", table: "Visualizations")
@@ -1817,7 +1859,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wakefulness: app.text("After a head injury, the eyes close again.", table: "Visualizations")
         case .earLandmarks: app.text("The marks show the nose, ear and area behind the ear.", table: "Visualizations")
         case .biteLocations: app.text("One marker shows the hand, foot, face and scalp in turn. The person stays still.", table: "Visualizations")
-        case .ribReturn: app.text("The child and adolescent models have separate guides. Each chest returns to its own starting level.", table: "Visualizations")
         case .infantScalp: app.text("The outline shows an example of swelling on an infant’s head.", table: "Visualizations")
         case .infantTone: app.text("The infant’s arms relax. The head stays supported.", table: "Visualizations")
         case .childEyeContour: app.text("The outline shows how the eyes can appear sunken.", table: "Visualizations")
@@ -1854,7 +1895,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .waterproofPatch: app.text("The waterproof plaster follows the wash with soap and clean water.", table: "Visualizations")
         case .powderAway: app.text("The glove moves the fabric and dry particles away before the rinse.", table: "Visualizations")
         case .chemicalCall: app.text("Dry particles come off the skin before rinsing. In the eye example, rinsing starts immediately.", table: "Visualizations")
-        case .visibleAtLip: app.text("No chest rise in a child. Only a visible, easily reached object moves out. No blind search.", table: "Visualizations")
         case .protectEye: app.text("The object stays in place. The hand withdraws without touching the eye. The phone represents urgent help.", table: "Visualizations")
         case .freeFinger: app.text("Indoors in warmth, the hand rests on a support. A loose ring or mitten slides off without pulling the arm.", table: "Visualizations")
         case .waterCheck: app.text("Help is distant and there is no risk of refreezing. The unaffected hand checks first. The other stays clear of hot water.", table: "Visualizations")
@@ -2226,9 +2266,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .recoveryArm: drawing.recoveryArm(t)
         case .recoveryCheek: drawing.recoveryCheek(t)
         case .recoveryRoll: drawing.recoveryRoll(t)
-        case .childResponse: drawing.childResponse(t)
-        case .childAirway: drawing.childAirway(t)
-        case .childPalm: drawing.childPalm(t)
+        case .childResponse, .childCall, .childAirway, .infantAirway, .childCheck, .childBreaths, .infantBreaths, .childObject, .childPalm,
+             .infantThumbs, .childDepth, .infantDepth, .childCycle, .childDefibrillator, .childMode, .childClear, .childUntil, .childGasps: break
         case .childPads: drawing.childPads(t)
         case .infantSupport: drawing.infantSupport(t)
         case .infantBack: drawing.infantBack(t)
@@ -2242,7 +2281,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .backSupport: drawing.backSupport(t)
         case .abdominalGrip: drawing.abdominalGrip(t)
         case .chestGrip: drawing.chestGrip(t)
-        case .breathingSeal: drawing.breathingSeal(t)
         case .alignedRoll: drawing.alignedRoll(t)
         case .clearHazards: drawing.clearHazards(t)
         case .freeSpace: drawing.freeSpace(t)
@@ -2302,7 +2340,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wakefulness: drawing.wakefulness(t)
         case .earLandmarks: drawing.earLandmarks(t)
         case .biteLocations: drawing.biteLocations(t)
-        case .ribReturn: drawing.ribReturn(t)
         case .infantScalp: drawing.infantScalp(t)
         case .infantTone: drawing.infantTone(t)
         case .childEyeContour: drawing.childEyeContour(t)
@@ -2339,7 +2376,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .waterproofPatch: drawing.waterproofPatch(t)
         case .powderAway: drawing.powderAway(t)
         case .chemicalCall: drawing.chemicalCall(t, alternate: alternate)
-        case .visibleAtLip: drawing.visibleAtLip(t, alternate: alternate)
         case .protectEye: drawing.protectEye(t)
         case .freeFinger: drawing.freeFinger(t, alternate: alternate)
         case .waterCheck: drawing.waterCheck(t, alternate: alternate)

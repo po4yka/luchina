@@ -152,36 +152,125 @@
     "scene": "adultUntil"
   },
   "cpr-child/1": {
-    "content": "442d438b56597008",
-    "view": "Oblique view at child height with a close view of the approaching hand.",
-    "start": "Keep the child on the original support. Frame the surroundings before the helper approaches.",
-    "motion": "On the safe branch, show speech and a light touch. Keep the hand visible as it reaches the child and stops.",
-    "check": "Inspect the contact. Do not show shaking, painful stimulation or an automatic response.",
+    "content": "a814fa43e639e259",
+    "view": "Three-quarter view from the open side of the child, then a closer view of the shoulders and the face.",
+    "start": "The child lies on the back. The helper kneels at the shoulder on the other side.",
+    "motion": "One hand goes to the near shoulder and touches it lightly while the helper speaks. The helper then sits back and looks at the child.",
+    "check": "The body of the child does not move. The scene cannot show that a real place is safe. Use the text for the call and the bleeding.",
     "scene": "childResponse"
   },
+  "cpr-child/2": {
+    "content": "a814fa43e639e259",
+    "view": "Front view of the helper with the phone, then a view of the child and the phone.",
+    "start": "The helper kneels beside the child and holds the phone in one hand.",
+    "motion": "One finger turns on the speaker. The phone goes to the floor beside the child and the helper turns to the child.",
+    "check": "The phone does not move after it is on the floor. The helper stays with the child. The scene shows only the case with a connection.",
+    "scene": "childCall"
+  },
+  "cpr-child/3": {
+    "content": "a814fa43e639e259",
+    "view": "Three-quarter view of the head and the chest, then a closer view of both hands. The second scene has the same views of an infant.",
+    "start": "The child does not respond. The hands of the helper are on their own thighs.",
+    "motion": "One hand goes to the forehead. Two fingertips of the other hand go to the bone of the chin and the head tilts.",
+    "check": "The fingertips stay off the soft part under the chin. The head of the infant stops in line with the neck and the head of the child goes farther back.",
+    "scene": "childAirway",
+    "details": [
+      "infantAirway"
+    ]
+  },
+  "cpr-child/4": {
+    "content": "a814fa43e639e259",
+    "view": "View from the open side with the chest, the face and the ear of the helper.",
+    "start": "The hands keep the airway open.",
+    "motion": "The ear of the helper goes down to the mouth and the eyes look along the chest. The helper then lifts the head.",
+    "check": "The check in the scene takes less than 10 seconds. The chest does not move, so the scene gives no example of normal breathing.",
+    "scene": "childCheck"
+  },
   "cpr-child/5": {
-    "content": "442d438b56597008",
-    "view": "Two profile views with a close view of the face and the chest contour.",
-    "start": "Use independent child and infant models in the airway positions from the breathing check.",
-    "motion": "Compare the closed soft part of the child’s nose and mouth seal with the combined infant seal. Follow the chest up and back down between breaths.",
-    "check": "Compare the seals at the same phase. Keep breath count and timing in the guide. Do not infer a successful breath from a timer.",
-    "scene": "breathingSeal"
+    "content": "a814fa43e639e259",
+    "view": "View from the head of the patient with a closer view of the mouth and the nose. The second scene has the same views of an infant.",
+    "start": "The head is in the correct position and the chin is lifted.",
+    "motion": "For the child, two fingers close the nose and the mouth covers the mouth. For the infant, the mouth covers the mouth and the nose. The chest rises and falls five times.",
+    "check": "The lips stay closed on the face during each breath. The chest falls before the next breath. The pauses in the scene are not a measure of real time.",
+    "scene": "childBreaths",
+    "details": [
+      "infantBreaths"
+    ]
+  },
+  "cpr-child/6": {
+    "content": "a814fa43e639e259",
+    "view": "View from the head of the child with a closer view of the mouth.",
+    "start": "The helper blows and the chest does not rise.",
+    "motion": "The helper looks at the mouth, takes away an object that lies at the lips, corrects the head position and blows again.",
+    "check": "No finger goes into the mouth. The object is a simple ball in full view, because the model cannot open the mouth.",
+    "scene": "childObject"
   },
   "cpr-child/7": {
-    "content": "442d438b56597008",
-    "view": "Overhead chest view with a side inset of the supporting surface.",
-    "start": "Begin at the end of the initial breaths. Keep the nearby firm support option and the lower breastbone visible.",
-    "motion": "Compare hands around the infant chest and both thumbs at the landmark with the one-hand and two-hand options in the applicable branches.",
-    "check": "Switch age and thumb strength independently. Verify the same target region without scaling an adult or inserting a delay.",
-    "scene": "childPalm"
+    "content": "a814fa43e639e259",
+    "view": "View from the open side of the child, then a closer view of the hand. The second scene looks along the chest of an infant.",
+    "start": "The hands of the helper are free and the patient lies on a firm floor.",
+    "motion": "The heel of one hand goes on the lower half of the breastbone of the child, then the second hand goes on top. Both hands go around the chest of the infant with the thumbs on the breastbone, then the heel of one hand replaces them.",
+    "check": "The scene shows the options in a sequence. It does not say that one option comes after another in a real emergency.",
+    "scene": "childPalm",
+    "details": [
+      "infantThumbs"
+    ]
+  },
+  "cpr-child/9": {
+    "content": "a814fa43e639e259",
+    "view": "Full view during compressions, then a view from the head of the child.",
+    "start": "The hands press the chest.",
+    "motion": "The hands go to the forehead, the nose and the chin. The chest rises twice and the hands return for the next compressions.",
+    "check": "The scene shows only a part of each series of compressions. The guide gives the full numbers.",
+    "scene": "childCycle"
+  },
+  "cpr-child/10": {
+    "content": "a814fa43e639e259",
+    "view": "Wide view from the side of the second helper.",
+    "start": "The first helper gives compressions. The second helper stands a few steps away with the device.",
+    "motion": "The second helper walks, kneels and puts the device down beside the child.",
+    "check": "The first helper continues during the full scene. A person who is alone does not leave the child. Only the caption tells this.",
+    "scene": "childDefibrillator"
+  },
+  "cpr-child/11": {
+    "content": "a814fa43e639e259",
+    "view": "Wide view of both helpers, then a closer view of the device.",
+    "start": "The closed device stands beside the child.",
+    "motion": "The second helper opens the lid and presses the buttons. The first helper continues the compressions.",
+    "check": "The device is a schematic model without a brand. Its real buttons and the name of the child mode can differ.",
+    "scene": "childMode"
   },
   "cpr-child/12": {
-    "content": "442d438b56597008",
-    "view": "Linked front and rear chest views with a fixed marker on the child’s left.",
-    "start": "The same child appears in front and rear views. This example uses adult-size pads in the lower weight group.",
-    "motion": "Move the front pad to the child’s left of the breastbone and the other to the back between the shoulder blades.",
-    "check": "Check each approach from the side. Neither pad passes through the torso. Other cases use the device pictures.",
+    "content": "a814fa43e639e259",
+    "view": "Linked front and rear views of a training torso with a fixed marker on the left side of the child.",
+    "start": "The same torso appears in front and rear views. This example uses adult-size pads in the lower weight group.",
+    "motion": "One pad moves to the left of the breastbone and the other moves to the back between the shoulder blades.",
+    "check": "Neither pad passes through the torso. The torso is a schematic model and has no body details. Other cases use the pictures on the device.",
     "scene": "childPads"
+  },
+  "cpr-child/13": {
+    "content": "a814fa43e639e259",
+    "view": "Wide view from the head of the child with all three people and the device.",
+    "start": "The first helper gives compressions and the pads are in place.",
+    "motion": "Both helpers lean back and raise their hands. The second helper looks along the body and presses the button. The compressions then start again.",
+    "check": "No hand and no knee touches the child from the start of the analysis until after the shock. The body does not jerk.",
+    "scene": "childClear"
+  },
+  "cpr-child/14": {
+    "content": "a814fa43e639e259",
+    "view": "Wide view of the child and the first helper, then a view of the face.",
+    "start": "The first helper gives compressions.",
+    "motion": "The child moves one arm and opens the eyes. The helper stops and sits back.",
+    "check": "The scene shows one of the reasons to stop. The caption and the guide give the other ones.",
+    "scene": "childUntil"
+  },
+  "cpr-child/15": {
+    "content": "a814fa43e639e259",
+    "view": "Full view during compressions, then a view from the head of the child.",
+    "start": "The helper gives compressions and the child gasps.",
+    "motion": "The child bends one arm and one knee. The helper gives breaths without compressions. When the signs of life stop, the compressions start again.",
+    "check": "The signs of life are visible before the breaths without compressions. The scene does not give an example of normal breathing.",
+    "scene": "childGasps"
   },
   "gas-smell/6": {
     "content": "7a3c319d3a60b7cc",

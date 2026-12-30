@@ -26,6 +26,8 @@ STYLES = {
                 "crop": [0.060, 0.062, 0.050, 0.006, -0.010, 0.018, -0.032, -0.058], "cap": 0.0100, "lock": 0.0085},
     "child": {"edge": [0.056, 0.056, 0.050, 0.036, 0.022, 0.014, -0.010, -0.034],
               "crop": [0.050, 0.050, 0.042, 0.022, 0.006, 0.002, -0.026, -0.052], "cap": 0.0095, "lock": 0.0060},
+    "infant": {"edge": [0.074, 0.074, 0.066, 0.052, 0.036, 0.022, -0.004, -0.030],
+               "crop": [0.064, 0.064, 0.056, 0.036, 0.016, 0.008, -0.022, -0.050], "cap": 0.0040, "lock": 0.0022},
 }
 # The place and the radius of the front of an eye in the skin picture. The rim is EYE_REACH degrees from the middle of the pupil.
 EYE, EYE_REACH = (0.455, 0.953, 0.040), 62
@@ -230,7 +232,8 @@ class Layout:
                 self.uvs[f] = local * scale + [x, y]
                 if s.is_eye[s.faces[f]].all():
                     self.uvs[f] = eye_place(body, s.faces[f])
-                self.cloth[f] = (local if kind == "body" else local * 0) / 0.85 + 0.004
+                # The clothes of an infant cover the feet. They get a small plain place, so that its normals are defined.
+                self.cloth[f] = local * {"body": 1, "foot": 0.02}.get(kind, 0) / 0.85 + 0.004
 
 
 # Skin
@@ -303,7 +306,7 @@ def skin(body, layout, masks, folder, person, name, faces):
     color = blend(color, color * [1.0, 0.82, 0.84], warm.clip(0, 1))
 
     color, height = faces.paint(body, layout, name, p, n, head, color, height)
-    color[inside] = np.where(p[inside][:, 1:2] > body.at("eye.L")[1] - 0.03 * k, [0.80, 0.56, 0.52], [0.42, 0.20, 0.19])
+    color[inside] = np.where(p[inside][:, 1:2] > body.at("eye.L")[1] - 0.03 * body.face, [0.80, 0.56, 0.52], [0.42, 0.20, 0.19])
 
     # Nails: a pink plate, a pale edge and a groove around it.
     nail = sample(masks["nails"], place_old) * hand
@@ -380,7 +383,7 @@ def eye_place(body, face):
 
 def scalp(p, body, style):
     """The height above the edge of the short hair, in units of the adult head."""
-    k, eye = body.scale, body.at("eye.L")
+    k, eye = body.face, body.at("eye.L")
     x = p - [0, eye[1], body.head_middle]
     around = np.degrees(np.arctan2(abs(x[..., 0]), x[..., 2]))
     return x[..., 1] / k - np.interp(around, ANGLES, style["crop"])
@@ -441,6 +444,8 @@ def cloth(body, layout, hems, folder):
         if name == "Trousers":
             # The shirt and the trousers share the picture at the waist. The seam of the shirt is the waistband of the trousers.
             points = points[points[:, 1] / k < knee[1]]
+            if not len(points):
+                continue
         for sparse in (True, False):
             # Most of the cloth is far from a hem, so measure it to every tenth point first.
             away = nearest(p[chosen], points[::10] if sparse else points) / k
@@ -463,7 +468,7 @@ class Hair:
     COLUMNS, ROWS, SIZE, CELLS = 72, 18, 512, 5
 
     def __init__(self, body, style):
-        self.body, self.k, self.name, self.style = body, body.scale, style, STYLES[style]
+        self.body, self.k, self.name, self.style = body, body.face, style, STYLES[style]
         self.center = np.array([0, body.at("eye.L")[1] + 0.035 * self.k, body.head_middle])
         head = np.array([m in ("head", "neck03", "neck02") for m in body.main]) & ~body.source.is_eye
         tri = body.tri[head[body.tri].all(1)]
@@ -641,7 +646,7 @@ class Hair:
             self.grow(top, 24, 0.40, 1.0, 0.35, 0.001, 4, 0.8)
             self.grow(top, 15, 0.12, 0.70, 0.7, 0.002, 4)
             self.crown(0.004, 0.015)
-        elif self.name == "grey":
+        elif self.name in ("grey", "infant"):
             self.grow(top, 30, 0.42, 0.99, 0.35, 0.0005, 5, 0.8)
             self.grow(top, 17, 0.12, 0.68, 0.6, 0.001, 5)
             self.crown(0.002, 0.014)

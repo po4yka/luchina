@@ -67,7 +67,7 @@ class GuideSceneTests(unittest.TestCase):
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (195, 197))
+        self.assertEqual((total, linked), (203, 209))
         self.assertEqual(boards["body"]["home-fire/3"]["scene"], "smokeCrawl")
         self.assertEqual(boards["hand"]["home-fire/2"]["scene"], "doorBackCheck")
         statuses = verifier["coverage"](verifier["RESOURCES"], studies)
@@ -75,9 +75,9 @@ class GuideSceneTests(unittest.TestCase):
                      if group == "Study" and state == "withdrawn"]
         self.assertCountEqual(hidden, withdrawn, "The app hides these studies. Compare each one with the current step and "
                               "renew its code in StudySources.json, or delete the study")
-        for group, count in (("pair", 68), ("body", 83), ("hand", 43)):
+        for group, count in (("pair", 78), ("body", 82), ("hand", 42)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 467)
+        self.assertEqual(len(studies), 479)
         # Two object studies now share one step. Count and verify both studies.
         self.assertEqual(boards["objects"]["tick-bite/3"], "tickLift")
         self.assertNotIn("tick-bite/2", boards["objects"])

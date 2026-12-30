@@ -26,6 +26,10 @@ OUTPUT = Path(__file__).resolve().parent.parent / "Luchina/Resources/Bodies"
 FIGURES = {
     "adult": {"age": 0.779, "height": {"male": 0.391, "female": 0.347}},
     "child": {"age": 0.301, "height": {"male": 0.340, "female": 0.381}},
+    # An infant of 6 months. The mix gives the size of the head for the length of the body, and `length` the medians of the WHO
+    # growth standards: 66.7 cm long, 42.8 cm around the head. The scale by height does not fit, so `scale` is the scale of the trunk
+    # and `face` the scale of the head.
+    "infant": {"age": 0.0, "height": {"male": 0.21, "female": 0.21}, "length": 0.667, "scale": 0.46, "face": 0.70},
 }
 AGES = ["newborn", "baby", "child", "young", "old"]
 # The face moves with the head. These joints of the source rig join their parent.
@@ -37,6 +41,7 @@ PEOPLE = {
     "helper": {"figure": "adult", "style": "bun", "hair": "chestnut", "skin": "helperSkin"},
     "second": {"figure": "adult", "style": "tousled", "hair": "darkHair", "skin": "helperSkin"},
     "child": {"figure": "child", "style": "child", "hair": "chestnut", "skin": "skin"},
+    "infant": {"figure": "infant", "style": "infant", "hair": "chestnut", "skin": "skin"},
 }
 SOLE = 0.018
 # The color and the pictures of each material. The app sets its own tones on the pictures.
@@ -84,7 +89,7 @@ class Source:
     """The neutral MakeHuman mesh, blended to an age and height, with the joints of the default rig."""
 
     def __init__(self, root, figure, units=None, shape=None, expressions=None):
-        data = root / "src/anny/data/mpfb2"
+        data, self.scale, self.face = root / "src/anny/data/mpfb2", figure.get("scale"), figure.get("face")
         vertices, uvs, groups, group = [], [], {}, None
         for line in (data / "3dobjs/base.obj").read_text().splitlines():
             p = line.split()
@@ -118,6 +123,8 @@ class Source:
                     if len(p) == 4 and p[0][0] != "#":
                         vertices[int(p[0])] += weight * np.array(p[1:], float)
         vertices *= 0.1
+        if "length" in figure:
+            vertices *= figure["length"] / np.ptp(vertices[sorted({c[0] for f in groups["body"] for c in f}), 1])
         def shapes(weights):
             return body_faces.units(data.parent, len(vertices), weights)
         vertices += shapes(units or {})
@@ -214,7 +221,8 @@ class Body:
         shift = np.array([0, SOLE - s.points[:, 1].min(), -self.middle_of_feet()])
         self.points, self.joints = s.points + shift, s.joints + shift
         self.height = np.ptp(self.points[:, 1])
-        self.scale = self.height / 1.66
+        self.scale = s.scale or self.height / 1.66
+        self.face = s.face or self.scale
         self.main = np.array(s.names)[s.weights.argmax(1)]
         self.arm = np.array([m.startswith(("upperarm", "lowerarm", "wrist", "finger", "metacarpal")) for m in self.main])
         self.foot = np.array([m.startswith(("foot", "toe")) for m in self.main])
@@ -416,7 +424,8 @@ class Body:
         def field(wide, high, flat):
             offset = (x[:, :2] - center[:2]) / [wide * k, high * k]
             return (1 - ramp(np.linalg.norm(offset, axis=1), flat, 1)) * front
-        depth = 0.055 if self.height > 1.4 else 0.05
+        # An infant is 4 cm, a child 5 cm and an adult from 5 to 6 cm.
+        depth = 0.055 if self.height > 1.4 else 0.05 if self.height > 0.9 else 0.04
         self.deltas["ChestPress"] = field(0.13, 0.13, 0.22)[:, None] * [0, 0, -depth]
         self.deltas["ChestRise"] = field(0.16, 0.17, 0.3)[:, None] * [0, 0.004 * k, 0.015 * k]
         self.press = {"center": [round(float(c), 5) for c in center], "depth": depth}
@@ -461,14 +470,53 @@ class Wardrobe:
             start, end = b.at(f"upperarm01.{side}"), b.at(f"lowerarm01.{side}")
             mine = b.arm & (np.sign(b.points[:, 0]) == np.sign(start[0]))
             self.sleeve[mine] = ((b.points[mine] - start) @ (end - start)) / ((end - start) @ (end - start))
-        self.ankle = b.at("foot.L")[1]
+        # The trousers of an infant cover the feet, so there are no shoes.
+        self.footed = b.style == "infant"
+        self.ankle = -1 if self.footed else b.at("foot.L")[1]
+        self.under, self.outward = self.points, b.normal
+        if self.footed:
+            self.under, self.outward, self.front = self.even()
         self.covered = self.smooth_cover()
         self.hems = {}
 
+    def even(self):
+        """The body below the clothes of an infant. The cloth goes over the navel and the toes, and not into them."""
+        b, x = self.body, self.points.copy()
+        belly = (abs(x[:, 0]) < 0.02 * b.scale) & (x[:, 2] > 0) & (x[:, 1] > b.at("upperleg01.L")[1]) & (x[:, 1] < b.at("spine01")[1])
+        smooth = x
+        for _ in range(12):
+            smooth = b.smooth(smooth)
+        navel = x[np.where(belly)[0][((smooth - x) * b.normal).sum(1)[belly].argmax()]]
+        soft = ramp(0.030 * b.scale - np.linalg.norm(x - navel, axis=1), 0, 0.012 * b.scale)[:, None]
+        for _ in range(80):
+            x += soft * (b.smooth(x) - x)
+        # Stretch a smooth surface over the front of each foot: the smallest convex shape around it.
+        turn = np.arange(900) * np.pi * (3 - np.sqrt(5))
+        high = 1 - 2 * (np.arange(900) + 0.5) / 900
+        ways = np.stack([np.sqrt(1 - high**2) * np.cos(turn), high, np.sqrt(1 - high**2) * np.sin(turn)], 1)
+        out, fronts = np.zeros_like(x), np.zeros((len(x), 1))
+        for side in "LR":
+            foot = b.foot & (np.sign(x[:, 0]) == (1 if side == "L" else -1))
+            ankle, ball = b.at(f"foot.{side}"), b.at(f"toe3-1.{side}")
+            center = 0.35 * ankle + 0.65 * ball
+            reach = ((x[foot] - center) @ ways.T).max(0)
+            front = (foot * ramp(x[:, 2], ankle[2] + 0.2 * (ball - ankle)[2], ball[2]))[:, None]
+            fronts += front
+            for _ in range(200):
+                x += 0.5 * front * (b.smooth(x) - x)
+                way = x[foot] - center
+                away = np.linalg.norm(way, axis=1, keepdims=True)
+                facing = (way / away) @ ways.T
+                hull = np.where(facing > 0.05, reach / np.maximum(facing, 0.05), np.inf).min(1)[:, None]
+                x[foot] += front[foot] * way * (hull / away - 1)
+            # The points of the toes can change their order on the way, so their normals come from the shape and not from the mesh.
+            out[foot] = front[foot] * ways[np.argmin(np.where(facing > 0.05, reach / np.maximum(facing, 0.05), np.inf), 1)]
+        return x, unit(out + (1 - np.linalg.norm(out, axis=1, keepdims=True)) * normals(x, b.tri)), fronts
+
     def smooth_cover(self):
         """A smooth surface over the trunk and legs, without the small shapes of the body."""
-        b, x = self.body, self.points
-        cover = ~b.source.is_eye & (x[:, 1] < self.neck) & (x[:, 1] > self.ankle) & ~(b.arm & (self.sleeve > 0.8)) & ~b.foot
+        b, x = self.body, self.under
+        cover = ~b.source.is_eye & (x[:, 1] < self.neck) & (x[:, 1] > self.ankle) & ~(b.arm & (self.sleeve > 0.8)) & (self.footed | ~b.foot)
         hip = b.at("upperleg01.L")[1]
         trunk = cover & (x[:, 1] > hip + 0.5 * (self.neck - hip)) & (abs(x[:, 0]) > 0.03 * b.scale) & (abs(x[:, 0]) < 0.14 * b.scale)
         front = x[np.where(trunk)[0][x[trunk, 2].argmax()]]
@@ -496,7 +544,7 @@ class Wardrobe:
         border = open_edges(faces)
         line = np.zeros(len(used), bool)
         line[np.array(border).ravel()] = True
-        base, normal = self.points[used], b.normal[used]
+        base, normal = self.under[used], self.outward[used]
         x = self.covered[used].copy()
         # Straighten each hem along its own line.
         near = [[] for _ in used]
@@ -519,6 +567,9 @@ class Wardrobe:
             x += normal * short.clip(0)[:, None]
         for _ in range(3):
             x += np.where(line, 0, 0.5)[:, None] * (relax(x) - x)
+        if name == "Trousers" and self.footed:
+            # The many small faces of the toes gather at one point. Keep them on the smooth surface.
+            x += self.front[used] * (base + normal * gap[:, None] - x)
         if name == "Shirt" and b.style != "bun":
             self.hang(x, used)
         if name == "Shirt" and b.style != "bun":
@@ -560,7 +611,7 @@ class Wardrobe:
 
     def shirt_area(self):
         x = self.points
-        mask = (x[:, 1] < self.neck) & (x[:, 1] > self.waist - 0.075 * self.body.scale) & ~self.body.source.is_eye
+        mask = (x[:, 1] < self.neck) & (x[:, 1] > self.waist - (0.12 if self.footed else 0.075) * self.body.scale) & ~self.body.source.is_eye
         return mask & (~self.body.arm | (self.sleeve < 0.62))
 
     def shirt(self):
@@ -578,7 +629,7 @@ class Wardrobe:
         b = self.body
         # The legs are wider at the ankle, over the top of the shoes. The thighs stay close, because hands rest on them.
         knee = b.at("lowerleg01.L")[1]
-        gap = 0.006 + 0.006 * ramp(b.points[:, 1], self.waist, knee) + 0.018 * ramp(b.points[:, 1], knee, self.ankle)
+        gap = 0.006 + 0.006 * ramp(b.points[:, 1], self.waist, knee) + (0 if self.footed else 0.018) * ramp(b.points[:, 1], knee, self.ankle)
         return self.shell("Trousers", self.legs(), gap * b.scale)
 
     def hair(self, style):
@@ -860,7 +911,7 @@ def assemble(body, layout, style):
     s, wardrobe = body.source, Wardrobe(body, layout)
     labels = np.where([s.is_eye[f].all() for f in s.faces], "Eyes", "Skin").astype(object)
     # The trousers and shoes stay on. Remove the skin below them, but keep all skin below the shirt.
-    hidden = wardrobe.legs(0.03 * body.scale) | (body.points[:, 1] < wardrobe.ankle + 0.03 * body.scale) & ~body.arm
+    hidden = wardrobe.legs(0.03 * body.scale) | wardrobe.footed & body.foot | (body.points[:, 1] < wardrobe.ankle + 0.03 * body.scale) & ~body.arm
     hidden |= wardrobe.legs() & (body.points[:, 1] < wardrobe.ankle + 0.05 * body.scale)
     # The skin below the shirt has its own material. The app shows it only when it hides the shirt.
     area = wardrobe.shirt_area()
@@ -885,7 +936,7 @@ def assemble(body, layout, style):
     bare, shirt, trousers = (rounded(body, p) for p in (bare, shirt, trousers))
     for piece in (shirt, trousers):
         wrinkle(body, piece)
-    return [bare, shirt, trousers, wardrobe.shoes(), wardrobe.hair(style)], wardrobe.hems
+    return [bare, shirt, trousers, *([] if wardrobe.footed else [wardrobe.shoes()]), wardrobe.hair(style)], wardrobe.hems
 
 
 # USD

@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 195 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. All 197 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 203 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. All 209 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -13,10 +13,10 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 195 mo
 
 | Family | New steps | All steps | Linked models | Available in the gallery |
 | --- | ---: | ---: | ---: | ---: |
-| Hands and objects | 6 | 43 | 43 | 43 |
-| Body position and movement | 21 | 83 | 86 | 86 |
-| People together | 23 | 69 | 68 | 68 |
-| Total | 50 | 195 | 197 | 197 |
+| Hands and objects | 6 | 42 | 42 | 42 |
+| Body position and movement | 21 | 82 | 86 | 86 |
+| People together | 31 | 79 | 81 | 81 |
+| Total | 58 | 203 | 209 | 209 |
 
 One storyboard has no model link. The step on consent in `after-sexual-assault/9` keeps the text first. For `fell-through-ice/2`, check the position of the caller on land and compare both paths in the water. In [Fire and smoke](../README.md#fire-and-smoke), the complete clothing fire sequence and three detail views refer to the same step.
 
@@ -71,10 +71,8 @@ Each model shows only part of a procedure. Do not infer force, depth, frequency 
 | recovery-position/5 | [Two adults](../../../Luchina/Features/Visualizations/RecoveryStudies.swift) | The near elbow bends. Check the direction of the palm. The helper stays on both knees. |
 | recovery-position/6 | Cheek and knee | Follow the far hand across the body. Check the contact at the cheek while the far knee rises. |
 | recovery-position/7 | Turn | Both people start in the last pose of step 6. Check the hand at the cheek, the bent leg and the clearance between the two bodies. |
-| cpr-child/1 | [School-age child](../../../Luchina/Features/Visualizations/ChildStudies.swift) | The helper speaks before the hand reaches the shoulder. Check that the body stays still. |
-| cpr-child/3 | Forehead and chin | The back of the head stays on the support. Check both hand contacts through the change in head angle. This pose is specific to the child. |
-| cpr-child/7 | One hand | This is one option. Check the heel of the hand on the training torso. The chest does not move. |
-| cpr-child/12 | Front and back | Compare the two sides of the same model. The marks show adult-size pads only for the lower weight group in the guide. Check that the front mark stays on the child’s left and the rear mark stays on the midline. They do not show how to use a device. |
+| cpr-child | [Child and infant CPR](../../../Luchina/Features/Visualizations/ChildCPRStories.swift) | Eighteen scenes with complete people. Steps 3, 5, 7 and 8 have one scene for a child and one for an infant. Check the size of each patient, the contacts of the mouth, the hands and the thumbs, and the movement between two steps. |
+| cpr-child/12 | [Front and back](../../../Luchina/Features/Visualizations/ChildStudies.swift) | Compare the two sides of the same training torso. The torso stays schematic, because the app shows no undressed child. The marks show adult-size pads only for the lower weight group in the guide. Check that the front mark stays on the child’s left and the rear mark stays on the midline. They do not show how to use a device. |
 | choking-infant/3 | [Infant](../../../Luchina/Features/Visualizations/InfantStudies.swift) | Follow the support from the head to the hand and from the forearm to the thigh. |
 | choking-infant/3 | Back contact | Check the location of the hand before and after contact. There is no impact or count. |
 | choking-infant/4 | Change of support | Check the head and trunk through the turn, then both thumbs. The model shows no thrust. This branch assumes the infant is still conscious and the earlier action did not help. |
@@ -154,7 +152,6 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | choking/3 | The front hand reaches the chest before the torso tilts. The second hand approaches the back and leaves. | Ineffective cough. One contact on a trainer. No impact. |
 | choking/4 | Follow the grip from the sides to the abdomen, then inward and up. The hands stay together. | Back blows did not help. Excludes pregnancy and obesity. |
 | choking/5 | The fist moves back from a higher point. Check the height against the chest. | Separate pregnancy or obesity example after unsuccessful back blows. |
-| cpr-child/5 | Each model has a separate head support and seal outline. Check the chest movement after contact. | Child and infant in profile. The outlines represent the contact areas. No air volume or count. |
 | recovery-position/9 | One pair of hands follows the head while the other supports the trunk. Check the alignment marks through the roll. | Serious injury, only if the airway cannot stay open. This is a training torso. |
 | seizure/1 | The helper moves the hazard before the pad reaches the head. Check the fingers along the near seam and the collar opening. | Floor support, no transfer to a different location. |
 | seizure/3 | The helper stays on the knee pads. Check the clearance from the moving arms and mouth. | Limited movement for a clearance check only. |
@@ -246,7 +243,6 @@ In **Rest with support** and **Water level**, change the switch at a fixed point
 
 | Guide and step | Study | Contact or change to inspect |
 | --- | --- | --- |
-| cpr-child/8 | Two chest profiles | Compare both sections under load in the middle frame. The backs stay on the base. The fronts return to their own reference lines. No scale or tempo. |
 | head-injury/7 | Infant scalp | For an infant under one year, compare the swelling with the scalp outline. No one touches the head. |
 | hypothermia/5 | Infant posture | Follow the forearms towards the support. The head and back stay in place. |
 | child-dehydration/7 | A child’s eye sockets | Compare both eye contours on the child model. No contact with the face. |
@@ -323,7 +319,6 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 
 | Guide and step | Study | Switch | Contact or change to inspect |
 | --- | --- | --- | --- |
-| cpr-child/6 | Visible at the lip | No object in reach | School-age child only. When the chest does not rise, compare the outward pinch with no search. Check the later chin support. |
 | eye-injury/3 | Clear of the eye | — | Check the gap to the eye and the fixed object at the closest position. The phone is a symbol only. |
 | frostbite/5 | A loose ring | Remove a mitten | In a warm setting compare a loose ring with a mitten. Check that the supported hand stays still as each item clears the fingertips. |
 | frostbite/7 | Two hands in turn | Water too hot | Check the first contact with the water. The hand with the amber cuff waits and stays out on the hot branch. Distant help and no risk of refreezing. |
