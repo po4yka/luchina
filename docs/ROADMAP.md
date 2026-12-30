@@ -324,7 +324,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Current gallery and earlier comparisons
 
-Readers can open **434 studies on 429 steps in 121 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **440 models on 435 distinct steps in 123 guides** for the base instructions. The count includes the original 417 studies, eight [fire studies](guide-scenes/README.md#fire-and-smoke) and nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift). The three tools and six examples of objects and people are separate.
+Readers can open **443 studies on 438 steps in 121 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **449 models on 444 distinct steps in 123 guides** for the base instructions. The count includes the original 417 studies, eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift) and nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift). The three tools and six examples of objects and people are separate.
 
 The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, call, timer, rhythm and navigation in the guide. Choose a model by name. Only one player opens and it starts paused. Changing the model or step ends playback. The [source check](../Luchina/Features/Visualizations/VisualScene.swift) compares the open guide with the current library. A replacement, withdrawal, missing step or changed content hides the model. A regional instruction replaces only the affected step. That step keeps its text without the base model.
 
@@ -349,9 +349,9 @@ The ice rescue now shows a call from land before a flat exit or a float on the b
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
-Compare the hand, body and case transfer with **Show joint motion** on and off. Both views use the same pose, camera and supports. Check the thumb and fingers on opposite sides of each handle during transfer. The [motion diagram](../Luchina/Features/Visualizations/HumanJoints.swift) shows how the limbs move. It does not establish a safe technique for any of the 186 steps that involve people.
+Compare the hand, body and case transfer with **Show joint motion** on and off. Both views use the same pose, camera and supports. Check the thumb and fingers on opposite sides of each handle during transfer. The [motion diagram](../Luchina/Features/Visualizations/HumanJoints.swift) shows how the limbs move. It does not establish a safe technique for any of the 195 steps that involve people.
 
-We exported the flashlight rim from Blender 5.3 as a static USDZ file with 256 vertices and 256 faces. The 8,652-byte file passed `usdchecker --arkit`. The app builds this rim and the other parts in Swift so that the tests and renderer use the same dimensions. The app includes no external model or texture files. Check the installed size and load time on an iPhone before adding authored models.
+We exported the flashlight rim from Blender 5.3 as a static USDZ file with 256 vertices and 256 faces. The 8,652-byte file passed `usdchecker --arkit`. The app builds this rim and the other parts in Swift so that the tests and renderer use the same dimensions. At that time, the app had no external model or texture files. Check the installed size and load time on an iPhone before adding authored models.
 
 We inspected all ten models in Debug on the iPhone 17e simulator with iOS 27.3. We checked the overview, front, side and top views at the start, middle and end. The last three views used Reduce Motion. Use the overview or top view to check both grips. In the side view, one person hides the other. Checks of distribution builds, VoiceOver and performance on a physical iPhone remain open.
 
@@ -363,16 +363,16 @@ The bundle contains **332 guides and 2,148 steps**. The [design register](guide-
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 154 | 1,045 | 237 | 808 |
+| Current | 154 | 1,045 | 246 | 799 |
 | Compare again | 57 | 486 | 198 | 288 |
 | First design needed | 121 | 617 | 0 | 617 |
-| Total | 332 | 2,148 | 435 | 1,713 |
+| Total | 332 | 2,148 | 444 | 1,704 |
 
-Of the 808 current steps without a model, 646 use text first. The other **162 proposals** cover 42 decisions, 31 equipment tasks, 31 communication tasks, 29 supply tasks, 19 terrain examples and 10 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 799 current steps without a model, 646 use text first. The other **153 proposals** cover 36 decisions, 28 equipment tasks, 31 communication tasks, 29 supply tasks, 19 terrain examples and 10 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
 #### Additional gallery studies
 
-These 289 studies refer to 68 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the first 145 studies. A guide can also have models in that earlier set.
+These 289 studies refer to 68 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the original 145 studies and nine more adult CPR studies. A guide can also have models in that earlier set.
 
 | Group | Guides with studies | Linked models | Available in the gallery | Of these, in Safety examples |
 | --- | ---: | ---: | ---: | ---: |
@@ -402,7 +402,7 @@ The entries marked **Text first** need information that a model cannot establish
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
 2. **Objects and places.** Reuse equipment, supplies, home and terrain models. Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
 3. **Communication and decisions.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
-4. **People.** The [186 movement storyboards](guide-scenes/people/README.md) cover 78 guides. All 188 linked models have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Check each study in the gallery before the merge.
+4. **People.** The [195 movement storyboards](guide-scenes/people/README.md) cover 78 guides. All 197 linked models have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Check each study in the gallery before the merge.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 
