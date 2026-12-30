@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.hiking",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "docriver": {
       "title": "River crossing safety",
@@ -14,7 +14,7 @@
       "url": "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/river-crossing-safety/",
       "region": "NZ",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "mscriver": {
@@ -23,8 +23,26 @@
       "url": "https://www.mountainsafety.org.nz/learn/skills/river-safety",
       "region": "NZ",
       "published": "2026-10-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "npcross": {
+      "title": "Safe River Crossings",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/safe-river-crossings.htm",
+      "region": "US",
+      "published": "2024-04-30",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "ozark": {
+      "title": "River Safety",
+      "publisher": "US National Park Service, Ozark National Scenic Riverways",
+      "url": "https://www.nps.gov/ozar/river-safety.htm",
+      "region": "US",
+      "published": "2024-01-30",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -33,6 +51,24 @@
       "unit": "metre",
       "source": "mscriver",
       "quote": "a sturdy pole that’s about 2 metres long"
+    },
+    "adults": {
+      "amount": 3,
+      "unit": "count",
+      "source": "mscriver",
+      "quote": "three adults per two children"
+    },
+    "children": {
+      "amount": 2,
+      "unit": "count",
+      "source": "mscriver",
+      "quote": "three adults per two children"
+    },
+    "line": {
+      "amount": 5,
+      "unit": "count",
+      "source": "mscriver",
+      "quote": "a max of five people"
     }
   },
   "title": {
@@ -40,8 +76,8 @@
     "ru": "Как перейти реку вброд"
   },
   "scope": {
-    "en": "Only for a river that shows no sign of danger, and for people who have learned to cross. If you are not sure, do not cross.",
-    "ru": "Только для реки без признаков опасности и для тех, кто умеет переходить вброд. Если сомневаетесь, не переходите."
+    "en": "For people trained in river crossings. This method follows the New Zealand Mountain Safety Council. If anyone has doubts, do not cross.",
+    "ru": "Только для тех, кто обучен переправе вброд. Здесь описан метод Совета по безопасности в горах Новой Зеландии. Если кто-то сомневается, не переходите."
   },
   "terms": {
     "en": "river stream ford cross wade hike trek current",
@@ -50,8 +86,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not cross if the water moves faster than walking pace, is cloudy or brown, carries branches or other objects, or roars, or if you hear rocks move. Do not cross a river in flood, or if there is no safe place to get in and out.",
-        "ru": "Не переходите реку, если вода течёт быстрее пешехода, мутная или бурая, несёт ветки или другие предметы, ревёт или слышно, как движутся камни. Не переходите в паводок и там, где нет безопасного места для входа и выхода."
+        "en": "Do not cross in flood, in dangerously cold, cloudy or brown water or if the river outpaces a walker, carries debris, roars or moves rocks. Check recent and forecast rain and snowmelt across the whole river basin. Water can rise here even if it is dry locally. You need a safe way in, out and back.",
+        "ru": "Не переходите реку в паводок, если вода опасно холодная, мутная или бурая, поток быстрее шага, несёт мусор, ревёт или слышен стук камней. Проверьте недавние и ожидаемые дожди и таяние снега во всём бассейне реки. Вода может подняться и в сухую погоду. Нужны безопасные вход, выход и путь назад."
       },
       "support": [
         {
@@ -61,13 +97,25 @@
         {
           "source": "docriver",
           "passage": "Do not cross if there is any doubt"
+        },
+        {
+          "source": "mscriver",
+          "passage": "Rain in the catchment and entry and exit points"
+        },
+        {
+          "source": "docriver",
+          "passage": "Before you go, recent and forecast rain or snowmelt across the catchment"
+        },
+        {
+          "source": "npcross",
+          "passage": "Assess conditions, excessive depth, cold or speed can rule out a crossing"
         }
       ]
     },
     {
       "text": {
-        "en": "If it is not safe, wait until the water goes down, turn back or use another way. If you have a signal, tell your contact person that you will be late.",
-        "ru": "Если переходить опасно, ждите, пока вода спадёт, вернитесь или идите другим путём. Если есть связь, сообщите тому, кто знает ваш маршрут, что задержитесь."
+        "en": "If the crossing is unsafe, wait for safer conditions, turn back or use another route. As soon as possible, tell your emergency contact about any delay, change of route or decision to turn back.",
+        "ru": "Если переправа опасна, дождитесь безопасных условий, вернитесь или выберите другой путь. При первой возможности сообщите тому, кто знает ваш маршрут, о задержке, смене пути или решении повернуть назад."
       },
       "support": [
         {
@@ -78,8 +126,8 @@
     },
     {
       "text": {
-        "en": "Look at the river from above. Choose an even bottom without rapids, trees, steep banks or places where channels meet. The water must not be higher than the thighs of the shortest person. Throw a stick into the fastest water and walk along the bank at a normal walking pace: if the stick gets ahead of you, do not cross. Check that you can get out easily on the other side.",
-        "ru": "Осмотрите реку сверху. Выберите ровное дно без порогов, деревьев, крутых берегов и мест, где сходятся протоки. Вода должна быть не выше бедра самого низкого человека в группе. Бросьте палку туда, где течение быстрее всего, и идите по берегу обычным шагом: если палка вас обгоняет, не переходите. Убедитесь, что на другом берегу легко выйти."
+        "en": "Look from above for an even bed and an easy exit. Avoid steep banks, merging channels and trees. Never cross above rapids or falls. Plan a rescue and identify a safe exit downstream before entry. Do not exceed thigh depth for the shortest person. If a stick in the fastest water outpaces a normal walk along the bank, do not cross.",
+        "ru": "С высоты найдите ровное дно и удобный выход. Избегайте обрывистых берегов, слияний русел и деревьев. Не переходите выше порогов и водопадов. Заранее продумайте спасение и найдите безопасное место выхода ниже по течению. Глубина не должна превышать уровень бедра самого низкого участника. Бросьте палку в самую быструю струю. Если она обгоняет человека, идущего обычным шагом по берегу, не переходите."
       },
       "support": [
         {
@@ -89,6 +137,10 @@
         {
           "source": "mscriver",
           "passage": "The current should be no faster than walking pace no matter how deep the water"
+        },
+        {
+          "source": "npcross",
+          "passage": "Hazards downstream and a rescue plan"
         }
       ]
     },
@@ -105,41 +157,61 @@
         {
           "source": "mscriver",
           "passage": "Having a sealed pack liner will help your pack float if you lose your footing during a crossing"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "With other people, cross together. Stand side by side, close together, and hold the hip belt or the clothes of the person next to you. The strongest person stands at the upstream end of the line. Children go between adults: two children need three adults, and there must be no more than five people in such a line. Practise on land first and agree on a signal to turn back.",
-        "ru": "Если вас несколько, переходите вместе. Встаньте плотно плечом к плечу и держитесь за поясной ремень рюкзака соседа или за его одежду. Самый сильный встаёт с края, который выше по течению. Дети идут между взрослыми: на двух детей нужно три взрослых, и в таком ряду должно быть не больше пяти человек. Сначала потренируйтесь на суше и договоритесь о сигнале к возвращению."
-      },
-      "support": [
-        {
-          "source": "mscriver",
-          "passage": "The mutual support method"
         },
         {
           "source": "mscriver",
-          "passage": "three adults per two children"
+          "passage": "Before the crossing, open the chest strap and keep the waist belt closed to balance the pack"
         }
       ]
     },
     {
       "text": {
-        "en": "Alone, use a strong pole about {pole} metres long. Hold it with both hands, put it into the bottom upstream, in front of you, and lean on it. Move the pole only when you stand firmly. If you have no pole or are not sure, wait for another person or find a different route.",
-        "ru": "В одиночку опирайтесь на крепкий шест длиной около {pole} метров. Держите его обеими руками и упирайте в дно перед собой, выше по течению. Переставляйте шест, только когда твёрдо стоите. Если шеста нет или вы не уверены, дождитесь другого человека или ищите другой путь."
+        "en": "Stand shoulder to shoulder. Put the strongest adult upstream to lead and another strong adult at the downstream end. In an adult group, put the strongest, most experienced helper next to the leader. Put children between skilled adults. With children, limit the line to {line} people with {adults} adults per {children} children. Reach between your neighbour’s back and pack and grip the hip belt, or their clothing if they have no pack. Practise the return on land and agree on a signal.",
+        "ru": "Встаньте плечом к плечу. Самый сильный взрослый ведёт группу с верхнего по течению края, другой сильный взрослый замыкает ряд с нижнего края. В группе взрослых рядом с ведущим встаёт самый сильный и опытный из остальных. Дети идут между подготовленными взрослыми. В ряду с детьми не больше {line} человек, на {children} детей нужны {adults} взрослых. Проденьте руку между спиной и рюкзаком соседа и возьмитесь за поясной ремень. Если рюкзака нет, держитесь за одежду. На суше отработайте отход и договоритесь о сигнале."
       },
       "support": [
         {
           "source": "mscriver",
-          "passage": "The safest way to cross a stream or river on your own"
+          "passage": "Crossing as a Group, upstream leader, experienced support beside the leader and strong downstream end"
+        },
+        {
+          "source": "mscriver",
+          "passage": "Using the mutual support method with children"
+        },
+        {
+          "source": "mscriver",
+          "passage": "Practise the return on dry land"
+        },
+        {
+          "source": "mscriver",
+          "passage": "Crossing as a Group, side by side, arms between back and pack, hip belt or clothing grip"
         }
       ]
     },
     {
       "text": {
-        "en": "Stand sideways to the current with your feet wide apart. Take small steps and do not lift your feet much. Move diagonally downstream. If it becomes dangerous, go back. If the current is too strong to turn round, back out of the water.",
-        "ru": "Стойте боком к течению, ноги широко расставьте. Идите мелкими шагами, почти не отрывая ног от дна. Двигайтесь наискосок вниз по течению. Если становится опасно, возвращайтесь. Если течение слишком сильное, чтобы развернуться, выходите из воды, пятясь."
+        "en": "Never send a child across alone. If you are an adult alone, it is safer to wait for a companion or use another route. If trained and confident, hold a sturdy pole about {pole} metres long in both hands. Plant it firmly ahead and upstream. Move the pole only when your feet are secure. Without a suitable pole, do not cross alone.",
+        "ru": "Не отправляйте ребёнка через реку одного. Взрослому в одиночку безопаснее дождаться спутника или выбрать другой путь. Если вы обучены и уверены в своих силах, держите обеими руками крепкий шест длиной около {pole} метров. Упирайте его в дно перед собой, выше по течению. Переставляйте шест, только когда твёрдо стоите. Без подходящего шеста в одиночку не переходите."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "Crossing Solo"
+        },
+        {
+          "source": "mscriver",
+          "passage": "Using the mutual support method with children"
+        },
+        {
+          "source": "mscriver",
+          "passage": "Crossing Solo, both hands, firm placement upstream in front of the feet, move the pole after a secure step"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stand sideways to the current with feet wide apart. Shuffle diagonally downstream to the exit. Stop if someone loses their footing so they can regain balance. If conditions become unsafe, the leader must signal a retreat. Back out if the water is too strong to turn safely.",
+        "ru": "Стойте боком к течению, ноги широко расставьте. Двигайтесь наискосок вниз по течению к выходу, почти не отрывая ног от дна. Если кто-то оступился, остановитесь, чтобы он восстановил равновесие. При опасности ведущий должен дать сигнал к отходу. Если развернуться опасно, отступайте спиной вперёд."
       },
       "support": [
         {
@@ -153,19 +225,38 @@
         {
           "source": "mscriver",
           "passage": "If the current is too strong, however, the group will need to back out of the water"
+        },
+        {
+          "source": "mscriver",
+          "passage": "Crossing as a Group, losing footing and leader decisions"
+        },
+        {
+          "source": "mscriver",
+          "passage": "During the Crossing, side on to the current, wide feet and small steps diagonally downstream"
         }
       ]
     },
     {
       "text": {
-        "en": "If the river carries you away, lean back on your backpack with your feet downstream and in front of you. Use your arms and legs to move to the bank. If the backpack catches on something, open the waist belt, raise your arms and slip out of the straps.",
-        "ru": "Если вас понесло, откиньтесь на рюкзак, ноги держите впереди, вниз по течению. Гребите руками и ногами к берегу. Если рюкзак за что-то зацепился, расстегните поясной ремень, поднимите руки и выскользните из лямок."
+        "en": "If swept away, float on your back with feet up and downstream. Lean on the pack only if it helps you float. Do not stand in fast water. Use your arms and legs to reach a safe exit. If the pack catches, release the waist belt, raise your arms and slip out. Use the card “Swept down a river”.",
+        "ru": "Если вас снесло, лягте на спину, поднимите ноги к поверхности и направьте их вниз по течению. Опирайтесь на рюкзак, только если он держит вас на воде. В быстром потоке не вставайте. Работая руками и ногами, двигайтесь к безопасному выходу. Если рюкзак зацепился, расстегните поясной ремень, поднимите руки и выскользните из лямок. Откройте карточку «Меня уносит течением реки»."
       },
       "support": [
         {
           "source": "mscriver",
           "passage": "When crossing a stream or river there is always a possibility"
+        },
+        {
+          "source": "ozark",
+          "passage": "Bottom Down, Feet Up"
+        },
+        {
+          "source": "mscriver",
+          "passage": "If swept away, flotation with a sealed liner and fastened waist belt, snag release and raised arms"
         }
+      ],
+      "links": [
+        "swept-downstream"
       ]
     },
     {

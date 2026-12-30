@@ -52,6 +52,24 @@
       "published": "2026-05-02",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "telstra": {
+      "title": "Tips for reaching 000 if you’re having trouble connecting",
+      "publisher": "Telstra",
+      "url": "https://www.telstra.com.au/exchange/tips-for-reaching-000-if-you-re-having-trouble-connecting",
+      "region": "AU",
+      "published": "2026-08-24",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -60,8 +78,8 @@
     "ru": "Заблудились на природе"
   },
   "scope": {
-    "en": "For when you do not know where you are in a forest, in mountains or in the steppe. If somebody else is missing, use the card “Missing relative”.",
-    "ru": "Если вы не понимаете, где находитесь, в лесу, в горах или в степи. Если пропал другой человек, откройте карточку «Пропал близкий человек»."
+    "en": "If you are lost in a forest, mountains or open country. If a companion is missing, use the card “Someone is missing on the trail”.",
+    "ru": "Если вы заблудились в лесу, горах или степи. Если потерялся спутник, откройте карточку «Участник группы пропал на маршруте»."
   },
   "terms": {
     "en": "lost forest mountains trail path way back cannot find the way searchers",
@@ -70,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stop. Stay calm and think. If you are in a group, stay together. People who continue to walk usually go further from the trail and from the searchers.",
-        "ru": "Остановитесь. Успокойтесь и подумайте. Если вы в группе, не расходитесь. Кто продолжает идти, обычно уходит всё дальше от тропы и от спасателей."
+        "en": "Stop. Get clear of immediate danger. Stay together. Look around and think before moving. If nobody knows you are missing, do not assume a search has started.",
+        "ru": "Остановитесь. Уйдите от непосредственной угрозы. Не расходитесь. Осмотритесь и подумайте, прежде чем идти дальше. Если никто не знает, что вы пропали, нельзя рассчитывать, что вас уже ищут."
       },
       "support": [
         {
@@ -89,13 +107,21 @@
         {
           "source": "threets",
           "passage": "If a person becomes separated, they are more likely to become lost"
+        },
+        {
+          "source": "plan",
+          "passage": "If You Get Lost, Stay put"
         }
+      ],
+      "links": [
+        "lost-child-outdoors",
+        "separated-hiker"
       ]
     },
     {
       "text": {
-        "en": "If you have a signal, call the emergency number. Give your name and phone number first, because the call can stop. Then say where you are, or the last place where you knew your position, how many of you there are, the age of each one and all injuries, yours too. After that, stay in the same place until the rescuers contact you.",
-        "ru": "Если есть связь, звоните в экстренную службу. Сначала назовите имя и номер телефона: связь может прерваться. Затем скажите, где вы находитесь или назовите последнее место, где вы точно знали, где находитесь, сколько вас, кому сколько лет и какие у кого травмы, в том числе у вас. После этого оставайтесь на месте, пока спасатели с вами не свяжутся."
+        "en": "Try the emergency number even without your own network. Say you are lost. Give your name, phone, position or landmarks, group size, ages and injuries. Stay where you are unless in immediate danger. Report any move.",
+        "ru": "Попробуйте экстренный вызов даже без своей сети. Скажите, что заблудились. Назовите имя, телефон, место или ориентиры, число людей, возраст и травмы. Оставайтесь на месте, пока нет непосредственной угрозы. Сообщите, если переместились."
       },
       "support": [
         {
@@ -113,18 +139,38 @@
         {
           "source": "mrew",
           "passage": "Location; name, gender and age of casualty; nature of injuries or emergency; number of people in the party; your mobile phone number"
+        },
+        {
+          "source": "plan",
+          "passage": "Seek help, Stay put"
+        },
+        {
+          "source": "telstra",
+          "passage": "Another mobile network"
         }
+      ],
+      "links": [
+        "report-coordinates",
+        "wilderness-no-signal"
       ]
     },
     {
       "text": {
-        "en": "Try to find your position with a map, a compass and things that you can see around you. If you are not sure of the way, stay where you are.",
-        "ru": "Попробуйте определить, где вы, по карте, компасу и приметным местам вокруг. Если не уверены в пути, оставайтесь на месте."
+        "en": "Check your position with the map, compass and landmarks. After calling for help, stay put even if you recognise the route, unless in danger or directed by rescuers. If unsure of the route, stay put.",
+        "ru": "Сверьте карту, компас и ориентиры. После вызова помощи оставайтесь на месте, даже если узнали путь. Исключения — опасность или указание спасателей. Если в пути не уверены, оставайтесь на месте."
       },
       "support": [
         {
           "source": "yose",
           "passage": "If you become disoriented or lost"
+        },
+        {
+          "source": "mrew",
+          "passage": "After the call"
+        },
+        {
+          "source": "plan",
+          "passage": "Stay put"
         }
       ]
     },
@@ -146,8 +192,8 @@
     },
     {
       "text": {
-        "en": "Stay warm and dry, out of the wind. Do not sit or lie directly on cold ground. Protect yourself from strong sun. If you have no tent, use the card “Shelter without a tent”.",
-        "ru": "Берегите тепло, не промокайте и укройтесь от ветра. Не сидите и не лежите прямо на холодной земле. Защищайтесь от сильного солнца. Если нет палатки, откройте карточку «Укрытие без палатки»."
+        "en": "Stay warm and dry. Protect yourself from strong sun. If you have no tent, use the card “Shelter without a tent”.",
+        "ru": "Берегите тепло и не промокайте. Защищайтесь от сильного солнца. Если нет палатки, откройте карточку «Укрытие без палатки»."
       },
       "support": [
         {
@@ -162,12 +208,15 @@
           "source": "threets",
           "passage": "Protect yourself from the rain, wind and excessive sun"
         }
+      ],
+      "links": [
+        "emergency-shelter"
       ]
     },
     {
       "text": {
-        "en": "Make yourself easy to see and hear. Lay bright things that you do not need for warmth in an open place. Use a whistle: it carries further than a voice and uses less energy. Answer when searchers call. Use the card “Signal for help”.",
-        "ru": "Сделайте так, чтобы вас было видно и слышно. Разложите яркие вещи, которые не нужны вам для тепла, на открытом месте. Подавайте сигналы свистком: его слышно дальше, чем голос, и сил уходит меньше. Отзывайтесь, когда вас зовут. Откройте карточку «Как подать сигнал бедствия»."
+        "en": "Make yourself visible and heard. Put bright items you do not need for warmth in a safe visible spot nearby. Whistle and answer calls. Use the card “Signal for help”.",
+        "ru": "Сделайте так, чтобы вас было видно и слышно. Разложите яркие вещи, которые не нужны для тепла, на безопасном видном месте рядом. Свистите и отзывайтесь, когда вас зовут. Откройте карточку «Как подать сигнал бедствия»."
       },
       "support": [
         {
@@ -178,12 +227,15 @@
           "source": "threets",
           "passage": "Use signaling devices"
         }
+      ],
+      "links": [
+        "distress-signals"
       ]
     },
     {
       "text": {
-        "en": "The search can take hours or days. Save your strength and your phone battery.",
-        "ru": "Поиски могут занять часы или дни. Берегите силы и заряд телефона."
+        "en": "Help can take hours or days. Check your water, food and spare clothing. Save energy and phone power. If you could not reach anyone, keep signalling for help.",
+        "ru": "Помощи можно ждать часы или дни. Проверьте запас воды, еды и одежды. Берегите силы и заряд телефона. Если связаться ни с кем не удалось, продолжайте подавать сигналы."
       },
       "support": [
         {
@@ -193,13 +245,20 @@
         {
           "source": "threets",
           "passage": "it is essential to spend that energy efficiently"
+        },
+        {
+          "source": "plan",
+          "passage": "Await rescue"
         }
+      ],
+      "links": [
+        "await-rescue"
       ]
     },
     {
       "text": {
-        "en": "Before each trip, tell somebody your route and the time when you plan to return. Ask them to call the emergency number if you do not come back in time. If you are already lost and nobody knows where you went, a search may not start: keep trying to call or text, and keep giving signals.",
-        "ru": "Перед каждым выходом говорите кому-нибудь, каким маршрутом идёте и когда планируете вернуться. Попросите позвонить в экстренную службу, если вы не вернётесь вовремя. Если вы уже заблудились и никто не знает, куда вы пошли, поиски могут не начаться: продолжайте звонить или отправлять СМС и подавать сигналы."
+        "en": "Before each trip, tell somebody your route and the time when you plan to return. Ask them to call the emergency number if you do not come back in time.",
+        "ru": "Перед каждым выходом говорите кому-нибудь, каким маршрутом идёте и когда планируете вернуться. Попросите позвонить в экстренную службу, если вы не вернётесь вовремя."
       },
       "support": [
         {
@@ -209,11 +268,10 @@
         {
           "source": "mrew",
           "passage": "Leave details of your route plan"
-        },
-        {
-          "source": "threets",
-          "passage": "If no one knows you are missing"
         }
+      ],
+      "links": [
+        "trip-plan"
       ]
     }
   ]

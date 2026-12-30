@@ -1,0 +1,152 @@
+{
+  "content": "4b27e06052309104",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cfa646f2e489d54e",
+      "findings": [
+        {
+          "text": "Steps 1–2: Returning to the last known location after calling conflicts with NZMSC's instruction to stay put after raising the alarm and MREW's instruction to remain until contacted. The cited NPS return instruction is absent. Require rescue-team direction before relocating unless safety requires movement.",
+          "resolution": "The group stays put after the call unless unsafe or told to move. The NPS return to the last point belongs before contact."
+        },
+        {
+          "text": "Steps 1–3: The call precedes the reporting instructions by two screens. Put essential reporting details with the call, including the group's current location, when and where the person was last seen, and what they were doing. NZMSC requests all of these.",
+          "resolution": "Moved the last sighting and contact details to the call screen."
+        },
+        {
+          "text": "Step 3: The report omits local weather and available supplies, both requested by NZMSC. The last-seen time recorded in step 2 is never explicitly passed on.",
+          "resolution": "Added weather, available supplies and the time of the sighting."
+        },
+        {
+          "text": "Step 4: A failed call leads directly to travelling for help without considering a beacon, satellite messenger or hut radio. NZMSC lists these alternatives and requires a situational assessment before moving. The cited NPS ranger-station passage is absent.",
+          "resolution": "The no-signal route includes satellite devices and hut staff before a trip for help."
+        },
+        {
+          "text": "Steps 1 and 3: The linked lost-outdoors and report-coordinates guides are absent from the supplied cards. Their destinations, scope and first-step instructions cannot be verified.",
+          "resolution": "The catalog check verifies both the destination and step bounds. A hidden target cannot open. Each target has its own review record."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a7206c18c23a8b7e",
+      "findings": [
+        {
+          "text": "Steps 1–4: The failed-call branch appears only after instructions for a successful call and further reporting. NPS directs groups unable to call to seek help at a ranger station or visitor center. The first screen provides no route to the no-signal instructions.",
+          "resolution": "Added a direct no-signal link on the first screen."
+        },
+        {
+          "text": "Steps 1 and 3: The missing-person report omits what the person was doing when last seen. NZMSC explicitly includes that information alongside appearance, time and place.",
+          "resolution": "Added the activity at the last sighting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ec98eba8384a6214",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b6e60198157c4e87",
+      "findings": [
+        {
+          "text": "Step 2. The instruction to stay put after calling comes before essential information about the missing person, which can cause callers to finish the report prematurely. NPS places clothing, equipment, medical conditions and the agreed meeting point in the emergency call itself. The card defers these details to step 3, after the post-call instructions.",
+          "resolution": "Moved the description, health information, route and meeting point into the call before the instruction to wait."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e99a27e95d45f988",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e99a27e95d45f988",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d813ada2145b7e58",
+      "findings": [
+        {
+          "text": "Steps 1-3: The card never tells the group to return together to the place where the missing person was last seen and wait there. Step 2 only says to mark that place on the map, and step 3 tells the group to stay where it is after the call, which may be far from the last sighting. This applies to both the English and Russian text. Evidence: the NPS extract, 'If someone in your group becomes lost', puts this before the 911 call: 'Go to the last known place. Retrace your steps as a group to the last known location of the lost individual. Wait there for the person for as long as it is safe to do so.' Step 2 cites this passage but omits its instruction. The NZ advice to stay where you are is general advice for a party awaiting searchers and does not address this case.",
+          "resolution": "Added safe group return along the trail and waiting at the last sighting before the call. Danger still requires an immediate call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d813ada2145b7e58",
+      "findings": [
+        {
+          "text": "Steps 1–3 omit returning together to the missing person's last known location and waiting there while safe. NPS explicitly places this before calling. Marking the location on a map and remaining at the group's current position can prevent reunion.",
+          "resolution": "Added safe group return along the trail and waiting at the last sighting before the call. Danger still requires an immediate call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "219e0cb1b7346210",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "219e0cb1b7346210",
+      "findings": [
+        {
+          "text": "Step 1: Waiting at the last sighting has no clear endpoint before calling for help. NZMSC classifies a missing group member as an emergency. Waiting while conditions remain safe could delay rescue.",
+          "resolution": "Call immediately if the person is not at the last sighting. Do not wait to report a disappearance. Wait safely after the call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4b27e06052309104",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4b27e06052309104",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

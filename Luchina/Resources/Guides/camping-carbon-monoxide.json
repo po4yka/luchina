@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "camping-carbon-monoxide",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "tent.fill",
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
       "region": "GB",
       "published": "2025-12-16",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "cohome": {
@@ -44,15 +44,6 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "co": {
-      "title": "Carbon monoxide poisoning",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
-      "region": "GB",
-      "published": "2025-12-16",
-      "checked": "2026-12-29",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "rcuk": {
       "title": "First Aid Guidelines 2025",
       "publisher": "Resuscitation Council UK",
@@ -61,6 +52,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -69,11 +69,23 @@
       "unit": "metre",
       "source": "chescamp",
       "quote": "Allow at least six metres of space between tents and caravans."
+    },
+    "generator": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "cohome",
+      "quote": "Operate it at least 6 metres (20 feet) from buildings"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     }
   },
   "title": {
-    "en": "Stove or barbecue in a tent",
-    "ru": "Горелка или мангал в палатке"
+    "en": "Carbon monoxide in tents and cabins",
+    "ru": "Угарный газ в палатке или каюте"
   },
   "scope": {
     "en": "Tent, awning, camper or boat cabin.",
@@ -86,8 +98,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you suspect carbon monoxide, an alarm sounds or anyone feels ill near a burner, grill or engine, get outside now. Help only if safe. Call emergency services from fresh air. Do not go back even to switch equipment off.",
-        "ru": "При подозрении на угарный газ, тревоге датчика или недомогании рядом с горелкой, мангалом или двигателем сразу выйдите на свежий воздух. Помогайте, только если безопасно. Снаружи вызовите экстренную службу. Не возвращайтесь даже ради выключения прибора."
+        "en": "If the alarm sounds or you suspect carbon monoxide, get everyone into fresh air now. Help only if safe. Do not look for the source. Call emergency services from outside. Do not go back, even to turn equipment off.",
+        "ru": "При тревоге датчика или подозрении на угарный газ всем нужно сразу выйти на свежий воздух. Помогайте, только если это безопасно. Не ищите источник. Снаружи вызовите экстренную службу. Не возвращайтесь даже ради выключения прибора."
       },
       "support": [
         {
@@ -95,7 +107,7 @@
           "passage": "If your carbon monoxide alarm sounds"
         },
         {
-          "source": "co",
+          "source": "nhsco",
           "passage": "What to do if you think you have carbon monoxide poisoning"
         },
         {
@@ -110,8 +122,8 @@
     },
     {
       "text": {
-        "en": "If the call did not connect, try again from safety. After possible exposure get urgent medical advice. Stay out until a professional corrects the cause. Use “Carbon monoxide” even without a signal. If you cannot call, see “Signal for help”.",
-        "ru": "Если не удалось дозвониться, повторите попытку из безопасного места. При возможном воздействии угарного газа срочно обратитесь за медицинской помощью. Не возвращайтесь, пока специалист не устранит причину. Действуйте по карточке «Угарный газ», даже если связи нет. Если позвонить не получается, откройте карточку «Как подать сигнал бедствия»."
+        "en": "If the call did not connect, try again from safety. After possible exposure get urgent medical advice, even if you feel better. Stay out until a professional corrects the cause. Use “Carbon monoxide” even without a signal. If you cannot call, see “Signal for help”.",
+        "ru": "Если не удалось дозвониться, повторите попытку из безопасного места. При возможном воздействии угарного газа срочно обратитесь за медицинской помощью, даже если стало лучше. Не возвращайтесь, пока специалист не устранит причину. Действуйте по карточке «Угарный газ», даже если связи нет. Если позвонить не получается, откройте карточку «Как подать сигнал бедствия»."
       },
       "support": [
         {
@@ -123,8 +135,8 @@
           "passage": "If your carbon monoxide alarm sounds"
         },
         {
-          "source": "cohome",
-          "passage": "If your carbon monoxide alarm sounds"
+          "source": "nhsco",
+          "passage": "Urgent advice for possible symptoms and immediate action for severe symptoms"
         }
       ]
     },
@@ -170,8 +182,8 @@
     },
     {
       "text": {
-        "en": "Never use a portable stove, heater, gas lamp, barbecue or other portable appliance that burns fuel in a tent, awning, caravan or cabin. Do not take it inside, not even for a short time to get warm. An open flap, door or window is not enough. The gas can kill very quickly. Use only properly installed and serviced built-in appliances for their intended purpose in a caravan or cabin.",
-        "ru": "Никогда не пользуйтесь переносной горелкой, обогревателем, газовой лампой, мангалом или другим переносным прибором на топливе в палатке, под тентом, в доме на колёсах или каюте. Не заносите их внутрь даже ненадолго, чтобы согреться. Открытого входа, двери или окна недостаточно. Газ может убить очень быстро. В автодоме или каюте используйте по назначению только правильно установленные и обслуженные встроенные приборы."
+        "en": "Use portable fuel-burning stoves, heaters, lamps, generators and barbecues only outside. Open doors or windows do not make indoor use safe. Run generators at least {generator} metres from homes and buildings and more than {away-feet} feet from all windows, doors and vents. Direct exhaust away from all openings. Keep fumes out of tents, awnings, caravans and cabins. Close windows and doors nearest to or downwind of the generator. Check gas appliances and hoses for damage and secure connections before use. If in doubt, do not use them. In caravans and boats use fixed appliances only as instructed, correctly installed and maintained.",
+        "ru": "Переносные горелки, обогреватели, лампы и генераторы на топливе, а также мангалы используйте только на открытом воздухе. Открытые двери и окна не делают их безопасными внутри. Ставьте генератор не ближе {generator} метров от жилья и зданий и дальше чем в {away-feet} футах от любых окон, дверей и вентиляционных отверстий. Направьте выхлоп в сторону от всех проёмов. Не допускайте попадания выхлопных газов в палатку, под тент, в дом на колёсах или каюту. Закройте окна и двери рядом с генератором и там, куда ветер несёт выхлоп. Проверьте исправность газовых приборов и шлангов и надёжность соединений. При сомнениях не пользуйтесь ими. В доме на колёсах и на лодке встроенные приборы используйте по инструкции и только при правильной установке и обслуживании."
       },
       "support": [
         {
@@ -192,14 +204,38 @@
         },
         {
           "source": "nico",
-          "passage": "Built-in appliances in caravans and boats"
+          "passage": "Barbecues and faulty appliances, permanent fixtures and manufacturer instructions"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, fuel-burning generators must operate outdoors"
+        },
+        {
+          "source": "cohome",
+          "passage": "Generator operation, minimum separation from homes and buildings"
+        },
+        {
+          "source": "nico",
+          "passage": "Gas appliances and hoses, check for damage and secure connections before use"
+        },
+        {
+          "source": "cohome",
+          "passage": "Direct exhaust away from openings and close nearby or downwind windows and doors"
+        },
+        {
+          "source": "chescamp",
+          "passage": "Exhaust from fuel-burning equipment outdoors must not enter enclosed shelters"
+        },
+        {
+          "source": "cobasics",
+          "passage": "Only use generators outside, more than 20 feet away from any windows, doors, and vents."
         }
       ]
     },
     {
       "text": {
-        "en": "Do not take a barbecue inside after you have cooked. It gives off the gas for hours while it cools.",
-        "ru": "Не заносите мангал внутрь после готовки. Остывая, он ещё несколько часов выделяет этот газ."
+        "en": "Keep barbecues, camping stoves, heaters and fuel-burning lamps outside after use. They can release dangerous fumes for hours, even as they cool.",
+        "ru": "После использования оставляйте мангалы, походные горелки, обогреватели и лампы на топливе снаружи. Даже остывая, они могут ещё несколько часов выделять опасные газы."
       },
       "support": [
         {
@@ -209,13 +245,17 @@
         {
           "source": "chescamp",
           "passage": "Be carbon monoxide aware"
+        },
+        {
+          "source": "chescamp",
+          "passage": "Be carbon monoxide aware, fumes for hours after use of fuel-burning equipment"
         }
       ]
     },
     {
       "text": {
-        "en": "Cook outside, away from the tent, on a level surface. The fumes must not go into a tent or any other closed shelter. Leave at least {tents} metres between each tent or caravan and the next. Do not leave a lit barbecue alone, and do not go to sleep while it burns. Before disposal make sure the fire and ashes are completely out.",
-        "ru": "Готовьте на открытом воздухе, подальше от палатки, на ровной поверхности. Дым и газ не должны попадать в палатки и другие закрытые укрытия. От каждой палатки или дома на колёсах до соседней палатки или дома на колёсах должно быть не меньше {tents} метров. Не оставляйте горящий мангал без присмотра и не ложитесь спать, пока он горит. Прежде чем выбрасывать мангал, угли или золу, убедитесь, что огонь погас и ничего не тлеет."
+        "en": "Cook outside, away from tents. Set the stove or barbecue on level bricks or paving slabs, away from benches. Never use packaging as a base. Keep fumes out of shelters. Leave at least {tents} metres between tents and caravans. Do not leave a lit barbecue unattended or go to sleep while it burns.",
+        "ru": "Готовьте на улице подальше от палаток. Ставьте горелку или мангал на ровное основание из кирпичей или тротуарных плит, вдали от скамеек. Не используйте упаковку как подставку. Дым и газ не должны попадать в укрытия. Между палатками и домами на колёсах оставляйте не меньше {tents} метров. Не оставляйте горящий мангал без присмотра и не ложитесь спать, пока он горит."
       },
       "support": [
         {
@@ -229,13 +269,17 @@
         {
           "source": "chescamp",
           "passage": "the exhaust should not vent into enclosed shelters"
+        },
+        {
+          "source": "chescamp",
+          "passage": "Fire safety tips for a fuel-burning device, bricks or paving slabs, packaging and public benches"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not use candles or any other open flame in or near a tent, and do not smoke in it. Keep gas cylinders and flammable liquids outside the tent. Turn the gas off before you change a cylinder, and change it outdoors. Before use, check the appliance, hose and connections for damage. Keep combustibles away from the cooking area. Check that the hose is secure. If in doubt, do not use the appliance. Protect cylinders from direct sunlight and excessive heat. Protect cylinders from freezing.",
-        "ru": "Не пользуйтесь в палатке и рядом с ней свечами и другим открытым огнём и не курите внутри. Газовые баллоны и горючие жидкости держите снаружи. Перед заменой баллона перекройте газ и меняйте баллон на улице. Перед использованием проверьте целостность прибора, шланга и соединений. Держите горючие вещи вдали от места готовки. Проверьте крепление шланга. Если сомневаетесь, не пользуйтесь прибором. Защитите баллоны от прямого солнца и сильного нагрева. Защитите баллоны от мороза."
+        "en": "Do not use candles or any other open flame in or near a tent. Do not smoke inside. Keep gas cylinders and flammable liquids outside. Protect cylinders from direct sunlight and frost. Turn off the gas before changing a cylinder. Change it outdoors.",
+        "ru": "Не пользуйтесь свечами и другим открытым огнём в палатке или рядом с ней. Внутри не курите. Держите газовые баллоны и горючие жидкости снаружи. Защищайте баллоны от прямого солнца и мороза. Перед заменой баллона перекройте газ. Меняйте баллон на улице."
       },
       "support": [
         {
@@ -247,8 +291,8 @@
           "passage": "have any other kind of flame burning apparatus in or near to a tent"
         },
         {
-          "source": "nico",
-          "passage": "Check gas appliances and hose attachments"
+          "source": "chescamp",
+          "passage": "Cylinder storage outside, away from direct sunlight and freezing temperatures"
         }
       ]
     },

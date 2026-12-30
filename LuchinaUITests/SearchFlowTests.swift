@@ -391,3 +391,42 @@ final class SearchFlowTests: XCTestCase {
         capture("locked")
     }
 }
+
+extension SearchFlowTests {
+    func testOutdoorTopicsFromUrgentAccess() {
+        continueAfterFailure = false
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 15), locale)
+            urgent.tap()
+            tap(any("guides.outdoors"))
+            let actions = any("outdoors.urgent")
+            XCTAssertTrue(actions.appears(), locale)
+            XCTAssertFalse(actions.label.isEmpty, locale)
+            capture("Outdoor topics " + locale)
+            tap(actions)
+            tap(any("guide.cpr-adult"))
+            XCTAssertTrue(any("guide.instruction").appears(), locale)
+            app.terminate()
+        }
+    }
+
+    func testOutdoorRescueRoutes() {
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("guides.outdoors"))
+        tap(any("outdoors.water"))
+        tap(any("guide.fell-through-ice"))
+        tap(any("guide.jump.6"))
+        XCTAssertTrue(any("guide.previous").appears())
+        tap(any("guide.previous"))
+        tap(any("guide.jump.10"))
+        tap(any("guide.link.cpr-child.7"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        capture("Child compressions after rescue")
+    }
+}

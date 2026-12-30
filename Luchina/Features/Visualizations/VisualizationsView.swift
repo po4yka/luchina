@@ -135,40 +135,82 @@ private struct VisualizationsView: View {
     private func links(_ scenes: [VisualScene], preview: Bool = false) -> some View {
         ForEach(scenes) { scene in
             NavigationLink {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
-                        if scene.isDiscreetStudy(in: .bundled) {
-                            Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides"))
-                                .font(.subheadline.bold())
-                        }
-                        if scene.availableNow {
-                            VisualizationPlayer(scene: scene, gallery: true)
-                            if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
-                                Divider()
-                                Text(verbatim: source)
-                                    .font(.body)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                    .accessibilityIdentifier("scene.reviewSource")
-                            }
-                        } else {
-                            ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
-                        }
-                    }
-                    .padding()
-                }
-                .background(Color(uiColor: .systemGroupedBackground))
-                .safeAreaInset(edge: .bottom) {
-                    if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
-                }
-                .navigationTitle(scene.title(app))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+                VisualExample(scene: scene, preview: preview)
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             } label: {
                 Label(scene.title(app), systemImage: scene.symbol).frame(minHeight: 44)
             }
             .accessibilityIdentifier("scene.\(scene.id)")
         }
+    }
+}
+
+/// A sheet keeps the guide session and its step timer active under the example.
+struct OutdoorStudyLink: View {
+    let scene: VisualScene
+    let stopReading: () -> Void
+    @Environment(\.appLocale) private var app
+    @State private var showing = false
+
+    var body: some View {
+        Button {
+            stopReading()
+            showing = true
+        } label: {
+            Label(app.text("Show in 3D", table: "Visualizations") + " · " + scene.title(app), systemImage: "cube")
+                .frame(minHeight: 44, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityIdentifier("guide.study.\(scene.id)")
+        .sheet(isPresented: $showing) {
+            NavigationStack {
+                VisualExample(scene: scene, preview: true)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(app.text("Done")) { showing = false }
+                                .accessibilityIdentifier("scene.returnToStep")
+                        }
+                        ToolbarItem(placement: .topBarTrailing) { CallItem() }
+                    }
+            }
+        }
+    }
+}
+
+private struct VisualExample: View {
+    let scene: VisualScene
+    let preview: Bool
+    @Environment(\.appLocale) private var app
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
+                if scene.isDiscreetStudy(in: .bundled) {
+                    Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides"))
+                        .font(.subheadline.bold())
+                }
+                if scene.availableNow {
+                    VisualizationPlayer(scene: scene, gallery: true)
+                    if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
+                        Divider()
+                        Text(verbatim: source)
+                            .font(.body)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("scene.reviewSource")
+                    }
+                } else {
+                    ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
+                }
+            }
+            .padding()
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .safeAreaInset(edge: .bottom) {
+            if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
+        }
+        .navigationTitle(scene.title(app))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -213,6 +255,7 @@ private struct PreviewNotice: View {
             } else {
                 Text(app.text("These examples show objects and movements. They give no safety instructions.", table: "Visualizations"))
                     .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("scene.previewNotice")
             }
         }
         .font(.subheadline)

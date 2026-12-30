@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "id": "map-compass",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "safari",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "decl": {
+      "title": "What is declination?",
+      "publisher": "US Geological Survey",
+      "url": "https://www.usgs.gov/faqs/what-declination",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adjust": {
+      "title": "Adjustable Declination Compasses",
+      "publisher": "US Geological Survey",
+      "url": "https://www.usgs.gov/educational-resources/adjustable-declination-compasses",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "usgs": {
+      "title": "How To Get Your Map and Compass To Face the Same Direction",
+      "publisher": "US Geological Survey",
+      "url": "https://www.usgs.gov/educational-resources/how-get-your-map-and-compass-face-same-direction",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Orient a map with a compass",
+    "ru": "Как сориентировать карту по компасу"
+  },
+  "scope": {
+    "en": "For a paper map with true north and a baseplate compass with adjustable declination. Practise in a familiar place.",
+    "ru": "Для бумажной карты с истинным севером и планшетного компаса с регулировкой склонения. Тренируйтесь в знакомом месте."
+  },
+  "terms": {
+    "en": "map compass navigation true magnetic north declination bearings",
+    "ru": "ориентирование на местности карта компас стороны света север склонение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Move away from metal. A map can show an old declination. Check the current local value and direction, east or west. Set it as the compass instructions specify. Stop if you cannot check or set it.",
+        "ru": "Отойдите от металла. Склонение на карте может устареть. Уточните его местную величину и направление, восточное или западное. Введите поправку по инструкции компаса. Если это невозможно, не используйте этот способ."
+      },
+      "support": [
+        {
+          "source": "decl",
+          "passage": "Magnetic declination"
+        },
+        {
+          "source": "adjust",
+          "passage": "Adjustable Declination Compasses"
+        },
+        {
+          "source": "usgs",
+          "passage": "Interference from metal"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Lay the compass flat along a true north–south edge of the map. Set north on the dial toward map north. With declination already set, turn the map and compass together until the north end of the needle lines up with the orienting arrow.",
+        "ru": "Положите компас ровно, краем вдоль линии истинного севера и юга на карте. Направьте север шкалы к северу карты. При уже выставленном склонении поворачивайте карту вместе с компасом, пока северный конец стрелки не совпадёт с ориентирующей стрелкой."
+      },
+      "support": [
+        {
+          "source": "usgs",
+          "passage": "Place the compass on the map"
+        },
+        {
+          "source": "adjust",
+          "passage": "Compass ring north"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Compare the trail, junctions and landmarks with the map. Check your position again at each junction. A direction alone cannot tell you where you are.",
+        "ru": "Сопоставьте тропу, развилки и заметные объекты вокруг с картой. На каждой развилке снова сверяйте место. По одному направлению нельзя определить своё положение."
+      },
+      "support": [
+        {
+          "source": "usgs",
+          "passage": "Compare the physical features"
+        },
+        {
+          "source": "plan",
+          "passage": "Stay aware"
+        }
+      ],
+      "links": [
+        "report-coordinates"
+      ]
+    },
+    {
+      "text": {
+        "en": "If the landmarks do not match, stop. Do not follow a guess into unknown terrain. Use the card “Lost outdoors”.",
+        "ru": "Если ориентиры не совпадают, остановитесь. Не идите наугад по незнакомой местности. Откройте карточку «Заблудились на природе»."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "If You Get Lost"
+        }
+      ],
+      "links": [
+        "lost-outdoors"
+      ]
+    }
+  ]
+}

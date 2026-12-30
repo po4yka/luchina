@@ -4,7 +4,7 @@ import simd
 private let surfaceUp = V3(0, 1, 0)
 private let acrossStream = V3(0, 0, 1)
 
-private extension SceneDrawing {
+extension SceneDrawing {
     /// In the river sections the bed is at zero, the banks run along X,
     /// and the current travels towards positive X. A clear section exposes the feet.
     mutating func channel(_ t: Float, level: Float = 0.56, width: Float = 3.7, depth: Float = 2.75,
@@ -40,7 +40,9 @@ private extension SceneDrawing {
             }
         }
     }
+}
 
+private extension SceneDrawing {
     mutating func currentStick(_ p: V3, _ angle: Float) {
         let q = simd_quatf(angle: angle, axis: surfaceUp)
         let tip = p + q.act([0.232, 0.009, 0])

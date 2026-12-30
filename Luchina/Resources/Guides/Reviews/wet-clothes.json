@@ -1,0 +1,64 @@
+{
+  "content": "5542fb2e392db8f3",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "85fe477c595b9ec5",
+      "findings": [
+        {
+          "text": "Steps 1–2: The first screen directs users to find shelter and potentially open another guide before stating the emergency action for suspected hypothermia. NHS requires immediate emergency care and describes shelter measures as actions while waiting for help.",
+          "resolution": "Changed. Step 1 puts the emergency call for suspected hypothermia before shelter measures and the optional guide (NHS)."
+        },
+        {
+          "text": "Step 2: The claim that danger can increase when shivering stops is not established by the supplied NHS extract. The cited Mountaineering Scotland extract contains no passage. Clumsiness is also unsupported by these extracts.",
+          "resolution": "Changed. The full Mountaineering Scotland page lists clumsiness in moderate hypothermia and specifically warns about shivering stopping with drowsiness. Step 2 now names that combination without delaying the initial call."
+        },
+        {
+          "text": "Step 3: When spare clothing is unavailable, the instruction can be read as wrapping the person in wet clothes. NHS explicitly says to remove wet clothing before wrapping the person in a blanket, sleeping bag or dry towel.",
+          "resolution": "Changed. Both clothing options in step 3 explicitly remove wet clothing under cover first, followed by dry insulation (NHS)."
+        },
+        {
+          "text": "Step 4: The warming precautions omit heat lamps and rubbing hands or feet. NHS explicitly warns against all three and advises keeping the person awake while waiting for help.",
+          "resolution": "Changed. Step 4 includes heat lamps, hands and feet, and talking to keep the person awake until help arrives (NHS)."
+        },
+        {
+          "text": "Step 5: The specific three-layer clothing system cannot be verified from the cited Mountaineering Scotland extract, which contains no passage. The supplied Olympic extract supports synthetic or wool layers and rain gear but does not establish the full system described.",
+          "resolution": "Retained the clothing sequence. The full Mountaineering Scotland page lists all three layers under Layer wisely to stay dry. AdventureSmart also describes each layer in its Clothing section. Added the second source."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b4219e5e18905955",
+      "findings": [
+        {
+          "text": "Steps 1–2: The first screen directs users to change clothes before explaining how to recognise suspected hypothermia. Users may delay calling while changing. NHS lists shivering, slurred speech, tiredness and confusion as warning signs and places emergency action before measures taken while waiting for help.",
+          "resolution": "The first screen now gives warning signs before the call and the clothing change."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5542fb2e392db8f3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5542fb2e392db8f3",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
