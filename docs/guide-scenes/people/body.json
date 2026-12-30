@@ -8,7 +8,7 @@
     "scene": "aftershockHold"
   },
   "allergic-reaction/1": {
-    "content": "03c42317f70dd2a3",
+    "content": "70c512672b13f5bb",
     "view": "Front and profile of the lips, tongue and throat, with a separate child model.",
     "start": "Pin a reference outline beside the face. Keep the skin and response examples independent.",
     "motion": "Switch between swelling sites, breathing and swallowing changes. Show the child losing usual posture or response. Use the guide text for sensations and other signs.",
@@ -120,31 +120,31 @@
     "scene": "seatedCover"
   },
   "head-injury/1": {
-    "content": "1317c30fb3871414",
+    "content": "aabac06601624ac7",
     "view": "Profile of the head, neck and shoulders with fixed reference marks.",
     "start": "Choose a fall, dive, collision or crush context. Preserve the person's existing comfortable position.",
     "motion": "Move the camera and the helper's voice cue. Keep the relationships between ears and shoulders unchanged as the call option appears.",
     "check": "Toggle each context. No hand turns the head and no animation straightens the neck.",
     "scene": "neckReference"
   },
-  "head-injury/4": {
-    "content": "1317c30fb3871414",
+  "head-injury/5": {
+    "content": "aabac06601624ac7",
     "view": "Matched front views before and after the blow, from eyes to feet.",
     "start": "Keep the original posture and level of alertness as references. Allow selection of one reported change.",
     "motion": "Compare wakefulness, movement, senses, speech, understanding or behaviour. Use a separate seizure example without asking the person to walk.",
     "check": "A behaviour change alone reveals the call path, as does each listed change. No sequence of tests delays the option.",
     "scene": "wakefulness"
   },
-  "head-injury/5": {
-    "content": "1317c30fb3871414",
+  "head-injury/6": {
+    "content": "aabac06601624ac7",
     "view": "Orbit a stationary head from the eye and nose to behind each ear.",
     "start": "Anchor separate evidence markers to the face, ears and scalp. Keep impact history outside the model.",
     "motion": "Reveal the locations for fluid, blood, bruising, a dent or an embedded object. Switch to the guide's fall limits or high-speed impact.",
     "check": "The eye example retains the absence of direct eye impact. History alone can reveal the emergency path without turning the head.",
     "scene": "earLandmarks"
   },
-  "head-injury/6": {
-    "content": "1317c30fb3871414",
+  "head-injury/7": {
+    "content": "aabac06601624ac7",
     "view": "Infant scalp from above and in profile, with the supported head stationary.",
     "start": "Use a dedicated infant head and show the guide age condition.",
     "motion": "Compare a bruise, raised swelling and a large cut separately with a neutral scalp outline.",
@@ -279,34 +279,34 @@
     "check": "The cover remains through the last tremor. The sequence shows neither abrupt escape nor an assumed rescue.",
     "scene": "shelteredHead"
   },
-  "animal-bite/6": {
-    "content": "03e5ce6b1296a73c",
+  "animal-bite/8": {
+    "content": "5bf3ad6105c2d8de",
     "view": "Rotatable full-body map with close views of the hand, foot, face and scalp.",
     "start": "Use a single bite marker. Keep the cause and the vaccination history outside the body map.",
     "motion": "Move the marker among the listed sites. Switch to human bite, debris or the guide vaccination interval as independent cases.",
     "check": "History alone can reveal urgent help. The viewer never needs to probe a wound or infer vaccination from its appearance.",
     "scene": "biteLocations"
   },
-  "broken-bone/2": {
-    "content": "94c85126b35a4c51",
+  "broken-bone/4": {
+    "content": "f3e0e58296723139",
     "view": "Oblique view from the fallen person's hip toward the chest and face.",
     "start": "Leave the legs where they lie. Outline the hip and groin separately.",
     "motion": "Select severe pain after a fall or reported inability to walk or bear weight. Shift focus to each skin or breathing warning independently.",
     "check": "The emergency option appears even with the leg hidden. No view prompts the person to try to stand.",
     "scene": "hipLandmarks"
   },
-  "broken-bone/6": {
-    "content": "94c85126b35a4c51",
+  "broken-bone/9": {
+    "content": "f3e0e58296723139",
     "view": "Floor-level profile from the hip through the knee to the ankle.",
     "start": "Mark the existing leg position at the knee and ankle. Place rolled clothing beside the limb.",
     "motion": "Move the rolls in from the sides to support the leg. Keep the entire limb in its initial pose.",
     "check": "Both landmarks retain their height and position. The support never lifts the leg or requires weight on it.",
     "scene": "legSupport"
   },
-  "burns/1": {
-    "content": "3b12ff2a3d5f7287",
+  "burns/2": {
+    "content": "4e537f36586e22f8",
     "view": "Wide view of the heat source, then a close view of the burn and adjacent fabric.",
-    "start": "Distinguish loose clothing and jewellery from adhered fabric. Keep the guide cooling interval and start window visible.",
+    "start": "The water is already running on a heat burn. Only loose fabric moves.",
     "motion": "Separate the person from heat and begin cooling. Compare running water with bottled water or a wet towel if needed. Remove only loose items during cooling. Use a separate infant view for the nappy.",
     "check": "Adhered fabric stays attached. The surrounding body remains warm and the selected water source does not reset the timing.",
     "scene": "looseCuff"
@@ -376,15 +376,15 @@
     "scene": "coldDoorway"
   },
   "eye-injury/1": {
-    "content": "12bf6036b40d2a2b",
+    "content": "1e543dc6baeadb3c",
     "view": "Side close-up of the eyelids and water path, with a front alternative.",
-    "start": "Select chemical exposure. Keep the guide interval visible and show an open eye.",
+    "start": "Use an unobstructed chemical splash example. Exclude penetration and glued lids.",
     "motion": "Begin a continuous gentle stream of clean water immediately. Compare the tap, shower and bottle while keeping the eyelids open.",
     "check": "No hot or forceful jet appears. Changing the source or scrubbing the model cannot shorten the actual guide interval.",
     "scene": "openEye"
   },
   "eye-injury/5": {
-    "content": "12bf6036b40d2a2b",
+    "content": "1e543dc6baeadb3c",
     "view": "Front close-up of the eye with the hand at the edge of the frame.",
     "start": "Select dust or shampoo alone. Keep the separate chemical branch out of this example.",
     "motion": "Show clean water crossing the eye without a rubbing motion. Move to the follow-up point in the guide if discomfort persists.",
@@ -392,7 +392,7 @@
     "scene": "dustRinse"
   },
   "frostbite/6": {
-    "content": "b0eaa7e0c9d67ffb",
+    "content": "04a2857f04290752",
     "view": "Front view with an optional cutaway through the warm wrap.",
     "start": "Keep the shoulders and armpits visible. Position the wrap around the body.",
     "motion": "Bend both elbows and draw the cold hands under the arms. Close the wrap around the whole figure.",
@@ -400,7 +400,7 @@
     "scene": "underArms"
   },
   "frostbite/8": {
-    "content": "b0eaa7e0c9d67ffb",
+    "content": "04a2857f04290752",
     "view": "Side close-up of the hand or foot against its initial height.",
     "start": "Select one extremity. Keep the towel and light dressing separate.",
     "motion": "Touch and lift the towel gently. Settle a light bandage, then raise the covered extremity relative to its starting level.",
@@ -408,7 +408,7 @@
     "scene": "dressedHand"
   },
   "frostbite/10": {
-    "content": "b0eaa7e0c9d67ffb",
+    "content": "04a2857f04290752",
     "view": "Both feet from floor level with route choices beside them.",
     "start": "Keep the feet at rest and show whether another option exists.",
     "motion": "Move the camera among alternatives. Reveal the guide exception only when every other option is unavailable.",
@@ -423,32 +423,32 @@
     "check": "Each option has a distinct water path. The viewer need not perform all three in sequence.",
     "scene": "coolCloth"
   },
-  "older-fall/2": {
-    "content": "085462190148b852",
+  "older-fall/5": {
+    "content": "3986ef5625438b5b",
     "view": "View down toward the floor, including the shoulders, hips and limbs.",
     "start": "Keep the fallen person in the original supported position.",
     "motion": "Move the inspection focus across possible areas of pain or injury. Keep the body at rest during the guide pause.",
     "check": "No rise begins automatically. The end of the pause cannot establish that the person has no injury.",
     "scene": "restAfterFall"
   },
-  "older-fall/4": {
-    "content": "085462190148b852",
+  "older-fall/7": {
+    "content": "3986ef5625438b5b",
     "view": "Low three-quarter view with the floor and heavy furniture fixed.",
     "start": "Show the movement only for someone uninjured and able to get up. Mark the stable furniture edge.",
     "motion": "Roll onto the side, transfer support to hands and knees, then crawl toward the furniture and close the hand on it.",
     "check": "Inspect each change of support. The furniture stays still. An injury or inability to rise blocks the entire movement.",
     "scene": "rollToSupport"
   },
-  "older-fall/5": {
-    "content": "085462190148b852",
+  "older-fall/8": {
+    "content": "3986ef5625438b5b",
     "view": "Side view showing the full sole, gripping hand and nearby seat.",
     "start": "Continue from the previous supported position and retain the same eligibility conditions.",
     "motion": "Plant one foot flat. Extend the knee and hip slowly while holding the furniture, then lower the pelvis onto the seat.",
     "check": "The grip holds through the rise. The sequence finishes seated at rest with no automatic walk.",
     "scene": "riseToSeat"
   },
-  "older-fall/6": {
-    "content": "085462190148b852",
+  "older-fall/9": {
+    "content": "3986ef5625438b5b",
     "view": "High oblique view across the shoulder, elbow, wrist and alarm button.",
     "start": "Keep the person on the floor, unable to rise. Place an alarm within the reach of one arm.",
     "motion": "Extend the forearm until the palm meets the button. Depress the button while the head, trunk and legs remain supported.",
@@ -544,7 +544,7 @@
     "scene": "visibleHands"
   },
   "nosebleed/1": {
-    "content": "be45da7dcb797a56",
+    "content": "6fa3dc28782a58dd",
     "view": "Side view with a second oblique view of the mouth and feet.",
     "start": "Both soles rest flat and the pelvis stays centred on the chair. The forearms rest on the thighs.",
     "motion": "Flex at the hips, incline the head forward and part the lips. Keep the forearms supported as the elbows change angle.",
@@ -616,15 +616,15 @@
     "scene": "riverDrift"
   },
   "snake-bite/3": {
-    "content": "b5fb0f11d701d1dc",
+    "content": "8f7be76c5c556b80",
     "view": "Oblique whole-body view with the affected limb visible.",
-    "start": "The person rests on a support with the affected limb still.",
+    "start": "Show the UK example only. The person can safely lie on their side. Keep the bitten limb supported.",
     "motion": "Switch to a separate supported side pose only when feasible. Do not animate a compulsory roll.",
     "check": "Check shoulder, pelvis and limb supports. The affected segment does not move repeatedly.",
     "scene": "snakeSupport"
   },
   "tick-bite/7": {
-    "content": "4a19ed4fa566318b",
+    "content": "74a3711095aa0a1d",
     "view": "Front and rear silhouette views beside a separate garment layer.",
     "start": "Clothing and skin outlines start aligned. The child and pet have separate scales.",
     "motion": "Lift the garment layer in the diagram and move the focus across the surfaces. Show child and pet examples separately.",

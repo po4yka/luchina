@@ -108,6 +108,17 @@ final class SearchFlowTests: XCTestCase {
             ("pl-PL", "Zdrowie i pierwsza pomoc"), ("uk-UA", "Здоров’я та перша допомога"),
             ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება"),
         ]
+        let injuryTitles = [
+            "en": "Injuries, wounds and bites",
+            "ru": "Травмы, ранения и укусы",
+            "de": "Verletzungen, Wunden und Bisse",
+            "fr": "Traumatismes, plaies et morsures",
+            "es": "Lesiones, heridas y mordeduras",
+            "it": "Traumi, ferite e morsi",
+            "pl": "Urazy, rany i ukąszenia",
+            "uk": "Травми, поранення й укуси",
+            "ka": "ტრავმები, ჭრილობები და ნაკბენები",
+        ]
         for (locale, title) in languages {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
@@ -115,8 +126,39 @@ final class SearchFlowTests: XCTestCase {
             let health = any("browse.group.health")
             XCTAssertTrue(app.reach(health), locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
-            XCTAssertTrue(app.reach(any("browse.group.psychology")), locale)
+            let injuries = any("browse.group.injuries")
+            XCTAssertTrue(app.reach(injuries), locale)
+            XCTAssertEqual(injuryTitles[String(locale.prefix(2))].map { injuries.label.contains($0) }, true, locale)
             capture("Topics \(locale)")
+            XCTAssertTrue(app.reach(any("browse.group.psychology")), locale)
+            capture("Psychological support \(locale)")
+            app.terminate()
+        }
+    }
+
+    func testInjuryStepsAndRelatedGuides() {
+        for locale in ["ru-GE", "en-001"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("guides.browse"))
+            tap(any("browse.group.injuries"))
+            tap(any("guide.severe-bleeding"))
+            XCTAssertTrue(any("guide.instruction").appears())
+            capture("Bleeding first step \(locale)")
+            tap(any("guide.jump.4"))
+            let action = any("guide.instruction")
+            XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            tap(any("guide.severe-bleeding"))
+            tap(any("guide.related.tourniquet"))
+            let russian = locale.hasPrefix("ru")
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 5" : "Step 1 of 5"].appears())
+            XCTAssertTrue(any("guide.instruction").appears())
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            // Back restores the scroll position at the link, below the step shortcuts.
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 8" : "Step 1 of 8"].appears())
+            XCTAssertTrue(any("guide.related.tourniquet").appears())
+            XCTAssertTrue(any("guide.jump.4").exists)
             app.terminate()
         }
     }

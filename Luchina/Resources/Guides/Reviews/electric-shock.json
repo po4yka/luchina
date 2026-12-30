@@ -1,5 +1,5 @@
 {
-  "content": "15ef707fc78a3b35",
+  "content": "e63d941d206a9567",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -420,6 +420,43 @@
           "resolution": "No change, the card already covers this. The card for a fallen line gives this advice with its source, and the step names that card."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "e63d941d206a9567",
+      "findings": [
+        {
+          "text": "High — Steps 1–3, EN/RU: Display the fallen-line safety distance on the first screen before users approach or navigate to the detailed instructions (Better Health Channel L213–220).",
+          "resolution": null
+        },
+        {
+          "text": "Moderate — Step 3, EN/RU: The selected distance exceeds 10 metres, whereas the cited sources specify more than 8–10 metres or at least 6 metres, so identify it as a conservative choice (Better Health Channel L213–219, Healthdirect L98).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 8, EN/RU: Move the ambulance instruction before cooling and the linked guide so the burn shortcut and silent 20-minute timer do not delay emergency contact (NHS Burns L29–35).",
+          "resolution": null
+        },
+        {
+          "text": "Moderate — Step 8, EN/RU: Include loose non-stick burn coverage after cooling because the supplied material does not establish what the linked guide contains (Better Health Channel L200–202, Healthdirect L104).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 9, EN/RU: Put the requirement for medical assessment after even a mild shock on the first screen so users without emergency signs receive it (Healthdirect L86–88 and L147).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "e63d941d206a9567",
+      "findings": []
     }
   ],
   "decision": null

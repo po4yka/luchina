@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bd654b33086b8aa3",
+      "findings": [
+        {
+          "text": "Step 1, High, EN/RU: Include serious facial or palm wounds and difficulty moving before complete movement loss as emergency indications (NHS Cuts and grazes L55–61).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, High, RU: State the embedded-object exception before instructing users to press the wound, especially for sequential read-aloud use (NHS Cuts and grazes L23–25).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 3–4, Moderate, EN/RU: Add a clean sterile dressing after cleaning and explicitly require urgent assessment if dirt remains (NHS Cuts and grazes L36–39, L46–48).",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, Moderate, EN/RU: Replace the categorical claim about antibiotic effectiveness with the CDC recommendation against antibiotic prophylaxis for tetanus (CDC Tetanus L83–85).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bd654b33086b8aa3",
+      "findings": []
+    }
+  ],
+  "content": "bd654b33086b8aa3",
+  "decision": null
+}

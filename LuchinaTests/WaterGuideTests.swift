@@ -161,6 +161,27 @@ import Testing
         }
     }
 
+    @Test func urgentSeaStingsAndRegionalAftercareStaySeparate() throws {
+        let app = AppLocale(language: .russian, region: "GE")
+        let search = GuideSearch(app, library: Self.all)
+        let guide = Guide(try #require(Self.all.destination("marine-injury")), .russian)
+        #expect(guide.steps[0].choices.compactMap(\.step) == [3, 1, 2])
+        #expect(guide.steps[3].end)
+        #expect(guide.steps[3].continuations.map(\.guide) == ["cpr-adult", "cpr-child"])
+        #expect(guide.steps[3].continuations.map(\.step) == [3, 6])
+        #expect(guide.steps[1].choices.compactMap(\.step) == [3, 2])
+        #expect(guide.steps[2].end)
+        let withdrawn = GuideSearch(app, library: try Self.withdrawing(["marine-injury"]))
+        for query in ["unknown jellyfish sting", "ожог неизвестной медузы"] {
+            #expect(search.find(query).first?.id == "marine-injury")
+            #expect(search.urgent(query, certain: [])?.id == "marine-injury")
+            #expect(withdrawn.find(query).first?.id == SearchTerms.call)
+        }
+        for query in ["stepped on sea urchin", "наступил на морского ежа"] {
+            #expect(search.find(query).first?.id == "marine-sting")
+        }
+    }
+
     @Test func rolesAndConditionsDecideTheFirstAction() {
         let queries = [
             "помогите я тону": "self-rescue-water", "ребёнок тонет в пруду": "person-in-water",

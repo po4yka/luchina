@@ -71,6 +71,32 @@ struct Guide: Identifiable {
     var version = 0
     var bundledContent: String?
 
+    var isInjury: Bool { GuideTopics.membership[id]?.contains(.injuries) == true }
+
+    private func injuryRoutes(at index: Int) -> [String] {
+        guard isInjury else { return [] }
+        var ids: [String] = []
+        if index == 0 {
+            switch id {
+            case "severe-bleeding": ids = ["tourniquet", "open-chest", "abdominal-injury", "embedded-object"]
+            case "amputation", "crush-injury", "embedded-object": ids = ["severe-bleeding", "tourniquet"]
+            case "internal-bleeding", "open-chest", "abdominal-injury": ids = ["severe-bleeding", "spine-injury"]
+            case "burns": ids = ["eye-injury", "electric-shock", "sunburn"]
+            case "frostbite": ids = ["hypothermia"]
+            case "older-fall", "face-injury": ids = ["head-injury", "broken-bone"]
+            case "snake-bite", "tick-bite", "insect-sting": ids = ["allergic-reaction"]
+            case "minor-wound", "puncture-wound": ids = ["severe-bleeding", "wound-infection"]
+            case "animal-bite": ids = ["severe-bleeding", "amputation"]
+            case "sprain", "dislocation", "finger-injury": ids = ["broken-bone"]
+            case "rib-injury": ids = ["open-chest"]
+            default: break
+            }
+        }
+        let text = steps[index].text
+        if text.contains("CPR") || text.contains("СЛР") { ids.insert(contentsOf: ["cpr-adult", "cpr-child"], at: 0) }
+        return ids
+    }
+
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
         let guides = library.guides.map { Guide($0, app.language, region: app.region) }
@@ -117,7 +143,8 @@ struct Guide: Identifiable {
         case ("leave-now", 0): ["cannot-evacuate", "evacuation-no-car", "evacuation-by-car"]
         default: []
         }
-        var ids = discreet ? GuideTopics.routes[id] ?? [] : routes
+        if isInjury && !library.guides.contains(where: { $0.id == id && $0.version == version }) { return [] }
+        var ids = discreet ? GuideTopics.routes[id] ?? [] : routes + injuryRoutes(at: step)
         guard !ids.isEmpty || text.contains("“") || text.contains("«") else { return [] }
         let language = app.guides.language
         if text.contains("“") || text.contains("«") {
@@ -131,7 +158,7 @@ struct Guide: Identifiable {
         let linked = Set(steps[step].links.map { $0.prefix { $0 != "#" } })
         return ids.compactMap { target in
             guard !linked.contains(target[...]) else { return nil }
-            guard let document = library.guides.first(where: { $0.id == target }) else { return nil }
+            guard let document = library.guides.first(where: { $0.id == target && (!isInjury || $0.discreet != true) }) else { return nil }
             var next = Guide(document, language, region: app.region)
             // Keep a linked first aid screen discreet while a sensitive guide is below it.
             if discreet { next.discreet = true }
@@ -161,7 +188,7 @@ extension Guide {
     func instruction(at index: Int) -> String {
         let action = steps[index].spoken
         guard !actionFirst, index == 0, let scope else { return action }
-        return scope + " " + action
+        return isInjury ? action + " " + scope : scope + " " + action
     }
 
     init(_ guide: GuideDocument, _ language: AppLanguage, region: String = AppLocale.worldwide) {
@@ -285,7 +312,10 @@ struct KnowledgeView: View {
                 if words.isEmpty, session?.urgent != false, cards.contains(where: { WeatherGuides.ids.contains($0.id) }) {
                     WeatherLink()
                 }
-                if cards.isEmpty {
+                if !words.isEmpty, cache.search(app, revision: revision).isUnavailable(words) {
+                    Label(app.text("This guide is unavailable", table: "GuideBrowser"), systemImage: "info.circle")
+                        .accessibilityIdentifier("guide.unavailable")
+                } else if cards.isEmpty {
                     // One row, because the next sections can have results.
                     DetailLabel(title: app.text("No results"),
                                 detail: Guide.catalog(app).contains(where: \.medical)
@@ -674,7 +704,7 @@ struct GuideView: View {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
                     if guide.discreet { heading }
-                    if step > 0 || guide.discreet || guide.actionFirst || weather { scope.accessibilityHidden((guide.actionFirst || weather) && step == 0) }
+                    if step > 0 || guide.discreet || guide.actionFirst || guide.isInjury || weather { scope.accessibilityHidden((guide.actionFirst || guide.isInjury || weather) && step == 0) }
                 }
                 .padding(.vertical, 8)
                 shortcuts
@@ -774,7 +804,7 @@ struct GuideView: View {
 
     @ViewBuilder private var heading: some View {
         Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        if step == 0 && !guide.discreet && !guide.actionFirst && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
+        if step == 0 && !guide.discreet && !guide.actionFirst && !guide.isInjury && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
         if let choice = guide.steps[place.path.lowerBound].choice {
             Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
         }
