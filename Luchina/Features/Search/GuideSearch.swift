@@ -197,8 +197,9 @@ struct GuideSearch: Sendable {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), text: "", urgent: true, general: false)
         }
         // The name of the call, without the region: "fi" is the start of "fire" and of "Finland".
+        let noRegion = ""
         let callTitle = languages.map { AppLocale(language: $0, region: app.region) }
-            .map { $0.text("Emergency call · \("")") + " " + $0.text("Emergency call", table: "Visualizations") }.joined(separator: " ")
+            .map { $0.text("Emergency call · \(noRegion)") + " " + $0.text("Emergency call", table: "Visualizations") }.joined(separator: " ")
         // Without a number to call, only the name of the call finds this entry, and `find` then shows no similar guide.
         let missing = shown.contains(SearchTerms.call) ? [] : [SearchEntry(id: SearchTerms.call, title: callTitle, names: "", terms: "", text: "", urgent: false, general: true)]
         // The first of two equal results wins.
