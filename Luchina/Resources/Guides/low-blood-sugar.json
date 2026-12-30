@@ -25,6 +25,15 @@
       "published": "2023-08-03",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -80,8 +89,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the person does not respond or cannot swallow safely, put nothing in the mouth, not even sugar, and call the emergency number. If they do not respond and do not breathe normally, start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they do not respond but breathe normally: card “Unconscious but breathing”, then the next step. If they respond but not as usual, and have been drinking alcohol or you cannot give glucagon, call at once, then continue with the steps.",
-        "ru": "Если человек не реагирует или не может безопасно глотать, ничего не давайте в рот, даже сахар, и звоните в экстренную службу. Нет реакции и нормального дыхания — начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Не реагирует, но дышит нормально: карточка «Без сознания, но дышит», затем следующий шаг. Реагирует не как обычно и пил алкоголь или вы не можете ввести глюкагон — сразу звоните, затем продолжайте по шагам."
+        "en": "If the person does not respond or cannot swallow safely, put nothing in the mouth, not even sugar, and call the emergency number. If they do not respond and do not breathe normally, start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If unresponsive but breathing normally, keep the airway open and monitor breathing. If injury is possible, avoid movement while the airway is open. See “Unconscious but breathing”, then continue. If they respond but not as usual, and have been drinking alcohol or you cannot give glucagon, call at once, then continue with the steps.",
+        "ru": "Если человек не реагирует или не может безопасно глотать, ничего не давайте в рот, даже сахар, и звоните в экстренную службу. Нет реакции и нормального дыхания — начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. При возможной травме не двигайте человека, пока дыхательные пути открыты. Смотрите карточку «Без сознания, но дышит», затем переходите к следующему шагу. Реагирует не как обычно и пил алкоголь или вы не можете ввести глюкагон — сразу звоните, затем продолжайте по шагам."
       },
       "support": [
         {
@@ -103,13 +112,17 @@
         {
           "source": "hypo",
           "passage": "Call 999 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and cervical spine"
         }
       ]
     },
     {
       "text": {
-        "en": "If unresponsive but breathing normally, use the recovery position unless injured. If they are unconscious but breathe normally, and you know how to use their glucagon injection, give it at once. Give sugar when they are awake and can swallow safely. If they have not recovered within {glucagon} minutes after the injection, make sure an ambulance is on the way. Do not leave them alone until they have fully recovered. Keep monitoring breathing.",
-        "ru": "Если реакции нет, но дыхание нормальное и нет травмы, придайте безопасное положение. Если он без сознания, но дышит нормально, и вы умеете колоть его глюкагон, сделайте укол сразу. Когда он придёт в себя и сможет безопасно глотать, дайте сладкое. Если он не пришёл в себя полностью за {glucagon} минут после укола, убедитесь, что скорая уже едет. Не оставляйте его одного до полного восстановления. Постоянно следите за дыханием."
+        "en": "If barely responsive or unresponsive, with normal breathing and no suspected injury, turn an adult or child onto their side or cradle an infant with the head supported slightly lower than the body. If they are unconscious but breathe normally, and you know how to use their glucagon injection, give it at once. Give sugar when they are awake and can swallow safely. If they have not recovered within {glucagon} minutes after the injection, make sure an ambulance is on the way. Do not leave them alone until they have fully recovered. Keep monitoring breathing.",
+        "ru": "Если реакция слабая или её нет, но дыхание нормальное и нет подозрения на травму, уложите взрослого или ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища. Если он без сознания, но дышит нормально, и вы умеете колоть его глюкагон, сделайте укол сразу. Когда он придёт в себя и сможет безопасно глотать, дайте сладкое. Если он не пришёл в себя полностью за {glucagon} минут после укола, убедитесь, что скорая уже едет. Не оставляйте его одного до полного восстановления. Постоянно следите за дыханием."
       },
       "support": [
         {
@@ -119,6 +132,14 @@
         {
           "source": "hypo",
           "passage": "Call 999 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
         }
       ]
     },

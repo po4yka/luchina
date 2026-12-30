@@ -1,5 +1,5 @@
 {
-  "content": "6c03baab9d6ad1c8",
+  "content": "772404d8eed8ec81",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -36,6 +36,43 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "6c03baab9d6ad1c8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb7b2d6691b1384a",
+      "findings": [
+        {
+          "text": "Step 1 (RU only): «придайте безопасное положение» (\"put in a safe position\") does not say side-lying, unlike EN \"recovery position\", and the link label does not name it either, so an unresponsive breathing person may be left on their back with airway risk; use «устойчивое боковое положение» (RCUK First Aid 2025, Recovery position: \"into a lateral (side-lying) recovery position\").",
+          "resolution": "Specified the side-lying position and how to support an infant. The conditions for breathing and injury apply to both."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb7b2d6691b1384a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "772404d8eed8ec81",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "772404d8eed8ec81",
       "findings": []
     }
   ],

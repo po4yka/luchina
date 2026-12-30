@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "thermometer.high",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "fever": {
       "title": "High temperature (fever) in children",
@@ -43,6 +43,33 @@
       "published": "2023-12-19",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ill": {
+      "title": "When to get urgent medical help for babies and children under 5",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "region": "GB",
+      "published": "2026-08-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -135,6 +162,18 @@
       "unit": "second",
       "source": "child",
       "quote": "no longer than 10 s"
+    },
+    "child": {
+      "amount": 5,
+      "unit": "year",
+      "source": "ill",
+      "quote": "A baby or child under 5 years old"
+    },
+    "dry": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "ill",
+      "quote": "has not had a pee in the past 12 hours"
     }
   },
   "title": {
@@ -152,16 +191,37 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number if the child is hard to wake, confused or not responding as usual, not interested in breast or bottle feeding or usual activities, has a stiff neck, is bothered by light, or has a rash that does not fade under a pressed glass.",
-        "ru": "Звоните в экстренную службу, если ребёнка трудно разбудить, сознание спутано или он реагирует не как обычно, не интересуется грудью, бутылочкой или обычными занятиями, шея плохо сгибается, свет мешает или есть сыпь, которая не бледнеет под прижатым стаканом."
+        "en": "No response? Call emergency services on speaker now. During convulsions protect the head. Do not restrain or put anything in the mouth. As soon as convulsions stop, or immediately if none, check breathing as follows. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Check breathing for up to {check} seconds. If abnormal, gasping or uncertain, start child CPR immediately and follow the dispatcher. If unresponsive but breathing normally, keep the airway open and check breathing continuously. Call the emergency number if the child is hard to wake, confused or not responding as usual, not interested in breast or bottle feeding or usual activities, has a stiff neck, is bothered by light, or has a rash that does not fade under a pressed glass. Also call immediately if a child under {child} years has fainted, even if now awake.",
+        "ru": "Нет реакции? Сразу вызовите скорую по громкой связи. При судорогах защищайте голову. Не удерживайте ребёнка, ничего не кладите в рот. Сразу после судорог, а если их нет, то немедленно проверьте дыхание. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Проверяйте дыхание не дольше {check} секунд. При ненормальном дыхании, редких судорожных вздохах или сомнении сразу начинайте детскую СЛР и слушайте диспетчера. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми и постоянно следите за дыханием. Звоните в экстренную службу, если ребёнка трудно разбудить, сознание спутано или он реагирует не как обычно, не интересуется грудью, бутылочкой или обычными занятиями, шея плохо сгибается, свет мешает или есть сыпь, которая не бледнеет под прижатым стаканом. При обмороке у ребёнка младше {child} лет тоже звоните сразу, даже если он уже очнулся."
       },
       "support": [
         {
           "source": "fever",
           "passage": "Call 999 if your child"
+        },
+        {
+          "source": "ill",
+          "passage": "Call 999 or go to A&E"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "febrile",
+          "passage": "What to do if your child is having a febrile seizure"
         }
       ],
       "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "No response and no normal breathing",
+            "ru": "Нет реакции и нормального дыхания"
+          }
+        },
         {
           "guide": "febrile-seizure",
           "version": 1,
@@ -202,20 +262,24 @@
     },
     {
       "text": {
-        "en": "Call the emergency number also if the child has difficulty breathing (grunting, or the stomach sucking in under the ribs) or breathes very fast; has blue, grey, blotchy or unusually pale skin, lips or tongue; has unusually cold hands and feet; or is extremely agitated, for example does not stop crying.",
-        "ru": "Звоните в экстренную службу, если ребёнку трудно дышать (кряхтит или живот втягивается под рёбрами) или он дышит очень часто; кожа, губы или язык синие, серые, пятнистые или бледнее обычного; кисти и стопы необычно холодные; ребёнок крайне возбуждён, например не перестаёт плакать."
+        "en": "Call the emergency number also if the child has difficulty breathing (grunting, or the stomach sucking in under the ribs) or breathes very fast; has blue, grey, blotchy or unusually pale skin, lips or tongue; has unusually cold hands and feet; or is extremely agitated, for example does not stop crying. Under {child} years, also call immediately for cold or clammy skin, shivering, or a weak, high-pitched or continuous cry. Also call immediately for swollen lips, tongue or throat with difficulty swallowing or speaking.",
+        "ru": "Звоните в экстренную службу, если ребёнку трудно дышать (кряхтит или живот втягивается под рёбрами) или он дышит очень часто; кожа, губы или язык синие, серые, пятнистые или бледнее обычного; кисти и стопы необычно холодные; ребёнок крайне возбуждён, например не перестаёт плакать. Если ребёнку меньше {child} лет, также сразу звоните при холодной или липкой влажной коже, ознобе, слабом, пронзительном или непрерывном плаче. При отёке губ, языка или горла, если трудно глотать или говорить, тоже сразу вызывайте скорую."
       },
       "support": [
         {
           "source": "fever",
           "passage": "Call 999 if your child"
+        },
+        {
+          "source": "ill",
+          "passage": "Call 999 or go to A&E"
         }
       ]
     },
     {
       "text": {
-        "en": "For a seizure (the body goes stiff or jerks), call the emergency number if it is the first one, lasts over {seizure} minutes, affects one side, happens again within {day} hours, or the child is unusually sleepy for over {sleepy} hour after it. Otherwise get medical advice. Use the card “Seizure”. Record the start and end times. Call immediately for a serious injury or if a seizure lasts longer than usual.",
-        "ru": "При судорогах (тело напрягается или дёргается) звоните в экстренную службу, если они первые, дольше {seizure} минут, только с одной стороны, повторяются в течение {day} часов или после них ребёнок больше {sleepy} часа необычно сонный. Иначе посоветуйтесь с медиком. Действуйте по карточке «Судороги (припадок)». Запишите время начала и окончания. При серьёзной травме или если приступ длится дольше обычного, немедленно вызывайте скорую."
+        "en": "For a seizure (the body goes stiff or jerks), call the emergency number immediately if the child is under {child} years old. Also call if it is the first one, lasts over {seizure} minutes, affects one side, happens again within {day} hours, or the child is unusually sleepy for over {sleepy} hour after it. Otherwise get medical advice. Use the card “Seizure”. Record the start and end times. Call immediately for a serious injury or if a seizure lasts longer than usual.",
+        "ru": "При судорогах (тело напрягается или дёргается) звоните в экстренную службу, сразу, если ребёнку меньше {child} лет. Также звоните, если судороги первые, дольше {seizure} минут, только с одной стороны, повторяются в течение {day} часов или после них ребёнок больше {sleepy} часа необычно сонный. Иначе посоветуйтесь с медиком. Действуйте по карточке «Судороги (припадок)». Запишите время начала и окончания. При серьёзной травме или если приступ длится дольше обычного, немедленно вызывайте скорую."
       },
       "support": [
         {
@@ -237,13 +301,17 @@
         {
           "source": "seizure",
           "passage": "When to call an ambulance"
+        },
+        {
+          "source": "ill",
+          "passage": "Call 999 or go to A&E"
         }
       ]
     },
     {
       "text": {
-        "en": "Protect the head. Move the child only out of danger. Do not restrain the child, put anything in the mouth or cool with cold water. After the seizure, call immediately if the child does not respond. If unresponsive tilt the head gently and lift the chin. For an infant keep the head neutral. Always check breathing for up to {check} seconds. If unresponsive and breathing is abnormal or uncertain, start child CPR. If unresponsive but breathing normally, keep the airway open, use the recovery position unless injured and monitor breathing.",
-        "ru": "Защищайте голову. Перемещайте ребёнка только для спасения от опасности. Не удерживайте его, ничего не кладите в рот и не охлаждайте холодной водой. После судорог при отсутствии реакции сразу звоните. При отсутствии реакции осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Всегда проверяйте дыхание не более {check} секунд. Нет реакции, а дыхание ненормальное или под сомнением — начните детскую СЛР. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми, при отсутствии травмы придайте безопасное положение и следите за дыханием."
+        "en": "Protect the head. Move the child only out of danger. Do not restrain the child, put anything in the mouth or cool with cold water. After the seizure, call immediately if the child does not respond. If unresponsive tilt the head gently and lift the chin. For an infant keep the head neutral. Always check breathing for up to {check} seconds. If unresponsive and breathing is abnormal or uncertain, start child CPR. If unresponsive but breathing normally, keep the airway open and monitor breathing. If no injury is suspected, turn the child onto their side or cradle an infant with the head supported slightly lower than the body.",
+        "ru": "Защищайте голову. Перемещайте ребёнка только для спасения от опасности. Не удерживайте его, ничего не кладите в рот и не охлаждайте холодной водой. После судорог при отсутствии реакции сразу звоните. При отсутствии реакции осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Всегда проверяйте дыхание не более {check} секунд. Нет реакции, а дыхание ненормальное или под сомнением — начните детскую СЛР. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, уложите ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища."
       },
       "support": [
         {
@@ -261,6 +329,14 @@
         {
           "source": "seizure",
           "passage": "Keep the person safe"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
         }
       ],
       "links": [
@@ -286,25 +362,33 @@
     },
     {
       "text": {
-        "en": "Get medical help urgently for an infant under {young} months with {youngtemp} °C or more, or of {low} to {high} months with {hightemp} °C or more. Do the same if you only think that such an infant has a high temperature.",
-        "ru": "Срочно обратитесь за медицинской помощью, если у младенца до {young} месяцев {youngtemp} °C и выше или у младенца от {low} до {high} месяцев включительно {hightemp} °C и выше. Сделайте это, даже если вы только думаете, что у такого младенца жар."
+        "en": "Call the emergency number now for an infant under {young} months with {youngtemp} °C or more, or of {low} to {high} months with {hightemp} °C or more. Do the same if you only think that such an infant has a high temperature.",
+        "ru": "Сразу вызывайте скорую, если у младенца до {young} месяцев {youngtemp} °C и выше или у младенца от {low} до {high} месяцев включительно {hightemp} °C и выше. Сделайте это, даже если вы только думаете, что у такого младенца жар."
       },
       "support": [
         {
           "source": "fever",
           "passage": "Call 111 if your child"
+        },
+        {
+          "source": "ill",
+          "passage": "Call 999 or go to A&E"
         }
       ]
     },
     {
       "text": {
-        "en": "Also get help urgently in any of these cases: a rash or other signs of illness; the child will not eat; the child is not their usual self and you are worried; the fever lasts {long} days or more; signs of dehydration, such as nappies that are not very wet, sunken eyes or no tears when crying.",
-        "ru": "Срочно обратитесь за медицинской помощью в любом из случаев: сыпь или другие признаки болезни; ребёнок не ест; он сам на себя не похож и вас это тревожит; жар держится {long} дней и дольше; есть признаки обезвоживания: подгузники намокают слабо, глаза запали, ребёнок плачет без слёз."
+        "en": "Call emergency services now if a child under {child} years has passed no urine in the last {dry} hours. Also get help urgently in any of these cases: a rash or other signs of illness; the child will not eat; the child is not their usual self and you are worried; the fever lasts {long} days or more; signs of dehydration, such as nappies that are not very wet, sunken eyes or no tears when crying.",
+        "ru": "Если ребёнку меньше {child} лет и он не мочился последние {dry} часов, сразу вызывайте скорую. Срочно обратитесь за медицинской помощью в любом из случаев: сыпь или другие признаки болезни; ребёнок не ест; он сам на себя не похож и вас это тревожит; жар держится {long} дней и дольше; есть признаки обезвоживания: подгузники намокают слабо, глаза запали, ребёнок плачет без слёз."
       },
       "support": [
         {
           "source": "fever",
           "passage": "Call 111 if your child"
+        },
+        {
+          "source": "ill",
+          "passage": "Call 999 or go to A&E"
         }
       ]
     },
@@ -338,7 +422,7 @@
     },
     {
       "text": {
-        "en": "Do not give paracetamol under {paracetamol} months. Do not give ibuprofen under {ibuprofen} months or under {weight} kg, with chickenpox or dehydration. For asthma do not give ibuprofen without a doctor’s recommendation. Never give aspirin to a child under {aspirin} years.",
+        "en": "Do not give paracetamol under {paracetamol} months. Do not give ibuprofen under {ibuprofen} months or under {weight} kg. Do not give it at any age with chickenpox or dehydration. For asthma do not give ibuprofen without a doctor’s recommendation. Never give aspirin to a child under {aspirin} years.",
         "ru": "Парацетамол нельзя младенцу до {paracetamol} месяцев. Ибупрофен нельзя до {ibuprofen} месяцев, при весе меньше {weight} кг, ветрянке или обезвоживании, а при астме без рекомендации врача. Никогда не давайте аспирин детям младше {aspirin} лет."
       },
       "support": [

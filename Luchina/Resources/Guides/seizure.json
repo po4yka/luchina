@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "brain.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "seizure": {
       "title": "What to do if someone has a seizure (fit)",
@@ -79,6 +79,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -99,6 +108,12 @@
       "unit": "year",
       "source": "ill",
       "quote": "A baby or child under 5 years old"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
     }
   },
   "title": {
@@ -180,8 +195,8 @@
     },
     {
       "text": {
-        "en": "Do not hold the person down or stop their movements. Put nothing in the mouth. Do not give mouth-to-mouth breaths during the seizure.",
-        "ru": "Не удерживайте человека и не останавливайте его движения. Ничего не кладите ему в рот. Во время приступа не делайте дыхание «рот в рот»."
+        "en": "Do not hold the person down or stop their movements. Put nothing in the mouth. During convulsions do not give mouth-to-mouth. If drowning is possible, follow the water rescue steps immediately.",
+        "ru": "Не удерживайте человека и не останавливайте его движения. Ничего не кладите ему в рот. Во время судорог не делайте дыхание «рот в рот». При угрозе утопления сразу действуйте по шагам спасения на воде."
       },
       "support": [
         {
@@ -191,6 +206,25 @@
         {
           "source": "seizure",
           "passage": "If you're with someone having a seizure"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ],
+      "links": [
+        {
+          "guide": "seizure",
+          "version": 1,
+          "step": 8,
+          "label": {
+            "en": "Seizure in water",
+            "ru": "Судороги в воде"
+          }
         }
       ]
     },
@@ -216,8 +250,8 @@
     },
     {
       "text": {
-        "en": "After immersion use the water rescue steps immediately. After the seizure, check response. No response? Call immediately. Gently tilt the head and lift the chin. For an infant keep the head neutral. Check breathing. If the person does not respond and breathing is abnormal or uncertain (gasping is not normal), call and start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "После погружения в воду сразу переходите к помощи на воде. После приступа проверьте реакцию. Нет реакции? Сразу звоните. Осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Проверьте дыхание. Если человек не реагирует и дыхание ненормальное или под сомнением (судорожные вздохи не норма), звоните и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "After immersion use the water rescue steps immediately. After the seizure, check response. No response? Call immediately. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Hold the airway open and check breathing for up to {check} seconds. Slow, laboured or irregular breathing, gasping and panting are abnormal. If the person does not respond and breathing is abnormal or uncertain (gasping is not normal), call and start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
+        "ru": "После погружения в воду сразу переходите к помощи на воде. После приступа проверьте реакцию. Нет реакции? Сразу звоните. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Держите дыхательные пути открытыми и проверяйте дыхание не дольше {check} секунд. Редкое, затруднённое или нерегулярное дыхание, судорожные вздохи и частое прерывистое дыхание ненормальны. Если человек не реагирует и дыхание ненормальное или под сомнением (судорожные вздохи не норма), звоните и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -251,6 +285,14 @@
         {
           "source": "child",
           "passage": "Head tilt and chin lift"
+        },
+        {
+          "source": "child",
+          "passage": "Airway and assessment of breathing"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest"
         }
       ],
       "links": [
@@ -267,8 +309,8 @@
     },
     {
       "text": {
-        "ru": "Если после приступа человек дышит нормально, но реагирует плохо или никак, действуйте по карточке «Без сознания, но дышит». В ней есть шаги и на случай травмы.",
-        "en": "If after the seizure they breathe normally but respond poorly or not at all, use the card “Unconscious but breathing”. It also has steps for an injury."
+        "en": "After the seizure, if breathing normally but responding poorly or not at all, keep the airway open and watch breathing. Unless injury is suspected, turn the adult or child onto their side or cradle an infant with the head supported slightly lower than the body. If injury is possible, avoid movement while the airway is open. Follow the dispatcher.",
+        "ru": "После приступа, если дыхание нормальное, а реакция слабая или её нет, держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните взрослого или ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища. При возможной травме не двигайте человека, пока дыхательные пути открыты. Слушайте диспетчера."
       },
       "support": [
         {
@@ -290,6 +332,25 @@
         {
           "source": "cdcseizure",
           "passage": "Extra steps for generalized seizures"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spine"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Breathing normally, poor or no response",
+            "ru": "Дыхание нормальное, реакция слабая или её нет"
+          }
         }
       ]
     },
@@ -323,8 +384,8 @@
     },
     {
       "text": {
-        "en": "When the seizure is over, take the person out of the water if you can do it safely. If unresponsive, open the airway. Gently tilt the head and lift the chin. For an infant keep the head neutral. If they do not respond and do not breathe normally, give {breaths} rescue breaths at once, then start CPR. If they may have swallowed or breathed in water, call the emergency number even if they seem fully recovered. If you cannot give breaths, start compressions immediately. Do not repeat the initial breaths. Dry the chest before attaching an AED. With normal breathing keep warm and monitor. If unresponsive with normal breathing and no injury, use the recovery position.",
-        "ru": "Когда приступ закончится, вытащите человека из воды, если это безопасно. Нет реакции? Осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, затем начинайте СЛР. Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя. Если не можете делать вдохи, немедленно начинайте нажатия. Начальные вдохи не повторяйте. Перед установкой электродов осушите грудь. При нормальном дыхании согревайте и наблюдайте. Если реакции нет, дыхание нормальное и травмы нет, придайте безопасное положение."
+        "en": "If drowning is possible, get the person out as soon as safely possible. Do not wait for the seizure to end. Otherwise support the face above water without restraint and get them out safely when the seizure stops. Do not enter the water unless trained in water rescue. If convulsions continue on land, tell the dispatcher now and follow instructions. Do not give mouth-to-mouth during convulsions. Once on land and convulsions have stopped, check response immediately. No response? Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Hold the airway open and check breathing for up to {check} seconds. Slow, laboured or irregular breathing, gasping and panting are abnormal. If unsure, treat breathing as abnormal. If they do not respond and do not breathe normally, give {breaths} rescue breaths at once, then start CPR. If they may have swallowed or breathed in water, call the emergency number even if they seem fully recovered. If you cannot give breaths, start compressions immediately. Give the initial breaths on land even after breaths in water. Do not repeat this initial set on land. Dry the chest before attaching an AED. With normal breathing keep the airway open even after injury, keep warm and monitor breathing. If unresponsive with normal breathing and no suspected injury, turn an adult or child onto their side or cradle an infant with the head supported slightly lower than the body.",
+        "ru": "Если человек может утонуть, как можно скорее безопасно извлеките его из воды, не ждите конца приступа. Иначе поддерживайте лицо над водой, не сдерживая движения, и безопасно извлеките человека после приступа. Не входите в воду без подготовки по спасению на воде. Если на суше судороги продолжаются, сразу скажите об этом диспетчеру и следуйте его указаниям. Во время судорог не делайте дыхание «рот в рот». На суше после окончания судорог сразу проверьте реакцию. Нет реакции? Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Держите дыхательные пути открытыми и проверяйте дыхание не дольше {check} секунд. Редкое, затруднённое или нерегулярное дыхание, судорожные вздохи и частое прерывистое дыхание ненормальны. При сомнении считайте дыхание ненормальным. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, затем начинайте СЛР. Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя. Если не можете делать вдохи, немедленно начинайте нажатия. Начальные вдохи на суше нужны и после вдохов в воде. Не повторяйте начальную серию на суше. Перед установкой электродов осушите грудь. При нормальном дыхании держите дыхательные пути открытыми даже при травме, согревайте и следите за дыханием. Если реакции нет, дыхание нормальное и нет подозрения на травму, уложите взрослого или ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища."
       },
       "support": [
         {
@@ -350,6 +411,34 @@
         {
           "source": "child",
           "passage": "Head tilt and chin lift in an infant"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, recovery position and cervical spine"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "What to avoid"
+        },
+        {
+          "source": "child",
+          "passage": "Airway and assessment of breathing"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest"
         }
       ],
       "links": [

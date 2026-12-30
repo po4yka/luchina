@@ -441,6 +441,9 @@ struct SceneViewpoint: Equatable {
         case .supportRemains: (-0.23, 0.59)
         case .imageFingerprint: (0.16, 0.9)
         case .otherDevice: (-0.24, 0.68)
+        case .groundGradient, .swollenCell, .daylightArray: (-0.27, 0.85)
+        case .cableHeating: (-0.82, 0.44)
+        case .reverseSupply, .wetPanel, .exhaustPath, .usableCharge, .coolerSeal: (0.32, 0.33)
         }
         return Self(yaw: angles.0, elevation: angles.1)
     }

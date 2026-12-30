@@ -1,5 +1,5 @@
 {
-  "content": "acf60ac6cfc6adda",
+  "content": "8a05fb71be393873",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1298,6 +1298,64 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "acf60ac6cfc6adda",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a2b80505f44c9cf5",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): sends every unresponsive, normally breathing person to the recovery card before step 2 excludes suspected injury, so an injured person may be turned (RCUK First Aid, Recovery position: \"In cases of agonal breathing or trauma, do NOT move the person into the recovery position\").",
+          "resolution": "Added airway and injury precautions before referring to the recovery guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a2b80505f44c9cf5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "007feef34fd2c2ef",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "007feef34fd2c2ef",
+      "findings": [
+        {
+          "text": "Step 2: Include people with reduced responsiveness who cannot swallow safely but breathe normally without suspected injury, as RCUK recommends side positioning for decreased responsiveness to protect the airway.",
+          "resolution": "Included reduced responsiveness with normal breathing and no suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8a05fb71be393873",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8a05fb71be393873",
       "findings": []
     }
   ],

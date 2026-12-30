@@ -1,5 +1,5 @@
 {
-  "content": "1cd56136efb2f422",
+  "content": "e7714543aa2d6804",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 2, both, low: The card includes exactly four hours in the discard rule. FDA says refrigerated food should be safe after an outage of no more than four hours if the doors stayed closed, while CDC and FoodSafety.gov advise discarding perishables after four hours. FDA: safe after no more than 4 hours with doors closed. CDC: throw out after 4 hours without power. The card keeps 4 hours or more, the stricter limit.",
-          "resolution": "No change. \"4 hours or more\" follows the CDC instruction to discard after 4 hours without power or cooling. It differs from the FDA wording only at exactly four hours and errs toward discarding."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 2, both, 1 high, 1 medium, 2 low: The food list was incomplete, soft cheese unexplained, and cooked food too broad.",
@@ -46,11 +46,11 @@
         },
         {
           "text": "Step 3, both, low: The card includes exactly two hours. Ready.gov supports this limit, but both FoodSafety.gov charts specify more than two hours. Ready.gov: two hours or more. FoodSafety.gov: more than 2 hours. The card keeps the stricter Ready.gov limit.",
-          "resolution": "No change. \"2 hours or more\" follows Ready.gov. FoodSafety.gov \"more than 2 hours\" differs only at the exact boundary, and the card takes the stricter one."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, medium: The card applies a single two-hour rule to refrigerated food above 40 °F without acknowledging the different FDA rule of four hours at refrigerator temperatures above 40 °F. FDA also gives separate advice for perishables measured at 45 °F or below. FDA: discard refrigerated perishables above 40 °F for 4 hours; 45 °F or below can be cooked soon. Ready.gov and FoodSafety.gov: 2 hours. The card keeps 2 hours. The owner decides.",
-          "resolution": "No change. Step 3 applies two hours, as Ready.gov and FoodSafety.gov do. The FDA four-hour and 45 °F allowances would keep more food, so the card does not use them."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, high: For coolers and refrigerators with an added cold source, CDC directs readers to discard food that has thawed or is above 40 °F. The card instead permits a waiting period and omits thawing as a discard condition in this setting.",
@@ -143,7 +143,7 @@
         },
         {
           "text": "Step 3, both, low: The card requires disposal at exactly four hours without power or additional cooling. The FDA says refrigerated food should be safe for up to and including four hours if the doors stayed closed, although the CDC and FoodSafety.gov support disposal after four hours. Same decision as before: 4 hours or more.",
-          "resolution": "No change. Step 2 keeps \"4 hours or more\", which follows CDC. The FDA wording differs only at exactly four hours; discarding is the safer side."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, medium: The long list may appear exhaustive and omits several foods explicitly marked for disposal, including soy meat substitutes, soy milk, sour cream, fresh pasta, refrigerated dough, cheesecake, cream-filled pastries, opened creamy dressings, opened spaghetti sauce, opened vegetable juice, packaged pre-washed greens and commercial garlic in oil. An untrained reader may not recognize these as perishable.",
@@ -159,15 +159,15 @@
         },
         {
           "text": "Step 4, both, high: The two-hour allowance for food in a cool box or refrigerator with added ice conflicts with the CDC instruction to discard food in those locations if it is above 40 °F. The CDC gives no two-hour allowance for that check. CDC: discard cooled food above 40 °F. FoodSafety.gov and Ready.gov: 2 hours. The card keeps 2 hours and now says to discard food when the warm time is not known. Owner decides.",
-          "resolution": "Corrected. Step 3 now says to discard food from a cool box, or from a fridge with added ice, that is warmer than 4 °C at the check, with no two-hour allowance. This follows the CDC instruction for exactly this case (\"Throw out food that has thawed or is above 40°\")."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 4, both, high: For food in a cool box or refrigerator with added cooling, the card limits the thawing rule to food without ice crystals and exempts frozen fruit and vegetables. The CDC says to discard food in those locations that has thawed or is above 40 °F, without specifying these exceptions. CDC names no exception for thawed fruit and vegetables; the FoodSafety.gov chart does. The card keeps the chart.",
-          "resolution": "No change. The exception for frozen fruit and vegetables follows the FoodSafety.gov frozen food chart, which names these foods: fruit can be refrozen if it has no mould, slime or yeasty smell, and vegetables are discarded after 6 hours above 4 °C (step 4). CDC gives a general line that does not address them. Other thawed food without ice crystals is discarded."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 4, 6, both, 2 medium, 2 low: Thresholds differ between sources. Same decisions as before: Ready.gov, FoodSafety.gov and FDA give different thresholds; the card keeps 4 °C for 2 hours or more.",
-          "resolution": "No change. The card keeps 4 °C as the limit. FoodSafety.gov, Ready.gov, CDC and FDA word the exact boundary differently; it takes the stricter two hours of Ready.gov and FoodSafety.gov and, for cooled food, now the CDC rule in step 3."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 4, 5, both, 3 medium: The fruit exception was circular and the keep list contradicted step 1 and the low-fat rule.",
@@ -236,7 +236,7 @@
         },
         {
           "text": "Step 3, both, 2 high: CDC and the FoodSafety.gov charts differ for cooled and thawed food. Same decision as before; open owner point.",
-          "resolution": "Corrected. Step 3 now applies the CDC rule to cooled food: warmer than 4 °C at the check, discard. For thawed frozen fruit and vegetables the card keeps the more specific FoodSafety.gov chart (steps 3 and 4)."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, medium: The discard threshold includes exactly 4 °C (40 °F), while step 4 permits refreezing at that temperature. Ready.gov supports the inclusive discard threshold, but CDC and FDA describe 40 °F or below as safe for refreezing, leaving conflicting instructions for food held at the boundary.",
@@ -248,7 +248,7 @@
         },
         {
           "text": "Step 3, both, low: The sources disagree on the exact two-hour boundary. The card follows Ready.gov's 'two hours or more', while both FoodSafety.gov charts specify 'more than 2 hours'. Ready.gov and FoodSafety.gov differ at the exact boundary; the stricter one is kept.",
-          "resolution": "No change. \"2 hours or more\" follows Ready.gov and is the stricter side of the boundary."
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
         },
         {
           "text": "Step 3, both, low: The one-hour rule does not explicitly identify 32 °C (90 °F) as the surrounding or outdoor temperature. Because the preceding instruction concerns food temperatures, a reader could apply the higher threshold to the food itself.",
@@ -341,61 +341,312 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
-      "version": 1,
+      "version": 2,
       "date": "2026-12-29",
-      "content": "c36091414f8f6001",
+      "content": "0b22f21a28432203",
       "findings": [
         {
-          "text": "Step 2, high: There is no separate warning about formula that the baby has already fed from.",
-          "resolution": "No change. Nothing on this card allows keeping it. The feeding limits are on the card \"Feed an infant without safe water\"."
+          "text": "Шаг 1 — высокая. Пропущены повреждённые и вздутые бутылки. NHS распространяет запрет также на них.",
+          "resolution": "FDA emergency food safety supports screening cans and jars before opening. Reject damage and contamination, never taste to test and use a clean opener. The detailed preparation is in the cooking card."
         },
         {
-          "text": "Step 2, medium: All opened sauces and dressings are thrown away although the chart keeps some, and mustard is kept.",
-          "resolution": "No change. The stricter rule wastes some food and shows no danger."
+          "text": "Шаг 2 — высокая. Не указано, что четырёхчасовой ориентир предполагает закрытую дверцу. FDA требует проверить температуру после восстановления питания.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
         },
         {
-          "text": "Step 2, medium: Soy products, vegetable juice and shredded cheese are too broad.",
-          "resolution": "No change. The stricter rule wastes some food and shows no danger."
+          "text": "Шаг 2 — средняя. Английское «or» допускает выбрасывание при работающем дополнительном охлаждении. Русское «и» и шаг 3 задают другое условие.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
         },
         {
-          "text": "Step 2, medium: It is unclear whether \"cut\" also applies to vegetables and greens.",
-          "resolution": "No change. Step 5 keeps whole fresh fruit and vegetables, so the rest of the list refers to cut food."
+          "text": "Шаг 2 — средняя. Мягкий сыр отсутствует в предоставленном фрагменте таблицы. Принадлежность к указанной группе отдельно не подтверждена.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
         },
         {
-          "text": "Step 3, medium: One time limit joins different storage conditions and is stricter than some sources.",
-          "resolution": "No change. The stricter rule is safer for the person."
+          "text": "Шаг 3 — высокая. Не указано измерить температуру самих продуктов. CDC требует проверять продукты, хранившиеся с дополнительным охлаждением.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
         },
         {
-          "text": "Step 3, medium: Without a freezer thermometer each package must be checked, not one measurement of the air or of one package.",
-          "resolution": "Corrected. Step 3 now says to check the temperature of each food, as the FDA says for a freezer without a thermometer."
+          "text": "Шаг 3 — средняя. Утверждение о невозможности обезопасить пищу нагреванием отсутствует в указанном отрывке CDC.",
+          "resolution": "FDA and CDC require an immediate check after restoration. The ice cooler rule does not allow extra time if food is already unsafe. Cooking cannot reverse every hazard."
         },
         {
-          "text": "Step 3, medium: The exception for frozen fruit and vegetables also covers cool boxes, where CDC says to discard thawed food.",
-          "resolution": "No change. Step 3 sends these foods to step 4, which limits how long frozen vegetables may be warm and says to throw away spoiled fruit. Thawed vegetables in a cool box are not named separately."
+          "text": "Шаги 3–4 — высокая. Не объяснён приоритет немедленного выбрасывания из сумки со льдом над общим двухчасовым правилом.",
+          "resolution": "FDA and CDC require an immediate check after restoration. The ice cooler rule does not allow extra time if food is already unsafe. Cooking cannot reverse every hazard."
         },
         {
-          "text": "Step 4, high: Food touched by the juice of raw meat, poultry or fish is not thrown away.",
-          "resolution": "Corrected. Step 4 now says to throw away any such food, as the card \"Food in the fridge without power\" does."
+          "text": "Шаг 4 — средняя. Текст и озвучка соответствуют time, но foodchart включает ровно 4 °C и требует более двух часов. Различие не объяснено.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
         },
         {
-          "text": "Step 4, medium: Fruit with mould, slime or yeast smell is only not refrozen, so cooking it seems allowed.",
-          "resolution": "Corrected. Step 4 now says to throw such fruit away, in line with step 1."
+          "text": "Шаг 5 — высокая. FDA требует проверить термометр сразу после восстановления питания, иначе каждую упаковку отдельно. Порядок проверки пропущен.",
+          "resolution": "FDA and CDC require an immediate check after restoration. The ice cooler rule does not allow extra time if food is already unsafe. Cooking cannot reverse every hazard."
         },
         {
-          "text": "Step 4, medium: Separate rules for frozen juices and for thawed vegetables are missing.",
-          "resolution": "No change. Left out on purpose, as before: these are rare cases and step 1 says to throw food away if in doubt."
+          "text": "Шаг 5 — высокая. Не сказано прямо, что без кристаллов льда при температуре выше 4 °C повторная заморозка не разрешена.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
         },
         {
-          "text": "Step 4, medium: \"Cook completely\" does not give safe internal temperatures.",
-          "resolution": "No change. The card is about keeping or discarding food; cooking temperatures are not needed here."
+          "text": "Шаг 5 — средняя. Безусловное выбрасывание мороженого и замороженного йогурта не подтверждено предоставленным фрагментом foodchart.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
         },
         {
-          "text": "Step 5, medium: \"Look and smell normal\" can seem to cancel the warnings of step 1.",
-          "resolution": "No change. Step 1 comes first and applies to all food, and step 4 now adds the raw juice rule for all food."
+          "text": "Шаг 6 — высокая. Обычные вид и запах представлены достаточным условием сохранения еды, вопреки предупреждению CDC и шагу 1.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
         },
         {
-          "text": "Step 6, medium: Some signs of botulism are missing, such as dry mouth, constipation and changed cry or activity in babies.",
-          "resolution": "No change. Step 6 names the urgent signs, a weak cry, a quiet or sleepy baby and any suspected botulism, and names the card on botulism."
+          "text": "Шаг 6 — высокая. Предоставленный фрагмент foodchart не содержит перечисленных разрешений сохранять продукты и исключения для нежирного сыра.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Шаги 5–6 — высокая. Пропущено исключение USDA для продуктов, загрязнённых соком сырого мяса, которые не будут готовить.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Шаг 7 — высокая. Пропущены изменившийся плач и снижение активности ребёнка. NHS выделяет их отдельно от слабого плача и сонливости.",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        },
+        {
+          "text": "Шаг 7 — средняя. Пропущены сухость во рту и запор как возможные признаки ботулизма по NHS.",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        },
+        {
+          "text": "Шаг 7 — средняя. Любое затруднение дыхания самостоятельно требует вызова. NHS отдельно указывает тяжёлое затруднение либо подозрение на ботулизм.",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        },
+        {
+          "text": "Шаг 8 — высокая. Предоставленный отрывок FDA содержит только заголовки разделов. Симптомы, сроки в несколько недель и срочность обращения не подтверждены.",
+          "resolution": "FDA About Foodborne Illness lists symptoms and delays. Step 8 advises immediate medical consultation. The emergency signs come first."
+        },
+        {
+          "text": "Шаг 8 — высокая. При сочетании рвоты с нарушением глотания шаг направляет к врачу без экстренного приоритета, предусмотренного NHS.",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5018c919e15aaeec",
+      "findings": [
+        {
+          "text": "Step 4, text and speech (foodchart, time): The threshold follows time but conflicts with foodchart for food held exactly at 4°C beyond two hours.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Step 5 (foodpower, foodfsis): Check temperatures when power returns and assess each package individually. Later cooling can conceal earlier warming.",
+          "resolution": "Check packages as soon as power returns. Discard food contaminated by raw meat juices before refreezing. See foodfsis and foodafter."
+        },
+        {
+          "text": "Step 5 (foodchart): The supplied table excerpt does not establish the specific discard exceptions for ice cream and frozen yoghurt.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Steps 5–6 (foodfsis): Refreezing and keeping food omit discarding items contaminated by raw meat juices that will not be cooked.",
+          "resolution": "Check packages as soon as power returns. Discard food contaminated by raw meat juices before refreezing. See foodfsis and foodafter."
+        },
+        {
+          "text": "Step 6 (foodchart): The supplied extract lacks the listed food-specific retention rules. Normal appearance and smell alone cannot establish safety.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Step 7 (botsigns): The emergency branch extends isolated poor feeding, quietness or sleepiness to children generally, without the source's age and suspected-botulism context.",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        },
+        {
+          "text": "Step 8 (foodpower): The supplied extract lacks the illness and treatment passages supporting immediate medical advice for every listed symptom weeks after eating.",
+          "resolution": "FDA About Foodborne Illness covers the symptoms and delayed onset. Step 8 directs immediate medical advice. Emergency signs in step 7 take priority."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "74064a38082e0b36",
+      "findings": [
+        {
+          "text": "Step 5 (foodchart): The supplied extract lacks the ice cream and frozen yoghurt rows needed to verify unconditional disposal, including the spoken variants.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Step 6 (foodchart): The supplied chart omits the listed food-specific retention rules, leaving the permission to keep these foods unverified.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Step 7 (botsigns): Omits an unusually changed cry and reduced activity as possible childhood botulism signs requiring immediate emergency assessment.",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        },
+        {
+          "text": "Step 8 (foodpower): The supplied extract lacks the cited illness and action sections, leaving the symptom list, delayed onset and immediate consultation advice unverified.",
+          "resolution": "FDA About Foodborne Illness covers the symptoms and delayed onset. Step 8 directs immediate medical advice. Emergency signs in step 7 take priority."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "244078e0955bd937",
+      "findings": [
+        {
+          "text": "Step 5: never says to discard frozen food without ice crystals and above 4 °C; outcome only implied.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Steps 2, 5 RU: «питание» means power, then infant feeding; «4 часа без питания» can read as without food.",
+          "resolution": "FDA emergency food safety supports screening cans and jars before opening. Reject damage and contamination, never taste to test and use a clean opener. The detailed preparation is in the cooking card."
+        },
+        {
+          "text": "Missing evidence, steps 2, 5, 6: supplied foodchart excerpt omits soft cheese, ice cream, frozen yoghurt and keep-list foods.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Missing evidence, step 8: supplied foodpower excerpt ends before “About Foodborne Illness”; symptoms and “days or weeks” are unverified.",
+          "resolution": "FDA About Foodborne Illness covers the symptoms and delayed onset. Step 8 directs immediate medical advice. Emergency signs in step 7 take priority."
+        },
+        {
+          "text": "Source date: time lists published 2026-12-29, but its supplied passage says published 3.3 years ago.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "244078e0955bd937",
+      "findings": [
+        {
+          "text": "Steps 2–4: Missing immediate refrigerator temperature check and closed-door condition for relying on four hours (foodpower, foodafter).",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Step 5: Raw poultry and fish juices are not explicitly covered, unlike the companion refrigeration card (foodfsis).",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Step 5: Supplied foodchart excerpts omit the ice cream and frozen yoghurt rows, leaving unconditional disposal unverified.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Step 6: Supplied foodchart excerpts omit the listed exceptions, including hard cheese, butter, produce and condiments.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        },
+        {
+          "text": "Step 7: Changed crying and reduced activity are restricted to infants, although botsigns also includes young children.",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        },
+        {
+          "text": "Step 7: Unconditional emergency calls for isolated poor feeding or sleepiness exceed the supplied NHS criteria (botsigns).",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        },
+        {
+          "text": "Step 8: Supplied foodpower excerpts omit the symptom list, delayed onset and immediate medical advice passages.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2a5e49667163b181",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): missing evidence, not error: truncated foodchart excerpt lacks the rows permitting these foods to be kept.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2a5e49667163b181",
+      "findings": [
+        {
+          "text": "Step 4, both languages and speech: Count two hours from leaving refrigeration at room temperature, regardless of measured warming (foodpower L106).",
+          "resolution": "FDA advice for food left out at room temperature starts the clock on removal from refrigeration. Text and speech now say so independently of measured warming."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e7714543aa2d6804",
+      "findings": [
+        {
+          "text": "Step 6 (missing evidence, not contradiction): truncated foodchart excerpt shows only discard rows, so the keep list is unverified.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e7714543aa2d6804",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0601a6d3aaa94236",
+      "findings": [
+        {
+          "text": "Missing evidence, not an error: step 6 keep-list is absent from the truncated foodchart excerpt.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0601a6d3aaa94236",
+      "findings": [
+        {
+          "text": "Шаг 7 (botsigns). Если ребёнок обмяк, экстренная помощь нужна независимо от употребления подозрительной пищи или подозрения на ботулизм.",
+          "resolution": "The NHS botulism pathway identifies neurological, swallowing and breathing signs and a floppy child as emergencies. The food card separates possible signs in babies from routine stomach symptoms and links to the full botulism guide."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2fc116b1577a3d25",
+      "findings": [
+        {
+          "text": "Step 6, foodchart: keep-list for cheese, butter, produce, condiments absent from truncated excerpt. Missing evidence, not a contradiction.",
+          "resolution": "The full FoodSafety.gov charts distinguish soft cheese from firm blocks, cut from whole produce and ice cream from other frozen foods. The keep list is limited to named exceptions and does not override contamination or doubt."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2fc116b1577a3d25",
+      "findings": [
+        {
+          "text": "Step 7, RU: «Плохой аппетит» misses difficulty feeding despite hunger, potentially delaying emergency recognition of infant botulism (botsigns).",
+          "resolution": "The NHS infant sign is difficulty feeding. The Russian version now names feeding difficulty and retains the immediate call for a floppy child."
         }
       ]
     }

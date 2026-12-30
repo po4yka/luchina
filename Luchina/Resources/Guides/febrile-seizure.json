@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.2.and.child.holdinghands",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "febrile": {
       "title": "Febrile seizures",
@@ -128,8 +128,8 @@
     },
     {
       "text": {
-        "en": "After the seizure check the airway for obstruction. Do not sweep blindly. Note when it stops. Check breathing immediately. No response and no normal breathing? Call now and start CPR. Use the card “CPR for a child or an infant”. Follow the dispatcher’s instructions.",
-        "ru": "После судорог проверьте, нет ли препятствия дыханию. Не ищите в горле вслепую. Заметьте время окончания. Сразу проверьте дыхание. Нет реакции и нормального дыхания? Звоните в экстренную службу и начинайте СЛР по карточке «СЛР ребёнку или младенцу». Выполняйте указания диспетчера."
+        "en": "After the seizure, check response. No response? Call emergency services immediately on speaker. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Only remove an easily reached visible obstruction. Never sweep blindly. Check breathing immediately. If unresponsive and breathing is abnormal, gasping or uncertain, start child CPR immediately. Follow the dispatcher. Note when the seizure stopped.",
+        "ru": "После судорог проверьте реакцию. Нет реакции? Сразу вызовите скорую по громкой связи. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Уберите только видимый предмет, который легко достать. Не ищите вслепую. Сразу проверьте дыхание. Если реакции нет, а дыхание ненормальное, есть только редкие судорожные вздохи или вы сомневаетесь, сразу начинайте детскую СЛР. Слушайте диспетчера. Запишите время окончания судорог."
       },
       "support": [
         {
@@ -143,6 +143,10 @@
         {
           "source": "child",
           "passage": "Airway obstruction"
+        },
+        {
+          "source": "child",
+          "passage": "Airway and assessment of breathing"
         }
       ],
       "links": [
@@ -159,8 +163,8 @@
     },
     {
       "text": {
-        "en": "If breathing normally but hard to wake, call an ambulance immediately. Keep the airway open. Unless injured, support an infant in your arms or turn an older child on their side. Monitor breathing continuously.",
-        "ru": "При нормальном дыхании, если трудно разбудить, сразу вызывайте скорую. Держите дыхательные пути открытыми. Если травмы нет, младенца держите на руках, ребёнка постарше поверните на бок. Постоянно следите за дыханием."
+        "en": "If breathing normally but hard to wake, call an ambulance immediately. Keep the airway open. Unless injury is suspected, cradle an infant with the head supported slightly lower than the body or turn an older child on their side. Monitor breathing continuously.",
+        "ru": "При нормальном дыхании, если трудно разбудить, сразу вызывайте скорую. Держите дыхательные пути открытыми. Если нет подозрения на травму, младенца держите на руках, поддерживая голову чуть ниже туловища, ребёнка постарше поверните на бок. Постоянно следите за дыханием."
       },
       "support": [
         {
@@ -182,8 +186,8 @@
           "version": 2,
           "step": 1,
           "label": {
-            "en": "Unconscious but breathing",
-            "ru": "Без сознания, но дышит"
+            "en": "Unresponsive, breathing normally",
+            "ru": "Нет реакции, дыхание нормальное"
           }
         }
       ]

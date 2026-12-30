@@ -120,6 +120,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case lateSymptoms
     case listeningPause, offerChoices, supportRemains
     case imageFingerprint, otherDevice
+    case groundGradient, reverseSupply, wetPanel, exhaustPath, cableHeating, swollenCell, usableCharge, daylightArray, coolerSeal
 
     var id: String { rawValue }
 
@@ -366,6 +367,9 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .fieldBoundaries,
         ]),
         ("Water and sanitation", [.waterCircuits, .separateWater, .washStation, .linedBucket, .cleanBoundary]),
+        ("Power outage", [
+            .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal,
+        ]),
     ]
 
     func isDiscreetStudy(in library: GuideLibrary) -> Bool {
@@ -1094,6 +1098,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: "person.2"
         case .imageFingerprint: "doc.on.doc"
         case .otherDevice: "iphone"
+        case .groundGradient: "bolt"
+        case .reverseSupply: "arrow.left"
+        case .wetPanel: "drop"
+        case .exhaustPath: "wind"
+        case .cableHeating: "cable.connector"
+        case .swollenCell: "iphone"
+        case .usableCharge: "battery.50"
+        case .daylightArray: "sun.max"
+        case .coolerSeal: "snowflake"
         }
     }
 
@@ -1531,6 +1544,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: app.text("Staying in touch", table: "Visualizations")
         case .imageFingerprint: app.text("Digital fingerprint", table: "Visualizations")
         case .otherDevice: app.text("Another phone", table: "Visualizations")
+        case .groundGradient: app.text("Step voltage", table: "Visualizations")
+        case .reverseSupply: app.text("Backfeed", table: "Visualizations")
+        case .wetPanel: app.text("Flooded approach", table: "Visualizations")
+        case .exhaustPath: app.text("Exhaust direction", table: "Visualizations")
+        case .cableHeating: app.text("Cable reel", table: "Visualizations")
+        case .swollenCell: app.text("Swollen cell", table: "Visualizations")
+        case .usableCharge: app.text("Battery reserve", table: "Visualizations")
+        case .daylightArray: app.text("Solar panels", table: "Visualizations")
+        case .coolerSeal: app.text("Fridge door", table: "Visualizations")
         }
     }
 
@@ -1986,6 +2008,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: app.text("Support remains possible whether the person stays or returns.", table: "Visualizations")
         case .imageFingerprint: app.text("StopNCII requires you to be over 18 now and at least 18 in the image. Partners get a digital fingerprint. The image stays on the device.", table: "Visualizations")
         case .otherDevice: app.text("If someone can check the first phone, the help prompt appears only on the other phone.", table: "Visualizations")
+        case .groundGradient: app.text("The bars show the difference between two points. No ring marks a safe distance.", table: "Visualizations")
+        case .reverseSupply: app.text("The markers move from the home to the power line.", table: "Visualizations")
+        case .wetPanel: app.text("Water blocks the way to the panel. Stay out.", table: "Visualizations")
+        case .exhaustPath: app.text("Dots indicate direction only. Carbon monoxide is invisible.", table: "Visualizations")
+        case .cableHeating: app.text("Heat builds up in the wound cable.", table: "Visualizations")
+        case .swollenCell: app.text("Swelling lifts the screen. Do not press it.", table: "Visualizations")
+        case .usableCharge: app.text("With a larger load the charge reaches the reserve sooner.", table: "Visualizations")
+        case .daylightArray: app.text("Sunlight can energize panels during a power cut.", table: "Visualizations")
+        case .coolerSeal: app.text("Keep the door closed to retain cold air.", table: "Visualizations")
         }
     }
 
@@ -2427,6 +2458,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: drawing.supportRemains(t, alternate: alternate)
         case .imageFingerprint: drawing.imageFingerprint(t)
         case .otherDevice: drawing.otherDevice(t)
+        case .groundGradient: drawing.groundGradient(t)
+        case .reverseSupply: drawing.reverseSupply(t)
+        case .wetPanel: drawing.wetPanel(t)
+        case .exhaustPath: drawing.exhaustPath(t)
+        case .cableHeating: drawing.cableHeating(t)
+        case .swollenCell: drawing.swollenCell(t)
+        case .usableCharge: drawing.usableCharge(t)
+        case .daylightArray: drawing.daylightArray(t)
+        case .coolerSeal: drawing.coolerSeal(t)
         }
         return drawing
     }

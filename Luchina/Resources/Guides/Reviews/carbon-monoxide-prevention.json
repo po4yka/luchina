@@ -1,5 +1,5 @@
 {
-  "content": "eff8a07e2c5b7b96",
+  "content": "630367855b188c31",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -249,7 +249,7 @@
         },
         {
           "text": "Step 4, both, medium: The card allows a generator exactly 20 feet from windows, doors and vents. The CDC requires more than 20 feet, although Ready.gov allows at least 20 feet from windows and doors and Health Canada allows at least 6 metres from buildings. CDC says more than 20 feet, Ready.gov and Health Canada at least this distance.",
-          "resolution": "No change. The card keeps \"at least 6 metres (20 feet)\", as Health Canada and Ready.gov word it. CDC \"more than 20 feet\" differs only at the exact distance, and the figure is a minimum, so this difference does not change what the reader does."
+          "resolution": "The new step separates the Health Canada building setback from the stricter CDC opening distance. Both conditions apply."
         },
         {
           "text": "Step 6, ru, medium: «Не держите включённым» can be understood as prohibiting prolonged running only. The NHS identifies starting engines in enclosed spaces as a risk, and Health Canada explicitly prohibits even turning on gas-powered equipment in a garage or shed.",
@@ -295,11 +295,11 @@
       "findings": [
         {
           "text": "Card, both, medium: For suspected poisoning, the card goes straight to evacuation. The NHS first advises stopping suspected appliances if possible, while Health Canada calls for immediate evacuation without searching for the source when an alarm sounds. The step follows Health Canada: everyone goes out at once.",
-          "resolution": "No change. This card sends the reader to everyone-out-at-once and to the card \"Carbon monoxide\". The card follows Health Canada, which says to leave at once when an alarm sounds; NHS says to stop suspected appliances first only \"if you can\". Leaving first is the safer order, because time spent at the appliance is more exposure to the gas. "
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 4, both, medium: The card allows a generator exactly 20 feet from windows, doors and vents. The CDC requires more than 20 feet, while Ready.gov permits at least 20 feet from windows and doors and Health Canada permits at least 6 metres from buildings. The step follows Ready.gov and Health Canada.",
-          "resolution": "No change. The card keeps \"at least 6 metres (20 feet)\", as Health Canada and Ready.gov word it. CDC \"more than 20 feet\" differs only at the exact distance, and the figure is a minimum, so this difference does not change what the reader does."
+          "resolution": "The new step separates the Health Canada building setback from the stricter CDC opening distance. Both conditions apply."
         },
         {
           "text": "Step 5, ru, medium: «Берите только комнатные» is vague about what makes a heater or lamp suitable. The source requires equipment specifically designed for indoor use.",
@@ -336,6 +336,278 @@
           "resolution": "No change, left out on purpose. The word means made for a room; the wording is in the list for the owner."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "52f0a237b5b4ed9b",
+      "findings": [
+        {
+          "text": "Step 1 — High: Suspected poisoning need not occur near an appliance. CPSC requires immediate evacuation for suspected symptoms even without alarms.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Step 2 — Medium: “On time” lacks actionable replacement criteria. CDC specifies manufacturer instructions or five years. Health Canada also requires battery replacement.",
+          "resolution": "Follow the manufacturer for replacement and check batteries regularly. The CDC interval is not a universal service life."
+        },
+        {
+          "text": "Step 3 — Medium: Chimney maintenance frequency is unclear. CDC and Health Canada specify annual checks or cleaning.",
+          "resolution": "CDC and Health Canada separate annual appliance service and chimney inspection. No requirement for the same specialist. Check vents during and after snowstorms."
+        },
+        {
+          "text": "Step 3 — Medium: Russian requires the same specialist for appliances and chimneys. Supplied passages do not establish that qualification equivalence.",
+          "resolution": "CDC and Health Canada separate annual appliance service and chimney inspection. No requirement for the same specialist. Check vents during and after snowstorms."
+        },
+        {
+          "text": "Step 4 — High: Massachusetts requires both an extinguished fire and cold embers before closing the damper. The first condition is missing.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 5 — High: Ready.gov requires grills and camping stoves outdoors at least 20 feet from windows. The clearance is missing.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Steps 5–6 — Medium: Supplied passages do not explicitly establish a blanket balcony prohibition for generators, grills or camping stoves.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 6 — High: Standalone placement instructions omit outdoor-only operation and working battery-backed home alarms required by CDC.",
+          "resolution": "CDC and Health Canada support working carbon monoxide alarms with backup, coverage near sleeping areas and on each level, regular tests and replacement according to the maker. The prevention card gives placement details."
+        },
+        {
+          "text": "Step 6 — High: English “Direct exhaust away” lacks a target. Health Canada specifies open windows and doors.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 6 — Medium: Health Canada requires keeping people and pets away from operating generators and automatic shutdown at high CO concentrations.",
+          "resolution": "Health Canada requires keeping people and pets away. Step 6 includes both."
+        },
+        {
+          "text": "Step 7 — Medium: Russian requires a chimney, omitting the English ventilation alternative. CDC requires effective venting.",
+          "resolution": "CDC and Health Canada separate annual appliance service and chimney inspection. No requirement for the same specialist. Check vents during and after snowstorms."
+        },
+        {
+          "text": "Step 9 — Medium: HSE excerpt specifies frequent pilot failures and yellow/brown staining. The guide broadens both and adds unsupported window condensation.",
+          "resolution": "The HSE warning signs include staining, a changed flame and repeated pilot failure. Stop use until professional inspection. For a suspected leak, exit first as directed by the gas emergency guidance."
+        },
+        {
+          "text": "Step 9 — High: Suspected gas leakage needs immediate emergency escalation under HSE guidance. Routine engineer contact alone could delay intervention.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        },
+        {
+          "text": "Step 10 — High: Opening another card precedes the gas emergency call. NHS requires immediate contact when appliance CO leakage is suspected.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        },
+        {
+          "text": "Step 11 — High: Label ventilation as prevention only. During an alarm, Health Canada requires immediate evacuation without investigating the source.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Step 11 — Medium: Health Canada specifies checking exhaust outlets during and after snowstorms. The timing is missing.",
+          "resolution": "CDC and Health Canada separate annual appliance service and chimney inspection. No requirement for the same specialist. Check vents during and after snowstorms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5a05c6d506cda49f",
+      "findings": [
+        {
+          "text": "Step 3 (cobasics, co): Annual servicing does not explicitly require a qualified technician. The qualification requirement applies only to installation.",
+          "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
+        },
+        {
+          "text": "Step 6 (cohome): Generator placement instructions omit keeping people and pets away while the generator runs.",
+          "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
+        },
+        {
+          "text": "Step 6 EN (cohome): Closing all nearby openings could include essential ventilation. The source specifies windows and doors.",
+          "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
+        },
+        {
+          "text": "Step 9 (gasleak): The gas-leak branch omits avoiding flames, appliance controls and elevators, and keeping others away until the area is safe.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        },
+        {
+          "text": "Step 11 (carbon, cohome): Ventilation instructions immediately follow alarm evacuation and could prompt premature re-entry. Separate routine prevention from emergency actions.",
+          "resolution": "Specify qualified annual service, keep bystanders and pets away and close windows and doors. Routine ventilation is separate from evacuation. See cobasics and cohome."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "3ae585bf9218917d",
+      "findings": [
+        {
+          "text": "Step 6 (cohome): Omits checking that the generator automatically shuts down when carbon monoxide levels become high.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Step 7 (cobasics): Omits the prohibition on burning charcoal indoors, regardless of its colour or whether it appears extinguished.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 9 (gasleak): The gas-leak branch omits avoiding flames, lifts and appliance controls, and keeping others away until the area is safe.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        },
+        {
+          "text": "Step 9 (gasleak): 'Call for help' does not identify the gas company or emergency services as the required contact.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        },
+        {
+          "text": "Step 11 (cohome): Checking exhaust vents only after snowstorms misses the required checks during storms, when blockages can already cause poisoning.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "74437ba981da8217",
+      "findings": [
+        {
+          "text": "Step 9 EN/RU: omits turning off and not using the suspect appliance until checked; HSE requires this.",
+          "resolution": "The HSE warning signs include staining, a changed flame and repeated pilot failure. Stop use until professional inspection. For a suspected leak, exit first as directed by the gas emergency guidance."
+        },
+        {
+          "text": "Step 9 EN/RU: 'unusual flame' is undefined; HSE specifies yellow or orange instead of blue.",
+          "resolution": "The HSE warning signs include staining, a changed flame and repeated pilot failure. Stop use until professional inspection. For a suspected leak, exit first as directed by the gas emergency guidance."
+        },
+        {
+          "text": "Step 9 evidence conflict: cited HSE says ventilate and shut off gas; Connecticut says leave if strong or unsure.",
+          "resolution": "The HSE warning signs include staining, a changed flame and repeated pilot failure. Stop use until professional inspection. For a suspected leak, exit first as directed by the gas emergency guidance."
+        },
+        {
+          "text": "Step 6 RU: opening distance appears only in feet; 6 m is below 'more than 20 feet' (6.1 m).",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 2 EN/RU: 'replace on time' gives no interval; CDC says manufacturer's instructions or every 5 years.",
+          "resolution": "Follow the manufacturer for replacement and check batteries regularly. The CDC interval is not a universal service life."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "74437ba981da8217",
+      "findings": [
+        {
+          "text": "Step 2 (cobasics, cohome): Neither language specifies regular battery checks or manufacturer-directed battery and alarm replacement.",
+          "resolution": "CDC and Health Canada support working carbon monoxide alarms with backup, coverage near sleeping areas and on each level, regular tests and replacement according to the maker. The prevention card gives placement details."
+        },
+        {
+          "text": "Step 7 RU (cobasics): «Уголь для гриля» narrows the prohibition to grilling charcoal. All charcoal releases carbon monoxide indoors.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Step 9 (gas): Suspected unsafe appliances require stopping use until professionally checked. Arranging inspection alone permits continued use.",
+          "resolution": "The HSE warning signs include staining, a changed flame and repeated pilot failure. Stop use until professional inspection. For a suspected leak, exit first as directed by the gas emergency guidance."
+        },
+        {
+          "text": "Step 9 (gasleak): Neither language tells users to warn others to leave and keep people away from leaking gas.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1a5b56150c37c6de",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1a5b56150c37c6de",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "630367855b188c31",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "630367855b188c31",
+      "findings": [
+        {
+          "text": "Step 6 EN/RU requires more than 20 feet from all garages. Sources specify that strict threshold only for openings (cobasics, outage).",
+          "resolution": "Ready.gov gives at least 20 feet from attached garages and CDC gives more than 20 feet from openings. The guide uses the stricter placement for the whole garage so a user need not locate every opening. The separate building clearance also applies."
+        },
+        {
+          "text": "Step 9 EN/RU requires inspection but omits repair before restarting an appliance confirmed to produce carbon monoxide (carbon).",
+          "resolution": "Do not use a suspect appliance until a qualified technician checks it. The CO emergency route explicitly requires finding and correcting the fault before reuse. Inspection alone cannot override the technician."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "76fe81b539e0c471",
+      "findings": [
+        {
+          "text": "Step 1, RU: omits EN's \"fresh air away from exhaust\"; carbon and cohome alarm passages specify fresh air.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "76fe81b539e0c471",
+      "findings": [
+        {
+          "text": "Шаг 1, RU (carbon, cohome): пропущено требование выйти на свежий воздух вдали от выхлопа. Снаружи воздействие может продолжаться.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Шаг 9, EN/RU (gasleak): предупреждение остальных отложено до звонка и проверки признаков неисправности. Предупреждать нужно при эвакуации.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8f0a6f4f77b899b0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8f0a6f4f77b899b0",
+      "findings": []
     }
   ],
   "decision": null

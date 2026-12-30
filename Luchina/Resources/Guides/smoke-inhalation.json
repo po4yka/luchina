@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "co": {
       "title": "Carbon monoxide poisoning",
@@ -52,6 +52,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get outside into fresh air if safe. Do not go back into danger. Call emergency services and report smoke inhalation. Tell them if anyone is still inside. Once safe check response and breathing. Gasping is abnormal. No response and no normal breathing? Start CPR now. No response but normal breathing? Unless injured, use the recovery position. Monitor breathing.",
-        "ru": "Если это безопасно, выйдите на свежий воздух. Не возвращайтесь в опасное место. Вызовите экстренную службу и скажите, что человек надышался дымом. Сообщите, если кто-то остался внутри. В безопасности проверьте реакцию и дыхание. Редкие судорожные вздохи ненормальны. Нет реакции и нормального дыхания? Сразу начинайте СЛР. Нет реакции, но дыхание нормальное? Если нет травмы, придайте безопасное положение. Следите за дыханием."
+        "en": "Get outside into fresh air if safe. Do not go back into danger. Call emergency services and report smoke inhalation. Tell them if anyone is still inside. Once safe check response and breathing. Gasping is abnormal. No response and no normal breathing? Start CPR now. No response but normal breathing? If no injury is suspected, turn an adult or child onto their side or cradle an infant with the head supported slightly lower than the body. Monitor breathing.",
+        "ru": "Если это безопасно, выйдите на свежий воздух. Не возвращайтесь в опасное место. Вызовите экстренную службу и скажите, что человек надышался дымом. Сообщите, если кто-то остался внутри. В безопасности проверьте реакцию и дыхание. Редкие судорожные вздохи ненормальны. Нет реакции и нормального дыхания? Сразу начинайте СЛР. Нет реакции, но дыхание нормальное? Если нет подозрения на травму, уложите взрослого или ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища. Следите за дыханием."
       },
       "support": [
         {
@@ -89,12 +98,16 @@
         {
           "source": "aid",
           "passage": "Recovery position"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
         }
       ],
       "links": [
         {
           "guide": "carbon-monoxide",
-          "version": 1,
+          "version": 2,
           "step": 1,
           "label": {
             "en": "Carbon monoxide",
