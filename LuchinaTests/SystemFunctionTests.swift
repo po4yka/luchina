@@ -28,6 +28,24 @@ struct SystemFunctionTests {
         }
     }
 
+    @Test func `an urgent request waits for the foreground and opens only once`() {
+        let requests = FunctionRequests()
+        requests.next = .urgent
+        #expect(requests.takeIfActive(false) == nil)
+        #expect(requests.takeIfActive(true) == .urgent)
+        #expect(requests.takeIfActive(true) == nil)
+    }
+
+    @Test func `only the latest shortcut can open and it expires`() {
+        let requests = FunctionRequests()
+        requests.next = .compass
+        requests.next = .urgent
+        #expect(requests.takeIfActive(true) == .urgent)
+        requests.next = .light
+        #expect(requests.takeIfActive(true, now: .now.advanced(by: .seconds(30))) == nil)
+        #expect(requests.next == nil)
+    }
+
     @Test func `an intent only asks for the screen`() async throws {
         defer { FunctionRequests.shared.next = nil }
         _ = try await OpenFunctionIntent(.compass).perform()

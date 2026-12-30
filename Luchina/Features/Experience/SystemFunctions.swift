@@ -61,25 +61,27 @@ struct SystemRequests: ViewModifier {
             .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
                 closeQuestion()
                 opening?.cancel()
+                FunctionRequests.shared.next = nil
                 tool = nil
             }
             .onChange(of: urgent) { _, isOpen in if !isOpen { urgentClosed() } }
             .onOpenURL { link in if let target = PublicFunction(url: link) { FunctionRequests.shared.next = target } }
-            .onChange(of: FunctionRequests.shared.next, initial: true) { _, target in if let target { open(target) } }
+            .onChange(of: FunctionRequests.shared.next, initial: true) { _, _ in openPendingRequest() }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in openPendingRequest() }
             // The system can send the request before or after the app becomes active.
             .task(id: phase) {
                 guard phase == .active else { return }
                 try? await Task.sleep(for: .seconds(5))
                 if !Task.isCancelled { isFresh = false }
             }
-            // A request must not open a function minutes later.
             .onChange(of: phase) { _, next in
-                if next == .background {
+                if next == .active {
+                    openPendingRequest()
+                } else if next == .background {
                     closeQuestion()
                     opening?.cancel()
                     isFresh = true
                     (tool, urgent) = (nil, false)
-                    FunctionRequests.shared.next = nil
                 }
             }
     }
@@ -97,8 +99,10 @@ struct SystemRequests: ViewModifier {
         }
     }
 
-    private func open(_ target: PublicFunction) {
-        FunctionRequests.shared.next = nil
+    private func openPendingRequest() {
+        // UIKit can enter the background before SwiftUI reports the new scene phase.
+        let active = phase == .active && UIApplication.shared.applicationState == .active
+        guard let target = FunctionRequests.shared.takeIfActive(active) else { return }
         closeQuestion()
         // The guides are already open and a rhythm can run.
         if target == .urgent, urgent || current.urgent { return }
