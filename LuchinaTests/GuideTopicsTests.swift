@@ -7,6 +7,23 @@ import UIKit
 private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
 
 @Suite struct GuideTopicsTests {
+    @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        for language in AppLanguage.guideLanguages {
+            let app = AppLocale(language: language, region: "001")
+            let catalog = Guide.catalog(app, library: library)
+            let topic = GuideTopics(catalog)[.violence]
+            #expect(Set(GuideTopics.routes.keys) == Set(topic.map(\.id)))
+            for guide in topic {
+                let ids = try #require(GuideTopics.routes[guide.id])
+                let links = guide.related(at: 0, in: app, library: library)
+                #expect(Set(ids).isSubset(of: Set(links.map(\.id))))
+                #expect(links.allSatisfy { $0.discreet && $0.id != guide.id })
+                #expect(guide.related(at: 0, in: app, library: GuideLibrary(files: [:], withdrawals: GuideLibrary.bundledWithdrawals)).isEmpty)
+            }
+        }
+    }
+
     @Test func everyBundledGuideHasOneSubjectAndAStage() throws {
         let groups = GuideGrouping.allCases.flatMap(\.groups)
         #expect(Set(groups) == Set(GuideGroup.allCases))
@@ -17,7 +34,15 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
         let topics = index.groups(in: .topic)
-        #expect(topics.count == 14)
+        #expect(topics == GuideGrouping.topic.groups.filter { $0 != .other })
+        #expect(Set(index[.violence].map(\.id)) == [
+            "abuse-warning-signs", "after-leaving-abuse", "after-sexual-assault", "after-strangulation",
+            "after-violence-support", "assault-medical-follow-up", "cannot-call-safely", "caregiver-abuse",
+            "child-discloses-abuse", "danger-at-home", "financial-abuse", "help-someone-abused",
+            "intimate-image-threats", "partner-stalking", "reproductive-coercion", "sexual-coercion",
+            "spiked-drink", "staying-safe-at-home", "unsafe-at-home-child", "violence-at-home-now",
+        ])
+        #expect(index[.violence].allSatisfy { $0.discreet })
         #expect(index[.injuries].count == 34)
         #expect(index[.injuries].contains { $0.id == "severe-bleeding" })
         #expect(index[.injuries].contains { $0.id == "marine-sting" })
@@ -58,7 +83,7 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         for id in crisis {
             #expect(guides.contains { $0.id == id && $0.discreet && $0.medical && !$0.showsViolenceNotice })
         }
-        #expect(guides.contains { $0.id == "help-someone-abused" && $0.showsViolenceNotice })
+        #expect(index[.violence].contains { $0.id == "help-someone-abused" && $0.showsViolenceNotice })
         #expect(index[.child].contains { $0.id == "frightened-child" })
         #expect(index[.recovery].contains { $0.id == "bereavement" })
         #expect(index[.extended].contains { $0.id == "caregiver-exhaustion" })

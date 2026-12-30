@@ -1,0 +1,64 @@
+{
+  "content": "3484f2e49032aa3e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "013dae9f00e7a329",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "013dae9f00e7a329",
+      "findings": [
+        {
+          "text": "Step 3: Unsupported claim - text states 'Being left without care, medicines or mobility aids... can be abuse or neglect' but no source passage explicitly states this definition; sources list types of abuse but not this specific scenario.",
+          "resolution": "Step 3 now also cites the GOV.UK example of neglect. Home Office paragraphs 37, 50 and 162 cover harm during care and blocked access to medicines, aids and health care."
+        },
+        {
+          "text": "Step 4: Unsupported claim - text states 'Threats, unwanted sexual contact, isolation, pressure to give up money and blocking communication can also be abuse' but no source passage lists all these specific elements together as abuse.",
+          "resolution": "Step 4 now also cites the NHS example of unwanted touching. GOV.UK covers threats and pressure to give away money. Home Office paragraph 50 covers isolation and blocked communication."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3484f2e49032aa3e",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3484f2e49032aa3e",
+      "findings": [
+        {
+          "text": "Step 1 English: 'Give your location and say what help you need' is unsupported by the cited passages; remove or qualify as a suggestion.",
+          "resolution": "EN. No change needed. The New York Justice Center covers giving an address and calling for help. The National 911 Program FAQ also asks for the location and nature of the emergency."
+        },
+        {
+          "text": "Step 1 Russian: 'Скажите, где вы и какая помощь нужна' is unsupported by the cited passages; remove or qualify as a suggestion.",
+          "resolution": "RU. No change needed. The New York Justice Center covers giving an address and calling for help. The National 911 Program FAQ also asks for the location and nature of the emergency."
+        },
+        {
+          "text": "Step 2 English: 'Calls from home or shared phones can leave traces' broadens the source beyond home phone or shared cellphone; qualify to 'home or shared cellphone'.",
+          "resolution": "EN. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        },
+        {
+          "text": "Step 2 Russian: 'Звонки с домашнего или общего телефона могут отследить' broadens the source; qualify to 'домашнего или общего мобильного телефона'.",
+          "resolution": "RU. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

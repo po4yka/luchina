@@ -55,6 +55,20 @@ struct GuideSearch: Sendable {
             .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
+    /// A complete phrase can describe an assault without any of the words in the title.
+    /// Do not use partial matches here. Additional words can describe a different emergency.
+    private static let violencePhrases: [String: String] = {
+        var result = [String: String]()
+        for language in GuidePhrases.bundled.values {
+            for (id, examples) in language where GuideTopics.membership[id]?.contains(.violence) == true {
+                for example in examples { result[key(example.text)] = id }
+            }
+        }
+        return result
+    }()
+
+    static func violenceGuide(_ text: String) -> String? { violencePhrases[key(text)] }
+
     /// Only exact, public search aliases. Do not index instructions from a hidden guide.
     private static func injuryAliases(_ languages: [AppLanguage]) -> [String: (id: String, danger: Bool)] {
         var result: [String: (String, Bool)] = [:]
@@ -213,7 +227,12 @@ struct GuideSearch: Sendable {
 
     func find(_ text: String) -> [Guide] {
         if let id = exact[Self.key(text)] { return [exactGuide(id, text: text)].compactMap(\.self) }
-        let found = index.search(query: text)
+        var found = index.search(query: text)
+        if let id = Self.violenceGuide(text) {
+            // Never replace a hidden card with an unrelated emergency such as CPR.
+            guard guides[id] != nil else { return [guides[SearchTerms.call]].compactMap { $0 } }
+            found.insert(id, at: 0)
+        }
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
         var shown = Set<String>()
