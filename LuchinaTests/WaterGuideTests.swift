@@ -66,6 +66,27 @@ import Testing
         #expect(throws: (any Error).self) { try GuideDocument.load(legacy, id: id) }
     }
 
+    @Test func witnessCanReachCareOnLandEvenAfterWithdrawal() throws {
+        let library = try Self.withdrawing(["after-drowning"])
+        #expect(library.destination("after-drowning") == nil)
+        for id in ["person-in-water", "fell-through-ice"] {
+            let source = try #require(library.destination(id))
+            for language in [AppLanguage.english, .russian] {
+                let guide = Guide(source, language)
+                for index in [0, 1, 2] {
+                    let step = try #require(guide.steps[index].choices.first { $0.step == 5 }?.step)
+                    var open = OpenGuide(guide: guide, step: index)
+                    open.advance(to: step)
+                    #expect(open.step == 5)
+                    #expect(open.spoken.contains("10"))
+                    #expect(open.spoken.contains("5"))
+                    open.goBack()
+                    #expect(open.step == index)
+                }
+            }
+        }
+    }
+
     @Test func throwLineWarningIsAlsoSpoken() throws {
         for id in ["person-in-water", "fell-through-ice"] {
             let source = try #require(Self.all.destination(id))
@@ -81,12 +102,18 @@ import Testing
         let guide = Guide(source, .english)
         let answers = AnswerFinder.steps([guide], AppLocale(language: .english, region: "GE"))
         #expect(answers.map(\.text) == [guide.steps[0].text])
-        let adult = guide.steps[1].continuations
+        for index in [0, 1, 2, 3] {
+            #expect(guide.steps[index].choices.compactMap(\.step).prefix(2).elementsEqual([4, 5]))
+            if index > 0 {
+                #expect(!guide.steps[index].continuations.contains { $0.guide.hasPrefix("cpr-") })
+            }
+        }
+        let adult = guide.steps[4].continuations
         let child = guide.steps[5].continuations
         #expect(adult.map(\.guide) == ["cpr-adult"])
         #expect(adult.map(\.step) == [3])
-        #expect(child.map(\.guide) == ["cpr-child", "cpr-child"])
-        #expect(child.map(\.step).sorted() == [2, 6])
+        #expect(child.map(\.guide) == ["cpr-child"])
+        #expect(child.map(\.step) == [6])
         let withdrawn = try Self.withdrawing(["cpr-adult", "cpr-child"])
         #expect(withdrawn.destination("after-drowning") != nil)
         for link in adult + child {
@@ -125,6 +152,12 @@ import Testing
             if GuideLibrary.urgentOrder.contains(id) {
                 #expect(hidden.urgent(query, certain: [])?.id == SearchTerms.call)
             }
+        }
+    }
+
+    @Test func unrelatedPrefixesDoNotTriggerWaterRescue() {
+        for query in ["судороги рекомендации", "кашель рекомендации", "seizure at the waterpark entrance", "search current location"] {
+            #expect(WaterSearch.match(query) == nil, "\(query)")
         }
     }
 

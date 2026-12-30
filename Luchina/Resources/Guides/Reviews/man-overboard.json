@@ -1,5 +1,5 @@
 {
-  "content": "32721c5b9669ff21",
+  "content": "b56467a543bd2113",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -7,6 +7,60 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "32721c5b9669ff21",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "32721c5b9669ff21",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU), action order: the distress call comes before marking the position with the man overboard button. The RNLI list puts marking the position before sending the distress message. Marking late can record a point away from where the person fell, and the Russian text specifically calls it the place of the fall ('место падения').",
+          "resolution": "Step 2 now puts the position marker before the distress call, in the RNLI order."
+        },
+        {
+          "text": "Step 3 (EN and RU), meaningful omission: the card never says to bring the boat back to the person or how to approach. The Texas source says to approach from downwind or down current and turn off the engine before pulling them aboard. The card keeps only the propeller and engine warnings, although its support entry cites 'approach and stop engine'.",
+          "resolution": "Step 3 now directs a safe return from downwind or downstream before recovery, with the Texas propeller and engine precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "063a501c38d4233b",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU: The generic distress-call instruction omits the RNLI procedure for an equipped marine radio. Send the DSC distress alert and follow it with a voice Mayday. The card also omits the number of people aboard from the distress message.",
+          "resolution": "Step 2 now gives the digital selective calling alert when equipped, then a voice Mayday and the number of people aboard, as in the RNLI procedure."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "063a501c38d4233b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b56467a543bd2113",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b56467a543bd2113",
       "findings": []
     }
   ],

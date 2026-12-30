@@ -1,5 +1,5 @@
 {
-  "content": "61d5336daaf6bdd5",
+  "content": "c8218677f972f6ee",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -7,6 +7,39 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "61d5336daaf6bdd5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "61d5336daaf6bdd5",
+      "findings": [
+        {
+          "text": "Step 1 text and speech (EN and RU), action order: the warning not to wade back appears only in step 2. The RNLI source puts it first, before moving to raised ground and calling, because tidal currents can be dangerously strong. A user who reads or hears only the first step gets no warning against the most likely dangerous action.",
+          "resolution": "The RNLI warning against wading back now comes first in the text and speech."
+        },
+        {
+          "text": "Steps 1 and 2 (EN and RU), missing branch: step 1 says to move to higher ground only if it can be reached safely, but step 2 says to stay on 'the higher ground' as if everyone reached it. A user who cannot reach it has no matching instruction, such as staying at the safest point available and telling rescuers that the water is rising.",
+          "resolution": "Step 2 now covers both cases. If higher ground is out of reach, tell rescuers about the rising water and wait for rescue without entering the water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c8218677f972f6ee",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c8218677f972f6ee",
       "findings": []
     }
   ],

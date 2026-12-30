@@ -1,5 +1,5 @@
 {
-  "content": "ceef31e6acb49bd1",
+  "content": "439a45f85db1a328",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -7,6 +7,95 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "ceef31e6acb49bd1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ceef31e6acb49bd1",
+      "findings": [
+        {
+          "text": "Step 3 (EN and RU), meaningful omission: the witness is not told to call out to the person to roll onto their back and float. The cited Scottish Fire and Rescue page gives this as a direct action for someone on shore, and it needs no equipment. It matters most when there is nothing to throw or throwing is unsafe.",
+          "resolution": "Step 3 now tells witnesses to shout instructions to roll onto the back, spread arms and legs and float before throwing a flotation aid."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e70f4c564f66456f",
+      "findings": [
+        {
+          "text": "Steps 1 and 3, EN/RU: The witness warning prohibits jumping in but does not prohibit entering the water by other means. Scottish Fire and Rescue explicitly advises witnesses to stay out of the water.",
+          "resolution": "Both witness instructions now require staying out of the water. Step 1 includes this in speech."
+        },
+        {
+          "text": "Step 3, EN/RU: Omits maintaining visual contact while looking for rescue equipment, a specific precaution in the Scottish Fire and Rescue guidance.",
+          "resolution": "Step 3 asks the witness to keep watching the person while looking for a flotation aid."
+        },
+        {
+          "text": "Steps 2 and 3, EN/RU: Both paths end without advising anyone who has been in the water to wait for emergency services and receive a medical assessment, even if they feel well. Scottish Fire and Rescue explicitly recommends this.",
+          "resolution": "Both paths now call for waiting for emergency services and medical assessment even if the person feels well."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e70f4c564f66456f",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU: the bystander is told to shout only that the person should roll onto their back, spread their arms and legs and float. It omits getting clear of the rocks. The WA rock-fishing source says a person swept in should swim away from the rocks, then look for a safe place to come ashore or stay afloat to await help, and the card's own step 1 says to move away from the rocks. The float instruction comes from general water-rescue advice (Scottish Fire and Rescue), so without this qualification it could keep a person who is able to swim in the wave zone beside the rocks.",
+          "resolution": "Step 3 now tells witnesses to call out both actions. Float first, then swim clear of the rocks as soon as able, as the WA guidance requires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1d74a3be14001866",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU, text and speech): The self-rescue branch tells someone who reaches shore to wait for emergency services without ensuring they have been called. Step 1 directs the call to witnesses, and step 2 only calls for help if shore is unreachable. Scottish Fire and Rescue requires an emergency call and medical assessment even when the person feels well.",
+          "resolution": "Step 2 now tells a person who reaches shore to call emergency services if nobody has called yet, then wait for help and get a medical check."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1d74a3be14001866",
+      "findings": [
+        {
+          "text": "Step 2, English and Russian: the in-water branch tells a person who gets ashore to wait for emergency services, but calling for help is only instructed if they cannot reach a safe exit. Step 1 gives the rescue call only to someone already on shore, and step 2 ends the path. A lone person who climbs out may therefore wait for help nobody has summoned. The Scottish Fire and Rescue passage pairs an immediate emergency call with waiting for the services and a medical check. Step 2 should say to call emergency services once ashore if they have not been called.",
+          "resolution": "Step 2 now tells a person who reaches shore to call emergency services if nobody has called yet, then wait for help and get a medical check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "439a45f85db1a328",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "439a45f85db1a328",
       "findings": []
     }
   ],

@@ -531,7 +531,7 @@
   },
   "fell-through-ice": {
     "version": 1,
-    "content": "2bd137a38e5e60ef",
+    "content": "ab04b7c2474ea347",
     "steps": [
       ["communication", "A witness calls from land beside a striped post and watches the person in the opening.", "Compare the caller’s feet with the bank boundary. Locate the fixed landmark without going onto the ice."],
       ["pair", "The witness shouts from shore. The person faces the incoming tracks, braces with both arms and kicks to slide onto the ice.", "Break the lip of the ice. Check that the pieces separate from the arms and that neither person stands on the ice."],
@@ -615,7 +615,7 @@
   },
   "person-in-water": {
     "version": 1,
-    "content": "d5a446c0e9089d91",
+    "content": "39f3f9b2d98484e6",
     "steps": [
       ["communication", "A witness on the bank watches the person and calls with a fixed location.", "Follow the sight line past the striped post. The caller remains on the bank."],
       ["body", "The person leans back in response to a call from land. Arms and legs spread as the face turns upwards.", "Compare still limbs with gentle movements. In neither case does a foot reach a riverbed."],
@@ -815,19 +815,19 @@
   },
   "after-drowning": {
     "version": 1,
-    "content": "2acf1ebcb13f5074",
+    "content": "7d8605d0ae2e462d",
     "steps": [
       ["decision", "Response and breathing determine the immediate action.", "Text first. Check what to do if normal breathing is absent or uncertain."],
-      ["decision", "Adult resuscitation after drowning has specific breathing guidance.", "Text first. Check the age, initial breaths and what to do if those breaths have already been attempted."],
+      ["pair", "After rescue, a responsive person with normal breathing receives dry cover while a helper watches the chest.", "Follow the dry layer over the trunk. Confirm that it leaves the face visible and that observation continues."],
       ["decision", "The person does not respond but breathes normally.", "Text first. Locate the instructions for positioning and repeated breathing checks."],
       ["decision", "A person who responds can still have breathing difficulty.", "Text first. Check when the caller must get urgent care."],
-      ["pair", "After rescue, a responsive person with normal breathing receives dry cover while a helper watches the chest.", "Follow the dry layer over the trunk. Confirm that it leaves the face visible and that observation continues."],
+      ["decision", "Adult resuscitation after drowning has specific breathing guidance.", "Text first. Check the age, initial breaths and what to do if those breaths have already been attempted."],
       ["decision", "Children and infants have separate resuscitation guidance.", "Text first. Check the initial breaths, the option if breaths are impossible and the instruction for a lone helper."]
     ]
   },
   "man-overboard": {
     "version": 1,
-    "content": "32721c5b9669ff21",
+    "content": "b56467a543bd2113",
     "steps": [
       ["pair", "The witness calls out and keeps one arm pointed towards the person as the position changes.", "Compare the direction of the arm with the person at the start and the end. The witness stays aboard."],
       ["decision", "A distress report gives rescuers the position and circumstances.", "Text first. Locate the radio and phone choices."],
@@ -836,7 +836,7 @@
   },
   "capsized-boat": {
     "version": 1,
-    "content": "b5a450834fc36862",
+    "content": "b225f572578ee6f4",
     "steps": [
       ["decision", "Breathing and immediate flotation come first.", "Text first. Check that the mouth stays clear during the first response."],
       ["body", "The hull and the person rise together as both hands keep hold of the rail.", "Inspect both grips through the wave cycle. Read the condition for leaving an unsafe boat."],
@@ -845,8 +845,8 @@
     ]
   },
   "sinking-car": {
-    "version": 1,
-    "content": "1f84377d7ac9170f",
+    "version": 2,
+    "content": "303382816cb49917",
     "steps": [
       ["equipment", "A cutaway shows the latch leaving the seat belt buckle and the side glass lowering into the door.", "Check that the glass moves as soon as the belt releases. Read the full step for jammed belts, passengers who need help and the order of exit for children."],
       ["decision", "A jammed window changes the escape options.", "Text first. Check the glass type, the options with and without a tool and the alternative opening."],
@@ -864,7 +864,7 @@
   },
   "pet-in-water": {
     "version": 1,
-    "content": "a67f941ff44cb64c",
+    "content": "390e7e939684c766",
     "steps": [
       ["decision", "The owner stays on firm ground and calls the dog from a safe place.", "Text first. Keep the warning about water and ice together."],
       ["communication", "The caller stays on the bank and reports the dog in an opening in the ice.", "Check that the person remains on land. The view gives no human route onto the ice."],
@@ -873,7 +873,7 @@
   },
   "cut-off-by-tide": {
     "version": 1,
-    "content": "61d5336daaf6bdd5",
+    "content": "c8218677f972f6ee",
     "steps": [
       ["decision", "The safe route to higher ground and the emergency call take priority.", "Text first. Check what to do if that route is blocked."],
       ["terrain", "The tide covers a low path between two areas of high ground. The person stays on the same side.", "Inspect the flooded gap from above. No route across the water opens."]
@@ -881,7 +881,7 @@
   },
   "swept-off-rocks": {
     "version": 1,
-    "content": "ceef31e6acb49bd1",
+    "content": "439a45f85db1a328",
     "steps": [
       ["decision", "The person in the water floats while breathing settles.", "Text first. Check the first action after a sudden wave."],
       ["decision", "A reachable safe exit determines whether to swim.", "Text first. Check the alternative when no safe route is available."],
@@ -899,7 +899,7 @@
   },
   "storm-on-water": {
     "version": 1,
-    "content": "7ee0689c6da457fc",
+    "content": "6761c1c4e3b4bfb0",
     "steps": [
       ["decision", "Thunder changes the plan for swimmers and people in boats.", "Text first. Check which shelter can be reached safely."],
       ["decision", "A boat that cannot reach shore may have an enclosed cabin.", "Text first. Keep the life jacket and the warning about conductive equipment together."],
@@ -908,7 +908,7 @@
   },
   "marine-injury": {
     "version": 1,
-    "content": "54506166ff69bd64",
+    "content": "12b0d68c50ef54b9",
     "steps": [
       ["decision", "Get out of the water safely and identify urgent symptoms.", "Text first. Check the signs that require an ambulance."],
       ["decision", "The animal and location affect the choice of treatment.", "Text first. Keep the restriction on vinegar with the local advice."],
@@ -917,7 +917,7 @@
   },
   "river-rescue": {
     "version": 1,
-    "content": "0b7fe31106d3e585",
+    "content": "591693bff3d35e76",
     "steps": [
       ["decision", "A witness stays on land, calls for help and keeps watch.", "Text first. Identify which location details matter when the current carries a person downstream."],
       ["decision", "The witness can throw flotation and call out from the bank.", "Text first. Check the position of the feet and the warning against entry."],
@@ -935,7 +935,7 @@
   },
   "diving-injury": {
     "version": 1,
-    "content": "e5965de8b7f8d20c",
+    "content": "640cffe7b348eba8",
     "steps": [
       ["decision", "The witness reports a possible neck injury after a dive.", "Text first. Check when movement is necessary and what is safe from shore."],
       ["decision", "When the person is out, assess the airway and breathing immediately.", "Text first. Keep the airway priority with the restrictions on movement."],
@@ -944,7 +944,7 @@
   },
   "water-seizure": {
     "version": 1,
-    "content": "ffc0d7a9fc39f6d1",
+    "content": "3577a7c54766ff38",
     "steps": [
       ["decision", "A seizure in water needs emergency help.", "Text first. Check the limit on reaching the person and keeping the face clear."],
       ["decision", "Active convulsions and the end of a seizure require different actions.", "Text first. Check the restrictions during convulsions and the conditions for getting the person out."],

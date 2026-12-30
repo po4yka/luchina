@@ -87,6 +87,12 @@
       "unit": "count",
       "source": "rcuk",
       "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
     }
   },
   "title": {
@@ -104,12 +110,12 @@
   "steps": [
     {
       "text": {
-        "en": "Stay on a safe part of the bank. Do not enter the current. Keep watching the person. Call emergency services now. Give your location, a landmark and where the person is drifting. Shout for help. Send someone to meet the rescue team.",
-        "ru": "Оставайтесь на безопасном участке берега. Не входите в поток. Не теряйте человека из виду. Сразу звоните в экстренную службу. Назовите место, ориентир и куда сносит человека. Зовите людей на помощь. Пошлите кого-нибудь встретить спасателей."
+        "en": "Stay on a safe part of the bank. Do not enter the current. Keep watching the person. Call emergency services now. Give your location, a landmark and where the person is drifting. Shout for help. Send someone to meet the rescue team. If you cannot call and nobody answers your shouts, go for help.",
+        "ru": "Оставайтесь на безопасном участке берега. Не входите в поток. Не теряйте человека из виду. Сразу звоните в экстренную службу. Назовите место, ориентир и куда сносит человека. Зовите людей на помощь. Пошлите кого-нибудь встретить спасателей. Если связи нет и на крик никто не откликается, сходите за помощью."
       },
       "speech": {
-        "en": "Stay on the bank. Do not enter the current. Watch the person. Call emergency services now. Give your location, a landmark and the direction of drift. Shout and send someone to meet rescuers.",
-        "ru": "Оставайтесь на берегу. Не входите в поток. Следите за человеком. Сразу вызовите экстренную помощь. Назовите место, ориентир и куда сносит человека. Зовите людей, пошлите кого-нибудь встретить спасателей."
+        "en": "Stay on a safe part of the bank. Do not enter the current. Keep watching the person. Call emergency services now. Give your location, a landmark and where the person is drifting. Shout for help. Send someone to meet the rescue team. If you cannot call and nobody answers your shouts, go for help.",
+        "ru": "Оставайтесь на безопасном участке берега. Не входите в поток. Не теряйте человека из виду. Сразу звоните в экстренную службу. Назовите место, ориентир и куда сносит человека. Зовите людей на помощь. Пошлите кого-нибудь встретить спасателей. Если связи нет и на крик никто не откликается, сходите за помощью."
       },
       "support": [
         {
@@ -123,6 +129,10 @@
         {
           "source": "rcuk",
           "passage": "Drowning"
+        },
+        {
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water, no phone or help"
         }
       ],
       "links": [
@@ -132,12 +142,12 @@
     },
     {
       "text": {
-        "en": "Shout to the person to float on their back with their feet up, pointing downstream. Tell them not to stand in the current. If they respond, throw a lifebuoy or another floating object from a secure position on the bank.",
-        "ru": "Крикните человеку, чтобы он лёг на спину, держал ноги у поверхности стопами вниз по течению и не вставал в потоке. Если он реагирует, с устойчивого места на берегу бросьте спасательный круг или другой плавучий предмет."
+        "en": "Shout to the person to float on their back with their feet up, pointing downstream. Tell them not to stand in the current. Even if they cannot answer, throw a lifebuoy or another floating object from a secure position on the bank.",
+        "ru": "Крикните человеку, чтобы он лёг на спину, держал ноги у поверхности стопами вниз по течению и не вставал в потоке. Даже если он не отвечает, с устойчивого места на берегу бросьте спасательный круг или другой плавучий предмет."
       },
       "speech": {
-        "en": "Shout, float on your back, feet up and downstream. Do not stand. If they respond, throw a float from a secure spot on the bank.",
-        "ru": "Крикните человеку, чтобы он лёг на спину ногами вниз по течению, поднял стопы и не вставал. Если реагирует, с устойчивого места на берегу бросьте круг или другой плавучий предмет."
+        "en": "Shout to the person to float on their back with their feet up, pointing downstream. Tell them not to stand in the current. Even if they cannot answer, throw a lifebuoy or another floating object from a secure position on the bank.",
+        "ru": "Крикните человеку, чтобы он лёг на спину, держал ноги у поверхности стопами вниз по течению и не вставал в потоке. Даже если он не отвечает, с устойчивого места на берегу бросьте спасательный круг или другой плавучий предмет."
       },
       "support": [
         {
@@ -167,12 +177,12 @@
     },
     {
       "text": {
-        "en": "If they go under, keep the last spot in sight. Show rescuers where you last saw them. Once out of the water, check response and breathing immediately. If the person does not respond and is not breathing normally, start CPR now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
-        "ru": "Если человек ушёл под воду, не упускайте из виду место, где видели его в последний раз. Покажите спасателям это место. Вне воды сразу проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+        "en": "If they go under, watch the spot and show it to rescuers. On land or a rescue boat, check for a response now. No response? Opening the airway comes first. Suspect a neck injury? Lift the jaw forward with the neck in line. Otherwise lift the chin and gently tilt the head back. Keep a baby’s head neutral. Check breathing now. For children and babies, check breathing and signs of life for no more than {check} seconds. Gasps, slow laboured breathing or doubt? Treat breathing as abnormal. No response and no normal breathing? If unable to give breaths or the full initial set was already tried on land or aboard, start compressions now. Otherwise give {breaths} rescue breaths, even after breaths in the water. If still unresponsive and not breathing normally, start chest compressions immediately. Alternate compressions with breaths if able. Follow the operator. If a defibrillator is available, quickly dry the chest and follow its prompts. Continue until signs of life or rescuers take over. No response but normal breathing? Keep the airway open. Use the recovery position unless injury is possible. Watch breathing continuously.",
+        "ru": "Если человек ушёл под воду, следите за этим местом и покажите его спасателям. На суше или в спасательной лодке сразу проверьте реакцию. Нет реакции? Главное — открыть дыхательные пути. Есть подозрение на травму шеи? Выдвиньте нижнюю челюсть вперёд, удерживая шею прямо. Иначе приподнимите подбородок и осторожно запрокиньте голову. У младенца держите голову прямо. Сразу проверьте дыхание. У детей и младенцев проверяйте дыхание и признаки жизни не дольше {check} секунд. Судорожные вдохи и медленное тяжёлое дыхание ненормальны. При сомнениях считайте дыхание ненормальным. Нет реакции и нормального дыхания? Если вдохи невозможны или всю серию начальных вдохов уже пробовали сделать на суше или в лодке, сразу нажимайте на грудь. Иначе сделайте {breaths} искусственных вдохов, даже если их уже делали в воде. Если реакции и нормального дыхания по-прежнему нет, сразу начинайте нажатия на грудь. По возможности чередуйте нажатия с вдохами. Следуйте указаниям диспетчера. Если есть дефибриллятор, быстро вытрите грудь насухо и следуйте подсказкам прибора. Продолжайте реанимацию до появления признаков жизни или пока её не примут на себя спасатели. Нет реакции, но дыхание нормальное? Держите дыхательные пути открытыми. Если нет подозрения на травму, поверните человека на бок. Непрерывно следите за дыханием."
       },
       "speech": {
-        "en": "If they go under, watch the spot and point it out to rescuers. Once out, check response and breathing. No response and no normal breathing, start resuscitation now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
-        "ru": "Если человек скрылся под водой, следите за этим местом и покажите его спасателям. Вне воды проверьте реакцию и дыхание. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+        "en": "If they go under, watch the spot and show it to rescuers. On land or a rescue boat, check for a response now. No response? Opening the airway comes first. Suspect a neck injury? Lift the jaw forward with the neck in line. Otherwise lift the chin and gently tilt the head back. Keep a baby’s head neutral. Check breathing now. For children and babies, check breathing and signs of life for no more than {check} seconds. Gasps, slow laboured breathing or doubt? Treat breathing as abnormal. No response and no normal breathing? If unable to give breaths or the full initial set was already tried on land or aboard, start compressions now. Otherwise give {breaths} rescue breaths, even after breaths in the water. If still unresponsive and not breathing normally, start chest compressions immediately. Alternate compressions with breaths if able. Follow the operator. If a defibrillator is available, quickly dry the chest and follow its prompts. Continue until signs of life or rescuers take over. No response but normal breathing? Keep the airway open. Use the recovery position unless injury is possible. Watch breathing continuously.",
+        "ru": "Если человек ушёл под воду, следите за этим местом и покажите его спасателям. На суше или в спасательной лодке сразу проверьте реакцию. Нет реакции? Главное — открыть дыхательные пути. Есть подозрение на травму шеи? Выдвиньте нижнюю челюсть вперёд, удерживая шею прямо. Иначе приподнимите подбородок и осторожно запрокиньте голову. У младенца держите голову прямо. Сразу проверьте дыхание. У детей и младенцев проверяйте дыхание и признаки жизни не дольше {check} секунд. Судорожные вдохи и медленное тяжёлое дыхание ненормальны. При сомнениях считайте дыхание ненормальным. Нет реакции и нормального дыхания? Если вдохи невозможны или всю серию начальных вдохов уже пробовали сделать на суше или в лодке, сразу нажимайте на грудь. Иначе сделайте {breaths} искусственных вдохов, даже если их уже делали в воде. Если реакции и нормального дыхания по-прежнему нет, сразу начинайте нажатия на грудь. По возможности чередуйте нажатия с вдохами. Следуйте указаниям диспетчера. Если есть дефибриллятор, быстро вытрите грудь насухо и следуйте подсказкам прибора. Продолжайте реанимацию до появления признаков жизни или пока её не примут на себя спасатели. Нет реакции, но дыхание нормальное? Держите дыхательные пути открытыми. Если нет подозрения на травму, поверните человека на бок. Непрерывно следите за дыханием."
       },
       "support": [
         {
@@ -194,6 +204,22 @@
         {
           "source": "pls",
           "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and trauma exception"
+        },
+        {
+          "source": "abls",
+          "passage": "The role of the ambulance service call handler in chest compressions and rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, airway opening, infant head position and time limit for breathing assessment"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, airway opening takes priority"
         }
       ],
       "links": [

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -23,7 +23,7 @@
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "region": "GB",
       "published": "2024-01-30",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "pls": {
@@ -41,7 +41,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "red": {
@@ -59,8 +59,17 @@
       "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
       "region": "GB",
       "published": "2025-04-28",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhschild": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -75,6 +84,48 @@
       "unit": "minute",
       "source": "pls",
       "quote": "CPR for 1 min"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "rate-min": {
+      "amount": 100,
+      "unit": "per-minute",
+      "source": "pls",
+      "quote": "rate of 100"
+    },
+    "rate-max": {
+      "amount": 120,
+      "unit": "per-minute",
+      "source": "pls",
+      "quote": "120 min-1"
+    },
+    "compressions": {
+      "amount": 30,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 30:2"
+    },
+    "trained-compressions": {
+      "amount": 15,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 15:2"
+    },
+    "cycle-breaths": {
+      "amount": 2,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 30:2"
+    },
+    "breath": {
+      "amount": 1,
+      "unit": "second",
+      "source": "pls",
+      "quote": "for about 1 s"
     }
   },
   "title": {
@@ -92,12 +143,12 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety. Speak and touch gently. Call emergency services on speaker now. Send someone for a defibrillator. No phone or signal? Shout and send someone for help. Check breathing while the call connects. Gasps are abnormal. No response and no normal breathing, or in doubt about breathing? Start resuscitation now. Follow the operator.",
-        "ru": "Убедитесь, что вы в безопасности. Заговорите с человеком и осторожно коснитесь его. Сразу вызовите экстренную помощь по громкой связи. Пошлите кого-нибудь за дефибриллятором. Без телефона или связи зовите людей и отправьте кого-нибудь за помощью. Пока идёт вызов, проверьте дыхание. Судорожные вздохи не норма. Если нет реакции, а дыхание ненормальное или вызывает сомнение, сразу начинайте реанимацию. Слушайте оператора."
+        "en": "Check safety. Speak and touch gently. No response, confusion, injury, trouble breathing or very pale, blue or grey lips or skin? Call emergency services on speaker now. Follow the operator. No phone or signal? Shout and send for help.\n\nIf unresponsive, check the airway while calling. Face down with possible neck injury? Only turn if needed to open the airway or give CPR. Get help to turn the head and body together with the neck aligned. Otherwise place them on their back. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise lift the chin and tilt the head back, only slightly for a baby. Watch the chest, listen and feel for airflow for up to {check} seconds. Chest moving without airflow? Reopen the airway. Gasps, slow laboured breathing and panting are abnormal. If there is no response and breathing is abnormal or uncertain, start resuscitation now. Send a helper for a defibrillator.",
+        "ru": "Проверьте безопасность. Заговорите с человеком и осторожно коснитесь его. Нет реакции, сознание спутано, есть травма, затруднено дыхание, губы или кожа сильно побледнели, посинели или посерели? Сразу вызовите экстренную помощь по громкой связи. Слушайте оператора. Нет связи или телефона — зовите людей, пошлите за помощью.\n\nНет реакции — пока идёт вызов, проверьте проходимость дыхательных путей. Лежит лицом вниз и возможна травма шеи? Поворачивайте только для открытия дыхательных путей или реанимации. Попросите помочь повернуть голову и туловище вместе, удерживая шею прямо. В остальных случаях положите на спину. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. Иначе поднимите подбородок и запрокиньте голову, младенцу лишь слегка. Проверяйте движения груди и поток воздуха на слух и щекой не дольше {check} секунд. Грудь движется, но воздуха нет — снова откройте дыхательные пути. Судорожные вздохи, редкое тяжёлое дыхание и частые отрывистые вдохи не норма. Если нет реакции и дыхание ненормальное или под сомнением, сразу начинайте реанимацию. Пошлите помощника за дефибриллятором."
       },
       "speech": {
-        "en": "Check safety and response. Call emergency services on speaker. Send for a defibrillator. No signal or phone, shout and send for help. Check breathing now. Gasps are abnormal. No response and no normal breathing or unsure about breathing, start resuscitation. Follow the operator.",
-        "ru": "Проверьте безопасность и реакцию. Вызовите экстренную помощь по громкой связи. Пошлите за дефибриллятором. Нет связи или телефона — зовите людей, пошлите за помощью. Проверьте дыхание. Судорожные вздохи не норма. Нет реакции, дыхание ненормальное или под сомнением — сразу начинайте реанимацию. Слушайте оператора."
+        "en": "Check safety. Speak and touch gently. No response, confusion, injury, trouble breathing or very pale, blue or grey lips or skin? Call emergency services on speaker now. Follow the operator. No phone or signal? Shout and send for help. If unresponsive, check the airway while calling. Face down with possible neck injury? Only turn if needed to open the airway or give CPR. Get help to turn the head and body together with the neck aligned. Otherwise place them on their back. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise lift the chin and tilt the head back, only slightly for a baby. Watch the chest, listen and feel for airflow for up to {check} seconds. Chest moving without airflow? Reopen the airway. Gasps, slow laboured breathing and panting are abnormal. If there is no response and breathing is abnormal or uncertain, start resuscitation now. Send a helper for a defibrillator.",
+        "ru": "Проверьте безопасность. Заговорите с человеком и осторожно коснитесь его. Нет реакции, сознание спутано, есть травма, затруднено дыхание, губы или кожа сильно побледнели, посинели или посерели? Сразу вызовите экстренную помощь по громкой связи. Слушайте оператора. Нет связи или телефона — зовите людей, пошлите за помощью. Нет реакции — пока идёт вызов, проверьте проходимость дыхательных путей. Лежит лицом вниз и возможна травма шеи? Поворачивайте только для открытия дыхательных путей или реанимации. Попросите помочь повернуть голову и туловище вместе, удерживая шею прямо. В остальных случаях положите на спину. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. Иначе поднимите подбородок и запрокиньте голову, младенцу лишь слегка. Проверяйте движения груди и поток воздуха на слух и щекой не дольше {check} секунд. Грудь движется, но воздуха нет — снова откройте дыхательные пути. Судорожные вздохи, редкое тяжёлое дыхание и частые отрывистые вдохи не норма. Если нет реакции и дыхание ненормальное или под сомнением, сразу начинайте реанимацию. Пошлите помощника за дефибриллятором."
       },
       "support": [
         {
@@ -119,6 +170,18 @@
         {
           "source": "sjahelp",
           "passage": "What to do"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "red",
+          "passage": "Observation after a return to normal without breathing difficulty"
+        },
+        {
+          "source": "nhsbreath",
+          "passage": "Immediate action required"
         }
       ],
       "choices": [
@@ -127,7 +190,7 @@
             "en": "Adult unresponsive, not breathing normally",
             "ru": "Взрослый не реагирует и не дышит нормально"
           },
-          "step": 2
+          "step": 5
         },
         {
           "label": {
@@ -155,20 +218,44 @@
             "en": "Responsive, breathing normally",
             "ru": "Реагирует, дышит нормально"
           },
-          "step": 5
+          "step": 2
         }
       ]
     },
     {
       "text": {
-        "en": "Adult. Alone, unable to call and nobody coming? Get help quickly, return and recheck. If initial breaths are already attempted or impossible, start compressions now. Otherwise lift the chin, pinch the nose, seal over the mouth and give {breaths} breaths, each just enough to raise the chest. Start compressions immediately. Dry the chest before attaching defibrillator pads.",
-        "ru": "Взрослый. Если вы одни, вызвать помощь не удалось и никто не придёт, быстро сходите за помощью, вернитесь и проверьте снова. Уже пробовали начальные вдохи или не можете их сделать? Сразу нажимайте на грудь. Иначе поднимите подбородок, зажмите нос, обхватите губами рот и сделайте {breaths} вдохов, каждый до подъёма груди. Сразу начинайте нажатия. Перед наклейкой электродов дефибриллятора вытрите грудь."
+        "en": "Responsive and breathing normally. Call emergency services now for reduced alertness or very pale, blue or grey lips or skin. If not fully alert, use the recovery position unless injury is possible. Get medical care for heavy or persistent coughing or breathing trouble in water, even after recovery. Get medical care if a cough starts later. After a dive or possible injury keep the neck still. If alert, ask them to hold it comfortably. Shelter from wind, change wet clothes if safe and wrap in a blanket. Stay and monitor breathing and response. If they deteriorate, call emergency services immediately or update the operator.\n\nNo response but normal breathing? Keep the airway open. Use the recovery position unless injury is possible.\n\nNo response and no normal breathing, or unsure? Call emergency services now if not already called. Turn onto the back, support the neck after possible injury and open the airway. Start resuscitation immediately. Choose adult or child below.",
+        "ru": "Реагирует и дышит нормально. Если сознание нарушено, губы или кожа сильно побледнели, посинели или посерели, сразу вызовите скорую. При нарушении сознания без риска травмы придайте устойчивое боковое положение. При сильном или затяжном кашле либо нарушении дыхания в воде нужна медицинская помощь даже после улучшения. Если кашель появился позже, тоже обратитесь за медицинской помощью. После прыжка в воду или возможной травмы берегите шею от движений. Если человек в ясном сознании, попросите держать шею неподвижно в удобном положении. Защитите от ветра, смените мокрую одежду, если безопасно, и укутайте одеялом. Оставайтесь рядом, следите за дыханием и реакцией. При ухудшении сразу вызовите экстренную помощь или сообщите диспетчеру об изменениях.\n\nНет реакции, но дыхание нормальное? Держите дыхательные пути открытыми. Если нет риска травмы, придайте устойчивое боковое положение.\n\nНет реакции, дыхание ненормальное или под сомнением? Если помощь ещё не вызвали, вызовите её сейчас. Поверните на спину, поддерживая шею при возможной травме, и откройте дыхательные пути. Сразу начните реанимацию. Выберите ниже взрослого или ребёнка."
       },
       "speech": {
-        "en": "Adult. Alone, unable to call and nobody coming? Get help quickly, return and recheck. If initial breaths are already attempted or impossible, start compressions now. Otherwise lift the chin, pinch the nose, seal over the mouth and give {breaths} breaths, each just enough to raise the chest. Start compressions immediately. Dry the chest before attaching defibrillator pads.",
-        "ru": "Взрослый. Если вы одни, вызвать помощь не удалось и никто не придёт, быстро сходите за помощью, вернитесь и проверьте снова. Уже пробовали начальные вдохи или не можете их сделать? Сразу нажимайте на грудь. Иначе поднимите подбородок, зажмите нос, обхватите губами рот и сделайте {breaths} вдохов, каждый до подъёма груди. Сразу начинайте нажатия. Перед наклейкой электродов дефибриллятора вытрите грудь."
+        "en": "Responsive and breathing normally. Call emergency services now for reduced alertness or very pale, blue or grey lips or skin. If not fully alert, use the recovery position unless injury is possible. Get medical care for heavy or persistent coughing or breathing trouble in water, even after recovery. Get medical care if a cough starts later. After a dive or possible injury keep the neck still. If alert, ask them to hold it comfortably. Shelter from wind, change wet clothes if safe and wrap in a blanket. Stay and monitor breathing and response. If they deteriorate, call emergency services immediately or update the operator. No response but normal breathing? Keep the airway open. Use the recovery position unless injury is possible. No response and no normal breathing, or unsure? Call emergency services now if not already called. Turn onto the back, support the neck after possible injury and open the airway. Start resuscitation immediately. Choose adult or child below.",
+        "ru": "Реагирует и дышит нормально. Если сознание нарушено, губы или кожа сильно побледнели, посинели или посерели, сразу вызовите скорую. При нарушении сознания без риска травмы придайте устойчивое боковое положение. При сильном или затяжном кашле либо нарушении дыхания в воде нужна медицинская помощь даже после улучшения. Если кашель появился позже, тоже обратитесь за медицинской помощью. После прыжка в воду или возможной травмы берегите шею от движений. Если человек в ясном сознании, попросите держать шею неподвижно в удобном положении. Защитите от ветра, смените мокрую одежду, если безопасно, и укутайте одеялом. Оставайтесь рядом, следите за дыханием и реакцией. При ухудшении сразу вызовите экстренную помощь или сообщите диспетчеру об изменениях. Нет реакции, но дыхание нормальное? Держите дыхательные пути открытыми. Если нет риска травмы, придайте устойчивое боковое положение. Нет реакции, дыхание ненормальное или под сомнением? Если помощь ещё не вызвали, вызовите её сейчас. Поверните на спину, поддерживая шею при возможной травме, и откройте дыхательные пути. Сразу начните реанимацию. Выберите ниже взрослого или ребёнка."
       },
       "support": [
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "red",
+          "passage": "What to watch for after a person was submerged and then rescued"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "nhsbreath",
+          "passage": "Immediate action required"
+        },
         {
           "source": "rcuk",
           "passage": "Drowning"
@@ -178,43 +265,39 @@
           "passage": "Recognising cardiac arrest"
         },
         {
-          "source": "abls",
-          "passage": "Alerting the ambulance service"
-        },
-        {
-          "source": "sjahelp",
-          "passage": "What to do"
-        },
-        {
-          "source": "abls",
-          "passage": "Role of ambulance service 999 call handlers"
-        },
-        {
-          "source": "abls",
-          "passage": "High-quality chest compressions"
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
         }
       ],
-      "end": true,
-      "continuations": [
+      "links": [
+        "drowning-symptoms",
+        "hypothermia"
+      ],
+      "choices": [
         {
-          "guide": "cpr-adult",
-          "step": 4,
-          "content": "dea0d6b0d60e7ab1",
           "label": {
-            "en": "Start adult chest compressions",
-            "ru": "Начать нажатия взрослому"
-          }
+            "en": "Adult unresponsive, not breathing normally",
+            "ru": "Взрослый не реагирует и не дышит нормально"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "Child or baby unresponsive, not breathing normally",
+            "ru": "Ребёнок или младенец не реагирует и не дышит нормально"
+          },
+          "step": 6
         }
       ]
     },
     {
       "text": {
-        "en": "No response but breathing normally. Keep the airway open. Use the recovery position unless injury is possible. After a dive or other trauma, keep the head and neck still unless you must move the person to clear the airway. Watch breathing continuously. If it stops being normal and there is no response, start resuscitation immediately.",
-        "ru": "Не реагирует, но дышит нормально. Следите, чтобы дыхательные пути оставались свободны. Если нет признаков или риска травмы, придайте устойчивое боковое положение. После прыжка в воду или другой возможной травмы придерживайте голову и шею. Перемещайте только для освобождения дыхательных путей. Постоянно следите за дыханием. Если нормальное дыхание исчезнет, а реакции нет, сразу начинайте реанимацию."
+        "en": "Unresponsive but breathing normally. Keep the airway open. Use the recovery position unless injury is possible. After a dive or trauma, support the head and neck. Move only to clear the airway.\n\nIf they vomit, roll them onto their side to clear it. If alone with no way to call and nobody coming, get help quickly and return at once. Monitor breathing continuously.\n\nNo response and no normal breathing, or unsure? Call emergency services now if not already called. Turn onto the back, support the neck after possible injury and open the airway. Start resuscitation immediately. Choose adult or child below.",
+        "ru": "Нет реакции, дыхание нормальное. Держите дыхательные пути открытыми. Если нет риска травмы, придайте устойчивое боковое положение. После прыжка в воду или травмы придерживайте голову и шею. Перемещайте только ради свободного дыхания.\n\nПри рвоте поверните на бок. Если вы одни, вызвать помощь не удалось и никто не придёт, быстро сходите за помощью и сразу вернитесь.\n\nПостоянно проверяйте дыхание.\n\nНет реакции, дыхание ненормальное или под сомнением? Если помощь ещё не вызвали, вызовите её сейчас. Поверните на спину, поддерживая шею при возможной травме, и откройте дыхательные пути. Сразу начните реанимацию. Выберите ниже взрослого или ребёнка."
       },
       "speech": {
-        "en": "No response but normal breathing. Keep the airway clear. Use the recovery position only if injury is unlikely. After a dive or trauma, support the head and neck. The airway comes first. Watch breathing. No response and no normal breathing, start resuscitation.",
-        "ru": "Нет реакции, дыхание нормальное. Освободите дыхательные пути. Устойчивое боковое положение только при отсутствии риска травмы. После прыжка в воду или травмы придерживайте голову и шею. Дыхание важнее. Следите за ним. Нет реакции и нормального дыхания — начинайте реанимацию."
+        "en": "Unresponsive but breathing normally. Keep the airway open. Use the recovery position unless injury is possible. After a dive or trauma, support the head and neck. Move only to clear the airway. If they vomit, roll them onto their side to clear it. If alone with no way to call and nobody coming, get help quickly and return at once. Monitor breathing continuously. No response and no normal breathing, or unsure? Call emergency services now if not already called. Turn onto the back, support the neck after possible injury and open the airway. Start resuscitation immediately. Choose adult or child below.",
+        "ru": "Нет реакции, дыхание нормальное. Держите дыхательные пути открытыми. Если нет риска травмы, придайте устойчивое боковое положение. После прыжка в воду или травмы придерживайте голову и шею. Перемещайте только ради свободного дыхания. При рвоте поверните на бок. Если вы одни, вызвать помощь не удалось и никто не придёт, быстро сходите за помощью и сразу вернитесь. Постоянно проверяйте дыхание. Нет реакции, дыхание ненормальное или под сомнением? Если помощь ещё не вызвали, вызовите её сейчас. Поверните на спину, поддерживая шею при возможной травме, и откройте дыхательные пути. Сразу начните реанимацию. Выберите ниже взрослого или ребёнка."
       },
       "support": [
         {
@@ -240,9 +323,12 @@
         {
           "source": "sjahelp",
           "passage": "What to do"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
         }
       ],
-      "end": true,
       "links": [
         "recovery-position",
         "hypothermia"
@@ -257,16 +343,32 @@
             "ru": "Младенец дышит нормально, риска травмы нет. Как его держать"
           }
         }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Adult unresponsive, not breathing normally",
+            "ru": "Взрослый не реагирует и не дышит нормально"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "Child or baby unresponsive, not breathing normally",
+            "ru": "Ребёнок или младенец не реагирует и не дышит нормально"
+          },
+          "step": 6
+        }
       ]
     },
     {
       "text": {
-        "en": "Responsive but breathing abnormally. Tell the emergency operator now. Report gasping, difficulty speaking, blue or grey lips or confusion. Stay with the person and keep checking breathing and response. After a dive, ask them to keep their neck still. If they stop responding and breathing is still abnormal, start resuscitation.",
-        "ru": "Человек реагирует, но дышит ненормально. Сразу скажите об этом оператору экстренной службы. Сообщите, если человек хватает воздух, не может говорить, губы посинели или посерели, сознание спутано. Оставайтесь рядом, проверяйте дыхание и реакцию. После прыжка в воду попросите не двигать шеей. Если реакция исчезнет, а дыхание ещё ненормальное, начинайте реанимацию."
+        "en": "Responsive but breathing abnormally. Tell the emergency operator now. Report gasping, difficulty speaking, very pale, blue or grey lips or skin, or confusion. After a dive, ask them to keep their neck still. Stay and keep checking breathing and response.\n\nNo response but normal breathing? Keep the airway open. Use the recovery position unless injury is possible.\n\nNo response and no normal breathing, or unsure? Call emergency services now if not already called. Turn onto the back, support the neck after possible injury and open the airway. Start resuscitation immediately. Choose adult or child below.",
+        "ru": "Реагирует, но дыхание нарушено. Сразу сообщите оператору экстренной службы. Скажите, если человек хватает воздух, не может говорить, кожа или губы сильно побледнели, посинели или посерели, сознание спутано. После прыжка в воду попросите не двигать шеей. Оставайтесь рядом, постоянно проверяйте дыхание и реакцию.\n\nНет реакции, но дыхание нормальное? Держите дыхательные пути открытыми. Если нет риска травмы, придайте устойчивое боковое положение.\n\nНет реакции, дыхание ненормальное или под сомнением? Если помощь ещё не вызвали, вызовите её сейчас. Поверните на спину, поддерживая шею при возможной травме, и откройте дыхательные пути. Сразу начните реанимацию. Выберите ниже взрослого или ребёнка."
       },
       "speech": {
-        "en": "Responsive but breathing abnormally. Tell the emergency operator about breathing, speech, lip colour and confusion. After a dive, keep the neck still. Stay and monitor. If response stops and breathing is still abnormal, start resuscitation.",
-        "ru": "Человек реагирует, но дышит ненормально. Сообщите оператору о дыхании, речи, цвете губ и спутанности сознания. После прыжка в воду попросите не двигать шеей. Оставайтесь рядом. Если реакция исчезнет, а дыхание ещё ненормальное, начинайте реанимацию."
+        "en": "Responsive but breathing abnormally. Tell the emergency operator now. Report gasping, difficulty speaking, very pale, blue or grey lips or skin, or confusion. After a dive, ask them to keep their neck still. Stay and keep checking breathing and response. No response but normal breathing? Keep the airway open. Use the recovery position unless injury is possible. No response and no normal breathing, or unsure? Call emergency services now if not already called. Turn onto the back, support the neck after possible injury and open the airway. Start resuscitation immediately. Choose adult or child below.",
+        "ru": "Реагирует, но дыхание нарушено. Сразу сообщите оператору экстренной службы. Скажите, если человек хватает воздух, не может говорить, кожа или губы сильно побледнели, посинели или посерели, сознание спутано. После прыжка в воду попросите не двигать шеей. Оставайтесь рядом, постоянно проверяйте дыхание и реакцию. Нет реакции, но дыхание нормальное? Держите дыхательные пути открытыми. Если нет риска травмы, придайте устойчивое боковое положение. Нет реакции, дыхание ненормальное или под сомнением? Если помощь ещё не вызвали, вызовите её сейчас. Поверните на спину, поддерживая шею при возможной травме, и откройте дыхательные пути. Сразу начните реанимацию. Выберите ниже взрослого или ребёнка."
       },
       "support": [
         {
@@ -294,52 +396,98 @@
           "passage": "What to do"
         }
       ],
-      "end": true,
       "links": [
         "drowning-symptoms"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Adult unresponsive, not breathing normally",
+            "ru": "Взрослый не реагирует и не дышит нормально"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "Child or baby unresponsive, not breathing normally",
+            "ru": "Ребёнок или младенец не реагирует и не дышит нормально"
+          },
+          "step": 6
+        }
       ]
     },
     {
       "text": {
-        "en": "Responsive and breathing normally. If breathing was affected in the water, get medical advice now, even after recovery. Shelter from wind. Replace wet clothes with dry layers if you can do so safely. Wrap the person in a blanket. Stay with them and monitor breathing and response. Report any deterioration to emergency services immediately.",
-        "ru": "Реагирует и дышит нормально. Если в воде нарушалось дыхание, сразу обратитесь за медицинской помощью, даже если человеку стало хорошо. Защитите от ветра. Если это безопасно, смените мокрую одежду на сухую. Укутайте одеялом. Оставайтесь рядом, следите за дыханием и реакцией. Об ухудшении сразу сообщите в экстренную службу."
+        "en": "Adult. Alone, unable to call and nobody coming? Get help quickly, return and recheck. If still unresponsive without normal breathing, start resuscitation.\n\nAll {breaths} initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now. Otherwise give {breaths} initial breaths in total, counting attempts already made out of the water. Open the airway. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise tilt the head back and lift the chin. Pinch the nose, seal over the mouth and blow just enough to raise the chest.\n\nPress the lower half of the breastbone with both hands at {rate-min} to {rate-max} per minute. Let the chest rise fully. If trained and able, repeat {compressions} compressions and {cycle-breaths} breaths. Otherwise keep pressing.\n\nIf they vomit, roll them onto their side to clear the airway and resume as needed.\n\nSwitch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Leave the pads on. Continue until help takes over or clear signs of life return.\n\nRecheck breathing and response continuously. With normal breathing but reduced alertness, use the recovery position unless injury is possible. If again unresponsive without normal breathing, resume resuscitation immediately.",
+        "ru": "Взрослый. Вы одни, вызвать помощь не удалось и никто не придёт? Быстро сходите за помощью, вернитесь и проверьте снова. По-прежнему нет реакции и нормального дыхания — начинайте реанимацию.\n\nВсе {breaths} начальных вдохов уже пробовали на суше или в спасательной лодке либо вдохи невозможны? Сразу нажимайте на грудь. Иначе сделайте всего {breaths} начальных вдохов с учётом попыток вне воды. Откройте дыхательные пути. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. Иначе запрокиньте голову и поднимите подбородок. Зажмите нос, обхватите губами рот и вдувайте воздух до подъёма груди. Сразу нажимайте обеими руками на нижнюю половину грудины от {rate-min} до {rate-max} раз в минуту. Давайте груди расправиться. Если обучены и можете, чередуйте {compressions} нажатий и {cycle-breaths} вдоха. Иначе продолжайте нажатия.\n\nПри рвоте поверните на бок, освободите дыхательные пути и при необходимости продолжайте реанимацию. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Электроды не снимайте. Продолжайте до явных признаков жизни или пока специалисты не сменят вас.\n\nПостоянно проверяйте дыхание и реакцию. При нормальном дыхании и нарушенном сознании придайте устойчивое боковое положение, если нет риска травмы. Если вновь нет реакции и нормального дыхания, сразу возобновите реанимацию."
       },
       "speech": {
-        "en": "Responsive and breathing normally. Get medical advice now if breathing was affected, even after recovery. Shelter from wind, change into dry clothes if safe and cover with a blanket. Watch breathing and response. Tell emergency services immediately if worse.",
-        "ru": "Есть реакция и нормальное дыхание. Если дыхание нарушалось, сразу нужна медицинская помощь, даже после улучшения. Защитите от ветра. Смените одежду на сухую, если безопасно, укутайте. Следите за дыханием и реакцией. При ухудшении сразу сообщите в экстренную службу."
+        "en": "Adult. Alone, unable to call and nobody coming? Get help quickly, return and recheck. If still unresponsive without normal breathing, start resuscitation. All {breaths} initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now. Otherwise give {breaths} initial breaths in total, counting attempts already made out of the water. Open the airway. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise tilt the head back and lift the chin. Pinch the nose, seal over the mouth and blow just enough to raise the chest. Press the lower half of the breastbone with both hands at {rate-min} to {rate-max} per minute. Let the chest rise fully. If trained and able, repeat {compressions} compressions and {cycle-breaths} breaths. Otherwise keep pressing. If they vomit, roll them onto their side to clear the airway and resume as needed. Switch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Leave the pads on. Continue until help takes over or clear signs of life return. Recheck breathing and response continuously. With normal breathing but reduced alertness, use the recovery position unless injury is possible. If again unresponsive without normal breathing, resume resuscitation immediately.",
+        "ru": "Взрослый. Вы одни, вызвать помощь не удалось и никто не придёт? Быстро сходите за помощью, вернитесь и проверьте снова. По-прежнему нет реакции и нормального дыхания — начинайте реанимацию. Все {breaths} начальных вдохов уже пробовали на суше или в спасательной лодке либо вдохи невозможны? Сразу нажимайте на грудь. Иначе сделайте всего {breaths} начальных вдохов с учётом попыток вне воды. Откройте дыхательные пути. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. Иначе запрокиньте голову и поднимите подбородок. Зажмите нос, обхватите губами рот и вдувайте воздух до подъёма груди. Сразу нажимайте обеими руками на нижнюю половину грудины от {rate-min} до {rate-max} раз в минуту. Давайте груди расправиться. Если обучены и можете, чередуйте {compressions} нажатий и {cycle-breaths} вдоха. Иначе продолжайте нажатия. При рвоте поверните на бок, освободите дыхательные пути и при необходимости продолжайте реанимацию. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Электроды не снимайте. Продолжайте до явных признаков жизни или пока специалисты не сменят вас. Постоянно проверяйте дыхание и реакцию. При нормальном дыхании и нарушенном сознании придайте устойчивое боковое положение, если нет риска травмы. Если вновь нет реакции и нормального дыхания, сразу возобновите реанимацию."
       },
       "support": [
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        },
         {
           "source": "sjahelp",
           "passage": "What to do"
         },
         {
-          "source": "rcuk",
-          "passage": "Prevention of hypothermia"
+          "source": "abls",
+          "passage": "Role of ambulance service 999 call handlers"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
         },
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
         },
         {
-          "source": "red",
-          "passage": "What to watch for after a person was submerged and then rescued"
+          "source": "pls",
+          "passage": "Airway and assessment of breathing, head extension in adults"
+        },
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
         }
       ],
       "end": true,
-      "links": [
-        "drowning-symptoms",
-        "hypothermia"
+      "continuations": [
+        {
+          "guide": "cpr-adult",
+          "step": 4,
+          "content": "dea0d6b0d60e7ab1",
+          "label": {
+            "en": "Adult unresponsive, no normal breathing. All initial breaths attempted out of water or impossible. Start compressions",
+            "ru": "Взрослый без реакции и нормального дыхания. Все начальные вдохи вне воды уже пробовали или они невозможны. Начать нажатия"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "Child or baby. If initial breaths are already attempted or impossible, start compressions now. Otherwise give {breaths} rescue breaths, then start compressions. Alone without a phone or signal? Give resuscitation for {alone} minute before going for help. Return quickly, reassess and continue if needed. Dry the chest before attaching defibrillator pads.",
-        "ru": "Ребёнок или младенец. Начальные вдохи уже пробовали или не можете их сделать? Сразу нажимайте на грудь. Иначе сделайте {breaths} искусственных вдохов и сразу начинайте нажатия. Если вы одни без телефона или связи, проводите реанимацию {alone} минуту, затем сходите за помощью. Быстро вернитесь, проверьте снова и при необходимости продолжайте. Перед наклейкой электродов дефибриллятора вытрите грудь."
+        "en": "Child or baby on their back. Movement, coughing or normal breathing are signs of life. Gasps and irregular, infrequent breaths do not count.\n\nAll {breaths} initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now if no clear signs of life. Otherwise give {breaths} initial breaths in total, counting attempts already made out of the water. Open the airway. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise lift the chin, keeping a baby’s head neutral and tilting an older child’s head back. Cover a baby’s mouth and nose. For an older child pinch the nose and cover the mouth. Blow steadily for about {breath} second, just enough to raise the chest. Let it fall. If it does not rise, adjust the airway. Remove only an obstruction you can see and reach easily. Never sweep blindly.\n\nClear signs of life but no normal breathing? Continue rescue breaths. With no signs of life, immediately press the lower half of the breastbone at {rate-min} to {rate-max} per minute. Encircle a baby’s chest and press with both thumbs. For a child use one or both hands. Let the chest rise fully. Give {cycle-breaths} breaths after every {compressions} compressions, or every {trained-compressions} if trained in child resuscitation. If breaths are impossible, keep pressing.\n\nAlone without phone or signal? Give resuscitation for {alone} minute before going for help. Return quickly, recheck and continue if needed.\n\nIf they vomit, roll them onto their side to clear the airway and resume as needed.\n\nSwitch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Leave the pads on. Continue until help takes over or clear signs of life return.\n\nRecheck breathing and response continuously. With normal breathing but reduced alertness, use the recovery position unless injury is possible. With clear signs of life but no normal breathing, continue rescue breaths. If signs of life stop, resume compressions now.",
+        "ru": "Ребёнок или младенец на спине. Движения, кашель или нормальное дыхание — признаки жизни. Судорожные вздохи и редкие нерегулярные вдохи не в счёт.\n\nВсе {breaths} начальных вдохов уже пробовали на суше или в спасательной лодке либо вдохи невозможны? Если явных признаков жизни нет, сразу нажимайте на грудь. Иначе сделайте всего {breaths} начальных вдохов с учётом попыток вне воды. Откройте дыхательные пути. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. В остальных случаях поднимите подбородок. При этом голову младенца держите на одной линии с шеей, а голову ребёнка постарше запрокиньте. Младенцу обхватите губами рот и нос. Ребёнку постарше зажмите нос и обхватите губами рот. Плавно вдувайте воздух около {breath} секунды, только до подъёма груди. Дайте груди опуститься. Грудь не поднимается — поправьте положение головы и челюсти. Уберите изо рта только видимую помеху, которую легко достать. Не ищите вслепую.\n\nЯвно есть признаки жизни, но дыхание не в норме? Продолжайте искусственные вдохи. Нет признаков жизни — сразу нажимайте на нижнюю половину грудины от {rate-min} до {rate-max} раз в минуту. Младенцу обхватите грудь ладонями и нажимайте большими пальцами, ребёнку — одной или обеими руками. Давайте груди расправиться. Делайте {cycle-breaths} вдоха после каждых {compressions} нажатий, а если обучены детской реанимации — после каждых {trained-compressions}. Не можете делать вдохи — продолжайте нажатия.\n\nВы одни без телефона или связи? Проводите реанимацию {alone} минуту, затем сходите за помощью. Быстро вернитесь, проверьте снова и при необходимости продолжайте.\n\nПри рвоте поверните на бок, освободите дыхательные пути и при необходимости продолжайте реанимацию. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Электроды не снимайте. Продолжайте до явных признаков жизни или пока специалисты не сменят вас.\n\nПостоянно проверяйте дыхание и реакцию. При нормальном дыхании и нарушенном сознании придайте устойчивое боковое положение, если нет риска травмы. Есть явные признаки жизни, но нет нормального дыхания — продолжайте искусственные вдохи. Если признаки жизни исчезнут, сразу возобновите нажатия."
       },
       "speech": {
-        "en": "Child or baby. If initial breaths are already attempted or impossible, start compressions now. Otherwise give {breaths} rescue breaths, then start compressions. Alone without a phone or signal? Give resuscitation for {alone} minute before going for help. Return quickly, reassess and continue if needed. Dry the chest before attaching defibrillator pads.",
-        "ru": "Ребёнок или младенец. Начальные вдохи уже пробовали или не можете их сделать? Сразу нажимайте на грудь. Иначе сделайте {breaths} искусственных вдохов и сразу начинайте нажатия. Если вы одни без телефона или связи, проводите реанимацию {alone} минуту, затем сходите за помощью. Быстро вернитесь, проверьте снова и при необходимости продолжайте. Перед наклейкой электродов дефибриллятора вытрите грудь."
+        "en": "Child or baby on their back. Movement, coughing or normal breathing are signs of life. Gasps and irregular, infrequent breaths do not count. All {breaths} initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now if no clear signs of life. Otherwise give {breaths} initial breaths in total, counting attempts already made out of the water. Open the airway. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise lift the chin, keeping a baby’s head neutral and tilting an older child’s head back. Cover a baby’s mouth and nose. For an older child pinch the nose and cover the mouth. Blow steadily for about {breath} second, just enough to raise the chest. Let it fall. If it does not rise, adjust the airway. Remove only an obstruction you can see and reach easily. Never sweep blindly. Clear signs of life but no normal breathing? Continue rescue breaths. With no signs of life, immediately press the lower half of the breastbone at {rate-min} to {rate-max} per minute. Encircle a baby’s chest and press with both thumbs. For a child use one or both hands. Let the chest rise fully. Give {cycle-breaths} breaths after every {compressions} compressions, or every {trained-compressions} if trained in child resuscitation. If breaths are impossible, keep pressing. Alone without phone or signal? Give resuscitation for {alone} minute before going for help. Return quickly, recheck and continue if needed. If they vomit, roll them onto their side to clear the airway and resume as needed. Switch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Leave the pads on. Continue until help takes over or clear signs of life return. Recheck breathing and response continuously. With normal breathing but reduced alertness, use the recovery position unless injury is possible. With clear signs of life but no normal breathing, continue rescue breaths. If signs of life stop, resume compressions now.",
+        "ru": "Ребёнок или младенец на спине. Движения, кашель или нормальное дыхание — признаки жизни. Судорожные вздохи и редкие нерегулярные вдохи не в счёт. Все {breaths} начальных вдохов уже пробовали на суше или в спасательной лодке либо вдохи невозможны? Если явных признаков жизни нет, сразу нажимайте на грудь. Иначе сделайте всего {breaths} начальных вдохов с учётом попыток вне воды. Откройте дыхательные пути. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. В остальных случаях поднимите подбородок. При этом голову младенца держите на одной линии с шеей, а голову ребёнка постарше запрокиньте. Младенцу обхватите губами рот и нос. Ребёнку постарше зажмите нос и обхватите губами рот. Плавно вдувайте воздух около {breath} секунды, только до подъёма груди. Дайте груди опуститься. Грудь не поднимается — поправьте положение головы и челюсти. Уберите изо рта только видимую помеху, которую легко достать. Не ищите вслепую. Явно есть признаки жизни, но дыхание не в норме? Продолжайте искусственные вдохи. Нет признаков жизни — сразу нажимайте на нижнюю половину грудины от {rate-min} до {rate-max} раз в минуту. Младенцу обхватите грудь ладонями и нажимайте большими пальцами, ребёнку — одной или обеими руками. Давайте груди расправиться. Делайте {cycle-breaths} вдоха после каждых {compressions} нажатий, а если обучены детской реанимации — после каждых {trained-compressions}. Не можете делать вдохи — продолжайте нажатия. Вы одни без телефона или связи? Проводите реанимацию {alone} минуту, затем сходите за помощью. Быстро вернитесь, проверьте снова и при необходимости продолжайте. При рвоте поверните на бок, освободите дыхательные пути и при необходимости продолжайте реанимацию. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Электроды не снимайте. Продолжайте до явных признаков жизни или пока специалисты не сменят вас. Постоянно проверяйте дыхание и реакцию. При нормальном дыхании и нарушенном сознании придайте устойчивое боковое положение, если нет риска травмы. Есть явные признаки жизни, но нет нормального дыхания — продолжайте искусственные вдохи. Если признаки жизни исчезнут, сразу возобновите нажатия."
       },
       "support": [
         {
@@ -357,6 +505,26 @@
         {
           "source": "pls",
           "passage": "A single rescuer without a mobile phone"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do if the person brings up stomach contents"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do when signs of life return"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Assess the circulation (signs of life)"
         }
       ],
       "end": true,
@@ -366,17 +534,8 @@
           "step": 7,
           "content": "442d438b56597008",
           "label": {
-            "en": "Breaths attempted or impossible. Start compressions",
-            "ru": "Вдохи уже пробовали или не можете их сделать. Начать нажатия"
-          }
-        },
-        {
-          "guide": "cpr-child",
-          "step": 3,
-          "content": "442d438b56597008",
-          "label": {
-            "en": "No attempts yet. Open the airway and give breaths",
-            "ru": "Вдохи ещё не пробовали. Открыть дыхательные пути и сделать вдохи"
+            "en": "Child without signs of life. All initial breaths attempted out of water or impossible. Start compressions",
+            "ru": "У ребёнка нет признаков жизни. Все начальные вдохи вне воды уже пробовали или они невозможны. Начать нажатия"
           }
         }
       ]

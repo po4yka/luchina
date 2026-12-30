@@ -26,7 +26,7 @@ Weather steps give the action before the scope. Each related link opens the firs
 
 Select **By topic → Water and ice safety** or open the shortcut in **Urgent**. The shortcut requires a visible guide. The five sections in `WaterSafetySection` distinguish self-rescue, help for another person, care after a rescue, boats and vehicles, and prevention. The place **On the water** also includes other topics, such as floods. The language of the interface determines the section labels. The guide language determines the instructions, choices and voice.
 
-Review all 34 guides. Check the first spoken action and the Stop control. For an ice rescue, take both paths after the attempt to climb out. For a child out of the water, compare the paths before and after the initial breaths. Check [the scene review](guide-scenes/README.md) separately. In a normal build the approval and withdrawal rules apply to each guide and destination.
+Review all 34 guides. Check the first spoken action and the Stop control. For an ice rescue, take both paths after the attempt to climb out. For a child out of the water, compare the paths before and after the initial breaths. Check [the scene review](guide-scenes/README.md) separately. All builds include these guides. Check each destination again after a withdrawal.
 
 ### Maintain the collections
 
@@ -85,14 +85,16 @@ Use format 2 when the first action depends on the situation. Keep the format 1 f
 - Use `links` for optional guide IDs. Only visible guides can open. Discreet guides cannot send or receive links. A reference in prose or speech must not name a withdrawn guide.
 - For a non-discreet format 2 guide, add `callWarning` in both guide languages when using a phone could cause harm or delay escape. The warning stays near the call control and precedes each spoken action. The app does not make a call automatically.
 - The industrial and transport collection in `GuideTopics.incidentGroups` spans several topics. Keep one primary topic for each guide. Show a section only if it has a visible guide. Use the same ID for all entry points.
+- Use `continuations` for a reviewed entry step in another guide. Supply a bilingual `label`, a target `guide`, its `step` and its exact `content` code. Back cannot return to earlier steps of that guide. A change to the target hides the shortcut until the author checks the destination again.
+- For format 2, the reader sees and hears the first action before the scope. Stop, a new step, leaving the screen and the background event cancel pending speech. For guides with choices, search can match a later step but must show the first step.
 
 ### Links and choices
 
 Use a link to a named step only if the reader can start there safely. Put the conditions and warnings at that step. For example, [diaper-change](../Luchina/Resources/Guides/diaper-change.json) links to `hygiene-without-water#wash`. Keep the name when you move the step. If its meaning changes, check each guide that links to it. The verifier rejects links to the same guide, unknown guides and missing steps. [KnowledgeView](../Luchina/Features/KnowledgeView.swift) checks the current catalog again after an update. It omits a link if the guide is hidden or discreet, or if the step is missing. Back returns to the source guide.
 
-For alternatives, give the common safety instructions in the first step. Put the first `choice` on the second step. Supply at least two choices. A path ends before the next choice or at the end of the guide. Back from the start of a path returns to the choices. In [tap-water-notice](../Luchina/Resources/Guides/tap-water-notice.json), the reader can select an unknown notice, a boil water notice, a ban on drinking or a ban on all use. Check each path separately in both languages. Check that Next cannot enter a different path.
+For format 1 alternatives, give the common safety instructions in the first step. Put the first `choice` on the second step. Supply at least two choices. A path ends before the next choice or at the end of the guide. Back from the start of a path returns to the choices. In [tap-water-notice](../Luchina/Resources/Guides/tap-water-notice.json), the reader can select an unknown notice, a boil water notice, a ban on drinking or a ban on all use. Check each path separately in both languages. Check that Next cannot enter a different path.
 
-For water, hygiene and sanitation, speech includes the scope and the selected choice before the instruction. [AnswerFinder](../Luchina/Features/Answers/AnswerFinder.swift) searches all steps but returns the scope and the first step. This keeps a quantity or a timer with its safety conditions. Check both the written and spoken instructions. Keep the source for each unit and quantity. For a mixture, check that the quantities refer to the same product, strength, volume and use. Keep the [container cleaning instructions](../Luchina/Resources/Guides/water-containers.json) separate from [drinking water treatment](../Luchina/Resources/Guides/safer-water.json).
+For drinking water, hygiene and sanitation, speech includes the scope and the selected choice before the instruction. [AnswerFinder](../Luchina/Features/Answers/AnswerFinder.swift) searches all steps but returns the scope and the first step. This keeps a quantity or a timer with its safety conditions. Check both the written and spoken instructions. Keep the source for each unit and quantity. For a mixture, check that the quantities refer to the same product, strength, volume and use. Keep the [container cleaning instructions](../Luchina/Resources/Guides/water-containers.json) separate from [drinking water treatment](../Luchina/Resources/Guides/safer-water.json).
 
 ### Dates for water and sanitation sources
 
@@ -106,19 +108,6 @@ The following sources use technical dates in `published`. Use the source keys in
 | 2026-12-26 | Date checked | `dohtoilet` in [no-running-water](../Luchina/Resources/Guides/no-running-water.json) (Washington State Department of Health) |
 | 2026-12-29 | Date checked | `dohtoilet` in the other guides (Washington), `kctoilet` (King County), `seattle`, `portland`, `sewer` (Sunnyvale), `livonia`, `sanj` (San Joaquin County) |
 | 2026-12-29 | Date checked | `phila` (Philadelphia Water Department), `frost` (Henrico County), `station` (Alaska), `ge` (United Water Supply Company of Georgia) |
-
-## Step navigation
-
-Format 2 uses explicit destinations. It cannot mix these choices with the format 1 choice or shortcut fields. Steps in the files start at 1. Keep an immediate instruction complete if a related guide is unavailable.
-
-| Step field | Rule |
-| --- | --- |
-| `choices` | Supply at least two different labels in both guide languages. Give each choice one later `step` or another `guide`. At least one choice must lead to a step in this guide. Choices replace Next. |
-| `end` | Use `true` to end a path before the last step. Do not combine it with choices. |
-| `links` | List optional guide IDs. Hide a link if the target is unavailable or discreet. |
-| `continuations` | Supply a bilingual `label`, a target `guide`, its `step` and its exact `content` code. Review the target before approval. A change to the target hides the shortcut until the author checks the destination again. |
-
-The verifier rejects unreachable steps. Back follows the steps the reader visited. A continuation starts a new path at the specified step. A search answer cannot quote a later step in isolation if the guide has choices. The first step of an immediate format 2 guide presents and reads the action before the scope. Stop, a new step, leaving the screen and the background event cancel pending speech.
 
 ## Discreet guides
 

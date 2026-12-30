@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "waveform.path.ecg",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -50,7 +50,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "sjahelp": {
@@ -68,7 +68,7 @@
       "url": "https://www.epilepsy.org.uk/living/daily-life/sports-and-leisure/",
       "region": "GB",
       "published": "2025-11-01",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nhsplan": {
@@ -87,15 +87,21 @@
       "unit": "count",
       "source": "rcuk",
       "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
     }
   },
   "title": {
     "en": "Seizure in water",
-    "ru": "Судороги в воде"
+    "ru": "Приступ в воде с судорогами или без них"
   },
   "scope": {
-    "en": "A seizure in a pool, bath or open water, even if the shaking has stopped.",
-    "ru": "Судорожный приступ в бассейне, ванне или водоёме, даже если судороги уже прошли."
+    "en": "A seizure in a pool, bath or open water, even without shaking or after it stops.",
+    "ru": "Приступ в бассейне, ванне или водоёме, даже если судорог нет или приступ уже закончился."
   },
   "terms": {
     "en": "seizure in water epileptic fit convulsions bath swimming pool epilepsy shaking",
@@ -104,12 +110,12 @@
   "steps": [
     {
       "text": {
-        "en": "Call emergency services now for any seizure in water, even if it has stopped. Shout for a lifeguard. Do not enter the water to attempt a rescue. If you can already reach the person safely, support their head from behind to keep their face above water.",
-        "ru": "При любом судорожном приступе в воде сразу вызовите экстренную помощь, даже если приступ уже прошёл. Зовите спасателя. Не входите в воду для спасения. Если вы уже рядом и можете безопасно дотянуться, поддерживайте голову сзади, чтобы лицо было над водой."
+        "en": "Call emergency services now for any seizure in water, even if it has stopped. Shout for a lifeguard. Do not enter the water. Only if already within safe reach, support the head from behind to keep the face above water. Guide the person to shallow water if safe. Time the seizure.",
+        "ru": "При любом приступе в воде сразу вызовите экстренную помощь, даже если судорог нет или приступ уже прошёл. Зовите спасателя. Не входите в воду. Только если уже можете безопасно дотянуться, поддерживайте голову сзади, чтобы лицо было над водой. Если безопасно, помогите человеку переместиться на мелководье. Засеките длительность приступа."
       },
       "speech": {
-        "en": "Call emergency services now, even if the seizure has stopped. Shout for a lifeguard. Do not enter the water. Only if already safely within reach, support the head from behind, face clear of water.",
-        "ru": "Сразу вызовите экстренную помощь, даже если приступ прошёл. Зовите спасателя. Не входите в воду. Только если вы уже рядом и можете безопасно дотянуться, поддерживайте голову сзади, лицо над водой."
+        "en": "Call emergency services now for any seizure in water, even if it has stopped. Shout for a lifeguard. Do not enter the water. Only if already within safe reach, support the head from behind to keep the face above water. Guide the person to shallow water if safe. Time the seizure.",
+        "ru": "При любом приступе в воде сразу вызовите экстренную помощь, даже если судорог нет или приступ уже прошёл. Зовите спасателя. Не входите в воду. Только если уже можете безопасно дотянуться, поддерживайте голову сзади, чтобы лицо было над водой. Если безопасно, помогите человеку переместиться на мелководье. Засеките длительность приступа."
       },
       "support": [
         {
@@ -123,6 +129,10 @@
         {
           "source": "rcuk",
           "passage": "Drowning"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "Time the seizure"
         }
       ],
       "links": [
@@ -132,12 +142,12 @@
     },
     {
       "text": {
-        "en": "During convulsions, do not restrain the person, put anything in their mouth or give mouth-to-mouth breaths. When the seizure stops, get them out with help if safe. Leave dangerous rescues to trained rescuers. Only if trained, follow their personal care plan for prescribed emergency medicine.",
-        "ru": "Во время судорог не сдерживайте движения, ничего не кладите в рот и не делайте дыхание рот в рот. После приступа с помощниками достаньте человека, если это безопасно. При опасности дождитесь спасателей. Применяйте назначенное экстренное лекарство только по индивидуальному плану помощи и только если вы этому обучены."
+        "en": "Do not restrain the person, put anything in their mouth or give mouth-to-mouth breaths during any seizure. Only if trained, give prescribed emergency medicine when the personal care plan directs. After the seizure, get the person out with help if safe. Leave dangerous rescues to trained rescuers.",
+        "ru": "Во время любого приступа не сдерживайте движения, ничего не кладите в рот и не делайте дыхание рот в рот. Только если вы обучены, примените назначенное экстренное лекарство в момент, указанный в индивидуальном плане помощи. После приступа с помощниками достаньте человека, если это безопасно. При опасности дождитесь спасателей."
       },
       "speech": {
-        "en": "During convulsions, do not restrain the person, put anything in their mouth or give mouth-to-mouth breaths. When the seizure stops, get them out with help if safe. Leave dangerous rescues to trained rescuers. Only if trained, follow their personal care plan for prescribed emergency medicine.",
-        "ru": "Во время судорог не сдерживайте движения, ничего не кладите в рот и не делайте дыхание рот в рот. После приступа с помощниками достаньте человека, если это безопасно. При опасности дождитесь спасателей. Применяйте назначенное экстренное лекарство только по индивидуальному плану помощи и только если вы этому обучены."
+        "en": "Do not restrain the person, put anything in their mouth or give mouth-to-mouth breaths during any seizure. Only if trained, give prescribed emergency medicine when the personal care plan directs. After the seizure, get the person out with help if safe. Leave dangerous rescues to trained rescuers.",
+        "ru": "Во время любого приступа не сдерживайте движения, ничего не кладите в рот и не делайте дыхание рот в рот. Только если вы обучены, примените назначенное экстренное лекарство в момент, указанный в индивидуальном плане помощи. После приступа с помощниками достаньте человека, если это безопасно. При опасности дождитесь спасателей."
       },
       "support": [
         {
@@ -167,12 +177,12 @@
     },
     {
       "text": {
-        "en": "Out of the water after the seizure, check response and breathing now. Gasps are abnormal. If there is no response and no normal breathing, start CPR now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now. If breathing normally, keep the airway open, cover the person and stay with them. Keep checking breathing and response until help arrives.",
-        "ru": "Вне воды после приступа сразу проверьте реакцию и дыхание. Судорожные вздохи не норма. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия. При нормальном дыхании следите, чтобы дыхательные пути были свободны. Укройте человека, оставайтесь рядом, проверяйте дыхание и реакцию до прибытия помощи."
+        "en": "After the seizure, out of the water, check response. If unresponsive, open the airway. If neck injury is possible, lift the jaw without tilting the neck. Otherwise lift the chin and tilt the head back, only slightly for a baby. Check chest movement and airflow for up to {check} seconds. Gasps or doubt mean abnormal breathing. No response and no normal breathing? Start resuscitation. Send a helper for a defibrillator. If initial breaths were already attempted on land or in a rescue boat or are impossible, start compressions now. Otherwise, after drowning or for a child or baby, give {breaths} initial breaths then start compressions. For other adults start compressions now. Switch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Use the recovery position only with normal breathing, reduced alertness and no suspected injury. Keep the airway open. Cover the person, stay and monitor response and breathing until help arrives.",
+        "ru": "После приступа вне воды проверьте реакцию. Если её нет, откройте дыхательные пути. При риске травмы шеи приподнимите нижнюю челюсть, не запрокидывая голову. Иначе поднимите подбородок и запрокиньте голову, младенцу лишь слегка. Проверяйте движения груди и поток воздуха не дольше {check} секунд. При судорожных вздохах или сомнениях считайте дыхание ненормальным. Нет реакции и нормального дыхания — начинайте реанимацию. Пошлите помощника за дефибриллятором. Начальные вдохи уже пробовали на суше или в лодке либо они невозможны — сразу нажимайте на грудь. Иначе после утопления, а также любому ребёнку или младенцу сделайте {breaths} начальных вдохов и сразу начинайте нажатия. Остальным взрослым сразу нажимайте на грудь. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Устойчивое боковое положение — только при нормальном дыхании, нарушенном сознании и отсутствии риска травмы. Держите дыхательные пути открытыми. Укройте человека, оставайтесь рядом, следите за реакцией и дыханием до прибытия помощи."
       },
       "speech": {
-        "en": "After the seizure, out of the water, check response and breathing. Gasps are abnormal. No response and no normal breathing, start resuscitation now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now. With normal breathing, keep the airway open, cover the person, stay and monitor until help arrives.",
-        "ru": "После приступа вне воды проверьте реакцию и дыхание. Судорожные вздохи не норма. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия. При нормальном дыхании следите за проходимостью дыхательных путей. Укройте человека, оставайтесь рядом и наблюдайте до прибытия помощи."
+        "en": "After the seizure, out of the water, check response. If unresponsive, open the airway. If neck injury is possible, lift the jaw without tilting the neck. Otherwise lift the chin and tilt the head back, only slightly for a baby. Check chest movement and airflow for up to {check} seconds. Gasps or doubt mean abnormal breathing. No response and no normal breathing? Start resuscitation. Send a helper for a defibrillator. If initial breaths were already attempted on land or in a rescue boat or are impossible, start compressions now. Otherwise, after drowning or for a child or baby, give {breaths} initial breaths then start compressions. For other adults start compressions now. Switch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Use the recovery position only with normal breathing, reduced alertness and no suspected injury. Keep the airway open. Cover the person, stay and monitor response and breathing until help arrives.",
+        "ru": "После приступа вне воды проверьте реакцию. Если её нет, откройте дыхательные пути. При риске травмы шеи приподнимите нижнюю челюсть, не запрокидывая голову. Иначе поднимите подбородок и запрокиньте голову, младенцу лишь слегка. Проверяйте движения груди и поток воздуха не дольше {check} секунд. При судорожных вздохах или сомнениях считайте дыхание ненормальным. Нет реакции и нормального дыхания — начинайте реанимацию. Пошлите помощника за дефибриллятором. Начальные вдохи уже пробовали на суше или в лодке либо они невозможны — сразу нажимайте на грудь. Иначе после утопления, а также любому ребёнку или младенцу сделайте {breaths} начальных вдохов и сразу начинайте нажатия. Остальным взрослым сразу нажимайте на грудь. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Устойчивое боковое положение — только при нормальном дыхании, нарушенном сознании и отсутствии риска травмы. Держите дыхательные пути открытыми. Укройте человека, оставайтесь рядом, следите за реакцией и дыханием до прибытия помощи."
       },
       "support": [
         {
@@ -198,6 +208,14 @@
         {
           "source": "sjahelp",
           "passage": "What to do"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
         }
       ],
       "links": [

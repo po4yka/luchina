@@ -67,8 +67,8 @@
     },
     {
       "text": {
-        "en": "Send a distress call by marine radio or phone. Give your position and say someone is overboard. If available, use the man overboard button on the chart plotter to mark the position.",
-        "ru": "Передайте сигнал бедствия по морской рации или телефону. Назовите своё местоположение и сообщите, что человек за бортом. Если на навигаторе есть кнопка «Человек за бортом», отметьте место падения."
+        "en": "If your chart plotter has a man overboard button, press it now to mark the position. Call for rescue by marine radio or phone. On the radio, first send a distress alert if it has digital selective calling. Hold the distress button until the alert is sent. Make a voice call on the radio with “Mayday, Mayday, Mayday”. Give your position, say someone is overboard and report how many people are on board.",
+        "ru": "Если на навигаторе есть кнопка «Человек за бортом», сразу нажмите её, чтобы отметить место. Вызовите спасателей по морской рации или телефону. Если у рации есть цифровой избирательный вызов, удерживайте кнопку бедствия до отправки сигнала. Затем передайте голосом по рации «Мэйдэй, мэйдэй, мэйдэй». Назовите своё местоположение. Сообщите, что человек за бортом. Скажите, сколько людей на борту."
       },
       "support": [
         {
@@ -82,13 +82,17 @@
         {
           "source": "tx",
           "passage": "Signal for help"
+        },
+        {
+          "source": "rnliboat",
+          "passage": "Emergency VHF radio calling procedure, DSC alert and Mayday voice message"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep the propeller away from the person. Stop the engine before they come aboard. Help them back on board with a ladder away from the propeller. If you cannot bring them aboard safely, keep them in sight and tell rescuers.",
-        "ru": "Держите винт подальше от человека. Перед подъёмом на борт заглушите двигатель. Помогите человеку подняться по трапу в стороне от винта. Если безопасно поднять его не получается, не теряйте его из виду и сообщите спасателям."
+        "en": "If safe, return to the person. Approach from downwind or downstream. Keep the propeller away from them. Stop the engine before bringing them aboard. Use a ladder away from the propeller. If you cannot bring them aboard safely, keep them in sight and tell rescuers.",
+        "ru": "Если это безопасно, вернитесь к человеку. Подходите с подветренной стороны или снизу по течению. Держите винт подальше от человека. Перед подъёмом на борт заглушите двигатель. Помогите подняться по трапу в стороне от винта. Если безопасно поднять человека не получается, не теряйте его из виду и сообщите спасателям."
       },
       "support": [
         {

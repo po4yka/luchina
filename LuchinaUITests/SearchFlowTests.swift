@@ -40,6 +40,31 @@ final class SearchFlowTests: XCTestCase {
         try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
     }
 
+    func testWaterTopicInAllInterfaceLanguages() {
+        let languages = [
+            ("en-US", "Water and ice safety"),
+            ("ru-KZ", "Безопасность на воде и льду"),
+            ("de-DE", "Sicherheit am Wasser und auf Eis"),
+            ("fr-FR", "Sécurité dans l’eau et sur la glace"),
+            ("es-ES", "Seguridad en el agua y el hielo"),
+            ("it-IT", "Sicurezza in acqua e sul ghiaccio"),
+            ("uk-UA", "Безпека на воді та льоду"),
+            ("pl-PL", "Bezpieczeństwo nad wodą i na lodzie"),
+            ("ka-GE", "უსაფრთხოება წყალსა და ყინულზე"),
+        ]
+        for (locale, title) in languages {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            let water = any("guides.waterSafety")
+            XCTAssertTrue(app.reach(water), locale)
+            XCTAssertTrue(water.label.contains(title), "\(locale) \(water.label)")
+            tap(water)
+            XCTAssertTrue(app.reach(any("guide.self-rescue-water")), locale)
+            capture("Water " + locale)
+            app.terminate()
+        }
+    }
+
     func testWaterChoiceAndBackWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         tap(any("public.urgent"))

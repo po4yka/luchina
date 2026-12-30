@@ -1,5 +1,5 @@
 {
-  "content": "2acf1ebcb13f5074",
+  "content": "7d8605d0ae2e462d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -20,6 +20,405 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "2acf1ebcb13f5074",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2acf1ebcb13f5074",
+      "findings": [
+        {
+          "text": "Step 5, EN and RU, text and speech: there is no neck precaution after a dive or other trauma, although the step cites the cervical spinal motion restriction passage and tells the rescuer to change the person's clothes. That passage says to suspect neck injury after a dive, minimise neck movement and have an alert person keep their neck in a comfortable, stable position. Steps 3 and 4 include this precaution, but a responsive, normally breathing diver is sent only to step 5.",
+          "resolution": "Step 5 now asks an alert person to keep the neck still and comfortable after a dive or possible injury before any change of clothes."
+        },
+        {
+          "text": "Steps 2 and 6 (also relevant to step 3), EN and RU: the drowning-specific vomiting warning is missing. The cited St John Ambulance passage says many drowning casualties bring up stomach contents and that rescuers should be ready to roll them onto their side to clear the airway. No step tells the rescuer to expect this or what to do.",
+          "resolution": "Steps 2, 3 and 6 now explain how to clear the airway if the person vomits. The resuscitation branches tell the rescuer to resume immediately if needed."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "66252604fbf80aa4",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: Calling emergency services and sending for a defibrillator are unconditional, including for a fully responsive person who never had breathing difficulty. The Red Cross permits observation after minimal symptoms resolve immediately, and St John requests a defibrillator for suspected cardiac arrest.",
+          "resolution": "Step 1 now calls for emergency help for abnormal response, injury or breathing difficulty. A helper gets the defibrillator for suspected arrest. Step 5 retains observation after recovery."
+        },
+        {
+          "text": "Step 1, EN/RU text and speech: The breathing check omits opening the airway and the paediatric limit of 10 seconds. RCUK also warns that chest movement without airflow does not establish an open airway.",
+          "resolution": "Step 1 opens the airway and checks airflow and chest movement for no more than the sourced interval. It repeats the airway manoeuvre if the chest moves without airflow."
+        },
+        {
+          "text": "Step 1, EN text and speech: The wording 'or in doubt about breathing' can trigger resuscitation in a responsive person, contradicting the separate responsive abnormal-breathing branch. RCUK requires unresponsiveness for this CPR decision.",
+          "resolution": "The arrest decision now requires no response as well as abnormal or uncertain breathing. Responsive people retain their separate paths."
+        },
+        {
+          "text": "Step 2, EN/RU text and speech: The adult rescue-breath instructions omit the head tilt and explicit airway-opening check before ventilation. St John requires an open airway, and RCUK describes head extension for adults.",
+          "resolution": "Step 2 opens the airway with head tilt and chin lift before ventilation and gives the jaw lift alternative for possible neck injury."
+        },
+        {
+          "text": "Steps 2 and 6, EN/RU text and speech: Both terminal paths give only chest drying instructions for the defibrillator. RCUK requires prompt activation, following device prompts and continuing CPR and AED use until signs of life or professional takeover. These instructions are unavailable here if the CPR continuation is absent.",
+          "resolution": "Both arrest branches now switch on the defibrillator promptly, dry the chest, follow its prompts and continue until signs of life or professional takeover."
+        },
+        {
+          "text": "Steps 2 and 6, EN/RU interface: Without the optional CPR cards, both paths end after directing the user to start compressions, with no compression technique, rate or ongoing ventilation sequence. The supplied sources specify 100–120 compressions per minute and continuing CPR with age- and training-appropriate ratios.",
+          "resolution": "Both arrest branches give hand placement, compression rate, recoil, breath ratios and a compression-only fallback. The child branch distinguishes paediatric training. The detailed continuations remain available."
+        },
+        {
+          "text": "Steps 3 and 4, EN/RU interface: Both paths end after telling the rescuer to start resuscitation if the person deteriorates, with no route to the age-specific initial breaths and compressions. RCUK requires five initial rescue breaths after drowning.",
+          "resolution": "Steps 3 and 4 give initial breaths for deterioration to suspected arrest, avoid repeat attempts and link to adult and child compressions."
+        },
+        {
+          "text": "Step 3, EN/RU speech: The instruction to monitor breathing continuously is reduced to simply watching breathing. RCUK requires continuous checks or at least one check per minute for a child in the recovery position.",
+          "resolution": "Step 3 explicitly requires continuous breathing checks in speech in both languages."
+        },
+        {
+          "text": "Step 5, EN/RU text and speech: The responsive branch does not distinguish reduced responsiveness from full alertness. RCUK recommends the recovery position for reduced responsiveness without CPR indications or trauma.",
+          "resolution": "Step 5 gives the recovery position for reduced alertness with normal breathing when injury is unlikely. It retains neck precautions after trauma."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: The instruction to give five breaths omits the infant-specific airway position, mouth-and-nose seal and chest-rise check. RCUK specifies different techniques for infants and older children, and the explanatory continuation is optional.",
+          "resolution": "Step 6 now distinguishes the infant head position and mouth-and-nose seal from the older child technique and specifies chest rise and fall."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "66252604fbf80aa4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a55f6b1864b2cf19",
+      "findings": [
+        {
+          "text": "Steps 1 and 6, EN/RU text and speech: The instructions tell rescuers to tilt the head before stating the neck-injury exception. Step 6 then explicitly directs head tilt for older children without that exception. RCUK recommends a jaw thrust with the neck in line when spinal injury is suspected, with airway opening taking priority.",
+          "resolution": "Steps 1, 2 and 6 give the jaw lift first for a dive or possible neck injury. Only the alternative permits head tilt. The child airway link also excludes possible neck injury."
+        },
+        {
+          "text": "Steps 2 and 6, EN/RU text and speech: Both terminal CPR paths stop at signs of life without instructions to reassess breathing, monitor for deterioration, resume CPR if needed or leave an attached defibrillator in place. St John Ambulance explicitly covers these actions after resuscitation.",
+          "resolution": "Both arrest branches leave the pads attached and continuously reassess response and breathing after signs of life. They resume resuscitation immediately if response and normal breathing are lost."
+        },
+        {
+          "text": "Step 4, RU speech: The spoken instruction omits continued checks of breathing and responsiveness. Staying nearby alone does not convey the monitoring needed to detect when to start CPR.",
+          "resolution": "Step 4 now directs repeated checks of breathing and response in both the display and speech."
+        },
+        {
+          "text": "Step 5, EN/RU text and speech: The observation branch does not identify persistent or excessive coughing as a reason to seek medical care even when breathing appears normal. The Red Cross explicitly distinguishes this from a brief cough that resolves immediately.",
+          "resolution": "Step 5 now calls for medical care for excessive or persistent coughing even with normal breathing."
+        },
+        {
+          "text": "Step 5, EN/RU text and speech: This terminal branch tells rescuers only to report deterioration. It does not direct them to start CPR if the person becomes unresponsive and stops breathing normally, as required by the adult and paediatric resuscitation guidance.",
+          "resolution": "Step 5 now starts resuscitation if both response and normal breathing are lost. The arrest paths distinguish attempts on land or in a rescue boat from breaths in water and avoid another initial cycle."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a55f6b1864b2cf19",
+      "findings": [
+        {
+          "text": "Step 6, EN and RU, text and speech: the child and baby resuscitation step tells the rescuer to lift the chin and, for an older child, tilt the head back, with no exception for a suspected neck injury. Steps 1 and 2 of the same card do give that exception (lift the jaw without tilting). The RCUK First Aid passage on cervical spinal motion restriction says to suspect neck injury after a dive or fall from a height and to use a jaw thrust that keeps the neck neutral. A rescuer who correctly lifted the jaw in step 1 for a child hurt in a dive is therefore told in step 6 to tilt the head before the initial breaths. Add the jaw-lift exception to step 6 in both languages.",
+          "resolution": "The child and infant branch gives the jaw lift with the neck in line before the alternative head position. The optional child airway link explicitly excludes possible neck injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "275429111576b8de",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU: A lone rescuer without a phone or signal who receives no response to shouting is told to keep watching the unconscious adult. The adult BLS guidance requires leaving briefly to summon emergency help if nobody will come. Step 2 is inaccessible from this branch.",
+          "resolution": "Step 3 applies the adult BLS instruction to summon help quickly and return at once if the rescuer is alone, cannot call and expects no help."
+        },
+        {
+          "text": "Steps 3–5, EN/RU: If breathing deteriorates, the instructions go directly to five rescue breaths without reopening the airway or turning a person in the recovery position onto their back. The paediatric guidance explicitly requires repositioning and reopening the airway when breathing becomes doubtful. The continuations start at compressions, bypassing these actions.",
+          "resolution": "Steps 3 to 5 turn an unresponsive person with abnormal or doubtful breathing onto the back and reopen the airway before ventilation. Neck precautions come first. Only attempts still needed to complete the initial set on land or in a rescue boat remain before compressions."
+        },
+        {
+          "text": "Steps 1 and 5, EN/RU: A responsive person breathing normally but developing very pale, blue or grey lips or skin can reach the observation branch without an emergency call. NHS guidance identifies these colour changes as independent emergency signs in adults and children.",
+          "resolution": "Steps 1 and 5 now call emergency services for very pale, blue or grey lips or skin regardless of apparent breathing."
+        },
+        {
+          "text": "Step 6, EN/RU: When signs of life return without normal breathing, the card directs monitoring and only restarts resuscitation if the child becomes unresponsive again. The linked child CPR instructions require continued rescue breaths while signs of life persist without normal breathing.",
+          "resolution": "Step 6 follows NHS child resuscitation guidance. Continue rescue breaths if clear signs of life return without normal breathing. Resume compressions immediately if those signs stop."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "275429111576b8de",
+      "findings": [
+        {
+          "text": "Steps 2 and 6, English and Russian: both CPR paths end when signs of life return, but say only to leave the pads on and keep rechecking breathing and response. They do not say how to protect the airway of someone who is breathing normally again but not fully alert, and neither step links to recovery-position or back to step 3. St John Ambulance drowning step 6 says to use the recovery position once the person shows signs of becoming responsive and breathes normally, and step 5 warns that vomiting is common. RCUK also advises the recovery position for reduced responsiveness when CPR criteria are not met, except in trauma. Add a brief instruction to use the recovery position if breathing is normal and injury is not suspected, or direct the user to step 3.",
+          "resolution": "Both arrest branches use the recovery position for normal breathing with reduced alertness unless injury is possible. The defibrillator stays attached and monitoring continues."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5f0f7a4f2968d718",
+      "findings": [
+        {
+          "text": "Steps 1–6, EN/RU: The instruction to avoid head tilt after suspected neck injury gives no fallback if jaw thrust fails to open the airway. RCUK explicitly prioritises opening the airway over spinal immobilisation.",
+          "resolution": "All branches state the priority of opening the airway if a jaw lift fails."
+        },
+        {
+          "text": "Steps 3–5, EN/RU: If breathing deteriorates, the instructions require five initial rescue breaths but give no breathing technique. Both CPR continuations start after those attempts, bypassing the infant mouth-and-nose seal and the older child or adult mouth-to-mouth technique required by RCUK and St John Ambulance.",
+          "resolution": "All deterioration branches include the seal, nose position and chest rise."
+        },
+        {
+          "text": "Step 3, EN/RU: An unresponsive child breathing normally has no route to summon help when the rescuer is alone without a phone or signal and nobody responds. The instruction to leave briefly for help applies only to adults, although RCUK requires emergency assistance for any unresponsive child.",
+          "resolution": "When breathing is normal and no help can be summoned, the fallback now covers any age."
+        },
+        {
+          "text": "Step 6, EN/RU: The continuation for initial breaths enters child CPR at step 3, repeating airway assessment and the breathing check already completed in step 1. RCUK calls for five immediate rescue breaths once abnormal breathing is established.",
+          "resolution": "The initial breath link requires an open airway and enters at step 5. It skips the assessment and keeps the breathing technique."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5f0f7a4f2968d718",
+      "findings": [
+        {
+          "text": "Step 2, EN and RU: The step never directly tells the rescuer to give the five initial rescue breaths. It asks whether all {breaths} breaths have already been attempted or are impossible, then only describes technique for 'any remaining breaths' ('Для оставшихся вдохов'). Step 1 sends the rescuer here straight after the breathing check, so usually no breaths have been given. An untrained rescuer may miss that five are due now, or go straight to compressions. RCUK Drowning says that, once on land or in a rescue boat, if the person is unresponsive and not breathing, 'immediately give five rescue breaths, then begin standard CPR'. Steps 3 to 5 state this explicitly as completing {breaths} initial breath attempts in total. Step 2 needs the same direct instruction.",
+          "resolution": "The adult step gives a direct instruction for the total number of breaths, including prior attempts out of water."
+        },
+        {
+          "text": "Step 6, EN and RU: The same problem affects a child or baby. The five initial breaths appear only in a question about whether they were already attempted, followed by 'For any remaining breaths' ('Для оставшихся вдохов'). There is no direct instruction to give five breaths before compressions, although step 1 normally leads here with none given. RCUK Drowning requires five immediate rescue breaths, and the paediatric guideline says 'Give five initial rescue breaths' and then proceed immediately to compressions. State the action directly, keeping the exception for breaths already attempted or impossible.",
+          "resolution": "The child step gives the same explicit instruction before the age-specific technique."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bffbde4e37db662b",
+      "findings": [
+        {
+          "text": "Steps 1, 3–5 (EN/RU): For suspected neck injury, the instructions omit how to turn a face-down person safely when airway access is necessary. RCUK advises getting help to roll the person as a unit while keeping the neck aligned and stable.",
+          "resolution": "If airway access requires a turn, seek help to roll the body as a unit with the neck aligned."
+        },
+        {
+          "text": "Steps 3–5 (EN/RU): If breathing deteriorates and CPR becomes necessary, neither these steps nor their CPR continuations instruct the rescuer to dry the chest quickly before applying AED pads. RCUK specifically requires this after drowning.",
+          "resolution": "All deterioration branches now include drying the chest before attaching pads."
+        },
+        {
+          "text": "Step 5 (EN/RU): The medical-care threshold mentions heavy or persistent coughing but does not clearly cover a new cough after an apparent recovery. The Red Cross advises medical attention for a newly developed cough, even after an initially complete return to normal.",
+          "resolution": "Step 5 includes a new cough after apparent recovery."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bffbde4e37db662b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "944dc0aa249cafca",
+      "findings": [
+        {
+          "text": "Steps 1 and 6, EN/RU: The initial paediatric CPR route never explicitly puts the child or infant on their back. Both continuations skip the positioning instruction in cpr-child step 3. A child found face down without suspected neck injury could remain incorrectly positioned for ventilation and compressions.",
+          "resolution": "The common assessment now places the person on their back with spinal precautions. The child branch repeats the position."
+        },
+        {
+          "text": "Steps 3–6, EN/RU: The instructions direct rescuers to start compressions immediately after the initial breaths without accounting for definite signs of life that emerge during those breaths. The NHS instructs continued rescue breathing without compressions when a child shows definite signs of life but still lacks normal breathing. Step 6 gives this distinction only after directing compressions.",
+          "resolution": "Deterioration and child CPR branches now distinguish clear signs of life without normal breathing at the end of the initial breath attempts."
+        },
+        {
+          "text": "Step 5, EN/RU: A person initially well enough not to require an emergency call can subsequently become unresponsive without normal breathing. The deterioration instructions do not explicitly tell the rescuer to initiate an emergency call, and both CPR continuations bypass their emergency-call steps. RCUK requires immediate emergency activation for unresponsiveness.",
+          "resolution": "The observation path explicitly activates emergency services on deterioration or updates the operator if the call is already in progress."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "944dc0aa249cafca",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b78a9d906b21af44",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech. The instruction to turn every unresponsive person onto their back precedes the airway check. For someone face down with suspected neck injury, RCUK advises checking airway patency first and rolling as a unit only if needed to open the airway. An unnecessary roll risks aggravating the injury.",
+          "resolution": "The assessment now checks the airway first and limits a roll after suspected neck injury to airway access or resuscitation."
+        },
+        {
+          "text": "Steps 4–5, EN/RU text and speech. If a responsive person becomes unresponsive but continues breathing normally, neither deterioration branch directs the rescuer to maintain an open airway. Step 4 also omits the recovery position when trauma is absent. RCUK requires airway protection in this situation, and these terminal steps do not lead to step 3.",
+          "resolution": "The two responsive paths now include airway protection and recovery position with the injury exception on loss of response with normal breathing."
+        },
+        {
+          "text": "Steps 3–6, EN/RU text and continuation labels. The child compression continuation requires only completed or impossible initial breaths and leads directly to compressions. It does not exclude children with definite signs of life but no normal breathing. Steps 3–5 also give the unconditional compression instruction before stating the exception. NHS guidance requires continued rescue breathing in that case.",
+          "resolution": "A child must have no signs of life for the link to compressions. The deterioration paths exclude definite signs of life before instructing compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b78a9d906b21af44",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f969ebf5d6ece0ad",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): Only gasping is explicitly identified as abnormal breathing. RCUK also identifies slow, laboured breathing and panting as signs of cardiac arrest. The normal-breathing choice can therefore lead to recovery positioning instead of CPR.",
+          "resolution": "The assessment now identifies gasping, slow laboured breathing and panting as abnormal."
+        },
+        {
+          "text": "Steps 3–5 (EN/RU, adult CPR continuation): The label requires only that initial breaths were attempted or are impossible. It omits the requirement that the adult be unresponsive and not breathing normally. These continuations are available even when the person is responsive or breathing normally, contrary to RCUK arrest criteria.",
+          "resolution": "Every adult compression label requires no response and no normal breathing."
+        },
+        {
+          "text": "Steps 4–5 (EN/RU, text and speech): If the person becomes unresponsive and needs CPR while the rescuer is alone without a phone or signal, these terminal branches omit when to leave for help. RCUK directs lone rescuers to summon help promptly for adults and after one minute of CPR for children. The CPR continuations bypass the initial calling instructions.",
+          "resolution": "The two responsive paths now cover the lone helper on deterioration with separate timing for an adult and a child."
+        },
+        {
+          "text": "Step 6 (EN/RU, initial-breath continuation): The route to child CPR step 5 proceeds directly from five breath attempts to compressions without checking for clear signs of life. NHS guidance requires continued rescue breathing instead if the child shows definite signs of life but still does not breathe normally. This contradicts the card’s own instruction.",
+          "resolution": "Removed the initial breath shortcut. The child branch provides the technique and the check for signs of life before any compression shortcut."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f969ebf5d6ece0ad",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90c1bccb0a78ee5e",
+      "findings": [
+        {
+          "text": "Steps 3–6, EN/RU, text and speech: The decision between continued rescue breathing and chest compressions depends on clear signs of life without identifying them. NHS includes movement, coughing or normal breathing and excludes gasps and infrequent irregular breaths. The linked child CPR instructions explain this only after the compression decision.",
+          "resolution": "The child path now defines signs of life before the decision and excludes gasps and infrequent irregular breaths."
+        },
+        {
+          "text": "Steps 3–6, EN/RU, text and speech: If a child's chest does not rise during initial rescue breaths, there is no instruction to adjust the airway or remove an easily accessible visible obstruction without a blind finger sweep. RCUK specifies these corrective actions. The continuation starts at child CPR step 7 and bypasses them, risking five ineffective attempts.",
+          "resolution": "The child branch now covers airway adjustment, visible obstructions and the ban on blind sweeps."
+        },
+        {
+          "text": "Steps 4–5, EN/RU, text and speech: A lone rescuer without a phone or signal is told to perform one minute of child CPR before leaving, but the initial rescue breaths are described only after the instruction to return and reassess. This obscures the required sequence of five initial breaths followed by CPR before leaving for help. The child CPR continuation assumes the initial breaths have already been attempted.",
+          "resolution": "A child who deteriorates now follows the same age-specific CPR branch as at first assessment. Initial breaths and compressions come before leaving for help."
+        },
+        {
+          "text": "Steps 4–5, EN/RU, text and speech: After returning from seeking help, the instruction to give five breaths is the alternative to a condition that includes continued unresponsiveness and absent normal breathing. It can therefore direct rescue breaths even if normal breathing has returned. RCUK requires reassessment and CPR only if the person still meets the criteria.",
+          "resolution": "Both age-specific routes now require reassessment on return. The three observation branches do not independently prescribe breaths."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90c1bccb0a78ee5e",
+      "findings": [
+        {
+          "text": "Steps 3, 4 and 5, EN and RU (text and speech): the deterioration branch adds absence of 'clear signs of life' as a condition for compressions in all ages ('without normal breathing or clear signs of life', then 'If still no signs of life, start compressions'). The RCUK adult guideline says to assume cardiac arrest and start CPR in any person who is unresponsive with abnormal breathing, or if there is any doubt. An unresponsive adult who gasps or makes some movement could have compressions withheld, and the next sentence covers rescue breaths only for a child. This also conflicts with step 2, which correctly uses only unresponsiveness and abnormal breathing for adults. Limit the signs-of-life condition to children.",
+          "resolution": "Separate adult and child paths replace the repeated instructions. Adult CPR depends on the response and normal breathing."
+        },
+        {
+          "text": "Steps 3, 4, 5 and 6, EN and RU (text and speech): for children, 'clear signs of life' decides between rescue breaths only and compressions, but the card never defines it. The NHS child source defines it as any movement, coughing or normal breathing, and explicitly excludes abnormal gasps and infrequent, irregular breaths. Step 1 calls gasps abnormal breathing but does not say that they are not a sign of life, so a rescuer could take gasping as a sign of life and withhold compressions. The linked cpr-child explanation is in step 14, while the continuation opens at step 7 and only after the user has already made this decision.",
+          "resolution": "The child path now defines signs of life before the decision and excludes gasps and infrequent irregular breaths."
+        },
+        {
+          "text": "Steps 4 and 5, EN and RU (text and speech): the action order is unsafe for a lone rescuer with a child and no way to call. The text says to give CPR for 1 minute, go for help, return and recheck, and only then gives the five initial breaths and how to deliver them. Read or heard in order, the first minute of CPR has no instruction to begin with the initial breaths. The RCUK drowning and paediatric guidance requires five rescue breaths immediately, followed by compressions, with the 1 minute of CPR completed before leaving. Put the initial breaths and compressions before the instruction to leave for help.",
+          "resolution": "A child who deteriorates now follows the same age-specific CPR branch as at first assessment. Initial breaths and compressions come before leaving for help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5733560665071b49",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU, text and speech): The initial rescue-breath instructions describe covering the mouth and watching the chest but never explicitly tell the rescuer to blow air in. RCUK specifies blowing steadily for about one second until the chest rises. The child CPR continuation begins at step 7, bypassing its ventilation instructions.",
+          "resolution": "Both languages and speech specify a steady breath lasting about one second, just enough to raise the chest."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5733560665071b49",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7d8605d0ae2e462d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7d8605d0ae2e462d",
       "findings": []
     }
   ],

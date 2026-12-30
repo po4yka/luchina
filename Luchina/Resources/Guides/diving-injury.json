@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -41,7 +41,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "spine": {
@@ -50,7 +50,7 @@
       "url": "https://www.sja.org.uk/first-aid-advice/spinal-injury/",
       "region": "GB",
       "published": "2025-04-28",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -60,11 +60,17 @@
       "unit": "count",
       "source": "rcuk",
       "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
     }
   },
   "title": {
     "en": "Head or neck injury after a dive",
-    "ru": "Удар головой при нырянии"
+    "ru": "Травма головы или шеи при нырянии"
   },
   "scope": {
     "en": "Someone hit their head or may have injured their neck diving into water.",
@@ -109,12 +115,12 @@
     },
     {
       "text": {
-        "en": "Once out, check response and breathing immediately. An open airway comes first. If face down and you need to open the airway, roll the person onto their back as a unit, with help if possible. Keep the neck in line with the body. If there is no response and no normal breathing, start CPR now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now. Gasps are abnormal.",
-        "ru": "Вне воды сразу проверьте реакцию и дыхание. Важнее всего освободить дыхательные пути. Если для этого нужно повернуть человека с живота на спину, поворачивайте всё тело вместе, по возможности с помощниками. Держите шею на одной линии с туловищем. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия. Судорожные вздохи не норма."
+        "en": "Out of the water, check response. If unresponsive, open the airway. If this requires turning them face up, roll the whole body together, with help if possible. Keep the neck in line. If unresponsive, gently lift the lower jaw at its angles without tilting the neck. The airway comes first. Look, listen and feel for breathing for up to {check} seconds. Gasps or doubt mean abnormal breathing. No response and no normal breathing? Start resuscitation now. Send a helper for a defibrillator. If initial breaths were already attempted on land or in a rescue boat, are impossible or the adult did not drown, start compressions now. Otherwise give {breaths} initial breaths, then start compressions. This applies to children and babies even without drowning.",
+        "ru": "Вне воды проверьте реакцию. Если её нет, откройте дыхательные пути. Если для этого нужен поворот с живота на спину, поворачивайте всё тело вместе, лучше с помощниками. Держите шею на одной линии с туловищем. При отсутствии реакции осторожно приподнимите нижнюю челюсть пальцами за углы, не запрокидывая голову. Дыхательные пути важнее всего. Проверяйте движения груди и поток воздуха на слух и щекой не дольше {check} секунд. При судорожных вздохах или сомнениях считайте дыхание ненормальным. Нет реакции и нормального дыхания — сразу начинайте реанимацию. Пошлите помощника за дефибриллятором. Сразу переходите к нажатиям, если начальные вдохи уже пробовали на суше или в лодке, они невозможны либо у взрослого не было утопления. Иначе сделайте {breaths} начальных вдохов и сразу начинайте нажатия. Детям и младенцам начальные вдохи нужны и без утопления."
       },
       "speech": {
-        "en": "Out of the water, check response and breathing. The airway comes first. If face down and the airway is blocked, roll onto the back as a unit with help if possible. Keep the neck in line. Gasps are abnormal. No response and no normal breathing, start resuscitation now. After drowning, give {breaths} initial rescue breaths if able, then compress the chest. If already attempted or impossible, start compressions now.",
-        "ru": "Вне воды проверьте реакцию и дыхание. Дыхательные пути важнее всего. Если для дыхания нужно повернуть с живота на спину, поворачивайте всё тело вместе, лучше с помощниками. Шея на одной линии с телом. Судорожные вздохи не норма. Нет реакции и нормального дыхания — сразу начинайте реанимацию. После утопления по возможности сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Если уже пробовали или не можете сделать вдохи, сразу начинайте нажатия."
+        "en": "Out of the water, check response. If unresponsive, open the airway. If this requires turning them face up, roll the whole body together, with help if possible. Keep the neck in line. If unresponsive, gently lift the lower jaw at its angles without tilting the neck. The airway comes first. Look, listen and feel for breathing for up to {check} seconds. Gasps or doubt mean abnormal breathing. No response and no normal breathing? Start resuscitation now. Send a helper for a defibrillator. If initial breaths were already attempted on land or in a rescue boat, are impossible or the adult did not drown, start compressions now. Otherwise give {breaths} initial breaths, then start compressions. This applies to children and babies even without drowning.",
+        "ru": "Вне воды проверьте реакцию. Если её нет, откройте дыхательные пути. Если для этого нужен поворот с живота на спину, поворачивайте всё тело вместе, лучше с помощниками. Держите шею на одной линии с туловищем. При отсутствии реакции осторожно приподнимите нижнюю челюсть пальцами за углы, не запрокидывая голову. Дыхательные пути важнее всего. Проверяйте движения груди и поток воздуха на слух и щекой не дольше {check} секунд. При судорожных вздохах или сомнениях считайте дыхание ненормальным. Нет реакции и нормального дыхания — сразу начинайте реанимацию. Пошлите помощника за дефибриллятором. Сразу переходите к нажатиям, если начальные вдохи уже пробовали на суше или в лодке, они невозможны либо у взрослого не было утопления. Иначе сделайте {breaths} начальных вдохов и сразу начинайте нажатия. Детям и младенцам начальные вдохи нужны и без утопления."
       },
       "support": [
         {
@@ -139,7 +145,9 @@
         }
       ],
       "links": [
-        "after-drowning"
+        "after-drowning",
+        "cpr-adult",
+        "cpr-child"
       ]
     },
     {

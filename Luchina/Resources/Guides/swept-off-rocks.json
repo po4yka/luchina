@@ -61,12 +61,12 @@
   "steps": [
     {
       "text": {
-        "en": "If a wave sweeps you in, stay afloat. If you are gasping, float on your back and control your breathing. When you can swim, move away from the rocks. If you are on shore, call for rescue now. Do not jump in.",
-        "ru": "Если вас смыло, удерживайтесь на поверхности. Если перехватило дыхание, лягте на спину и выровняйте его. Как только сможете плыть, отплывите от скал. Если вы на берегу, сразу вызывайте спасателей. Не прыгайте в воду."
+        "en": "If a wave sweeps you in, stay afloat. If you are gasping, float on your back and control your breathing. When you can swim, move away from the rocks. If you are on shore, call for rescue now. Stay out of the water.",
+        "ru": "Если вас смыло, удерживайтесь на поверхности. Если перехватило дыхание, лягте на спину и выровняйте его. Как только сможете плыть, отплывите от скал. Если вы на берегу, сразу вызывайте спасателей. Не входите в воду."
       },
       "speech": {
-        "en": "If you are in the sea, stay afloat. If gasping, float on your back and control your breathing. Swim away from the rocks as soon as you can. From shore, call for rescue now. Do not jump in.",
-        "ru": "Если вы в море, держитесь на воде. Если дыхание сбилось, лягте на спину и выровняйте его. Как только сможете, отплывите от скал. С берега немедленно вызывайте спасателей. Не прыгайте в воду."
+        "en": "If you are in the sea, stay afloat. If gasping, float on your back and control your breathing. Swim away from the rocks as soon as you can. From shore, call for rescue now. Stay out of the water.",
+        "ru": "Если вы в море, держитесь на воде. Если дыхание сбилось, лягте на спину и выровняйте его. Как только сможете, отплывите от скал. С берега немедленно вызывайте спасателей. Не входите в воду."
       },
       "support": [
         {
@@ -76,6 +76,10 @@
         {
           "source": "rnliwater",
           "passage": "Float to Live"
+        },
+        {
+          "source": "scot",
+          "passage": "Do not enter the water yourself"
         }
       ],
       "choices": [
@@ -97,8 +101,8 @@
     },
     {
       "text": {
-        "en": "Look for a safe place to get ashore. If you cannot reach one, float clear of the rocks and call for help.",
-        "ru": "Ищите безопасное место для выхода на берег. Если до него не добраться, держитесь на воде вдали от скал и зовите на помощь."
+        "en": "Look for a safe place to get ashore. If you cannot reach one, float clear of the rocks and call for help. Once ashore, call emergency services if nobody has called yet. Wait for them and get a medical check even if you feel well.",
+        "ru": "Ищите безопасное место для выхода на берег. Если до него не добраться, держитесь на воде вдали от скал и зовите на помощь. На берегу вызовите экстренную помощь, если её ещё не вызвали. Дождитесь помощи и пройдите медицинский осмотр, даже если чувствуете себя хорошо."
       },
       "support": [
         {
@@ -108,6 +112,14 @@
         {
           "source": "rnliwater",
           "passage": "Float to Live"
+        },
+        {
+          "source": "scot",
+          "passage": "Medical assessment after being in the water, even if the person feels well"
+        },
+        {
+          "source": "scot",
+          "passage": "Call 999, immediate call to emergency services"
         }
       ],
       "end": true,
@@ -117,8 +129,8 @@
     },
     {
       "text": {
-        "en": "From a safe place on shore, tell rescuers where the person is. Throw a lifebuoy or something else that floats if you can do so safely. Stay clear of the waves.",
-        "ru": "Из безопасного места на берегу сообщите спасателям, где человек. Если можете без риска, бросьте ему спасательный круг или другой плавучий предмет. Стойте там, куда не достают волны."
+        "en": "Stay out of the water and clear of the waves. Tell rescuers where the person is. Shout to them to float on their back with arms and legs spread and swim away from the rocks as soon as they can. Keep watching them as you look for a lifebuoy or other floating object. Throw it if safe. Once ashore, they should wait for emergency services and get a medical check even if they feel well.",
+        "ru": "Не входите в воду. Стойте вне досягаемости волн. Сообщите спасателям, где человек. Крикните ему, чтобы он лёг на спину, раскинул руки и ноги и оставался на плаву, а как только сможет плыть, отплыл от скал. Ищите спасательный круг или другой плавучий предмет, не теряя человека из виду. Бросьте ему этот предмет, если это безопасно. На берегу человеку нужно дождаться экстренной помощи и пройти медицинский осмотр, даже если он чувствует себя хорошо."
       },
       "support": [
         {
@@ -128,6 +140,18 @@
         {
           "source": "scot",
           "passage": "Call for emergency services"
+        },
+        {
+          "source": "scot",
+          "passage": "Use your voice to tell the person to roll onto their back and float"
+        },
+        {
+          "source": "wa",
+          "passage": "Rock fishing, swim away from the rocks"
+        },
+        {
+          "source": "scot",
+          "passage": "Maintain visual contact when looking for equipment and wait for medical assessment"
         }
       ],
       "end": true,

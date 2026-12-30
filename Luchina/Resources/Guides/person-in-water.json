@@ -105,6 +105,18 @@
       "unit": "count",
       "source": "rcuk",
       "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "look for signs of life for no longer than 10 s"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "pls",
+      "quote": "CPR for 1 min"
     }
   },
   "title": {
@@ -122,12 +134,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay out of the water. Alert a lifeguard. Call emergency services now. Give your exact location. Watch the person. If you cannot call, shout and send someone for help. If no one responds, go for help.",
-        "ru": "Не входите в воду. Позовите спасателя. Сразу вызовите экстренную помощь. Назовите точное место. Следите за человеком. Нет связи — кричите и пошлите кого-нибудь за помощью. Если никто не откликается, сходите за помощью."
-      },
-      "speech": {
-        "en": "Stay out of the water. Alert a lifeguard. Call emergency services now. Give your exact location. Watch the person. If you cannot call, shout and send someone for help. If no one responds, go for help.",
-        "ru": "Не входите в воду. Позовите спасателя. Сразу вызовите экстренную помощь. Назовите точное место. Следите за человеком. Нет связи — кричите и пошлите кого-нибудь за помощью. Если никто не откликается, сходите за помощью."
+        "en": "Stay out of the water. Alert a lifeguard. Call emergency services now. Use speakerphone if possible. Give your exact location. Watch the person. Shout to them. No response? Tell the operator at once. Stay on land, keep watching and follow their instructions. If they disappear, watch and point to the last place you saw them. If you cannot call, shout and send someone for help. If nobody answers and the person is still in the water, go for help.",
+        "ru": "Не входите в воду. Позовите спасателя. Сразу вызовите экстренную помощь. По возможности включите громкую связь. Назовите точное место. Следите за человеком. Окликните человека. Нет реакции — сразу сообщите оператору. Оставайтесь на берегу, следите за человеком и выполняйте указания оператора. Если человек скрылся, смотрите и указывайте туда, где видели его в последний раз. Нет связи — кричите и пошлите кого-нибудь за помощью. Если никто не откликается, а человек ещё в воде, сходите за помощью."
       },
       "support": [
         {
@@ -145,12 +153,16 @@
         {
           "source": "abls",
           "passage": "Alerting the emergency services"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, responsive person"
         }
       ],
       "choices": [
         {
           "label": {
-            "en": "I see the person in the water",
+            "en": "I can see them in the water",
             "ru": "Вижу человека в воде"
           },
           "step": 2
@@ -165,9 +177,9 @@
         {
           "label": {
             "en": "They are out of the water",
-            "ru": "Человека уже достали"
+            "ru": "Человек уже вне воды"
           },
-          "guide": "after-drowning"
+          "step": 6
         },
         {
           "label": {
@@ -180,12 +192,8 @@
     },
     {
       "text": {
-        "en": "Shout, “Float on your back. Spread your arms and legs. Control your breathing.” Once calm, ask them to stand or swim towards you only if safe. They may be silent or unable to grip. If they disappear, point to the last spot.",
-        "ru": "Крикните, чтобы человек лёг на спину, раскинул руки и ноги и выровнял дыхание. Затем, только если безопасно, попросите встать или плыть к вам. Человек может не суметь крикнуть или ухватиться. Если он скрылся, показывайте, где его видели."
-      },
-      "speech": {
-        "en": "Shout, “Float on your back. Spread your arms and legs. Control your breathing.” Once calm, ask them to stand or swim towards you only if safe. They may be silent or unable to grip. If they disappear, point to the last spot.",
-        "ru": "Крикните, чтобы человек лёг на спину, раскинул руки и ноги и выровнял дыхание. Затем, только если безопасно, попросите встать или плыть к вам. Человек может не суметь крикнуть или ухватиться. Если он скрылся, показывайте, где его видели."
+        "en": "Shout, “Float on your back. Spread your arms and legs. Control your breathing.” In a rip current tell them, “Do not fight it. Stand and wade to shore if you can. Otherwise swim parallel to shore until free, if able. Then head for shore.” In calm water, ask them to come towards you only when calm and safe. They may be silent or unable to grip. If they disappear, point to the last spot.",
+        "ru": "Крикните «Лягте на спину. Раскиньте руки и ноги. Выровняйте дыхание». При отбойном течении крикните «Не плывите против течения. Если можете, встаньте и выйдите на берег пешком. Иначе, если есть силы, плывите вдоль берега до выхода из течения, потом к берегу». В спокойной воде зовите к себе, только когда человек успокоился и путь безопасен. Он может не отвечать или не удержать шест. Если скрылся, укажите место."
       },
       "support": [
         {
@@ -203,6 +211,10 @@
         {
           "source": "lfb",
           "passage": "Another person or pet needs rescuing from the water"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Rip currents"
         }
       ],
       "choices": [
@@ -219,6 +231,13 @@
             "ru": "Не дотянуться или не удержать шест"
           },
           "step": 4
+        },
+        {
+          "label": {
+            "en": "They reached the bank",
+            "ru": "Человек добрался до берега"
+          },
+          "step": 6
         }
       ],
       "links": [
@@ -228,12 +247,12 @@
     },
     {
       "text": {
-        "en": "Lie down or crouch on solid ground. Extend a pole or branch. Pull only when they grip it. Let go as soon as you feel a pull towards the water. Wait for help before lifting them out.",
-        "ru": "Лягте или присядьте на твёрдом берегу. Протяните шест или ветку. Тяните, только если человек ухватился. Сразу отпустите, как только вас потянет к воде. Для подъёма из воды дождитесь помощи."
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Extend a pole or branch. Pull only when they grip it. Let go as soon as you feel a pull towards the water. Wait for help before lifting them out.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Протяните шест или ветку. Тяните, только если человек ухватился. Сразу отпустите, как только вас потянет к воде. Для подъёма из воды дождитесь помощи."
       },
       "speech": {
-        "en": "Lie down or crouch on solid ground. Extend a pole or branch. Pull only when they grip it. Let go as soon as you feel a pull towards the water. Wait for help before lifting them out.",
-        "ru": "Лягте или присядьте на твёрдом берегу. Протяните шест или ветку. Тяните, только если человек ухватился. Сразу отпустите, как только вас потянет к воде. Для подъёма из воды дождитесь помощи."
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Extend a pole or branch. Pull only when they grip it. Let go as soon as you feel a pull towards the water. Wait for help before lifting them out.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Протяните шест или ветку. Тяните, только если человек ухватился. Сразу отпустите, как только вас потянет к воде. Для подъёма из воды дождитесь помощи."
       },
       "support": [
         {
@@ -259,8 +278,8 @@
         },
         {
           "label": {
-            "en": "Out of reach or cannot grip",
-            "ru": "Не дотянуться или не удержать шест"
+            "en": "A pole did not work or is unsafe",
+            "ru": "Шест не помог или это опасно"
           },
           "step": 4
         }
@@ -287,12 +306,12 @@
     },
     {
       "text": {
-        "en": "Lie down or crouch on the bank. Pull the rope only when both grips are firm. Let go as soon as you feel a pull towards the water. Help them float. Wait for help before lifting. Report any loss of response to the operator immediately.",
-        "ru": "Лягте или присядьте на берегу. Тяните, когда оба крепко держите верёвку. Сразу отпустите, как только вас потянет к воде. Подайте плавучий предмет. Для подъёма дождитесь помощи. Если человек перестал реагировать, сразу сообщите оператору."
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Pull the rope only when both grips are firm. Let go as soon as you feel a pull towards the water. Help them float. Wait for help before lifting. Report any loss of response to the operator immediately.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Тяните, только если и вы, и человек в воде крепко держитесь за верёвку. Сразу отпустите, как только вас потянет к воде. Подайте плавучий предмет. Для подъёма дождитесь помощи. Если человек перестал реагировать, сразу сообщите оператору."
       },
       "speech": {
-        "en": "Lie down or crouch on the bank. Pull the rope only when both grips are firm. Let go as soon as you feel a pull towards the water. Help them float. Wait for help before lifting. Report any loss of response to the operator immediately.",
-        "ru": "Лягте или присядьте на берегу. Тяните, когда оба крепко держите верёвку. Сразу отпустите, как только вас потянет к воде. Подайте плавучий предмет. Для подъёма дождитесь помощи. Если человек перестал реагировать, сразу сообщите оператору."
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Pull the rope only when both grips are firm. Let go as soon as you feel a pull towards the water. Help them float. Wait for help before lifting. Report any loss of response to the operator immediately.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Тяните, только если и вы, и человек в воде крепко держитесь за верёвку. Сразу отпустите, как только вас потянет к воде. Подайте плавучий предмет. Для подъёма дождитесь помощи. Если человек перестал реагировать, сразу сообщите оператору."
       },
       "support": [
         {
@@ -319,12 +338,8 @@
     },
     {
       "text": {
-        "en": "Once out, check response and breathing. No response and no normal breathing? Open the airway. Give {breaths} initial rescue breaths, then chest compressions. Already attempted or unable? Compress now. Dry the chest before using a defibrillator. If unresponsive but breathing normally, keep the airway open. Use the recovery position unless injury is possible. Monitor breathing. Get medical advice after any breathing difficulty, even if it stopped.",
-        "ru": "Вне воды проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Откройте дыхательные пути. Сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Уже пробовали или не можете — сразу нажимайте. Перед применением дефибриллятора вытрите грудь. Нет реакции, но дыхание нормальное — следите за проходимостью дыхательных путей. Если травма исключена, поверните на бок. Следите за дыханием. Если дыхание нарушалось, нужна медицинская помощь даже после улучшения."
-      },
-      "speech": {
-        "en": "Once out, check response and breathing. No response and no normal breathing? Open the airway. Give {breaths} initial rescue breaths, then chest compressions. Already attempted or unable? Compress now. Dry the chest before using a defibrillator. If unresponsive but breathing normally, keep the airway open. Use the recovery position unless injury is possible. Monitor breathing. Get medical advice after any breathing difficulty, even if it stopped.",
-        "ru": "Вне воды проверьте реакцию и дыхание. Нет реакции и нормального дыхания? Откройте дыхательные пути. Сделайте {breaths} начальных вдохов, затем нажимайте на грудь. Уже пробовали или не можете — сразу нажимайте. Перед применением дефибриллятора вытрите грудь. Нет реакции, но дыхание нормальное — следите за проходимостью дыхательных путей. Если травма исключена, поверните на бок. Следите за дыханием. Если дыхание нарушалось, нужна медицинская помощь даже после улучшения."
+        "en": "On land, check for a response. No response? Open the airway. Look, listen and feel for normal breathing for up to {check} seconds. Gasps or doubt count as abnormal. Alone, unable to call and no one coming? For a child or baby needing CPR, give CPR for {alone} minute before going for help. Otherwise get help immediately. Return and recheck. No response and no normal breathing? If unable to give breaths or the full initial set was attempted on land or in a rescue boat, start chest compressions now. Otherwise give a total of {breaths} initial breaths on land or in a rescue boat, watching for chest rise. Then start compressions if still unresponsive and not breathing normally. Continue CPR with breaths if possible until signs of life or help takes over. Once help is on the way, stay and follow the operator. Send someone for a defibrillator. Dry the chest and follow its prompts. If they vomit, turn to the side, clear the airway, recheck breathing and resume CPR if needed. With normal breathing, keep the airway open and monitor. Only if breathing normally, not fully alert and no injury suspected, turn onto the side. Shelter from wind, gently replace wet clothes if possible and insulate above and below. Get medical advice after drowning even if they seem well.",
+        "ru": "На суше проверьте реакцию. Нет реакции — откройте дыхательные пути. До {check} секунд смотрите на грудь, слушайте и ощущайте дыхание. Судорожные вздохи или сомнения — дыхание не в норме. Вы одни, связи нет и никто не идёт? Если ребёнку или младенцу нужна реанимация, проводите её {alone} минуту, затем идите за помощью. В остальных случаях идите за помощью сразу. Вернитесь и проверьте снова. Нет реакции и нормального дыхания? Если вдохи невозможны или всю начальную серию на суше или в спасательной лодке уже пробовали сделать, сразу нажимайте на грудь. Иначе сделайте на суше или в спасательной лодке в общей сложности {breaths} начальных вдохов, следя за подъёмом груди. Затем сразу нажимайте, если по-прежнему нет реакции и нормального дыхания. Продолжайте реанимацию, по возможности со вдохами, до признаков жизни или смены спасателями. После вызова оставайтесь рядом и слушайте оператора. Пошлите кого-нибудь за дефибриллятором. Вытрите грудь и следуйте его подсказкам. При рвоте поверните на бок, очистите дыхательные пути, проверьте дыхание и при необходимости возобновите реанимацию. Дыхание нормальное — следите за ним и держите дыхательные пути открытыми. Если сознание нарушено, поверните на бок только при нормальном дыхании и без подозрения на травму. Защитите от ветра, по возможности осторожно смените мокрую одежду, утеплите сверху и снизу. После утопления нужна медицинская помощь даже при хорошем самочувствии."
       },
       "support": [
         {
@@ -354,6 +369,18 @@
         {
           "source": "abls",
           "passage": "Role of ambulance service 999 call handlers"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the emergency services when alone without a phone"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, single rescuer without a mobile phone"
         }
       ],
       "links": [

@@ -1,5 +1,5 @@
 {
-  "content": "54506166ff69bd64",
+  "content": "12b0d68c50ef54b9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -7,6 +7,193 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "54506166ff69bd64",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54506166ff69bd64",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU: the instruction to leave the spine in place is limited to suspected stonefish stings. The Healthdirect passage applies it to fish and stingray injuries generally, unless the ambulance operator says to remove it. The card's scope includes fish spines and stingrays, so users with those injuries are not warned against pulling the spine out.",
+          "resolution": "ANZCOR section 3 covers embedded fish and stingray spines. Step 3 tells the rescuer to leave them in place. The full Healthdirect page limits the dispatcher exception to stonefish."
+        },
+        {
+          "text": "Step 3, EN and RU: a stingray sting is not listed as a reason for urgent medical help in its own right. The NHS passage lists being stung by a stingray separately from severe pain, sensitive sites and tropical locations. A stingray injury outside the tropics without the card's other triggers would be under-triaged.",
+          "resolution": "Step 1 calls for an ambulance for any stingray injury under ANZCOR section 3. Step 3 also lists stingray injury on its own."
+        },
+        {
+          "text": "Steps 1 to 3, EN and RU, text and speech where supplied: the card never says to watch breathing and response or to start CPR if cardiac arrest occurs. ANZCOR calls watching for cardiac arrest and treating it with CPR the most important part of first aid for a potentially fatal jellyfish sting. Links to CPR cards do not replace this instruction and are not spoken.",
+          "resolution": "Step 1 now directs the rescuer to monitor breathing and response and to call an ambulance and start resuscitation for an unresponsive person without normal breathing."
+        },
+        {
+          "text": "Step 2, EN and RU: the card warns against touching tentacles with bare hands but never says to remove them. ANZCOR and Healthdirect both include tentacle removal, in tropical and non-tropical care. The card also omits the seawater rinse for non-tropical stings and ANZCOR's warning not to use fresh water.",
+          "resolution": "Step 2 covers removal of tentacles, seawater outside the tropics, the fresh water warning and local advice for tropical species. It excludes vinegar for bluebottles."
+        },
+        {
+          "text": "Step 1, EN and RU, text and speech: chest pain, seizures, severe bleeding and vomiting are listed as ambulance triggers, but none appears in the supplied marine passages. The NHS excerpt supports difficulty breathing, severe swelling, and lightheadedness or loss of consciousness. This is an evidence gap in the supplied material, not proof that the triggers are wrong.",
+          "resolution": "The complete NHS emergency list confirms chest pain, seizures, severe bleeding and vomiting. The new source extract includes these entries."
+        },
+        {
+          "text": "Step 3, RU: \"при любом таком контакте в тропиках\" is ambiguous because \"таком\" can refer back to the listed injuries near the eyes or in the mouth or throat. The English and the NHS passage mean any sea creature sting in a tropical country. The Russian should say this explicitly.",
+          "resolution": "Step 3 now states in both languages that any sea creature sting in a tropical country needs medical attention."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2075302833fc064d",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU text and speech: The emergency symptom instructions omit immediate use of an available adrenaline autoinjector for suspected anaphylaxis. Healthdirect specifies using it before calling an ambulance. An optional allergy link does not preserve that action order.",
+          "resolution": "For suspected anaphylaxis step 1 now uses an available adrenaline auto-injector immediately before the ambulance call."
+        },
+        {
+          "text": "Steps 1–2, EN/RU text and speech: The geographical split omits ANZCOR's warning that potentially lethal jellyfish also occur in subtropical and occasionally temperate waters. An unidentified sting outside the tropics is routed to routine rinsing without the source's precaution to assume potentially fatal envenomation, maintain close observation and expedite definitive care.",
+          "resolution": "Step 2 warns of potentially fatal stings even outside the tropics and directs close observation and emergency care when identification is uncertain."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: For fish or stingray injuries, hospital care is limited to deep wounds or severe pain that persists. Healthdirect advises hospital care for a deep wound or marked pain without requiring persistence.",
+          "resolution": "Step 3 now calls for hospital care for a deep wound or severe pain without waiting for the pain to persist."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: The card omits the NHS warning to seek medical advice for fever or a wound that fails to improve after a sea creature sting while travelling abroad.",
+          "resolution": "Step 3 adds medical care for fever or a wound that fails to improve after a sting abroad."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2075302833fc064d",
+      "findings": [
+        {
+          "text": "Step 2, English and Russian (text, also used as speech): in the tropics, both tentacle removal and vinegar wait for local emergency advice. For tropical Australia the supplied sources give these as direct first aid. Healthdirect says to remove any tentacles, pour vinegar on the sting site and go to hospital. ANZCOR says to consider dousing with vinegar for 30 seconds for potentially lethal species (not bluebottles), then remove remaining tentacles, and notes that picking them off is not harmful to the rescuer. Species differences support caution elsewhere, but step 1 already has a tropical Australia branch, and step 2 gives that group no direct action, which may delay treatment of a possible box jellyfish sting.",
+          "resolution": "Step 2 applies the ANZCOR sequence in tropical Australia for a potentially lethal jellyfish. It gives the sourced vinegar interval before tentacle removal, an alternative without vinegar and a bluebottle exclusion."
+        },
+        {
+          "text": "Step 3, English and Russian (text, also used as speech): the urgent-care trigger is limited to a sting 'in the mouth or throat' ('во рту или горле'). The NHS passage says 'on your mouth or throat or near your eyes'. The card wording can exclude stings on the lips or the outside of the throat, so it narrows an urgent criterion.",
+          "resolution": "Step 3 explicitly includes lips and the areas in and around the mouth and throat in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "30b6defb9a67439d",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU text and speech fallback: The vinegar instruction omits the household-strength qualification in ANZCOR's recommendation. The duration alone does not identify the preparation to use.",
+          "resolution": "Step 2 specifies household vinegar for the tropical Australian indication. The bluebottle exclusion comes first."
+        },
+        {
+          "text": "Step 2, EN/RU text and speech fallback: The card omits hot-water treatment for confirmed non-tropical jellyfish stings. Healthdirect specifies it after seawater rinsing and tentacle removal. ANZCOR's warning about potentially lethal species makes the species distinction important.",
+          "resolution": "Step 2 adds the Healthdirect limb soak after seawater and tentacle removal for confirmed non-tropical species only. Both the temperature and duration come from Healthdirect. The step warns against burns."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech fallback: The instruction to go to hospital omits the NHS warning against driving yourself to emergency care. The NHS advises having someone else drive or calling an ambulance.",
+          "resolution": "Step 3 tells the person not to drive to hospital and to ask for a driver or an ambulance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "30b6defb9a67439d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cf5d73d630d8da1e",
+      "findings": [
+        {
+          "text": "Steps 1–2, EN/RU: A known potentially lethal jellyfish sting outside tropical Australia can receive only local medical advice if severe symptoms have not yet appeared. The emergency-care instruction is conditional on uncertainty. ANZCOR calls for expedited definitive care and close observation whenever a potentially lethal sting is possible, including in temperate waters.",
+          "resolution": "Steps 1 and 2 call an ambulance immediately for a potentially lethal or unidentified jellyfish sting anywhere, with close observation even outside the tropics."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cf5d73d630d8da1e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ee1eba5d397261d9",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU: Offering private transport for a deep wound or severe pain conflicts with step 1 for fish-spine and stingray injuries. ANZCOR specifies ambulance transport for these injuries.",
+          "resolution": "The hospital route now requires ambulance transport for fish spine and stingray injuries."
+        },
+        {
+          "text": "Step 3, EN/RU: The instruction to seek care for fever or a wound that fails to improve after a sting abroad omits the NHS requirement for urgent assessment.",
+          "resolution": "The last sentence explicitly requires urgent assessment in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ee1eba5d397261d9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8fb29356cf431033",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): The hot-water instruction requires a confirmed non-tropical sting but does not explicitly exclude potentially lethal species. ANZCOR reports that dangerous species can occur in temperate waters and warns that heat may increase venom absorption or distribution. Restrict the heat instruction to clearly identified harmless species or bluebottles.",
+          "resolution": "The heat option applies only to a confirmed bluebottle sting. Unknown or potentially lethal species are explicitly excluded."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8fb29356cf431033",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "12b0d68c50ef54b9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "12b0d68c50ef54b9",
       "findings": []
     }
   ],

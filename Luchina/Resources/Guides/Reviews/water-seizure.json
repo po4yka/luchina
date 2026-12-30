@@ -1,5 +1,5 @@
 {
-  "content": "ffc0d7a9fc39f6d1",
+  "content": "3577a7c54766ff38",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -20,6 +20,101 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "ffc0d7a9fc39f6d1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ffc0d7a9fc39f6d1",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU, text and speech: for a person breathing normally after the seizure, the card says only to keep the airway open, cover them and stay. The cited Epilepsy Action passage says to put the person in the recovery position once out of the water, and RCUK advises it for reduced responsiveness without trauma. The action appears only as a link and is never spoken. It should be stated, with the trauma exception.",
+          "resolution": "Step 3 gives the recovery position for reduced responsiveness with normal breathing and no suspected injury, both on screen and in speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "100aa58b4fed383f",
+      "findings": [
+        {
+          "text": "Step 1, RU title, scope and text: 'Судороги' and 'судорожный приступ' narrow the card to convulsive seizures. Epilepsy Action also covers absence and focal seizures in water, and CDC advises emergency assistance for any seizure in water.",
+          "resolution": "The Russian title, scope and first step cover seizures without convulsions and episodes that have ended."
+        },
+        {
+          "text": "Steps 1–2, EN/RU text and speech: The card omits guiding the person away from deep water or moving them to shallow water when safely possible. Epilepsy Action includes this protective action for both convulsive and nonconvulsive seizures.",
+          "resolution": "Step 1 now guides the person to shallow water only if safe, without asking the rescuer to enter the water."
+        },
+        {
+          "text": "Step 2, EN/RU text and speech: The emergency medicine instruction follows seizure cessation and extraction, which can imply waiting until the seizure ends. Epilepsy Action includes prescribed emergency medicine when needed before extraction, and the NHS makes timing dependent on the agreed care plan.",
+          "resolution": "Step 2 puts prescribed emergency medicine at the time in the personal plan, before the extraction instruction, and requires training."
+        },
+        {
+          "text": "Step 2, EN/RU text and speech: There is no instruction to time the seizure. CDC specifically recommends timing it to identify a seizure lasting longer than five minutes, even though a water seizure already warrants an emergency call.",
+          "resolution": "Step 1 now tells the rescuer to time the seizure. The emergency call is immediate for any seizure in water."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: The breathing assessment omits airway opening, the paediatric 10-second limit and the instruction to treat uncertain breathing as abnormal. These omissions can delay CPR after seizure-like activity at cardiac arrest onset.",
+          "resolution": "Step 3 opens the airway before checking airflow and chest movement for the sourced interval and treats doubt as abnormal breathing."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: The recovery-position instruction is conditional only on alertness and injury risk in its own sentence. It can be applied to an unresponsive person with gasping. RCUK expressly excludes agonal breathing and anyone meeting CPR criteria.",
+          "resolution": "The recovery position now explicitly requires normal breathing, reduced alertness and no suspected injury in the same instruction."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: The cardiac-arrest instructions omit obtaining and using an AED, including quickly drying the chest and following device prompts, as required by RCUK drowning guidance.",
+          "resolution": "Step 3 sends a helper for a defibrillator and gives immediate activation, chest drying and device prompts."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "100aa58b4fed383f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2bbd6f1f33f2d32d",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU text and speech: The prohibitions on restraint, putting objects in the mouth and giving mouth-to-mouth breaths are limited to convulsions. The card explicitly covers seizures without shaking, and the CDC applies these precautions throughout a seizure.",
+          "resolution": "Step 2 applies the precautions against restraint, objects in the mouth and mouth-to-mouth breaths throughout any seizure, with or without convulsions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2bbd6f1f33f2d32d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3577a7c54766ff38",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3577a7c54766ff38",
       "findings": []
     }
   ],

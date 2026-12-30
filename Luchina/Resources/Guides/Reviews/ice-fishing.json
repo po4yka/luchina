@@ -1,5 +1,5 @@
 {
-  "content": "cfce73222284d0e2",
+  "content": "c4557df8b5006904",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -20,6 +20,115 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "cfce73222284d0e2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cfce73222284d0e2",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU: The card tells the reader to measure ice thickness as they go but gives no minimum and no instruction to turn back if the ice is too thin or the chisel breaks through. The cited Minnesota DNR news release says to avoid walking out until there is at least 4 inches of new, clear ice, the minimum thickness for walking. Without that limit the measurement cannot guide a decision. State it as a necessary minimum, not proof of safety, and tell the reader to go back if the ice is thinner or the chisel goes through.",
+          "resolution": "The Minnesota figure is for new clear ice and is not a global limit. The guide now requires local criteria and a retreat when the route fails a check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d19b221a4b19b403",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU: The minimum-thickness check omits the ice-quality qualification. Minnesota DNR's walking minimum applies to new, clear ice. A local threshold cannot safely be applied without checking which ice conditions it covers.",
+          "resolution": "The equipment step requires local guidance for the actual type of ice and limits any new, clear ice minimum to that type. If in doubt, stay off."
+        },
+        {
+          "text": "Step 3, EN/RU: Minnesota DNR identifies a large crack made by the chisel as a failed probe even when the chisel does not penetrate. The card gives penetration as the explicit probe failure and leaves this other warning implicit in the later general cracking advice.",
+          "resolution": "The route check now requires retreat if the chisel makes a large crack, even without penetration."
+        },
+        {
+          "text": "Step 3, EN/RU: The card omits the warning against testing ice by stamping and the danger of ice over flowing water, particularly near streams and bridges. Both are relevant to choosing and checking a fishing route.",
+          "resolution": "The route warning now covers moving water near streams and bridges. The testing instruction prohibits stamping."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d19b221a4b19b403",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU: the turn-back trigger for the chisel test is incomplete. The card says to turn back only if the chisel breaks through or the ice is below the local minimum. The Minnesota DNR gear passage says to make sure the chisel 'does not break through or make a large crack'. The later 'if ice cracks or sags' line does not clearly cover a crack made by the chisel test.",
+          "resolution": "Both languages now list a large crack from the chisel and penetration as separate reasons to turn back."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d80eed5f88a25430",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU: Keeping ice picks within reach does not specify wearing them. Iowa DNR advises wearing them around the neck so they are available for self-rescue after falling through.",
+          "resolution": "The guide now says to wear ice picks within reach for self-rescue after a fall through the ice. It does not prescribe a cord around the neck."
+        },
+        {
+          "text": "Steps 1–3, EN/RU: The card omits Minnesota DNR’s warning to monitor weather because fluctuating temperatures can weaken ice. Checking local warnings and wind alone does not cover this risk.",
+          "resolution": "The first written and spoken step now tells anglers to monitor the weather and explains that temperature changes can weaken the ice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d80eed5f88a25430",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc06e35e0ef8f23c",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU: Explicitly require measuring the ice before stepping onto it and continually probing ahead while walking. Minnesota DNR requires checking thickness personally before walking out and continually testing ahead with a chisel. The current wording permits an initial step onto unverified ice and intermittent probing.",
+          "resolution": "Measure before stepping onto the ice and often along the route. Probe continuously ahead."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc06e35e0ef8f23c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c4557df8b5006904",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c4557df8b5006904",
       "findings": []
     }
   ],

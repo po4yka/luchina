@@ -88,7 +88,7 @@ STUDY_TRANSFERS = {
     ("fell-through-ice", 7, "iceLip"): ("ice-self-rescue", 2),
     ("fell-through-ice", 8, "iceRoll"): ("ice-self-rescue", 3),
     ("fell-through-ice", 9, "iceScull"): ("ice-self-rescue", 4),
-    ("person-in-water", 7, "bankLayers"): ("after-drowning", 5),
+    ("person-in-water", 7, "bankLayers"): ("after-drowning", 2),
 }
 
 
@@ -127,7 +127,7 @@ def compare(before, after):
     if transfers:
         print(f"\n<details><summary>Transferred ({len(transfers)})</summary>\n")
         for source, target in sorted(transfers.items()):
-            print(f"- Debug `{source[1]}/{before[source][0]}` → `{target[1]}/{after[target][0]}` · `{source[2]}`")
+            print(f"- Study `{source[1]}/{before[source][0]}` → `{target[1]}/{after[target][0]}` · `{source[2]}`")
         print("\n</details>")
     details("Lost", lost)
     details("Withdrawn", previous & withdrawn)

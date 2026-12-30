@@ -306,7 +306,7 @@ import UIKit
             ("person-in-water", [(.bankVoice, 2), (.bankWait, 5)]),
             ("fell-through-ice", [(.iceVoice, 2), (.iceWait, 5), (.iceAftercare, 6)]),
             ("ice-self-rescue", [(.iceCollar, 1), (.iceLip, 2), (.iceRoll, 3), (.iceScull, 4)]),
-            ("after-drowning", [(.bankLayers, 5)]),
+            ("after-drowning", [(.bankLayers, 2)]),
             ("self-rescue-water", [(.floatFirst, 1)]),
             ("spot-drowning", [(.lowHead, 1)]),
             ("submerged-person", [(.lastSight, 2)]),
