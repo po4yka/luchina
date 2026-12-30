@@ -35,6 +35,19 @@ Review all 34 guides. Check the first spoken action and the Stop control. For an
 - To add a collection, add a `GuideGroup` case, put it in one ordered list in `GuideGrouping.groups`, and add a symbol and a title. Translate the title in [GuideBrowser.xcstrings](../Luchina/Resources/GuideBrowser.xcstrings). Use the interface language for navigation and the selected guide language for the instructions. Keep navigation labels outside the catalogs that the approval covers.
 - Run `python3 scripts/verify-regions.py` and `python3 scripts/verify-guides.py`. Check [GuideTopicsTests](../LuchinaTests/GuideTopicsTests.swift) and the browser flows in [SearchFlowTests](../LuchinaUITests/SearchFlowTests.swift). Check the list with a withdrawn guide too.
 
+### Psychological support and crises
+
+This topic keeps `help-someone-abused` and adds the following guides. Each guide has its own review and withdrawal record.
+
+| Situation | Guides |
+| --- | --- |
+| Immediate danger | `suicidal-thoughts`, `suicide-concern`, `self-harm-risk`, `frozen-or-unresponsive` |
+| Fear and distress | `panic-attack`, `crisis-anxiety`, `acute-distress` |
+| Children | `frightened-child`, `explain-crisis-to-child` |
+| Recovery and continuing support | `after-disaster-support`, `bereavement`, `living-with-uncertainty`, `caregiver-exhaustion` |
+
+Before the merge, check the references from `frozen-or-unresponsive` to `cpr-adult` and `recovery-position`. Test the call with and without a verified regional number. Do not place a real call. Check the first step, Quick close and the prompt before speech in both guide languages. The [scene register](guide-scenes/) keeps these instructions in text. The app does not play a scene for these steps.
+
 ## Publication check
 
 The app shows each bundled guide in each build type. The list, search and speech get guides only from `GuideLibrary`, which leaves out an invalid file and a version on the withdrawal list. There is no approval flag and no launch argument for hidden guides.
@@ -118,7 +131,7 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 - The app asks before it reads a step aloud.
 - Each step warns about call history. The call needs no additional tap. A discreet guide can supply a more specific `callWarning` in all nine interface languages. Cite the source in the first step. The content code includes the warning. If the field is absent, the screen uses the shared warning.
 - A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
-- The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line.
+- The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line, except for `suicidal-thoughts`, `suicide-concern` and `self-harm-risk`. These three guides use the same privacy controls and keep the medical notice.
 
 The list and the search show the title of a discreet guide as usual. The mode does not hide the app and does not remove all traces. Do not promise this in a guide. See [the limits](SECURITY.md#another-person-picks-up-the-phone).
 

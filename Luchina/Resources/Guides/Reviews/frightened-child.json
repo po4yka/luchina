@@ -1,0 +1,52 @@
+{
+  "content": "bc47195338cd1d6e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b4d44d71939b90ce",
+      "findings": [
+        {
+          "text": "Step 5, both languages omit the CDC kids threshold of more than two to four weeks after the disaster for persistent fear and the prolonged duration qualifier for disruption to schoolwork or relationships, while worsening symptoms warrant separate consideration.",
+          "resolution": "Added the CDC range and duration condition. Worsening symptoms are a separate reason to seek help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "08a71ba427f602a0",
+      "findings": [
+        {
+          "text": "Step 5 in both languages limits the two-to-four-week referral criterion to fear, whereas CDC Get help from a professional also includes persistent anxiety, sadness and anger.",
+          "resolution": "Step 5 now names all four reactions in the CDC duration criterion."
+        },
+        {
+          "text": "Step 5 in both languages omits prolonged behavioural difficulties in childcare or preschool settings from the CDC referral criteria, leaving younger children without that explicit indicator.",
+          "resolution": "Step 5 includes persistent behavioural difficulties in childcare, as in CDC Get help from a professional."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bc47195338cd1d6e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bc47195338cd1d6e",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

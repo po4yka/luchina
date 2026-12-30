@@ -766,6 +766,52 @@
       ["equipment", "A clothing view checks long sleeves, trousers, work gloves, thick soles and a respirator. A separate debris close-up compares dust before and after wetting.", "Rotate from cuffs to soles before the water reaches the rubble. Check that reduced dust does not imply clean air."]
     ]
   },
+  "suicidal-thoughts": {
+    "version": 1,
+    "content": "dea1813b95c6c273",
+    "steps": [
+      ["decision", "An immediate risk, overdose or serious injury leads to an emergency call.", "Text first. Find the call without reading a description of a method."],
+      ["decision", "Another person can take the reader to emergency care.", "Text first. Check that the reader does not drive."],
+      ["communication", "The reader moves towards company and asks someone to stay.", "Text first. Keep the request private until the reader chooses to speak."],
+      ["communication", "The reader can seek urgent care even when safe now.", "Text first. Check the option for a reader without a crisis team."],
+      ["decision", "The coping advice applies to today.", "Text first. Check that it does not replace urgent care."]
+    ]
+  },
+  "suicide-concern": {
+    "version": 1,
+    "content": "ee72dd7d12b1d978",
+    "steps": [
+      ["decision", "The call takes priority in immediate danger.", "Text first. Check the condition for a helper who cannot safely stay."],
+      ["communication", "The helper offers to listen in a quiet place.", "Text first. No search for privacy should delay a call."],
+      ["communication", "The helper asks about suicide directly.", "Text first. Read the question without a suggested answer."],
+      ["communication", "The helper takes the reply seriously.", "Text first. Avoid an expression that could imply judgement."],
+      ["decision", "The helper asks about a plan and considers safety.", "Text first. Do not illustrate means or imply a physical intervention."],
+      ["communication", "A professional contact and a later check both matter.", "Text first. Do not show a sent message or assume an appointment."]
+    ]
+  },
+  "self-harm-risk": {
+    "version": 1,
+    "content": "4de766117b5898f9",
+    "steps": [
+      ["decision", "Immediate risk or serious harm triggers a call.", "Text first. Keep injuries and methods out of the illustration."],
+      ["communication", "A direct question checks for suicidal thoughts.", "Text first. Do not assume the reply."],
+      ["decision", "The question about a plan depends on the reply.", "Text first. Check both the safety of the helper and the need to call."],
+      ["communication", "Distress matters even without suicidal intent.", "Text first. Keep the choice of support with the person."],
+      ["communication", "Care for injuries and support for distress have separate purposes.", "Text first. Do not show forced treatment."]
+    ]
+  },
+  "frozen-or-unresponsive": {
+    "version": 1,
+    "content": "4f712d9d90f06f14",
+    "steps": [
+      ["decision", "Scene safety and response determine the need to call.", "Text first. Check the immediate route for sudden confusion and the breathing check during the call."],
+      ["decision", "A lone helper without a connection summons help.", "Text first. Check breathing again after the return."],
+      ["decision", "Abnormal or doubtful breathing with no response leads to CPR.", "Text first. Keep the adult CPR guide accessible without a stress exercise."],
+      ["decision", "An available defibrillator gives its own instructions.", "Text first. Do not substitute controls for a specific device."],
+      ["decision", "The side position requires normal breathing and no suspected injury.", "Text first. Check the return to CPR when breathing changes."],
+      ["communication", "Calm support applies to an alert person.", "Text first. Avoid suggesting that posture identifies a psychological cause."]
+    ]
+  },
   "ice-self-rescue": {
     "version": 1,
     "content": "b1ad5ea43314f13d",
