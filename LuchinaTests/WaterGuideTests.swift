@@ -182,6 +182,19 @@ import Testing
         }
     }
 
+    @Test func ukrainianScaldAndJellyfishQueriesStayDistinct() throws {
+        let app = AppLocale(language: .ukrainian, region: "UA")
+        let search = GuideSearch(app, library: Self.all)
+        for query in ["опік", "опіки", "обпеклася окропом", "опік окропом"] {
+            #expect(search.find(query).first?.id == "burns", "\(query)")
+        }
+        #expect(search.find("опік невідомої медузи").first?.id == "marine-injury")
+        #expect(search.find("опік медузи").first?.id == "marine-sting")
+        #expect(search.find("викрадення одним із батьків").first?.id == "family-abduction")
+        let withdrawn = GuideSearch(app, library: try Self.withdrawing(["marine-injury"]))
+        #expect(withdrawn.find("опік невідомої медузи").first?.id == SearchTerms.call)
+    }
+
     @Test func rolesAndConditionsDecideTheFirstAction() {
         let queries = [
             "помогите я тону": "self-rescue-water", "ребёнок тонет в пруду": "person-in-water",
