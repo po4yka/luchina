@@ -503,3 +503,87 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(found.map(\.id) == ["3", "2", "1", "4"])
     }
 }
+
+@Suite struct CoercionGuideTests {
+    @Test(arguments: [("меня похитили", "kidnapped"), ("Сына похитили!", "child-abducted"),
+                      ("похитили ребенка", "child-abducted"), ("похитили мужа", "relative-abducted"),
+                      ("позвонили сказали что похитили дочь", "ransom-demand"), ("идет штурм", "hostage-rescue"),
+                      ("работодатель забрал паспорт", "forced-labour"), ("отец увёз ребёнка", "family-abduction"),
+                      ("ребёнка заталкивают в машину", "hostage-witness"), ("меня не выпускают", "unlawful-confinement"),
+                      ("не могу говорить", "silent-help"), ("похищение невесты", "forced-marriage")])
+    func routeByRole(_ words: String, _ id: String) throws {
+        let search = GuideSearch(app(.russian), library: complete)
+        let guide = try #require(search.find(words).first)
+        #expect(guide.id == id)
+        if guide.urgency == .immediate {
+            #expect(search.urgent(words, certain: []).map(\.id) == id)
+            #expect(GuideSearch(app(.russian), library: withdrawn).find(words).map(\.id) == [SearchTerms.call])
+            #expect(GuideSearch(app(.russian, "001"), library: withdrawn).find(words).isEmpty)
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func collectionsAndRegionalHelp(_ language: AppLanguage) throws {
+        let ids = CoercionGuides.groups.flatMap { $0 }
+        #expect(Set(ids).count == 20 && ids.count == 20)
+        let bundled = Guide.catalog(app(language), library: complete)
+        let shown = bundled.filter { ids.contains($0.id) }
+        #expect(shown.count == ids.count)
+        #expect(!CoercionGuides.hasGuides(in: Guide.catalog(app(language), library: withdrawn)))
+        let helpers = shown.filter { CoercionGuides.helperStep(for: $0) != nil }
+        #expect(Set(helpers.map(\.id)) == ["forced-marriage", "forced-labour", "forced-crime", "sexual-exploitation"])
+        for guide in helpers {
+            #expect(guide.discreet)
+            #expect(guide.steps.last?.text.contains(app(language).guides.language == .russian ? "Если" : "If") == true)
+        }
+        let search = GuideSearch(app(language), library: complete)
+        for guide in shown {
+            #expect(search.find(guide.title).first?.id == guide.id, "\(guide.title)")
+        }
+        for id in ["hostage-witness", "silent-help", "child-abducted", "forced-travel", "relative-abducted", "sexual-exploitation"] {
+            let name = try #require(SearchTerms.bundled[id]?[language.rawValue]?.phrase)
+            #expect(search.find(name).first?.id == id, "\(name)")
+        }
+        let silent = try #require(shown.first { $0.id == "silent-help" })
+        #expect(silent.localHelp?.contains("112Georgia") == true)
+        #expect(silent.localHelp?.contains("GPS") == true)
+        for region in ["001", "PL", "RU"] {
+            let other = Guide.catalog(app(language, region), library: complete).first { $0.id == "silent-help" }
+            #expect(other != nil && other?.localHelp == nil)
+        }
+        for id in ["forced-labour", "forced-crime", "sexual-exploitation"] {
+            #expect(app(language).resources.helplines(for: id).map(\.digits) == ["116006"])
+            #expect(app(language, "001").resources.helplines(for: id).isEmpty)
+        }
+        for id in ["child-abducted", "family-abduction"] {
+            #expect(app(language, "PL").resources.helplines(for: id).map(\.digits) == ["116000"])
+            #expect(app(language).resources.helplines(for: id).isEmpty)
+        }
+    }
+
+    @Test func dangerInAWorkplaceAndDiscreetSearchResults() {
+        let query = "не выпускают с работы"
+        let search = GuideSearch(app(.russian), library: withdrawn)
+        #expect(search.find(query).map(\.id) == [SearchTerms.call])
+        #expect(search.isNearDanger(query))
+        #expect(search.find("Меня похитили!").map(\.id) == [SearchTerms.call])
+        let all = GuideSearch(app(.russian), library: complete)
+        #expect(all.find(query).first?.id == "forced-labour")
+        #expect(all.urgent(query, certain: [])?.id == SearchTerms.call)
+        #expect(all.near(query).first?.isDanger == true)
+        #expect(all.find("похитили ребёнка").first?.discreet == true)
+    }
+
+    @Test func anUnavailableChildGuideNeverOpensTheGuideForAnAdult() {
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"child-abducted","versions":[1]}]}"#.utf8)
+        let partial = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
+        for region in ["GE", "001"] {
+            let search = GuideSearch(app(.english, region), library: partial)
+            let expected = region == "GE" ? [SearchTerms.call] : []
+            let text = "My child was kidnapped!"
+            #expect(search.find(text).map(\.id) == expected)
+            #expect(search.near(text).map(\.guide.id) == expected)
+            #expect(search.urgent(text, certain: ["kidnapped"])?.id == expected.first)
+        }
+    }
+}

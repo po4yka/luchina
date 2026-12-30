@@ -1,5 +1,5 @@
 {
-  "content": "49666a40f2784533",
+  "content": "4c75b1f630a37fc4",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -2283,13 +2283,28 @@
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4c75b1f630a37fc4",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4c75b1f630a37fc4",
+      "findings": [
+        {
+          "text": "The model recommends that a child always run and scream during an attempted abduction.",
+          "resolution": "Alberta teaches escape and attracting help. BKA warns against resistance when the captor already has control. Keep the safety condition so a rehearsal does not teach a child to fight a captor in every situation."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "49666a40f2784533"
-  }
+  "decision": null
 }
