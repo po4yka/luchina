@@ -944,5 +944,73 @@
       ["equipment", "The marker points to soot on the wall beside the flue. No control moves.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
       ["decision", "For a suspected fault without signs of immediate danger, switch the appliance off if safe.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
+  },
+  "panic-attack": {
+    "version": 1,
+    "content": "326a428d00e23487",
+    "steps": [
+      ["decision", "Breathing and chest symptoms can require a call.", "Text first. Keep the urgent signs above all calming suggestions."],
+      ["decision", "Pain location and associated signs affect the call decision.", "Text first. Read each alternative without requiring all signs."],
+      ["decision", "Other breathing symptoms can require urgent medical advice.", "Text first. Check the urgent assessment route before the routine visit."],
+      ["decision", "A new or unfamiliar episode needs medical advice.", "Text first. Do not portray the symptoms as a diagnosis."],
+      ["decision", "Slow breathing applies to a familiar episode in safety.", "Text first. Do not impose a count or a breath hold."],
+      ["communication", "The reader can imagine a calm place.", "Text first. Leave the choice of place to the reader."],
+      ["communication", "A doctor can discuss treatment.", "Text first. Keep treatment choices outside the guide."]
+    ]
+  },
+  "frightened-child": {
+    "version": 1,
+    "content": "bc47195338cd1d6e",
+    "steps": [
+      ["communication", "The adult explains the next move to safety.", "Text first. Use words without an invented evacuation route."],
+      ["communication", "A child can join the adult in calm breathing.", "Text first. Avoid a required breathing pace."],
+      ["communication", "The adult takes fear seriously.", "Text first. Allow silence without showing it as failure."],
+      ["decision", "Familiar routines can return while news exposure decreases.", "Text first. Do not prescribe a particular schedule."],
+      ["decision", "Worsening fear and persistent difficulties have separate criteria.", "Text first. Check that the time range never delays help for worsening symptoms."]
+    ]
+  },
+  "crisis-anxiety": {
+    "version": 1,
+    "content": "653bca6d02f98474",
+    "steps": [
+      ["decision", "Current danger comes before calming actions.", "Text first. Check the path to a call if safety is uncertain."],
+      ["decision", "The reader notices the immediate surroundings.", "Text first. Do not fix a pace or prescribe a number of objects."],
+      ["communication", "The reader picks a task and asks for help.", "Text first. Allow contact in person or from a distance."],
+      ["decision", "Safety alerts stay available during a news break.", "Text first. Do not suggest muting all alerts."],
+      ["communication", "Difficulty with daily tasks can prompt a request for help.", "Text first. Avoid a fixed waiting period."]
+    ]
+  },
+  "bereavement": {
+    "version": 1,
+    "content": "7592f78b822a05f1",
+    "steps": [
+      ["decision", "Different grief responses are possible.", "Text first. Keep the call visible when personal safety is at risk."],
+      ["decision", "The reader chooses a manageable task.", "Text first. Avoid a mandatory checklist."],
+      ["communication", "Peers and friends can listen.", "Text first. Do not require a conversation."],
+      ["decision", "A doctor can help with persistent low mood or difficulty coping.", "Text first. Check that the duration applies only to low mood."],
+      ["communication", "Urgent help remains available.", "Text first. Do not add a waiting period."]
+    ]
+  },
+  "acute-distress": {
+    "version": 1,
+    "content": "7cf36a74131e5298",
+    "steps": [
+      ["decision", "The helper checks safety and urgent needs first.", "Text first. Find the call before the conversation."],
+      ["communication", "The helper introduces themselves and asks permission.", "Text first. Allow the person to decline."],
+      ["communication", "Quiet company can replace a conversation.", "Text first. Do not require eye contact or speech."],
+      ["communication", "The person identifies their most important need.", "Text first. Avoid a predetermined choice."],
+      ["communication", "A trusted contact can stay or help.", "Text first. Do not imply that contact was made."]
+    ]
+  },
+  "after-disaster-support": {
+    "version": 1,
+    "content": "c08edc8c79447c67",
+    "steps": [
+      ["decision", "An initial check identifies safety and immediate needs.", "Text first. Keep the examples optional."],
+      ["communication", "The helper offers a specific task.", "Text first. Verify agreement before the task starts."],
+      ["communication", "The person controls how much to tell.", "Text first. Avoid a replay of the disaster."],
+      ["communication", "Support can include family, local services or a doctor.", "Text first. Do not assume the local service is open."],
+      ["communication", "The helper also needs rest and support.", "Text first. Do not imply constant availability."]
+    ]
   }
 }

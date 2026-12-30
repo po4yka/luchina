@@ -253,6 +253,7 @@ struct SceneViewpoint: Equatable {
         case .stormKit: (0.22, 0.54)
         case .wetEquipment: (-0.3, 0.51)
         case .crashPerimeter: (0.34, 0.72)
+        case .crashWarningLights: (0.24, 0.34)
         case .crashReport: (0.14, 0.98)
         case .crashCabin: (0.31, 0.32)
         case .crashResponse: (0.25, 0.48)
