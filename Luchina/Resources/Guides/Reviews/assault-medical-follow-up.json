@@ -1,0 +1,81 @@
+{
+  "content": "1487aa025e7ace10",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "416ba37dab4881b1",
+      "findings": [
+        {
+          "text": "High — Steps 1 and 5 (EN/RU): Missed hepatitis B post-exposure prevention is treated as a routine vaccination question. CDC recommends vaccination and, in some cases, hepatitis B immune globulin at the initial examination. Advise contacting a clinician promptly if this was missed or remains uncertain, without waiting for routine follow-up.",
+          "resolution": "Step 1 requests immediate clinical assessment for missed or uncertain hepatitis B prevention. Step 5 asks the clinician about vaccination and immune globulin when indicated."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b6b97887e08d7c8e",
+      "findings": [
+        {
+          "text": "High — Step 1 (RU): «не обсудили профилактику» excludes people who discussed prevention but know they did not receive it. Replace with «если необходимую профилактику ВИЧ, гепатита B или беременности не провели либо вы не уверены, что получили нужную помощь» to preserve the urgent referral.",
+          "resolution": "Step 1 now covers missed prevention even after discussion, plus uncertainty about care."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b6b97887e08d7c8e",
+      "findings": [
+        {
+          "text": "medium Step 1. Russian step 1 omits the English instruction to see the card “Medical help in the first days”. Add Russian equivalent of \"See the card “Medical help in the first days”.\" at the end of step 1.",
+          "resolution": "No change. Russian step 1 already names the medical card."
+        },
+        {
+          "text": "medium Step 2. Russian step 2 omits the English instruction to ask what symptoms of sexually transmitted infections to watch for. Add Russian equivalent of \"Ask what symptoms of sexually transmitted infections to watch for.\" after \"Ask if you need treatment.\" in step 2.",
+          "resolution": "No change. Russian step 2 already asks how to recognise STI symptoms."
+        },
+        {
+          "text": "medium Step 3. Russian step 3 omits the English instruction to arrange follow-up HIV tests. Add Russian equivalent of \"Arrange follow-up HIV tests.\" at the end of step 3.",
+          "resolution": "No change. Russian step 3 already arranges repeat HIV testing."
+        },
+        {
+          "text": "medium Step 4. Russian step 4 omits the English advice to avoid sex until preventive treatment for other STIs is completed. Add Russian equivalent of \"If you are taking preventive treatment for other sexually transmitted infections, avoid sex until you complete it.\" at the end of step 4.",
+          "resolution": "No change. Russian step 4 already advises abstinence until the preventive course for other STIs is complete."
+        },
+        {
+          "text": "medium Step 5. Russian step 5 omits the English advice to ask about the human papillomavirus (HPV) vaccine. Add Russian equivalent of \"Ask about the human papillomavirus (HPV) vaccine.\" after the hepatitis B question in step 5.",
+          "resolution": "No change. Russian step 5 already asks about HPV vaccination."
+        },
+        {
+          "text": "medium Step 6. Russian step 6 omits the English instruction to contact a doctor if the repeat test is negative again and the period has not started. Add Russian equivalent of \"Contact a doctor if it is negative again and your period has not started.\" at the end of step 6.",
+          "resolution": "No change. Russian step 6 already directs medical contact for another negative test and a missed period."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1487aa025e7ace10",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1487aa025e7ace10",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

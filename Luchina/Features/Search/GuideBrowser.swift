@@ -41,6 +41,7 @@ struct GuideBrowser: View {
                 guides(index[group], label: group.label(app))
             }
         }
+        .discreetExit(page == .collection(.violence), identifier: "browse.quickClose")
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }

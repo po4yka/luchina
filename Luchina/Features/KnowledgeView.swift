@@ -76,7 +76,7 @@ struct Guide: Identifiable {
 
     /// Resolve references in the language of the steps. Only the current library can supply a destination.
     func related(at step: Int, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
-        guard steps.indices.contains(step), !discreet else { return [] }
+        guard steps.indices.contains(step), !discreet || GuideTopics.routes[id] != nil else { return [] }
         if WeatherGuides.ids.contains(id) {
             return WeatherGuides.links(from: self, step: step, in: Guide.catalog(app, library: library))
                 .filter { !steps[step].links.contains($0.id) }
@@ -107,9 +107,9 @@ struct Guide: Identifiable {
         case ("leave-now", 0): ["cannot-evacuate", "evacuation-no-car", "evacuation-by-car"]
         default: []
         }
-        guard !routes.isEmpty || text.contains("“") || text.contains("«") else { return [] }
+        var ids = discreet ? GuideTopics.routes[id] ?? [] : routes
+        guard !ids.isEmpty || text.contains("“") || text.contains("«") else { return [] }
         let language = app.guides.language
-        var ids = routes
         if text.contains("“") || text.contains("«") {
             for other in library.guides where !ids.contains(other.id) && other.id != id {
                 guard let title = other.title[language.rawValue],
@@ -121,7 +121,11 @@ struct Guide: Identifiable {
         let linked = Set(steps[step].links.map { $0.prefix { $0 != "#" } })
         return ids.compactMap { target in
             guard !linked.contains(target[...]), !steps[step].entries.contains(where: { $0.guide == target }) else { return nil }
-            return library.guides.first { $0.id == target }.map { Guide($0, language, region: app.region) }
+            guard let document = library.guides.first(where: { $0.id == target }) else { return nil }
+            var next = Guide(document, language, region: app.region)
+            // Keep a linked first aid screen discreet while a sensitive guide is below it.
+            if discreet { next.discreet = true }
+            return next
         }
     }
 
@@ -284,6 +288,10 @@ struct KnowledgeView: View {
             }
             if !words.isEmpty { SearchResults(words: words, sources: sources) { opened = $0 } }
         }
+        .discreetExit(!query.isEmpty, identifier: "search.quickClose") {
+            speech.cancel()
+            query = ""
+        }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(app.text("Guides, places, books", table: "Search")))
         .speechInput(speech, language: app.language.rawValue)
         // The cover hides the stop button.
@@ -301,6 +309,41 @@ struct KnowledgeView: View {
         .navigationDestination(for: GuideBrowser.Page.self) { GuideBrowser(page: $0) }
         .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
         .fullScreenCover(item: $opened) { SearchCover(target: $0) }
+    }
+}
+
+extension View {
+    /// A search can reveal a risk before the reader opens a guide.
+    func discreetExit(_ active: Bool, identifier: String, clear: @escaping () -> Void = {}) -> some View {
+        modifier(DiscreetExit(active: active, identifier: identifier, clear: clear))
+    }
+}
+
+private struct DiscreetExit: ViewModifier {
+    @Environment(\.appLocale) private var app
+    let active: Bool
+    let identifier: String
+    let clear: () -> Void
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom) {
+            if active {
+                Button {
+                    clear()
+                    Notification.Name.closeDiscreetScreens()
+                } label: {
+                    Label(app.text("Quick close", table: "DiscreetGuides"), systemImage: "xmark")
+                        .frame(maxWidth: .infinity, minHeight: 32)
+                }
+                .buttonStyle(.borderedProminent).tint(.red).controlSize(.large)
+                .accessibilityIdentifier(identifier)
+                .padding(.horizontal)
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+                    clear()
+                    Notification.Name.closeDiscreetScreens()
+                }
+            }
+        }
     }
 }
 
@@ -436,12 +479,20 @@ extension GuideDocument.Link {
 extension Notification.Name {
     /// Closes each screen above the start screen. A discreet guide can be open in the tabs, in a sheet, in a tool or in the setup.
     static let quickClose = Notification.Name("luchina.quickClose")
+
+    static func closeDiscreetScreens() {
+        // An animation would show the guide for a moment longer.
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { NotificationCenter.default.post(name: .quickClose, object: nil) }
+    }
 }
 
 struct GuideView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(\.verticalSizeClass) private var verticalSize
+    @Environment(\.dynamicTypeSize) private var textSize
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
     @State private var place: OpenGuide
@@ -533,7 +584,10 @@ struct GuideView: View {
     }
 
     private var callNote: Text {
-        Text(guide.callWarning?[app.language.rawValue] ?? app.text("The call stays in the call history of the phone.", table: "DiscreetGuides"))
+        if GuideTopics.membership[guide.id]?.contains(.violence) == true {
+            return Text(app.text("Calls may stay in the call history of the phone.", table: "GuideBrowser"))
+        }
+        return Text(guide.callWarning?[app.language.rawValue] ?? app.text("The call stays in the call history of the phone.", table: "DiscreetGuides"))
     }
 
     private var quickClose: some View {
@@ -548,10 +602,7 @@ struct GuideView: View {
     private func closeQuickly() {
         stopReading()
         rhythm.stop()
-        // An animation would show the guide for a moment longer.
-        var transaction = Transaction()
-        transaction.disablesAnimations = true
-        withTransaction(transaction) { NotificationCenter.default.post(name: .quickClose, object: nil) }
+        Notification.Name.closeDiscreetScreens()
     }
 
     private func readAloud() {
@@ -579,18 +630,9 @@ struct GuideView: View {
                 // Large text must not push the rhythm off the first screen. A landscape screen is too short for both.
                 if verticalSize != .compact { rhythmControl }
                 VStack(alignment: .leading, spacing: 16) {
-                    // The size limit keeps the first action near the top with the largest text.
-                    Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    // Format 2 puts the action first on screen and in speech.
-                    if step == 0 && !guide.actionFirst && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
-                    if let choice = guide.steps[place.path.lowerBound].choice {
-                        Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
-                    }
-                    if !place.selecting {
-                        ProgressView(value: Double(position), total: Double(count))
-                            .accessibilityHidden(true)
-                    }
-                    Text(guide.steps[step].text).font(.title2.weight(.medium))
+                    if !guide.discreet { heading }
+                    Text(guide.steps[step].text)
+                        .font(guide.discreet && textSize.isAccessibilitySize ? .body.weight(.medium) : .title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel(place.selecting ? place.spoken : app.text("Step \(position) of \(count). \(place.spoken)"))
                         .accessibilityFocused($reading)
@@ -598,7 +640,8 @@ struct GuideView: View {
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 || guide.actionFirst || weather { scope.accessibilityHidden(step == 0) }
+                    if guide.discreet { heading }
+                    if step > 0 || guide.discreet || guide.actionFirst || weather { scope.accessibilityHidden((guide.actionFirst || weather) && step == 0) }
                 }
                 .padding(.vertical, 8)
                 shortcuts
@@ -620,10 +663,10 @@ struct GuideView: View {
                 ForEach(VisualScene.outdoorStudies(for: guide, step: step, in: .bundled)) { scene in
                     OutdoorStudyLink(scene: scene, stopReading: stopReading)
                 }
-                if !guide.steps[step].entries.isEmpty {
+                if !guide.discreet && !guide.steps[step].entries.isEmpty {
                     entryLinks
                 }
-                if !guide.steps[step].links.isEmpty {
+                if !guide.discreet && !guide.steps[step].links.isEmpty {
                     RelatedGuides(links: guide.steps[step].links)
                 }
                 if guide.id == "water-supply", step == 0, let session, !session.urgent,
@@ -667,22 +710,17 @@ struct GuideView: View {
                         Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides")).font(.subheadline.bold())
                             .accessibilityIdentifier("guide.supportDisclaimer")
                     }
-                    ForEach(guide.sources) { source in
-                        if source.publisher.isEmpty {
-                            Link(app.text("Source · \(app.regionName(source.region)) (online)"), destination: source.url).frame(minHeight: 44)
-                            Text(app.text("Checked on \(source.checked). Luchina summary · GPL-3.0-or-later."))
-                        } else {
-                            Link("\(source.publisher) · \(source.title)", destination: source.url).frame(minHeight: 44)
-                            Text(app.text("\(app.regionName(source.region)) · Checked on \(source.checked)", table: "Guides"))
-                        }
-                    }
-                    if let updated = guide.updated {
-                        Text(app.text("Luchina guide · \(guide.license) · \(updated)", table: "Guides"))
-                    }
+                    if !guide.discreet { references }
                 }
             }
-            // The note at the top has a size limit. This one has the full text size and covers each call below.
-            if guide.discreet { callNote }
+            if guide.discreet {
+                callNote
+                Text(app.text("Quick close does not erase call, message or browser history. Links may leave traces.", table: "GuideBrowser"))
+                    .font(.subheadline).accessibilityIdentifier("guide.traces")
+                if guide.id == "cannot-call-safely" || guide.id == "violence-at-home-now" {
+                    TextServiceSection()
+                }
+            }
             EmergencyCall()
             let suppliers = WaterSupplier.directory(region: app.region, guide: guide.id)
             if step == 0, !suppliers.isEmpty {
@@ -696,6 +734,36 @@ struct GuideView: View {
                 }
             }
             HelplineSection(guide: guide.id)
+            if guide.discreet {
+                VStack(alignment: .leading, spacing: 4) { references }
+                    .font(.footnote).buttonStyle(.borderless)
+            }
+        }
+    }
+
+    @ViewBuilder private var heading: some View {
+        Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        if step == 0 && !guide.discreet && !guide.actionFirst && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
+        if let choice = guide.steps[place.path.lowerBound].choice {
+            Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
+        }
+        if !place.selecting {
+            ProgressView(value: Double(position), total: Double(count)).accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder private var references: some View {
+        ForEach(guide.sources) { source in
+            if source.publisher.isEmpty {
+                Link(app.text("Source · \(app.regionName(source.region)) (online)"), destination: source.url).frame(minHeight: 44)
+                Text(app.text("Checked on \(source.checked). Luchina summary · GPL-3.0-or-later."))
+            } else {
+                Link("\(source.publisher) · \(source.title)", destination: source.url).frame(minHeight: 44)
+                Text(app.text("\(app.regionName(source.region)) · Checked on \(source.checked)", table: "Guides"))
+            }
+        }
+        if let updated = guide.updated {
+            Text(app.text("Luchina guide · \(guide.license) · \(updated)", table: "Guides"))
         }
     }
 
