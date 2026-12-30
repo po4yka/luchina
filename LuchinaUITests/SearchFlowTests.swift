@@ -354,9 +354,15 @@ final class SearchFlowTests: XCTestCase {
             app.openTab(4)
             search(query)
             tap(any("guide.home-fire"))
-            let instruction = app.staticTexts["guide.instruction"].firstMatch, next = app.buttons["guide.next"]
-            XCTAssertTrue(instruction.appears() && next.appears())
-            XCTAssertLessThan(instruction.frame.minY + 60, next.frame.minY, locale)
+            let instruction = app.staticTexts["guide.instruction"].firstMatch
+            XCTAssertTrue(instruction.appears())
+            XCTAssertFalse(app.buttons["guide.next"].exists, locale)
+            // The first step has choices. Measure the visible text between the bars before any scroll.
+            let top = app.navigationBars.firstMatch.frame.maxY
+            let tabs = app.tabBars.firstMatch
+            let bottom = tabs.exists ? tabs.frame.minY : app.frame.maxY
+            let visible = min(instruction.frame.maxY, bottom) - max(instruction.frame.minY, top)
+            XCTAssertGreaterThan(visible, 60, locale)
             capture("largest text \(locale)")
         }
     }

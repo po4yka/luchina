@@ -43,17 +43,12 @@
     ]
   },
   "battery-fire": {
-    "version": 2,
-    "content": "d11fbf4d304afae0",
+    "version": 3,
+    "content": "9827b1e792b5c660",
     "steps": [
-      ["decision", "For battery smoke, flames, extreme heat, swelling, leaks, unusual smell, hissing, cracking or popping, stop use. Warn others. Get out now. Close doors as you leave. Call emergency services outside and stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "In smoke, crawl low. Check the door and handle with the back of your hand. If either is warm or smoke comes around the door, use another exit. Otherwise open slowly, ready to close it again. Use stairs, never a lift.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "As soon as you are outside, call the emergency number yourself. Keep away from the building and do not go back for anything. If someone is missing, tell the firefighters at once. Anyone affected by smoke needs medical help. Meet outside, count everyone and report the last known location of missing people.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "If you cannot get out, get into a room with a window, close the door and block the gap below. Call the emergency number, say where you are, open the window and call for help. Do not jump from a height. Then use the card “Trapped by a fire”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "From safety call emergency services and follow the dispatcher. If the affected person is unresponsive and not breathing normally, including gasping, start CPR. If responsiveness is reduced but breathing is normal and trauma is unlikely, turn onto the side. Watch breathing.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "For damage, unusual heat, slow or incomplete charging stop use. Switch off and unplug only if safe, without approaching danger or delaying escape. Never open, repair, reuse or charge a suspect battery. Contact the manufacturer from safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Only after the danger is over, ask the waste service how to dispose of a damaged battery before moving it. Never put it in household waste or ordinary recycling. After a fire wait for responders to confirm safety before returning.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "Unplug when fully charged. Follow the maker’s charging time. Do not charge while you sleep or are away, on a way out or near things that can burn. Do not cover anything that is charging. Use only an undamaged charger approved by the maker.", "Text first. Keep the safety condition audible and the instruction available without playback."]
+      ["equipment", "The person moves away from a burning battery. The device stays in place.", "Follow the person through the opening. No hand or tool approaches the battery."],
+      ["decision", "Fire may return after the visible flames stop.", "Text first. Find the call from outside even when there is no more smoke."],
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."]
     ]
   },
   "car-in-flood": {
@@ -137,28 +132,23 @@
   },
   "clothes-on-fire": {
     "version": 1,
-    "content": "62813c88e5e9a7cf",
+    "content": "41cecb397ba37079",
     "steps": [
-      ["body", "A figure with burning clothes stops moving. A helper's voice marker appears beside the blocked running path.", "Trace the figure's feet as the voice cue appears. Check that the running path ends."],
-      ["body", "The figure lowers to the ground as both hands cover the face.", "Pause at ground contact and check face coverage from above."],
-      ["body", "The figure rolls from side to side with the face covered until the flame marker disappears.", "Reverse the roll and verify that both hands stay over the face throughout the turn."],
-      ["supplies", "Only inability to drop and roll reveals a heavy coat, blanket or towel covering the flames.", "Disable the roll and compare how the available coverings settle over the burning area."],
-      ["decision", "After flames on clothing cease, the emergency phone appears. A building fire places the exit before the call.", "Toggle a building fire and locate the call relative to the exit threshold."],
-      ["body", "Cool water moves across the burn marker before the burns guide comes forward.", "Step past flame extinction and identify when cool water appears relative to the burns guide."]
+      ["body", "A single motion stops the stride, lowers the body with the face covered and rolls from side to side.", "Pause during both turns. Check both hands and the flame marker. No second step starts the roll."],
+      ["decision", "Another person cannot roll.", "Text first. Check the condition for helping safely and the emergency call. Do not show a second person approaching an active fire."],
+      ["body", "After the flames go out, cool water crosses the burn marker on the forearm.", "Check the water path. Use the guide for cooling time and the urgent call."],
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."],
+      ["decision", "A helper got out but cannot reach the casualty.", "Text first. Find the location report and wait for firefighters without going back inside."]
     ]
   },
   "cooking-fire": {
     "version": 1,
-    "content": "52fceac484d8712c",
+    "content": "51dcb9f24ccf423a",
     "steps": [
-      ["decision", "Everyone leaving and calling from outside appears first. Only a very small fire, clear exit and available cover reveal the pan option. Doubt leads through a closing door to the home fire guide.", "Block the exit or remove the available cover. Check that neither version offers the pan action."],
-      ["equipment", "The burning oil stays in view as barriers block water and an extinguisher.", "Rotate above the oil and verify that neither blocked tool discharges into the pan."],
-      ["equipment", "The pan stays still and the space above stays clear. Only safe access reveals the heat control.", "Trace the hand path to the control from the side. Check clearance above the stationary pan."],
-      ["equipment", "For a fire that remains very small, a fire blanket, lid or baking sheet moves over the pan.", "Compare the cover shapes from above and check their position over the rim."],
-      ["equipment", "The cover stays in place after flames stop as the pan temperature marker falls to fully cold.", "Advance past flame extinction and check that the lid stays in place during cooling."],
-      ["home", "For an appliance fire, safe access reveals plug and fuse box alternatives. The water path remains blocked.", "Switch between plug and fuse box access. Block both and check that water remains unavailable."],
-      ["home", "Persistent flames trigger an exit, a closing door and an outside call marker. Return stays blocked.", "Follow the occupant through the door and locate the emergency call outside the closed room."],
-      ["decision", "Burning clothing and a burn marker each bring the corresponding guide into focus.", "Compare flames on clothing with a burn after flames stop and identify which guide each opens."]
+      ["equipment", "A crossed-out drop stays away from the burning pan as the person leaves.", "Check that no water reaches the pan and that its handle never moves."],
+      ["decision", "The household has reached safety.", "Text first. Check the call, head count and missing-person report without sending anyone back."],
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."],
+      ["decision", "A door on the escape route needs a check.", "Text first. Check the panel and handle conditions before any opening. Compare with the door study in the home fire guide."]
     ]
   },
   "cpr-adult": {
@@ -350,17 +340,13 @@
   },
   "home-fire": {
     "version": 1,
-    "content": "93db62defb4550af",
+    "content": "8135f39596af50e0",
     "steps": [
-      ["home", "Exit paths open immediately without collecting belongings or looking for fire. The alarm marks limited time. An unreachable person's location appears in the report from outside.", "Disable the alarm cue and trace the same immediate exit past belongings to the outside report."],
-      ["decision", "The exit stays visible. The guide limits the small-fire exception and separates the pan and battery cases.", "Check that a blocked exit removes the exception and that water never appears on oil or electrical equipment."],
-      ["hand", "After the low route in smoke, the door detail shows two checks with the back of the hand. The smoke location changes the sequence.", "Compare the still latch with the brief opening and immediate closure. Check the hand before each change."],
-      ["home", "Doors close behind the group. A passing hand activates an alarm if present. The route follows stairs past the blocked lift.", "Trace the stair route from above and locate an alarm button that needs no detour."],
-      ["home", "A blocked exit moves the group into one room. The door closes, gaps are blocked and the call includes the location.", "Check the group, the closed door and the call before the link to the next card."],
-      ["communication", "The cutaway keeps each remaining person or animal in view as the outside caller reports their locations.", "Rotate the cutaway to match a person or animal inside to the location reported from outside."],
-      ["terrain", "A missing person's location passes to the firefighters while the group stays clear of the building. The return path stays closed.", "Follow a missing person's location to the firefighters and check that the group never reenters."],
-      ["body", "The clothing branch stops forward travel before the person drops, covers the face and rolls.", "Check the hand position through the roll and the link to the next card."],
-      ["decision", "The response and breathing branches lead to different cards. Smoke exposure retains the medical help message.", "Compare the two branches and check the message in both."]
+      ["decision", "Everyone needs a safe way out.", "Text first. Keep the warning to sleepers, the exit and the blocked route in the first decision."],
+      ["hand", "The back of the hand checks the panel and then the handle. Smoke appears at different times.", "Check both contacts. Smoke around the closed door keeps it shut. Smoke seen after opening causes immediate closure."],
+      ["body", "A low crawl follows a clear way out below a cutaway of the smoke layer.", "Check the face and the alternating supports from floor level. Do not imply that the route through dense smoke is safe."],
+      ["decision", "The household has reached safety.", "Text first. Check the call, head count and missing-person report without sending anyone back."],
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."]
     ]
   },
   "hot-car": {
@@ -577,16 +563,13 @@
   },
   "trapped-by-fire": {
     "version": 1,
-    "content": "afd62cc39f2ecfa9",
+    "content": "feb3596ca8974d87",
     "steps": [
-      ["home", "Everyone gathers in one room before the door closes. The cutaway shows the window and phone if available.", "Remove the ceiling and locate everyone in the same room before the door closes."],
-      ["home", "Bedding fills the gap below the door. Cloth or tape covers other gaps and vents.", "Inspect the door from floor level and compare the lower gap covering with the vent coverings."],
-      ["communication", "The room and blocked exit in the building cutaway match the location and access details in the emergency call.", "Rotate the floor plan and match the room in the report to the blocked exit."],
-      ["communication", "The window opens. A voice cue and a light cloth or flashlight signal appear at the opening.", "View the window from outside and compare the cloth and torch signals at the same opening."],
-      ["home", "As smoke enters, the group stays low. Children remain visible and hiding places stay blocked.", "Lower the camera beneath the smoke layer and check that every child remains visible."],
-      ["home", "The cutaway separates the ground floor and the floor above from higher levels. On higher floors the group waits for rescuers without jumping.", "Move the camera from the floor above ground to the next level and check where the window exit option disappears."],
-      ["home", "Only the ground floor or floor immediately above reveals a possible window exit. Bedding drops first, then the figure lowers carefully without jumping.", "Pause after the bedding lands and verify that the next movement lowers the body without jumping."],
-      ["equipment", "Only a necessary low floor exit through a stuck window reveals a lower corner break and a towel or blanket covering sharp edges.", "Compare an opening window with a stuck one and inspect the lower corner and covered edges."]
+      ["decision", "Every exit is blocked by smoke or fire.", "Text first. Find the closed room, immediate call and exact location report."],
+      ["home", "A closed door separates the room from the fire. A towel covers the bottom gap.", "Pause after the latch stops. The towel meets the floor and covers the full width of the gap."],
+      ["communication", "A torch moves behind a window to attract attention.", "View the light from outside. Nobody climbs out or breaks the glass."],
+      ["decision", "The household has reached safety.", "Text first. Check the call, head count and missing-person report without sending anyone back."],
+      ["decision", "The occupants are still trapped.", "Text first. Check that the call resumes as soon as a phone becomes available."]
     ]
   },
   "trapped-under-rubble": {
@@ -897,19 +880,107 @@
   },
   "wildfire-near-home": {
     "version": 1,
-    "content": "5d2bcf40a0973820",
+    "content": "84917d762f63a1c6",
     "steps": [
-      ["decision", "An official evacuation order starts departure at once. Pets, documents and a bag join only if ready without delay. The evacuation card remains available.", "Move the bag out of reach. Compare the departure time with the ready-bag view and check there is no return trip."],
-      ["communication", "When fire cuts off the exit, the caller stays in the closed building, on the side away from the fire, and describes the exact location. The house on the phone identifies the place in the example. Lights come on at that house.", "Match the house on the screen to the lit building. The model cannot send a location or confirm that help will arrive."],
-      ["home", "The people stay inside while the fire passes. A fire in the building or the end of the fire outside opens the way to burnt or bare ground.", "Text first. Set the building on fire before the fire outside has passed. The way out must open at once and lead to ground without flames."],
-      ["equipment", "Without a building, a car stops off the road behind a solid structure or away from plants. Windows and vents close, the engine stops and the lights stay on. The people lie on the floor under a blanket.", "Text first. Compare the parking places. The car must not move again after the fire has passed."],
-      ["terrain", "Without a building or a car, a solid object, a ditch or a place without plants gives cover. The person lies face down with covered skin.", "Text first. Remove the solid object. Check that the choice moves to a ditch or bare ground and stays away from glass."],
-      ["decision", "A respirator appears if available. For smoke alone without an evacuation order, compare a room with doors and windows closed with a public building exposed to less smoke.", "Toggle the order. Check the open doorway and the path past the window. Read the respirator rating in the guide. The model cannot show its rating."],
-      ["communication", "A sample official bulletin identifies which public shelters are open. A separate charging lead connects to the phone.", "Withdraw one opening notice. Verify the place loses its open status while the charging state stays unchanged."],
-      ["terrain", "Before fire season, a perimeter measured from the house clears of dry leaves and other fuel. A hose feeds from a reel at the outside tap. It follows the boundary to all four corners without crossing the walls.", "Count one interval for each metre from the exterior wall. Trace the hose to the far corners. Check that the tap and the hose already on the ground stay in place."],
-      ["terrain", "A fictional home has several exit routes and a chosen destination. The household rehearses with a prepared bag and pets.", "Switch exits in the rehearsal. Follow all household and pet markers to the planned destination without using saved locations."],
-      ["terrain", "Return waits for official permission. After clearance the view still marks ash, burned trees, smouldering debris and embers. The text adds fallen wires. A section shows heat below the surface.", "Remove visible smoke. Find the buried heat and verify that permission has not removed the local hazards."],
-      ["equipment", "A clothing view checks long sleeves, trousers, work gloves, thick soles and a respirator. A separate debris close-up compares dust before and after wetting.", "Rotate from cuffs to soles before the water reaches the rubble. Check that reduced dust does not imply clean air."]
+      ["terrain", "The household and pet start to leave as soon as the route is available.", "Move the bag out of reach. Check that the start time does not change."],
+      ["communication", "An official notice identifies an open shelter while a phone charges.", "Withdraw the notice. The shelter loses its check mark. The example cannot confirm a real opening."],
+      ["decision", "A wildfire blocks the exit from a building.", "Text first. Check the evacuation and trapped branches if the building catches fire."],
+      ["decision", "A wildfire surrounds a car.", "Text first. Check that staying inside depends on the car remaining safe."],
+      ["decision", "A wildfire cuts off a person on foot.", "Text first. Verify that open ground is a last resort."],
+      ["decision", "A household prepares before fire season.", "Text first. Check the link to the preparation guide. The distance for firewood is a Canadian example."],
+      ["decision", "A household plans to return after a wildfire.", "Text first. Check the need for official clearance and the link to the guide on hidden heat and ash."]
+    ]
+  },
+  "battery-warning": {
+    "version": 2,
+    "content": "bdff11e72ab27ff9",
+    "steps": [
+      ["decision", "A device emits smoke or shows another sign of battery failure.", "Text first. Find the immediate exit and emergency call for fire or dangerous warning signs."],
+      ["decision", "A battery begins to smoke or burn.", "Text first. Find the immediate exit and blocked route instructions."],
+      ["equipment", "Swelling lifts the screen. Do not press it.", "View the widening gap from the side. Check that no hand approaches the device."],
+      ["decision", "A battery may be damaged or may charge slowly.", "Text first. Check that charging stops. Distinguish this from heat, swelling or another danger sign."],
+      ["decision", "Prevention for an intact battery.", "Text first. Keep the charging advice separate from the response to damage."]
+    ]
+  },
+  "electrical-fire": {
+    "version": 2,
+    "content": "c7c6bc91161045eb",
+    "steps": [
+      ["decision", "Electrical equipment smokes or burns.", "Text first. Check that the instruction rules out water and does not require approaching the equipment."],
+      ["decision", "An exit door is warm or smoke comes around it.", "Text first. Find the alternative route before opening a door. Check when to close it again."],
+      ["decision", "The household has reached safety.", "Text first. Check the call, head count and missing-person report without sending anyone back."],
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."],
+      ["decision", "The caller reports an electric shock.", "Text first. Check that the power condition comes before contact and the call comes from safety."],
+      ["decision", "A person may need first aid after the escape.", "Text first. Check the safety condition before helping, the emergency call and the priority of breathing over burn care."],
+      ["decision", "An electrical fault occurs without smoke, fire or suspected gas.", "Text first. Check all conditions for a safe disconnection and when to leave. Keep a damaged circuit off until inspection."]
+    ]
+  },
+  "oven-fire": {
+    "version": 1,
+    "content": "1eeccbf4aec48462",
+    "steps": [
+      ["equipment", "The front pane shows a fire inside the oven while the person leaves.", "Check the handle, hinges and pane throughout. The door stays closed."],
+      ["decision", "A closed door is on the escape route.", "Text first. Check when to keep it closed and try another exit. The appliance door stays shut throughout."],
+      ["decision", "The household has reached safety.", "Text first. Check the call, head count and missing-person report without sending anyone back."],
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."]
+    ]
+  },
+  "public-building-fire": {
+    "version": 1,
+    "content": "5573cda443147216",
+    "steps": [
+      ["decision", "A public building sounds its alarm.", "Text first. Find the building plan, announcements and the safe exit signs."],
+      ["decision", "The route to an exit may change.", "Text first. Check when to take a different route and what to leave behind."],
+      ["decision", "The building plan calls for shelter.", "Text first. Check the building plan and the branch for people who cannot reach safety."],
+      ["decision", "The plan calls for a change of floor.", "Text first. Compare a safe staircase with a route the person cannot use."],
+      ["decision", "A person waits where directed.", "Text first. Confirm the new location and check when staying becomes unsafe."],
+      ["decision", "An exit or stairs are inaccessible.", "Text first. Find the call and exact location report without showing a jump or improvised descent."],
+      ["decision", "The group reaches the assembly point.", "Text first. Check who receives information about a missing person. No one goes back."]
+    ]
+  },
+  "smoke-inhalation": {
+    "version": 1,
+    "content": "e5aa5b1e303694fd",
+    "steps": [
+      ["decision", "A person has breathed fire smoke.", "Text first. Locate safe fresh air and the criteria for an immediate call. Do not send a rescuer into smoke."],
+      ["decision", "A person does not respond.", "Text first. Find the call and breathing check. No diagram can confirm normal breathing."],
+      ["decision", "Symptoms can start later.", "Text first. Find the immediate call criteria and the advice for someone who feels well."],
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."]
+    ]
+  },
+  "stairwell-smoke": {
+    "version": 1,
+    "content": "c99275432049aab7",
+    "steps": [
+      ["decision", "Smoke or a fire is outside the flat.", "Text first. Check that the first decision keeps people out of smoke."],
+      ["decision", "The building has a plan to stay in place.", "Text first. Find both the plan requirement and the condition that the flat is safe."],
+      ["decision", "The plan or the fire service permits the occupants to stay.", "Text first. Check that safety and official instructions are both conditions."],
+      ["decision", "Fire, heat or smoke reaches the flat, or evacuation is required.", "Text first. Check that an evacuation instruction does not send anyone into a smoke-filled stairwell."],
+      ["decision", "The household has reached safety.", "Text first. Check the call, head count and missing-person report without sending anyone back."],
+      ["decision", "The exit is unsafe or blocked.", "Text first. Find the closed room, immediate call and report of the exact location."]
+    ]
+  },
+  "vehicle-fire": {
+    "version": 1,
+    "content": "2171843529897223",
+    "steps": [
+      ["decision", "A vehicle burns with or without a power line on it.", "Text first. Check which exit instructions apply before anyone moves. The roadside model starts after the exit."],
+      ["terrain", "Two people are already outside a stopped burning car. Both move away from the traffic lane.", "Check that neither person approaches the hood or trunk. Use the step for the minimum distance and the call."],
+      ["decision", "Responders need to know if the car is electric or hybrid.", "Text first. Check the warning about exposed wires and the conditions for keeping the hood and trunk closed."]
+    ]
+  },
+  "wildfire-trapped": {
+    "version": 1,
+    "content": "0a741749ff5cfd1d",
+    "steps": [
+      ["decision", "A wildfire cuts off evacuation.", "Text first. Check the options in order of safe access. Do not show a route through flames."],
+      ["home", "The windows of one closed house light up as its occupants report their location.", "Identify the house without opening a window. The light does not confirm rescue."],
+      ["decision", "A vehicle offers last-resort shelter only if it is not burning.", "Text first. Distinguish this branch from a vehicle fire and check where to stop."],
+      ["decision", "A person on foot cannot reach a shelter.", "Text first. Keep the location and terrain conditions together. A generic map cannot identify a safe local refuge."],
+      ["decision", "The vehicle itself catches fire.", "Text first. Find the exit and separation from traffic. Do not apply the shelter instructions to a burning car."],
+      ["decision", "The shelter building catches fire.", "Text first. Check how a safe exit changes the response and when to call."],
+      ["decision", "The fire has passed the building.", "Text first. Check the conditions for opening a door before any exit."],
+      ["decision", "Hazards remain after the flames pass.", "Text first. Find the restrictions on power lines, unstable structures and other debris."]
     ]
   },
   "internal-bleeding": {
@@ -1060,16 +1131,6 @@
       ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Check for moisture and damage before reconnecting the device, cord or batteries. Do not use wet or damaged parts. After flooding have equipment professionally tested and mains cleared by an electrician before reuse. When power returns, check for reset settings against your care plan. For changes or doubt, get immediate help from your care team.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
-  "electrical-fire": {
-    "version": 1,
-    "content": "a7495584db10da2a",
-    "steps": [
-      ["decision", "For smoke or fire, warn others and leave now by stairs, never by lift. Crawl low under smoke. Check door and handle with the back of your hand. If either is warm or smoke comes around the door use another exit. Otherwise open slowly. Close at once for flames or heavy smoke. Close doors. Call emergency services outside and report anyone missing and their last known location. Stay out. If trapped, close the door, block gaps, call now and signal at a window. Never jump from an upper floor. Get medical help after inhaling smoke.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Trapped by fire? Close the door and call emergency services now. For smoke, fire or suspected gas, leave without a lift. For gas avoid switches and phones indoors. Call emergency services outside. Stay out. Otherwise stop using the circuit. Avoid hot plugs or damaged outlets. Keep others away.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "For smoke, fire or suspected gas, escape first. Otherwise for sparks, buzzing, melting or a burning smell, switch off mains immediately only with dry hands on dry ground at a safe dry panel. If hot, wet, buzzing or sparking at the panel or during a storm, stay back. Call emergency services for danger, an electrician for isolation.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Keep the power off. Do not reset the breaker. Have an electrician check it before use. If heat or burning smells persist, get out and call emergency services outside.", "Text first. Keep the safety condition audible and the instruction available without playback."]
-    ]
-  },
   "electricity-water": {
     "version": 1,
     "content": "74cca36536d8f20f",
@@ -1079,16 +1140,6 @@
       ["home", "Water blocks the way to the panel. Stay out.", "Raise the water across the approach. All controls must remain still."],
       ["decision", "A power cut does not make solar panels, batteries or fallen lines safe. Keep away. Wait for the electricity company or a qualified specialist to confirm safety. In a home battery emergency leave, call emergency services outside and report the battery.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Do not reconnect wet equipment. Have a qualified electrician inspect the installation and affected appliances before use.", "Text first. Keep the safety condition audible and the instruction available without playback."]
-    ]
-  },
-  "battery-warning": {
-    "version": 1,
-    "content": "e599bf71551ee32e",
-    "steps": [
-      ["decision", "For battery smoke, flames, extreme heat, swelling, leaks, unusual smell, hissing, cracking or popping, stop use. Warn others. Get out now. Close doors as you leave. Call emergency services outside and stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery.", "Text first. Keep the safety condition audible and the instruction available without playback."],
-      ["decision", "Smoke or flames mean fire. Warn others as you escape. Close doors behind you, call outside and stay out. If trapped close the door, call now and signal at a window. Do not try to fight the fire.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["equipment", "Swelling lifts the screen. Do not press it.", "View the widening gap from the side. Check that no hand approaches the device."],
-      ["decision", "Ask the local waste service what to do before moving a damaged battery. Do not put it in household waste or ordinary recycling. After a fire wait for responders to confirm safety before returning.", "Text first. Keep the safety condition audible and the instruction available without playback."]
     ]
   },
   "storage-fire": {

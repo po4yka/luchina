@@ -1,5 +1,5 @@
 {
-  "content": "9f533c70c88490e5",
+  "content": "266ac45b0439ec37",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -94,7 +94,7 @@
         },
         {
           "text": "Step 6, both, low: The prohibition on vacuuming omits the EPA exception for a vacuum with a HEPA filter. The CDC gives the broader advice to avoid vacuuming, so the card follows the stricter of the two passages. Card keeps CDC: do not vacuum. EPA excepts \"a vacuum with a HEPA filter\". Kept the stricter rule, the reader may not know the filter class.",
-          "resolution": "Retain the general CDC avoidance advice during smoke. The EPA exception requires equipment that the reader may not have."
+          "resolution": "The disaster guide used the broader CDC precaution. The combined text keeps the EPA exception only for a verified HEPA filter. Without that confirmation, do not vacuum during smoke."
         },
         {
           "text": "Step 6, both, low: The card presents all listed activities as absolute prohibitions. The CDC qualifies its advice about indoor burning with «as much as possible», and the EPA advises avoiding these activities.",
@@ -283,6 +283,92 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
+      "content": "1acbad0f1461705c",
+      "findings": [
+        {
+          "text": "Step 1: The guide omits monitoring local emergency alerts while sheltering, which can delay evacuation as conditions change. EPA Air L69–78 and CDC L79–82 recommend tracking nearby fires and official alerts. Add this instruction before the choices.",
+          "resolution": "The initial step now instructs readers to monitor local alerts and nearby fires, as in CDC and EPA."
+        },
+        {
+          "text": "Step 2: Loss of electricity is missing as a reason to reconsider sheltering at home. EPA Clean L63–69 identifies power failure alongside excessive heat and smoke. Add it as a reason to consider alternative shelter.",
+          "resolution": "Power failure now prompts consideration of alternate shelter along with heat and smoke, as in EPA clean-room guidance."
+        },
+        {
+          "text": "Step 2: The air-cleaner instruction omits continuous operation at the highest feasible fan speed. EPA Clean L82 and EPA Air L143–146 also recommend checking and replacing dirty filters. Add these measures to maintain effective filtration.",
+          "resolution": "The clean-room step now calls for continuous use at the highest feasible setting and frequent checks and replacement of dirty filters, as in EPA."
+        },
+        {
+          "text": "Step 3: Urgent medical advice is limited to increased breathlessness. NHS L35–41 also lists difficulty breathing, nausea or vomiting, coughing up blood, unilateral leg pain or swelling and palpitations. Include these urgent triggers to prevent delayed assessment.",
+          "resolution": "The symptom step now includes the full NHS urgent list and retains a separate emergency call for severe signs."
+        },
+        {
+          "text": "Step 3: The guide omits observable signs of breathing distress and abnormal skin colour that caregivers may miss. NHS L18–21 and L30–33 describe gasping, inability to speak, grunting, pulling in under the ribs and checking palms on darker skin. Add concise recognition cues.",
+          "resolution": "Added gasping, inability to speak, grunting, pulling in under the ribs and palm colour checks for darker skin from the NHS."
+        },
+        {
+          "text": "Step 4: The 'Ventilation and filters' branch gives no HVAC filter guidance. CDC L52 and EPA Air L145–146 recommend compatible high-efficiency filters, preferably MERV 13 or higher, frequent fan operation and filter checks. Include these instructions.",
+          "resolution": "The central air step now specifies compatible high-efficiency filters, the CDC preferred rating, frequent fan use and EPA filter checks."
+        },
+        {
+          "text": "Step 5: The absolute prohibition under age 2 lacks explicit support in the supplied excerpts. CDC L66 states that children aged 2 and older can wear masks and respirators, without expressly stating the prohibition. Supply a source for the absolute rule or use the supported age wording.",
+          "resolution": "The step now uses CDC wording on eligibility from the stated age in years. It no longer infers an absolute prohibition."
+        },
+        {
+          "text": "Step 5: 'Many do not fit young children' understates CDC L66–70, which says NIOSH-approved respirators lack suitable sizes for very young children. State that limitation and explain that a child's covering must fit over the nose and under the chin without obstructing vision.",
+          "resolution": "Added the CDC size limitation for very young children and the nose, chin and vision checks."
+        },
+        {
+          "text": "Step 5: Tight fit alone omits practical seal safeguards. NIOSH L75 and Masks L57–59 warn about interfering facial hair and recommend checking the seal each time. Add both precautions.",
+          "resolution": "The outdoor step now warns about facial hair that can break the seal and requires checking fit each time, as in NIOSH."
+        },
+        {
+          "text": "Step 5: The outdoor branch ends without warning about respirator-related heat illness. NIOSH L76 recommends frequent breaks and water, particularly during heat or exertion. Include this warning.",
+          "resolution": "Added frequent rest and drinking water to reduce the risk of overheating, as in NIOSH."
+        },
+        {
+          "text": "Step 5: Outdoor users can finish without seeing the air-quality check in step 6. NIOSH Masks L50 recommends checking conditions before going outside and choosing cleaner periods when possible. Add this advice directly to step 5 without delaying emergency evacuation.",
+          "resolution": "The outdoor step now advises checking air quality and choosing cleaner times for routine trips, explicitly without delaying evacuation."
+        },
+        {
+          "text": "Step 6: The indoor pollution list omits gas, propane and wood-burning appliances, incense and broiling. EPA Air L148–156 and CDC L51 identify these as additional indoor pollution sources. Add them to the avoidance advice.",
+          "resolution": "The indoor step now covers gas, propane and wood appliances, incense and broiling from the EPA list."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9951644fcf92b114",
+      "findings": [
+        {
+          "text": "Step 2: The clean-room instructions omit limiting exhaust fans and range hoods, which can draw smoke into the room. EPA clean L76 advises using them only briefly. Add this precaution.",
+          "resolution": "The clean-room step now limits exhaust fans and range hoods to brief periods to limit smoke entry, as in EPA clean-room guidance."
+        },
+        {
+          "text": "Step 4: The guide omits sealing gaps around window air conditioners and two-hose portable AC window kits, allowing smoke entry. EPA air L139–140 requires tight seals. Add both conditions.",
+          "resolution": "The ventilation step now includes the EPA seal checks for both window units and window kits with two hoses."
+        },
+        {
+          "text": "Step 5: Warning that facial hair can break the seal leaves users without an action when the seal fails. NIOSH L75 and masks L59 say to avoid tight-fitting respirators when facial hair interferes and try another model or size if the seal is poor. State these limits explicitly.",
+          "resolution": "The outdoor step now requires a different size or model for leakage and warns against tight-fitting models when facial hair disrupts the seal, as in NIOSH."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "90b7d60998517072",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
       "content": "edb9e2525504ca62",
       "findings": [
         {
@@ -362,6 +448,228 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "9f533c70c88490e5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2d64b0a9327f5346",
+      "findings": [
+        {
+          "text": "Step 1: The call for severe breathing trouble or a child struggling to breathe comes last in a long first step, after evacuation, shelter and monitoring advice. Move it near the start and shorten the step (breath, Immediate action).",
+          "resolution": "Both opening texts now put the NHS emergency call for severe breathing difficulty or a child struggling to breathe first. Evacuation and blocked escape follow immediately. The rest of the opening is shorter."
+        },
+        {
+          "text": "Steps 2 and 6: The indoor-air path (1 to 2) never offers step 6, which is reached only through the air-conditioning step. Readers can miss the warnings about gas, propane or wood stoves, candles, smoking and other indoor pollution. Add these warnings to step 2 or add a choice from step 2 to step 6 (air, Avoid activities; smoke, Keep smoke outside).",
+          "resolution": "Step 2 now links directly to step 6 through a local choice. Readers can reach the EPA indoor pollution precautions without going through air conditioning."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "69a856d98a767d2c",
+      "findings": [
+        {
+          "text": "Steps 1 and 5 (EN/RU): The outdoor branch recommends timing routine trips without first advising people to stay indoors when authorities instruct them to do so and avoid unnecessary outdoor exposure. CDC L43, L53–61 and NIOSH masks L48–50 support adding this condition before routine-trip advice.",
+          "resolution": "Steps 1 and 5 now say to follow official stay-inside instructions and avoid unnecessary trips. Evacuation still takes priority. The text and speech use CDC and NIOSH conditions before trip timing."
+        },
+        {
+          "text": "Step 2 (EN/RU): Continuous filtration advice can be applied to an older homemade fan filter during sleep. EPA clean L97–99 identifies a fire risk even when someone is present but asleep. Distinguish homemade units and prohibit using older fans while sleeping.",
+          "resolution": "Step 2 limits continuous use to the commercial purifier and warns against sleeping with an older homemade fan running. EPA identifies the fire risk and the fan year in its DIY air cleaner instructions."
+        },
+        {
+          "text": "Step 5 (RU text and speech): The child-fit instruction says the mask should cover the chin, losing the requirement to fit underneath it. CDC L68 and NIOSH masks L61–63 require an under-chin fit to reduce leakage. Correct both Russian versions.",
+          "resolution": "Both Russian versions now require a fit under the chin, with the nose covered and vision clear, as in CDC and NIOSH child fit instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "69a856d98a767d2c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb39ce3c5a03264c",
+      "findings": [
+        {
+          "text": "Step 3, RU: The emergency symptom list omits choking, which appears explicitly in English and NHS L18. A person experiencing choking who can still speak may fail to recognize the need for an immediate emergency call.",
+          "resolution": "The Russian emergency list now includes choking as a separate symptom in the NHS immediate action section. The inability to speak remains a separate trigger."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb39ce3c5a03264c",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU: The step for someone who feels ill lists when to call or seek advice, but not to move them to cleaner air. It is an end step, so a user who chose it directly may leave the person in smoke while waiting for help. Sources: masks, go to a place with cleaner air; clean, seek shelter elsewhere if smoke keeps getting in.",
+          "resolution": "Step 3 now directs the reader to cleaner air when safe without delaying the emergency call. The EPA clean room guidance and NIOSH guidance on troubling symptoms support reducing exposure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4bbd23ce1394a56d",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The opening emergency warning covers breathing difficulty alone. Readers with chest heaviness, spreading pain, sudden confusion, abnormal skin colour or a limp child can encounter routine smoke advice without reaching step 3. Include these immediate emergency triggers before routine actions, per NHS L16–33.",
+          "resolution": "Added the other immediate adult and child warning signs to the first action in both languages. The illness branch retains the detailed NHS signs and urgent-care distinctions."
+        },
+        {
+          "text": "Step 2: The homemade fan instructions omit the explicit child-supervision precaution. Require supervision of children around the fan, per EPA Clean Room L97–99.",
+          "resolution": "Added an explicit instruction to supervise children around the homemade unit in both languages. EPA gives this separately from general fan attendance."
+        },
+        {
+          "text": "Step 5: The respirator symptom instruction directs everyone to cleaner air and medical help without distinguishing emergency symptoms that arise during use. Require an immediate emergency call for severe breathing difficulty or a child struggling to breathe, without delaying for relocation, per NHS L16–33 and NIOSH masks L77–78.",
+          "resolution": "Added an immediate emergency call for severe breathing trouble or a child struggling to breathe, before the NIOSH cleaner-air sequence. The text and speech both prohibit delaying the call to move."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4bbd23ce1394a56d",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): 'Move to cleaner, cooler air if hot or smoky' has no indoor condition. In a guide about outdoor smoke, it may send people out of a closed building that is still their best shelter. Source: clean, 'When should I use a clean room?', applies this when you cannot stay cool or too much smoke is still getting in, or power fails. Say to seek safer shelter only if the indoor space stays too hot or smoky.",
+          "resolution": "The opening now specifies a room that remains hot or smoky and directs people to cooler shelter with cleaner air. Outdoor smoke alone does not trigger relocation."
+        },
+        {
+          "text": "Step 2 (EN and RU): the homemade box-fan filter advice omits that children must not be left unsupervised near it, a risk of injury or fire. Source: clean, DIY air cleaner fire precautions. Add the supervision warning and to follow the fan maker's directions.",
+          "resolution": "Added child supervision and the fan maker’s instructions to the homemade filter precautions, alongside the CDC attendance rule."
+        },
+        {
+          "text": "Step 4 (RU): 'Если жарко, смените укрытие' turns 'if you cannot stay cool' into 'if it is hot'. It may prompt an unnecessary move through smoke. Source: air, 'Keep windows and doors closed'. Use wording equivalent to 'Если не удаётся сохранять прохладу, перейдите в другое безопасное помещение'.",
+          "resolution": "Restored the indoor cooling condition in Russian. Relocation applies if the person cannot keep the room cool."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2ddace47891a7983",
+      "findings": [
+        {
+          "text": "Step 1: The long symptom list precedes the evacuation instruction, delaying it for readers facing approaching flames or an evacuation order. EPA air L34 and L71 and Salt Lake County L53–57 require immediate evacuation when directed. Shorten the opening and surface both urgent actions immediately.",
+          "resolution": "Moved immediate evacuation and the trapped response ahead of symptoms in both languages. The NHS emergency signs still precede routine advice so a person with severe symptoms need not open another step."
+        },
+        {
+          "text": "Step 5, displayed and spoken: The respirator instructions omit the recommendation for people with heart or lung problems to consult their doctor before use. Add this warning from NIOSH masks L77 without delaying emergency evacuation.",
+          "resolution": "Added the NIOSH warning to consult a doctor before respirator use with heart or lung disease. Both text and speech make clear that evacuation must not wait."
+        },
+        {
+          "text": "Step 5, displayed and spoken: The general N95 instruction precedes the child restrictions by two paragraphs, allowing caregivers to act before hearing the age and fit limits. Put the child exception beside the first respirator recommendation, consistent with CDC smoke L66–70 and NIOSH masks L61–63.",
+          "resolution": "The age limit and child fit conditions now come before the respirator recommendation in the visible and spoken text. The same sourced age and mask values are used in both."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2ddace47891a7983",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): the evacuation and trapped instructions come after a long list of medical symptoms. A reader facing an approaching fire may be delayed. Put 'if fire threatens or you are told to leave, evacuate now' first, then the emergency symptoms.",
+          "resolution": "Evacuation and blocked escape now precede the symptom list. The immediate medical warning still comes before routine indoor protection."
+        },
+        {
+          "text": "Step 3 (EN/RU): someone who chooses 'feels ill' while wearing a respirator is not told to remove it in cleaner air. Only step 5 says this, and this path does not pass through it. Add it from masks L77–78, without delaying the emergency call.",
+          "resolution": "Added removal of the respirator in cleaner air if unwell to the illness route. The emergency call must not wait for the move. The existing NIOSH reference supports the action."
+        },
+        {
+          "text": "Step 4 (RU): 'Move elsewhere if you cannot stay cool' is rendered as moving to another safe 'помещение', which can be read as just another room in the same overheated home. The air source says to seek shelter elsewhere. Say to go to another, cooler place or shelter with cleaner air.",
+          "resolution": "The Russian text now specifies another cooler shelter with clean air if the person cannot stay cool. It no longer suggests changing rooms in the same overheated home."
+        },
+        {
+          "text": "Step 5 (EN/RU): respirator use is advised without the caution to ask a doctor before wearing one if you have a heart or lung problem (masks source, NIOSH L77). Add this, without letting it delay evacuation.",
+          "resolution": "The visible and spoken versions now give the NIOSH heart and lung caution immediately before the general respirator advice and explicitly rule out delaying evacuation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "882cfe10bf29c2b6",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The long opening places routine indoor precautions before readers can select the illness branch and hear the full emergency warning signs. NHS L16–33 calls for immediate action. Keep evacuation and emergency triage prominent and move routine smoke-control details to the indoor branch.",
+          "resolution": "The opening keeps evacuation, emergency signs and alerts. Indoor precautions and the alternative shelter are in step 2. See NHS and EPA."
+        },
+        {
+          "text": "Step 2 (EN/RU): The DIY filter instructions omit replacing filters that emit a smoke odour even when they do not look dirty. EPA Clean L97–99 specifies both replacement triggers. Add the odour criterion.",
+          "resolution": "The homemade unit now has both replacement conditions from EPA Clean Room."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "882cfe10bf29c2b6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9f5bdea19560b13a",
+      "findings": [
+        {
+          "text": "Step 1 → 4, both languages. The direct air-conditioning route bypasses step 2 and never tells readers to close windows and doors during smoky conditions. Add this before the ventilation settings to prevent continued smoke entry (air L130–140; clean L76–77).",
+          "resolution": "The direct air conditioning path now starts with closing doors and windows, in line with the EPA smoke precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9f5bdea19560b13a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "266ac45b0439ec37",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "266ac45b0439ec37",
       "findings": []
     }
   ],

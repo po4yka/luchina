@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flame.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "vehicle": {
       "title": "Vehicle Fire Safety",
@@ -26,15 +26,6 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "burnaby": {
-      "title": "Car Fire Safety",
-      "publisher": "City of Burnaby",
-      "url": "https://www.burnaby.ca/sites/default/files/acquiadam/2023-10/Car-Fire-Safety.pdf#page=1",
-      "region": "CA",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. No source text is reproduced."
-    },
     "ge": {
       "title": "Emergency calls in Georgia",
       "publisher": "Public Safety Command Center 112",
@@ -52,6 +43,24 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. No source text is reproduced."
+    },
+    "road": {
+      "title": "Fire Safety on the Road",
+      "publisher": "Township of Zorra Fire and Emergency Services",
+      "url": "https://www.zorra.ca/media/1l1nwjl4/zorra-now-spring-2024-web_revised.pdf#page=4",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "smoke": {
+      "title": "Power Line Dangers Every Driver Should Know",
+      "publisher": "FirstEnergy",
+      "url": "https://www.firstenergycorp.com/newsroom/featured_stories/power-line-dangers-every-driver-should-know.html",
+      "region": "US",
+      "published": "2026-02-19",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -64,8 +73,14 @@
     "metres": {
       "amount": 30,
       "unit": "metre",
-      "source": "burnaby",
-      "quote": "at least 30 metres from the burning car"
+      "source": "road",
+      "quote": "stay at least 30 metres (100 feet away)"
+    },
+    "line": {
+      "amount": 10,
+      "unit": "metre",
+      "source": "line",
+      "quote": "stay back 10 metres (33 feet)"
     }
   },
   "title": {
@@ -73,8 +88,8 @@
     "ru": "Горит автомобиль"
   },
   "scope": {
-    "en": "A fire or smoke in a road vehicle. A fallen power line changes how to get out.",
-    "ru": "Огонь или дым в автомобиле. При контакте с оборванным проводом выходить нужно иначе."
+    "en": "Fire or smoke in a road vehicle. A fallen power line nearby changes how to get out.",
+    "ru": "Огонь или дым в автомобиле. Если рядом упал провод линии электропередачи, выходить нужно иначе."
   },
   "terms": {
     "en": "car fire smoke bonnet hood burning engine trunk",
@@ -83,8 +98,8 @@
   "steps": [
     {
       "text": {
-        "en": "Power line on a burning car? Jump clear without touching the car and ground together. Land feet together and shuffle away. Otherwise stop safely, switch off the engine and get everyone out now. Do not return or fight the fire.",
-        "ru": "Провод на горящей машине? Выпрыгните, не касаясь одновременно машины и земли. Приземлитесь на сомкнутые стопы и удаляйтесь скользящими шажками. Если провода нет, безопасно остановитесь, заглушите двигатель и сразу выведите всех. Не возвращайтесь и не тушите пожар сами."
+        "en": "Stop safely and switch off the engine. From inside, check for a fallen power line or contact with a power pole.\n\nNo electrical hazard? Get everyone out immediately. Move at least {distance} feet (about {metres} metres) away, clear of traffic. Call emergency services.\n\nLine on or near the vehicle, or possible contact with a pole? Assume the vehicle is live. Stay inside and call now unless fire or smoke forces you out.\nForced out? Jump clear now without touching the vehicle and ground together, even with clothing. Land with feet together. Shuffle at least {line} metres from the vehicle and line, keeping feet together on the ground. Everyone must exit this way. Continue at least {distance} feet (about {metres} metres) from the fire, clear of traffic. Call from safety.\n\nKeep everyone at least {distance} feet (about {metres} metres) from the burning vehicle and at least {line} metres from any fallen line. Report your location and any line. Never return, fight the fire or open the bonnet or boot.",
+        "ru": "Безопасно остановитесь и заглушите двигатель. Не выходя из машины, проверьте, не упал ли провод и не задели ли вы опору линии электропередачи.\n\nУгрозы удара током нет? Сразу выведите всех. Отойдите минимум на {distance} футов (около {metres} метров), подальше от движения. Вызовите спасателей.\n\nПровод на машине или рядом с ней? Могли задеть опору? Считайте, что машина под напряжением. Оставайтесь внутри и сразу вызовите спасателей, если огонь или дым не вынуждают выйти.\nОставаться опасно? Сразу выпрыгните, не касаясь одновременно машины и земли даже одеждой. Приземлитесь на сомкнутые стопы. Отойдите от машины и провода минимум на {line} метров мелкими скользящими шагами. Не размыкайте стопы и не отрывайте их от земли. Так должен выйти каждый. От горящей машины отойдите ещё дальше, минимум на {distance} футов (около {metres} метров), подальше от движения. Из безопасного места вызовите спасателей.\n\nДержите всех минимум в {distance} футах (около {metres} метров) от горящей машины и минимум в {line} метрах от упавшего провода. Назовите место и сообщите об упавшем проводе, если он есть. Не возвращайтесь, не открывайте капот или багажник и не тушите огонь сами."
       },
       "support": [
         {
@@ -93,7 +108,15 @@
         },
         {
           "source": "line",
-          "passage": "Electricity can energize vehicles and objects in car accidents"
+          "passage": "If your vehicle contacts a power pole and If you witness a vehicle contact a power pole"
+        },
+        {
+          "source": "smoke",
+          "passage": "Stay Put to Stay Safe After an Accident and When Staying Put Is Not Safe"
+        },
+        {
+          "source": "road",
+          "passage": "Fire Safety on the Road, step three"
         }
       ],
       "links": [
@@ -102,8 +125,8 @@
     },
     {
       "text": {
-        "en": "Move everyone at least {distance} feet (about {metres} metres) from the burning vehicle, well away from traffic. Call emergency services. Report anyone still inside.",
-        "ru": "Уведите всех минимум на {distance} футов (примерно {metres} метров) от горящей машины, подальше от движения. Вызовите экстренные службы. Сообщите, если внутри остались люди."
+        "en": "If waiting inside because of a power line, call emergency services now if you have not called. Stay inside unless fire or smoke makes staying unsafe.\n\nOnce outside, stay at least {distance} feet (about {metres} metres) from the burning vehicle, clear of traffic and fallen power lines. Keep others away. Call emergency services. Report the location, anyone inside and any fallen power line. Do not return or fight the fire.",
+        "ru": "Если из-за провода вы ждёте помощи в машине, сразу вызовите спасателей, если ещё не звонили. Не выходите, пока оставаться внутри безопасно.\n\nЕсли уже снаружи, держитесь минимум в {distance} футах (примерно {metres} метрах) от горящей машины, подальше от движения и упавших проводов. Не подпускайте других. Вызовите экстренные службы. Назовите место. Сообщите, если в машине остались люди или упал провод линии электропередачи. Не возвращайтесь и не тушите огонь сами."
       },
       "support": [
         {
@@ -111,19 +134,27 @@
           "passage": "If your vehicle catches fire"
         },
         {
-          "source": "burnaby",
-          "passage": "If your car catches fire"
+          "source": "road",
+          "passage": "Fire Safety on the Road, step three"
         },
         {
           "source": "ge",
           "passage": "When and how to call"
+        },
+        {
+          "source": "line",
+          "passage": "Electricity can energize vehicles and objects in car accidents"
+        },
+        {
+          "source": "smoke",
+          "passage": "Stay Put to Stay Safe After an Accident and When Staying Put Is Not Safe"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not open the bonnet or boot if you suspect a fire inside. Tell responders if the vehicle is electric or hybrid. Avoid exposed wiring.",
-        "ru": "Не открывайте капот или багажник, если подозреваете там пожар. Предупредите спасателей, если это электромобиль или гибрид. Не трогайте оголённые провода."
+        "en": "Tell responders if the vehicle is electric or hybrid. Keep away from exposed wiring and high-voltage cables. Do not go back or open the bonnet or boot.",
+        "ru": "Предупредите спасателей, если это электромобиль или гибрид. Держитесь подальше от оголённых проводов и высоковольтных кабелей. Не возвращайтесь к машине. Не открывайте капот и багажник."
       },
       "support": [
         {

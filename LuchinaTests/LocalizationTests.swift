@@ -23,6 +23,13 @@ import Testing
     #expect(event.text(russian).hasPrefix("Нужна помощь · Central Park"))
     #expect(Guide.catalog(english).first?.sources.first?.url.host == "16.mchs.gov.ru")
     #expect(Guide.catalog(russian).first?.sources.first?.url.host == "16.mchs.gov.ru")
+    let files = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
+    let limited = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+    for (app, query) in [(english, "fire"), (russian, "пожар")] {
+        let fallback = Guide.matching(query, in: app, library: limited)
+        #expect(fallback.first?.id == SearchTerms.call)
+        #expect(fallback.first?.sources.first?.url.host == "16.mchs.gov.ru")
+    }
     #expect(russian.text("Steps — \(Int(3))") == "Шагов — 3")
     #expect(russian.text("Call \(String(112))") == "Позвонить 112")
     #expect(english.language.voice != russian.language.voice)

@@ -13,6 +13,9 @@ struct SearchTerms {
 
     static let call = "emergency-call"
 
+    // Trail and home storage fires belong to other collections but compete with the home and car guides.
+    static let fireSubjects = GuideTopics.fireIDs.union(["wildfire-outdoors", "storage-fire"])
+
     static let bundled: [String: [String: Words]] = Bundle.main.url(forResource: "SearchTerms", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: Words]].self, from: Data(contentsOf: $0)) } ?? [:]
 
@@ -72,7 +75,20 @@ struct GuidePhrases: Decodable {
         Set(guides.values.joined().filter(\.danger).map { key($0.text) })
     }
 
-    /// Also has the guides that wait for a review, so that a similar guide does not take their place.
+    // A complete phrase can distinguish opposite actions even when most words match both guides.
+    private static let firePhrases: [String: String] = {
+        var result: [String: String] = [:]
+        for guides in bundled.values {
+            for (id, phrases) in guides where SearchTerms.fireSubjects.contains(id) {
+                for phrase in phrases { result[key(phrase.text)] = id }
+            }
+        }
+        return result
+    }()
+
+    fileprivate static func fireGuide(for text: String) -> String? { firePhrases[key(text)] }
+
+    /// Also has withdrawn guides, so that a similar guide does not take their place.
     fileprivate static let indexes: [String: PhraseIndex] = bundled.mapValues { guides in
         let urgent = Set(SearchTerms.urgent.map(\.id))
         // As in the index of `GuideSearch`, a key with "call." is a subject without a guide.
@@ -82,6 +98,7 @@ struct GuidePhrases: Decodable {
 
 /// Searches the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index.
 struct GuideSearch: Sendable {
+    private static let hiddenFire = "call.fire"
     private static let scenarioPhrases = GuidePhrases.bundled.mapValues { guides in
         let urgent = Set(SearchTerms.urgent.map(\.id))
         return PhraseIndex(phrases: guides.keys.sorted().filter { SearchTerms.specific.contains($0) }.flatMap { id in
@@ -199,7 +216,7 @@ struct GuideSearch: Sendable {
             }
         }
         // A complete title must find its guide even when the word index uses only subject names.
-        for guide in guides where CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
+        for guide in guides where SearchTerms.fireSubjects.contains(guide.id) || CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
             aliases[Self.key(guide.title)] = guide.id
         }
         let injuryTerms = Self.injuryAliases(languages).filter { aliases[$0.key] == nil || aliases[$0.key] == $0.value.id }
@@ -222,12 +239,20 @@ struct GuideSearch: Sendable {
         self.guides = Dictionary(guides.map { ($0.id, $0) }) { first, _ in first }
         func terms(_ guide: GuideDocument) -> String {
             if Self.phraseSubjects.contains(guide.id) || Self.hasRolePhrase(guide.id) { return "" }
-            return (languages.compactMap { guide.terms[$0.rawValue] } + [SearchTerms.join(guide.id, languages, \.terms)]).joined(separator: " ")
+            let extra = SearchTerms.join(guide.id, languages, \.terms)
+            if SearchTerms.fireSubjects.contains(guide.id) { return extra }
+            return (languages.compactMap { guide.terms[$0.rawValue] } + [extra]).joined(separator: " ")
         }
-        // The text of a guide that the user cannot open gives the emergency call and not a guide with a similar name.
-        let calls = SearchTerms.urgent.filter { !SearchTerms.specific.contains($0.id) && !shown.contains($0.id) }.map {
-            SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0.id, languages, \.names), terms: terms($0), text: "", urgent: true, general: false)
+        let calls = SearchTerms.urgent.filter { !SearchTerms.specific.contains($0.id) && !shown.contains($0.id) }.map { guide in
+            SearchEntry(id: SearchTerms.fireSubjects.contains(guide.id) ? Self.hiddenFire : SearchTerms.call,
+                        title: "", names: SearchTerms.join(guide.id, languages, \.names), terms: terms(guide),
+                        text: "", urgent: true, general: false)
         }
+        // Fire entries already have their own fallback. Combining words from all of them can
+        // give the emergency call a higher score than a preparation or recovery guide.
+        let callTerms = SearchTerms.urgent.filter { !SearchTerms.fireSubjects.contains($0.id) && !SearchTerms.specific.contains($0.id) }.map {
+            SearchTerms.join($0.id, languages, \.names) + " " + terms($0)
+        }.joined(separator: " ")
         // Childbirth has no guide. Without an entry of its own, a guide with a similar word would be first.
         let subjects = SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") }.sorted().map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), text: "", urgent: true, general: false)
@@ -246,11 +271,14 @@ struct GuideSearch: Sendable {
                 return SearchEntry(id: guide.id, title: "", names: names, terms: "", text: "",
                                    urgent: guide.urgency == .immediate, general: false)
             }
-            return SearchEntry(id: guide.id, title: isCall ? callTitle : guide.title,
+            // Names identify the fire scenario. Full instructions also mention unrelated dangers
+            // (for example, abnormal breathing), so keep them in the lower-weight text.
+            let fire = SearchTerms.fireSubjects.contains(guide.id)
+            return SearchEntry(id: guide.id, title: isCall ? callTitle : (fire ? "" : guide.title),
                                names: isCall ? names + " " + guide.keywords : names,
-                               terms: isCall ? SearchTerms.urgent.filter { !SearchTerms.specific.contains($0.id) }.map { SearchTerms.join($0.id, languages, \.names) + " " + terms($0) }.joined(separator: " ")
-                                   : guide.keywords + " " + SearchTerms.join(guide.id, languages, \.terms),
-                               text: CoercionTopics.ids.contains(guide.id) ? "" : ([guide.scope ?? ""] + guide.steps.map(\.text)).joined(separator: " "),
+                               terms: isCall ? callTerms
+                                   : (fire ? "" : guide.keywords) + " " + SearchTerms.join(guide.id, languages, \.terms),
+                               text: CoercionTopics.ids.contains(guide.id) ? "" : ([guide.scope ?? "", fire ? guide.title : ""] + guide.steps.map(\.text)).joined(separator: " "),
                                urgent: guide.urgency == .immediate, general: isCall)
         }
         // Only editorial aliases, never hidden titles or step text, identify a hidden topic.
@@ -287,7 +315,9 @@ struct GuideSearch: Sendable {
     private static let bites = ["bite", "bit", "scratch", "укус", "куса", "царап", "biss", "gebissen", "mord", "mors", "gryz", "ugry", "pogry", "вкус", "უკბ"]
     static func animalQuery(_ text: String) -> Bool {
         let words = text.foldedForSearch.split { !$0.isLetter }
-        guard !animals.isDisjoint(with: words) else { return false }
+        // A pet can be the reason someone wants to go back into a burning home.
+        // Keep the full fire phrase ahead of a match on the animal alone.
+        guard !animals.isDisjoint(with: words), GuidePhrases.fireGuide(for: text) == nil else { return false }
         let people = ["child", "baby", "man", "woman", "person", "ребен", "младен", "человек", "женщин", "мужчин"]
         return !words.contains { word in
             bites.contains { word.hasPrefix($0) } || people.contains { word.hasPrefix($0) }
@@ -319,6 +349,17 @@ struct GuideSearch: Sendable {
         if let nearest = phrases?.find(text: text, ordinary: index.search(query: text)).first,
            nearest.id != match.id, !nearest.id.hasPrefix("pet-"), nearest.score > match.score { return nil }
         return match
+    }
+
+    /// Ranked candidates before the list removes conflicting instructions.
+    func matches(_ text: String) -> [String] {
+        if let id = GuidePhrases.fireGuide(for: text) {
+            if guides[id] != nil { return [id] }
+            return hidden.contains(id) ? [SearchTerms.call] : []
+        }
+        let ids = index.search(query: text)
+        if ids.first == Self.hiddenFire { return [SearchTerms.call] }
+        return ids.map { $0 == Self.hiddenFire ? SearchTerms.call : $0 }
     }
 
     private func rolePhrase(_ text: String) -> String? {
@@ -366,7 +407,7 @@ struct GuideSearch: Sendable {
             let id = hidden.contains(match.id) ? SearchTerms.call : match.id
             return guides[id].map { [Near(guide: $0, isDanger: match.danger, score: match.score)] } ?? []
         }
-        let ordinary = index.search(query: text)
+        let ordinary = matches(text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
         // As in `find`: the call takes the place of a hidden urgent guide, and without a number a similar guide can be wrong.
         func id(_ match: PhraseMatch) -> String { hidden.contains(match.id) ? SearchTerms.call : match.id }
@@ -383,7 +424,7 @@ struct GuideSearch: Sendable {
         if let id = exact[Self.key(text)] { return id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate || injuries[Self.key(text)]?.danger == true }
         if let match = rolePhrase(text) { return hidden.contains(match) || guides[match]?.urgency == .immediate || danger(text) }
         if Self.animalQuery(text) { return specificPhrases?.isDanger(text: text, ordinary: animalIndex.search(query: text)) ?? false }
-        return scenario(text)?.danger == true || (phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false)
+        return scenario(text)?.danger == true || (phrases?.isDanger(text: text, ordinary: matches(text)) ?? false)
     }
 
     /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
@@ -399,7 +440,7 @@ struct GuideSearch: Sendable {
         }
         if Self.animalQuery(text) { return animalResults(text).first { $0.urgency == .immediate } }
         if let match = scenario(text), match.danger { return guides[match.id] ?? guides[SearchTerms.call] }
-        let ordinary = index.search(query: text)
+        let ordinary = matches(text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
         func guide(_ id: String) -> Guide? { guides[id].flatMap { $0.urgency == .immediate && !$0.isAnimal ? $0 : nil } }
         if let id = found.first(where: { certain.contains($0.0) && (hidden.contains($0.0) || guide($0.0) != nil) })?.0 { return guide(id) ?? guides[SearchTerms.call] }
@@ -423,7 +464,7 @@ struct GuideSearch: Sendable {
             return hidden.contains(id) && !id.hasPrefix("pet-") ? [guides[SearchTerms.call]].compactMap { $0 } : []
         }
         if Self.animalQuery(text) { return animalResults(text) }
-        var found = index.search(query: text)
+        var found = matches(text)
         // Short questions can have another meaning in isolation ("развести" also means to start a fire).
         let words = text.foldedForSearch.split { !$0.isLetter }
         let prefixes = { (stems: [String]) in words.contains { word in stems.contains { word.hasPrefix($0) } } }
@@ -461,7 +502,23 @@ struct GuideSearch: Sendable {
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
         var shown = Set<String>()
-        return found.filter { shown.insert($0).inserted }.compactMap { guides[$0] }
+        var results = found.filter { shown.insert($0).inserted }.compactMap { guides[$0] }
+        // A general call can also match "fire" in a question about cleanup or a drill.
+        // A hidden emergency matched above has only the call and cannot enter this path.
+        if results.first?.id == SearchTerms.call, results.count > 1,
+           results[1].urgency != .immediate, SearchTerms.fireSubjects.contains(results[1].id),
+           let names = SearchTerms.bundled[results[1].id]?[language]?.names {
+            let query = Set(text.lowercased().split { !$0.isLetter && !$0.isNumber })
+            let topic = Set(names.lowercased().split { !$0.isLetter && !$0.isNumber })
+            if query.intersection(topic).count >= 2 { results.swapAt(0, 1) }
+        }
+        // For a specific fire, a second guide can give the opposite advice. For example,
+        // shelter in a car during an external wildfire, but leave a burning car.
+        if let first = results.first, first.urgency == .immediate, SearchTerms.fireSubjects.contains(first.id),
+           text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count > 1 {
+            return results.filter { $0.id == first.id || $0.id == SearchTerms.call }
+        }
+        return results
     }
 }
 
