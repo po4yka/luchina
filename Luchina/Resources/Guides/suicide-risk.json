@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "id": "suicide-risk",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Someone may harm themselves",
+    "ru": "Человек может причинить себе вред"
+  },
+  "scope": {
+    "en": "For a person helping someone who may be suicidal.",
+    "ru": "Для того, кто рядом с человеком с мыслями о самоубийстве."
+  },
+  "terms": {
+    "en": "suicidal thoughts self harm suicide crisis",
+    "ru": "суицид риск самоубийства самоповреждение кризис"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep yourself safe. If the person is unresponsive, call emergency services and check breathing now. If there is a specific threat or plan of suicide, tell them you are getting help and call emergency services immediately.",
+        "ru": "Помните о своей безопасности. Если реакции нет, сразу звоните в экстренную службу и проверяйте дыхание. При конкретной угрозе или плане самоубийства скажите, что зовёте помощь, и немедленно вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Suicidal thoughts"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If they do not respond, call emergency services now and check breathing. Gasps are not normal breathing. If breathing is abnormal or you are unsure, start CPR and follow the dispatcher. If unresponsive but breathing normally, keep the airway open and turn them onto their side unless injured. Stay if safe and keep monitoring breathing.",
+        "ru": "Если человек не реагирует, сразу звоните в экстренную службу и проверьте дыхание. Редкие судорожные вздохи не считаются нормальным дыханием. Если дыхание ненормальное или вы сомневаетесь, начинайте СЛР и слушайте оператора. Если нет реакции, но дыхание нормальное, следите за проходимостью дыхательных путей и при отсутствии травмы поверните человека на бок. Оставайтесь рядом, если безопасно, следите за дыханием."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If they respond, ask how they feel. Ask directly about thoughts of suicide and any plan. Listen without judging. If there is a specific threat or plan, tell them you are getting help and call emergency services immediately. Otherwise, help them contact someone they trust or a health service. Stay with them if safe.",
+        "ru": "Если человек отвечает, спросите, как он себя чувствует. Прямо спросите о мыслях о самоубийстве и о том, есть ли план. Выслушайте без осуждения. При конкретной угрозе или плане скажите, что зовёте помощь, и немедленно вызовите экстренную службу. В остальных случаях помогите связаться с близким человеком или медицинской службой. Оставайтесь рядом, если это безопасно."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Suicidal thoughts"
+        }
+      ]
+    }
+  ],
+  "discreet": true
+}

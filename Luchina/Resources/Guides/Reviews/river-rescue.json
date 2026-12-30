@@ -1,5 +1,5 @@
 {
-  "content": "9f4df035d3c74c5a",
+  "content": "6fac027f8e1b54aa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -88,6 +88,268 @@
       "date": "2026-12-30",
       "content": "9f4df035d3c74c5a",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a5330e8b380d5bc3",
+      "findings": [
+        {
+          "text": "Step 5 (also reached from swept-downstream step 5): A lone rescuer with no phone or signal is never told to go for help, because the adult entry opens cpr-adult step 4 and skips the only such instruction in step 2; evidence: RCUK ABLS, Alerting the ambulance service, \"If you think no one will come to help, then you will have to leave the person and call 999\".",
+          "resolution": "Added the fallback for an isolated rescuer after drowning, with immediate checks on return."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a5330e8b380d5bc3",
+      "findings": [
+        {
+          "text": "Step 5: The adult CPR link skips adult step 2, which requires a lone rescuer without a connection or expected help to leave briefly to summon assistance.",
+          "resolution": "Added the fallback for an isolated rescuer after drowning, with immediate checks on return."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "54005bf2c07a786a",
+      "findings": [
+        {
+          "text": "Step 5: \"Turn only if needed\" is not limited to suspected injury, so an uninjured, unresponsive, normally breathing person may be left on their back at risk of aspiration; RCUK First Aid, Recovery position: place those who do \"NOT meet the criteria for CPR into a lateral (side-lying) recovery position\", except in trauma or agonal breathing.",
+          "resolution": "Give the side position for normal breathing without injury. Restrict the airway exception to suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "54005bf2c07a786a",
+      "findings": [
+        {
+          "text": "Step 5: Specify 30 compressions followed by 2 breaths at 100–120 compressions per minute for lay rescuers, as the optional CPR cards may be unavailable (RCUK Adult BLS and PBLS).",
+          "resolution": "Included the compression technique, rates, depth and breaths for each age on the same step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "845dd627d6c48ca4",
+      "findings": [
+        {
+          "text": "Step 1 and 3 (missing instruction, EN/RU): a lone witness with no signal is told only to shout or ask others to call, so help may never be summoned while the person is in the river; evidence, RCUK Adult BLS: \"If you think no one will come to help, then you will have to leave the person and call 999.\"",
+          "resolution": "Added the fallback for a lone witness without a connection at the call and throw steps."
+        },
+        {
+          "text": "Step 5 (missing instruction, EN/RU): the CPR text gives no action if vomit or visible debris blocks the airway, so breaths may force it deeper; evidence, SJA: \"many casualties that drown may bring up stomach contents, so be prepared to roll them onto their side to clear their airway\"; RCUK Paediatric: \"Remove any visible obstruction in the mouth if it is easy to do so. Do not perform a blind finger sweep.\"",
+          "resolution": "Added instructions to clear vomit and easily accessible visible obstructions, then resume care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "845dd627d6c48ca4",
+      "findings": [
+        {
+          "text": "Step 3: If alone without a connection, seek help as soon as safely possible instead of waiting indefinitely (person-in-water, step 5).",
+          "resolution": "Added the fallback for a lone witness without a connection at the call and throw steps."
+        },
+        {
+          "text": "Step 5: If a child shows signs of life but still lacks normal breathing, continue rescue breaths and resume compressions if signs cease (cpr-child, step 15).",
+          "resolution": "If a child shows definite signs of life without normal breathing, continue breaths. Restart compressions if signs stop."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dcccd1efcc6c129c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dcccd1efcc6c129c",
+      "findings": [
+        {
+          "text": "Step 5: Limit the one-minute CPR instruction to casualties needing CPR, as RCUK excludes those breathing normally.",
+          "resolution": "The isolated rescuer instruction is now explicitly limited to a person who still needs CPR."
+        },
+        {
+          "text": "Step 5: Check for airflow as well as chest movement, because RCUK warns that chest movement without airflow means the airway is closed.",
+          "resolution": "Look for chest movement, listen and feel for airflow. Reopen the airway if needed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "256819856a311f29",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "256819856a311f29",
+      "findings": [
+        {
+          "text": "Step 5: If a child's chest does not rise, also remove any visible, easily removable obstruction before retrying, as RCUK PBLS specifies.",
+          "resolution": "Check for a visible obstruction before the next attempt. Remove it only if easy to reach."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7d8f9b7ca73be1dd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7d8f9b7ca73be1dd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d64b2c77285ec320",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d64b2c77285ec320",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9d2ae410cbd8d877",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9d2ae410cbd8d877",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "688172c6d4e4bf52",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "688172c6d4e4bf52",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d523ffcf80f82593",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d523ffcf80f82593",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8fa4ebe368548e15",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8fa4ebe368548e15",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6fac027f8e1b54aa",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 5 | contradiction | high | Для взрослого после утопления исходный шаг предписывает: «Если можете, чередуйте 30 нажатий и 2 вдоха». В cpr-adult на шаге 6 сказано: «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов». Необученный спасатель, способный делать вдохи и уже выполнивший начальные вдохи, может прекратить искусственное дыхание, усугубив нехватку кислорода у пострадавшего.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6fac027f8e1b54aa",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 5 | contradiction | low | Button \"Chest compressions for an adult\". For the same drowned adult, the two cards tell an untrained but able helper different things about rescue breaths. This card, step 5: \"If you can, alternate 30 compressions with 2 breaths.\" / «Если можете, чередуйте 30 нажатий и 2 вдоха.» The target card, step 6, which the reader reaches two screens after the button: \"If you are not trained to give rescue breaths, or you cannot or do not want to give them, continue compressions without pauses for breaths.\" / «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов.» Harm: a helper without training who could give breaths stops giving them, although cardiac arrest after drowning is caused by lack of oxygen. Severity is low because step 4 itself and the compressions are correct and compression-only CPR is still useful help.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
     }
   ],
   "decision": null

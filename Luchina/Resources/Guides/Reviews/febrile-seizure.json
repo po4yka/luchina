@@ -1,6 +1,97 @@
 {
-  "content": "2b104f481f90b205",
+  "content": "d5614060ee50fd43",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e2e9948619b9d077",
+      "findings": [
+        {
+          "text": "Step 1 timer: A full five-minute countdown started late can delay the emergency call. Account for elapsed seizure time and do not wait for the timer if the onset-based threshold is reached. NHS measures duration from seizure onset.",
+          "resolution": "The clock starts from reported onset. Earlier emergency signs override the timer."
+        },
+        {
+          "text": "Steps 3–4: Missing the post-seizure check for anything in the mouth or throat that could obstruct breathing. NHS explicitly requires this check after the seizure ends.",
+          "resolution": "Added airway check after convulsions and a warning against a blind sweep."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b3c3923fd4b6ce0e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3c3923fd4b6ce0e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c510e5b034428d02",
+      "findings": [
+        {
+          "text": "Step 3: says to check for obstruction and breathing but never to open the airway (head tilt/chin lift, infant head neutral) or remove an easily reached visible obstruction (RCUK Paediatric BLS: 'Use the head tilt chin lift manoeuvre to open the airway, assess breathing'; 'Remove any visible obstruction in the mouth if it is easy to do so').",
+          "resolution": "Added the airway manoeuvre and removal only of easily reached visible obstructions."
+        },
+        {
+          "text": "Step 3: does not say that gasping or doubtful breathing counts as not normal, so CPR may be delayed and step 4 positioning used instead (RCUK Paediatric BLS: 'If you have any doubt whether breathing is normal, act as if it were not normal'; RCUK Recovery position: not in 'agonal breathing').",
+          "resolution": "Gasping or uncertain breathing requires CPR in an unresponsive child."
+        },
+        {
+          "text": "Step 4: says only to support an infant in your arms and omits keeping the head lower than the body, leaving a choking or vomit inhalation risk (SJA baby recovery position: 'with their head tilted downwards to prevent them from choking or inhaling vomit').",
+          "resolution": "Support the head slightly lower than the body."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c510e5b034428d02",
+      "findings": [
+        {
+          "text": "Step 3: Check responsiveness and call immediately if the child does not respond, before assessing breathing, as RCUK 2025 PBLS requires.",
+          "resolution": "Call immediately for no response before the breathing check."
+        },
+        {
+          "text": "Step 3: Open the airway with head tilt and chin lift, keeping an infant’s head neutral, before checking breathing to avoid mistaking airway obstruction for cardiac arrest (RCUK PBLS).",
+          "resolution": "Added head tilt and chin lift with a neutral infant head position."
+        },
+        {
+          "text": "Step 3: Treat uncertain breathing as abnormal to avoid delaying CPR, as RCUK PBLS explicitly requires.",
+          "resolution": "Treat gasping and uncertainty as abnormal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d9b381f554f4fda7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d9b381f554f4fda7",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -56,19 +147,57 @@
       "findings": []
     },
     {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-29",
-      "content": "2b104f481f90b205",
-      "findings": []
-    },
-    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "date": "2026-12-30",
       "version": 1,
       "content": "2b104f481f90b205",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8548ee2e28321b77",
+      "findings": [
+        {
+          "text": "Step 3: The breathing check has no time limit in EN or RU, which risks delaying CPR in an unresponsive child; RCUK 2025 says \"assess breathing and look for signs of life for no longer than 10 s\".",
+          "resolution": "Both languages now limit the breathing check to ten seconds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8548ee2e28321b77",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU): Limit the breathing check to 10 seconds to prevent delayed CPR, as RCUK specifies “no longer than 10 s”.",
+          "resolution": "Added the time limit in both languages."
+        },
+        {
+          "text": "Step 4 (EN/RU): Call immediately even if the child responds but does not regain full consciousness, as NHS specifies “the person does not regain full consciousness”.",
+          "resolution": "Call now if the child does not regain full consciousness, even with normal breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d5614060ee50fd43",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d5614060ee50fd43",
       "findings": []
     }
   ],

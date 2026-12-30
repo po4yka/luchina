@@ -1,5 +1,5 @@
 {
-  "content": "03001844f62900a8",
+  "content": "9792dc33a3e442f8",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -343,6 +343,106 @@
       "findings": []
     },
     {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "45efd0e7100a7d52",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "45efd0e7100a7d52",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "45efd0e7100a7d52",
+      "findings": [
+        {
+          "text": "Step 1: Move immediate bleeding control before airway assessment and CPR to prevent fatal blood loss, as St John requires life-threatening bleeding to be dealt with before moving on to the airway.",
+          "resolution": "The primary survey starts control of life-threatening bleeding before the airway check. Steps 1 and 4 keep the pressure exceptions and tell the rescuer to continue the survey without waiting for help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2292e8a1be535c0e",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: Instruct rescuers to open and maintain the airway before assessing breathing to avoid mistaking airway obstruction for cardiac arrest (assessment: “Keep the airway held open”).",
+          "resolution": "Open the airway and keep it open while checking breathing."
+        },
+        {
+          "text": "Steps 1, 4 and 8: Explicitly identify gasping as abnormal breathing to prevent delayed CPR (assessment: “This is not normal breathing and is a sign of cardiac arrest”).",
+          "resolution": "Added the warning about gasps at each breathing check."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2292e8a1be535c0e",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU): the airway/breathing check and CPR come before the tourniquet although pressure has already failed, risking fatal blood loss; move tourniquet application ahead of the airway check (SJA primary survey: life-threatening bleeding \"must be dealt with before moving on to the airway\"; RCUK: \"Apply a tourniquet as soon as possible\" for limb bleeding not controlled by direct pressure).",
+          "resolution": "Moved the tourniquet before the airway check after failed pressure. A helper can check breathing at the same time."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f7dcde30115d1aac",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: Checking breathing only after tourniquet application or wound packing can delay CPR for a lone rescuer; RCUK 2025 says “Assess their breathing while you wait for the call to be answered.”",
+          "resolution": "Start pressure and assess breathing during the speakerphone call. Do not wait for a tourniquet or packing. Give helpers separate tasks."
+        },
+        {
+          "text": "Steps 1, 4 and 8: Tell everyone, including helpers maintaining wound pressure, to stop touching the person during AED analysis and shock, as required by RCUK 2025 “When and how to use an AED”.",
+          "resolution": "Explicitly require everyone to stand clear during AED analysis and shock, including the person applying pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f7dcde30115d1aac",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b971919730ef06da",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b971919730ef06da",
+      "findings": []
+    },
+    {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
       "version": 4,
@@ -607,6 +707,22 @@
       "version": 4,
       "date": "2026-12-30",
       "content": "03001844f62900a8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "9792dc33a3e442f8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "9792dc33a3e442f8",
       "findings": []
     }
   ],

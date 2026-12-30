@@ -1,5 +1,5 @@
 {
-  "content": "3c2e1ba99cb05462",
+  "content": "5e42992f13ea940f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1009,6 +1009,22 @@
       "findings": []
     },
     {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "88f093623dd038bb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "88f093623dd038bb",
+      "findings": []
+    },
+    {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
       "version": 4,
@@ -1203,6 +1219,48 @@
       "version": 4,
       "date": "2026-12-30",
       "content": "3c2e1ba99cb05462",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "674be18618ab38ed",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | The timer instruction to stop cooling immediately if a child shivers introduces an exception to the stated minimum cooling time. NHS says to cool for 20 minutes, and nidirect says to keep the person warm. Neither gives shivering as a stopping condition. It is uncertain whether this exception is medically justified from the supplied sources.",
+          "resolution": "No source of the card supports the instruction to stop cooling when a child shivers. The timer text now only says to count from the start of cooling and to keep the rest of the body warm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "674be18618ab38ed",
+      "findings": [
+        {
+          "text": "Step 1 | error | low | Uncertain. Timer action of step 1: 'If a child shivers, stop cooling immediately' / 'Если ребёнок дрожит, сразу прекратите охлаждение'. None of the supplied burn sources (nhs, sja, nidirect, hd, bhc) has this stop rule: a search for 'shiver' finds nothing in them. They say to cool for 20 minutes (nhs: 'Hold the burn or scald under cool running water for 20 minutes'; sja: 'at least 20 minutes or until the pain feels better') and to keep the person warm (nidirect). The precaution against chilling a child is plausible, and English and Russian agree, so this is a missing source and not a proven error. Add a source for the rule, or remove the sentence.",
+          "resolution": "The timer text no longer has this instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "5e42992f13ea940f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "5e42992f13ea940f",
       "findings": []
     }
   ],

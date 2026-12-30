@@ -1,5 +1,5 @@
 {
-  "content": "9b02375f94e01aa1",
+  "content": "652fd8791e0ee99b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -445,6 +445,224 @@
           "resolution": "No change. The CPR card named in this step explains the infant head position; step 1 turns on the speaker so that the operator can guide."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7c294401940e210c",
+      "findings": [
+        {
+          "text": "Step 6: The direct unconscious-infant links bypass step 5's single-attempt limit. Repeat that limit before object removal to prevent repeated attempts and delayed rescue breaths, as required by RCUK.",
+          "resolution": "Repeated the single attempt limit in the unresponsive infant branch."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "afbc7295afd00bc3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1443bdd4a4830713",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1443bdd4a4830713",
+      "findings": [
+        {
+          "text": "Step 6: Specify a breathing check of no more than 10 seconds and treat doubtful breathing as abnormal, as required by RCUK PBLS.",
+          "resolution": "Added the time limit and the rule for doubt about normal breathing."
+        },
+        {
+          "text": "Step 6: Instruct rescuers to begin five rescue breaths immediately and then chest compressions without waiting to open another card, as required by RCUK.",
+          "resolution": "Added initial breaths and immediate compressions, including a shortcut past breaths already given."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "521e1aaec71d7154",
+      "findings": [
+        {
+          "text": "Step 6: The breathing check can delay rescue breaths during witnessed choking collapse, whereas RCUK says “Start CPR immediately with five rescue breaths as soon as the child becomes unconscious.”",
+          "resolution": "Use the specific RCUK choking collapse sequence. Start CPR immediately."
+        },
+        {
+          "text": "Step 6: Specify continued rescue breaths between compressions when possible, as RCUK requires 30:2 for lay rescuers without specific paediatric training.",
+          "resolution": "Added ventilation between compression sets and both training levels."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "521e1aaec71d7154",
+      "findings": [
+        {
+          "text": "Step 6: The breathing check of up to 10 s delays CPR in a choking infant who becomes unconscious; RCUK: \"Start CPR immediately with five rescue breaths as soon as the child becomes unconscious.\"",
+          "resolution": "Use the specific RCUK choking collapse sequence. Start CPR immediately."
+        },
+        {
+          "text": "Step 6 (missing critical instruction): \"Do not repeat the initial breaths\" with no mention of continuing breaths may lead to compression-only CPR if the linked card is not installed; RCUK: \"otherwise, use a ratio of 30:2.\"",
+          "resolution": "Added ventilation between compression sets and both training levels."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d7928cd4c42f2189",
+      "findings": [
+        {
+          "text": "Step 6: Move the infant from your knees to a firm, flat surface if immediately available to avoid ineffective compressions, as specified by NHS and RCUK.",
+          "resolution": "Restored immediate use of a firm, flat surface when available."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d7928cd4c42f2189",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0eddbe78512340b8",
+      "findings": [
+        {
+          "text": "Step 6: Explain that if the chest does not rise, RCUK requires checking for an easily removable visible obstruction and repositioning the airway to prevent ineffective rescue breaths.",
+          "resolution": "Added a visible obstruction check and airway correction if the chest does not rise. Limit the initial attempts before compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0eddbe78512340b8",
+      "findings": [
+        {
+          "text": "Step 6: Missing critical instruction: compressions are ordered without infant hand position, depth or rate, and the CPR card link may be unavailable, so a lay rescuer may give ineffective CPR (RCUK: \"two-thumb encircling method\", \"lower half of the sternum\", \"at least one third of the anteroposterior dimension\", \"Rate of 100-120 min-1\").",
+          "resolution": "Added infant hand position, depth, release and rate."
+        },
+        {
+          "text": "Step 6: Missing critical instruction: rescue breaths are ordered without saying to cover the infant's mouth and nose and blow for about 1 second until the chest rises, so breaths may not reach the lungs if the linked card is not installed (RCUK: \"blow steadily into the child's mouth (or infant's mouth and nose) for about 1 s, sufficient to make the chest visibly rise\").",
+          "resolution": "Added a mouth and nose seal, breath duration and visible chest rise."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ef7e92e1a29e2808",
+      "findings": [
+        {
+          "text": "Step 6: Add the RCUK exception for a lone rescuer without a phone: perform CPR for 1 minute before leaving to seek help, or emergency assistance may never be summoned.",
+          "resolution": "Added the lone rescuer exception after loss of consciousness when no call can be made."
+        },
+        {
+          "text": "Step 6: Tell a second rescuer to fetch and attach an AED after calling while CPR continues, as RCUK recommends for all ages.",
+          "resolution": "Added the second rescuer role for the defibrillator."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ef7e92e1a29e2808",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9de1673ec0e5d323",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): Add the maximum compression depth to prevent excessive compression injury, as RCUK specifies “do not exceed a depth of 6 cm at any age.”",
+          "resolution": "Added the usual infant depth from the NHS and the absolute RCUK maximum. The maximum is not a target."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9de1673ec0e5d323",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e091e6b5cff8c6a1",
+      "findings": [
+        {
+          "text": "Step 6: Specify front-and-back placement of adult AED pads to prevent pad contact and arcing, as RCUK requires the anteroposterior position in infants.",
+          "resolution": "Added a separate AED step with front and back placement and a warning to keep adult pads apart."
+        },
+        {
+          "text": "Step 6: Include clear signs of life such as purposeful movement or coughing as reasons to reassess before continuing compressions, as RCUK permits interruption for clear signs of life.",
+          "resolution": "Added reassessment when clear signs of life return. Continue rescue breaths if breathing is not normal and resume compressions if signs stop."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e091e6b5cff8c6a1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "652fd8791e0ee99b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "652fd8791e0ee99b",
+      "findings": []
     }
   ],
   "decision": null

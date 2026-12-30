@@ -1,0 +1,370 @@
+{
+  "content": "0957158be1ba1fcc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b432e3979b57a252",
+      "findings": [
+        {
+          "text": "Step 1: The optional bleeding link is the only mention of severe bleeding. Explicitly check for life-threatening bleeding and apply immediate direct pressure before airway management, as required by RCUK and St John Ambulance.",
+          "resolution": "Added immediate bleeding control and exceptions."
+        },
+        {
+          "text": "Step 2: The child CPR link jumps to rescue breaths without first instructing the rescuer to turn the child onto the back. NHS child CPR specifies this before opening the airway.",
+          "resolution": "Added the turn before airway assessment."
+        },
+        {
+          "text": "Step 2 RU: 'Редкие вздохи' describes infrequent breaths but omits the gasping quality in English. Explicitly identify agonal gasps as abnormal, as required by RCUK.",
+          "resolution": "Specified agonal gasps in Russian."
+        },
+        {
+          "text": "Step 3: Supporting an infant in the arms omits the downward head position needed to reduce inhalation of vomit. St John Ambulance specifies cradling with the head tilted downwards.",
+          "resolution": "Specified head support below the body."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b1e506566d5cd94f",
+      "findings": [
+        {
+          "text": "Step 2: Explicitly identify panting as abnormal to prevent missed cardiac arrest, as required by RCUK 2025.",
+          "resolution": "Named panting as abnormal breathing."
+        },
+        {
+          "text": "Step 2: The CPR links bypass emergency instructions for lone rescuers without phone access, including RCUK's requirement to seek help after one minute of paediatric CPR.",
+          "resolution": "Added instructions for a lone rescuer before the CPR links."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "92f2cefd58a270de",
+      "findings": [
+        {
+          "text": "Step 2: Tell a lone rescuer without a connection to seek help immediately for a normally breathing child if nobody responds, since the one-minute delay applies only to CPR (RCUK PBLS, NHS 5a).",
+          "resolution": "Distinguished the child who breathes normally from a child who needs CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ffad43ee0d337040",
+      "findings": [
+        {
+          "text": "Step 2: Put the no-phone instructions before starting CPR to prevent delaying the emergency call, as RCUK directs lone adult rescuers to seek help first and lone child rescuers to give one minute of CPR first.",
+          "resolution": "Moved the no-connection branch before the CPR instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3ab5d6bc9f5bcf41",
+      "findings": [
+        {
+          "text": "Step 2: Put the child exception before 'go to call now' and replace Russian 'проводите её' with 'проводите СЛР' to prevent premature departure, as RCUK requires 'CPR for 1 min before going to seek help'.",
+          "resolution": "Placed the child exception first and named CPR in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bca89c68ed79cf36",
+      "findings": [
+        {
+          "text": "Step 2: Unconditionally turning a child onto their back risks worsening spinal injury; RCUK advises checking the airway first and rolling only if needed with the neck aligned.",
+          "resolution": "Added an injury exception with airway priority."
+        },
+        {
+          "text": "Step 2: Add five initial rescue breaths for children when possible, especially without telephone guidance, as RCUK PBLS requires before compressions.",
+          "resolution": "The child shortcut opens the initial breaths step. Added the count and a warning against repeating them."
+        },
+        {
+          "text": "Step 2: Tell rescuers to attach the defibrillator immediately and follow its prompts, as RCUK requires once it is available.",
+          "resolution": "Added the AED prompt and no-touch interval."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fe795f488e011e66",
+      "findings": [
+        {
+          "text": "Step 2: Exempt suspected neck injuries from routine head tilt because RCUK advises maintaining neutral alignment and prioritising airway opening when needed.",
+          "resolution": "Restricted head tilt when a neck injury is possible."
+        },
+        {
+          "text": "Step 2: Explicitly start compressions immediately after the five child rescue breaths or if breaths are impossible, as RCUK requires.",
+          "resolution": "Added immediate compressions after initial breaths or if breaths are impossible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a6d80c20936b367b",
+      "findings": [
+        {
+          "text": "Step 2: Explicitly open the adult airway before checking breathing, as the primary survey requires head tilt and chin lift to prevent an obstructed airway being mistaken for cardiac arrest.",
+          "resolution": "Made the head tilt and chin lift explicit for adults as well as children without suspected neck injury."
+        },
+        {
+          "text": "Step 2: Put the no-phone exception before the instruction and link to start CPR, because RCUK requires a lone adult rescuer without help to summon emergency services first.",
+          "resolution": "Placed the no-connection exception before the general CPR instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a866f264b8a55a12",
+      "findings": [
+        {
+          "text": "Step 4: Explicitly start adult chest compressions immediately, as RCUK requires “Start chest compressions as soon as possible” and the current instructions describe only the child sequence.",
+          "resolution": "Specified immediate adult compressions before giving the separate child sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6484de991accde8c",
+      "findings": [
+        {
+          "text": "Step 5: Specify side-lying for adults and children to protect the airway when the optional link is unavailable, as RCUK requires a 'lateral (side-lying) recovery position'.",
+          "resolution": "Specified the side position for adults and children separately from infant support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b4bf22e25b3400c4",
+      "findings": [
+        {
+          "text": "Step 2: The abnormal-breathing link bypasses step 3 for lone rescuers without a connection, risking failure to summon help as required by RCUK adult BLS.",
+          "resolution": "Limited the direct CPR shortcut to cases where a call is in progress."
+        },
+        {
+          "text": "Step 3: If someone answers the shout, explicitly have them call emergency services and start CPR immediately for abnormal breathing, as required by RCUK BLS.",
+          "resolution": "Added instructions for a helper who answers the shout."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "faf39a63258ea579",
+      "findings": [
+        {
+          "text": "Step 3: The unconditional instruction to start CPR can delay emergency activation for a lone rescuer without a phone attending an adult; RCUK requires calling as quickly as possible and starting CPR on return.",
+          "resolution": "Restricted immediate CPR in the helper branch to a helper making the call. The lone adult rescue branch now states when to start CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f6049176086ad343",
+      "findings": [
+        {
+          "text": "Step 2: The normal-breathing link bypasses step 3 for lone rescuers without a phone, risking no emergency call despite RCUK requiring a call for any unresponsive person.",
+          "resolution": "The normal breathing shortcut now requires that help was called."
+        },
+        {
+          "text": "Step 4: Explicitly restart compressions immediately after a shock or no-shock decision, as required by RCUK, to prevent prolonged CPR interruption.",
+          "resolution": "Added immediate resumption of compressions after a shock or a no-shock decision."
+        },
+        {
+          "text": "Step 5: Restrict infant cradling to normal breathing without suspected trauma, since RCUK prohibits recovery positioning in trauma.",
+          "resolution": "Repeated both conditions in the infant instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b6025a722d3db94a",
+      "findings": [
+        {
+          "text": "Step 1: Specify pressure on either side of embedded objects and around fractures to prevent uncontrolled bleeding, as directed by NHS Cuts and grazes and St John Ambulance Fractures.",
+          "resolution": "Added pressure beside embedded objects and around a bleeding fracture."
+        },
+        {
+          "text": "Step 2: Tell lone rescuers without a connection to shout before assessing breathing, as RCUK says “shout for help and then continue to assess breathing.”",
+          "resolution": "Added a call for nearby help before checking breathing when alone without a connection."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "89fd571e20b57605",
+      "findings": [
+        {
+          "text": "Step 2: With suspected neck injury the card says the airway comes first but limits head tilt to people without neck injury and gives no other way to open a blocked airway (EN and RU); RCUK First Aid: \"Consider the need to open the person's airway using the 'jaw-thrust' technique.\"",
+          "resolution": "Added an airway opening method for suspected neck injury. Minimise neck movement and give airway care priority."
+        },
+        {
+          "text": "Step 5: The card says to monitor breathing but not what to do if it becomes abnormal or doubtful, which can delay CPR (EN and RU); RCUK Paediatric: \"If in doubt about... the quality of the breathing, turn the child onto their back and open the airway\"; RCUK Adult: \"If there is any doubt, assume cardiac arrest and start CPR.\"",
+          "resolution": "Added immediate action for abnormal or doubtful breathing during observation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "13fef86fc928cca3",
+      "findings": [
+        {
+          "text": "Step 4: Specify continued rescue breaths with compressions when possible for children, as RCUK requires 15:2 for PBLS-trained rescuers and 30:2 otherwise.",
+          "resolution": "Added the child compression and ventilation cycles for both levels of training."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "da5ad6b55df9abfd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "da5ad6b55df9abfd",
+      "findings": [
+        {
+          "text": "Step 3: A lone rescuer without a connection is told to \"go to call now\" even if the person is breathing normally, leaving them unpositioned with a risk of airway obstruction or aspiration; RCUK First Aid: \"Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position\" (not in trauma).",
+          "resolution": "Added airway protection for normal breathing before a lone helper leaves to call."
+        },
+        {
+          "text": "Step 5: \"Only... no suspected injury\" rules out side-turning even when vomit blocks an injured person's airway; SJA: \"If you suspect someone has a spinal injury and they cannot maintain an open airway, you need to place them in the recovery position.\"",
+          "resolution": "Added the emergency turn when the airway cannot be kept open after injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fed8fe9c90661f2c",
+      "findings": [
+        {
+          "text": "Step 3: Put the child exception before 'go to call' to prevent premature departure, as RCUK requires 'CPR for 1 min before going to seek help'.",
+          "resolution": "Placed the child CPR exception before any instruction to leave."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fed8fe9c90661f2c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cee8ca585f8aef30",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cee8ca585f8aef30",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5b32675b07ae8a08",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5b32675b07ae8a08",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0957158be1ba1fcc",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0957158be1ba1fcc",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

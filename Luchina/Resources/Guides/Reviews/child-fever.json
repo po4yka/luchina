@@ -1,5 +1,5 @@
 {
-  "content": "0c0b48b990454aa2",
+  "content": "02b7db353a46b9ef",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -458,6 +458,304 @@
       "date": "2026-12-30",
       "version": 1,
       "content": "0c0b48b990454aa2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "300f2646a25c18e7",
+      "findings": [
+        {
+          "text": "Step 4: Call immediately if the child is unresponsive, then assess breathing while connecting. The current sequence checks breathing first and makes the call conditional on abnormal breathing, contrary to RCUK 2025.",
+          "resolution": "Added immediate call for no response."
+        },
+        {
+          "text": "Step 4: Add the post-seizure branch for an unresponsive child breathing normally. NHS and RCUK require an open airway, recovery positioning unless injured, and continued breathing checks.",
+          "resolution": "Added the normal breathing branch."
+        },
+        {
+          "text": "Step 4: Add the NHS instruction not to move the child during the seizure. Avoiding restraint alone does not cover moving them.",
+          "resolution": "Added the warning against moving a child during the fit."
+        },
+        {
+          "text": "Step 9: EN permits ibuprofen for asthma with unspecified medical advice. NHS requires a doctor's recommendation, as RU already states.",
+          "resolution": "Specified a doctor's recommendation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8b633c4f4b53ce93",
+      "findings": [
+        {
+          "text": "Step 4: Check breathing after every seizure and restrict CPR to an unresponsive child with abnormal breathing, as NHS and RCUK specify.",
+          "resolution": "Check breathing after every seizure and require both CPR criteria."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "96c345524ee00f70",
+      "findings": [
+        {
+          "text": "Step 7: Withhold food and fluids after a seizure until full recovery to prevent choking, as NHS states “They should not have any food or drink until they have fully recovered.”",
+          "resolution": "Added full recovery after a seizure as a condition for oral intake."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b54a108a09392774",
+      "findings": [
+        {
+          "text": "Step 3: Add an emergency call for serious injury during a seizure, as NHS explicitly lists “the person is seriously injured during the seizure.”",
+          "resolution": "Included serious injury during a seizure."
+        },
+        {
+          "text": "Step 4: Allow movement when the child is in immediate danger, as NHS says “only move them if they're in danger.”",
+          "resolution": "Allowed movement out of danger."
+        },
+        {
+          "text": "Step 4: Limit the breathing check to 10 seconds and treat uncertain breathing as abnormal to avoid delaying CPR, as RCUK specifies “no longer than 10 s” and “If you have any doubt whether breathing is normal, act as if it were not normal.”",
+          "resolution": "Added the time limit and uncertainty rule for checking breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b631e08b1f54a9f0",
+      "findings": [
+        {
+          "text": "Step 3: Call immediately if a seizure exceeds its usual duration, even before five minutes, per NHS: “the seizure lasts longer than is usual for them”.",
+          "resolution": "Added the usual duration as a separate emergency criterion."
+        },
+        {
+          "text": "Step 4: Open the airway before assessing breathing to avoid mistaking obstruction for respiratory arrest, as RCUK specifies: “Use the head tilt chin lift manoeuvre to open the airway, assess breathing”.",
+          "resolution": "Added airway opening before the breathing check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e778dcaaf81dcebd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e778dcaaf81dcebd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "01f4b47a632bc889",
+      "findings": [
+        {
+          "text": "Step 3: \"Otherwise get medical advice\" allows no emergency call for a repeat seizure in a child under 5, contradicting seizure card step 1 and risking delayed care (NHS under-5: \"Call 999 or go to A&E if... is having a seizure (fit)\").",
+          "resolution": "Call immediately for a seizure under five."
+        },
+        {
+          "text": "Step 5: \"Get medical help urgently\" (EN/RU) is weaker than the emergency wording in steps 1-2 and may delay care for serious infant infection (NHS under-5: \"Call 999 or go to A&E\" for \"38C or higher in babies under 3 months old, or 39C or higher in babies 3 to 6 months old\"; the cited NHS fever page says 111).",
+          "resolution": "Use the NHS under-five emergency guidance at the infant temperature thresholds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "01f4b47a632bc889",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU): Calling only for selected seizures can delay emergency care for children under five, whom NHS under-five guidance includes whenever they are having a seizure.",
+          "resolution": "Added the under-five immediate call rule before all other seizure thresholds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b07184460c2320f9",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): dehydration signs lead only to urgent help, with no emergency call for a child under 5 who has not peed for 12 hours; NHS under-5 'Call 999 or go to A&E': 'has not had a pee in the past 12 hours'.",
+          "resolution": "Added an immediate call for no urine in the past twelve hours under five."
+        },
+        {
+          "text": "Step 2 (EN/RU): only nonstop crying is listed, so a weak or high-pitched cry and clammy skin in a child under 5 do not trigger an emergency call; NHS under-5 'Call 999 or go to A&E': 'has a weak, high-pitched or continuous cry', 'skin that feels cold or damp (clammy)'.",
+          "resolution": "Added clammy skin and abnormal crying under five."
+        },
+        {
+          "text": "Step 9 (EN only): 'under 3 months or under 5 kg, with chickenpox or dehydration' can be read as banning ibuprofen in chickenpox or dehydration only for the youngest or lightest infants, while RU lists separate bans; NHS fever: 'under 3 months, weighs under 5kg, has chickenpox, or is dehydrated'. Write 'or with chickenpox or dehydration at any age'.",
+          "resolution": "Separated the restrictions that apply at any age."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b07184460c2320f9",
+      "findings": [
+        {
+          "text": "Step 1: Add immediate airway assessment and CPR for an unresponsive child with abnormal or uncertain breathing even without a seizure (RCUK, Paediatric basic life support).",
+          "resolution": "Call and open the airway immediately if the child does not respond. Start CPR for abnormal or uncertain breathing."
+        },
+        {
+          "text": "Step 1: Add fainting as an emergency trigger for children under five, even after recovery (NHS under-five guidance, “has fainted”).",
+          "resolution": "Added an emergency call for fainting before age five."
+        },
+        {
+          "text": "Step 2: Include cold or clammy skin and a weak or high-pitched cry as independent emergency signs in children under five (NHS under-five guidance, Call 999 or go to A&E).",
+          "resolution": "Added skin and crying changes under five."
+        },
+        {
+          "text": "Step 6: Escalate no urine for 12 hours in children under five to immediate emergency care rather than general urgent dehydration advice (NHS under-five guidance, “has not had a pee in the past 12 hours”).",
+          "resolution": "Added twelve hours without urination under five."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "545e948f57228568",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): gives no action for an unresponsive child who is breathing normally (airway care appears only in step 4, after a seizure), risking airway obstruction; RCUK paediatric: \"In an unresponsive child who is clearly breathing effectively, keep the airway open by continued head tilt, chin lift or positioning the child in a recovery position\".",
+          "resolution": "Added continuous monitoring and airway maintenance for a child who does not respond but breathes normally."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "545e948f57228568",
+      "findings": [
+        {
+          "text": "Step 1: For an unresponsive child breathing normally without a seizure, add airway maintenance and continued breathing checks as required by RCUK paediatric BLS.",
+          "resolution": "Keep the airway open and monitor breathing continuously when unresponsive but breathing normally."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "664a016d2782ca35",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU), contradicts step 4: a convulsing child is unresponsive and may breathe abnormally, so step 1 triggers CPR during the seizure, while step 4 says not to restrain and to check breathing afterwards. Evidence, NHS Febrile seizures: child may \"not respond\" and \"have problems breathing\"; \"do not move your child or try to hold them in place\"; \"check their breathing is back to normal after the seizure ends\".",
+          "resolution": "Distinguished ongoing convulsions from the breathing check when they stop."
+        },
+        {
+          "text": "Step 2 (EN/RU), missing critical instruction: the emergency signs omit swelling that threatens the airway in a child under 5. Evidence, NHS under-5s, \"Call 999 or go to A&E if\": \"has swollen lips, tongue or throat with difficulty swallowing or talking\".",
+          "resolution": "Added the swallowing and speech warning for swelling."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "664a016d2782ca35",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: Exclude active convulsions from immediate CPR instructions to prevent attempted rescue breaths during a seizure, as CDC prohibits mouth-to-mouth during convulsions and NHS directs breathing assessment after they stop.",
+          "resolution": "Only assess breathing and start CPR after convulsions stop."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1dcbe16320215222",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1dcbe16320215222",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5942b49d0e7a414f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5942b49d0e7a414f",
+      "findings": [
+        {
+          "text": "Step 5: Add an immediate ambulance call for serious injury during a seizure or a seizure lasting longer than usual, as NHS seizure guidance requires.",
+          "resolution": "Added both reasons to call."
+        },
+        {
+          "text": "Step 10: Withhold food and drink after a seizure until full recovery to prevent aspiration, as NHS seizure guidance specifies.",
+          "resolution": "Added the recovery condition before oral intake and on the seizure step."
+        },
+        {
+          "text": "Step 13: Separate the prohibition on simultaneous use from medically advised alternation because NHS states “Do not give ibuprofen and paracetamol at the same time.”",
+          "resolution": "Separated simultaneous use and medically directed alternation."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "02b7db353a46b9ef",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "02b7db353a46b9ef",
       "findings": []
     }
   ],

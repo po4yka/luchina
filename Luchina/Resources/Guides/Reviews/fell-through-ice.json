@@ -1,5 +1,5 @@
 {
-  "content": "d1d88d3cb921a03f",
+  "content": "35fdd9b930296f8a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -483,6 +483,308 @@
       "date": "2026-12-30",
       "content": "d1d88d3cb921a03f",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1fdfa5761b16d90a",
+      "findings": [
+        {
+          "text": "Step 10: A lone rescuer with no phone or signal is never told to go for help, because the adult entry opens cpr-adult step 4 and skips the only such instruction in step 2; evidence: RCUK ABLS, Alerting the ambulance service, \"If you think no one will come to help, then you will have to leave the person and call 999\".",
+          "resolution": "Added the fallback for an isolated rescuer after drowning, with immediate checks on return."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1fdfa5761b16d90a",
+      "findings": [
+        {
+          "text": "Step 10: The adult CPR link skips the failed-call instructions in adult step 2, risking no emergency response when a lone rescuer has no signal and nobody can come.",
+          "resolution": "Added the fallback for an isolated rescuer after drowning, with immediate checks on return."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6a059c8f00361635",
+      "findings": [
+        {
+          "text": "Step 11: 'Turn only if needed' (RU 'Поворачивайте только для защиты дыхательных путей') is not limited to suspected injury, so an uninjured, unresponsive, breathing person may be left on their back and aspirate; RCUK First Aid, Recovery position: 'Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position', with trauma as the exception.",
+          "resolution": "Give the side position for normal breathing without injury. Restrict the airway exception to suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6a059c8f00361635",
+      "findings": [
+        {
+          "text": "Step 5: Allow rescuers to release the line if pulled in, as Minnesota DNR explicitly advises releasing the object to prevent a second casualty.",
+          "resolution": "Let go immediately if pulled towards the water."
+        },
+        {
+          "text": "Step 10: Include essential compression instructions when CPR links are unavailable, as RCUK specifies lower breastbone placement, 100–120 compressions per minute and age-appropriate depth.",
+          "resolution": "Included the compression technique, rates, depth and breaths for each age on the same step."
+        },
+        {
+          "text": "Step 11: Restrict the instruction to turn only for airway clearance to suspected trauma, as RCUK recommends the recovery position for uninjured, unresponsive people breathing normally.",
+          "resolution": "Give the side position for normal breathing without injury. Restrict the airway exception to suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ac15203fc36f6a44",
+      "findings": [
+        {
+          "text": "Step 11: says to keep checking breathing but not to start CPR if it stops or becomes abnormal, and the linked card may not be installed; RCUK ABLS: \"If any person is unresponsive with abnormal breathing, cardiac arrest should be assumed.\"",
+          "resolution": "Check breathing continuously and start CPR if normal breathing stops."
+        },
+        {
+          "text": "Step 11: helpers sent straight to step 10 never see the wet-clothing and slow-warming advice in steps 8–9, and step 11 only names the optional \"Hypothermia\" card; NWS: \"Remove any wet clothing and dry the person. Warm the person slowly\".",
+          "resolution": "Added dry layers, slow warming and protection from wind."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ac15203fc36f6a44",
+      "findings": [
+        {
+          "text": "Step 10: Tell rescuers to continue rescue breaths if a child shows signs of life without normal breathing, as specified in cpr-child step 15.",
+          "resolution": "If a child shows definite signs of life without normal breathing, continue breaths. Restart compressions if signs stop."
+        },
+        {
+          "text": "Step 10: Explain how to clear vomit during CPR because St John Ambulance warns to “roll them onto their side to clear their airway”.",
+          "resolution": "Added instructions to clear vomit and easily accessible visible obstructions, then resume care."
+        },
+        {
+          "text": "Step 11: Include immediate insulation instructions when the optional hypothermia card is unavailable because RCUK advises “cover the person with dry blankets or clothing to minimise heat loss”.",
+          "resolution": "Added dry layers, slow warming and protection from wind."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "762f61b90af12bea",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "762f61b90af12bea",
+      "findings": [
+        {
+          "text": "Step 10: Check airflow as well as chest movement to avoid missing an obstructed airway (RCUK PBLS: “If the chest is moving but there is no airflow, the airway is not open”).",
+          "resolution": "Look for chest movement, listen and feel for airflow. Reopen the airway if needed."
+        },
+        {
+          "text": "Step 10: Send a helper for an AED and warn lone rescuers against leaving to fetch one (St John: “Do not leave the casualty to look for a defibrillator yourself”).",
+          "resolution": "Send a helper. Do not leave to look for a defibrillator."
+        },
+        {
+          "text": "Step 11: Direct rescuers to step 10 if breathing deteriorates so they do not skip the five initial drowning rescue breaths required by RCUK.",
+          "resolution": "Refer to the CPR sequence immediately above. Give the initial breaths once only."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6105529eb78e0c96",
+      "findings": [
+        {
+          "text": "Step 10: EN and RU never say to turn the person onto their back before the airway check and compressions, so someone landed face down may get a delayed or ineffective airway check and CPR (NHS: \"Carefully turn the child on their back\"; RCUK First Aid, face down: \"carefully roll them as a unit onto their back\").",
+          "resolution": "Added the turn onto the back while keeping head, neck and body aligned."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6105529eb78e0c96",
+      "findings": [
+        {
+          "text": "Step 11: If the emergency call fails and the unconscious person breathes normally, instruct a lone rescuer to seek help if nobody will come, as RCUK Adult BLS requires.",
+          "resolution": "Added a separate fallback when normal breathing continues and the call fails."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8575be4d54858ea3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8575be4d54858ea3",
+      "findings": [
+        {
+          "text": "Step 10: The child CPR link opens at step 7, which orders compressions after five breaths even with definite signs of life, whereas NHS section 6 requires continued rescue breathing alone in that case.",
+          "resolution": "The linked child step now distinguishes clear signs of life before compressions and links to breaths alone."
+        },
+        {
+          "text": "Step 11: The recovery-position link can redirect an adult who stops breathing to ordinary CPR without the five initial rescue breaths required by RCUK drowning guidance.",
+          "resolution": "The recovery guide now gives the initial drowning breaths and links back to the shore step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "89f0759180864e45",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "89f0759180864e45",
+      "findings": [
+        {
+          "text": "Step 10: Warn lone rescuers without a connection before the adult CPR link that they must seek help after one minute of CPR, as British Red Cross drowning guidance specifies and the linked sequence omits.",
+          "resolution": "The isolated rescuer instruction already precedes the compression links in both languages. The button appears after the complete step, including the one-minute fallback and reassessment on return."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3aff08a00a564227",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3aff08a00a564227",
+      "findings": [
+        {
+          "text": "Step 10: Remove «Редкие» from the Russian gasping warning to prevent delayed CPR because RCUK identifies «agonal gasping or panting» as abnormal regardless of frequency.",
+          "resolution": "Removed the frequency qualifier in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d55c63f383576b50",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d55c63f383576b50",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0663d48d3ceb4321",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0663d48d3ceb4321",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "82f3f7724708f87c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "82f3f7724708f87c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "35fdd9b930296f8a",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 10 | contradiction | high | Для взрослого после утопления исходный шаг предписывает: «Если можете, чередуйте 30 нажатий и 2 вдоха». В cpr-adult на шаге 6 сказано: «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов». Необученный спасатель, способный делать вдохи и уже выполнивший начальные вдохи, может прекратить искусственное дыхание, усугубив нехватку кислорода у пострадавшего.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "35fdd9b930296f8a",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 10 | contradiction | low | Button \"Chest compressions for an adult\". For the same drowned adult, the two cards tell an untrained but able helper different things about rescue breaths. This card, step 10: \"If you can, alternate 30 compressions with 2 breaths.\" / «Если можете, чередуйте 30 нажатий и 2 вдоха.» The target card, step 6, which the reader reaches two screens after the button: \"If you are not trained to give rescue breaths, or you cannot or do not want to give them, continue compressions without pauses for breaths.\" / «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов.» Harm: a helper without training who could give breaths stops giving them, although cardiac arrest after drowning is caused by lack of oxygen. Severity is low because step 4 itself and the compressions are correct and compression-only CPR is still useful help.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
     }
   ],
   "decision": null

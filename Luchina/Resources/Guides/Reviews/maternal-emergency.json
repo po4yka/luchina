@@ -1,0 +1,128 @@
+{
+  "content": "c0370ff85b166217",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e6601bb1e95d9b76",
+      "findings": [
+        {
+          "text": "Step 1: Do not require severe abdominal pain to persist. CDC also requires immediate care for sudden severe or worsening abdominal pain and severe shoulder or back pain.",
+          "resolution": "Included sudden or worsening abdominal pain."
+        },
+        {
+          "text": "Step 2: Add passing clots larger than an egg or tissue after pregnancy. CDC identifies these as independent urgent warnings even without heavy bleeding.",
+          "resolution": "Added large clots and tissue after pregnancy."
+        },
+        {
+          "text": "Step 3: Explicitly require immediate care for the second list of warnings, including fever and persistent dizziness. CDC requires immediate care for every listed warning.",
+          "resolution": "Made immediate care explicit for all listed warnings."
+        },
+        {
+          "text": "Step 3: Add severe nausea with inability to drink for over 8 hours or eat for over 24 hours, inability to retain fluids, and sudden overwhelming weakness. CDC lists these urgent signs independently of severe vomiting.",
+          "resolution": "Added inability to drink, eat or retain fluids with the CDC limits."
+        },
+        {
+          "text": "Step 3: Include irregular or skipped heartbeats. CDC identifies these as urgent even without a racing heart.",
+          "resolution": "Added irregular heartbeat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5147a9eeb71c6144",
+      "findings": [
+        {
+          "text": "Step 1: Add immediate care for severe shoulder or back pain, which CDC explicitly lists as potentially life-threatening.",
+          "resolution": "Added severe shoulder and back pain."
+        },
+        {
+          "text": "Step 2: Clarify that any passed tissue requires immediate care because CDC applies the egg-size threshold only to clots.",
+          "resolution": "Separated tissue from the clot size threshold."
+        },
+        {
+          "text": "Step 3: Add sudden overwhelming tiredness and weakness as an immediate-care trigger, as specified by CDC.",
+          "resolution": "Added sudden exhaustion and weakness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d35b78d12bea55e0",
+      "findings": [
+        {
+          "text": "Step 2: Extend urgent care for heavy bleeding or foul-smelling discharge to all pregnancy endings, as CDC specifies “after pregnancy,” not only after birth.",
+          "resolution": "Applied both warnings after any end of pregnancy."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e5c3ade32f4acf3c",
+      "findings": [
+        {
+          "text": "Step 1: Include chest pressure or tightness even without pain, as CDC lists “a feeling of tightness or pressure in the center of your chest.”",
+          "resolution": "Added chest tightness and pressure."
+        },
+        {
+          "text": "Step 3: Include severe limb redness without pain or swelling, as CDC lists “Severe swelling, redness, or pain of your leg or arm.”",
+          "resolution": "Included severe redness of an arm or leg."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c56c97ca7559db65",
+      "findings": [
+        {
+          "text": "Step 3: Include unexplained memory gaps as an immediate warning sign per CDC: “You experience a gap in time of which you have no memory.”",
+          "resolution": "Added unexplained gaps in memory."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "725d7b192461fa86",
+      "findings": [
+        {
+          "text": "Step 3: Include intermittent dizziness requiring immediate care, since CDC explicitly includes dizziness that “comes and goes over many days”.",
+          "resolution": "Included dizziness that recurs over several days."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c0370ff85b166217",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c0370ff85b166217",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,6 +1,517 @@
 {
-  "content": "223e867caa33d55f",
+  "content": "bce0c9fc565ac6a7",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "89d5d7fbe00d1dc3",
+      "findings": [
+        {
+          "text": "Card, ru, 1 low: The Russian title is narrower than the English one.",
+          "resolution": "No change. The title is the name by which other cards open this card, and a drowning person is the case the reader looks for."
+        },
+        {
+          "text": "Step 1, both, 4 medium, 1 low: Scope of boat rescue, scene hazards, the service to ask for, the no-signal case and the speaker are not detailed.",
+          "resolution": "No change. Step 1 covers the main danger and the call; these are details that do not change the action."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 3 low: The shouted advice does not repeat breathing control, the airway or thrashing, and its grammar and punctuation could be clearer.",
+          "resolution": "No change. It follows Cheshire, SHOUT, and tells the person to stay calm and float; the wording is correct."
+        },
+        {
+          "text": "Step 3, ru, 2 medium: \"Firm ground\" is rendered as a firm bank, which does not name a pier or a boat.",
+          "resolution": "No change. Both texts require a firm place; the Russian is not less safe."
+        },
+        {
+          "text": "Step 3, en, 1 low: The phrase \"that you can let go\" is awkward.",
+          "resolution": "No change. The meaning is clear."
+        },
+        {
+          "text": "Step 4, both, 1 high, 5 medium, 1 low: Throw-line details, grip, the seat belt comparison and the responsive condition are missing.",
+          "resolution": "No change. The action is complete for an untrained reader; step 5 covers an unresponsive person."
+        },
+        {
+          "text": "Step 4, ru, 2 low: Two Russian verbs could mean pressing the rope or bending only briefly.",
+          "resolution": "No change. In context the person holds the rope and the rescuer stays low while pulling."
+        },
+        {
+          "text": "Step 5, both, 2 high: The rule that decides between waiting and lifting by responsiveness and by how near help is has no single source.",
+          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Head support while waiting and the seizure exception are missing.",
+          "resolution": "No change. The person holds a floating object or rope from step 4; seizure in water is niche content of another source context."
+        },
+        {
+          "text": "Step 5, ru, 1 medium: The Russian says help is far, the English says help is not near.",
+          "resolution": "No change. A reader takes the same action in both."
+        },
+        {
+          "text": "Step 6, both, 1 high: The card does not say to dry the chest before an AED is used.",
+          "resolution": "Corrected. Resuscitation Council UK, Drowning, says to dry the chest quickly; the step has room. One sentence is added."
+        },
+        {
+          "text": "Step 6, both, 1 high: The card does not say what to do if the rescuer cannot give rescue breaths.",
+          "resolution": "No change. The step says to give them if you can, then start CPR; the CPR cards cover compressions without breaths."
+        },
+        {
+          "text": "Step 6, both, 2 medium: The card does not repeat the responsiveness check or explain abnormal breathing.",
+          "resolution": "No change. The condition already names responsiveness, and the CPR cards explain abnormal breathing."
+        },
+        {
+          "text": "Step 6, ru, 1 medium: The Russian text says \"if you know how\" for \"if you can\".",
+          "resolution": "No change. The CPR card makes rescue breaths depend on training, so the meaning does not lead to a different action."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Call handler instructions and the CPR stop rule are missing.",
+          "resolution": "No change. Step 1 calls the emergency number, and the linked CPR cards cover the operator and when to stop."
+        },
+        {
+          "text": "Step 7, both, 2 high: An unresponsive person who breathes abnormally matches both the CPR branch and the breathing branch.",
+          "resolution": "Corrected. Resuscitation Council UK says to start CPR if the person is unresponsive and not breathing normally. The branch becomes the exact opposite of the CPR condition; the recovery position is in the Hypothermia card and the card it names."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 1 low: Heat loss, wet clothes, rapid warming and circulation are not listed.",
+          "resolution": "No change. The step sends the reader to the Hypothermia card, which covers moving, wet clothes, wrapping and no hot bath."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: The call condition for swallowed water is generalised and two Russian phrases are narrow.",
+          "resolution": "No change. Epilepsy Action supports the call, step 1 already calls, and the wording errs on the side of calling."
+        },
+        {
+          "text": "Step 7, both, 1 medium: Possible neck injury is not addressed.",
+          "resolution": "No change. The step already says to move the person gently; spinal motion restriction is not content of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b8f192dd7f4c3ce7",
+      "findings": [
+        {
+          "text": "Step 7, both, 1 high: The card has no step to put a person who does not respond but breathes normally into the recovery position. Step 7 only says to move them to a warm place and watch the breathing, so they can stay on their back and choke.",
+          "resolution": "Corrected. RCUK: recovery position. The step names the card “Unconscious but breathing” first."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The rule that splits on 'responds and help is near' against 'does not respond or help is not near' is not in any passage. Cheshire says to wait for assistance before lifting the casualty, and RCUK says to retrieve the person as soon as possible (in its part for trained rescuers).",
+          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+        },
+        {
+          "text": "Step 5, both, 1 low: The scope includes a rescue from a boat, but step 5 allows getting the person out only 'from firm ground' (step 3 also assumes firm ground). A reader on a boat has no instruction for an unresponsive person.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: If there is no signal, the card never tells the reader to try the emergency call again later or to send somebody to call.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The card does not say which service to ask for (Fire and Rescue, or Coastguard at the coast).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card does not tell the reader to look for public rescue equipment such as a throw line.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Removing wet clothes, covering the person and insulating them from the cold ground are left to the Hypothermia card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: For rescue breaths the English says 'if you can' and the Russian says 'если умеете' (if you know how), which is a narrower condition.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The Russian title 'Человек тонет' (a person is drowning) is stronger than 'Somebody is in trouble in water', so a reader may not open the card for somebody who is only struggling.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "45d2347f2ba7b909",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 medium: The rule for lifting the person out (lift at once if unresponsive or if help is not near; wait only if responsive and help is near) is a condition the passages do not give. Cheshire says without condition to wait for assistance before lifting; Resuscitation Council UK says to retrieve as soon as possible, in the context of trained rescuers. \"Near\" is also undefined.",
+          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+        },
+        {
+          "text": "Step 6, both, 1 medium: Step 1 lets a reader with no signal move on without calling, and no later step says to call or send for help as soon as possible; step 6 (not breathing) has no call instruction, and step 7 calls only for possibly swallowed or inhaled water.",
+          "resolution": "No change. Step 1 has the emergency call, and the CPR cards that step 6 names have it too."
+        },
+        {
+          "text": "Step 7, both, 1 low: The call after recovery is conditional on possibly swallowing or breathing in water, while NWS says to call for anyone submerged in cold water.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Removing wet clothing, drying, covering, and the warning not to warm quickly or put the person in warm water are left to the Hypothermia card; this step only says to move to a warm place.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: 'Responds or breathes normally' also covers the unresponsive breathing person, who is redirected only two sentences later, after the instruction to move and use the Hypothermia card; a stressed reader may follow the first branch. A responsive person with abnormal breathing is not addressed.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, ru, 1 low: The card references lack verbs ('следите за дыханием: карточка «Переохлаждение»', 'сначала карточка...'), unlike the English 'use the card', so the action to open the card is unclear.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The let-go warning is given only for a held pole or branch; for the rope there is no instruction to let go if the rescuer is being pulled in or to keep a firm grip.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: With a throw bag the person must grab the line, not the bag, and should be shown what is about to be thrown; both are left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, ru, 1 low: In 'бросьте так, чтобы он упал за человеком' the pronoun 'он' can be read as referring to the person rather than the rope end.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The person is told to try to stand or swim without first controlling breathing and recovering from cold shock.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, ru, 1 low: 'if you can' became 'если умеете' (if you know how), which is narrower than the English.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: 'If there is no signal, shout for help' and the cap on the bottle (step 4) have no support in the passages.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "45d2347f2ba7b909",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 high: The shout to swim does not name the first shock.",
+          "resolution": "No change. The step tells the person first to stay calm and to float."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 4 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 high: The sources disagree about who gets the person out.",
+          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 high: The first breaths on land have the condition “if you can”.",
+          "resolution": "No change. A person who cannot give breaths must not delay CPR."
+        },
+        {
+          "text": "Step 6, both, 1 high: When to stop CPR is not named.",
+          "resolution": "No change. The linked card holds this, and the step is at its word limit."
+        },
+        {
+          "text": "Step 6, both, 6 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 high: A person who breathes, but not normally, could get the recovery position and not CPR.",
+          "resolution": "Corrected. RCUK: the recovery position is not for agonal breathing. The step now says “breathes normally”."
+        },
+        {
+          "text": "Step 7, both, 1 high: The order and the speed of warming are left out.",
+          "resolution": "No change. The linked card holds this, and the step is at its word limit."
+        },
+        {
+          "text": "Step 7, both, 7 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3e1e6496cba82c71",
+      "findings": [
+        {
+          "text": "Card, both, 1 high: A rescue from a boat is for trained persons.",
+          "resolution": "No change. The card tells the reader not to go into the water and to use only a reach or a throw."
+        },
+        {
+          "text": "Card, ru, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 high: The shout to swim does not name the first shock.",
+          "resolution": "No change. The step tells the person first to stay calm and to float."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 high: The line and not the bag must be held.",
+          "resolution": "No change. The step speaks of a rope and not of a bag."
+        },
+        {
+          "text": "Step 4, both, 4 medium, 4 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 high: The sources disagree about who gets the person out.",
+          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 high: The first breaths have the condition “if you can”.",
+          "resolution": "No change. A person who cannot give breaths must not delay CPR."
+        },
+        {
+          "text": "Step 6, both, 1 high: “Does not breathe normally” is wider than “not breathing” in the passage on drowning.",
+          "resolution": "No change. The same guidelines start CPR also for a person who does not breathe normally."
+        },
+        {
+          "text": "Step 6, both, 2 high: The directions of the call handler and the end of CPR are not named.",
+          "resolution": "No change. The linked card holds this, and the step is at its word limit."
+        },
+        {
+          "text": "Step 6, both, 4 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 high: A person who responds but does not breathe normally goes to a warm place.",
+          "resolution": "No change. Step 1 has the emergency call, and this step says to watch the breathing and to call for water in the lungs."
+        },
+        {
+          "text": "Step 7, both, 1 high: A possible injury of the spine is not named.",
+          "resolution": "No change. The step says to move the person gently, and the breathing comes first."
+        },
+        {
+          "text": "Step 7, both, 8 medium, 5 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb29d9954bf56970",
+      "findings": [
+        {
+          "text": "Step 2 EN: 'Then shout for help or swim to safety' can direct the rescuer to swim. Explicitly tell the person in the water to do this, as the Russian text and Cheshire guidance do.",
+          "resolution": "Directed the instruction to the casualty."
+        },
+        {
+          "text": "Step 5: Directing a lay rescuer to lift the person out immediately whenever help is distant or the person is unresponsive overrides Cheshire's instruction to await assistance before lifting. RCUK's rapid retrieval instructions address trained rescuers. Remove the unsupported exception for lay rescuers.",
+          "resolution": "Removed the solo lift exception. Request help from shore."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6349c79a68109b25",
+      "findings": [
+        {
+          "text": "Step 6: Explain how to open the airway before the five rescue breaths because both CPR links bypass airway preparation, which RCUK requires for effective ventilation.",
+          "resolution": "Added airway opening before rescue breaths."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5d8cfc1d0f47ec30",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5d8cfc1d0f47ec30",
+      "findings": [
+        {
+          "text": "Step 6: a lone rescuer whose step 1 call failed for lack of signal is linked to adult CPR step 4, bypassing the instruction to go and call, so help may never be summoned; RCUK says \"If you think no one will come to help, then you will have to leave the person and call 999\".",
+          "resolution": "Added a failed call branch before the CPR shortcuts for a lone adult or child rescuer."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f4070e625033a8ca",
+      "findings": [
+        {
+          "text": "Step 6: Check breathing before directing a lone rescuer without a connection to leave, or they may miss the RCUK requirement for one minute of CPR before leaving a child in arrest.",
+          "resolution": "Moved the breathing assessment before the decision on how to call."
+        },
+        {
+          "text": "Step 6: Explicitly treat uncertain breathing as abnormal to prevent delayed CPR, as RCUK states “If there is any doubt, assume cardiac arrest and start CPR.”",
+          "resolution": "Specified that doubt about breathing requires CPR in the absence of response."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "88106f8fc68c048e",
+      "findings": [
+        {
+          "text": "Step 5: Give a lone rescuer without signal a way to summon help if extraction is impossible, since Cheshire requires ensuring emergency assistance is on the way before waiting for a lift.",
+          "resolution": "Added a call for nearby help and a way to get rescue assistance when alone without a signal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "88106f8fc68c048e",
+      "findings": [
+        {
+          "text": "Step 6: \"In all other cases go to call now\" makes a lone rescuer leave an unresponsive, normally breathing person unpositioned, with a risk of aspiration; RCUK First Aid: \"Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position\" (not in trauma).",
+          "resolution": "Added airway protection before a lone rescuer leaves a casualty who breathes normally."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9102bbfcb15e834",
+      "findings": [
+        {
+          "text": "Step 6: Identify gasping as abnormal and limit the breathing check to 10 seconds to prevent delayed resuscitation, as SJA states 'Do this for 10 seconds' and identifies agonal gasping as cardiac arrest.",
+          "resolution": "Added the time limit for checking breathing and explained that gasping is not normal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9102bbfcb15e834",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): \"Otherwise go to call now\" sends a lone rescuer without a connection away from an unresponsive, non-breathing drowned adult before any rescue breaths, risking prolonged untreated hypoxia; evidence: RCUK First Aid 2025, Drowning, \"immediately give five rescue breaths, then begin standard CPR\" (the RCUK Adult BLS leave-to-call rule is general, not drowning-specific).",
+          "resolution": "Use the specific British Red Cross drowning rule for a lone rescuer with no connection. Start rescue breaths and compressions for any age before leaving to call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbc8af0daafb55dd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbc8af0daafb55dd",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): after the initial 5 breaths the text says only \"start compressions and continue CPR\" and \"Do not repeat the initial breaths\", never stating that breaths continue between compressions, so if the optional CPR links are not installed a lay rescuer may give compressions only to a drowned person; evidence, British Red Cross drowning: \"continue giving breaths and chest compressions\" and \"giving rescue breaths is especially important to provide them with oxygen\".",
+          "resolution": "Clarified that CPR includes continued breaths between sets of compressions. Only the initial group of breaths is not repeated."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "12feea7e48940bca",
+      "findings": [
+        {
+          "text": "Step 6: The one-minute CPR delay before seeking help for all ages conflicts with RCUK adult guidance for a lone rescuer without a connection, which says to leave and call “as quickly as possible.”",
+          "resolution": "The British Red Cross gives a specific lone rescuer rule for drowning. Use it when a call has failed and nobody can come. The initial call is still immediate."
+        },
+        {
+          "text": "Step 6: Both CPR links lead directly to compressions without stating that initial breaths must already have been given or be impossible, risking omission of RCUK’s five immediate rescue breaths.",
+          "resolution": "Both shortcuts now require that initial breaths were given or were impossible."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "12feea7e48940bca",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a023693341118c2c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a023693341118c2c",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -553,6 +1064,307 @@
       "date": "2026-12-30",
       "content": "223e867caa33d55f",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4d417afc114bf0c3",
+      "findings": [
+        {
+          "text": "Step 6: Orders 5 rescue breaths with no technique, and both CPR links open past it (cpr-child step 7 skips breath steps 5–6; cpr-adult step 4 comes before breath step 6), risking ineffective breaths in a drowning; evidence: SJA step 3 \"pinch the casualty's nose... forming a seal... until the chest rises\", RCUK PLS \"infant's mouth and nose... about 1 s\".",
+          "resolution": "Added the seal, infant variant, chest rise and timing before the compression links."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4d417afc114bf0c3",
+      "findings": [
+        {
+          "text": "Step 5: If the call fails and nobody else is present, give a fallback for summoning help instead of waiting indefinitely (RCUK adult BLS: “If you think no one will come to help, then you will have to leave the person and call 999”).",
+          "resolution": "Added a call fallback while the casualty is still in the water."
+        },
+        {
+          "text": "Step 6: Reassess before resuming CPR after returning from a failed-call attempt, as RCUK requires that the person remain unresponsive and not breathe normally.",
+          "resolution": "Added the fallback for an isolated rescuer after drowning, with immediate checks on return."
+        },
+        {
+          "text": "Step 6: Explain how to give the five initial breaths because both CPR links bypass breath technique, including covering an infant’s mouth and nose and blowing only until the chest rises (RCUK PBLS and St John Ambulance).",
+          "resolution": "Added the seal, infant variant, chest rise and timing before the compression links."
+        },
+        {
+          "text": "Step 7: Qualify the prohibition on turning an injured person because vomit may obstruct the airway and RCUK states that airway opening “always has priority over in-line immobilisation”.",
+          "resolution": "Keep the airway open first. If turning is essential, minimise spinal movement."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3308b0849186b7cd",
+      "findings": [
+        {
+          "text": "Step 7: 'Turn only if needed' (RU 'Поворачивайте только для защиты дыхательных путей') is not limited to suspected injury, so an uninjured, unresponsive, breathing person may be left on their back and aspirate; RCUK First Aid, Recovery position: 'Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position', with trauma as the exception.",
+          "resolution": "Give the side position for normal breathing without injury. Restrict the airway exception to suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3308b0849186b7cd",
+      "findings": [
+        {
+          "text": "Step 5: Allow rescuers to release the line if pulled in, as Cheshire explicitly advises letting go to avoid a second casualty.",
+          "resolution": "Let go immediately if pulled towards the water."
+        },
+        {
+          "text": "Step 6: Include essential compression instructions when CPR links are unavailable, as RCUK specifies lower breastbone placement, 100–120 compressions per minute and age-appropriate depth.",
+          "resolution": "Included the compression technique, rates, depth and breaths for each age on the same step."
+        },
+        {
+          "text": "Step 7: Restrict the instruction to turn only for airway clearance to suspected trauma, as RCUK recommends the recovery position for uninjured, unresponsive people breathing normally.",
+          "resolution": "Give the side position for normal breathing without injury. Restrict the airway exception to suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a119aea1b039f84f",
+      "findings": [
+        {
+          "text": "Step 7: says to keep checking breathing but not to start CPR if it stops or becomes abnormal, and the linked card may not be installed; SJA: \"Monitor the casualty's level of response and prepare to give CPR again if necessary.\"",
+          "resolution": "Check breathing continuously and start CPR if normal breathing stops."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a119aea1b039f84f",
+      "findings": [
+        {
+          "text": "Step 6: Tell rescuers to continue rescue breaths if a child shows signs of life without normal breathing, as specified in cpr-child step 15.",
+          "resolution": "If a child shows definite signs of life without normal breathing, continue breaths. Restart compressions if signs stop."
+        },
+        {
+          "text": "Step 6: Explain how to clear vomit during CPR because St John Ambulance warns to “roll them onto their side to clear their airway”.",
+          "resolution": "Added instructions to clear vomit and easily accessible visible obstructions, then resume care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6e99c6ef6e3d60ea",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6e99c6ef6e3d60ea",
+      "findings": [
+        {
+          "text": "Step 6: Check airflow as well as chest movement to avoid missing an obstructed airway (RCUK PBLS: “If the chest is moving but there is no airflow, the airway is not open”).",
+          "resolution": "Look for chest movement, listen and feel for airflow. Reopen the airway if needed."
+        },
+        {
+          "text": "Step 6: Send a helper for an AED and warn lone rescuers against leaving to fetch one (St John: “Do not leave the casualty to look for a defibrillator yourself”).",
+          "resolution": "Send a helper. Do not leave to look for a defibrillator."
+        },
+        {
+          "text": "Step 7: Direct rescuers to step 6 if breathing deteriorates so they do not skip the five initial drowning rescue breaths required by RCUK.",
+          "resolution": "Refer to the CPR sequence immediately above. Give the initial breaths once only."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e76b532590e0601e",
+      "findings": [
+        {
+          "text": "Step 6: EN and RU never say to turn the person onto their back before the airway check and compressions, so someone landed face down may get a delayed or ineffective airway check and CPR (NHS: \"Carefully turn the child on their back\"; RCUK First Aid, face down: \"carefully roll them as a unit onto their back\").",
+          "resolution": "Added the turn onto the back while keeping head, neck and body aligned."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e76b532590e0601e",
+      "findings": [
+        {
+          "text": "Step 7: If the emergency call fails and the unconscious person breathes normally, instruct a lone rescuer to seek help if nobody will come, as RCUK Adult BLS requires.",
+          "resolution": "Added a separate fallback when normal breathing continues and the call fails."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f04ff6504beba5df",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f04ff6504beba5df",
+      "findings": [
+        {
+          "text": "Step 6: The child CPR link opens at step 7, which orders compressions after five breaths even with definite signs of life, whereas NHS section 6 requires continued rescue breathing alone in that case.",
+          "resolution": "The linked child step now distinguishes clear signs of life before compressions and links to breaths alone."
+        },
+        {
+          "text": "Step 7: The recovery-position link can redirect an adult who stops breathing to ordinary CPR without the five initial rescue breaths required by RCUK drowning guidance.",
+          "resolution": "The recovery guide now gives the initial drowning breaths and links back to the shore step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d9d6bd0d7641d1ed",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d9d6bd0d7641d1ed",
+      "findings": [
+        {
+          "text": "Step 6: Warn lone rescuers without a connection before the adult CPR link that they must seek help after one minute of CPR, as British Red Cross drowning guidance specifies and the linked sequence omits.",
+          "resolution": "The isolated rescuer instruction already precedes the compression links in both languages. The button appears after the complete step, including the one-minute fallback and reassessment on return."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4d0e20f48117fa40",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4d0e20f48117fa40",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6eec81c0ef61d419",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6eec81c0ef61d419",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1bb9fe5311c3be98",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1bb9fe5311c3be98",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "751ae67426e0e982",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "751ae67426e0e982",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bce0c9fc565ac6a7",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 6 | contradiction | high | Для взрослого после утопления исходный шаг предписывает: «Если можете, чередуйте 30 нажатий и 2 вдоха». В cpr-adult на шаге 6 сказано: «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов». Необученный спасатель, способный делать вдохи и уже выполнивший начальные вдохи, может прекратить искусственное дыхание, усугубив нехватку кислорода у пострадавшего.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bce0c9fc565ac6a7",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 6 | contradiction | low | Button \"Chest compressions for an adult\". For the same drowned adult, the two cards tell an untrained but able helper different things about rescue breaths. This card, step 6: \"If you can, alternate 30 compressions with 2 breaths.\" / «Если можете, чередуйте 30 нажатий и 2 вдоха.» The target card, step 6, which the reader reaches two screens after the button: \"If you are not trained to give rescue breaths, or you cannot or do not want to give them, continue compressions without pauses for breaths.\" / «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов.» Harm: a helper without training who could give breaths stops giving them, although cardiac arrest after drowning is caused by lack of oxygen. Severity is low because step 4 itself and the compressions are correct and compression-only CPR is still useful help.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
     }
   ],
   "decision": null

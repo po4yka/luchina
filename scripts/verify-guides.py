@@ -37,13 +37,13 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
 
-def interface(resources=RESOURCES, table="Guides"):
+def interface(resources=RESOURCES, table="Guides", keys=None):
     """Return the text around the steps in the same order as GuideReview.interface in the app."""
     strings = load(resources / f"{table}.xcstrings")["strings"]
     lines = []
     for language in INTERFACE_LANGUAGES:
         lines.append(language)
-        for key in sorted(strings):
+        for key in sorted(strings if keys is None else keys):
             lines += [key, strings[key]["localizations"][language]["stringUnit"]["value"]]
     return "\n".join(lines).encode()
 
@@ -55,8 +55,11 @@ def digest(data, around):
 
 def content(data, resources=RESOURCES):
     """Only a discreet guide shows the text of the second catalog, so a change there does not affect the other guides."""
-    discreet = interface(resources, "DiscreetGuides") if json.loads(data).get("discreet") else b""
-    return digest(data, interface(resources) + discreet)
+    guide = json.loads(data)
+    discreet = interface(resources, "DiscreetGuides") if guide.get("discreet") else b""
+    timed = any("timerAction" in step for step in guide.get("steps", []))
+    clock = interface(resources, "GuideBrowser", ["Elapsed time"]) if timed else b""
+    return digest(data, interface(resources) + discreet + clock)
 
 
 def check_text(guide, text, used):
@@ -114,7 +117,18 @@ def check_references(guides, withdrawn=frozenset()):
     visible = set(guides) - withdrawn
     for name, guide in guides.items():
         for index, step in enumerate(guide["steps"]):
-            links = step.get("links", []) + [c["guide"] for c in step.get("choices", []) if "guide" in c]
+            destinations = set()
+            for link in step.get("links", []):
+                if isinstance(link, dict):
+                    target = guides.get(link["guide"])
+                    key = (link["guide"], link["step"])
+                    require(key not in destinations and not guide.get("discreet") and not (target or {}).get("discreet"),
+                            f"{name}/{index + 1} has a duplicate or discreet destination")
+                    destinations.add(key)
+                    require(target and target["version"] == link["version"] and link["step"] <= len(target["steps"])
+                            and (link["guide"], link["step"]) != (name, index + 1),
+                            f"{name}/{index + 1} has a missing, stale or circular destination {link}")
+            links = [link for link in step.get("links", []) if isinstance(link, str)] + [c["guide"] for c in step.get("choices", []) if "guide" in c]
             require(len(set(links)) == len(links), f"{name} has duplicate guide links")
             targets = set()
             for link in links:
@@ -148,7 +162,7 @@ def check_references(guides, withdrawn=frozenset()):
                     for match in re.finditer(pattern, text.get(language, ""), re.I):
                         for title in re.findall(quote, match[0]):
                             require(title in titles, f"{name}/{language} names an unknown card {title}")
-                            if "links" in step or "entries" in step:
+                            if "entries" in step or any(isinstance(link, str) for link in step.get("links", [])):
                                 require(titles[title] in targets, f"{name}/{language} needs a link to {titles[title]}")
                             required.add(titles[title])
             for target in required:
@@ -196,7 +210,7 @@ def check_guide(guide, stem, resources=RESOURCES):
             f"{name}: invalid anchor")
     branches = [i for i, s in enumerate(guide["steps"]) if "choice" in s]
     require(not branches or (guide["format"] == 1 and branches[0] == 1 and len(branches) > 1), f"{name}: invalid choices")
-    fields = {"text", "speech", "support", "illustration", "timer", "rhythm", "links", "timerEnd", "anchor", "choice", "regional"}
+    fields = {"text", "speech", "support", "illustration", "timer", "rhythm", "links", "timerEnd", "timerAction", "anchor", "choice", "regional"}
     if guide["format"] == 1:
         fields |= {"shortcuts", "entries", "next"}
     else:
@@ -210,7 +224,7 @@ def check_guide(guide, stem, resources=RESOURCES):
             check_text(guide, step["timerEnd"], used)
         if "choice" in step:
             check_text(guide, step["choice"], used)
-        if "links" in step:
+        if "links" in step and not (isinstance(step["links"], list) and step["links"] and isinstance(step["links"][0], dict)):
             links = step["links"]
             require(isinstance(links, list) and links and all(isinstance(link, str) for link in links)
                     and len(set(links)) == len(links) and all(link.partition("#")[0] != name for link in links)
@@ -219,7 +233,7 @@ def check_guide(guide, stem, resources=RESOURCES):
         if "entries" in step:
             entries = step["entries"]
             require(isinstance(entries, list) and entries, f"{name}: invalid entries")
-            seen = {link.partition("#")[0] for link in step.get("links", [])}
+            seen = {link.partition("#")[0] if isinstance(link, str) else link["guide"] for link in step.get("links", [])}
             for entry in entries:
                 require(isinstance(entry, dict) and set(entry) == {"guide", "step", "content", "label"}
                         and isinstance(entry["guide"], str) and re.fullmatch(r"[a-z]+(-[a-z]+)*", entry["guide"])
@@ -263,6 +277,17 @@ def check_guide(guide, stem, resources=RESOURCES):
                 visible = re.findall(r"\{[a-z-]+\}", step["text"][language])
                 spoken = re.findall(r"\{[a-z-]+\}", step["speech"][language])
                 require(visible == spoken, f"{name}/{language} has different values in speech and text")
+        if "timerAction" in step:
+            require("timer" in step, f"{name} has an action without a timer")
+            check_text(guide, step["timerAction"], used)
+        for link in step.get("links", []):
+            if isinstance(step["links"][0], str):
+                break
+            require(isinstance(link, dict) and set(link) == {"guide", "step", "version", "label"}
+                    and isinstance(link["guide"], str) and link["guide"]
+                    and all(type(link[key]) is int and link[key] > 0 for key in ("step", "version")),
+                    f"{name} has an invalid link")
+            check_text(guide, link["label"], used)
         support = step.get("support", [])
         require(support or not guide["medical"], f"{name} has a step without a source passage")
         if "shortcuts" in step:
