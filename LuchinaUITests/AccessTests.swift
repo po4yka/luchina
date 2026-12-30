@@ -3,7 +3,8 @@ import XCTest
 @MainActor
 final class AccessTests: XCTestCase {
     private func revealWeatherRow(_ row: XCUIElement, in app: XCUIApplication) {
-        for _ in 0 ..< 24 {
+        // One step can fill more than eight screens with the largest text.
+        for _ in 0 ..< 48 {
             if row.exists && row.isHittable && row.frame.midY < app.frame.height * 0.85 { return }
             app.dragUp()
         }
@@ -529,13 +530,14 @@ final class AccessTests: XCTestCase {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: largeText)
             open("tool.storm", in: app)
+            XCTAssertTrue(app.descendants(matching: .any)["storm.warning"].firstMatch.appears())
             let button = app.buttons["storm.toggle"]
             reveal(button, in: app).tap()
             attach(app, "Storm-delay-\(locale)")
             button.tap()
-            XCTAssertTrue(app.descendants(matching: .any)["storm.distance"].firstMatch.appears())
+            let distance = app.descendants(matching: .any)["storm.distance"].firstMatch
+            XCTAssertTrue(distance.appears() && distance.isHittable, locale)
             attach(app, "Storm-\(locale)")
-            reveal(app.descendants(matching: .any)["storm.warning"].firstMatch, in: app)
             app.navigationBars.buttons.element(boundBy: 0).tap()
             open("tool.units", in: app)
             let value = app.descendants(matching: .any)["units.value"].firstMatch
@@ -987,7 +989,8 @@ extension XCUIApplication {
     /// Scrolls down until a tap can reach the element.
     func reach(_ element: XCUIElement) -> Bool {
         _ = element.appears(timeout: 4)
-        for swipes in 0 ... 12 {
+        // The list of all guides is long.
+        for swipes in 0 ... 40 {
             if swipes > 0 { scrollDown() }
             // The list still moves after XCTest reports that the app is idle.
             let end = Date(timeIntervalSinceNow: 5)
