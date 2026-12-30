@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "blocked-exit",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "People have blocked my way",
+    "ru": "Меня окружили или перекрыли выход"
+  },
+  "scope": {
+    "en": "One person or a group is stopping you from leaving.",
+    "ru": "Человек или группа людей мешают вам уйти."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "values": {},
+  "sources": {
+    "avon": {
+      "title": "Staying safe in public places",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "lmpd": {
+      "title": "What To Do If You Are Attacked",
+      "publisher": "Louisville Metro Police Department",
+      "url": "https://www.lmpd.gov/407/What-To-Do-If-You-Are-Attacked",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Look for another safe way to reach other people. If possible, move away from those blocking the way. Do not approach them to argue.",
+        "ru": "Поищите другой безопасный путь к людям. Если возможно, отойдите от тех, кто преградил путь. Не приближайтесь к ним ради спора."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "avon",
+          "passage": "On foot"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If it is safe to draw attention, ask a person nearby to call the police. If you are hiding, stay quiet. Call for emergency help yourself when it is safe.",
+        "ru": "Если привлекать внимание безопасно, попросите человека рядом вызвать полицию. Если прячетесь, соблюдайте тишину. Сами звоните в экстренную службу, когда это безопасно."
+      },
+      "support": [
+        {
+          "source": "avon",
+          "passage": "On foot"
+        },
+        {
+          "source": "lmpd",
+          "passage": "What to do if you are attacked"
+        }
+      ],
+      "links": [
+        "silent-help"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are hiding, stay quiet. If you are face to face and cannot leave, you can try to gain time by speaking calmly. Give up belongings if demanded. Leave as soon as it is safe.",
+        "ru": "Если прячетесь, молчите. Если вы лицом к лицу и уйти нельзя, попробуйте выиграть время спокойным разговором. Если требуют вещи, отдайте их. Как только будет безопасно, уходите."
+      },
+      "support": [
+        {
+          "source": "lmpd",
+          "passage": "What to do if you are attacked"
+        },
+        {
+          "source": "toronto",
+          "passage": "If you are a victim"
+        }
+      ],
+      "links": [
+        "robbery",
+        "abduction-attempt"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "surrounded cornered exit blocked gang",
+    "ru": "окружили загнали перекрыли проход группа"
+  }
+}

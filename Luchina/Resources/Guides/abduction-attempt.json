@@ -1,13 +1,13 @@
 {
   "format": 1,
   "id": "abduction-attempt",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "figure.run",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "avon": {
       "title": "Staying safe in public places",
@@ -36,15 +36,6 @@
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "ssu": {
-      "title": "How to deal with being taken hostage",
-      "publisher": "Security Service of Ukraine",
-      "url": "https://ssu.gov.ua/en/yak-diiaty-yakshcho-vas-zakhopyly-zaruchnykom",
-      "region": "UA",
-      "published": "2026-12-28",
-      "checked": "2026-12-29",
-      "license": "CC BY 4.0. Facts only, in our own words."
-    },
     "kids": {
       "title": "KidSmartz",
       "publisher": "US National Center for Missing and Exploited Children",
@@ -71,8 +62,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you can safely get away now, move towards people, shout for help and ask them to call police. If the attackers already control you and you are unsure you can escape safely, avoid resistance, noise and sudden movements. Call police as soon as safe.",
-        "ru": "Если можете сейчас безопасно уйти, направляйтесь к людям, кричите и просите вызвать полицию. Если вы уже во власти нападающих и не уверены в безопасном побеге, не сопротивляйтесь, не шумите и не делайте резких движений. Звоните в полицию, как только безопасно."
+        "en": "If you can get away safely now, move towards people, shout for help and ask them to call police. If you are already a hostage with no safe way out, stay calm and avoid sudden movements. Call police as soon as safe.",
+        "ru": "Если можете сейчас безопасно уйти, направляйтесь к людям, кричите и просите вызвать полицию. Если вы уже в заложниках и безопасного выхода нет, сохраняйте спокойствие и избегайте резких движений. Звоните в полицию, как только безопасно."
       },
       "support": [
         {
@@ -86,17 +77,29 @@
         {
           "source": "bka",
           "passage": "The taking, p. 28"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "I am a child and someone is grabbing me",
+            "ru": "Я ребёнок, меня хватают или уводят"
+          }
         },
         {
-          "source": "ssu",
-          "passage": "Rules of conduct for hostages"
+          "step": 3,
+          "label": {
+            "en": "Hostage with no safe escape",
+            "ru": "В заложниках, безопасного выхода нет"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If you are a child and someone tries to force you away on foot or by car, run and shout if you can do so safely. Tell a trusted adult right away, even if you know the person.",
-        "ru": "Если ты ребёнок и тебя пытаются увести или увезти силой, убегай и кричи, если это безопасно. Сразу расскажи взрослому, которому доверяешь, даже если ты знаешь того, кто пытался тебя похитить."
+        "en": "If you are a child and someone grabs you or tries to push you into a car, shout, pull away and run towards people if you can. Tell a trusted adult right away, even if you know the person.",
+        "ru": "Если ты ребёнок и тебя схватили, пытаются увести или затолкать в машину, кричи, вырывайся и беги к людям, если можешь. Сразу расскажи взрослому, которому доверяешь, даже если ты знаешь этого человека."
       },
       "support": [
         {
@@ -115,17 +118,13 @@
     },
     {
       "text": {
-        "en": "If the attackers already control you, stay calm. Avoid noise, eye contact and sudden movements. Do not resist or try to disarm them. Follow instructions. Wait for permission before moving.",
-        "ru": "Если нападающие уже вас удерживают, сохраняйте спокойствие. Не шумите, не смотрите им в глаза и не делайте резких движений. Не сопротивляйтесь и не пытайтесь их обезоружить. Следуйте указаниям. Прежде чем двигаться, дождитесь разрешения."
+        "en": "If you are already a hostage and cannot escape safely, stay calm. Do not resist or argue. Follow instructions. Avoid direct eye contact and sudden movements. Ask before moving.",
+        "ru": "Если вы уже в заложниках и не можете безопасно уйти, сохраняйте спокойствие. Не сопротивляйтесь и не спорьте. Следуйте указаниям. Не смотрите прямо в глаза и избегайте резких движений. Прежде чем двигаться, спросите разрешения."
       },
       "support": [
         {
           "source": "bka",
           "passage": "The taking, p. 28"
-        },
-        {
-          "source": "ssu",
-          "passage": "Rules of conduct for hostages"
         }
       ]
     }

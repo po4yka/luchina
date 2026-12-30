@@ -10,6 +10,7 @@ struct GuideBrowser: View {
 
     @Environment(\.appLocale) private var app
     @Environment(\.dynamicTypeSize) private var textSize
+    @State private var expanded: Set<SafetySection> = [.now]
     @State private var grouping = GuideGrouping.topic
     let page: Page
 
@@ -32,10 +33,10 @@ struct GuideBrowser: View {
                     }
                 }
             case let .collection(group):
-                guides(index[group], in: group, catalog: catalog)
+                guides(index, in: group, catalog: catalog)
             }
         }
-        .discreetExit(page == .collection(.violence), identifier: "browse.quickClose")
+        .discreetExit(page == .collection(.violence) || page == .collection(.safety), identifier: "browse.quickClose")
         .navigationTitle(page == .collection(.health) ? app.text("First aid", table: "GuideBrowser")
                          : textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
@@ -86,7 +87,7 @@ struct GuideBrowser: View {
                 if selected == .topic, hasWeather { WeatherLink() }
                 ForEach(index.groups(in: selected)) { group in
                     let label = group.label(app)
-                    let count = group == .health ? catalog.filter { FirstAidSection.identifiers.contains($0.id) }.count : index[group].count
+                    let count = group == .health ? catalog.filter { FirstAidSection.identifiers.contains($0.id) }.count : index.count(in: group)
                     NavigationLink(value: Page.collection(group)) {
                         LabeledContent {
                             Text(count, format: .number).monospacedDigit()
@@ -104,7 +105,7 @@ struct GuideBrowser: View {
         }
     }
 
-    @ViewBuilder private func guides(_ cards: [Guide], in group: GuideGroup, catalog: [Guide]) -> some View {
+    @ViewBuilder private func guides(_ index: GuideTopics, in group: GuideGroup, catalog: [Guide]) -> some View {
         let label = group.label(app)
         if group != .health || app.guides.language != app.language {
             Section {
@@ -119,10 +120,32 @@ struct GuideBrowser: View {
                 }
             }
         }
-        if group == .safety, CoercionGuides.hasGuides(in: cards) {
-            Section { CoercionLink() }
-        }
-        if group == .health, FirstAidSection.hasGuides(in: catalog) {
+        let cards = index[group]
+        if group == .safety {
+            if CoercionGuides.hasGuides(in: cards) {
+                Section { CoercionLink() }
+            }
+            ForEach(SafetySection.allCases) { section in
+                let guides = index.safetyGuides(in: section)
+                if !guides.isEmpty {
+                    Section {
+                        DisclosureGroup(isExpanded: Binding {
+                            expanded.contains(section)
+                        } set: { value in
+                            if value { expanded.insert(section) } else { expanded.remove(section) }
+                        }) {
+                            ForEach(guides) { GuideLink(guide: $0) }
+                        } label: {
+                            Text(section.title(app)).font(.headline)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(minHeight: 44)
+                                .accessibilityIdentifier("safety.\(section.id.rawValue)")
+                        }
+                    }
+                }
+            }
+            if index.count(in: .safety) == 0 { empty }
+        } else if group == .health, FirstAidSection.hasGuides(in: catalog) {
             ForEach(FirstAidSection.sections(in: catalog)) { section in
                 Section(app.text(section.title, table: "GuideBrowser")) {
                     ForEach(section.cards) { guide in

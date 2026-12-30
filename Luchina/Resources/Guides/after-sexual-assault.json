@@ -1,13 +1,13 @@
 {
   "format": 1,
   "id": "after-sexual-assault",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
   "symbol": "clock.badge.checkmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nhsassault": {
       "title": "Help after rape and sexual assault",
@@ -80,6 +80,33 @@
       "published": "2021-07-22",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ifas": {
+      "title": "Information for Victims of Strangulation",
+      "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
+      "url": "https://professionals.lincolnshire.gov.uk/downloads/file/2905/non-fatal-strangulation-leaflet",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "spiking": {
+      "title": "Spiking: advice and support",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/spiking-advice-and-support",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cuts": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -100,6 +127,30 @@
       "unit": "hour",
       "source": "whop",
       "quote": "ideally within 24 hours and no later than 72 hours after exposure"
+    },
+    "trace": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "spiking",
+      "quote": "Some drugs leave the body quite quickly – in less than 12 hours."
+    },
+    "drive": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "ifas",
+      "quote": "Do not drive for the first 24 hours."
+    },
+    "course": {
+      "amount": 28,
+      "unit": "day",
+      "source": "hivgov",
+      "quote": "take it every day for 28 days"
+    },
+    "vomit": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "whoec",
+      "quote": "If vomiting occurs within 2 hours of taking a dose"
     }
   },
   "title": {
@@ -117,8 +168,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get to safety if you can. Call emergency services now for danger, heavy bleeding, trouble breathing or no response. Check breathing as you call. No response and no normal breathing? Start CPR now. Gasps, panting and slow, laboured breaths are abnormal. Follow the operator. You are not to blame.",
-        "ru": "Если можете, перейдите в безопасное место. При угрозе, сильном кровотечении, затруднённом дыхании или отсутствии реакции сразу вызовите экстренную помощь. При вызове проверьте дыхание. Нет реакции и нормального дыхания? Сразу начните СЛР. Судорожные вздохи, частое поверхностное или медленное затруднённое дыхание не норма. Слушайте оператора. Вы не виноваты."
+        "en": "Get to safety if possible. Call emergency services now for danger, heavy bleeding, an open chest wound, breathing difficulty or no response. Approach only if safe. Check breathing. No response and no normal breathing? Start CPR. Gasps, panting and slow, laboured breaths are abnormal. Leave an open chest wound uncovered. For heavy external bleeding, press firmly where it bleeds. Press on either side of a stuck object. Follow the dispatcher. You are not to blame.",
+        "ru": "По возможности уйдите в безопасное место. При угрозе, сильном кровотечении, открытой ране груди, затруднённом дыхании или отсутствии реакции сразу вызовите экстренную помощь. Подходите, только если безопасно. Проверьте дыхание. Нет реакции и нормального дыхания? Начните СЛР. Судорожные вздохи, частое поверхностное и медленное затруднённое дыхание ненормальны. Открытую рану груди не закрывайте. При сильном наружном кровотечении крепко прижмите место кровотечения. Если в ране предмет, давите по обе стороны. Слушайте диспетчера. Вы не виноваты."
       },
       "support": [
         {
@@ -148,13 +199,52 @@
         {
           "source": "abls",
           "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Safety of the scene"
+        },
+        {
+          "source": "cuts",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Time-sensitive care",
+            "ru": "Срочная медицинская помощь"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Examination and evidence",
+            "ru": "Осмотр и доказательства"
+          }
+        },
+        {
+          "step": 9,
+          "label": {
+            "en": "Supporting someone",
+            "ru": "Как поддержать человека"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "After a recent assault, go now to a sexual assault centre or emergency department. After neck pressure or blocked breathing, get urgent care even if you feel well and see no marks. Mention suspected spiking or injection immediately. To preserve evidence, avoid washing or changing if safe. Never delay care.",
-        "ru": "Если это случилось недавно, сразу обратитесь в центр помощи после сексуального насилия или приёмное отделение больницы. Если вам сдавили шею или перекрыли дыхание, срочно обратитесь к врачу даже при хорошем самочувствии и без следов. Сразу сообщите о возможном подмешивании или уколе. Чтобы сохранить следы, по возможности не мойтесь и не переодевайтесь, если это безопасно. Не откладывайте помощь."
+        "en": "After a recent assault, go now to a sexual assault centre or emergency department. After neck pressure or blocked breathing, get urgent care even if you feel well and see no marks. Mention suspected spiking or injection immediately. To preserve evidence, avoid washing or changing if safe. Never delay care. After neck pressure, do not drive for {drive} hours. If symptoms get worse, get immediate help, even after an examination.",
+        "ru": "Если это случилось недавно, сразу обратитесь в центр помощи после сексуального насилия или приёмное отделение больницы. Если вам сдавили шею или перекрыли дыхание, срочно обратитесь к врачу даже при хорошем самочувствии и без следов. Сразу сообщите о возможном подмешивании или уколе. Чтобы сохранить следы, по возможности не мойтесь и не переодевайтесь, если это безопасно. Не откладывайте помощь. После сдавления шеи не садитесь за руль {drive} часа. При ухудшении сразу обратитесь за помощью, даже после осмотра."
       },
       "support": [
         {
@@ -176,6 +266,10 @@
         {
           "source": "nhsassault",
           "passage": "Help after rape and sexual assault"
+        },
+        {
+          "source": "ifas",
+          "passage": "In the first few days"
         }
       ]
     },
@@ -213,8 +307,8 @@
     },
     {
       "text": {
-        "en": "Ask a doctor immediately if you need medicine to prevent HIV (PEP). If needed, start as soon as possible, ideally within {early} hours and no later than {hiv} hours after possible exposure. Take it daily for the full prescribed course.",
-        "ru": "Сразу спросите врача, нужна ли вам постконтактная профилактика ВИЧ (ПКП). Если нужна, начните как можно скорее, лучше в первые {early} часа и не позднее чем через {hiv} часа после возможного контакта с ВИЧ. Принимайте препараты каждый день весь назначенный курс."
+        "en": "Ask a doctor immediately if you need medicine to prevent HIV (PEP). If needed, start as soon as possible, ideally within {early} hours and no later than {hiv} hours after possible exposure. Take it daily for the full {course} days, even if you feel well.",
+        "ru": "Сразу спросите врача, нужна ли вам постконтактная профилактика ВИЧ (ПКП). Если нужна, начните как можно скорее, лучше в первые {early} часа и не позднее чем через {hiv} часа после возможного контакта с ВИЧ. Принимайте препараты ежедневно {course} дней, даже если чувствуете себя хорошо."
       },
       "support": [
         {
@@ -233,8 +327,8 @@
     },
     {
       "text": {
-        "en": "If pregnancy is possible, ask about emergency contraception now. Some pills can be used within {contraception} hours after unprotected sex. They work better the sooner you take them. Ask which option is right for you.",
-        "ru": "Если возможна беременность, сразу спросите об экстренной контрацепции. Некоторые таблетки можно принять в течение {contraception} часов после незащищённого секса. Чем раньше их принять, тем они эффективнее. Уточните, что подходит вам."
+        "en": "If pregnancy is possible, ask about emergency contraception now. Some pills can be used within {contraception} hours after unprotected sex. They work better the sooner you take them. Ask which option is right for you. If you vomit within {vomit} hours of taking a pill, ask a clinician or pharmacist immediately about a replacement dose.",
+        "ru": "Если возможна беременность, сразу спросите об экстренной контрацепции. Некоторые таблетки можно принять в течение {contraception} часов после незащищённого секса. Чем раньше их принять, тем они эффективнее. Уточните, что подходит вам. Если в течение {vomit} часов после приёма таблетки вас вырвало, сразу уточните у врача или фармацевта, как повторить приём."
       },
       "support": [
         {
@@ -248,6 +342,10 @@
         {
           "source": "cdc",
           "passage": "Treatment"
+        },
+        {
+          "source": "whoec",
+          "passage": "Side effects of emergency contraceptive pills"
         }
       ]
     },
@@ -269,8 +367,8 @@
     },
     {
       "text": {
-        "en": "If you want evidence collected, ask for a forensic exam as soon as possible. Some centres can arrange this even before you decide about the police. Ask even if you have washed, changed or waited several days.",
-        "ru": "Если хотите сохранить следы, как можно скорее попросите о судебно-медицинском осмотре. В некоторых центрах это возможно ещё до решения об обращении в полицию. Спросите об осмотре, даже если уже помылись, переоделись или прошло несколько дней."
+        "en": "If you want evidence collected, ask for a forensic exam as soon as possible. Some centres can arrange this even before you decide about the police. Ask even if you have washed, changed or waited several days. If you suspect spiking, ask about testing immediately. Some drugs leave the body in less than {trace} hours.",
+        "ru": "Если хотите сохранить следы, как можно скорее попросите о судебно-медицинском осмотре. В некоторых центрах это возможно ещё до решения об обращении в полицию. Спросите об осмотре, даже если уже помылись, переоделись или прошло несколько дней. Если подозреваете, что вам что-то подмешали, сразу спросите об анализах. Некоторые вещества выводятся меньше чем за {trace} часов."
       },
       "support": [
         {
@@ -284,6 +382,10 @@
         {
           "source": "nhsassault",
           "passage": "Help after rape and sexual assault"
+        },
+        {
+          "source": "spiking",
+          "passage": "Testing and reporting spiking"
         }
       ]
     },

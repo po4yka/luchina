@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "stolen-phone",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "My phone was stolen or taken",
+    "ru": "Телефон украли или отобрали"
+  },
+  "scope": {
+    "en": "Your phone is missing after theft or robbery. Someone may have seen the passcode.",
+    "ru": "После кражи или ограбления у вас нет телефона. Другой человек мог видеть код."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "values": {},
+  "sources": {
+    "bank": {
+      "title": "Protect your phone",
+      "publisher": "Police.uk",
+      "url": "https://www.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "lost": {
+      "title": "If your iPhone or iPad has been stolen",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/120837",
+      "region": "001",
+      "published": "2026-06-30",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to safety. Do not chase the thief or go to the location on a map. If hurt, unsafe or the theft has just happened, borrow a phone and call emergency services now. Seek care for injuries.",
+        "ru": "Уйдите в безопасное место. Не преследуйте вора и не идите по отметке на карте. Если вы ранены, в опасности или телефон только что украли, попросите телефон и сразу вызовите экстренную помощь. При травме обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        },
+        {
+          "source": "toronto",
+          "passage": "If you are a victim"
+        }
+      ],
+      "links": [
+        "robbery"
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, immediately use a trusted device to lock the phone remotely. On iPhone, enable Lost Mode without adding contact details. Keep it in Find My. If Find My was off, change your Apple Account password now.",
+        "ru": "Как только окажетесь в безопасности, сразу заблокируйте телефон дистанционно с надёжного устройства. На iPhone включите режим пропажи без контактных данных. Не удаляйте его из Локатора. Если Локатор был выключен, сразу смените пароль Аккаунта Apple."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Contact your bank and mobile provider urgently using verified numbers. Ask them to protect your accounts and suspend the stolen SIM. Tell them if anyone saw the passcode. Report the theft to police.",
+        "ru": "Срочно свяжитесь с банком и оператором по проверенным номерам. Попросите защитить счета и заблокировать украденную сим-карту. Скажите, если кто-то видел код. Сообщите о краже в полицию."
+      },
+      "support": [
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        },
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, use a trusted device to change passwords for sensitive accounts on the stolen phone. Start with email, social media and banking. Sign out all devices and apps from those accounts. Do not give callers or message senders your passcode, passwords or verification codes, even if they claim to be support staff.",
+        "ru": "Оказавшись в безопасности, с надёжного устройства смените пароли важных аккаунтов, доступных с украденного телефона. Начните с почты, соцсетей и банка. Завершите сеансы этих аккаунтов на всех устройствах и во всех приложениях. Не сообщайте код телефона, пароли или коды подтверждения тем, кто звонит или пишет, даже если они представляются службой поддержки."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        }
+      ],
+      "links": [
+        "forced-unlock"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "theft stolen mobile lost mode sim",
+    "ru": "кража украли вырвали телефон симкарта"
+  }
+}
