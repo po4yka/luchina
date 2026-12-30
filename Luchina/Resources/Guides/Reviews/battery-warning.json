@@ -1,5 +1,5 @@
 {
-  "content": "d34d795310b125f0",
+  "content": "9b0ce48d8479820e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -144,6 +144,52 @@
         {
           "text": "Step 5, RU: 'только устройством, одобренным производителем' drops 'charger' and can be read as referring to the powered device. Source lithium L94: use 'только зарядным устройством, одобренным производителем'.",
           "resolution": "Corrected. Step 5 in Russian now specifies a charger. See Scottish Fire and Rescue Service, Charging a lithium-ion battery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d34d795310b125f0",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The blanket instruction not to stop to unplug conflicts with signs L94–97 and nsw L34–38 for a small overheating device that can safely be disconnected at the outlet. Distinguish safe disconnection before leaving from approaching a dangerous device or returning to unplug it.",
+          "resolution": "Corrected. Steps 1 and 3 permit disconnecting a small device at an accessible wall outlet only for early overheating without other signs and only if safe. No approach, handling the device or re-entry. See Fire and Rescue NSW, If overheating, and New York DHSES, warning signs."
+        },
+        {
+          "text": "Step 1 choices: Failure to charge fully is absent from the warning list and branch labels. A reader with this symptom alone could select normal charging and continue using a faulty battery. Include incomplete charging explicitly in the step 4 choice, per lithium L65–72.",
+          "resolution": "Corrected. The step 4 label includes incomplete charging in both languages. See Scottish Fire and Rescue Service, Spot the signs of a damaged battery."
+        },
+        {
+          "text": "Step 3: The guide treats isolated blistering or discoloration as requiring an emergency call. NSW L24–30 identifies these as warning signs but does not establish that call threshold, and signs L82–98 does not list them. Supply evidence for this escalation or distinguish these signs from those with explicit emergency-call guidance.",
+          "resolution": "Added a direct source for escalation. City of Raleigh Fire Department, How Do I Know If My Battery Is Defective?, lists colour and shape changes and advises an emergency call for any sign. Fire and Rescue NSW identifies blistering of the casing, a change in shape."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d34d795310b125f0",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU: after leaving, the only limit is not to return to disconnect power. Someone may go back to check or move a device that can still ignite. Say to stay away for any reason and wait in a safe place for firefighters (nsw L17-18, stated for smoke or flames; signs L97).",
+          "resolution": "Corrected. Step 3 now says to stay away and wait in safety. This extends the New York DHSES direction to leave the area through the period of potential ignition described by the Scottish Fire and Rescue Service."
+        },
+        {
+          "text": "Step 4, EN and RU: a damaged battery without current signs is not clearly said to be able to ignite without warning; that sentence is attached only to swollen or ruptured items. The step also gives no action if signs start during storage. State the risk for any damaged battery, and say to leave and call if heat, smell, noise, swelling or smoke appears (lithium L137; nsw L24-30).",
+          "resolution": "Corrected. Step 4 now puts sudden ignition of any damaged battery first and names new signs that require evacuation and a call. See Scottish Fire and Rescue Service, How can you tell when a lithium-ion battery is damaged?, and City of Raleigh Fire Department, How Do I Know If My Battery Is Defective?"
+        },
+        {
+          "text": "Step 4, EN and RU (evidence gap): 'If it is unsafe to move' and the storage advice imply that the user may move a damaged battery, but give no safe conditions or handling method. Say not to move it unless it can be done safely, without bare-hand contact with a damaged casing, or to get advice first (signs L96; nsw L31, L39).",
+          "resolution": "Corrected. Step 4 prohibits touching devices with warning signs and requires advice from the local recycling service before moving a damaged battery without such signs. See Fire and Rescue NSW, Warning signs, and Scottish Fire and Rescue Service, How and where to recycle batteries."
+        },
+        {
+          "text": "Step 5, RU: the EN condition to use only extension leads rated for the device becomes 'check whether it is rated', with no instruction not to use an unsuitable one. Say to use only a suitably rated, fully uncoiled lead (lithium L96).",
+          "resolution": "Corrected. Step 5 in Russian now requires a fully uncoiled extension lead rated for the device. See Scottish Fire and Rescue Service, Charging a lithium-ion battery."
         }
       ]
     }

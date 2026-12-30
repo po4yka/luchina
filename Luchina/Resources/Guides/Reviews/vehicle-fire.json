@@ -1,5 +1,5 @@
 {
-  "content": "656ef639082ce42c",
+  "content": "961f88203a3064ef",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -43,6 +43,48 @@
         {
           "text": "Sources for steps 2–3: the burnaby, ge and hvb excerpts are not supplied, and the supplied Zorra 'road' excerpt is not among the document's cited sources. The electric or hybrid and exposed-wiring advice is therefore unverified (missing source). Supply the cited passages and align the evidence list.",
           "resolution": "The metric distance now cites the supplied Zorra passage. Checked the Georgia emergency call guidance and NHTSA high-voltage precautions separately. Tell responders the vehicle type and avoid the cables. No procedure for trained responders is given."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "656ef639082ce42c",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The unconditional instruction to get out comes before the power-line exception and its technique. Occupants could step onto the ground while touching an energized vehicle. BC Hydro requires jumping clear. Put the exception and escape technique before the ordinary exit instruction.",
+          "resolution": "The power line check and escape technique now precede normal exit. BC Hydro, If your vehicle contacts a power pole."
+        },
+        {
+          "text": "Step 1 (EN/RU): The scope includes smoke alone, but the power-line escape instructions apply only to a burning vehicle. BC Hydro identifies fire as a reason to exit an energized vehicle. Clarify when emergency exit is necessary and obtain supporting guidance for the smoke-only case.",
+          "resolution": "Added FirstEnergy, When Staying Put Is Not Safe. The emergency exit condition covers both fire and smoke."
+        },
+        {
+          "text": "Steps 1–2 (EN/RU): Bystanders are told to stay back without a minimum distance from fallen lines. The 10-metre instruction addresses escaping occupants only. BC Hydro requires bystanders to remain at least 10 metres away. State this explicitly to prevent electrical injury.",
+          "resolution": "The minimum distance from the line now covers bystanders explicitly. BC Hydro, If you witness a vehicle contact a power pole."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "656ef639082ce42c",
+      "findings": [
+        {
+          "text": "Step 1 (en, ru): 'Get everyone out now' comes before the power-line exception. A reader or listener may step out normally, touching car and ground together, and be electrocuted. The scope warning is read only after this action. Per BC Hydro, put the power-line check before the exit order, give the jump method immediately, then the normal exit, bonnet and firefighting advice.",
+          "resolution": "The first action checks the line before any ordinary exit instruction. BC Hydro describes the jump for a forced exit."
+        },
+        {
+          "text": "Step 1 (en, ru): the scope covers fire or smoke, but the exception applies only to a 'burning' vehicle. With smoke and no visible flames, the reader may make a normal exit from an energized car. Apply the jump instruction to any exit forced by fire or smoke while a line may be energizing the car.",
+          "resolution": "FirstEnergy explicitly covers smoke as well as visible fire. The forced exit procedure now covers both."
+        },
+        {
+          "text": "Step 1 (en, ru): the exception requires the line to be touching the vehicle. A line down beside the car, or a struck pole with uncertain contact, can lead to a normal step onto energized ground. BC Hydro says a fallen line or vehicle may be energized. Tell the reader to assume it is live when contact is possible or uncertain, and to use the jump and shuffle method if fire or smoke forces them out.",
+          "resolution": "The warning now covers a nearby line and possible pole contact. BC Hydro says to assume the vehicle is energized."
         }
       ]
     }

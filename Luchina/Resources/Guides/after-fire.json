@@ -61,6 +61,15 @@
       "published": "2024-11-12",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "breath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -153,8 +162,8 @@
     },
     {
       "text": {
-        "en": "Check hazards before cleanup. Never touch devices with possibly damaged batteries. If you suspect asbestos, stop. Have an inspector certified for asbestos assessment test the area. If found, seek local guidance on removal and disposal before any cleanup. Keep children, older adults, pregnant people and anyone with heart or lung disease away from cleanup. Wear goggles, gloves, long sleeves, trousers, socks, shoes and a snug NIOSH-approved N{mask} respirator. Wipe only a light dusting of cold ash on safe hard surfaces with a damp cloth. Never sweep dry ash.",
-        "ru": "Перед уборкой оцените опасности. Не трогайте устройства с возможным повреждением аккумулятора. При подозрении на асбест остановитесь. Поручите проверку специалисту, сертифицированному для выявления асбеста. Если асбест обнаружен, отложите уборку и узнайте у местных служб правила удаления и утилизации. Не привлекайте к уборке детей, пожилых, беременных и людей с болезнями сердца или лёгких. Наденьте защитные очки, перчатки, одежду с длинными рукавами, брюки, носки, обувь и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Влажной тряпкой убирайте только тонкий налёт остывшей золы на безопасных твёрдых поверхностях. Не подметайте сухую золу."
+        "en": "Check hazards before cleanup. Never touch devices with possibly damaged batteries. If you suspect asbestos, stop. Have an inspector certified for asbestos assessment test the area. If found, seek local guidance on removal and disposal before any cleanup. Keep children, older adults, pregnant people and anyone with heart or lung disease away from cleanup. Wear goggles, gloves, long sleeves, trousers, socks, shoes and a snug NIOSH-approved N{mask} respirator. Wipe only a light dusting of cold ash on safe hard surfaces with a damp cloth. Never sweep dry ash. Do not vacuum ash without a HEPA filter.",
+        "ru": "Перед уборкой оцените опасности. Не трогайте устройства с возможным повреждением аккумулятора. При подозрении на асбест остановитесь. Поручите проверку специалисту, сертифицированному для выявления асбеста. Если асбест обнаружен, отложите уборку и узнайте у местных служб правила удаления и утилизации. Не подпускайте к месту уборки детей, пожилых, беременных и людей с болезнями сердца или лёгких. Наденьте защитные очки, перчатки, одежду с длинными рукавами, брюки, носки, обувь и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Влажной тряпкой убирайте только тонкий налёт остывшей золы на безопасных твёрдых поверхностях. Не подметайте сухую золу. Не собирайте золу пылесосом без HEPA-фильтра."
       },
       "support": [
         {
@@ -173,8 +182,8 @@
     },
     {
       "text": {
-        "en": "If ash gets on your skin or in your eyes or mouth, rinse it off as soon as possible with clean water known to be safe. Seek medical help for symptoms after exposure to ash or smoke. Change shoes and clothes before leaving the cleanup site so you do not carry ash with you.",
-        "ru": "Если зола попала на кожу, в глаза или рот, как можно скорее смойте её чистой водой, в безопасности которой вы уверены. При недомогании после контакта с золой или дымом обратитесь за медицинской помощью. Перед уходом с места уборки смените обувь и одежду, чтобы не разнести золу."
+        "en": "Severe trouble breathing, gasping or unable to speak? Call the emergency number now. If ash gets on your skin or in your eyes or mouth, rinse it off as soon as possible with clean water known to be safe. Seek medical help for symptoms after exposure to ash or smoke. Change shoes and clothes before leaving the cleanup site so you do not carry ash with you.",
+        "ru": "Очень трудно дышать, человек задыхается или не может говорить из-за одышки? Сразу вызовите скорую. Если зола попала на кожу, в глаза или рот, как можно скорее смойте её чистой водой, в безопасности которой вы уверены. При появлении симптомов после контакта с золой или дымом обратитесь за медицинской помощью. Перед уходом с места уборки смените обувь и одежду, чтобы не разнести золу."
       },
       "support": [
         {
@@ -184,6 +193,10 @@
         {
           "source": "air",
           "passage": "After smoke clears, cleaning up ash"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required for severe difficulty breathing"
         }
       ]
     }

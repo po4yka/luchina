@@ -1,5 +1,5 @@
 {
-  "content": "ce53eec904859b7d",
+  "content": "16ad67537d6e83f8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -169,6 +169,40 @@
         {
           "text": "Step 5 (EN and RU), change-floor branch: a warm or smoking door is to be kept shut, but no other route is offered before the 'Only if trapped' paragraph. The reader may stall or wrongly assume there is no way out. Add 'try another safe exit' and say to shelter and call only if there is none.",
           "resolution": "Step 5 now specifies an alternative safe route if the door must stay closed. Ready.gov, During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ce53eec904859b7d",
+      "findings": [
+        {
+          "text": "Step 3, both languages: The instruction to stay on the line until released precedes finding shelter, shutting the door and blocking smoke. Readers whose exit becomes blocked during step 2 could wait exposed. USFA high L170 and Carson City room support immediate shelter. Tell readers to shelter and seal gaps while maintaining the call.",
+          "resolution": "Step 3 puts shelter and the closed door with the immediate call before the instruction to stay on the line. USFA, Additional considerations."
+        },
+        {
+          "text": "Step 5, both languages: The final instruction to close the door and call now 'only if trapped' conflicts with the earlier shelter and reporting instructions. USFA high L154–157 and L170 support closing doors and calling even when sheltering as directed. Remove the exclusive condition and distinguish trapped-person reporting from routine shelter actions.",
+          "resolution": "Step 5 no longer makes the report exclusive to entrapment. It retains separate reporting of a blocked exit. USFA, Key messages for the public."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ce53eec904859b7d",
+      "findings": [
+        {
+          "text": "Step 3 (EN and RU): the reader is told to call, follow instructions and stay on the line before being told to shelter and shut the door. Someone arriving from step 2 with a blocked route could remain exposed to smoke or fire while calling. Put moving to a safer room and shutting the door before or alongside the immediate call (Carson City, If You Are Trapped; Fire Kills, If you can't escape).",
+          "resolution": "Step 3 now puts shelter and the closed door before the call. Fire Kills and Carson City, If You Are Trapped."
+        },
+        {
+          "text": "Step 5 (EN and RU), shelter-in-place branch: if heat, smoke or fire reaches the reader, the only action is to tell the operator. The trapped advice does not say to leave a threatened shelter when a safe route exists, so they could stay in a room that is becoming dangerous. Add leaving by a safe route, or moving to a safer refuge if there is none, while updating the operator. The card's excerpts do not directly cover a shelter order being overtaken by fire, so add support for this.",
+          "resolution": "The shelter path now covers changing danger, safe evacuation or a safer room, and updated emergency instructions. USFA, If a fire occurs. Added the safest room guidance from the escape plan."
         }
       ]
     }

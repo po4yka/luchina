@@ -106,8 +106,8 @@
   "steps": [
     {
       "text": {
-        "en": "Shout “Fire!” Get out now. No water. Do not fight the fire. Do not approach or touch anyone who may still be in contact with electricity. Switch off mains power only if safe without delay. Call the emergency number outside or now if trapped. Report anyone still in contact and their location at once. Crawl low under smoke. Use stairs, never lifts. Keep warm or smoke-leaking doors shut. Close doors behind you.",
-        "ru": "Крикните «Пожар!» Сразу выходите. Не лейте воду. Не тушите сами. Не подходите к тем, кто может быть под напряжением, и не касайтесь их. Отключите электричество на щитке только без риска и задержки. С улицы вызовите экстренную службу. Если выход отрезан, звоните сразу. Сообщите диспетчеру, кто остался под напряжением и где. В дыму ползите низко. Идите по лестнице, не на лифте. Не открывайте тёплые двери и те, из щелей которых идёт дым. Закрывайте за собой двери."
+        "en": "Shout “Fire!” Get out now. Crawl low under smoke. Use stairs, never lifts. Warm door or smoke around it? Keep it shut. Try another exit. Close doors behind you. No water. Do not fight the fire. Do not touch anyone who may still be in contact with electricity. Switch off mains only if safe without delay. Call the emergency number outside or now if trapped.",
+        "ru": "Крикните «Пожар!» Сразу выходите. В дыму ползите низко. Идите по лестнице, не на лифте. Дверь тёплая или из щелей идёт дым? Не открывайте. Ищите другой выход. Закрывайте двери за собой. Не тушите сами. Не лейте воду. Не касайтесь тех, кто может быть под напряжением. Отключите электричество на щитке только без риска и задержки. Звоните в экстренную службу с улицы, а если выход отрезан — сразу."
       },
       "support": [
         {
@@ -161,8 +161,8 @@
         },
         {
           "label": {
-            "en": "We are outside",
-            "ru": "Мы на улице"
+            "en": "Outside, no electric shock",
+            "ru": "На улице, током не ударило"
           },
           "step": 3
         },
@@ -187,8 +187,8 @@
     },
     {
       "text": {
-        "en": "On your way out, switch off mains power only if safe without delay. Before opening an exit-route door, check it and its handle with the back of your hand. Warm or leaking smoke? Keep it shut and try another exit. Otherwise open slowly, ready to shut it immediately. Call the emergency number from outside or now if trapped.",
-        "ru": "По пути к выходу отключите электричество, только если это безопасно и не задержит вас. Перед открытием двери на пути к выходу проверьте её и ручку тыльной стороной кисти. Тепло или дым из щелей? Не открывайте. Ищите другой выход. Иначе открывайте медленно, будьте готовы сразу закрыть. Звоните в экстренную службу с улицы, а если путь отрезан — сразу."
+        "en": "Smoke around the door? Keep it shut and try another exit. Otherwise check the door and handle with the back of your hand. If either is warm, leave it shut. Try another exit. If both are cool, open slowly. Shut it immediately if you see fire or thick smoke. Call the emergency number outside or now if trapped.",
+        "ru": "Из щелей двери идёт дым? Не открывайте. Ищите другой выход. Иначе проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая, не открывайте. Ищите другой выход. Если обе холодные, открывайте медленно. При огне или густом дыме сразу закройте дверь. Звоните в экстренную службу с улицы, а если выход отрезан — сразу."
       },
       "support": [
         {
@@ -202,10 +202,6 @@
         {
           "source": "escapeplan",
           "passage": "If you can’t get out"
-        },
-        {
-          "source": "electrical",
-          "passage": "If an electrical fire occurs"
         }
       ],
       "choices": [
@@ -218,8 +214,8 @@
         },
         {
           "label": {
-            "en": "We are outside",
-            "ru": "Мы на улице"
+            "en": "Outside, no electric shock",
+            "ru": "На улице, током не ударило"
           },
           "step": 3
         },
@@ -234,8 +230,8 @@
     },
     {
       "text": {
-        "en": "Once outside, stay out. Call the emergency number if you have not called. Say who is trapped or missing and where they may be. After a shock, once clear of electrical danger, check response and breathing at once. No response? Request an ambulance. If also not breathing normally, start CPR. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. Meet away from the building. Count everyone. Report missing people and pets to firefighters immediately. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
-        "ru": "Выйдя наружу, не возвращайтесь. Если ещё не звонили, вызовите экстренную службу. Сообщите, кто остался внутри или пропал и где эти люди могут быть. После удара током, как только человек вне опасности, сразу проверьте реакцию и дыхание. Нет реакции — вызовите скорую. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Скорая нужна и при любой потере сознания, даже на мгновение, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Соберитесь подальше от здания. Пересчитайте всех. Сразу сообщите пожарным, кого не хватает и остались ли внутри животные. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
+        "en": "Once outside, stay out. Call the emergency number if you have not called. Report anyone still in contact with electricity, trapped or missing and their possible location. Meet away from the building. Count everyone. Tell firefighters at once who is missing and if pets are inside.",
+        "ru": "Выйдя наружу, не возвращайтесь. Если ещё не звонили, вызовите экстренную службу. Сообщите, кто остался под напряжением, не смог выйти или пропал и где эти люди могут быть. Соберитесь подальше от здания. Пересчитайте всех. Сразу сообщите пожарным, кого не хватает и остались ли внутри животные."
       },
       "support": [
         {
@@ -253,18 +249,6 @@
         {
           "source": "fires",
           "passage": "During a Fire"
-        },
-        {
-          "source": "nidirect",
-          "passage": "When to get medical attention, breathing in smoke or fumes"
-        },
-        {
-          "source": "hd",
-          "passage": "What should I do while waiting for an ambulance? and First aid for an electric shock or burn"
-        },
-        {
-          "source": "hd",
-          "passage": "When should I call an ambulance or go to the emergency department?"
         }
       ],
       "links": [
@@ -290,8 +274,8 @@
     },
     {
       "text": {
-        "en": "If trapped, gather everyone you can reach safely in a room away from the fire, with a window if possible. Close the door. Call the emergency number now. Say where you are trapped. Block gaps and vents with cloth. Signal at the window. Do not jump. After a shock, once clear of electrical danger, check response and breathing at once. No response? Request an ambulance. If also not breathing normally, start CPR. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
-        "ru": "Если выход отрезан, соберите всех, до кого можно добраться без риска, в комнате вдали от огня, по возможности с окном. Закройте дверь. Сразу вызовите экстренную службу. Скажите, где вы и что выйти не можете. Закройте тканью щели и вентиляцию. Подайте знак у окна. Не прыгайте. После удара током, как только человек вне опасности, сразу проверьте реакцию и дыхание. Нет реакции — вызовите скорую. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Скорая нужна и при любой потере сознания, даже на мгновение, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
+        "en": "If trapped, gather everyone you can reach safely in a room away from the fire, with a window if possible. Close the door. Call the emergency number now. Give your location and report anyone still in contact with electricity and where. After a shock, once clear of electrical danger, check response and breathing immediately. No response? Request an ambulance. If also not breathing normally, start CPR. Without interrupting first aid, block gaps and vents with cloth and signal at the window. Never jump.",
+        "ru": "Если выход отрезан, соберите всех, до кого можете добраться без риска, в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу вызовите экстренную службу. Назовите своё место и сообщите, кто остался под напряжением и где. После удара током, как только человек вне опасности, сразу проверьте реакцию и дыхание. Нет реакции — вызовите скорую. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Не прерывая помощь, закройте щели и вентиляцию тканью и подайте сигнал из окна. Не прыгайте."
       },
       "support": [
         {
@@ -309,10 +293,6 @@
         {
           "source": "escape",
           "passage": "If you can’t escape"
-        },
-        {
-          "source": "nidirect",
-          "passage": "When to get medical attention, breathing in smoke or fumes"
         },
         {
           "source": "hd",
@@ -345,8 +325,8 @@
     },
     {
       "text": {
-        "en": "Do not touch anyone still in contact with electricity. Once safe, check response and normal breathing immediately. No response? Make sure an ambulance has been called. If also not breathing normally, start CPR. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. Outside, stay away from the building. Without interrupting first aid, count everyone and tell firefighters at once who is missing, where they may be and if pets are inside. Electrical burns need emergency department care. Even mild shocks and inhaled smoke or fumes need medical assessment. Symptoms can appear later.",
-        "ru": "Не касайтесь человека под напряжением. Как только опасность миновала, сразу проверьте реакцию и дыхание. Нет реакции — убедитесь, что скорая вызвана. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Скорая нужна и при любой потере сознания, даже на мгновение, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Оставайтесь снаружи вдали от здания. Не прерывая помощь, проверьте, все ли вышли. Сразу скажите пожарным, кого не хватает, где они могут быть и остались ли внутри животные. С электроожогом срочно обратитесь в приёмное отделение. Даже после лёгкого удара током или вдыхания дыма либо паров нужен осмотр врача. Симптомы могут появиться позже."
+        "en": "If someone is still in contact with electricity, do not touch them. Tell the emergency operator where they are. Once safe, check response and breathing immediately. No response? Make sure an ambulance has been called. If also not breathing normally, start CPR. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. If trapped, keep the door shut. If outside, stay out and count everyone without interrupting first aid. Tell rescuers who is missing or still in contact with electricity, where they may be and if pets are inside. Electrical burns need emergency department care. Even mild shocks and inhaled smoke or fumes need medical assessment. Symptoms can appear later.",
+        "ru": "Не касайтесь человека под напряжением. Скажите диспетчеру, где он. Как только опасность миновала, сразу проверьте реакцию и дыхание. Нет реакции — убедитесь, что скорая вызвана. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Скорая нужна и при любой потере сознания, даже на мгновение, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Если выход отрезан, держите дверь закрытой. Если вышли, не возвращайтесь и, не прерывая помощь, пересчитайте всех. Сообщите спасателям, кто пропал или остался под напряжением, где эти люди могут быть и остались ли внутри животные. С электроожогом срочно обратитесь в приёмное отделение. Даже после лёгкого удара током или вдыхания дыма либо паров нужен осмотр врача. Симптомы могут появиться позже."
       },
       "support": [
         {
@@ -380,6 +360,10 @@
         {
           "source": "hd",
           "passage": "First aid for an electric shock or burn"
+        },
+        {
+          "source": "escapeplan",
+          "passage": "If you can’t get out"
         }
       ],
       "links": [

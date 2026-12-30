@@ -23,7 +23,7 @@
       "url": "https://www.epa.gov/emergencies-iaq/create-clean-room-protect-indoor-air-quality-during-wildfire",
       "region": "US",
       "published": "2026-08-18",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "US public domain"
     },
     "breath": {
@@ -41,7 +41,7 @@
       "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "US public domain"
     },
     "niosh": {
@@ -108,6 +108,12 @@
       "unit": "count",
       "source": "smoke",
       "quote": "13 or higher if your system can use it"
+    },
+    "fan": {
+      "amount": 2012,
+      "unit": "year",
+      "source": "clean",
+      "quote": "Use a newer model box fan (2012 or later)"
     }
   },
   "title": {
@@ -125,8 +131,8 @@
   "steps": [
     {
       "text": {
-        "en": "Severe breathing trouble or a child struggling to breathe? Call the emergency number now. If fire threatens or you are told to leave, evacuate by a safe route now. Trapped? Take cover and call. Give your location. In a safe building, leave lights on if possible. For smoke alone, close windows and doors. Move to cleaner, cooler air if hot or smoky. Monitor alerts.",
-        "ru": "Сильная одышка или ребёнку трудно дышать? Сразу вызывайте скорую. При угрозе огня или указании об эвакуации немедленно уходите безопасным путём. Выход отрезан? Укройтесь и вызовите спасателей. Назовите место. В безопасном здании по возможности оставьте свет включённым. Если снаружи только дым, закройте окна и двери. Если жарко или дымно, перейдите в прохладное место с более чистым воздухом. Следите за оповещениями."
+        "en": "Severe breathing trouble or a child struggling to breathe? Call the emergency number now. If fire threatens or you are told to leave, evacuate by a safe route now. Trapped? Take cover and call. Give your location. In a safe building, leave lights on if possible. For smoke alone, stay inside if instructed. Avoid unnecessary trips. Close windows and doors. Move to cleaner, cooler air if hot or smoky. Monitor alerts.",
+        "ru": "Сильная одышка или ребёнку трудно дышать? Сразу вызывайте скорую. При угрозе огня или указании об эвакуации немедленно уходите безопасным путём. Выход отрезан? Укройтесь и вызовите спасателей. Назовите место. В безопасном здании по возможности оставьте свет включённым. Если снаружи только дым и власти велели оставаться внутри, не выходите. Не выходите без необходимости. Закройте окна и двери. Если жарко или дымно, перейдите в прохладное место с более чистым воздухом. Следите за оповещениями."
       },
       "support": [
         {
@@ -152,6 +158,10 @@
         {
           "source": "wildfire",
           "passage": "Stay Safe During"
+        },
+        {
+          "source": "smoke",
+          "passage": "Stay inside if authorities tell you to do so"
         }
       ],
       "choices": [
@@ -198,8 +208,8 @@
     },
     {
       "text": {
-        "en": "If safe to stay, choose a cool room for everyone. Close windows and doors. Keep the exit clear. Use exhaust fans and range hoods only briefly. Run an ozone-free air cleaner sized for the room continuously on the highest feasible setting. Check filters often. Replace dirty ones. Never leave a homemade fan filter unattended. If power fails or the room gets hot or smoky, consider safer shelter with cleaner air. Leave if ordered.",
-        "ru": "Если можно остаться, выберите прохладную комнату для всех. Закройте окна и двери. Оставьте выход свободным. Вытяжки и вытяжные вентиляторы включайте лишь ненадолго. Используйте подходящий по площади очиститель без выделения озона. По возможности держите его включённым на максимальной скорости. Часто проверяйте фильтры. Заменяйте грязные. Не оставляйте самодельный фильтр с вентилятором без присмотра. Если пропал свет, жарко или дымно, поищите более безопасное место с чистым воздухом. При указании эвакуироваться уходите."
+        "en": "If safe to stay, choose a cool room for everyone. Close windows and doors. Keep the exit clear. Use exhaust fans and range hoods only briefly. Run a commercial ozone-free air cleaner sized for the room continuously on the highest feasible setting. Check filters often. Replace dirty ones. Never leave a homemade fan filter unattended. Older fans can cause fires. For a homemade filter, use a box fan made in {fan} or a later year. In the US, check for a UL or ETL mark. Do not run the homemade unit while you sleep. If power fails or the room gets hot or smoky, consider safer shelter with cleaner air. Leave if ordered.",
+        "ru": "Если можно остаться, выберите прохладную комнату для всех. Закройте окна и двери. Оставьте выход свободным. Вытяжки и вытяжные вентиляторы включайте лишь ненадолго. Используйте подходящий по площади заводской очиститель без выделения озона. По возможности держите его включённым на максимальной скорости. Часто проверяйте фильтры. Заменяйте грязные. Не оставляйте самодельный фильтр с вентилятором без присмотра. Старые вентиляторы могут вызвать пожар. Для самодельного фильтра используйте вентилятор в квадратном корпусе, выпущенный в {fan} году или позже. В США проверьте маркировку UL или ETL. Выключайте самодельное устройство перед сном. Если пропал свет, жарко или дымно, поищите более безопасное место с чистым воздухом. При указании эвакуироваться уходите."
       },
       "support": [
         {
@@ -217,6 +227,10 @@
         {
           "source": "air",
           "passage": "Use a portable air cleaner, DIY air cleaner, and/or high-efficiency HVAC filter"
+        },
+        {
+          "source": "clean",
+          "passage": "DIY air cleaner, box fan age and fire precautions"
         }
       ],
       "choices": [
@@ -309,8 +323,8 @@
     },
     {
       "text": {
-        "en": "Never delay evacuation. For routine trips check air quality and choose cleaner times. In smoke use a NIOSH-approved N{mask} respirator. Check the seal each time. Try another size or model if it leaks. Avoid tight-fitting models if facial hair breaks the seal. They filter particles, not gases like carbon monoxide. Cloth and surgical masks offer little protection. No mask makes a burning building safe. Rest often and drink water. If dizzy, breathless or unwell, move to cleaner air, remove the respirator and get medical help.\nNo masks or respirators for children under {child} years old. For older children, check that the mask covers the nose and fits under the chin without blocking vision. NIOSH-approved respirators do not come in sizes suitable for very young children.",
-        "ru": "Не откладывайте эвакуацию. Для обычного выхода проверьте качество воздуха и выберите время, когда дыма меньше. В дыму используйте респиратор N{mask} с одобрением NIOSH. Каждый раз проверяйте прилегание. При зазорах попробуйте другую модель или размер. Не используйте плотно прилегающую модель, если мешают борода или щетина. Респиратор задерживает частицы, но не газы, в том числе угарный. Тканевые и хирургические маски малоэффективны. В горящем здании опасно в любой маске. Чаще отдыхайте и пейте воду. При головокружении, одышке или недомогании перейдите на более чистый воздух, снимите респиратор и обратитесь за медицинской помощью.\nДетям до {child} лет нельзя надевать маски и респираторы. У детей постарше маска должна закрывать нос и подбородок и не мешать обзору. Для самых маленьких нет подходящих размеров респираторов, одобренных NIOSH."
+        "en": "Never delay evacuation. Stay indoors if instructed. Avoid unnecessary trips. If you must go out, check air quality and choose a cleaner time if possible. In smoke use a NIOSH-approved N{mask} respirator. Check the seal each time. Try another size or model if it leaks. Avoid tight-fitting models if facial hair breaks the seal. They filter particles, not gases like carbon monoxide. Cloth and surgical masks offer little protection. No mask makes a burning building safe. Rest often and drink water. If dizzy, breathless or unwell, move to cleaner air, remove the respirator and get medical help.\nNo masks or respirators for children under {child} years old. For older children, check that the mask covers the nose and fits under the chin without blocking vision. NIOSH-approved respirators do not come in sizes suitable for very young children.",
+        "ru": "Не откладывайте эвакуацию. По указанию властей оставайтесь в помещении. Не выходите без необходимости. Если выйти нужно, проверьте качество воздуха и по возможности выберите время, когда дыма меньше. В дыму используйте респиратор N{mask} с одобрением NIOSH. Каждый раз проверяйте прилегание. При зазорах попробуйте другую модель или размер. Не используйте плотно прилегающую модель, если мешают борода или щетина. Респиратор задерживает частицы, но не газы, в том числе угарный. Тканевые и хирургические маски малоэффективны. В горящем здании опасно в любой маске. Чаще отдыхайте и пейте воду. При головокружении, одышке или недомогании перейдите на более чистый воздух, снимите респиратор и обратитесь за медицинской помощью.\nДетям до {child} лет нельзя надевать маски и респираторы. У детей постарше маска должна закрывать нос, плотно прилегать под подбородком и не мешать обзору. Для самых маленьких нет подходящих размеров респираторов, одобренных NIOSH."
       },
       "support": [
         {
@@ -336,12 +350,16 @@
         {
           "source": "masks",
           "passage": "Masks and respirators for children and potential risks when wearing a respirator"
+        },
+        {
+          "source": "smoke",
+          "passage": "Stay inside if authorities tell you to do so"
         }
       ],
       "end": true,
       "speech": {
-        "en": "Never delay evacuation. For routine trips check air quality and choose cleaner times. In smoke use a NIOSH-approved N {mask} respirator. Check the seal each time. Try another size or model if it leaks. Avoid tight-fitting models if facial hair breaks the seal. They filter particles, not gases like carbon monoxide. Cloth and surgical masks offer little protection. No mask makes a burning building safe. Rest often and drink water. If dizzy, breathless or unwell, move to cleaner air, remove the respirator and get medical help.\nNo masks or respirators for children under {child} years old. For older children, check that the mask covers the nose and fits under the chin without blocking vision. NIOSH-approved respirators do not come in sizes suitable for very young children.",
-        "ru": "Не откладывайте эвакуацию. Для обычного выхода проверьте качество воздуха и выберите время, когда дыма меньше. В дыму используйте респиратор эн {mask} с одобрением NIOSH. Каждый раз проверяйте прилегание. При зазорах попробуйте другую модель или размер. Не используйте плотно прилегающую модель, если мешают борода или щетина. Респиратор задерживает частицы, но не газы, в том числе угарный. Тканевые и хирургические маски малоэффективны. В горящем здании опасно в любой маске. Чаще отдыхайте и пейте воду. При головокружении, одышке или недомогании перейдите на более чистый воздух, снимите респиратор и обратитесь за медицинской помощью.\nДетям до {child} лет нельзя надевать маски и респираторы. У детей постарше маска должна закрывать нос и подбородок и не мешать обзору. Для самых маленьких нет подходящих размеров респираторов, одобренных NIOSH."
+        "en": "Never delay evacuation. Stay indoors if instructed. Avoid unnecessary trips. If you must go out, check air quality and choose a cleaner time if possible. In smoke use a NIOSH-approved N {mask} respirator. Check the seal each time. Try another size or model if it leaks. Avoid tight-fitting models if facial hair breaks the seal. They filter particles, not gases like carbon monoxide. Cloth and surgical masks offer little protection. No mask makes a burning building safe. Rest often and drink water. If dizzy, breathless or unwell, move to cleaner air, remove the respirator and get medical help.\nNo masks or respirators for children under {child} years old. For older children, check that the mask covers the nose and fits under the chin without blocking vision. NIOSH-approved respirators do not come in sizes suitable for very young children.",
+        "ru": "Не откладывайте эвакуацию. По указанию властей оставайтесь в помещении. Не выходите без необходимости. Если выйти нужно, проверьте качество воздуха и по возможности выберите время, когда дыма меньше. В дыму используйте респиратор эн {mask} с одобрением NIOSH. Каждый раз проверяйте прилегание. При зазорах попробуйте другую модель или размер. Не используйте плотно прилегающую модель, если мешают борода или щетина. Респиратор задерживает частицы, но не газы, в том числе угарный. Тканевые и хирургические маски малоэффективны. В горящем здании опасно в любой маске. Чаще отдыхайте и пейте воду. При головокружении, одышке или недомогании перейдите на более чистый воздух, снимите респиратор и обратитесь за медицинской помощью.\nДетям до {child} лет нельзя надевать маски и респираторы. У детей постарше маска должна закрывать нос, плотно прилегать под подбородком и не мешать обзору. Для самых маленьких нет подходящих размеров респираторов, одобренных NIOSH."
       }
     },
     {

@@ -52,6 +52,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "smoke": {
+      "title": "Power Line Dangers Every Driver Should Know",
+      "publisher": "FirstEnergy",
+      "url": "https://www.firstenergycorp.com/newsroom/featured_stories/power-line-dangers-every-driver-should-know.html",
+      "region": "US",
+      "published": "2026-02-19",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -79,8 +88,8 @@
     "ru": "Горит автомобиль"
   },
   "scope": {
-    "en": "A fire or smoke in a road vehicle. A fallen power line changes how to get out.",
-    "ru": "Огонь или дым в автомобиле. При контакте с оборванным проводом выходить нужно иначе."
+    "en": "Fire or smoke in a road vehicle. A fallen power line nearby changes how to get out.",
+    "ru": "Огонь или дым в автомобиле. Если рядом упал провод линии электропередачи, выходить нужно иначе."
   },
   "terms": {
     "en": "car fire smoke bonnet hood burning engine trunk",
@@ -89,8 +98,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stop safely and switch off the engine. Get everyone out now. If a power line touches the burning vehicle, jump clear as described below. Do not open the bonnet or boot. Do not go back or fight the fire.\n\nPower line on the burning vehicle? Each person must jump clear without touching the vehicle and ground together, even with clothing. Land with feet together. Shuffle at least {line} metres away from the vehicle and line, keeping feet together on the ground. Warn others to stay back.",
-        "ru": "Безопасно остановитесь и заглушите двигатель. Всем нужно сразу покинуть машину. Если горящая машина касается провода линии электропередачи, выпрыгните по инструкции ниже. Не открывайте капот и багажник. Не возвращайтесь и не тушите огонь сами.\n\nНа горящей машине провод линии электропередачи? Каждому нужно выпрыгнуть, не касаясь одновременно машины и земли даже одеждой. Приземлитесь на сомкнутые стопы. Отойдите от машины и провода минимум на {line} метров мелкими скользящими шагами. Не размыкайте стопы и не отрывайте их от земли. Предупредите других, чтобы не подходили."
+        "en": "Stop safely and switch off the engine. Check for a fallen power line.\n\nLine on or near the vehicle, or possible contact with a power pole? Assume the vehicle is live. Stay inside and call for help unless fire or smoke makes staying unsafe. If you must escape, jump clear without touching the vehicle and ground together, even with clothing. Land with feet together. Shuffle at least {line} metres from the vehicle and line, keeping feet together on the ground. Each person must exit this way. Warn others to stay at least {line} metres from the line.\n\nNo electrical hazard? Get everyone out immediately. Do not open the bonnet or boot. Do not go back or fight the fire.",
+        "ru": "Безопасно остановитесь и заглушите двигатель. Проверьте, не упал ли провод линии электропередачи.\n\nПровод на машине или рядом с ней? Могли задеть опору? Считайте, что машина под напряжением. Оставайтесь внутри и вызовите спасателей, если огонь или дым не угрожают вам. Если оставаться опасно, выпрыгните, не касаясь одновременно машины и земли даже одеждой. Приземлитесь на сомкнутые стопы. Отойдите от машины и провода минимум на {line} метров мелкими скользящими шагами. Не размыкайте стопы и не отрывайте их от земли. Так должен выйти каждый. Предупредите других, чтобы оставались минимум в {line} метрах от провода.\n\nУгрозы удара током нет? Сразу выведите всех. Не открывайте капот и багажник. Не возвращайтесь и не тушите огонь сами."
       },
       "support": [
         {
@@ -100,6 +109,10 @@
         {
           "source": "line",
           "passage": "If your vehicle contacts a power pole and If you witness a vehicle contact a power pole"
+        },
+        {
+          "source": "smoke",
+          "passage": "Stay Put to Stay Safe After an Accident and When Staying Put Is Not Safe"
         }
       ],
       "links": [

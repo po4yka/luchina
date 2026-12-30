@@ -1,5 +1,5 @@
 {
-  "content": "42dd2649db8b761e",
+  "content": "d7ff587db99fd6c7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -256,6 +256,40 @@
         {
           "text": "Step 4, trapped branch (EN and RU): 'Once safe' can be read as after rescue, delaying cooling while water is available in the refuge room. Source nhs says to cool as soon as possible: say to start as soon as it can be done safely, including while waiting for rescue.",
           "resolution": "Corrected in both languages. Step 4 starts cooling as soon as it is safe, even before rescue. It keeps the call and shelter first. See NHS, Burns and scalds, first aid."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "42dd2649db8b761e",
+      "findings": [
+        {
+          "text": "Step 4: The trapped branch omits removal of loose clothing and jewellery near the burn, although it warns against removing stuck material. NHS L27 directs removal of non-adherent items. Add this when safe to prevent constriction.",
+          "resolution": "Corrected. Step 4 includes removal of loose clothing and jewellery near the burn, with stuck items left in place. See NHS, Burns and scalds, first aid."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "42dd2649db8b761e",
+      "findings": [
+        {
+          "text": "Step 2, EN and RU: the branch chosen to help someone who cannot roll opens with leaving by an exit, and this is read first. It can delay smothering or prompt a helper to abandon a reachable person. Put 'if safe, smother the flames now' first, then the fallback for an unreachable person (roll L175; homefire L321).",
+          "resolution": "Corrected. Step 2 begins with immediate smothering if safe. The next paragraph covers an unsafe approach. See GOV.UK, Fire safety in the home, What to do if your clothes catch fire."
+        },
+        {
+          "text": "Step 4, EN and RU: it says to leave stuck material but omits removing clothing and jewellery near the burn that are not stuck. Retained heat and later swelling can worsen injury, and this branch ends without passing through step 3. Add the removal instruction (nhs L27).",
+          "resolution": "Corrected. Step 4 includes removal of loose clothing and jewellery near the burn, with stuck items left in place. See NHS, Burns and scalds, first aid."
+        },
+        {
+          "text": "Steps 3 and 4, EN and RU (evidence gap): after the flames are out there is no check for response or breathing and no CPR instruction. A collapsed casualty could be cooled while cardiac arrest goes unrecognised, and the linked cards are optional. Add a sourced check and CPR action ahead of cooling.",
+          "resolution": "Corrected. Both routes check response, call and check breathing before cooling. For no response with abnormal or uncertain breathing the priority is CPR. Both steps now link directly to adult and child CPR. See RCUK, Structured first aid assessment, Recognising cardiac arrest and PBLS in paediatric OHCA."
         }
       ]
     }

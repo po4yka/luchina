@@ -144,10 +144,15 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     /// A similar visible guide must not replace a withdrawn urgent one, including in answers.
     @Test(arguments: AppLanguage.guideLanguages)
-    func hiddenFireGuideUsesOnlyAnAvailableRegionalCall(_ language: AppLanguage) throws {
+    func withdrawnFireGuideUsesOnlyAnAvailableRegionalCall(_ language: AppLanguage) throws {
         let missing = ["battery-warning", "oven-fire", "stairwell-smoke"]
-        let files = GuideLibrary.bundledFiles.filter { !missing.contains($0.key) }
-        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+        let entries = try missing.map { id in
+            let guide = try #require(complete.guides.first { $0.id == id })
+            return GuideWithdrawals.Entry(id: id, versions: [guide.version])
+        }
+        let withdrawals = complete.withdrawals.adding(GuideWithdrawals(format: 1, withdrawn: entries))
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: try JSONEncoder().encode(withdrawals))
+        #expect(library.guides.count == complete.guides.count - missing.count)
         let georgia = GuideSearch(app(language, "GE"), library: library)
         let worldwide = GuideSearch(app(language, "001"), library: library)
         for (id, en, ru) in [

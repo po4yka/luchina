@@ -1,5 +1,5 @@
 {
-  "content": "900e4ae9b2b40efd",
+  "content": "fec28d71a5147604",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -157,6 +157,40 @@
         {
           "text": "Step 6 (RU): 'не спускайтесь из окна' forbids only climbing out of a window, while the English forbids climbing down at all. A reader may try to climb down from a balcony (source cheshire L99). Use 'не спускайтесь с высоты ни из окна, ни с балкона'.",
           "resolution": "The Russian warning now covers a window and a balcony. Cheshire Fire and Rescue Service warns against climbing from height."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "900e4ae9b2b40efd",
+      "findings": [
+        {
+          "text": "Step 1, both languages: The instruction to call immediately when safe inside comes after several evacuation instructions. Scottish Fire L101–105 requires an immediate call for a communal alarm or suspected smoke. Shorten the opening and put the safe-inside call alongside the trapped call.",
+          "resolution": "The first paragraph now gives the immediate call for both groups. Scottish Fire and Rescue Service, If a fire is not in your flat."
+        },
+        {
+          "text": "Steps 3–4, both languages: The evacuation path omits warning household members when fire reaches the flat. Scottish Fire L93 requires alerting the household and leaving quickly. Tell readers to shout a warning before leaving so others are not left unaware.",
+          "resolution": "Steps 1, 3 and 4 now include warning the household. Scottish Fire and Rescue Service, If a fire is in your flat."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "900e4ae9b2b40efd",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): a reader in danger or ordered to evacuate is told to leave now before any door check, which appears only in step 4. With smoke in the stairwell, they could open the flat door into smoke or fire. Add a short instruction here to check the door and handle first, keep it shut if warm or smoke is coming through, and otherwise open slowly (Ready.gov, During a Fire).",
+          "resolution": "The initial evacuation path includes the check before opening the door. Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 6 (EN): 'Do not jump or climb down' drops the height condition. It could keep a ground-floor resident from leaving through a safely reachable window. The cited Cheshire passage limits the warning to jumping or climbing from height, and RU keeps 'с высоты'. Change EN to 'Do not jump or climb down from height'.",
+          "resolution": "Both languages now specify a height. Cheshire, What to do if you cannot escape your flat."
         }
       ]
     }

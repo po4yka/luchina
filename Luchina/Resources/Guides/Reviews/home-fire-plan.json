@@ -1,5 +1,5 @@
 {
-  "content": "9827277eb2b53bbe",
+  "content": "953dfdfc44333721",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -56,6 +56,52 @@
         {
           "text": "Steps 1 and 5 (EN and RU), source escape L61 and L65–67: the drill omits crawling low under smoke, checking a door for heat with the back of the hand before opening it, and closing doors behind you. A practised route could lead people into smoke or fire. Add these to the drill.",
           "resolution": "Step 5 now includes door checks, low movement and closing doors during practice. Fire Kills, If you are escaping through smoke."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9827277eb2b53bbe",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): The drill teaches checking doors for heat but omits what to do if they are warm. Fire Kills L67 says never to open a warm door. Teach participants to leave it closed and use another safe route.",
+          "resolution": "The drill now keeps warm doors shut. Fire Kills, If you are escaping through smoke."
+        },
+        {
+          "text": "Step 5 (EN): A blocked exit immediately leads to sheltering, even when the second route planned in step 1 remains safe. Fire Kills L23 and L69–74 reserve sheltering for inability to escape. Try the alternative safe route first.",
+          "resolution": "Step 5 now requires an alternative safe route before the no-exit drill. Fire Kills, Identify escape routes."
+        },
+        {
+          "text": "Step 5 (EN/RU): The trapped-person instructions mention calling out at a window, while the explicit emergency call is conditional on getting outside. Fire Kills L47 supports calling emergency services when unable to escape. Include that call in the trapped-person plan if a phone is available.",
+          "resolution": "The no-exit plan includes an immediate call with an available phone in a real emergency. Fire Kills, Planning for everyone."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9827277eb2b53bbe",
+      "findings": [
+        {
+          "text": "Step 5 (en, ru): it says to check doors for heat but not what to do if a door is warm. A drill could teach checking and then opening it onto fire. Per Fire Kills 'escaping through smoke', add: if the door is warm, do not open it; use another route, or shelter if there is none.",
+          "resolution": "Step 5 now says to keep a warm door closed and try another safe route. Fire Kills, If you are escaping through smoke."
+        },
+        {
+          "text": "Step 5 (ru): 'проверку двери тыльной стороной кисти' omits that the check is for heat, so the purpose of the action is lost. Say the door is being checked for warmth.",
+          "resolution": "The Russian text now specifies checking for heat. Fire Kills, If you are escaping through smoke."
+        },
+        {
+          "text": "Step 5 (en): 'Plan for a blocked exit too. Shelter in a room...' can make readers shelter when one exit is blocked even though a second route is open. The source condition is 'If you can't escape'. Say to use another route first and shelter only if no escape is possible. The Russian condition is correct.",
+          "resolution": "The shelter condition in both languages is now no safe exit. Fire Kills, If you cannot escape."
+        },
+        {
+          "text": "Step 5 (en, ru): the trapped branch says to call for help at the window but not to phone the emergency number. The only explicit call is once safely outside, so trapped people may not alert the fire service. Add: call the emergency number from the room if a phone is available (Fire Kills, mobility advice: call 999 if you cannot get out).",
+          "resolution": "The no-exit plan now includes a phone call in a real fire. Fire Kills, Planning for everyone."
         }
       ]
     }

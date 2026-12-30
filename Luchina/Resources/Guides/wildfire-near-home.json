@@ -59,7 +59,7 @@
       "url": "https://www.cfa.vic.gov.au/fire-safety/your-fire-plan/last-resort-options",
       "region": "AU",
       "published": "2026-09-17",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only, in our own words."
     },
     "escape": {
@@ -245,8 +245,8 @@
   "steps": [
     {
       "text": {
-        "en": "If fire threatens you or could block your escape, leave early by a safe route. Do not wait for an order. If told to leave, go now. Take pets and your kit only without delay. If time permits, wear long sleeves, trousers, sturdy shoes and head, face and eye protection. If trapped, take cover first, then call the emergency number and give your location.",
-        "ru": "Если огонь угрожает вам или может отрезать путь, уходите заранее, пока это безопасно. Не ждите приказа. По указанию об эвакуации уходите сразу. Берите животных и тревожный чемоданчик, только если это не задержит выход. Если успеваете, наденьте длинные брюки, одежду с длинными рукавами и прочную обувь. Защитите голову, лицо и глаза. Если путь отрезан, укройтесь, вызовите экстренную службу и назовите место."
+        "en": "If fire threatens or could block escape, leave early by a safe route. Do not wait for an order. If told to leave, go now. If your car burns, stop safely, switch off the engine and get everyone out and away. If your building burns, leave by a safe exit now. Call from safety. If cut off, take cover and call the emergency number. Give your location.\nTake pets and your kit only without delay. If time permits, wear long sleeves, trousers, sturdy shoes and head, face and eye protection.",
+        "ru": "Если огонь угрожает вам или может отрезать путь, уходите заранее, пока это безопасно. Не ждите приказа. По указанию об эвакуации уходите сразу. Машина горит? Безопасно остановитесь, заглушите двигатель, сразу выведите всех и отойдите. Здание горит? Сразу уходите через безопасный выход. Звоните из безопасного места. Если путь отрезан, укройтесь и вызовите экстренную службу. Назовите место.\nБерите животных и тревожный чемоданчик, только если это не задержит выход. Если успеваете, наденьте длинные брюки, одежду с длинными рукавами и прочную обувь. Защитите голову, лицо и глаза."
       },
       "support": [
         {
@@ -276,6 +276,14 @@
         {
           "source": "uc",
           "passage": "Early evacuation"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire, If you cannot escape and Never go back inside"
+        },
+        {
+          "source": "uscar",
+          "passage": "If your vehicle catches fire"
         }
       ],
       "choices": [
@@ -332,8 +340,8 @@
       "regional": {
         "GE": {
           "text": {
-            "en": "In Georgia, call the emergency number immediately if a forest fire is nearby. Give your location. Move quickly away from the flames and out of their path by a safe route. Leave at once if ordered or if fire could cut you off. Do not delay for pets or belongings. If trapped, take cover and tell the operator where you are.",
-            "ru": "В Грузии при близком лесном пожаре сразу звоните в экстренную службу. Назовите место. Быстро отойдите от огня безопасным путём. Уйдите из зоны, куда движется пламя. При указании об эвакуации или угрозе потерять путь к выходу уходите немедленно. Не задерживайтесь ради животных или вещей. Если путь отрезан, укройтесь и скажите диспетчеру, где вы."
+            "en": "In Georgia, move away from a nearby forest fire immediately. Call the emergency number now without delaying escape. Give your location. Take a safe route out of the fire’s path, opposite to its spread only if that leads away from the flames. Never head towards the fire. Leave at once if ordered. Do not delay for pets or belongings.\nCar burning? Stop safely, switch off the engine and get everyone out and away. Building burning? Leave by a safe exit now. Call from safety. If cut off, take cover and tell the operator your location.",
+            "ru": "В Грузии при близком лесном пожаре сразу отходите от огня. Немедленно вызовите экстренную службу, не задерживая выход. Назовите место. Уходите безопасным путём из зоны распространения огня. Двигайтесь против направления распространения, только если так вы удаляетесь от огня. Не идите навстречу пламени. По указанию об эвакуации уходите сразу. Не задерживайтесь ради животных или вещей.\nМашина горит? Безопасно остановитесь, заглушите двигатель, выведите всех и отойдите. Здание горит? Сразу уходите через безопасный выход. Звоните из безопасного места. Если путь отрезан, укройтесь и скажите диспетчеру, где вы."
           },
           "support": [
             {
@@ -351,6 +359,14 @@
             {
               "source": "call",
               "passage": "What happens when you call?"
+            },
+            {
+              "source": "escape",
+              "passage": "If you discover a fire, If you cannot escape and Never go back inside"
+            },
+            {
+              "source": "uscar",
+              "passage": "If your vehicle catches fire"
             }
           ]
         }
@@ -458,8 +474,8 @@
     },
     {
       "text": {
-        "en": "Building burning? Get out now by a safe exit to ground clear of flames. Crawl low under smoke. Feel doors with the back of your hand. Keep warm doors shut. Use stairs, not lifts. Stay out. Call from safety.\nNo safe exit? Shelter away from flames in a room with a window if possible. Shut the door. Call now. Block gaps and signal at the window. Do not jump.\nIf the building is safe, gather everyone and call now. Close doors and windows without locking. Stay low away from the fire, windows and outer walls. Prefer a room with {exits} exits, one directly outside. If safe, leave lights on, seal gaps with wet towels and put out small spot fires from embers. Stay inside while safe until the fire passes.\nTell the operator your exact location and that the wildfire blocks escape. Follow instructions.",
-        "ru": "Здание горит? Сразу выходите безопасным путём туда, где нет пламени. В дыму ползите низко. Проверяйте двери тыльной стороной кисти. Тёплые двери не открывайте. Идите по лестнице, не на лифте. Не возвращайтесь. Звоните из безопасного места.\nНет безопасного выхода? Укройтесь вдали от огня в комнате, по возможности с окном. Закройте дверь. Сразу вызовите помощь. Заделайте щели и подайте знак у окна. Не прыгайте.\nЕсли здание безопасно, соберите всех и сразу вызовите спасателей. Закройте окна и двери, не запирая. Держитесь ниже, дальше от огня, окон и наружных стен. Лучше выбрать комнату, где есть {exits} выхода, один прямо наружу. Если безопасно, оставьте свет включённым, закройте щели мокрыми полотенцами и потушите небольшие очаги от углей. Пока огонь не пройдёт, оставайтесь внутри, если там безопасно.\nСообщите диспетчеру точное место и что пожар отрезал путь. Следуйте указаниям."
+        "en": "Building burning? Leave now by a safe exit. Crawl low under smoke. Feel doors with the back of your hand. Keep warm doors shut. Take stairs, not lifts. Close doors behind you. Stay out. Call from safety. Report missing people immediately.\nNo safe exit? Shelter away from flames in a room with a window if possible. Shut the door. Call now. Block gaps. Signal at the window. Do not jump.\nSafe building? Gather everyone and call now. Give your exact location. Close windows and doors without locking. Stay low away from flames, windows and outer walls. Prefer {exits} exits, one directly outside. If safe, leave lights on, seal gaps with wet towels and put out small spot fires. Stay inside while safe until the fire passes.\nAfterwards check for spot fires and warm doors. If safe, reach flame-free ground. Avoid fallen wires, unstable trees and loose rocks.",
+        "ru": "Здание горит? Сразу уходите через безопасный выход. В дыму ползите низко. Проверяйте двери тыльной стороной кисти. Тёплые двери не открывайте. Идите по лестнице, не на лифте. Закрывайте за собой двери. Не возвращайтесь. Звоните из безопасного места. Сразу скажите, кого не хватает.\nНет безопасного выхода? Укройтесь вдали от огня в комнате, по возможности с окном. Закройте дверь. Сразу вызовите помощь. Заделайте щели. Подайте знак у окна. Не прыгайте.\nЗдание безопасно? Соберите всех, сразу вызовите спасателей и назовите точное место. Закройте окна и двери, не запирая. Держитесь ниже, дальше от огня, окон и наружных стен. Лучше выбрать комнату, где есть {exits} выхода, один прямо наружу. Если безопасно, оставьте свет включённым, закройте щели мокрыми полотенцами и потушите небольшие очаги. Пока огонь не прошёл, оставайтесь внутри, если там безопасно.\nКогда огонь пройдёт, проверьте, нет ли очагов тления. Проверьте двери, как описано выше. Если безопасно, выйдите туда, где нет пламени. Избегайте упавших проводов, неустойчивых деревьев и камней."
       },
       "support": [
         {
@@ -497,6 +513,14 @@
         {
           "source": "escape",
           "passage": "If you live in a flat or maisonette, If you’re escaping through smoke and Never go back inside"
+        },
+        {
+          "source": "uc",
+          "passage": "Protect Yourself, Near Your Home and Assess Hazards After Fire Front Has Passed"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire and Never go back inside, report missing people"
         }
       ],
       "links": [
@@ -521,8 +545,8 @@
     },
     {
       "text": {
-        "en": "If the car is not burning, park clear of vegetation, off the road if possible. Turn on headlights and hazard lights. Shut windows and vents. Cover up with a wool blanket or jacket and lie on the floor. Call the emergency number. Stay inside while safe until the fire passes.\nIf the car catches fire, stop safely and switch off the engine. Get everyone out now. Move at least {metres} metres ({distance} feet) away, clear of traffic. Call now. Do not return. The wildfire can still reach you. Seek a safe building or another nonburning car in a clearing if safe. Otherwise find a large area with little to burn. Lie face down and cover up.\nReport the wildfire, any vehicle fire, your blocked escape and exact location. Follow the operator’s instructions.",
-        "ru": "Если машина не горит, остановитесь вдали от растительности, по возможности вне дороги. Включите фары и аварийную сигнализацию. Закройте окна и приток воздуха. Укройтесь шерстяным одеялом или курткой и лягте на пол. Вызовите экстренную службу. Пока огонь не пройдёт, оставайтесь внутри, если там безопасно.\nЕсли машина загорелась, безопасно остановитесь и заглушите двигатель. Сразу выведите всех. Отойдите минимум на {metres} метров ({distance} футов), подальше от движения. Немедленно вызовите помощь. Не возвращайтесь. Природный пожар всё ещё опасен. Если путь безопасен, укройтесь в прочном здании или другой негорящей машине на открытом месте. Иначе найдите большой участок, где почти нечему гореть. Лягте лицом вниз и накройтесь.\nСообщите о природном пожаре и о возгорании машины, если она горит. Назовите точное место и скажите, что путь отрезан. Следуйте указаниям."
+        "en": "Car burning? Stop safely. Switch off the engine. Get everyone out. Move at least {metres} metres ({distance} feet) away, clear of traffic. Call now. Never return, fight the fire or open the hood or trunk. If safe, reach a sturdy building or a nonburning car in a clearing. In a building close doors and windows without locking. Stay low away from windows and outer walls. Without shelter, lie face down and cover up in a large clearing.\nNonburning car? Park clear of vegetation, preferably off the road. Switch off engine, fans and air conditioning. Turn on headlights and hazard lights. Shut windows and vents. Lie on the floor under a dry wool blanket.\nCall emergency services. Give your location. Stay sheltered while safe until the fire passes. Then avoid fallen wires, unstable trees and loose rocks. Check doors with the back of your hand. Keep warm doors shut.",
+        "ru": "Машина горит? Безопасно остановитесь, заглушите двигатель. Сразу выведите всех. Отойдите минимум на {metres} метров ({distance} футов), подальше от движения. Сразу вызовите помощь. Не возвращайтесь, не тушите машину, не открывайте капот или багажник. Если путь безопасен, укройтесь в прочном здании или негорящей машине на открытом месте. В здании закройте двери и окна, не запирая. Держитесь ниже, вдали от окон и наружных стен. Без укрытия лягте лицом вниз на большом участке без растительности и накройтесь.\nМашина не горит? Остановитесь вдали от растительности, по возможности вне дороги. Заглушите двигатель, выключите вентиляторы и кондиционер. Включите фары и аварийную сигнализацию. Закройте окна и приток воздуха. Лягте на пол и накройтесь сухим шерстяным одеялом.\nВызовите экстренную службу и назовите место. Пока огонь не прошёл, оставайтесь в укрытии, если там безопасно. Перед выходом из здания проверьте двери тыльной стороной кисти. Тёплые двери не открывайте. Избегайте упавших проводов, неустойчивых деревьев и камней."
       },
       "support": [
         {
@@ -548,6 +572,18 @@
         {
           "source": "road",
           "passage": "Fire Safety on the Road, steps one to four"
+        },
+        {
+          "source": "sa",
+          "passage": "If you are caught in a car, when you must stop and when the fire front is close"
+        },
+        {
+          "source": "uc",
+          "passage": "Protect Yourself, Near Your Home and Assess Hazards After Fire Front Has Passed"
+        },
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke, check doors"
         }
       ],
       "end": true,
@@ -558,8 +594,8 @@
     },
     {
       "text": {
-        "en": "If safely accessible, seek a sturdy building or a nonburning car in a clearing. In a building, close doors and windows without locking them. Stay clear of windows and outer walls. In a car, shut windows and vents, cover up and lie on the floor. Only without safe shelter, move away from flames to a large area with little to burn. Look for bare ground or a depression on flat land. Lie face down and cover up.\nOnce protected, call the emergency number or update the operator. Report the wildfire, blocked escape and exact location. Follow instructions and stay on the line until released.",
-        "ru": "Если можно безопасно добраться, укройтесь в прочном здании или в негорящей машине на открытом месте. В здании закройте двери и окна, не запирая. Отойдите от окон и наружных стен. В машине закройте окна и приток воздуха, накройтесь и лягте на пол. Только если нет безопасного укрытия, отойдите от огня на большой участок, где почти нечему гореть. Ищите голую землю или углубление на ровном месте. Лягте лицом вниз и накройтесь.\nУкрывшись, вызовите спасателей или сообщите диспетчеру об изменениях. Скажите о пожаре, отрезанном пути и точном местоположении. Следуйте указаниям. Не кладите трубку без разрешения."
+        "en": "If safe, reach a sturdy building or a nonburning car in a clearing. In a building close doors and windows without locking them. Stay low away from windows and outer walls. In a parked car switch off the engine, fans and air conditioning. Shut windows and vents. Lie on the floor under a dry wool blanket or natural-fibre coat.\nIf the building catches fire, leave now if safe. If trapped inside, shut the door against flames and call now. Get out of a burning car immediately and move away from traffic and the car. Without shelter find a large bare area or depression on level ground. Lie face down and cover up.\nCall emergency services. Give your location. Stay sheltered while safe until the fire passes. Then avoid fallen wires, unstable trees and loose rocks. Check doors with the back of your hand. Keep warm doors shut.",
+        "ru": "Если путь безопасен, укройтесь в прочном здании или негорящей машине на открытом месте. В здании закройте окна и двери, не запирая. Держитесь ниже, вдали от окон и наружных стен. В стоящей машине заглушите двигатель, выключите вентиляторы и кондиционер. Закройте окна и приток воздуха. Лягте на пол под сухое шерстяное одеяло или куртку из натуральной ткани.\nЕсли здание загорелось, сразу выходите, если безопасно. Если выход отрезан, закройте дверь между вами и огнём и сразу звоните. Из горящей машины сразу выйдите и отойдите подальше от неё и проезжей части. Без укрытия найдите большой участок голой земли или углубление на ровном месте. Лягте лицом вниз и накройтесь.\nВызовите экстренную службу и назовите место. Пока огонь не прошёл, оставайтесь в укрытии, если там безопасно. Перед выходом из здания проверьте двери тыльной стороной кисти. Тёплые двери не открывайте. Избегайте упавших проводов, неустойчивых деревьев и камней."
       },
       "support": [
         {
@@ -581,6 +617,26 @@
         {
           "source": "park",
           "passage": "If trapped while on foot"
+        },
+        {
+          "source": "sa",
+          "passage": "If you are caught in a car, when you must stop and when the fire front is close"
+        },
+        {
+          "source": "uc",
+          "passage": "Protect Yourself, Near Your Home and Assess Hazards After Fire Front Has Passed"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire, If you cannot escape and Never go back inside"
+        },
+        {
+          "source": "uscar",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke, check doors"
         }
       ],
       "end": true,
@@ -616,8 +672,8 @@
     },
     {
       "text": {
-        "en": "Return only in daylight after officials say it is safe. Stay out of damaged sites. Treat fallen wires as live. Avoid hot ash and embers. Hidden heat in debris can burn you or restart a fire.\nKeep children, older adults and people with heart or lung disease out of cleanup work. Clean only where officials allow it. Wear goggles, long sleeves, trousers, gloves, shoes, socks and a snug NIOSH-approved N{mask} respirator. Use a damp cloth for a light layer of cold ash on hard surfaces. Do not sweep dry ash.",
-        "ru": "Возвращайтесь только днём с разрешения властей. Не заходите на повреждённые участки. Считайте упавшие провода под напряжением. Избегайте горячей золы и углей. В обломках может сохраняться незаметный жар. Он грозит ожогом или новым пожаром.\nДетям, пожилым и людям с болезнями сердца или лёгких нельзя участвовать в уборке. Убирайте только там, где это разрешили власти. Наденьте защитные очки, одежду с длинными рукавами, брюки, перчатки, обувь, носки и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Тонкий слой остывшей золы на твёрдой поверхности снимите влажной тряпкой. Не подметайте сухую золу."
+        "en": "Return only in daylight after officials say it is safe. Stay out of damaged sites. Treat fallen wires as live. Do not turn utilities back on yourself. Tap water may be unsafe to drink. Avoid hot ash and embers. Hidden heat in debris can burn you or restart a fire.\nKeep children, older adults and people with heart or lung disease out of cleanup work. Clean only where officials allow it. Wear goggles, long sleeves, trousers, gloves, shoes, socks and a snug NIOSH-approved N{mask} respirator. Use a damp cloth for a light layer of cold ash on hard surfaces. Do not sweep dry ash.",
+        "ru": "Возвращайтесь только днём с разрешения властей. Не заходите на повреждённые участки. Считайте упавшие провода под напряжением. Не включайте электричество, газ и воду самостоятельно. Водопроводная вода может быть непригодна для питья. Избегайте горячей золы и углей. В обломках может сохраняться незаметный жар. Он грозит ожогом или новым пожаром.\nДетям, пожилым и людям с болезнями сердца или лёгких нельзя участвовать в уборке. Убирайте только там, где это разрешили власти. Наденьте защитные очки, одежду с длинными рукавами, брюки, перчатки, обувь, носки и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Тонкий слой остывшей золы на твёрдой поверхности снимите влажной тряпкой. Не подметайте сухую золу."
       },
       "support": [
         {
@@ -643,6 +699,10 @@
         {
           "source": "niosh",
           "passage": "Respirators for wildfire smoke"
+        },
+        {
+          "source": "wui",
+          "passage": "Water may not be safe to drink"
         }
       ],
       "end": true,

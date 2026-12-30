@@ -1,5 +1,5 @@
 {
-  "content": "a4f2c771df5dd692",
+  "content": "3cff3f246a983bf9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -101,6 +101,39 @@
         {
           "text": "Steps 3–4, source after L50: there is no instruction to get medical help for symptoms after ash or smoke exposure, particularly for people with asthma, COPD, heart disease, diabetes or pregnancy. Add it.",
           "resolution": "Step 4 now directs people with symptoms to medical help. CDC, Protect yourself from ash."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a4f2c771df5dd692",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a4f2c771df5dd692",
+      "findings": [
+        {
+          "text": "Step 3 (en, ru): 'Never sweep dry ash' and the damp-cloth advice do not rule out an ordinary household vacuum, which can put fine ash back into the air. EPA ('After smoke clears, cleaning up ash') allows only a HEPA-type vacuum. Add: do not vacuum ash with a non-HEPA vacuum.",
+          "resolution": "Step 3 now excludes vacuuming without a HEPA filter. EPA, After smoke clears."
+        },
+        {
+          "text": "Step 3 (ru): translation is weaker than the English. 'Не привлекайте к уборке' only excludes children and higher-risk people from doing the work, while 'Keep ... away from cleanup' also keeps them away from the ash. Use wording equivalent to 'не подпускайте к месту уборки'.",
+          "resolution": "The Russian text now keeps people at higher risk away from the site. CDC, Protect yourself from ash."
+        },
+        {
+          "text": "Step 4 (ru): 'При недомогании' is narrower than 'for symptoms' and may not prompt help for cough or eye irritation. Use wording equivalent to 'при появлении симптомов'.",
+          "resolution": "The Russian text now covers symptoms after exposure, as in CDC guidance."
+        },
+        {
+          "text": "Step 4 (en, ru): missing source, not a contradiction. There is no emergency-call escalation for severe symptoms such as trouble breathing after smoke or ash exposure. The excerpts only support getting medical help if needed. Add a source and an instruction to call the emergency number for severe symptoms.",
+          "resolution": "Step 4 starts with a call for severe breathing difficulty. Added NHS, Shortness of breath, Immediate action required."
         }
       ]
     }

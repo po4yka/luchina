@@ -1,5 +1,5 @@
 {
-  "content": "69a856d98a767d2c",
+  "content": "fb39ce3c5a03264c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -466,6 +466,35 @@
           "resolution": "Step 2 now links directly to step 6 through a local choice. Readers can reach the EPA indoor pollution precautions without going through air conditioning."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "69a856d98a767d2c",
+      "findings": [
+        {
+          "text": "Steps 1 and 5 (EN/RU): The outdoor branch recommends timing routine trips without first advising people to stay indoors when authorities instruct them to do so and avoid unnecessary outdoor exposure. CDC L43, L53–61 and NIOSH masks L48–50 support adding this condition before routine-trip advice.",
+          "resolution": "Steps 1 and 5 now say to follow official stay-inside instructions and avoid unnecessary trips. Evacuation still takes priority. The text and speech use CDC and NIOSH conditions before trip timing."
+        },
+        {
+          "text": "Step 2 (EN/RU): Continuous filtration advice can be applied to an older homemade fan filter during sleep. EPA clean L97–99 identifies a fire risk even when someone is present but asleep. Distinguish homemade units and prohibit using older fans while sleeping.",
+          "resolution": "Step 2 limits continuous use to the commercial purifier and warns against sleeping with an older homemade fan running. EPA identifies the fire risk and the fan year in its DIY air cleaner instructions."
+        },
+        {
+          "text": "Step 5 (RU text and speech): The child-fit instruction says the mask should cover the chin, losing the requirement to fit underneath it. CDC L68 and NIOSH masks L61–63 require an under-chin fit to reduce leakage. Correct both Russian versions.",
+          "resolution": "Both Russian versions now require a fit under the chin, with the nose covered and vision clear, as in CDC and NIOSH child fit instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "69a856d98a767d2c",
+      "findings": []
     }
   ],
   "decision": null

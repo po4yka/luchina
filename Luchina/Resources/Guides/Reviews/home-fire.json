@@ -1,5 +1,5 @@
 {
-  "content": "f6777a711b9dfe2b",
+  "content": "8135f39596af50e0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -457,6 +457,31 @@
           "resolution": "Step 1 starts with the alert and escape. The USFA time warning is in step 3, after the actions."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f6777a711b9dfe2b",
+      "findings": [
+        {
+          "text": "Step 1, both languages: The long opening delays the trapped and already-outside call instructions. USFA plan L128–129 warns that escape time may be under two minutes. Put the immediate escape and call conditions first and move detailed door checks to step 2.",
+          "resolution": "The first paragraph now gives the alert, safe exit and both call conditions. The door check stays in the second paragraph for readers who cannot open step 2. USFA and Ready.gov, During a Fire."
+        },
+        {
+          "text": "Steps 1 and 3, both languages: Readers are told to leave immediately before learning to close doors behind them. Scottish Fire L95 and Fire Kills L61 identify this as essential to slowing fire and smoke spread. Include door closure in the initial escape instruction.",
+          "resolution": "The initial escape instructions now include closing doors behind you. Scottish Fire and Rescue Service, If a fire is in your flat."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f6777a711b9dfe2b",
+      "findings": []
     }
   ],
   "decision": null

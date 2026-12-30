@@ -1,5 +1,5 @@
 {
-  "content": "4f960227a8e5e1b1",
+  "content": "2243a0fc6da023ae",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -404,6 +404,68 @@
         {
           "text": "Step 10: the emergency action for a carbon monoxide alarm or symptoms comes last, after food disposal and cooking advice. Step 3 warns of the gas but gives no escape action, so a reader using a burner may not reach it in time. Move step 10 directly after step 3. Its cited co and cohome passages are not enclosed.",
           "resolution": "The immediate response is now in step 3 itself. Following Health Canada and NHS guidance, readers move to fresh air, call from outside and stay out on an alarm or suspected poisoning. Step 10 retains the full symptom list and reminder without moving the stove and fire precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4f960227a8e5e1b1",
+      "findings": [
+        {
+          "text": "Steps 1–2 recommend eating before giving the spoilage checks. Ready.gov requires rejection of abnormal food and damaged cans. Put these checks before the first instruction to eat.",
+          "resolution": "Step 1 now starts with the no-tasting rule, damaged cans, unusual food and flood exposure. The ready-to-eat advice follows the checks in step 2."
+        },
+        {
+          "text": "Steps 3–4 omit grill clearance from doors and air intakes, allowing combustion gases to enter despite adequate window clearance. The University of Ottawa specifies at least 3 metres (10 feet) from both. Include these openings in the grill placement instructions.",
+          "resolution": "Step 4 now includes doors and air intakes in the grill clearance from the University of Ottawa. The larger Ready.gov distance from windows remains in step 3."
+        },
+        {
+          "text": "Step 4 directs readers who smell gas to another card without immediate safety instructions. The supplied Scottish Fire and Rescue excerpt covers cartridge changes only. Obtain a gas-leak response source and provide essential actions directly so an unavailable card cannot leave readers without guidance.",
+          "resolution": "The portable cylinder guide from the Propane Education and Research Council and Queensland gas safety guidance support the new immediate actions in step 4. Move everyone away, avoid ignition sources and call from safety. A separate link offers details."
+        },
+        {
+          "text": "Step 5 only keeps children away from the fire, leaving them exposed to hot cookware and spills. Raleigh specifies keeping children outside the cooking area. Restore that boundary in both languages.",
+          "resolution": "Step 5 now keeps children outside the whole cooking area in both languages, as the Raleigh fire guidance specifies."
+        },
+        {
+          "text": "Step 6 omits safe heat shutdown for a burning pan. The Home Office and West Sussex advise switching off the heat if safe without leaning over the pan. Include this condition without delaying evacuation.",
+          "resolution": "Step 6 now allows heat shutdown only without danger, delay or reaching over the pan. This follows the Home Office and West Sussex and keeps the prohibition on fighting the fire."
+        },
+        {
+          "text": "Steps 5–8 give cooking instructions before the refrigeration safety check, risking preparation or consumption of unsafe perishables. FDA warns that cooking cannot reliably make improperly refrigerated food safe. Move the discard and temperature checks before cooking.",
+          "resolution": "The previous refrigeration check is now in step 2 before any instructions to cook or eat. It retains the food safety thresholds and the FDA warning that cooking cannot make unsafe food safe."
+        },
+        {
+          "text": "Step 10 omits muscle pain as an emergency sign of possible carbon monoxide poisoning. The NHS explicitly includes it. Add muscle pain to both symptom lists.",
+          "resolution": "NHS includes chest or muscle pain among the emergency signs. Both are now in the symptom list in step 9."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4f960227a8e5e1b1",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): flood-exposed all-metal cans and retort pouches are allowed as exceptions, but the required cleaning and disinfection method is given only by reference to an optional card, which may be unavailable. Step 7 covers this fallback only for cans, and only later. State in step 2 that these items must be discarded unless the flood procedure is available and followed, or include the sourced procedure (foodpower).",
+          "resolution": "Step 1 now requires disposal even of the eligible cans and pouches unless the complete flood cleaning and disinfection procedure can be followed. This is a safe fallback when the separate card is unavailable."
+        },
+        {
+          "text": "Steps 3 and 4 (EN/RU): separation is required only from windows (step 3) and from walls and railings (step 4). A grill can be placed by an open door or air intake and let carbon monoxide into the building. The grill source explicitly includes doors and air intakes; add both.",
+          "resolution": "Step 4 now includes both doors and air intakes at the grill clearance in the Ottawa guidance. The larger clearance for windows still applies."
+        },
+        {
+          "text": "Step 4 (EN/RU): 'If you smell gas' only refers to the card 'Gas cylinder leak or fire'. The step has no link, and card links are optional in any case, so the reader gets no immediate action during a leak. Give the essential actions inline. The enclosed excerpts support only changing cartridges outdoors away from ignition sources, not a response to a leak, so this is an evidence gap that needs a source.",
+          "resolution": "Step 4 now gives the escape, ignition and emergency call actions before the optional gas-cylinder link. The portable cylinder guide and Queensland gas safety page supply the missing support."
+        },
+        {
+          "text": "Step 10 (EN/RU): the trigger includes fainting, but the step gives nothing for a casualty who cannot walk out or does not respond, and it refers to a 'Carbon monoxide' card that is not linked and cannot be relied on. Rescuers may stay in or re-enter the contaminated space, and breathing may go unchecked. Add sourced inline guidance on rescuer safety, the ambulance call, breathing and CPR. The enclosed excerpts for this guide do not support these actions, so this is an evidence gap.",
+          "resolution": "Steps 3 and 9 now protect the rescuer, require reporting anyone left behind and prohibit re-entry. Steps 9 and 10 cover an ambulance, a response and breathing check in safety and the CPR trigger. The first aid and basic life support guidelines from Resuscitation Council UK supply the missing support. The related card links are optional."
         }
       ]
     }

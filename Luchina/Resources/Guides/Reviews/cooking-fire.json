@@ -1,5 +1,5 @@
 {
-  "content": "56eddd7e6619bf42",
+  "content": "06f2841dcbe70d6e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -359,6 +359,27 @@
           "resolution": "The door check now has separate choices for outside and no safe exit. Destinations must be forward, so the check is step 2 and the two existing outcomes are steps 3 and 4. Neither route requires reading the other outcome."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "56eddd7e6619bf42",
+      "findings": [
+        {
+          "text": "Step 1 packs about 80 English words into the immediate action, delaying smoke and escape-route guidance and access to the trapped branch. The Home Office and Fire Kills prioritize rapid evacuation. Shorten the opening and move casualty reporting details to the relevant branches.",
+          "resolution": "The first step is shorter and gives smoke, door and stair instructions immediately after the order to leave. Both outcomes cover reporting people left inside. The fire-specific warnings against moving the pan or fryer and using water remain first."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "56eddd7e6619bf42",
+      "findings": []
     }
   ],
   "decision": null

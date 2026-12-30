@@ -1,5 +1,5 @@
 {
-  "content": "fcc20a9f695867af",
+  "content": "6188b8114513a689",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -192,6 +192,92 @@
         {
           "text": "Step 2, normal breathing then recovery position, end branch: there is no instruction to restart CPR if an adult's or child's breathing stops or becomes abnormal while being watched. Source smoke L209 and abls L95: add this in both languages.",
           "resolution": "Corrected. Step 2 gives the trigger to start CPR after monitoring in the side position. See RCUK, Recognising cardiac arrest and PBLS in paediatric OHCA, reassessment of breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fcc20a9f695867af",
+      "findings": [
+        {
+          "text": "Step 1: Detailed escape instructions delay the ambulance and CPR prompts for readers already in safety. RCUK abls L79–85 and pls L330–334 require immediate action. Put the safe-location emergency prompts before detailed escape advice.",
+          "resolution": "Corrected. Step 1 keeps immediate danger and fresh air first, then the emergency call and CPR, before the detailed exit checks. See RCUK, Adult basic life support, Check, call and CPR."
+        },
+        {
+          "text": "Step 2: The separate instruction to repeat 30:2 can override the preceding adult compression-only instruction. RCUK abls L136 requires continuous compressions for untrained adults. Explicitly restrict the subsequent ratios to children and infants.",
+          "resolution": "Corrected. The child and infant paragraph now contains both paediatric ratios. The adult instructions are separate. See RCUK, Adult basic life support, Rescue breaths, and Paediatric life support, PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 2: The adult 30:2 ratio is unsupported by the supplied adult excerpt. The cited values come from paediatric guidance. Supply adult evidence for this essential CPR instruction.",
+          "resolution": "Verified on the linked RCUK adult source. Rescue breaths, lines 133–136, specifies 30 compressions and 2 breaths when trained and continuous compressions otherwise. The same quantities are also used for the standard child ratio in the value table."
+        },
+        {
+          "text": "Step 2: The infant two-thumb technique, older-child hand placement and mouth-and-nose ventilation technique lack support in the supplied pls excerpt, which calls for age-specific techniques without describing them. Supply evidence for these instructions.",
+          "resolution": "RCUK, Paediatric life support, PBLS in paediatric OHCA, lines 354–370, gives the infant airway, breath seal and compression techniques. The child CPR link gives thumb and hand placement in sequence with the other actions. The short smoke guide retains the compression site and breath seal."
+        },
+        {
+          "text": "Step 2: The normally breathing branch comes after extensive CPR and AED instructions, delaying airway protection in an unresponsive person. Move it immediately after breathing assessment, consistent with rcuk L82–83 and pls L351–352.",
+          "resolution": "Corrected. The normal breathing action follows the breathing check and precedes any CPR technique. See RCUK, Recovery position and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 3: If responsiveness is lost, the guide describes side positioning before calling and checking breathing, and identifies gasps only afterward. This risks delaying CPR or placing someone with agonal breathing on their side. Follow abls L89–95 and rcuk L82–83 by calling and assessing breathing first.",
+          "resolution": "Corrected. Step 3 calls and checks breathing first. It names agonal breathing before offering the side position only for normal breathing without suspected injury. See RCUK, Recognising cardiac arrest and Recovery position."
+        },
+        {
+          "text": "Step 4: The trapped branch omits what to do when an unresponsive person breathes normally. Maintain the airway, use the recovery position unless trauma is suspected, and monitor breathing as directed by rcuk L82–83 and pls L351–352.",
+          "resolution": "Corrected. Step 4 distinguishes normal breathing with reduced response, keeps the airway open, gives the side position with the trauma exception, addresses vomiting and requires continuous checks. See RCUK, Recovery position and PBLS in paediatric OHCA, and Healthdirect, When to seek emergency care."
+        },
+        {
+          "text": "Step 4: The trapped branch does not identify gasping, panting or slow laboured breathing as abnormal. Readers may mistake cardiac arrest for adequate breathing. Add these signs before the CPR decision per abls L93–95.",
+          "resolution": "Corrected. Step 4 lists gasps, panting and slow laboured breathing before the breathing decision. See RCUK, Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 4: Blocking smoke entry comes after instructions to begin ongoing CPR. A rescuer may never reach this protection. Move sealing gaps and vents alongside closing the door and calling, or assign it to another person, per fires and escapeplan L80–82.",
+          "resolution": "Corrected. Step 4 now puts shutting the door, calling, sealing gaps and signalling before prolonged first aid. See Leicestershire Fire and Rescue Service, If you can’t get out, and Ready.gov, During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fcc20a9f695867af",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (end branches), EN and RU: if a casualty stops breathing normally, CPR stops at 'start CPR', child breaths and hand position. There is no adult action beyond position, no 30:2 or continuous compressions, no AED and no instruction to continue. The linked CPR cards are optional. Add a compact complete CPR sequence or a required choice to step 2 (pls L346-350; abls L136, L152-154).",
+          "resolution": "Steps 3 and 4 now give immediate actions, child breaths, continuous compressions if breaths are not possible, continuation and AED prompts. The linked age-specific CPR guides give ratios and the full sequence. Repeating both procedures in every branch would obscure the escape and assessment actions. See RCUK, Rescue breaths and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3 and 4, EN and RU: breathing is checked without first opening the airway by head tilt and chin lift. A blocked airway may persist or breathing may be misjudged. Add this before the check, with the infant neutral position (pls L343, L354).",
+          "resolution": "Corrected. Steps 3 and 4 give the head tilt and chin lift with the neutral infant position. See RCUK, Paediatric life support, Airway and assessment of breathing."
+        },
+        {
+          "text": "Step 2, EN and RU (evidence gap): compressions have no depth, rate or release, and the casualty is never placed on their back on a firm surface before initial CPR. Compressions may be ineffective. Source and add these.",
+          "resolution": "Step 2 now gives the back position and chest recoil. A mandatory move to a firm surface conflicts with RCUK, Adult basic life support, line 129, which says to start on the bed. The linked cpr-adult steps 4–5 and cpr-child steps 7–8 give surface, depth, rate and release with the compression technique. See RCUK adult lines 120–129 and paediatric lines 362–370."
+        },
+        {
+          "text": "Step 2, EN and RU (evidence gap): rescue breaths do not say to pinch the nose for mouth-to-mouth or to seal the mouth over the airway, and adults get no breath technique at all. Air can leak, leaving a hypoxic casualty unventilated. Source and add the technique. The excerpts also do not support the infant mouth-and-nose or two-thumb details.",
+          "resolution": "Added the nose pinch and mouth seal for adults and older children, and the infant exception. St John Ambulance, How to do CPR, step 4, covers the adult breath technique only. RCUK, Paediatric life support, PBLS in paediatric OHCA, lines 354–370, gives the infant airway, breath seal and compression techniques. The child CPR link gives thumb and hand placement in sequence with the other actions. The short smoke guide retains the compression site and breath seal."
+        },
+        {
+          "text": "Step 4, EN and RU: blocking door gaps and vents, signalling and 'Do not jump' come after the casualty check and CPR. A reader who starts CPR may never seal out smoke or signal. Move these directly after shutting the door and calling (escapeplan L82; fires, final paragraph).",
+          "resolution": "Corrected. Step 4 now puts shutting the door, calling, sealing gaps and signalling before prolonged first aid. See Leicestershire Fire and Rescue Service, If you can’t get out, and Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 4, EN and RU: there is no action for a trapped casualty who is unresponsive or less responsive but breathing normally, or who vomits. Airway obstruction is a risk, and the recovery-position link is optional. Add side positioning unless injury is suspected, head to the side for vomiting, and continuous breathing checks (rcuk L82-83; smoke L205-209).",
+          "resolution": "Corrected. Step 4 distinguishes normal breathing with reduced response, keeps the airway open, gives the side position with the trauma exception, addresses vomiting and requires continuous checks. See RCUK, Recovery position and PBLS in paediatric OHCA, and Healthdirect, When to seek emergency care."
+        },
+        {
+          "text": "Steps 1 and 3, EN and RU: drowsiness or responding less than usual is not an explicit ambulance trigger. Step 3 only says to turn such a person on their side, although this can signal carbon monoxide or other serious smoke injury. Add it to the immediate ambulance triggers (eci Symptoms; rcuk L82).",
+          "resolution": "Corrected. Steps 1 and 3 include drowsiness and reduced response alongside confusion. This is a precaution for diminished alertness after smoke exposure. See NSW Emergency Care Institute, Symptoms and What to expect, and RCUK, Recovery position."
+        },
+        {
+          "text": "Step 1, EN and RU: 'start CPR now' has no safety condition, so a rescuer may begin it in smoke. Say to do it only where it is safe, in fresh air when possible (abls L76; pls L340).",
+          "resolution": "Corrected. Step 1 requires safety before CPR and warns against entering smoke. See RCUK, Adult basic life support and Paediatric life support, initial safety checks."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "a8d8c1468a576d50",
+  "content": "ca13d693e94e40a4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -177,6 +177,48 @@
         {
           "text": "Steps 3, 4 and 5, Russian: \"при краткой потере сознания\" narrows \"any blackout\" to a brief one and could be read as excluding a longer loss of consciousness. Change to \"при любой, даже кратковременной, потере сознания\" (hd excerpt: even for a second).",
           "resolution": "Healthdirect includes loss of consciousness even for a second. The Russian text in steps 3, 4 and 5 now covers any loss of consciousness, including a momentary one."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a8d8c1468a576d50",
+      "findings": [
+        {
+          "text": "Step 1 is too long for immediate evacuation. Smoke, stairs and unsafe-door instructions come after power isolation and casualty reporting. Fire Kills and Scottish Fire and Rescue prioritize rapid escape. Shorten the opening and move reporting details to the relevant branches.",
+          "resolution": "Step 1 now puts smoke, stairs and doors immediately after the evacuation order. Detailed reports of missing people and those still in electrical contact are on the outside and shelter routes. The short isolation condition and emergency call remain mandatory."
+        },
+        {
+          "text": "Step 4 delays the shock casualty's breathing check and possible CPR until after sealing gaps and signalling. Healthdirect requires assessment as soon as safe. Prioritize assessment once sheltered and clear of electrical danger.",
+          "resolution": "The shelter route now checks response and breathing as soon as the person is safe and gives the CPR trigger before sealing or signalling. Neither task may interrupt first aid."
+        },
+        {
+          "text": "Step 4 → 5 sends trapped readers to outside-only instructions, especially the unconditional Russian instruction to remain outside. Leicestershire Fire and Rescue requires shelter behind a closed door. Preserve trapped instructions on the shock branch and condition outdoor actions on successful escape.",
+          "resolution": "Step 5 now distinguishes shelter behind a closed door from staying out after escape, in both languages. It no longer tells a trapped person to stay outside."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a8d8c1468a576d50",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU), order and length: calling and reporting a person in contact with electricity come before crawling under smoke, using stairs and keeping warm or smoky doors shut. A reader may move through smoke or open a door before hearing these (fires, escape). Put the escape and door actions straight after 'Get out now' and before the call and report details. Add 'try another exit' to the warm or smoky door instruction.",
+          "resolution": "The first step now leads with escape, crawling low, stairs and the alternate exit if the door is warm or leaks smoke. Isolation and the emergency call follow."
+        },
+        {
+          "text": "Step 2 (EN/RU), reached by 'At a closed door': the first action is to switch off mains power. Someone facing a possibly unsafe door hears a detour instruction before the door check, and step 1 has already covered power. Start with the back-of-hand and smoke check, and remove the power instruction or move it to the end (fires, escape).",
+          "resolution": "Step 2 now checks for smoke before testing the door and handle. It no longer directs the reader to the mains. The qualified isolation instruction remains on step 1."
+        },
+        {
+          "text": "Step 3 (EN/RU), reached by 'We are outside': for a shock casualty, the response and breathing check and CPR trigger are buried after call and reporting details in a very long step, which can delay CPR (hd). Step 5 already carries this care and has a choice leading to it. Move the shock branch to the start of step 3, or route shock cases to step 5 at once without the duplicated block.",
+          "resolution": "The choices on steps 1 and 2 send known shock cases outside straight to step 5. The other outside choice now specifies no shock. Step 3 omits the duplicated shock block and retains a route to step 5 if a shock becomes apparent."
         }
       ]
     }

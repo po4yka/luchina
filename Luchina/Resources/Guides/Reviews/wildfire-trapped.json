@@ -1,5 +1,5 @@
 {
-  "content": "9ea163c1aca8292b",
+  "content": "4ad3fb35df3ef97a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -200,6 +200,68 @@
         {
           "text": "Steps 1 or 2 to 6 (end): Someone who escapes a burning building while all routes are cut off gets no next shelter action against the wildfire. Add reaching a nonburning car or another safe building, or else a large area with little to burn, lying face down and covered (cal, Tips if trapped; cfa).",
           "resolution": "Step 6 now covers the remaining wildfire threat after escape. It gives a safe building or a nonburning car in a clearing first, then the last resort on foot in CAL FIRE and CFA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9ea163c1aca8292b",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The long opening covers four different emergencies before the scope and choices. People in a burning building hear unrelated vehicle and outdoor instructions before escape advice. Fire Kills L58–62 requires immediate escape. Shorten the opening and put urgent situation-specific actions first.",
+          "resolution": "Step 1 starts with escape or immediate shelter in a burning building, then escape from a burning car. Short prompts direct the other situations to their branches. Fire Kills and USFA put escape first."
+        },
+        {
+          "text": "Steps 1–2 (EN/RU): People already in a safe building receive no immediate indoor protection instructions until step 2. UC L21, L34–35 and CAL FIRE L293–297 require closing openings and sheltering low away from the fire. Include a brief safe-building instruction in the opening.",
+          "resolution": "The initial safe-building prompt now closes the openings and keeps the occupants low away from the fire. Step 2 gives the details from CAL FIRE and UC ANR."
+        },
+        {
+          "text": "Step 2 (EN/RU): The shelter advice omits choosing a room with two exits, including one directly outside. SA L201–212 identifies this escape provision. Add it to reduce entrapment if the building ignites.",
+          "resolution": "Step 2 now gives the South Australian Country Fire Service preference for a room with two exits, one directly outside. Its checklist supplies the value and the passage."
+        },
+        {
+          "text": "Step 3 (EN/RU): A stopped car may be difficult to see in smoke, especially if it cannot leave the road. CFA L139–140 and SA L225–232 advise hazard lights. Add them when parking.",
+          "resolution": "Step 3 adds headlights and hazard lights for visibility at the stop. CFA specifies both. SA also warns of poor visibility."
+        },
+        {
+          "text": "Step 5 (EN/RU): The branch ends after directing people into another shelter without saying to stay there while the fire front passes if safe. Building instructions also omit closing doors. UC L21, L34 and L43 and CAL FIRE L296–297 support adding these protections.",
+          "resolution": "Step 5 now closes doors and windows without locking and keeps people sheltered while safe until the fire passes, as described by CAL FIRE and UC ANR."
+        },
+        {
+          "text": "Step 6 (EN/RU): People with no safe exit must read the entire escape and outdoor shelter sequence before reaching their rescue instructions, particularly on the step 2 to 6 path. Fire Kills L69–74 supports separating the no-exit action immediately to reduce smoke exposure and rescue delays.",
+          "resolution": "Step 6 now puts the blocked-exit actions immediately after the safe-exit condition, before the movement and outdoor instructions. Fire Kills covers the door, call and window signal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9ea163c1aca8292b",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): the first step is very long and read in full before the scope. The burning-building branch comes after the car-fire, on-foot and car-shelter branches, so a person in a burning building may delay escape. Shorten it to brief triage that puts immediate escape from a burning car or building first, and leave shelter detail to the chosen steps.",
+          "resolution": "Step 1 now puts a burning building and a burning car first. It keeps brief actions for the remaining situations so that someone on foot or in shelter can act before opening the details."
+        },
+        {
+          "text": "Step 1 choice to step 3, 'In or reaching a nonburning car' (EN/RU): the label drops the 'in a clearing' condition, and step 3's 'park clear of vegetation' assumes a driver. A person on foot could shelter in a parked car surrounded by fuel. Require a car already in a clearing in the label or step 3 (cfa Car; steps 1 and 4).",
+          "resolution": "Both the choice and step 3 now require anyone approaching a car on foot to use a nonburning car already in a clearing. CFA separates this shelter from open ground."
+        },
+        {
+          "text": "Step 3 (also the car branch of step 5): nothing covers ventilation fans or the engine. 'Shut outside air vents' can leave fans running and drawing in smoke. cfa says engine off and fans off, and the SA note agrees as the front approaches. uc contradicts them (engine on, AC on recirculation). Resolve this conflict and state one clear action.",
+          "resolution": "For a parked refuge in the path of the front, steps 3 and 5 use the CFA instructions to stop the engine and fans and close vents. SA also switches off air conditioning and the engine at close approach. UC ANR instead keeps the engine running on recirculation. The card uses the consistent CFA and SA procedure for immediate entrapment."
+        },
+        {
+          "text": "Step 3: 'wool blanket or jacket' allows a synthetic jacket, which can melt onto skin in radiant heat. Specify a wool or other natural-fibre cover (uc Protect Yourself, In A Vehicle; cfa Car).",
+          "resolution": "Steps 3 and 5 specify dry wool or a natural-fibre coat. This preserves the material condition in CFA and UC ANR."
+        },
+        {
+          "text": "Step 7: this end step covers only a safe way out after the front passes. It gives no action if the building is now burning or warm doors block the exit, and has no choice back to step 6; the link is optional. Add a choice to step 6, or say to call and shelter if the exit is blocked and to leave at once if the building ignites and an exit is safe.",
+          "resolution": "Step 7 now covers ignition and a blocked exit directly. It keeps warm doors closed and adds the Fire Kills shelter, call, signal and no-jump actions. A backward link to step 6 is unnecessary."
         }
       ]
     }
