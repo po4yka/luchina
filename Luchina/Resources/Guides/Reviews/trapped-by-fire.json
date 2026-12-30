@@ -1,5 +1,5 @@
 {
-  "content": "9636668cf7931107",
+  "content": "feb3596ca8974d87",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -50,7 +50,7 @@
         },
         {
           "text": "Step 6, both, high: The card restricts waiting for rescue to two or more floors above ground. Fire Kills says to wait on an upper floor without this exception, while the Home Office allows possible window escape one floor above ground. The card silently resolves this disagreement in favour of the latter. Fire Kills, If you cannot escape, says on an upper floor do not jump and wait for rescue. Home Office, What to do if your escape is blocked, permits lowering yourself from the ground or first floor. The card keeps the Home Office limit (steps 7 and 8).",
-          "resolution": "Corrected. Step 5 now tells everyone above the ground floor to wait for the rescuers, as Fire Kills says for an upper floor. Step 6 keeps the Home Office way out from one floor above only when fire or smoke leaves no time to wait, so that a person who cannot stay still has an instruction."
+          "resolution": "Removed the floor threshold, window descent and broken-glass instructions. Fire Kills, If you can’t escape, directs people on upper floors to wait for rescue. The Home Office describes a possible exit, without requiring a descent. The window is for signalling."
         },
         {
           "text": "Step 6, 7, ru, 2 high: The Russian floor numbers could be read one floor too high.",
@@ -127,7 +127,7 @@
         },
         {
           "text": "Step 5, 6, both, 1 medium, 1 low: Window escape from the first floor. Fire Kills says wait on an upper floor, Home Office permits the lowest two levels.",
-          "resolution": "Corrected. Step 5 now tells everyone above the ground floor to wait for the rescuers, as Fire Kills says for an upper floor. Step 6 keeps the Home Office way out from one floor above only when fire or smoke leaves no time to wait, so that a person who cannot stay still has an instruction."
+          "resolution": "Removed the floor threshold, window descent and broken-glass instructions. Fire Kills, If you can’t escape, directs people on upper floors to wait for rescue. The Home Office describes a possible exit, without requiring a descent. The window is for signalling."
         },
         {
           "text": "Step 6, en, low: “May you get out” expresses permission more strongly than the source’s “may be able to escape.” The Russian «иногда можно» preserves more of the uncertainty about whether escape is possible.",
@@ -172,7 +172,7 @@
         },
         {
           "text": "Step 5, both, high: The card limits the instruction to wait for rescue to people two or more floors above ground level. Fire Kills says to wait on any upper floor, while the Home Office allows possible window escape from one floor above ground. The card resolves this safety-critical difference without retaining the more cautious instruction for that floor. Fire Kills says wait on an upper floor, Home Office permits the lowest two levels.",
-          "resolution": "Corrected. Step 5 now tells everyone above the ground floor to wait for the rescuers, as Fire Kills says for an upper floor. Step 6 keeps the Home Office way out from one floor above only when fire or smoke leaves no time to wait, so that a person who cannot stay still has an instruction."
+          "resolution": "Removed the floor threshold, window descent and broken-glass instructions. Fire Kills, If you can’t escape, directs people on upper floors to wait for rescue. The Home Office describes a possible exit, without requiring a descent. The window is for signalling."
         },
         {
           "text": "Step 6, en, medium: “Only from the ground floor or one floor above may you get out” can sound like permission to escape from either floor. The Home Office says escape may be possible, and the Russian version retains that uncertainty with «иногда».",
@@ -201,7 +201,7 @@
         },
         {
           "text": "Step 5, both, high: Fire Kills waits on each upper floor; the Home Office permits one floor above The step names the limit of the Home Office.",
-          "resolution": "Corrected. Step 5 now tells everyone above the ground floor to wait for the rescuers, as Fire Kills says for an upper floor. Step 6 keeps the Home Office way out from one floor above only when fire or smoke leaves no time to wait, so that a person who cannot stay still has an instruction."
+          "resolution": "Removed the floor threshold, window descent and broken-glass instructions. Fire Kills, If you can’t escape, directs people on upper floors to wait for rescue. The Home Office describes a possible exit, without requiring a descent. The window is for signalling."
         },
         {
           "text": "Step 1, 2, 3, 4, 6, 7, both, 7 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -240,37 +240,185 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "0150010984816adb",
+      "content": "933d4171fbc7b430",
       "findings": [
         {
-          "text": "Step 1, medium: Covering the nose and mouth with a cloth in smoke is missing.",
-          "resolution": "No change. The main action, to crawl below the smoke, is in step 1; a cloth is optional and must not delay the move."
+          "text": "Step 1: The instructions assume access to a safe room even when the user is stranded in a corridor or stairwell. Cheshire L105 advises returning to the flat or a safer neighbour’s flat if safe. Add this conditional route to shelter.",
+          "resolution": "Step 1 adds the conditional return to safety from Cheshire."
         },
         {
-          "text": "Step 3, low: The Russian words for people who are missing suggest that their place is known.",
-          "resolution": "No change. The person says what they know; the call handler asks who may be inside and where."
+          "text": "Steps 1–2: The call instructions omit why escape is impossible and any agreed emergency evacuation arrangements. Manchester explicitly requests both. Add them so rescuers can plan assistance.",
+          "resolution": "Steps 1 and 2 include the obstruction and any agreed plan, as in Manchester."
         },
         {
-          "text": "Step 4, high: The card says to open the window without saying to close it if smoke comes in, and the Russian text can suggest leaning out.",
-          "resolution": "No change. Step 4 follows the UK Home Office, which says to open the window and shout; the card does not ask the person to lean out."
+          "text": "Step 3: English 'light cloth or torch' can mean lightweight fabric or a burning torch. Fires specifies a light-coloured cloth or flashlight. Use those unambiguous terms, consistent with Russian.",
+          "resolution": "Step 3 specifies a light-coloured cloth or flashlight, as in Fires."
         },
         {
-          "text": "Step 5, high: Steps 5 and 6 contradict each other for one floor above ground.",
-          "resolution": "Corrected. Step 5 now says that the only exception is in the next step."
-        },
-        {
-          "text": "Step 6, high: The condition \"only if fire or smoke leaves no time to wait\" is in no source, and breaking glass should be limited.",
-          "resolution": "No change. The condition keeps people waiting for rescue, as Fire Kills says, unless they cannot; this is safer than an open permission to climb out. Step 6 applies only to getting out through the window."
-        },
-        {
-          "text": "Step 6, medium: The purpose of the bedding and the way to lower yourself are not explicit.",
-          "resolution": "No change. Step 6 says to throw bedding down, to lower yourself and not jump, and to cover the edges of the broken glass."
-        },
-        {
-          "text": "Step 7, medium: A meeting point and a head count are missing.",
-          "resolution": "No change. Step 7 says to keep away and to tell the firefighters at once if someone is missing."
+          "text": "Step 5: Users who initially could not call bypass step 2 and receive incomplete reporting instructions when calling becomes possible. Repeat the trapped headcount, precise location and assistance needs or route successful callers through step 2, following cheshire L105 and manchester.",
+          "resolution": "Step 5 repeats the call details from Cheshire and Manchester for a delayed call."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2f5c22259979f537",
+      "findings": [
+        {
+          "text": "Step 1: Moving to another room or flat can expose users to fire behind a closed door. Ready.gov (fires) and Fire Kills (escape L67) require checking doors and handles before opening and avoiding warm or smoke-leaking doors. Add these precautions before moving.",
+          "resolution": "Step 1 adds checks before opening any door, as in Fires. The call stays at the start."
+        },
+        {
+          "text": "Step 5: Users who could not call at step 1 bypass step 2 and never receive the instruction to report where missing people may be. Ready.gov (fires) requires reporting inaccessible people's locations. Include this information in the delayed-call instructions.",
+          "resolution": "Step 5 includes the possible location of missing people, as in Fires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "549b4525a7920858",
+      "findings": [
+        {
+          "text": "Step 1 (both languages): A lengthy sequence of door checks and relocation instructions separates the immediate call from giving the address and reporting the fire, potentially delaying dispatch. Manchester says dispatch follows receipt of the address and fire report. Put those details directly beside the call instruction and prioritize reaching shelter over unnecessary door checks.",
+          "resolution": "The fire report and location now follow the call immediately, as in Manchester. The door check applies only before opening."
+        },
+        {
+          "text": "Step 3 (both languages): Shouting for help is conditional on safely opening the window, leaving people unable to call with only a visual signal if opening is unsafe. Cheshire L97 and Scottish Fire and Rescue L119 advise shouting for help. Make shouting independent of opening the window while retaining the smoke precautions.",
+          "resolution": "The reader can now shout even with the window closed, as in High and Cheshire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "26dd6775804d2487",
+      "findings": [
+        {
+          "text": "Step 1 puts a detailed emergency call before reaching shelter, including for people stranded on stairs or in corridors. Cheshire L105, high L115–118 and escapeplan L80–82 prioritize reaching a safe room. Lead with immediate safe shelter and door closure, then call promptly and report the actual refuge location.",
+          "resolution": "Shelter and door closure come first, as in High and Cheshire. The report follows the call without intervening actions."
+        },
+        {
+          "text": "Step 1 omits staying low while moving to shelter through smoke. Cheshire L82 and Ready.gov fires advise staying below smoke. Include this before the movement instructions.",
+          "resolution": "Step 1 now begins with low movement under smoke, as in Fires."
+        },
+        {
+          "text": "Step 1 gives door temperature checks but omits opening cool doors slowly and immediately closing them against fire or heavy smoke. Add both safeguards from Ready.gov fires before directing users through doors.",
+          "resolution": "Step 1 now includes opening slowly and closing against smoke or flames, as in Fires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fa3fd7206824f188",
+      "findings": [
+        {
+          "text": "Step 1: The emergency call follows a lengthy sequence of corridor and door instructions, delaying help even for people already sheltered. Scottish Fire and Rescue L115–117 and Leicestershire L80–81 require a prompt call. Put the sheltered caller's immediate action first and separate conditional movement instructions.",
+          "resolution": "The initial shelter and call now precede a separate paragraph for a corridor or stairs, as in High and Cheshire."
+        },
+        {
+          "text": "Step 1: Neither language tells everyone to gather in the safest room. The no-call branch also bypasses the instruction to keep children nearby. Scottish Fire and Rescue L115–116 and Leicestershire L80 require gathering everyone. Add this before the call choices.",
+          "resolution": "The reader gathers everyone nearby and keeps children with them before either call path, as in High and Escapeplan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5dceb4bff38171f6",
+      "findings": [
+        {
+          "text": "Step 1 gives room-based instructions and a lengthy call checklist before addressing people still exposed in a smoky corridor or stairwell. Cheshire L82 and L105 and Ready.gov fires support staying low and reaching safe shelter. Put the location-dependent action first and move detailed reporting to the call branch.",
+          "resolution": "Step 1 starts with the exposed corridor and stairs case from Cheshire. It keeps the call and the exact location. Step 2 lists the details to give the operator as in High rise."
+        },
+        {
+          "text": "Step 1 in English checks the handle but only explicitly prohibits opening warm or smoke-leaking doors. Ready.gov fires says heat in either the handle or door is sufficient. State this explicitly, as the Russian version does.",
+          "resolution": "Step 1 now requires the door to stay closed if the handle alone is warm, as in During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "56a30bae2aa1a02e",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): for someone on stairs or in a corridor, a warm or smoking refuge door is to be kept shut, but no next action is given for that person, who remains in the smoke. Say to try another safe flat or refuge, and to call for help immediately from where they are if none can be reached. The supplied sources do not cover the case where no refuge is reachable, so this needs a source.",
+          "resolution": "The corridor instructions now cover another safe refuge and calling for help with the exact location. Cheshire describes the choice of flats. Manchester covers the call when the exit is blocked. No advice to remain in smoke."
+        },
+        {
+          "text": "Step 1 (EN and RU): a long corridor and door-check paragraph is read before the scope and before 'call now'. This delays readers already inside a room, the main case for this guide (sources escapeplan L80-L82, high L115-L117). Put 'get behind a closed door and call now' first, and the corridor case after it as a short conditional.",
+          "resolution": "Step 1 puts the closed door and the emergency call before the corridor case. Scottish Fire and Rescue Service, If you are trapped."
+        },
+        {
+          "text": "Step 3 (RU): 'не спускайтесь из окна' forbids only climbing out of a window, while the English forbids climbing down at all. A reader may try to climb down from a balcony (source cheshire L99). Use 'не спускайтесь с высоты ни из окна, ни с балкона'.",
+          "resolution": "The Russian warning now covers a window and a balcony. Cheshire Fire and Rescue Service warns against climbing from height."
+        },
+        {
+          "text": "Step 5 (EN and RU): this terminal step for people still trapped, including those who could not call, drops signalling and shouting at the window. Rescuers may not learn where they are (sources fires, escape L73, high L119). Say to keep signalling and shouting, and to close the window if smoke enters.",
+          "resolution": "Step 5 repeats the window signals and the condition for closing the window from step 3. Scottish Fire and Rescue Service, If you are trapped, and Fire Kills, If you cannot escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "fca502463b55f0ce",
+      "findings": [
+        {
+          "text": "Step 1, both languages: People stranded on stairs or in a corridor must read room instructions and extensive door checks before reaching the instruction to call if shelter is inaccessible. Scottish Fire L117 and Manchester require prompt contact. Put the unsheltered call instruction at the start of the corridor advice.",
+          "resolution": "The corridor paragraph now starts with the immediate call when shelter is unavailable. Manchester, Calling the fire service."
+        },
+        {
+          "text": "Steps 1–3 and 5, both languages: The explicitly included person who cannot reach shelter is routed to instructions that assume a closed room and window, even when unable to call. Cheshire L97–105 and Ready.gov support shouting or signalling for help. Separate the unsheltered path, prioritize attracting help and reporting the exact location, and make room and window actions conditional.",
+          "resolution": "Room and window instructions now depend on access to them. Step 3 gives shouting and signalling without a window. Cheshire, What to do if you cannot escape, and Ready.gov, During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "fca502463b55f0ce",
+      "findings": [
+        {
+          "text": "Step 3 (EN): 'Do not jump or climb down' drops the height condition. It could keep someone at ground level from using a safely reachable window. The cited Cheshire passage limits the warning to height, and RU keeps 'с высоты'. Change EN to 'Do not jump or climb down from height'.",
+          "resolution": "The warning now specifies height in both languages. Cheshire, What to do if you cannot escape your flat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "feb3596ca8974d87",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "feb3596ca8974d87",
+      "findings": []
     }
   ],
   "decision": null

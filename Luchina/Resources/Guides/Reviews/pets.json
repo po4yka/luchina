@@ -1,5 +1,5 @@
 {
-  "content": "59a15e1731713d00",
+  "content": "3a221573ef19c3e3",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -286,6 +286,64 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "59a15e1731713d00",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "59a15e1731713d00",
+      "findings": [
+        {
+          "text": "Step 1: Says to call firefighters, but animal guides have no regional emergency button. Show the human emergency button or number on this fire step.",
+          "resolution": "The first fire screen now shows the regional call controls."
+        },
+        {
+          "text": "Step 5: \"Prepare a collar with an ID tag\" lets the user pack it near the exit instead of keeping it on the pet. In EN and RU, say the pet should wear a collar with current ID.",
+          "resolution": "Step 5 specifies wearing current identification when a collar is suitable."
+        },
+        {
+          "text": "Step 5 (EN): \"A photo together\" reads as \"gather a photo together\" and loses the RU meaning. Say \"a photo of you with your pet\".",
+          "resolution": "Step 5 now identifies both subjects of the photo."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "73e6bfffe835aa81",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "73e6bfffe835aa81",
+      "findings": [
+        {
+          "text": "Scope and step 2, RU: “assistance animals” is narrowed to “собак-помощников” (assistance dogs), so owners of other assistance animals could think the separate shelter rules do not cover them. The CDC passage refers to service animals, not only dogs. Use “животных-помощников” in both places.",
+          "resolution": "The Russian scope and step 2 now use the same broad term for assistance animals as the English text."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3a221573ef19c3e3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3a221573ef19c3e3",
       "findings": []
     }
   ],

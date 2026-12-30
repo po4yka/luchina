@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "id": "fall-alone",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "person.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "falls": {
+      "title": "Falls",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/falls/",
+      "region": "GB",
+      "published": "2025-03-06",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fracture": {
+      "title": "Fractures",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/fractures",
+      "region": "AU",
+      "published": "2024-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjabone": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "move": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "falls",
+      "quote": "change position about every 30 minutes"
+    }
+  },
+  "title": {
+    "en": "I fell and cannot get up",
+    "ru": "Я упал и не могу встать"
+  },
+  "scope": {
+    "en": "Alone after a fall.",
+    "ru": "Если после падения вы одни."
+  },
+  "terms": {
+    "en": "fall alone floor cannot stand alarm help",
+    "ru": "упал упала лежу на полу не могу встать один одна кнопка помощи"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call now if unable to get up, after a fall from height or for possible head, neck, back or hip injury. Also call for severe pain or bleeding, abnormal limb shape or colour, an open fracture or possible pelvic or long-bone fracture. Use your alarm if you cannot reach the phone. Also call after a major accident, if the injured limb is numb, tingling or cold or for a wound over a suspected break. A feeling of heat at a possible fracture also requires a call.",
+        "ru": "Сразу вызывайте скорую, если не можете встать, упали с высоты или могли повредить голову, шею, спину или тазобедренный сустав. Также вызывайте при сильной боли или кровотечении, изменении формы или цвета конечности, открытом переломе, возможном переломе таза или длинной кости. Если телефон недоступен, нажмите тревожную кнопку. Также вызывайте скорую после серьёзной аварии, при онемении, покалывании или похолодании конечности и при ране над возможным переломом. При ощущении жара в месте возможного перелома тоже вызывайте скорую."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "Call 999 and if you do not feel able to get up"
+        },
+        {
+          "source": "sjabone",
+          "passage": "When to call"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Press firmly on severe bleeding with a clean cloth, around, never on, an open fracture or suspected break. Keep still if your head, spine, hip or leg may be injured or a bone broken, unless in danger. Shout. Only if safe, bang on a wall and cover up.",
+        "ru": "При сильном кровотечении плотно прижмите рану чистой тканью, при возможном переломе или выступающей кости давите вокруг, не на место перелома. При возможной травме головы, позвоночника, тазобедренного сустава, ноги или переломе не двигайтесь, кроме как для спасения от опасности. Зовите на помощь. Если безопасно, стучите в стену и укройтесь."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "If you do not feel able to get up"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Bleeding and fractures"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Severe bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "While you wait, if the head, neck, back, hip or a leg may be injured or a bone broken, keep still. If not, gently move your arms and legs and change position about every {move} minutes.",
+        "ru": "Пока ждёте, не двигайтесь, если могли пострадать голова, шея, спина, бедро, тазобедренный сустав или нога либо возможен перелом. Если нет, осторожно двигайте руками и ногами и меняйте положение примерно каждые {move} минут."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "If you do not feel able to get up"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "fracture",
+          "passage": "What should I do while waiting for the ambulance?"
+        }
+      ],
+      "timer": "move"
+    },
+    {
+      "text": {
+        "en": "Get urgent medical advice if you feel unwell or may have pain or injury. Even if an ambulance is not needed, have any possible fracture checked immediately. See a doctor after every fall.",
+        "ru": "Если вам плохо, есть боль или возможна травма, срочно обратитесь к врачу. Даже если скорая не нужна, при подозрении на перелом немедленно пройдите осмотр. После любого падения обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "See a GP if"
+        },
+        {
+          "source": "falls",
+          "passage": "Get help from NHS 111 if"
+        },
+        {
+          "source": "fracture",
+          "passage": "Key facts"
+        }
+      ]
+    }
+  ]
+}

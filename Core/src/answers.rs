@@ -882,11 +882,12 @@ fn has_address(text: &str) -> bool {
 pub fn supports(question: &str, statement: &str, passages: Vec<Passage>) -> bool {
     let plain = |text: &str| clean(text).to_lowercase();
     let wanted = plain(statement);
+    // Some models leave out the last mark. The sentence of the passage must have it, so a heading or a question is no statement.
+    let is_open = !wanted.ends_with(['.', '!']);
     let written = keys(statement);
-    if !wanted.ends_with(['.', '!'])
-        || !keys(question)
-            .iter()
-            .any(|word| !LISTS.stop.contains(word) && best(word, &written, true) > 0.)
+    if !keys(question)
+        .iter()
+        .any(|word| !LISTS.stop.contains(word) && best(word, &written, true) > 0.)
         || has_address(statement)
         || is_about_health(statement)
         || addresses_a_model(statement)
@@ -912,7 +913,11 @@ pub fn supports(question: &str, statement: &str, passages: Vec<Passage>) -> bool
                     joined.push(' ');
                 }
                 joined.push_str(part);
-                joined == wanted
+                if is_open {
+                    joined.strip_suffix(['.', '!']) == Some(wanted.as_str())
+                } else {
+                    joined == wanted
+                }
             })
         })
     })
@@ -1171,6 +1176,32 @@ mod tests {
             assert!(!check(statement), "{statement}");
         }
         assert!(!supports(question, "The keeper lit the lamp.", Vec::new()));
+    }
+
+    #[test]
+    fn a_sentence_can_lose_only_its_last_mark() {
+        let question = "Is the stone bridge open for trucks?";
+        let source = || {
+            vec![passage(
+                "Bridge",
+                "The stone bridge is closed for trucks. Is the bridge open at night?",
+            )]
+        };
+        assert!(supports(
+            question,
+            "The stone bridge is closed for trucks",
+            source()
+        ));
+        for statement in [
+            "The stone bridge is closed",
+            "The stone bridge is closed for trucks,",
+            "Is the bridge open at night",
+            "The stone bridge is closed for trucks. Is the bridge open at night",
+        ] {
+            assert!(!supports(question, statement, source()), "{statement}");
+        }
+        let heading = vec![passage("Bridge", "The stone bridge")];
+        assert!(!supports(question, "The stone bridge", heading));
     }
 
     #[test]

@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "id": "pet-lost",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "petcdc": {
+      "title": "Be Prepared: Pet Safety in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+      "region": "US",
+      "published": "2024-04-09",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "lost": {
+      "title": "Lost and Found Pets",
+      "publisher": "NYC Health",
+      "region": "US",
+      "url": "https://www.nyc.gov/site/doh/services/lost-and-found-pets.page",
+      "checked": "2026-12-30",
+      "published": "2026-12-30",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Missing pet after a disaster",
+    "ru": "Питомец потерялся после бедствия"
+  },
+  "scope": {
+    "en": "A pet is missing after evacuation or a change of surroundings.",
+    "ru": "После эвакуации или смены обстановки животное пропало."
+  },
+  "terms": {
+    "en": "missing lost dog cat escaped shelter chip",
+    "ru": "потерялся пропал убежал кот собака найти питомца чип приют"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not go back into a burning building. Familiar smells and landmarks may have changed. Tell rescuers where you last saw the animal. Do not return to a disaster area until authorities permit it.",
+        "ru": "Не возвращайтесь в горящее здание. Привычные запахи и ориентиры могли измениться. Скажите спасателям, где видели животное в последний раз. Возвращайтесь в зону бедствия только с разрешения властей."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "After an emergency"
+        },
+        {
+          "source": "plan",
+          "passage": "Stay outside"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Contact local animal shelters, animal control and veterinary clinics. Give a recent photo, identifying features, last location and a number where you can be reached.",
+        "ru": "Свяжитесь с местными приютами, службой по работе с животными и ветклиниками. Передайте свежее фото, приметы, последнее известное место и доступный номер телефона."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "After an emergency, lost pets"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report the loss to the microchip registry and update your number. Prepare proof of ownership and vaccination. When you find the pet, stay back and get trained help if the animal is fearful or aggressive or if handling is unsafe. Only if safe, secure the pet with a carrier or leash.",
+        "ru": "Сообщите о потере в реестр чипов и обновите свой номер. Подготовьте документы о владении и прививках. Когда найдёте питомца, держитесь на расстоянии и позовите специалистов, если животное напугано, агрессивно или к нему опасно подходить. Только если это безопасно, поместите питомца в переноску или возьмите на поводок."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Identification and microchips"
+        },
+        {
+          "source": "lost",
+          "passage": "Do not handle or restrain a fearful or aggressive dog or cat"
+        }
+      ]
+    }
+  ]
+}

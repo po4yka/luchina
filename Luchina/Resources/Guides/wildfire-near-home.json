@@ -1,13 +1,85 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "wildfire-near-home",
   "version": 1,
   "urgency": "immediate",
   "medical": true,
   "symbol": "tree.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
+    "cal": {
+      "title": "Go Evacuation Guide",
+      "publisher": "California Department of Forestry and Fire Protection (CAL FIRE)",
+      "url": "https://www.readyforwildfire.org/prepare-for-wildfire/go-evacuation-guide/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "go": {
+      "title": "Get Ready to Go",
+      "publisher": "California Department of Forestry and Fire Protection (CAL FIRE)",
+      "url": "https://www.fire.ca.gov/prepare/get-ready-to-go",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "call": {
+      "title": "Frequently Asked Questions",
+      "publisher": "US National 911 Program",
+      "url": "https://www.911.gov/calling-911/frequently-asked-questions/",
+      "region": "US",
+      "published": "2023-03-08",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "uc": {
+      "title": "What To Do When Trapped By Wildfire",
+      "publisher": "University of California Agriculture and Natural Resources",
+      "url": "https://ucanr.edu/program/uc-anr-fire-network/what-do-when-trapped-wildfire",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "smoke": {
+      "title": "Safety Guidelines: Wildfires and Wildfire Smoke",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cfa": {
+      "title": "Last resort options",
+      "publisher": "Country Fire Authority, Victoria",
+      "url": "https://www.cfa.vic.gov.au/fire-safety/your-fire-plan/last-resort-options",
+      "region": "AU",
+      "published": "2026-09-17",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "uscar": {
+      "title": "Vehicle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/vehicle-fires/",
+      "region": "US",
+      "published": "2023-03-22",
+      "checked": "2026-12-30",
+      "license": "US public domain"
+    },
     "readyfire": {
       "title": "Wildfires",
       "publisher": "US Ready.gov",
@@ -17,41 +89,14 @@
       "checked": "2026-12-27",
       "license": "US public domain"
     },
-    "ucanr": {
-      "title": "What To Do When Trapped By Wildfire",
-      "publisher": "University of California Agriculture and Natural Resources",
-      "url": "https://ucanr.edu/program/uc-anr-fire-network/what-do-when-trapped-wildfire",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "gedis": {
       "title": "Natural Disasters",
       "publisher": "Emergency Response Center 112",
       "url": "https://112.gov.ge/?lang=en&page_id=7897",
       "region": "GE",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Text in our own words."
-    },
-    "carfire": {
-      "title": "Last resort options",
-      "publisher": "Country Fire Authority",
-      "url": "https://www.cfa.vic.gov.au/fire-safety/your-fire-plan/last-resort-options",
-      "region": "AU",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
-    },
-    "smokeair": {
-      "title": "Wildfires and Indoor Air Quality",
-      "publisher": "US EPA",
-      "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
-      "region": "US",
-      "published": "2026-12-17",
-      "checked": "2026-12-29",
-      "license": "US public domain"
     },
     "sl": {
       "title": "Wildfires",
@@ -68,6 +113,15 @@
       "url": "https://www.cfs.sa.gov.au/plan-prepare/during-a-fire-what-to-do/during-a-bushfire-checklist/",
       "region": "AU",
       "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Text in our own words."
+    },
+    "bc": {
+      "title": "FireSmart Manual",
+      "publisher": "Government of British Columbia",
+      "url": "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/emergency-preparedness-response-recovery/embc/preparedbc/homeowner-firesmart.pdf#page=9",
+      "region": "CA",
+      "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. Text in our own words."
     },
@@ -80,22 +134,13 @@
       "checked": "2026-12-29",
       "license": "Facts only. Text in our own words."
     },
-    "bc": {
-      "title": "FireSmart Manual",
-      "publisher": "Government of British Columbia",
-      "url": "https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/emergency-preparedness-response-recovery/embc/preparedbc/homeowner-firesmart.pdf#page=9",
-      "region": "CA",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
-    },
     "cleanup": {
       "title": "Safety Guidelines: After a Wildfire",
       "publisher": "US CDC",
       "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-after-a-wildfire.html",
       "region": "US",
       "published": "2026-08-24",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Text in our own words."
     },
     "park": {
@@ -112,9 +157,45 @@
       "publisher": "US CDC, NIOSH",
       "url": "https://www.cdc.gov/niosh/bulletin/2023/wildfire-smoke.html",
       "region": "US",
+      "published": "2023-06-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "road": {
+      "title": "Fire Safety on the Road",
+      "publisher": "Township of Zorra Fire and Emergency Services",
+      "url": "https://www.zorra.ca/media/1l1nwjl4/zorra-now-spring-2024-web_revised.pdf#page=4",
+      "region": "CA",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. Text in our own words."
+      "license": "Facts only, in our own words."
+    },
+    "wui": {
+      "title": "After a WUI fire",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/wui/outreach/after-wui-fire.html",
+      "region": "US",
+      "published": "2022-10-04",
+      "checked": "2026-12-30",
+      "license": "US public domain"
+    },
+    "abq": {
+      "title": "After the Fire Information",
+      "publisher": "Albuquerque Fire Rescue",
+      "url": "https://www.cabq.gov/fire/safety-information/home-safety/after-the-fire-information",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "air": {
+      "title": "Wildfires and Indoor Air Quality (IAQ)",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
+      "region": "US",
+      "published": "2026-12-17",
+      "checked": "2026-12-30",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -135,6 +216,18 @@
       "unit": "count",
       "source": "sa",
       "quote": "has two exits"
+    },
+    "metres": {
+      "amount": 30,
+      "unit": "metre",
+      "source": "road",
+      "quote": "stay at least 30 metres (100 feet away)"
+    },
+    "distance": {
+      "amount": 100,
+      "unit": "foot",
+      "source": "uscar",
+      "quote": "Move everyone at least 100 feet from the burning vehicle"
     }
   },
   "title": {
@@ -142,81 +235,268 @@
     "ru": "Природный пожар рядом с домом"
   },
   "scope": {
-    "en": "For a fire in a forest or grass that comes near your home. If there is only smoke, use the card “Wildfire smoke”.",
-    "ru": "Для пожара в лесу, поле или степи, который подходит к дому. Если рядом только дым, откройте карточку «Дым от природного пожара»."
+    "en": "When a forest or grass fire threatens your home.",
+    "ru": "Если к дому приближается лесной или степной пожар."
   },
   "terms": {
-    "en": "wildfire forest fire grass fire evacuation flames near house village burning",
-    "ru": "лесной пожар горит лес горит трава огонь подходит к дому посёлок поселок эвакуация пал степь"
+    "en": "wildfire forest fire grass fire bushfire flames approaching home village field evacuation order near house burning",
+    "ru": "горит лес горит трава лесной степной пожар огонь подошёл к дому село посёлок поселок поле пал эвакуация приказ уезжать подходит степь"
   },
   "steps": [
     {
       "text": {
-        "en": "Leave early while your route is safe if fire could threaten you or block your exit. Evacuate immediately when ordered. Do not delay for belongings. If cut off, call emergency services, give your location and take shelter now.",
-        "ru": "Если огонь угрожает вам или может отрезать путь, уходите заранее, пока безопасно. По приказу об эвакуации уходите сразу. Не задерживайтесь ради вещей. Если путь отрезан, вызовите помощь, укажите место и немедленно укройтесь."
+        "en": "Fire threatens you or your exit? Leave now by a safe route. Do not wait for orders or delay for pets or belongings. Ordered to leave? Go now by a safe route. Cut off? Take cover and call now. Give your location.\nBuilding burning? Get everyone out by a safe exit. Call outside. Report missing people. Stay out. Trapped inside it? Shut the door and call now.\nCar burning? Stop safely. Switch off the engine. Get everyone at least {metres} metres ({distance} feet) away, clear of traffic. Call now. Never return, fight the fire or open the hood or trunk.",
+        "ru": "Огонь угрожает вам или пути отхода? Сразу уходите безопасным путём. Не ждите приказа и не задерживайтесь ради животных или вещей. Велели эвакуироваться? Сразу уходите безопасным путём. Путь отрезан? Укройтесь и сразу звоните. Назовите место.\nЗдание горит? Сразу выведите всех безопасным путём. Звоните снаружи. Скажите, кого не хватает. Не возвращайтесь. Не выйти из горящего здания? Закройте дверь и сразу звоните.\nМашина горит? Безопасно остановитесь. Заглушите двигатель. Выведите всех минимум на {metres} метров ({distance} футов) от машины, подальше от движения. Сразу звоните. Не возвращайтесь, не тушите огонь, не открывайте капот и багажник."
       },
       "support": [
+        {
+          "source": "cal",
+          "passage": "When to evacuate during a wildfire, Evacuation steps and Tips if trapped"
+        },
+        {
+          "source": "go",
+          "passage": "When immediate evacuation is necessary"
+        },
+        {
+          "source": "call",
+          "passage": "What happens when you call?"
+        },
+        {
+          "source": "uc",
+          "passage": "Prepare Safe Zones"
+        },
+        {
+          "source": "uc",
+          "passage": "Protect Yourself, In A Vehicle or Outside"
+        },
         {
           "source": "readyfire",
           "passage": "Stay Safe During"
         },
         {
-          "source": "readyfire",
-          "passage": "Prepare for Wildfires"
-        },
-        {
-          "source": "readyfire",
-          "passage": "You may have to evacuate quickly due to a wildfire."
-        },
-        {
-          "source": "ucanr",
+          "source": "uc",
           "passage": "Early evacuation"
         },
         {
-          "source": "gedis",
-          "passage": "Forest fire"
+          "source": "escape",
+          "passage": "If you discover a fire, If you cannot escape and Never go back inside"
         },
         {
-          "source": "sl",
-          "passage": "If trapped"
+          "source": "uscar",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "road",
+          "passage": "Fire Safety on the Road, steps three and four"
         }
       ],
-      "links": [
-        "evacuation",
-        "wildfire-outdoors",
-        "wildfire-smoke"
-      ],
-      "shortcuts": [
+      "choices": [
         {
-          "step": 2,
           "label": {
-            "en": "Trapped in a building",
-            "ru": "В здании без выхода"
-          }
+            "en": "On a safe route",
+            "ru": "Есть безопасный путь"
+          },
+          "step": 2
         },
         {
-          "step": 4,
           "label": {
-            "en": "Trapped in a car",
-            "ru": "Огонь отрезал путь из машины"
-          }
+            "en": "Building on fire, or cut off in or near a safe building",
+            "ru": "Здание горит либо путь отрезан, но есть укрытие в здании"
+          },
+          "step": 3
         },
         {
-          "step": 5,
           "label": {
-            "en": "No shelter",
-            "ru": "Нет укрытия"
-          }
+            "en": "Cut off in a car",
+            "ru": "Путь отрезан, мы в машине"
+          },
+          "step": 4
         },
         {
-          "step": 8,
+          "label": {
+            "en": "Cut off on foot",
+            "ru": "Путь отрезан, мы пешком"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "Smoke only, no fire threat or evacuation notice",
+            "ru": "Только дым, нет угрозы огня и указания об эвакуации"
+          },
+          "guide": "wildfire-smoke"
+        },
+        {
+          "step": 6,
           "label": {
             "en": "Before fire season",
             "ru": "До сезона пожаров"
           }
         },
         {
-          "step": 10,
+          "step": 7,
+          "label": {
+            "en": "Returning home",
+            "ru": "Возвращение домой"
+          }
+        }
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "In Georgia, call immediately near a forest fire without delaying escape. Give your location. If fire threatens you or your exit, leave now by a safe route. Move quickly away from the flames and out of the path of the fire. Follow emergency directions. Do not wait for orders or delay for pets or belongings. Ordered to leave? Go now by a safe route. Cut off? Take cover and call now. Give your location.\nBuilding burning? Get everyone out by a safe exit. Call outside. Report missing people. Stay out. Trapped inside it? Shut the door and call now.\nCar burning? Stop safely. Switch off the engine. Get everyone at least {metres} metres ({distance} feet) away, clear of traffic. Call now. Never return, fight the fire or open the hood or trunk.",
+            "ru": "В Грузии при близком лесном пожаре сразу звоните, не задерживая выход. Назовите место. Если огонь угрожает вам или пути отхода, сразу уходите безопасным путём. Быстро уходите от пламени и с пути распространения огня. Следуйте указаниям спасателей. Не ждите приказа и не задерживайтесь ради животных или вещей. Велели эвакуироваться? Сразу уходите безопасным путём. Путь отрезан? Укройтесь и сразу звоните. Назовите место.\nЗдание горит? Сразу выведите всех безопасным путём. Звоните снаружи. Скажите, кого не хватает. Не возвращайтесь. Не выйти из горящего здания? Закройте дверь и сразу звоните.\nМашина горит? Безопасно остановитесь. Заглушите двигатель. Выведите всех минимум на {metres} метров ({distance} футов) от машины, подальше от движения. Сразу звоните. Не возвращайтесь, не тушите огонь, не открывайте капот и багажник."
+          },
+          "support": [
+            {
+              "source": "gedis",
+              "passage": "If you happen to be nearby forest fire"
+            },
+            {
+              "source": "cal",
+              "passage": "When to evacuate during a wildfire and Tips if trapped"
+            },
+            {
+              "source": "go",
+              "passage": "When immediate evacuation is necessary"
+            },
+            {
+              "source": "call",
+              "passage": "What happens when you call?"
+            },
+            {
+              "source": "escape",
+              "passage": "If you discover a fire, If you cannot escape and Never go back inside"
+            },
+            {
+              "source": "uscar",
+              "passage": "If your vehicle catches fire"
+            },
+            {
+              "source": "road",
+              "passage": "Fire Safety on the Road, steps three and four"
+            }
+          ]
+        }
+      },
+      "links": [
+        "evacuation",
+        "wildfire-outdoors"
+      ]
+    },
+    {
+      "text": {
+        "en": "Only before the building catches fire and without delaying evacuation, take pets and your kit. If time permits, wear long sleeves, trousers, sturdy shoes and head, face and eye protection.\nIf you can evacuate safely, follow the route that emergency services give you. Listen to local alerts by radio or phone. Check which shelters are open and which take pets. Keep your phone charged without delaying your departure. Do not return until officials say it is safe. Get medical help after breathing smoke.",
+        "ru": "Пока здание не горит, берите животных и тревожный чемоданчик, только если это не задержит выход. Если успеваете, наденьте длинные брюки, одежду с длинными рукавами и прочную обувь. Защитите голову, лицо и глаза.\nЕсли можно безопасно эвакуироваться, следуйте по маршруту, который укажут экстренные службы. Следите за местными оповещениями по радио или телефону. Уточните, какие пункты размещения открыты и куда принимают с животными. Поддерживайте заряд телефона, но не откладывайте выезд ради зарядки. Не возвращайтесь без разрешения властей. После вдыхания дыма обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "cal",
+          "passage": "Evacuation steps, What to do if the power goes out and Following evacuation orders"
+        },
+        {
+          "source": "smoke",
+          "passage": "Protect pets and other animals"
+        },
+        {
+          "source": "ut",
+          "passage": "Keep mobile phones charged"
+        },
+        {
+          "source": "sl",
+          "passage": "Public shelters"
+        },
+        {
+          "source": "cal",
+          "passage": "Tips if trapped"
+        },
+        {
+          "source": "go",
+          "passage": "When immediate evacuation is necessary, protective clothes, kit and pets"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire, do not stop for belongings"
+        },
+        {
+          "source": "escape",
+          "passage": "After you have escaped, medical attention after smoke inhalation"
+        }
+      ],
+      "links": [
+        "evacuation",
+        "after-fire"
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "Only before the building catches fire and without delaying evacuation, take pets and your kit. If time permits, wear long sleeves, trousers, sturdy shoes and head, face and eye protection.\nIn Georgia, follow the safe route set by emergency services. Once clear of the fire zone, tell local people and emergency services where the fire is, its size and what is burning. Monitor local alerts by radio or phone. Check open shelters and which take pets. Keep your phone charged without delaying departure. Return only with official clearance. Get medical help after breathing smoke.",
+            "ru": "Пока здание не горит, берите животных и тревожный чемоданчик, только если это не задержит выход. Если успеваете, наденьте длинные брюки, одежду с длинными рукавами и прочную обувь. Защитите голову, лицо и глаза.\nВ Грузии следуйте безопасным маршрутом, указанным экстренными службами. Выйдя из опасной зоны, сообщите местным жителям и экстренным службам, где пожар, каков его масштаб и что горит. Следите за оповещениями по радио или телефону. Уточните, какие пункты размещения открыты и куда принимают с животными. Не задерживайте выезд ради зарядки телефона. Возвращайтесь только с разрешения властей. После вдыхания дыма обратитесь за медицинской помощью."
+          },
+          "support": [
+            {
+              "source": "gedis",
+              "passage": "After leaving the fire zone"
+            },
+            {
+              "source": "cal",
+              "passage": "Evacuation steps, What to do if the power goes out and Following evacuation orders"
+            },
+            {
+              "source": "smoke",
+              "passage": "Protect pets and other animals"
+            },
+            {
+              "source": "ut",
+              "passage": "Keep mobile phones charged"
+            },
+            {
+              "source": "sl",
+              "passage": "Public shelters"
+            },
+            {
+              "source": "cal",
+              "passage": "Tips if trapped"
+            },
+            {
+              "source": "go",
+              "passage": "When immediate evacuation is necessary, protective clothes, kit and pets"
+            },
+            {
+              "source": "escape",
+              "passage": "If you discover a fire, do not stop for belongings"
+            },
+            {
+              "source": "escape",
+              "passage": "After you have escaped, medical attention after smoke inhalation"
+            }
+          ]
+        }
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Building on fire, or cut off in or near a safe building",
+            "ru": "Здание горит либо путь отрезан, но есть укрытие в здании"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "Cut off in a car",
+            "ru": "Путь отрезан, мы в машине"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Cut off on foot",
+            "ru": "Путь отрезан, мы пешком"
+          },
+          "step": 5
+        },
+        {
+          "step": 7,
           "label": {
             "en": "Returning home",
             "ru": "Возвращение домой"
@@ -226,143 +506,209 @@
     },
     {
       "text": {
-        "en": "If cut off, shelter in the strongest building available. Call for help, give your location and turn lights on. Shut doors and windows. If possible, seal edges with wet towels. Stay low on the side away from the fire. If possible, choose a room with {exits} exits, one directly outdoors.",
-        "ru": "Если путь отрезан, укройтесь в самом прочном доступном здании. Вызовите помощь, назовите место и включите свет. Закройте двери и окна. Если можете, проложите щели мокрыми полотенцами. Держитесь ближе к полу на дальней от огня стороне. Если возможно, выберите комнату, где есть {exits} выхода, один прямо на улицу."
+        "en": "Building burning? Get everyone out by a safe exit now. Crawl low under smoke. Feel doors with the back of your hand. Keep warm doors shut. Take stairs, not lifts. Close doors behind you. Stay out. Reach already burnt ground if safe. Call from safety. Report missing people immediately.\nTrapped in a burning building? Shelter away from flames in a room with a window if possible. Shut the door. Call now. Block gaps. Signal at the window. On upper floors, do not jump. Wait there for rescue.\nSafe building? Gather everyone and call now. Give your exact location. Close windows and doors without locking. Stay low away from flames, windows and outer walls. Prefer a room with {exits} exits, one directly outside. If safe, leave lights on and seal gaps with wet towels. Put out only tiny spot fires and only if safe with a clear escape route. Stay inside while safe until the fire passes.\nAfterwards check for spot fires and warm doors. If safe, reach flame-free ground. Avoid fallen wires, unstable trees and loose rocks. Call the emergency number if you need medical help and cannot leave. Get medical help after breathing smoke.",
+        "ru": "Здание горит? Сразу выведите всех безопасным путём. В дыму ползите низко. Проверяйте двери тыльной стороной кисти. Тёплые двери не открывайте. Идите по лестнице, не на лифте. Закрывайте за собой двери. Не возвращайтесь. Если безопасно, выйдите туда, где огонь уже прошёл. Звоните из безопасного места. Сразу скажите, кого не хватает.\nВыход из горящего здания отрезан? Укройтесь вдали от огня в комнате, по возможности с окном. Закройте дверь. Сразу вызовите помощь. Заделайте щели. Подайте знак у окна. На верхних этажах ждите спасателей, не прыгайте.\nЗдание безопасно? Соберите всех, сразу вызовите спасателей и назовите точное место. Закройте окна и двери, не запирая. Держитесь ниже, дальше от огня, окон и наружных стен. Лучше выбрать комнату, где есть {exits} выхода, один прямо наружу. Если безопасно, оставьте свет включённым и закройте щели мокрыми полотенцами. Тушите лишь совсем маленькие очаги, только если это безопасно и путь для отхода свободен. Пока огонь не прошёл, оставайтесь внутри, если там безопасно.\nКогда огонь пройдёт, проверьте, нет ли очагов тления. Проверьте двери, как описано выше. Если безопасно, выйдите туда, где нет пламени. Избегайте упавших проводов, неустойчивых деревьев и камней. Если нужна медицинская помощь и вы не можете уйти, звоните в экстренную службу. После вдыхания дыма обратитесь за медицинской помощью."
       },
       "support": [
         {
-          "source": "readyfire",
-          "passage": "If trapped, call 9-1-1"
+          "source": "uc",
+          "passage": "Prepare Safe Zones and Protect Yourself"
         },
         {
-          "source": "ucanr",
-          "passage": "Shut all windows and doors"
+          "source": "cal",
+          "passage": "Tips if trapped"
         },
         {
-          "source": "ucanr",
-          "passage": "head outside to an area with no flames for safety"
+          "source": "cfa",
+          "passage": "Car and In the open"
         },
         {
-          "source": "ucanr",
-          "passage": "select an area that will not burn"
+          "source": "call",
+          "passage": "What happens when you call?"
         },
         {
-          "source": "ucanr",
-          "passage": "Stay low to keep cool and avoid smoke inhalation"
+          "source": "escape",
+          "passage": "If you discover a fire and If you can’t escape"
         },
         {
-          "source": "ucanr",
-          "passage": "Move to the end of the house farthest from the fire front"
+          "source": "sa",
+          "passage": "Surviving if you get caught in a building and If your house catches fire"
         },
         {
           "source": "sl",
           "passage": "If trapped"
         },
         {
-          "source": "sa",
-          "passage": "Sheltering during a bushfire"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Stay inside while the fire passes: it can be much hotter outside. When the fire has passed, or if the building catches fire, use a safe exit to reach burnt or bare ground without flames.",
-        "ru": "Пока огонь проходит, не выходите: снаружи может быть намного жарче. Когда огонь пройдёт или если загорится здание, выйдите безопасным путём на выгоревшую или голую землю, где нет пламени."
-      },
-      "support": [
-        {
-          "source": "ucanr",
-          "passage": "head outside to an area with no flames for safety"
+          "source": "uc",
+          "passage": "Protect Yourself, Near Your Home"
         },
         {
-          "source": "sa",
-          "passage": "If your house catches fire"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Trapped in a car with no safer shelter? If possible, park off the road on clear ground away from trees and grass. Close windows and outside air vents. Turn on headlights and hazard lights. Get below the windows under a wool blanket. Stay inside until the fire passes.",
-        "ru": "Огонь отрезал путь, безопаснее укрыться негде? По возможности остановитесь вне дороги на участке без деревьев и травы. Закройте окна и перекройте приток воздуха с улицы. Включите фары и аварийную сигнализацию. Опуститесь ниже окон, укройтесь шерстяным одеялом. Оставайтесь в машине, пока огонь не пройдёт."
-      },
-      "support": [
-        {
-          "source": "carfire",
-          "passage": "Taking shelter in a car"
+          "source": "escape",
+          "passage": "If you live in a flat or maisonette, If you’re escaping through smoke and Never go back inside"
         },
         {
-          "source": "ucanr",
-          "passage": "Trapped in a vehicle"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Trapped on foot without shelter? Find an area without vegetation or a depression on level ground. Lie face down and cover your body.",
-        "ru": "Если вы пешком, путь отрезан и укрытия нет, найдите участок без растительности или углубление на ровной местности. Лягте лицом вниз и укройте тело."
-      },
-      "support": [
-        {
-          "source": "park",
-          "passage": "If trapped while on foot"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "A well-fitting N{mask} respirator helps filter smoke particles. It does not make it safe to stay near flames. With smoke alone, if safe, close windows and doors. If it gets too hot or smoky, move to a cooler place with cleaner air.",
-        "ru": "Плотно прилегающий респиратор N{mask} помогает задержать частицы дыма. Он не делает пребывание рядом с пламенем безопасным. Если есть только дым и оставаться безопасно, закройте окна и двери. Если слишком жарко или дымно, перейдите туда, где прохладнее и воздух чище."
-      },
-      "support": [
-        {
-          "source": "readyfire",
-          "passage": "Stay Safe During"
+          "source": "uc",
+          "passage": "Protect Yourself, Near Your Home and Assess Hazards After Fire Front Has Passed"
         },
         {
-          "source": "smokeair",
-          "passage": "Keeping indoor air clean during wildfires"
+          "source": "escape",
+          "passage": "If you discover a fire and Never go back inside, report missing people"
         },
         {
-          "source": "niosh",
-          "passage": "Respirators for wildfire smoke"
+          "source": "escape",
+          "passage": "After you have escaped, medical attention after smoke inhalation"
         }
       ],
       "links": [
-        "wildfire-smoke"
+        "wildfire-trapped"
       ],
-      "speech": {
-        "en": "A well-fitting N {mask} respirator helps filter smoke particles. It does not make it safe to stay near flames. With smoke alone, if safe, close windows and doors. If it gets too hot or smoky, move to a cooler place with cleaner air.",
-        "ru": "Плотно прилегающий респиратор эн {mask} помогает задержать частицы дыма. Он не делает пребывание рядом с пламенем безопасным. Если есть только дым и оставаться безопасно, закройте окна и двери. Если слишком жарко или дымно, перейдите туда, где прохладнее и воздух чище."
-      }
-    },
-    {
-      "text": {
-        "en": "Follow the emergency messages, and learn where the public shelters are open. Charge your phone.",
-        "ru": "Следите за экстренными сообщениями и узнайте, где открыты пункты временного размещения. Зарядите телефон."
-      },
-      "support": [
+      "choices": [
         {
-          "source": "readyfire",
-          "passage": "Stay Safe During"
+          "step": 4,
+          "label": {
+            "en": "Outside and cut off in a car",
+            "ru": "Мы снаружи в машине, путь отрезан"
+          }
         },
         {
-          "source": "readyfire",
-          "passage": "Keep your cell phone charged"
-        },
-        {
-          "source": "ut",
-          "passage": "Keep mobile phones charged"
-        },
-        {
-          "source": "sl",
-          "passage": "Public shelters"
+          "step": 5,
+          "label": {
+            "en": "Outside and cut off on foot",
+            "ru": "Мы снаружи без машины, путь отрезан"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Before fire season, remove dry leaves, branches and rubbish. Store firewood at least {zone} metres from the house. Check that the garden hose reaches all sides.",
-        "ru": "До сезона пожаров уберите сухую листву, ветки и мусор. Дрова храните не ближе {zone} метров от дома. Проверьте, достаёт ли садовый шланг до всех сторон дома."
+        "en": "Car burning? Stop safely. Switch off the engine. Get everyone at least {metres} metres ({distance} feet) away, clear of traffic. Call now. Never return, fight the fire or open the hood or trunk.\nUse a safe, sturdy building only if safely reachable. Last resort — a nonburning car safely reachable on ground clear of vegetation. Park clear of vegetation, preferably off-road. Switch off engine, fans and air conditioning. Turn on headlights and hazard lights. Shut windows and vents. Lie on the floor under a dry wool blanket or natural-fibre coat. Avoid hot metal. No shelter? Lie face down and cover up in a large clearing away from flames.\nCall immediately from shelter. Give your location. Report any move or new fire.\nSafe building? Shut windows and doors without locking. Stay low away from windows and outer walls. Watch for embers and fire inside.\nBuilding burning? Check doors with the back of your hand. Keep warm doors shut. Leave now by a safe exit. Crawl under smoke. Take stairs, not lifts. Shut doors behind you. Stay out. Reach already burnt ground if safe. Call from safety. Report anyone missing.\nTrapped? Choose a room with a window away from flames. Shut the door. Call now. Block gaps. Signal at the window. On upper floors, do not jump. Wait there for rescue.\nStay sheltered while safe until the fire passes. Then avoid fallen wires, unstable trees and loose rocks. Call the emergency number if you need medical help and cannot leave.",
+        "ru": "Машина горит? Безопасно остановитесь. Заглушите двигатель. Сразу выведите всех минимум на {metres} метров ({distance} футов) от машины, подальше от движения. Сразу звоните. Не возвращайтесь, не тушите машину, не открывайте капот или багажник.\nЕсли путь безопасен, укройтесь в прочном здании без огня. Крайняя мера — негорящая машина на участке без растительности, если до неё можно добраться без риска. Остановитесь вдали от растительности, по возможности вне дороги. Заглушите двигатель, выключите вентиляторы и кондиционер. Включите фары и аварийную сигнализацию. Закройте окна и приток воздуха. Лягте на пол под сухое шерстяное одеяло или куртку из натуральной ткани. Не касайтесь горячего металла. Укрытия нет? Лягте лицом вниз на большом участке без растительности вдали от огня и накройтесь.\nУкрывшись, сразу звоните. Назовите место. Сообщайте о смене места и новом пожаре.\nЗдание безопасно? Закройте окна и двери, не запирая. Держитесь ниже, вдали от окон и наружных стен. Следите, нет ли внутри тлеющих углей или огня.\nЗдание горит? Проверяйте двери тыльной стороной кисти. Тёплые двери не открывайте. Сразу идите к безопасному выходу. В дыму ползите низко. Идите по лестнице, не на лифте. Закрывайте за собой двери. Не возвращайтесь. Если безопасно, выйдите туда, где огонь уже прошёл. Звоните из безопасного места. Скажите, кого не хватает.\nВыход отрезан? Укройтесь в комнате с окном вдали от огня. Закройте дверь. Сразу звоните. Заделайте щели. Подайте знак у окна. На верхних этажах ждите спасателей, не прыгайте.\nПока огонь не прошёл, оставайтесь в укрытии, если там безопасно. Затем избегайте упавших проводов, неустойчивых деревьев и камней. Если нужна медицинская помощь и вы не можете уйти, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "uc",
+          "passage": "Prepare Safe Zones and Protect Yourself, vehicle floor, natural fibres and hot metal"
+        },
+        {
+          "source": "cal",
+          "passage": "Tips if trapped"
+        },
+        {
+          "source": "cfa",
+          "passage": "Car, last resort, engine and fans off, lights on, wool blanket and In the open"
+        },
+        {
+          "source": "call",
+          "passage": "What happens when you call?"
+        },
+        {
+          "source": "uscar",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "road",
+          "passage": "Fire Safety on the Road, steps one to four"
+        },
+        {
+          "source": "sa",
+          "passage": "Surviving if you get caught in a building and If you are caught in a car, engine and air conditioning off as the front approaches"
+        },
+        {
+          "source": "uc",
+          "passage": "Protect Yourself, Near Your Home and Assess Hazards After Fire Front Has Passed"
+        },
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke, check doors"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire and If you cannot escape"
+        },
+        {
+          "source": "escape",
+          "passage": "If you live in a flat or maisonette and Never go back inside"
+        },
+        {
+          "source": "sa",
+          "passage": "If your home catches fire, move outside to burnt ground"
+        }
+      ],
+      "end": true,
+      "links": [
+        "wildfire-trapped",
+        "vehicle-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a safe, sturdy building only if safely reachable. Last resort — a nonburning car safely reachable on ground clear of vegetation. Switch off engine, fans and air conditioning. Shut windows and vents. Turn on headlights and hazard lights. Lie on the floor under a dry wool blanket or natural-fibre coat. Avoid hot metal.\nNeither safely reachable? Move as far from flames as possible to a large bare area or a depression on level ground. Lie face down and stay covered until the fire passes. Call now.\nCar burning? Get everyone at least {metres} metres ({distance} feet) away now, clear of traffic. Call now. Never return, fight the fire or open the hood or trunk. Seek shelter again.\nCall immediately from shelter. Give your location. Report any move or new fire.\nSafe building? Shut windows and doors without locking. Stay low away from windows and outer walls. Watch for embers and fire inside.\nBuilding burning? Check doors with the back of your hand. Keep warm doors shut. Leave now by a safe exit. Crawl under smoke. Take stairs, not lifts. Shut doors behind you. Stay out. Reach already burnt ground if safe. Call from safety. Report anyone missing.\nTrapped? Choose a room with a window away from flames. Shut the door. Call now. Block gaps. Signal at the window. On upper floors, do not jump. Wait there for rescue.\nStay sheltered while safe until the fire passes. Then avoid fallen wires, unstable trees and loose rocks. Call the emergency number if you need medical help and cannot leave.",
+        "ru": "Если путь безопасен, укройтесь в прочном здании без огня. Крайняя мера — негорящая машина на участке без растительности, если до неё можно добраться без риска. Заглушите двигатель, выключите вентиляторы и кондиционер. Закройте окна и приток воздуха. Включите фары и аварийную сигнализацию. Лягте на пол под сухое шерстяное одеяло или куртку из натуральной ткани. Не касайтесь горячего металла.\nДо укрытия не добраться без риска? Отойдите как можно дальше от пламени на большой участок голой земли или в углубление на ровном месте. Лягте лицом вниз, накройтесь и оставайтесь так, пока огонь не пройдёт. Сразу звоните.\nМашина горит? Сразу выведите всех минимум на {metres} метров ({distance} футов) от машины, подальше от движения. Сразу звоните. Не возвращайтесь, не тушите машину, не открывайте капот или багажник. Снова ищите укрытие.\nУкрывшись, сразу звоните. Назовите место. Сообщайте о смене места и новом пожаре.\nЗдание безопасно? Закройте окна и двери, не запирая. Держитесь ниже, вдали от окон и наружных стен. Следите, нет ли внутри тлеющих углей или огня.\nЗдание горит? Проверяйте двери тыльной стороной кисти. Тёплые двери не открывайте. Сразу идите к безопасному выходу. В дыму ползите низко. Идите по лестнице, не на лифте. Закрывайте за собой двери. Не возвращайтесь. Если безопасно, выйдите туда, где огонь уже прошёл. Звоните из безопасного места. Скажите, кого не хватает.\nВыход отрезан? Укройтесь в комнате с окном вдали от огня. Закройте дверь. Сразу звоните. Заделайте щели. Подайте знак у окна. На верхних этажах ждите спасателей, не прыгайте.\nПока огонь не прошёл, оставайтесь в укрытии, если там безопасно. Затем избегайте упавших проводов, неустойчивых деревьев и камней. Если нужна медицинская помощь и вы не можете уйти, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "uc",
+          "passage": "Prepare Safe Zones and Protect Yourself, vehicle floor, natural fibres and hot metal"
+        },
+        {
+          "source": "cal",
+          "passage": "Tips if trapped"
+        },
+        {
+          "source": "cfa",
+          "passage": "Car, last resort, engine and fans off, lights on, wool blanket and In the open"
+        },
+        {
+          "source": "call",
+          "passage": "What happens when you call?"
+        },
+        {
+          "source": "park",
+          "passage": "If trapped while on foot"
+        },
+        {
+          "source": "sa",
+          "passage": "Surviving if you get caught in a building and If you are caught in a car, engine and air conditioning off as the front approaches"
+        },
+        {
+          "source": "uc",
+          "passage": "Protect Yourself, Near Your Home and Assess Hazards After Fire Front Has Passed"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire, If you cannot escape and Never go back inside"
+        },
+        {
+          "source": "uscar",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke, check doors"
+        },
+        {
+          "source": "road",
+          "passage": "Fire Safety on the Road, steps three and four"
+        },
+        {
+          "source": "escape",
+          "passage": "If you live in a flat or maisonette and Never go back inside"
+        },
+        {
+          "source": "sa",
+          "passage": "If your home catches fire, move outside to burnt ground"
+        }
+      ],
+      "end": true,
+      "links": [
+        "wildfire-trapped",
+        "wildfire-outdoors"
+      ]
+    },
+    {
+      "text": {
+        "en": "Before fire season, remove dry leaves, branches and rubbish. In the Canadian FireSmart example, store firewood at least {zone} metres from the house and avoid sites downhill from it. Check that a garden hose reaches all sides. Choose escape routes and a destination. Pack an emergency bag. Practise leaving with your household and pets.",
+        "ru": "До сезона пожаров уберите сухие листья, ветки и мусор. В канадском примере FireSmart дрова хранят не ближе {zone} метров от дома. Место ниже дома по склону не подходит. Проверьте, достаёт ли садовый шланг до всех стен. Выберите пути выезда и место назначения. Подготовьте тревожный чемоданчик. Потренируйтесь выезжать с семьёй и животными."
       },
       "support": [
         {
@@ -372,64 +718,58 @@
         {
           "source": "bc",
           "passage": "FireSmart your home, fire wood"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Also before the fire season, learn your ways out and decide where you will go. Prepare an emergency bag. Practise with your family and pets.",
-        "ru": "До пожароопасного сезона также узнайте пути эвакуации и решите, куда отправитесь. Соберите тревожный чемоданчик. Потренируйтесь вместе с семьёй и животными."
-      },
-      "support": [
-        {
-          "source": "readyfire",
-          "passage": "Prepare for Wildfires"
         },
         {
           "source": "ut",
           "passage": "Evacuation plan"
         }
+      ],
+      "end": true,
+      "links": [
+        "wildfire-preparation",
+        "go-bag"
       ]
     },
     {
       "text": {
-        "en": "Return only with official clearance. Treat downed wires as live. Stay away from hot ash and embers. Heat under the surface can burn you or start a new fire.",
-        "ru": "Возвращайтесь с разрешения властей. Считайте упавшие провода под напряжением. Избегайте горячей золы и тлеющих углей. Под поверхностью может сохраняться жар, опасный ожогом и новым пожаром."
+        "en": "Return only in daylight after officials say it is safe. Stay out of damaged sites. Treat fallen wires as live. Do not turn utilities back on yourself. Tap water may be unsafe to drink. Avoid hot ash and embers. Hidden heat in debris can burn you or restart a fire.\nKeep children, older adults and people with heart or lung disease out of cleanup work. Clean only where officials allow it. Wear goggles, long sleeves, trousers, gloves, shoes, socks and a snug NIOSH-approved N{mask} respirator. Use a damp cloth for a light layer of cold ash on hard surfaces. Do not sweep dry ash.",
+        "ru": "Возвращайтесь только днём с разрешения властей. Не заходите на повреждённые участки. Считайте упавшие провода под напряжением. Не включайте электричество, газ и воду самостоятельно. Водопроводная вода может быть непригодна для питья. Избегайте горячей золы и углей. В обломках может сохраняться незаметный жар. Он грозит ожогом или новым пожаром.\nДетям, пожилым и людям с болезнями сердца или лёгких нельзя участвовать в уборке. Убирайте только там, где это разрешили власти. Наденьте защитные очки, одежду с длинными рукавами, брюки, перчатки, обувь, носки и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Тонкий слой остывшей золы на твёрдой поверхности снимите влажной тряпкой. Не подметайте сухую золу."
       },
       "support": [
-        {
-          "source": "readyfire",
-          "passage": "Returning Home After a Wildfire"
-        },
-        {
-          "source": "ucanr",
-          "passage": "Stay clear of electrical wires on the ground - consider them energized"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "For ash cleanup wear goggles, long sleeves, trousers, work gloves, thick-soled shoes and a snug NIOSH-approved N{mask} respirator. Dampen debris to limit dust.",
-        "ru": "Для уборки золы наденьте защитные очки, одежду с длинными рукавами, брюки, рабочие перчатки, обувь на толстой подошве и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Смочите обломки, чтобы уменьшить пыль."
-      },
-      "support": [
-        {
-          "source": "readyfire",
-          "passage": "Returning Home After a Wildfire"
-        },
         {
           "source": "cleanup",
-          "passage": "Protect yourself from ash"
+          "passage": "Key points, Protect yourself from ash and Be careful around damaged buildings or structures"
+        },
+        {
+          "source": "uc",
+          "passage": "Assess Hazards After Fire Front Has Passed"
+        },
+        {
+          "source": "wui",
+          "passage": "What do communities need to do after a wildland urban interface fire?"
+        },
+        {
+          "source": "abq",
+          "passage": "Cautions!"
+        },
+        {
+          "source": "air",
+          "passage": "After the smoke clears, cleaning up ash"
         },
         {
           "source": "niosh",
           "passage": "Respirators for wildfire smoke"
+        },
+        {
+          "source": "wui",
+          "passage": "Water may not be safe to drink"
         }
       ],
-      "speech": {
-        "en": "For ash cleanup wear goggles, long sleeves, trousers, work gloves, thick-soled shoes and a snug NIOSH-approved N {mask} respirator. Dampen debris to limit dust.",
-        "ru": "Для уборки золы наденьте защитные очки, одежду с длинными рукавами, брюки, рабочие перчатки, обувь на толстой подошве и плотно прилегающий респиратор эн {mask} с одобрением NIOSH. Смочите обломки, чтобы уменьшить пыль."
-      }
+      "end": true,
+      "links": [
+        "after-fire",
+        "wildfire-smoke"
+      ]
     }
   ]
 }

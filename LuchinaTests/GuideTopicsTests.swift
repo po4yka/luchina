@@ -7,6 +7,16 @@ import UIKit
 private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
 
 @Suite struct GuideTopicsTests {
+    @Test func familyCoverage() {
+        let groups = GuideTopics.membership.filter { $0.value.contains(.family) }
+        #expect(groups.count == 45)
+        #expect(groups.values.filter { $0.contains(.pet) }.count == 12)
+        #expect(groups["sudden-confusion"]?.contains(.older) == true)
+        #expect(groups["infant-feeding"]?.contains(.noPower) == true)
+        #expect(groups["child-support"]?.contains(.disability) == true)
+        #expect(GuideTopics.membership["older-fall"]?.contains(.injuries) == true)
+    }
+
     @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         for language in AppLanguage.guideLanguages {
@@ -43,6 +53,8 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
             "spiked-drink", "staying-safe-at-home", "unsafe-at-home-child", "violence-at-home-now",
         ])
         #expect(index[.violence].allSatisfy { $0.discreet })
+        #expect(Set(index[.fire].map(\.id)) == GuideTopics.fireIDs)
+        #expect(index[.fire].count == 18)
         #expect(index[.injuries].count == 34)
         #expect(index[.injuries].contains { $0.id == "severe-bleeding" })
         #expect(index[.injuries].contains { $0.id == "marine-sting" })
@@ -151,6 +163,10 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         #expect(library.withdrawals.contains("missing-child", 1))
         let corrected = try #require(library.guides.first { $0.id == "missing-child" })
         #expect(corrected.version > 1)
+        #expect(GuideSearch(app, library: library).find("пропал ребёнок").first?.id == corrected.id)
+        let recall = Data(#"{"format":1,"withdrawn":[{"id":"missing-child","versions":[1,\#(corrected.version)]}]}"#.utf8)
+        let revoked = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: recall)
+        #expect(GuideSearch(app, library: revoked).find("пропал ребёнок").first?.id == SearchTerms.call)
         let locked = GuideLibrary(files: appFiles, withdrawals: list)
         #expect(GuideSearch(app, library: locked).find("пропал ребёнок").first?.id == SearchTerms.call)
     }

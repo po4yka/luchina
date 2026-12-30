@@ -62,6 +62,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case fuelBasket, stoveService, ashLid
     case wildfireLeave, wildfireLights, smokeRoom, shelterBulletin, clearLot
     case wildfireDrill, buriedHeat, wetRubble
+    case stopDropRoll, sealDoor, windowSignal, panExit, ovenClosed, packExit, vehicleExit, recirculation
     case spillExit, spreadBlocks, shardWrap, beadLift, absorbentPatch
     case wasteLayers, airAfterSpill
     case innerShelter, coverThenMove, dustyCoat, washAfterDust, shelterWait
@@ -365,6 +366,9 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ("Wildfire near home", [
             .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot, .wildfireDrill,
             .buriedHeat, .wetRubble,
+        ]),
+        ("Fire and smoke", [
+            .stopDropRoll, .sealDoor, .windowSignal, .panExit, .ovenClosed, .packExit, .vehicleExit, .recirculation,
         ]),
         ("Mercury spill", [
             .spillExit, .spreadBlocks, .shardWrap, .beadLift, .absorbentPatch, .wasteLayers,
@@ -690,7 +694,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    // A study can illustrate only part of a step. Keep the gallery order when two share a step.
+    // A study can illustrate only part of a step. Keep the gallery order when several studies share a step.
     private static let studiesByGuide: [String: [Int: [Self]]] = {
         var index: [String: [Int: [Self]]] = [:]
         for scene in allCases {
@@ -933,6 +937,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wildfireDrill: "point.topleft.down.to.point.bottomright.curvepath"
         case .buriedHeat: "tree"
         case .wetRubble: "tshirt"
+        case .stopDropRoll: "flame"
+        case .sealDoor: "door.left.hand.closed"
+        case .windowSignal: "flashlight.on.fill"
+        case .panExit: "frying.pan"
+        case .ovenClosed: "oven"
+        case .packExit: "battery.25"
+        case .vehicleExit: "car.fill"
+        case .recirculation: "arrow.triangle.2.circlepath"
         case .spillExit: "door.left.hand.open"
         case .spreadBlocks: "nosign"
         case .shardWrap: "hand.raised.fill"
@@ -1412,6 +1424,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wildfireDrill: app.text("Two practice routes", table: "Visualizations")
         case .buriedHeat: app.text("Heat below ground", table: "Visualizations")
         case .wetRubble: app.text("Clothing and dust", table: "Visualizations")
+        case .stopDropRoll: app.text("Stop, drop and roll", table: "Visualizations")
+        case .sealDoor: app.text("Seal the door gap", table: "Visualizations")
+        case .windowSignal: app.text("Signal at a window", table: "Visualizations")
+        case .panExit: app.text("Leave the pan in place", table: "Visualizations")
+        case .ovenClosed: app.text("Closed oven door", table: "Visualizations")
+        case .packExit: app.text("Move away from the battery", table: "Visualizations")
+        case .vehicleExit: app.text("Away from the car and traffic", table: "Visualizations")
+        case .recirculation: app.text("Air recirculation", table: "Visualizations")
         case .spillExit: app.text("Clear of the spill", table: "Visualizations")
         case .spreadBlocks: app.text("How mercury spreads", table: "Visualizations")
         case .shardWrap: app.text("Glass in a towel", table: "Visualizations")
@@ -1903,12 +1923,20 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .ashLid: app.text("Ash enters the metal container before the lid meets the rim.", table: "Visualizations")
         case .wildfireLeave: app.text("Both departures start at once, even with the bag out of reach.", table: "Visualizations")
         case .wildfireLights: app.text("The caller stays in the closed building and gives the exact location. Lights mark the house.", table: "Visualizations")
-        case .smokeRoom: app.text("Staying inside applies to smoke alone without an order to leave.", table: "Visualizations")
+        case .smokeRoom: app.text("An air cleaner runs in the closed room. An evacuation order means leave now.", table: "Visualizations")
         case .shelterBulletin: app.text("The cable connects independently of the shelter notice.", table: "Visualizations")
         case .clearLot: app.text("The marks start at the wall. The hose unwinds from the reel and reaches all four corners.", table: "Visualizations")
         case .wildfireDrill: app.text("Both practice routes lead the household and pet to one place.", table: "Visualizations")
         case .buriedHeat: app.text("Heat can remain below the surface even after permission to return.", table: "Visualizations")
-        case .wetRubble: app.text("The clothing is in place before the water reaches the debris.", table: "Visualizations")
+        case .wetRubble: app.text("A damp cloth wipes a light layer of cold ash from a hard surface.", table: "Visualizations")
+        case .stopDropRoll: app.text("The person stops, covers the face, lies down and rolls until the flames go out.", table: "Visualizations")
+        case .sealDoor: app.text("The door closes before the towel covers the gap at the bottom.", table: "Visualizations")
+        case .windowSignal: app.text("The light moves behind the closed window to signal for help.", table: "Visualizations")
+        case .panExit: app.text("The person leaves. The burning pan stays on the stove. Do not add water.", table: "Visualizations")
+        case .ovenClosed: app.text("The person leaves with the oven door still closed.", table: "Visualizations")
+        case .packExit: app.text("The person leaves without touching or carrying the burning battery.", table: "Visualizations")
+        case .vehicleExit: app.text("After getting out, both people move away from the car and traffic. Distances are not to scale.", table: "Visualizations")
+        case .recirculation: app.text("The outside air intake closes. Indoor air circulates inside the room.", table: "Visualizations")
         case .spillExit: app.text("The family and pet leave without crossing the beads.", table: "Visualizations")
         case .spreadBlocks: app.text("Bars mark four things to avoid. The beads stay still.", table: "Visualizations")
         case .shardWrap: app.text("Gloved hands fold the paper around the glass before it enters the bag.", table: "Visualizations")
@@ -2386,6 +2414,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wildfireDrill: drawing.wildfireDrill(t, alternate: alternate)
         case .buriedHeat: drawing.buriedHeat(t, alternate: alternate)
         case .wetRubble: drawing.wetRubble(t)
+        case .stopDropRoll: drawing.stopDropRoll(t)
+        case .sealDoor: drawing.sealDoor(t)
+        case .windowSignal: drawing.windowSignal(t)
+        case .panExit: drawing.panExit(t)
+        case .ovenClosed: drawing.ovenClosed(t)
+        case .packExit: drawing.packExit(t)
+        case .vehicleExit: drawing.vehicleExit(t)
+        case .recirculation: drawing.recirculation(t)
         case .spillExit: drawing.spillExit(t)
         case .spreadBlocks: drawing.spreadBlocks(t)
         case .shardWrap: drawing.shardWrap(t)

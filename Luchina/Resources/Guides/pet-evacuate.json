@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "id": "pet-evacuate",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "petcdc": {
+      "title": "Be Prepared: Pet Safety in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+      "region": "US",
+      "published": "2024-04-09",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Evacuate with a pet now",
+    "ru": "Эвакуация с питомцем прямо сейчас"
+  },
+  "scope": {
+    "en": "Leaving with a dog or cat.",
+    "ru": "Вы уходите с собакой или кошкой."
+  },
+  "terms": {
+    "en": "evacuate now cat dog carrier escape fire",
+    "ru": "эвакуация уходить срочно пожар переноска кот собака поводок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Fire in the building? Get out now. Stay out and call the fire service immediately. Tell firefighters where the pet may be. Never go back for a pet.",
+        "ru": "Пожар в здании? Немедленно выходите. Оставайтесь снаружи и сразу вызывайте пожарных. Скажите им, где может быть питомец. Не возвращайтесь за ним."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Get out and stay out"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For other evacuations, including wildfires, take pets with you if safe. Use a carrier or leash. Do not leave an animal chained outdoors. Take the pet kit if there is time.",
+        "ru": "При другой эвакуации, в том числе при лесном пожаре, если это безопасно, возьмите питомца с собой. Используйте переноску или поводок. Не оставляйте животное на привязи на улице. Если есть время, возьмите его набор."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "During an emergency"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Secure pets in the vehicle with a carrier or suitable harness. If you need transport, contact your designated helper or local emergency management office.",
+        "ru": "В машине закрепите переноску или используйте подходящую шлейку для перевозки. Если нужен транспорт, обратитесь к тому, с кем договорились, или к местной службе эвакуации."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Make a plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check whether the shelter accepts pets. If it does not, contact friends outside the area, animal boarding facilities, veterinary clinics or pet-friendly hotels. Rules may differ for service animals.",
+        "ru": "Уточните, принимают ли животных в пункте размещения. Если нет, свяжитесь со знакомыми вне опасной зоны, передержкой, ветклиникой или гостиницей, куда пускают с животными. Для животных-помощников правила могут отличаться."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Evacuation centres"
+        }
+      ]
+    }
+  ]
+}

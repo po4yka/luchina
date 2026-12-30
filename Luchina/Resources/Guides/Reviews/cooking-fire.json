@@ -1,5 +1,5 @@
 {
-  "content": "b371d07e3d500ff9",
+  "content": "51dcb9f24ccf423a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -22,7 +22,7 @@
         },
         {
           "text": "Step 1, both, high: The card permits readers to tackle a very small pan fire despite the Home Office instruction not to tackle a pan fire themselves. West Sussex, USFA and Fire Kills support intervention under different conditions, so the sources conflict on this point. Home Office, What to do if a pan catches fire, says not to tackle it. West Sussex, If a pan catches fire, and USFA permit covering it. The card keeps the covering, only for a very small fire with a clear way out and a cover at hand, and says that leaving is safest.",
-          "resolution": "No change. The sources differ: the Home Office says not to tackle a pan fire, while West Sussex Fire and Rescue, the US Fire Administration and Fire Kills allow covering or tackling it in limited conditions. Step 1 says that leaving is safest and tells the reader to leave if not sure; step 6 allows a cover only for a very small fire with a clear way out and without a search for the cover; step 7 says to leave if the fire does not go out at once. The narrow exception follows the fire service page that is specific to pan fires."
+          "resolution": "Removed the exception for a small pan fire. The card follows the Home Office, What to do if a pan catches fire. The reader does not have to approach the pan or try to put out the fire. West Sussex and USFA describe an option, not a requirement."
         },
         {
           "text": "Step 1, 4, both, 1 high, 2 medium: The cover step did not repeat the clear way out or the cover at hand, and the baking sheet was unclear.",
@@ -123,7 +123,7 @@
         },
         {
           "text": "Step 1, 6, both, 2 high: Home Office forbids tackling a pan fire; West Sussex and USFA permit covering it. Same decision as before and of the owner (choice 4). The card keeps the narrow exception.",
-          "resolution": "No change. The sources differ: the Home Office says not to tackle a pan fire, while West Sussex Fire and Rescue, the US Fire Administration and Fire Kills allow covering or tackling it in limited conditions. Step 1 says that leaving is safest and tells the reader to leave if not sure; step 6 allows a cover only for a very small fire with a clear way out and without a search for the cover; step 7 says to leave if the fire does not go out at once. The narrow exception follows the fire service page that is specific to pan fires."
+          "resolution": "Removed the exception for a small pan fire. The card follows the Home Office, What to do if a pan catches fire. The reader does not have to approach the pan or try to put out the fire. West Sussex and USFA describe an option, not a requirement."
         },
         {
           "text": "Step 1, both, high: The condition for staying can be read as allowing anyone who can safely cut the power to stay, regardless of the size of the fire or whether the escape route is clear. The wording also fails to associate each permitted action explicitly with the corresponding type of fire.",
@@ -184,7 +184,7 @@
         },
         {
           "text": "Step 6, both, high: The instruction to cover a burning pan conflicts with the Home Office instruction not to tackle a pan fire yourself. West Sussex and the US Fire Administration support covering the pan, and Fire Kills permits tackling a very small fire with a clear escape route. Home Office against West Sussex and USFA; owner choice keeps the narrow exception.",
-          "resolution": "No change. The sources differ: the Home Office says not to tackle a pan fire, while West Sussex Fire and Rescue, the US Fire Administration and Fire Kills allow covering or tackling it in limited conditions. Step 1 says that leaving is safest and tells the reader to leave if not sure; step 6 allows a cover only for a very small fire with a clear way out and without a search for the cover; step 7 says to leave if the fire does not go out at once. The narrow exception follows the fire service page that is specific to pan fires."
+          "resolution": "Removed the exception for a small pan fire. The card follows the Home Office, What to do if a pan catches fire. The reader does not have to approach the pan or try to put out the fire. West Sussex and USFA describe an option, not a requirement."
         },
         {
           "text": "Step 7, both, low: The card introduces an immediate deadline for a covered pan fire to go out. The passages do not specify how quickly covering a pan must extinguish the fire.",
@@ -213,7 +213,7 @@
       "findings": [
         {
           "text": "Step 1, 6, both, 2 high: To fight a small pan fire or not Home Office against West Sussex and USFA; the owner choice keeps the narrow exception.",
-          "resolution": "No change. The sources differ: the Home Office says not to tackle a pan fire, while West Sussex Fire and Rescue, the US Fire Administration and Fire Kills allow covering or tackling it in limited conditions. Step 1 says that leaving is safest and tells the reader to leave if not sure; step 6 allows a cover only for a very small fire with a clear way out and without a search for the cover; step 7 says to leave if the fire does not go out at once. The narrow exception follows the fire service page that is specific to pan fires."
+          "resolution": "Removed the exception for a small pan fire. The card follows the Home Office, What to do if a pan catches fire. The reader does not have to approach the pan or try to put out the fire. West Sussex and USFA describe an option, not a requirement."
         },
         {
           "text": "Step 1, both, high: The two alternatives for staying are not tied to the type of fire. A reader could stay beside a burning electrical appliance simply because a pan lid is available, or beside a burning pan simply because the power can be cut.",
@@ -239,6 +239,355 @@
         {
           "text": "Step 1, both, low: Uncertain: 'either have a cover for the pan at hand or can safely cut the power' lets a reader with a burning pan and no cover stay just because the heat can be turned off, which does not put out burning oil. The Russian says 'прибор' (appliance) for the second option, but the English does not limit it to an electrical appliance.",
           "resolution": "No change, left out on purpose. The step keeps the narrow exception that the owner accepted, and in doubt the reader leaves."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0c8cf2ead1354b44",
+      "findings": [
+        {
+          "text": "Step 1 scope: The excerpts cover pans and chip pans but do not explicitly cover standalone deep-fat fryers. Source support for that extension is missing. Narrow the scope or supply fryer-specific evidence.",
+          "resolution": "The scope now specifies burning oil in a deep fryer. Health Canada supports no water, evacuation and the call. The guide follows the safer Home Office evacuation rule and omits extinguishing methods. The hob control applies only to a pan on the hob."
+        },
+        {
+          "text": "Step 1 RU: The warning prohibits reaching over flames rather than over the pan. Kitchen L54 prohibits leaning over the pan to reach controls, even where flames are not directly underneath. Correct the Russian condition.",
+          "resolution": "Russian now prohibits reaching over the pan to turn off the hob, as in West Sussex kitchen advice."
+        },
+        {
+          "text": "Step 1: Omits precautions against smoke exposure and opening dangerous doors. Homefire L298–300 and fires require staying low, checking doors and avoiding warm doors or those leaking smoke. Add these precautions before evacuation.",
+          "resolution": "Both languages now specify crawling low, checking doors and handles before opening and using another exit for heat or smoke, as in Fire Kills, the Home Office and Ready.gov."
+        },
+        {
+          "text": "Step 1: Omits the prohibition on using lifts during evacuation. Escape L53 and high L97 require using stairs. Add this instruction.",
+          "resolution": "Both languages now specify stairs, no lifts and closing doors behind evacuees on the way out, as in Fire Kills."
+        },
+        {
+          "text": "Step 2: Medical advice covers smoke but omits fume inhalation. Nidirect L197–202 includes both and warns that symptoms may be delayed. Include fumes and delayed symptoms in both languages.",
+          "resolution": "The outside branch now covers both smoke and fumes and warns of delayed symptoms, as in nidirect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "89c04a54fe25db2d",
+      "findings": [
+        {
+          "text": "Step 1: Checking every door before evacuating can delay escape. Per fires and high L93, alert everyone immediately and check only doors on the escape route before opening them.",
+          "resolution": "The first step now calls for an immediate fire warning and checks only a door on the escape route before opening it, as in Scottish Fire and Rescue and Ready.gov."
+        },
+        {
+          "text": "Step 1: A cool door can still conceal fire or heavy smoke. Per fires, open it slowly and be ready to close it immediately.",
+          "resolution": "Added the Ready.gov instruction to open a checked door slowly and be ready to shut it immediately."
+        },
+        {
+          "text": "Step 1: Getting everyone out without an exception for unreachable people can encourage unsafe rescue attempts. Per fires, leave if you cannot reach someone safely and report their location.",
+          "resolution": "Step one now says to leave if a person is not safely reachable and tell the operator who is inside and where, as in Ready.gov."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "39e20fe387371ac7",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The scope includes deep fryers, but the instruction to switch off the hob applies only to stovetop fires and could divert users toward unrelated controls. Health Canada L113–115 gives separate fryer guidance. Restrict the hob instruction explicitly to stovetop fires and direct fryer users to safety and an immediate emergency call.",
+          "resolution": "Only a fire in a pan on the hob now triggers the conditional hob control. For a fryer the guide goes directly from the oil precautions to alerting others, escaping and calling, as in Health Canada and the Home Office."
+        },
+        {
+          "text": "Step 1 (EN/RU): The long spoken sequence delays the emergency call instruction, especially for trapped users. Fire Kills L58–62 and Scottish Fire and Rescue L117 require prompt action. Keep the oil-fire warnings first, then give immediate escape and call instructions before detailed route guidance.",
+          "resolution": "The call conditions now immediately follow the first escape instruction, before detailed door and route checks. The trapped person calls at once, as in Scottish Fire and Rescue. The person who escapes calls from outside, as in Fire Kills. The opening retains the warm-door and smoke warning. A separate local choice covers the detailed check before opening a door."
+        },
+        {
+          "text": "Step 3 (EN/RU): The trapped branch ends without medical advice for smoke exposure. Nidirect L197–202 warns that symptoms can be delayed. Tell users to obtain medical attention after inhaling smoke or fumes, even without immediate symptoms.",
+          "resolution": "Added the nidirect warning to get medical help for smoke or fume inhalation even when symptoms have not yet appeared."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8b4d4e6b2084a6ca",
+      "findings": [
+        {
+          "text": "Step 1, both languages: The spoken scope, repeated scenario and hob-specific instructions delay the alarm and evacuation, especially for deep-fryer users. Fire Kills L58 and Health Canada L113 prioritize getting everyone to safety. Remove the repeated question and move the alarm and evacuation warning forward.",
+          "resolution": "Removed the repeated scenario. The immediate water and movement warnings now lead directly to the fire alert and escape before the optional hob control. The hob condition does not apply to the fryer, as in Health Canada and Fire Kills."
+        },
+        {
+          "text": "Steps 1 → 4: The closed-door branch ends without instructing evacuees to account for everyone and immediately report missing people. Fire Kills L77–85 requires both. Route readers to step 2 after escape or include these instructions in step 4.",
+          "resolution": "The closed-door branch now includes staying out, accounting for everyone and reporting missing people and possible locations to firefighters immediately, as in Fire Kills."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "582f0f64d13b23d0",
+      "findings": [
+        {
+          "text": "Step 1 has a particularly long spoken opening, including hob-specific instructions for deep-fryer users, before the emergency call and branch choices. Health Canada line 113 and Home Office lines 294–296 prioritize getting everyone to safety and calling promptly. Shorten the opening and move conditional escape details to the relevant branches.",
+          "resolution": "The first sentences give the immediate warning and escape action. Speech is optional and does not block the buttons. Retain the route precautions from Fire Kills because readers can leave before choosing a branch. The optional control applies only to a pan on the hob without risk or delay. It does not apply to a deep fryer."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "582f0f64d13b23d0",
+      "findings": [
+        {
+          "text": "Step 1: the scope includes a deep fryer, but the warning against moving names only the pan (Russian: \"посуду\"). A reader could try to carry a burning fryer out. Change to \"pan or fryer\" (Russian: \"посуду или фритюрницу\"). The kitchen excerpt supports not moving a pan; the fryer excerpt does not address moving a fryer.",
+          "resolution": "West Sussex covers a burning pan. Upper Macungie Township Fire & Rescue also warns against moving a fryer in use because hot oil can spill and ignite. Both languages now name the fryer explicitly."
+        },
+        {
+          "text": "Step 4: this long terminal step puts the outside actions ahead of the trapped actions, so a person facing a warm door with no other exit must read past irrelevant text before shelter and call instructions. Limit step 4 to the door check and replace its end with choices \"We are outside\" to step 2 and \"No safe exit\" to step 3 (escapeplan and fires excerpts).",
+          "resolution": "The door check now has separate choices for outside and no safe exit. Destinations must be forward, so the check is step 2 and the two existing outcomes are steps 3 and 4. Neither route requires reading the other outcome."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "56eddd7e6619bf42",
+      "findings": [
+        {
+          "text": "Step 1 packs about 80 English words into the immediate action, delaying smoke and escape-route guidance and access to the trapped branch. The Home Office and Fire Kills prioritize rapid evacuation. Shorten the opening and move casualty reporting details to the relevant branches.",
+          "resolution": "The first step is shorter and gives smoke, door and stair instructions immediately after the order to leave. Both outcomes cover reporting people left inside. The fire-specific warnings against moving the pan or fryer and using water remain first."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "56eddd7e6619bf42",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "06f2841dcbe70d6e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "06f2841dcbe70d6e",
+      "findings": [
+        {
+          "text": "Steps 1, 3 and 4, EN and RU: The guide gives no action if someone's clothes catch fire (stop, drop, roll, smother the flames), a realistic danger with burning oil. It is left to the optional clothes-on-fire link, so a person may run and worsen the burns. Source: homefire, \"What to do if your clothes catch fire\".",
+          "resolution": "The first instruction now distinguishes the pan or fryer from burning clothing. Before moving away it gives the stop, drop, face protection and roll action from the Home Office and US Fire Administration. The clothing link remains for further help."
+        },
+        {
+          "text": "Steps 3 and 4, EN and RU: Burn injuries get no first aid or medical-help instruction; only smoke and fumes do. Burns are left to an optional link, which step 4 does not even offer. Serious oil burns could go untreated. nidirect, \"When to get medical attention\", supports seeking care. Cooling the burn is not in the supplied passages (evidence gap).",
+          "resolution": "Both outcomes now ask the reader to report burns, start cooling the skin with cool running water once safe and obtain medical help. The no-water warning applies to the fire. The treatment section of nidirect covers cooling. Both outcomes also link to the burns guide."
+        },
+        {
+          "text": "Step 1, EN and RU: The heat-off instruction names only the hob (RU \"Конфорку\"), although the guide also covers deep fryers. A user with a plug-in fryer is not told to switch its heat off when that is safe and quick, so it may keep heating the oil. Sources: homefire, \"Turn off the heat if it's safe to do so\"; kitchen, chip pan fire.",
+          "resolution": "The Home Office and West Sussex passages refer specifically to pans. Health Canada covers an actual deep fryer fire but does not instruct the reader to operate a burning electric fryer. The control instruction is now explicitly conditional on a pan on the hob. For an electric fryer the guide keeps the no-water and no-movement warnings, escape and emergency call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fd51925c2c8113fa",
+      "findings": [
+        {
+          "text": "Step 1: The long opening leaves the emergency call until after escape details and optional heat shutdown. Per homefire, high and fryer, move the outside-or-trapped call instruction alongside evacuation and shorten the initial emergency sequence.",
+          "resolution": "The emergency call is now adjacent to the order to leave and before optional shutdown or route details. The short warning for clothes on fire stays before movement."
+        },
+        {
+          "text": "Step 1: The cited roll excerpt is missing. Homefire supports stopping, dropping and rolling but does not establish the face-covering instruction. Supply the US Fire Administration passage to verify the added action.",
+          "resolution": "The US Fire Administration pictograph text explicitly covers the face with the hands. The cited passage was absent from the earlier review packet and is now included."
+        },
+        {
+          "text": "Steps 3 and 4: Both terminal branches prescribe cooling burns under running water, but the supplied nidirect excerpt covers medical referral only. Supply the cited treatment passage and specify the supported cooling duration so readers know how long to continue.",
+          "resolution": "Both routes now give a duration. The NHS specifies 20 minutes and St John Ambulance also recommends at least 20 minutes. This follows the NHS source used in the burns guide. The Northern Ireland page says 30 minutes and is used for referral, not the duration. The new packet identifies both passages."
+        },
+        {
+          "text": "Steps 3 and 4: Generic medical help understates the emergency department referral specified by nidirect for large or deep burns, white or charred skin and blistering at specified sites. State the urgent referral criteria in both terminal branches.",
+          "resolution": "Both outcomes now call for an ambulance for burns requiring emergency care, including the size, depth, colour and blistering criteria from nidirect and affected areas from the NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fd51925c2c8113fa",
+      "findings": [
+        {
+          "text": "Step 1, RU: 'Стойте' for 'Stop' can be read as 'stand', which muddles the clothes-on-fire action and may keep the person upright. Use 'Остановитесь, лягте на пол…' (homefire, 'clothes catch fire').",
+          "resolution": "The Russian action now explicitly says to stop moving, lie down, cover the face and roll until the flames go out."
+        },
+        {
+          "text": "Step 1, order: turning off the heat comes after 'Leave now', the whole escape route and 'Do not fight the fire'. A reader who has started leaving could go back to the burning pan. Place the conditional heat-off before 'Leave now', or add 'only on your way out; never go back' (homefire, kitchen).",
+          "resolution": "The conditional hob action is now restricted to the way out. It must not delay escape or require reaching over the pan."
+        },
+        {
+          "text": "Steps 3 and 4, cooling burns: no duration is given, so cooling may stop after a few seconds. Step 3 also puts it after the headcount reports. Say to cool at once when safe and for how long (normally at least 20 minutes). The cited nidirect 'Treating burns and scalds' passage is not supplied, so the cooling advice and any duration need a source.",
+          "resolution": "Cooling now precedes the headcount on the outside route. The NHS time is stated in both outcomes, with the exact passage added to the evidence. The longer time on nidirect is documented separately."
+        },
+        {
+          "text": "Step 4: 'start cooling burned skin under cool running water' may send a trapped person out of the closed room to find a tap. Add 'only with water already in the room; do not leave the room for it' (escapeplan, keep the door closed).",
+          "resolution": "Step 4 explicitly prohibits leaving the room to get water. It limits cooling to materials already in the room and includes the NHS alternatives of cool bottled water or a wet towel."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c87c04197950e634",
+      "findings": [
+        {
+          "text": "Step 1: The lengthy opening delays access to escape and trapped-person branches. Homefire and escape prioritize rapid evacuation. Retain immediate fire prohibitions, burning-clothing action, evacuation and calling instructions, and move secondary details into branches.",
+          "resolution": "The fire warning, burning-clothing action, evacuation and emergency call are already first. The alternatives are available without waiting for speech. Retain the short restrictions on heat shutdown and unsafe exits because some readers will go directly outside and would skip later route checks."
+        },
+        {
+          "text": "Step 3: The 20-minute cooling instruction precedes counting everyone and reporting missing people or pets. Escape and fires require immediate reporting. Account for everyone and report missing people and pets before or concurrently with cooling.",
+          "resolution": "Step 3 now reports known missing or trapped people and pets in the first call. The count and immediate updates must not delay first aid and precede the timed cooling instruction."
+        },
+        {
+          "text": "Steps 3–4: Serious-burn ambulance instructions come after 20 minutes of cooling, risking delayed dispatch. NHS specifies immediate emergency action. Request appropriate emergency care during the initial call and cool without delaying it.",
+          "resolution": "Both routes give the emergency call and urgent ambulance indications before the timed cooling instruction. The casualty check and CPR take priority over cooling."
+        },
+        {
+          "text": "Steps 3–4: The supplied cooling durations conflict. NHS specifies 20 minutes and nidirect specifies 30. Reconcile the discrepancy and explicitly establish which protocol governs the displayed duration.",
+          "resolution": "The source for the cooling value is the NHS, which gives 20 minutes in its treatment section. This is the same protocol as the burns guide. The 30-minute Northern Ireland treatment passage is a different protocol. Only its emergency department referral section is cited for this instruction."
+        },
+        {
+          "text": "Steps 3–4: The blanket ambulance instruction includes blistered limbs and white, charred or hand-sized-plus burns. Nidirect specifies emergency-department assessment for these criteria, without a blanket ambulance requirement. Distinguish the supported emergency-department and emergency-call indications.",
+          "resolution": "The NHS emergency call criteria are separate from the additional nidirect criteria for emergency department assessment. The latter no longer mandate an ambulance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c87c04197950e634",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (both end the guide): there is no instruction for a casualty who is unresponsive, not breathing normally or struggling to breathe after smoke or burns. 'Get medical help' and the burn-only ambulance criteria could delay an emergency call and CPR. Add an immediate ambulance request, a response and breathing check and CPR following the operator, placed before burn cooling. These excerpts lack a source for this, so one must be added.",
+          "resolution": "Both outcomes now give an ambulance call for trouble breathing or absent response, breathing assessment during the call and dispatcher-guided CPR for absent response plus abnormal breathing. They precede cooling. The emergency care and resuscitation sources are now included."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4644fc0b4b294349",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (both languages): The cited abls, pls and rcuk excerpts are missing. The CPR indications, treatment of gasping and applicability to children cannot be verified. Supply the relevant passages and verify the instructions against them.",
+          "resolution": "Checked the Resuscitation Council UK adult and paediatric basic life support passages on calling for no response, abnormal breathing, gasps and dispatcher assistance, and First Aid on cardiac arrest. These are the same sources as in smoke-inhalation."
+        },
+        {
+          "text": "Steps 3 and 4 (both languages): The cited eci excerpt is missing. Nidirect L197–202 identifies breathing difficulty after smoke exposure but does not establish the stated ambulance threshold. Supply the emergency triage passage to verify this advice.",
+          "resolution": "The NSW Emergency Care Institute smoke inhalation sheet lists difficulty breathing among the immediate ambulance criteria. The first review packet omitted this passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4644fc0b4b294349",
+      "findings": [
+        {
+          "text": "Steps 3 and 4, missing source (not a contradiction): the response check, breathing check, gasping warning and CPR instruction cite abls, pls and rcuk, and eci is also cited. None of those passages is supplied. Provide the excerpts so this life-critical advice can be verified.",
+          "resolution": "Checked the Resuscitation Council UK adult and paediatric basic life support passages on calling for no response, abnormal breathing, gasps and dispatcher assistance, and First Aid on cardiac arrest. These are the same sources as in smoke-inhalation. The NSW Emergency Care Institute smoke inhalation sheet lists difficulty breathing among the immediate ambulance criteria. The first review packet omitted this passage."
+        },
+        {
+          "text": "Step 4 (EN and RU), condition: 'Once safe, check response' is undefined for someone who is trapped. The reader may postpone the breathing check, ambulance request and CPR until rescue. Say to check as soon as the door is shut and the room can be stayed in, without waiting for rescue. Apply the same clear condition to cooling burns.",
+          "resolution": "Help begins as soon as the room is safe enough. There is no wait for rescue or trip outside for water."
+        },
+        {
+          "text": "Step 4 (EN and RU), order: 'Without delaying first aid, seal door gaps and vents' puts the smoke barrier behind first aid, so smoke may keep entering while the casualty and rescuer are in the room. Say to shut and seal against smoke immediately, then give first aid (high, If you are trapped; fires, During a Fire).",
+          "resolution": "The trapped route calls for immediate sealing after the call. A helper can do it while the other person starts first aid. See high and fires."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e2b79183dd60b995",
+      "findings": [
+        {
+          "text": "Steps 1 → 3 and 1 → 4, including paths through step 2: The ambulance criteria omit hoarseness, prolonged coughing and confusion after smoke inhalation. eci, What to expect, requires an ambulance for each. Add these triggers in both languages.",
+          "resolution": "Both languages now include the full set of immediate ambulance signs in the NSW Emergency Care Institute smoke inhalation sheet."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e2b79183dd60b995",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ff6dd744e68dbd80",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (EN): 'Struggling to breathe' can exclude less pronounced breathing difficulty after smoke inhalation. NSW Health specifies difficulty breathing without a severity threshold. Use 'difficulty breathing' to match the source and Russian text.",
+          "resolution": "The English threshold is now any breathing difficulty, matching NSW and the Russian text."
+        },
+        {
+          "text": "Step 4 (EN/RU): Sealing gaps and signalling precede the responsiveness check even when the room is already safe for first aid. RCUK adult lines 79–84 and paediatric lines 329–332 require immediate assessment and ambulance escalation. Prioritize these during the emergency call and delegate sealing and signalling when possible.",
+          "resolution": "The safe response check now follows the emergency call and precedes the detailed sealing and signalling instructions, in line with RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ff6dd744e68dbd80",
+      "findings": [
+        {
+          "text": "Step 4 (edited; en, ru), routes 1 or 2→4: the reader is told to stay in a room and never jump, with no mention that a ground-floor or low window may be a way out. In a house where the kitchen fire blocks the door, people could stay inside despite a usable exit. The supplied UK Home Office text (homefire, escape blocked, L311-313) allows careful escape from a ground or first floor window by lowering yourself, not jumping. Step 4 does not cite that passage; add this conditional exception.",
+          "resolution": "Step 4 applies only without a safe exit. The route with a usable exit is step 2. The Home Office passage distinguishes lowering from jumping. The prohibition on jumping stands. Do not generalize a UK floor designation or a descent from height across regions."
         }
       ]
     }
