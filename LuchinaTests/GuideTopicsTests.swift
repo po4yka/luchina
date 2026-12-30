@@ -244,6 +244,7 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         #expect(shock.step == 6)
         for id in ["insect-sting", "marine-sting", "dislocation", "spider-scorpion"] {
             #expect(try guide(id).urgency == .immediate)
+            #expect(GuideLibrary.urgentOrder.contains(id))
         }
         let eye = try guide("eye-injury")
         #expect(eye.steps[0].timer == 3600)

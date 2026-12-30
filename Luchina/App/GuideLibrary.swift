@@ -266,7 +266,8 @@ struct GuideLibrary {
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
-        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "insect-sting", "spider-scorpion", "marine-sting",
+        "low-blood-sugar", "head-injury", "sudden-confusion", "dislocation",
         "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
