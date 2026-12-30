@@ -33,6 +33,17 @@ import UIKit
         }
     }
 
+    @Test(arguments: [AppLanguage.english, .russian])
+    func crisisGuideLinksToFirstAidInBothGuideLanguages(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let guides = GuideTopics(Guide.catalog(app, library: library))[.psychology]
+        let guide = try #require(guides.first { $0.id == "frozen-or-unresponsive" })
+        for (step, target) in [(2, "cpr-adult"), (4, "recovery-position")] {
+            #expect(guide.related(at: step, in: app, library: library).contains { $0.id == target })
+        }
+    }
+
     @Test func crisisGuidesProtectPrivacyAndKeepTheExistingViolenceNotice() {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let index = GuideTopics(Guide.catalog(AppLocale(language: .english, region: "001"), library: library))

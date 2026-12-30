@@ -188,8 +188,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     func crisisGuidesAndTheCallRespectAvailability(_ language: AppLanguage, _ questions: [String]) async throws {
         for (region, guide) in [("GE", SearchTerms.call), ("US", nil)] {
             let app = AppLocale(language: language, region: region)
-            let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-            for (library, expected) in [(hidden, guide), (everyGuide, "suicidal-thoughts")] {
+            for (library, expected) in [(appGuides, guide), (everyGuide, "suicidal-thoughts")] {
                 let result = try await ask(questions[0], app, books: [], library: library)
                 #expect(result.isUrgent && result.urgent?.id == expected, "\(questions[0]) \(region): \(result.urgent?.id ?? "")")
                 #expect(result.evidence.isEmpty)
