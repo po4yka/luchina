@@ -113,14 +113,17 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertTrue(any("guide.related.tourniquet").appears())
             // A large text size can put the shortcut above the visible rows of the list.
             let jump = any("guide.jump.4")
+            // A partly visible shortcut can be hittable while its centre is under the bar.
+            let top = app.navigationBars.firstMatch.frame.maxY
             for _ in 0 ..< 8 {
-                if jump.exists && jump.isHittable { break }
+                if jump.exists && jump.isHittable && jump.frame.midY > top { break }
                 app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).press(
                     forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65)),
                     withVelocity: .slow, thenHoldForDuration: 0.1)
             }
-            XCTAssertTrue(jump.exists)
-            tap(jump)
+            XCTAssertTrue(jump.exists && jump.isHittable, locale)
+            XCTAssertGreaterThan(jump.frame.midY, top, locale)
+            jump.tap()
             XCTAssertTrue(app.navigationBars[russian ? "Шаг 4 из 8" : "Step 4 of 8"].appears())
             XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
             app.terminate()
