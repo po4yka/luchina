@@ -1,5 +1,5 @@
 {
-  "content": "6188b8114513a689",
+  "content": "a1d28360dd1b1641",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -278,6 +278,68 @@
         {
           "text": "Step 1, EN and RU: 'start CPR now' has no safety condition, so a rescuer may begin it in smoke. Say to do it only where it is safe, in fresh air when possible (abls L76; pls L340).",
           "resolution": "Corrected. Step 1 requires safety before CPR and warns against entering smoke. See RCUK, Adult basic life support and Paediatric life support, initial safety checks."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6188b8114513a689",
+      "findings": [
+        {
+          "text": "Steps 2–4, EN/RU: CPR instructions omit compression rate and depth. Without optional guides, rescuers may deliver ineffective compressions. RCUK abls L119–129 and pls L363–370 specify 100–120/min, adult depth 5–6 cm and paediatric depth at least one-third of chest depth, with age-specific limits.",
+          "resolution": "The initial actions specify where to compress and how to hold an infant. The linked cpr-adult steps 4–5 and cpr-child steps 7–8 give rate, age-specific depth, limits, recoil and a rhythm cue with hand placement. The smoke guide does not repeat those two practical sequences in each branch. See RCUK adult lines 119–129 and paediatric lines 363–370."
+        },
+        {
+          "text": "Steps 2–4, EN/RU: No infant-specific compression technique is provided. Applying adult technique to an infant risks injury or ineffective compressions. RCUK pls L336 and L363–370 specify age-specific techniques, including two-thumb encircling compressions for infants.",
+          "resolution": "Corrected. Steps 2–4 now specify encircling the infant’s chest and pressing with both thumbs. See RCUK, PBLS in paediatric OHCA, Chest compressions."
+        },
+        {
+          "text": "Step 2, EN/RU: Rescue breaths have no instruction for failed chest rise or limit on unsuccessful attempts. Repeated attempts can delay compressions. RCUK abls L134–136, pls L358–361 and St John Ambulance sja L179–184 address failed ventilation and prompt resumption of compressions.",
+          "resolution": "Corrected. Step 2 limits rescue breaths after each compression set to two attempts and resumes compressions even without chest rise. Initial paediatric breaths remain separate. See St John Ambulance, How to do CPR, step 4, and RCUK, Rescue breaths."
+        },
+        {
+          "text": "Steps 3–4, EN/RU: The deterioration and trapped routes give five initial paediatric breaths but omit subsequent compression-to-breath ratios. Rescuers able to ventilate may omit further breaths or interrupt compressions excessively. RCUK pls L334 and L346 specify 30:2 or 15:2 for paediatric-trained rescuers.",
+          "resolution": "Steps 3 and 4 now give 30 compressions to 2 breaths, the 15 to 2 exception for rescuers trained in paediatric BLS helping a child, and continuous compressions for those who cannot ventilate or have no rescue-breath training for an adult. Detailed ventilation is in step 2 and the linked CPR guides. See RCUK, Rescue breaths and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3–4, EN/RU: Unlike step 2, these terminal routes omit the 10-second limit for checking an unresponsive child's breathing. A prolonged assessment can delay CPR. RCUK pls L343–345.",
+          "resolution": "Corrected. Steps 3 and 4 now limit the child breathing check to 10 seconds. See RCUK, PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 4, EN/RU: Blocking gaps and signalling precede assessment of responsiveness and breathing, even when the room is already safe enough to help. This can delay recognition of cardiac arrest and CPR. RCUK rcuk L76–77, abls L79–85 and pls L340–345.",
+          "resolution": "Corrected. Check responsiveness as soon as it is safe. Assign smoke protection and signalling to a helper when possible. A lone helper must not delay first aid. See RCUK, Structured first aid assessment, and Ready.gov, During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6188b8114513a689",
+      "findings": [
+        {
+          "text": "Step 3, en and ru: the CPR instructions give no compression-to-breath ratio (30:2, or 15:2 if trained in child CPR), no rescue-breath technique and no separate adult instruction. A rescuer able to give breaths may give a child 5 breaths and then compress with no further ventilation, or improvise for an adult. This route ends here, and the CPR links are optional, so a casualty who deteriorates gets incomplete CPR guidance. Sources: PLS L39 and L346; ABLS L133–136.",
+          "resolution": "Steps 3 and 4 now give 30 compressions to 2 breaths, the 15 to 2 exception for rescuers trained in paediatric BLS helping a child, and continuous compressions for those who cannot ventilate or have no rescue-breath training for an adult. Detailed ventilation is in step 2 and the linked CPR guides. See RCUK, Rescue breaths and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 4, en and ru: the trapped route has the same incomplete CPR: no ratio, no breath technique and no adult instruction on breaths. This matters most here because rescue may be delayed and the links cannot be relied on. Sources: PLS L39, L346 and L358–361; ABLS L133–136.",
+          "resolution": "Steps 3 and 4 now give 30 compressions to 2 breaths, the 15 to 2 exception for rescuers trained in paediatric BLS helping a child, and continuous compressions for those who cannot ventilate or have no rescue-breath training for an adult. Detailed ventilation is in step 2 and the linked CPR guides. See RCUK, Rescue breaths and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 2, 3 and 4, en and ru: compression depth and rate are missing (adult 5–6 cm, child at least one third of chest depth, 100–120 per minute). No infant or child hand technique is given either, such as two thumbs with the hands encircling an infant's chest. This risks shallow or slow CPR, or unsuitable force on an infant. Sources: ABLS L119–129; PLS L363–370.",
+          "resolution": "Corrected. Steps 2–4 now specify encircling the infant’s chest and pressing with both thumbs. See RCUK, PBLS in paediatric OHCA, Chest compressions. The initial actions specify where to compress and how to hold an infant. The linked cpr-adult steps 4–5 and cpr-child steps 7–8 give rate, age-specific depth, limits, recoil and a rhythm cue with hand placement. The smoke guide does not repeat those two practical sequences in each branch. See RCUK adult lines 119–129 and paediatric lines 363–370."
+        },
+        {
+          "text": "Step 2, en and ru: the breathing instructions do not say to resume compressions if breaths fail (after two attempts in the 30:2 cycle). A rescuer may keep trying to make the chest rise and leave long pauses in compressions. Sources: SJA L179–184; PLS L347.",
+          "resolution": "Corrected. Step 2 limits rescue breaths after each compression set to two attempts and resumes compressions even without chest rise. Initial paediatric breaths remain separate. See St John Ambulance, How to do CPR, step 4, and RCUK, Rescue breaths."
+        },
+        {
+          "text": "Step 2, en and ru: the AED advice omits paediatric mode, where available, for infants and children under 25 kg (about 8 years). A rescuer may leave an AED in adult mode for a small child. Source: PLS L371–375.",
+          "resolution": "The instruction is to attach the available AED and follow its prompts. Child mode depends on weight and device availability. The linked cpr-child steps 10–13 specify the threshold, mode, fallback and age-specific pad placement together. See RCUK, Paediatric life support, Using an Automated External Defibrillator."
         }
       ]
     }

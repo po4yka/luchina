@@ -1,5 +1,5 @@
 {
-  "content": "fec28d71a5147604",
+  "content": "9287d50472f438ce",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -193,6 +193,27 @@
           "resolution": "Both languages now specify a height. Cheshire, What to do if you cannot escape your flat."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "fec28d71a5147604",
+      "findings": [
+        {
+          "text": "Steps 4→6, EN/RU: After taking refuge in a neighbour’s flat, the instruction to give your address, floor and flat does not explicitly identify the current refuge. Reporting the original flat could direct rescuers to the wrong location. Ready.gov (fires) requires callers to say where they are, and Cheshire L105 covers refuge in a neighbour’s flat.",
+          "resolution": "Step 6 specifies the current refuge, including a neighbour’s flat. Cheshire, What to do if you cannot escape your building."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "fec28d71a5147604",
+      "findings": []
     }
   ],
   "decision": null

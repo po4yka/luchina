@@ -187,6 +187,24 @@
       "published": "2025-10-27",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcstore": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "region": "US",
+      "published": "2025-06-27",
+      "checked": "2026-12-30",
+      "license": "US public domain"
+    },
+    "sja": {
+      "title": "How to put someone in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -369,12 +387,35 @@
       ],
       "links": [
         "carbon-monoxide"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "In fresh air, no response",
+            "ru": "На свежем воздухе нет реакции"
+          },
+          "step": 10
+        },
+        {
+          "label": {
+            "en": "Alarm or suspected poisoning",
+            "ru": "Сигнал датчика или подозрение на отравление"
+          },
+          "step": 9
+        },
+        {
+          "label": {
+            "en": "No alarm and no signs of poisoning",
+            "ru": "Нет сигнала и признаков отравления"
+          },
+          "step": 4
+        }
       ]
     },
     {
       "text": {
-        "en": "Keep the grill at least {grill-feet} feet (about {grill} metres) from walls, railings, doors and air intakes. Keep it clear of roof edges and branches. Change gas cartridges outdoors away from flames and sparks. Smell gas? Move everyone away immediately. No smoking, flames or switches near the leak. Call the emergency number only from safety.",
-        "ru": "Ставьте гриль или мангал не ближе {grill-feet} футов (около {grill} метров) от стен, перил, дверей и воздухозаборников. Не ставьте под краем крыши или ветками. Меняйте газовый баллончик на улице вдали от огня и искр. Пахнет газом? Сразу уведите всех. Рядом с утечкой не курите, не зажигайте огонь и не трогайте выключатели. Звоните в экстренную службу только из безопасного места."
+        "en": "Keep the grill at least {grill-feet} feet (about {grill} metres) from walls, railings, doors and air intakes. Keep it clear of roof edges and branches. Change gas cartridges outdoors away from flames and sparks. Gas smell, hissing, a gas cloud or flames at the cylinder? Move everyone away immediately. No smoking, flames or switches near the leak. Call the emergency number only from safety.",
+        "ru": "Ставьте гриль или мангал не ближе {grill-feet} футов (около {grill} метров) от стен, перил, дверей и воздухозаборников. Не ставьте под краем крыши или ветками. Меняйте газовый баллончик на улице вдали от огня и искр. У баллона пахнет газом, слышно шипение, видно облако газа или пламя? Сразу уведите всех. Рядом с утечкой не курите, не зажигайте огонь и не трогайте выключатели. Звоните в экстренную службу только из безопасного места."
       },
       "support": [
         {
@@ -395,7 +436,7 @@
         },
         {
           "source": "portable",
-          "passage": "If there are signs of a leak"
+          "passage": "Signs of a Cylinder Leak and If There are Signs of a Leak"
         }
       ],
       "links": [
@@ -443,8 +484,8 @@
     },
     {
       "text": {
-        "en": "If flood water may have touched a can, do not use this method. Do not heat or eat the contents. Discard the can unless you can clean and disinfect it as shown on the card “Food after a flood”. For a safe can untouched by flood water, remove the label, wash with safe water, disinfect with {bleach} part bleach to {water} parts water and open before heating.",
-        "ru": "Если банки могла коснуться паводковая вода, не применяйте этот способ. Не грейте и не ешьте содержимое. Выбросьте банку, если её нельзя очистить и обеззаразить по карточке «Еда после наводнения». Если банка цела и паводковая вода её не касалась, снимите этикетку, вымойте банку безопасной водой, обеззаразьте ({bleach} часть отбеливателя на {water} частей воды) и откройте перед нагревом."
+        "en": "Heating food in its can? If flood water may have touched the can, do not heat or eat the food. Discard it unless the can is intact, factory-sealed, all-metal, without a pull tab and you can fully clean and disinfect it as shown on the card “Food after a flood”. For an intact can untouched by flood water, remove the label and wash with safe water. Disinfect with {bleach} part regular unscented liquid household chlorine bleach to {water} parts water. Open before heating.",
+        "ru": "Хотите разогреть еду прямо в банке? Если банки могла коснуться паводковая вода, не грейте и не ешьте содержимое. Сохранить можно только целую заводскую цельнометаллическую банку без кольца после обработки по карточке «Еда после наводнения». Иначе выбросьте. С целой банки, которой не касалась паводковая вода, снимите этикетку. Вымойте безопасной водой и обеззаразьте раствором обычного жидкого бытового хлорного отбеливателя без отдушек ({bleach} часть на {water} частей воды). Перед нагревом откройте банку."
       },
       "support": [
         {
@@ -458,6 +499,10 @@
         {
           "source": "foodpower",
           "passage": "If Flooding Occurs"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Other considerations, unscented liquid household chlorine bleach for general sanitizing"
         }
       ],
       "links": [
@@ -517,8 +562,8 @@
     },
     {
       "text": {
-        "en": "Give first aid only in a safe place in the fresh air. Check for a response. No response? Make sure an ambulance has been called and check breathing immediately. If breathing is not normal, start CPR now. Gasping is not normal breathing. Follow the emergency operator’s instructions.",
-        "ru": "Оказывайте помощь только в безопасном месте на свежем воздухе. Проверьте реакцию. Нет реакции? Убедитесь, что скорая вызвана, и сразу проверьте дыхание. Если нормального дыхания нет, сразу начните сердечно-лёгочную реанимацию. Редкие судорожные вдохи не считаются нормальным дыханием. Следуйте указаниям диспетчера."
+        "en": "Give first aid only in a safe place in the fresh air. Check for a response. No response? Make sure an ambulance has been called and check breathing immediately. If breathing is not normal, start CPR now. Gasping is not normal breathing. If unresponsive but breathing normally, keep the airway open and monitor breathing. Follow the emergency operator’s instructions on positioning.",
+        "ru": "Оказывайте помощь только в безопасном месте на свежем воздухе. Проверьте реакцию. Нет реакции? Убедитесь, что скорая вызвана, и сразу проверьте дыхание. Если нормального дыхания нет, сразу начните сердечно-лёгочную реанимацию. Редкие судорожные вдохи не считаются нормальным дыханием. Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. Уточните у диспетчера, как уложить человека."
       },
       "support": [
         {
@@ -536,11 +581,20 @@
         {
           "source": "cohome",
           "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and Cardiac arrest"
+        },
+        {
+          "source": "sja",
+          "passage": "When to put someone in the recovery position, What to do and Spinal recovery position"
         }
       ],
       "links": [
         "cpr-adult",
-        "cpr-child"
+        "cpr-child",
+        "recovery-position"
       ]
     }
   ]

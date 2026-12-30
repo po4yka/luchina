@@ -1,5 +1,5 @@
 {
-  "content": "3cff3f246a983bf9",
+  "content": "d9c723709e1fa09c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -134,6 +134,31 @@
         {
           "text": "Step 4 (en, ru): missing source, not a contradiction. There is no emergency-call escalation for severe symptoms such as trouble breathing after smoke or ash exposure. The excerpts only support getting medical help if needed. Add a source and an instruction to call the emergency number for severe symptoms.",
           "resolution": "Step 4 starts with a call for severe breathing difficulty. Added NHS, Shortness of breath, Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3cff3f246a983bf9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3cff3f246a983bf9",
+      "findings": [
+        {
+          "text": "Step 4, en and ru: The only breathing emergency signs are severe difficulty, gasping and being unable to speak. The NHS passage also gives chest tightness or heaviness, pain spreading to the arms, back, neck or jaw, very pale, blue or grey lips or skin, and sudden confusion as reasons for immediate emergency help. A person with these signs after smoke or ash exposure may get only the general advice to seek medical help and delay an emergency call. Source: breath, 'Immediate action required'.",
+          "resolution": "The first step now includes the NHS warning signs, including chest symptoms and confusion."
+        },
+        {
+          "text": "Step 4, en and ru: The instruction to call for severe breathing trouble comes only in the last step, after the return, utility and cleanup steps. A reader who follows the guide in order, or stops once cleanup begins, may not see it before or during exposure. Move it ahead of the cleanup instructions. Sources: breath, 'Immediate action required'; after, 'Protect yourself from ash'.",
+          "resolution": "The emergency call is now in step 1 before return and cleanup. NHS, Immediate action required."
         }
       ]
     }

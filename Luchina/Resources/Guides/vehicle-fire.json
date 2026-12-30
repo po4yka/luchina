@@ -98,8 +98,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stop safely and switch off the engine. Check for a fallen power line.\n\nLine on or near the vehicle, or possible contact with a power pole? Assume the vehicle is live. Stay inside and call for help unless fire or smoke makes staying unsafe. If you must escape, jump clear without touching the vehicle and ground together, even with clothing. Land with feet together. Shuffle at least {line} metres from the vehicle and line, keeping feet together on the ground. Each person must exit this way. Warn others to stay at least {line} metres from the line.\n\nNo electrical hazard? Get everyone out immediately. Do not open the bonnet or boot. Do not go back or fight the fire.",
-        "ru": "Безопасно остановитесь и заглушите двигатель. Проверьте, не упал ли провод линии электропередачи.\n\nПровод на машине или рядом с ней? Могли задеть опору? Считайте, что машина под напряжением. Оставайтесь внутри и вызовите спасателей, если огонь или дым не угрожают вам. Если оставаться опасно, выпрыгните, не касаясь одновременно машины и земли даже одеждой. Приземлитесь на сомкнутые стопы. Отойдите от машины и провода минимум на {line} метров мелкими скользящими шагами. Не размыкайте стопы и не отрывайте их от земли. Так должен выйти каждый. Предупредите других, чтобы оставались минимум в {line} метрах от провода.\n\nУгрозы удара током нет? Сразу выведите всех. Не открывайте капот и багажник. Не возвращайтесь и не тушите огонь сами."
+        "en": "Stop safely and switch off the engine. Check for a fallen power line.\n\nLine on or near the vehicle, or possible contact with a power pole? Assume the vehicle is live. Stay inside and call for help unless fire or smoke makes staying unsafe. If you must escape, jump clear without touching the vehicle and ground together, even with clothing. Land with feet together. Shuffle at least {line} metres from the vehicle and line, keeping feet together on the ground. Each person must exit this way. Warn others to stay at least {line} metres from both the line and the vehicle.\n\nNo electrical hazard? Get everyone out immediately. Do not open the bonnet or boot. Do not go back or fight the fire.",
+        "ru": "Безопасно остановитесь и заглушите двигатель. Проверьте, не упал ли провод линии электропередачи.\n\nПровод на машине или рядом с ней? Могли задеть опору? Считайте, что машина под напряжением. Оставайтесь внутри и вызовите спасателей, если огонь или дым не угрожают вам. Если оставаться опасно, выпрыгните, не касаясь одновременно машины и земли даже одеждой. Приземлитесь на сомкнутые стопы. Отойдите от машины и провода минимум на {line} метров мелкими скользящими шагами. Не размыкайте стопы и не отрывайте их от земли. Так должен выйти каждый. Предупредите других, чтобы оставались минимум в {line} метрах и от провода, и от машины.\n\nУгрозы удара током нет? Сразу выведите всех. Не открывайте капот и багажник. Не возвращайтесь и не тушите огонь сами."
       },
       "support": [
         {
@@ -121,8 +121,8 @@
     },
     {
       "text": {
-        "en": "Stay at least {distance} feet (about {metres} metres) from the burning vehicle, clear of traffic and fallen power lines. Keep others away. Call emergency services. Report the location, anyone inside and any fallen power line.",
-        "ru": "Держитесь минимум в {distance} футах (примерно {metres} метрах) от горящей машины, подальше от движения и упавших проводов. Не подпускайте других. Вызовите экстренные службы. Назовите место. Сообщите, если в машине остались люди или упал провод линии электропередачи."
+        "en": "If waiting inside because of a power line, do not get out unless fire or smoke makes staying unsafe.\n\nOnce outside, stay at least {distance} feet (about {metres} metres) from the burning vehicle, clear of traffic and fallen power lines. Keep others away. Call emergency services. Report the location, anyone inside and any fallen power line.",
+        "ru": "Если из-за провода вы ждёте помощи в машине, не выходите, пока оставаться внутри безопасно.\n\nЕсли уже снаружи, держитесь минимум в {distance} футах (примерно {metres} метрах) от горящей машины, подальше от движения и упавших проводов. Не подпускайте других. Вызовите экстренные службы. Назовите место. Сообщите, если в машине остались люди или упал провод линии электропередачи."
       },
       "support": [
         {
@@ -140,6 +140,10 @@
         {
           "source": "line",
           "passage": "Electricity can energize vehicles and objects in car accidents"
+        },
+        {
+          "source": "smoke",
+          "passage": "Stay Put to Stay Safe After an Accident and When Staying Put Is Not Safe"
         }
       ]
     },

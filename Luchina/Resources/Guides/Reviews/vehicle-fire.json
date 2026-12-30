@@ -1,5 +1,5 @@
 {
-  "content": "961f88203a3064ef",
+  "content": "44003a0428f1f765",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -85,6 +85,40 @@
         {
           "text": "Step 1 (en, ru): the exception requires the line to be touching the vehicle. A line down beside the car, or a struck pole with uncertain contact, can lead to a normal step onto energized ground. BC Hydro says a fallen line or vehicle may be energized. Tell the reader to assume it is live when contact is possible or uncertain, and to use the jump and shuffle method if fire or smoke forces them out.",
           "resolution": "The warning now covers a nearby line and possible pole contact. BC Hydro says to assume the vehicle is energized."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "961f88203a3064ef",
+      "findings": [
+        {
+          "text": "Steps 1–2, EN/RU: The instruction to remain inside a potentially energized vehicle when staying is safe leads directly to an unconditional instruction to move at least 100 feet away. This could prompt occupants to leave an energized vehicle unnecessarily and suffer electrocution. Apply step 2's evacuation distance only to those already outside. Sources: BC Hydro L35–60, FirstEnergy L189–204.",
+          "resolution": "Step 2 now separates waiting in the car from the fire distance after exit. BC Hydro and FirstEnergy, When Staying Put Is Not Safe."
+        },
+        {
+          "text": "Step 1, EN/RU: The warning to bystanders specifies 10 metres from the fallen line but omits the potentially energized vehicle itself, including when contact with a pole is suspected without a visible fallen line. Bystanders could approach the vehicle and receive an electric shock. Source: BC Hydro L35–60.",
+          "resolution": "The distance now covers the vehicle as well as the line. BC Hydro, If you witness a vehicle contact a power pole."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "961f88203a3064ef",
+      "findings": [
+        {
+          "text": "Steps 1–2, en and ru: Step 1 tells occupants of a possibly live vehicle to stay inside unless fire or smoke makes that unsafe. Next then leads to step 2, which says without any condition to stay at least 100 feet (about 30 metres) from the vehicle. Someone who is correctly waiting inside may read this as an order to get out, risking electric shock. Step 2 should say that the distance applies only after a safe exit. Sources: line, pole-contact instructions; smoke, 'Stay Put to Stay Safe'; vehicle, 'If your vehicle catches fire'.",
+          "resolution": "The fire distance now applies only after exit. BC Hydro and FirstEnergy cover the case where it is safer to stay inside."
+        },
+        {
+          "text": "Step 1, en and ru: Others are told to stay 10 metres from the line, but not from the possibly energized vehicle. After contact with a pole, the line may not be visibly down or near where bystanders stand, so someone could approach or touch the live vehicle to help. The warning should cover both the vehicle and the line. Sources: line, bystander instructions; smoke, the ground and nearby objects may be energized.",
+          "resolution": "The warning now specifies both hazards. BC Hydro treats the vehicle as energized."
         }
       ]
     }

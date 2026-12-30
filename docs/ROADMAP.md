@@ -346,16 +346,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle contains **247 guides and 1,758 steps**. The design register contains 158 records with 1,219 rows. **88 complete records with 655 steps** match the current guides. Another 70 records with 617 current steps need a new comparison. The other 89 guides with 486 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
+The bundle contains **247 guides and 1,758 steps**. The design register contains 171 records with 1,289 rows. **101 complete records with 725 steps** match the current guides. Another 70 records with 617 current steps need a new comparison. The other 76 guides with 416 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Steps with a player in the guide | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 63 | 465 | 0 | 369 | 96 |
-| [Soon](guide-scenes/soon.json) | 68 | 548 | 0 | 313 | 235 |
-| [Plan](guide-scenes/plan.json) | 27 | 206 | 6 | 149 | 51 |
-| Total | 158 | 1,219 | 6 | 831 | 382 |
+| [Immediate](guide-scenes/immediate.json) | 67 | 487 | 0 | 369 | 118 |
+| [Soon](guide-scenes/soon.json) | 74 | 580 | 0 | 313 | 267 |
+| [Plan](guide-scenes/plan.json) | 30 | 222 | 6 | 149 | 67 |
+| Total | 171 | 1,289 | 6 | 831 | 452 |
 
 #### Additional gallery studies
 

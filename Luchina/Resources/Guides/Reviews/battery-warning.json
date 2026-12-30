@@ -1,5 +1,5 @@
 {
-  "content": "9b0ce48d8479820e",
+  "content": "78afef03413837a2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -190,6 +190,44 @@
         {
           "text": "Step 5, RU: the EN condition to use only extension leads rated for the device becomes 'check whether it is rated', with no instruction not to use an unsuitable one. Say to use only a suitably rated, fully uncoiled lead (lithium L96).",
           "resolution": "Corrected. Step 5 in Russian now requires a fully uncoiled extension lead rated for the device. See Scottish Fire and Rescue Service, Charging a lithium-ion battery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9b0ce48d8479820e",
+      "findings": [
+        {
+          "text": "Steps 1→3, EN/RU: Isolated early overheating is treated separately from danger signs, but step 3 tells users to wait for firefighters without clearly directing this group to call. Users may wait for help that was never requested. Fire and Rescue NSW nsw L34–43 and New York signs L93–98.",
+          "resolution": "Corrected. Steps 1 and 3 require stopping use, getting everyone away and calling even when a small device has just started to overheat. Waiting for firefighters follows that call. See Fire and Rescue NSW, If overheating, and New York DHSES, warning signs."
+        },
+        {
+          "text": "Steps 1→3 versus 4, EN/RU: Step 4 treats unusual heat or any change of shape as an emergency, while step 1 specifies extreme heat and swelling or rupture. A deformed battery without obvious swelling can therefore enter the routine damage route or receive inconsistent handling advice. Raleigh L49–57 explicitly includes other changes of shape.",
+          "resolution": "Corrected. Both steps 1 and 4 now include unusual heat and any change of shape or colour. The guidance distinguishes abnormal heating from the normal warmth in the New York DHSES description. See also City of Raleigh Fire Department, How Do I Know If My Battery Is Defective?"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9b0ce48d8479820e",
+      "findings": [
+        {
+          "text": "Steps 1 and 3, en and ru: for a small device that is only starting to overheat, the only action is to unplug it if safe. There is no clear instruction to stop using it, move people away or call the emergency number. Step 3 limits calling to 'danger signs', then says to wait for firefighters. The user may not call, although the battery can reignite or progress to fire. Sources: NSW L36–43, including L43 on calling even without visible smoke or flames; DHSES L93–98.",
+          "resolution": "Corrected. Steps 1 and 3 require stopping use, getting everyone away and calling even when a small device has just started to overheat. Waiting for firefighters follows that call. See Fire and Rescue NSW, If overheating, and New York DHSES, warning signs."
+        },
+        {
+          "text": "Steps 1 and 3, en and ru: the instructions allow unplugging at the wall if the socket is 'within reach' but also say never to approach the device or return to unplug it. They do not clearly separate the socket from the device or say what distance is meant. A user may go towards a failing battery, or skip a safe disconnection. Sources: NSW L34–37; DHSES L94–97.",
+          "resolution": "Corrected. Steps 1 and 3 allow unplugging only from a safe position already at a wall socket away from the device, for early overheating of a small device alone. No approach or re-entry. Fire and Rescue NSW, If overheating, conditions disconnection on safety and gives no distance."
+        },
+        {
+          "text": "Step 2, ru: 'дымит, горит или уже погас' does not clearly carry 'was smoking'. 'Погас' refers to something that was alight and can be read oddly for a battery. A user whose battery smoked earlier and then stopped may not think this route applies. Sources: NSW L43; Lithium L75–77.",
+          "resolution": "Corrected. The Russian opening of step 2 now explicitly covers both past smoke and past fire. See Fire and Rescue NSW, If overheating, on calling after signs have stopped."
         }
       ]
     }

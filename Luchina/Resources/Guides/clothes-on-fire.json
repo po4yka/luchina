@@ -96,6 +96,18 @@
       "unit": "minute",
       "source": "nhs",
       "quote": "running water for 20 minutes"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "Give five initial rescue breaths."
     }
   },
   "title": {
@@ -227,8 +239,8 @@
     },
     {
       "text": {
-        "en": "Safe and the flames are out? Check for a response. Call the emergency number now on speaker. Report the burns and ask for an ambulance.\nNo response? Check breathing as you call. If breathing is absent, abnormal or uncertain, start CPR immediately. Follow the operator. Cooling must not delay CPR.\nCool the burn immediately under cool running water for {cooling} minutes. If there is no running water, use cool bottled water or a wet towel.\nRemove loose clothes and jewellery near the burn. Leave anything stuck in place. Keep the rest of the person warm.",
-        "ru": "В безопасности, огонь погас? Проверьте реакцию. Сразу звоните в экстренную службу по громкой связи. Сообщите об ожогах и попросите скорую.\nНет реакции? Пока звоните, проверьте дыхание. Если дыхания нет, оно ненормальное или вызывает сомнения, сразу начните реанимацию. Следуйте указаниям диспетчера. Не откладывайте реанимацию ради охлаждения.\nСразу охлаждайте ожог прохладной проточной водой {cooling} минут. Если её нет, возьмите прохладную воду из бутылки или мокрое полотенце.\nСнимите свободную одежду и украшения рядом с ожогом. Не отрывайте ничего прилипшего. Остальное тело держите в тепле."
+        "en": "Safe and the flames are out? Check for a response. Call the emergency number now on speaker. Report the burns and ask for an ambulance.\nNo response? Tilt the head back and lift the chin. Keep an infant’s head neutral. Check breathing now, for up to {check} seconds in children. Gasps are abnormal.\nReduced or no response but normal breathing? Keep the airway open. Turn them on their side unless you suspect injury. Watch breathing continuously.\nIf unresponsive and breathing is absent, abnormal or uncertain, start CPR now. For children and infants, give {breaths} breaths first if able. Press the lower half of the breastbone. If unable to give breaths, press continuously. Follow the operator. Do not delay CPR to cool burns.\nCool the burn immediately under cool running water for {cooling} minutes. If there is no running water, use cool bottled water or a wet towel.\nRemove loose clothes and jewellery near the burn. Leave anything stuck in place. Keep the rest of the person warm.",
+        "ru": "В безопасности, огонь погас? Проверьте реакцию. Сразу звоните в экстренную службу по громкой связи. Сообщите об ожогах и попросите скорую.\nНет реакции? Запрокиньте голову и поднимите подбородок. У младенца держите голову на линии шеи. Сразу проверьте дыхание, у детей до {check} секунд. Судорожные вздохи ненормальны.\nРеакция слабая или её нет, дыхание нормальное? Держите дыхательные пути открытыми. Поверните на бок, если не подозреваете травму. Непрерывно следите за дыханием.\nНет реакции, а дыхание отсутствует, ненормальное или вызывает сомнения? Сразу начните реанимацию. Ребёнку, включая младенца, сначала сделайте {breaths} вдохов, если можете. Нажимайте на нижнюю половину грудины. Не можете делать вдохи? Нажимайте непрерывно. Слушайте диспетчера. Реанимация важнее охлаждения.\nСразу охлаждайте ожог прохладной проточной водой {cooling} минут. Если её нет, возьмите прохладную воду из бутылки или мокрое полотенце.\nСнимите свободную одежду и украшения рядом с ожогом. Не отрывайте ничего прилипшего. Остальное тело держите в тепле."
       },
       "support": [
         {
@@ -254,6 +266,22 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
         }
       ],
       "timer": "cooling",
@@ -262,13 +290,14 @@
         "burns",
         "smoke-inhalation",
         "cpr-adult",
-        "cpr-child"
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "If you cannot get out, gather everyone in a room with a window if possible. Close the door. Call the emergency number now. Report your location, the blocked exit and any burns.\nCover vents and door gaps with cloth. Signal from the window. Do not jump.\nHelp only if safe. Check for a response. No response? Check breathing now on speaker. If breathing is absent, abnormal or uncertain, start CPR immediately. Follow the operator. Cooling must not delay CPR.\nStart cooling burns as soon as you can do so safely, even while waiting for rescue. Use cool running water for {cooling} minutes. No running water? Use cool bottled water or a wet towel. Remove loose clothing and jewellery near the burn. Leave anything stuck in place. Keep the rest of the person warm. Get urgent medical help.",
-        "ru": "Если выйти нельзя, соберитесь по возможности в комнате с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы, что выход отрезан и есть ли ожоги.\nЗакройте тканью вентиляционные отверстия и щели у двери. Подайте сигнал из окна. Не прыгайте.\nПомогайте, только если это безопасно. Проверьте реакцию. Нет реакции? Включите громкую связь и проверьте дыхание. Если дыхания нет, оно ненормальное или вызывает сомнения, сразу начните реанимацию. Следуйте указаниям диспетчера. Не откладывайте реанимацию ради охлаждения.\nНачните охлаждать ожоги, как только это можно сделать безопасно, даже в ожидании спасателей. Используйте прохладную проточную воду {cooling} минут. Нет проточной воды? Используйте прохладную воду из бутылки или мокрое полотенце. Снимите свободную одежду и украшения рядом с ожогом. Не отрывайте ничего прилипшего. Остальное тело держите в тепле. Срочно обратитесь за медицинской помощью."
+        "en": "If you cannot get out, gather everyone in a room with a window if possible. Close the door. Call the emergency number now. Report your location, the blocked exit and any burns.\nAs soon as it is safe, check for a response. Use speakerphone. Cover vents and door gaps with cloth and signal from a window without delaying first aid. Ask a helper to do this if possible. Do not jump.\nNo response? Tilt the head back and lift the chin. Keep an infant’s head neutral. Check breathing now, for up to {check} seconds in children. Gasps are abnormal.\nReduced or no response but normal breathing? Keep the airway open. Turn them on their side unless you suspect injury. Watch breathing continuously.\nIf unresponsive and breathing is absent, abnormal or uncertain, start CPR now. For children and infants, give {breaths} breaths first if able. Press the lower half of the breastbone. If unable to give breaths, press continuously. Follow the operator. Do not delay CPR to cool burns.\nStart cooling burns as soon as you can do so safely, even while waiting for rescue. Use cool running water for {cooling} minutes. No running water? Use cool bottled water or a wet towel.\nRemove loose clothing and jewellery near the burn. Leave anything stuck in place. Keep the rest of the person warm. Get urgent medical help.",
+        "ru": "Если выйти нельзя, соберитесь по возможности в комнате с окном. Закройте дверь. Сразу звоните в экстренную службу. Скажите, где вы, что выход отрезан и есть ли ожоги.\nВключите громкую связь. Как только безопасно, проверьте реакцию. Не задерживая помощь, закройте тканью щели и вентиляцию и подайте сигнал из окна. По возможности поручите это другому. Не прыгайте.\nНет реакции? Запрокиньте голову и поднимите подбородок. У младенца держите голову на линии шеи. Сразу проверьте дыхание, у детей до {check} секунд. Судорожные вздохи ненормальны.\nРеакция слабая или её нет, дыхание нормальное? Держите дыхательные пути открытыми. Поверните на бок, если не подозреваете травму. Непрерывно следите за дыханием.\nНет реакции, а дыхание отсутствует, ненормальное или вызывает сомнения? Сразу начните реанимацию. Ребёнку, включая младенца, сначала сделайте {breaths} вдохов, если можете. Нажимайте на нижнюю половину грудины. Не можете делать вдохи? Нажимайте непрерывно. Слушайте диспетчера. Реанимация важнее охлаждения.\nЕсли безопасно, сразу охлаждайте ожог прохладной проточной водой {cooling} минут, даже в ожидании спасателей. Нет воды из крана? Возьмите прохладную воду из бутылки или мокрое полотенце.\nСнимите свободную одежду и украшения рядом с ожогом. Не отрывайте ничего прилипшего. Остальное тело держите в тепле. Срочно обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -298,6 +327,22 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
         }
       ],
       "timer": "cooling",
@@ -307,7 +352,8 @@
         "burns",
         "smoke-inhalation",
         "cpr-adult",
-        "cpr-child"
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {

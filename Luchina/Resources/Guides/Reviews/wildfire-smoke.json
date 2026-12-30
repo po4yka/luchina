@@ -1,5 +1,5 @@
 {
-  "content": "fb39ce3c5a03264c",
+  "content": "4bbd23ce1394a56d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -495,6 +495,32 @@
       "date": "2026-12-30",
       "content": "69a856d98a767d2c",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb39ce3c5a03264c",
+      "findings": [
+        {
+          "text": "Step 3, RU: The emergency symptom list omits choking, which appears explicitly in English and NHS L18. A person experiencing choking who can still speak may fail to recognize the need for an immediate emergency call.",
+          "resolution": "The Russian emergency list now includes choking as a separate symptom in the NHS immediate action section. The inability to speak remains a separate trigger."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb39ce3c5a03264c",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU: The step for someone who feels ill lists when to call or seek advice, but not to move them to cleaner air. It is an end step, so a user who chose it directly may leave the person in smoke while waiting for help. Sources: masks, go to a place with cleaner air; clean, seek shelter elsewhere if smoke keeps getting in.",
+          "resolution": "Step 3 now directs the reader to cleaner air when safe without delaying the emergency call. The EPA clean room guidance and NIOSH guidance on troubling symptoms support reducing exposure."
+        }
+      ]
     }
   ],
   "decision": null

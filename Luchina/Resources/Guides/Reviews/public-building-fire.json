@@ -1,5 +1,5 @@
 {
-  "content": "16ad67537d6e83f8",
+  "content": "31f27ecff04880d4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -203,6 +203,40 @@
         {
           "text": "Step 5 (EN and RU), shelter-in-place branch: if heat, smoke or fire reaches the reader, the only action is to tell the operator. The trapped advice does not say to leave a threatened shelter when a safe route exists, so they could stay in a room that is becoming dangerous. Add leaving by a safe route, or moving to a safer refuge if there is none, while updating the operator. The card's excerpts do not directly cover a shelter order being overtaken by fire, so add support for this.",
           "resolution": "The shelter path now covers changing danger, safe evacuation or a safer room, and updated emergency instructions. USFA, If a fire occurs. Added the safest room guidance from the escape plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "16ad67537d6e83f8",
+      "findings": [
+        {
+          "text": "Step 5, EN/RU: The shelter branch tells occupants reached by heat, smoke or fire to alert the operator before leaving by an available safe route. This can delay escape from immediate danger. USFA (high L162–166) directs occupants to evacuate promptly and call from outside.",
+          "resolution": "The change of conditions now calls for immediate movement and then an update from safety. USFA, If a fire occurs."
+        },
+        {
+          "text": "Step 5, EN/RU: The terminal shelter branch permits evacuation when conditions deteriorate but provides no route to step 4. Occupants who escape miss the assembly, accountability, no-reentry and smoke-exposure instructions. Scottish Fire and Rescue Service (hotel L59) and Fire Kills (escape L75–86).",
+          "resolution": "The last step includes the actions from step 4 for anyone who gets out. Scottish Fire and Rescue Service, Hotels, and Fire Kills, Escape."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "16ad67537d6e83f8",
+      "findings": [
+        {
+          "text": "Step 5, en and ru, shelter-in-place branch: when heat, smoke or fire reaches the shelter, the text says only to leave by a safe route. The back-of-hand door and handle check, the warm-or-smoke rule and slow opening appear only in the separate change-floors paragraph. Step 1's 'Told to shelter or change floors' choice leads here without passing step 2, so a sheltering person could open a door onto fire. Sources: fires, During a Fire; escape, If you are escaping through smoke.",
+          "resolution": "The door check now applies to every move, including escape from shelter. Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5, en and ru, shelter-in-place branch: 'alert the operator immediately' (ru: «сразу сообщите диспетчеру») comes before leaving or moving to a safer room. Someone not already on the line could stay in heat or smoke to make the call instead of getting away first. Sources: escape, If you discover a fire (get out, then call once safely outside); high, If a fire occurs (proceed to the stair exit, then call).",
+          "resolution": "The shelter paragraph now puts movement before the call from safety. USFA, If a fire occurs."
         }
       ]
     }

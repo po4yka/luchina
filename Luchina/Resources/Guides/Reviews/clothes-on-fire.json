@@ -1,5 +1,5 @@
 {
-  "content": "d7ff587db99fd6c7",
+  "content": "9d1ff0e7d5da182d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -290,6 +290,56 @@
         {
           "text": "Steps 3 and 4, EN and RU (evidence gap): after the flames are out there is no check for response or breathing and no CPR instruction. A collapsed casualty could be cooled while cardiac arrest goes unrecognised, and the linked cards are optional. Add a sourced check and CPR action ahead of cooling.",
           "resolution": "Corrected. Both routes check response, call and check breathing before cooling. For no response with abnormal or uncertain breathing the priority is CPR. Both steps now link directly to adult and child CPR. See RCUK, Structured first aid assessment, Recognising cardiac arrest and PBLS in paediatric OHCA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d7ff587db99fd6c7",
+      "findings": [
+        {
+          "text": "Steps 3–4, EN/RU: An unresponsive person breathing normally proceeds directly to burn cooling without instructions to maintain the airway or monitor breathing. Airway obstruction or deterioration may go unnoticed during the 20-minute cooling period. RCUK pls L348–352 and rcuk L82–83.",
+          "resolution": "Corrected. Steps 3 and 4 now keep the airway open, use the side position only with normal breathing and no suspected injury, and monitor breathing continuously. Both link directly to recovery-position. See RCUK, Recovery position and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3–4, EN/RU: The breathing check omits airway opening and examples of abnormal breathing, including gasping. Rescuers may mistake agonal breaths for normal breathing and begin cooling instead of CPR. RCUK abls L93–97 and pls L340–346.",
+          "resolution": "Corrected. Both branches now include the head tilt and chin lift, neutral infant position, the child breathing check limit and gasping as abnormal. See RCUK, Recognising cardiac arrest and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3–4, EN/RU: The instruction to start CPR and follow the operator gives no initial CPR actions if dispatcher guidance is delayed or unavailable. In particular, it omits five initial paediatric rescue breaths and the compression-only fallback. Optional CPR guides cannot guarantee coverage. RCUK pls L329–346 and abls L101–114.",
+          "resolution": "Added the paediatric initial breaths, compression site, continuous compressions if breaths are not possible, and CPR priority over cooling. The linked cpr-child steps 5–9 and cpr-adult steps 4–6 give age-specific depth, rate and ratios with the full technique. See RCUK, PBLS in paediatric OHCA and High-quality chest compressions."
+        },
+        {
+          "text": "Step 4, EN/RU: Covering vents and gaps and signalling precede checking responsiveness and breathing. Once safe to assist, these tasks can delay CPR for an unconscious casualty. RCUK rcuk L76–77, abls L76–85 and pls L340–346.",
+          "resolution": "Corrected. Check responsiveness as soon as it is safe. Assign smoke protection and signalling to a helper when possible. A lone helper must not delay first aid. See RCUK, Structured first aid assessment, and Ready.gov, During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d7ff587db99fd6c7",
+      "findings": [
+        {
+          "text": "Steps 3 and 4, en and ru: breathing is to be checked without first opening the airway by head tilt and chin lift (neutral position for an infant). A blocked airway may persist, and breathing may be misjudged. Sources: PLS L343 and L354; ABLS breathing assessment.",
+          "resolution": "Corrected. Both branches now include the head tilt and chin lift, neutral infant position, the child breathing check limit and gasping as abnormal. See RCUK, Recognising cardiac arrest and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3 and 4, en and ru: there is no instruction for a person who is unresponsive or has a reduced response but is breathing normally: keep the airway open, use the side position unless injured, and keep watching the breathing. The airway may obstruct, or later arrest may be missed, especially while cooling or waiting trapped. Sources: RCUK L82–83; PLS L351–352.",
+          "resolution": "Corrected. Steps 3 and 4 now keep the airway open, use the side position only with normal breathing and no suspected injury, and monitor breathing continuously. Both link directly to recovery-position. See RCUK, Recovery position and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Steps 3 and 4, en and ru: 'start CPR' comes with no technique: no compression position, depth, rate or ratio, and no 5 initial breaths for a child. 'Follow the operator' does not help if the call fails or drops, and the CPR links are optional. Sources: PLS L343–346; ABLS L119–136.",
+          "resolution": "Added the paediatric initial breaths, compression site, continuous compressions if breaths are not possible, and CPR priority over cooling. The linked cpr-child steps 5–9 and cpr-adult steps 4–6 give age-specific depth, rate and ratios with the full technique. See RCUK, PBLS in paediatric OHCA and High-quality chest compressions."
+        },
+        {
+          "text": "Steps 3 and 4, en and ru: after cooling, there is no instruction to cover the burn with cling film laid over it, not wrapped around it. The burn may be left exposed or covered with something unsuitable while waiting for help. The burns link is optional. Source: NHS L28.",
+          "resolution": "The NHS lists film after cooling as an option if available. The immediate clothing-fire steps prioritise extinguishing, breathing, urgent help and cooling. The linked burns guide covers subsequent protection. See NHS, Burns and scalds, What to do if you have a burn or scald."
         }
       ]
     }

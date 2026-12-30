@@ -1,5 +1,5 @@
 {
-  "content": "ca13d693e94e40a4",
+  "content": "f104b7ac3b8c5160",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -219,6 +219,36 @@
         {
           "text": "Step 3 (EN/RU), reached by 'We are outside': for a shock casualty, the response and breathing check and CPR trigger are buried after call and reporting details in a very long step, which can delay CPR (hd). Step 5 already carries this care and has a choice leading to it. Move the shock branch to the start of step 3, or route shock cases to step 5 at once without the duplicated block.",
           "resolution": "The choices on steps 1 and 2 send known shock cases outside straight to step 5. The other outside choice now specifies no shock. Step 3 omits the duplicated shock block and retains a route to step 5 if a shock becomes apparent."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ca13d693e94e40a4",
+      "findings": [
+        {
+          "text": "Шаги 4→6, EN/RU. Если выход отрезан, диспетчеру предлагают сообщить только своё местоположение и местоположение людей под напряжением. При отсутствии удара током маршрут заканчивается без указания сообщить о других людях, до которых невозможно добраться. Это может задержать их спасение. Источник — Ready.gov, Home Fires, During a Fire.",
+          "resolution": "The shelter call in step 4 now reports the location of anyone out of reach as well as anyone in contact with electricity, including the path to step 6. Ready.gov covers reporting people who cannot be reached."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ca13d693e94e40a4",
+      "findings": [
+        {
+          "text": "Step 5 (reached from step 1, \"Outside after an electric shock\"), EN and RU: This route skips step 3 and never says to call the emergency number for the fire if nobody has yet. It only asks for an ambulance under listed conditions, and \"tell rescuers\" assumes someone is already coming. With a responsive casualty who has none of those signs, the fire may go unreported. Step 1 does say to call once outside, but step 5 should repeat it. Sources: escape, \"If you discover a fire\" (call 999 once outside, never assume someone else has); electrical, \"If an electrical fire occurs\".",
+          "resolution": "Step 1 already requires the fire call. Step 5 now checks for it at the start of the direct shock route so a conscious casualty without ambulance criteria does not mask an unreported fire."
+        },
+        {
+          "text": "Steps 4 and 5, EN and RU: An unresponsive casualty who is breathing normally gets no instruction beyond calling an ambulance. There is nothing about keeping the airway open (recovery position) or rechecking breathing, so a blocked airway or a later cardiac arrest could be missed. The electric-shock and CPR links are optional. This is an omission that the supplied hd passage does not cover either (evidence gap).",
+          "resolution": "Steps 4 and 5 now cover keeping the airway open and continued breathing checks. Step 5 directs the reader to the operator for positioning. Resuscitation Council UK excludes trauma from routine side positioning. A fall or other injury is possible after a shock, so a blanket instruction to roll the casualty would be unsafe. The separate positioning guide is also linked."
         }
       ]
     }

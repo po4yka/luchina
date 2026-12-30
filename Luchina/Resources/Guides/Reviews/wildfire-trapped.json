@@ -1,5 +1,5 @@
 {
-  "content": "4ad3fb35df3ef97a",
+  "content": "0857e6e4aeb449d8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -262,6 +262,52 @@
         {
           "text": "Step 7: this end step covers only a safe way out after the front passes. It gives no action if the building is now burning or warm doors block the exit, and has no choice back to step 6; the link is optional. Add a choice to step 6, or say to call and shelter if the exit is blocked and to leave at once if the building ignites and an exit is safe.",
           "resolution": "Step 7 now covers ignition and a blocked exit directly. It keeps warm doors closed and adds the Fire Kills shelter, call, signal and no-jump actions. A backward link to step 6 is unnecessary."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4ad3fb35df3ef97a",
+      "findings": [
+        {
+          "text": "Step 6, EN/RU: After instructing people trapped inside to shelter and signal, the text says to seek another building, car or open ground if still cut off, without limiting this to people already outside. Someone could abandon a protected room and enter flames or smoke. Fire Kills L69–74 directs trapped occupants to wait for rescue.",
+          "resolution": "Step 6 now tells people trapped inside to wait for rescue. The outdoor instructions begin with a separate condition that the reader is already outside. This follows Fire Kills, If you cannot escape."
+        },
+        {
+          "text": "Step 7, EN/RU: If the building catches fire after the wildfire passes and escape is possible, the route omits reporting the building fire from safety. The earlier wildfire call may not cover this new emergency, and the final call instruction concerns medical help only. Fire Kills L58–62 and National 911 Program L136–139.",
+          "resolution": "Step 7 now requires reporting the building fire from safety even after an earlier wildfire call. Fire Kills requires the call after escape. The National 911 Program asks for details of the current fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4ad3fb35df3ef97a",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU: The nonburning-car and on-foot branches have no \"call now\". The only instruction covering them is \"Call emergency services from safety\" (RU \"В безопасности вызовите...\"). People who are cut off may wait to call until they are safe, which they may not reach without help. Sources: cal, Tips if trapped (call 911 in a vehicle or on foot).",
+          "resolution": "Step 1 now requires a call immediately after taking cover, including cover on the ground or in a car. CAL FIRE puts the call directly after these actions. The burning building and car keep their own call conditions."
+        },
+        {
+          "text": "Step 1, EN/RU: The nonburning-car summary says to park, close windows and vents and cover up, but not to switch off the engine and fans. Someone acting on this first screen may leave them running and draw in smoke. Sources: cfa, Car; sa, car sheltering.",
+          "resolution": "The opening car action now switches off the engine and fans on parking, as in the CFA car procedure and the detailed branch."
+        },
+        {
+          "text": "Step 5, EN/RU: This end step sends people from a burning car to a building, another car or open ground. It does not say what to do if that new building catches fire, or to watch for fallen wires, unstable trees and loose rocks after the front passes. The only link offered is the optional vehicle-fire guide. Sources: sa, if the house catches fire; uc, Assess Hazards After Fire Front Has Passed.",
+          "resolution": "Step 5 now offers local choices to the burning-building steps and both post-front cases. Steps 6, 7 and 8 remain available without any other guide."
+        },
+        {
+          "text": "Step 6, EN/RU: After escaping a burning building, the step sends people to \"a nonburning car in a clearing\" or another building but gives no instructions for sheltering there (engine and fans off, windows and vents shut, get low, cover up). The step ends with only an optional link, so this path never reaches those actions. Sources: cfa, Car; cal, Tips if trapped.",
+          "resolution": "Step 6 now includes brief shelter actions for another safe building and a nonburning car in a clearing. It keeps the CAL FIRE and CFA precautions within the outside branch."
+        },
+        {
+          "text": "Step 7, EN/RU: After the front passes a sheltering building, the step omits checking inside and around it for embers and spot fires and putting out small ones if safe. An ember fire could grow unnoticed while occupants stay or before they leave. Source: uc, Assess Hazards After Fire Front Has Passed.",
+          "resolution": "Step 7 adds checks for embers inside and around a safe building and permits putting out small spot fires only if safe. UC ANR covers these checks. No one should re-enter a burning building."
         }
       ]
     }

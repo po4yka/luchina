@@ -1,5 +1,5 @@
 {
-  "content": "2243a0fc6da023ae",
+  "content": "dd790bfb95b88efa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -466,6 +466,48 @@
         {
           "text": "Step 10 (EN/RU): the trigger includes fainting, but the step gives nothing for a casualty who cannot walk out or does not respond, and it refers to a 'Carbon monoxide' card that is not linked and cannot be relied on. Rescuers may stay in or re-enter the contaminated space, and breathing may go unchecked. Add sourced inline guidance on rescuer safety, the ambulance call, breathing and CPR. The enclosed excerpts for this guide do not support these actions, so this is an evidence gap.",
           "resolution": "Steps 3 and 9 now protect the rescuer, require reporting anyone left behind and prohibit re-entry. Steps 9 and 10 cover an ambulance, a response and breathing check in safety and the CPR trigger. The first aid and basic life support guidelines from Resuscitation Council UK supply the missing support. The related card links are optional."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2243a0fc6da023ae",
+      "findings": [
+        {
+          "text": "Шаги 3→10, EN/RU. При подозрении на отравление угарным газом шаг 3 предписывает выйти и вызвать помощь, но до проверки реакции, дыхания и начала СЛР нужно пройти пять промежуточных шагов о приготовлении пищи. Если пострадавший без сознания и не дышит нормально, это может задержать реанимацию. Источники — Resuscitation Council UK, Adult basic life support, строки 79–95, и Paediatric Life Support, строки 326–345.",
+          "resolution": "Step 3 now offers a direct route to step 10 for an unresponsive person in fresh air. A second choice goes to step 9 for the alarm or other signs of poisoning. Neither requires stepping through cooking instructions or opening an optional card."
+        },
+        {
+          "text": "Шаг 4, EN/RU. Инструкция об эвакуации и вызове помощи привязана только к запаху газа. Шипение, видимое облако газа или пламя у баллона также указывают на утечку. Без запаха пользователь может продолжить готовить рядом с опасным баллоном. Источники — Propane Education and Research Council, Signs of a Cylinder Leak и If There are Signs of a Leak.",
+          "resolution": "Step 4 now lists all four signs from the portable cylinder guide, including hissing, a visible gas cloud and flames. The same immediate evacuation and call instructions apply to each."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2243a0fc6da023ae",
+      "findings": [
+        {
+          "text": "Step 7, EN and RU: \"Discard the can unless you can clean and disinfect it as shown on the card\" drops the eligibility limits for flood-exposed cans: intact, all-metal, no pull tab. A user could try to salvage a pull-tab, damaged or non-all-metal container and eat contaminated food. This conflicts with step 1. Sources: foodpower, \"If Flooding Occurs\" and \"How To Save Undamaged Food Packages Exposed to Flood Water\".",
+          "resolution": "Step 7 now repeats the FDA eligibility criteria for cans exposed to flood water. The full flood treatment is also required. Ordinary heating instructions are only for intact cans untouched by flood water."
+        },
+        {
+          "text": "Step 7, EN and RU: The step opens with \"do not use this method\" (RU \"не применяйте этот способ\") before any method is named, and never says it is about heating food in its own can. A reader, especially one hearing it aloud, may not know what is prohibited or what the washing procedure is for. Source: foodstock, \"Cooking\".",
+          "resolution": "The first line of step 7 now names heating food in its can in both languages. The flood exclusion and preparation method follow."
+        },
+        {
+          "text": "Step 7, EN and RU: \"Bleach\" / \"отбеливатель\" does not specify unscented household chlorine bleach. An oxygen, scented or additive laundry bleach could fail to disinfect or leave unsafe residue where the can is opened. The supplied foodstock excerpt does not name the type either (evidence gap).",
+          "resolution": "The CDC identifies regular unscented liquid household chlorine bleach for sanitizing. Step 7 now specifies this product in both languages. The dilution for the outside of a can is from Ready.gov, not the CDC water-container recipe."
+        },
+        {
+          "text": "Step 10, EN and RU: An unresponsive person who is breathing normally gets no recovery-position or breathing-monitoring instruction. A blocked airway or deterioration could be missed, especially after carbon monoxide exposure. The CPR links are optional, and the supplied rcuk, abls and pls excerpts do not cover this (evidence gap).",
+          "resolution": "Step 10 now instructs the reader to maintain an open airway and monitor breathing while awaiting help. It defers positioning to the dispatcher because a collapse may involve trauma, an exception under Resuscitation Council UK guidance. The positioning guide is available as additional help."
         }
       ]
     }

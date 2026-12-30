@@ -1,5 +1,5 @@
 {
-  "content": "d3f1d12a1a0de6bb",
+  "content": "c03224518af3259c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -856,6 +856,56 @@
         {
           "text": "Step 7 (EN/RU): returning-home advice omits not turning utilities back on yourself (abq Cautions) and not assuming tap water is safe to drink (wui). This risks fire, shock, gas release or drinking contaminated water. Add both.",
           "resolution": "Step 7 now warns against restoring the utilities oneself and assuming tap water is safe. Albuquerque Fire Rescue covers utilities. USFA covers drinking water after fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d3f1d12a1a0de6bb",
+      "findings": [
+        {
+          "text": "Step 1 (GE), EN/RU: The replacement limits immediate departure to a nearby forest fire and omits the normal early-departure trigger when fire threatens escape. Someone facing a grass fire within the guide’s scope could wait for an evacuation order. Georgia 112 L94–96 covers forest fires specifically, while CAL FIRE L136, L214–221 supports early evacuation generally.",
+          "resolution": "The Georgia text now retains early departure for any fire threatening the person or the escape route. The additional Georgia 112 instruction still refers specifically to a nearby forest fire."
+        },
+        {
+          "text": "Steps 1–2, EN/RU, including GE: Someone who exits a burning vehicle onto a safe evacuation route can proceed directly to step 2 without receiving the minimum separation distance or instruction to stay clear of traffic. The detailed vehicle-fire route is labelled for people still cut off in a car. This can leave evacuees dangerously close to the vehicle or traffic. USFA L138–144 and Zorra steps 3–4.",
+          "resolution": "Step 1 now gives the USFA and Zorra distance and traffic warning in both the base and Georgia instructions. Every route to step 2 passes through this instruction."
+        },
+        {
+          "text": "Step 4, EN/RU: The burning-car route permits sheltering in a building but ends without instructions for escaping or seeking rescue if that building ignites. The optional related guide may be absent. Occupants could remain in a burning shelter or miss the need to report entrapment. South Australian CFS L215–220 and Fire Kills L58–74.",
+          "resolution": "Step 4 now covers safe escape from a burning building and the closed door and immediate call if cut off, using Fire Kills and the South Australian Country Fire Service."
+        },
+        {
+          "text": "Step 5, EN/RU: If the shelter vehicle catches fire, the terminal route says only to move away from the car and traffic. It omits the minimum 30 metres (100 feet) provided in step 4, which this route bypasses. People may remain dangerously close to the burning vehicle. USFA L138–144 and Zorra steps 3–4.",
+          "resolution": "Step 5 now gives the USFA and Zorra minimum separation and the traffic condition on this route as well."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d3f1d12a1a0de6bb",
+      "findings": [
+        {
+          "text": "Step 3 choices, RU: \"Вышли, путь отрезан в машине\" and \"Вышли, путь отрезан пешком\" are garbled and read as if the route is blocked \"inside the car\" or \"on foot\". Under stress, the reader may hesitate or pick the wrong branch. The intended meaning is that they are outside and cut off, either with a car or on foot (EN labels).",
+          "resolution": "Both Russian labels now specify who is outside and whether they have a car, then state that escape is cut off. The destinations remain steps 4 and 5."
+        },
+        {
+          "text": "Step 4, EN/RU: This end step allows sheltering in a sturdy building but never says what to do if that building catches fire (leave if safe, or shut a door against the flames and call). Checking for warm doors does not cover this, and the linked guides are optional. Sources: sa, if the house catches fire; escape, If you can't escape.",
+          "resolution": "The same change to step 4 covers this finding. Fire Kills and the South Australian checklist support the safe exit and the closed-door emergency call."
+        },
+        {
+          "text": "Step 5, EN/RU: In the \"cut off on foot\" branch, the no-shelter action (find bare ground, lie face down, cover up) is buried after building, car and building-fire instructions. A person caught in the open may not reach it in time. Sources: cal, Tips if trapped, On foot; park, If trapped while on foot.",
+          "resolution": "The opening of step 5 now gives the immediate action for those unable to reach shelter safely, as in CAL FIRE and California State Parks."
+        },
+        {
+          "text": "Step 5, EN/RU: The no-shelter instruction does not say to move away from the flames or get as far from the fire as possible. A person could stop on a bare patch close to the advancing front. Source: cfa, In the open.",
+          "resolution": "Step 5 starts by increasing distance from the flames as far as possible when no shelter is safely reachable. CFA gives this condition under In the open."
         }
       ]
     }

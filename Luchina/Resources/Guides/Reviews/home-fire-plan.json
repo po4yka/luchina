@@ -1,5 +1,5 @@
 {
-  "content": "953dfdfc44333721",
+  "content": "d59591d19489be4d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -104,6 +104,31 @@
           "resolution": "The no-exit plan now includes a phone call in a real fire. Fire Kills, Planning for everyone."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "953dfdfc44333721",
+      "findings": [
+        {
+          "text": "Step 5, EN/RU: The real-fire escape sequence puts counting everyone before calling emergency services. Waiting to complete the headcount could delay dispatch. Call once safely outside and report missing people immediately. Source: Fire Kills, Escape L62, L77–85.",
+          "resolution": "A call from safety now precedes the count. Fire Kills, If you discover a fire and Choose a meeting point."
+        },
+        {
+          "text": "Step 5, EN/RU: The trapped-person instructions say to shout at the window but omit opening it. With no phone, shouting through a closed window could prevent rescuers from hearing the person. Source: Fire Kills, Escape L69–74.",
+          "resolution": "The trapped-person drill now includes opening the window if safe. Fire Kills, If you cannot escape."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "953dfdfc44333721",
+      "findings": []
     }
   ],
   "decision": null

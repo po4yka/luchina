@@ -88,6 +88,24 @@
       "published": "2026-11-23",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sja": {
+      "title": "How to put someone in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -274,8 +292,8 @@
     },
     {
       "text": {
-        "en": "If trapped, gather everyone you can reach safely in a room away from the fire, with a window if possible. Close the door. Call the emergency number now. Give your location and report anyone still in contact with electricity and where. After a shock, once clear of electrical danger, check response and breathing immediately. No response? Request an ambulance. If also not breathing normally, start CPR. Without interrupting first aid, block gaps and vents with cloth and signal at the window. Never jump.",
-        "ru": "Если выход отрезан, соберите всех, до кого можете добраться без риска, в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу вызовите экстренную службу. Назовите своё место и сообщите, кто остался под напряжением и где. После удара током, как только человек вне опасности, сразу проверьте реакцию и дыхание. Нет реакции — вызовите скорую. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Не прерывая помощь, закройте щели и вентиляцию тканью и подайте сигнал из окна. Не прыгайте."
+        "en": "If trapped, gather everyone you can reach safely in a room away from the fire, with a window if possible. Close the door. Call the emergency number now. Give your location. Say who is still in contact with electricity or out of reach and where they may be. After a shock, once clear of electrical danger, check response and breathing immediately. No response? Request an ambulance. If also not breathing normally, start CPR. If unresponsive but breathing normally, keep the airway open and monitor breathing. Without interrupting first aid, block gaps and vents with cloth and signal at the window. Never jump.",
+        "ru": "Если выход отрезан, соберите всех, до кого можете добраться без риска, в комнате подальше от огня, лучше с окном. Закройте дверь. Сразу вызовите экстренную службу. Назовите своё место. Сообщите, кто остался под напряжением, до кого вы не можете добраться и где эти люди могут быть. После удара током, как только человек вне опасности, сразу проверьте реакцию и дыхание. Нет реакции — вызовите скорую. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Если дыхание нормальное, следите за ним и держите дыхательные пути открытыми. Не прерывая помощь, закройте щели и вентиляцию тканью и подайте сигнал из окна. Не прыгайте."
       },
       "support": [
         {
@@ -301,10 +319,19 @@
         {
           "source": "hd",
           "passage": "When should I call an ambulance or go to the emergency department?"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and Cardiac arrest"
+        },
+        {
+          "source": "sja",
+          "passage": "When to put someone in the recovery position, What to do and Spinal recovery position"
         }
       ],
       "links": [
-        "trapped-by-fire"
+        "trapped-by-fire",
+        "recovery-position"
       ],
       "choices": [
         {
@@ -325,8 +352,8 @@
     },
     {
       "text": {
-        "en": "If someone is still in contact with electricity, do not touch them. Tell the emergency operator where they are. Once safe, check response and breathing immediately. No response? Make sure an ambulance has been called. If also not breathing normally, start CPR. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. If trapped, keep the door shut. If outside, stay out and count everyone without interrupting first aid. Tell rescuers who is missing or still in contact with electricity, where they may be and if pets are inside. Electrical burns need emergency department care. Even mild shocks and inhaled smoke or fumes need medical assessment. Symptoms can appear later.",
-        "ru": "Не касайтесь человека под напряжением. Скажите диспетчеру, где он. Как только опасность миновала, сразу проверьте реакцию и дыхание. Нет реакции — убедитесь, что скорая вызвана. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Скорая нужна и при любой потере сознания, даже на мгновение, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Если выход отрезан, держите дверь закрытой. Если вышли, не возвращайтесь и, не прерывая помощь, пересчитайте всех. Сообщите спасателям, кто пропал или остался под напряжением, где эти люди могут быть и остались ли внутри животные. С электроожогом срочно обратитесь в приёмное отделение. Даже после лёгкого удара током или вдыхания дыма либо паров нужен осмотр врача. Симптомы могут появиться позже."
+        "en": "Call the emergency number now if the fire is unreported. Anyone still in contact with electricity? Do not touch them. Give their location. Once safe, check response and breathing immediately. No response? Make sure an ambulance has been called. If also not breathing normally, start CPR. If unresponsive but breathing normally, keep the airway open, monitor breathing and follow the operator on positioning. Also request an ambulance for any blackout, breathing difficulty, very fast or slow breathing, fast, slow or irregular heartbeat or a fall from height. If trapped, keep the door shut. If outside, stay out and count everyone without interrupting first aid. Report missing people, their possible locations and any pets inside. Electrical burns need emergency department care. Even mild shocks and inhaled smoke or fumes need medical assessment. Symptoms can appear later.",
+        "ru": "Если о пожаре ещё не сообщили, сразу вызовите экстренную службу. Не касайтесь человека под напряжением. Скажите диспетчеру, где он. Как только опасность миновала, сразу проверьте реакцию и дыхание. Нет реакции — убедитесь, что скорая вызвана. Если при этом нет нормального дыхания, начните сердечно-лёгочную реанимацию. Если реакции нет, но дыхание нормальное, следите за дыханием, держите дыхательные пути открытыми. Уточните у диспетчера, как уложить человека. Скорая нужна и при любой потере сознания, даже на мгновение, затруднённом, очень частом или редком дыхании, частом, редком или неритмичном пульсе, падении с высоты. Если выход отрезан, держите дверь закрытой. Если вышли, не возвращайтесь и, не прерывая помощь, пересчитайте всех. Сообщите, кто пропал, где эти люди могут быть и остались ли внутри животные. С электроожогом срочно обратитесь в приёмное отделение. Даже после лёгкого удара током или вдыхания дыма либо паров нужен осмотр врача. Симптомы могут появиться позже."
       },
       "support": [
         {
@@ -364,12 +391,21 @@
         {
           "source": "escapeplan",
           "passage": "If you can’t get out"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and Cardiac arrest"
+        },
+        {
+          "source": "sja",
+          "passage": "When to put someone in the recovery position, What to do and Spinal recovery position"
         }
       ],
       "links": [
         "electric-shock",
         "cpr-adult",
-        "cpr-child"
+        "cpr-child",
+        "recovery-position"
       ],
       "end": true
     },
