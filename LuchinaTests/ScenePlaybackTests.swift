@@ -437,7 +437,7 @@ import UIKit
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 103)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 116)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
