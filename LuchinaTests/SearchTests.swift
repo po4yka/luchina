@@ -266,6 +266,146 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func fireTitlesAndInstructionsAreIndexed(_ language: AppLanguage) throws {
+        let locale = app(language)
+        let search = GuideSearch(locale, library: complete)
+        for id in SearchTerms.fireSubjects {
+            let document = try #require(complete.guides.first { $0.id == id })
+            let guide = Guide(document, locale.guides.language, region: locale.region)
+            #expect(search.find(guide.title).first?.id == id, "\(id) — \(guide.title)")
+            // The list can omit lower ranked matches when the first instruction is urgent.
+            for step in guide.steps {
+                #expect(search.matches(step.text).contains(id), "\(id) — \(step.text)")
+            }
+        }
+    }
+
+    /// The same object can need opposite actions. Leave a burning vehicle, but do not confuse it with a vehicle surrounded by a wildfire.
+    @Test(arguments: AppLanguage.guideLanguages)
+    func fireSearchDistinguishesAllScenarios(_ language: AppLanguage) throws {
+        let queries = [
+            ("home-fire", "our house is on fire", "у нас пожар дома"),
+            ("trapped-by-fire", "fire blocked our exit", "пожар отрезал нам выход"),
+            ("stairwell-smoke", "smoke in our stairwell", "у нас дым в подъезде"),
+            ("clothes-on-fire", "my clothes are on fire", "на мне горит одежда"),
+            ("smoke-inhalation", "I inhaled smoke", "я надышалась дымом"),
+            ("cooking-fire", "my pan is on fire", "на кухне загорелась сковородка"),
+            ("oven-fire", "fire inside the microwave", "горит в микроволновке"),
+            ("electrical-fire", "sparks from my socket", "у меня искрит розетка"),
+            ("battery-fire", "my battery is smoking", "у меня дымит аккумулятор"),
+            ("battery-warning", "my battery is swollen", "на телефоне вздулась батарея"),
+            ("vehicle-fire", "my car is on fire", "у меня горит машина"),
+            ("public-building-fire", "fire at our hotel", "у нас пожар в гостинице"),
+            ("wildfire-near-home", "wildfire near our home", "лесной пожар рядом с домом"),
+            ("wildfire-trapped", "wildfire surrounded our car", "нас в машине окружил лесной пожар"),
+            ("wildfire-smoke", "wildfire smoke and haze", "на улице смог и гарь"),
+            ("home-fire-plan", "our home fire escape plan", "нужен план выхода при пожаре"),
+            ("wildfire-preparation", "prepare for wildfire season", "подготовка к сезону лесных пожаров"),
+            ("after-fire", "cleanup after the fire", "уборка после пожара"),
+        ]
+        #expect(Set(queries.map { $0.0 }) == GuideTopics.fireIDs)
+        let search = GuideSearch(app(language), library: complete)
+        for (id, en, ru) in queries {
+            let text = language == .russian ? ru : en
+            let found = search.find(text).map(\.id)
+            #expect(found.first == id, "\(text) -> \(found)")
+            if GuideLibrary.urgentOrder.contains(id) {
+                #expect(Set(found).isSubset(of: [id, SearchTerms.call]), "\(text) -> \(found)")
+            }
+            // The answer screen has its own phrase index. Exercise it separately from the list.
+            let phrase = try #require(GuidePhrases.bundled[language.rawValue]?[id]?.first)
+            #expect(search.near(phrase.text).first?.guide.id == id, "\(id): \(phrase.text)")
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func aVehicleFireWithoutARegionalNumberShowsOnlyTheFireGuide(_ language: AppLanguage) {
+        let search = GuideSearch(app(language, "001"), library: complete)
+        let text = language == .russian ? "у меня горит машина" : "my car is on fire"
+        #expect(search.find(text).map(\.id) == ["vehicle-fire"])
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func eachFirePhraseOpensItsOwnGuide(_ language: AppLanguage) throws {
+        let search = GuideSearch(app(language), library: complete)
+        for id in SearchTerms.fireSubjects {
+            let phrases = try #require(GuidePhrases.bundled[language.rawValue]?[id])
+            for phrase in phrases {
+                #expect(search.find(phrase.text + "!").first?.id == id, "\(id) — \(phrase.text)")
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func returningForAPetIsAHouseFireQuestion(_ language: AppLanguage) {
+        let text = language == .russian
+            ? "Кот остался внутри, а квартира полыхает. Бежать за ним?"
+            : "We got out, is it OK to go back for the cat?"
+        let search = GuideSearch(app(language), library: complete)
+        #expect(!GuideSearch.animalQuery(text))
+        #expect(search.find(text).first?.id == "home-fire")
+        #expect(search.near(text).first?.guide.id == "home-fire")
+        #expect(search.urgent(text, certain: ["home-fire"])?.id == "home-fire")
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        #expect(hidden.find(text).first?.id == SearchTerms.call)
+        #expect(hidden.near(text).first?.guide.id == SearchTerms.call)
+    }
+
+    /// These are words in the interface language. The card itself can be in English.
+    @Test(arguments: [
+        (AppLanguage.english, "microwave", "swollen battery", "smoke in stairwell"),
+        (.russian, "микроволновка", "вздулся аккумулятор", "дым в подъезде"),
+        (.german, "Mikrowelle", "Akku aufgebläht", "Rauch im Treppenhaus"),
+        (.french, "micro-ondes", "batterie gonflée", "fumée dans le couloir"),
+        (.spanish, "microondas", "batería hinchada", "humo en la escalera"),
+        (.italian, "microonde", "batteria gonfia", "fumo nel corridoio"),
+        (.polish, "mikrofalówka", "spuchnięta bateria", "dym na klatce schodowej"),
+        (.ukrainian, "мікрохвильовка", "здувся акумулятор", "дим на сходах"),
+        (.georgian, "მიკროტალღური", "ბატარეა გაიბერა", "სადარბაზოში კვამლი"),
+    ])
+    func fireNamesWorkInEveryLanguage(_ language: AppLanguage, _ oven: String, _ battery: String, _ stairs: String) throws {
+        let search = GuideSearch(app(language), library: complete)
+        for (text, id) in [(oven, "oven-fire"), (battery, "battery-warning"), (stairs, "stairwell-smoke")] {
+            let found = search.find(text)
+            #expect(found.first?.id == id, "\(text) -> \(found.map(\.id))")
+        }
+        for id in GuideTopics.fireIDs {
+            let entry = try #require(SearchTerms.bundled[id]?[language.rawValue], "\(language) \(id)")
+            #expect((entry.names ?? entry.terms)?.trimmed.isEmpty == false, "\(language) \(id)")
+        }
+    }
+
+    /// A similar visible guide must not replace a withdrawn urgent one, including in answers.
+    @Test(arguments: AppLanguage.guideLanguages)
+    func withdrawnFireGuideUsesOnlyAnAvailableRegionalCall(_ language: AppLanguage) throws {
+        let missing = ["battery-warning", "oven-fire", "stairwell-smoke", "storage-fire"]
+        let entries = try missing.map { id in
+            let guide = try #require(complete.guides.first { $0.id == id })
+            return GuideWithdrawals.Entry(id: id, versions: [guide.version])
+        }
+        let withdrawals = complete.withdrawals.adding(GuideWithdrawals(format: 1, withdrawn: entries))
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: try JSONEncoder().encode(withdrawals))
+        #expect(library.guides.count == complete.guides.count - missing.count)
+        let georgia = GuideSearch(app(language, "GE"), library: library)
+        let worldwide = GuideSearch(app(language, "001"), library: library)
+        for (id, en, ru) in [
+            ("battery-warning", "swollen battery", "вздулся аккумулятор"),
+            ("storage-fire", "the home battery is smoking", "дым из домашнего накопителя"),
+            ("oven-fire", "microwave", "микроволновка"),
+            ("stairwell-smoke", "smoke in stairwell", "дым в подъезде"),
+        ] {
+            let text = language == .russian ? ru : en
+            let matches = georgia.find(text).map(\.id)
+            #expect(matches.first == SearchTerms.call, "\(text) -> \(matches)")
+            #expect(Set(matches).isDisjoint(with: missing))
+            #expect(worldwide.find(text).isEmpty, "\(text)")
+            let phrase = try #require(GuidePhrases.bundled[language.rawValue]?[id]?.first)
+            #expect(georgia.near(phrase.text).first?.guide.id == SearchTerms.call, "\(phrase.text)")
+            #expect(worldwide.near(phrase.text).isEmpty, "\(phrase.text)")
+        }
+    }
+
     /// "My mother fell and cannot get up" found the guide for thin ice first, and "heat stroke" found the stroke.
     @Test(arguments: AppLanguage.allCases)
     func theFullTextTellsTheSubject(_ language: AppLanguage) throws {

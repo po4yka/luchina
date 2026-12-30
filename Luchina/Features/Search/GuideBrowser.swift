@@ -13,6 +13,7 @@ struct GuideBrowser: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var expanded: Set<SafetySection> = [.now]
     @State private var grouping = GuideGrouping.topic
+    @Environment(Session.self) private var session: Session?
     let page: Page
 
     var body: some View {
@@ -45,6 +46,7 @@ struct GuideBrowser: View {
                 }
                 guides(outdoors, index: index, label: topic.label(app))
             case let .collection(group):
+                if session?.urgent != false { EmergencyCall() }
                 guides(index.collection(group), index: index, label: group.label(app))
             }
         }
@@ -52,7 +54,11 @@ struct GuideBrowser: View {
         .discreetExit(page == .collection(.digital) && index.collection(.digital).contains(where: \.discreet), identifier: "search.quickClose")
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .toolbar {
+            if session?.urgent == false {
+                ToolbarItem(placement: .topBarTrailing) { UrgentButton() }
+            }
+        }
     }
 
     @ViewBuilder private func collections(_ index: GuideTopics, outdoorCount: Int, hasWeather: Bool) -> some View {

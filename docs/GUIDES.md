@@ -6,7 +6,7 @@ The regional emergency call guide stays in [Regions.json](../Luchina/Resources/R
 
 ## Browse guides
 
-In **Guides**, select **Browse guides**. The menu starts at **By topic**. You can also select a place, a person, a stage or a resource that is not available. Select a row to see its guides in order of urgency. Go back to change the selection. The selection does not limit [search](SEARCH.md). The regional call and the full list stay on the first screen. **Urgent** opens that list directly, including during setup.
+In **Guides**, select **Browse guides**. The menu starts at **By topic**. You can also select a place, a person, a stage or a resource that is not available. Select a row to see its guides in order of urgency. Go back to change the selection. The selection does not limit [search](SEARCH.md). The regional call and the full list stay on the first screen. **Urgent** opens that list directly, including during setup. It also has a shortcut to **Fire and smoke** if the catalog has a visible guide for that topic.
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
@@ -88,22 +88,25 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 
 | Field | Content |
 | --- | --- |
+| `format` | Use 1 for linear steps or groups of alternatives. Use 2 for explicit step destinations. |
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
 | `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, injury guides, discreet guides and immediate or soon family guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
-| `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
+| `anchor` | Format 1 only. Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `next` | Optional number of a later step in this branch. The first step is one. Back returns to the step before the jump. |
 | `entries` | To open a numbered step in another guide, give the `guide` ID, one-based `step` above one, exact target `content` code and a `label` in both languages. Check this step again if the code changes. A hidden, withdrawn, discreet or changed target has no button. Prefer named steps when available. |
-| `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
-| `choice` | Optional label in both guide languages. It starts a group of steps for one alternative. |
+| `links` | Optional list of links to other guides. Use `guide-id` for the first step in either format. Only format 1 accepts `guide-id#anchor` for a named step and requires at least one entry if this field is present. Remove duplicates. Review both languages of each target title. The app shows links only to available guides. |
+| `choice` | Format 1 only. Optional label in both guide languages. It starts a group of steps for one alternative. |
+| `choices` | Format 2 only. Optional list of labelled destinations in place of Next. |
+| `end` | Format 2 only. Set to `true` to finish a path. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in seconds, minutes or hours. The step shows a countdown. The timer does not detect when care starts or ends. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
-| `shortcuts` | Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
-| `regional` | Optional map from current country code to bilingual `text` and `support`. The default text applies elsewhere. Do not use the default speech, image or study for a regional instruction. |
+| `shortcuts` | Format 1 only. Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
+| `regional` | Both formats. Optional map from the current two-letter country code to bilingual `text` and its own `support`. Use the default text elsewhere. A regional instruction keeps the step destinations. Do not use the default speech, image or study for it. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
 ## Routes within a guide
@@ -115,6 +118,10 @@ Use format 2 when the first action depends on the situation. Keep the format 1 f
 - Use `links` for optional guide IDs. Only visible guides can open. Discreet guides cannot send or receive links. A reference in prose or speech must not name a withdrawn guide.
 - For a non-discreet format 2 guide, add `callWarning` in both guide languages when using a phone could cause harm or delay escape. The warning stays near the call control and precedes each spoken action. The app does not make a call automatically.
 - The industrial and transport collection in `GuideTopics.incidentGroups` spans several topics. Keep one primary topic for each guide. Show a section only if it has a visible guide. Use the same ID for all entry points.
+
+Before merge, check every guide title in the instructions, speech, labels and regional text.
+The verifier checks each named guide, including the second title in a pair.
+A guide that the text names must be available even if the button for it is optional.
 
 The guide language controls step text and shortcut labels. The region controls which local instructions appear in the guide, search and answers. The review code covers these fields. In a discreet guide, speech and answer excerpts include the scope after the action. A link from a discreet guide keeps quick close and speech confirmation active until the reader returns. The app does not save this route.
 
@@ -128,11 +135,36 @@ For animal care, use the ID `pets` or the prefix `pet-`. Give the veterinary act
 
 ### Links and choices
 
+Use format 1 for linear guides and groups of alternatives, including water, hygiene and sanitation.
+Do not use `choices` or `end` in format 1. Before merge, verify that each link
+from the guide goes to a valid guide that has not been withdrawn.
+
 Use a link to a named step only if the reader can start there safely. Put the conditions and warnings at that step. For example, [diaper-change](../Luchina/Resources/Guides/diaper-change.json) links to `hygiene-without-water#wash`. Keep the name when you move the step. If its meaning changes, check each guide that links to it. The verifier rejects links to the same guide, unknown guides and missing steps. [KnowledgeView](../Luchina/Features/KnowledgeView.swift) checks the current catalog again after an update. It omits a link if the guide is hidden or the step is missing. Only personal safety and discreet routes can open a discreet target. Back returns to the source guide.
 
 For alternatives, give the common safety instructions in the first step. Put the first `choice` on the second step. Supply at least two choices. A path ends before the next choice or at the end of the guide. Back from the start of a path returns to the choices. In [tap-water-notice](../Luchina/Resources/Guides/tap-water-notice.json), the reader can select an unknown notice, a boil water notice, a ban on drinking or a ban on all use. Check each path separately in both languages. Check that Next cannot enter a different path.
 
 For water, hygiene and sanitation, speech includes the scope and the selected choice before the instruction. [AnswerFinder](../Luchina/Features/Answers/AnswerFinder.swift) searches all steps but returns the scope and the first step. This keeps a quantity or a timer with its safety conditions. Check both the written and spoken instructions. Keep the source for each unit and quantity. For a mixture, check that the quantities refer to the same product, strength, volume and use. Keep the [container cleaning instructions](../Luchina/Resources/Guides/water-containers.json) separate from [drinking water treatment](../Luchina/Resources/Guides/safer-water.json).
+
+### Conditional steps
+
+Use format 2 for explicit destinations, as in [Fire at home](../Luchina/Resources/Guides/home-fire.json).
+A reader that cannot follow these branches must reject format 2.
+Do not use `choice`, `anchor`, `shortcuts` or links to named steps in this format.
+
+- `choices` replaces Next. Supply at least two distinct labels in English and
+  Russian. For each choice, set either `step` (a later step, counted from one)
+  or `guide` (an optional guide ID). Keep at least one route within the guide.
+- `end: true` finishes a path even when more steps follow. Do not include
+  choices on that step. Without either field, continue in order. All steps must
+  be reachable from the start. Previous follows the steps that the reader took.
+- `links` and external choices use plain guide IDs. Each target must exist
+  and must not be discreet. Do not repeat a target on the same step. The app
+  omits a button when the target is unavailable. Keep each path complete
+  without buttons for withdrawn guides.
+  Keep an urgent action in the text even if the next guide explains it in detail.
+- Read the scope with the first instruction. Open a conditional guide at the
+  first step when the reader comes from an answer. A later step can apply only
+  to a person who made a specific choice.
 
 ### Dates for water and sanitation sources
 

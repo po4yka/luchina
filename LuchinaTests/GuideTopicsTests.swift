@@ -104,6 +104,8 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
             "spiked-drink", "staying-safe-at-home", "unsafe-at-home-child", "violence-at-home-now",
         ])
         #expect(index[.violence].allSatisfy { $0.discreet })
+        #expect(Set(index[.fire].map(\.id)) == GuideTopics.fireIDs)
+        #expect(index[.fire].count == 18)
         #expect(index[.injuries].count == 34)
         #expect(index[.injuries].contains { $0.id == "severe-bleeding" })
         #expect(index[.injuries].contains { $0.id == "marine-sting" })

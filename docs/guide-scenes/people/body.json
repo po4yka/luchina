@@ -32,35 +32,24 @@
     "scene": "eyewearAside"
   },
   "clothes-on-fire/1": {
-    "content": "62813c88e5e9a7cf",
-    "view": "Full profile with the ground and both feet visible.",
-    "start": "Show a flame marker on clothing and an open path ahead. Keep the helper outside the path.",
-    "motion": "Stop the stride and keep both feet in place. Let a voice cue point from the helper to the person.",
-    "check": "The route ends at the feet. The voice cue causes no further running.",
-    "scene": "strideStop"
-  },
-  "clothes-on-fire/2": {
-    "content": "62813c88e5e9a7cf",
-    "view": "Side view for descent, overhead for the face.",
-    "start": "Use the stopped figure from the previous step. Fix the floor plane under the feet.",
-    "motion": "Lower the body to the floor while the shoulders and elbows bring both hands to the face. Keep each wrist connected to its forearm.",
-    "check": "Freeze at floor contact. Both hands cover the face and the body has no forward travel.",
-    "scene": "faceCoverDrop"
+    "content": "41cecb397ba37079",
+    "view": "Full figure, both feet and the floor. Turn to the head for the hand contacts.",
+    "start": "Start with the last stride and a flame marker attached to the clothing.",
+    "motion": "Stop the stride. Lower the body with both hands over the face. Roll to each side without lifting the hands.",
+    "check": "Pause at each reversal. Both hands stay at the face. The flame goes out during the roll. Do not infer a fixed count.",
+    "scene": "stopDropRoll",
+    "details": [
+      "strideStop",
+      "faceCoverDrop",
+      "coveredRoll"
+    ]
   },
   "clothes-on-fire/3": {
-    "content": "62813c88e5e9a7cf",
-    "view": "Along the body axis at floor level, with an overhead alternative.",
-    "start": "Keep both hands against the face and attach a flame marker to the clothing.",
-    "motion": "Roll the shoulders and pelvis together. Move the point of floor contact from the back to one side and back across to the other.",
-    "check": "Pause on either side. Face cover remains in place. The end depends on the fire going out, independent of the roll count.",
-    "scene": "coveredRoll"
-  },
-  "clothes-on-fire/6": {
-    "content": "62813c88e5e9a7cf",
+    "content": "41cecb397ba37079",
     "view": "Close view of a marked patch of skin and the water path.",
     "start": "Use the figure after the fire is out. Keep the marked area in frame.",
-    "motion": "Start the cool water over the marked area immediately. Bring the link to the burns guide into focus next.",
-    "check": "The first water contact precedes the change of guide. The marker does not disappear as a claim of recovery.",
+    "motion": "Start the water over the marked area after the flames have gone out.",
+    "check": "Check that the water reaches the whole patch. The marker does not disappear as a claim of recovery.",
     "scene": "coolPatch"
   },
   "cpr-adult/5": {
@@ -175,13 +164,13 @@
     "check": "One selected sign suffices. Damp skin does not remove the call option. The illustration supplies no measured vital signs.",
     "scene": "heatSkin"
   },
-  "home-fire/8": {
-    "content": "93db62defb4550af",
-    "view": "Low side view with space on both sides of the person.",
-    "start": "The clothing example starts with the person still and the face visible.",
-    "motion": "Bring the person to the floor, cover the face and follow the roll without a running approach.",
-    "check": "Inspect the hand position through the roll. The next card is separate from the exit route.",
-    "scene": null
+  "home-fire/3": {
+    "content": "8135f39596af50e0",
+    "view": "Floor-level profile with a cutaway of the smoke layer.",
+    "start": "Show the support points of a low crawling figure and the lower boundary of the smoke.",
+    "motion": "Alternate the planted hands and knees. Keep the face below the smoke layer.",
+    "check": "Check the head height and support points. The example does not establish that the air is safe.",
+    "scene": "smokeCrawl"
   },
   "hypothermia/1": {
     "content": "d4b78cfeea710722",
@@ -480,7 +469,7 @@
     "scene": "droopingLids"
   },
   "wildfire-smoke/3": {
-    "content": "07938ffc19aa0e49",
+    "content": "266ac45b0439ec37",
     "view": "Show the chest and one side of the resting adult. Allow a turn to the back.",
     "start": "Keep the torso and both arms still. Start the mark at the front of the chest.",
     "motion": "Extend the line around the side past the stationary arm to the back. Only the marker moves.",

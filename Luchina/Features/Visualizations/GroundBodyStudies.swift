@@ -221,41 +221,50 @@ extension SceneDrawing {
     }
 
     mutating func faceCoverDrop(_ t: Float) {
-        floorSlab(width: 2.46, depth: 4.72)
-        let sit = phase(t, 0, 0.68)
-        let recline = phase(t, 0.48, 0.96)
-        let lower = phase(t, 0.03, 0.43)
-        let fold = 0.84 * sin(.pi * sit)
-        let hip = V3(0, 1.226 - 1.016 * sit, -0.674 * sit - 0.432 * recline - 0.165 * fold)
-        let angle = 0.06 * (1 - sit) + 0.76 * fold - .pi / 2 * recline
-        let body = FloorBody(hip: hip, frame: pitchOnFloor(angle))
-        floorTrunk(body)
-        flamePatch(body)
-        for side: Float in [-1, 1] {
-            let pitch = -.pi / 2 * recline
-            let ankle = V3(side * 0.146, 0.109 * cos(pitch) - 0.11 * sin(pitch), 0)
-            floorLeg(hip + side * 0.146 * floorRight, ankle, pole: [0, 1, 1], foot: pitchOnFloor(pitch))
-            protectFace(body, side: side, cover: lower)
-        }
+        fireMovement(stop: 1, drop: t, roll: 0)
     }
 
     mutating func coveredRoll(_ t: Float) {
+        fireMovement(stop: 1, drop: 1, roll: t)
+    }
+
+    /// The full action has one skeleton and one floor. The detail views use the same joint paths.
+    mutating func stopDropRoll(_ t: Float) {
+        let stop = phase(t, 0, 0.15)
+        let drop = min(1, max(0, (t - 0.15) / 0.345))
+        let roll = min(1, max(0, (t - 0.495) / 0.505))
+        fireMovement(stop: stop, drop: drop, roll: roll)
+    }
+
+    private mutating func fireMovement(stop: Float, drop: Float, roll: Float) {
         floorSlab(width: 2.46, depth: 4.72)
-        let angle = 1.36 * sin(2 * .pi * t)
-        let roll = simd_quatf(angle: angle, axis: floorFront)
-        let height = max(0.21, 0.099 + 0.293 * abs(sin(angle)))
-        let hip = V3(-0.284 * angle, height, -1.106)
-        let body = FloorBody(hip: hip, frame: roll * pitchOnFloor(-.pi / 2))
+        let sit = phase(drop, 0, 0.68)
+        let recline = phase(drop, 0.48, 0.96)
+        let cover = phase(drop, 0.03, 0.43)
+        let fold = 0.84 * sin(.pi * sit)
+        let angle = 1.36 * sin(2 * .pi * roll)
+        let turn = simd_quatf(angle: angle, axis: floorFront)
+        let lift = max(0, 0.293 * abs(sin(angle)) - 0.111)
+        let stride = 1 - stop
+        let hip = V3(0.117 * stride - 0.284 * angle, 1.226 - 1.016 * sit + lift - 0.039 * stride,
+                     -0.674 * sit - 0.432 * recline - 0.165 * fold - 0.19 * stride)
+        let pitch = 0.06 * (1 - sit) + 0.76 * fold - .pi / 2 * recline + 0.151 * stride
+        let body = FloorBody(hip: hip, frame: turn * pitchOnFloor(pitch))
         floorTrunk(body)
-        flamePatch(body, strength: 1 - 0.83 * phase(t, 0.48, 1))
+        let flame = 1 - phase(roll, 0.48, 0.94)
+        group(visible: flame > 0.001) { $0.flamePatch(body, strength: max(0.001, flame)) }
         for side: Float in [-1, 1] {
-            let lateral = roll.act(floorRight) * (side * 0.146)
-            let ankleY = 0.11 * cos(angle) + 0.242 * abs(sin(angle))
-            let ankle = V3(hip.x, ankleY, 0) + lateral
-            floorLeg(hip + lateral, ankle, pole: roll.act(floorUp), foot: body.frame)
-            protectFace(body, side: side, cover: 1)
+            let swing: Float = side < 0 ? stride : 0
+            let shoe = -Float.pi / 2 * recline
+            let lateral = turn.act(floorRight) * (side * 0.146)
+            let sole = 0.109 * cos(shoe) - 0.11 * sin(shoe)
+            let ankleY = sole * cos(angle) + 0.242 * abs(sin(angle)) + swing * 0.119
+            let ankle = V3(hip.x * sit, ankleY, -0.513 * swing) + lateral
+            let pole = turn.act([0, recline, 1 - recline])
+            floorLeg(hip + lateral, ankle, pole: pole, foot: turn * pitchOnFloor(shoe + 0.21 * swing))
+            protectFace(body, side: side, cover: cover)
             contact([hip.x - 0.293 * side * cos(angle), 0, hip.z - 0.64], width: 0.44, depth: 0.57,
-                    strength: 0.36 + 0.25 * side * sin(angle))
+                    strength: recline * (0.36 + 0.25 * side * sin(angle)))
         }
     }
 

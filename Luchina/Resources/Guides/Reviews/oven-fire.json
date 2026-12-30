@@ -1,0 +1,149 @@
+{
+  "content": "1eeccbf4aec48462",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "45a5d95393f7eba0",
+      "findings": [
+        {
+          "text": "Step 1: Omits precautions against smoke exposure and opening dangerous doors. Homefire L298–300 and fires require staying low, checking doors and avoiding warm doors or those leaking smoke. Add these precautions before evacuation.",
+          "resolution": "Both languages now specify crawling low, checking doors and handles before opening and using another exit for heat or smoke, as in Fire Kills, the Home Office and Ready.gov."
+        },
+        {
+          "text": "Step 1: The unconditional instruction to close the kitchen door could prompt a detour or return. Oven L48 and escape L61 specify closing doors behind you. Explicitly limit door closing to the escape route.",
+          "resolution": "The instruction to close the kitchen door now applies only to doors behind the evacuee, as in Overland Park and Fire Kills."
+        },
+        {
+          "text": "Step 1: Omits the prohibition on using lifts during evacuation. Escape L53 and high L97 require using stairs. Add this instruction.",
+          "resolution": "Both languages now specify stairs, no lifts and closing doors behind evacuees on the way out, as in Fire Kills."
+        },
+        {
+          "text": "Step 2: Medical advice covers smoke but omits fume inhalation. Nidirect L197–202 includes both and warns that symptoms may be delayed. Include fumes and delayed symptoms in both languages.",
+          "resolution": "The outside branch now covers both smoke and fumes and warns of delayed symptoms, as in nidirect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "736154797bb7b2f9",
+      "findings": [
+        {
+          "text": "Step 1: Checking every door before evacuating can delay escape and may be mistaken for checking the burning appliance door. Per oven L51, fires and high L93, alert everyone immediately, keep the appliance shut and check only escape-route doors.",
+          "resolution": "The first step now calls for an immediate fire warning and checks only a door on the escape route before opening it, as in Scottish Fire and Rescue and Ready.gov. The oven or microwave door must stay shut, as in Overland Park."
+        },
+        {
+          "text": "Step 1: A cool door can still conceal fire or heavy smoke. Per fires, open it slowly and be ready to close it immediately.",
+          "resolution": "Added the Ready.gov instruction to open a checked door slowly and be ready to shut it immediately."
+        },
+        {
+          "text": "Step 1: Getting everyone out without an exception for unreachable people can encourage unsafe rescue attempts. Per fires, leave if you cannot reach someone safely and report their location.",
+          "resolution": "Step one now says to leave if a person is not safely reachable and tell the operator who is inside and where, as in Ready.gov."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3ccdd38d993da794",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The long spoken sequence delays the emergency call instruction, especially for trapped users. Overland Park L48–51 and Scottish Fire and Rescue L117 require prompt action. Keep the appliance-specific precautions first, then give immediate escape and call instructions before detailed route guidance.",
+          "resolution": "The call conditions now immediately follow the first escape instruction, before detailed door and route checks. The trapped person calls at once, as in Scottish Fire and Rescue. The person who escapes calls from outside, as in Fire Kills. The opening retains the warm-door and smoke warning. A separate local choice covers the detailed check before opening a door."
+        },
+        {
+          "text": "Step 3 (EN/RU): The trapped branch ends without medical advice for smoke exposure. Nidirect L197–202 warns that symptoms can be delayed. Tell users to obtain medical attention after inhaling smoke or fumes, even without immediate symptoms.",
+          "resolution": "Added the nidirect warning to get medical help for smoke or fume inhalation even when symptoms have not yet appeared."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "eb9d3c311753957a",
+      "findings": [
+        {
+          "text": "Step 1, both languages: The spoken scope and repeated scenario delay the instruction to keep the appliance closed. Overland Park L51 and Fire Kills L58 prioritize containment and rapid evacuation. Remove the repeated question and shorten the opening sequence.",
+          "resolution": "The scope already identifies the appliance. The first step now starts with keeping its door shut, then the fire alert and immediate escape, as in Overland Park and Fire Kills."
+        },
+        {
+          "text": "Steps 1 → 4: The closed-door branch ends without instructing evacuees to account for everyone and immediately report missing people. Fire Kills L77–85 requires both. Route readers to step 2 after escape or include these instructions in step 4.",
+          "resolution": "The closed-door branch now includes staying out, accounting for everyone and reporting missing people and possible locations to firefighters immediately, as in Fire Kills."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "55ef03b5e0682aba",
+      "findings": [
+        {
+          "text": "Step 1 gives a long spoken sequence before readers can select the trapped or closed-door branch. Home Office lines 294–296 require immediate escape. Shorten the opening and move conditional escape details into the relevant branches.",
+          "resolution": "The first sentences give the immediate warning and escape action. Speech is optional and does not block the buttons. Retain the route precautions from Fire Kills because readers can leave before choosing a branch."
+        },
+        {
+          "text": "Steps 1 and 4 use an ambiguous closed-door choice immediately after instructions about the appliance door. Readers could apply the slow-opening instruction to the oven or microwave, contrary to Overland Park line 51. Label the choice explicitly as a closed door on the escape route in both languages.",
+          "resolution": "The choice now identifies a door on the escape route. The appliance stays shut throughout, as in Overland Park."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "16ce93656967dfff",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The scope and lengthy opening instructions delay access to the trapped and closed-door branches. Overland Park and Fire Kills call for immediate evacuation. Keep the appliance, evacuation and emergency-call instructions upfront and shorten the remaining text.",
+          "resolution": "The shorter opening keeps the appliance shut and puts the evacuation and call before other precautions. The exit door check is a separate choice. See Overland Park and Fire Kills."
+        },
+        {
+          "text": "Step 4 (EN/RU): This terminal branch bypasses step 3 and gives outside instructions before trapped-person protection. Fire Kills and Leicestershire Fire and Rescue advise gathering everyone in a safe room with a window if possible. Route readers to steps 2 or 3 after the door check so trapped readers receive those instructions promptly and escaped readers receive the full reporting guidance.",
+          "resolution": "The door check is now step 2. It leads to the full outdoor or trapped instructions, including the safe room and window in Escape Routes and Bedtime Checks."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6b3d7d83f11d6332",
+      "findings": [
+        {
+          "text": "Step 1: the escape instructions say to leave and close doors behind, but give no warning against opening a warm or smoke-leaking door. That rule appears only if the reader selects the closed-door branch (step 2). Add to step 1: keep warm or smoke-leaking doors shut and use another exit (fires and homefire excerpts).",
+          "resolution": "The Home Office says to leave a warm door shut. Ready.gov also covers smoke around a door and using another exit. Step 1 now gives both warnings and the alternative in both languages before any choice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1eeccbf4aec48462",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1eeccbf4aec48462",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

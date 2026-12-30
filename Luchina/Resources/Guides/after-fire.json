@@ -1,0 +1,220 @@
+{
+  "format": 2,
+  "id": "after-fire",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "house.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "wa": {
+      "title": "Post-Fire Cleanup Guidance",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/community-and-environment/air-quality/smoke-fires/post-fire-cleanup-guidance",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "wui": {
+      "title": "After a WUI fire",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/wui/outreach/after-wui-fire.html",
+      "region": "US",
+      "published": "2022-10-04",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "abq": {
+      "title": "After the Fire Information",
+      "publisher": "Albuquerque Fire Rescue",
+      "url": "https://www.cabq.gov/fire/safety-information/home-safety/after-the-fire-information",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "after": {
+      "title": "Safety Guidelines: After a Wildfire",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-after-a-wildfire.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "air": {
+      "title": "Wildfires and Indoor Air Quality (IAQ)",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
+      "region": "US",
+      "published": "2026-12-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "breath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "mask": {
+      "amount": 95,
+      "unit": "count",
+      "source": "after",
+      "quote": "wearing a NIOSH Approved N95 respirator"
+    }
+  },
+  "title": {
+    "en": "Returning home after a fire",
+    "ru": "Возвращение домой после пожара"
+  },
+  "scope": {
+    "en": "After a home fire or wildfire, when you are already safe.",
+    "ru": "После пожара дома или на природе, когда вы уже в безопасности."
+  },
+  "terms": {
+    "en": "after fire return home ashes ash debris cleanup smoke damage water food embers hot rubble house burned down",
+    "ru": "возвращение домой после пожара дом сгорел пепел зола уборка обломки тление вода еда гарь пожар потушили"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Smell gas? Leave now. Call the gas service from safety.\n\nCall the emergency number now for severe breathing trouble, a tight or heavy chest, pain spreading to the arms, back, neck or jaw, sudden confusion, or very pale, blue or grey lips or skin. For a child, also call now for any difficulty breathing, limpness or a change in responsiveness.\n\nFor any other breathing difficulty, get urgent medical advice.\n\nReturn only in daylight after officials allow it. Do not enter or clean a damaged building until authorities confirm it is safe. Stay out of enclosed spaces with lithium-ion devices. Fire can restart. Buildings can collapse. Avoid fallen wires, burned trees, damaged gas cylinders and hot ash. After a wildfire, embers can burn underground. Check local air quality. Smoke can linger for days. Avoid exertion in smoke.",
+        "ru": "Пахнет газом? Сразу уйдите. Из безопасного места позвоните в газовую службу.\n\nСразу вызовите скорую при сильной одышке, сдавлении или тяжести в груди, боли, отдающей в руки, спину, шею или челюсть, внезапной спутанности сознания, резкой бледности, синеве или сером оттенке губ или кожи. Если ребёнку трудно дышать, он обмяк или реагирует не как обычно, также сразу вызовите скорую.\n\nПри любом другом затруднении дыхания срочно обратитесь за медицинской помощью.\n\nВозвращайтесь только днём с разрешения властей. Не входите в повреждённое здание и не начинайте уборку, пока власти не подтвердят, что это безопасно. Не заходите в замкнутые помещения с устройствами на литий-ионных аккумуляторах. Огонь может вспыхнуть снова, здания — обрушиться. Избегайте упавших проводов, обгоревших деревьев, повреждённых газовых баллонов и горячей золы. Под землёй могут тлеть угли. Проверьте качество воздуха. Дым может держаться несколько дней. Избегайте нагрузок в дыму."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Returning Home After a Fire"
+        },
+        {
+          "source": "wui",
+          "passage": "What do communities need to do after a wildland urban interface fire?"
+        },
+        {
+          "source": "abq",
+          "passage": "Cautions!"
+        },
+        {
+          "source": "after",
+          "passage": "Drive safely, return to buildings in daylight"
+        },
+        {
+          "source": "after",
+          "passage": "Reduce exposure to smoke after a wildfire"
+        },
+        {
+          "source": "air",
+          "passage": "Avoid strenuous activity during smoky times"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required for severe difficulty breathing"
+        },
+        {
+          "source": "wa",
+          "passage": "Returning Home After a Fire, natural gas"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required if your child has difficulty breathing or is not responding as usual"
+        }
+      ],
+      "links": [
+        "wildfire-smoke"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you smell gas, leave now and call the gas service from safety. Do not restore gas, power or water yourself. To prevent carbon monoxide poisoning, never run a fuel-burning generator indoors, in a garage or in a shed. Do not drink tap water or use private well water until confirmed safe. Do not use food, drinks or medicines exposed to heat, smoke, soot or firefighting water.",
+        "ru": "Если пахнет газом, сразу уйдите и из безопасного места позвоните в газовую службу. Не включайте сами отключённые газ, электричество или воду. Чтобы избежать отравления угарным газом, не запускайте топливный генератор в доме, гараже или сарае. Пока безопасность воды не подтвердили, не пейте воду из крана и не пользуйтесь водой из частных колодцев и скважин. Не используйте продукты, напитки и лекарства, на которые попали дым, сажа или вода при тушении либо подействовал жар."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Returning Home After a Fire, natural gas"
+        },
+        {
+          "source": "wui",
+          "passage": "Water may not be safe to drink"
+        },
+        {
+          "source": "after",
+          "passage": "Keep in mind, private wells"
+        },
+        {
+          "source": "abq",
+          "passage": "Cautions!"
+        },
+        {
+          "source": "cohome",
+          "passage": "Preventing exposure and Generator safety"
+        }
+      ],
+      "links": [
+        "gas-smell",
+        "tap-water-notice"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check hazards before cleanup. Never touch devices with possibly damaged batteries. If you suspect asbestos, stop. Have an inspector certified for asbestos assessment test the area. If found, seek local guidance on removal and disposal before any cleanup. Keep children, older adults, pregnant people and anyone with heart or lung disease away from cleanup. Wear goggles, gloves, long sleeves, trousers, socks, shoes and a snug NIOSH-approved N{mask} respirator. Wipe only a light dusting of cold ash on safe hard surfaces with a damp cloth. Never sweep dry ash. Do not vacuum ash without a HEPA filter.",
+        "ru": "Перед уборкой оцените опасности. Не трогайте устройства с возможным повреждением аккумулятора. При подозрении на асбест остановитесь. Поручите проверку специалисту, сертифицированному для выявления асбеста. Если асбест обнаружен, отложите уборку и узнайте у местных служб правила удаления и утилизации. Не подпускайте к месту уборки детей, пожилых, беременных и людей с болезнями сердца или лёгких. Наденьте защитные очки, перчатки, одежду с длинными рукавами, брюки, носки, обувь и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Влажной тряпкой убирайте только тонкий налёт остывшей золы на безопасных твёрдых поверхностях. Не подметайте сухую золу. Не собирайте золу пылесосом без HEPA-фильтра."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Returning Home After a Fire, hazardous materials and damaged batteries"
+        },
+        {
+          "source": "after",
+          "passage": "Protect yourself from ash"
+        },
+        {
+          "source": "air",
+          "passage": "After smoke clears, cleaning up ash"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Severe trouble breathing, gasping or unable to speak? Call the emergency number now. For a child, call now for any difficulty breathing, limpness or unusual response. Get urgent medical advice for any other breathing difficulty. If ash gets on your skin or in your eyes or mouth, rinse it off immediately with clean water. Seek medical help for symptoms after exposure to ash or smoke. Change shoes and clothes before leaving the cleanup site so you do not carry ash with you.",
+        "ru": "Очень трудно дышать, человек задыхается или не может говорить из-за одышки? Сразу вызовите скорую. У ребёнка повод для такого вызова — любое затруднение дыхания, вялость или необычная реакция. При любом другом затруднении дыхания срочно обратитесь за медицинской помощью. Если зола попала на кожу, в глаза или рот, сразу смойте её чистой водой. При появлении симптомов после контакта с золой или дымом обратитесь за медицинской помощью. Перед уходом с места уборки смените обувь и одежду, чтобы не разнести золу."
+      },
+      "support": [
+        {
+          "source": "after",
+          "passage": "Protect yourself from ash"
+        },
+        {
+          "source": "air",
+          "passage": "After smoke clears, cleaning up ash"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required for severe difficulty breathing"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action for children and urgent advice for other breathing difficulty"
+        }
+      ]
+    }
+  ]
+}
