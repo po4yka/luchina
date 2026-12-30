@@ -1,13 +1,13 @@
 {
   "format": 1,
   "id": "spiked-drink",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
   "symbol": "wineglass.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "spiking": {
       "title": "Spiking: advice and support",
@@ -71,6 +71,15 @@
       "published": "2024-07-22",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hivgov": {
+      "title": "Post-Exposure Prophylaxis",
+      "publisher": "HIV.gov, U.S. Department of Health and Human Services",
+      "url": "https://www.hiv.gov/hiv-basics/hiv-prevention/using-hiv-medication-to-reduce-risk/post-exposure-prophylaxis",
+      "region": "US",
+      "published": "2026-10-28",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -85,6 +94,12 @@
       "unit": "hour",
       "source": "spiking",
       "quote": "Some drugs leave the body quite quickly – in less than 12 hours."
+    },
+    "hiv": {
+      "amount": 72,
+      "unit": "hour",
+      "source": "hivgov",
+      "quote": "PEP must be started within 72 hours of a possible exposure."
     }
   },
   "title": {
@@ -102,8 +117,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call emergency services now for danger, no response, extreme drowsiness, slow or irregular breathing or deterioration. Mention suspected spiking. Check breathing. No response and no normal breathing? Start CPR now. Gasps, panting and slow, laboured breaths are abnormal. Reduced response with normal breathing? Turn them on their side unless you suspect injury. An open airway takes priority over keeping the neck still. Monitor breathing. Follow the operator.",
-        "ru": "При опасности, отсутствии реакции, сильной сонливости, медленном или неровном дыхании либо ухудшении сразу вызовите экстренную помощь. Скажите о возможном подмешивании или уколе. Проверьте дыхание. Нет реакции и нормального дыхания? Сразу начните СЛР. Судорожные вздохи, частое поверхностное или медленное затруднённое дыхание не норма. При сниженной реакции и нормальном дыхании поверните на бок, если не подозреваете травму. При травме шеи важнее всего открыть дыхательные пути. Следите за дыханием. Слушайте оператора."
+        "en": "Call emergency services now for danger, no response, extreme drowsiness, slow or irregular breathing or deterioration. Check breathing while waiting for an answer. No response and no normal breathing? Start CPR now. Gasps, panting and slow, laboured breaths are abnormal. Reduced response with normal breathing? Turn them on their side unless you suspect injury. An open airway takes priority over keeping the neck still. Monitor breathing. Tell the operator about suspected spiking and follow their instructions.",
+        "ru": "При опасности, отсутствии реакции, сильной сонливости, медленном или неровном дыхании либо ухудшении сразу вызовите экстренную помощь. Пока ждёте ответа, проверьте дыхание. Нет реакции и нормального дыхания? Сразу начните СЛР. Судорожные вздохи, частое поверхностное или медленное затруднённое дыхание не норма. При сниженной реакции и нормальном дыхании поверните на бок, если не подозреваете травму. При травме шеи важнее всего открыть дыхательные пути. Следите за дыханием. Скажите оператору о возможном подмешивании или уколе и следуйте его указаниям."
       },
       "support": [
         {
@@ -137,6 +152,29 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Helping someone else",
+            "ru": "Помогаю другому человеку"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "Possible assault or injection",
+            "ru": "Возможно насилие или укол"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Evidence and reporting",
+            "ru": "Доказательства и обращение в полицию"
+          }
         }
       ]
     },
@@ -174,8 +212,8 @@
     },
     {
       "text": {
-        "en": "If you suspect sexual assault, go now to a sexual assault centre, emergency department or sexual health clinic, even if your memory is unclear. Some care is time-sensitive. Tell the doctor about any possible injection. See the card “Medical help in the first days”.",
-        "ru": "Если вы подозреваете сексуальное насилие, даже если не всё помните, сразу обратитесь в центр помощи после сексуального насилия, приёмное отделение больницы или клинику сексуального здоровья. Для части помощи важны сроки. Скажите врачу о возможном уколе. Откройте карточку «Помощь врача в первые дни»."
+        "en": "If you suspect sexual assault, go now to a sexual assault centre, emergency department or sexual health clinic, even if your memory is unclear. Ask about HIV prevention now. If needed, start within {hiv} hours of exposure. Tell the doctor about any possible injection. See the card “Medical help in the first days”.",
+        "ru": "Если вы подозреваете сексуальное насилие, даже если не всё помните, сразу обратитесь в центр помощи после сексуального насилия, приёмное отделение больницы или клинику сексуального здоровья. Сразу спросите о профилактике ВИЧ. Если она нужна, начните её в течение {hiv} часов после контакта. Скажите врачу о возможном уколе. Откройте карточку «Помощь врача в первые дни»."
       },
       "support": [
         {
@@ -197,6 +235,10 @@
         {
           "source": "whop",
           "passage": "Overview"
+        },
+        {
+          "source": "hivgov",
+          "passage": "Summary"
         }
       ]
     },
@@ -254,8 +296,8 @@
     },
     {
       "text": {
-        "en": "If safe and without delaying care, keep the drink in its glass or bottle and cover it. If you report this, give it to the police. Helpers need the person’s consent before collecting or handing over evidence.",
-        "ru": "Если это безопасно и не задержит помощь, сохраните напиток в его стакане или бутылке и накройте. Если будете заявлять, передайте его полиции. Если помогаете другому человеку, собирайте и передавайте улики только с его согласия."
+        "en": "If safe and without delaying care, keep the drink in its glass or bottle. Cover it if possible. Give it to police if they attend. If helping someone, ask for their consent before requesting police on the ambulance call.",
+        "ru": "Если это безопасно и не задержит помощь, сохраните напиток в его стакане или бутылке. По возможности накройте ёмкость. Если приедет полиция, передайте ей напиток. Если помогаете другому человеку, получите его согласие, прежде чем просить диспетчера скорой вызвать ещё и полицию."
       },
       "support": [
         {
@@ -290,8 +332,8 @@
     },
     {
       "text": {
-        "en": "After discharge, stay with a trusted adult for at least {watch} hours. Ask them to watch for drowsiness and unusual behaviour. Call emergency services now for no response, severe drowsiness, slow or irregular breathing or deterioration. For other drowsiness or behaviour changes, return to the emergency department immediately. Avoid alcohol, caffeine and unprescribed drugs.",
-        "ru": "После выписки оставайтесь со взрослым, которому доверяете, не меньше {watch} часов. Попросите следить за сонливостью и необычным поведением. При отсутствии реакции, сильной сонливости, медленном или неровном дыхании или ухудшении сразу вызовите экстренную помощь. При иной сонливости или изменениях поведения срочно вернитесь в приёмное отделение. Избегайте алкоголя, кофеина, наркотиков и лекарств без назначения врача."
+        "en": "Stay with a trusted adult for at least {watch} hours. Ask them to watch for drowsiness and unusual behaviour. Call emergency services now for no response, severe drowsiness, slow or irregular breathing or deterioration. For other drowsiness or behaviour changes, return to the emergency department immediately. Avoid alcohol, caffeine and unprescribed drugs.",
+        "ru": "Оставайтесь со взрослым, которому доверяете, не меньше {watch} часов. Попросите следить за сонливостью и необычным поведением. При отсутствии реакции, сильной сонливости, медленном или неровном дыхании или ухудшении сразу вызовите экстренную помощь. При иной сонливости или изменениях поведения срочно вернитесь в приёмное отделение. Избегайте алкоголя, кофеина, наркотиков и лекарств без назначения врача."
       },
       "support": [
         {
