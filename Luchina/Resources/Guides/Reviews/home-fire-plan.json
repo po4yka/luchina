@@ -1,0 +1,219 @@
+{
+  "content": "4554cff12c1d2a4d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "976f2c5621b370c4",
+      "findings": [
+        {
+          "text": "Step 1: Accessible keys alone may be difficult to locate during escape. Fire Kills L30 says to keep door and window keys near their respective exits, never in locks, and tell everyone where they are.",
+          "resolution": "Added the Fire Kills guidance to keep keys accessible near the correct exit, out of the lock, and tell everyone their location."
+        },
+        {
+          "text": "Step 1: Residents may plan to escape by lift. Fire Kills L53 and USFA usplan L147–153 recommend identifying exit stairs and using stairs instead of lifts, subject to fire department directions.",
+          "resolution": "Residents now identify stairs and use them unless firefighters direct otherwise, as in the USFA guidance for high-rise residents."
+        },
+        {
+          "text": "Step 2: The mains connection instruction implies all alarms require wiring. USFA alarms L164–165 also permits battery-operated alarms. Specify that only qualified electricians should install hardwired alarms.",
+          "resolution": "The installation step now distinguishes battery units from wired alarms and reserves wired installation for a qualified electrician, as in USFA."
+        },
+        {
+          "text": "Step 2: Incorrect mounting may impair detection. USFA alarms L163 specifies ceilings or high wall positions. Include this placement guidance.",
+          "resolution": "The step now specifies a ceiling or high wall location in accordance with the device instructions, as in USFA."
+        },
+        {
+          "text": "Step 3: Generic maintenance advice omits replacement intervals. USFA alarms L202–204 specifies replacing 9-volt batteries at least annually and smoke alarms every 10 years.",
+          "resolution": "The USFA intervals for replaceable nine-volt batteries and alarm replacement are now explicit and sourced separately."
+        },
+        {
+          "text": "Step 5: The real-fire instructions omit calling emergency services and could leave the fire unreported. Fire Kills L62 and USFA usplan L154 say to call once safely outside. Include this before reporting missing people.",
+          "resolution": "The real-fire instructions now include the emergency call from safety outside before reporting missing people, as in Fire Kills and USFA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ecdec9c7d392a28b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ecdec9c7d392a28b",
+      "findings": [
+        {
+          "text": "Steps 1–5 (EN and RU), source escape L69–74: the plan has no fallback for when escape is blocked, so a household would not practise what to do if trapped. The home-fire link is optional. Add: close yourselves in a room with a window, block door gaps, call for help from the window, and do not jump from an upper floor.",
+          "resolution": "Step 5 now gives a blocked exit drill and distinguishes it from meeting outside. Fire Kills, If you cannot escape."
+        },
+        {
+          "text": "Steps 1 and 5 (EN and RU), source escape L61 and L65–67: the drill omits crawling low under smoke, checking a door for heat with the back of the hand before opening it, and closing doors behind you. A practised route could lead people into smoke or fire. Add these to the drill.",
+          "resolution": "Step 5 now includes door checks, low movement and closing doors during practice. Fire Kills, If you are escaping through smoke."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9827277eb2b53bbe",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): The drill teaches checking doors for heat but omits what to do if they are warm. Fire Kills L67 says never to open a warm door. Teach participants to leave it closed and use another safe route.",
+          "resolution": "The drill now keeps warm doors shut. Fire Kills, If you are escaping through smoke."
+        },
+        {
+          "text": "Step 5 (EN): A blocked exit immediately leads to sheltering, even when the second route planned in step 1 remains safe. Fire Kills L23 and L69–74 reserve sheltering for inability to escape. Try the alternative safe route first.",
+          "resolution": "Step 5 now requires an alternative safe route before the no-exit drill. Fire Kills, Identify escape routes."
+        },
+        {
+          "text": "Step 5 (EN/RU): The trapped-person instructions mention calling out at a window, while the explicit emergency call is conditional on getting outside. Fire Kills L47 supports calling emergency services when unable to escape. Include that call in the trapped-person plan if a phone is available.",
+          "resolution": "The no-exit plan includes an immediate call with an available phone in a real emergency. Fire Kills, Planning for everyone."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "9827277eb2b53bbe",
+      "findings": [
+        {
+          "text": "Step 5 (en, ru): it says to check doors for heat but not what to do if a door is warm. A drill could teach checking and then opening it onto fire. Per Fire Kills 'escaping through smoke', add: if the door is warm, do not open it; use another route, or shelter if there is none.",
+          "resolution": "Step 5 now says to keep a warm door closed and try another safe route. Fire Kills, If you are escaping through smoke."
+        },
+        {
+          "text": "Step 5 (ru): 'проверку двери тыльной стороной кисти' omits that the check is for heat, so the purpose of the action is lost. Say the door is being checked for warmth.",
+          "resolution": "The Russian text now specifies checking for heat. Fire Kills, If you are escaping through smoke."
+        },
+        {
+          "text": "Step 5 (en): 'Plan for a blocked exit too. Shelter in a room...' can make readers shelter when one exit is blocked even though a second route is open. The source condition is 'If you can't escape'. Say to use another route first and shelter only if no escape is possible. The Russian condition is correct.",
+          "resolution": "The shelter condition in both languages is now no safe exit. Fire Kills, If you cannot escape."
+        },
+        {
+          "text": "Step 5 (en, ru): the trapped branch says to call for help at the window but not to phone the emergency number. The only explicit call is once safely outside, so trapped people may not alert the fire service. Add: call the emergency number from the room if a phone is available (Fire Kills, mobility advice: call 999 if you cannot get out).",
+          "resolution": "The no-exit plan now includes a phone call in a real fire. Fire Kills, Planning for everyone."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "953dfdfc44333721",
+      "findings": [
+        {
+          "text": "Step 5, EN/RU: The real-fire escape sequence puts counting everyone before calling emergency services. Waiting to complete the headcount could delay dispatch. Call once safely outside and report missing people immediately. Source: Fire Kills, Escape L62, L77–85.",
+          "resolution": "A call from safety now precedes the count. Fire Kills, If you discover a fire and Choose a meeting point."
+        },
+        {
+          "text": "Step 5, EN/RU: The trapped-person instructions say to shout at the window but omit opening it. With no phone, shouting through a closed window could prevent rescuers from hearing the person. Source: Fire Kills, Escape L69–74.",
+          "resolution": "The trapped-person drill now includes opening the window if safe. Fire Kills, If you cannot escape."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "953dfdfc44333721",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d59591d19489be4d",
+      "findings": [
+        {
+          "text": "Step 5: The drill omits immediate evacuation without stopping to investigate or collect possessions. Fire Kills lines 58–59 require both. Include these actions in the practised escape sequence so household members do not lose time during a real fire.",
+          "resolution": "Step 5 includes immediate departure without searching for fire or picking up belongings during practice. See escape on discovering a fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d59591d19489be4d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3830dbc1b5899ffe",
+      "findings": [
+        {
+          "text": "Steps 1 and 5 (EN/RU): The high-rise escape plan omits activating the communal fire alarm on the way out, potentially delaying warning to other residents. USFA usplan L149–153 specifies this action. Include it in the high-rise plan where a manual alarm is available, consistent with building procedures.",
+          "resolution": "Step 1 locates the high-rise alarm. Step 5 covers raising it on the way out in a real emergency under the building plan. See usplan."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3830dbc1b5899ffe",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU), sources escape L58 and usplan L151: neither the drill nor the real-fire instructions say to alert other occupants (shout, or use the building fire alarm on the way out). Counting people outside happens too late to wake or warn someone still inside. Add raising the alarm and getting everyone out, including the building alarm where one exists.",
+          "resolution": "Step 5 includes the shout and getting everyone out in the drill. It distinguishes a real fire from a drill for use of the building alarm. See escape and usplan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4c37e45f6e77ac6a",
+      "findings": [
+        {
+          "text": "Step 5: The real-fire instructions omit medical attention for anyone affected by smoke after escape. Fire Kills escape L80–86 explicitly calls for this. Include it in the meeting-point instructions.",
+          "resolution": "The real-fire meeting point instruction now includes medical attention after smoke exposure, as in Fire Kills."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4c37e45f6e77ac6a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4554cff12c1d2a4d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4554cff12c1d2a4d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

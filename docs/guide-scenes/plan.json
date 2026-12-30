@@ -47,18 +47,20 @@
     ]
   },
   "cook-without-power": {
-    "version": 2,
-    "content": "c81c8a21314f3c3a",
+    "version": 3,
+    "content": "283b1e1da48e5137",
     "steps": [
-      ["decision", "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["hand", "The label lifts from a can before the wash, disinfection and opening stages reveal the heat control.", "Scrub back from heating and verify that the lid is already open and the label, wash and disinfection stages came first."],
-      ["decision", "Discard food that floodwater may have touched. Discard swollen, dented, rusty or leaking cans and food with an unusual appearance, smell or texture. Never taste to check.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Do not use a barbecue in a power cut. Never use a camping stove inside, in a tent, car, shed, garage or on a balcony. Never heat a room with a cooker or oven.", "Text first. Keep the action and its conditions together when this step opens on its own."],
-      ["decision", "Use a camping stove only where permitted outdoors, never on a balcony. Keep more than 6 metres and at least 20 feet from windows, doors, garages and other openings. Change cartridges outside away from flames and sparks.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["pair", "An adult stays beside the flame with a lid near the pan. Children remain away. A pan fire brings up the kitchen fire guide.", "Pause at the pan and check the adult's position, lid location and separation from the children before switching to the fire branch."],
-      ["decision", "For a pan fire, never use water. Only for a tiny fire with a clear exit, slide a lid over it and turn off the heat if safe. If unsafe or the fire continues, leave now, close doors and call outside. Stay out. If trapped, close the door, block gaps, call now and signal at a window. Warn others as you leave and report missing people to firefighters.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Check storage before cooking. Discard food if its safety is in doubt. Stay with the food. Cook meat, poultry, fish and eggs thoroughly. Check the safe internal temperature for the food with a food thermometer. If you do not know the required temperature or cannot check, choose ready-to-eat food. Wash hands and utensils. Separate raw food from ready-to-eat food.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
-      ["decision", "Check leftovers too. Discard perishables above 4 °C (40 °F) for 2 hours or more. For food left out in air hotter than 32 °C (90 °F), the limit is 1 hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+      ["decision", "A carbon monoxide alarm sounds or there are signs of poisoning.", "Text first. Check the exit to fresh air, outside call and missing-person report. No search for the source is necessary."],
+      ["decision", "The household needs food during a power outage.", "Text first. Check the gas warning before touching a switch. Identify unsafe food without tasting it."],
+      ["decision", "Someone plans to cook outdoors.", "Text first. Check that a barbecue is excluded and the camping stove stays outside, away from openings."],
+      ["decision", "A cartridge needs replacement or a gas leak is suspected.", "Text first. Check the outdoor location for cartridge changes and the exit and call from safety for suspected leaks."],
+      ["pair", "An adult watches a pan with the child outside the cooking area.", "Check the child’s distance in both views. With smoke selected, the burner turns off."],
+      ["decision", "A pan catches fire during a power outage.", "Text first. Check that the exit takes priority. The pan stays in place and no water is used."],
+      ["hand", "The label comes off an intact can before cleaning and opening.", "Check the order for the in-can option only. The heat stays off. Read the guide for quantities and the separate pan option."],
+      ["decision", "The cook checks storage, cooking temperature and leftovers.", "Text first. Check when to discard food or select food that needs no cooking."],
+      ["decision", "The alarm sounds or someone has symptoms of carbon monoxide poisoning.", "Text first. Check the exit and emergency call without requiring an alarm and symptoms together."],
+      ["decision", "A person is in fresh air after possible carbon monoxide exposure.", "Text first. Check for a response and normal breathing in safety."],
+      ["decision", "A gas leak or fire has stopped the cooking.", "Text first. Call for help from safety and stay away. No route leads back to the stove."]
     ]
   },
   "earthquake-prepare": {
@@ -339,6 +341,26 @@
       ["supplies", "Only dry split wood reaches the fuel basket. Fresh, wet, mouldy, rotten, treated and composite wood, sea driftwood and the listed waste stay outside.", "Compare similar-looking pieces by their labels. Appearance alone cannot identify treated or dry fuel."],
       ["equipment", "A hinged stove door stays shut during normal burning and briefly opens only for loading or stirring. Smouldering remains a separate warning.", "Scrub across both service openings. Check that a closed door cannot by itself clear the smouldering warning."],
       ["equipment", "A regular ash removal sequence transfers ash into a metal container. Its lid seats on the rim and the closed container rests outdoors, away from the building, on a noncombustible base.", "Inspect the lid contact from the side, then locate the container relative to the wall and the supporting surface."]
+    ]
+  },
+  "home-fire-plan": {
+    "version": 1,
+    "content": "4554cff12c1d2a4d",
+    "steps": [
+      ["decision", "A household maps its exits before a fire.", "Text first. Check the alternatives against the building plan. A diagram cannot certify a local route."],
+      ["decision", "Alarm placement in sleeping areas and on each level.", "Text first. Check all locations and how linked alarms work together."],
+      ["decision", "Alarm test and accessible warnings.", "Text first. Check the interval and whether everyone can detect the signal."],
+      ["decision", "Personal evacuation support.", "Text first. Find the arrangement for each person who needs help."],
+      ["decision", "A household practises meeting outside.", "Text first. Check that the drill includes the signal, nighttime practice and the meeting place."]
+    ]
+  },
+  "wildfire-preparation": {
+    "version": 1,
+    "content": "f9b7836ae1c69503",
+    "steps": [
+      ["terrain", "The household and pet practise two routes to their meeting point.", "Compare the paths on both sides of the trees. Check that the destination is the same."],
+      ["terrain", "A scale starts at the wall. A noncombustible strip surrounds the house and plants remain farther out.", "Compare the first strip and the outer zone with the Canadian example. Trace the hose from the tap."],
+      ["decision", "Emergency alerts and backup power.", "Text first. Check the arrangements for the phone, radio and essential medical equipment."]
     ]
   },
   "field-toilet": {
