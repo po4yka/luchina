@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "id": "dementia-evacuation",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "person.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "az": {
+      "title": "Preparing for Emergencies",
+      "publisher": "Alzheimer’s Association",
+      "url": "https://www.alz.org/help-support/caregiving/safety/in-a-disaster",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "confusion": {
+      "title": "Sudden confusion (delirium)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/confusion/",
+      "region": "GB",
+      "published": "2024-05-28",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Support a person with dementia",
+    "ru": "Человек с деменцией в чрезвычайной ситуации"
+  },
+  "scope": {
+    "en": "When moving to unfamiliar surroundings.",
+    "ru": "При переезде в незнакомое место."
+  },
+  "terms": {
+    "en": "dementia agitated evacuation confusion alzheimer shelter",
+    "ru": "деменция растерянность тревога альцгеймер эвакуация укрытие"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If confusion is sudden or suddenly worse, call for emergency help now. See the card “Sudden confusion”. Do not assume it is the usual dementia.",
+        "ru": "Если спутанность возникла внезапно или резко усилилась, сразу вызывайте скорую. Откройте карточку «Внезапная спутанность сознания». Не списывайте перемену на деменцию."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "az",
+          "passage": "During an evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave early if evacuation is likely. Stay together. Do not leave the person alone, even briefly. Tell helpers what support is needed.",
+        "ru": "Если вероятна эвакуация, выезжайте заранее. Держитесь вместе. Не оставляйте человека одного даже ненадолго. Сообщите помощникам, какая поддержка нужна."
+      },
+      "support": [
+        {
+          "source": "az",
+          "passage": "During an evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay calm. Say who you are and where the person is. Use short sentences. Watch for agitation or attempts to leave when routines change.",
+        "ru": "Сохраняйте спокойствие. Назовите себя и скажите, где сейчас находится сам человек. Говорите короткими фразами. При смене распорядка следите за беспокойством и попытками уйти."
+      },
+      "support": [
+        {
+          "source": "az",
+          "passage": "During an evacuation"
+        },
+        {
+          "source": "confusion",
+          "passage": "While waiting for help"
+        }
+      ]
+    }
+  ]
+}

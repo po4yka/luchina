@@ -53,13 +53,32 @@ final class SearchFlowTests: XCTestCase {
         try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
     }
 
+    // A full swipe can move a tall row behind the search field on a small screen.
+    private func open(_ id: String, above bottom: CGFloat) {
+        let row = any(id)
+        for _ in 0 ..< 20 {
+            if row.exists && row.isHittable && row.frame.midY < bottom {
+                row.tap()
+                return
+            }
+            // At maximum text size the quick-close button can cover the usual drag start.
+            let top = app.coordinate(withNormalizedOffset: .zero)
+            let height = app.frame.height
+            let start = min(height * 0.7, bottom - 24)
+            top.withOffset(CGVector(dx: app.frame.midX, dy: start)).press(
+                forDuration: 0.05, thenDragTo: top.withOffset(CGVector(dx: app.frame.midX, dy: start - height * 0.3)),
+                withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
+        XCTFail("Could not reach \(id)")
+    }
+
     func testTopicLabelsInAllInterfaceLanguages() {
         let languages = [
-            ("en-GE", "Health and first aid"), ("ru-KZ", "Здоровье и первая помощь"),
-            ("de-DE", "Gesundheit und Erste Hilfe"), ("fr-FR", "Santé et premiers secours"),
-            ("es-ES", "Salud y primeros auxilios"), ("it-IT", "Salute e primo soccorso"),
-            ("pl-PL", "Zdrowie i pierwsza pomoc"), ("uk-UA", "Здоров’я та перша допомога"),
-            ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება"),
+            ("en-GE", "Health and first aid", "Children, older adults and pets"), ("ru-KZ", "Здоровье и первая помощь", "Дети, пожилые и домашние животные"),
+            ("de-DE", "Gesundheit und Erste Hilfe", "Kinder, ältere Menschen und Haustiere"), ("fr-FR", "Santé et premiers secours", "Enfants, personnes âgées et animaux de compagnie"),
+            ("es-ES", "Salud y primeros auxilios", "Niños, personas mayores y mascotas"), ("it-IT", "Salute e primo soccorso", "Bambini, anziani e animali domestici"),
+            ("pl-PL", "Zdrowie i pierwsza pomoc", "Dzieci, osoby starsze i zwierzęta domowe"), ("uk-UA", "Здоров’я та перша допомога", "Діти, літні люди та домашні тварини"),
+            ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება", "ბავშვები, ხანდაზმულები და შინაური ცხოველები"),
         ]
         let injuryTitles = [
             "en": "Injuries, wounds and bites",
@@ -72,7 +91,7 @@ final class SearchFlowTests: XCTestCase {
             "uk": "Травми, поранення й укуси",
             "ka": "ტრავმები, ჭრილობები და ნაკბენები",
         ]
-        for (locale, title) in languages {
+        for (locale, title, familyTitle) in languages {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
@@ -82,6 +101,9 @@ final class SearchFlowTests: XCTestCase {
             let injuries = any("browse.group.injuries")
             XCTAssertTrue(app.reach(injuries), locale)
             XCTAssertEqual(injuryTitles[String(locale.prefix(2))].map { injuries.label.contains($0) }, true, locale)
+            let family = any("browse.group.family")
+            XCTAssertTrue(app.reach(family), locale)
+            XCTAssertTrue(family.label.contains(familyTitle), "\(locale) \(family.label)")
             capture("Topics \(locale)")
             XCTAssertTrue(app.reach(any("browse.group.psychology")), locale)
             capture("Psychological support \(locale)")

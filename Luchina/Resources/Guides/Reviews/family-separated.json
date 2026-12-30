@@ -1,5 +1,5 @@
 {
-  "content": "7f43ea88a8128ac1",
+  "content": "68a63d655b79aaf3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -82,6 +82,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "7f43ea88a8128ac1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7f43ea88a8128ac1",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): 'stay until officials say it is safe' is unconditional and may trap people if the shelter catches fire, floods or is damaged. Correction: leave for a safer place if the shelter becomes dangerous, and tell rescuers when possible.",
+          "resolution": "The shelter instruction now excludes a dangerous building and an evacuation order."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "68a63d655b79aaf3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "68a63d655b79aaf3",
       "findings": []
     }
   ],

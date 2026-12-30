@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "id": "pet-small",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "animal": {
+      "title": "Evacuation – Pets",
+      "publisher": "North Dakota Department of Emergency Services",
+      "url": "https://ndresponse.gov/sites/default/files/documents/Fire/Evacuation.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "small": {
+      "title": "Disaster Preparedness for Your Pets",
+      "publisher": "San Bernardino County Animal Care and Control",
+      "url": "https://www.sbcounty.gov/uploads/dph/acc/content/programs/educational/disaster_preparedness_for_your_pets.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Evacuate birds, reptiles and small mammals",
+    "ru": "Эвакуация птиц, рептилий и мелких млекопитающих"
+  },
+  "scope": {
+    "en": "Plan for the species you keep.",
+    "ru": "Подготовьтесь с учётом вида животного."
+  },
+  "terms": {
+    "en": "bird reptile hamster rabbit lizard snake cage warmth",
+    "ru": "птица попугай хомяк кролик ящерица змея клетка тепло грызуны"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For birds pack a secure travel cage and suitable housing for the stay. Keep them securely caged in unfamiliar places. Take photos, food and water. In cold weather warm the car first and protect the cage against cold. In heat bring a mister for the feathers.",
+        "ru": "Для птиц подготовьте надёжную клетку для перевозки и подходящую для проживания. В незнакомом месте держите птиц в закрытой клетке. Возьмите фотографии, корм и воду. В холод заранее прогрейте машину и защитите клетку от холода. В жару возьмите распылитель для увлажнения перьев."
+      },
+      "support": [
+        {
+          "source": "small",
+          "passage": "Birds"
+        },
+        {
+          "source": "animal",
+          "passage": "Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For reptiles prepare secure transport and secure housing at the destination. Plan with a vet how to maintain the temperature your species needs during the trip. Pack appropriate food and water.",
+        "ru": "Для рептилий подготовьте закрытую переноску и надёжный террариум в месте назначения. Обсудите с ветеринаром, как поддерживать нужную для этого вида температуру в пути. Возьмите подходящий корм и воду."
+      },
+      "support": [
+        {
+          "source": "small",
+          "passage": "Reptiles"
+        },
+        {
+          "source": "animal",
+          "passage": "Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For small mammals choose a secure carrier suitable for the stay. Pack bedding, familiar food and a water bottle. Label each carrier with contact details.",
+        "ru": "Для мелких млекопитающих подберите надёжную переноску, пригодную и для временного содержания. Возьмите подстилку, привычный корм и поилку. Укажите контакты на каждой переноске."
+      },
+      "support": [
+        {
+          "source": "small",
+          "passage": "Small mammals"
+        },
+        {
+          "source": "animal",
+          "passage": "Evacuation"
+        }
+      ]
+    }
+  ]
+}

@@ -293,17 +293,21 @@ struct GuideLibrary {
         "carbon-monoxide", "camping-carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "battery-warning", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
-        "heatstroke", "hypothermia", "altitude-sickness", "stranded-injury", "whiteout", "bear-encounter", "stroke", "seizure", "poisoning", "snake-bite", "insect-sting", "spider-scorpion", "marine-sting",
-        "low-blood-sugar", "head-injury", "sudden-confusion", "dislocation",
+        "child-danger", "newborn-ill", "heatstroke", "hypothermia", "altitude-sickness", "stranded-injury", "whiteout", "bear-encounter",
+        "stroke", "seizure", "febrile-seizure",
+        "swallowed-battery-magnet", "fall-alone", "poisoning", "snake-bite",
+        "insect-sting", "spider-scorpion", "marine-sting", "low-blood-sugar", "head-injury", "sudden-confusion", "dislocation",
         "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
-        "missing-child", "lost-child", "lost-child-outdoors", "separated-hiker", "missing-vulnerable-adult", "child-abducted", "family-abduction", "relative-abducted",
+        "missing-child", "lost-child", "lost-child-outdoors", "separated-hiker", "missing-vulnerable-adult", "dementia-missing", "child-abducted", "family-abduction", "relative-abducted",
         "ransom-demand", "virtual-kidnapping",
         "forced-travel", "forced-marriage", "sexual-exploitation", "forced-crime", "after-captivity",
         "weapon-threat", "child-disclosure", "break-free", "blocked-exit", "robbery", "fight-back",
         "threat-now", "witness-attack", "sexual-coercion", "threats-family", "unsafe-ride", "followed-driving",
         "confined-space", "forced-unlock", "aggressive-person", "public-harassment",
+        // These emergencies need a veterinarian.
+        "pet-breathing", "pet-injury", "pet-heat", "pet-poisoning",
     ]
 
     let guides: [GuideDocument]

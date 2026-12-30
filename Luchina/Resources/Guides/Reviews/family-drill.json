@@ -1,5 +1,5 @@
 {
-  "content": "ffbd1e018561053e",
+  "content": "f8676215ea666df7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -82,6 +82,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "ffbd1e018561053e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ffbd1e018561053e",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): 'shelter until the all-clear' has no exception. The cited chemical-shelter source does not support it for every emergency, and practising it could keep people inside during fire, flooding or structural damage. Correction: leave if the shelter becomes unsafe or officials order evacuation.",
+          "resolution": "The shelter instruction now excludes a dangerous building and an evacuation order."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f8676215ea666df7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f8676215ea666df7",
       "findings": []
     }
   ],
