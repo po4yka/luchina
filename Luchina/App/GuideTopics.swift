@@ -508,16 +508,18 @@ enum OutdoorTopic: String, CaseIterable, Identifiable {
         case .supplies: ["find-water", "out-of-water", "safer-water", "algae-water", "camp-hygiene", "poisoning"]
         case .fire: ["wildfire-outdoors", "campfire", "campfire-out", "camping-carbon-monoxide", "carbon-monoxide",
                      "trail-wildfire", "wildfire-smoke", "clothes-on-fire", "burns"]
-        case .weather: ["wet-clothes", "exposed-heat", "out-of-water", "hypothermia", "frostbite", "extreme-cold", "hot-weather",
+        case .weather: ["wet-clothes", "exposed-heat", "sunburn", "out-of-water", "hypothermia", "frostbite", "extreme-cold", "hot-weather",
                         "heat-exhaustion", "heatstroke", "lightning", "lightning-strike", "strong-wind", "tornado", "blizzard",
                         "hail", "dust-storm", "black-ice", "ice-storm", "weather-prepare"]
         case .mountains: ["avalanche", "avalanche-caught", "avalanche-self", "rockfall", "landslide", "altitude-sickness",
                           "whiteout", "blizzard", "lightning", "canyon-flood", "debris-flow", "volcanic-eruption", "volcanic-ash"]
         case .water: ["canyon-flood", "flash-flood", "swept-away", "river-crossing", "swept-downstream", "river-rescue", "person-in-water",
-                      "fell-through-ice", "cold-water", "rip-current", "tsunami", "storm-surge", "dam-failure", "algae-water"]
-        case .wildlife: ["bear-encounter", "wild-animals", "animal-bite", "tick-bite", "snake-bite", "allergic-reaction"]
+                      "fell-through-ice", "cold-water", "rip-current", "tsunami", "storm-surge", "dam-failure", "algae-water", "marine-sting"]
+        case .wildlife: ["bear-encounter", "wild-animals", "animal-bite", "tick-bite", "snake-bite", "allergic-reaction",
+                         "insect-sting", "spider-scorpion", "marine-sting"]
         case .injury: ["stranded-injury", "broken-bone", "head-injury", "severe-bleeding", "burns", "cpr-adult", "cpr-child",
-                       "recovery-position", "hypothermia", "lightning-strike"]
+                       "recovery-position", "hypothermia", "lightning-strike", "sprain", "dislocation", "spine-injury",
+                       "minor-wound", "puncture-wound", "embedded-object", "tourniquet", "wound-infection", "splinter"]
         case .preparation: ["hiking-kit", "trip-plan", "map-compass", "camp-site", "find-water", "camp-hygiene", "field-toilet",
                             "river-crossing", "avalanche-self", "trail-wildfire", "weather-prepare"]
         }

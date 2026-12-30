@@ -405,6 +405,10 @@ extension GuideTopicsTests {
         let all = OutdoorTopic.allIDs
         #expect(all.isSubset(of: Set(catalog.map(\.id))))
         #expect(Set(GuideTopics(catalog)[.outdoors].map(\.id)).isSubset(of: all))
+        #expect(OutdoorTopic.injury.ids.isSuperset(of: ["sprain", "spine-injury", "tourniquet"]))
+        #expect(OutdoorTopic.wildlife.ids.contains("marine-sting"))
+        #expect(OutdoorTopic.water.ids.contains("marine-sting"))
+        #expect(OutdoorTopic.weather.ids.contains("sunburn"))
         let urgent = OutdoorTopic.urgent.guides(in: catalog).map(\.id)
         #expect(urgent == catalog.filter { all.contains($0.id) && $0.urgency == .immediate }.map(\.id))
         #expect(urgent.contains("altitude-sickness"))
