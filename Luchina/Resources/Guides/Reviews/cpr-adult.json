@@ -1,5 +1,5 @@
 {
-  "content": "f1668f29b688f524",
+  "content": "bdb9afeeb4bcf8b1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -462,6 +462,1136 @@
       ]
     },
     {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "99024de3229f625c",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 medium, 2 low: The step does not say how to check the response, and the Russian text uses two words for one person.",
+          "resolution": "Corrected. Step 1 now says to shake the shoulders gently and to ask loudly. The Russian text uses one word. Source: St John Ambulance, CPR, step 1."
+        },
+        {
+          "text": "Steps 1 and 2, both, 1 medium, 1 low: The caption shouts for help, but the card does it only without a phone. A second person who can help is missing.",
+          "resolution": "Corrected. Step 1 now says to shout for help. Source: St John Ambulance, CPR, step 1. The reader still makes the call, as in the Resuscitation Council UK guideline."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: The step does not say how to check the breathing or that normal breathing is the question.",
+          "resolution": "Corrected. Step 2 now tilts the head, lifts the chin and says to look, listen and feel for normal breathing. Step 3 names gasping. Source: St John Ambulance, CPR, step 1."
+        },
+        {
+          "text": "Step 2, both, medium: The step does not say what to do after the return from the call.",
+          "resolution": "Corrected. The reader returns and checks the person again. Step 3 follows with the condition for CPR. Source: Alerting the ambulance service."
+        },
+        {
+          "text": "Step 2, both, 2 medium: The Russian pronoun for the service is not clear, and the case without a phone is long.",
+          "resolution": "Corrected. The Russian text names the service. The case without a phone is now one sentence and the last one."
+        },
+        {
+          "text": "Steps 2, 3 and 12, both, 1 medium, 1 low: The help of the operator appears only in step 12, and the word is not explained.",
+          "resolution": "Corrected. Step 3 now says that the emergency operator will help. Sources: Recognising cardiac arrest; First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Steps 3 and 8, both, high: The request for a defibrillator comes only after the compressions, the breaths and the blocked airway.",
+          "resolution": "Corrected. Step 3 now sends a person who is near for the defibrillator when CPR starts. Step 8 repeats it if nobody has gone. Source: St John Ambulance, CPR, step 2."
+        },
+        {
+          "text": "Step 3, ru, 1 medium, 1 low: The sentence about a short seizure is ambiguous, and the list of abnormal breathing is hard to hear.",
+          "resolution": "Corrected. Both sentences are new and match the English text. The Russian caption changed in the same way. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 3 low: No reassurance about harm, no words for absent breathing, the action is not the last sentence, and \"clearly\" is not in the passage.",
+          "resolution": "No change. The guideline uses the same condition, absent breathing is not normal breathing, and the action stays first on purpose. \"Clearly\" follows the rule to start CPR in case of doubt. Reassurance does not change an action."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 4 low: \"There\" is not clear. The heel of the second hand, the ribs, \"remove\" for clothing and \"far enough\" in Russian are missing.",
+          "resolution": "Corrected. Step 4 now names the place, both heels and the ribs, and says to move or remove clothing. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The deeper compressions seem to contradict the limit of depth, and other soft surfaces are missing.",
+          "resolution": "Corrected. The step names other soft surfaces and says to press deeper only if the surface sinks. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: The step is long, no passage says to put the person on the back, and kneeling is missing.",
+          "resolution": "No change. The place comes first because the reader decides about it first. The position of the hands and shoulders needs a person on the back. A person on a bed makes kneeling impossible, so only the scene shows it."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 3 low: The step does not say to press with the rhythm, Russian uses a second verb and a dash in the range, and the table gives no source for the exact rhythm.",
+          "resolution": "Corrected. The step now says to start the rhythm and to press once on each beat. Russian uses one verb and \"from\" and \"to\". The file already records the rhythm as a value of the app within the range of the source."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 1 low: The technique of a breath, the return to compressions, the Russian \"just enough\" and the untrained helper as the first case are missing.",
+          "resolution": "Corrected. The step starts with the helper who does not give breaths, names the technique and returns to compressions at once. Sources: Rescue breaths; St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 6, both, 1 low: The section about choking does not support this step.",
+          "resolution": "Corrected. The citation is removed."
+        },
+        {
+          "text": "Step 6 and caption, both, 2 low: The duration of a breath is missing, and the caption does not name a helper who does not want to give breaths.",
+          "resolution": "No change. The guideline limits the air by the start of the chest rise, and it has priority. The card beside the caption names this helper."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 2 low: The step does not say what the attempts are, puts the compressions last and does not cover one failed breath.",
+          "resolution": "Corrected. The step now limits the attempts at rescue breaths and starts compressions at once. Sources: Rescue breaths; St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 3 low: No CPR until the device arrives, no help of the operator to find it, no device that starts by itself, only spoken instructions, and no source for \"no training\".",
+          "resolution": "Corrected. All five points are in the step or its citations. Sources: When and how to use an AED; How to find an AED; St John Ambulance, CPR, step 2."
+        },
+        {
+          "text": "Steps 8 to 12, both, 1 medium, 1 low: Without a defibrillator the reader reaches the change of helpers only after three steps. Two texts about leaving the person seem to differ.",
+          "resolution": "Corrected. The change of helpers is now in step 5. Step 8 continues CPR and says not to leave to look for a device. Step 2 allows the reader to leave only for the call."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 3 low: The helper comes last and has the wrong role, the pictures are not named, and the bra comes after the pads.",
+          "resolution": "Corrected. The step starts with two helpers without fixed roles. The bra comes before the pads and is removed if it is in the way. The pictures are those on the pads or the AED. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 9 and caption, both, 1 medium, 3 low: No reassurance about a bare chest, no places of the pads in the text, no pads with a sensor, and \"directly below the armpit\" in the caption.",
+          "resolution": "No change. The guideline gives priority to the picture on the device, and the device gives instructions about its parts. \"Directly below the armpit\" is the text of the advanced life support guideline, which this package did not contain."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 5 low: The step does not say to stop compressions or to tell people to stand back, does not name the shock button, and cites two sections without this content.",
+          "resolution": "Corrected. The step now follows the order of the device and cites the two sections that support it. Sources: When and how to use an AED; St John Ambulance, defibrillator, step 4."
+        },
+        {
+          "text": "Step 11, both, 4 low: How long to continue, the pads and the citations are missing, and the Russian verbs differ.",
+          "resolution": "Corrected. The pads stay on and CPR continues until the next check. Sources: When and how to use an AED; St John Ambulance, defibrillator, steps 4 and 5."
+        },
+        {
+          "text": "Step 12, both, 2 medium: The sentence about when to stop is too long, and the step does not say what to do for a person who breathes again.",
+          "resolution": "Corrected. Two short sentences replace the long one. The pads stay on, the reader watches the breathing and opens the card for an unconscious person. This replaces the earlier decision to leave it out, because the source is now in the card. Source: St John Ambulance, defibrillator, step 5."
+        },
+        {
+          "text": "Step 12, both, 3 low: No exception for the pause of the device, \"specialists\" is general in Russian, and the caption uses a second word for a movement on purpose.",
+          "resolution": "Corrected. The caption uses the word of the card. The step starts with the instructions of the AED, which cover the pause, and step 10 says to stop. \"Professionals\" is the word of the source."
+        },
+        {
+          "text": "Scope, steps 1, 2 and 8 to 12, captions, both, 9 low: The full name of CPR, an age limit, a person who responds, the emergency number, the place of the phone, the limit of time in the caption, three names for the device and \"straight down\".",
+          "resolution": "No change. No source gives an age limit. The number is on the call button. The captions describe the picture beside the text of the step."
+        },
+        {
+          "text": "Step 2, caption, ru, 1 low: \"With the cheek\" is not in the source and is not natural.",
+          "resolution": "Corrected. The Russian caption now says to look, listen and try to feel."
+        },
+        {
+          "text": "Interface, both, 1 medium, 4 low: \"Checked on\" beside \"not reviewed\", the timer, the silent rhythm, \"guide\" and \"card\", and the button for the sound.",
+          "resolution": "No change. All guides share this text, so a change needs a review of each guide. This card has no timer."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "99024de3229f625c",
+      "findings": [
+        {
+          "text": "Step 1, both, 2 medium: The step does not say how to check the response, and the shout for help is only in the scene.",
+          "resolution": "Corrected. Step 1 now has both actions. Source: St John Ambulance, CPR, step 1."
+        },
+        {
+          "text": "Step 1, captions, both, 1 medium, 1 low, uncertain: Any movement can look like a response, and kneeling comes before the check.",
+          "resolution": "No change. Step 3 explains a short seizure and says to check the breathing when it stops. The helper must kneel to reach the shoulders in the scene."
+        },
+        {
+          "text": "Step 2, both, high: The step gives no number.",
+          "resolution": "No change. The call button on this screen has the number of the selected country. The sources are British, so a fixed number is wrong in other countries."
+        },
+        {
+          "text": "Step 2, both, 2 high: Opening of the airway, normal breathing and the method of the check are missing.",
+          "resolution": "Corrected. Step 2 now has the head tilt, the chin lift and look, listen and feel for normal breathing. Source: St John Ambulance, CPR, step 1."
+        },
+        {
+          "text": "Step 2, both, high: No new check after the return.",
+          "resolution": "Corrected. The reader returns and checks the person again. Source: Alerting the ambulance service."
+        },
+        {
+          "text": "Step 2, both, 4 medium, 2 low: The case without a phone, its pronoun, the end of the check, another person who calls, the operator, and the order of the speaker and the call.",
+          "resolution": "Corrected. The case without a phone is one sentence with all its conditions. Step 1 shouts for help and step 3 names the operator. The speaker and the call stay together, because the guideline asks for a call without delay."
+        },
+        {
+          "text": "Step 2, captions, both, 1 medium, 2 low: The place of the phone, the cheek in Russian and a chest that does not rise.",
+          "resolution": "Corrected. The Russian caption changed. The place of the phone and the chest describe the picture, and the next scene lists abnormal breathing."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 low: The advice about a seizure comes after the start of CPR, and the source says seizure-like activity.",
+          "resolution": "No change. The start of CPR stays first because most readers need it. Step 3 follows the breathing check directly. The action is the same for a seizure and for similar movements."
+        },
+        {
+          "text": "Step 3, both, 1 high, 3 medium, 1 low: The doubt has no condition, the other card needs a person who does not respond and the warning about injury, Russian widens \"panting\", and \"start CPR\" does not name the compressions.",
+          "resolution": "Corrected. The Russian list of abnormal breathing is new. The first sentence of the step gives the condition, the title of the other card names an unconscious person, and that card has the warnings about injury and gasping."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 4 low: The place, the second heel, the ribs, clothing, other soft surfaces, the depth on a mattress and the vertical shoulders.",
+          "resolution": "Corrected. The step has all seven points. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: No passage says to put the person on the back, the step is long, and kneeling is missing.",
+          "resolution": "No change. The position of the hands and shoulders needs a person on the back. The parts of the step belong to one position. A person on a bed makes kneeling impossible."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: The step does not say to start the rhythm or how to press with it, and the source does not select the exact rhythm.",
+          "resolution": "Corrected. The step now says to start the rhythm and to press once on each beat. The file records the rhythm as a value within the range of the source."
+        },
+        {
+          "text": "Steps 5 and 6, captions, both, 4 medium: The slow demonstration can be copied, 30 compressions seem to be for everybody, a helper who does not want to give breaths is missing, and the pause is too long.",
+          "resolution": "No change. The captions say that the demonstration is slow and that the real pause is shorter. The next caption gives the rate, and the card beside the scene starts with the helper who does not give breaths."
+        },
+        {
+          "text": "Step 6, both, 2 high, 3 medium, 2 low: The technique, the fall of the chest, the training, the order of the two cases, the amount of air in Russian and the citation.",
+          "resolution": "Corrected. The step names the training in rescue breaths, starts with the helper who does not give them and has the technique. The wrong citation is removed. Sources: Rescue breaths; St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 6, both, 2 medium: No limit for the duration of a breath, and \"without pauses\" can contradict the device.",
+          "resolution": "Corrected. The step now says \"without pauses for breaths\". The duration is not added, because the guideline limits the air by the start of the chest rise and it has priority."
+        },
+        {
+          "text": "Steps 6 and 7, both, 2 high, 1 medium, 1 low: No limit of attempts for one failed breath, compressions too late, and a finger that removes an object.",
+          "resolution": "Corrected. Step 7 limits the attempts, starts compressions at once and forbids both the search and the removal without sight. Sources: Rescue breaths; Choking in an adult; St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 7 or 12, both, low, uncertain: A medical assessment after relief of choking is missing.",
+          "resolution": "No change. The operator and the professionals are already there. The card about choking has this advice."
+        },
+        {
+          "text": "Steps 3 and 8, both, high: The request for a defibrillator comes too late.",
+          "resolution": "Corrected. Step 3 now sends a person who is near. Source: St John Ambulance, CPR, step 2."
+        },
+        {
+          "text": "Step 8, both, 1 high, 3 medium, 2 low: A device that is already there, the help of the operator, the lid, visual instructions, the citation and the Russian short name.",
+          "resolution": "Corrected. The step uses the AED as soon as the reader has it and has the other points. The Russian short name stays, because it is on the signs."
+        },
+        {
+          "text": "Step 8, captions, both, low, uncertain: The \"free side\" is not a term of the source.",
+          "resolution": "No change. The caption describes the picture."
+        },
+        {
+          "text": "Step 9, both, 1 high, 3 medium: The bra comes after the pads, the pictures are not named, and the roles force a change of helpers.",
+          "resolution": "Corrected. The bra comes before the pads, the pictures are those on the pads or the AED, and the roles are free. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 9 and caption, both, 2 medium, 1 low: The lower side of the chest, pads with a sensor and reassurance about a bare chest.",
+          "resolution": "No change. The advanced life support guideline puts the pad directly below the armpit, and the package did not contain it. The device gives instructions about its parts."
+        },
+        {
+          "text": "Step 10, both, 1 high, 2 medium, 1 low: Stop of the compressions, the warning to stand back, the shock button and the citations.",
+          "resolution": "Corrected. The step now follows the order of the device. Sources: When and how to use an AED; St John Ambulance, defibrillator, step 4."
+        },
+        {
+          "text": "Step 11 and captions, both, 1 high, 2 medium, 1 low: The immediate start, the return to breaths, the pads and the citations.",
+          "resolution": "Corrected. The step keeps the pads on and says to continue CPR, which includes the breaths. The scene already has the caption \"Start compressions again at once\" between the two captions; the list for the models showed it only at step 7."
+        },
+        {
+          "text": "Step 12, both, 3 high, 3 medium: The rule about when to stop is too long, and the new check, the recovery position, the pads and the return to CPR are missing.",
+          "resolution": "Corrected. Short sentences replace the rule. The pads stay on, the reader watches the breathing, is ready for CPR and opens the card for an unconscious person. Source: St John Ambulance, defibrillator, step 5."
+        },
+        {
+          "text": "Step 12, both, 2 medium: The change of helpers comes too late, and the operator is not explained.",
+          "resolution": "Corrected. The change of helpers is now in step 5. The text says \"emergency operator\"."
+        },
+        {
+          "text": "Step 12, captions, both, 1 medium, 1 low: The first caption seems to be the full list of reasons to stop, and it does not name CPR in the second one.",
+          "resolution": "No change. The captions follow each other, and the card beside them has the full list. The Russian caption now uses the word of the card for a movement on purpose."
+        },
+        {
+          "text": "Interface and sources, both, 2 medium, 2 low, uncertain: The timer, \"checked on\" beside \"not reviewed\", and a date that the passages do not show.",
+          "resolution": "No change. This card has no timer. All guides share this text. Both pages of the Resuscitation Council UK print the date 27 October 2025."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "16ff03a0b4f4c075",
+      "findings": [
+        {
+          "text": "Step 1, ru, low: \"Call for help\" is weaker than \"shout\".",
+          "resolution": "Corrected. The Russian text now says to call loudly. Source: St John Ambulance, CPR, step 1."
+        },
+        {
+          "text": "Steps 1 and 2, captions, both, 4 low, uncertain: Any movement can look like a response, the phone goes beside the head, and the chest that does not rise can look like the only sign.",
+          "resolution": "No change, resolved in the first check of version 2. The captions describe the picture. Step 2 now lists abnormal breathing beside the last caption."
+        },
+        {
+          "text": "Steps 2 and 3, both, 1 medium, 4 low: The list of abnormal breathing comes one step after the check. In Russian, two words are wrong for panting and for gasping, and slow breathing is a separate sign.",
+          "resolution": "Corrected. The list is now in step 2, next to the check. The Russian text and the caption join slow and laboured breathing and use the words of the other cards. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 3 low: Another person who can call is missing. The case without a signal is long, does not name a satellite and is not natural in Russian.",
+          "resolution": "Corrected. The step now also lets a person who is near make the call. Source: St John Ambulance, CPR, step 1. The case without a signal keeps its three conditions, because the guideline names all of them. \"No signal\" covers a satellite."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Fear of harm to the person is missing, and the step is too long and has the wrong order. The Russian short name of the defibrillator is not explained.",
+          "resolution": "Corrected. The doubt now follows the start of CPR, with the words not to be afraid of harming the person. This replaces the answer of the first check. Sources: Safety; First Aid, Cardiac arrest. The short name stays, because it is on the signs."
+        },
+        {
+          "text": "Steps 4 and 5, both, 3 medium: The deeper compressions on a soft surface come before the depth and seem to contradict its limit. Both steps are long.",
+          "resolution": "Corrected. The sentence is now in step 5, directly after the depth, and says that the chest itself goes down this far. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 3 low: No passage says to put the person on the back, kneeling is missing, and in Russian \"one hand\" is missing and two words sound alike.",
+          "resolution": "Corrected. The Russian text now says \"one\" hand. The other three points have no change, as in the first check."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 5 low: The rhythm of the app can compete with the operator and sounds like a pulse in Russian. \"Press hard\", the leaning, \"straight down\" and the source of the exact rhythm.",
+          "resolution": "Corrected. The rhythm is now optional. The step gives the depth in centimetres, which is more exact than \"hard\". The other points have no change, as in the first check."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 4 low: The second breath is not an action. The soft part of the nose, the end of the first breath, whose mouth and the limit of one second are missing.",
+          "resolution": "Corrected. All five points are in the step. The limit of one second replaces the answer of the first check: the guideline limits only the amount of air, so St John Ambulance adds the time. Source: St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Steps 6 and 7, both, 1 medium, 4 low: Step 7 does not say that it is only for a helper who gives breaths. \"Pauses for breaths\", two captions and the count to 30.",
+          "resolution": "Corrected. Step 7 now starts with this condition. The other points have no change: the text beside the captions is complete, and \"pauses for breaths\" does not forbid the pause for the AED."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 3 low: It is not clear if one failed breath stops the attempts. The object has no link to the failed attempts, \"do not search\" is too wide, and another passage supports the limit.",
+          "resolution": "Corrected. The step now limits the attempts, returns to compressions even if the chest did not rise, and then names the object. The value cites St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 5 low: No instruction for a helper without an AED. The Russian text promises an answer of the operator and does not say whom not to leave. The second helper, one citation and \"device\" in the captions.",
+          "resolution": "Corrected. A helper who cannot get an AED goes to the last step. Both Russian sentences are new, one helper continues CPR, and the citation is there. The captions keep \"device\"."
+        },
+        {
+          "text": "Step 9, both, 1 medium, 4 low: The places of the pads are only in the captions. Embarrassment, a helper who is alone, a pad with a sensor and the bra in the caption.",
+          "resolution": "Corrected. The step now gives the usual places after the pictures and says not to hesitate. This replaces the answer of the first check. Sources: When and how to use an AED; St John Ambulance, defibrillator, step 3. The other three points have no change: the device gives instructions about its parts."
+        },
+        {
+          "text": "Step 10, both, 4 low: \"May\" can sound like a possibility, the rhythm of the app can continue, and two captions are shorter than the step.",
+          "resolution": "Corrected. The step now says to make sure that nobody touches the person. It starts with the stop, which also ends the use of the rhythm. The text beside the captions is complete."
+        },
+        {
+          "text": "Step 11, both, 1 medium, 3 low: The caption says \"continue\" and not \"start again\". The interval of two minutes and one citation.",
+          "resolution": "No change. The scene has the caption \"Start compressions again at once\" between the two captions. The guideline gives no fixed interval, and the AED tells when to stop."
+        },
+        {
+          "text": "Step 12, both, 1 medium, 6 low: Gasping can look like normal breathing, the step does not say when to start CPR again, and the pads can be absent. \"Follow the operator\", \"professionals\", the length and the place of the rule.",
+          "resolution": "Corrected. The step says \"clearly breathes normally\", watches the response and the breathing, and gives the condition to start again. It says what to do only if the AED is attached. Source: St John Ambulance, defibrillator, step 5. \"Professionals\" is the word of the source."
+        },
+        {
+          "text": "Interface, both, 2 low: \"Checked on\" beside \"not reviewed\", and \"guide\" and \"card\".",
+          "resolution": "No change, resolved in the first check of version 2. All guides share this text."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "16ff03a0b4f4c075",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The call comes only on the next screen.",
+          "resolution": "No change. The call is the first action of the next step, and the call button is already on this screen. The guideline has the same order."
+        },
+        {
+          "text": "Step 1, ru, low: \"Call for help\" is weaker than \"shout\".",
+          "resolution": "Corrected. The Russian text now says to call loudly."
+        },
+        {
+          "text": "Steps 1 and 2, captions, both, 2 medium, 1 low: Any movement can look like a response, the limit of 10 seconds is missing, and the place of the phone looks obligatory.",
+          "resolution": "No change, resolved in the first check of version 2. The captions describe the picture, and the step beside them is complete."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium, 1 low: The check depends on the wait for an answer, another person who can call is missing, the speaker comes after the call, and the operator can help with the airway.",
+          "resolution": "Corrected. The check now starts without waiting for an answer, and a person who is near can call. Step 3 names the help of the operator."
+        },
+        {
+          "text": "Step 2, both, 2 high: The case without a signal joins three conditions, and the return does not say what to check and when to start CPR.",
+          "resolution": "No change. The guideline names all three conditions. The next step starts with the two signs and the start of CPR."
+        },
+        {
+          "text": "Steps 2 and 3, both, 1 high, 1 medium: The warning about gasping comes after the check, and the Russian word for panting is wrong.",
+          "resolution": "Corrected. The list of abnormal breathing is now in step 2, with new Russian words. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 3, both, 2 high, 1 medium: The first action of CPR is not named, the seizure comes after the start of CPR, and the two decisions are far from each other.",
+          "resolution": "Corrected. The step is shorter and has a new order: start, doubt, defibrillator, seizure, normal breathing. The next step is the position for the compressions."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 1 low: A defibrillator that is already there, a lone helper, the short name and the condition for the other card.",
+          "resolution": "No change, resolved in the first check of version 2. Step 8 has the first two points. The title of the other card names an unconscious person."
+        },
+        {
+          "text": "Steps 4 and 5, both, 1 high, 1 medium: Any soft surface becomes a reason to press deeper without a limit, and step 4 is long.",
+          "resolution": "Corrected. The sentence is now in step 5, directly after the depth, and says that the chest itself goes down this far."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: The change of position, clothing and kneeling.",
+          "resolution": "No change, resolved in the first check of version 2. The position of the hands and shoulders needs a person on the back."
+        },
+        {
+          "text": "Step 5, both, 1 high, 2 medium, 2 low: The rhythm looks obligatory and can delay the compressions. The exact rhythm, the count to 30, \"change places\" and the slow demonstration.",
+          "resolution": "Corrected. The rhythm is now optional, and \"swap\" replaces \"change places\". The next step has the count. The other points have no change, as in the first check."
+        },
+        {
+          "text": "Step 6, both, 3 high, 4 medium: A trained helper who does not want to give breaths gets two instructions. The limit of one second, the limit of attempts, the soft part of the nose, the breath of the helper, the end of the first breath and the slow demonstration.",
+          "resolution": "Corrected. The second case is now for a helper who is trained and ready. The step has the limit of one second, the soft part of the nose and the end of the first breath. The limit of one second replaces the answer of the first check. The next step limits the attempts, and the scene shows the breath of the helper. Source: St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium, 1 low: One failed breath, \"do not search\" and the passage for the limit.",
+          "resolution": "Corrected. The step returns to compressions even if the chest did not rise, forbids only a blind removal with a finger, and cites St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 7, both, low, uncertain: A medical assessment after relief of choking.",
+          "resolution": "No change, resolved in the first check of version 2. The card about choking has this advice."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 4 low: The roles before step 9, an AED that is already there, the promise in Russian, the case, the voice and the screen, and the place of the device.",
+          "resolution": "Corrected. One helper continues CPR while the other opens the AED, and the Russian text no longer promises an answer. The other points describe details that the device or the picture shows."
+        },
+        {
+          "text": "Step 9, both, 1 high, 3 medium, 3 low: A pad with a sensor, all clothing, the places of the pads and four points about the captions.",
+          "resolution": "Corrected. The step now gives the usual places after the pictures, and the Russian caption names the chest. The device gives instructions about a sensor. \"Directly below the armpit\" is the text of the advanced life support guideline."
+        },
+        {
+          "text": "Step 10, both, 2 medium: The stop names only the compressions, and the AED without a button comes after the button.",
+          "resolution": "Corrected. The step now says to stop CPR. The order has no change, because the reader presses a button only when the AED says it."
+        },
+        {
+          "text": "Step 11, both, 1 high, 2 medium, 1 low: The caption says \"continue\", the next check, the interval and the other reasons to stop.",
+          "resolution": "No change. The scene has the caption \"Start compressions again at once\" between the two captions. The AED tells what to do at the next check, and the last step has the reasons to stop."
+        },
+        {
+          "text": "Step 12, both, 3 high, 5 medium, 1 low: No new check of the response, no condition to start CPR again, the AED can be disconnected or absent, \"then\" can follow each reason, and the step and its captions are long or incomplete.",
+          "resolution": "Corrected. The step watches the response and the breathing, gives the condition to start CPR again, keeps the AED attached if there is one, and says \"follow the instructions\". Source: St John Ambulance, defibrillator, step 5."
+        },
+        {
+          "text": "Interface, both, 2 medium, 1 low: \"Checked on\", the rhythm without sound and the button for the sound.",
+          "resolution": "No change, resolved in the first check of version 2. All guides share this text."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "755f3c03e6d8fb68",
+      "findings": [
+        {
+          "text": "Step 1, both, 4 low: Whose shoulders in English, the safety check before the approach, a person who responds, and any movement as a response in the caption.",
+          "resolution": "Corrected. The English text names the person. The caption now asks for a movement on purpose in all nine languages. Source: First Aid, Cardiac arrest. The other two points do not change an action."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 6 low: Whose answer, the action after the return, the length, the speaker, occasional gasps, two Russian words and the help of the operator.",
+          "resolution": "Corrected. The step names the operator, says \"occasional gasps\", uses the Russian word for laboured, and sends the reader to the next step at once after the return. Step 3 names the help of the operator. Sources: Alerting the ambulance service; St John Ambulance, CPR, step 1."
+        },
+        {
+          "text": "Step 2, captions, both, 2 low: The place of the phone has no source, and the limit of 10 seconds is missing.",
+          "resolution": "No change, resolved in an earlier check of version 2. The captions describe the picture beside the text of the step."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 3 low: In English \"it stops\" can mean the breathing. The order, \"too\" and a link to the next step.",
+          "resolution": "Corrected. The step now says \"as soon as the seizure stops\" and \"start CPR anyway\". The start of CPR stays first. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 3 low: The condition for clothing is wider than in the passage. The position on the back, kneeling, the bed and two Russian sentences.",
+          "resolution": "Corrected. The reader now moves clothing only if the place is not visible because of it. The other points have no change, as in the first check. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 5 low: \"Do not lean\" can forbid the weight of the body, two numbers more than necessary, the count to 30, \"hard\", the pauses in Russian and the source of the exact rhythm.",
+          "resolution": "Corrected. The step now says not to lean between compressions, and the Russian text no longer says to make pauses. The file records the rhythm as a value within the range of the source."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 4 low: \"Pauses for breaths\" is not clear in Russian. The breath of the helper, \"closed\", the rhythm during the breaths and one caption.",
+          "resolution": "Corrected. The Russian sentence is new. The step now has the breath of the helper, the closed nose and the look at the chest. Source: St John Ambulance, CPR, step 4. The rhythm is optional."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: The step ends with a prohibition, has no text for a helper who only presses, and has a late subject in Russian.",
+          "resolution": "No change. The action comes first on purpose, so that nobody waits with the compressions. The condition at the start shows for whom the step is."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 3 low: \"The last step\" can mean the previous step in English, the step is long, \"continue CPR\" seems to be only for a helper who is alone, and the condition to turn on the AED.",
+          "resolution": "Corrected. The step now says \"final step\", \"continue CPR until the AED is here\" and has a separate sentence for the power button. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 9, both, 1 medium, 3 low: Whose left side, one long sentence, a pad with a sensor, and \"do not hesitate\" differs from the Russian text.",
+          "resolution": "Corrected. The step names the left side of the person, has shorter sentences, has the pause for a pad under the hands, and speaks about the bare chest in both languages. The pause replaces the answers of the first two checks. Sources: When and how to use an AED; St John Ambulance, defibrillator, step 3."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 3 low: The button comes before the AED without a button, the Russian stop sounds final, the rhythm can continue, and the caption uses another signal of the AED.",
+          "resolution": "Corrected. The AED without a button comes first and the Russian text says to interrupt CPR. The AED gives both signals of the caption and the step together. The stop at the start of the step also covers the rhythm."
+        },
+        {
+          "text": "Step 11, both, 1 medium, 3 low: The rules of step 10 are missing for the next check. The interval, one citation and the caption.",
+          "resolution": "Corrected. The step now says that nobody touches the person during each check and each shock. Source: When and how to use an AED, which the step cites. The guideline gives no fixed interval."
+        },
+        {
+          "text": "Step 12, both, 2 medium, 6 low: In English the restart needs a person who first responded. The order, the pads, \"watching the response\", the three conditions in Russian, one caption, a primary survey and support for the helper.",
+          "resolution": "Corrected. The English condition is now the same as the Russian one. The restart comes before the pads, both languages keep the pads on and connected, and the Russian conditions are shorter. A primary survey and support do not change the action. Sources: Guidelines; St John Ambulance, defibrillator, step 5."
+        },
+        {
+          "text": "Scope and interface, both, 3 low: The age limit, \"checked on\" beside \"not reviewed\", and the button for the sound.",
+          "resolution": "No change, resolved in an earlier check of version 2. No source gives an age limit, and all guides share the interface text."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "755f3c03e6d8fb68",
+      "findings": [
+        {
+          "text": "Step 1, caption, both, medium: Any movement looks like a response.",
+          "resolution": "Corrected. The caption now asks for a movement on purpose in all nine languages. This replaces the answers of the first two checks. Source: First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Step 1 and scope, both, 1 medium, 1 low, uncertain: The call is on the next screen, and the definition of CPR names only the training.",
+          "resolution": "No change, resolved in an earlier check of version 2. The call button is on this screen. Step 6 starts with the helper who does not give breaths."
+        },
+        {
+          "text": "Steps 2 and 3, both, 1 high, 1 low: The advice about a seizure comes too late and can sound as if the seizure is the cardiac arrest.",
+          "resolution": "Corrected. The step now calls it a possible sign of cardiac arrest. Its place has no change: step 3 follows the check directly, and most readers need the start of CPR first."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 2 low: The service to ask for, the speaker, occasional gasps, the action after the return and the three conditions.",
+          "resolution": "Corrected. The step now names occasional gasps and sends the reader to the next step at once. The number of the call button selects the service. The guideline names all three conditions. Sources: Alerting the ambulance service; St John Ambulance, CPR, step 1."
+        },
+        {
+          "text": "Step 2, captions, both, 1 medium, 1 low: The place of the phone and a chest that does not rise.",
+          "resolution": "No change, resolved in an earlier check of version 2. The captions describe the picture beside the text of the step."
+        },
+        {
+          "text": "Steps 3 and 8, both, 2 high, 1 medium: The helper sends a person away even if an AED is already here, and a lone helper can leave.",
+          "resolution": "Corrected. Both steps now say to ask somebody to bring an AED, and step 8 does it only if there is none here yet. Step 8 forbids a lone helper to leave. Source: St John Ambulance, CPR, step 2."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium: The first compression comes two screens later, the operator can be absent, and the condition for the other card is far away.",
+          "resolution": "No change. The next step is the position for the compressions. The title of the other card names an unconscious person."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 2 low: The position on the back, kneeling, clothing and two descriptions of the place.",
+          "resolution": "Corrected. The reader now moves clothing only if the place is not visible because of it. The other points have no change, as in the first check."
+        },
+        {
+          "text": "Step 5, both, 1 high, uncertain, 3 medium, 2 low: \"This far\" for the depth on a soft surface, the direction in Russian, the rhythm, the slow demonstration and who swaps.",
+          "resolution": "Corrected. The sentence about a soft surface now repeats the two numbers, and the Russian text says \"down\". The rhythm is optional. The next caption gives the rate."
+        },
+        {
+          "text": "Step 6, both, 1 high, 6 medium: The limit of attempts is on the next screen. The breath of the helper, the manner of the breath, the look at the chest and three captions.",
+          "resolution": "Corrected. The step now returns to compressions even if a breath did not work, and has the breath of the helper and the look at the chest. The captions have no change, as in the first check. Source: St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: The result of the second attempt only, the search with a finger and the repeated condition.",
+          "resolution": "No change. \"After two attempts\" is the text of the guideline, and \"do not try to remove it blindly\" follows First Aid, Choking in an adult. The caption forbids the search."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 3 low: The wait for the AED, the case, the free side, and voice and screen.",
+          "resolution": "Corrected. The step now continues CPR until the AED is here. The other points describe details that the device or the picture shows."
+        },
+        {
+          "text": "Step 9, both, 3 medium, 2 low: A pad with a sensor, \"do not hesitate\" differs from the Russian text, the place below the armpit, the captions and the bra.",
+          "resolution": "Corrected. The step has the pause for a pad under the hands, speaks about the bare chest in both languages and says \"directly below the armpit\". Sources: When and how to use an AED; St John Ambulance, defibrillator, step 3."
+        },
+        {
+          "text": "Step 10, both, 1 high, uncertain, 2 medium: The order of the button, the time until the end of the shock, and the restart on the next screen.",
+          "resolution": "Corrected. The AED without a button comes first. The step has no compressions after the shock, because the next step starts with them and the AED says it."
+        },
+        {
+          "text": "Step 11, both, 2 medium, 1 low: The other reasons to stop, the caption without breaths and a repeated sentence in Russian.",
+          "resolution": "No change. The last step has the reasons to stop. The step beside the caption says CPR, and the two Russian sentences are easier to hear than one long sentence."
+        },
+        {
+          "text": "Step 12, both, 3 high, 3 medium, 1 low: \"Then\" can follow exhaustion, the English restart needs a person who first responded, the order of the conditions, doubt, the caption and the other card.",
+          "resolution": "Corrected. The step now says \"after such a sign\", and the English condition is the same as the Russian one. Sources: First Aid, Cardiac arrest; Guidelines. The other points have no change, as in the first two checks."
+        },
+        {
+          "text": "Interface, both, low, uncertain: \"Checked on\".",
+          "resolution": "No change, resolved in an earlier check of version 2. All guides share this text."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "82eb705abea01089",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium: The step is long, and the case of a helper who cannot call comes last. Low: The Russian words for panting can exclude fast and even breathing.",
+          "resolution": "No change, resolved in an earlier check of version 2. The order call, breathing, leave agrees with Alerting the ambulance service. The Russian words describe panting, and step 3 says to start CPR in doubt."
+        },
+        {
+          "text": "Steps 2 and 8, captions, both, 2 low: No passage gives the place of the phone or of the device.",
+          "resolution": "No change, resolved in an earlier check of version 2. The captions describe the picture."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The sentence about a seizure comes after the start of CPR, and in English \"it\" can mean the breathing.",
+          "resolution": "Corrected. The sentence now comes directly after the first sentence and names the seizure as the sign in both languages. The start of CPR stays first because it applies to most people. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 4, both, 1 low: No cited passage says to put the person on the back.",
+          "resolution": "No change, resolved in an earlier check of version 2. No passage says it directly. The head tilt in step 2 and compressions on the breastbone from above need this position."
+        },
+        {
+          "text": "Step 5, value table, 1 low: The source gives a range and not 110.",
+          "resolution": "No change. The text of the step gives the range. The rhythm of the app uses a value inside the range, and the quote shows the range."
+        },
+        {
+          "text": "Step 8, both, 1 medium: \"Continue CPR until the AED is here\" can mean that CPR stops when the AED arrives.",
+          "resolution": "Corrected. The step now says \"Continue CPR.\" and later that one of two helpers continues CPR. Sources: When and how to use an AED; St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 8, both, 1 low: The final step does not send the helper back when an AED arrives later.",
+          "resolution": "No change. The step says to use the AED as soon as the helper has it."
+        },
+        {
+          "text": "Step 9, English, 1 medium: \"Do not worry about baring the chest\" can mean that the chest can stay covered.",
+          "resolution": "Corrected. The step now says \"Do not hesitate to bare the chest\". Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 9, both, 1 low: Nothing tells a helper who is alone to stop CPR for the pads.",
+          "resolution": "No change. No passage states this rule. The step says who continues CPR when there are two helpers."
+        },
+        {
+          "text": "Step 9, both, 2 low: The cited passages do not say \"directly\" below the armpit, and the Russian words for the left side can mean that the person lies on the side.",
+          "resolution": "Corrected. The step now says \"below the armpit\", and the Russian text says where to stick the pad. Source: St John Ambulance, defibrillator, step 3."
+        },
+        {
+          "text": "Steps 10 and 11, captions, both, 2 low: The captions give another signal to stop than the card.",
+          "resolution": "Corrected. The captions now say to continue until the device tells the helper to stop or to pause, in all nine languages. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 12, both, 1 low: The step names an AED also for a helper without one. Russian, 1 low: The last part of the sentence about when to stop changes its logic.",
+          "resolution": "Corrected. The step says \"if you have one\", and the Russian sentence now says when the strength is gone. Source: First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Step 12, caption, both, 1 low: The caption does not say \"clearly\" and does not name the response.",
+          "resolution": "Corrected. The caption now has both, in all nine languages. Source: St John Ambulance, defibrillator, step 5."
+        },
+        {
+          "text": "20 proposals for shorter or other words in steps 1, 3 to 9 and 12.",
+          "resolution": "No change. The card uses two of them: the sensor of a pad in step 9 and the noun in place of the pronoun in the Russian step 12. The others do not change an action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "82eb705abea01089",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high (uncertain): The call is on the next screen. Caption, 1 medium: Opening the eyes is also a response.",
+          "resolution": "No change, resolved in an earlier check of version 2. The button for the call is on the screen at all times, and step 2 starts with the call. The caption is about the first check. Step 12 names the eyes."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 low: The order of the speaker and the call, the action after the return, and a helper without a phone who expects help.",
+          "resolution": "No change, resolved in an earlier check of version 2. The step sends the reader to the start of CPR at once after the return. The condition agrees with Alerting the ambulance service."
+        },
+        {
+          "text": "Step 2, both, 1 high: The sentence about a seizure in step 3 comes too late.",
+          "resolution": "Corrected. It is now the second sentence of step 3 and names the seizure as the sign. Step 2 has no room for it. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 2, captions, both, 1 medium, 1 low: The limit of 10 seconds is missing, and the place of the phone has no source.",
+          "resolution": "No change, resolved in an earlier check of version 2. The text of the step beside the scene gives the limit."
+        },
+        {
+          "text": "Step 3, both, 2 high: The step does not say what to do if an AED is already here, and not that a lone helper must stay.",
+          "resolution": "No change. The request is only for a helper with somebody near. Step 8 says to use the AED at once and not to leave the person."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The step does not say to follow the operator.",
+          "resolution": "Corrected. The step now says to follow the instructions of the operator. Source: First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Step 3, both, 1 medium (uncertain): The last sentence does not repeat that the person does not respond.",
+          "resolution": "No change. The other card has this condition in its title and its text."
+        },
+        {
+          "text": "Step 4, both, 1 medium: No cited passage says to put the person on the back.",
+          "resolution": "No change, resolved in an earlier check of version 2. No passage says it directly. The head tilt in step 2 and compressions on the breastbone from above need this position."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: The soft surface, the place of the rate in the step, and the value of the rhythm.",
+          "resolution": "No change. The sentence applies only if the surface sinks and gives the depth of the chest as the limit. The rate is in the step, and the rhythm is inside the range."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium: A first breath that fails, and a steady breath.",
+          "resolution": "No change. The step says to start compressions again even if a breath did not work, and step 7 gives the limit of attempts. The limit of one second and the start of the chest rise come from Rescue breaths, which has priority."
+        },
+        {
+          "text": "Step 6, captions, both, 2 medium: The caption names only training, and the time of a breath is missing.",
+          "resolution": "No change, resolved in an earlier check of version 2. The text of the step beside the scene has both. The caption says that the demonstration is slow."
+        },
+        {
+          "text": "Step 8, both, 1 high (uncertain), 1 medium: The device that is already here comes second, and \"until the AED is here\" can be a signal to stop.",
+          "resolution": "Corrected. The words \"until the AED is here\" are gone. The order stays, because the step comes after compressions without an AED. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 8, captions, both, 1 low: The free side and the place of the device have no source.",
+          "resolution": "No change, resolved in an earlier check of version 2. The captions describe the picture."
+        },
+        {
+          "text": "Step 9, both, 1 medium: A bra can stay if the pads fit.",
+          "resolution": "No change. The step removes it only if it is in the way of the pads. This is the same condition."
+        },
+        {
+          "text": "Step 9, both, 1 medium: The pause for a pad applies only to a pad with a sensor under the hands.",
+          "resolution": "Corrected. The step now names the sensor for the centre of the chest. Source: St John Ambulance, defibrillator, step 3."
+        },
+        {
+          "text": "Step 9, captions, both, 1 medium (uncertain): The captions give an order of the pads.",
+          "resolution": "No change, resolved in an earlier check of version 2. The first caption says to look at the picture on the pad. The order belongs to the example."
+        },
+        {
+          "text": "Step 10, both, 1 high: The step does not say to start compressions again after the shock.",
+          "resolution": "No change. This is the first sentence of step 11."
+        },
+        {
+          "text": "Step 11, caption, both, 1 medium: Continuous compressions until the next instruction can stop the breaths.",
+          "resolution": "Corrected. The caption now says \"Continue CPR until the device tells you to pause\" in all nine languages. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 12, Russian, 1 medium, 1 low: The logic of the sentence about when to stop, and an unclear pronoun.",
+          "resolution": "Corrected. The sentence says when the strength is gone, and the last sentence names the person. Source: First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Step 12, both, 1 medium (uncertain): The new check after a sign of life must be immediate.",
+          "resolution": "No change. The step says to keep checking and to start CPR again at once if it is necessary."
+        },
+        {
+          "text": "Step 12, caption, both, 1 medium: The caption does not name the response.",
+          "resolution": "Corrected. The caption now names the response and the breathing in all nine languages. Source: St John Ambulance, defibrillator, step 5."
+        },
+        {
+          "text": "Step 12, both, 1 low (uncertain): No medical assessment after choking.",
+          "resolution": "No change. This card does not treat choking. The card about choking has this advice in step 10."
+        },
+        {
+          "text": "32 proposals for shorter or other words in the scope, the steps and the interface text.",
+          "resolution": "No change. They do not change an action. The interface text belongs to all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "966349eaad2f79c8",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium (uncertain), 2 low: A seizure falls under the order to start CPR, \"it\" can mean the breathing, and the word \"short\" is missing.",
+          "resolution": "Corrected. The step now starts with the seizure, repeats the word and says that a short seizure can be a sign of cardiac arrest. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Steps 8 and 12, both, 1 low (uncertain): No way back if an AED arrives after the jump to the final step.",
+          "resolution": "Corrected. Step 8 now says to come back if one arrives. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 9, Russian, 1 low (uncertain): The words for the place of the second pad can mean the armpit itself.",
+          "resolution": "Corrected. The Russian text now says lower than the armpit. Source: St John Ambulance, defibrillator, step 3."
+        },
+        {
+          "text": "Step 9, both, 1 low (uncertain): The step does not say that the hands go on top of the sensor.",
+          "resolution": "Corrected. The step now names a sensor that goes under the hands. Source: St John Ambulance, defibrillator, step 3."
+        },
+        {
+          "text": "Captions, 3 low (uncertain): Russian and Ukrainian say stop and not pause, the Spanish verb has no subject, and the Polish pads have no place.",
+          "resolution": "Corrected. The four translations are changed. Sources: When and how to use an AED; First Aid, Cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "966349eaad2f79c8",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 high (uncertain), 1 medium (uncertain), 1 low (uncertain): The seizure comes after the start of CPR, the claim about seizures is too wide, and the doubt can refer to the seizure.",
+          "resolution": "Corrected. The step now starts with the seizure and says \"a short seizure\". The sentence about doubt comes directly after the start of CPR. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 3, both, 1 high: The step does not say what to do if an AED is already here.",
+          "resolution": "Corrected. The step now sends the reader to the steps about the AED at once. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 3, both, 2 medium: The request for an AED also comes before normal breathing, and the link to the other card does not name the missing response.",
+          "resolution": "Corrected. The sentence about normal breathing now comes first and says that the person does not respond. Source: First Aid, Recovery position."
+        },
+        {
+          "text": "Steps 3 and 8, both, 1 medium (uncertain), 1 low (uncertain): The warning for a lone helper comes only in step 8, and step 8 repeats the request for an AED.",
+          "resolution": "No change. The request in step 3 is only for somebody near. Step 8 is for the case that no AED is here."
+        },
+        {
+          "text": "Step 8, both, 1 medium (uncertain): No action for the time while somebody brings the AED.",
+          "resolution": "No change. The step says \"Continue CPR\"."
+        },
+        {
+          "text": "Step 8, both, 2 medium: Not each AED has a case to open, and the work of two helpers comes after the start of the device.",
+          "resolution": "Corrected. The step now says to open the case if there is one, and names the work of two helpers first. Sources: When and how to use an AED; St John Ambulance, defibrillator, step 2."
+        },
+        {
+          "text": "Step 9, both, 1 low: The first pad goes directly below the collarbone.",
+          "resolution": "Corrected. The step now says \"just below\". Source: St John Ambulance, defibrillator, step 3."
+        },
+        {
+          "text": "Step 9, both, 1 medium: The lower part of the left side is missing, and the Russian words can mean the armpit itself.",
+          "resolution": "Corrected. The Russian text now says lower than the armpit. The word \"lower\" stays out, because the pictures of the device have priority and Advanced Life Support puts the pad directly below the armpit."
+        },
+        {
+          "text": "Step 9, both, 1 medium (uncertain), 1 low (uncertain): \"It\" can mean the pad or the sensor, and the sensor comes last.",
+          "resolution": "Corrected. The step now names the sensor two times and says that it goes under the hands. The order stays, because most pads have no sensor. Source: St John Ambulance, defibrillator, step 3."
+        },
+        {
+          "text": "Step 12, both, 1 medium (uncertain): No immediate check after a sign of life.",
+          "resolution": "Corrected. The step now says to check at once and to keep checking. Source: St John Ambulance, defibrillator, step 5."
+        },
+        {
+          "text": "Step 12, both, 1 high (uncertain): No action in doubt about the breathing.",
+          "resolution": "Corrected. The step now says to start CPR again if the person does not respond and does not clearly breathe normally. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Caption of step 11, 1 medium (uncertain), 1 low (uncertain): Russian and Ukrainian say stop and not pause, and the German pads \"stay sticky\".",
+          "resolution": "Corrected. The three translations are changed. Source: When and how to use an AED."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1542712add346060",
+      "findings": [
+        {
+          "text": "Step 12, Russian, 1 medium (uncertain): The words for the restart can mean that the breathing must be obviously abnormal.",
+          "resolution": "Corrected. Both languages now say to start CPR again if the helper is not sure that the breathing is normal. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 3, both, 1 low (uncertain): The way to the steps about the AED skips the only steps that show how to press.",
+          "resolution": "Corrected. The step now says that the next two steps show how to press. The reason for the check after a seizure is out to keep the step short. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1542712add346060",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium (uncertain): With two helpers, the reader can go to the AED and not start compressions.",
+          "resolution": "Corrected. The step now says that a helper prepares the AED while the reader starts compressions. Only a lone reader goes to the steps about the AED at once. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 12, Russian, 1 high (uncertain): The words for the restart can mean that the absence of normal breathing must be obvious.",
+          "resolution": "Corrected. Both languages now say to start CPR again if the helper is not sure that the breathing is normal. Source: Recognising cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "931f23628df54c73",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 low (uncertain): A lone helper without an AED can hear the sentence about the way to the AED steps as an instruction for them.",
+          "resolution": "Corrected. The sentence now starts with \"If the AED is here and you are alone\". Source: When and how to use an AED."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "931f23628df54c73",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 high: A lone helper without an AED can go to the AED steps and miss the compressions.",
+          "resolution": "Corrected. The sentence now starts with \"If the AED is here and you are alone\". Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 3, both, 1 high (uncertain): \"Prepare\" can mean that the helper waits with the pads.",
+          "resolution": "Corrected. The step now says to turn the AED on and do what it says. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 12, both, 1 high (uncertain): Doubt can look like a condition for the start of CPR again.",
+          "resolution": "Corrected. The step now names breathing that is not normal, and doubt as a second reason, as in step 3. Source: Recognising cardiac arrest."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6fcb1ca8127ae56b",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 low (uncertain): Only the helper hears that they must do what the AED says, but the reader also must stop for it.",
+          "resolution": "Corrected. The step now says that both do what it says. Source: St John Ambulance, CPR, step 4."
+        },
+        {
+          "text": "Step 3, both, 1 low (uncertain): The step does not name the steps about the AED, and the card shows one step at a time.",
+          "resolution": "Corrected. Step 3 now has a button that opens step 8, and step 8 has a button that opens the final step. Back returns to the step with the button. Source: When and how to use an AED."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6fcb1ca8127ae56b",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium (uncertain): A lone helper can lose time on the way to step 8 before the AED is on.",
+          "resolution": "Corrected. Step 3 now has a button that opens step 8, which starts with the use of the AED. Source: When and how to use an AED."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "eeec72a38ea1e9e4",
+      "findings": [
+        {
+          "text": "Step 8, English, 1 low (uncertain): The button \"No AED available\" can also mean that the AED is not here yet.",
+          "resolution": "Corrected. The button now says \"Cannot get an AED\", as the Russian button does. Source: Role of ambulance service 999 call handlers."
+        },
+        {
+          "text": "Step 8, caption, both, 1 low (uncertain): The first caption asks for a defibrillator, also after the button for a helper who has one.",
+          "resolution": "Corrected. The caption now has the condition \"If there is no defibrillator here\" in all nine languages. Source: When and how to use an AED."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "eeec72a38ea1e9e4",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 high (uncertain): After the button, \"the next two steps\" are not the steps that show how to press.",
+          "resolution": "Corrected. The step now says \"the two steps after this one\". Back returns to step 3. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 8, captions, both, 1 medium (uncertain): The scene asks for an AED, also after the button for a lone helper who has one.",
+          "resolution": "Corrected. The caption now has the condition \"If there is no defibrillator here\" in all nine languages. The rest of the scene stays an example with two helpers. Source: When and how to use an AED."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "acceb84e181f6a3c",
+      "findings": [
+        {
+          "text": "Step 3, Russian, 1 low (uncertain): The words \"right after this\" can mean after the steps about the AED.",
+          "resolution": "Corrected. The Russian text now says \"right after this step\". Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 8, caption, all languages, 1 low (uncertain): \"Continue compressions\" has no condition for a lone helper who has the AED.",
+          "resolution": "Corrected. The condition \"If there is no defibrillator here\" is now at the start in all nine languages. Source: When and how to use an AED."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "acceb84e181f6a3c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "796d2edd83f43a45",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "796d2edd83f43a45",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f3c6c69149cc1a69",
+      "findings": [
+        {
+          "text": "Steps 4 to 7, button, English, 1 low (uncertain): \"AED is here\" also fits a device that was there from the start. In step 4 it leads past the depth and the rate before the first compression.",
+          "resolution": "Corrected. The label is now \"AED has arrived\", and step 4 has no such button. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f3c6c69149cc1a69",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium (uncertain): The pressure on the wound comes before the call, and the sentence does not say that the bleeding is heavy.",
+          "resolution": "Corrected. The sentence is now in step 2, after the call and before the airway, and it names a lot of blood. Sources: Control of life-threatening bleeding; St John Ambulance, primary survey, Response."
+        },
+        {
+          "text": "Steps 2 and 3, both, 1 high (uncertain): The advice about a seizure comes after the first check of the breathing.",
+          "resolution": "No change, resolved in an earlier check of version 2. It is the first sentence of step 3 and asks for the check again as soon as the seizure stops. Step 2 has no room for it."
+        },
+        {
+          "text": "Captions of steps 2 and 8, both, 2 low: No passage says where to put the phone and the device.",
+          "resolution": "No change, resolved in an earlier check of version 2. The captions describe the picture."
+        },
+        {
+          "text": "Step 4, both, 1 low (uncertain): No passage says to put the person on the back.",
+          "resolution": "No change, resolved in an earlier check of version 2. The head tilt in step 2 and compressions on the breastbone from above need this position."
+        },
+        {
+          "text": "Steps 3, 4, 8 and 11, both, 1 high (uncertain): The buttons to the defibrillator can lead past the depth and the rate of the compressions.",
+          "resolution": "Corrected. Step 4 has no such button, and step 11 now gives the depth and the rate. Step 3 says which steps show how to press. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Steps 4 to 7, button, Russian, 1 low (uncertain): The Russian label says that somebody brought the device, and the English label says that it is here.",
+          "resolution": "Corrected. The English label now also says that the device has arrived. Step 3 has the button for a device that is already here."
+        },
+        {
+          "text": "Step 11, both, 1 medium (uncertain): The next check by the device is the only reason to stop on this screen.",
+          "resolution": "No change, resolved in an earlier check of version 2. The last step has the reasons to stop."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "07fce6cc05f8a889",
+      "findings": [
+        {
+          "text": "Step 11, both, 1 medium (uncertain): The new sentence gives the depth and the rate but not the place, and a reader who came directly from step 3 did not see it.",
+          "resolution": "Corrected. The step now names both hands, the lower half of the breastbone and the complete rise of the chest. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "07fce6cc05f8a889",
+      "findings": [
+        {
+          "text": "Step 2, Russian, 1 low (uncertain): Any blood that spurts can meet the condition, also a small amount.",
+          "resolution": "Corrected. The Russian text now says a lot of blood for both, as the English text does. Source: St John Ambulance, primary survey, Response."
+        },
+        {
+          "text": "Caption of step 3, English, 1 medium (uncertain): The list gives slow breathing alone as a sign.",
+          "resolution": "Corrected. The caption now says slow, laboured breathing together. Seven other languages had the same list and are corrected too. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 8, both, 1 medium (uncertain): The buttons for a device that is here open a step that starts with a missing device.",
+          "resolution": "Corrected. The step now starts with a device that is already here. A missing device comes after it, next to the button to the last step. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 11, both, 1 high: A reader who came directly from step 3 does not get the place, the hands or the rise of the chest.",
+          "resolution": "Corrected. The step now names both hands, the lower half of the breastbone and the complete rise of the chest. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e810735b4c86cc40",
+      "findings": [
+        {
+          "text": "Step 11, both, 1 low (uncertain): \"With both hands\" does not say the heel of the hand or one hand on top of the other.",
+          "resolution": "Corrected. The step now says the heel of one hand, the heel of the other on top, fingers interlocked and arms straight. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e810735b4c86cc40",
+      "findings": [
+        {
+          "text": "Step 11, both, 1 high: \"With both hands\" permits hands side by side or flat hands on the ribs.",
+          "resolution": "Corrected. The step now says the heel of one hand, the heel of the other on top, fingers interlocked and arms straight. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 11, both, 1 medium (uncertain): On a soft surface the reader can count the movement of the surface as depth.",
+          "resolution": "Corrected. The step now says to press the chest itself down. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d54fb4eb64c4f8ba",
+      "findings": [
+        {
+          "text": "Step 11, both, 1 low (uncertain): The everyday words for the place, the centre of the chest, are missing. In Russian the words for the breastbone and the chest sound alike.",
+          "resolution": "Corrected. The step now says the centre of the chest and the lower half of the breastbone, as step 4 does. Source: High-quality chest compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d54fb4eb64c4f8ba",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "541371e7e8d9a996",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "541371e7e8d9a996",
+      "findings": []
+    },
+    {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
       "version": 2,
@@ -499,6 +1629,47 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "f1668f29b688f524",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fc5c870e8c8c7eaf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fc5c870e8c8c7eaf",
+      "findings": [
+        {
+          "text": "Step 1: Start the emergency call before directing bleeding control to avoid delaying dispatch, as RCUK requires calling immediately for any unresponsive person.",
+          "resolution": "Start the call on speaker immediately for no response."
+        },
+        {
+          "text": "Step 2: Exclude open chest wounds from blanket direct pressure, as RCUK requires the opening to remain clear for air exchange.",
+          "resolution": "Keep chest openings clear. Added the other pressure exceptions too."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bdb9afeeb4bcf8b1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bdb9afeeb4bcf8b1",
       "findings": []
     }
   ],

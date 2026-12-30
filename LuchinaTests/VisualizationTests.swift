@@ -22,11 +22,23 @@ import Testing
     }
 
     @Test(arguments: VisualScene.allCases)
+    func stepMarksFollowTheStillPoses(_ scene: VisualScene) {
+        var playback = ScenePlayback(scene.keyPoses())
+        let count = (scene.keyPoses() ?? SceneKeyPose.uniform).count
+        let marks = playback.marks(count)
+        #expect(marks == marks.sorted() && Set(marks).count == count)
+        for step in 0 ..< count {
+            playback.seek(marks[step])
+            #expect(playback.step == step)
+        }
+    }
+
+    @Test(arguments: VisualScene.allCases)
     func everyFrameReusesTheSameMeshSlotsAndCanBeReplayed(_ scene: VisualScene) {
         let start = scene.drawing(at: 0).parts
         let end = scene.drawing(at: 1).parts
         #expect(!start.isEmpty)
-        #expect(!samePose(start, end))
+        #expect(!samePose(start, end) || !SceneLayout(scene).movingPeople.isEmpty)
         for i in 0 ... 20 {
             let t = Float(i) / 20
             let parts = scene.drawing(at: t).parts
@@ -50,7 +62,7 @@ import Testing
     func theHighlightDistinguishesMotionFromTheReference(_ scene: VisualScene) {
         let start = scene.drawing(at: 0).parts
         let layout = SceneLayout(scene)
-        #expect(!layout.moving.isEmpty)
+        #expect(!layout.moving.isEmpty || !layout.movingPeople.isEmpty)
         #expect(layout.moving.count < start.count)
         for t: Float in [0.25, 0.5, 0.75, 1] {
             let parts = scene.drawing(at: t).parts
