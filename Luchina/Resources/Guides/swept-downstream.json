@@ -88,9 +88,118 @@
       "published": "2025-07-10",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "las": {
+      "title": "How to save a life - seven steps to learn",
+      "publisher": "London Ambulance Service NHS Trust",
+      "url": "https://www.londonambulance.nhs.uk/getting-involved/become-a-london-lifesaver/remember-these-steps-to-learn-how-to-save-a-life/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "drowning": {
+      "title": "Drowning first aid: what to do in an emergency",
+      "publisher": "British Red Cross",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "nhs": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "sjarescue": {
+      "title": "Drowning",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "drowning",
+      "quote": "one minute giving them rescue breaths and chest compressions"
+    },
+    "breath": {
+      "amount": 1,
+      "unit": "second",
+      "source": "pls",
+      "quote": "for about 1 s"
+    },
+    "rate-min": {
+      "amount": 100,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "rate of 100"
+    },
+    "rate-max": {
+      "amount": 120,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "120 min-1"
+    },
+    "depth-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "abls",
+      "quote": "at least 5 cm"
+    },
+    "depth-max": {
+      "amount": 6,
+      "unit": "cm",
+      "source": "abls",
+      "quote": "not more than 6 cm"
+    },
+    "pair": {
+      "amount": 2,
+      "unit": "count",
+      "source": "pls",
+      "quote": "30:2"
+    },
+    "standard": {
+      "amount": 30,
+      "unit": "count",
+      "source": "pls",
+      "quote": "30:2"
+    },
+    "trained": {
+      "amount": 15,
+      "unit": "count",
+      "source": "pls",
+      "quote": "15:2"
+    },
+    "weight": {
+      "amount": 25,
+      "unit": "kilogram",
+      "source": "pls",
+      "quote": "less than 25 kg"
+    }
+  },
   "title": {
     "en": "Swept down a river",
     "ru": "Меня уносит течением реки"
@@ -185,8 +294,8 @@
     },
     {
       "text": {
-        "en": "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Use the card “Hypothermia”. Helping someone else on shore? Check for a response. If unresponsive and help is unconfirmed, call emergency services immediately on speaker. Check breathing without waiting for an answer. If there is no response and breathing is not normal, open “Rescue breaths and CPR on shore” immediately. If unresponsive but breathing normally, keep the airway open and keep checking breathing. Do not turn them on their side if injury is possible. Use “Unconscious but breathing”.",
-        "ru": "Вызывайте спасателей, если вы в опасности или травма средней тяжести либо тяжёлая травма мешает безопасно выбраться. После погружения в холодную воду при необходимости медицинской помощи сразу звоните в экстренную службу. Укройтесь в тёплом сухом месте. Откройте карточку «Переохлаждение». Помогаете другому человеку на берегу? Проверьте реакцию. Если реакции нет и вызов помощи не подтверждён, сразу звоните в экстренную службу по громкой связи. Проверьте дыхание, не дожидаясь ответа. Если нет реакции и нормального дыхания, сразу откройте «Искусственные вдохи и реанимация на берегу». Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и продолжайте проверять дыхание. При возможной травме не поворачивайте человека на бок. Откройте «Без сознания, но дышит»."
+        "en": "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Change out of wet clothing, dry off, cover yourself with dry layers and warm up slowly. After a near-drowning, seek medical advice even if you feel well. Use the card “Hypothermia”. Helping someone else on shore? Check for a response. If unresponsive and help is unconfirmed, call emergency services immediately on speaker. If unresponsive, carefully turn onto the back if needed. Keep head, neck and body aligned. Ask for help if available. Gently tilt the head back, only slightly for infants. Lift the chin. Without waiting for an answer, check breathing for up to {check} seconds. Watch the chest. Listen and feel for airflow. Chest moving but no airflow? Reopen the airway immediately. Gasps are abnormal.\nNo response and breathing absent, abnormal or uncertain? If possible, try {breaths} initial rescue breaths on land, even after breaths in water. Pinch the nose and seal over the mouth. For infants, cover mouth and nose together instead. Blow for about {breath} second until the chest just rises. Let it fall. No rise? Remove only visible obstructions that are easy to reach. Adjust the head and chin for the next attempt.\nVomit blocking the airway? Roll onto the side with head, neck and body aligned. Clear only visible material that is easy to remove. Never sweep blindly. Return to the back and resume care immediately.\nUnless there are clear signs of life, start compressions immediately after these attempts or now if breaths are impossible.\nPress the lower half of the breastbone with the heel of your hand. Use both hands for adults, one or both for children. For infants encircle the chest and press with both thumbs. Let the chest recoil fully.\nPress {rate-min}–{rate-max} times per minute. For adults and adolescents press {depth-min}–{depth-max} cm deep. For children and infants press at least a third of chest depth. Never exceed {depth-max} cm.\nIf you can, alternate {standard} compressions with {pair} breaths. If trained in child CPR, use {trained} compressions for children and infants. Try only {pair} breaths between sets. If you cannot give breaths, press continuously.\nSend a helper for a defibrillator. Do not leave to fetch one. Use it as soon as available. Quickly dry the chest before applying pads and follow its prompts. Below {weight} kg use child mode if available. For adult pads below {weight} kg place one mid-chest just left of the breastbone and one between the shoulder blades. Keep pads apart. Continue CPR while a helper attaches pads. Do not touch during analysis or shock. Resume compressions immediately afterwards, even if no shock is advised.\nContinue CPR until clear signs of life such as normal breathing, professionals take over or tell you to stop, or you are exhausted.\nChild or infant with definite signs of life but no normal breathing? Continue rescue breaths. Restart compressions if signs stop.\nStill needs CPR and you are alone with no connection or help? Give CPR for {alone} minute before leaving to call. Return immediately. Check response and breathing again. If still unresponsive and not breathing normally, resume CPR without repeating the initial breaths. For a child with clear signs of life but no normal breathing continue breaths alone.\nIf unresponsive but breathing normally, keep the airway open and keep checking breathing. If no injury is suspected, place the person on their side. If injury is possible, keep the head and neck steady and turn only if needed to keep the airway clear, for example when vomiting. Keep head, neck and body aligned. Get help if available. Use “Unconscious but breathing”.\nBreathing normally but unresponsive and no way to call or get help? Leave only to summon help. Return immediately and check response and breathing again. Monitor breathing continuously. No response and breathing stops, becomes abnormal or is uncertain? Start CPR immediately as described above. Give the initial breaths on land only once. If breathing normally, shelter from wind, replace wet clothes with dry layers if safe and warm slowly.",
+        "ru": "Вызывайте спасателей, если вы в опасности или травма средней тяжести либо тяжёлая травма мешает безопасно выбраться. После погружения в холодную воду при необходимости медицинской помощи сразу звоните в экстренную службу. Укройтесь в тёплом сухом месте. Снимите мокрую одежду, вытритесь, укутайтесь в сухое и согревайтесь постепенно. Если вы тонули, обратитесь к врачу даже при хорошем самочувствии. Откройте карточку «Переохлаждение». Помогаете другому человеку на берегу? Проверьте реакцию. Если реакции нет и вызов помощи не подтверждён, сразу звоните в экстренную службу по громкой связи. Нет реакции? При необходимости осторожно поверните на спину. Держите голову, шею и туловище на одной линии. По возможности действуйте с помощником. Осторожно запрокиньте голову, младенцу лишь слегка. Поднимите подбородок. Не дожидаясь ответа, проверяйте дыхание не дольше {check} секунд. Смотрите на грудь, слушайте и ощущайте поток воздуха. Грудь движется, но потока нет? Сразу снова откройте дыхательные пути. Судорожные вздохи ненормальны.\nНет реакции, а дыхание отсутствует, ненормальное или под сомнением? Если можете, сделайте на берегу {breaths} попыток искусственного вдоха, даже если в воде уже делали вдохи. Зажмите нос и охватите губами рот. У младенца не зажимайте нос, охватите губами рот и нос вместе. Вдувайте около {breath} секунды до лёгкого подъёма груди. Дайте ей опуститься. Не поднялась? Уберите только видимые препятствия, которые легко достать. Перед следующей попыткой поправьте положение головы и подбородка.\nРвота перекрыла дыхательные пути? Поверните на бок, держа голову, шею и туловище на одной линии. Уберите только то, что видно и легко достать. Не ищите пальцами вслепую. Сразу верните на спину и продолжайте помощь.\nЕсли явных признаков жизни нет, сразу после этих попыток начинайте нажатия. Если вдохи невозможны, начинайте нажатия сразу.\nНажимайте на нижнюю половину грудины основанием ладони. Взрослому — двумя руками, ребёнку — одной или двумя. Младенцу обхватите грудь и нажимайте большими пальцами. Давайте груди полностью расправиться.\nНажимайте {rate-min}–{rate-max} раз в минуту. Взрослым и подросткам на глубину {depth-min}–{depth-max} см, детям и младенцам минимум на треть глубины груди. Не глубже {depth-max} см.\nЕсли можете, чередуйте {standard} нажатий и {pair} вдоха. Обучены детской реанимации? Детям и младенцам делайте по {trained} нажатий. Между сериями нажатий делайте только {pair} попытки вдоха. Если вдохи невозможны, нажимайте непрерывно.\nПошлите помощника за дефибриллятором. Сами не уходите за ним. Как только он появится, включите его. Перед наклеиванием электродов быстро вытрите грудь насухо. Следуйте подсказкам прибора. При весе менее {weight} кг включите детский режим, если есть. При весе менее {weight} кг взрослые электроды наклейте посередине груди сразу слева от грудины и на спине между лопатками. Электроды не должны касаться друг друга. Пока помощник клеит электроды, продолжайте реанимацию. При анализе и разряде не касайтесь человека. Сразу после этого возобновите нажатия, даже если разряд не нужен.\nПродолжайте до явных признаков жизни, например нормального дыхания, смены медиками, их команды остановиться или полного истощения сил.\nУ ребёнка или младенца есть явные признаки жизни, но нет нормального дыхания? Продолжайте вдохи. Если признаки исчезли, возобновите нажатия.\nРеанимация всё ещё нужна, а вы одни, связи нет и никто не придёт? Проводите реанимацию {alone} минуту, затем идите за помощью. Сразу вернитесь. Снова проверьте реакцию и дыхание. Если реакции и нормального дыхания по-прежнему нет, возобновите реанимацию без повторения начальной серии вдохов. Ребёнку с явными признаками жизни без нормального дыхания продолжайте только вдохи.\nЕсли реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и продолжайте проверять дыхание. Если травму не подозреваете, положите человека на бок. При возможной травме придерживайте голову и шею и поворачивайте только для защиты дыхательных путей, например при рвоте. Держите голову, шею и туловище на одной линии. По возможности действуйте с помощником. Откройте «Без сознания, но дышит».\nЧеловек дышит нормально, но не реагирует, связи нет и никто не придёт? Отойдите только для вызова помощи. Сразу вернитесь, снова проверьте реакцию и дыхание. Непрерывно следите за дыханием. Нет реакции, а дыхание прекратилось, стало ненормальным или под сомнением? Сразу начните реанимацию, как описано выше. Начальную серию вдохов на берегу делайте только один раз. При нормальном дыхании укройте от ветра, если безопасно, смените мокрую одежду на сухую и согревайте постепенно."
       },
       "support": [
         {
@@ -220,6 +329,74 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction, airway priority and recovery position exclusion for trauma"
+        },
+        {
+          "source": "las",
+          "passage": "Open the airway and check for normal breathing"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction. Airway opening takes priority"
+        },
+        {
+          "source": "drowning",
+          "passage": "Isolated rescuer without a connection after drowning"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning. Initial breaths on land and immediate CPR"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support. Rescue breaths, compression method, ratio and pads"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions and AED use"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position for an unresponsive person breathing normally without trauma"
+        },
+        {
+          "source": "nhs",
+          "passage": "Assess the circulation. Signs of life without normal breathing"
+        },
+        {
+          "source": "sjarescue",
+          "passage": "Airway clearance during resuscitation and medical assessment after rescue"
+        },
+        {
+          "source": "pls",
+          "passage": "Remove visible obstructions only. No blind finger sweep"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Hypothermia prevention. Insulate the person, remove wet clothing and protect from wind"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "sjarescue",
+          "passage": "Ask a helper to get a defibrillator, stay with the casualty"
+        },
+        {
+          "source": "pls",
+          "passage": "Watch the chest, listen and feel for airflow"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Airway opening in a face-down person with possible spinal injury"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service when alone without a connection"
+        },
+        {
+          "source": "nwscold",
+          "passage": "Treating yourself or someone else after cold water immersion"
         }
       ],
       "links": [
@@ -234,7 +411,7 @@
             "en": "Rescue breaths and CPR on shore",
             "ru": "Искусственные вдохи и реанимация на берегу"
           },
-          "content": "9f4df035d3c74c5a"
+          "content": "8fa4ebe368548e15"
         }
       ]
     }

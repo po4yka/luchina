@@ -1,5 +1,5 @@
 {
-  "content": "541371e7e8d9a996",
+  "content": "fc3afcc6bf15e6dd",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1590,13 +1590,104 @@
       "date": "2026-12-30",
       "content": "541371e7e8d9a996",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "7ebe3a8ab608477e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f7cb1d86ec777111",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f7cb1d86ec777111",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f1668f29b688f524",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f1668f29b688f524",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fc5c870e8c8c7eaf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fc5c870e8c8c7eaf",
+      "findings": [
+        {
+          "text": "Step 1: Start the emergency call before directing bleeding control to avoid delaying dispatch, as RCUK requires calling immediately for any unresponsive person.",
+          "resolution": "Start the call on speaker immediately for no response."
+        },
+        {
+          "text": "Step 2: Exclude open chest wounds from blanket direct pressure, as RCUK requires the opening to remain clear for air exchange.",
+          "resolution": "Keep chest openings clear. Added the other pressure exceptions too."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bdb9afeeb4bcf8b1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bdb9afeeb4bcf8b1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fc3afcc6bf15e6dd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fc3afcc6bf15e6dd",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-30",
-    "version": 2,
-    "content": "541371e7e8d9a996"
-  }
+  "decision": null
 }

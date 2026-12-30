@@ -90,6 +90,52 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(hidden.find("Feu de forêt en randonnée").first?.id == SearchTerms.call)
     }
 
+    @Test(arguments: [(AppLanguage.english, "electric shock not breathing"), (.russian, "Ребёнка ударило током, не дышит"),
+                      (.german, "Stromschlag, Kind atmet nicht"), (.french, "choc électrique, ne respire plus"),
+                      (.spanish, "descarga eléctrica, no respira"), (.italian, "scossa elettrica non respira"),
+                      (.polish, "porażenie prądem, nie oddycha"), (.ukrainian, "вдарило струмом не дихає"),
+                      (.georgian, "დენმა დაარტყა არ სუნთქავს")])
+    func electricalSafetyPrecedesCPR(_ language: AppLanguage, _ query: String) {
+        let search = GuideSearch(app(language), library: complete)
+        #expect(search.find(query).first?.id == "electric-shock")
+        #expect(search.near(query).first?.guide.id == "electric-shock")
+        #expect(search.urgent(query, certain: [])?.id == "electric-shock")
+    }
+
+    @Test func aFerryNeedsASignOfDanger() {
+        let locale = app(.russian)
+        let check = SubjectCheck(locale)
+        let search = GuideSearch(locale, library: complete)
+        let english = SubjectCheck(app(.english))
+        #expect(!english.isUrgent("ferry timetable"))
+        #expect(english.isUrgent("Ferry evacuation alarm!"))
+        #expect(english.isUrgent("The ferry is on fire"))
+        let question = "Есть ли на пароме ресторан?"
+        #expect(!check.isUrgent(question))
+        for alarm in ["Тревога на пароме!", "На пароме объявили тревогу, куда идти?", "Паром тонет"] {
+            #expect(check.isUrgent(alarm), "\(alarm)")
+            #expect(search.find(alarm).first?.id == "ferry-emergency", "\(alarm)")
+        }
+    }
+
+    @Test(arguments: [(AppLanguage.english, "baby is not breathing"), (.russian, "Ребёнок НЕ дышит!"),
+                      (.german, "Kind atmet nicht"), (.french, "bébé ne respire plus"), (.spanish, "niño no respira"),
+                      (.italian, "neonato non respira"), (.polish, "dziecko nie oddycha"), (.ukrainian, "дитина не дихає"),
+                      (.georgian, "ჩვილი არ სუნთქავს")])
+    func childCPRWithPartialCatalog(_ language: AppLanguage, _ query: String) throws {
+        let files = GuideLibrary.bundledFiles
+        let child = GuideLibrary(files: files.filter { $0.key == "cpr-child" }, withdrawals: GuideLibrary.bundledWithdrawals)
+        for region in ["001", "GE", "KZ"] {
+            let search = GuideSearch(app(language, region), library: child)
+            #expect(search.find(query).first?.id == "cpr-child")
+            #expect(search.near(query).first?.guide.id == "cpr-child")
+            #expect(search.urgent(query, certain: []).map(\.id) == "cpr-child")
+            let unavailable = GuideSearch(app(language, region), library: withdrawn)
+            #expect(unavailable.isUnavailableEmergency(query))
+            #expect(unavailable.find(query).first?.id == (region == "001" ? nil : SearchTerms.call))
+        }
+    }
+
     @Test func animalBitesLeadToHumanCareAndRespectWithdrawal() {
         for (language, query) in [(AppLanguage.english, "My dog bit me!"), (.russian, "Меня укусила кошка")] {
             let full = GuideSearch(app(language), library: complete)
@@ -211,6 +257,16 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let call = hidden.find(chest).first?.id
         #expect(hidden.urgent(chest, certain: [])?.id == call)
         #expect(call == (region == "GE" ? SearchTerms.call : nil))
+    }
+
+    @Test func specificFirstAidQueriesSelectOneAction() {
+        let search = GuideSearch(app(.russian), library: complete)
+        for (query, id) in [("ударили ножом в грудь", "open-chest"), ("knife wound", "severe-bleeding"),
+                            ("плечо выскочило", "dislocation"), ("chemical burn", "chemical-burn"),
+                            ("ХИМИЧЕСКИЙ ОЖОГ!", "chemical-burn"), ("suicide risk", "suicide-risk")] {
+            #expect(search.find(query).first?.id == id, "\(query)")
+            #expect(search.near(query).first?.guide.id == id, "\(query)")
+        }
     }
 
     @Test func violencePhrasesResolveOnlyToAvailableGuides() throws {

@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "abdominal-pain",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "stomach-ache": {
+      "title": "Stomach ache",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/stomach-ache/",
+      "region": "GB",
+      "published": "2026-10-20",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Sudden severe abdominal pain",
+    "ru": "Внезапная сильная боль в животе"
+  },
+  "scope": {
+    "en": "For stomach pain without an obvious injury.",
+    "ru": "При боли в животе без явной травмы."
+  },
+  "terms": {
+    "en": "severe abdominal pain stomach ache bloody vomit black stool",
+    "ru": "сильная боль в животе заболел живот рвота кровью чёрный стул"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call an ambulance for sudden severe belly pain, trouble breathing, vomiting blood, green vomit or vomit like coffee grounds. Do not drive yourself.",
+        "ru": "Вызывайте скорую при внезапной сильной боли в животе, затруднённом дыхании, рвоте с кровью, зелёной рвоте или рвоте, похожей на кофейную гущу. Не садитесь за руль сами."
+      },
+      "support": [
+        {
+          "source": "stomach-ache",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also get emergency help for a lot of rectal bleeding, black sticky stools, inability to pass urine, inability to pass stool or gas, or a rash that does not fade under pressure. Non-fading spots can be hard to see on dark skin.",
+        "ru": "Экстренная помощь нужна и при сильном кровотечении из заднего прохода, чёрном липком стуле, невозможности помочиться, невозможности опорожнить кишечник или выпустить газы или сыпи, которая не бледнеет при надавливании. Небледнеющие пятна на тёмной коже бывает трудно заметить."
+      },
+      "support": [
+        {
+          "source": "stomach-ache",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get urgent medical advice if the pain worsens, persists, keeps returning or you are pregnant. Take your medicines with you if going to hospital. Also seek urgent advice for any blood in the stool. Seek urgent advice for sudden worsening, unusual vaginal bleeding or discharge or diarrhoea or vomiting lasting several days.",
+        "ru": "Срочно обратитесь к врачу, если боль усиливается, не проходит, повторяется или вы беременны. Если едете в больницу, возьмите свои лекарства. Срочно обратитесь к врачу и при любой крови в стуле. Срочно обратитесь за помощью при резком ухудшении, необычном вагинальном кровотечении или выделениях, поносе или рвоте несколько дней подряд."
+      },
+      "support": [
+        {
+          "source": "stomach-ache",
+          "passage": "Urgent advice"
+        }
+      ]
+    }
+  ]
+}

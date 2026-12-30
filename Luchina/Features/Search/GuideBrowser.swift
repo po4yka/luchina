@@ -23,7 +23,8 @@ struct GuideBrowser: View {
         List {
             switch page {
             case .index:
-                collections(index, outdoorCount: catalog.count { OutdoorTopic.allIDs.contains($0.id) },
+                collections(index, firstAidCount: catalog.count { FirstAidSection.identifiers.contains($0.id) },
+                            outdoorCount: catalog.count { OutdoorTopic.allIDs.contains($0.id) },
                             hasWeather: catalog.contains { WeatherGuides.ids.contains($0.id) })
             case .incidents:
                 if index.incidents.isEmpty { empty }
@@ -47,11 +48,12 @@ struct GuideBrowser: View {
                 guides(outdoors, index: index, label: topic.label(app))
             case let .collection(group):
                 if session?.urgent != false { EmergencyCall() }
-                guides(index[group], index: index, label: group.label(app))
+                guides(group == .health ? catalog : index[group], index: index, label: group.label(app))
             }
         }
         .discreetExit(page == .collection(.violence) || page == .collection(.safety), identifier: "browse.quickClose")
-        .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
+        .navigationTitle(page == .collection(.health) ? app.text("First aid", table: "GuideBrowser")
+                         : textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if session?.urgent == false {
@@ -60,7 +62,7 @@ struct GuideBrowser: View {
         }
     }
 
-    @ViewBuilder private func collections(_ index: GuideTopics, outdoorCount: Int, hasWeather: Bool) -> some View {
+    @ViewBuilder private func collections(_ index: GuideTopics, firstAidCount: Int, outdoorCount: Int, hasWeather: Bool) -> some View {
         let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
         if available.isEmpty {
             empty
@@ -102,9 +104,9 @@ struct GuideBrowser: View {
             }
             Section {
                 if selected == .topic, hasWeather { WeatherLink() }
-                ForEach(selected.groups.filter { $0 == .outdoors ? outdoorCount > 0 : index.count(in: $0) > 0 }) { group in
+                ForEach(selected.groups.filter { $0 == .outdoors ? outdoorCount > 0 : $0 == .health ? firstAidCount > 0 : index.count(in: $0) > 0 }) { group in
                     let label = group.label(app)
-                    let count = group == .outdoors ? outdoorCount : index.count(in: group)
+                    let count = group == .outdoors ? outdoorCount : group == .health ? firstAidCount : index.count(in: group)
                     NavigationLink(value: Page.collection(group)) {
                         LabeledContent {
                             Text(count, format: .number).monospacedDigit()
@@ -150,12 +152,17 @@ struct GuideBrowser: View {
     }
 
     @ViewBuilder private func guides(_ cards: [Guide], index: GuideTopics, label: (title: String, symbol: String)) -> some View {
-        Section {
-            rowTitle(label.title, symbol: label.symbol)
-                .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
-                .accessibilityAddTraits(.isHeader)
-            if app.guides.language != app.language {
-                LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+        if page != .collection(.health) || app.guides.language != app.language {
+            Section {
+                if page != .collection(.health) {
+                    rowTitle(label.title, symbol: label.symbol)
+                        .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
+                        .accessibilityAddTraits(.isHeader)
+                }
+                if app.guides.language != app.language {
+                    LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+                        .font(page == .collection(.health) ? .footnote : .body)
+                }
             }
         }
         if page == .collection(.safety) {
@@ -182,6 +189,14 @@ struct GuideBrowser: View {
                 }
             }
             if index.count(in: .safety) == 0 { empty }
+        } else if page == .collection(.health), FirstAidSection.hasGuides(in: cards) {
+            ForEach(FirstAidSection.sections(in: cards)) { section in
+                Section(app.text(section.title, table: "GuideBrowser")) {
+                    ForEach(section.cards) { guide in
+                        GuideLink(guide: guide)
+                    }
+                }
+            }
         } else if cards.isEmpty {
             empty
         } else if page == .collection(.wash) {
@@ -262,5 +277,46 @@ struct GuideLink: View {
                         color: guide.urgency == .immediate ? .red : .blue)
         }
         .accessibilityIdentifier("guide.\(guide.id)")
+    }
+}
+
+struct FirstAidSection: Identifiable {
+    let id: String
+    let title: String.LocalizationValue
+    let cards: [Guide]
+
+    private static let groups: [(String, String.LocalizationValue, [String])] = [
+        ("first", "What do you see?", ["cpr-adult", "cpr-child", "unresponsive", "difficulty-breathing", "severe-bleeding",
+                                     "choking", "choking-infant",
+                                     "heart-attack", "stroke", "seizure", "allergic-reaction", "poisoning"]),
+        ("breathing", "Breathing and CPR", ["recovery-position", "person-in-water", "asthma-attack", "after-strangulation"]),
+        ("blood", "Bleeding and wounds", ["internal-bleeding", "tourniquet", "open-chest", "abdominal-injury", "amputation",
+                                        "embedded-object", "nosebleed", "minor-wound", "puncture-wound", "splinter", "wound-infection"]),
+        ("illness", "Illness and medicines", ["sudden-confusion", "sepsis", "meningitis", "low-blood-sugar", "ketoacidosis", "abdominal-pain",
+                                     "suicide-risk", "fainting", "dehydration", "medical-devices-without-power", "insulin-outage", "cold-medicines"]),
+        ("injury", "Injuries and fractures", ["head-injury", "spine-injury", "crush-injury", "broken-bone", "older-fall", "fall-alone",
+                                              "eye-injury", "sprain", "dislocation", "rib-injury", "face-injury", "finger-injury", "tooth-injury"]),
+        ("burns", "Burns and electricity", ["burns", "chemical-burn", "electric-shock", "sunburn"]),
+        ("toxins", "Poisoning and smoke", ["opioid-overdose", "carbon-monoxide", "smoke-inhalation"]),
+        ("children", "Children and infants", ["child-danger", "newborn-ill", "febrile-seizure", "swallowed-battery-magnet",
+                                               "child-fever", "child-dehydration", "hot-car"]),
+        ("pregnancy", "Pregnancy and after birth", ["maternal-emergency"]),
+        ("bites", "Bites and stings", ["snake-bite", "animal-bite", "insect-sting", "tick-bite", "marine-sting", "spider-scorpion"]),
+        ("temperature", "Heat and cold", ["heatstroke", "heat-exhaustion", "hypothermia", "frostbite"]),
+    ]
+
+    static let identifiers = Set(groups.flatMap(\.2))
+
+    static func hasGuides(in catalog: [Guide]) -> Bool {
+        let ids = Set(catalog.map(\.id))
+        return groups.contains { !ids.isDisjoint(with: $0.2) }
+    }
+
+    static func sections(in catalog: [Guide]) -> [Self] {
+        let visible = Dictionary(uniqueKeysWithValues: catalog.map { ($0.id, $0) })
+        return groups.compactMap { id, title, keys in
+            let cards = keys.compactMap { visible[$0] }
+            return cards.isEmpty ? nil : Self(id: id, title: title, cards: cards)
+        }
     }
 }

@@ -489,7 +489,7 @@
    "terms": "სროლა ისვრიან იარაღი დანა ტერორისტი ტერაქტი გაქცევა დამალვა დაჭრილი"
   },
   "pl": {
-   "names": "strzelanina zamach terrorysta nożownik nóż nożem ranakłuta",
+   "names": "strzelanina zamach terrorysta nożownik nóż nożem kłuta",
    "terms": "strzelanina strzały broń nóż terrorysta zamach uciekać ukryć się kłuta dźgnięty"
   },
   "ru": {
@@ -1057,7 +1057,8 @@
     "опіки",
     "термічний опік",
     "опік окропом",
-    "опік парою"
+    "опік парою",
+    "опік кип'ятком"
    ],
    "terms": "опік обпікся окріп пара шкіра пухир охолодити кислота луг хімічний"
   }
@@ -3244,7 +3245,15 @@
    "names": "Fähre Schiff sinkt"
   },
   "en": {
-   "names": "ferry ship sinking evacuation"
+   "names": "ferry ship sinking evacuation",
+   "exact": [
+    "ferry evacuation alarm",
+    "ferry sinking",
+    "the ferry is sinking",
+    "the ferry is on fire",
+    "fire on the ferry",
+    "abandon ship"
+   ]
   },
   "es": {
    "names": "ferri barco se hunde"
@@ -3262,7 +3271,15 @@
    "names": "prom statek tonie"
   },
   "ru": {
-   "names": "тонет судно паром корабль"
+   "names": "тонет судно паром корабль",
+   "exact": [
+    "тревога на пароме",
+    "на пароме объявили тревогу куда идти",
+    "жилеты для детей на пароме",
+    "паром тонет",
+    "тонет паром",
+    "пожар на пароме"
+   ]
   },
   "uk": {
    "names": "пором судно тоне"
@@ -6481,7 +6498,7 @@
    "terms": "drank ate drunk cleaner medicine tablets chemicals"
   },
   "es": {
-   "names": "envenenamiento intoxicación veneno",
+   "names": "envenenamiento intoxicación veneno sobredosis",
    "terms": "envenenamiento intoxicación veneno tragado sobredosis pastillas lejía setas planta pila botón alcohol bebió comió tragó detergente medicamentos limpiador"
   },
   "fr": {
@@ -6494,7 +6511,11 @@
   },
   "ka": {
    "names": "მოწამვლა მოიწამლა შხამი",
-   "terms": "მოწამვლა შხამი საწამლავი გადაყლაპა დოზის გადაჭარბება აბები მათეთრებელი სოკო მცენარე ელემენტი ალკოჰოლი დალია შეჭამა წამალი ქლორი სარეცხი"
+   "terms": "მოწამვლა შხამი საწამლავი გადაყლაპა დოზის გადაჭარბება აბები მათეთრებელი სოკო მცენარე ელემენტი ალკოჰოლი დალია შეჭამა წამალი ქლორი სარეცხი",
+   "exact": [
+    "წამლებით მოწამვლა",
+    "წამლით მოწამვლა"
+   ]
   },
   "pl": {
    "names": "zatrucie trucizna przedawkowanie",
@@ -6505,7 +6526,7 @@
    "terms": "напился съел проглотила выпила лекарства средство"
   },
   "uk": {
-   "names": "отруєння отруївся отрута",
+   "names": "отруєння отруївся отрута передозування",
    "terms": "отруєння отрута проковтнув випив передозування таблетки відбілювач гриби рослина батарейка алкоголь випила проковтнула з'їв ліки хлорка засіб"
   }
  },
@@ -7313,7 +7334,8 @@
    "names": "bleeding bleed blood tourniquet stab stabbed wound stabwound",
    "terms": "knife",
    "exact": [
-    "my husband hit me and i am bleeding"
+    "my husband hit me and i am bleeding",
+    "knife wound"
    ]
   },
   "es": {
@@ -7341,7 +7363,8 @@
    "terms": "удар ударили ножом",
    "exact": [
     "упал сильное кровотечение",
-    "сильно идет кровь"
+    "сильно идет кровь",
+    "ножевое ранение"
    ]
   },
   "uk": {
@@ -8497,7 +8520,10 @@
   },
   "uk": {
    "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють партнерпогрожує погрожуємені",
-   "terms": "побиття погрожує"
+   "terms": "побиття погрожує",
+   "exact": [
+    "партнер погрожує мені"
+   ]
   }
  },
  "volcanic-ash": {
@@ -9279,32 +9305,59 @@
  },
  "smoke-inhalation": {
   "de": {
-   "names": "Rauchvergiftung Rauch eingeatmet"
+   "names": "Rauchvergiftung Rauch eingeatmet",
+   "exact": [
+    "Rauchvergiftung"
+   ]
   },
   "en": {
    "names": "smoke fumes soot hoarse",
-   "terms": "inhaled inhaling inhalation"
+   "terms": "inhaled inhaling inhalation",
+   "exact": [
+    "smoke inhalation"
+   ]
   },
   "es": {
-   "names": "inhalación humo inhalé respiré"
+   "names": "inhalación humo inhalé respiré",
+   "exact": [
+    "inhalación de humo"
+   ]
   },
   "fr": {
-   "names": "fumée respiré"
+   "names": "fumée respiré",
+   "exact": [
+    "inhalation de fumée"
+   ]
   },
   "it": {
-   "names": "inalazione fumo respirato inalato"
+   "names": "inalazione fumo respirato inalato",
+   "exact": [
+    "inalazione di fumo"
+   ]
   },
   "ka": {
-   "names": "კვამლით კვამლი ჩავისუნთქე"
+   "names": "კვამლით კვამლი ჩავისუნთქე",
+   "exact": [
+    "კვამლით მოწამვლა"
+   ]
   },
   "pl": {
-   "names": "dymem wdychanie nawdychałem"
+   "names": "dymem wdychanie nawdychałem",
+   "exact": [
+    "zatrucie dymem"
+   ]
   },
   "ru": {
-   "names": "надышался надышалась наглотался вдохнул вдыхание дымом гарью"
+   "names": "надышался надышалась наглотался вдохнул вдыхание дымом гарью",
+   "exact": [
+    "надышался дымом"
+   ]
   },
   "uk": {
-   "names": "надихався надихалась вдихнув димом"
+   "names": "надихався надихалась вдихнув димом",
+   "exact": [
+    "надихався димом"
+   ]
   }
  },
  "stairwell-smoke": {
@@ -9726,61 +9779,70 @@
   "de": {
    "names": "SchnittwundeSchürfwunde",
    "exact": [
-    "Schnittwunde Schürfwunde"
+    "Schnittwunde Schürfwunde",
+    "kleine Schnittwunde"
    ],
    "terms": "Schnittwunde Schürfwunde"
   },
   "en": {
    "names": "smallcutscrape",
    "exact": [
-    "small cut scrape"
+    "small cut scrape",
+    "small cut"
    ]
   },
   "es": {
    "names": "corteraspadura",
    "exact": [
-    "corte raspadura"
+    "corte raspadura",
+    "corte pequeño"
    ],
    "terms": "corte raspadura"
   },
   "fr": {
    "names": "coupureéraflure",
    "exact": [
-    "coupure éraflure"
+    "coupure éraflure",
+    "petite coupure"
    ],
    "terms": "coupure éraflure"
   },
   "it": {
    "names": "taglioabrasione",
    "exact": [
-    "taglio abrasione"
+    "taglio abrasione",
+    "piccolo taglio"
    ],
    "terms": "taglio abrasione"
   },
   "ka": {
    "names": "გაჭრანაკაწრი",
    "exact": [
-    "გაჭრა ნაკაწრი"
+    "გაჭრა ნაკაწრი",
+    "მცირე ჭრილობა"
    ],
    "terms": "გაჭრა ნაკაწრი"
   },
   "pl": {
    "names": "skaleczenieotarcie",
    "exact": [
-    "skaleczenie otarcie"
+    "skaleczenie otarcie",
+    "małe skaleczenie"
    ],
    "terms": "skaleczenie otarcie"
   },
   "ru": {
    "names": "порезссадина",
    "exact": [
-    "порез ссадина"
+    "порез ссадина",
+    "небольшой порез"
    ]
   },
   "uk": {
    "names": "порізсадно",
    "exact": [
-    "поріз садно"
+    "поріз садно",
+    "невеликий поріз"
    ],
    "terms": "поріз садно"
   }
@@ -9796,27 +9858,31 @@
   "en": {
    "names": "openchestwound",
    "exact": [
-    "open chest wound"
+    "open chest wound",
+    "stabbed in the chest"
    ]
   },
   "es": {
    "names": "heridadeltórax",
    "exact": [
-    "herida abierta del tórax"
+    "herida abierta del tórax",
+    "herida torácica abierta"
    ],
    "terms": "herida abierta tórax"
   },
   "fr": {
    "names": "plaiethoraciqueouverte",
    "exact": [
-    "plaie thoracique ouverte"
+    "plaie thoracique ouverte",
+    "plaie du thorax"
    ],
    "terms": "plaie thoracique ouverte"
   },
   "it": {
    "names": "feritaaltorace",
    "exact": [
-    "ferita aperta al torace"
+    "ferita aperta al torace",
+    "ferita al torace"
    ],
    "terms": "ferita aperta torace"
   },
@@ -9837,7 +9903,8 @@
   "ru": {
    "names": "открытаяранагруди",
    "exact": [
-    "открытая рана груди"
+    "открытая рана груди",
+    "ударили ножом в грудь"
    ]
   },
   "uk": {
@@ -13132,10 +13199,16 @@
    "names": "ფებრილური კრუნჩხვა"
   },
   "en": {
-   "names": "fever seizure"
+   "names": "fever seizure",
+   "exact": [
+    "febrile seizure"
+   ]
   },
   "ru": {
-   "names": "судороги при температуре"
+   "names": "судороги при температуре",
+   "exact": [
+    "фебрильные судороги"
+   ]
   }
  },
  "infant-sleep": {
@@ -13747,62 +13820,491 @@
   "de": {
    "names": "KnopfzelleMagnetverschluckt",
    "exact": [
-    "Knopfzelle Magnet verschluckt"
+    "Knopfzelle Magnet verschluckt",
+    "BatterieMagnetverschluckt",
+    "Batterie Magnet verschluckt"
    ],
-   "terms": "Knopfzelle Magnet verschluckt"
+   "terms": "Knopfzelle Magnet verschluckt Batterie"
   },
   "fr": {
    "names": "pileavalée",
    "exact": [
-    "pile bouton aimant avalé"
+    "pile bouton aimant avalé",
+    "pileaimantavalé",
+    "pile aimant avalé"
    ],
    "terms": "pile bouton aimant avalé"
   },
   "es": {
    "names": "tragópila tragóimán",
    "exact": [
-    "pila botón imán tragado"
+    "pila botón imán tragado",
+    "tragópilaimán",
+    "tragó pila imán"
    ],
-   "terms": "pila botón imán tragado"
+   "terms": "pila botón imán tragado tragó"
   },
   "it": {
    "names": "pilaingerita",
    "exact": [
-    "pila bottone magnete ingerito"
+    "pila bottone magnete ingerito",
+    "pilamagneteingerito",
+    "pila magnete ingerito"
    ],
    "terms": "pila bottone magnete ingerito"
   },
   "pl": {
    "names": "połknąłbaterię połknąłmagnes",
    "exact": [
-    "połknięty magnes bateria guzikowa"
+    "połknięty magnes bateria guzikowa",
+    "połkniętabateriamagnes",
+    "połknięta bateria magnes"
    ],
-   "terms": "połknięty magnes bateria guzikowa"
+   "terms": "połknięty magnes bateria guzikowa połknięta"
   },
   "uk": {
    "names": "проковтнувбатарейкумагніт",
    "exact": [
     "проковтнув батарейку магніт"
-   ]
+   ],
+   "terms": "проковтнув батарейку магніт"
   },
   "ka": {
    "names": "ბატარეამაგნიტიგადაყლაპა",
    "exact": [
-    "ბატარეა მაგნიტი გადაყლაპა"
+    "ბატარეა მაგნიტი გადაყლაპა",
+    "გადაყლაპაელემენტიმაგნიტი",
+    "გადაყლაპა ელემენტი მაგნიტი"
    ],
-   "terms": "ბატარეა მაგნიტი გადაყლაპა"
+   "terms": "ბატარეა მაგნიტი გადაყლაპა ელემენტი"
   },
   "en": {
    "names": "swallowedbattery swallowedmagnet",
    "exact": [
-    "swallowed magnet button battery"
+    "swallowed magnet button battery",
+    "swallowed battery or magnet"
    ]
   },
   "ru": {
    "names": "проглотилмагнитбатарейку",
    "exact": [
-    "проглотил магнит батарейку"
+    "проглотил магнит батарейку",
+    "проглотилбатарейку проглотилмагнит",
+    "проглотил батарейку или магнит"
    ]
+  }
+ },
+ "abdominal-pain": {
+  "en": {
+   "names": "severe abdominal pain"
+  },
+  "ru": {
+   "names": "сильная боль в животе"
+  },
+  "de": {
+   "names": "starke Bauchschmerzen"
+  },
+  "fr": {
+   "names": "forte douleur abdominale"
+  },
+  "es": {
+   "names": "dolor abdominal intenso"
+  },
+  "it": {
+   "names": "forte dolore addominale"
+  },
+  "pl": {
+   "names": "silny ból brzucha"
+  },
+  "uk": {
+   "names": "сильний біль у животі"
+  },
+  "ka": {
+   "names": "მუცლის ძლიერი ტკივილი"
+  }
+ },
+ "chemical-burn": {
+  "en": {
+   "names": "chemical burn"
+  },
+  "ru": {
+   "names": "химический ожог"
+  },
+  "de": {
+   "names": "Verätzung"
+  },
+  "fr": {
+   "names": "brûlure chimique"
+  },
+  "es": {
+   "names": "quemadura química"
+  },
+  "it": {
+   "names": "ustione chimica"
+  },
+  "pl": {
+   "names": "oparzenie chemiczne"
+  },
+  "uk": {
+   "names": "хімічний опік"
+  },
+  "ka": {
+   "names": "ქიმიური დამწვრობა"
+  }
+ },
+ "difficulty-breathing": {
+  "en": {
+   "names": "shortnessofbreath",
+   "exact": [
+    "shortness of breath"
+   ]
+  },
+  "ru": {
+   "names": "одышка"
+  },
+  "de": {
+   "names": "Atemnot"
+  },
+  "fr": {
+   "names": "essoufflement"
+  },
+  "es": {
+   "names": "faltadeaire",
+   "exact": [
+    "falta de aire"
+   ],
+   "terms": "falta aire"
+  },
+  "it": {
+   "names": "fiatocorto",
+   "exact": [
+    "fiato corto"
+   ],
+   "terms": "fiato corto"
+  },
+  "pl": {
+   "names": "duszność"
+  },
+  "uk": {
+   "names": "задишка"
+  },
+  "ka": {
+   "names": "ქოშინი"
+  }
+ },
+ "fainting": {
+  "en": {
+   "names": "feelingfaint",
+   "exact": [
+    "feeling faint"
+   ]
+  },
+  "ru": {
+   "names": "предобморочноесостояние",
+   "exact": [
+    "предобморочное состояние"
+   ]
+  },
+  "de": {
+   "names": "Kreislaufschwäche"
+  },
+  "fr": {
+   "names": "malaisevagal",
+   "exact": [
+    "malaise vagal"
+   ],
+   "terms": "malaise vagal"
+  },
+  "es": {
+   "names": "sensacióndedesmayo",
+   "exact": [
+    "sensación de desmayo"
+   ],
+   "terms": "sensación desmayo"
+  },
+  "it": {
+   "names": "svenimento"
+  },
+  "pl": {
+   "names": "zasłabnięcie"
+  },
+  "uk": {
+   "names": "переднепритомнийстан",
+   "exact": [
+    "переднепритомний стан"
+   ],
+   "terms": "переднепритомний стан"
+  },
+  "ka": {
+   "names": "გულისწასვლა",
+   "exact": [
+    "გულის წასვლა"
+   ],
+   "terms": "გულის წასვლა"
+  }
+ },
+ "ketoacidosis": {
+  "en": {
+   "names": "ketoacidosis"
+  },
+  "ru": {
+   "names": "кетоацидоз"
+  },
+  "de": {
+   "names": "Ketoazidose"
+  },
+  "fr": {
+   "names": "acidocétose"
+  },
+  "es": {
+   "names": "cetoacidosis"
+  },
+  "it": {
+   "names": "chetoacidosi"
+  },
+  "pl": {
+   "names": "kwasica ketonowa"
+  },
+  "uk": {
+   "names": "кетоацидоз"
+  },
+  "ka": {
+   "names": "კეტოაციდოზი"
+  }
+ },
+ "maternal-emergency": {
+  "en": {
+   "names": "pregnancy warning signs"
+  },
+  "ru": {
+   "names": "осложнения беременности"
+  },
+  "de": {
+   "names": "Schwangerschaft Warnzeichen"
+  },
+  "fr": {
+   "names": "grossesse signes de danger"
+  },
+  "es": {
+   "names": "embarazo signos de alarma"
+  },
+  "it": {
+   "names": "gravidanza segnali di pericolo"
+  },
+  "pl": {
+   "names": "zagrożenie ciąży"
+  },
+  "uk": {
+   "names": "ускладнення вагітності"
+  },
+  "ka": {
+   "names": "ორსულობის გართულება"
+  }
+ },
+ "meningitis": {
+  "en": {
+   "names": "meningitis"
+  },
+  "ru": {
+   "names": "менингит"
+  },
+  "de": {
+   "names": "Hirnhautentzündung"
+  },
+  "fr": {
+   "names": "méningite"
+  },
+  "es": {
+   "names": "meningitis"
+  },
+  "it": {
+   "names": "meningite"
+  },
+  "pl": {
+   "names": "zapalenieoponmózgowych",
+   "exact": [
+    "zapalenie opon mózgowych"
+   ],
+   "terms": "zapalenie opon mózgowych"
+  },
+  "uk": {
+   "names": "менінгіт"
+  },
+  "ka": {
+   "names": "მენინგიტი"
+  }
+ },
+ "opioid-overdose": {
+  "en": {
+   "names": "opioidoverdose",
+   "exact": [
+    "opioid overdose"
+   ]
+  },
+  "ru": {
+   "names": "опиоиды героин",
+   "exact": [
+    "передозировка опиоидов"
+   ]
+  },
+  "de": {
+   "names": "Opioide Heroin"
+  },
+  "fr": {
+   "names": "opioïdes héroïne",
+   "exact": [
+    "surdose opioïdes"
+   ],
+   "terms": "surdose"
+  },
+  "es": {
+   "names": "opioides heroína",
+   "exact": [
+    "sobredosis opioides"
+   ],
+   "terms": "sobredosis"
+  },
+  "it": {
+   "names": "oppioidi eroina",
+   "exact": [
+    "overdose oppioidi"
+   ],
+   "terms": "overdose"
+  },
+  "pl": {
+   "names": "opioidy heroina",
+   "exact": [
+    "przedawkowanie opioidów"
+   ],
+   "terms": "przedawkowanie opioidów"
+  },
+  "uk": {
+   "names": "опіоїди героїн",
+   "exact": [
+    "передозування опіоїдів"
+   ],
+   "terms": "передозування опіоїдів"
+  },
+  "ka": {
+   "names": "ოპიოიდებისზედოზირება",
+   "exact": [
+    "ოპიოიდების ზედოზირება"
+   ],
+   "terms": "ოპიოიდების ზედოზირება"
+  }
+ },
+ "sepsis": {
+  "en": {
+   "names": "sepsis"
+  },
+  "ru": {
+   "names": "сепсис"
+  },
+  "de": {
+   "names": "Sepsis"
+  },
+  "fr": {
+   "names": "septicémie"
+  },
+  "es": {
+   "names": "sepsis"
+  },
+  "it": {
+   "names": "sepsi"
+  },
+  "pl": {
+   "names": "sepsa"
+  },
+  "uk": {
+   "names": "сепсис"
+  },
+  "ka": {
+   "names": "სეფსისი"
+  }
+ },
+ "suicide-risk": {
+  "en": {
+   "names": "suiciderisk",
+   "exact": [
+    "suicide risk"
+   ]
+  },
+  "ru": {
+   "names": "рисксуицида",
+   "exact": [
+    "риск суицида"
+   ]
+  },
+  "de": {
+   "names": "Suizidgefahr",
+   "exact": [
+    "Suizidgefahr"
+   ]
+  },
+  "fr": {
+   "names": "risquesuicidaire",
+   "exact": [
+    "risque suicidaire"
+   ]
+  },
+  "es": {
+   "names": "riesgosuicida",
+   "exact": [
+    "riesgo suicida"
+   ]
+  },
+  "it": {
+   "names": "rischiosuicidio",
+   "exact": [
+    "rischio suicidio"
+   ]
+  },
+  "pl": {
+   "names": "ryzykosamobójstwa",
+   "exact": [
+    "ryzyko samobójstwa"
+   ]
+  },
+  "uk": {
+   "names": "ризиксамогубства",
+   "exact": [
+    "ризик самогубства"
+   ]
+  },
+  "ka": {
+   "names": "სუიციდისრისკი",
+   "exact": [
+    "სუიციდის რისკი"
+   ]
+  }
+ },
+ "unresponsive": {
+  "en": {
+   "names": "not responding"
+  },
+  "ru": {
+   "names": "не реагирует"
+  },
+  "de": {
+   "names": "reagiert nicht"
+  },
+  "fr": {
+   "names": "ne répond pas"
+  },
+  "es": {
+   "names": "no responde"
+  },
+  "it": {
+   "names": "non risponde"
+  },
+  "pl": {
+   "names": "nie reaguje"
+  },
+  "uk": {
+   "names": "не реагує"
+  },
+  "ka": {
+   "names": "არ რეაგირებს"
   }
  },
  "avalanche-self": {
