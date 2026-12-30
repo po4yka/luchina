@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "water.waves.and.arrow.down",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
     "metcold": {
       "title": "Cold water shock: what it is and how to stay safe",
@@ -23,7 +23,7 @@
       "url": "https://www.weather.gov/safety/coldwater",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "armycold": {
@@ -31,8 +31,35 @@
       "publisher": "US Army",
       "url": "https://www.army.mil/article/51309/cold_water_survival_tips_from_usace_and_uscg",
       "region": "US",
-      "published": "2011-07-22",
-      "checked": "2026-12-27",
+      "published": "2011-02-03",
+      "checked": "2026-12-30",
+      "license": "US public domain"
+    },
+    "london": {
+      "title": "Survival and rescue",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/safety/water-safety/survival-and-rescue/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnfloat": {
+      "title": "Float to Live",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/float",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "uscg": {
+      "title": "A Boater’s Guide to the Federal Requirements for Recreational Boats",
+      "publisher": "US Coast Guard",
+      "url": "https://www.uscg.mil/Portals/0/BoatingSafety/DOCS/Boaters-Guide-to-Federal-Requirements-for-Receational-Boats-20231108.pdf?ver=M_ZiLC2ih-1AzbXkwnS4ug%3D%3D#page=42",
+      "region": "US",
+      "published": "2023-11-08",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
@@ -52,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not panic, do not thrash about and do not swim hard. The cold makes you gasp and breathe fast, and you can inhale water. This first shock passes.",
-        "ru": "Не паникуйте, не барахтайтесь и не пытайтесь плыть изо всех сил. От холода человек невольно делает резкий вдох и часто дышит, поэтому можно вдохнуть воду. Этот первый шок пройдёт."
+        "en": "Lean back and float. Tilt your head back to keep your face above the water. Relax and steady your breathing. Do not thrash or swim hard. Cold shock can make you gasp and breathe in water.",
+        "ru": "Откиньтесь на спину и держитесь на воде. Запрокиньте голову, чтобы лицо оставалось над водой. Расслабьтесь и выровняйте дыхание. Не барахтайтесь и не пытайтесь плыть изо всех сил. От холода можно судорожно вдохнуть воду."
       },
       "support": [
         {
@@ -67,7 +94,14 @@
         {
           "source": "metcold",
           "passage": "Fight the instinct to swim hard or thrash about"
+        },
+        {
+          "source": "rnfloat",
+          "passage": "Why floating helps you survive"
         }
+      ],
+      "links": [
+        "person-in-water"
       ]
     },
     {
@@ -124,42 +158,45 @@
     },
     {
       "text": {
-        "en": "If you cannot reach a safe place, save your strength and heat and wait for help. In a life jacket, pull your knees up to your chin, keep your legs together, press your arms against your sides, and keep your head out of the water. Without one, float on your back or hold on to something that floats. If there are more people, press close together.",
-        "ru": "Если до безопасного места не добраться, берегите силы и тепло и ждите помощи. В спасательном жилете подтяните колени к подбородку, ноги держите вместе, руки прижмите к бокам, голову держите над водой. Без жилета лежите на спине или держитесь за то, что плавает. Если вас несколько, прижмитесь друг к другу."
+        "en": "If you cannot reach safety, conserve energy and wait for help. In a life jacket, if you can keep your head above water, bring your knees up, legs together, arms close to your sides. Otherwise float on your back or hold on to something that floats. If possible, huddle with others to keep warm.",
+        "ru": "Если до безопасного места не добраться, берегите силы и ждите помощи. В спасательном жилете, если голова остаётся над водой, подтяните колени, сведите ноги и прижмите руки к бокам. Иначе лежите на спине или держитесь за плавучий предмет. Если можно, прижмитесь друг к другу, чтобы сберечь тепло."
       },
       "support": [
         {
-          "source": "nwscold",
-          "passage": "H.E.L.P position means:"
-        },
-        {
-          "source": "armycold",
-          "passage": "enables you to easily put yourself into the HELP position"
-        },
-        {
-          "source": "metcold",
-          "passage": "What to do if you fall into cold water"
+          "source": "uscg",
+          "passage": "Cold water immersion, heat escape lessening posture with a life jacket"
         },
         {
           "source": "nwscold",
-          "passage": "Press both arms against your side and keep your head out of the water"
+          "passage": "Take Action, heat loss and huddle"
+        },
+        {
+          "source": "rnfloat",
+          "passage": "How to float"
+        },
+        {
+          "source": "london",
+          "passage": "Cold water shock, floating objects"
         }
       ]
     },
     {
       "text": {
-        "en": "When you are out, call the emergency number. Go to a warm, dry place, take off the wet clothes and warm up slowly in dry clothes or blankets. Do not get into warm water. The body can continue to cool after you get out. Use the card “Hypothermia”.",
-        "ru": "Когда выбрались, звоните в экстренную службу. Перейдите в тёплое сухое место, снимите мокрую одежду и согревайтесь постепенно, в сухой одежде или одеялах. Не залезайте в тёплую воду. Тело может остывать и после выхода из воды. Действуйте по карточке «Переохлаждение»."
+        "en": "If you need care after cold water immersion, call the emergency number. Get to a warm, dry place quickly. Remove wet clothes and dry yourself. Warm up slowly with blankets or dry clothes. Do not get into warm water. You can keep cooling after you get out. Use the card “Hypothermia”.",
+        "ru": "Если после погружения в холодную воду нужна помощь, звоните в экстренную службу. Быстрее укройтесь в тёплом сухом месте. Снимите мокрую одежду и вытритесь. Согревайтесь постепенно под одеялом или в сухой одежде. Не погружайтесь в тёплую воду. Тело может остывать и на берегу. Откройте карточку «Переохлаждение»."
       },
       "support": [
         {
           "source": "nwscold",
-          "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
+          "passage": "Take Action, treatment after submersion, numbered steps 1–7 on the emergency call, shelter, wet clothes, drying, slow warming and avoiding warm water"
         },
         {
           "source": "nwscold",
           "passage": "After escaping from cold water"
         }
+      ],
+      "links": [
+        "hypothermia"
       ]
     },
     {

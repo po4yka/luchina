@@ -60,6 +60,20 @@ The wildfire guide split moved six models to new guides. Run `python3 scripts/ve
 
 After a text change, compare the motion, description and conditions with the revised step in every language. Update the version and content code in the design, the movement storyboard if present and [StudySources.json](../../Luchina/Resources/StudySources.json) only after that comparison. Run `python3 -B -m unittest discover -s scripts/tests -p test_guide_scenes.py`. The fire tests reject a stale source, a missing design, duplicate use of a model and a detail assigned to a different step.
 
+## Outdoor survival studies
+
+Open **Guides → Outdoor survival**. Select a topic, then a guide. On a step with a matching example, open the 3D view. It starts paused. Rotate the scene. Close the view to return to the same step. You can also use **Now → Tools → 3D examples**. Compare the poses at the start, middle and end with the scope and the whole step. A withdrawn guide or a new edition cannot use a study of another edition.
+
+Each of the 24 outdoor scenarios has a dedicated study. [The register](studies.json) and [the test](../../LuchinaTests/BackcountryStudyTests.swift) specify the steps.
+
+| Models | What to check |
+| --- | --- |
+| [Trail navigation](../../Luchina/Features/Visualizations/TrailNavigationStudies.swift) | Distinguish last sighting, planned destination and present location. Compare phone reception with no connection. Distinguish the orienting mark from the magnetic needle. The example uses a fictional magnetic correction. |
+| [Snow, rivers and rockfall](../../Luchina/Features/Visualizations/BackcountryStudies.swift) | Compare the direction of the slide with the escape attempt. Check that both witnesses stay on the bank and that the feet of the person in the current point downstream. A group stays clear of an unsafe approach. |
+| [Camp and wildlife](../../Luchina/Features/Visualizations/WildCampStudies.swift) and [handwashing](../../Luchina/Features/Visualizations/WashHandStudies.swift) | Look under the rain cover. Compare shade, the pack and the ground. Follow the open animal corridor and the stop before contact. Separate the water supply from untreated water. Check that food stays covered during washing. |
+
+The models do not establish distances, time limits or slope angles. Read the current values in the step. Check safety before waiting for rescue. For `iceWait` and `bankWait`, the helper stays out of the water. For `signalDraft`, `signalCadence` and `signalPosition`, the example cannot confirm delivery or apply a local signal worldwide. Compare the harbour and offshore cases in `coastVessel`. Check `snowSearchTeam` for the separate roles of the caller and the searcher. In `slideDeparture`, distinguish a safe route before impact from a building already in the flow.
+
 ## Snow and water
 
 The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distress-signals`, `emergency-shelter`, `fell-through-ice`, `landslide`, `lightning`, `lost-outdoors`, `person-in-water`, `rip-current`, `river-crossing` and `tsunami`.
@@ -73,7 +87,7 @@ The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distr
 
 ## Snow, water and natural hazards
 
-Open **Now → Tools → 3D examples → Snow, water and natural hazards**. The 13 guides have 100 steps. This group has 88 studies, including 52 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
+Open **Now → Tools → 3D examples → Snow, water and natural hazards**. The original 13 guides have 100 steps. The expanded group has 112 studies, including 53 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
 
 Read the scope and full step below the player. Pause at a contact and turn the model. Switch conditions without changing the time or the camera. With Reduce Motion, compare the start, middle and end positions. The models show selected conditions only. Water levels, flow speed, slope, travel time and distances have no measurement scale. Check the source and conditions in the full guide before you use a model.
 
@@ -91,7 +105,7 @@ Read the scope and full step below the player. Pause at a contact and turn the m
 | [rip-current](../../Luchina/Features/Visualizations/RiverRig.swift) 1, 2, 4–6 | Compare the offshore flow with the breakers. Look for contact with the bottom, a raised hand and the witness on land. The drawing cannot identify a safe place to swim. | [National Weather Service](https://www.weather.gov/safety/ripcurrent-surviving), [HM Coastguard](https://hmcoastguard.uk/on-the-beach) |
 | tsunami 1–6, 8 | Compare independent warnings and starting points. Check support during shaking, the inland route, the obstacle, hand contact on floating wood and hazards below water. | [National Weather Service, during](https://www.weather.gov/safety/tsunami-during) and [after](https://www.weather.gov/safety/tsunami-after) |
 | [lost-outdoors](../../Luchina/Features/Visualizations/SignalStudies.swift) 1–6, 8 | Compare the trail distance with the walker at rest. Interrupt the call after the return number. Rotate the map relative to the compass, inspect the drop and compare the reply ranges and return times. | [AdventureSmart](https://www.adventuresmart.ca/the-three-ts/), [Mountaineering Scotland](https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help) |
-| distress-signals 1–7 | Check the report order, the unsent draft and the registration condition. Compare the silent signal sets with the pause. Look at the size of one letter, the reported location and the condition for beacon use. | [Mountain Rescue England and Wales](https://www.mountain.rescue.org.uk/safety/) |
+| distress-signals 1–7 | Check the report order, the unsent draft and the registration condition. Compare the silent signal sets with the pause. Look at the length of the whole signal, the reported location and the condition for beacon use. | [Mountain Rescue England and Wales](https://www.mountain.rescue.org.uk/safety/) |
 
 Keep these eight steps as text. They cover symptom assessment (altitude-sickness/1), night warnings (landslide/6), a lightning casualty and the wait after thunder (lightning/2, 7), conservation of energy (lost-outdoors/7), the breathing check (person-in-water/6), the cards after an ice rescue (fell-through-ice/11) and alternatives to crossing (river-crossing/2). The app does not start a call, send a message, operate a beacon or use the light or speaker in these studies.
 

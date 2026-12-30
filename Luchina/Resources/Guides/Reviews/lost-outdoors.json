@@ -1,5 +1,5 @@
 {
-  "content": "b97414baee3a23e0",
+  "content": "3c35cfcdf441f1ac",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -82,7 +82,7 @@
         },
         {
           "text": "Step 8, both, 1 medium: No warning or action when nobody knows the reader is missing.",
-          "resolution": "Corrected. Step 8 now says that a search may not start when nobody knows about the trip, and to keep trying to call or text and to give signals. AdventureSmart says that if no one knows a person is missing, no one will look."
+          "resolution": "The first step now warns that a search may not have started. Steps two and seven cover failed contact and signalling. See NPS, If You Get Lost."
         }
       ]
     },
@@ -181,41 +181,91 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-29",
-      "content": "62e17d092e74eac0",
+      "content": "78fcf8598b0ce17e",
       "findings": [
         {
-          "text": "Step 2, medium: Casualty name and sex and the kind of incident are missing, ages of all are asked, and the Russian words for the last known place are unclear.",
-          "resolution": "Corrected. Step 2 now asks for the last place where you knew your position, in both languages. The other details are asked by the call handler."
+          "text": "Steps 2–3: Make the stay-put rule explicit after contacting rescuers, even if the route later seems clear. Step 3 makes staying conditional on uncertainty. Mountain Rescue England and Wales says to remain in place until contacted by the rescue team.",
+          "resolution": "Clarified the stay-put rule after a call."
         },
         {
-          "text": "Step 2, medium: There is no order of actions for no signal with an injured person, and \"stay together\" does not fit that case.",
-          "resolution": "No change. This card is about being lost. Sending people away from an injured or lost group adds risk, and first aid is on other cards."
+          "text": "Step 2: Replace 'stay there' with 'stay where you are' in both languages. The immediately preceding location may be the last known place. NPS warns that changing location makes rescue harder.",
+          "resolution": "The step refers to where the caller is now."
         },
         {
-          "text": "Step 3, medium: Finding your position comes after the call, and \"if you are not sure of the way\" can read as permission to walk on.",
-          "resolution": "No change. Step 2 says to stay in place after the call until the rescuers contact you. Step 3 helps also when there is no signal."
+          "text": "Step 2: Russian narrows the current position to coordinates. NPS also accepts descriptions of surroundings and landmarks. Allow a verbal location when coordinates are unavailable.",
+          "resolution": "Added a description by landmarks."
         },
         {
-          "text": "Step 5, high: Protection from wind and insulation from cold ground are missing.",
-          "resolution": "Corrected. Step 5 now says to stay out of the wind and not to sit or lie directly on cold ground. AdventureSmart calls insulation from the ground most important."
+          "text": "Step 2: Explicitly report the nature of the emergency, including that the group is lost. Mountain Rescue England and Wales requests the nature of the emergency, while the checklist mentions only injuries.",
+          "resolution": "The caller now says the group is lost."
         },
         {
-          "text": "Step 6, medium: Visibility from the air, a mirror and signal patterns are missing.",
-          "resolution": "No change. Step 6 names the card \"Signal for help\" for the details."
+          "text": "Step 6: Limit laying out bright items to a safe nearby spot. Olympic recommends a clearing but also says to stay put. This screen omits the movement restriction established earlier.",
+          "resolution": "Limited the marker to a visible safe spot nearby."
         },
         {
-          "text": "Step 7, low: The cited passages do not mention saving the phone battery.",
-          "resolution": "No change. It is a cautious action with no risk, and the card \"Signal for help\" also says to save the battery."
+          "text": "Step 6: The supplied extracts recommend whistles but do not substantiate the claims that they carry farther than a voice and use less energy. Remove or source those comparisons.",
+          "resolution": "Removed the comparison with the voice."
         },
         {
-          "text": "Step 8, high: \"Keep calling or texting\" names no receiver, suggests that all emergency numbers accept texts, and can drain the battery.",
-          "resolution": "No change. Step 8 is for a person nobody is looking for, so trying to reach anyone is needed. The card \"Signal for help\", named in step 6, says that text to the emergency number does not work everywhere and may need registration."
-        },
-        {
-          "text": "Step 8, low: The trip plan omits start and end points, car, group, contacts and equipment.",
-          "resolution": "No change. Route and return time are the main points that start and guide a search."
+          "text": "Steps 1, 5, 7–8: The separated-hiker, emergency-shelter, await-rescue and trip-plan targets were not supplied. Their destinations and safety instructions cannot be verified.",
+          "resolution": "The catalog check verifies both the destination and step bounds. A hidden target cannot open. Each target has its own review record."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc08261d6bdd8e58",
+      "findings": [
+        {
+          "text": "Scope and steps 1–3: The unrestricted scope includes lost children without directing them to the child-specific guide. NPS gives children a distinct instruction to find a nearby fixed landmark and stay there.",
+          "resolution": "Added a link to the child guide at the start."
+        },
+        {
+          "text": "Step 4: The blanket prohibition on going downhill and the claim that this often leads to bushes, cliffs and waterfalls lack support in the supplied extracts. Olympic NPS specifically warns about rivers and creeks in the Olympics. The supplied AdventureSmart extract contains no downhill passage.",
+          "resolution": "The full AdventureSmart Three Ts page explicitly describes the hazards of descending into drainage gullies. Olympic NPS covers following creeks."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5817fc546169bec4",
+      "findings": [
+        {
+          "text": "Step 4: The blanket prohibition on descending and the claim that these routes often lead to thick bushes, cliffs and waterfalls lack support in the supplied extracts. Olympic warns specifically about rivers and creeks in the Olympics. The supplied AdventureSmart extract contains no downhill passage.",
+          "resolution": "The full AdventureSmart Three Ts section on staying put explicitly names the drainage, thick bush, cliffs and waterfalls. The partial extract missed this passage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3c35cfcdf441f1ac",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3c35cfcdf441f1ac",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3c35cfcdf441f1ac",
+      "findings": []
     }
   ],
   "decision": null

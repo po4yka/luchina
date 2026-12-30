@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "abdominal-injury",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abdomen": {
       "title": "Abdominal Injury",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "chest": {
@@ -23,7 +23,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "cuts-and-grazes": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -41,7 +41,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -50,7 +50,25 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "sjabone": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
@@ -70,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Report a wound, severe pain, bruising, a tender, swollen or rigid belly, nausea, vomiting or shock after injury. Never press on an open wound or push organs back.",
-        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Сообщите о ране, сильной боли, синяках, болезненности, вздутии или напряжении живота, тошноте, рвоте или шоке. Не давите на открытую рану и не вправляйте органы."
+        "en": "Check safety, response, breathing and bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Never press on an open abdominal wound or push organs back. Control severe bleeding elsewhere immediately with firm pressure around any fracture or object. Follow the dispatcher. Check the chest, pelvis and head too. Report pain, bruising, a tender, swollen or rigid belly, vomiting or pale clammy skin.",
+        "ru": "Проверьте безопасность, реакцию, дыхание и кровотечение. Сразу вызовите скорую. Если нет реакции и нормального дыхания, начните СЛР. Не давите на открытую рану живота и не вправляйте органы. В других местах сразу остановите сильное кровотечение плотным прижатием вокруг возможного перелома или предмета. Слушайте диспетчера. Проверьте также грудь, таз и голову. Сообщите о боли, синяках, болезненности, вздутии или напряжении живота, рвоте, бледности и липкой коже."
       },
       "support": [
         {
@@ -85,13 +103,33 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Associated injuries, lines 86–87"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fracture"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded object"
+        },
+        {
+          "source": "shock",
+          "passage": "Signs"
         }
       ]
     },
     {
       "text": {
-        "en": "Leave stuck objects in place. Loosely cover the open wound with dressings moistened with clean warm water or saline. Loosely cover these with plastic wrap if available.",
-        "ru": "Не вынимайте застрявшие предметы. Свободно прикройте открытую рану повязкой, смоченной чистой тёплой водой или физраствором. Сверху свободно положите плёнку, если она есть."
+        "en": "If vomiting threatens breathing, protect the airway before dressing. Turn onto the side if necessary, with the spine aligned. Leave stuck objects in place. Remove clothing around the wound. Do not press or push organs back. Loosely cover the wound with dressings moistened with clean warm water or saline. Loosely cover these with plastic wrap if available.",
+        "ru": "Если рвота угрожает дыханию, до наложения повязки защитите дыхательные пути. При необходимости поверните на бок, удерживая позвоночник ровно. Не вынимайте застрявшие предметы. Уберите одежду вокруг раны. Не давите и не вправляйте органы. Свободно прикройте рану повязкой, смоченной чистой тёплой водой или физраствором. Сверху свободно положите плёнку, если она есть."
       },
       "support": [
         {
@@ -101,13 +139,21 @@
         {
           "source": "cuts-and-grazes",
           "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury, lines 144–149"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
     {
       "text": {
-        "en": "For suspected head, neck or back injury leave in place unless safety, CPR or bleeding control requires movement. Otherwise help the person lie on their back with knees bent if painless.",
-        "ru": "При возможной травме головы, шеи или спины перемещайте только ради безопасности, СЛР или остановки крови. Иначе помогите лечь на спину с согнутыми коленями, если это не вызывает боли."
+        "en": "Keep the airway open first. With normal breathing if vomit threatens the airway, turn onto the side, with help if available. Keep head, neck and body aligned. For possible head, neck or back injury move only for safety, airway, CPR or bleeding control. Otherwise if alert, help them lie on their back with knees bent if painless.",
+        "ru": "Сначала обеспечьте проходимость дыхательных путей. При нормальном дыхании и угрозе попадания рвоты в дыхательные пути поверните на бок, по возможности с помощниками. Держите голову, шею и тело на одной линии. При возможной травме головы, шеи или спины перемещайте только ради безопасности, проходимости дыхательных путей, СЛР или остановки крови. Иначе человеку в ясном сознании помогите лечь на спину с согнутыми коленями, если это не вызывает боли."
       },
       "support": [
         {
@@ -117,6 +163,14 @@
         {
           "source": "chest",
           "passage": "General Care"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "shock",
+          "passage": "Vomiting and airway protection"
         }
       ]
     },

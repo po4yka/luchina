@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "insect-sting",
-  "version": 1,
-  "urgency": "soon",
+  "version": 2,
+  "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "anaphylaxis": {
       "title": "Anaphylaxis",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/anaphylaxis/",
       "region": "GB",
       "published": "2023-06-21",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "insect-bites-and-stings": {
@@ -23,8 +23,17 @@
       "url": "https://www.nhs.uk/conditions/insect-bites-and-stings/",
       "region": "GB",
       "published": "2026-10-01",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -39,6 +48,12 @@
       "unit": "minute",
       "source": "anaphylaxis",
       "quote": "symptoms have not improved after 5 minutes"
+    },
+    "cold": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "insect-bites-and-stings",
+      "quote": "for up to 20 minutes"
     }
   },
   "title": {
@@ -56,8 +71,8 @@
   "steps": [
     {
       "text": {
-        "en": "Sudden lip, mouth, tongue or throat swelling, throat tightness, rapid or difficult breathing, trouble swallowing, pallor, blue or grey skin, severe dizziness, confusion, drowsiness, collapse or a limp child? For suspected anaphylaxis use their adrenaline auto-injector if available. Call an ambulance now and report suspected anaphylaxis. Have them lie down, on the left side if pregnant. They may sit up slowly if breathing is hard. Do not let them stand or walk. If no improvement after {second} minutes use a second injector if available.",
-        "ru": "Внезапный отёк губ, рта, языка или горла, сдавление горла, частое или трудное дыхание, трудно глотать, бледность, синяя или серая кожа, сильное головокружение, спутанность, сонливость, обморок или резкая вялость ребёнка? При подозрении на анафилаксию используйте автоинъектор адреналина пострадавшего, если есть. Сразу вызовите скорую и сообщите о подозрении на анафилаксию. Уложите человека, при беременности на левый бок. Если трудно дышать, помогите медленно приподняться. Не давайте вставать и ходить. Если через {second} минут нет улучшения, используйте второй автоинъектор при наличии."
+        "en": "Sudden swelling of lips, tongue, mouth or throat, tight throat, very fast breathing or trouble breathing or swallowing, pale, blue or grey lips, tongue or skin, confusion, collapse, drowsiness, severe dizziness or a limp or poorly responsive child? Suspect anaphylaxis. Call an ambulance and say anaphylaxis. If unresponsive and not breathing normally start CPR. Otherwise the affected person should use an adrenaline auto-injector immediately on the outer thigh as directed, or receive trained or dispatcher-guided help. If less responsive with normal breathing and no trauma turn onto the side. If alert lie down, on the left in pregnancy. For breathing difficulty sit up slowly with legs extended. No standing or walking even after improvement. Scrape any visible stinger sideways without tweezers as soon as safe. Hospital care is essential. If symptoms persist {second} minutes after the first injection use a second injector if available. Do not pause CPR for it. ",
+        "ru": "Внезапный отёк губ, языка, рта или горла, сдавление горла, очень частое дыхание, трудно дышать или глотать, бледные, синюшные или серые губы, язык или кожа, спутанность, обморок, сонливость, сильное головокружение, вялость или слабая реакция у ребёнка? Возможна анафилаксия. Вызовите скорую и сообщите об анафилаксии. При отсутствии реакции и нормального дыхания начните СЛР. Иначе пострадавшему нужно сразу ввести себе адреналин автоинъектором в наружную сторону бедра по инструкции или получить помощь обученного человека либо диспетчера. При сниженной реакции и нормальном дыхании без травмы поверните на бок. Человека в ясном сознании уложите, беременную на левый бок. Если трудно дышать, медленно посадите с вытянутыми ногами. Не давайте вставать или ходить даже после улучшения. Как только безопасно, соскоблите видимое жало вбок без пинцета. Нужна помощь в больнице. Если через {second} минут после первого укола симптомы остались, используйте второй инъектор при наличии. Не прерывайте ради этого СЛР. "
       },
       "support": [
         {
@@ -71,13 +86,32 @@
         {
           "source": "anaphylaxis",
           "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest, lines 69–71"
+        },
+        {
+          "source": "insect-bites-and-stings",
+          "passage": "Emergency help for swelling, collapse and breathing problems"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis and cardiac arrest"
+        },
+        {
+          "source": "insect-bites-and-stings",
+          "passage": "Removing a stinger"
         }
+      ],
+      "links": [
+        "allergic-reaction"
       ]
     },
     {
       "text": {
-        "en": "Get urgent advice for a sting in the mouth or throat, near an eye, multiple stings, a previous severe reaction or a baby under {infant} year. Also seek urgent care for abdominal pain with vomiting, dizziness or fever with swollen glands.",
-        "ru": "Срочно обратитесь за помощью при ужалении во рту, в горле, около глаза, нескольких ужалениях, тяжёлой реакции в прошлом или если ребёнку меньше {infant} года. Также нужна срочная помощь при боли в животе с рвотой, головокружении или температуре с увеличением лимфоузлов."
+        "en": "For sudden abdominal pain, vomiting, diarrhoea, faintness or cold or clammy skin after a sting suspect anaphylaxis and use step one immediately. Flushing or hives can accompany it. Only without emergency signs seek urgent advice for a mouth or throat sting, a sting near the eye, multiple stings, a previous severe reaction, dizziness, later abdominal pain with vomiting or fever with swollen glands. Have a doctor assess any bite or sting in a baby under {infant} year.",
+        "ru": "При внезапной боли в животе, рвоте, поносе, предобморочном состоянии или холодной или липкой коже после ужаливания подозревайте анафилаксию и сразу следуйте первому шагу. Возможны также покраснение и крапивница. Только если нет экстренных признаков, срочно обратитесь к врачу при ужаливании в рот, горло или рядом с глазом, нескольких ужаливаниях, тяжёлой реакции в прошлом, головокружении, появившейся позже боли в животе с рвотой или жаре с увеличением лимфоузлов. При любом укусе или ужаливании младенца младше {infant} года обратитесь к врачу."
       },
       "support": [
         {
@@ -87,13 +121,17 @@
         {
           "source": "insect-bites-and-stings",
           "passage": "Urgent advice"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
         }
       ]
     },
     {
       "text": {
-        "en": "For a local reaction, scrape a visible bee stinger sideways with a fingernail or card edge. Do not squeeze it with tweezers. Wash with soap and water.",
-        "ru": "При местной реакции соскоблите видимое жало пчелы вбок ногтем или краем карты. Не сжимайте жало пинцетом. Вымойте место водой с мылом."
+        "en": "After any emergency actions, scrape a visible bee, wasp or hornet stinger sideways with a fingernail or card edge. Never pull it with tweezers. Wash with soap and water.",
+        "ru": "После экстренных действий соскоблите видимое жало пчелы, осы или шершня вбок ногтем или краем карты. Не вытягивайте пинцетом. Промойте водой с мылом."
       },
       "support": [
         {
@@ -104,8 +142,8 @@
     },
     {
       "text": {
-        "en": "For swelling use a cold pack wrapped in cloth. Do not scratch. Get urgent advice if symptoms worsen or do not improve.",
-        "ru": "При отёке приложите холод через ткань. Не расчёсывайте кожу. При ухудшении или отсутствии улучшения срочно обратитесь к врачу."
+        "en": "For swelling apply a cold pack wrapped in cloth for up to {cold} minutes. Do not scratch. Get urgent advice if symptoms worsen, persist or worry you.",
+        "ru": "При отёке приложите завёрнутый в ткань холодный пакет максимум на {cold} минут. Не расчёсывайте. Срочно обратитесь за помощью, если симптомы усиливаются, не проходят или тревожат вас."
       },
       "support": [
         {

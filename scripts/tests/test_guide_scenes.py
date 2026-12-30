@@ -77,8 +77,15 @@ class GuideSceneTests(unittest.TestCase):
                               "renew its code in StudySources.json, or delete the study")
         for group, count in (("pair", 68), ("body", 83), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 443)
-        self.assertEqual(len(boards["objects"]), 245)
+        self.assertEqual(len(studies), 467)
+        # Two object studies now share one step. Count and verify both studies.
+        self.assertEqual(boards["objects"]["tick-bite/3"], "tickLift")
+        self.assertNotIn("tick-bite/2", boards["objects"])
+        self.assertNotIn("tickTips", boards["objects"].values())
+        revisions = verifier["load"](verifier["DESIGNS"] / "revisions.json")
+        companions = {scene for scene, row in revisions.items() if row.get("companion") == "tickLift"}
+        self.assertEqual(companions, {"tickTips"})
+        self.assertEqual(len(set(boards["objects"].values()) | companions), 269)
 
     def test_fire_studies_match_current_guides_and_steps(self):
         guides = {"after-fire", "battery-fire", "battery-warning", "clothes-on-fire", "vehicle-fire",
@@ -178,10 +185,25 @@ class GuideSceneTests(unittest.TestCase):
                   "tsunami", "lost-outdoors", "distress-signals"}
         self.assert_visual_coverage(guides, 92)
 
-    def test_care_and_search_studies_cover_each_visual_step_once(self):
+    def test_new_outdoor_guides_have_one_study_at_the_selected_step(self):
+        first = {"lost-child-outdoors", "report-coordinates", "hiking-kit", "trip-plan",
+                 "avalanche-self", "canyon-flood", "swept-downstream", "river-rescue",
+                 "stranded-injury", "rockfall", "whiteout", "trail-wildfire", "forest-night",
+                 "out-of-water", "exposed-heat", "wet-clothes", "bear-encounter", "wild-animals",
+                 "find-water", "camp-hygiene"}
+        second = {"separated-hiker", "wilderness-no-signal", "await-rescue", "map-compass"}
+        self.assert_visual_coverage(first | second, 24)
+        _, studies = verifier["read_people"]()
+        actual = {(s["guide"], s["step"]) for s in studies.values() if s["guide"] in first | second}
+        self.assertEqual(actual, {(g, 1) for g in first} | {(g, 2) for g in second})
+
+    def test_care_and_search_studies_cover_each_visual_step(self):
         guides = {"armed-attack", "intruder-at-home", "kidnapped", "missing-child", "nosebleed",
                   "ransom-demand", "robbery", "snake-bite", "tick-bite", "under-attack"}
-        self.assert_visual_coverage(guides, 59)
+        self.assert_visual_coverage(guides, 58, companions=[("tick-bite", 3)])
+        _, studies = verifier["read_people"]()
+        for scene in ("tickTips", "tickLift"):
+            self.assertEqual((studies[scene]["guide"], studies[scene]["step"]), ("tick-bite", 3))
 
     def test_personal_safety_studies_cover_each_visual_step_once(self):
         guides = {"abuse-warning-signs", "after-assault", "after-sexual-assault", "after-strangulation",
@@ -200,10 +222,11 @@ class GuideSceneTests(unittest.TestCase):
     def test_revised_studies_need_both_the_original_and_current_step(self):
         boards, studies = verifier["read_people"]()
         rows = verifier["load"](verifier["DESIGNS"] / "revisions.json")
-        self.assertEqual(len(rows), 113)
+        self.assertEqual(len(rows), 114)
         for scene, field, value, error in [
             ("cabinBreath", "designStep", 4, "original design"),
             ("cabinBreath", "step", 5, "wrong step"),
+            ("tickTips", "companion", "tickClean", "missing companion"),
             ("smokeCrawl", "companion", "crashPerimeter", "missing companion"),
             ("crashWarningLights", "companion", "crashReport", "missing companion"),
             ("iceVoice", "check", "", "viewer check"),
@@ -214,6 +237,7 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_report_shows_both_actions_on_the_same_step(self):
         for guide, number, pair in [
+            ("tick-bite", 3, ("tickTips", "tickLift")),
             ("choking-infant", 3, ("infantSupport", "infantBack")),
             ("road-crash", 1, ("crashPerimeter", "crashWarningLights")),
         ]:

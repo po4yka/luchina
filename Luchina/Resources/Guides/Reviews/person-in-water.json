@@ -1,5 +1,5 @@
 {
-  "content": "3e1e6496cba82c71",
+  "content": "223e867caa33d55f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 5, both, 2 high: The rule that decides between waiting and lifting by responsiveness and by how near help is has no single source.",
-          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+          "resolution": "Removed the distance and responsiveness test. The bystander stays on firm ground and waits for assistance before lifting, as Cheshire instructs. The RCUK in-water retrieval instruction is for trained rescuers. Loss of response prompts an immediate update to the operator. Once out, assess breathing immediately."
         },
         {
           "text": "Step 5, both, 2 medium: Head support while waiting and the seizure exception are missing.",
@@ -164,7 +164,7 @@
         },
         {
           "text": "Step 5, both, 1 medium: The rule that splits on 'responds and help is near' against 'does not respond or help is not near' is not in any passage. Cheshire says to wait for assistance before lifting the casualty, and RCUK says to retrieve the person as soon as possible (in its part for trained rescuers).",
-          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+          "resolution": "Removed the distance and responsiveness test. The bystander stays on firm ground and waits for assistance before lifting, as Cheshire instructs. The RCUK in-water retrieval instruction is for trained rescuers. Loss of response prompts an immediate update to the operator. Once out, assess breathing immediately."
         },
         {
           "text": "Step 5, both, 1 low: The scope includes a rescue from a boat, but step 5 allows getting the person out only 'from firm ground' (step 3 also assumes firm ground). A reader on a boat has no instruction for an unresponsive person.",
@@ -205,7 +205,7 @@
       "findings": [
         {
           "text": "Step 5, both, 1 medium: The rule for lifting the person out (lift at once if unresponsive or if help is not near; wait only if responsive and help is near) is a condition the passages do not give. Cheshire says without condition to wait for assistance before lifting; Resuscitation Council UK says to retrieve as soon as possible, in the context of trained rescuers. \"Near\" is also undefined.",
-          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+          "resolution": "Removed the distance and responsiveness test. The bystander stays on firm ground and waits for assistance before lifting, as Cheshire instructs. The RCUK in-water retrieval instruction is for trained rescuers. Loss of response prompts an immediate update to the operator. Once out, assess breathing immediately."
         },
         {
           "text": "Step 6, both, 1 medium: Step 1 lets a reader with no signal move on without calling, and no later step says to call or send for help as soon as possible; step 6 (not breathing) has no call instruction, and step 7 calls only for possibly swallowed or inhaled water.",
@@ -286,7 +286,7 @@
         },
         {
           "text": "Step 5, both, 1 high: The sources disagree about who gets the person out.",
-          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+          "resolution": "Removed the distance and responsiveness test. The bystander stays on firm ground and waits for assistance before lifting, as Cheshire instructs. The RCUK in-water retrieval instruction is for trained rescuers. Loss of response prompts an immediate update to the operator. Once out, assess breathing immediately."
         },
         {
           "text": "Step 5, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
@@ -428,7 +428,7 @@
         },
         {
           "text": "Step 5, both, 1 high: The sources disagree about who gets the person out.",
-          "resolution": "No change. Step 5 joins two sources on purpose. Cheshire Fire and Rescue says to wait for assistance before lifting, because of hidden dangers to the rescuer; the card keeps this when the person responds and help is near. Resuscitation Council UK says to remove the person from the water and give care: a person who does not respond cannot keep the airway out of the water, and one without near help will not be rescued by waiting. In both cases the card allows it only from firm ground, so the rescuer does not enter the water. 'Near' has no number in any source; this is our judgement."
+          "resolution": "Removed the distance and responsiveness test. The bystander stays on firm ground and waits for assistance before lifting, as Cheshire instructs. The RCUK in-water retrieval instruction is for trained rescuers. Loss of response prompts an immediate update to the operator. Once out, assess breathing immediately."
         },
         {
           "text": "Step 5, both, 2 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
@@ -463,6 +463,96 @@
           "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9fb5eb23556aa790",
+      "findings": [
+        {
+          "text": "Step 4: The throw-line instructions omit taking a secure grip before pulling and telling the casualty to grasp the line rather than the bag. Cheshire specifies both precautions.",
+          "resolution": "The instructions distinguish the rope from the bag. The person in the water holds the rope across the chest. The rescuer stays low and secures a grip before pulling, as Cheshire specifies under Throw."
+        },
+        {
+          "text": "Steps 1 and 5: After a failed call, the guide directs the reader to continue and then wait for assistance without establishing that anyone has summoned rescuers. Cheshire explicitly requires making sure emergency help is on the way.",
+          "resolution": "Steps 1 and 5 now ask others to call if an attempt fails and check that help is on the way while the witness supports the person from shore."
+        },
+        {
+          "text": "Step 6: The direct 'Already out of the water' route can bypass the emergency call. Both adult and paediatric RCUK extracts require calling immediately upon finding an unresponsive person, before assessing breathing.",
+          "resolution": "The direct entry now checks response and starts an immediate emergency call on speaker unless help is confirmed. Breathing assessment starts without waiting for the operator, as in RCUK adult and paediatric BLS."
+        },
+        {
+          "text": "Step 6: The breathing check omits opening the airway and a time limit. The paediatric RCUK extract specifies head tilt and chin lift and an assessment lasting no more than 10 seconds.",
+          "resolution": "Added gentle head tilt, limited tilt for infants, chin lift and a ten-second maximum. RCUK paediatric BLS and London Ambulance Service give the respective age guidance."
+        },
+        {
+          "text": "Step 6: The supplied adult RCUK extract does not establish the compression-only fallback for adults after drowning. The explicit fallback in the paediatric extract applies to children.",
+          "resolution": "Added the 2025 AHA drowning recommendations 2 and 3. They explicitly allow immediate compressions if the rescuer cannot give breaths to an adult or child. The RCUK sequence with initial breaths remains first."
+        },
+        {
+          "text": "Step 7: The first instruction includes unresponsive people breathing normally and directs movement and hypothermia care before the subsequent instruction to use the unconscious-person guide first. These overlapping conditions give conflicting priorities.",
+          "resolution": "Removed the overlapping movement direction. The unresponsive person with normal breathing receives airway care before protection from cold. Breathing checks continue."
+        },
+        {
+          "text": "Step 7: The emergency-call rule for possible swallowing or inhalation of water despite full recovery is generalised from Epilepsy Action guidance specifically concerning seizures in water. The extract does not establish that rule for every immersion.",
+          "resolution": "Removed the seizure-specific source and the rule based on swallowing water. St John Ambulance advises medical assessment after near-drowning even after apparent recovery. The initial emergency call remains."
+        },
+        {
+          "text": "Step 7: The supplied RCUK extract does not contain the cited recovery-position guidance or its eligibility conditions.",
+          "resolution": "Checked the full RCUK First Aid section on the recovery position. The step now limits this path to normal breathing and no response, protects the airway and excludes a side turn if injury is possible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f3ede1b6e12e64b7",
+      "findings": [
+        {
+          "text": "Step 6: 'Never repeat the initial set' can prevent the five breaths required on land if a trained rescuer already gave breaths in the water. RCUK explicitly describes both sets when the person remains unresponsive and is not breathing.",
+          "resolution": "Removed the blanket prohibition on another set. RCUK distinguishes breaths given in water by a trained rescuer from the initial set on land. The links continue directly at compressions after that set."
+        },
+        {
+          "text": "Step 6: The English instruction 'Without normal breathing' omits the required lack of response at the point of starting rescue breaths and compressions. The Russian text and RCUK require both conditions.",
+          "resolution": "Both texts now require no response and no normal breathing at the decision to give rescue breaths and start compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7ce51e614faf4498",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7ce51e614faf4498",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "223e867caa33d55f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "223e867caa33d55f",
+      "findings": []
     }
   ],
   "decision": null

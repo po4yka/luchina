@@ -61,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "If already hit indoors, stay inside on the highest floor or on a counter until the slide passes. With rocks already approaching, take sturdy cover now. Evacuate to high ground only while a safe path remains.",
-        "ru": "Если оползень уже ударил в здание, переждите внутри на верхнем этаже или на столешнице. Если приближаются камни, немедленно ищите прочное укрытие. Уходите на возвышенность только пока путь безопасен."
+        "en": "While a slide hits your building, stay inside on the highest floor or climb onto a counter. Another surge can follow a pause. Leave as soon as safe. Outside, take cover immediately if rocks approach. At a warning, evacuation order or first signs, leave for high ground at once if the path is safe. Leave belongings behind.",
+        "ru": "Пока поток бьёт по зданию, не выходите. Поднимитесь на верхний этаж или заберитесь на столешницу. После паузы возможен новый поток. Уходите, как только станет безопасно. На улице при приближении камней немедленно укройтесь. При предупреждении, приказе об эвакуации или первых признаках сразу уходите на возвышенность, если путь безопасен. Оставьте вещи."
       },
       "support": [
         {
@@ -72,6 +72,26 @@
         {
           "source": "cdcls",
           "passage": "Quickly move away from the path"
+        },
+        {
+          "source": "readyland",
+          "passage": "During a Landslide"
+        },
+        {
+          "source": "readyland",
+          "passage": "Leave if you have been told to evacuate"
+        },
+        {
+          "source": "usgsD",
+          "passage": "Don’t delay! Save yourself, not your belongings."
+        },
+        {
+          "source": "slides",
+          "passage": "If you notice these signs or observe a landslide in progress"
+        },
+        {
+          "source": "slides",
+          "passage": "If a landslide is happening, slides can occur in pulses"
         }
       ],
       "links": [
@@ -111,8 +131,8 @@
     },
     {
       "text": {
-        "en": "If rocks or debris approach, seek the nearest shelter and take sturdy cover immediately. If a safe path remains, move out of the flow path to nearby high ground. Never cross the flow.",
-        "ru": "Если приближаются камни или обломки, немедленно ищите ближайшее прочное укрытие. Если путь безопасен, уходите в сторону от потока на ближайшую возвышенность. Не пересекайте поток."
+        "en": "If rocks or debris approach, run to the nearest shelter. Take cover under sturdy furniture if possible. Otherwise, if the path is safe, move quickly out of the flow path to nearby high ground. Never cross the flow.",
+        "ru": "Если приближаются камни или обломки, бегите в ближайшее укрытие. По возможности спрячьтесь под прочной мебелью. В остальных случаях, если путь безопасен, быстро уходите в сторону от потока на ближайшую возвышенность. Не пересекайте поток."
       },
       "support": [
         {
@@ -122,6 +142,10 @@
         {
           "source": "cdcls",
           "passage": "Quickly move away from the path"
+        },
+        {
+          "source": "cdcls",
+          "passage": "Immediate shelter under sturdy furniture when rocks or debris approach"
         }
       ]
     },
@@ -223,8 +247,8 @@
     },
     {
       "text": {
-        "en": "Report damaged pipes, wires, roads and railways to the authorities or utility companies. Do not go back into the building until specialists have checked it and the ground around it.",
-        "ru": "Сообщите властям или коммунальным службам о повреждённых трубах, проводах, дорогах и железнодорожных путях. Не возвращайтесь в здание, пока специалисты не проверят его и землю вокруг."
+        "en": "Report damaged pipes, wires, roads and railways to the authorities or utility companies. Stay away from damaged buildings. Leave inspection of foundations, chimneys and surrounding ground to trained professionals.",
+        "ru": "Сообщите властям или коммунальным службам о повреждении труб, проводов, дорог и железнодорожных путей. Держитесь подальше от повреждённых зданий. Проверку фундаментов, дымоходов и земли вокруг оставьте специалистам."
       },
       "support": [
         {

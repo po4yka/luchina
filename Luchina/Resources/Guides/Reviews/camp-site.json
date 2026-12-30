@@ -1,5 +1,5 @@
 {
-  "content": "22bcb298bef229cd",
+  "content": "59aada8c043caded",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -30,7 +30,7 @@
         },
         {
           "text": "Step 2, both, 1 medium: The ban on ravines and low places conflicts with the lightning advice to camp in them.",
-          "resolution": "No change. Step 2 keeps the flood warning. The US National Weather Service advises a ravine or low area for lightning in open ground, but says on the same page that a tent gives no protection from lightning. Water that rises in a ravine can trap a sleeping person, so the card does not tell the reader to pitch a tent there."
+          "resolution": "Changed. The camping advice from the New Zealand Mountain Safety Council excludes flood channels. The escape routes are for people already in a gorge. They do not make it a suitable campsite. The separate lightning step excludes tents as protection."
         },
         {
           "text": "Step 3, both, 1 medium: Only sites directly under dead trees are excluded, not sites where a dead tree can fall on the tent.",
@@ -183,6 +183,81 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0e75353b55b6b092",
+      "findings": [
+        {
+          "text": "Step 2: The flood escape instruction omits the prohibition on entering or crossing floodwater. Zion NPS explicitly warns against both, even when seeking higher ground.",
+          "resolution": "Changed. Step 2 now prohibits entering or crossing floodwater, including during an escape to higher ground (Zion National Park)."
+        },
+        {
+          "text": "Step 7: Wildlife-resistant storage is presented as optional when available. NPS says it may be mandatory and containers must be securely closed.",
+          "resolution": "Changed. Step 7 covers required containers for food and rubbish and closing them securely (NPS wildlife guidance)."
+        },
+        {
+          "text": "Step 8: The 100-metre separation is supported, but secure food storage is incomplete. Parks Canada specifies provided caches or hanging food at least 4 metres above ground. Distance alone does not satisfy that guidance.",
+          "resolution": "Changed. Step 8 adds the designated food caches from Parks Canada. Step 7 covers approved containers. Local rules determine the permitted storage method, so the card does not prescribe hanging food everywhere."
+        },
+        {
+          "text": "Step 8: The card omits keeping sleeping bags free of food and food odours. Parks Canada explicitly applies this precaution to both sleeping bags and tents.",
+          "resolution": "Changed. Step 8 covers food, drinks and food odours in both tents and sleeping bags (Parks Canada)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5ca4e1d587077849",
+      "findings": [
+        {
+          "text": "Step 1 directs users to set up camp before the hazard checks in steps 2–5. NPS advises inspecting the campsite and identifying safe locations before setting up.",
+          "resolution": "Changed. The first step now requires a daylight hazard check before setup (NPS, How to Lay Out a Campsite)."
+        },
+        {
+          "text": "Step 8 gives no alternative for securing food when designated caches and wildlife-resistant containers are unavailable. Parks Canada specifies hanging food between trees at least 4 metres above ground in that case.",
+          "resolution": "Changed. The alternative from Parks Canada is limited to sites without caches or suitable containers where hanging food is permitted. The height has a separate source value."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "992973434a844e0b",
+      "findings": [
+        {
+          "text": "Step 2. The Russian text presents debris as a reliable marker of previous flood levels, which can give false confidence when selecting a site. NZMSC says debris may indicate where water rises. The English card preserves this uncertainty, but the Russian text says it shows where water reached.",
+          "resolution": "Changed. Russian now treats debris as a possible clue to earlier water levels. Both languages still exclude channels and low sites."
+        },
+        {
+          "text": "Step 8. The separation requirement applies only to backcountry camping, leaving other bear-country camps without a minimum distance for food storage and cooking. NPS specifies 200 feet between cooking and sleeping areas and at least 200 feet between stored food and sleeping areas whenever camping in bear country. Parks Canada supports the stricter 100-metre backcountry distance.",
+          "resolution": "Changed. The National Park Service minimum for cooking and food storage now covers all bear country. The stricter Parks Canada guidance still applies to cooking, eating and storage in the backcountry. Each distance keeps its source unit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "59aada8c043caded",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "59aada8c043caded",
+      "findings": []
     }
   ],
   "decision": null

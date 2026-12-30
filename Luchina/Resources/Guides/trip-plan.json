@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "id": "trip-plan",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "map",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "trust": {
+      "title": "Outdoor Intentions Form",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/assets/2025-Outdoor-Intentions-Form.pdf",
+      "region": "NZ",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kit": {
+      "title": "Ten Essentials",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/10essentials.htm",
+      "region": "US",
+      "published": "2026-05-28",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nz": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mrew": {
+      "title": "Safety",
+      "publisher": "Mountain Rescue England and Wales",
+      "url": "https://www.mountain.rescue.org.uk/safety/",
+      "region": "GB",
+      "published": "2026-05-02",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Leave a route and return time",
+    "ru": "Как оставить маршрут и контрольное время"
+  },
+  "scope": {
+    "en": "For a hiker and the person who stays in contact. Saving a plan on this phone does not notify anyone.",
+    "ru": "Для туриста и человека, который ждёт вестей. Сохранение плана на телефоне никого не уведомляет."
+  },
+  "terms": {
+    "en": "trip plan route overdue check in contact return time",
+    "ru": "план похода маршрут контрольный срок время возвращения доверенный человек"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Mark the route and any alternative on a map. Include the start, finish, overnight stops, dates and the expected return time.",
+        "ru": "Отметьте на карте маршрут и запасной вариант. Укажите начало и конец пути, места ночёвок, даты и ожидаемое время возвращения."
+      },
+      "support": [
+        {
+          "source": "trust",
+          "passage": "What are you doing and where are you going"
+        },
+        {
+          "source": "kit",
+          "passage": "Navigation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "List the group, phone numbers, equipment, emergency communication devices and health needs. Include transport, vehicle make, colour, registration and parking place.",
+        "ru": "Перечислите участников, телефоны, снаряжение, средства экстренной связи и медицинские потребности. Укажите транспорт, марку, цвет, номер машины и место стоянки."
+      },
+      "support": [
+        {
+          "source": "trust",
+          "passage": "Outdoor user details"
+        },
+        {
+          "source": "nz",
+          "passage": "What You Need to Tell Them"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give the plan to someone you trust who is not coming. Check that they have it. Agree on the return time and how to raise the alarm.",
+        "ru": "Передайте план тому, кому доверяете и кто остаётся дома. Убедитесь, что он получен. Согласуйте время возвращения и порядок вызова помощи."
+      },
+      "support": [
+        {
+          "source": "trust",
+          "passage": "Trusted contact instructions"
+        },
+        {
+          "source": "mrew",
+          "passage": "Leave details of your route plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report changes and your safe return. If there is no news by the current return time, the contact should immediately try you, then others in the group. If contact fails, alert rescuers and share the plan and last contact. In danger, call at once.",
+        "ru": "Сообщайте об изменениях и благополучном возвращении. Если к последнему согласованному сроку нет вестей, доверенному человеку нужно сразу связаться с вами, затем с остальными. Если связаться не удалось, вызвать спасателей и передать план и сведения о последней связи. При опасности звонить сразу."
+      },
+      "support": [
+        {
+          "source": "trust",
+          "passage": "Expected date and time"
+        },
+        {
+          "source": "nz",
+          "passage": "Missing or overdue"
+        }
+      ]
+    }
+  ]
+}

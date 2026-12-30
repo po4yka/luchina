@@ -1,0 +1,94 @@
+{
+  "content": "9f4df035d3c74c5a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "41b71f1231cc262a",
+      "findings": [
+        {
+          "text": "Step 1: The 'Already out of the water' shortcut leads directly to a breathing assessment without confirming that emergency services have been called. RCUK requires an immediate call for any unresponsive person before assessing breathing.",
+          "resolution": "The shortcut still opens the shore assessment. That step now confirms help or calls immediately before the breathing check. The first screen also asks others to call if an attempt fails."
+        },
+        {
+          "text": "Step 5: After identifying an unresponsive person with abnormal breathing, the screen directs the rescuer to repeat the breathing check on another card without stating the immediate intervention. RCUK specifies five immediate rescue breaths followed by CPR. The extra assessment can delay treatment.",
+          "resolution": "The final step now gives the complete initial intervention, including the emergency call, airway, breathing check, five initial rescue breaths when possible and immediate compressions. Both age links go directly to compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fc0841cf33acde83",
+      "findings": [
+        {
+          "text": "Step 5: No care instructions are given for an unresponsive person breathing normally. RCUK recommends the recovery position unless trauma or agonal breathing is present, and identifies hypothermia prevention as part of drowning care.",
+          "resolution": "Added the normal breathing branch, the trauma exception, observation and protection against cold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f972da3f1c4475da",
+      "findings": [
+        {
+          "text": "Step 5 omits medical assessment after apparent recovery from near-drowning. St John Ambulance says to seek medical advice even if the rescued person appears well.",
+          "resolution": "Added the St John Ambulance advice to obtain medical assessment after near-drowning even if the survivor is awake and seems well."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f972da3f1c4475da",
+      "findings": [
+        {
+          "text": "Step 5: Missing condition for a rescued person who is awake. The step covers only an unresponsive person, and the card ends without telling a responsive survivor to seek medical advice. Evidence: the St John Ambulance extract says medical advice should be sought after near-drowning 'even if they appear well in the immediate aftermath'. The card 'person-in-water' step 7 includes this advice, but this card does not.",
+          "resolution": "Added the St John Ambulance advice to obtain medical assessment after near-drowning even if the survivor is awake and seems well."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90cfef162a3b5b7e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90cfef162a3b5b7e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9f4df035d3c74c5a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9f4df035d3c74c5a",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

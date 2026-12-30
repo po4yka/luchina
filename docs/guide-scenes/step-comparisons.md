@@ -1,8 +1,17 @@
 # Guide step comparisons
 
-## Injury guides
+## First aid review
 
-The injury review covers 13 existing guides, including the related allergy guide. It retains the frostbite text from the weather update. The [study register](../../Luchina/Resources/StudySources.json) maps 50 existing studies to the new steps. The comparison with `42bac4b7` keeps all six public scenes and 416 available studies. Three studies move to new steps. The eye rinse moves to step 2. The floor reach and the return to a seat in the older fall guide move to steps 9 and 8. The comparison checks the mapping only. It does not approve the medical text.
+The review of 35 guides includes frostbite and the allergy guide. Compare the [50 study references](../../Luchina/Resources/StudySources.json) with the revised steps. The comparison with `ff5882bd` keeps all six public scenes and 417 studies. The four plans for dislocation, insect stings, marine stings and spider or scorpion injuries move to [immediate care](immediate.json).
+
+- Keep the grip and lift together in step 3 of the tick guide. The `tickTips` and `tickLift` examples apply to the US and UK only. Do not apply the straight lift to the Moscow or Australian instructions.
+- Keep chemical eye irrigation separate from rinsing loose debris. Do not move a person with possible spinal injury for a positioning example. Do not apply pressure on a fracture, an embedded object or an open abdominal wound.
+
+This comparison checks the step references. It does not test the renderer or give medical approval.
+
+## Earlier injury review
+
+The earlier injury review covered 13 existing guides, including the related allergy guide. It retained the frostbite text from the weather update. The [study register](../../Luchina/Resources/StudySources.json) maps 50 existing studies to the new steps. The comparison with `42bac4b7` keeps all six public scenes and 416 available studies. Three studies move to new steps. The eye rinse moves to step 2. The floor reach and the return to a seat in the older fall guide move to steps 9 and 8. The comparison checks the mapping only. It does not approve the medical text.
 
 - Check pressure on an unobstructed forearm only. Exclude an eye injury, a fracture, an embedded object and an open chest or abdominal wound. Keep the two tourniquet positions and the time record separate.
 - Check the eye rinse without penetration or glued lids. The loose fabric example applies to a heat burn only. Keep the fallen cable exclusion area separate from the household example.

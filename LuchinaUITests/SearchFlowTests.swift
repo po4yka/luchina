@@ -102,7 +102,7 @@ final class SearchFlowTests: XCTestCase {
         for locale in ["ru-GE", "en-001"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
             tap(any("browse.group.injuries"))
             tap(any("guide.severe-bleeding"))
             XCTAssertTrue(any("guide.instruction").appears())
@@ -120,7 +120,21 @@ final class SearchFlowTests: XCTestCase {
             // Back restores the scroll position at the link, below the step shortcuts.
             XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 8" : "Step 1 of 8"].appears())
             XCTAssertTrue(any("guide.related.tourniquet").appears())
-            XCTAssertTrue(any("guide.jump.4").exists)
+            // A large text size can put the shortcut above the visible rows of the list.
+            let jump = any("guide.jump.4")
+            // A partly visible shortcut can be hittable while its centre is under the bar.
+            let top = app.navigationBars.firstMatch.frame.maxY
+            for _ in 0 ..< 8 {
+                if jump.exists && jump.isHittable && jump.frame.midY > top { break }
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).press(
+                    forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65)),
+                    withVelocity: .slow, thenHoldForDuration: 0.1)
+            }
+            XCTAssertTrue(jump.exists && jump.isHittable, locale)
+            XCTAssertGreaterThan(jump.frame.midY, top, locale)
+            jump.tap()
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 4 из 8" : "Step 4 of 8"].appears())
+            XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
             app.terminate()
         }
     }
@@ -198,7 +212,7 @@ final class SearchFlowTests: XCTestCase {
     func testBrowseGuidesWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)
-        tap(any("guides.browse"))
+        open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
         capture("Topics")
         tap(any("browse.group.health"))
         tap(any("guide.cpr-adult"))
@@ -426,5 +440,44 @@ final class SearchFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(any("search.locked")))
         XCTAssertFalse(any("search.plan").exists)
         capture("locked")
+    }
+}
+
+extension SearchFlowTests {
+    func testOutdoorTopicsFromUrgentAccess() {
+        continueAfterFailure = false
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 15), locale)
+            urgent.tap()
+            tap(any("guides.outdoors"))
+            let actions = any("outdoors.urgent")
+            XCTAssertTrue(actions.appears(), locale)
+            XCTAssertFalse(actions.label.isEmpty, locale)
+            capture("Outdoor topics " + locale)
+            tap(actions)
+            tap(any("guide.cpr-adult"))
+            XCTAssertTrue(any("guide.instruction").appears(), locale)
+            app.terminate()
+        }
+    }
+
+    func testOutdoorRescueRoutes() {
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("guides.outdoors"))
+        tap(any("outdoors.water"))
+        tap(any("guide.fell-through-ice"))
+        tap(any("guide.jump.6"))
+        XCTAssertTrue(any("guide.previous").appears())
+        tap(any("guide.previous"))
+        tap(any("guide.jump.10"))
+        tap(any("guide.link.cpr-child.7"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        capture("Child compressions after rescue")
     }
 }

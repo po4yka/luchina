@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "mountain.2.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "readyav": {
       "title": "Avalanche",
@@ -50,7 +50,7 @@
       "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/transceiver-search/signal-search/",
       "region": "US",
       "published": "2022-12-01",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "avpat": {
@@ -68,7 +68,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Text in our own words."
     },
     "rcuk": {
@@ -77,17 +77,38 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "avycall": {
+      "title": "When to Call for Help",
+      "publisher": "Avalanche Canada",
+      "url": "https://avysavvy.avalanche.ca/en-ca/when-to-call-for-help",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "avscot": {
+      "title": "Avalanche rescue",
+      "publisher": "Mountaineering Scotland",
+      "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/weather-conditions/avalanches/avalanche-rescue",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
-    "time": {
-      "amount": 15,
-      "unit": "minute",
-      "source": "comprescue",
-      "quote": "Most avalanche burial victims have less than 15 minutes"
-    },
     "slope": {
       "amount": 30,
       "unit": "count",
@@ -105,6 +126,30 @@
       "unit": "metre",
       "source": "avsig",
       "quote": "20 meters from the flanks of the debris"
+    },
+    "distance": {
+      "amount": 10,
+      "unit": "metre",
+      "source": "avycall",
+      "quote": "at least 10 m away from the transceiver searchers"
+    },
+    "depth": {
+      "amount": 1,
+      "unit": "metre",
+      "source": "shovel",
+      "quote": "less than a meter deep, simply take one step downhill"
+    },
+    "shallow": {
+      "amount": 1,
+      "unit": "count",
+      "source": "shovel",
+      "quote": "take one step downhill"
+    },
+    "deep": {
+      "amount": 2,
+      "unit": "count",
+      "source": "shovel",
+      "quote": "take two steps downhill"
     }
   },
   "title": {
@@ -112,8 +157,8 @@
     "ru": "Лавина — поиск человека и подготовка"
   },
   "scope": {
-    "en": "For people who saw an avalanche bury somebody, and for a trip to the mountains in snow.",
-    "ru": "Для тех, на чьих глазах человека засыпало лавиной, и для выхода в заснеженные горы."
+    "en": "For a possible burial, even without a known last sighting, and for trip preparation. If the snow is carrying you, use the card “Caught in an avalanche”.",
+    "ru": "Для поиска человека под снегом, даже если место исчезновения неизвестно, и для подготовки к походу. Если лавина несёт вас, откройте карточку «Меня захватила лавина»."
   },
   "terms": {
     "en": "avalanche snow slide buried mountain ski snowboard transceiver beacon probe shovel",
@@ -122,29 +167,29 @@
   "steps": [
     {
       "text": {
-        "en": "Mark where you last saw the person. Check for another slide. If safe, search immediately. Have someone call for rescue. Alone, call without delaying the search. The first {time} minutes can be critical for breathing.",
-        "ru": "Запомните место исчезновения. Оцените угрозу повторной лавины. Если безопасно, сразу ищите. Поручите кому-нибудь вызвать спасателей. В одиночку звоните без задержки поиска. Первые {time} минут могут быть решающими для дыхания."
+        "en": "Watch the person and mark the last sighting if possible. Check for another slide. Start the rescue as soon as safe. Have a spare helper call emergency services now, at least {distance} metres from transceiver searchers. If all are needed, search first. Call as soon as a helper is free, you reach an unresponsive person, everyone is out or a systematic search fails.",
+        "ru": "Следите за человеком. По возможности отметьте место исчезновения. Оцените угрозу новой лавины. Как только безопасно, начинайте спасение. Свободный участник должен сразу вызвать экстренную службу не ближе {distance} метров от тех, кто ищет с датчиками. Если нужны все, сначала ищите. Сразу звоните, если кто-то освободился, найден человек без реакции на обращение, всех откопали или систематический поиск не дал результата."
       },
       "support": [
         {
           "source": "comprescue",
-          "passage": "Companion Rescue"
+          "passage": "Companion Rescue, last seen point and additional avalanches"
         },
         {
-          "source": "comprescue",
-          "passage": "Last seen point and scene safety"
+          "source": "avycall",
+          "passage": "Call timing and distance for a spare caller"
         },
         {
-          "source": "readyav",
-          "passage": "Stay Safe During an Avalanche"
+          "source": "avscot",
+          "passage": "Send for help and continue searching"
         },
         {
-          "source": "comprescue",
-          "passage": "Depending on your group size"
+          "source": "bls",
+          "passage": "Alerting the ambulance service, call immediately for an unresponsive person"
         },
         {
-          "source": "comprescue",
-          "passage": "Group size and rescue circumstances"
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA, immediate call for an unresponsive child"
         }
       ],
       "links": [
@@ -183,28 +228,32 @@
     },
     {
       "text": {
-        "en": "If there are several rescuers, one calls emergency services or sends SOS while the others search. If alone, call or send SOS without delaying the search. Do not leave to find a signal while you can search safely.",
-        "ru": "Если спасателей несколько, один вызывает экстренную службу или подаёт сигнал SOS, остальные ищут. Если вы одни, вызывайте помощь без задержки поиска. Пока можно безопасно искать, не уходите ради поиска связи."
+        "en": "Look and listen for clues on the surface. Do not leave a safe search to find a phone signal. Phones and other electronics can interfere with transceivers. Review the next step before using a transceiver or have a distant helper read it to you. Do not use your phone or play audio during the search.",
+        "ru": "Осмотрите поверхность снега и прислушайтесь. Пока можно безопасно искать, не уходите ради связи. Телефоны и другая электроника могут создавать помехи лавинным датчикам. Прочитайте следующий шаг до работы с датчиком или попросите помощника подсказать с расстояния. Во время поиска с датчиком не пользуйтесь телефоном и не включайте озвучивание."
       },
       "support": [
         {
-          "source": "readyav",
-          "passage": "Stay Safe During an Avalanche"
-        },
-        {
-          "source": "comprescue",
-          "passage": "Depending on your group size"
+          "source": "avycall",
+          "passage": "When to Call for Help, availability of rescuers and electronic interference"
         },
         {
           "source": "comprescue",
           "passage": "Group size and rescue circumstances"
+        },
+        {
+          "source": "avsig",
+          "passage": "Signal search, electronic devices can interfere with transceivers"
+        },
+        {
+          "source": "avscot",
+          "passage": "Look and listen for victims, send for help and continue the search"
         }
       ]
     },
     {
       "text": {
-        "en": "Search below the last sighting. Check the surface. Switch all rescuers’ transceivers to search, including the caller’s. Keep phones and other electronics away from searching transceivers to prevent interference. For signal search, zigzag alone with gaps of at most {strip} metres at the widest points. In a team, search parallel strips about {strip} metres apart. Keep about {edge} metres from the edges. Follow the signal, then probe for position and depth. Without a transceiver, search with a probe.",
-        "ru": "Ищите ниже места исчезновения. Осмотрите снег. Переключите на поиск датчики всех спасателей, включая того, кто звонит. Держите телефоны и другую электронику подальше от датчиков, чтобы избежать помех. Для поиска сигнала в одиночку идите зигзагом с промежутками не более {strip} метров в самых широких местах. В группе идите параллельно примерно через {strip} метров. Отступайте от краёв примерно на {edge} метров. Следуйте сигналу, затем уточните место и глубину щупом. Без датчика ищите щупом."
+        "en": "Read this before searching. Stop audio. During a transceiver search, do not use your phone. Keep all electronics away from searching transceivers. Switch all rescuers’ transceivers to search, including the caller’s. Look for surface clues below the last sighting or across all debris if unknown. Alone, zigzag with gaps no wider than {strip} metres. Stay about {edge} metres from each edge. In a team, search parallel strips about {strip} metres apart, about {edge} metres from each edge. On wide debris, zigzag within each strip. Follow a signal and probe for position and depth. Without a transceiver or after a complete sweep without a signal, probe likely spots, then the debris systematically.",
+        "ru": "Прочитайте до начала поиска. Остановите озвучивание. При поиске с датчиком не пользуйтесь телефоном. Держите электронику подальше от датчиков в режиме поиска. Переключите датчики всех спасателей на поиск, включая того, кто звонит. Осмотрите поверхность ниже места исчезновения, а если оно неизвестно, весь лавинный вынос. В одиночку идите зигзагом с промежутками не более {strip} метров. Отступайте от каждого края примерно на {edge} метров. В группе идите параллельно примерно через {strip} метров, отступая от краёв около {edge} метров. На широком выносе каждый идёт зигзагом в своей полосе. Следуйте сигналу, щупом уточните место и глубину. Без датчика или после полного прохода без сигнала проверьте щупом вероятные места, затем весь вынос по порядку."
       },
       "support": [
         {
@@ -230,13 +279,25 @@
         {
           "source": "avsig",
           "passage": "Electronic interference from electronic devices"
+        },
+        {
+          "source": "avscot",
+          "passage": "Surface search, probing likely burial sites and systematic probing if no signal is available"
+        },
+        {
+          "source": "avycall",
+          "passage": "All transceivers in search mode"
+        },
+        {
+          "source": "avsig",
+          "passage": "Multiple Searchers, a zigzag within each wider strip on large debris fields"
         }
       ]
     },
     {
       "text": {
-        "en": "Dig from downhill towards the person. Start farther downhill for deeper burials. Throw snow to the sides, then downhill. Take turns if possible.",
-        "ru": "Копайте к человеку снизу по склону. Чем глубже он под снегом, тем ниже начинайте. Отбрасывайте снег в стороны, затем вниз. По возможности сменяйте друг друга."
+        "en": "When the probe finds the person, move downhill from it. For a burial less than {depth} metre deep, take {shallow} step downhill. For a deeper burial, take {deep} steps. Dig towards the person. Move snow to the sides first, then downhill. Take turns if you can.",
+        "ru": "Когда щупом найдёте человека, отступите от щупа вниз по склону. Если глубина меньше {depth} метра, отступите на {shallow} шаг, при большей глубине — на {deep} шага. Копайте в сторону человека. Отбрасывайте снег сначала в стороны, затем вниз по склону. Если вас несколько, сменяйте друг друга."
       },
       "support": [
         {
@@ -247,8 +308,8 @@
     },
     {
       "text": {
-        "en": "Clear the mouth and nose. Check response, breathing and severe bleeding. Ensure rescue was called. If unresponsive and not breathing normally, start CPR now. Gasps are abnormal. Ask a helper to stop severe bleeding immediately. If alone and CPR is not needed, stop severe bleeding now.",
-        "ru": "Очистите рот и нос. Проверьте реакцию, дыхание и сильное кровотечение. Убедитесь, что помощь вызвана. Нет реакции и нормального дыхания — сразу начинайте СЛР. Судорожные вздохи не норма. Поручите помощнику сразу остановить сильное кровотечение. Если вы одни и СЛР не нужна, немедленно остановите сильное кровотечение."
+        "en": "Clear snow from the mouth and nose. Check response. If unresponsive, ensure an immediate emergency call, even if others are missing. Use speakerphone or ask a helper to call. Keep the caller at least {distance} metres from transceiver searchers. Check breathing without waiting. If unresponsive and not breathing normally, start CPR now. Gasps are abnormal. Have a helper press on severe bleeding. If alone and CPR is not needed, apply pressure now. If unresponsive but breathing normally, keep the airway open and monitor breathing. Use the recovery position only if no injury is suspected.",
+        "ru": "Очистите рот и нос от снега. Проверьте реакцию. Если реакции нет, сразу вызовите экстренную службу, даже если нашли не всех. Включите громкую связь или поручите звонок помощнику. Звонящий должен быть не ближе {distance} метров от тех, кто ищет с датчиками. Сразу проверьте дыхание. Если нет реакции и нормального дыхания, начинайте СЛР. Судорожные вздохи не норма. Поручите помощнику прижать место сильного кровотечения. Если вы одни и СЛР не нужна, сразу прижмите его сами. Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. Уложите на бок только при отсутствии подозрения на травму."
       },
       "support": [
         {
@@ -270,23 +331,64 @@
         {
           "source": "rcuk",
           "passage": "Unresponsive person"
+        },
+        {
+          "source": "bls",
+          "passage": "Call first and assess breathing while waiting for an answer"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support for a child with abnormal breathing"
+        },
+        {
+          "source": "avycall",
+          "passage": "Keep a caller away from rescuers searching with transceivers to prevent interference"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position, reduced responsiveness with normal breathing and the exclusion for trauma"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, airway priority"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding, direct pressure"
         }
       ],
       "links": [
         "cpr-adult",
         "cpr-child",
-        "severe-bleeding"
+        "severe-bleeding",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "Keep the person dry and warm, also the head and neck. Use the card “Hypothermia”.",
-        "ru": "Держите человека в тепле и сухости, укройте также голову и шею. Действуйте по карточке «Переохлаждение»."
+        "en": "If help is unconfirmed, have a spare helper call now, at least {distance} metres from transceiver searchers. If all are needed, search first. Call immediately if anyone is unresponsive, everyone is out or a systematic search fails. If anyone is missing, keep searching while safe until help arrives. Keep survivors dry and warm, including the head and neck. Use the card “Hypothermia”.",
+        "ru": "Если вызов помощи не подтверждён, поручите свободному участнику сразу позвонить в экстренную службу не ближе {distance} метров от тех, кто ищет с датчиками. Если нужны все, сначала ищите. Звоните сразу, если человек не реагирует, если всех откопали или если систематический поиск не дал результата. Если нашли не всех, продолжайте безопасный поиск до прибытия помощи. Защитите пострадавших от холода и влаги, укройте голову и шею. Откройте карточку «Переохлаждение»."
       },
       "support": [
         {
           "source": "readyav",
           "passage": "Returning After an Avalanche"
+        },
+        {
+          "source": "avycall",
+          "passage": "When to Call for Help"
+        },
+        {
+          "source": "avscot",
+          "passage": "Keep searching until help arrives"
+        },
+        {
+          "source": "bls",
+          "passage": "Immediate emergency call for an unresponsive person"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, call for an unresponsive child"
         }
       ],
       "links": [

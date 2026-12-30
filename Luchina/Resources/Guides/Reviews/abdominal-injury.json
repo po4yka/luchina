@@ -9,11 +9,11 @@
       "findings": [
         {
           "text": "Step 1 | Moderate | Both languages omit checking for associated chest, pelvic and head injuries after abdominal trauma (Red Cross Abdominal Injury 86–87).",
-          "resolution": null
+          "resolution": "American Red Cross Abdominal Injury, lines 86–87. Step 1 now includes the chest, pelvis and head in the check for associated injuries."
         },
         {
           "text": "Step 2 | Moderate | Both languages omit removing clothing from around the wound before applying moist dressings (Red Cross Abdominal Injury 144–148).",
-          "resolution": null
+          "resolution": "American Red Cross Abdominal Injury, lines 144–148. Step 2 now removes surrounding clothing before applying moist dressings and repeats the warning against pressure."
         }
       ]
     },
@@ -24,8 +24,84 @@
       "date": "2026-12-29",
       "content": "f33e63a3a9472504",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c1ae8256598c4347",
+      "findings": [
+        {
+          "text": "Step 1 — High: Instructions to control severe bleeding elsewhere come after reporting symptoms and checking associated injuries. Prioritize immediate bleeding control and explain firm pressure away from the open abdominal wound. Source: RCUK L74–76, L183–187.",
+          "resolution": "Step 1 puts immediate firm pressure for severe bleeding elsewhere before reporting, with separate dispatcher guidance in both languages per RCUK."
+        },
+        {
+          "text": "Step 3 — High: Requiring helpers to turn someone whose airway is threatened by vomit may make a lone rescuer wait. Make clear that airway protection takes priority even when help is unavailable. Source: RCUK L177–178 and Red Cross Shock L133.",
+          "resolution": "Step 3 specifies a side turn for a threatened airway. Help is optional per RCUK airway priority and Red Cross Shock."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c1ae8256598c4347",
+      "findings": [
+        {
+          "text": "Step 3 | moderate | EN says only \"turn them with help\" if vomit threatens breathing and never says onto their side. RU does (\"на бок\"). An EN reader does not learn the position that protects the airway. | Source: Red Cross Shock L133 (recovery position for active vomiting); RCUK L82, L177-178 (airway has priority)",
+          "resolution": "Step 3 specifies a side turn for a threatened airway. Help is optional per RCUK airway priority and Red Cross Shock."
+        },
+        {
+          "text": "Step 1 | low | Translation changes the instruction. EN gives \"Control severe bleeding elsewhere\" and \"Follow the dispatcher\" as separate actions. RU says to stop severe bleeding \"по указаниям диспетчера\" (as the dispatcher directs), which can delay immediate pressure. Neither language says to press firmly on those other bleeding sites, although the step has just warned against pressing on the abdomen. | Source: RCUK L183-184",
+          "resolution": "Step 1 puts immediate firm pressure for severe bleeding elsewhere before reporting, with separate dispatcher guidance in both languages per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dcd1f9913cf32244",
+      "findings": [
+        {
+          "text": "Steps 1–3 | High | Both languages defer airway protection until after wound dressing. If vomit threatens the airway, protect it immediately, before dressing the wound. Source: RCUK lines 34, 76–77, 177–178 and Red Cross Shock line 133.",
+          "resolution": "Step 2 now puts essential airway protection before covering the wound per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dcd1f9913cf32244",
+      "findings": [
+        {
+          "text": "Step 3 | medium | EN/RU mismatch: EN tells only an \"alert\" person to lie on their back, but RU says \"человеку в сознании\" (any conscious person). RU therefore puts a drowsy, not fully awake casualty on their back, and EN does not. RU should say fully awake/alert. | Source: Red Cross Chest Injury L156-157 (position of comfort if responsive, recovery position if not fully awake); Red Cross Shock L133 (decreased alertness is an airway risk); RCUK L82-83 limits side positioning in trauma but does not support laying a drowsy person on their back.",
+          "resolution": "The Russian position instruction now specifies full alertness. Reduced response remains a separate airway risk."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "123ba582b56153b7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "123ba582b56153b7",
+      "findings": []
     }
   ],
-  "content": "f33e63a3a9472504",
+  "content": "123ba582b56153b7",
   "decision": null
 }
