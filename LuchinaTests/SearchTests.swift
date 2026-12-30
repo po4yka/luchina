@@ -243,6 +243,15 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    /// An immediate fire guide hides all other results, and both subjects have the word "feu".
+    @Test func aFrenchCampfireIsNotAWildfire() {
+        let search = GuideSearch(app(.french), library: complete)
+        for text in ["feu de camp", "Faire un feu de camp", "allumer un feu de camp"] { #expect(search.find(text).first?.id == "campfire", "\(text)") }
+        for text in ["feu de forêt pendant une randonnée", "pris dans un feu de forêt en randonnée"] {
+            #expect(search.find(text).first?.id == "wildfire-outdoors", "\(text)")
+        }
+    }
+
     /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.
     @Test(arguments: AppLanguage.allCases)
     func theUrgentGuideIsFirst(_ language: AppLanguage) throws {
