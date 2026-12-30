@@ -1,5 +1,5 @@
 {
-  "content": "64760b781d65c37d",
+  "content": "45748b27d84109c4",
   "checks": [
     {
       "vendor": "Google",
@@ -115,6 +115,32 @@
         {
           "text": "Step 2 (missing evidence): The supplied HSE passage does not establish the listed warning signs or the decorative and flueless appliance exceptions. Provide the relevant passage before relying on those distinctions.",
           "resolution": "The full HSE domestic FAQ contains flame colour exceptions, pilot failure, condensation and sooting. The selected extract was incomplete."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "64760b781d65c37d",
+      "findings": [
+        {
+          "text": "Check the HSE signs and require repair before reuse.",
+          "resolution": "The HSE domestic gas FAQ lists flame colour exceptions, stains, pilot failures and condensation. Steps 2 and 3 include evacuation for suspected exposure and correction of unsafe faults."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "64760b781d65c37d",
+      "findings": [
+        {
+          "text": "State that the signs can indicate odourless carbon monoxide and verify HSE exceptions.",
+          "resolution": "The HSE domestic gas FAQ lists flame colour exceptions, stains, pilot failures and condensation. Steps 2 and 3 include evacuation for suspected exposure and correction of unsafe faults."
         }
       ]
     }

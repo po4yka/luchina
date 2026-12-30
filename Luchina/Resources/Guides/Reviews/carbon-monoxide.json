@@ -1,5 +1,5 @@
 {
-  "content": "f1c0c5991ca3b504",
+  "content": "97aecd0065caa812",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -348,6 +348,32 @@
         {
           "text": "Step 3 (text and speech): RCUK recommends the recovery position for reduced responsiveness with normal breathing and no trauma. Both languages defer the immediate positioning action to another card. Step 3 (text and speech): The supplied RCUK excerpt excludes trauma from recovery positioning without the added clear-airway condition. Verify that qualification against the appropriate passage.",
           "resolution": "The movement is in the linked recovery guide. Its injury and airway exceptions cite the spinal guidance. This reference requires that guide before release."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f1c0c5991ca3b504",
+      "findings": [
+        {
+          "text": "Clarify the trauma exception and evidence for professional clearance and symptoms.",
+          "resolution": "Step 3 now gives the RCUK side position only without suspected injury. NHS lists muscle pain and return advice. Health Canada requires correction of the cause. The CDC clinical guidance lists older adults."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f1c0c5991ca3b504",
+      "findings": [
+        {
+          "text": "State the recovery action, the trauma exception, and confirm symptoms, risk groups and return advice.",
+          "resolution": "Step 3 now gives the RCUK side position only without suspected injury. NHS lists muscle pain and return advice. Health Canada requires correction of the cause. The CDC clinical guidance lists older adults."
         }
       ]
     }

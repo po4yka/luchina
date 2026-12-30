@@ -583,7 +583,12 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         let guide = Guide(document, language)
         #expect(guide.callWarning == nil)
         let warning = try #require(guide.actionWarning)
-        #expect(guide.steps.allSatisfy { $0.spoken.hasPrefix(warning) && $0.spoken.contains($0.text) })
+        for (index, step) in guide.steps.enumerated() {
+            let source = document.steps[index]
+            let action = document.render(source.speech ?? source.text, language)
+            let scope = index == 0 ? guide.scope.map { " " + $0 } ?? "" : ""
+            #expect(step.spoken == warning + " " + action + scope)
+        }
     }
 }
 

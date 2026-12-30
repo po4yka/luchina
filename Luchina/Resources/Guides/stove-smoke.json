@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "smoke.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "chimney": {
       "title": "Winter safety – Chimneys",
@@ -61,6 +61,15 @@
       "published": "2023-03-16",
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -107,8 +116,8 @@
     },
     {
       "text": {
-        "en": "Once outside, report any roaring, sparks, smoke in other rooms or a carbon monoxide alarm. Tell the dispatcher if anyone feels ill or is still inside. Stay out.",
-        "ru": "С улицы сообщите диспетчеру о гуле, искрах, дыме в других комнатах или сигнале датчика угарного газа. Скажите, кому плохо и кто остался внутри. Не возвращайтесь."
+        "en": "Once outside, report any roaring, sparks, smoke in other rooms or a carbon monoxide alarm. Tell the dispatcher if anyone feels ill or is still inside. Stay out. If someone is unresponsive or not breathing normally, follow the dispatcher and see “Carbon monoxide”.",
+        "ru": "С улицы сообщите диспетчеру о гуле, искрах, дыме в других комнатах или сигнале датчика угарного газа. Скажите, кому плохо и кто остался внутри. Не возвращайтесь. Если человек не реагирует или не дышит нормально, слушайте диспетчера. См. «Угарный газ»."
       },
       "support": [
         {
@@ -126,6 +135,10 @@
         {
           "source": "escape",
           "passage": "Get out, stay out and call"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and dispatcher instructions"
         }
       ]
     },

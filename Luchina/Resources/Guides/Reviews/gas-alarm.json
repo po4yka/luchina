@@ -1,5 +1,5 @@
 {
-  "content": "275d8c87b07ec4f7",
+  "content": "030112350c0ac9c9",
   "checks": [
     {
       "vendor": "Google",
@@ -128,6 +128,32 @@
         {
           "text": "Step 1 — Both versions direct everyone outside but omit the outdoor-leak case. Con Edison explicitly requires leaving the affected area even when already outside. Clarify that reaching the doorway is insufficient. Step 2 — Both versions mention urgent medical advice separately from CO re-entry clearance. NHS requires obtaining that advice before returning after suspected poisoning, even if the source has been corrected. Step 2 — Both versions omit the distinction between permission to return and permission to reuse gas equipment. The supplied propane guidance requires professional inspection before reuse, and Connecticut prohibits restoring shut-off gas yourself.",
           "resolution": "Added outdoor withdrawal, professional clearance, the medical condition for return and a separate check before appliance reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "275d8c87b07ec4f7",
+      "findings": [
+        {
+          "text": "Stay low in smoke, include exposure without symptoms and check the battery rule.",
+          "resolution": "Added both instructions and clarified exposure. Only supplier-maintained alarms go to the supplier for service. For other alarms follow the model instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "275d8c87b07ec4f7",
+      "findings": [
+        {
+          "text": "Add the gas emergency service and smoke exit guidance.",
+          "resolution": "Added both instructions and clarified exposure. Only supplier-maintained alarms go to the supplier for service. For other alarms follow the model instructions."
         }
       ]
     }

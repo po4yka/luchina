@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "engine.combustion.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
@@ -222,8 +222,8 @@
     },
     {
       "text": {
-        "en": "During an outage, call emergency services immediately if someone depends on powered equipment to stay alive. Do not wait for failure. Use heavy-duty outdoor extension cords long enough to keep the generator at a safe distance. Use grounded cords and check for damage and an intact grounding contact. The cord rating must exceed the total load. Do not pinch them. Check medical device compatibility with its supplier. Check the device settings after power returns.",
-        "ru": "Если жизнь человека зависит от электроприбора, при отключении электричества сразу вызовите экстренную службу. Не ждите отказа прибора. Берите усиленные уличные удлинители такой длины, чтобы генератор оставался на безопасном расстоянии. Используйте удлинители с заземлением. Проверьте целостность проводов и контактов заземления. Допустимая мощность должна превышать суммарную мощность приборов. Не пережимайте провода. Уточните совместимость медицинского прибора у поставщика. Когда питание восстановится, проверьте настройки прибора."
+        "en": "During an outage, call emergency services immediately if someone depends on powered equipment to stay alive. Do not wait for failure. Use heavy-duty outdoor extension cords long enough to keep the generator at a safe distance. Use grounded cords and check for damage and an intact grounding contact. The cord rating must exceed the total load. Do not pinch them. Check medical device compatibility with its supplier. Check the device settings after power returns. Tell the electric utility and fire service if a medical device needs power.",
+        "ru": "Если жизнь человека зависит от электроприбора, при отключении электричества сразу вызовите экстренную службу. Не ждите отказа прибора. Берите усиленные уличные удлинители такой длины, чтобы генератор оставался на безопасном расстоянии. Используйте удлинители с заземлением. Проверьте целостность проводов и контактов заземления. Допустимая мощность каждого удлинителя должна превышать суммарную мощность приборов. Не пережимайте провода. Уточните совместимость медицинского прибора у поставщика. Когда питание восстановится, проверьте настройки прибора. Предупредите энергокомпанию и пожарную службу, если медицинскому прибору нужно электричество."
       },
       "support": [
         {
@@ -237,6 +237,10 @@
         {
           "source": "devices",
           "passage": "Power outage"
+        },
+        {
+          "source": "devices",
+          "passage": "If your device needs electricity, notify your power company and fire department"
         }
       ]
     },

@@ -66,11 +66,11 @@
   },
   "carbon-monoxide": {
     "version": 1,
-    "content": "f1c0c5991ca3b504",
+    "content": "97aecd0065caa812",
     "steps": [
       ["home", "The bedroom alarm sounds. Both people leave. No coloured gas or visible fumes appear.", "Check the start, middle and end. The phone appears only after both people leave."],
       ["decision", "Carbon monoxide has no smell.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "From a safe place outside call emergency services if a person does not respond normally.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "From safety outside, call emergency services if someone does not respond normally.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["decision", "Do not go back in, even if the alarm stops or you feel better.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["decision", "Get urgent medical advice after suspected exposure even if you feel better.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["decision", "After possible exposure, get medical advice before returning.", "Text first. Preserve conditions and exceptions when reading this step alone."]
@@ -230,28 +230,28 @@
     ]
   },
   "gas-cylinder": {
-    "version": 1,
-    "content": "c32445d1856c17da",
+    "version": 3,
+    "content": "67a9f7480a81bd69",
     "steps": [
       ["home", "The cylinder stays in place. Both people move away without touching the valve.", "Check the start, middle and end. The phone appears only after both people leave."],
-      ["decision", "Move away.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "A weak smell or no smell does not prove safety.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "This gas is heavier than air: it can collect in cellars, drains and pits.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "After a fire wait for the fire service to allow entry.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "Do not approach a leaking cylinder or return to operate a valve or open windows.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "From a safe place, also notify your gas supplier.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "This gas is heavier than air: it can collect in cellars and pits.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "After a fire, wait for the fire service to allow entry.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   },
   "gas-smell": {
-    "version": 1,
-    "content": "1cf10faf4499b46b",
+    "version": 3,
+    "content": "76e2b08c05f22d3a",
     "steps": [
-      ["decision", "Leave now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Do not look for the leak.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "If you smell gas before entering a flat, keep its door closed.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Call from a safe place outside.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Get everyone away from the suspected leak.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not smoke, light a flame, use a doorbell or plug in or unplug equipment.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Even with a faint smell, do not adjust appliance controls or thermostats in the affected area.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Call from outside, away from the gas.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["decision", "Keep people away.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["pair", "Both people leave together without a detour. The call follows the exit.", "Check the last person crosses the threshold before the call appears."],
-      ["decision", "From a safe place outside call emergency services if a person does not respond normally.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Do not go back until the gas or fire service says that you can.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "From safety outside, call emergency services if someone does not respond normally.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Do not go back until the gas service says that you can.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["decision", "Do not turn the gas back on yourself: call the gas company.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   },
@@ -771,7 +771,7 @@
   },
   "camping-carbon-monoxide": {
     "version": 1,
-    "content": "5ed9a93124a4ff47",
+    "content": "1324947bf6f126bd",
     "steps": [
       ["home", "An alarm or an illness cue after present or recent combustion, a generator included, sends all occupants into fresh air. Nobody goes back in, even to turn the appliance off.", "Switch between a tent, awning, caravan and cabin. Keep the appliance off from the start and check nobody waits inside."],
       ["communication", "Outside, the emergency call comes first. The carbon monoxide card and, without a signal, the card for distress signals follow.", "Text first. Remove the signal. Both cards must stay available and nobody goes back in to find a signal."],
@@ -794,7 +794,7 @@
   },
   "stove-smoke": {
     "version": 1,
-    "content": "037ce71b0f2ba80d",
+    "content": "9b46c982d487bb42",
     "steps": [
       ["home", "Smoke enters the room. Both people move outside without adjusting the stove.", "Check the start, middle and end. The phone appears only after both people leave."],
       ["decision", "Once outside, report any roaring, sparks, smoke in other rooms or a carbon monoxide alarm.", "Text first. Preserve conditions and exceptions when reading this step alone."],
@@ -803,7 +803,7 @@
   },
   "gas-cylinder-fire": {
     "version": 1,
-    "content": "4adc1398f19c234f",
+    "content": "70b2c80d407baf8e",
     "steps": [
       ["home", "Heat reaches the cylinder. Both people retreat. The valve does not move.", "Check the start, middle and end. The phone appears only after both people leave."],
       ["decision", "Heat can make a cylinder release gas.", "Text first. Preserve conditions and exceptions when reading this step alone."],
@@ -812,7 +812,7 @@
   },
   "gas-leak-outside": {
     "version": 1,
-    "content": "8fc2f8b3891bd219",
+    "content": "b8d4c5be70687398",
     "steps": [
       ["home", "The flat door stays closed as both people move away.", "Check the start, middle and end. The phone appears only after both people leave."],
       ["decision", "Outside, move well away from the leak, upwind if possible.", "Text first. Preserve conditions and exceptions when reading this step alone."],
@@ -821,7 +821,7 @@
   },
   "gas-alarm": {
     "version": 1,
-    "content": "275d8c87b07ec4f7",
+    "content": "030112350c0ac9c9",
     "steps": [
       ["home", "An unknown alarm starts the exit without a search for its source.", "Check the start, middle and end. The phone appears only after both people leave."],
       ["decision", "From safety tell responders which alarm sounded, if known.", "Text first. Preserve conditions and exceptions when reading this step alone."],

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "sensor.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cohome": {
       "title": "Carbon monoxide: Preventing exposure",
@@ -79,6 +79,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. No text reproduced."
+    },
+    "escape": {
+      "title": "Home escape plans",
+      "publisher": "Fire and Rescue NSW",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/escape-plans",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
     }
   },
   "values": {},
@@ -97,8 +106,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you smell gas, hear an alarm or are unsure, get everyone outside now. If already outside, move well away. Do not investigate. Near possible gas do not smoke, vape or use phones, switches, electrical equipment or flames. From safety call emergency services. Stay out until cleared even if the alarm stops. Do not drive, park or operate equipment near the leak.",
-        "ru": "При запахе газа, тревоге или сомнениях сразу выходите все на улицу. Если вы уже на улице, отойдите подальше. Не ищите причину. Там, где может быть газ, не курите, не пользуйтесь вейпом, телефоном, выключателями, электроприборами и огнём. Из безопасного места вызовите экстренную службу. Не возвращайтесь без разрешения спасателей, даже если сигнал стих. Рядом с утечкой не ездите, не паркуйтесь и не запускайте и не используйте технику."
+        "en": "If you smell gas, hear an alarm or are unsure, get everyone outside now. Stay low in smoke. If already outside, move well away. Do not investigate. Near possible gas do not smoke, vape or use phones, switches, electrical equipment or flames. From safety call emergency services. Stay out until cleared even if the alarm stops. Do not drive, park or operate equipment near the leak.",
+        "ru": "При запахе газа, тревоге или сомнениях сразу выходите все на улицу. В дыму двигайтесь пригнувшись. Если вы уже на улице, отойдите подальше. Не ищите причину. Там, где может быть газ, не курите, не пользуйтесь вейпом, телефоном, выключателями, электроприборами и огнём. Из безопасного места вызовите экстренную службу. Не возвращайтесь без разрешения спасателей, даже если сигнал стих. Рядом с утечкой не ездите, не паркуйтесь и не запускайте и не используйте технику."
       },
       "support": [
         {
@@ -120,13 +129,17 @@
         {
           "source": "gasleak",
           "passage": "Vehicles and powered equipment"
+        },
+        {
+          "source": "escape",
+          "passage": "Crawl low in smoke"
         }
       ]
     },
     {
       "text": {
-        "en": "From safety tell responders which alarm sounded, if known. Smoke can mean fire. Carbon monoxide has no smell. After possible exposure get urgent medical advice before returning. For gas or carbon monoxide wait for professional correction and permission to enter. Do not reuse affected appliances before inspection. Natural gas and propane need detectors rated for those gases.",
-        "ru": "Из безопасного места скажите спасателям, какой датчик сработал, если знаете. Дым может означать пожар. Угарный газ не пахнет. При возможном отравлении срочно обратитесь к медикам до возвращения. При утечке или тревоге датчика угарного газа дождитесь устранения причины специалистом и разрешения на вход. Не пользуйтесь затронутыми приборами до проверки. Для природного газа и пропана нужны датчики, рассчитанные на соответствующий газ."
+        "en": "From safety tell responders which alarm sounded, if known. Smoke can mean fire. Carbon monoxide has no smell. After possible exposure get urgent medical advice before returning, even without symptoms. For gas or carbon monoxide wait for professional correction and permission to enter. Do not reuse affected appliances before inspection. Natural gas and propane need detectors rated for those gases. For a suspected gas leak or a gas appliance that may be releasing carbon monoxide, also call the gas emergency service from safety.",
+        "ru": "Из безопасного места скажите спасателям, какой датчик сработал, если знаете. Дым может означать пожар. Угарный газ не пахнет. Если вы могли надышаться угарным газом, срочно обратитесь к медикам до возвращения, даже без симптомов. При утечке или тревоге датчика угарного газа дождитесь устранения причины специалистом и разрешения на вход. Не пользуйтесь затронутыми приборами до проверки. Для природного газа и пропана нужны датчики, рассчитанные на соответствующий газ. При подозрении на утечку газа или выделение угарного газа газовым прибором из безопасного места вызовите также аварийную газовую службу."
       },
       "support": [
         {
@@ -152,6 +165,10 @@
         {
           "source": "propane",
           "passage": "Inspection after a leak"
+        },
+        {
+          "source": "co",
+          "passage": "Suspected carbon monoxide from a gas appliance"
         }
       ]
     },

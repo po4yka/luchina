@@ -44,11 +44,13 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         for id in Guide.heatingGuides {
             let guide = try #require(catalog.first { $0.id == id })
             let scope = try #require(guide.scope)
-            #expect(guide.instruction(at: 0) == (guide.actionFirst ? guide.steps[0].spoken : guide.steps[0].text + " " + scope))
+            let warning = guide.actionWarning.map { $0 + " " } ?? ""
+            #expect(guide.instruction(at: 0) == warning + guide.steps[0].text + " " + scope)
+            #expect(!guide.gasWarning || guide.actionWarning == nil)
             for index in guide.steps.indices {
                 let speech = OpenGuide(guide: guide, step: index).spoken
                 #expect(speech == guide.instruction(at: index))
-                #expect(!speech.contains("{") && (guide.actionFirst || !speech.contains("СЛР") && !speech.contains("CPR")))
+                #expect(!speech.contains("{") && !speech.contains("СЛР") && !speech.contains("CPR"))
             }
             #expect(search.find(guide.title).prefix(3).contains { $0.id == id }, "\(guide.title)")
             let phrase = try #require(GuidePhrases.bundled[language.rawValue]?[id]?.first)

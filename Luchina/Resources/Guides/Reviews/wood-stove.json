@@ -1,5 +1,5 @@
 {
-  "content": "53bf81b3d8d05ca8",
+  "content": "4c6a92cab4a231a2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -314,6 +314,32 @@
         {
           "text": "Step 1 — Both versions prohibit return without specifying when it becomes safe. Health Canada requires professional correction of the cause, and NHS requires medical advice before return after suspected poisoning. Step 2 — The unconditional prohibition on adjusting the damper conflicts with Northamptonshire's conditional chimney-fire guidance. Distinguish avoiding evacuation delays from an absolute prohibition when safe closure is possible. Step 5 — Both versions omit Lethbridge's explicit exception for gas odour. Before lighting, instruct users to evacuate without attempting ignition if they smell gas.",
           "resolution": "Clarified the return conditions and the gas smell exception. As the Northamptonshire action is conditional, the card does not instruct a person to approach a fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "53bf81b3d8d05ca8",
+      "findings": [
+        {
+          "text": "Check the conditional damper option, gas response before lighting and dry fuel.",
+          "resolution": "The fire service permits closing a damper only if safe. Leave without delay. Step 5 now requires a gas clearance before lighting. The EPA dry fuel rule and fire service supervision and starter precautions apply. Extra seasoning figures are unnecessary to choose dry wood."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "53bf81b3d8d05ca8",
+      "findings": [
+        {
+          "text": "Check the evidence for supervision, screens, extinguishers and liquid fuel.",
+          "resolution": "The fire service permits closing a damper only if safe. Leave without delay. Step 5 now requires a gas clearance before lighting. The EPA dry fuel rule and fire service supervision and starter precautions apply. Extra seasoning figures are unnecessary to choose dry wood."
         }
       ]
     }

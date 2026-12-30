@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "sensor.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cobasics": {
       "title": "Carbon Monoxide Poisoning Basics",
@@ -116,8 +116,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a carbon monoxide alarm sounds or poisoning is suspected, leave immediately. Do not search for the source. Call emergency services from outside and stay out until a professional has corrected the cause. After possible exposure, get urgent medical advice before returning. Carbon monoxide has no smell and can kill. Put battery or battery-backup alarms for it near where people sleep, on every level and in each room with a fuel appliance. Test them and replace them on time. A smoke-only alarm does not detect it.",
-        "ru": "При тревоге датчика угарного газа или подозрении на отравление сразу выйдите. Не ищите источник. С улицы вызовите экстренную службу и не возвращайтесь, пока специалист не устранит причину. Если вы могли надышаться угарным газом, срочно обратитесь за медицинской помощью до возвращения. Угарный газ не пахнет и может убить. Поставьте его датчики с питанием или резервным питанием от батареи у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Проверяйте их и вовремя меняйте. Обычный датчик дыма без функции обнаружения угарного газа его не обнаружит."
+        "en": "If a carbon monoxide alarm sounds or poisoning is suspected, leave immediately. Do not search for the source. Call emergency services from outside and stay out until a professional has corrected the cause. After possible exposure, get urgent medical advice before returning. Carbon monoxide has no smell and can kill. Put battery or battery-backup alarms for it near where people sleep, on every level and in each room with a fuel appliance. Choose audible alarms. Test them regularly and replace them as the manufacturer directs. A smoke-only alarm does not detect it.",
+        "ru": "При тревоге датчика угарного газа или подозрении на отравление сразу выйдите. Не ищите источник. С улицы вызовите экстренную службу и не возвращайтесь, пока специалист не устранит причину. Если вы могли надышаться угарным газом, срочно обратитесь за медицинской помощью до возвращения. Угарный газ не пахнет и может убить. Поставьте его датчики с питанием или резервным питанием от батареи у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Выберите датчики с громким сигналом. Регулярно проверяйте их и заменяйте по инструкции изготовителя. Обычный датчик дыма без функции обнаружения угарного газа его не обнаружит."
       },
       "support": [
         {
@@ -232,8 +232,8 @@
     },
     {
       "text": {
-        "en": "Do not run a vehicle or fuel engine in a garage or other closed space, even with the door open.",
-        "ru": "Двигатель машины или техники на топливе не должен работать в гараже и другом закрытом помещении, даже с открытыми дверями."
+        "en": "Do not run a vehicle or fuel engine in a garage or other closed space, even with the door open. Keep the door between the garage and the home closed.",
+        "ru": "Двигатель машины или техники на топливе не должен работать в гараже и другом закрытом помещении, даже с открытыми дверями. Держите дверь между гаражом и домом закрытой."
       },
       "support": [
         {
@@ -247,6 +247,10 @@
         {
           "source": "cobasics",
           "passage": "Automobile"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep the door between the garage and home closed"
         }
       ]
     },

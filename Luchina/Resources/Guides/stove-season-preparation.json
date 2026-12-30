@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "fireplace.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "chimney": {
       "title": "Winter safety – Chimneys",
@@ -97,6 +97,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only. No text reproduced."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -174,8 +183,8 @@
     },
     {
       "text": {
-        "en": "If you smell gas, leave immediately without lighting anything and call from safety. Before lighting, follow the stove instructions and open the flue damper. If smoke enters the room, the chimney roars, sparks or flames come from it or an alarm sounds, leave now. Stay low in smoke. Call emergency services from outside. Stay out. In normal use keep the damper open until the fire is out and the embers are cold. After a carbon monoxide alarm stay out until a specialist corrects the cause.",
-        "ru": "При запахе газа ничего не зажигайте, сразу уходите и звоните из безопасного места. Перед растопкой следуйте инструкции к печи и откройте заслонку дымохода. Если дым идёт в комнату, гудит труба, из трубы вырываются искры или пламя либо сработал датчик, сразу уходите. В дыму двигайтесь пригнувшись. С улицы вызовите экстренную службу. Не возвращайтесь. При обычной топке не закрывайте заслонку, пока огонь не погаснет и угли не остынут. После тревоги датчика угарного газа не возвращайтесь до устранения причины специалистом."
+        "en": "If anyone feels ill, an alarm sounds, smoke enters the room, the chimney roars or sparks or flames come out, leave now. Stay low in smoke. Call emergency services from outside. Stay out. After possible carbon monoxide exposure get urgent medical advice. Wait for a specialist to correct the cause and approve entry. If you smell gas, do not light anything. Leave now. Call emergency services and the gas emergency service from safety. Do not light the stove until the gas service says it is safe.",
+        "ru": "Если кому-то плохо, сработал датчик, дым идёт в комнату, гудит труба, из неё летят искры или видно пламя, сразу уходите. В дыму двигайтесь пригнувшись. С улицы вызовите экстренную службу. Не возвращайтесь. Если вы могли надышаться угарным газом, срочно обратитесь к медикам. Дождитесь, пока специалист устранит причину и разрешит войти. При запахе газа ничего не зажигайте. Сразу уходите. Из безопасного места вызовите экстренную и аварийную газовую службы. Не топите печь без разрешения газовой службы."
       },
       "support": [
         {
@@ -201,6 +210,26 @@
         {
           "source": "coned",
           "passage": "What should I do if I smell gas?"
+        },
+        {
+          "source": "co",
+          "passage": "Urgent medical assessment and safe return"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For normal use, follow the stove instructions. Open the flue damper before lighting. Keep it open until the fire is out and the embers are cold.",
+        "ru": "При обычной топке следуйте инструкции к печи. Перед растопкой откройте заслонку дымохода. Не закрывайте её, пока огонь не погаснет и угли не остынут."
+      },
+      "support": [
+        {
+          "source": "damper",
+          "passage": "Fireplace and wood stove safety"
+        },
+        {
+          "source": "lethbridge",
+          "passage": "Smell of gas before lighting a heater"
         }
       ]
     }

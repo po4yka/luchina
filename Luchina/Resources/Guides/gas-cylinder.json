@@ -1,12 +1,12 @@
 {
   "format": 2,
   "id": "gas-cylinder",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "cylinder.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "propane": {
       "title": "What To Do If You Smell Gas",
@@ -61,6 +61,24 @@
       "published": "2026-03-01",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "odor": {
+      "title": "Important Propane Safety Information",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/important-propane-safety-information/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "firegas": {
+      "title": "GN 30: Action in the event of fire",
+      "publisher": "British Compressed Gases Association",
+      "url": "https://www.lancaster.gov.uk/assets/attach/12660/gn30.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
     }
   },
   "values": {},
@@ -79,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get everyone away immediately. No smoking, flames, switches or phones near the leak. Call emergency services from safety and ask for the fire service. Report any fire, hissing or visible gas cloud.",
-        "ru": "Сразу уведите всех подальше. Рядом с утечкой не курите, не зажигайте огонь, не трогайте выключатели и не пользуйтесь телефоном. Из безопасного места вызовите экстренные службы и попросите пожарных. Сообщите об огне, шипении или видимом облаке газа."
+        "en": "Get everyone away immediately. Do not smoke, vape, light flames or use switches, plugs, electrical devices or phones near the leak. Call emergency services from safety and ask for the fire service. Report any fire, hissing or visible gas cloud.",
+        "ru": "Сразу уведите всех подальше. Рядом с утечкой не курите, не пользуйтесь вейпом, огнём, телефоном, выключателями, розетками и электроприборами. Из безопасного места вызовите экстренные службы и попросите пожарных. Сообщите об огне, шипении или видимом облаке газа."
       },
       "support": [
         {
@@ -94,13 +112,17 @@
         {
           "source": "gassafe",
           "passage": "Fire, explosion or uncontrolled gas leak"
+        },
+        {
+          "source": "odor",
+          "passage": "If you smell gas, avoid sparks and flames"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not approach a leaking cylinder or return to operate a valve or open windows. Stay clear of flames or a visible gas cloud. Follow the fire service’s instructions.",
-        "ru": "Не приближайтесь к протекающему баллону и не возвращайтесь ради вентиля или окон. Держитесь вдали от огня и видимого облака газа. Следуйте указаниям пожарных."
+        "en": "Do not approach a leaking cylinder or return to operate a valve or open windows. Stay clear of flames or a visible gas cloud. Follow the fire service’s instructions. Do not move a hot cylinder or touch its valve. Do not start a vehicle or drive nearby.",
+        "ru": "Не приближайтесь к протекающему баллону и не возвращайтесь ради вентиля или окон. Держитесь вдали от огня и видимого облака газа. Следуйте указаниям пожарных. Не перемещайте нагретый баллон и не трогайте вентиль. Не заводите машину и не ездите рядом."
       },
       "support": [
         {
@@ -110,13 +132,21 @@
         {
           "source": "portable",
           "passage": "If there are signs of a leak"
+        },
+        {
+          "source": "firegas",
+          "passage": "Evacuate. Do not move cylinders exposed to heat."
+        },
+        {
+          "source": "gasleak",
+          "passage": "Keep vehicles and ignition sources away"
         }
       ]
     },
     {
       "text": {
-        "en": "From a safe place, also notify your gas supplier. Keep people away even if the smell fades. Wait for clearance.",
-        "ru": "Из безопасного места также сообщите поставщику газа. Не подпускайте людей, даже если запах исчез. Дождитесь разрешения служб."
+        "en": "From a safe place, also notify your gas supplier. Keep people away even if the smell fades. Wait for clearance. Report anyone ill, unconscious or still inside to the dispatcher. Do not go back to rescue them.",
+        "ru": "Из безопасного места также сообщите поставщику газа. Не подпускайте людей, даже если запах исчез. Дождитесь разрешения служб. Сообщите диспетчеру, если кому-то плохо, кто-то без сознания или остался внутри. Не возвращайтесь за ними."
       },
       "support": [
         {
@@ -126,6 +156,10 @@
         {
           "source": "portable",
           "passage": "If there are signs of a leak"
+        },
+        {
+          "source": "gassafe",
+          "passage": "Gas leak, symptoms and emergency response"
         }
       ]
     },
@@ -147,8 +181,8 @@
     },
     {
       "text": {
-        "en": "Do not go back until the fire service or gas supplier says it is safe. Do not use the cylinder, hose or appliance until a licensed gas fitter has repaired the leak and they have been checked.",
-        "ru": "Не возвращайтесь, пока пожарные или поставщик не разрешат. Не пользуйтесь баллоном, шлангом и прибором, пока газовый мастер с лицензией не устранит утечку и их не проверят."
+        "en": "After a fire, wait for the fire service to allow entry. For a leak without fire, wait for clearance from the fire service or gas supplier. Do not use the cylinder, hose or appliance until a licensed gas fitter has repaired the leak and they have been checked.",
+        "ru": "После пожара возвращайтесь только с разрешения пожарных. При утечке без пожара дождитесь разрешения пожарных или поставщика газа. Не пользуйтесь баллоном, шлангом и прибором, пока газовый мастер с лицензией не устранит утечку и их не проверят."
       },
       "support": [
         {
@@ -170,6 +204,10 @@
         {
           "source": "propane",
           "passage": "Evacuate, report, stay out and have the system checked"
+        },
+        {
+          "source": "firegas",
+          "passage": "Wait for permission to re-enter after fire"
         }
       ]
     }

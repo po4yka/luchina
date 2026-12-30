@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "building.2.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "coned": {
       "title": "Gas Leak: Frequently Asked Questions",
@@ -97,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "Move away now. If you smell gas before entering a flat, keep its door closed. Leave by a safe route. Do not use a lift or enter an area with gas. Warn others by voice. Do not smoke or use phones, electrical equipment, switches, doorbells or flames near gas.",
-        "ru": "Сразу уходите. Если пахнет газом перед входом в квартиру, не открывайте её дверь. Выходите безопасным путём. Не пользуйтесь лифтом и не входите туда, где может быть газ. Предупредите других голосом. Вблизи газа не курите, не пользуйтесь телефоном, электроприборами, выключателями, звонками и огнём."
+        "en": "Move away now. If you smell gas before entering a flat, keep its door closed. Leave by a safe route. Do not use a lift or enter an area with gas. Warn others by voice. Do not smoke or use phones, electrical equipment, switches, doorbells or flames near gas. If gas blocks your only exit, do not enter it. Alert others by voice and signal for help from a safe location.",
+        "ru": "Сразу уходите. Если пахнет газом перед входом в квартиру, не открывайте её дверь. Выходите безопасным путём. Не пользуйтесь лифтом и не входите туда, где может быть газ. Предупредите других голосом. Вблизи газа не курите, не пользуйтесь телефоном, электроприборами, выключателями, звонками и огнём. Если на единственном пути выхода газ, не идите через него. Предупредите других голосом и подайте сигнал о помощи из безопасного места."
       },
       "support": [
         {
@@ -112,6 +112,10 @@
         {
           "source": "coned",
           "passage": "What should I do if I smell gas?"
+        },
+        {
+          "source": "escape",
+          "passage": "If you cannot escape, alert others"
         }
       ]
     },
@@ -141,8 +145,8 @@
     },
     {
       "text": {
-        "en": "Call from a safe place. For danger to people, fire, explosion or an uncontrolled leak, call emergency services first. Immediately report the leak to the gas emergency service. Give the location and say who may be inside. Stay away until emergency services or the gas utility allow entry.",
-        "ru": "Звоните из безопасного места. При угрозе людям, пожаре, взрыве или неконтролируемой утечке сначала вызовите экстренную службу. Сразу сообщите об утечке в аварийную газовую службу. Назовите адрес или ориентир и скажите, кто мог остаться внутри. Не возвращайтесь без разрешения спасателей или газовой службы."
+        "en": "Call from a safe place. For danger to people, fire, explosion or an uncontrolled leak, call emergency services first. Immediately report the leak to the gas emergency service. Give the location and say who may be inside. Stay away until emergency services or the gas utility allow entry. Tell the dispatcher about dizziness, collapse or breathing problems. Stay in fresh air.",
+        "ru": "Звоните из безопасного места. При угрозе людям, пожаре, взрыве или неконтролируемой утечке сначала вызовите экстренную службу. Сразу сообщите об утечке в аварийную газовую службу. Назовите адрес или ориентир и скажите, кто мог остаться внутри. Не возвращайтесь без разрешения спасателей или газовой службы. Сообщите диспетчеру о головокружении, потере сознания или нарушениях дыхания. Оставайтесь на свежем воздухе."
       },
       "support": [
         {

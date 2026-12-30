@@ -1,5 +1,5 @@
 {
-  "content": "5ed9a93124a4ff47",
+  "content": "1324947bf6f126bd",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -421,6 +421,32 @@
         {
           "text": "Steps 1–2 — Both versions instruct users to call emergency services twice consecutively. Make the second instruction conditional on the first call not having connected, especially for spoken playback. Step 2 — Both versions place cross-card navigation before urgent medical advice. Move medical assessment and the return restriction ahead of navigation to avoid delaying care after exposure.",
           "resolution": "Made the repeat call conditional and moved medical advice before the later guide references."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "5ed9a93124a4ff47",
+      "findings": [
+        {
+          "text": "Verify the fixed appliance exception, hose and alarm evidence and disposal of ashes.",
+          "resolution": "Nidirect explicitly distinguishes a permanent, correctly installed and maintained fixture from portable fuel appliances. It covers hoses, symptoms, audible alarms and cold ashes. Step 6 names ashes and charcoal in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "5ed9a93124a4ff47",
+      "findings": [
+        {
+          "text": "Check the caravan and boat exception and the complete nidirect source.",
+          "resolution": "Nidirect explicitly distinguishes a permanent, correctly installed and maintained fixture from portable fuel appliances. It covers hoses, symptoms, audible alarms and cold ashes. Step 6 names ashes and charcoal in Russian."
         }
       ]
     }

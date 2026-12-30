@@ -1,5 +1,5 @@
 {
-  "content": "42d95d8c6ed17f20",
+  "content": "78a397b1cbf2b3da",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -426,6 +426,32 @@
         {
           "text": "Step 1 — Both versions say to leave and call from outside, although symptoms may begin outdoors beside the generator. Explicitly direct people away from exhaust into fresh air immediately, as CPSC specifies. Steps 2–3 — Generator operation precedes alarm installation and testing in both versions. Make working CO alarms a precondition for operation, consistent with CDC and CPSC guidance.",
           "resolution": "The first action covers people near exhaust outdoors. The placement step now requires working alarms before use."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "42d95d8c6ed17f20",
+      "findings": [
+        {
+          "text": "Check emergency action for powered devices, utility notification, extension cords and canopy.",
+          "resolution": "FDA directs people who depend on a device to stay alive to seek emergency services immediately and notify the utility and fire service. Step 6 specifies each cord. CPSC portgen.pdf covers the open canopy and three prongs. The two different CDC and Canadian distances must both be met."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "42d95d8c6ed17f20",
+      "findings": [
+        {
+          "text": "Clarify the cord rating, distances and the source for the powered device emergency.",
+          "resolution": "FDA directs people who depend on a device to stay alive to seek emergency services immediately and notify the utility and fire service. Step 6 specifies each cord. CPSC portgen.pdf covers the open canopy and three prongs. The two different CDC and Canadian distances must both be met."
         }
       ]
     }

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flame.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "firegas": {
       "title": "GN 30: Action in the event of fire",
@@ -52,8 +52,8 @@
   "steps": [
     {
       "text": {
-        "en": "Move well away now. Warn others as you leave. Do not approach, move the cylinder or touch the valve. Call the fire service from a safe place away from gas. Report the cylinder and its location.",
-        "ru": "Сразу отойдите подальше. По пути предупредите других. Не приближайтесь, не переносите баллон и не трогайте вентиль. Вдали от газа вызовите пожарных. Скажите, где находится баллон."
+        "en": "Move well away now. Warn others by voice as you leave. Do not try to fight the fire. Do not approach, move the cylinder or touch the valve. Call the fire service from a safe place away from gas. Report the cylinder and its location.",
+        "ru": "Сразу отойдите подальше. По пути предупредите других голосом. Не пытайтесь тушить пожар. Не приближайтесь, не переносите баллон и не трогайте вентиль. Вдали от газа вызовите пожарных. Скажите, где находится баллон."
       },
       "support": [
         {
@@ -68,8 +68,8 @@
     },
     {
       "text": {
-        "en": "Heat can make a cylinder release gas. Stay away even if flames disappear. Keep others away. Near the cylinder do not smoke, vape or use phones, switches, plugs, electrical equipment or flames.",
-        "ru": "От нагрева из баллона может выйти газ. Держитесь подальше, даже если пламя исчезло. Не подпускайте других. Рядом с баллоном не курите, не пользуйтесь вейпом, телефоном, выключателями, розетками, электроприборами и огнём."
+        "en": "Heat can make a cylinder release gas. Stay away even if flames disappear. Keep others away. Near the cylinder do not smoke, vape or use phones, switches, plugs, electrical equipment or flames. Escaping propane can ignite or explode.",
+        "ru": "От нагрева из баллона может выйти газ. Держитесь подальше, даже если пламя исчезло. Не подпускайте других. Рядом с баллоном не курите, не пользуйтесь вейпом, телефоном, выключателями, розетками, электроприборами и огнём. Вышедший пропан может загореться или взорваться."
       },
       "support": [
         {
@@ -83,6 +83,10 @@
         {
           "source": "firegas",
           "passage": "Page 43, cylinders involved in fires"
+        },
+        {
+          "source": "propane",
+          "passage": "Risk of explosion and gas release through the pressure relief valve"
         }
       ]
     },

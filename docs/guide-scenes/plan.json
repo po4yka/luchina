@@ -17,7 +17,7 @@
   },
   "carbon-monoxide-prevention": {
     "version": 1,
-    "content": "b8c979243781269d",
+    "content": "503047261ac24599",
     "steps": [
       ["equipment", "Show only a routine test of a battery alarm. Never press a button during an emergency.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
       ["decision", "Have a qualified professional install fuel appliances and service them each year.", "Text first. Preserve conditions and exceptions when reading this step alone."],
@@ -104,7 +104,7 @@
   },
   "generator-safety": {
     "version": 1,
-    "content": "42d95d8c6ed17f20",
+    "content": "78a397b1cbf2b3da",
     "steps": [
       ["decision", "If a carbon monoxide alarm sounds or anyone feels ill near the generator, get outside into fresh air away from exhaust now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["equipment", "The arrow points away from the building. Check the distances in the text. The model is not to scale.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
@@ -309,9 +309,9 @@
   },
   "wood-stove": {
     "version": 1,
-    "content": "53bf81b3d8d05ca8",
+    "content": "4c6a92cab4a231a2",
     "steps": [
-      ["decision", "An alarm or any listed symptom moves every occupant outside. Nobody goes back in. The emergency call appears in both cases and the carbon monoxide card follows.", "Compare the alarm with symptoms alone. Check the same exit and the same call, and the absence of any visible gas test."],
+      ["decision", "If a carbon monoxide alarm sounds or anyone feels ill, get everyone outside now.", "Compare the alarm with symptoms alone. Check the same exit and the same call, and the absence of any visible gas test."],
       ["home", "Smoke enters the room. Both people move outside without adjusting the stove.", "Check the start, middle and end. The phone appears only after both people leave."],
       ["home", "Each room with a combustion appliance and the hallway outside the bedrooms get an audible carbon monoxide alarm. A chimney section shows a crack as a possible smoke path and a yearly professional inspection marker.", "Add a second combustion room. Check alarm coverage in both rooms and distinguish the service interval from the alarm response."],
       ["home", "A distance band with one interval for the guide clearance starts at the stove. Curtains, furniture, books and paper move beyond its minimum edge. The extinguisher remains accessible.", "Check the nearest curtain fold and chair corner against the guide clearance from above. Locate the extinguisher without moving furniture."],
@@ -345,7 +345,7 @@
   },
   "gas-cylinder-safety": {
     "version": 1,
-    "content": "f7067ce7f746bc6d",
+    "content": "9a51f860d78fd52f",
     "steps": [
       ["decision", "For a propane alarm, gas odour, hissing, a vapour cloud, fire or a hot cylinder, move well away now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
       ["equipment", "The restraint closes around the upright cylinder. Keep the valve at the top.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
@@ -355,11 +355,12 @@
   },
   "stove-season-preparation": {
     "version": 1,
-    "content": "21bf3d6ef58f6f27",
+    "content": "c643670da808d0b7",
     "steps": [
       ["equipment", "A professional brush moves down a cold flue. Do not show access to the roof.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
       ["decision", "Keep air inlets and exhaust outlets clear.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "If you smell gas, leave immediately without lighting anything and call from safety.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "If anyone feels ill, an alarm sounds, smoke enters the room, the chimney roars or sparks or flames come out, leave now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "For normal use, follow the stove instructions.", "Text first. Preserve conditions and exceptions when reading this step alone."]
     ]
   }
 }

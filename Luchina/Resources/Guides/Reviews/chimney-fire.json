@@ -47,6 +47,32 @@
       "date": "2026-12-29",
       "content": "6046bcfa1f18a399",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6046bcfa1f18a399",
+      "findings": [
+        {
+          "text": "The service allows closing dampers if safe.",
+          "resolution": "Northamptonshire gives priority to getting out. Do not delay the exit, approach the fire or return for an optional action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6046bcfa1f18a399",
+      "findings": [
+        {
+          "text": "Explain why the guide omits optional damper handling.",
+          "resolution": "Northamptonshire gives priority to getting out. Do not delay the exit, approach the fire or return for an optional action."
+        }
+      ]
     }
   ],
   "decision": null

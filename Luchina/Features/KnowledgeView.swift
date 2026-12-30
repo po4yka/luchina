@@ -65,7 +65,7 @@ struct Guide: Identifiable {
     var exitFirst: Bool { Self.heatingGuides.contains(id) }
 
     var gasWarning: Bool {
-        ["gas-smell", "gas-cylinder", "gas-cylinder-fire", "gas-leak-outside", "gas-alarm",
+        actionWarning == nil && ["gas-smell", "gas-cylinder", "gas-cylinder-fire", "gas-leak-outside", "gas-alarm",
          "gas-appliance-fault", "gas-cylinder-safety"].contains(id)
     }
 

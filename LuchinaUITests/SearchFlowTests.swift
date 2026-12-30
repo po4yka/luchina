@@ -208,6 +208,24 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    func testGasLeakShowsOneWarningAndTheExitWithLargeText() {
+        for locale in ["ru-GE", "en-001", "en-GE", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            search(locale.hasPrefix("ru") ? "утечка газа" : "gas leak")
+            tap(any("guide.gas-smell"))
+            let warning = app.staticTexts["guide.callWarning"].firstMatch
+            let instruction = app.staticTexts["guide.instruction"].firstMatch
+            let next = app.buttons["guide.next"]
+            XCTAssertTrue(warning.appears() && instruction.appears() && next.appears(), locale)
+            XCTAssertFalse(any("guide.safeCall").exists, locale)
+            XCTAssertLessThan(instruction.frame.minY + 60, next.frame.minY, locale)
+            XCTAssertTrue(instruction.label.contains(warning.label), locale)
+            capture("Gas-leak-\(locale)")
+            app.terminate()
+        }
+    }
+
     /// The title and the scope filled the first screen.
     func testTheLargestTextShowsTheFirstStepWithoutAScroll() {
         for (locale, query) in [("ru-GE", "пожар"), ("en-GE", "fire")] {

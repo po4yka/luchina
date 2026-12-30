@@ -1,5 +1,5 @@
 {
-  "content": "4adc1398f19c234f",
+  "content": "70b2c80d407baf8e",
   "checks": [
     {
       "vendor": "Google",
@@ -89,6 +89,32 @@
         {
           "text": "Step 2 (missing evidence): The supplied passages do not explicitly establish heat-induced gas release. Provide the relevant cylinder pressure-relief or fire-exposure passage.",
           "resolution": "PERC describes pressure relief when a cylinder is exposed to heat in a vehicle."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4adc1398f19c234f",
+      "findings": [
+        {
+          "text": "Describe raising the alarm without an electrical switch.",
+          "resolution": "Warn people by voice on the way out. PERC describes release through the relief valve in heat and explosion risk. Steps 1 and 2 now state both hazards and leave firefighting to the fire service."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4adc1398f19c234f",
+      "findings": [
+        {
+          "text": "Check gas release, explosion and the prohibition against fighting the fire.",
+          "resolution": "Warn people by voice on the way out. PERC describes release through the relief valve in heat and explosion risk. Steps 1 and 2 now state both hazards and leave firefighting to the fire service."
         }
       ]
     }

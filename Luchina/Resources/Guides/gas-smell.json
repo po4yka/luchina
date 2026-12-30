@@ -1,12 +1,12 @@
 {
   "format": 2,
   "id": "gas-smell",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "wind",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "gasleak": {
       "title": "What To Do If You Smell Natural Gas",
@@ -43,6 +43,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "coned": {
+      "title": "Gas Leak: Frequently Asked Questions",
+      "publisher": "Con Edison",
+      "url": "https://www.coned.com/en/safety/energy-safety/gas-safety/gas-leak-faq",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
     }
   },
   "values": {},
@@ -104,8 +113,8 @@
     },
     {
       "text": {
-        "en": "From outside or a neighbour’s home, away from the gas, call the gas emergency service or the emergency number. For a fire, explosion or uncontrolled leak, call the emergency number.",
-        "ru": "С улицы или от соседей, подальше от газа, звоните в аварийную газовую или экстренную службу. При пожаре, взрыве или неконтролируемой утечке звоните именно в экстренную службу."
+        "en": "Call from outside, away from the gas. For a fire, explosion, strong smell, hissing or an uncontrolled leak, call emergency services first. Report any suspected leak to the gas emergency service immediately. If you cannot reach it, call emergency services.",
+        "ru": "Звоните с улицы, вдали от газа. При пожаре, взрыве, сильном запахе, шипении или неконтролируемой утечке сначала вызовите экстренную службу. О любой возможной утечке сразу сообщите в аварийную газовую службу. Если не можете с ней связаться, вызовите экстренную службу."
       },
       "support": [
         {
@@ -119,6 +128,14 @@
         {
           "source": "gassafe",
           "passage": "What to do if you smell gas or if there is a fire"
+        },
+        {
+          "source": "gasleak",
+          "passage": "Gas odours inside and outside, reporting a leak or hissing"
+        },
+        {
+          "source": "coned",
+          "passage": "Report a gas leak from safety"
         }
       ]
     },
@@ -160,8 +177,8 @@
     },
     {
       "text": {
-        "en": "Give first aid only outside, away from the gas. If someone does not respond and does not breathe normally (gasping is not breathing), call the emergency number and start CPR with “CPR for an adult” or “CPR for a child or an infant”. If they respond poorly or not at all but breathe normally, use “Unconscious but breathing”.",
-        "ru": "Первую помощь — только на улице, вдали от газа. Если человек не реагирует и не дышит нормально (судорожные вздохи не в счёт), звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, но реагирует плохо или никак, откройте карточку «Без сознания, но дышит»."
+        "en": "From safety outside, call emergency services if someone does not respond normally. Follow the dispatcher. If the person is unresponsive and not breathing normally (gasping is not normal breathing), start CPR. See “CPR for an adult” or “CPR for a child or an infant”. If they respond poorly or not at all but breathe normally, put them on their side unless you suspect an injury. If you suspect injury, do not turn them onto their side. Follow the dispatcher. See “Unconscious but breathing”.",
+        "ru": "Вдали от газа на улице вызовите экстренную службу, если человек плохо реагирует или без сознания. Слушайте диспетчера. Если человек не реагирует и не дышит нормально (судорожные вздохи не в счёт), начинайте СЛР по карточке «СЛР взрослому» или «СЛР ребёнку или младенцу». Если человек плохо реагирует или без сознания, но дышит нормально, уложите его на бок только при отсутствии признаков и подозрения на травму. При подозрении на травму не поворачивайте на бок. Слушайте диспетчера. См. «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -175,13 +192,21 @@
         {
           "source": "rcuk",
           "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position, normal breathing and the trauma exception. Cardiac arrest and dispatcher instructions."
         }
       ],
       "links": [
         "cpr-adult",
         "cpr-child",
         "recovery-position"
-      ]
+      ],
+      "speech": {
+        "en": "From safety outside, call emergency services if someone does not respond normally. Follow the dispatcher. If the person is unresponsive and not breathing normally (gasping is not normal breathing), start cardiopulmonary resuscitation. Use the instructions for an adult or for a child or infant. If they respond poorly or not at all but breathe normally, put them on their side unless you suspect an injury. If you suspect injury, do not turn them onto their side. Follow the dispatcher. See “Unconscious but breathing”.",
+        "ru": "Вдали от газа на улице вызовите экстренную службу, если человек плохо реагирует или без сознания. Слушайте диспетчера. Если человек не реагирует и не дышит нормально (судорожные вздохи не в счёт), начинайте сердечно-лёгочную реанимацию. Выберите инструкцию для взрослого или для ребёнка либо младенца. Если человек плохо реагирует или без сознания, но дышит нормально, уложите его на бок только при отсутствии признаков и подозрения на травму. При подозрении на травму не поворачивайте на бок. Слушайте диспетчера. См. «Без сознания, но дышит»."
+      }
     },
     {
       "text": {

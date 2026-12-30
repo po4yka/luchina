@@ -1,5 +1,5 @@
 {
-  "content": "b8c979243781269d",
+  "content": "503047261ac24599",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -464,6 +464,32 @@
         {
           "text": "Step 1 — Both versions omit Health Canada's explicit instruction not to search for the CO source. Include it with immediate evacuation to prevent delays. Step 7 — The gas-smell response omits Con Edison's prohibition on operating phones, electrical devices, vehicles or flames near a suspected leak. Calling from safety alone does not address these ignition hazards. Step 7 — Missing evidence. The supplied HSE and Health Canada passages do not establish soot, extinguished pilot lights or unusual flame colour as the specified warning signs. Verify the supporting passage.",
           "resolution": "Added the source search and ignition restrictions from Health Canada and Con Edison. HSE domestic FAQ gives the fault indicators."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "b8c979243781269d",
+      "findings": [
+        {
+          "text": "Check alarm tests, the garage door and the FEMA cooking distance.",
+          "resolution": "Added an audible alarm, regular tests per the manufacturer and a closed connecting door. CDC and Health Canada give different limits for openings and buildings. Both apply. FEMA page 23 names charcoal grills and camp stoves. HSE lists all four signs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "b8c979243781269d",
+      "findings": [
+        {
+          "text": "Check mixed units, alarm advice and HSE combustion signs.",
+          "resolution": "Added an audible alarm, regular tests per the manufacturer and a closed connecting door. CDC and Health Canada give different limits for openings and buildings. Both apply. FEMA page 23 names charcoal grills and camp stoves. HSE lists all four signs."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "21bf3d6ef58f6f27",
+  "content": "c643670da808d0b7",
   "checks": [
     {
       "vendor": "Google",
@@ -97,6 +97,32 @@
         {
           "text": "Step 1 — Russian only prohibits connecting another appliance to the same flue. English also prohibits existing shared use. Require checking for an existing shared flue before lighting in Russian. Step 3 — Both versions omit Lethbridge's explicit prohibition on lighting a heating appliance when gas is smelled. Place the evacuation instruction before ignition. Step 3 — The return warning gives no clearance condition after a CO alarm. Specify that a professional must correct the cause before re-entry, as Health Canada requires.",
           "resolution": "The guide now explicitly excludes a shared flue in use and lighting during a suspected leak. The return conditions apply to carbon monoxide alarms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "21bf3d6ef58f6f27",
+      "findings": [
+        {
+          "text": "Separate gas danger from lighting, add medical advice and check fuel preparation.",
+          "resolution": "Step 3 now covers exit, calls and medical advice. Step 4 is only for normal operation. Dry fuel is required. No universal storage time can confirm dryness."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "21bf3d6ef58f6f27",
+      "findings": [
+        {
+          "text": "Put illness and alarms before lighting instructions. Include urgent medical advice.",
+          "resolution": "Step 3 now covers exit, calls and medical advice. Step 4 is only for normal operation. Dry fuel is required. No universal storage time can confirm dryness."
         }
       ]
     }
