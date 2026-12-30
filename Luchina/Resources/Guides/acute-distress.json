@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "id": "acute-distress",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "person.wave.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "pfa": {
+      "title": "Psychological first aid: Guide for field workers",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789241548205",
+      "region": "001",
+      "published": "2011-10-02",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "urgent": {
+      "title": "Where to get urgent help for mental health",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "region": "GB",
+      "published": "2026-10-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "support": {
+      "title": "Helping others with mental health problems",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/every-mind-matters/supporting-others/helping-others/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Help someone in acute distress",
+    "ru": "Как помочь при остром стрессе"
+  },
+  "scope": {
+    "en": "For someone who responds to you but is very upset after a frightening event.",
+    "ru": "Если после страшного события человек откликается, но сильно потрясён."
+  },
+  "terms": {
+    "en": "acute distress severe stress crying shaking overwhelmed",
+    "ru": "острый стресс истерика плачет трясётся потрясение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check for danger before you approach. Look for obvious urgent needs. If a life is at risk or you cannot keep the person safe, call the emergency service now.",
+        "ru": "Прежде чем подойти, проверьте, нет ли опасности. Посмотрите, в чём человек явно нуждается прямо сейчас. Если есть угроза жизни или вы не можете обеспечить безопасность человека, сразу звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Look"
+        },
+        {
+          "source": "urgent",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Say your name and ask if you can help. If possible, find a safe, quiet place together.",
+        "ru": "Назовите своё имя и спросите, можно ли помочь. Если возможно, вместе найдите тихое и безопасное место."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Speak calmly. Let them tell you as much or as little as they wish. You can sit quietly with them.",
+        "ru": "Говорите спокойно. Дайте человеку рассказать столько, сколько он хочет. Можно просто посидеть рядом молча."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.1 Good communication"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask what they need most right now. Help them get it or reach a service that can help.",
+        "ru": "Спросите, что сейчас нужнее всего. Помогите это найти или связаться со службой, которая может помочь."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Link"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If they are very distressed, try to make sure they have company. Offer to help them contact someone they trust or a doctor.",
+        "ru": "Если человек сильно потрясён, постарайтесь, чтобы кто-то был рядом. Предложите помочь связаться с близким человеком или врачом."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Link"
+        },
+        {
+          "source": "support",
+          "passage": "What to do if someone needs more help"
+        }
+      ]
+    }
+  ]
+}

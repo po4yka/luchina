@@ -253,6 +253,7 @@ struct GuideLibrary {
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "missing-child", "lost-child", "missing-vulnerable-adult", "kidnapped", "ransom-demand",
         "silent-help", "weapon-threat", "child-disclosure", "abduction-attempt", "break-free", "blocked-exit", "robbery", "fight-back",

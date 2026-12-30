@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "id": "after-disaster-support",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "person.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "pfa": {
+      "title": "Psychological first aid: Guide for field workers",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789241548205",
+      "region": "001",
+      "published": "2011-10-02",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "support": {
+      "title": "Helping others with mental health problems",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/every-mind-matters/supporting-others/helping-others/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "disaster": {
+      "title": "Self-Care After Disaster Events",
+      "publisher": "VA National Center for PTSD",
+      "url": "https://www.ptsd.va.gov/disaster_events/for_everyone/selfcare_after_disaster.asp",
+      "region": "US",
+      "published": "2026-11-20",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "urgent": {
+      "title": "Where to get urgent help for mental health",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "region": "GB",
+      "published": "2026-10-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Support someone after a disaster",
+    "ru": "Поддержка после катастрофы"
+  },
+  "scope": {
+    "en": "When the immediate danger has passed and someone needs practical or emotional support.",
+    "ru": "Когда непосредственная опасность миновала и человеку нужна помощь в делах или поддержка."
+  },
+  "terms": {
+    "en": "disaster aftermath help survivor support trauma",
+    "ru": "после катастрофы стихийного бедствия поддержать пострадавшего"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check for danger before approaching. Call the emergency service now if a life is at risk, for example after an overdose or serious injury, or if you cannot keep yourself or anyone else safe. Check for urgent needs and severe distress.",
+        "ru": "Прежде чем подойти, проверьте, нет ли опасности. При угрозе жизни, например после передозировки или тяжёлой травмы, либо если не можете обеспечить безопасность себе или другим, сразу звоните в экстренную службу. Посмотрите, нужна ли срочная помощь и как сильно человек потрясён."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Look"
+        },
+        {
+          "source": "urgent",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person is very distressed, try to make sure someone stays with them. Ask what matters most today. Offer a specific task, such as getting groceries. Ask before you start.",
+        "ru": "Если человек сильно потрясён, постарайтесь, чтобы кто-то был рядом. Спросите, что важнее всего сегодня. Предложите конкретную помощь, например сходить за продуктами. Сначала получите согласие."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        },
+        {
+          "source": "support",
+          "passage": "Offer practical help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give them time. Listen if they want to talk. Do not press them to retell what happened.",
+        "ru": "Дайте человеку время. Если он хочет поговорить, выслушайте. Не настаивайте на пересказе событий."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.1 Good communication"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Seek urgent support if they cannot cope and cannot wait. If they feel unable to stay safe, call the emergency service now. Help them reach loved ones, a doctor or local services.",
+        "ru": "Если человек не справляется и не может ждать, срочно обратитесь за помощью. Если он чувствует, что не может оставаться в безопасности, сразу звоните в экстренную службу. Помогите связаться с близкими, врачом или местными службами."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Link"
+        },
+        {
+          "source": "support",
+          "passage": "What to do if someone needs more help and Get urgent support now"
+        },
+        {
+          "source": "urgent",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay in touch. Set aside time for your own rest and support too.",
+        "ru": "Оставайтесь на связи. Найдите время отдохнуть и сами обращайтесь за поддержкой."
+      },
+      "support": [
+        {
+          "source": "support",
+          "passage": "Carry on as usual and Look after yourself"
+        },
+        {
+          "source": "disaster",
+          "passage": "Stay connected with others"
+        }
+      ]
+    }
+  ]
+}
