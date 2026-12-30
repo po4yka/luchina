@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 
 extension SceneDrawing {
@@ -140,4 +139,3 @@ extension SceneDrawing {
         cylinder([0.752, 0.74, 0.092], radius: 0.081, height: 0.112, .brass, rotation: axis)
     }
 }
-#endif

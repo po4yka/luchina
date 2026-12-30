@@ -1,0 +1,98 @@
+{
+  "format": 2,
+  "id": "aircraft-emergency",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "airplane",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "fly": {
+      "title": "Flying Safe",
+      "publisher": "Federal Aviation Administration",
+      "url": "https://www.faa.gov/travelers/fly_safe",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "brace": {
+      "title": "Passenger Safety Information Briefing and Briefing Cards",
+      "publisher": "Federal Aviation Administration",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_121-24E.pdf#page=47",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "flight": {
+      "title": "Passenger Evacuations",
+      "publisher": "Federal Aviation Administration",
+      "url": "https://www.faa.gov/evacuations",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Emergency landing or aircraft evacuation",
+    "ru": "Аварийная посадка или эвакуация из самолёта"
+  },
+  "scope": {
+    "en": "For passengers. Instructions depend on the aircraft and seat.",
+    "ru": "Для пассажиров. Указания зависят от самолёта и места."
+  },
+  "terms": {
+    "en": "plane crash emergency landing aircraft exit evacuation slide",
+    "ru": "самолёт аварийная посадка эвакуация трап выход экипаж"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For an emergency landing, fasten the belt low and tight across your hips. Follow the crew and your safety card for the brace position at your seat.",
+        "ru": "При аварийной посадке туго застегните ремень низко на бёдрах. Примите защитную позу для вашего места по команде экипажа и памятке на борту."
+      },
+      "support": [
+        {
+          "source": "fly",
+          "passage": "Safety briefing and seat belts"
+        },
+        {
+          "source": "brace",
+          "passage": "Appendix D. Brace positions"
+        },
+        {
+          "source": "flight",
+          "passage": "Before takeoff and during an evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When told to evacuate, release the belt and leave all bags. Put your phone away. Follow the crew to a usable exit, which may be behind you.",
+        "ru": "По команде на эвакуацию отстегнитесь и оставьте весь багаж. Уберите телефон. По указаниям экипажа идите к доступному выходу. Он может быть позади вас."
+      },
+      "support": [
+        {
+          "source": "flight",
+          "passage": "Before takeoff and during an evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a slide, remove high heels if possible. Go feet first, legs together and arms crossed on your chest. Move well away from the aircraft and follow emergency personnel.",
+        "ru": "Перед спуском по надувному трапу по возможности снимите обувь на каблуках. Спускайтесь ногами вперёд, сведите ноги и скрестите руки на груди. Отойдите подальше от самолёта и следуйте указаниям спасателей."
+      },
+      "support": [
+        {
+          "source": "flight",
+          "passage": "Before takeoff and during an evacuation"
+        }
+      ]
+    }
+  ]
+}

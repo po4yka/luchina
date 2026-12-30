@@ -1,5 +1,5 @@
 {
-  "content": "24a13e877dfba623",
+  "content": "208041c04b9180ae",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -22,7 +22,7 @@
         },
         {
           "text": "Step 2, both, low: The card uses 10 metres for someone already near a fallen line on foot. Seattle City Light gives a minimum of 20 feet for this situation, while BC Hydro supports the more conservative 10-metre clearance. Seattle City Light says at least 20 feet away, BC Hydro says 10 metres. The card keeps the longer BC Hydro distance.",
-          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
+          "resolution": "Steps 1 to 3 use the BC Hydro clearance for people and vehicles. The shuffle follows Seattle City Light. Continuing to the larger clearance also meets the smaller minimum."
         },
         {
           "text": "Step 2, both, 2 medium, 1 low: The Russian condition and the shuffle technique were unclear.",
@@ -164,7 +164,7 @@
         },
         {
           "text": "Step 2, both, low: The card extends the shuffling distance for someone already near a fallen line from Seattle City Light's minimum of 20 feet to 33 feet. BC Hydro supports the greater distance as a general safety perimeter and explicitly requires shuffling that far after leaving a vehicle. Seattle City Light says at least 20 feet, BC Hydro says 10 metres.",
-          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
+          "resolution": "Steps 1 to 3 use the BC Hydro clearance for people and vehicles. The shuffle follows Seattle City Light. Continuing to the larger clearance also meets the smaller minimum."
         },
         {
           "text": "Step 3, en, medium: “Do not enter water” may be understood as an instruction for pedestrians only. The CDC explicitly warns against driving through standing water containing downed lines, and the Russian version makes this clear.",
@@ -188,7 +188,7 @@
         },
         {
           "text": "Step 6, both, medium: The card gives general permission to drive away safely when a line is on the car. Seattle City Light says to stay inside and call, the CDC describes continuing to drive when the line falls while driving, and BC Hydro gives the drive-away instruction under pole contact. The card does not distinguish a stationary car with a fallen line from these cases. Seattle City Light says stay inside and call, BC Hydro and CDC allow driving away.",
-          "resolution": "Follow BC Hydro. Driving clear requires a safe route, no injury and no obstruction. Otherwise stay inside except for immediate danger."
+          "resolution": "Step 6 now distinguishes an already moving car from a stopped, damaged or blocked one. CDC addresses a line falling while driving. Seattle advises staying inside. BC Hydro limits driving to a safe route and an uninjured driver."
         },
         {
           "text": "Step 6, 10, both, 2 low: The distance from both the car and the line.",
@@ -237,7 +237,7 @@
       "findings": [
         {
           "text": "Step 2, both, low: The card applies the 10-metre distance to shuffling away on foot. Seattle specifies at least 20 feet for this situation, while BC Hydro gives the larger 10-metre general exclusion distance. The card adopts the more conservative limit. Seattle City Light says at least 20 feet, BC Hydro says 10 metres.",
-          "resolution": "Both guides use the BC Hydro minimum for pedestrians and vehicles. Keep shuffling until outside that distance. This covers the shorter Seattle distance."
+          "resolution": "Steps 1 to 3 use the BC Hydro clearance for people and vehicles. The shuffle follows Seattle City Light. Continuing to the larger clearance also meets the smaller minimum."
         },
         {
           "text": "Step 5, both, high: The card says to stay away from a person who received a shock but omits the explicit minimum distance of 10 metres (33 feet) from that person. Step 1 gives distances from the line and certain vehicles only.",
@@ -255,6 +255,14 @@
       "version": 1,
       "date": "2026-12-28",
       "content": "9f792ca0584826d2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "d98bf11dd0eb233c",
       "findings": []
     },
     {

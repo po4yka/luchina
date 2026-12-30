@@ -9,7 +9,7 @@ import UIKit
         #expect(Set(groups) == Set(GuideGroup.allCases))
         #expect(groups.count == Set(groups).count)
         #expect(Set(GuideTopics.membership.keys) == Set(GuideLibrary.bundledFiles.keys))
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let app = AppLocale(language: .russian, region: "GE")
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
@@ -55,11 +55,12 @@ import UIKit
     func evacuationRoutesRespectTheCurrentLibrary(_ language: AppLanguage) throws {
         let files = GuideLibrary.bundledFiles
         let app = AppLocale(language: language, region: "GE")
-        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
         #expect(index.groups(in: .evacuationFamily) == GuideGrouping.evacuationFamily.groups)
         let location = try #require(catalog.first { $0.id == "safe-location-sharing" })
+        #expect(location.actionWarning == nil)
         #expect(location.discreet && location.callWarning?[language.rawValue]?.isEmpty == false)
         #expect(location.related(at: 0, in: app, library: library).isEmpty)
         let selection = Set(GuideGrouping.evacuationFamily.groups.flatMap { index[$0].map(\.id) })
@@ -81,7 +82,7 @@ import UIKit
             let link = try #require(source.related(at: step, in: app, library: publicOnly).first)
             #expect(link.id == target && link.title == catalog.first { $0.id == target }?.title)
             let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(target)","versions":[2]}]}"#.utf8)
-            let revoked = GuideLibrary(files: files, withdrawals: list, showHidden: true)
+            let revoked = GuideLibrary(files: files, withdrawals: list)
             #expect(!source.related(at: step, in: app, library: revoked).contains { $0.id == target })
         }
     }
@@ -89,7 +90,7 @@ import UIKit
     @Test func correctedChildSearchKeepsTheCallAvailable() throws {
         let app = AppLocale(language: .russian, region: "GE")
         let list = GuideLibrary.bundledWithdrawals
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list, showHidden: true)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
         #expect(library.withdrawals.contains("missing-child", 1))
         let corrected = try #require(library.guides.first { $0.id == "missing-child" })
         #expect(corrected.version > 1)
@@ -118,7 +119,7 @@ import UIKit
     func waterLinksStayInsideVisibleCatalog(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")
         let files = GuideLibrary.bundledFiles
-        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
         let catalog = Guide.catalog(app, library: library)
         let guides = GuideTopics(catalog)[.wash]
         #expect(guides.count == 30)
@@ -142,7 +143,7 @@ import UIKit
         #expect(Guide.destination("hygiene-without-water#wash", in: catalog)?.step == 1)
         #expect(Guide.destination("hygiene-without-water#removed", in: catalog) == nil)
         let withdrawn = Data(#"{"format":1,"withdrawn":[{"id":"safer-water","versions":[1]}]}"#.utf8)
-        let filtered = GuideLibrary(files: files, withdrawals: withdrawn, showHidden: true)
+        let filtered = GuideLibrary(files: files, withdrawals: withdrawn)
         #expect(Guide.destination("safer-water", in: Guide.catalog(app, library: filtered)) == nil)
     }
 
@@ -158,12 +159,14 @@ import UIKit
     @Test(arguments: AppLanguage.guideLanguages)
     func noticesNeverContinueIntoAnotherRestriction(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "001")
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let catalog = Guide.catalog(app, library: library)
         var place = try #require(Guide.destination("tap-water-notice", in: catalog))
         #expect(place.selecting && place.next == nil && place.previous == nil)
         #expect(place.choices == [1, 2, 6, 8])
-        place.step = 1
+        place.advance(to: 1)
+        place.advance(to: 2)
+        #expect(place.step == 1 && !place.canAdvance)
         place.jump(to: 2)
         #expect(place.step == 1)
         place.goBack()
@@ -194,8 +197,22 @@ import UIKit
     }
 }
 
+@Test(arguments: AppLanguage.allCases)
+func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
+    let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+    let app = AppLocale(language: language, region: "001")
+    let catalog = Guide.catalog(app, library: library)
+    let index = GuideTopics(catalog)
+    let ids = index.incidents.flatMap { $0.guides.map(\.id) }
+    #expect(index.incidents.count == 7)
+    #expect(ids.count == 34 && Set(ids).count == ids.count)
+    #expect(GuideTopics([]).incidents.isEmpty)
+    let subset = GuideTopics(catalog.filter { $0.id == "sinking-car" })
+    #expect(subset.incidents.flatMap { $0.guides.map(\.id) } == ["sinking-car"])
+}
+
 @Suite struct NaturalDisasterTests {
-    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
 
     @Test(arguments: AppLanguage.allCases)
     func disasterGuidesHaveAnActionAndAStage(_ language: AppLanguage) throws {
@@ -210,7 +227,13 @@ import UIKit
         #expect(Set(guides.map(\.id)) == added)
         for guide in guides {
             let scope = try #require(guide.scope)
-            #expect(guide.instruction(at: 0).hasPrefix(scope + " "))
+            if guide.id == "sinking-car" {
+                let warning = try #require(guide.actionWarning)
+                #expect(guide.instruction(at: 0).hasPrefix(warning + " " + guide.steps[0].text))
+                #expect(guide.instruction(at: 0).hasSuffix(scope))
+            } else {
+                #expect(guide.instruction(at: 0).hasPrefix(scope + " "))
+            }
             #expect(guide.instruction(at: 1) == (guide.steps[1].speech ?? guide.steps[1].text))
             #expect(GuideLibrary.urgentOrder.contains(guide.id) == (guide.urgency == .immediate))
         }
@@ -259,7 +282,7 @@ import UIKit
         let guide = try #require(Guide.catalog(app, library: library).first { $0.id == "car-in-flood" })
         let link = try #require(guide.steps[0].links.first)
         #expect(Guide.destination(link, in: Guide.catalog(app, library: library))?.guide.id == "sinking-car")
-        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles.filter { $0.key != "sinking-car" }, withdrawals: GuideLibrary.bundledWithdrawals)
         #expect(Guide.destination(link, in: Guide.catalog(app, library: hidden)) == nil)
     }
 }

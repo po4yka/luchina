@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "engine.combustion.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "carbon": {
       "title": "Carbon Monoxide Fact Sheet",
@@ -137,8 +137,8 @@
   "steps": [
     {
       "text": {
-        "en": "For a carbon monoxide alarm or suspected poisoning, get outside now. Dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search or go back until responders allow it.",
-        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите. Головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей."
+        "en": "For a carbon monoxide alarm or suspected poisoning, get outside now. Dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search or go back until responders allow it. Do not restart faulty equipment before professional service.",
+        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите. Головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей. Не запускайте неисправное оборудование до обслуживания специалистом."
       },
       "support": [
         {
@@ -184,8 +184,8 @@
     },
     {
       "text": {
-        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet.",
-        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку."
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Выбирайте генератор с автоматическим отключением при высоком уровне угарного газа."
       },
       "support": [
         {
@@ -204,8 +204,8 @@
     },
     {
       "text": {
-        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Confirm generator compatibility with the supplier. Never connect wet devices or cords. Check settings when power returns.",
-        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Уточните у поставщика совместимость с генератором. Не подключайте мокрые приборы и провода. После восстановления питания проверьте настройки."
+        "en": "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Check compatibility with the supplier. Never connect wet or damaged devices. Notify the utility and fire service about powered medical equipment.",
+        "ru": "Если от медприбора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Проверьте совместимость у поставщика. Не подключайте мокрые или повреждённые приборы. Сообщите сетевой компании и пожарной службе о медоборудовании, которому нужно питание."
       },
       "support": [
         {
@@ -219,8 +219,8 @@
     },
     {
       "text": {
-        "en": "Backfeed can kill line workers. Only a qualified electrician may install an approved transfer system to isolate building wiring from the grid. Consult the utility.",
-        "ru": "Обратная подача тока может убить ремонтников. Только квалифицированный электрик вправе установить согласованную систему переключения, отделяющую проводку здания от сети. Обратитесь в сетевую компанию."
+        "en": "Backfeed can kill line workers. Never connect to building wiring yourself. Consult the utility. A qualified electrician must install approved equipment that automatically isolates the building from the grid before backup power can feed it.",
+        "ru": "Обратная подача тока может убить ремонтника. Не подключайте резерв к проводке дома сами. Обратитесь в сетевую компанию. Квалифицированный электрик должен установить разрешённое оборудование, которое автоматически отделяет дом от сети до подачи резервного питания."
       },
       "support": [
         {
@@ -312,8 +312,8 @@
     },
     {
       "text": {
-        "en": "Check running and starting loads. Use intact heavy-duty outdoor cords rated above the total load. Check every plug contact. Keep connections dry. Protect cords from crushing in doors and windows. Follow the manual and local rules.",
-        "ru": "Сверьте рабочую и пусковую мощность. Нужен целый уличный силовой удлинитель, рассчитанный на нагрузку выше суммарной. Проверьте все контакты вилки. Сохраняйте соединения сухими. Не зажимайте кабель окнами и дверями. Соблюдайте инструкцию и местные правила."
+        "en": "Check combined running and starting power. Use intact heavy-duty outdoor cords rated above the total load. On three-prong plugs all pins must be present. Keep connections dry and protect cords from damage.",
+        "ru": "Проверьте суммарную рабочую и пусковую мощность. Используйте целые усиленные уличные удлинители с запасом по общей нагрузке. У трёхконтактной вилки нужны все контакты. Берегите соединения от воды, кабели от повреждений."
       },
       "support": [
         {

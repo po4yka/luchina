@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bolt.slash",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cpsc": {
       "title": "Portable Generator Hazards",
@@ -34,6 +34,33 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cordwarning": {
+      "title": "CPSC warns consumers to stop using male-to-male extension cords",
+      "publisher": "U.S. Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/Warnings/2022/CPSC-Warns-Consumers-to-Immediately-Stop-Using-Male-to-Male-Extension-Cords-Sold-on-Amazon-com-Due-to-Electrocution-Fire-and-Carbon-Monoxide-Poisoning-Hazards",
+      "published": "2022-09-15",
+      "checked": "2026-12-30",
+      "region": "US",
+      "license": "Facts only, in our own words."
+    },
+    "watts": {
+      "title": "What wattage generator do I need?",
+      "publisher": "Honda Power Equipment",
+      "region": "US",
+      "url": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -52,8 +79,28 @@
   "steps": [
     {
       "text": {
-        "en": "Never feed a home through a wall outlet. Never use a cable with a plug at both ends. Turning off the main breaker does not make this safe.",
-        "ru": "Никогда не подавайте питание в дом через розетку. Не используйте кабель с вилками на обоих концах. Отключение вводного автомата не делает это безопасным."
+        "en": "Never supply home wiring through a wall socket. Never use a cord with a plug at each end. Exposed pins can become live. Switching off a breaker does not make such a cord safe.",
+        "ru": "Не подавайте ток в проводку через розетку. Никогда не используйте кабель с двумя вилками. На открытых контактах может появиться напряжение. Выключенный автомат не делает такой кабель безопасным."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cordwarning",
+          "passage": "Exposed live prongs and fire risk"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A generator connected through a wall outlet can send power back to the grid, kill repair workers or neighbours and bypass household circuit protection.",
+        "ru": "Генератор, подключённый через розетку, может подать ток обратно в сеть, убить ремонтников или соседей и обойти защиту домашней проводки."
       },
       "support": [
         {
@@ -68,24 +115,8 @@
     },
     {
       "text": {
-        "en": "During an outage, current can travel back to the line and kill repair workers or neighbours. When power returns, there can be a fire.",
-        "ru": "Уже во время отключения ток может попасть в линию и убить ремонтника или соседа. При восстановлении сети возможен пожар."
-      },
-      "support": [
-        {
-          "source": "cpsc",
-          "passage": "Electrical hazards and fire hazards"
-        },
-        {
-          "source": "electric",
-          "passage": "Protect yourself from electrical hazards"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Use only the appliance outputs allowed by the instructions. Check each load and cord. Keep the source separate from home wiring.",
-        "ru": "Подключайте приборы только к предназначенным для них выходам по инструкции. Проверьте нагрузку и кабели. Не соединяйте источник с проводкой дома."
+        "en": "Use only approved appliance outlets within the combined running and starting limits. Keep portable equipment separate from home wiring. For generators use intact heavy-duty outdoor cords rated above the total load with all plug contacts present.",
+        "ru": "Используйте только штатные выходы для приборов. Проверьте суммарную рабочую и пусковую нагрузку. Не соединяйте переносной источник с проводкой дома. Для генератора нужны целые усиленные уличные удлинители с запасом по общей нагрузке и всеми контактами вилки."
       },
       "support": [
         {
@@ -95,6 +126,10 @@
         {
           "source": "station",
           "passage": "Safety instructions, specifications and powering appliances"
+        },
+        {
+          "source": "watts",
+          "passage": "Running and starting loads"
         }
       ],
       "links": [
@@ -103,8 +138,8 @@
     },
     {
       "text": {
-        "en": "For home wiring, ask the utility and a qualified electrician about approved transfer equipment and local rules. Do not build or install it yourself.",
-        "ru": "Для питания проводки обратитесь в сетевую компанию и к квалифицированному электрику. Нужны допущенное переключающее оборудование и соблюдение местных правил. Не собирайте и не устанавливайте его сами."
+        "en": "Backfeed can kill line workers. Never connect to building wiring yourself. Consult the utility. A qualified electrician must install approved equipment that automatically isolates the building from the grid before backup power can feed it.",
+        "ru": "Обратная подача тока может убить ремонтника. Не подключайте резерв к проводке дома сами. Обратитесь в сетевую компанию. Квалифицированный электрик должен установить разрешённое оборудование, которое автоматически отделяет дом от сети до подачи резервного питания."
       },
       "support": [
         {
@@ -114,6 +149,10 @@
         {
           "source": "cpsc",
           "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
         }
       ]
     }

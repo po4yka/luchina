@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bolt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "canada": {
       "title": "Power outages",
@@ -79,6 +79,24 @@
       "published": "2026-03-25",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwslightin": {
+      "title": "Lightning Indoors",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-indoors",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -97,8 +115,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke or fire, leave, call outside and stay out. If trapped, close the door and call now. For sparks, damaged wires or a burning smell without fire, switch off immediately only at a safe, dry, intact panel with dry hands and footing. Never approach a hot or arcing panel. Wait for an electrician’s clearance.",
-        "ru": "При дыме или огне выйдите, звоните снаружи и не возвращайтесь. Если выход отрезан, закройте дверь и звоните сразу. При искрах, повреждении проводки или запахе гари без огня сразу отключите ввод, только если щиток сухой и исправный, руки и пол сухие и это безопасно. Не подходите к горячему или искрящему щитку. Дождитесь разрешения электрика."
+        "en": "For smoke, fire or suspected gas, leave and call outside. Stay out. If trapped by fire, close the door and call now. For sparks or a burning smell without fire or gas, switch off mains only if safe and dry. Stay back in a storm or if the panel is hot, wet, noisy or sparking. Get help.",
+        "ru": "При дыме, пожаре или подозрении на газ выйдите, вызовите помощь снаружи и не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. При искрах или запахе гари без огня и газа отключите ввод, только если безопасно и сухо. При грозе, нагреве, намокании, шуме или искрении щитка отойдите и вызовите помощь."
       },
       "support": [
         {
@@ -112,6 +130,14 @@
         {
           "source": "escape",
           "passage": "Escape plan and what to do if there is a fire"
+        },
+        {
+          "source": "gasleak",
+          "passage": "Avoid switches and phones"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Stay away from electrical equipment"
         }
       ],
       "links": [
@@ -121,8 +147,8 @@
     },
     {
       "text": {
-        "en": "If life support is at risk call emergency services now. Do not connect a wet or damaged device, cord or battery. After flooding wait for a professional inspection. Once safe, check operation and prescribed settings. They can reset.",
-        "ru": "При угрозе жизни из-за отказа прибора сразу вызовите экстренную службу. Не подключайте мокрые или повреждённые приборы, шнуры и батареи. После затопления дождитесь проверки специалистом. Когда безопасно, проверьте работу и назначенные настройки. Они могут сброситься."
+        "en": "If life support is at risk, call emergency services immediately, even on backup. Never connect a wet or damaged device, battery or cord. After flooding wait for professional clearance before reconnecting. Check medical device settings when safe.",
+        "ru": "При угрозе жизнеобеспечению сразу вызовите экстренную службу, даже при работающем резерве. Не подключайте мокрые или повреждённые приборы, батареи и шнуры. После затопления подключайтесь только с разрешения специалиста. Когда безопасно, проверьте настройки медприборов."
       },
       "support": [
         {
@@ -140,8 +166,8 @@
     },
     {
       "text": {
-        "en": "After flooding, wait for an electrician’s inspection even if everything looks dry. Report flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.",
-        "ru": "После затопления дождитесь проверки электрика, даже если всё выглядит сухим. При мерцании оставьте приборы выключенными и сообщите о проблеме. Когда безопасно, убедитесь, что плиты и обогреватели выключены. Подключайте нужные приборы по очереди. Проверьте настройки медтехники."
+        "en": "After flooding, wait for an electrician’s inspection even if everything looks dry. Report flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings. Reconnect only after full drying and professional clearance.",
+        "ru": "После затопления дождитесь проверки электрика, даже если всё выглядит сухим. При мерцании оставьте приборы выключенными и сообщите о проблеме. Когда безопасно, убедитесь, что плиты и обогреватели выключены. Подключайте нужные приборы по очереди. Проверьте настройки медтехники. После затопления подключайте только после полной просушки и с разрешения электрика."
       },
       "support": [
         {
@@ -168,8 +194,8 @@
     },
     {
       "text": {
-        "en": "Check food temperatures and medicine storage. Recharge undamaged backup batteries as instructed. Record what ran out.",
-        "ru": "Проверьте температуру продуктов и условия хранения лекарств. Зарядите исправные резервные батареи по инструкции. Запишите, чего не хватило."
+        "en": "Check food temperatures and medicine storage. Recharge undamaged backup batteries as instructed. Record what ran out. Discard uncertain food. Never taste to check.",
+        "ru": "Проверьте температуру продуктов и условия хранения лекарств. Зарядите исправные резервные батареи по инструкции. Запишите, чего не хватило. Сомнительную еду выбросьте. Не пробуйте её для проверки."
       },
       "support": [
         {

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "powerplug.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "canada": {
       "title": "Power outages",
@@ -43,9 +43,25 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
+    }
+  },
   "title": {
     "en": "Medical equipment without power",
     "ru": "Медицинский прибор остался без питания"
@@ -73,8 +89,8 @@
     },
     {
       "text": {
-        "en": "If life depends on the device, call emergency services immediately, even on backup. Near oxygen use battery lights only. Avoid wet circuits and exposed wires. Check the manual or ask the supplier before using backup power. If the device, cord or battery is wet or damaged, do not connect. Ask for urgent help to reach care if needed.",
-        "ru": "Если от прибора зависит жизнь, сразу вызовите экстренную службу, даже при работающем резерве. Рядом с кислородом используйте только фонари на батарейках. Не подходите к мокрой проводке и оголённым проводам. Проверьте совместимость резерва по инструкции или у поставщика. Если прибор, шнур или батарея намокли или повреждены, не подключайте их. При необходимости срочно запросите помощь с перевозкой к месту лечения."
+        "en": "If life depends on the device, call emergency services immediately, even on backup. Near oxygen use battery lights only. Avoid wet or damaged devices, cords and batteries. Check the manual or supplier before using backup power. If needed, request urgent transport to care.",
+        "ru": "Если от прибора зависит жизнь, сразу вызовите экстренную службу, даже при работающем резерве. Рядом с кислородом используйте только фонари на батарейках. Не трогайте мокрые или повреждённые приборы, шнуры и батареи. Проверьте совместимость резерва по инструкции или у поставщика. При необходимости срочно запросите перевозку к месту лечения."
       },
       "support": [
         {
@@ -89,24 +105,31 @@
           "source": "wet",
           "passage": "Switching off the supply, signs of damage and inspection"
         }
+      ],
+      "links": [
+        "generator-safety"
       ]
     },
     {
       "text": {
-        "en": "Where oxygen is in use, use only battery lights: no flames.",
-        "ru": "Где используют кислород, только фонари на батарейках: никакого огня."
+        "en": "Oxygen in use? No flames. Use battery lights. Never run a portable fuel generator indoors or in a garage. Keep it outside, at least {away} metres from buildings with exhaust away from openings.",
+        "ru": "Используете кислород? Исключите открытый огонь. Нужны фонари на батарейках. Никогда не запускайте топливный генератор в помещении или гараже. Ставьте его на улице минимум в {away} м от зданий, выхлопом от окон, дверей и вентиляции."
       },
       "support": [
         {
           "source": "devices",
           "passage": "General Safety"
+        },
+        {
+          "source": "cohome",
+          "passage": "Portable generators and exhaust vents"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay away from wet circuits and exposed wires. If circuits are wet, switch off mains power only if safe from a dry place at a dry panel. Otherwise stay away and ask an electrician. Do not restore power after flooding until an electrician clears it. Keep wet or damaged equipment disconnected and request a replacement.",
-        "ru": "Не подходите к мокрой проводке и оголённым проводам. Если проводка намокла, отключите ввод только если это безопасно, с сухого места у сухого щитка. Иначе не приближайтесь и вызовите электрика. После затопления не включайте питание без разрешения электрика. Не подключайте мокрое или повреждённое оборудование. Запросите замену."
+        "en": "If life support is at risk, call emergency services now. Report wet equipment. Stay away from water, wet circuits, damaged plugs and exposed wires. Do not touch a panel with wet hands or from wet ground, or if hot or sparking. Ask an electrician to isolate the supply safely. Request a replacement device.",
+        "ru": "При угрозе работе жизнеобеспечения сразу вызовите экстренную службу. Сообщите о намокшем оборудовании. Не приближайтесь к воде, мокрой проводке, повреждённым вилкам и оголённым проводам. Не трогайте щиток мокрыми руками, с мокрого пола, при нагреве или искрении. Поручите электрику безопасно отключить ввод. Запросите замену прибора."
       },
       "support": [
         {
@@ -116,6 +139,10 @@
         {
           "source": "wet",
           "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
         }
       ],
       "links": [
@@ -124,8 +151,8 @@
     },
     {
       "text": {
-        "en": "If the device needs water, ask your care team which water is safe before use. Do not assume drinking water meets a medical device’s requirements.",
-        "ru": "Если прибору нужна вода, до применения уточните у медиков, какая вода безопасна. Не считайте питьевую воду заведомо пригодной для медицинского прибора."
+        "en": "Do not use contaminated water to operate, clean or maintain a device. Follow water alerts. Confirm the required water quality with the care team or manufacturer. If safe water is unavailable for essential treatment, seek urgent medical help.",
+        "ru": "Не используйте загрязнённую воду для работы, очистки или обслуживания прибора. Следите за предупреждениями о воде. Уточните требования к воде у медработника или производителя. Если для необходимого лечения нет безопасной воды, срочно обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -136,8 +163,8 @@
     },
     {
       "text": {
-        "en": "Before an outage, plan backup power and transport with the care team and supplier. Notify the utility and fire department about the device via routine contacts. Save these contacts.",
-        "ru": "До отключения обсудите с медиками и поставщиком резервное питание и транспорт. Сообщите сетевой компании и пожарной службе о приборе по неэкстренным каналам. Сохраните контакты."
+        "en": "Plan backup power, a care facility and transport with your care team and supplier. Save their numbers. Notify the electricity company and fire service about equipment that needs power. Use non-emergency contacts for planning.",
+        "ru": "Заранее согласуйте с медработниками и поставщиком резервное питание, место лечения и транспорт. Запишите их номера. Сообщите сетевой компании и пожарной службе о приборах, которым нужно питание. Для планирования используйте обычные, не экстренные номера."
       },
       "support": [
         {
@@ -156,8 +183,8 @@
     },
     {
       "text": {
-        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. After flooding, wait for electrical clearance. When power returns, check the settings against your care plan. They can reset. If unsure, get immediate help from your care team.",
-        "ru": "После затопления дождитесь разрешения электрика. Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. После восстановления питания сверьте настройки с планом лечения. Они могли сброситься. При сомнениях сразу обратитесь к лечащей команде."
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. After flooding reconnect to mains only when an electrician confirms safety. When power returns, check for reset settings against your care plan. If unsure, get immediate help from your care team.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. После затопления подключайтесь к сети только с разрешения электрика. Когда питание восстановится, сверьте настройки с планом лечения. Они могут сброситься. При сомнениях срочно свяжитесь с медработником."
       },
       "support": [
         {

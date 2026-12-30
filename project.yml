@@ -30,6 +30,8 @@ packages:
     path: Packages/RouteLibrary
   LanguageLibrary:
     path: Packages/LanguageLibrary
+  MLXLibrary:
+    path: Packages/MLXLibrary
 targets:
   Luchina:
     type: application
@@ -60,6 +62,7 @@ targets:
       - package: RouteLibrary
       - package: LanguageLibrary
         product: LiteRTLM
+      - package: MLXLibrary
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
@@ -67,6 +70,8 @@ targets:
         SWIFT_OBJC_BRIDGING_HEADER: Luchina/Data/Books/Books-Bridging.h
         # The build adds the other keys. A list of Bonjour services has no build setting.
         INFOPLIST_FILE: Luchina/Info.plist
+        # A language model for MLX needs more memory than iOS gives an app without this permission, see docs/MODELS.md.
+        CODE_SIGN_ENTITLEMENTS: Luchina/Luchina.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: Luchina
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Exchange statuses, messages and the plan with trusted iPhones nearby.
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find iPhones nearby to exchange statuses, messages, the plan, files and books without internet.

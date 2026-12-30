@@ -16,11 +16,11 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
-The search reads only the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index, so the app shows neither its title nor a count.
+The search reads only the guides that the user can open. The title and the text of a withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
-In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.
+In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong.
 
-[SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
+[SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The index reads each word of `names` alone. Thus `names` must contain only words that tell the subject, and not a sentence: with “i lost my parents”, the word “lost” also selected this guide for “lost consciousness”. Put a sentence in `exact`. If only two or three words together tell the subject, write them as one word, for example `caughtinavalanche`. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
 
 The keys with the prefix `call.` are subjects that have no guide: `call.birth` and `call.suicide`. A text about them gives the emergency call first and not a guide with a similar word. If the region has no number to call, the search gives no guide. Such a key is not a guide, so it is not in the list of guides, in the review records or in the number of guides. When a guide for the subject exists, move its words to the key of the guide and remove the `call.` key.
 
@@ -48,7 +48,8 @@ An exact match selects the same guide in the list, in question suggestions and i
 - Two words that together are a word of a title or a name count as this word. Thus "heat stroke" finds the guide for heatstroke, and "stroke" finds the guide for a stroke.
 - The last part of a compound word has the value of a spelling error. Thus "кровотечение" is stronger than "течение".
 - A rare word has more weight than a frequent one. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
-- A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them.
+- A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them. If only the text of its steps has the words, the result must have more than half of all words. Thus “concert tickets” does not find a guide that tells about bus tickets.
+- In the text of a guide, two forms of a word must have more equal letters than in a name. Thus “recette” does not find “recede”.
 
 The index has no files. The app makes it when the list of guides opens, and again when the language or the set of guides changes. Thus the first letter does not wait for it.
 
@@ -119,5 +120,5 @@ The search adds 67 KB to the Luchina core. The project linked the release core f
 | Check | Content |
 | --- | --- |
 | Rust tests in [search.rs](../Core/src/search.rs) | Order, spelling errors, word forms, writing systems and random input |
-| [Search tests](../LuchinaTests/SearchTests.swift) | The control set in nine languages, hidden guides, the plan after a lock, and damaged or missing sources |
+| [Search tests](../LuchinaTests/SearchTests.swift) | The control set in nine languages, withdrawn guides, the plan after a lock, and damaged or missing sources |
 | [Search UI tests](../LuchinaUITests/SearchFlowTests.swift) | All public sources with a locked plan, a private record that disappears after a lock, a closed keyboard above an open guide, and the first step with the largest text |

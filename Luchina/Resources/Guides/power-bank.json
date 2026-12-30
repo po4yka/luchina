@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "battery.100",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "canada": {
       "title": "Power outages",
@@ -52,6 +52,15 @@
       "published": "2026-12-26",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke, flames, swelling, leaks, unusual heat or odour, hissing or popping, get out. Warn others. Do not approach or pick up the device. Call emergency services from outside. Stay out and do not recharge it.",
-        "ru": "При дыме, огне, вздутии, течи, необычном нагреве или запахе, шипении либо хлопках выйдите. Предупредите окружающих. Не подходите к устройству и не берите его в руки. Снаружи вызовите экстренную службу. Не возвращайтесь и не заряжайте устройство."
+        "en": "For smoke, flames, extreme heat, swelling, leaks, unusual odour, hissing, cracking or popping, warn others and get out. Call emergency services outside. Stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery.",
+        "ru": "При дыме, огне, сильном нагреве, вздутии, течи, необычном запахе, шипении, треске или хлопках предупредите других и выйдите. Снаружи вызовите экстренную службу. Не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. Не приближайтесь к горящей батарее, не переносите и не тушите её."
       },
       "support": [
         {
@@ -81,6 +90,10 @@
         {
           "source": "signs",
           "passage": "If you notice any of these warning signs"
+        },
+        {
+          "source": "escape",
+          "passage": "Leaving a fire, smoke, trapped occupants and missing people"
         }
       ],
       "links": [
@@ -89,8 +102,8 @@
     },
     {
       "text": {
-        "en": "Never cover the charger or battery. Use an intact cable and a charger approved for the device. Charge on a hard, uncovered surface away from exits, bedding, water and heat.",
-        "ru": "Не накрывайте зарядное устройство и батарею. Используйте целый кабель и одобренную для устройства зарядку. Заряжайте на твёрдой открытой поверхности вдали от выходов, постели, воды и тепла."
+        "en": "Never cover the charger or battery. Use an intact cable and a charger approved for the device. Charge on a hard, uncovered surface away from exits, bedding, water and heat. Stay awake and nearby. Keep combustibles away. Unplug after charging.",
+        "ru": "Не накрывайте зарядное устройство и батарею. Используйте целый кабель и одобренную для устройства зарядку. Заряжайте на твёрдой открытой поверхности вдали от выходов, постели, воды и тепла. Не спите и оставайтесь рядом. Уберите горючие предметы. После зарядки отключите устройство."
       },
       "support": [
         {
@@ -105,8 +118,8 @@
     },
     {
       "text": {
-        "en": "Stay awake and nearby. Disconnect after charging. Store away from sunlight and heat within the temperature limits in the manual.",
-        "ru": "Не засыпайте и оставайтесь рядом. После зарядки отключите питание. Храните вдали от солнца и тепла в пределах температур из инструкции."
+        "en": "If charging is unusually slow or incomplete, stop use. Switch off and unplug only if safe, without approaching danger. Do not open, repair, reuse or recharge a suspect battery.",
+        "ru": "Если зарядка необычно медленная или неполная, прекратите использование. Выключите устройство и отсоедините зарядку, только если это безопасно и не нужно приближаться к опасности. Не вскрывайте, не ремонтируйте, не используйте и не заряжайте подозрительную батарею."
       },
       "support": [
         {
@@ -116,6 +129,10 @@
         {
           "source": "lithium",
           "passage": "Warning signs, storage and charging"
+        },
+        {
+          "source": "signs",
+          "passage": "Warning signs and what to do if a battery fails"
         }
       ]
     },

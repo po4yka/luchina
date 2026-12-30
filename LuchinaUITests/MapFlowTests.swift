@@ -21,7 +21,7 @@ final class MapFlowTests: XCTestCase {
             server.publish(TestPackage(id: "images.andorra", type: "images", files: ["images.pmtiles": try sample("andorra-images", "pmtiles")],
                                        changes: ["attribution": "Contains modified Copernicus Sentinel data 2026", "published": "2026-06-30"]))
         }
-        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-showHiddenGuides", "-simulateSensors", sensors,
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-simulateSensors", sensors,
                                "-packageTest", "ui-" + UUID().uuidString.lowercased(),
                                "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\"",
                                // A stopped run can leave the images on.

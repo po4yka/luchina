@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.case",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "daily": {
       "title": "HUMULIN N prescribing information",
@@ -63,6 +63,12 @@
       "unit": "hour",
       "source": "insulin",
       "quote": "should be thrown away after 48 hours"
+    },
+    "weeks": {
+      "amount": 2,
+      "unit": "week",
+      "source": "insulin",
+      "quote": "should be thrown away within two weeks"
     }
   },
   "title": {
@@ -80,8 +86,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the pump stops or you have no usable insulin, seek urgent medical help now. For immediate danger call emergency services. Do not change products or doses on your own.",
-        "ru": "Если помпа остановилась или нет пригодного инсулина, срочно получите медицинскую помощь. При угрозе жизни вызовите экстренную службу. Не меняйте препарат или дозу самостоятельно."
+        "en": "If life depends on the pump and it stops, call emergency services now. For any pump failure or lack of usable insulin, get urgent medical help. Monitor blood glucose closely. Get medical advice before changing products or doses.",
+        "ru": "Если от помпы зависит жизнь и она остановилась, немедленно вызовите экстренную службу. При любом отказе помпы или отсутствии пригодного инсулина срочно обратитесь за медицинской помощью. Внимательно следите за сахаром крови. Изменение препарата или дозы согласуйте с врачом."
       },
       "support": [
         {
@@ -96,8 +102,8 @@
     },
     {
       "text": {
-        "en": "Check the specific label for each vial, cartridge or pen. Record all time outside refrigeration, including before first use. Opening does not restart the total storage period. Ask a pharmacist about diluted or transferred insulin.",
-        "ru": "Проверьте инструкцию к конкретному флакону, картриджу или ручке. Запишите всё время без охлаждения, включая период до начала использования. Вскрытие не обнуляет общий срок. Для разведённого или перелитого инсулина уточните срок у фармацевта."
+        "en": "Check each label. Some products tolerate time outside the fridge. Record time since removal and opening. For diluted insulin or insulin removed from its original vial, discard within {weeks} weeks or sooner if required. Follow the specific pump rules below.",
+        "ru": "Сверьтесь с этикеткой. Некоторые препараты можно временно хранить вне холодильника. Запишите время извлечения и вскрытия. Разведённый или извлечённый из исходного флакона инсулин выбросьте не позднее чем через {weeks} недели или раньше, если требует инструкция. Для помпы см. отдельные правила ниже."
       },
       "support": [
         {
@@ -112,8 +118,8 @@
     },
     {
       "text": {
-        "en": "Outside a pump, protect insulin from heat, sunlight and direct ice contact. Never use frozen insulin. Extreme heat or cold can reduce effectiveness. Get urgent advice if no replacement is available. Discard affected vials once properly stored insulin is available.",
-        "ru": "Вне помпы берегите инсулин от жары, солнца и прямого контакта со льдом. Не применяйте замёрзший инсулин. Сильная жара или холод могут снизить эффективность. Если замены нет, срочно обратитесь за медицинской помощью. Когда получите правильно хранившийся инсулин, выбросьте пострадавшие флаконы."
+        "en": "Never use insulin that has frozen, even after thawing. Avoid ice contact, heat and sunlight. Heat can reduce potency. If only heat-exposed injectable insulin is available, get urgent medical advice. In an emergency you may still need it. Replace it as soon as properly stored insulin is available.",
+        "ru": "Никогда не используйте замёрзший инсулин, даже после оттаивания. Берегите от контакта со льдом, жары и солнца. Нагрев снижает эффективность. Если для инъекций остался только перегретый инсулин, срочно обратитесь за медицинской консультацией. В экстренной ситуации он может понадобиться. Замените его при первой возможности."
       },
       "support": [
         {
@@ -124,8 +130,8 @@
     },
     {
       "text": {
-        "en": "For a pump, follow the exact insulin label and pump instructions. Unless they specify otherwise, discard insulin in the infusion set after {set} hours of use. Reservoir and tubing limits can differ. Count from filling or fitting, not from the outage.",
-        "ru": "Для помпы следуйте инструкциям к конкретному инсулину и помпе. Если иного не указано, через {set} часов использования выбросьте инсулин из инфузионного набора. У резервуара и трубки сроки могут отличаться. Отсчёт идёт от заполнения или установки, а не от отключения света."
+        "en": "Follow the specific insulin and pump instructions. Unless they specify otherwise, discard insulin in the pump infusion set after {set} hours of use. The reservoir and tubing can have different limits. An outage does not restart these limits.",
+        "ru": "Следуйте инструкциям к конкретному инсулину и помпе. Если иного не указано, через {set} часов использования выбросьте инсулин из инфузионного набора. У резервуара и трубки сроки могут отличаться. Отключение света не обнуляет эти сроки."
       },
       "support": [
         {

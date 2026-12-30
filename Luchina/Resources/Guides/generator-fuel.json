@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "fuelpump",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "canada": {
       "title": "Power outages",
@@ -52,6 +52,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "fuelmanual": {
+      "title": "iQ3500 portable generator owner’s manual",
+      "publisher": "Generac",
+      "url": "https://www.generac.com/globalassets/products/residential/portable-generators/owners-manual/7127-iq3500-portable-generator-owners-manual.pdf",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "region": "US",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -86,8 +95,8 @@
     },
     {
       "text": {
-        "en": "Refuel outdoors only. Stop the engine and let it cool first. Keep flames, cigarettes and sparks away.",
-        "ru": "Заправляйте только на улице. Сначала остановите двигатель и дайте ему остыть. Исключите открытый огонь, курение и искры."
+        "en": "Refuel outdoors only. Stop the engine and let it cool first. Keep flames, cigarettes and sparks away. Keep the generator away from buildings and openings.",
+        "ru": "Заправляйте только на улице. Сначала остановите двигатель и дайте ему остыть. Исключите открытый огонь, курение и искры. Держите генератор вдали от зданий, окон, дверей и вентиляции."
       },
       "support": [
         {
@@ -116,13 +125,17 @@
         {
           "source": "fires",
           "passage": "Home Fires"
+        },
+        {
+          "source": "fuelmanual",
+          "passage": "Adding fuel, allow spilled fuel to evaporate before starting"
         }
       ]
     },
     {
       "text": {
-        "en": "Plan fuel for the intended load using the manual. Do not count on refuelling during an outage. Check local limits before storing fuel.",
-        "ru": "Оцените запас по расходу из инструкции для нужной нагрузки. Не рассчитывайте на работающую заправку при отключении. До хранения проверьте местные ограничения."
+        "en": "Check your manual for fuel use at the planned load. Do not assume filling stations will work during an outage. Check local storage limits before buying fuel.",
+        "ru": "Узнайте по инструкции расход топлива при планируемой нагрузке. Во время отключения заправочные станции могут не работать. До покупки проверьте местные ограничения на хранение топлива."
       },
       "support": [
         {

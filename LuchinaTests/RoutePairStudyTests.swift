@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -147,7 +146,10 @@ import Testing
                 let child = try #require(centers(p, V3(0.29, 0.406, 0.342) * 0.682).first)
                 #expect(child.x < -1.5)
                 #expect(centers(p, lid) == centers(rest, lid))
-                #expect(p.contains { $0.tint == .gold && $0.visible } == (variant && i >= 8))
+                let flames = p.filter { $0.visible && $0.tint == .blue && $0.size.x == 0.123 }
+                #expect(flames.count == (variant && i >= 11 ? 0 : 8))
+                let smoke = p.filter { $0.visible && $0.shape == .ball && $0.tint == .slate && $0.center.x > 0.8 }
+                #expect(smoke.count == (variant && (6 ... 19).contains(i) ? 5 : 0))
             }
         }
     }
@@ -201,4 +203,3 @@ import Testing
         }
     }
 }
-#endif

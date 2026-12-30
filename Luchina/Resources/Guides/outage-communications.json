@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "antenna.radiowaves.left.and.right",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "canada": {
       "title": "Power outages",
@@ -93,8 +93,8 @@
     },
     {
       "text": {
-        "en": "Even with home backup, the provider or a mobile tower can lose power. Keep a charged phone, a power bank, a battery radio and important numbers on paper.",
-        "ru": "Даже при резервном питании дома связь может пропасть, если обесточена сеть провайдера или вышка сотовой связи. Держите заряженный телефон, пауэрбанк, радио на батарейках и важные номера на бумаге."
+        "en": "Even with home backup, the provider or a mobile tower can lose power. Keep a charged phone, a power bank, a battery radio and important numbers on paper. Limit phone use and turn on power saving.",
+        "ru": "Даже при резервном питании дома связь может пропасть, если обесточена сеть провайдера или вышка сотовой связи. Держите заряженный телефон, пауэрбанк, радио на батарейках и важные номера на бумаге. Ограничьте использование телефона и включите энергосбережение."
       },
       "support": [
         {
@@ -108,6 +108,10 @@
         {
           "source": "powercut",
           "passage": "Loss of mobile signal when a mast loses power"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
         }
       ]
     },

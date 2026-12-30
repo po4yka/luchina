@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -9,11 +8,14 @@ private let frontAirway = V3(0, 0, 1)
 /// The torso trainers pivot at the pelvis. Keep the hands in the same frame as the landmarks.
 private struct AirwayTorso {
     let hip: V3
-    let frame: simd_quatf
+    let yaw: Float
+    let facing, frame: simd_quatf
 
     init(_ hip: V3, lean: Float, yaw: Float = 0) {
         self.hip = hip
-        frame = simd_quatf(angle: yaw, axis: uprightAirway) * simd_quatf(angle: lean, axis: acrossAirway)
+        self.yaw = yaw
+        facing = simd_quatf(angle: yaw, axis: uprightAirway)
+        frame = facing * simd_quatf(angle: lean, axis: acrossAirway)
     }
 
     func point(_ x: Float, _ y: Float, _ z: Float) -> V3 {
@@ -68,11 +70,16 @@ extension SceneDrawing {
         let reach = phase(t, 0.01, 0.23)
         let lean = phase(t, 0.26, 0.64)
         let touch = phase(t, 0.63, 0.85) - phase(t, 0.89, 1)
-        let body = AirwayTorso([0, 0.22, 0], lean: 0.14 + 0.75 * lean)
-        let helper = AirwayTorso([-0.736, 0.22, 0.143], lean: 0.18 + 0.125 * lean, yaw: .pi / 2)
-        airwayPlatform(center: [-0.335, 0, 0.171], width: 1.566, depth: 1.249)
-        airwayTrainer(body, helper: false)
-        airwayTrainer(helper, helper: true)
+        let body = AirwayTorso([0, 1.25, 0], lean: 0.14 + 0.75 * lean)
+        let helper = AirwayTorso([-0.736, 1.25, 0.143], lean: 0.18 + 0.125 * lean, yaw: .pi / 2)
+        airwayPlatform(center: [-0.42, 0, 0.12], width: 1.8, depth: 1.25)
+        airwayTrainer(body, helper: false, onePieceFace: true)
+        for side: Float in [-1, 1] { airwayLeg(body, side: side, step: 0.1) }
+        asHelper { d in
+            d.airwayTrainer(helper, helper: true, onePieceFace: true)
+            // One foot is in front of the other. The base is wide in the direction of the lean.
+            for side: Float in [-1, 1] { d.airwayLeg(helper, side: side, step: side > 0 ? -0.26 : 0.15) }
+        }
         let lateral = body.frame.act(acrossAirway)
         let normal = body.frame.act(frontAirway)
         let landmark = body.point(0, 0.54, -0.206)
@@ -87,8 +94,10 @@ extension SceneDrawing {
             let sign: Float = front ? 1 : -1
             let wrist = (front ? support : back) - lateral * 0.049
             let shoulder = helper.point(-sign * 0.291, 0.64, 0)
-            airwayArm(shoulder, wrist, pole: [0, front ? -0.7 : 0.38, sign])
-            fingers(wrist: wrist, forward: lateral, palm: -sign * normal, side: -sign, flex: 0.125)
+            asHelper { d in
+                d.airwayArm(shoulder, wrist, pole: [0, front ? -0.7 : 0.38, sign])
+                d.fingers(wrist: wrist, forward: lateral, palm: -sign * normal, side: -sign, flex: 0.125)
+            }
         }
     }
 
@@ -160,7 +169,7 @@ extension SceneDrawing {
         let normal = frame.act(frontAirway)
         let side = frame.act(acrossAirway)
         // The radius of the elliptical jacket along the floor normal changes during the turn.
-        let clearance = simd_length(V3(0.3155 * sin(angle), 0.2095 * cos(angle), 0))
+        let clearance = simd_length(V3(AdultFigure.jacket / 2 * sin(angle), 0.2095 * cos(angle), 0))
         let hip = V3(0.46, clearance + 0.001, -0.205 * sin(angle))
         let head = hip - acrossAirway * 0.947
         box([0, -0.036, -0.12], [1.739, 0.072, 1.381], .fabric, radius: 0.03)
@@ -200,12 +209,12 @@ private extension SceneDrawing {
         contact(center, width: width + 0.15, depth: depth + 0.16)
     }
 
-    mutating func airwayTrainer(_ trainer: AirwayTorso, helper: Bool) {
+    mutating func airwayTrainer(_ trainer: AirwayTorso, helper: Bool, onePieceFace: Bool = false) {
         let tint: SceneTint = helper ? .blue : .teal
         let head = trainer.point(0, 0.959, 0)
         recoveryTorso(trainer.hip, trainer.frame, tint)
         rod(trainer.point(0, 0.663, 0), head, radius: 0.082, .skin)
-        face(at: head, look: trainer.frame, tiedHair: helper)
+        face(at: head, look: trainer.frame, tiedHair: helper, onePiece: onePieceFace)
         // The cut ends of the trainer's sleeves leave both contact surfaces visible.
         if !helper {
             for side: Float in [-1, 1] {
@@ -214,6 +223,24 @@ private extension SceneDrawing {
             }
         }
         contact([trainer.hip.x, 0.07, trainer.hip.z], width: 0.677, depth: 0.435)
+    }
+
+    /// The hip and the foot stay in place. `step` moves the foot forward or back.
+    mutating func airwayLeg(_ trainer: AirwayTorso, side: Float, step: Float) {
+        let facing = trainer.facing
+        let hip = trainer.hip + facing.act([0.146 * side, 0, 0])
+        let ankle = V3(trainer.hip.x, 0.179, trainer.hip.z) + facing.act([0.19 * side, 0, step])
+        let delta = ankle - hip
+        let axis = simd_normalize(delta)
+        let ahead = facing.act(frontAirway)
+        let bend = simd_normalize(ahead - axis * simd_dot(ahead, axis))
+        let along = (0.57 * 0.57 - 0.553 * 0.553 + simd_length_squared(delta)) / (2 * simd_length(delta))
+        recoveryLeg(hip, hip + axis * along + bend * sqrt(max(0, 0.57 * 0.57 - along * along)), ankle)
+        let sole = ankle + facing.act([0, -0.08, 0.089])
+        contact(sole - uprightAirway * 0.029, width: 0.29, depth: 0.55, strength: 0.52, yaw: trainer.yaw)
+        let shoe = facing * simd_quatf(angle: .pi / 2, axis: acrossAirway)
+        turned(sole, [0.181, 0.398, 0.058], .outsole, .rubber, rotation: shoe)
+        turned(sole + uprightAirway * 0.063, [0.18, 0.396, 0.121], .shoe, .fabric, rotation: shoe)
     }
 
     /// Resolve the elbow on a circle perpendicular to the shoulder-to-wrist axis.
@@ -309,4 +336,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif

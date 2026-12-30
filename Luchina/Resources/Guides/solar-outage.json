@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "sun.max",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "bess": {
       "title": "Residential Battery Energy Storage Systems",
@@ -43,6 +43,24 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "lithium": {
+      "title": "Lithium-ion batteries",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/lithium-ion-batteries/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -61,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a battery burns, smokes, hisses or vents gas, get out and call emergency services outside. Report the battery. Stay out. Get medical help after exposure. Avoid floodwater and damaged equipment. Panels can remain live in daylight even during a power cut.",
-        "ru": "Если накопитель горит, дымит, шипит или выделяет газ, выйдите и снаружи вызовите экстренную службу. Сообщите о батарее. Не возвращайтесь. После контакта с дымом или химикатами обратитесь за медпомощью. Избегайте воды и повреждённого оборудования. На свету панели могут быть под напряжением и при отключении сети."
+        "en": "For battery smoke, fire, hissing, fumes or extreme heat, get out. Call outside and report the battery. Stay out. If trapped by fire, close the door and call now. Get medical help after exposure. Avoid floodwater and damaged equipment. Panels may remain live in daylight.",
+        "ru": "При дыме, огне, шипении, испарениях или сильном нагреве батареи выйдите. Снаружи вызовите помощь и сообщите о батарее. Не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. После воздействия дыма или химикатов обратитесь за медицинской помощью. Не входите в воду. Днём панели могут оставаться под напряжением."
       },
       "support": [
         {
@@ -72,6 +90,14 @@
         {
           "source": "bess",
           "passage": "Signs of damage and emergency response"
+        },
+        {
+          "source": "escape",
+          "passage": "Leaving a fire, smoke, trapped occupants and missing people"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs and fire response"
         }
       ],
       "links": [
@@ -93,8 +119,8 @@
     },
     {
       "text": {
-        "en": "Never start damaged or flooded equipment. Use only the installed backup function as instructed. Do not bypass protection, open enclosures or change the wiring.",
-        "ru": "Не включайте повреждённое или затопленное оборудование. Используйте только штатный резерв по инструкции. Не обходите защиту, не вскрывайте корпуса и не меняйте проводку."
+        "en": "Never start damaged or flooded equipment. Use only the installed backup function as instructed. Do not bypass protection, open enclosures or change the wiring. If water threatens solar cables or an inverter, stay away and arrange professional shutdown.",
+        "ru": "Не включайте повреждённое или затопленное оборудование. Используйте только штатный резерв по инструкции. Не обходите защиту, не вскрывайте корпуса и не меняйте проводку. Если вода угрожает кабелям панелей или инвертору, не подходите. Отключение поручите специалисту."
       },
       "support": [
         {

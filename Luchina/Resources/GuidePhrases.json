@@ -76,6 +76,13 @@
    {"text": "he put his arm around my neck and i couldnt breathe, now i feel fine", "danger": false},
    {"text": "red dots in my eyes after being strangled", "danger": false}
   ],
+  "aircraft-emergency": [
+   {"text": "plane making an emergency landing", "danger": false},
+   {"text": "crew tells us to brace", "danger": false},
+   {"text": "evacuating the aircraft", "danger": false},
+   {"text": "can i take bags down the slide", "danger": false},
+   {"text": "plane stopped and we must leave", "danger": false}
+  ],
   "algae-water": [
    {"text": "the lake looks like green paint", "danger": false},
    {"text": "is it safe to swim during an algal bloom", "danger": false},
@@ -193,13 +200,6 @@
    {"text": "an avalanche is dragging me downhill", "danger": false},
    {"text": "i am caught in an avalanche", "danger": false}
   ],
-  "backfeed": [
-   {"text": "can i plug a generator into a wall socket", "danger": true},
-   {"text": "how to avoid backfeeding the grid", "danger": false},
-   {"text": "can i use a cable with two male plugs", "danger": true},
-   {"text": "feed the house through the outlet", "danger": false},
-   {"text": "connect my inverter to the wiring", "danger": false}
-  ],
   "battery-fire": [
    {"text": "my phone is smoking and smells sweet and chemical", "danger": false},
    {"text": "vape is smoking and hissing on the table", "danger": false},
@@ -209,21 +209,6 @@
    {"text": "e scooter went up in flames while plugged in overnight", "danger": false},
    {"text": "crackling noises from the cordless vacuum pack then smoke", "danger": false},
    {"text": "neighbours electric bicycle is spitting fire in the stairwell", "danger": false}
-  ],
-  "battery-warning": [
-   {"text": "my battery is leaking liquid", "danger": false},
-   {"text": "swollen phone battery but no smoke", "danger": false},
-   {"text": "portable charger is hissing", "danger": false},
-   {"text": "the scooter battery smells strange", "danger": false},
-   {"text": "my charger pack is getting extremely hot", "danger": false},
-   {"text": "the e bike is hissing and popping in the hallway", "danger": false},
-   {"text": "laptop got puffed up and very hot", "danger": false},
-   {"text": "power bank swelled like a pillow", "danger": false},
-   {"text": "dropped my phone and now it sizzles", "danger": false},
-   {"text": "kids toy started fizzing and melting where the batteries charge", "danger": false},
-   {"text": "headphone case is so hot i cant touch it", "danger": false},
-   {"text": "is it ok to charge a dented cell overnight", "danger": false},
-   {"text": "my old mobile is bulging and the back is lifting off", "danger": false}
   ],
   "being-followed": [
    {"text": "a man has been walking behind me since the bus stop", "danger": false},
@@ -276,6 +261,13 @@
    {"text": "finger is crooked and swollen after the ball hit it", "danger": false},
    {"text": "kid fell from the swing and holds his elbow and cries", "danger": false}
   ],
+  "building-explosion": [
+   {"text": "the building is collapsing", "danger": false},
+   {"text": "explosion knocked out windows", "danger": false},
+   {"text": "walls falling after a blast", "danger": false},
+   {"text": "can we go back after a collapse", "danger": false},
+   {"text": "house exploded next door", "danger": false}
+  ],
   "burns": [
    {"text": "i spilled boiling tea on my leg", "danger": false},
    {"text": "baby grabbed the hot iron", "danger": false},
@@ -287,6 +279,20 @@
    {"text": "touched the exhaust pipe with my calf", "danger": false},
    {"text": "hot soup poured into my lap", "danger": false},
    {"text": "drain cleaner splashed on her forearm", "danger": true}
+  ],
+  "bus-emergency": [
+   {"text": "coach rolled over", "danger": false},
+   {"text": "smoke in bus cabin", "danger": false},
+   {"text": "bus caught fire", "danger": false},
+   {"text": "how to use emergency bus exits", "danger": false},
+   {"text": "passengers injured in a bus crash", "danger": false}
+  ],
+  "cable-car": [
+   {"text": "chairlift stopped above the slope", "danger": false},
+   {"text": "gondola stuck in midair", "danger": false},
+   {"text": "can i jump from a ski lift", "danger": false},
+   {"text": "cable car stalled over a ravine", "danger": false},
+   {"text": "ropeway rescue", "danger": false}
   ],
   "call.birth": [
    {"text": "my wife is in labor", "danger": true},
@@ -423,6 +429,13 @@
    {"text": "landlord never serviced our gas appliance, what should i check", "danger": false},
    {"text": "can we use the oven to heat the flat in this frost", "danger": false}
   ],
+  "chemical-decontamination": [
+   {"text": "chemical spray on my clothes", "danger": false},
+   {"text": "chemical powder on my arms", "danger": false},
+   {"text": "how do i wash chemicals off", "danger": false},
+   {"text": "contaminated after a gas leak", "danger": false},
+   {"text": "chemical droplets in my hair", "danger": false}
+  ],
   "chemical-exposure": [
    {"text": "some liquid sprayed over us in the street after the blast", "danger": false},
    {"text": "oily drops fell from the air onto my skin and clothes", "danger": false},
@@ -553,14 +566,6 @@
    {"text": "my skirt brushed the heater and is blazing", "danger": false},
    {"text": "barbecue flare up set my friends top alight", "danger": false}
   ],
-  "cold-medicines": [
-   {"text": "my refrigerated medicine warmed up", "danger": false},
-   {"text": "power cut and i need to keep medicines chilled", "danger": false},
-   {"text": "pharmacy advice for temperature sensitive drugs", "danger": false},
-   {"text": "can i use medicine that froze", "danger": false},
-   {"text": "how to transport my refrigerated medication", "danger": false},
-   {"text": "how to keep my medicine cold during the outage", "danger": false}
-  ],
   "cold-water": [
    {"text": "i fell off the boat into icy water", "danger": false},
    {"text": "how long can i last in cold water", "danger": false},
@@ -649,12 +654,25 @@
    {"text": "i only know adult resuscitation but its a child", "danger": false},
    {"text": "infant went limp after something blocked her throat", "danger": false}
   ],
+  "crash-occupant": [
+   {"text": "we just crashed into a tree", "danger": false},
+   {"text": "i am a passenger after a collision", "danger": false},
+   {"text": "my car was hit from behind", "danger": false},
+   {"text": "our car rolled over", "danger": false},
+   {"text": "my neck hurts after a crash", "danger": false},
+   {"text": "we had a car accident and my mom cant move", "danger": false}
+  ],
   "dam-failure": [
    {"text": "the dam upstream has burst", "danger": false},
    {"text": "the levee broke near us", "danger": false},
    {"text": "reservoir wall is failing", "danger": false},
    {"text": "we live below a broken dam", "danger": false},
-   {"text": "where to evacuate if the dyke breaks", "danger": false}
+   {"text": "where to evacuate if the dyke breaks", "danger": false},
+   {"text": "dam burst upstream", "danger": false},
+   {"text": "levee broke near town", "danger": false},
+   {"text": "reservoir wall collapsed", "danger": false},
+   {"text": "flood wave coming from the dam", "danger": false},
+   {"text": "dam failure warning", "danger": false}
   ],
   "danger-at-home": [
    {"text": "how do i leave my husband safely", "danger": false},
@@ -792,19 +810,12 @@
    {"text": "kitchen appliance bit me with current and im shaky", "danger": false},
    {"text": "he grabbed a bare cable and cant let go", "danger": false}
   ],
-  "electrical-fire": [
-   {"text": "smoke coming from the socket", "danger": false},
-   {"text": "the fuse box is sparking", "danger": false},
-   {"text": "burning smell by the plug", "danger": false},
-   {"text": "my wall outlet is crackling", "danger": false},
-   {"text": "wiring caught fire", "danger": false}
-  ],
-  "electricity-water": [
-   {"text": "hair dryer fell into the bath", "danger": false},
-   {"text": "water dripping on the breaker box", "danger": false},
-   {"text": "the sockets are under water", "danger": false},
-   {"text": "can i stand in the water to turn off power", "danger": false},
-   {"text": "flooded basement with live wires", "danger": false}
+  "electric-vehicle-crash": [
+   {"text": "orange cables sticking out of crashed car", "danger": false},
+   {"text": "hybrid battery damaged", "danger": false},
+   {"text": "electric car in a collision", "danger": false},
+   {"text": "electric vehicle was flooded", "danger": false},
+   {"text": "can i charge a damaged electric car", "danger": false}
   ],
   "emergency-laundry": [
    {"text": "how to do laundry during a water outage", "danger": false},
@@ -933,13 +944,6 @@
    {"text": "what goes into a diaper bag for evacuation", "danger": false},
    {"text": "we were told to evacuate immediately with an infant", "danger": true}
   ],
-  "extension-cords": [
-   {"text": "can i chain two extension cords", "danger": false},
-   {"text": "how much can i plug into a power strip", "danger": false},
-   {"text": "do i need to unwind the cable reel", "danger": false},
-   {"text": "can i run an extension under a rug", "danger": false},
-   {"text": "choosing a lead for outdoor use", "danger": false}
-  ],
   "extreme-cold": [
    {"text": "it is brutally freezing all week and the heating is weak", "danger": false},
    {"text": "how to keep the baby warm when the bedroom is icy", "danger": false},
@@ -1009,6 +1013,13 @@
    {"text": "should i walk to him on the ice", "danger": false},
    {"text": "my dog and my wife are in the ice hole", "danger": false},
    {"text": "the ice breaks each time i try to get out", "danger": false}
+  ],
+  "ferry-emergency": [
+   {"text": "ferry evacuation alarm", "danger": false},
+   {"text": "ship is sinking where do we go", "danger": false},
+   {"text": "where is the muster station on a ship", "danger": false},
+   {"text": "life jackets for children on a ferry", "danger": false},
+   {"text": "when to board a lifeboat", "danger": false}
   ],
   "field-toilet": [
    {"text": "how do i go to the toilet when camping", "danger": false},
@@ -1213,13 +1224,6 @@
    {"text": "my toddler turned the cooker knobs and it smells", "danger": false},
    {"text": "safe to strike a match? something stinks by the mains pipe", "danger": false}
   ],
-  "generator-fuel": [
-   {"text": "where to store generator petrol", "danger": false},
-   {"text": "can i refuel a running generator", "danger": false},
-   {"text": "which fuel container for diesel", "danger": false},
-   {"text": "spilled gasoline near the generator", "danger": true},
-   {"text": "how much fuel do i need for the generator", "danger": false}
-  ],
   "generator-safety": [
    {"text": "can i run the generator in the garage with the door open", "danger": false},
    {"text": "how far from the house should the petrol generator be", "danger": false},
@@ -1267,6 +1271,13 @@
    {"text": "outdoor handwashing setup with no plumbing", "danger": false},
    {"text": "how to stop wastewater splashing into clean water", "danger": false},
    {"text": "where to put soap at a camp washstand", "danger": false}
+  ],
+  "hazardous-spill": [
+   {"text": "tanker spilling fuel", "danger": false},
+   {"text": "lorry leaking chemicals", "danger": false},
+   {"text": "petrol all over the road", "danger": false},
+   {"text": "truck has an orange warning plate", "danger": false},
+   {"text": "smell fumes near a crashed tanker", "danger": false}
   ],
   "head-injury": [
    {"text": "he fell off a ladder and hit his head", "danger": false},
@@ -1385,6 +1396,13 @@
    {"text": "my neighbour says flames are coming from my window", "danger": false},
    {"text": "chimney roaring and sparks out the top", "danger": false}
   ],
+  "hot-car": [
+   {"text": "baby locked in hot car", "danger": false},
+   {"text": "child alone in a parked car", "danger": false},
+   {"text": "kid overheating in vehicle", "danger": false},
+   {"text": "toddler trapped in the sun in a van", "danger": false},
+   {"text": "child not moving in a hot car", "danger": false}
+  ],
   "hot-weather": [
    {"text": "heatwave all week and no air conditioning", "danger": false},
    {"text": "how to keep the flat cool in summer", "danger": false},
@@ -1445,6 +1463,13 @@
    {"text": "branches are breaking under ice", "danger": false},
    {"text": "what if it rains and freezes", "danger": false}
   ],
+  "industrial-incident": [
+   {"text": "factory siren went off", "danger": false},
+   {"text": "industrial site accident near school", "danger": false},
+   {"text": "plant emergency shelter or leave", "danger": false},
+   {"text": "refinery accident next door", "danger": false},
+   {"text": "evacuation order near factory", "danger": false}
+  ],
   "infant-feeding": [
    {"text": "no clean water to mix the baby milk", "danger": false},
    {"text": "the tap is unsafe and my formula baby is hungry", "danger": false},
@@ -1457,15 +1482,6 @@
    {"text": "how long does a mixed bottle keep without a fridge", "danger": false},
    {"text": "in a shelter, how do i feed my six week old", "danger": false},
    {"text": "can i give honey to my baby", "danger": false}
-  ],
-  "insulin-outage": [
-   {"text": "how long is insulin safe out of the fridge", "danger": false},
-   {"text": "my insulin pen got hot", "danger": false},
-   {"text": "what if the insulin pump ran out of power", "danger": true},
-   {"text": "no fridge for my diabetes injections", "danger": false},
-   {"text": "insulin vial on ice", "danger": false},
-   {"text": "insulin in the fridge and no electricity", "danger": false},
-   {"text": "can frozen insulin still be used", "danger": false}
   ],
   "intimate-image-threats": [
    {"text": "someone threatens to send my nudes to everyone", "danger": false},
@@ -1562,13 +1578,6 @@
    {"text": "a person collapsed after a lightning strike", "danger": false},
    {"text": "first aid for someone hit by lightning", "danger": false}
   ],
-  "local-outage": [
-   {"text": "only our flat has no power", "danger": false},
-   {"text": "neighbours have lights but we do not", "danger": false},
-   {"text": "one room has lost electricity", "danger": false},
-   {"text": "the breaker keeps tripping", "danger": false},
-   {"text": "how do i check a blown fuse", "danger": false}
-  ],
   "lost-child": [
    {"text": "i lost my parents in the mall", "danger": false},
    {"text": "im a kid and i cant find my mum", "danger": false},
@@ -1652,6 +1661,13 @@
    {"text": "how long to air the room after mercury", "danger": false},
    {"text": "my kid touched the silver drops", "danger": false}
   ],
+  "metro-emergency": [
+   {"text": "subway stopped in tunnel", "danger": false},
+   {"text": "smoke in metro carriage", "danger": false},
+   {"text": "underground train on fire", "danger": false},
+   {"text": "should i force subway doors", "danger": false},
+   {"text": "how to alert the metro driver", "danger": false}
+  ],
   "missed-check-in": [
    {"text": "my brother missed our check in time", "danger": false},
    {"text": "we agreed to call at noon and nobody called", "danger": false},
@@ -1731,6 +1747,13 @@
    {"text": "tissue in the nostril, is that right", "danger": false},
    {"text": "nose started to bleed after i blew it", "danger": false}
   ],
+  "nuclear-blast": [
+   {"text": "huge flash and a mushroom cloud", "danger": false},
+   {"text": "nuclear bomb just exploded", "danger": false},
+   {"text": "where to hide from a nuclear blast", "danger": false},
+   {"text": "shock wave is coming", "danger": false},
+   {"text": "nuclear detonation while driving", "danger": false}
+  ],
   "older-fall": [
    {"text": "grandma is on the floor and cant get up", "danger": false},
    {"text": "i slipped in the bathroom and im old, nobody is here", "danger": false},
@@ -1742,20 +1765,6 @@
    {"text": "my frail husband slid out of bed and is stuck", "danger": false},
    {"text": "she keeps falling lately but no injuries", "danger": false},
    {"text": "old man next door went down and asks for help up", "danger": false}
-  ],
-  "outage-communications": [
-   {"text": "internet down even with router on backup", "danger": false},
-   {"text": "how do we stay in touch without power", "danger": false},
-   {"text": "does the fibre box need electricity", "danger": false},
-   {"text": "mobile signal lost in blackout", "danger": false},
-   {"text": "keeping the modem and optical terminal online", "danger": false}
-  ],
-  "outage-plan": [
-   {"text": "how to prepare for a long blackout", "danger": false},
-   {"text": "what to stock before a planned outage", "danger": false},
-   {"text": "make a family plan for power cuts", "danger": false},
-   {"text": "getting ready for days without electricity", "danger": false},
-   {"text": "what will stop in our building without power", "danger": false}
   ],
   "overloaded-networks": [
    {"text": "calls keep failing after the disaster, how to tell family im ok", "danger": false},
@@ -1778,6 +1787,13 @@
    {"text": "he jumped in and hasnt come up", "danger": false},
    {"text": "what can i throw to a person in the river", "danger": false},
    {"text": "a swimmer is shouting for help far out", "danger": false}
+  ],
+  "person-on-tracks": [
+   {"text": "man fell off the platform", "danger": false},
+   {"text": "someone on subway tracks", "danger": false},
+   {"text": "i fell onto the rails", "danger": false},
+   {"text": "where is the platform emergency stop", "danger": false},
+   {"text": "woman on tracks train approaching", "danger": false}
   ],
   "pets": [
    {"text": "how to get my cat ready for an emergency", "danger": false},
@@ -1831,20 +1847,6 @@
    {"text": "breathed fumes after mixing bathroom cleaners", "danger": false},
    {"text": "berries from the garden in his tummy, not sure which", "danger": false}
   ],
-  "power-bank": [
-   {"text": "how to charge my phone from a power bank", "danger": false},
-   {"text": "choosing a portable phone charger", "danger": false},
-   {"text": "which usb cable for a battery pack", "danger": false},
-   {"text": "can i charge my powerbank overnight", "danger": false},
-   {"text": "how many charges from this phone bank", "danger": false}
-  ],
-  "power-budget": [
-   {"text": "how long will this battery last in hours", "danger": false},
-   {"text": "difference between watts and watt hours", "danger": false},
-   {"text": "calculate my daily electricity use", "danger": false},
-   {"text": "how many watt hours do i need", "danger": false},
-   {"text": "convert amp hours to energy", "danger": false}
-  ],
   "power-cut": [
    {"text": "all the lights just went out", "danger": false},
    {"text": "blackout in the whole street", "danger": false},
@@ -1875,36 +1877,29 @@
    {"text": "bus touched overhead cables and passengers want to get off", "danger": false},
    {"text": "a live line is dancing on the wet pavement", "danger": false}
   ],
-  "power-restored": [
-   {"text": "power just came back what do i turn on", "danger": false},
-   {"text": "lights flickering after a blackout", "danger": false},
-   {"text": "can i reconnect everything now", "danger": false},
-   {"text": "voltage keeps jumping after restoration", "danger": false},
-   {"text": "electricity is back but unstable", "danger": false}
-  ],
-  "power-saving": [
-   {"text": "which loads do i switch off first", "danger": false},
-   {"text": "how to stretch my battery reserve", "danger": false},
-   {"text": "conserve electricity in a blackout", "danger": false},
-   {"text": "choose essential appliances for backup", "danger": false},
-   {"text": "save the last of the charge", "danger": false}
-  ],
-  "power-station": [
-   {"text": "choosing a portable power station", "danger": false},
-   {"text": "can my battery station start a fridge", "danger": false},
-   {"text": "portable inverter output limit", "danger": false},
-   {"text": "where do i put the charging station", "danger": false},
-   {"text": "which appliances can run on my station", "danger": false}
-  ],
   "radiation-emergency": [
    {"text": "there was an accident at the nuclear plant", "danger": false},
    {"text": "radiation alarm, do i stay inside", "danger": false},
    {"text": "is it time for the iodine pills after the nuclear plant accident", "danger": false},
-   {"text": "how do i wash off radioactive dust", "danger": false},
    {"text": "explosion at the reactor and the wind blows our way", "danger": false},
    {"text": "do i close the windows in a nuclear accident", "danger": false},
-   {"text": "can i drink tap water after a radiation leak", "danger": false},
-   {"text": "i was outside when the radioactive cloud passed", "danger": false}
+   {"text": "can i drink tap water after a radiation leak", "danger": false}
+  ],
+  "radioactive-dust": [
+   {"text": "radioactive particles on coat", "danger": false},
+   {"text": "decontaminate hair after fallout", "danger": false},
+   {"text": "my dog was outside during radiation alert", "danger": false},
+   {"text": "radioactive dirt without shower", "danger": false},
+   {"text": "remove fallout from skin", "danger": false},
+   {"text": "i was outside when the radioactive cloud passed", "danger": false},
+   {"text": "how do i wash off radioactive dust", "danger": false}
+  ],
+  "rail-crossing": [
+   {"text": "car stuck at railroad crossing", "danger": false},
+   {"text": "my van stalled on the tracks", "danger": false},
+   {"text": "train coming car on crossing", "danger": false},
+   {"text": "barriers closed around my car", "danger": false},
+   {"text": "who do i call at a level crossing", "danger": false}
   ],
   "ransom-demand": [
    {"text": "they called and said they have my son and want money", "danger": false},
@@ -1966,15 +1961,28 @@
    {"text": "best time of day to ford a mountain river", "danger": false},
    {"text": "cross together or one by one", "danger": false}
   ],
+  "road-breakdown": [
+   {"text": "car broke down on the motorway", "danger": false},
+   {"text": "engine stalled in a live lane", "danger": false},
+   {"text": "should i wait behind the barrier", "danger": false},
+   {"text": "flat tyre on a fast road", "danger": false},
+   {"text": "stopped on the shoulder at night", "danger": false},
+   {"text": "where do i put the warning triangle after a crash", "danger": false}
+  ],
   "road-crash": [
    {"text": "two cars collided in front of me", "danger": false},
-   {"text": "we had a car accident and my mom cant move", "danger": false},
    {"text": "motorcyclist is lying on the road", "danger": false},
    {"text": "should i pull the driver out of the wreck", "danger": false},
    {"text": "a truck hit a pedestrian", "danger": false},
    {"text": "car is upside down and people are inside", "danger": false},
-   {"text": "where do i put the warning triangle after a crash", "danger": false},
    {"text": "can i take the helmet off the biker", "danger": false}
+  ],
+  "road-tunnel": [
+   {"text": "car burning in road tunnel", "danger": false},
+   {"text": "smoke ahead in tunnel", "danger": false},
+   {"text": "engine stopped in the tunnel", "danger": false},
+   {"text": "how to leave a road tunnel", "danger": false},
+   {"text": "traffic jam underground in tunnel", "danger": false}
   ],
   "robbery": [
    {"text": "someone wants my wallet and phone", "danger": false},
@@ -1992,6 +2000,13 @@
    {"text": "stones raining on the path", "danger": false},
    {"text": "rockfall above the trail", "danger": false},
    {"text": "where to hide from falling rocks", "danger": false}
+  ],
+  "rubble-witness": [
+   {"text": "hear tapping under the rubble", "danger": false},
+   {"text": "neighbour buried under debris", "danger": false},
+   {"text": "can i enter the collapsed house", "danger": false},
+   {"text": "voices from under a collapsed building", "danger": false},
+   {"text": "people trapped under concrete", "danger": false}
   ],
   "safe-location-sharing": [
    {"text": "how to say i am ok without revealing my address", "danger": false},
@@ -2152,7 +2167,12 @@
    {"text": "electric windows stopped and the car is sinking", "danger": false},
    {"text": "seatbelt on, water up to the seats, what first", "danger": false},
    {"text": "my car is sinking with the windows closed", "danger": false},
-   {"text": "the vehicle fell into a lake", "danger": false}
+   {"text": "the vehicle fell into a lake", "danger": false},
+   {"text": "my car fell into the river", "danger": false},
+   {"text": "we are sinking in a lake", "danger": false},
+   {"text": "child strapped in a sinking car", "danger": false},
+   {"text": "how to escape through a car window underwater", "danger": false},
+   {"text": "car went off a bridge into water", "danger": false}
   ],
   "snake-bite": [
    {"text": "a snake bit me on the ankle", "danger": false},
@@ -2171,13 +2191,6 @@
    {"text": "a wall of snow on the road", "danger": false},
    {"text": "whiteout while driving", "danger": false}
   ],
-  "solar-outage": [
-   {"text": "will my solar panels work in a blackout", "danger": false},
-   {"text": "solar inverter turned off with grid", "danger": false},
-   {"text": "are rooftop panels live without mains", "danger": false},
-   {"text": "can i touch pv cables during an outage", "danger": false},
-   {"text": "backup from the sun when the grid is down", "danger": false}
-  ],
   "spiked-drink": [
    {"text": "i think someone put something in my drink", "danger": false},
    {"text": "i had one beer and i feel totally drunk", "danger": false},
@@ -2187,13 +2200,6 @@
    {"text": "she passed out at the club and i think her drink was drugged", "danger": true},
    {"text": "can a test show what was in my drink", "danger": false},
    {"text": "how to protect my glass at a party", "danger": false}
-  ],
-  "storage-fire": [
-   {"text": "the home battery is smoking", "danger": false},
-   {"text": "garage storage system on fire", "danger": false},
-   {"text": "water reached our solar battery cabinet", "danger": false},
-   {"text": "vapour coming from the wall battery", "danger": false},
-   {"text": "house battery is making popping sounds", "danger": false}
   ],
   "storm-surge": [
    {"text": "storm surge warning at the coast", "danger": false},
@@ -2266,6 +2272,13 @@
    {"text": "stranger seems disoriented and doesnt know how he got here", "danger": false},
    {"text": "grandpa has diarrhoea for two days and seems muddled", "danger": false}
   ],
+  "suspicious-item": [
+   {"text": "abandoned backpack at the station", "danger": false},
+   {"text": "suspicious box on a bus", "danger": false},
+   {"text": "strange package with wires in lobby", "danger": false},
+   {"text": "who to tell about unattended luggage", "danger": false},
+   {"text": "suspicious bag in the metro", "danger": false}
+  ],
   "swept-away": [
    {"text": "the flood swept me away", "danger": false},
    {"text": "someone is being carried downstream by floodwater", "danger": false},
@@ -2317,6 +2330,13 @@
    {"text": "where to hide from a twister", "danger": false},
    {"text": "tornado warning in a mobile home", "danger": false},
    {"text": "driving when a tornado approaches", "danger": false}
+  ],
+  "train-emergency": [
+   {"text": "train went off the rails", "danger": false},
+   {"text": "smoke inside a railway carriage", "danger": false},
+   {"text": "fire on a passenger train", "danger": false},
+   {"text": "can i climb off a stopped train", "danger": false},
+   {"text": "our train crashed", "danger": false}
   ],
   "trapped-by-fire": [
    {"text": "the stairwell is full of smoke and we cant get out", "danger": false},
@@ -2397,19 +2417,12 @@
    {"text": "droopy eyelids and dry mouth after jarred vegetables", "danger": true},
    {"text": "how to make home bottled food safe before eating", "danger": false}
   ],
-  "ups": [
-   {"text": "which ups for a router", "danger": false},
-   {"text": "uninterruptible power for the computer", "danger": false},
-   {"text": "backup unit keeps beeping", "danger": false},
-   {"text": "how to check my ups battery", "danger": false},
-   {"text": "modem on an uninterruptible supply", "danger": false}
-  ],
-  "vehicle-charging": [
-   {"text": "can i charge a phone in the car", "danger": false},
-   {"text": "use a car inverter in a blackout", "danger": false},
-   {"text": "will charging drain my starter battery", "danger": false},
-   {"text": "charging from a cigarette lighter socket", "danger": false},
-   {"text": "can i idle in the garage for power", "danger": true}
+  "vehicle-fire": [
+   {"text": "smoke under the hood", "danger": false},
+   {"text": "car engine on fire", "danger": false},
+   {"text": "fire in the boot of a car", "danger": false},
+   {"text": "should i open a smoking bonnet", "danger": false},
+   {"text": "flames coming from our van", "danger": false}
   ],
   "violence-at-home-now": [
    {"text": "my husband is hitting me", "danger": false},
@@ -2576,6 +2589,157 @@
    {"text": "can i leave the stove burning at night", "danger": false},
    {"text": "where do i put the hot ashes", "danger": false},
    {"text": "first fire of the winter in the old stove", "danger": false}
+  ],
+  "backfeed": [
+   {"text": "can i plug a generator into a wall socket", "danger": true},
+   {"text": "how to avoid backfeeding the grid", "danger": false},
+   {"text": "can i use a cable with two male plugs", "danger": true},
+   {"text": "feed the house through the outlet", "danger": false},
+   {"text": "connect my inverter to the wiring", "danger": false}
+  ],
+  "battery-warning": [
+   {"text": "my battery is leaking liquid", "danger": false},
+   {"text": "swollen phone battery but no smoke", "danger": false},
+   {"text": "portable charger is hissing", "danger": false},
+   {"text": "the scooter battery smells strange", "danger": false},
+   {"text": "my charger pack is getting extremely hot", "danger": false},
+   {"text": "the e bike is hissing and popping in the hallway", "danger": false},
+   {"text": "laptop got puffed up and very hot", "danger": false},
+   {"text": "power bank swelled like a pillow", "danger": false},
+   {"text": "dropped my phone and now it sizzles", "danger": false},
+   {"text": "kids toy started fizzing and melting where the batteries charge", "danger": false},
+   {"text": "headphone case is so hot i cant touch it", "danger": false},
+   {"text": "is it ok to charge a dented cell overnight", "danger": false},
+   {"text": "my old mobile is bulging and the back is lifting off", "danger": false}
+  ],
+  "cold-medicines": [
+   {"text": "my refrigerated medicine warmed up", "danger": false},
+   {"text": "power cut and i need to keep medicines chilled", "danger": false},
+   {"text": "pharmacy advice for temperature sensitive drugs", "danger": false},
+   {"text": "can i use medicine that froze", "danger": false},
+   {"text": "how to transport my refrigerated medication", "danger": false},
+   {"text": "how to keep my medicine cold during the outage", "danger": false}
+  ],
+  "electrical-fire": [
+   {"text": "smoke coming from the socket", "danger": false},
+   {"text": "the fuse box is sparking", "danger": false},
+   {"text": "burning smell by the plug", "danger": false},
+   {"text": "my wall outlet is crackling", "danger": false},
+   {"text": "wiring caught fire", "danger": false}
+  ],
+  "electricity-water": [
+   {"text": "hair dryer fell into the bath", "danger": false},
+   {"text": "water dripping on the breaker box", "danger": false},
+   {"text": "the sockets are under water", "danger": false},
+   {"text": "can i stand in the water to turn off power", "danger": false},
+   {"text": "flooded basement with live wires", "danger": false}
+  ],
+  "extension-cords": [
+   {"text": "can i chain two extension cords", "danger": false},
+   {"text": "how much can i plug into a power strip", "danger": false},
+   {"text": "do i need to unwind the cable reel", "danger": false},
+   {"text": "can i run an extension under a rug", "danger": false},
+   {"text": "choosing a lead for outdoor use", "danger": false}
+  ],
+  "generator-fuel": [
+   {"text": "where to store generator petrol", "danger": false},
+   {"text": "can i refuel a running generator", "danger": false},
+   {"text": "which fuel container for diesel", "danger": false},
+   {"text": "spilled gasoline near the generator", "danger": true},
+   {"text": "how much fuel do i need for the generator", "danger": false}
+  ],
+  "insulin-outage": [
+   {"text": "how long is insulin safe out of the fridge", "danger": false},
+   {"text": "my insulin pen got hot", "danger": false},
+   {"text": "what if the insulin pump ran out of power", "danger": true},
+   {"text": "no fridge for my diabetes injections", "danger": false},
+   {"text": "insulin vial on ice", "danger": false},
+   {"text": "insulin in the fridge and no electricity", "danger": false},
+   {"text": "can frozen insulin still be used", "danger": false}
+  ],
+  "local-outage": [
+   {"text": "only our flat has no power", "danger": false},
+   {"text": "neighbours have lights but we do not", "danger": false},
+   {"text": "one room has lost electricity", "danger": false},
+   {"text": "the breaker keeps tripping", "danger": false},
+   {"text": "how do i check a blown fuse", "danger": false}
+  ],
+  "outage-communications": [
+   {"text": "internet down even with router on backup", "danger": false},
+   {"text": "how do we stay in touch without power", "danger": false},
+   {"text": "does the fibre box need electricity", "danger": false},
+   {"text": "mobile signal lost in blackout", "danger": false},
+   {"text": "keeping the modem and optical terminal online", "danger": false}
+  ],
+  "outage-plan": [
+   {"text": "how to prepare for a long blackout", "danger": false},
+   {"text": "what to stock before a planned outage", "danger": false},
+   {"text": "make a family plan for power cuts", "danger": false},
+   {"text": "getting ready for days without electricity", "danger": false},
+   {"text": "what will stop in our building without power", "danger": false}
+  ],
+  "power-bank": [
+   {"text": "how to charge my phone from a power bank", "danger": false},
+   {"text": "choosing a portable phone charger", "danger": false},
+   {"text": "which usb cable for a battery pack", "danger": false},
+   {"text": "can i charge my powerbank overnight", "danger": false},
+   {"text": "how many charges from this phone bank", "danger": false}
+  ],
+  "power-budget": [
+   {"text": "how long will this battery last in hours", "danger": false},
+   {"text": "difference between watts and watt hours", "danger": false},
+   {"text": "calculate my daily electricity use", "danger": false},
+   {"text": "how many watt hours do i need", "danger": false},
+   {"text": "convert amp hours to energy", "danger": false}
+  ],
+  "power-restored": [
+   {"text": "power just came back what do i turn on", "danger": false},
+   {"text": "lights flickering after a blackout", "danger": false},
+   {"text": "can i reconnect everything now", "danger": false},
+   {"text": "voltage keeps jumping after restoration", "danger": false},
+   {"text": "electricity is back but unstable", "danger": false}
+  ],
+  "power-saving": [
+   {"text": "which loads do i switch off first", "danger": false},
+   {"text": "how to stretch my battery reserve", "danger": false},
+   {"text": "conserve electricity in a blackout", "danger": false},
+   {"text": "choose essential appliances for backup", "danger": false},
+   {"text": "save the last of the charge", "danger": false}
+  ],
+  "power-station": [
+   {"text": "choosing a portable power station", "danger": false},
+   {"text": "can my battery station start a fridge", "danger": false},
+   {"text": "portable inverter output limit", "danger": false},
+   {"text": "where do i put the charging station", "danger": false},
+   {"text": "which appliances can run on my station", "danger": false}
+  ],
+  "solar-outage": [
+   {"text": "will my solar panels work in a blackout", "danger": false},
+   {"text": "solar inverter turned off with grid", "danger": false},
+   {"text": "are rooftop panels live without mains", "danger": false},
+   {"text": "can i touch pv cables during an outage", "danger": false},
+   {"text": "backup from the sun when the grid is down", "danger": false}
+  ],
+  "storage-fire": [
+   {"text": "the home battery is smoking", "danger": false},
+   {"text": "garage storage system on fire", "danger": false},
+   {"text": "water reached our solar battery cabinet", "danger": false},
+   {"text": "vapour coming from the wall battery", "danger": false},
+   {"text": "house battery is making popping sounds", "danger": false}
+  ],
+  "ups": [
+   {"text": "which ups for a router", "danger": false},
+   {"text": "uninterruptible power for the computer", "danger": false},
+   {"text": "backup unit keeps beeping", "danger": false},
+   {"text": "how to check my ups battery", "danger": false},
+   {"text": "modem on an uninterruptible supply", "danger": false}
+  ],
+  "vehicle-charging": [
+   {"text": "can i charge a phone in the car", "danger": false},
+   {"text": "use a car inverter in a blackout", "danger": false},
+   {"text": "will charging drain my starter battery", "danger": false},
+   {"text": "charging from a cigarette lighter socket", "danger": false},
+   {"text": "can i idle in the garage for power", "danger": true}
   ]
  },
  "ru": {
@@ -2654,6 +2818,13 @@
    {"text": "она на секунду отключилась когда он держал её за горло", "danger": false},
    {"text": "взял в удушающий захват вроде всё прошло", "danger": false},
    {"text": "красные точки в глазах после удушения", "danger": false}
+  ],
+  "aircraft-emergency": [
+   {"text": "самолёт идёт на аварийную посадку", "danger": false},
+   {"text": "экипаж велел принять защитную позу", "danger": false},
+   {"text": "эвакуация с борта самолёта", "danger": false},
+   {"text": "можно ли с сумкой на надувной трап", "danger": false},
+   {"text": "нужно срочно покинуть самолёт", "danger": false}
   ],
   "algae-water": [
    {"text": "озеро стало похоже на зелёную краску", "danger": false},
@@ -2773,13 +2944,6 @@
    {"text": "меня несёт лавина вниз", "danger": false},
    {"text": "я попал в лавину", "danger": false}
   ],
-  "backfeed": [
-   {"text": "можно включить генератор прямо в розетку", "danger": true},
-   {"text": "что такое обратная подача в сеть", "danger": false},
-   {"text": "подойдёт кабель с двумя вилками", "danger": true},
-   {"text": "как запитать дом от розетки", "danger": false},
-   {"text": "инвертор подключить к проводке", "danger": false}
-  ],
   "battery-fire": [
    {"text": "из самоката в прихожей валит белый дым", "danger": false},
    {"text": "электровелосипед на балконе загорелся и стреляет искрами", "danger": false},
@@ -2788,22 +2952,6 @@
    {"text": "аккумулятор пробил отверткой пошел дым", "danger": false},
    {"text": "павербанк пылает можно плеснуть на него из ведра", "danger": false},
    {"text": "литиевая батарейка фыркает огнем как петарда", "danger": false}
-  ],
-  "battery-warning": [
-   {"text": "аккумулятор потёк", "danger": false},
-   {"text": "батарея вздулась пока без дыма", "danger": false},
-   {"text": "повербанк шипит", "danger": false},
-   {"text": "от батареи самоката странный запах", "danger": false},
-   {"text": "внешний аккумулятор сильно греется", "danger": false},
-   {"text": "телефон вздулся и шипит на зарядке", "danger": false},
-   {"text": "пауэрбанк раскалился и воняет химией", "danger": false},
-   {"text": "батарея от шуруповерта надулась и потрескивает", "danger": false},
-   {"text": "планшет ребенка стал горячий как утюг и пахнет сладковатым", "danger": false},
-   {"text": "крышка телефона отошла внутри подушка раздулась это опасно", "danger": false},
-   {"text": "ночью хлопки из коридора где заряжается моноколесо", "danger": false},
-   {"text": "из корпуса наушников потекла жижа и греется", "danger": false},
-   {"text": "после падения самоката из батареи что-то капает", "danger": false},
-   {"text": "можно ли оставлять гироскутер заряжаться на ночь", "danger": false}
   ],
   "being-followed": [
    {"text": "за мной от остановки идёт мужчина", "danger": false},
@@ -2856,6 +3004,13 @@
    {"text": "кажется сломал ключицу после велика", "danger": false},
    {"text": "запястье опухает а кольцо на пальце не снять", "danger": false}
   ],
+  "building-explosion": [
+   {"text": "здание рушится", "danger": false},
+   {"text": "взрывом выбило окна", "danger": false},
+   {"text": "падают стены после взрыва", "danger": false},
+   {"text": "можно ли вернуться после обрушения", "danger": false},
+   {"text": "в соседнем доме взрыв", "danger": false}
+  ],
   "burns": [
    {"text": "обварилась кипятком вся ладонь в пузырях", "danger": false},
    {"text": "ребенок схватился за горячий утюг", "danger": false},
@@ -2868,6 +3023,20 @@
    {"text": "щиплет и разъедает кожу после средства для труб", "danger": false},
    {"text": "лопнул волдырь после того как обжегся о мангал", "danger": false},
    {"text": "потушили на нем вещи прилипли к коже что дальше", "danger": false}
+  ],
+  "bus-emergency": [
+   {"text": "перевернулся рейсовый автобус", "danger": false},
+   {"text": "дым в салоне автобуса", "danger": false},
+   {"text": "загорелась маршрутка", "danger": false},
+   {"text": "как выйти через аварийный выход автобуса", "danger": false},
+   {"text": "пострадали пассажиры автобуса", "danger": false}
+  ],
+  "cable-car": [
+   {"text": "кресельный подъёмник встал над склоном", "danger": false},
+   {"text": "кабинка зависла в воздухе", "danger": false},
+   {"text": "можно ли спрыгнуть с подъёмника", "danger": false},
+   {"text": "канатка остановилась над ущельем", "danger": false},
+   {"text": "спасение с канатной дороги", "danger": false}
   ],
   "call.birth": [
    {"text": "у жены начались роды", "danger": true},
@@ -3003,6 +3172,13 @@
    {"text": "кого вызывать осмотреть отопление перед зимой чтоб не угореть", "danger": false},
    {"text": "пищалка на угарный газ нужна ли в спальне", "danger": false}
   ],
+  "chemical-decontamination": [
+   {"text": "на одежде брызги химикатов", "danger": false},
+   {"text": "химический порошок на руках", "danger": false},
+   {"text": "чем смыть химикаты", "danger": false},
+   {"text": "загрязнение после утечки химии", "danger": false},
+   {"text": "капли вещества на волосах", "danger": false}
+  ],
   "chemical-exposure": [
    {"text": "на меня попала какая-то дрянь из бочки на улице чешется всё", "danger": false},
    {"text": "после химического выброса куда девать одежду", "danger": false},
@@ -3133,14 +3309,6 @@
    {"text": "надо ли кататься по полу если огонь на ногах", "danger": false},
    {"text": "фартук полыхнул пока жарила", "danger": false}
   ],
-  "cold-medicines": [
-   {"text": "лекарство в холодильнике нагрелось", "danger": false},
-   {"text": "отключили свет как сохранить лекарства в холоде", "danger": false},
-   {"text": "у кого спросить про температуру хранения лекарства", "danger": false},
-   {"text": "можно ли использовать замёрзшее лекарство", "danger": false},
-   {"text": "как перевезти препарат из холодильника", "danger": false},
-   {"text": "лекарства из холодильника что с ними после суток без тока", "danger": false}
-  ],
   "cold-water": [
    {"text": "упал с лодки в ледяную воду", "danger": false},
    {"text": "сколько можно продержаться в холодной воде", "danger": false},
@@ -3230,12 +3398,25 @@
    {"text": "нашли ребенка под одеялом не дышит и не откликается", "danger": false},
    {"text": "ляля обмякла после того как поперхнулась", "danger": false}
   ],
+  "crash-occupant": [
+   {"text": "мы врезались в дерево", "danger": false},
+   {"text": "я пассажир после аварии", "danger": false},
+   {"text": "в мою машину въехали сзади", "danger": false},
+   {"text": "мы перевернулись на машине", "danger": false},
+   {"text": "болит шея после дтп", "danger": false},
+   {"text": "мы попали в аварию и мама не может пошевелиться", "danger": false}
+  ],
   "dam-failure": [
    {"text": "выше по реке прорвало плотину", "danger": false},
    {"text": "рядом прорвало дамбу", "danger": false},
    {"text": "рушится стенка водохранилища", "danger": false},
    {"text": "живём ниже разрушенной плотины", "danger": false},
-   {"text": "куда уходить при прорыве дамбы", "danger": false}
+   {"text": "куда уходить при прорыве дамбы", "danger": false},
+   {"text": "выше по течению прорвало дамбу", "danger": false},
+   {"text": "у города прорвало насыпь", "danger": false},
+   {"text": "рухнула плотина водохранилища", "danger": false},
+   {"text": "со стороны плотины идёт волна", "danger": false},
+   {"text": "предупреждение о прорыве дамбы", "danger": false}
   ],
   "danger-at-home": [
    {"text": "как безопасно уйти от мужа", "danger": false},
@@ -3373,19 +3554,12 @@
    {"text": "получил разряд но вроде нормально к врачу идти", "danger": false},
    {"text": "пробило от холодильника и свело руку", "danger": false}
   ],
-  "electrical-fire": [
-   {"text": "из розетки идёт дым", "danger": false},
-   {"text": "искрит щиток в коридоре", "danger": false},
-   {"text": "от вилки пахнет горелым", "danger": false},
-   {"text": "трещит розетка на кухне", "danger": false},
-   {"text": "загорелась проводка", "danger": false}
-  ],
-  "electricity-water": [
-   {"text": "фен упал в ванну", "danger": false},
-   {"text": "вода льётся на электрощит", "danger": false},
-   {"text": "розетки под водой", "danger": false},
-   {"text": "можно ли отключить свет стоя в луже", "danger": false},
-   {"text": "подвал залило а там провода под током", "danger": false}
+  "electric-vehicle-crash": [
+   {"text": "торчат оранжевые провода после аварии", "danger": false},
+   {"text": "повреждена батарея гибрида", "danger": false},
+   {"text": "дтп с электрокаром", "danger": false},
+   {"text": "электромобиль затопило", "danger": false},
+   {"text": "можно ли заряжать битый электромобиль", "danger": false}
   ],
   "emergency-laundry": [
    {"text": "как стирать когда отключили воду", "danger": false},
@@ -3513,13 +3687,6 @@
    {"text": "что положить в сумку грудничку когда эвакуируют", "danger": false},
    {"text": "приказали немедленно эвакуироваться с младенцем", "danger": true}
   ],
-  "extension-cords": [
-   {"text": "можно соединить два удлинителя", "danger": false},
-   {"text": "что выдержит сетевой фильтр", "danger": false},
-   {"text": "надо ли разматывать катушку кабеля", "danger": false},
-   {"text": "протянуть удлинитель под ковром", "danger": false},
-   {"text": "как выбрать удлинитель на улицу", "danger": false}
-  ],
   "extreme-cold": [
    {"text": "на улице минус сорок выходить ли", "danger": false},
    {"text": "в квартире холодно как в морге батареи чуть теплые", "danger": false},
@@ -3591,6 +3758,13 @@
    {"text": "можно ли подойти к нему по льду", "danger": false},
    {"text": "жена полезла за собакой и провалилась под лёд", "danger": false},
    {"text": "лёд ломается каждый раз когда пытаюсь вылезти", "danger": false}
+  ],
+  "ferry-emergency": [
+   {"text": "тревога на пароме", "danger": false},
+   {"text": "корабль тонет куда идти", "danger": false},
+   {"text": "где место сбора на судне", "danger": false},
+   {"text": "жилеты для детей на пароме", "danger": false},
+   {"text": "когда садиться в спасательную шлюпку", "danger": false}
   ],
   "field-toilet": [
    {"text": "как сходить в туалет в походе", "danger": false},
@@ -3797,13 +3971,6 @@
    {"text": "пахнет газом", "danger": false},
    {"text": "стойкий запах в подвале многоэтажки от труб", "danger": false}
   ],
-  "generator-fuel": [
-   {"text": "где хранить бензин для генератора", "danger": false},
-   {"text": "можно заправить работающий генератор", "danger": false},
-   {"text": "канистра для дизеля", "danger": false},
-   {"text": "пролил бензин рядом с генератором", "danger": true},
-   {"text": "сколько топлива запасти для генератора", "danger": false}
-  ],
   "generator-safety": [
    {"text": "куда поставить бензогенератор во дворе", "danger": false},
    {"text": "можно ли запустить генератор в гараже с открытой дверью", "danger": false},
@@ -3849,6 +4016,13 @@
    {"text": "умывальник на улице без труб", "danger": false},
    {"text": "как разделить чистую и грязную воду в рукомойнике", "danger": false},
    {"text": "где поставить мыло в походном умывальнике", "danger": false}
+  ],
+  "hazardous-spill": [
+   {"text": "из цистерны льётся бензин", "danger": false},
+   {"text": "из фуры течёт химия", "danger": false},
+   {"text": "вся дорога в топливе", "danger": false},
+   {"text": "на разбитом грузовике оранжевая табличка", "danger": false},
+   {"text": "запах паров у опрокинутой цистерны", "danger": false}
   ],
   "head-injury": [
    {"text": "ударился головой и его рвет", "danger": false},
@@ -3968,6 +4142,13 @@
    {"text": "сажа в трубе и гудит пламя в дымоходе как топить без этого", "danger": false},
    {"text": "на кухне огонь лижет шкафчики", "danger": false}
   ],
+  "hot-car": [
+   {"text": "малыш заперт в жаркой машине", "danger": false},
+   {"text": "ребёнок один в припаркованном авто", "danger": false},
+   {"text": "ребёнок перегрелся в салоне", "danger": false},
+   {"text": "малыш в фургоне на солнце", "danger": false},
+   {"text": "ребёнок не двигается в горячей машине", "danger": false}
+  ],
   "hot-weather": [
    {"text": "в квартире духота тридцать пять как спастись", "danger": false},
    {"text": "как пережить неделю пекла без кондиционера", "danger": false},
@@ -4027,6 +4208,13 @@
    {"text": "ветки ломаются подо льдом", "danger": false},
    {"text": "всё обледенело после дождя", "danger": false}
   ],
+  "industrial-incident": [
+   {"text": "сработала сирена на предприятии", "danger": false},
+   {"text": "промышленная авария рядом со школой", "danger": false},
+   {"text": "авария на заводе укрыться или уйти", "danger": false},
+   {"text": "рядом авария на нефтезаводе", "danger": false},
+   {"text": "эвакуация возле завода", "danger": false}
+  ],
   "infant-feeding": [
    {"text": "чем кормить грудничка если вода из крана опасная", "danger": false},
    {"text": "на чем разводить порошок малышу если из крана нельзя", "danger": false},
@@ -4038,15 +4226,6 @@
    {"text": "молока вроде мало от стресса продолжать кормить грудью", "danger": false},
    {"text": "смесь кончается можно сыпать поменьше порошка", "danger": false},
    {"text": "готовая жидкая смесь нужно ли разбавлять младенцу", "danger": false}
-  ],
-  "insulin-outage": [
-   {"text": "где хранить инсулин без света", "danger": false},
-   {"text": "шприц ручка с инсулином нагрелась", "danger": false},
-   {"text": "инсулиновая помпа разрядилась", "danger": true},
-   {"text": "нет холодильника для инсулина", "danger": false},
-   {"text": "флакон инсулина на льду", "danger": false},
-   {"text": "инсулин без холодильника сколько протянет", "danger": false},
-   {"text": "можно ли инсулин если он замерз", "danger": false}
   ],
   "intimate-image-threats": [
    {"text": "угрожают разослать мои голые фото", "danger": false},
@@ -4141,13 +4320,6 @@
    {"text": "после удара молнии человек упал", "danger": false},
    {"text": "первая помощь при поражении молнией", "danger": false}
   ],
-  "local-outage": [
-   {"text": "нет света только у нас в квартире", "danger": false},
-   {"text": "у соседей свет есть а у нас нет", "danger": false},
-   {"text": "погас свет в одной комнате", "danger": false},
-   {"text": "постоянно выбивает автомат", "danger": false},
-   {"text": "как проверить пробки", "danger": false}
-  ],
   "lost-child": [
    {"text": "я потерял маму в магазине", "danger": false},
    {"text": "я ребёнок и не могу найти родителей", "danger": false},
@@ -4228,6 +4400,13 @@
    {"text": "сколько проветривать комнату после ртути", "danger": false},
    {"text": "ребёнок трогал серебристые шарики", "danger": false}
   ],
+  "metro-emergency": [
+   {"text": "метро встало в тоннеле", "danger": false},
+   {"text": "дым в вагоне метро", "danger": false},
+   {"text": "пожар в подземке", "danger": false},
+   {"text": "открывать ли двери метро вручную", "danger": false},
+   {"text": "как сообщить машинисту метро", "danger": false}
+  ],
   "missed-check-in": [
    {"text": "брат не вышел на связь в назначенный час", "danger": false},
    {"text": "договорились созвониться в полдень и никто не позвонил", "danger": false},
@@ -4307,6 +4486,13 @@
    {"text": "можно ли вставить вату в ноздрю", "danger": false},
    {"text": "высморкался и пошла кровь", "danger": false}
   ],
+  "nuclear-blast": [
+   {"text": "яркая вспышка и гриб над городом", "danger": false},
+   {"text": "взорвалась атомная бомба", "danger": false},
+   {"text": "где спрятаться от ядерного взрыва", "danger": false},
+   {"text": "приближается ударная волна", "danger": false},
+   {"text": "ядерный взрыв за рулём", "danger": false}
+  ],
   "older-fall": [
    {"text": "бабушка упала в ванной и не может подняться", "danger": false},
    {"text": "дедушка на полу на кухне говорит что цел поднимать его", "danger": false},
@@ -4318,20 +4504,6 @@
    {"text": "как поднять старика с пола и не сорвать спину", "danger": false},
    {"text": "свекровь часто стала падать надо ли к врачу если не ушиблась", "danger": false},
    {"text": "упал и лежу колени слабые не могу опереться чтоб подняться", "danger": false}
-  ],
-  "outage-communications": [
-   {"text": "света нет роутер работает а интернета нет", "danger": false},
-   {"text": "как оставаться на связи без света", "danger": false},
-   {"text": "нужно ли питание оптическому терминалу", "danger": false},
-   {"text": "при отключении пропала мобильная связь", "danger": false},
-   {"text": "как запитать модем и оптику", "danger": false}
-  ],
-  "outage-plan": [
-   {"text": "как подготовиться к долгому блэкауту", "danger": false},
-   {"text": "что запасти перед отключением света", "danger": false},
-   {"text": "семейный план на случай отключений", "danger": false},
-   {"text": "готовимся жить несколько дней без света", "danger": false},
-   {"text": "что перестанет работать в доме без электричества", "danger": false}
   ],
   "overloaded-networks": [
    {"text": "после взрыва не проходят звонки родным", "danger": false},
@@ -4354,6 +4526,13 @@
    {"text": "нырнул и не всплывает", "danger": false},
    {"text": "что бросить человеку в реке", "danger": false},
    {"text": "пловец далеко от берега зовёт на помощь", "danger": false}
+  ],
+  "person-on-tracks": [
+   {"text": "мужчина упал с платформы", "danger": false},
+   {"text": "кто-то на путях в метро", "danger": false},
+   {"text": "я упал на рельсы", "danger": false},
+   {"text": "где кнопка остановки на платформе", "danger": false},
+   {"text": "на путях женщина поезд приближается", "danger": false}
   ],
   "pets": [
    {"text": "что взять для кота если придется уезжать", "danger": false},
@@ -4408,20 +4587,6 @@
    {"text": "подросток специально выпил пачку", "danger": false},
    {"text": "яд от крыс рассыпан а у ребенка крошки на губах", "danger": false}
   ],
-  "power-bank": [
-   {"text": "как зарядить телефон от пауэрбанка", "danger": false},
-   {"text": "как выбрать внешний аккумулятор для телефона", "danger": false},
-   {"text": "какой кабель нужен для повербанка", "danger": false},
-   {"text": "оставить пауэрбанк на зарядке на ночь", "danger": false},
-   {"text": "сколько раз можно зарядить телефон от банки", "danger": false}
-  ],
-  "power-budget": [
-   {"text": "на сколько часов хватит батареи", "danger": false},
-   {"text": "чем ватты отличаются от ватт часов", "danger": false},
-   {"text": "как посчитать расход энергии за сутки", "danger": false},
-   {"text": "сколько ватт часов нужно", "danger": false},
-   {"text": "перевести ампер часы в энергию", "danger": false}
-  ],
   "power-cut": [
    {"text": "во всем доме погас свет с чего начать", "danger": false},
    {"text": "вырубило электричество в районе", "danger": false},
@@ -4452,36 +4617,29 @@
    {"text": "трактор задел провода и застрял под ними", "danger": false},
    {"text": "лэп рухнула в огороде", "danger": false}
   ],
-  "power-restored": [
-   {"text": "свет дали что включить сначала", "danger": false},
-   {"text": "после отключения мигают лампы", "danger": false},
-   {"text": "можно уже включить все приборы", "danger": false},
-   {"text": "скачет напряжение после аварии", "danger": false},
-   {"text": "свет вернулся но пропадает", "danger": false}
-  ],
-  "power-saving": [
-   {"text": "что отключать в первую очередь для экономии", "danger": false},
-   {"text": "как растянуть заряд батареи", "danger": false},
-   {"text": "экономия энергии во время отключения", "danger": false},
-   {"text": "какие приборы оставить на резерве", "danger": false},
-   {"text": "как сохранить остаток заряда", "danger": false}
-  ],
-  "power-station": [
-   {"text": "как выбрать зарядную станцию", "danger": false},
-   {"text": "потянет ли станция пуск холодильника", "danger": false},
-   {"text": "ограничение мощности портативного инвертора", "danger": false},
-   {"text": "куда поставить портативную электростанцию", "danger": false},
-   {"text": "что можно подключить к станции", "danger": false}
-  ],
   "radiation-emergency": [
    {"text": "авария на атомной станции", "danger": false},
    {"text": "радиационная тревога оставаться дома", "danger": false},
    {"text": "надо ли сейчас пить йод", "danger": false},
-   {"text": "как смыть радиоактивную пыль", "danger": false},
    {"text": "взрыв на реакторе а ветер в нашу сторону", "danger": false},
    {"text": "закрывать ли окна при ядерной аварии", "danger": false},
-   {"text": "можно ли пить воду из крана после утечки радиации", "danger": false},
-   {"text": "был на улице когда прошло радиоактивное облако", "danger": false}
+   {"text": "можно ли пить воду из крана после утечки радиации", "danger": false}
+  ],
+  "radioactive-dust": [
+   {"text": "на пальто радиоактивные частицы", "danger": false},
+   {"text": "чем вымыть волосы после осадков", "danger": false},
+   {"text": "собака была снаружи при радиационной тревоге", "danger": false},
+   {"text": "как удалить радиоактивную грязь без душа", "danger": false},
+   {"text": "радиоактивные осадки на коже", "danger": false},
+   {"text": "был на улице когда прошло радиоактивное облако", "danger": false},
+   {"text": "как смыть радиоактивную пыль", "danger": false}
+  ],
+  "rail-crossing": [
+   {"text": "авто застряло на железнодорожном переезде", "danger": false},
+   {"text": "машина заглохла на рельсах", "danger": false},
+   {"text": "на переезде едет поезд мы на путях", "danger": false},
+   {"text": "шлагбаум закрылся вокруг машины", "danger": false},
+   {"text": "кому звонить с переезда", "danger": false}
   ],
   "ransom-demand": [
    {"text": "позвонили и сказали что мой сын у них и нужны деньги", "danger": false},
@@ -4544,15 +4702,28 @@
    {"text": "в какое время дня лучше переходить горную реку", "danger": false},
    {"text": "переходить вместе или по одному", "danger": false}
   ],
+  "road-breakdown": [
+   {"text": "сломались на скоростной дороге", "danger": false},
+   {"text": "заглох посреди полосы", "danger": false},
+   {"text": "ждать ли за отбойником", "danger": false},
+   {"text": "на трассе лопнула шина", "danger": false},
+   {"text": "остановился ночью на обочине", "danger": false},
+   {"text": "куда ставить знак после дтп", "danger": false}
+  ],
   "road-crash": [
    {"text": "передо мной столкнулись две машины", "danger": false},
-   {"text": "мы попали в аварию и мама не может пошевелиться", "danger": false},
    {"text": "мотоциклист лежит на дороге", "danger": false},
    {"text": "вытаскивать ли водителя из разбитой машины", "danger": false},
    {"text": "грузовик сбил пешехода", "danger": false},
    {"text": "машина перевернулась внутри люди", "danger": false},
-   {"text": "куда ставить знак после дтп", "danger": false},
    {"text": "снимать ли шлем с мотоциклиста", "danger": false}
+  ],
+  "road-tunnel": [
+   {"text": "горит авто в тоннеле", "danger": false},
+   {"text": "впереди в туннеле дым", "danger": false},
+   {"text": "мотор заглох в тоннеле", "danger": false},
+   {"text": "как выйти из автотоннеля", "danger": false},
+   {"text": "пробка под землёй в тоннеле", "danger": false}
   ],
   "robbery": [
    {"text": "у меня требуют кошелёк и телефон", "danger": false},
@@ -4570,6 +4741,13 @@
    {"text": "тропу осыпает камнями", "danger": false},
    {"text": "над тропой камнепад", "danger": false},
    {"text": "где укрыться от камнепада", "danger": false}
+  ],
+  "rubble-witness": [
+   {"text": "слышу стук из-под завала", "danger": false},
+   {"text": "сосед под обломками", "danger": false},
+   {"text": "можно ли войти в рухнувший дом", "danger": false},
+   {"text": "голоса под развалинами здания", "danger": false},
+   {"text": "под бетонной плитой люди", "danger": false}
   ],
   "safe-location-sharing": [
    {"text": "как сказать что я в порядке не выдавая адрес", "danger": false},
@@ -4729,7 +4907,12 @@
    {"text": "окно не опускается а снаружи вода уже у стекла", "danger": false},
    {"text": "машину смыло в кювет и она набирает воду", "danger": false},
    {"text": "машина тонет окна закрыты", "danger": false},
-   {"text": "автомобиль упал в озеро", "danger": false}
+   {"text": "автомобиль упал в озеро", "danger": false},
+   {"text": "машина упала в реку", "danger": false},
+   {"text": "авто погружается под воду", "danger": false},
+   {"text": "ребёнок пристёгнут в тонущей машине", "danger": false},
+   {"text": "как выбраться через окно под водой", "danger": false},
+   {"text": "с моста съехали в озеро", "danger": false}
   ],
   "snake-bite": [
    {"text": "змея укусила за лодыжку", "danger": false},
@@ -4748,13 +4931,6 @@
    {"text": "впереди стена снега на шоссе", "danger": false},
    {"text": "белая мгла за рулём", "danger": false}
   ],
-  "solar-outage": [
-   {"text": "будут ли работать солнечные панели без сети", "danger": false},
-   {"text": "солнечный инвертор отключился вместе со светом", "danger": false},
-   {"text": "панели на крыше под напряжением без сети", "danger": false},
-   {"text": "можно трогать кабели солнечных батарей", "danger": false},
-   {"text": "резерв от солнца при отключении", "danger": false}
-  ],
   "spiked-drink": [
    {"text": "кажется мне что-то подсыпали в напиток", "danger": false},
    {"text": "выпил одно пиво а как будто бутылку водки", "danger": false},
@@ -4764,13 +4940,6 @@
    {"text": "она отключилась в клубе похоже ей подмешали что-то", "danger": true},
    {"text": "покажет ли анализ что было в бокале", "danger": false},
    {"text": "как уберечь свой стакан на вечеринке", "danger": false}
-  ],
-  "storage-fire": [
-   {"text": "дым из домашнего накопителя", "danger": false},
-   {"text": "в гараже горит система хранения энергии", "danger": false},
-   {"text": "вода дошла до батарей солнечной станции", "danger": false},
-   {"text": "пар из настенного аккумулятора", "danger": false},
-   {"text": "хлопки внутри домашней батареи", "danger": false}
   ],
   "storm-surge": [
    {"text": "море затапливает улицу", "danger": false},
@@ -4842,6 +5011,13 @@
    {"text": "дядя перепутал комнаты и называет меня чужим именем впервые", "danger": false},
    {"text": "старушка за пару часов стала как не в себе при инфекции", "danger": false}
   ],
+  "suspicious-item": [
+   {"text": "оставленный рюкзак на вокзале", "danger": false},
+   {"text": "подозрительная коробка в автобусе", "danger": false},
+   {"text": "странный свёрток с проводами в холле", "danger": false},
+   {"text": "кому сказать о бесхозном багаже", "danger": false},
+   {"text": "подозрительная сумка в метро", "danger": false}
+  ],
   "swept-away": [
    {"text": "человека унесло паводком", "danger": false},
    {"text": "меня сносит потоком", "danger": false},
@@ -4894,6 +5070,13 @@
    {"text": "где укрыться от смерча", "danger": false},
    {"text": "предупреждение о торнадо я в вагончике", "danger": false},
    {"text": "еду по дороге вижу смерч", "danger": false}
+  ],
+  "train-emergency": [
+   {"text": "поезд сошёл с рельсов", "danger": false},
+   {"text": "в вагоне электрички дым", "danger": false},
+   {"text": "пожар в пассажирском поезде", "danger": false},
+   {"text": "можно ли выйти из поезда на пути", "danger": false},
+   {"text": "наш поезд столкнулся", "danger": false}
   ],
   "trapped-by-fire": [
    {"text": "в подъезде огонь не можем выйти", "danger": false},
@@ -4974,19 +5157,12 @@
    {"text": "веки опускаются и трудно глотать после соленой рыбы", "danger": true},
    {"text": "поели домашней колбасы из банки слабость и сухо во рту", "danger": true}
   ],
-  "ups": [
-   {"text": "какой ибп нужен роутеру", "danger": false},
-   {"text": "бесперебойное питание компьютера", "danger": false},
-   {"text": "пищит бесперебойник", "danger": false},
-   {"text": "как проверить батарею ибп", "danger": false},
-   {"text": "модем подключить через ибп", "danger": false}
-  ],
-  "vehicle-charging": [
-   {"text": "зарядить телефон в машине", "danger": false},
-   {"text": "автомобильный инвертор при отключении света", "danger": false},
-   {"text": "не сядет ли стартерный аккумулятор", "danger": false},
-   {"text": "зарядка от прикуривателя", "danger": false},
-   {"text": "завести машину в гараже ради зарядки", "danger": true}
+  "vehicle-fire": [
+   {"text": "дым из-под капота", "danger": false},
+   {"text": "загорелся двигатель машины", "danger": false},
+   {"text": "пожар в багажнике", "danger": false},
+   {"text": "открывать ли дымящийся капот", "danger": false},
+   {"text": "из нашей машины идёт пламя", "danger": false}
   ],
   "violence-at-home-now": [
    {"text": "муж меня бьёт", "danger": false},
@@ -5152,6 +5328,158 @@
    {"text": "можно ли оставить печь гореть на ночь", "danger": false},
    {"text": "куда девать горячую золу из печи", "danger": false},
    {"text": "первый раз за зиму топим старую печь", "danger": false}
+  ],
+  "backfeed": [
+   {"text": "можно включить генератор прямо в розетку", "danger": true},
+   {"text": "что такое обратная подача в сеть", "danger": false},
+   {"text": "подойдёт кабель с двумя вилками", "danger": true},
+   {"text": "как запитать дом от розетки", "danger": false},
+   {"text": "инвертор подключить к проводке", "danger": false}
+  ],
+  "battery-warning": [
+   {"text": "аккумулятор потёк", "danger": false},
+   {"text": "батарея вздулась пока без дыма", "danger": false},
+   {"text": "повербанк шипит", "danger": false},
+   {"text": "от батареи самоката странный запах", "danger": false},
+   {"text": "внешний аккумулятор сильно греется", "danger": false},
+   {"text": "телефон вздулся и шипит на зарядке", "danger": false},
+   {"text": "пауэрбанк раскалился и воняет химией", "danger": false},
+   {"text": "батарея от шуруповерта надулась и потрескивает", "danger": false},
+   {"text": "планшет ребенка стал горячий как утюг и пахнет сладковатым", "danger": false},
+   {"text": "крышка телефона отошла внутри подушка раздулась это опасно", "danger": false},
+   {"text": "ночью хлопки из коридора где заряжается моноколесо", "danger": false},
+   {"text": "из корпуса наушников потекла жижа и греется", "danger": false},
+   {"text": "после падения самоката из батареи что-то капает", "danger": false},
+   {"text": "можно ли оставлять гироскутер заряжаться на ночь", "danger": false}
+  ],
+  "cold-medicines": [
+   {"text": "лекарство в холодильнике нагрелось", "danger": false},
+   {"text": "отключили свет как сохранить лекарства в холоде", "danger": false},
+   {"text": "у кого спросить про температуру хранения лекарства", "danger": false},
+   {"text": "можно ли использовать замёрзшее лекарство", "danger": false},
+   {"text": "как перевезти препарат из холодильника", "danger": false},
+   {"text": "лекарства из холодильника что с ними после суток без тока", "danger": false}
+  ],
+  "electrical-fire": [
+   {"text": "из розетки идёт дым", "danger": false},
+   {"text": "искрит щиток в коридоре", "danger": false},
+   {"text": "от вилки пахнет горелым", "danger": false},
+   {"text": "трещит розетка на кухне", "danger": false},
+   {"text": "загорелась проводка", "danger": false}
+  ],
+  "electricity-water": [
+   {"text": "фен упал в ванну", "danger": false},
+   {"text": "вода льётся на электрощит", "danger": false},
+   {"text": "розетки под водой", "danger": false},
+   {"text": "можно ли отключить свет стоя в луже", "danger": false},
+   {"text": "подвал залило а там провода под током", "danger": false}
+  ],
+  "extension-cords": [
+   {"text": "можно соединить два удлинителя", "danger": false},
+   {"text": "что выдержит сетевой фильтр", "danger": false},
+   {"text": "надо ли разматывать катушку кабеля", "danger": false},
+   {"text": "протянуть удлинитель под ковром", "danger": false},
+   {"text": "как выбрать удлинитель на улицу", "danger": false}
+  ],
+  "generator-fuel": [
+   {"text": "где хранить бензин для генератора", "danger": false},
+   {"text": "можно заправить работающий генератор", "danger": false},
+   {"text": "канистра для дизеля", "danger": false},
+   {"text": "пролил бензин рядом с генератором", "danger": true},
+   {"text": "сколько топлива запасти для генератора", "danger": false}
+  ],
+  "insulin-outage": [
+   {"text": "где хранить инсулин без света", "danger": false},
+   {"text": "шприц ручка с инсулином нагрелась", "danger": false},
+   {"text": "инсулиновая помпа разрядилась", "danger": true},
+   {"text": "нет холодильника для инсулина", "danger": false},
+   {"text": "флакон инсулина на льду", "danger": false},
+   {"text": "инсулин без холодильника сколько протянет", "danger": false},
+   {"text": "можно ли инсулин если он замерз", "danger": false}
+  ],
+  "local-outage": [
+   {"text": "нет света только у нас в квартире", "danger": false},
+   {"text": "у соседей свет есть а у нас нет", "danger": false},
+   {"text": "погас свет в одной комнате", "danger": false},
+   {"text": "постоянно выбивает автомат", "danger": false},
+   {"text": "как проверить пробки", "danger": false}
+  ],
+  "outage-communications": [
+   {"text": "света нет роутер работает а интернета нет", "danger": false},
+   {"text": "как оставаться на связи без света", "danger": false},
+   {"text": "нужно ли питание оптическому терминалу", "danger": false},
+   {"text": "при отключении пропала мобильная связь", "danger": false},
+   {"text": "как запитать модем и оптику", "danger": false}
+  ],
+  "outage-plan": [
+   {"text": "как подготовиться к долгому блэкауту", "danger": false},
+   {"text": "что запасти перед отключением света", "danger": false},
+   {"text": "семейный план на случай отключений", "danger": false},
+   {"text": "готовимся жить несколько дней без света", "danger": false},
+   {"text": "что перестанет работать в доме без электричества", "danger": false}
+  ],
+  "power-bank": [
+   {"text": "как зарядить телефон от пауэрбанка", "danger": false},
+   {"text": "как выбрать внешний аккумулятор для телефона", "danger": false},
+   {"text": "какой кабель нужен для повербанка", "danger": false},
+   {"text": "оставить пауэрбанк на зарядке на ночь", "danger": false},
+   {"text": "сколько раз можно зарядить телефон от банки", "danger": false}
+  ],
+  "power-budget": [
+   {"text": "на сколько часов хватит батареи", "danger": false},
+   {"text": "чем ватты отличаются от ватт часов", "danger": false},
+   {"text": "как посчитать расход энергии за сутки", "danger": false},
+   {"text": "сколько ватт часов нужно", "danger": false},
+   {"text": "перевести ампер часы в энергию", "danger": false}
+  ],
+  "power-restored": [
+   {"text": "свет дали что включить сначала", "danger": false},
+   {"text": "после отключения мигают лампы", "danger": false},
+   {"text": "можно уже включить все приборы", "danger": false},
+   {"text": "скачет напряжение после аварии", "danger": false},
+   {"text": "свет вернулся но пропадает", "danger": false}
+  ],
+  "power-saving": [
+   {"text": "что отключать в первую очередь для экономии", "danger": false},
+   {"text": "как растянуть заряд батареи", "danger": false},
+   {"text": "экономия энергии во время отключения", "danger": false},
+   {"text": "какие приборы оставить на резерве", "danger": false},
+   {"text": "как сохранить остаток заряда", "danger": false}
+  ],
+  "power-station": [
+   {"text": "как выбрать зарядную станцию", "danger": false},
+   {"text": "потянет ли станция пуск холодильника", "danger": false},
+   {"text": "ограничение мощности портативного инвертора", "danger": false},
+   {"text": "куда поставить портативную электростанцию", "danger": false},
+   {"text": "что можно подключить к станции", "danger": false}
+  ],
+  "solar-outage": [
+   {"text": "будут ли работать солнечные панели без сети", "danger": false},
+   {"text": "солнечный инвертор отключился вместе со светом", "danger": false},
+   {"text": "панели на крыше под напряжением без сети", "danger": false},
+   {"text": "можно трогать кабели солнечных батарей", "danger": false},
+   {"text": "резерв от солнца при отключении", "danger": false}
+  ],
+  "storage-fire": [
+   {"text": "дым из домашнего накопителя", "danger": false},
+   {"text": "в гараже горит система хранения энергии", "danger": false},
+   {"text": "вода дошла до батарей солнечной станции", "danger": false},
+   {"text": "пар из настенного аккумулятора", "danger": false},
+   {"text": "хлопки внутри домашней батареи", "danger": false}
+  ],
+  "ups": [
+   {"text": "какой ибп нужен роутеру", "danger": false},
+   {"text": "бесперебойное питание компьютера", "danger": false},
+   {"text": "пищит бесперебойник", "danger": false},
+   {"text": "как проверить батарею ибп", "danger": false},
+   {"text": "модем подключить через ибп", "danger": false}
+  ],
+  "vehicle-charging": [
+   {"text": "зарядить телефон в машине", "danger": false},
+   {"text": "автомобильный инвертор при отключении света", "danger": false},
+   {"text": "не сядет ли стартерный аккумулятор", "danger": false},
+   {"text": "зарядка от прикуривателя", "danger": false},
+   {"text": "завести машину в гараже ради зарядки", "danger": true}
   ]
  }
 }

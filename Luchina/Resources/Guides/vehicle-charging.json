@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "car",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "auto": {
       "title": "Mustang Owner’s Guide",
@@ -70,6 +70,15 @@
       "published": "2026-12-26",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
@@ -88,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "For a carbon monoxide alarm or suspected poisoning, get out at once. Call emergency services outside, account for everyone and stay out. Never run an engine in a garage or enclosed space, even with doors open, or near openings where exhaust can enter.",
-        "ru": "При сигнале датчика угарного газа или подозрении на отравление сразу выйдите. Снаружи вызовите экстренную службу, проверьте, все ли вышли, не возвращайтесь. Не оставляйте двигатель работающим в гараже или помещении даже при открытых дверях и рядом с проёмами, куда может попасть выхлоп."
+        "en": "For a carbon monoxide alarm or suspected poisoning, get out now. Call emergency services outside, account for everyone and stay out. Never run an engine in a garage, even briefly or with doors open. Keep exhaust away from openings.",
+        "ru": "При сигнале датчика или подозрении на отравление угарным газом сразу выйдите. Снаружи вызовите экстренную службу, проверьте, все ли вышли, и не возвращайтесь. Никогда не запускайте двигатель в гараже, даже ненадолго или с открытыми воротами. Направляйте выхлоп от окон, дверей и вентиляции."
       },
       "support": [
         {
@@ -111,8 +120,8 @@
     },
     {
       "text": {
-        "en": "For battery swelling, smoke or hissing, move away and call emergency services from safety. Use a built-in charging port or a compatible adapter. Check the socket rating and the charger instructions. Stop if the plug gets hot.",
-        "ru": "При вздутии батареи, дыме или шипении отойдите и вызовите экстренную службу из безопасного места. Используйте штатный разъём или совместимый адаптер. Проверьте предел нагрузки розетки и инструкцию зарядного устройства. При нагреве вилки прекратите зарядку."
+        "en": "For smoke, flames, extreme heat, swelling, leaks, unusual odour, hissing, cracking or popping, warn others and get out. Call emergency services outside. Stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery.",
+        "ru": "При дыме, огне, сильном нагреве, вздутии, течи, необычном запахе, шипении, треске или хлопках предупредите других и выйдите. Снаружи вызовите экстренную службу. Не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. Не приближайтесь к горящей батарее, не переносите и не тушите её."
       },
       "support": [
         {
@@ -126,6 +135,10 @@
         {
           "source": "signs",
           "passage": "If you notice any of these warning signs"
+        },
+        {
+          "source": "escape",
+          "passage": "Leaving a fire, smoke, trapped occupants and missing people"
         }
       ],
       "links": [
@@ -134,13 +147,17 @@
     },
     {
       "text": {
-        "en": "With the engine off, charging can drain the starter battery. Keep enough charge to start the vehicle. Disconnect accessories after use.",
-        "ru": "При заглушённом двигателе зарядка может разрядить стартерный аккумулятор. Сохраните запас для запуска. После использования отключите аксессуары."
+        "en": "Only charge intact devices. Use an approved adapter within the socket rating. For a hot plug, slow or incomplete charging, stop and disconnect only if safe. With the engine off, accessories can drain the starter battery. Disconnect them after use.",
+        "ru": "Заряжайте только исправные устройства. Используйте разрешённый адаптер в пределах нагрузки розетки. При нагреве вилки, медленной или неполной зарядке остановитесь и отсоедините устройство, если безопасно. При заглушённом двигателе можно разрядить стартерную батарею. После использования отключайте аксессуары."
       },
       "support": [
         {
           "source": "auto",
           "passage": "Auxiliary power point, page 72"
+        },
+        {
+          "source": "charging",
+          "passage": "Warning signs, charging and safe disconnection"
         }
       ]
     },

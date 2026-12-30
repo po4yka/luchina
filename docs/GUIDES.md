@@ -27,20 +27,21 @@ Weather steps give the action before the scope. Each related link opens the firs
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
 - The catalog supplies **Immediate danger** for `immediate` and **Prepare in advance** for `plan`. Select at least one applicable stage for a `soon` guide. A stage helps people find a guide. It must not change the urgency or the order of the instructions.
 - To add a collection, add a `GuideGroup` case, put it in one ordered list in `GuideGrouping.groups`, and add a symbol and a title. Translate the title in [GuideBrowser.xcstrings](../Luchina/Resources/GuideBrowser.xcstrings). Use the interface language for navigation and the selected guide language for the instructions. Keep navigation labels outside the catalogs that the approval covers.
-- Run `python3 scripts/verify-regions.py` and `python3 scripts/verify-guides.py`. Check [GuideTopicsTests](../LuchinaTests/GuideTopicsTests.swift) and the browser flows in [SearchFlowTests](../LuchinaUITests/SearchFlowTests.swift). Check the published subset and the full list separately. Use `-showHiddenGuides` only for the full list in Debug.
+- Run `python3 scripts/verify-regions.py` and `python3 scripts/verify-guides.py`. Check [GuideTopicsTests](../LuchinaTests/GuideTopicsTests.swift) and the browser flows in [SearchFlowTests](../LuchinaUITests/SearchFlowTests.swift). Check the list with a withdrawn guide too.
 
-## Approval gate
+## Publication check
 
-The app hides a guide until the owner approves it. The list, search and speech get guides only from `GuideLibrary`. A guide is visible when all these conditions are true:
+The app shows each bundled guide in each build type. The list, search and speech get guides only from `GuideLibrary`, which leaves out an invalid file and a version on the withdrawal list. There is no approval flag and no launch argument for hidden guides.
 
-- Models from two or more vendors checked this exact content.
-- Each finding in the record has a resolution, also a finding on an earlier text.
-- The owner's decision is `approved` for this exact content.
-- The withdrawal list does not contain this version.
+The quality check is before the merge. `python3 scripts/verify-guides.py` runs in CI and fails in these cases:
 
-The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. For a discreet guide, the code also covers the text of [DiscreetGuides.xcstrings](../Luchina/Resources/DiscreetGuides.xcstrings), which only these guides show. A change of that catalog does not affect the codes of the other guides. The app and the verifier calculate the code independently. After any change of the covered content, the old checks and the old decision do not count. Put interface text that is not on a card in another catalog.
+- The review record is missing or its `content` is not the code of the current text.
+- A finding has no resolution, also a finding on an earlier text.
+- A card names a withdrawn card.
 
-The guides `meeting-point` and `share-status` explain the app. Their bundled versions are exempt. A version from a package needs a review record. Do not add an ID to this exemption. A development build shows hidden guides with the launch argument `-showHiddenGuides`. A release build ignores it.
+The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. For a discreet guide, the code also covers the text of [DiscreetGuides.xcstrings](../Luchina/Resources/DiscreetGuides.xcstrings), which only these guides show. A change of that catalog does not affect the codes of the other guides. The app uses the same code to match a 3D study to its guide. After any change of the covered content, a model must check it again before its entry counts for the new text. Put interface text that is not on a card in another catalog.
+
+The app guides `meeting-point` and `share-status` explain the app and need no review record. Do not add an ID to this exemption.
 
 ## Add a guide
 
@@ -49,14 +50,14 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 3. Write each step in your own words, in English and Russian. In `support`, name the source and the section that contains the passage. Do not copy a passage into this public repository if the license does not permit it.
 4. Put each time, rate, age and quantity in `values`. Write `{name}` in the text. The verifier rejects a digit in the text. Add a `quote` of fewer than 15 words that contains the number. For a value inside a published range, add `within`. Do not calculate a value and do not state a medicine dose. The verifier compares each amount with its quote.
 5. Add the review record with `content`, an empty list of `checks` and `null` as the `decision`. Run `python3 scripts/verify-guides.py`. It gives the code for `content`.
-6. Complete the content review below. Put the guide in the pull request under "Needs the owner's decision".
+6. Complete the content review below and resolve each finding before the merge. The guide is visible to users as soon as the change merges.
 
 | Field | Content |
 | --- | --- |
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. Weather guides show it below the instruction. Other guides show it above the first instruction and below later instructions. |
+| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
@@ -68,6 +69,16 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `shortcuts` | Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
 | `regional` | Optional map from current country code to bilingual `text` and `support`. The default text applies elsewhere. Do not use the default speech, image or study for a regional instruction. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+
+## Routes within a guide
+
+Use format 2 when the first action depends on the situation. Keep the format 1 fields `choice` and `shortcuts` separate from format 2 routes. The first step must give any action that cannot wait for a choice. Keep all essential instructions in the guide. A link can disappear after a withdrawal.
+
+- A step can have a list of `choices`. Each entry has a `label` in English and Russian and one destination. Use `step` for a later step number, starting at one, or `guide` for a related guide ID. Include at least two distinct labels and at least one step in the same guide. The reader must select a route before continuing.
+- Set `end` to `true` on the last step of an early branch. Back follows the selected route. The verifier rejects unreachable steps and cycles within a guide.
+- Use `links` for optional guide IDs. Only visible guides can open. Discreet guides cannot send or receive links. A reference in prose or speech must not name a withdrawn guide.
+- For a non-discreet format 2 guide, add `callWarning` in both guide languages when using a phone could cause harm or delay escape. The warning stays near the call control and precedes each spoken action. The app does not make a call automatically.
+- The industrial and transport collection in `GuideTopics.incidentGroups` spans several topics. Keep one primary topic for each guide. Show a section only if it has a visible guide. Use the same ID for all entry points.
 
 ### Links and choices
 
@@ -103,7 +114,7 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 
 The list and the search show the title of a discreet guide as usual. The mode does not hide the app and does not remove all traces. Do not promise this in a guide. See [the limits](SECURITY.md#another-person-picks-up-the-phone).
 
-To test the mode, start a Debug simulator build with `-showHiddenGuides -discreetGuide burns`. The second argument marks one bundled guide as discreet. Device builds and Release builds ignore it.
+To test the mode, start a Debug simulator build with `-discreetGuide burns`. The argument marks one bundled guide as discreet. Device builds and Release builds ignore it.
 
 ## Content review
 
@@ -122,15 +133,15 @@ Resolve each finding from the source, not by a vote. If a resolution changes the
 }
 ```
 
-Use `null` as the resolution of an open finding. Add an entry only for a check that took place. The app counts each entry as a check by its vendor. If a model is not available, add nothing: the guide stays hidden without the second vendor.
+Use `null` as the resolution of an open finding while you work. The verifier fails until each finding has a resolution. Add an entry only for a check that took place. If a model is not available, add nothing and name the missing check in the pull request.
 
-The owner reads the card, the sources and the findings, then decides. Only record a decision that the owner made. This is a change of data only:
+The owner can read the card, the sources and the findings at any time and record a decision. The record is optional and does not control visibility. Only record a decision that the owner made:
 
 ```json
 "decision": { "result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "Content code" }
 ```
 
-A later change of the content hides the guide in the app, and the verifier fails. Remove the decision and repeat the review. The verifier requires each target of an approved guide to be available. Approve the target first. If guides link to each other, complete the review for each and record the owner's decisions in the same change. A card in the bundled withdrawal list counts as hidden, so correct or withdraw each card that names it in the same change. The app itself does not hide the first card, because a missing link is less dangerous than a missing stroke card. Use `rejected` to record a refusal.
+After a later change of the content, remove the decision, update `content` and repeat the review. A card in the bundled withdrawal list is not visible, so correct or withdraw each card that names it in the same change. The app itself keeps the first card, because a missing link is less dangerous than a missing stroke card. To take a card away from users, withdraw it.
 
 ## Withdraw a guide
 

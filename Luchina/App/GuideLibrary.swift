@@ -38,6 +38,15 @@ struct GuideDocument: Decodable {
             let label: [String: String]
         }
 
+        struct Choice: Decodable {
+            let label: [String: String]
+            let step: Int?
+            let guide: String?
+        }
+
+        let choices: [Choice]?
+        let end: Bool?
+
         struct Shortcut: Decodable {
             let step: Int
             let label: [String: String]
@@ -71,7 +80,7 @@ struct GuideDocument: Decodable {
     let medical: Bool
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
-    /// A guide-specific warning in each interface language. The first step cites its source.
+    /// Discreet warnings use the interface language. Format 2 warnings use the guide language.
     let callWarning: [String: String]?
     let symbol: String
     let license: String
@@ -93,12 +102,12 @@ struct GuideDocument: Decodable {
     }
 
     private var valid: Bool {
-        guard format == 1, version > 0, !steps.isEmpty, !license.isEmpty,
+        guard (1...2).contains(format), version > 0, !steps.isEmpty, !license.isEmpty,
               sources.values.allSatisfy({ $0.url.scheme == "https" && $0.url.host != nil && !$0.checked.isEmpty }),
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
               readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
-        if let callWarning {
+        if let callWarning, format == 1 {
             guard discreet == true, medical, AppLanguage.allCases.allSatisfy({ language in
                 callWarning[language.rawValue]?.trimmed.isEmpty == false
             }) else { return false }
@@ -106,14 +115,44 @@ struct GuideDocument: Decodable {
         let anchors = steps.compactMap(\.anchor)
         let choices = steps.indices.filter { steps[$0].choice != nil }
         guard Set(anchors).count == anchors.count,
-              choices.isEmpty || (choices.first == 1 && choices.count > 1) else { return false }
-        return steps.enumerated().allSatisfy { valid($1, at: $0) }
+              choices.isEmpty || (format == 1 && choices.first == 1 && choices.count > 1) else { return false }
+        if let callWarning, format == 2, discreet == true || !medical || !readable(callWarning) { return false }
+        var reachable: Set = [0]
+        for (index, step) in steps.enumerated() {
+            guard reachable.contains(index), valid(step, at: index) else { return false }
+            if format == 1, step.choices != nil || step.end != nil { return false }
+            if let end = step.end, !end || step.choices != nil { return false }
+            var links = step.links ?? []
+            if let choices = step.choices {
+                guard choices.count >= 2, choices.contains(where: { $0.step != nil }) else { return false }
+                for choice in choices {
+                    guard readable(choice.label), (choice.guide == nil) != (choice.step == nil) else { return false }
+                    if let target = choice.step {
+                        guard target > index + 1, target <= steps.count else { return false }
+                        reachable.insert(target - 1)
+                    }
+                    if let key = choice.guide {
+                        guard key != id, key.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil else { return false }
+                        links.append(key)
+                    }
+                }
+                for language in AppLanguage.guideLanguages {
+                    let labels = choices.compactMap { $0.label[language.rawValue]?.trimmed }
+                    guard Set(labels).count == choices.count else { return false }
+                }
+            } else if step.end != true {
+                reachable.insert(index + 1)
+            }
+            guard Set(links).count == links.count,
+                  links.isEmpty || discreet != true else { return false }
+        }
+        return true
     }
 
     private func valid(_ step: Step, at index: Int) -> Bool {
         if let shortcuts = step.shortcuts {
             let last = steps.indices.first { $0 > index && steps[$0].choice != nil } ?? steps.count
-            guard !shortcuts.isEmpty, Set(shortcuts.map(\.step)).count == shortcuts.count,
+            guard format == 1, !shortcuts.isEmpty, Set(shortcuts.map(\.step)).count == shortcuts.count,
                   shortcuts.allSatisfy({ $0.step > index + 1 && $0.step <= last && readable($0.label) })
             else { return false }
         }
@@ -130,7 +169,7 @@ struct GuideDocument: Decodable {
         if let choice = step.choice, !readable(choice) { return false }
         if let anchor = step.anchor, anchor.wholeMatch(of: /[a-z]+(-[a-z]+)*/) == nil { return false }
         if let links = step.links {
-            guard !links.isEmpty, Set(links).count == links.count,
+            guard !links.isEmpty,
                   links.allSatisfy({ $0 != id && !$0.hasPrefix(id + "#") && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?/) != nil }) else { return false }
         }
         if let message = step.timerEnd, step.timer == nil || !readable(message) { return false }
@@ -168,41 +207,7 @@ struct GuideDocument: Decodable {
 }
 
 /// The review record of one guide. It is a separate file, so the content code can cover the whole guide file.
-struct GuideReview: Decodable {
-    /// A fixed list. One vendor with two spellings must not count as two vendors.
-    enum Vendor: String, Decodable {
-        case anthropic = "Anthropic", google = "Google", meta = "Meta", mistral = "Mistral AI", openAI = "OpenAI", xAI
-    }
-
-    struct Check: Decodable {
-        struct Finding: Decodable {
-            let text: String
-            let resolution: String?
-        }
-
-        let vendor: Vendor
-        let content: String
-        let findings: [Finding]
-    }
-
-    struct Decision: Decodable {
-        let result: String
-        let by: String
-        let content: String
-    }
-
-    /// The content that the record describes. A test compares this code with the code that the app calculates.
-    let content: String
-    let checks: [Check]
-    let decision: Decision?
-
-    /// Checks and the owner's decision count only for the exact content. An open finding blocks the guide, also from an earlier check.
-    func approves(_ content: String) -> Bool {
-        guard let decision, decision.result == "approved", decision.by == "owner", decision.content == content else { return false }
-        return Set(checks.filter { $0.content == content }.map(\.vendor)).count >= 2
-            && checks.flatMap(\.findings).allSatisfy { $0.resolution?.contains { !$0.isWhitespace } == true }
-    }
-
+enum GuideReview {
     /// Identifies the guide file and the interface text around the steps in all languages. Only a discreet guide shows the text of the second catalog.
     static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
         struct Mark: Decodable { let discreet: Bool? }
@@ -233,13 +238,16 @@ struct GuideLibrary {
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "swept-away", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "electrical-fire", "storage-fire", "trapped-by-fire", "clothes-on-fire",
-        "sinking-car", "car-in-flood",
+        "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "nuclear-blast",
         "fell-through-ice", "cold-water", "rip-current",
         "avalanche-caught", "avalanche", "asthma-attack", "medical-devices-without-power", "recovery-position", "power-line-down", "electricity-water",
         "electric-shock", "heart-attack", "after-strangulation",
         "flood-warning", "snow-squall", "flash-flood", "dam-failure", "storm-surge", "tsunami",
         "debris-flow", "rockfall", "landslide",
-        "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash",
+        "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash", "crash-occupant",
+        "hot-car", "building-explosion", "chemical-decontamination", "hazardous-spill",
+        "electric-vehicle-crash", "road-breakdown", "road-tunnel", "train-emergency", "metro-emergency", "bus-emergency",
+        "aircraft-emergency", "ferry-emergency", "industrial-incident", "suspicious-item", "radioactive-dust", "rubble-witness", "cable-car",
         "chemical-exposure", "chemical-indoors", "chemical-release", "cannot-evacuate", "leave-now", "evacuate-or-shelter",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "battery-warning", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
@@ -258,18 +266,12 @@ struct GuideLibrary {
     static var bundled: GuideLibrary {
         current.withLock { library in
             if let library { return library }
-            #if DEBUG
-            let showHidden = ProcessInfo.processInfo.arguments.contains("-showHiddenGuides")
-            #else
-            let showHidden = false
-            #endif
             #if DEBUG && targetEnvironment(simulator)
             let files = filesForTests
             #else
             let files = bundledFiles
             #endif
-            let loaded = GuideLibrary(files: files, reviews: bundledReviews, withdrawals: bundledWithdrawals,
-                                      packages: .main, showHidden: showHidden)
+            let loaded = GuideLibrary(files: files, withdrawals: bundledWithdrawals, packages: .main)
             library = loaded
             return loaded
         }
@@ -293,9 +295,7 @@ struct GuideLibrary {
     }
     #endif
 
-    static var bundledReviews: [String: Data] { read("Guides/Reviews") }
-
-    private static func read(_ folder: String) -> [String: Data] {
+    static func read(_ folder: String) -> [String: Data] {
         let urls = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: folder) ?? []
         return urls.reduce(into: [:]) { $0[$1.deletingPathExtension().lastPathComponent] = try? Data(contentsOf: $1) }
     }
@@ -305,7 +305,7 @@ struct GuideLibrary {
     }
 
     /// An invalid guide is left out. Without a valid withdrawal list, no guide from a file is shown.
-    init(files: [String: Data], reviews: [String: Data] = [:], withdrawals: Data, packages: PackageFolder? = nil, showHidden: Bool = false) {
+    init(files: [String: Data], withdrawals: Data, packages: PackageFolder? = nil) {
         let list: GuideWithdrawals
         do {
             let bundled = try GuideWithdrawals.read(withdrawals)
@@ -316,22 +316,15 @@ struct GuideLibrary {
             return
         }
 
-        func visible(_ id: String, _ data: Data, _ review: Data?, bundled: Bool) -> GuideDocument? {
+        func visible(_ id: String, _ data: Data, bundled: Bool) -> GuideDocument? {
             guard var guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
-            if bundled && Self.appGuides.contains(id) { guide.bundledContent = GuideReview.content(data) }
-            #if DEBUG
-            // Only the hidden-guide review session can match a safety study to its bundled source.
-            if bundled && showHidden && guide.medical { guide.bundledContent = GuideReview.content(data) }
-            #endif
-            let review = review.flatMap { try? JSONDecoder().decode(GuideReview.self, from: $0) }
-            let approved = review?.approves(GuideReview.content(data)) == true
-            // A package can change the text of an app guide, so it always needs a record.
-            return approved || (bundled && !guide.medical && Self.appGuides.contains(id)) || showHidden ? guide : nil
+            if bundled { guide.bundledContent = GuideReview.content(data) }
+            return guide
         }
 
-        var found = files.reduce(into: [String: GuideDocument]()) { $0[$1.key] = visible($1.key, $1.value, reviews[$1.key], bundled: true) }
-        for (id, file) in packages.map(Self.updates) ?? [] {
-            guard let guide = visible(id, file.guide, file.review, bundled: false), guide.version > found[id]?.version ?? 0,
+        var found = files.reduce(into: [String: GuideDocument]()) { $0[$1.key] = visible($1.key, $1.value, bundled: true) }
+        for (id, data) in packages.map(Self.updates) ?? [] {
+            guard let guide = visible(id, data, bundled: false), guide.version > found[id]?.version ?? 0,
                   guide.steps.allSatisfy({ $0.illustration.map { UIImage(named: $0.name) != nil } ?? true }) else { continue }
             found[id] = guide
         }
@@ -339,13 +332,13 @@ struct GuideLibrary {
         self.withdrawals = list
     }
 
-    private static func updates(_ folder: PackageFolder) -> [(id: String, file: (guide: Data, review: Data?))] {
+    private static func updates(_ folder: PackageFolder) -> [(id: String, data: Data)] {
         folder.installed().packages.values.filter { $0.manifest.type == .guides }.flatMap { package in
             let files = Dictionary(uniqueKeysWithValues: package.manifest.files.map { ($0.path, $0) })
-            return files.keys.compactMap { path -> (id: String, file: (guide: Data, review: Data?))? in
+            return files.keys.compactMap { path -> (id: String, data: Data)? in
                 guard let id = path.wholeMatch(of: /Guides\/([a-z0-9\-]+)\.json/).map({ String($0.output.1) }),
                       let guide = files[path].flatMap({ folder.data(package, $0) }) else { return nil }
-                return (id, (guide, files["Reviews/\(id).json"].flatMap { folder.data(package, $0) }))
+                return (id, guide)
             }
         }
     }

@@ -56,7 +56,7 @@
     "scene": "bleedContact"
   },
   "trapped-under-rubble/5": {
-    "content": "7949d66bc6b83795",
+    "content": "d5c7e8ca28ef6712",
     "view": "Three-quarter view along a pipe with the contact visible above its curved wall.",
     "start": "Keep the brackets and pipe fixed. A bent hand starts clear of the pipe.",
     "motion": "The wrist brings a knuckle to the surface. A signal travels in both directions along the pipe as the hand lifts.",
@@ -232,20 +232,12 @@
     "scene": "wipeAndGel"
   },
   "assisted-evacuation/2": {
-    "content": "b1f7861fee8f73c6",
+    "content": "3e6067fc3810baab",
     "view": "View from the trusted helper’s side, with a close view of the key and a wider view of the supplies.",
     "start": "Distinguish the owner’s hand from the helper’s open hand. Keep the supply location and device visible.",
     "motion": "Transfer the key only between the two hands. Follow the owner’s pointing hand to the supplies and then to the device controls.",
     "check": "Check who holds the key and who demonstrates the controls. Do not simulate operation of an unspecified medical device.",
     "scene": "keyPass"
-  },
-  "cook-without-power/2": {
-    "content": "791aff1e7dec2a62",
-    "view": "Bench view with the can rim, moving label and separate heat control visible.",
-    "start": "Keep the can upright, the lid attached and the heat control inactive.",
-    "motion": "The fingers lift the label clear. Show washing and disinfection as separate stages. Reveal the opened lid before the heating stage.",
-    "check": "Seek back from the heat control. The lid must already be open and both cleaning stages must precede opening. Show no chemical recipe.",
-    "scene": "tinBeforeHeat"
   },
   "food-supply/3": {
     "content": "de77abf620d16367",
@@ -280,7 +272,7 @@
     "scene": "ashHover"
   },
   "mercury-spill/3": {
-    "content": "2ea66876030733d9",
+    "content": "71561921c53a3a68",
     "view": "Oblique close view of the glove, towel edges and bag mouth.",
     "start": "Gloves cover both hands before either hand reaches the glass.",
     "motion": "The towel folds around the fragments. The supported bundle passes through the open bag mouth.",
@@ -296,7 +288,7 @@
     "scene": "noseContact"
   },
   "road-crash/5": {
-    "content": "89c4af28b4bf1b5b",
+    "content": "46786fedf2b3f943",
     "view": "A schematic skin section from above and at the height of the projecting object.",
     "start": "The protected hand stays clear while the example establishes whether anything is embedded.",
     "motion": "Padding builds on both sides of a fixed object. In the separate clear example a covered palm presses the material down.",
@@ -342,5 +334,13 @@
     "motion": "For the first two branches, show the request for official guidance before any handwashing. Keep the hands clear of the tap on the all-use branch.",
     "check": "Compare all three notices. No water flows without permission. The all-use restriction never permits this wash.",
     "scene": "tapDecision"
+  },
+  "cook-without-power/2": {
+    "content": "bcfc5dd8ecaaada4",
+    "view": "Bench view with the can rim, moving label and separate heat control visible.",
+    "start": "Keep the can upright, the lid attached and the heat control inactive.",
+    "motion": "The fingers lift the label clear. Show washing and disinfection as separate stages. Reveal the opened lid before the heating stage.",
+    "check": "Seek back from the heat control. The lid must already be open and both cleaning stages must precede opening. Show no chemical recipe.",
+    "scene": "tinBeforeHeat"
   }
 }

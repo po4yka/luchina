@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -163,7 +162,7 @@ extension SceneDrawing {
             // After the leg movement both hands settle on the thighs.
             let settle = phase(t, 0.74, 1)
             let rest = knee + V3(0, 0.155, -0.18)
-            let wrist = (elbow + dir * 0.37) * (1 - settle) + rest * settle
+            let wrist = (elbow + dir * AdultFigure.forearm) * (1 - settle) + rest * settle
             let palm = -acrossRest * side * (1 - settle) - upRest * settle
             restArm(pose, side, wrist, dir, palm, pole: [side * 0.3, -1, -0.38])
         }
@@ -171,7 +170,7 @@ extension SceneDrawing {
 
     mutating func mealAtRest(_ t: Float, alternate: Bool) {
         let look = phase(t, 0.08, 0.56)
-        let slide = alternate ? 0 : phase(t, 0.32, 0.88)
+        let slide = phase(t, 0.04, 0.36)
         let actor = Mannequin.seated(0, 0, -0.03, 0.049 + 0.221 * look)
         observerFloor(2.32, 2.24)
         observerBody(actor, turn: -0.64 * look + 0.3 * slide)
@@ -182,11 +181,17 @@ extension SceneDrawing {
         }
         let p = V3(-0.761 + 0.521 * slide, 1.069, 0.495)
         box(p, [0.521, 0.042, 0.558], .silver, radius: 0.02)
-        cylinder(p + upRest * 0.043, radius: 0.21, height: 0.044, .porcelain)
-        for i in 0 ... 3 {
-            let a = Float(i) * .pi / 2
-            ball(p + V3(0.091 * sin(a), 0.093, 0.091 * cos(a)), [0.129, 0.063, 0.13], .sand)
+        // A cutaway tracks the amount left, with pauses between sips. There is no volume scale.
+        let bottom = p + upRest * 0.053
+        cylinder(p + upRest * 0.037, radius: 0.173, height: 0.032, .porcelain)
+        for side: Float in [-1, 1] {
+            rod(bottom + [0.166 * side, 0, 0], bottom + [0.166 * side, 0.359, 0],
+                radius: 0.012, .porcelain)
         }
+        let sips = phase(t, 0.39, 0.51) + phase(t, 0.62, 0.74) + phase(t, 0.85, 0.97)
+        let height: Float = 0.328 - (alternate ? 0.034 : 0.079) * sips
+        cylinder(bottom + upRest * (height / 2), radius: 0.151, height: height, .water)
+        cylinder(bottom + upRest * height, radius: 0.151, height: 0.008, .sky)
     }
 
     /// Keep the pelvis, wrists and feet supported as the torso rotates above the seat.
@@ -209,9 +214,8 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let knee = restLeg(pose, side)
             let wrist = knee + V3(0, 0.155, -0.18)
-            let shoulder = pose.hip + frame.act([side * 0.293, 0.64, 0])
-            let elbow = recoveryElbow(shoulder, wrist, [side, -1, -0.41])
-            recoveryArmLinks(shoulder, elbow, wrist, .teal)
+            let shoulder = pose.hip + frame.act([side * AdultFigure.shoulder, 0.64, 0])
+            recoveryArm(shoulder, wrist, pole: [side, -1, -0.41], .teal)
             recoveryHands(wrist, frontRest, -upRest, side)
         }
     }
@@ -266,9 +270,8 @@ private extension SceneDrawing {
     }
 
     mutating func restArm(_ pose: RestPose, _ side: Float, _ wrist: V3, _ forward: V3, _ palm: V3, pole: V3) {
-        let shoulder = pose.hip + V3(side * 0.293, 0.64, 0)
-        let elbow = recoveryElbow(shoulder, wrist, pole)
-        recoveryArmLinks(shoulder, elbow, wrist, .teal)
+        let shoulder = pose.hip + V3(side * AdultFigure.shoulder, 0.64, 0)
+        recoveryArm(shoulder, wrist, pole: pole, .teal)
         recoveryHands(wrist, simd_normalize(forward), palm, side)
     }
 
@@ -297,9 +300,9 @@ private extension SceneDrawing {
         rod([-0.67, 0.21, 0], [-0.928, 0.204, 0], radius: 0.082, .skin)
         face(at: [-0.941, 0.204, 0], look: frame, tiedHair: false)
         for side: Float in [-1, 1] {
-            let shoulder = V3(-0.634, 0.22, 0.293 * side)
-            let elbow = recoverySegment(shoulder, 0.415, 0.082, 0.413 * side)
-            let wrist = recoverySegment(elbow, 0.37, 0.055, 0.466 * side)
+            let shoulder = V3(-0.634, 0.22, AdultFigure.shoulder * side)
+            let elbow = recoverySegment(shoulder, AdultFigure.upperArm, 0.082, 0.365 * side)
+            let wrist = recoverySegment(elbow, AdultFigure.forearm, 0.055, 0.418 * side)
             recoveryArmLinks(shoulder, elbow, wrist, .teal)
             recoveryHands(wrist, acrossRest, -upRest, -side)
             let join = hip + frontRest * (0.146 * side)
@@ -336,4 +339,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif

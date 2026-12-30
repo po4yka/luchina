@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flashlight.on.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "candle": {
       "title": "Candle Fire Safety",
@@ -187,6 +187,15 @@
       "published": "2018-05-08",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -230,8 +239,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke, suspected gas or carbon monoxide, or an alarm, get out without using lifts. Stay out. For gas, avoid switches and phones inside. Call emergency services from safety. Report anyone missing. If trapped by fire, close the door and call now. If life depends on a device, call immediately from safety.",
-        "ru": "При дыме, подозрении на утечку газа или угарный газ, сигнале тревоги выйдите без лифта и не возвращайтесь. При утечке газа внутри не трогайте выключатели и телефон. Снаружи вызовите экстренную службу. Сообщите, кого не можете найти. Если пожар отрезал выход, закройте дверь и звоните сразу. Если от прибора зависит жизнь, сразу звоните из безопасного места."
+        "en": "Fire, smoke, suspected gas or carbon monoxide, an alarm or sudden dizziness near a fuel appliance? Get out without a lift. Stay out. For gas avoid switches and phones inside. Call emergency services outside. Report missing people. If trapped by fire close the door and call now. If life depends on power call immediately from safety.",
+        "ru": "Огонь, дым, подозрение на утечку газа или угарный газ, сигнал тревоги или внезапное головокружение рядом с топливным прибором? Выйдите без лифта. Не возвращайтесь. При утечке газа не трогайте выключатели и телефон внутри. Снаружи вызовите экстренную службу. Скажите, кого не хватает. Если огонь отрезал выход, закройте дверь и звоните сразу. Если от питания зависит жизнь, сразу звоните из безопасного места."
       },
       "support": [
         {
@@ -272,8 +281,8 @@
     },
     {
       "text": {
-        "en": "Stay at least {line} metres from fallen lines and what they touch. If closer on foot, shuffle away with feet touching each other and the ground. Stay in the car unless immediate danger forces you out. Then jump clear without touching car and ground at once. Land feet together and shuffle away. Call emergency services and the utility.",
-        "ru": "Держитесь минимум в {line} м от упавших проводов и всего, чего они касаются. Если вы пешком и уже ближе, уходите скользящими шажками, не размыкая стоп и не отрывая их от земли. В машине оставайтесь внутри. Только при прямой угрозе выпрыгните, не касаясь машины и земли одновременно. Приземлитесь на сомкнутые стопы и так же отойдите. Вызовите экстренную службу и сетевую компанию."
+        "en": "Keep at least {line} metres from fallen wires and anything touching them. If closer on foot, shuffle away with feet together on the ground. Stay in the car unless forced out by immediate danger. Jump clear so neither body nor clothing touches car and ground at once. Land feet together and shuffle away. Call emergency services and the utility.",
+        "ru": "Держитесь минимум в {line} м от упавших проводов и всего, чего они касаются. Если пешком и уже ближе, уходите скользящими шажками, не размыкая стоп и не отрывая их от земли. В машине оставайтесь внутри. Только при прямой угрозе выпрыгните так, чтобы ни тело, ни одежда не касались одновременно машины и земли. Приземлитесь на сомкнутые стопы и так же отойдите. Вызовите экстренную службу и сетевую компанию."
       },
       "support": [
         {
@@ -295,8 +304,8 @@
     },
     {
       "text": {
-        "en": "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.",
-        "ru": "Не используйте генератор, мангал или походную горелку в помещении, гараже или на балконе. Не грейтесь плитой или духовкой. Не запускайте двигатель в гараже даже с открытыми воротами."
+        "en": "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors. Keep outdoor cooking at least {away-feet} feet from windows.",
+        "ru": "Не используйте генератор, мангал или походную горелку в помещении, гараже или на балконе. Не грейтесь плитой или духовкой. Не запускайте двигатель в гараже даже с открытыми воротами. Готовьте на улице не ближе {away-feet} футов от окон."
       },
       "support": [
         {
@@ -315,8 +324,8 @@
     },
     {
       "text": {
-        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Use working carbon monoxide alarms with battery backup.",
-        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Нужны исправные датчики угарного газа с резервным питанием."
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Use working carbon monoxide alarms with battery backup. Keep fuel generators dry. Stop and cool before refuelling.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Нужны исправные датчики угарного газа с резервным питанием. Берегите генератор от воды. Перед заправкой заглушите двигатель и дайте ему остыть."
       },
       "support": [
         {
@@ -330,7 +339,15 @@
         {
           "source": "electric",
           "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards, outdoor cords and fire hazards"
         }
+      ],
+      "links": [
+        "backfeed",
+        "generator-fuel"
       ]
     },
     {
@@ -351,8 +368,8 @@
     },
     {
       "text": {
-        "en": "Stay clear of wet equipment. If circuits get wet, switch off only at a dry, intact panel from dry ground with dry hands. Stay away in a thunderstorm or if there is gas, heat, arcing, noise or water damage. If unsure, call an electrician.",
-        "ru": "Держитесь подальше от мокрого оборудования. Если проводка намокла, отключайте ввод только на сухом исправном щитке с сухого места сухими руками. Не подходите при грозе, запахе газа, нагреве, искрах, треске или следах воды. При сомнении вызовите электрика."
+        "en": "Stay clear of wet equipment. If circuits are wet, isolate power only with dry hands at a dry intact panel from dry ground. Never cross water. Stay away in a storm or if gas, heat, sparks, noise or panel damage are present. Ask an electrician to disconnect if unsafe or unsure.",
+        "ru": "Не подходите к мокрому оборудованию. При намокании проводки отключайте ввод только сухими руками у сухого исправного щитка с сухого пола. Не пересекайте воду. При грозе, запахе газа, нагреве, искрах, шуме или повреждении щитка отойдите. При опасности или сомнении поручите отключение электрику."
       },
       "support": [
         {
@@ -406,8 +423,8 @@
     },
     {
       "text": {
-        "en": "Record when power failed. Keep the fridge and freezer closed. Plan extra cooling before the fridge has been off for {fridge} hours. Check medicine storage separately.",
-        "ru": "Запишите время отключения. Держите холодильник и морозильник закрытыми. Подготовьте дополнительное охлаждение до того, как пройдут {fridge} часа без питания. Отдельно проверьте условия хранения лекарств."
+        "en": "Record when power failed. Keep the fridge and freezer closed. If the outage may last longer than {fridge} hours, transfer perishables to a cooler with ice before then. Check medicine storage separately.",
+        "ru": "Отметьте время отключения. Не открывайте холодильник и морозилку без необходимости. Если света может не быть дольше {fridge} часов, до истечения этого срока переложите скоропортящиеся продукты в термоконтейнер со льдом. Отдельно проверьте условия хранения лекарств."
       },
       "support": [
         {
@@ -511,8 +528,8 @@
     },
     {
       "text": {
-        "en": "After flooding, wait for an electrician’s inspection even if everything looks dry. Report flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings.",
-        "ru": "После затопления дождитесь проверки электрика, даже если всё выглядит сухим. При мерцании оставьте приборы выключенными и сообщите о проблеме. Когда безопасно, убедитесь, что плиты и обогреватели выключены. Подключайте нужные приборы по очереди. Проверьте настройки медтехники."
+        "en": "After flooding, wait for an electrician’s inspection even if everything looks dry. Report flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings. For sparks or a burning smell without fire, isolate power immediately only if safe. Otherwise keep clear and get help.",
+        "ru": "После затопления дождитесь проверки электрика, даже если всё выглядит сухим. При мерцании оставьте приборы выключенными и сообщите о проблеме. Когда безопасно, убедитесь, что плиты и обогреватели выключены. Подключайте нужные приборы по очереди. Проверьте настройки медтехники. При искрах или запахе гари без огня сразу отключите ввод, только если это безопасно. Иначе отойдите и вызовите помощь."
       },
       "support": [
         {

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "tshirt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "homefire": {
       "title": "Fire safety in the home",
@@ -36,7 +36,14 @@
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "cooling": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "burns",
+      "quote": "running water for 20 minutes"
+    }
+  },
   "title": {
     "en": "Clothes on fire",
     "ru": "Горит одежда"
@@ -116,8 +123,8 @@
     },
     {
       "text": {
-        "en": "When the flames are out, cool the burn with cool water at once and call the emergency number for medical help. Then use the card “Burns and scalds”.",
-        "ru": "Когда пламя погаснет, сразу охлаждайте ожог прохладной водой и вызывайте медицинскую помощь по экстренному номеру. Дальше действуйте по карточке «Ожоги»."
+        "en": "When the flames are out, cool the burn with cool water at once and call the emergency number for medical help. Cool the burn for at least {cooling} minutes. Do not pull off clothing that is stuck to the skin. Then use the card “Burns and scalds”.",
+        "ru": "Когда пламя погаснет, сразу охлаждайте ожог прохладной водой и вызывайте медицинскую помощь по экстренному номеру. Охлаждайте ожог не меньше {cooling} минут. Не отрывайте прилипшую к коже одежду. Дальше действуйте по карточке «Ожоги»."
       },
       "support": [
         {

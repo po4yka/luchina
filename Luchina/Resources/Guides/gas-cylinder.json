@@ -1,21 +1,30 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "gas-cylinder",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "cylinder.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "cylinder": {
-      "title": "LPG cylinder safety at home",
-      "publisher": "NSW Government",
-      "url": "https://www.nsw.gov.au/housing-and-construction/social-affordable/public-housing-tenants/health-and-safety-at-home/lpg-cylinder-safety-at-home",
-      "region": "AU",
-      "published": "2026-07-31",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
+    "propane": {
+      "title": "What To Do If You Smell Gas",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/safety-articles/what-to-do-if-you-smell-gas/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "portable": {
+      "title": "Safety Guide for Portable Propane Cylinders",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/safety-guide-for-portable-propane-cylinders/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
     },
     "gassafe": {
       "title": "Gas safety",
@@ -23,7 +32,7 @@
       "url": "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety",
       "region": "AU",
       "published": "2026-09-03",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "lpg": {
@@ -32,16 +41,16 @@
       "url": "https://www.hse.gov.uk/gas/lpg/about.htm",
       "region": "GB",
       "published": "2024-09-23",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "cuts": {
-      "title": "Power cuts",
-      "publisher": "Scottish Fire and Rescue Service",
-      "url": "https://www.firescotland.gov.uk/at-home/power-cuts/",
-      "region": "GB",
-      "published": "2026-10-28",
-      "checked": "2026-12-26",
+    "cylinder": {
+      "title": "LPG cylinder safety at home",
+      "publisher": "NSW Government",
+      "url": "https://www.nsw.gov.au/housing-and-construction/social-affordable/public-housing-tenants/health-and-safety-at-home/lpg-cylinder-safety-at-home",
+      "region": "AU",
+      "published": "2026-07-31",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "gasleak": {
@@ -50,7 +59,7 @@
       "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
       "region": "US",
       "published": "2026-03-01",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -70,53 +79,53 @@
   "steps": [
     {
       "text": {
-        "en": "Do not smoke, light a flame, switch anything electrical on or off, or use a phone where gas can be. If there is a fire, an explosion or an uncontrolled leak, the cylinder hisses, the smell is strong or you are not sure, take everyone far away at once. Then call the emergency number, away from the gas, and ask for the fire service.",
-        "ru": "Не курите, не зажигайте огонь, ничего электрического не включайте и не выключайте, не пользуйтесь телефоном там, где может быть газ. Если есть пожар, взрыв или неконтролируемая утечка, баллон шипит, сильно пахнет или вы не уверены, сразу уведите всех подальше. Затем позвоните в экстренную службу вдали от газа и попросите пожарных."
+        "en": "Get everyone away immediately. No smoking, flames, switches or phones near the leak. Call emergency services from safety and ask for the fire service. Report any fire, hissing or visible gas cloud.",
+        "ru": "Сразу уведите всех подальше. Рядом с утечкой не курите, не зажигайте огонь, не трогайте выключатели и не пользуйтесь телефоном. Из безопасного места вызовите экстренные службы и попросите пожарных. Сообщите об огне, шипении или видимом облаке газа."
       },
       "support": [
         {
+          "source": "propane",
+          "passage": "Evacuate, report, stay out and have the system checked"
+        },
+        {
+          "source": "portable",
+          "passage": "If there are signs of a leak"
+        },
+        {
           "source": "gassafe",
-          "passage": "What to do if you smell gas or if there is a fire"
-        },
-        {
-          "source": "gasleak",
-          "passage": "If you smell gas inside:"
-        },
-        {
-          "source": "cylinder",
-          "passage": "In an emergency"
+          "passage": "Fire, explosion or uncontrolled gas leak"
         }
       ]
     },
     {
       "text": {
-        "en": "Only if the smell is weak, there is no hiss and no fire and you have no doubt, quickly turn off the gas appliances, close the cylinder valve, open doors and windows and go outside. If the valve does not turn smoothly, leave, call the emergency number and the supplier.",
-        "ru": "Только если пахнет слабо, нет шипения и огня и вы не сомневаетесь, быстро выключите газовые приборы, закройте вентиль баллона, откройте двери и окна и выйдите на улицу. Если вентиль заедает, уходите и звоните в экстренную службу и поставщику."
+        "en": "Do not approach a leaking cylinder or return to operate a valve or open windows. Stay clear of flames or a visible gas cloud. Follow the fire service’s instructions.",
+        "ru": "Не приближайтесь к протекающему баллону и не возвращайтесь ради вентиля или окон. Держитесь вдали от огня и видимого облака газа. Следуйте указаниям пожарных."
       },
       "support": [
         {
-          "source": "gassafe",
-          "passage": "What to do if you smell gas or if there is a fire"
+          "source": "propane",
+          "passage": "Evacuate, report, stay out and have the system checked"
         },
         {
-          "source": "cuts",
-          "passage": "During a power cut"
-        },
-        {
-          "source": "cylinder",
-          "passage": "Using LPG safely"
+          "source": "portable",
+          "passage": "If there are signs of a leak"
         }
       ]
     },
     {
       "text": {
-        "en": "If it still smelled as you left, do not go back in: call the emergency number. If the smell was gone, call the gas supplier from outside.",
-        "ru": "Если при выходе всё ещё пахло, не возвращайтесь и звоните в экстренную службу. Если запах исчез, позвоните с улицы поставщику газа."
+        "en": "From a safe place, also notify your gas supplier. Keep people away even if the smell fades. Wait for clearance.",
+        "ru": "Из безопасного места также сообщите поставщику газа. Не подпускайте людей, даже если запах исчез. Дождитесь разрешения служб."
       },
       "support": [
         {
-          "source": "gassafe",
-          "passage": "What to do if you smell gas or if there is a fire"
+          "source": "propane",
+          "passage": "Evacuate, report, stay out and have the system checked"
+        },
+        {
+          "source": "portable",
+          "passage": "If there are signs of a leak"
         }
       ]
     },
@@ -153,8 +162,20 @@
         {
           "source": "gasleak",
           "passage": "If you hear the sound of escaping gas, follow these steps:"
+        },
+        {
+          "source": "portable",
+          "passage": "If there are signs of a leak"
+        },
+        {
+          "source": "propane",
+          "passage": "Evacuate, report, stay out and have the system checked"
         }
       ]
     }
-  ]
+  ],
+  "callWarning": {
+    "en": "If gas may be leaking, do not use a phone nearby.",
+    "ru": "Если возможна утечка газа, не пользуйтесь телефоном рядом с ней."
+  }
 }

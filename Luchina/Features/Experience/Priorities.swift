@@ -88,7 +88,7 @@ extension Mode {
         }
     }
 
-    /// The guides that apply to the mode. A guide without a complete review is not in the library, so it does not show here.
+    /// The guides that apply to the mode. A withdrawn guide is not in the library, so it does not show here.
     var guides: [String] {
         switch self {
         case .blackout: OutageGroup.allCases.flatMap(\.ids)
