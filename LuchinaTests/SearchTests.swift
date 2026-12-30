@@ -78,6 +78,18 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(GuideSearch(app(.russian), library: complete).find(query).first?.id == "forced-unlock")
     }
 
+    @Test func aCampfireIsNotAWildfireOnTheTrail() {
+        let search = GuideSearch(app(.french), library: complete)
+        for (query, id) in [("Feu de camp ?", "campfire"), ("Éteindre le feu de camp", "campfire-out"),
+                            ("Feu de forêt en randonnée", "wildfire-outdoors")] {
+            #expect(search.find(query).first?.id == id)
+            #expect(search.near(query).first?.guide.id == id)
+        }
+        let hidden = GuideSearch(app(.french), library: withdrawn)
+        #expect(hidden.find("Feu de camp").isEmpty)
+        #expect(hidden.find("Feu de forêt en randonnée").first?.id == SearchTerms.call)
+    }
+
     @Test func italianChatAndFrenchCatKeepDifferentDestinations() {
         let italian = GuideSearch(app(.italian), library: complete)
         #expect(italian.find("Chat violata!").first?.id == "messenger-access")
