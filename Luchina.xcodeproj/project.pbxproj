@@ -160,6 +160,7 @@
 		5A52D5E76A031EC1714DD8CA /* second.usdz in Resources */ = {isa = PBXBuildFile; fileRef = AAEA5571D9F4883B80A01EC6 /* second.usdz */; };
 		5B5D7A34EFE78935F045ADC3 /* andorra-places.json in Resources */ = {isa = PBXBuildFile; fileRef = 56B9E6B256145547B4D1E3AB /* andorra-places.json */; };
 		5C7AC595DBE249DDA0E19F01 /* RouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42716A41ACB6CECE9D86995 /* RouteTests.swift */; };
+		5CEC9ACF50C7A4658E6DF32A /* ConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E9074B8034935686EA0BB5 /* ConversationView.swift */; };
 		5D2C9BC13723F6BD789506A9 /* HouseholdStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75ED53EED1C1BEF84FEA6E2A /* HouseholdStudies.swift */; };
 		5D3A861224D8EC0BF1075EA1 /* Medicine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE61B63B173889ABCA585CF /* Medicine.swift */; };
 		5E16628DAE1AE2F21EAC3D5D /* urgent-sentences.json in Resources */ = {isa = PBXBuildFile; fileRef = 21690F01DF8A0BD834ACD3AE /* urgent-sentences.json */; };
@@ -468,6 +469,7 @@
 		027BF9D88B0C2B317BA8798A /* SearchFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchFlowTests.swift; sourceTree = "<group>"; };
 		03A73B63CEB567D9336DCD18 /* CampsiteStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampsiteStudies.swift; sourceTree = "<group>"; };
 		03CB2E9B15074E6F3A241ECF /* Storm.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Storm.xcstrings; sourceTree = "<group>"; };
+		03E9074B8034935686EA0BB5 /* ConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationView.swift; sourceTree = "<group>"; };
 		043AC443D606949510077D89 /* BulletinStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulletinStore.swift; sourceTree = "<group>"; };
 		0468AD6DA00209F5BC8E7BDC /* SearchSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSources.swift; sourceTree = "<group>"; };
 		04EAADCE910F4F33976B2F8A /* StatusScenes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusScenes.swift; sourceTree = "<group>"; };
@@ -1543,6 +1545,7 @@
 		F7AEF4D8E01D47A16E5275E9 /* Translation */ = {
 			isa = PBXGroup;
 			children = (
+				03E9074B8034935686EA0BB5 /* ConversationView.swift */,
 				5E8A7F9109F7760A4BE997AC /* TranslationView.swift */,
 			);
 			path = Translation;
@@ -1869,6 +1872,7 @@
 				265CB618BFBE7512BBDD550B /* Components.swift in Sources */,
 				B2B56F499FAF252386392F15 /* ContactPlanView.swift in Sources */,
 				C8495E734C5AFBDE98D1BE80 /* ContactWindow.swift in Sources */,
+				5CEC9ACF50C7A4658E6DF32A /* ConversationView.swift in Sources */,
 				CF22EF4DB7C4FD151F930550 /* CopyExchange.swift in Sources */,
 				95208E46399B655519D3E1F7 /* CurrentStudies.swift in Sources */,
 				527D8EB6CDD889812FC45141 /* Documents.swift in Sources */,
