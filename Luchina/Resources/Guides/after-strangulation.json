@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "after-strangulation",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
@@ -9,49 +9,22 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
-    "abls": {
-      "title": "Adult basic life support Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "aid": {
-      "title": "First Aid Guidelines",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "glos": {
-      "title": "Non-fatal strangulation: there is no safe way to strangle",
-      "publisher": "Gloucestershire Hospitals NHS Foundation Trust",
-      "url": "https://www.gloshospitals.nhs.uk/about-us/news-media/press-releases-statements/non-fatal-strangulation-there-is-no-safe-way-to-strangle/",
-      "region": "GB",
-      "published": "2026-09-15",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "ifas": {
       "title": "Information for Victims of Strangulation",
       "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
       "url": "https://professionals.lincolnshire.gov.uk/downloads/file/2905/non-fatal-strangulation-leaflet",
       "region": "GB",
       "published": "2023-03-16",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "leaving": {
-      "title": "Leaving an abusive relationship",
-      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
-      "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
-      "region": "US",
-      "published": "2026-12-07",
-      "checked": "2026-12-27",
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "medsac": {
@@ -60,7 +33,16 @@
       "url": "https://www.medsac.org.nz/support-for-individuals/understanding-strangulation-and-suffocation",
       "region": "NZ",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "glos": {
+      "title": "Non-fatal strangulation: there is no safe way to strangle",
+      "publisher": "Gloucestershire Hospitals NHS Foundation Trust",
+      "url": "https://www.gloshospitals.nhs.uk/about-us/news-media/press-releases-statements/non-fatal-strangulation-there-is-no-safe-way-to-strangle/",
+      "region": "GB",
+      "published": "2026-09-15",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "rcuk": {
@@ -69,7 +51,25 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "racgp": {
+      "title": "Management of non-fatal strangulation in general practice",
+      "publisher": "Royal Australian College of General Practitioners",
+      "url": "https://www1.racgp.org.au/getattachment/d0b73b93-f576-49ee-987a-3df6142e9ea8/Management-of-non-fatal-strangulation.aspx",
+      "region": "AU",
+      "published": "2022-11-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "leaving": {
+      "title": "Leaving an abusive relationship",
+      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
+      "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
+      "region": "US",
+      "published": "2026-12-07",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -86,51 +86,63 @@
     "ru": "Сдавили шею"
   },
   "scope": {
-    "en": "If someone squeezed your neck with hands, an arm or an object. Also if this happened days, weeks or longer ago.",
-    "ru": "Если вам сдавили шею руками, предплечьем или каким-то предметом. В том числе если это было несколько дней, недель или больше назад."
+    "en": "If someone pressed on your neck, even if you could still breathe. Also if they blocked your breathing by covering your mouth or nose. This includes events long ago.",
+    "ru": "Если вам сдавили шею, даже если вы могли дышать. А также если вам мешали дышать, закрыв рот или нос. Даже если это было давно."
   },
   "terms": {
-    "en": "strangled strangulation throat squeezed chokehold",
-    "ru": "душили удушение душил схватил за горло сдавил горло шею придушил"
+    "en": "strangled strangulation throat squeezed chokehold suffocation smothered covered mouth nose pillow",
+    "ru": "душили удушение душил схватил за горло сдавил горло шею придушил закрыли рот нос подушкой перекрыли дыхание"
   },
   "steps": [
     {
       "text": {
-        "en": "Call emergency services now for breathing difficulty, weakness, speech changes, recent loss of consciousness or continued danger. If someone does not respond, call now and check breathing. If they remain unresponsive and do not breathe normally, start CPR. Seek urgent care even without marks.",
-        "ru": "При затруднении дыхания, слабости, нарушении речи, недавней потере сознания или сохраняющейся опасности срочно вызовите экстренную помощь. Если человек не реагирует, сразу вызовите помощь и проверьте дыхание. Если реакции по-прежнему нет и дыхание отсутствует или ненормальное, начните реанимацию. Даже без следов нужна срочная помощь."
+        "en": "Call emergency services now for danger, no response, trouble breathing, swelling of the throat, neck or tongue, new or worsening confusion, facial droop, arm weakness or trouble speaking or understanding speech. Approach only if safe. Check breathing as you call. No response and no normal breathing? Start CPR now. Gasps, panting and slow, laboured breaths are abnormal. Follow the operator.",
+        "ru": "Сразу вызовите экстренную помощь при угрозе, отсутствии реакции, затруднённом дыхании, отёке горла, шеи или языка, впервые возникшей или усиливающейся спутанности сознания, перекосе лица, слабости руки или если трудно говорить или понимать речь. Подходите, только если безопасно. При вызове проверьте дыхание. Человек не реагирует и не дышит нормально? Сразу начните СЛР. Судорожные вздохи, частое поверхностное или медленное затруднённое дыхание не норма. Слушайте оператора."
       },
       "support": [
         {
-          "source": "abls",
-          "passage": "Alerting the ambulance service"
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "ifas",
+          "passage": "When to seek help?"
+        },
+        {
+          "source": "ifas",
+          "passage": "General advice"
         },
         {
           "source": "abls",
           "passage": "Recognising cardiac arrest"
         },
         {
-          "source": "rcuk",
-          "passage": "Recovery position"
+          "source": "medsac",
+          "passage": "Common side effects of NFSS"
         },
         {
           "source": "glos",
-          "passage": "When to seek help"
+          "passage": "Understanding the risks"
         },
         {
           "source": "ifas",
-          "passage": "When to seek help?"
+          "passage": "In the first few days"
+        },
+        {
+          "source": "racgp",
+          "passage": "Monitoring"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Safety of the scene"
         }
-      ],
-      "links": [
-        "cpr-adult",
-        "cpr-child"
       ],
       "shortcuts": [
         {
           "step": 2,
           "label": {
-            "en": "Emergency symptoms",
-            "ru": "Опасные симптомы"
+            "en": "Helping someone who is unresponsive",
+            "ru": "Помогаю человеку без сознания"
           }
         },
         {
@@ -139,20 +151,41 @@
             "en": "Symptoms that appear later",
             "ru": "Поздние симптомы"
           }
-        },
-        {
-          "step": 9,
-          "label": {
-            "en": "Helping an unresponsive person",
-            "ru": "Помогаю человеку без сознания"
-          }
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number at once if one side of the face droops, an arm is weak, speech is unclear or it is difficult to understand what other people say. These can be signs of a stroke. Call also if it is difficult to breathe or if the person who did this is still a danger to you.",
-        "ru": "Сразу звоните в экстренную службу, если одна сторона лица опустилась, ослабла рука, речь стала неразборчивой или трудно понимать, что говорят другие. Это могут быть признаки инсульта. Звоните и тогда, когда трудно дышать или когда тот, кто это сделал, всё ещё опасен для вас."
+        "en": "Approach only if safe. If there is no response, call emergency services now. Start CPR if the person is unresponsive and not breathing normally. If the person responds poorly or not at all but breathes normally, turn them on their side unless you suspect trauma. Keep checking breathing. After trauma, avoid turning them or moving the neck unless needed to open the airway. For CPR, see the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Подходите, только если безопасно. Если человек не реагирует, сразу вызовите скорую. Если нет реакции и нормального дыхания, начните реанимацию. Если человек реагирует слабо или не реагирует, но дышит нормально, поверните его на бок, если не подозреваете травму. Продолжайте проверять дыхание. При травме не поворачивайте человека и не двигайте шею, кроме случаев, когда нужно открыть дыхательные пути. Для СЛР откройте карточку «СЛР взрослому» или карточку «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and alerting the ambulance service"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If this happened recently, get urgent medical care even if you feel well and see no marks. After neck pressure, do not drive for the first {drive} hours. If it happened long ago, see a doctor about any ongoing symptoms or concerns. Emergency signs always need an immediate call.",
+        "ru": "Если это случилось недавно, срочно обратитесь за медицинской помощью даже при хорошем самочувствии и без видимых следов. После сдавливания шеи не садитесь за руль первые {drive} часа. Если это было давно, обсудите с врачом сохраняющиеся симптомы и всё, что вас беспокоит. При опасных признаках всегда сразу вызывайте экстренную помощь."
       },
       "support": [
         {
@@ -161,18 +194,22 @@
         },
         {
           "source": "ifas",
-          "passage": "In the first few days"
+          "passage": "When to seek help?"
         },
         {
-          "source": "glos",
-          "passage": "When to seek help"
+          "source": "ifas",
+          "passage": "In the following weeks or months"
+        },
+        {
+          "source": "medsac",
+          "passage": "Getting medical attention"
         }
       ]
     },
     {
       "text": {
-        "en": "Call emergency services now for a recent blackout, weakness, changes in breathing or speech, or swelling of the neck or tongue. Go to hospital immediately for difficult or very painful swallowing, a changed voice, confusion, persistent headache or dizziness or loss of bladder or bowel control. If pregnant, seek urgent medical assessment. Tell the clinician about any earlier blackout.",
-        "ru": "При недавней потере сознания, слабости, изменении дыхания или речи, отёке шеи или языка сразу вызовите скорую. При затруднённом или очень болезненном глотании, изменении голоса, спутанности сознания, стойкой головной боли или головокружении, непроизвольном мочеиспускании или дефекации срочно обратитесь в больницу. При беременности нужен срочный осмотр. Расскажите врачу, если раньше теряли сознание."
+        "en": "Call emergency services now for no response, swelling of the throat, neck or tongue, trouble breathing, new or worsening confusion or sudden weakness. If you recently lost consciousness, get urgent medical care even if you are awake again. This includes a delayed collapse. Also seek urgent care for trouble or severe pain when swallowing, voice changes, persistent headache or dizziness. After a recent incident this also applies to pregnancy or loss of bladder or bowel control.",
+        "ru": "При отсутствии реакции, отёке горла, шеи или языка, затруднённом дыхании, впервые возникшей или усиливающейся спутанности сознания или резкой слабости сразу вызовите экстренную помощь. Если вы недавно потеряли сознание, срочно обратитесь к врачу, даже если уже пришли в себя. Это касается и потери сознания спустя время после случившегося. Срочная помощь нужна и при нарушении глотания или сильной боли при глотании, изменении голоса, стойкой головной боли или головокружении. После недавнего происшествия она нужна и при беременности или недержании мочи или кала."
       },
       "support": [
         {
@@ -190,37 +227,21 @@
         {
           "source": "ifas",
           "passage": "In the first few days"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Get medical help as soon as possible, also if you feel well and see no marks. Many people have no marks, but there can be dangerous injuries inside. Do not drive for the first {drive} hours.",
-        "ru": "Как можно скорее обратитесь за медицинской помощью, даже если чувствуете себя хорошо и следов не видно. У многих следов нет, но внутри могут быть опасные повреждения. Не садитесь за руль в первые {drive} часа."
-      },
-      "support": [
-        {
-          "source": "ifas",
-          "passage": "What physical signs might you notice?"
         },
         {
           "source": "glos",
-          "passage": "Understanding the risks"
+          "passage": "Why this is a medical concern"
         },
         {
-          "source": "medsac",
-          "passage": "Getting medical attention"
-        },
-        {
-          "source": "ifas",
-          "passage": "General advice"
+          "source": "racgp",
+          "passage": "Monitoring"
         }
       ]
     },
     {
       "text": {
-        "en": "Tell the doctor that someone squeezed your neck. Say if you lost consciousness or if you wet or soiled yourself. This can mean that the brain did not get enough oxygen. It is no reason for shame.",
-        "ru": "Скажите врачу, что вам сдавили шею. Скажите, если теряли сознание или если непроизвольно вышла моча или кал. Это может означать, что мозгу не хватало кислорода. Стыдиться этого не нужно."
+        "en": "Tell the doctor how your neck was compressed or your breathing was blocked. Say if you passed out or lost bladder or bowel control. After neck pressure, ask the doctor how long you need monitoring. Swelling can develop later. Before discharge, arrange for a trusted adult to stay with you and learn when to get help. Tell the doctor if that is not possible.",
+        "ru": "Расскажите врачу, как вам сдавливали шею или мешали дышать. Скажите, теряли ли вы сознание, было ли недержание мочи или кала. После сдавливания шеи спросите врача, как долго нужно наблюдение. Отёк может развиться позже. До выписки договоритесь, чтобы с вами был взрослый, которому вы доверяете и который знает, когда вызвать помощь. Если это невозможно, скажите врачу."
       },
       "support": [
         {
@@ -228,20 +249,28 @@
           "passage": "When to seek help?"
         },
         {
-          "source": "glos",
-          "passage": "When to seek help"
+          "source": "ifas",
+          "passage": "General advice"
+        },
+        {
+          "source": "racgp",
+          "passage": "Monitoring"
+        },
+        {
+          "source": "medsac",
+          "passage": "Common side effects of NFSS"
         }
       ]
     },
     {
       "text": {
-        "en": "Symptoms can start hours, days or weeks later, and sometimes months later. If they start or become worse, get medical help at once, also if a doctor already saw you. If there are signs of a stroke or it is difficult to breathe, call the emergency number at once.",
-        "ru": "Симптомы могут появиться через часы, дни или недели, а иногда и через месяцы. Если они появились или усилились, сразу обратитесь за медицинской помощью, даже если врач вас уже осматривал. При признаках инсульта или если трудно дышать, сразу звоните в экстренную службу."
+        "en": "Symptoms can begin hours, days or weeks later. Even months later, call emergency services now for trouble breathing, swelling of the throat, neck or tongue or new or worsening problems such as confusion, weakness or changes in speech. These need immediate emergency department care even after discharge. Get immediate medical help for other new or worsening symptoms.",
+        "ru": "Симптомы могут появиться через часы, дни или недели. Даже спустя месяцы при затруднённом дыхании, отёке горла, шеи или языка, впервые возникшей или усиливающейся спутанности сознания, слабости или нарушении речи сразу вызывайте экстренную помощь. При этих признаках нужен срочный осмотр в приёмном отделении, даже после выписки. При других новых симптомах или ухудшении сразу обратитесь за медицинской помощью."
       },
       "support": [
         {
-          "source": "ifas",
-          "passage": "General advice"
+          "source": "racgp",
+          "passage": "Monitoring"
         },
         {
           "source": "ifas",
@@ -252,19 +281,23 @@
           "passage": "In the following weeks or months"
         },
         {
-          "source": "medsac",
-          "passage": "Getting medical attention"
+          "source": "ifas",
+          "passage": "General advice"
         },
         {
           "source": "glos",
           "passage": "Why this is a medical concern"
+        },
+        {
+          "source": "medsac",
+          "passage": "Common side effects of NFSS"
         }
       ]
     },
     {
       "text": {
-        "en": "Write down your symptoms and injuries. If another person can look at your phone, keep the notes in a place that this person cannot see.",
-        "ru": "Записывайте симптомы и травмы. Если в ваш телефон может заглянуть другой человек, храните записи там, где он их не увидит."
+        "en": "If it is safe, record injuries and symptoms. If someone checks your phone, keep the notes elsewhere, out of their reach.",
+        "ru": "Если это безопасно, записывайте травмы и симптомы. Если кто-то проверяет ваш телефон, храните записи в другом месте, недоступном этому человеку."
       },
       "support": [
         {
@@ -273,24 +306,16 @@
         },
         {
           "source": "leaving",
-          "passage": "Warning"
+          "passage": "Protect your online security"
         }
       ]
     },
     {
       "text": {
-        "en": "A person who did this is likely to do it again, and the next time can be fatal. You are not to blame. Ask the police or a support service for help. You can see a doctor also if you have not decided whether to go to the police.",
-        "ru": "Тот, кто это сделал, скорее всего, сделает это снова, и следующий раз может закончиться смертью. Вы не виноваты. Обратитесь за помощью в полицию или службу поддержки. К врачу можно идти, даже если вы не решили, обращаться ли в полицию."
+        "en": "You are not to blame. If a controlling partner did this, the risk of another attack or death is higher. Seek help from a support service or the police. Get medical help even if you are unsure about contacting the police.",
+        "ru": "Вы не виноваты. Если это сделал партнёр, который вас контролирует, повышен риск повторного нападения или гибели. Обратитесь в службу поддержки или полицию. Идите к врачу, даже если пока не решили, обращаться ли в полицию."
       },
       "support": [
-        {
-          "source": "ifas",
-          "passage": "Safeguarding"
-        },
-        {
-          "source": "ifas",
-          "passage": "When to seek help?"
-        },
         {
           "source": "medsac",
           "passage": "What is NFSS?"
@@ -298,30 +323,18 @@
         {
           "source": "medsac",
           "passage": "Reporting NFSS to the police"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "No response? Call emergency services now. Approach only if safe. Check breathing. If the person is unresponsive and not breathing normally, start CPR. If breathing normally, keep the airway open, minimise neck movement and watch breathing continuously. Start CPR if breathing stops or becomes abnormal and there is still no response. Follow the dispatcher.",
-        "ru": "Нет реакции? Сразу вызовите скорую. Подойдите, только если безопасно. Проверьте дыхание. Если человек не реагирует и не дышит нормально, начните реанимацию. При нормальном дыхании держите дыхательные пути открытыми, как можно меньше двигайте шею и постоянно следите за дыханием. Если оно пропало или стало ненормальным и реакции всё ещё нет, начните реанимацию. Слушайте диспетчера."
-      },
-      "support": [
-        {
-          "source": "aid",
-          "passage": "Cervical spinal motion restriction"
         },
         {
-          "source": "abls",
-          "passage": "Alerting the ambulance service"
+          "source": "ifas",
+          "passage": "When to seek help?"
         },
         {
-          "source": "abls",
-          "passage": "Recognising cardiac arrest"
+          "source": "ifas",
+          "passage": "You are not to blame"
         },
         {
-          "source": "rcuk",
-          "passage": "Recovery position"
+          "source": "ifas",
+          "passage": "Safeguarding"
         }
       ]
     }

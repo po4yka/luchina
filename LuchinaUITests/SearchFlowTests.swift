@@ -123,6 +123,7 @@ final class SearchFlowTests: XCTestCase {
             app.openTab(4)
             tapSafetyRow("guides.browse")
             tapSafetyRow("browse.group.safety")
+            XCTAssertTrue(any("browse.quickClose").appears())
             tapSafetyRow("guide.intruder-at-home")
             XCTAssertTrue(any("guide.quickClose").appears())
             tapSafetyRow("guide.jump.3")

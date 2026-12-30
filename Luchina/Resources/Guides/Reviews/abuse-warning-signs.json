@@ -1,5 +1,5 @@
 {
-  "content": "9afdcbbe4d96a0c0",
+  "content": "b9252117b9940774",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -342,6 +342,80 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b44a5ac48c21ff02",
+      "findings": [
+        {
+          "text": "Medium — Step 1 (EN/RU): The monitoring precaution is conditional on actual monitoring, whereas the technology safety passage advises acting on suspicion. Say to use a device the person cannot access and has never accessed, physically or remotely, if monitoring is suspected.",
+          "resolution": "Step 1 now covers suspected monitoring and rules out devices with past or present access, including remote access."
+        },
+        {
+          "text": "Medium — Step 10 (EN/RU): Speaking privately does not ensure that the trusted person will keep plans confidential. Add the source's precaution to choose someone who will not disclose plans to the abuser, especially when considering leaving.",
+          "resolution": "Step 10 now specifies a trusted person who can keep the plan secret."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b44a5ac48c21ff02",
+      "findings": [
+        {
+          "text": "high Step 2. Card says if someone squeezed your neck or blocked your breathing, get medical help as soon as possible even if you feel well and see no marks; sources IFAS and MEDSAC emphasize internal injuries can appear days/weeks later and strangulation can be fatal without visible injury; card is consistent but does not mention delayed stroke risk, which is important but not immediately hazardous. Add: internal injuries may not show for days or weeks; get checked even if you feel fine.",
+          "resolution": "Step 2 now includes delayed symptoms and stroke, FAST signs and emergency action."
+        },
+        {
+          "text": "medium Step 1. Card says call emergency services as soon as you safely can; source NHS says call 999 in an emergency but do not have to wait for an emergency to get help; card does not provide specific numbers, which may delay help in regions where emergency controls unavailable. Add local emergency numbers (e.g., UK 999) and non-emergency helpline options.",
+          "resolution": "No change needed. The app supplies emergency numbers by region. A fixed UK number in the common guide can misdirect callers elsewhere. Step 10 includes non-emergency options."
+        },
+        {
+          "text": "medium Step 9. Card says abuse can start or get worse during pregnancy; source NHS says domestic violence against women often starts during pregnancy and can get worse; card is accurate but does not say to seek help specifically during pregnancy, which is a vulnerable group. Add: if you are pregnant and experiencing abuse, seek help from a doctor or domestic abuse service as soon as safe.",
+          "resolution": "Step 9 now directs a pregnant reader experiencing abuse to a doctor as soon as it is safe."
+        },
+        {
+          "text": "low Step 10. Card says even one concern is enough to ask for help; source NHS says if what you're experiencing is not covered, it does not mean it's not abuse; card is consistent but no specific service contact is provided. Add: contact a doctor, trusted person, or domestic abuse service; you do not have to wait for an emergency.",
+          "resolution": "No change needed. Step 10 already lists a doctor, a trusted person and a domestic abuse service. It says not to wait for an emergency."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "193339a3d1c76362",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "193339a3d1c76362",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "fe59f7d7d8e8f46a",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "fe59f7d7d8e8f46a",
+      "findings": []
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
       "version": 2,
@@ -406,6 +480,48 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "9afdcbbe4d96a0c0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "628c6460fb239a65",
+      "findings": [
+        {
+          "text": "Step 1. In both languages, the advice to use a device the person has never accessed directly follows the instruction to call emergency services when in danger now, with no statement that the call must not wait. A monitored person in immediate danger could delay the call to look for another device. The source (nnedvplan, 'Prioritize Safety') gives this as general technology safety planning, not as a condition for an emergency call. Limit the device advice to non-emergency contact, or state in EN and RU that an emergency call must not be delayed to find another device, as the other three cards already do.",
+          "resolution": "The opening now makes clear that the search for a safer phone must not delay an emergency call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "628c6460fb239a65",
+      "findings": [
+        {
+          "text": "Step 2. Both languages omit immediate reassessment for worsening symptoms after strangulation, even after an initial medical examination. Include this instruction so that worsening swallowing difficulty or confusion does not go untreated (ifas, When to seek help?).",
+          "resolution": "Added urgent reassessment if symptoms get worse in the first few days, even after an examination."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b9252117b9940774",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b9252117b9940774",
       "findings": []
     }
   ],

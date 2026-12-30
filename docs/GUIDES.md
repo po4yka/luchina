@@ -10,7 +10,7 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
-**Personal safety and self-defence** has seven sections. Immediate danger opens first. The other sections cover the street and transport, violence and coercion, stalking and digital safety, self-defence and conflict prevention, children and helping others, and help after an incident. A section can also show a related guide from health, family, psychology or digital safety. The topic count includes each visible ID once. A section with no visible guide stays hidden.
+**Personal safety and self-defence** has seven sections. Immediate danger opens first. The other sections cover the street and transport, violence and coercion, stalking and digital safety, self-defence and conflict prevention, children and helping others, and help after an incident. A section can also show a related guide from another topic, including domestic and sexual violence. Quick close is available in the list and in discreet guides. The topic count includes each visible ID once. A section with no visible guide stays hidden.
 
 Select **Evacuation, family and communication** in the menu to find guides by task. You can act now, find each other, contact your family, leave the danger area, check what to do after evacuation or prepare as a family. A task can include guides from different topics. The **Evacuation** and **No internet** modes on **Now** also show relevant guides with the plan locked.
 
@@ -34,7 +34,7 @@ Weather steps give the action before the scope. Each related link opens the firs
 
 ### Psychological support and crises
 
-This topic keeps `help-someone-abused` and adds the following guides. Each guide has its own review and withdrawal record.
+The following guides cover psychological support and crises. For help with abuse, see `help-someone-abused` in Domestic and sexual violence. Each guide has its own review and withdrawal record.
 
 | Situation | Guides |
 | --- | --- |
@@ -73,7 +73,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
+| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides and discreet guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
@@ -129,6 +129,8 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 - Each step warns about call history. The call needs no additional tap. A discreet guide can supply a more specific `callWarning` in all nine interface languages. Cite the source in the first step. The content code includes the warning. If the field is absent, the screen uses the shared warning.
 - A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
 - The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line, except for `suicidal-thoughts`, `suicide-concern` and `self-harm-risk`. These three guides use the same privacy controls and keep the medical notice.
+
+The violence collection and a nonempty search also offer Quick close. A related link uses the visible catalog and keeps the next guide discreet, even for first aid. The warning before online links covers call, message and browser history. The [country register](COUNTRY_SUPPORT.md#help-without-speaking) separates emergency text services from support.
 
 The list and the search show the title of a discreet guide as usual. The mode does not hide the app and does not remove all traces. Do not promise this in a guide. See [the limits](SECURITY.md#another-person-picks-up-the-phone).
 

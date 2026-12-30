@@ -1,5 +1,56 @@
 {
+  "content": "5d49be7549d87f53",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6651c9d0313f118f",
+      "findings": [
+        {
+          "text": "High — Step 2 (EN). The final condition ‘if pregnancy is possible’ can be read as applying to infection prevention as well as emergency contraception. This could discourage time-sensitive HIV prevention when pregnancy is impossible. Separate the instructions as in Russian, applying the condition only to emergency contraception.",
+          "resolution": "Both languages separate infection prevention from emergency contraception. Only the second action depends on pregnancy risk."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "20708d11de9c002e",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "20708d11de9c002e",
+      "findings": [
+        {
+          "text": "medium Step 1. Russian step 1 omits the English advice to get away from the person if you can do so safely. Add Russian equivalent of \"Get away from the person if you can do so safely.\" after \"call emergency services now.\" in step 1.",
+          "resolution": "No change. Russian step 1 already advises leaving the person if safe."
+        },
+        {
+          "text": "medium Step 1. Russian step 1 omits the English statement that you do not owe them sex or an explanation. Add Russian equivalent of \"You do not owe them sex or an explanation.\" after the get-away instruction in step 1.",
+          "resolution": "No change. Russian step 1 already says neither sex nor an explanation is owed."
+        },
+        {
+          "text": "medium Step 2. Russian step 2 omits the English cross-reference to the card “Medical help in the first days”. Add Russian equivalent of \"See the card “Medical help in the first days”.\" at the end of step 2.",
+          "resolution": "No change. Russian step 2 already names the medical card."
+        },
+        {
+          "text": "medium Step 5. Russian step 5 omits the English advice to tell someone you trust, a doctor or a sexual assault support service even if it happened long ago. Add Russian equivalent of \"Tell someone you trust, a doctor or a sexual assault support service, even if this happened long ago.\" at the start of step 5.",
+          "resolution": "No change. Russian step 6, not step 5, offers support for past assaults in both languages."
+        },
+        {
+          "text": "medium Step 5. Russian step 5 omits the English advice for young people to speak to a trusted teacher or social worker. Add Russian equivalent of \"If you are young, you can speak to a trusted teacher or social worker.\" after the long-ago instruction in step 5.",
+          "resolution": "No change. Russian step 6, not step 5, names a trusted teacher or social worker in both languages."
+        }
+      ]
+    },
     {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
@@ -66,8 +117,23 @@
       "date": "2026-12-30",
       "content": "f6d9a002c3106c6c",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5d49be7549d87f53",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5d49be7549d87f53",
+      "findings": []
     }
   ],
-  "content": "f6d9a002c3106c6c",
   "decision": null
 }

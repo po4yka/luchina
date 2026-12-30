@@ -1,0 +1,31 @@
+{
+  "content": "54c58018da82b339",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "54c58018da82b339",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "54c58018da82b339",
+      "findings": [
+        {
+          "text": "Step 4: Unsupported claim - text states 'A withdrawal itself could alert them' but no source passage states that cash withdrawals alert abusers; source 'bank' only states location info is in statements.",
+          "resolution": "No change needed. The Hampshire bank accounts handout explicitly warns that a cash withdrawal may arouse suspicion and reveal its location."
+        },
+        {
+          "text": "Step 7: Unsupported claim - text states 'Ask what the other person could see if you change a password, receive statements or open a separate account' but source 'bank' only discusses changing passwords and paperless statements, not what the other person could see.",
+          "resolution": "No change needed. Step 5 asks the bank to clarify visibility. It makes no claim about what a particular bank reveals. Hampshire discusses joint access and statements, Kensington and Chelsea covers safe password changes, and Moneysmart advises consulting the bank."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

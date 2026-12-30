@@ -1,5 +1,5 @@
 {
-  "content": "fd6d1826ce9616d4",
+  "content": "77a7db41c2385575",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -431,6 +431,224 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "646eb4103a0d41d4",
+      "findings": [
+        {
+          "text": "High | Steps 1–4, EN/RU | Instructions for callers who cannot speak appear three screens after the emergency-call instruction. Move the advice to listen, follow prompts when safe and avoid relying on silence to the first screen. Do not generalize the UK-specific keypad procedure.",
+          "resolution": "Step 1 now gives safe listening and prompt guidance. It warns that silence alone may fail and omits the UK keypad code."
+        },
+        {
+          "text": "High | Step 3, EN/RU | The standalone strangulation instruction omits delayed stroke risk and emergency stroke signs. IFAS identifies strokes even months later. Include the FAST warning signs and immediate emergency action, or provide a direct route to the strangulation card alongside the warning.",
+          "resolution": "Step 3 now states the delayed stroke risk, lists FAST signs and calls for emergency help for any of them."
+        },
+        {
+          "text": "Medium | Steps 1 and 8, EN/RU | The traceability warning arrives after the emergency-call instruction and omits home phones explicitly covered by the source. Mention home and shared phones early and suggest a safer phone when readily available, without delaying an emergency call.",
+          "resolution": "Step 1 now warns about home and shared phones. A safer phone is an option only if it does not delay help."
+        },
+        {
+          "text": "Medium | Step 7, EN/RU | The sexual-assault guidance omits the time-sensitive option of a forensic medical examination for someone who wants an investigation. Add that it is best obtained as soon as possible, while keeping medical care independent of reporting.",
+          "resolution": "Step 7 now separates prompt care from the reporting decision and includes early optional forensic examination for an investigation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4c8414eda20cea92",
+      "findings": [
+        {
+          "text": "High — Steps 1 and 4 (EN/RU): The instruction to leave belongings behind appears three screens after the instruction to escape. Move it to step 1 so users in immediate danger do not delay leaving to collect possessions.",
+          "resolution": "Step 1 now says to leave without belongings."
+        },
+        {
+          "text": "High — Steps 1, 4 and 5 (EN/RU): Children are first told not to intervene on screen 4. Put this warning alongside the initial escape instruction and give the safe-place alternative on the screen for users who cannot leave.",
+          "resolution": "Step 1 tells children not to intervene. Step 2 includes a trusted neighbour as a safe destination if the reader is trapped."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4c8414eda20cea92",
+      "findings": [
+        {
+          "text": "Step 1 English: 'Call emergency services as soon as you safely can' lacks a region-specific number and is unsupported by the cited passages, which do not state a number; severity: high; step: 1; reason: actionable emergency instruction missing the number; proposed correction: add the region-specific emergency number or state that it is region-specific and must be inserted before display.",
+          "resolution": "No change needed. The app provides emergency numbers by region. Pennsylvania specifically directs people in immediate danger to call emergency services. Its US number is not a global instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "02f6e3be08df8621",
+      "findings": [
+        {
+          "text": "Medium — Step 7 (EN/RU): Linking forensic examination to wanting an investigation may lead undecided survivors to delay evidence collection. Explain that they can request an examination promptly even before deciding whether to report.",
+          "resolution": "Step 7 now offers a prompt forensic examination even before a reporting decision. It explains the advantage of early evidence collection and cites the NHS section on referral centres."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "02f6e3be08df8621",
+      "findings": [
+        {
+          "text": "Step 1: Unsupported claim - text states 'If you cannot speak, listen and follow prompts if safe. Silence may not work.' but source passage 'govuk' only describes how to call police when you can't speak via coughing/tapping or text-to-999, not that silence alone may not bring help.",
+          "resolution": "Added the Surrey Police and Crime Commissioner source to step 1. It explicitly warns that silence may not bring police. The guide keeps the operator prompts and omits country-specific keypad instructions."
+        },
+        {
+          "text": "Step 2: Unsupported claim - text states 'Calls from home or shared phones may be traced' but source passage 'govuk' only describes how to call police when you can't speak, not that calls are traced.",
+          "resolution": "No change needed. The warning is in step 1. The cited Office on Women’s Health safety plan expressly warns that a partner may trace numbers called from home or shared phones."
+        },
+        {
+          "text": "Step 3: Unsupported claim - text states 'Use a safer phone only if this won't delay help' but no source passage provides guidance on when a safer phone would delay help.",
+          "resolution": "No change needed. Step 1 combines immediate emergency help from Pennsylvania with the safer-phone precaution from the Office on Women’s Health. The precaution must not delay emergency help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "988957a6460cc52f",
+      "findings": [
+        {
+          "text": "Moderate — Step 3 (EN/RU): The delayed stroke warning appears to cover both neck compression and suffocation. The supplied IFAS passage links stroke specifically to strangulation. Qualify the warning as applying after neck compression while retaining urgent assessment for both.",
+          "resolution": "Step 3 now limits the delayed stroke warning to pressure on the neck, as IFAS specifies. Urgent assessment still applies to both neck compression and blocked breathing under MEDSAC guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "988957a6460cc52f",
+      "findings": [
+        {
+          "text": "Step 1 English: 'If you cannot speak, listen and follow prompts if safe' is unsupported by the cited UK passage, which instructs coughing or tapping and pressing 55 on mobiles; correct to 'If you cannot speak, cough or tap on the handset if prompted, and on a mobile press 55 if asked.'",
+          "resolution": "EN. No change needed. GOV.UK says to listen and respond to prompts. Its keypad code only applies to UK mobile calls. The shared guide must work across regions."
+        },
+        {
+          "text": "Step 1 Russian: 'Если говорить нельзя, слушайте и следуйте указаниям, если нет риска' is unsupported by the cited UK passage; correct to 'Если говорить нельзя, кашляйте или постукивайте в трубку, если предложено, и на мобильном нажмите 55, если попросят.'",
+          "resolution": "RU. No change needed. GOV.UK says to listen and respond to prompts. Its keypad code only applies to UK mobile calls. The shared guide must work across regions."
+        },
+        {
+          "text": "Step 1 English: 'Calls from home or shared phones may be traced' broadens the source beyond home phone or shared cellphone; qualify to 'home or shared cellphone'.",
+          "resolution": "EN. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        },
+        {
+          "text": "Step 1 Russian: 'Звонки с домашнего или общего телефона могут отследить' broadens the source; qualify to 'домашнего или общего мобильного телефона'.",
+          "resolution": "RU. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "6209c3505ff7f84b",
+      "findings": [
+        {
+          "text": "High — Step 1 (EN/RU): A silent emergency call may trigger a callback that alerts the aggressor. Add a brief warning that emergency services may call back, without implying this happens everywhere.",
+          "resolution": "Step 1 now warns that a callback is possible. Surrey describes this risk. The text does not assume the same response in all countries."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "6209c3505ff7f84b",
+      "findings": [
+        {
+          "text": "Step 1: 'Silence may not work' contradicts source guidance that silent 999 calls can be answered by listening to operator questions and pressing 55; remove or qualify this claim.",
+          "resolution": "The Surrey source says silence alone does not guarantee dispatch. The updated step also warns about a callback. A UK keypad code cannot apply worldwide."
+        },
+        {
+          "text": "Step 1: 'Calls from home or shared phones may be traced' is unsupported by the cited sources; remove or attribute to leaving source only.",
+          "resolution": "The leaving guidance covers calls from home and shared phones. Keep the warning."
+        },
+        {
+          "text": "Step 1: 'Use a safer phone only if this won’t delay help' adds a condition not in sources; remove condition.",
+          "resolution": "Getting urgent help takes priority. The privacy precaution must not delay it."
+        },
+        {
+          "text": "Step 2: 'Direct children to safety, such as a trusted neighbour' omits source caution to inform school and safeguarding lead if children are at school; add school notification when applicable.",
+          "resolution": "School arrangements are in the safety planning guides. This step addresses immediate escape with children at home."
+        },
+        {
+          "text": "Step 3: 'After neck compression, a stroke can happen later' overstates source wording 'can lead to strokes'; revise to 'a stroke is possible later'.",
+          "resolution": "The IFAS passage links delayed stroke to neck pressure. The English and Russian statements describe a possibility."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "c52d0bb80e825898",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "c52d0bb80e825898",
+      "findings": [
+        {
+          "text": "high Step 1. Step says silence may not bring help and you may get a call back, but the source only states police may not be dispatched if a silent 999 caller remains silent and Surrey Police will phone back; it does not establish that silence generally fails to bring help or that call backs are a general expectation. Remove the general claim that silence may not bring help and that you may get a call back; state only that if you cannot speak, stay on the line, listen to the operator, and respond by coughing or tapping if possible, following local silent-call procedure.",
+          "resolution": "No change. Both outcomes use 'may'. The Surrey guidance shows why there is no guarantee of dispatch or silence."
+        },
+        {
+          "text": "high Step 1. Step says calls from home or shared phones may be traced, but the source only says a partner might be able to trace numbers; it does not state that calls themselves are traced by the phone system or provider. Change to: an abuser may be able to see or trace numbers called from a home or shared phone; use a safer phone only if it will not delay help.",
+          "resolution": "The leaving guidance warns that a partner can trace the numbers on a home or shared phone. The step makes no claim about a provider."
+        },
+        {
+          "text": "high Step 1. Step instructs to call emergency services as soon as safe but provides no number and does not reference the country-specific call button behavior described for the UI. Add: use the emergency call button for your country, which shows the country-specific number when available.",
+          "resolution": "The regional call button displays the local number if confirmed. A fixed number in a general guide could send readers to the wrong service."
+        },
+        {
+          "text": "medium Step 2. Step says use an agreed signal for someone to call for you, but the source example is a porch light signal arranged with a neighbor, not a general agreed signal; the wording overgeneralizes the evidence. Change to: arrange an agreed signal with a neighbor, such as a porch light, so they can call for you.",
+          "resolution": "Pennsylvania explicitly advises an agreed signal. The porch light is one example."
+        },
+        {
+          "text": "medium Step 3. Step says after neck compression a stroke can happen later, but the source says strokes can occur days, weeks, or even months after strangulation; the card omits this delayed timeframe and says only later. Change to: after pressure on the neck or blocked breathing, a stroke can happen days, weeks, or even months later; get urgent medical help even without marks or symptoms.",
+          "resolution": "IFAS lists delayed stroke after neck pressure. The word later covers the different intervals. The linked neck guide gives more detail."
+        },
+        {
+          "text": "medium Step 3. Step lists facial droop, arm weakness, and trouble speaking or understanding speech as immediate emergency signs, but the source frames these as FAST test signs and says time to call 999 if any are seen; the card presents them without the FAST context and without noting that medical help should be sought urgently even without symptoms. Change to: get urgent medical help even without marks or symptoms; call emergency services immediately for difficulty breathing or FAST signs such as facial droop, arm weakness, or speech or understanding problems.",
+          "resolution": "The signs and immediate response are the actions in FAST. The guide states them directly in both languages."
+        },
+        {
+          "text": "low Step 4. Step says trust your judgement about how to stay safe, but the source says use your own instincts and judgment with the main concern to protect yourself until out of danger; the card omits the primary safety objective. Change to: trust your judgement; the main concern is to protect yourself until you are out of danger.",
+          "resolution": "The sentence expressly names staying safe as the goal. This is the priority in the Oregon advice."
+        },
+        {
+          "text": "low Step 6. Step says silence or saying yes under pressure is not consent to sex, but the source lists saying nothing and feeling like you have to say yes as examples of non-consent, not silence alone; the card overstates by categorically labeling silence as non-consent. Change to: saying nothing or saying yes because you feel you have to is not consent to sex.",
+          "resolution": "The NHS requires active agreement and lists silence and feeling forced to agree among the examples. Silence cannot establish consent."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
       "version": 2,
@@ -498,6 +716,43 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "fd6d1826ce9616d4",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b89d039c20df9370",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b89d039c20df9370",
+      "findings": [
+        {
+          "text": "Step 3. Both languages omit immediate reassessment for worsening symptoms after strangulation, even after an initial medical examination. Worsening swallowing difficulty or confusion can require immediate help before the listed breathing or stroke signs appear (ifas, When to seek help?).",
+          "resolution": "Added urgent reassessment if symptoms get worse in the first few days, even after an examination."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77a7db41c2385575",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77a7db41c2385575",
       "findings": []
     }
   ],

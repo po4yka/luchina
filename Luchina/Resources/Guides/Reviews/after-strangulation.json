@@ -1,5 +1,5 @@
 {
-  "content": "a1f8c4e4f566b5e2",
+  "content": "3b25434d3f2e5096",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -1472,6 +1472,412 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "c2f8ad8f529ee829",
+      "findings": [
+        {
+          "text": "High | Step 1, EN/RU | The first screen names stroke without identifying its signs. Someone may delay calling while navigating to step 3. Include facial droop, arm weakness and speech or comprehension difficulty on the first screen.",
+          "resolution": "Step 1 lists facial droop, arm weakness and problems speaking or understanding speech as emergency signs."
+        },
+        {
+          "text": "High | Step 2, EN/RU | The referral to the unconscious-but-breathing card lacks the explicit trauma exception. RCUK advises against the recovery position after trauma. State this before the referral and retain airway priority.",
+          "resolution": "Step 2 gives the trauma exception and airway priority. The normal breathing referral in step 3 excludes suspected trauma."
+        },
+        {
+          "text": "High | Step 2, EN/RU | Gasps are the only example of abnormal breathing. RCUK also identifies slow, laboured breathing and panting as possible cardiac arrest signs. Include these examples to prevent delayed CPR.",
+          "resolution": "Step 2 includes gasps, panting and slow laboured breathing and requires both no response and no normal breathing for CPR."
+        },
+        {
+          "text": "Medium | Step 5, EN/RU | The 24-hour driving restriction appears four screens after the instruction to seek care. A person may already have driven themselves. Move the restriction to the initial medical-help instruction, retaining its neck-pressure scope.",
+          "resolution": "The driving restriction after pressure on the neck is now on the first screen."
+        },
+        {
+          "text": "Medium | Steps 5–6, EN/RU | Discharge guidance omits RACGP's recommended minimum six hours of monitoring and reported delayed swelling up to 36 hours. Explain the monitoring recommendation and delayed swelling risk without implying that waiting at home replaces assessment.",
+          "resolution": "Step 5 asks about observation for several hours and explains delayed swelling. The Australian clinical observation interval and case report do not set a universal self-care timer or a limit on later symptoms. Steps 1 and 6 require urgent assessment and re-evaluation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "d55dfb91a42703f3",
+      "findings": [
+        {
+          "text": "Critical — Steps 1–2 (EN/RU): Breathing assessment and CPR are hidden behind a screen that also discusses medical assessment and driving. Put the immediate call, breathing check during the call and CPR trigger together on screen 1 to prevent delay in cardiac arrest.",
+          "resolution": "Step 1 places calling, assessing breathing, gasps and the CPR trigger together before any non-emergency advice."
+        },
+        {
+          "text": "High — Scope and step 1 (EN/RU): Including incidents long ago makes the unconditional urgent-care instruction apply even to remote, symptom-free events. Distinguish prompt assessment after a recent event from seeking help for persistent or delayed symptoms after an older event. Keep emergency signs applicable at any time.",
+          "resolution": "Step 2 distinguishes urgent assessment after recent events from help for ongoing concerns after older incidents. Emergency signs always apply."
+        },
+        {
+          "text": "High — Step 5 (EN/RU): 'Several hours' loses the explicit minimum monitoring period and could imply that shorter observation is sufficient. Say to ask about monitoring for at least six hours after strangulation and note that swelling has been reported up to 36 hours later.",
+          "resolution": "Removed the vague interval. Ask the clinician how long to monitor. The Australian monitoring recommendation and a case report cannot define a global home observation period or a safe cut-off."
+        },
+        {
+          "text": "High — Steps 5–6 (EN/RU): The discharge instructions omit the specific emergency-department return advice for upper-airway swelling or neurological changes. State where to seek immediate reassessment for these signs, even after discharge.",
+          "resolution": "Step 6 includes emergency calls for airway swelling and neurological changes, and immediate emergency department reassessment for new or worsening symptoms after discharge."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "d55dfb91a42703f3",
+      "findings": [
+        {
+          "text": "Step 1 English: 'Call the emergency number now' lacks a region-specific number and is unsupported by the cited passages, which do not state a number; severity: high; step: 1; reason: actionable emergency instruction missing the number; proposed correction: add the region-specific emergency number or state that it is region-specific and must be inserted before display.",
+          "resolution": "No hard-coded number. The app provides regional numbers separately. IFAS explicitly advises calling in an emergency."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "11840e885026f16f",
+      "findings": [
+        {
+          "text": "High — Steps 1 and 3 (EN/RU). Panting and slow, laboured breathing are identified as abnormal only two screens after the initial CPR decision. Move these examples alongside gasping in step 1 to prevent delayed CPR.",
+          "resolution": "Step 1 includes gasps, panting and slow laboured breaths beside the CPR decision."
+        },
+        {
+          "text": "High — Steps 1, 4 and 6 (EN/RU). Throat swelling and new confusion trigger an immediate emergency call only on screen 6. Earlier screens omit or give less urgent instructions for these signs. Include them in step 1 and align step 4.",
+          "resolution": "Steps 1 and 4 call for emergency services for throat swelling or new confusion."
+        },
+        {
+          "text": "High — Step 4 (EN/RU). Limiting loss of consciousness to recent incidents can exclude delayed collapse. The Gloucestershire passage identifies any loss of consciousness as urgent. Require urgent assessment for fainting or collapse that occurs later, even if consciousness returns.",
+          "resolution": "Step 4 requires urgent assessment after any loss of consciousness, including delayed collapse and recovery."
+        },
+        {
+          "text": "Medium — Step 6 (EN/RU). Immediate emergency department return for any new or worsening symptom is broader than the supplied discharge guidance. Specify breathing difficulty, airway swelling and neurological changes for emergency return, and advise immediate medical help for other worsening symptoms.",
+          "resolution": "Step 6 specifies emergency department care for airway or neurological changes and immediate medical attention for other new or worsening symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "da29ea7479581973",
+      "findings": [
+        {
+          "text": "High — Steps 1, 4 and 6 (RU): «внезапная спутанность сознания» restricts the emergency warning to sudden confusion. IFAS and RACGP also cover emerging or worsening neurological symptoms. Use «впервые возникшая или усиливающаяся спутанность сознания» throughout.",
+          "resolution": "Steps 1, 4 and 6 now cover new or worsening confusion in both languages, including gradual changes."
+        },
+        {
+          "text": "High — Step 3 (EN/RU): The card also covers suffocation without suspected trauma. For an unresponsive person breathing normally in that situation, monitoring alone omits the RCUK recovery-position instruction. Add side positioning when trauma is not suspected, retaining the trauma exception and airway priority.",
+          "resolution": "Step 3 includes side positioning for reduced response with normal breathing when trauma is not suspected. Breathing checks and the airway priority remain."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "da29ea7479581973",
+      "findings": [
+        {
+          "text": "high Step 1. Russian step 1 omits the English instruction to check breathing while calling. Add Russian equivalent of \"Check breathing as you call.\" after \"Call emergency services now...\" in step 1.",
+          "resolution": "No change. Russian step 1 already requires a breathing check during the call."
+        },
+        {
+          "text": "high Step 1. Russian step 1 omits the English statement that gasps, panting and slow laboured breaths are abnormal. Add Russian equivalent of \"Gasps, panting and slow, laboured breaths are abnormal.\" after the CPR instruction in step 1.",
+          "resolution": "No change. Russian step 1 already lists all three abnormal breathing patterns."
+        },
+        {
+          "text": "high Step 1. Russian step 1 omits the English instruction to follow the operator. Add Russian equivalent of \"Follow the operator.\" at the end of step 1.",
+          "resolution": "No change. Russian step 1 already directs the caller to listen to the operator."
+        },
+        {
+          "text": "high Step 2. Russian step 2 omits the English instruction not to drive for the first 24 hours after neck pressure. Add Russian equivalent of \"After neck pressure, do not drive for the first {drive} hours.\" after the urgent-care instruction in step 2.",
+          "resolution": "No change. Russian step 2 already contains the driving restriction after neck pressure."
+        },
+        {
+          "text": "medium Step 3. Russian step 3 omits the English instruction to keep checking breathing if the person does not respond but breathes normally. Add Russian equivalent of \"If the person does not respond but breathes normally, keep checking their breathing.\" after the CPR card reference in step 3.",
+          "resolution": "No change. Russian step 3 already requires continued breathing checks. The separate recovery position edit preserves this instruction."
+        },
+        {
+          "text": "medium Step 3. Russian step 3 omits the English exception allowing neck movement to open the airway. Change Russian wording to permit moving the neck when needed to open the airway, matching English.",
+          "resolution": "No change. Russian step 3 already gives airway opening priority over neck restriction."
+        },
+        {
+          "text": "medium Step 4. Russian step 4 omits the English advice to seek urgent care for pregnancy or loss of bladder or bowel control after a recent incident. Add Russian equivalent of \"After a recent incident this also applies to pregnancy or loss of bladder or bowel control.\" at the end of step 4.",
+          "resolution": "No change. Russian step 4 already includes pregnancy and loss of bladder or bowel control after recent events."
+        },
+        {
+          "text": "medium Step 5. Russian step 5 omits the English instruction to tell the doctor if it is not possible to have a trusted adult stay. Add Russian equivalent of \"Tell the doctor if that is not possible.\" at the end of step 5.",
+          "resolution": "No change. Russian step 5 already asks the patient to tell the clinician if no trusted adult is available."
+        },
+        {
+          "text": "medium Step 6. Russian step 6 omits the English instruction to get immediate medical help for other new or worsening symptoms. Add Russian equivalent of \"Get immediate medical help for other new or worsening symptoms.\" at the end of step 6.",
+          "resolution": "No change. Russian step 6 already requires immediate care for other new or worsening symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "bb0365f5fbc76dfb",
+      "findings": [
+        {
+          "text": "High — Steps 2–3 (EN/RU): Instructions for an unresponsive person breathing normally come after general medical advice and driving restrictions. Move step 3 immediately after step 1 so bystanders reach airway and positioning guidance without delay.",
+          "resolution": "Moved the airway and side position instructions to step 2. The emergency call and CPR trigger stay on step 1."
+        },
+        {
+          "text": "Moderate — Step 4 (EN): 'Any fainting' is narrower than the source's 'any loss of consciousness' and the Russian translation. Replace it with 'any loss of consciousness, even if delayed or you have regained consciousness.'",
+          "resolution": "Replaced fainting with loss of consciousness to match the cited guidance and the Russian text."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "bb0365f5fbc76dfb",
+      "findings": [
+        {
+          "text": "high Step 1. English step says start CPR if no response and no normal breathing, but Russian says start СЛР if no response and normal breathing, reversing the breathing condition. Correct Russian to say no normal breathing before starting CPR.",
+          "resolution": "No change. The Russian condition requires both no response and no normal breathing. The following sentence identifies gasps, panting and slow laboured breaths as abnormal."
+        },
+        {
+          "text": "high Step 2. Card says do not drive for first {drive} hours but source only says do not drive for first 24 hours; placeholder rendering is not verified against source. Use 24 hours directly or verify placeholder value before display.",
+          "resolution": "No change. The drive value is 24 hours. The guide and its quantity test check it against the cited warning."
+        },
+        {
+          "text": "medium Step 3. Card says avoid turning or moving neck after trauma unless needed to open airway, but source says airway opening always has priority over in-line immobilisation; wording understates priority. State that opening the airway takes priority over neck movement even after trauma.",
+          "resolution": "No change. Both languages explicitly make opening the airway the exception to the movement restriction. This keeps the airway first without asking a bystander to immobilise the neck."
+        },
+        {
+          "text": "medium Step 4. Card says urgent care for any fainting even later, but source lists loss of consciousness as urgent care sign without explicitly saying later fainting alone always needs urgent care. Change to seek urgent care for loss of consciousness, especially if recent or recurrent.",
+          "resolution": "No change. The Gloucestershire guidance specifically includes delayed collapse in loss of consciousness."
+        },
+        {
+          "text": "medium Step 5. Card says arrange trusted adult to stay before discharge, but source says discharge only into care of another safe adult aware of red flags; card omits that the adult must know red flags. Add that the trusted adult must know warning signs and when to seek help.",
+          "resolution": "No change. Both languages already require an adult who learns when to get help. The previous and following steps list the warning signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b3f57b9ac58213c9",
+      "findings": [
+        {
+          "text": "High — Step 4 (EN/RU): Advice to seek urgent care for any loss of consciousness could delay an emergency call if the person is still unresponsive. Explicitly distinguish ongoing unresponsiveness, which requires an immediate emergency call, from a recovered episode.",
+          "resolution": "Step 4 now distinguishes ongoing unresponsiveness from an episode after which the person regained consciousness."
+        },
+        {
+          "text": "High — Steps 4 and 6 (EN/RU): Tongue swelling is assigned to urgent care, while the emergency instructions specify only throat swelling. Include tongue swelling among signs of possible upper airway swelling requiring immediate emergency assessment.",
+          "resolution": "Steps 1, 4 and 6 now include swelling of the tongue and neck under emergency signs. MEDSAC and RACGP cover airway swelling."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b3f57b9ac58213c9",
+      "findings": [
+        {
+          "text": "high Step 1. English step says start CPR for no response and no normal breathing, but Russian says start CPR for no response and normal breathing, reversing the correct condition. Change Russian to 'Нет реакции и нормального дыхания? Сразу начните СЛР.' to match English and guidance.",
+          "resolution": "The proposed Russian correction was the original text. Repeated the negative explicitly for each condition to avoid ambiguity."
+        },
+        {
+          "text": "high Step 2. Russian omits the English warning not to move the person into recovery position in cases of agonal breathing or trauma; it only says avoid turning if trauma suspected. Add Russian warning that with agonal breathing or trauma, do not move the person into the recovery position.",
+          "resolution": "Both languages require normal breathing and no suspected trauma for the recovery position. Step 1 explicitly classifies gasps as abnormal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "bea07b3be943be26",
+      "findings": [
+        {
+          "text": "High — Scope and step 5 (EN/RU): The English scope can imply that neck pressure counts only if breathing stopped, and both versions of step 5 assume breathing was blocked. Neck pressure can restrict blood flow to the brain without stopping breathing. Explicitly include neck pressure even if breathing continued, and tell the doctor how the neck was compressed or breathing was obstructed.",
+          "resolution": "The scope now covers pressure even if breathing continues. Step 5 describes neck pressure separately from obstruction of breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "bea07b3be943be26",
+      "findings": [
+        {
+          "text": "critical Step 1. The step instructs to call emergency services and start CPR if no response and no normal breathing, but the text 'Gasps, panting and slow, laboured breaths are abnormal' is ambiguous. The source passage from rcuk states 'Slow, laboured breathing, as well as other abnormal patterns such as agonal gasping or panting, must be recognised as signs of cardiac arrest.' However, the card's step groups gasps/panting with slow laboured breaths as abnormal without clarifying that agonal gasping is a specific cardiac arrest sign. This could lead to incorrect CPR initiation if the user misinterprets gasping as normal. Clarify that gasps, panting, and slow laboured breaths are all signs of cardiac arrest requiring CPR, consistent with the rcuk source passage.",
+          "resolution": "Step 1 explicitly calls gasps, panting and slow laboured breathing abnormal. RCUK requires absent response as well as abnormal breathing for CPR."
+        },
+        {
+          "text": "critical Step 2. The step instructs to turn the person on their side 'unless you suspect trauma' and 'After trauma, avoid turning them or moving the neck unless needed to open the airway'. However, the source passage from rcuk states 'In cases of agonal breathing or trauma, do NOT move the person into the recovery position.' The card's step does not distinguish between agonal breathing and other trauma, potentially instructing movement in cases where the source explicitly forbids it. Add explicit instruction: 'If the person has agonal breathing, do NOT turn them into the recovery position. Only turn if breathing is normal and no agonal breathing is present, unless needed to open the airway.'",
+          "resolution": "Step 2 requires normal breathing and excludes suspected trauma. Step 1 already excludes gasps from normal breathing."
+        },
+        {
+          "text": "high Step 3. The step states 'After neck pressure, do not drive for the first {drive} hours.' The source passage from ifas quotes 'Do not drive for the first 24 hours.' The card uses a variable {drive} which is not resolved in the step text provided. Without the variable being replaced with '24', the step is incomplete and potentially misleading if displayed as-is. Replace {drive} with '24' or explicitly state '24 hours' in the step text, as the source passage specifies 24 hours.",
+          "resolution": "Guide.render substitutes the IFAS value of 24 hours. Hard-coded digits would fail guide validation."
+        },
+        {
+          "text": "high Step 4. The step instructs 'After any loss of consciousness, even a delayed one, get urgent medical care even if fully awake again.' The source passage from glos lists 'Loss of consciousness (including delayed collapse) These symptoms may develop hours after the event.' and 'When to seek help If you or someone else has experienced pressure to the neck, seek medical advice even if there are no immediate symptoms. You should seek urgent care if any of the following occur: ... Any loss of consciousness'. The card's step is consistent with the source, but the source also emphasizes seeking medical advice even without immediate symptoms, which the step partially captures but does not explicitly mention the 'seek medical advice' component for non-urgent cases. Add 'seek medical advice' alongside 'get urgent medical care' to fully align with the glos source passage which advises seeking medical advice even if there are no immediate symptoms.",
+          "resolution": "Step 3 already covers prompt assessment even without symptoms or marks. Step 4 adds the indications for urgent care."
+        },
+        {
+          "text": "moderate Step 5. The step instructs to 'Tell the doctor how your breathing was blocked, if you passed out or lost bladder or bowel control.' The source passage from ifas includes 'You may be embarrassed that you have wet or soiled yourself. This is a serious sign that your brain was starved of oxygen and not something to be embarrassed about.' The card's step is factually correct but omits the source's specific guidance that this is a serious sign of oxygen deprivation and should be reported without embarrassment. This is a minor omission of important contextual guidance. Add 'Report any loss of bladder or bowel control as it may indicate oxygen deprivation to the brain, even if you feel embarrassed.'",
+          "resolution": "Steps 4 and 5 cover urgency and disclosure. A physiological explanation is optional and does not alter the action."
+        },
+        {
+          "text": "moderate Step 6. The step instructs 'Symptoms can begin hours, days or weeks later. Even months later, call emergency services now for trouble breathing, swelling of the throat, neck or tongue or new or worsening problems such as confusion, weakness or changes in speech.' The source passage from ifas states 'In the following weeks or months It may be that the strangulation happened some time ago but you are worried that you have symptoms from it. This could be ongoing psychological problems or physical symptoms such as ongoing voice changes, weakness of one side of your face, signs of a stroke or dizziness.' The card's step expands the scope to 'Even months later' which is supported, but the source specifically lists 'signs of a stroke' as a symptom, which the card's step omits by listing 'changes in speech' generally. This could underrepresent stroke-specific signs. Add 'signs of a stroke' to the list of symptoms to align with the ifas source passage.",
+          "resolution": "Step 1 lists the observable FAST signs. Step 6 directs immediate calls for neurological changes without requiring the reader to diagnose a stroke."
+        },
+        {
+          "text": "low Step 7. The step instructs 'If it is safe, record injuries and symptoms. If someone checks your phone, keep the notes elsewhere, out of their reach.' The source passage from ifas includes 'Make a record Whether you have reported the strangulation to the police or seen a doctor about it or not, it will still be useful for you to keep a record of any symptoms or injuries that you notice.' The card's step is consistent with the ifas source. No material error, but the step could be enhanced by noting the source's point that records are useful even if not reported to police or doctors. Add 'Keep records even if you have not reported to police or seen a doctor, as they may be useful later.'",
+          "resolution": "Step 7 already applies regardless of reporting or medical visits. Safety determines whether to record."
+        },
+        {
+          "text": "low Step 8. The step instructs 'You are not to blame. If a controlling partner did this, the risk of another attack or death is higher. Seek help from a support service or the police. Get medical help even if you are unsure about contacting the police.' The source passage from ifas includes 'You are not to blame. Some people who have been strangled feel embarrassed or feel that they are to blame. This is never the case.' and 'Strangulation is dangerous. American research has shown that in domestic abuse situations, victims of strangulation were at high risk of being murdered in the future'. The card's step accurately reflects the source material. No material error identified.",
+          "resolution": "The reviewer confirms the risk warning and support advice. No change needed."
+        },
+        {
+          "text": "critical Step 1. The Russian step 'Сразу вызовите экстренную помощь при угрозе, отсутствии реакции, затруднённом дыхании, отёке горла, шеи или языка, впервые возникшей или усиливающейся спутанности сознания, перекосе лица, слабости руки или если трудно говорить или понимать речь.' aligns with the source passage's urgency guidance. However, the step includes 'Check breathing as you call' which is not explicitly in the Russian step text provided but is part of the English source. The critical concern is the CPR instruction: 'Человек не реагирует и не дышит нормально? Сразу начните СЛР.' The source rcuk passage states 'Slow, laboured breathing, as well as other abnormal patterns such as agonal gasping or panting, must be recognised as signs of cardiac arrest.' The card's step does not distinguish between agonal gasping and other abnormal breaths. If the user interprets gasping as normal breathing, CPR may be delayed. Explicitly state that gasps, panting, and slow laboured breaths are signs of cardiac arrest requiring CPR, consistent with the rcuk source passage.",
+          "resolution": "Russian step 1 includes a breathing check during the call, the abnormal breathing examples and the two conditions for immediate CPR."
+        },
+        {
+          "text": "critical Step 2. The Russian step 'Если человек реагирует слабо или не реагирует, но дышит нормально, поверните его на бок, если не подозреваете травму.' The source rcuk passage states 'In cases of agonal breathing or trauma, do NOT move the person into the recovery position.' The card's step only says 'unless you suspect trauma' but does not address agonal breathing. This is a critical omission because moving a person with agonal breathing into the recovery position is explicitly contraindicated in the source. Add 'If the person has agonal breathing (gasping, panting), do NOT turn them into the recovery position. Only turn if breathing is normal and regular.'",
+          "resolution": "The Russian instruction requires normal breathing and no suspected injury. Gasps are explicitly abnormal in step 1."
+        },
+        {
+          "text": "high Step 3. The Russian step 'После сдавливания шеи не садитесь за руль первые {drive} часа.' The source ifas passage quotes 'Do not drive for the first 24 hours.' The card uses {drive} as a variable that is not resolved in the step. If displayed as '{drive} hours', the user sees a placeholder rather than the specific guidance of 24 hours, which could lead to incorrect behavior. Replace {drive} with '24' or '24 часа' in the step text.",
+          "resolution": "The same IFAS value renders as 24 in Russian. The unit is already localized."
+        },
+        {
+          "text": "high Step 4. The Russian step 'Если вы теряли сознание, в том числе спустя время, срочно обратитесь к врачу, даже если уже пришли в себя.' The source glos passage lists 'Loss of consciousness (including delayed collapse) These symptoms may develop hours after the event.' and 'When to seek help ... Any loss of consciousness'. The step is consistent with the source's emphasis on seeking care after any loss of consciousness, including delayed. No material error, but the source also advises seeking medical advice even if there are no immediate symptoms, which the step captures under 'urgent medical care'.",
+          "resolution": "Step 3 covers a recent event without symptoms. Step 4 covers delayed collapse and urgent assessment after recovery."
+        },
+        {
+          "text": "moderate Step 5. The Russian step 'Скажите врачу, как вам мешали дышать, теряли ли вы сознание, было ли недержание мочи или кала.' The source ifas passage states 'You may be embarrassed that you have wet or soiled yourself. This is a serious sign that your brain was starved of oxygen and not something to be embarrassed about.' The card's step is factually correct but omits the source's specific guidance that reporting loss of bladder/bowel control is a serious sign of oxygen deprivation. This is a minor omission of important contextual guidance. Add 'Report loss of bladder or bowel control as it may indicate oxygen deprivation to the brain, even if you feel embarrassed.'",
+          "resolution": "The Russian instructions already require urgent care and disclosure to the clinician. The mechanism is optional."
+        },
+        {
+          "text": "moderate Step 6. The Russian step 'Симптомы могут появиться через часы, дни или недели. Даже спустя месяцы при затруднённом дыхании, отёке горла, шеи или языка, впервые возникшей или усиливающейся спутанности сознания, слабости или нарушении речи сразу вызывайте экстренную помощь.' The source ifas states 'In the following weeks or months It may be that the strangulation happened some time ago but you are worried that you have symptoms from it. This could be ongoing psychological problems or physical symptoms such as ongoing voice changes, weakness of one side of your face, signs of a stroke or dizziness.' The card's step includes 'Even months later' which is supported, but omits 'signs of a stroke' from the symptom list, listing only 'changes in speech' generally. This could underrepresent stroke-specific signs as highlighted in the source. Add 'signs of a stroke' to the list of symptoms to align with the ifas source passage.",
+          "resolution": "The Russian first step lists facial asymmetry, arm weakness and trouble speaking or understanding speech. Step 6 reinforces the emergency response."
+        },
+        {
+          "text": "low Step 7. The Russian step 'Если это безопасно, записывайте травмы и симптомы. Если кто-то проверяет ваш телефон, храните записи в другом месте, недоступном этому человеку.' The source ifas passage includes 'Make a record Whether you have reported the strangulation to the police or seen a doctor about it or not, it will still be useful for you to keep a record of any symptoms or injuries that you notice.' The card's step is consistent with the ifas source. No material error, but the source's point that records are useful even if not reported to professionals is not included. Add 'Keep records even if you have not reported to police or seen a doctor, as they may be useful later.'",
+          "resolution": "Recording is conditional on safety alone. Neither police contact nor a medical visit is a prerequisite."
+        },
+        {
+          "text": "low Step 8. The Russian step 'Вы не виноваты. Если это сделал партнёр, который вас контролирует, повышен риск повторного нападения или гибели. Обратитесь в службу поддержки или полицию. Идите к врачу, даже если пока не решили, обращаться ли в полицию.' The source ifas passage includes 'You are not to blame. Some people who have been strangled feel embarrassed or feel that they are to blame. This is never the case.' and 'Strangulation is dangerous. American research has shown that in domestic abuse situations, victims of strangulation were at high risk of being murdered in the future'. The card's step accurately reflects the source material. No material error identified.",
+          "resolution": "The reviewer confirms both the risk and the advice to seek help. No change needed."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "11d4fae8202f22fe",
+      "findings": [
+        {
+          "text": "Moderate — Step 4 (EN/RU): Unqualified advice to seek urgent care after any loss of consciousness includes a fully resolved episode years ago, conflicting with step 3. Specify recent or newly occurring loss of consciousness, including delayed collapse, and retain the guidance for remote incidents.",
+          "resolution": "Step 4 now identifies a recent loss of consciousness, including delayed collapse. Step 3 covers remote events without ongoing warning signs."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "11d4fae8202f22fe",
+      "findings": [
+        {
+          "text": "high Step 1. English step 1 omits loss of consciousness as an immediate emergency call trigger, while Russian step 1 includes it and step 4 separately requires urgent care after any loss of consciousness; this is an unsupported scope gap and inconsistent urgent omission. Add loss of consciousness to the immediate emergency call conditions in step 1.",
+          "resolution": "Both languages call for immediate help for a person who does not respond. Step 4 separately covers recovery after a blackout."
+        },
+        {
+          "text": "high Step 1. Russian step 1 translates 'new or worsening confusion' as 'впервые возникшей или усиливающейся спутанности сознания', which incorrectly adds 'first onset' and narrows the supported symptom. Change Russian to 'новой или усугубляющейся спутанности сознания'.",
+          "resolution": "Read in the context of this incident, the Russian phrase covers confusion that appears or worsens after it. A lifetime reading is possible in isolation, but the instruction gives no prior-history exclusion."
+        },
+        {
+          "text": "high Step 1. Russian step 1 translates 'facial droop' as 'перекосе лица', which is imprecise and may not clearly convey facial weakness/droop. Change Russian to 'опущении или перекосе лица'.",
+          "resolution": "The Russian wording describes visible facial asymmetry in plain language and prompts the same emergency response as FAST."
+        },
+        {
+          "text": "medium Step 1. Russian step 1 translates 'gasps, panting and slow, laboured breaths are abnormal' as 'Судорожные вздохи, частое поверхностное или медленное затруднённое дыхание не норма', adding 'частое поверхностное' (frequent shallow) not in the source and using ungrammatical 'не норма'. Change Russian to 'Судорожные вздохи, учащённое дыхание и медленное затруднённое дыхание — аномальны.'",
+          "resolution": "The Russian wording describes panting separately from gasps and slow laboured breathing. It identifies all as abnormal without using rapid breathing alone as a CPR trigger."
+        },
+        {
+          "text": "medium Step 2. Russian step 2 says 'не дышит нормально' while English says 'breathes normally'; the Russian reverses the supported condition and could direct a responsive person with normal breathing away from the recovery position. Change Russian to 'но дышит нормально'.",
+          "resolution": "The submitted Russian step 2 explicitly requires normal breathing. Abnormal breathing appears in the CPR instruction in step 1."
+        },
+        {
+          "text": "medium Step 2. Russian step 2 omits 'unless needed to open the airway' from the trauma exception, overstating the restriction and conflicting with the source that airway opening has priority. Add 'если только это не необходимо для открытия дыхательных путей'.",
+          "resolution": "The final clause of the Russian trauma instruction explicitly allows movement to open the airway."
+        },
+        {
+          "text": "medium Step 3. Russian step 3 says 'не садитесь за руль' (do not sit behind the wheel) while English says 'do not drive'; the Russian is narrower and could be read as permitting driving without sitting behind the wheel. Change Russian to 'не управляйте транспортным средством'.",
+          "resolution": "The Russian phrase is the standard everyday instruction not to drive. The scope and duration match IFAS."
+        },
+        {
+          "text": "medium Step 4. Russian step 4 says 'резкой слабости' (sudden weakness) while English says 'sudden weakness'; this matches, but English step 4 omits 'facial droop' and 'trouble speaking or understanding speech' present in step 1, creating an inconsistent emergency trigger list across steps. Add facial droop and speech/understanding difficulties to step 4 emergency triggers.",
+          "resolution": "Step 1 already gives the full FAST warning. Step 4 lists additional clinical concerns and does not withdraw the emergency instructions."
+        },
+        {
+          "text": "medium Step 4. Russian step 4 translates 'persistent headache or dizziness' as 'стойкой головной боли или головокружении', which matches; however English step 4 omits 'facial droop' and 'trouble speaking or understanding speech' present in step 1, creating an inconsistent emergency trigger list across steps. Add facial droop and speech/understanding difficulties to step 4 emergency triggers.",
+          "resolution": "Same FAST finding as the preceding entry. Step 1 remains applicable and step 6 reinforces emergency care for neurological changes."
+        },
+        {
+          "text": "low Step 5. Russian step 5 says 'теряли ли вы сознание, было ли недержание мочи или кала' while English says 'Say if you passed out or lost bladder or bowel control'; this matches, but step 5 omits the step 4 pregnancy/bladder-bowel urgent care link, creating a gap. Add pregnancy and loss of bladder/bowel control to step 5 urgent care prompts.",
+          "resolution": "Step 4 already covers these urgent indications. Step 5 addresses the clinical visit and discharge planning."
+        },
+        {
+          "text": "low Step 6. Russian step 6 says 'при затруднённом дыхании, отёке горла, шеи или языка, впервые возникшей или усиливающейся спутанности сознания, слабости или нарушении речи' while English says 'trouble breathing, swelling of the throat, neck or tongue or new or worsening problems such as confusion, weakness or changes in speech'; Russian adds 'первократное' (first onset) to confusion and omits 'new or worsening' framing. Change Russian to 'новой или усугубляющейся спутанности сознания, слабости или изменений в речи'.",
+          "resolution": "Step 6 also covers confusion that appears or worsens in the context of this incident. Both languages call for an immediate response, and the final sentence covers other new or worsening symptoms."
+        },
+        {
+          "text": "low Step 6. English step 6 says 'Get immediate medical help for other new or worsening symptoms' without specifying emergency services, while Russian says 'сразу обратитесь за медицинской помощью'; this is consistent but less urgent than step 1/4 language. Clarify step 6 to use emergency services for serious new or worsening symptoms.",
+          "resolution": "Step 6 already calls for emergency services for airway and neurological warning signs. IFAS advises immediate medical help for other worsening symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "e10381677af5aa4a",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "e10381677af5aa4a",
+      "findings": []
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-opus-5-6",
       "version": 2,
@@ -1556,6 +1962,43 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "a1f8c4e4f566b5e2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e0389c1a7170fae6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e0389c1a7170fae6",
+      "findings": [
+        {
+          "text": "Step 1. Both languages direct rescuers to check breathing and start CPR before the safe-approach warning in step 2. Move that warning before the hands-on instructions in step 1 to avoid exposing rescuers to an ongoing assault (rcuk, abls).",
+          "resolution": "Added the safe approach condition before the breathing check and CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3b25434d3f2e5096",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3b25434d3f2e5096",
       "findings": []
     }
   ],

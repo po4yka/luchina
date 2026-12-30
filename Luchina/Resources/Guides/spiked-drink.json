@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "spiked-drink",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
@@ -9,40 +9,22 @@
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
-    "hivgov": {
-      "title": "Post-Exposure Prophylaxis",
-      "publisher": "HIV.gov, U.S. Department of Health and Human Services",
-      "url": "https://www.hiv.gov/hiv-basics/hiv-prevention/using-hiv-medication-to-reduce-risk/post-exposure-prophylaxis",
-      "region": "US",
-      "published": "2026-10-28",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "needle": {
-      "title": "Drink and needle spiking",
-      "publisher": "Royal Cornwall Hospitals NHS Trust",
-      "url": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/PatientInformation/EmergencyDepartment/RCHT2187DrinkAndNeedleSpiking.pdf",
+    "spiking": {
+      "title": "Spiking: advice and support",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/spiking-advice-and-support",
       "region": "GB",
-      "published": "2026-05-01",
+      "published": "2023-12-21",
       "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "nhsassault": {
-      "title": "Help after rape and sexual assault",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
-      "region": "GB",
-      "published": "2024-11-06",
-      "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "ouh": {
-      "title": "Drink and needle spiking",
-      "publisher": "Oxford University Hospitals NHS Foundation Trust",
-      "url": "https://www.ouh.nhs.uk/media/dzonsjhz/116449spiking.pdf",
+    "southwark": {
+      "title": "Tackling drink spiking: venue guide",
+      "publisher": "Southwark Council",
+      "url": "https://www.southwark.gov.uk/sites/default/files/2025-08/Tackling-drink-spiking-venue-guide.pdf",
       "region": "GB",
-      "published": "2025-10-01",
-      "checked": "2026-12-27",
+      "published": "2025-08-04",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "rcuk": {
@@ -51,26 +33,8 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "southwark": {
-      "title": "Tackling drink spiking: venue guide",
-      "publisher": "Southwark Council",
-      "url": "https://www.southwark.gov.uk/sites/default/files/2025-08/Tackling-drink-spiking-venue-guide.pdf",
-      "region": "GB",
-      "published": "2025-08-04",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "spiking": {
-      "title": "Spiking: advice and support",
-      "publisher": "GOV.UK",
-      "url": "https://www.gov.uk/guidance/spiking-advice-and-support",
-      "region": "GB",
-      "published": "2023-12-21",
-      "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -78,6 +42,42 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
       "region": "GB",
       "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsassault": {
+      "title": "Help after rape and sexual assault",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+      "region": "GB",
+      "published": "2024-11-06",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ouh": {
+      "title": "Drink and needle spiking",
+      "publisher": "Oxford University Hospitals NHS Foundation Trust",
+      "url": "https://www.ouh.nhs.uk/media/dzonsjhz/116449spiking.pdf",
+      "region": "GB",
+      "published": "2025-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "whop": {
+      "title": "Guidelines for HIV post-exposure prophylaxis",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789240095137",
+      "region": "001",
+      "published": "2024-07-22",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hivgov": {
+      "title": "Post-Exposure Prophylaxis",
+      "publisher": "HIV.gov, U.S. Department of Health and Human Services",
+      "url": "https://www.hiv.gov/hiv-basics/hiv-prevention/using-hiv-medication-to-reduce-risk/post-exposure-prophylaxis",
+      "region": "US",
+      "published": "2026-10-28",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     }
@@ -107,18 +107,18 @@
     "ru": "Что-то подмешали"
   },
   "scope": {
-    "en": "If you think that someone put alcohol or a drug into your drink or gave you a drug in another way. Also for a person who helps.",
-    "ru": "Если вам кажется, что вам в напиток добавили алкоголь, лекарство или наркотик либо дали вещество другим способом. Также для тех, кто помогает."
+    "en": "If you suspect someone added alcohol or drugs to a drink or injected a substance. For you or someone you help.",
+    "ru": "Если вам или другому человеку могли подмешать алкоголь или другое вещество в напиток либо сделать укол."
   },
   "terms": {
-    "en": "spiked drink drugged date rape drug roofie bar club party",
-    "ru": "подмешали подсыпали в напиток клофелин опоили наркотик бар клуб вечеринка"
+    "en": "spiked drink drugged needle injection roofie blackouts party club cannot remember last night",
+    "ru": "подмешали подсыпали в напиток клофелин опоили укололи наркотик клуб вечеринка провал в памяти после бокала коктейля"
   },
   "steps": [
     {
       "text": {
-        "en": "Stop drinking it. Tell staff or someone you trust. Call emergency services now for danger, severe drowsiness, abnormal breathing, no response or worsening symptoms. If unresponsive, check breathing. If not breathing normally, start CPR. If less responsive than usual or unconscious but breathing normally, turn them on their side unless you suspect injury. Watch breathing.",
-        "ru": "Больше не пейте. Сообщите персоналу или тому, кому доверяете. При опасности, сильной сонливости, ненормальном дыхании, отсутствии реакции или ухудшении сразу вызовите экстренные службы. Если нет реакции, проверьте дыхание. Если оно ненормальное или его нет, начните реанимацию. Если человек реагирует хуже обычного или без сознания, но дышит нормально и нет подозрения на травму, поверните его на бок. Следите за дыханием."
+        "en": "Call emergency services now for danger, no response, extreme drowsiness, slow or irregular breathing or deterioration. Mention suspected spiking. Check breathing. No response and no normal breathing? Start CPR now. Gasps, panting and slow, laboured breaths are abnormal. Reduced response with normal breathing? Turn them on their side unless you suspect injury. An open airway takes priority over keeping the neck still. Monitor breathing. Follow the operator.",
+        "ru": "При опасности, отсутствии реакции, сильной сонливости, медленном или неровном дыхании либо ухудшении сразу вызовите экстренную помощь. Скажите о возможном подмешивании или уколе. Проверьте дыхание. Нет реакции и нормального дыхания? Сразу начните СЛР. Судорожные вздохи, частое поверхностное или медленное затруднённое дыхание не норма. При сниженной реакции и нормальном дыхании поверните на бок, если не подозреваете травму. При травме шеи важнее всего открыть дыхательные пути. Следите за дыханием. Слушайте оператора."
       },
       "support": [
         {
@@ -126,32 +126,47 @@
           "passage": "Recovery position"
         },
         {
-          "source": "rcuk",
-          "passage": "Cardiac arrest"
-        },
-        {
           "source": "spiking",
-          "passage": "What to do if you think you have been spiked"
+          "passage": "Spiking: advice and support"
         },
         {
           "source": "southwark",
           "passage": "Keep them safe"
         },
         {
+          "source": "southwark",
+          "passage": "Help collect evidence"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Opiate/Opioid poisoning"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
           "source": "abls",
-          "passage": "Alerting the ambulance service and recognising cardiac arrest"
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
         }
-      ],
-      "links": [
-        "cpr-adult",
-        "cpr-child"
       ],
       "shortcuts": [
         {
-          "step": 4,
+          "step": 2,
           "label": {
             "en": "Helping someone else",
             "ru": "Помогаю другому человеку"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "Possible assault or injection",
+            "ru": "Возможно насилие или укол"
           }
         },
         {
@@ -160,29 +175,27 @@
             "en": "Evidence and reporting",
             "ru": "Доказательства и обращение в полицию"
           }
-        },
-        {
-          "step": 10,
-          "label": {
-            "en": "Possible needle injury",
-            "ru": "Возможный укол иглой"
-          }
-        },
-        {
-          "step": 11,
-          "label": {
-            "en": "I noticed later",
-            "ru": "Я понял это позже"
-          }
         }
       ]
     },
     {
       "text": {
-        "en": "Do not drink any more of it. Go to a person whom you trust or to the staff, and say what you suspect.",
-        "ru": "Больше не пейте этот напиток. Подойдите к тому, кому доверяете, или к сотрудникам заведения и скажите, что подозреваете."
+        "en": "Stop drinking it. Warn others. Ask staff or someone you trust to help you reach safety. Do not leave alone or with someone unfamiliar or untrusted. If unwell, get medical help now. Helping someone? Stay, call for medical help and monitor breathing and response. They can get worse quickly.",
+        "ru": "Не пейте больше этот напиток. Предупредите других. Попросите сотрудника или того, кому доверяете, помочь вам добраться до безопасного места. Не уходите в одиночку, с малознакомым человеком или с тем, кому не доверяете. Если вам плохо, срочно обратитесь к врачу. Если помогаете, оставайтесь рядом, вызовите помощь, следите за дыханием и реакцией. Состояние может быстро ухудшиться."
       },
       "support": [
+        {
+          "source": "spiking",
+          "passage": "If you’re with someone who has been spiked"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "spiking",
+          "passage": "Recognise spiking"
+        },
         {
           "source": "spiking",
           "passage": "If you witness spiking"
@@ -190,13 +203,17 @@
         {
           "source": "spiking",
           "passage": "If you’ve been spiked"
+        },
+        {
+          "source": "southwark",
+          "passage": "Keep them safe"
         }
       ]
     },
     {
       "text": {
-        "en": "Get medical help as soon as possible if you feel unwell. Signs are confusion, vomiting, hallucinations, poor balance or vision, difficulty with speech and loss of memory. Call the emergency number if you are in danger or if a person is very sleepy, breathes slowly or irregularly, or gets worse.",
-        "ru": "Если вам плохо, как можно скорее обратитесь за медицинской помощью. Признаки: спутанность сознания, рвота, галлюцинации, плохая координация или зрение, затруднённая речь, провалы в памяти. Звоните в экстренную службу, если вам угрожает опасность или если человек очень сонный, дышит медленно или неровно или ему становится хуже."
+        "en": "If you suspect sexual assault, go now to a sexual assault centre, emergency department or sexual health clinic, even if your memory is unclear. Ask about HIV prevention now. If needed, start within {hiv} hours of exposure. Tell the doctor about any possible injection. See the card “Medical help in the first days”.",
+        "ru": "Если вы подозреваете сексуальное насилие, даже если не всё помните, сразу обратитесь в центр помощи после сексуального насилия, приёмное отделение больницы или клинику сексуального здоровья. Сразу спросите о профилактике ВИЧ. Если она нужна, начните её в течение {hiv} часов после контакта. Скажите врачу о возможном уколе. Откройте карточку «Помощь врача в первые дни»."
       },
       "support": [
         {
@@ -205,94 +222,98 @@
         },
         {
           "source": "spiking",
-          "passage": "Get medical help"
+          "passage": "If you think you have been sexually assaulted"
         },
         {
-          "source": "rcuk",
-          "passage": "Opiate/Opioid poisoning"
+          "source": "nhsassault",
+          "passage": "If your drink has been spiked"
         },
         {
-          "source": "southwark",
-          "passage": "Keep them safe"
+          "source": "ouh",
+          "passage": "Suspected needle spiking and blood borne viruses"
+        },
+        {
+          "source": "whop",
+          "passage": "Overview"
+        },
+        {
+          "source": "hivgov",
+          "passage": "Summary"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay with them and get medical help now. Say you suspect spiking. Call an ambulance now for worsening symptoms, severe drowsiness, slow or irregular breathing or no response. Watch breathing. If unresponsive and not breathing normally, start CPR. If less responsive than usual or unconscious but breathing normally, turn them on their side unless you suspect injury.",
-        "ru": "Останьтесь рядом и сразу обратитесь к врачу. Скажите, что человеку могли что-то подмешать. При ухудшении, сильной сонливости, редком или неровном дыхании или отсутствии реакции сразу вызовите скорую. Следите за дыханием. Если нет реакции и нормального дыхания, начните реанимацию. Если человек реагирует хуже обычного или без сознания, но дышит нормально и нет подозрения на травму, поверните его на бок."
+        "en": "Tell the operator what you suspect. Mention confusion, vomiting, hallucinations, trouble walking, seeing or speaking, or memory loss. Stay with the person. They may be unable to make decisions. This is not their fault.",
+        "ru": "Скажите оператору, что вы подозреваете. Сообщите о спутанности сознания, рвоте, галлюцинациях, шаткой походке, нарушениях зрения и речи или провалах в памяти. Оставайтесь рядом. Человек может быть не в состоянии принимать решения. В случившемся нет его вины."
       },
       "support": [
         {
-          "source": "southwark",
-          "passage": "Keep them safe"
+          "source": "spiking",
+          "passage": "Recognise spiking"
+        },
+        {
+          "source": "spiking",
+          "passage": "If you’ve been spiked"
         },
         {
           "source": "spiking",
           "passage": "If you’re with someone who has been spiked"
         },
         {
-          "source": "abls",
-          "passage": "Alerting the ambulance service and recognising cardiac arrest"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Recovery position"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Cardiac arrest"
+          "source": "southwark",
+          "passage": "Keep them safe"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not leave alone or with a person whom you do not know well or do not trust. If you are well enough to go home, ask a person whom you trust to take you.",
-        "ru": "Не уходите в одиночку, с малознакомым человеком или с тем, кому не доверяете. Если самочувствие позволяет ехать домой, попросите того, кому доверяете, проводить вас."
+        "en": "Ask staff to involve another helper or a trusted friend. The person may feel unsafe alone with a stranger. After medical assessment, if you are well enough to go home, ask someone you trust to take you.",
+        "ru": "Попросите персонал позвать ещё одного сотрудника или близкого человека. Оставаться наедине с незнакомцем может быть страшно. Если после осмотра вам можно ехать домой, попросите того, кому доверяете, проводить вас."
       },
       "support": [
         {
-          "source": "southwark",
-          "passage": "Keep them safe"
-        },
-        {
           "source": "spiking",
           "passage": "If you’re with someone who has been spiked"
+        },
+        {
+          "source": "southwark",
+          "passage": "Keep them safe"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay with a responsible adult for at least {watch} hours. Avoid alcohol and recreational drugs. If you get worse, become drowsy, breathe abnormally or behave unusually, call emergency services immediately. Do not go to hospital alone.",
-        "ru": "Не меньше {watch} часов оставайтесь с ответственным взрослым. Не пейте алкоголь и не употребляйте наркотики. При ухудшении, сонливости, ненормальном дыхании или необычном поведении сразу вызовите скорую. Не добирайтесь до больницы в одиночку."
+        "en": "Get medical advice about a possible injection. The risk of HIV from needle spiking alone is thought to be very low. Ask about a hepatitis B vaccine and blood tests for infections. Some infections only show up later.",
+        "ru": "Если вам могли сделать укол, обратитесь к врачу. Риск передачи ВИЧ только из-за такого укола считают очень низким. Спросите о прививке от гепатита B и анализах крови на инфекции. Некоторые инфекции можно выявить только позже."
       },
       "support": [
         {
           "source": "ouh",
-          "passage": "Self-care after a suspected spiking incident"
-        },
-        {
-          "source": "southwark",
-          "passage": "Keep them safe"
+          "passage": "Suspected needle spiking and blood borne viruses"
         }
       ]
     },
     {
       "text": {
-        "en": "If you can, keep the drink with its glass or bottle and cover it. Give it to the police if you report this.",
-        "ru": "Если можете, сохраните напиток вместе со стаканом или бутылкой и накройте его. Отдайте его полиции, если будете заявлять."
+        "en": "If safe and without delaying care, keep the drink in its glass or bottle and cover it. If you report this, give it to the police. Helpers need the person’s consent before collecting or handing over evidence.",
+        "ru": "Если это безопасно и не задержит помощь, сохраните напиток в его стакане или бутылке и накройте. Если будете заявлять, передайте его полиции. Если помогаете другому человеку, собирайте и передавайте улики только с его согласия."
       },
       "support": [
         {
           "source": "southwark",
           "passage": "Help collect evidence"
+        },
+        {
+          "source": "spiking",
+          "passage": "If you’re with someone who has been spiked"
         }
       ]
     },
     {
       "text": {
-        "en": "For forensic testing, contact police promptly. After possible sexual assault, you can also ask a specialist sexual assault service. Routine hospital tests may not provide forensic evidence. Some drugs leave the body in less than {trace} hours. Others remain longer. Ask even days later. Do not delay care.",
-        "ru": "По поводу экспертизы скорее свяжитесь с полицией. Если возможно сексуальное насилие, можно обратиться и в специализированный центр помощи пострадавшим. Обычные больничные анализы могут не подойти для экспертизы. Некоторые вещества выводятся меньше чем за {trace} часов, другие остаются дольше. Спросите и спустя несколько дней. Не откладывайте лечение."
+        "en": "If you want to report this, contact the police as soon as possible and ask about a test. Some drugs leave the body in less than {trace} hours. Others stay longer, so ask even later. A hospital may not test for the substance.",
+        "ru": "Если хотите заявить об этом, как можно скорее обратитесь в полицию и спросите об анализе. Некоторые вещества выводятся меньше чем за {trace} часов. Другие остаются дольше, поэтому спросите и позже. В больнице анализ на вещество могут не проводить."
       },
       "support": [
         {
@@ -304,71 +325,28 @@
           "passage": "What happens when you report spiking to the police"
         },
         {
-          "source": "spiking",
-          "passage": "If you’ve been spiked"
+          "source": "ouh",
+          "passage": "Attending the Emergency Department following a suspected spiking incident"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with a trusted adult for at least {watch} hours. Ask them to watch for drowsiness and unusual behaviour. Call emergency services now for no response, severe drowsiness, slow or irregular breathing or deterioration. For other drowsiness or behaviour changes, return to the emergency department immediately. Avoid alcohol, caffeine and unprescribed drugs.",
+        "ru": "Оставайтесь со взрослым, которому доверяете, не меньше {watch} часов. Попросите следить за сонливостью и необычным поведением. При отсутствии реакции, сильной сонливости, медленном или неровном дыхании или ухудшении сразу вызовите экстренную помощь. При иной сонливости или изменениях поведения срочно вернитесь в приёмное отделение. Избегайте алкоголя, кофеина, наркотиков и лекарств без назначения врача."
+      },
+      "support": [
+        {
+          "source": "ouh",
+          "passage": "Self-care after a suspected spiking incident"
         },
         {
           "source": "southwark",
           "passage": "Help collect evidence"
         },
         {
-          "source": "ouh",
-          "passage": "Testing for spiking and police evidence"
-        },
-        {
-          "source": "nhsassault",
-          "passage": "Where to get help"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If sexual assault is possible, seek medical care now. Mention memory gaps or suspected spiking. Ask immediately about HIV prevention after possible exposure. If needed, the medicine must start within {hiv} hours. You can still get help later.",
-        "ru": "Если возможно сексуальное насилие, сразу обратитесь за медицинской помощью. Расскажите о провалах в памяти или подозрении, что вам что-то подмешали. При возможном контакте с ВИЧ сразу спросите о профилактике. Если она нужна, приём препаратов надо начать в течение {hiv} часов после контакта. Позже тоже можно получить помощь."
-      },
-      "support": [
-        {
-          "source": "spiking",
-          "passage": "If you think you have been sexually assaulted"
-        },
-        {
-          "source": "nhsassault",
-          "passage": "If your drink has been spiked"
-        },
-        {
-          "source": "hivgov",
-          "passage": "Summary"
-        }
-      ],
-      "links": [
-        "after-sexual-assault"
-      ]
-    },
-    {
-      "text": {
-        "en": "If you suspect a needle prick, seek urgent medical assessment. Say when it happened and where on your body you felt it. Do not wait for symptoms.",
-        "ru": "Если подозреваете укол иглой, срочно обратитесь за медицинской помощью. Скажите, когда и в каком месте на теле вы почувствовали укол. Не ждите симптомов."
-      },
-      "support": [
-        {
-          "source": "needle",
-          "passage": "Needle spiking and medical assessment"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Noticed later? Seek medical help if unwell or if assault is possible, even if some symptoms have passed. Tell staff when you last felt well and what you remember. Do not delay care to find evidence. You are not to blame.",
-        "ru": "Заметили позже? При недомогании или возможном насилии обратитесь за медицинской помощью, даже если часть симптомов прошла. Скажите, когда вы в последний раз чувствовали себя хорошо и что помните. Не откладывайте помощь ради поиска доказательств. Вы не виноваты."
-      },
-      "support": [
-        {
-          "source": "spiking",
-          "passage": "What to do if you think you have been spiked"
-        },
-        {
-          "source": "nhsassault",
-          "passage": "Where to get help"
+          "source": "rcuk",
+          "passage": "Opiate/Opioid poisoning"
         }
       ]
     }
