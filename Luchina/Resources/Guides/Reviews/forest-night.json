@@ -1,0 +1,185 @@
+{
+  "content": "9cac8c132877325b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "671c1642445a0262",
+      "findings": [
+        {
+          "text": "Steps 1–2: Users who have already reported their location are directed to look for another site before seeing the stay-put condition. NPS says to move only for an immediate threat to life after reporting the location.",
+          "resolution": "Changed. Step 1 gives the stay-put condition before site selection (NPS Outdoor Emergency Plan)."
+        },
+        {
+          "text": "Steps 2–4: The unqualified instruction to stay together precedes the thunderstorm warning. NWS advises spreading out during lightning exposure to reduce current transmission between group members.",
+          "resolution": "Changed. Step 2 now specifies the lightning exception where it gives the group instruction. The NWS advises spacing people apart and moving to safe shelter."
+        },
+        {
+          "text": "Step 5: Requiring shivering to persist introduces an unsupported delay. NHS lists shivering without a duration threshold and requires immediate action on suspected hypothermia.",
+          "resolution": "Changed. There is no minimum duration of shivering. Step 5 requires immediate emergency help if hypothermia is suspected (NHS)."
+        },
+        {
+          "text": "Step 5: Russian 'засыпает' means falling asleep and sets a later threshold than English 'drowsy'. NHS also lists tiredness as a warning sign.",
+          "resolution": "Changed. Both languages now include tiredness and drowsiness. The Russian wording no longer requires falling asleep (NHS and Mountaineering Scotland)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cb512464659ea6f",
+      "findings": [
+        {
+          "text": "Step 4: The combustion warning omits residual carbon monoxide from recently used equipment and exhaust entering the shelter from outside. Cheshire Fire warns that equipment can emit dangerous fumes for hours after use.",
+          "resolution": "Added residual carbon monoxide and exhaust outside the shelter."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a847b50894215c45",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a847b50894215c45",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51959d7c12af6074",
+      "findings": [
+        {
+          "text": "Step 4 (Russian): The translation changes the carbon monoxide hazard. English \"Keep exhaust away from shelter openings\" is rendered as \"Не допускайте попадания выхлопных газов в укрытие\", and \"выхлопные газы\" normally means engine or vehicle exhaust. A Russian reader may not realise that a stove, heater or barbecue burning outside near the opening is dangerous. The step otherwise bans only use inside and tells the reader to leave the barbecue outside. Evidence: Cheshire Fire says \"when using fuel-burning devices outdoors, the exhaust should not vent into enclosed shelters\", which refers to stoves, heaters, lanterns, grills and barbecues. The Russian should name combustion fumes from these devices and mention shelter openings.",
+          "resolution": "Named the barbecue, stove and heater in both languages. Keep fumes away from entrances and vents."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51959d7c12af6074",
+      "findings": [
+        {
+          "text": "Step 1 (scope): Both languages instruct users to call emergency services for any injury. NZMSC identifies moderate or severe injury that prevents safe self-evacuation as an emergency. The card omits both conditions.",
+          "resolution": "Qualified injury by severity and inability to leave safely. Being lost or in danger remains an independent reason to call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d83cad80db5900e2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d83cad80db5900e2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "99614cec4c0df9b8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "99614cec4c0df9b8",
+      "findings": [
+        {
+          "text": "Step 1: Both languages omit dead overhead branches that are still attached. The English warns about loose branches and the Russian about broken branches. NPS explicitly says to look up and avoid camping under dead branches.",
+          "resolution": "Added a check for dead and loose branches overhead in both languages."
+        },
+        {
+          "text": "Step 2: The thunderstorm instruction omits when it is safe to return outdoors. NWS specifies waiting 30 minutes after the last thunder before returning to camp.",
+          "resolution": "Added the wait after the last thunder with a reference to the NWS campground example."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7005839c9167599c",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU): The thunder instruction only says to spread out and seek a safe building or enclosed vehicle. It has no condition that one can be reached safely and no fallback if none is nearby, which is likely for people stranded in a forest at night. This screen links only to lost-outdoors; the Lightning card is not linked until step 4, so a reader who hears thunder here could set off in the dark or have no usable action. Evidence: the supplied NWS extract has a separate last-resort section, 'When a Safe Location is not Nearby', which says to stay near a lower stand of trees in a forest and to keep away from tall isolated trees, water and metal objects. It gives 'If you are in a group, spread out' in that section, while the card applies it to all outdoor thunder.",
+          "resolution": "Added a safe access condition, group spacing and lower trees when stranded outside, and a direct Lightning link on this step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7005839c9167599c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1e8380bc69b1da59",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU): The fallback advice for when no safe shelter can be reached omits the instruction to avoid hilltops, ridge tops and open fields. It only covers spreading out, lower trees, tall isolated trees and water. Step 1 does not fill the gap: it asks for ground above flood level but never warns against exposed high ground. A group camped on a wooded ridge or hilltop could follow both steps and stay in a high-risk position. The linked Lightning card was not supplied, so whether it covers this is unverified. Evidence: the NWS section 'When a Safe Location is not Nearby' says 'Avoid open fields, the top of a hill or a ridge top', directly before the tree and spread-out advice used in the card. The NPS camping page says 'avoid staying on ledges or high peaks where wind and lightning could become a hazard'.",
+          "resolution": "Added open fields, hilltops and ridges on the same screen. The linked Lightning guide also covers them."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1e8380bc69b1da59",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9cac8c132877325b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9cac8c132877325b",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

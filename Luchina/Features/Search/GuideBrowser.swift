@@ -6,6 +6,7 @@ struct GuideBrowser: View {
         case index
         case collection(GuideGroup)
         case incidents
+        case outdoors(OutdoorTopic)
     }
 
     @Environment(\.appLocale) private var app
@@ -20,7 +21,8 @@ struct GuideBrowser: View {
         List {
             switch page {
             case .index:
-                collections(index, hasWeather: catalog.contains { WeatherGuides.ids.contains($0.id) })
+                collections(index, outdoorCount: catalog.count { OutdoorTopic.allIDs.contains($0.id) },
+                            hasWeather: catalog.contains { WeatherGuides.ids.contains($0.id) })
             case .incidents:
                 if index.incidents.isEmpty { empty }
                 if app.guides.language != app.language {
@@ -31,8 +33,12 @@ struct GuideBrowser: View {
                         ForEach(section.guides) { GuideLink(guide: $0) }
                     }
                 }
+            case .collection(.outdoors):
+                outdoorIndex(catalog)
+            case let .outdoors(topic):
+                guides(topic.guides(in: catalog), label: topic.label(app))
             case let .collection(group):
-                guides(index.collection(group), in: group)
+                guides(index.collection(group), label: group.label(app))
             }
         }
         .discreetExit(page == .collection(.violence), identifier: "browse.quickClose")
@@ -42,7 +48,7 @@ struct GuideBrowser: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    @ViewBuilder private func collections(_ index: GuideTopics, hasWeather: Bool) -> some View {
+    @ViewBuilder private func collections(_ index: GuideTopics, outdoorCount: Int, hasWeather: Bool) -> some View {
         let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
         if available.isEmpty {
             empty
@@ -84,9 +90,9 @@ struct GuideBrowser: View {
             }
             Section {
                 if selected == .topic, hasWeather { WeatherLink() }
-                ForEach(index.groups(in: selected)) { group in
+                ForEach(selected.groups.filter { $0 == .outdoors ? outdoorCount > 0 : !index.collection($0).isEmpty }) { group in
                     let label = group.label(app)
-                    let count = index.collection(group).count
+                    let count = group == .outdoors ? outdoorCount : index.collection(group).count
                     NavigationLink(value: Page.collection(group)) {
                         LabeledContent {
                             Text(count, format: .number).monospacedDigit()
@@ -104,8 +110,34 @@ struct GuideBrowser: View {
         }
     }
 
-    @ViewBuilder private func guides(_ cards: [Guide], in group: GuideGroup) -> some View {
-        let label = group.label(app)
+    @ViewBuilder private func outdoorIndex(_ catalog: [Guide]) -> some View {
+        let topics = OutdoorTopic.allCases.filter { !$0.guides(in: catalog).isEmpty }
+        if topics.isEmpty {
+            empty
+        } else {
+            Section(GuideGroup.outdoors.label(app).title) {
+                ForEach(topics) { topic in
+                    let label = topic.label(app)
+                    let count = topic.guides(in: catalog).count
+                    NavigationLink(value: Page.outdoors(topic)) {
+                        LabeledContent {
+                            Text(count, format: .number).monospacedDigit()
+                        } label: {
+                            rowTitle(label.title, symbol: label.symbol)
+                                .foregroundStyle(topic == .urgent ? Color.red : .primary)
+                        }
+                        .frame(minHeight: 44)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(label.title)
+                        .accessibilityValue(app.text("Guides — \(count)", table: "GuideBrowser"))
+                    }
+                    .accessibilityIdentifier("outdoors.\(topic.rawValue)")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func guides(_ cards: [Guide], label: (title: String, symbol: String)) -> some View {
         Section {
             rowTitle(label.title, symbol: label.symbol)
                 .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
@@ -115,12 +147,12 @@ struct GuideBrowser: View {
                 LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
             }
         }
-        if group == .safety, CoercionGuides.hasGuides(in: cards) {
+        if page == .collection(.safety), CoercionGuides.hasGuides(in: cards) {
             Section { CoercionLink() }
         }
         if cards.isEmpty {
             empty
-        } else if group == .digital {
+        } else if page == .collection(.digital) {
             let urgent = cards.filter { $0.urgency == .immediate }
             if !urgent.isEmpty {
                 Section(heading(.immediate)) {
@@ -135,7 +167,7 @@ struct GuideBrowser: View {
                     }
                 }
             }
-        } else if group == .wash {
+        } else if page == .collection(.wash) {
             ForEach(WaterSection.allCases) { section in
                 let matches = section.guides(in: cards)
                 if !matches.isEmpty {
@@ -153,7 +185,7 @@ struct GuideBrowser: View {
                     }
                 }
             }
-        } else if group == .noPower {
+        } else if page == .collection(.noPower) {
             Section { PowerPlannerLink() }
             ForEach(OutageGroup.allCases, id: \.self) { section in
                 let matches = section.visible(in: cards)

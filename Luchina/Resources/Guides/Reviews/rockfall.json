@@ -1,5 +1,5 @@
 {
-  "content": "18cedbf5254dd17f",
+  "content": "e3e1af74e5c5dec2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -37,6 +37,73 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "18cedbf5254dd17f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6c25c05ef2b278c6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "387976caf2a16b7d",
+      "findings": [
+        {
+          "text": "Step 1: The instruction to shelter and wait at the cliff base omits the alternative of immediately escaping when that is possible. Zion recommends boulder shelter when the person cannot quickly move away from the cliff base. Yosemite recommends immediate shelter for overhead rockfall at the base, creating a source conflict.",
+          "resolution": "The two NPS pages describe different starting conditions. The card retains immediate shelter for overhead rockfall at the base or on loose rock, as Yosemite advises. It now explicitly directs immediate escape where someone can get clear before rocks reach them, as well as on the valley floor."
+        },
+        {
+          "text": "Step 3: The Russian translation omits a separate instruction to report the incident or casualty location, giving only the last sighting location. The English text distinguishes location from last sighting. New Zealand Mountain Safety Council separately requests the location of the caller and people in need, and the last sighting of missing people.",
+          "resolution": "Both languages now distinguish the caller location and the location of people who need help. For someone missing, report the last sighting separately, as in NZMSC emergency reporting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bf9bf549aab3032e",
+      "findings": [
+        {
+          "text": "Step 1: The instructions to shelter immediately and to move away if escape is possible overlap at the cliff base. Yosemite advises immediate cover there when rocks fall overhead, while Zion limits that advice to people who cannot quickly escape. The card gives both actions without resolving which takes priority.",
+          "resolution": "The step now gives overhead rockfall at the cliff base or on loose rock clear priority. Take cover immediately and wait there. Immediate escape applies before rocks are overhead or on the valley floor away from the base. This preserves the distinction between Yosemite and Zion guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bf9bf549aab3032e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e3e1af74e5c5dec2",
+      "findings": [
+        {
+          "text": "Step 1: The instruction to shelter whenever rocks are falling overhead omits Zion NPS's condition that the person cannot quickly move away from the cliff. Yosemite NPS supports immediate shelter in this situation, so the supplied sources differ.",
+          "resolution": "Kept the distinction between overhead rockfall and an opportunity to escape beforehand. Yosemite NPS, What Should I do in the Event of a Rockfall, explicitly calls for immediate shelter at the cliff base or on loose rock when rocks are falling overhead. The step uses this specific trigger and retains early escape on a clear path before overhead impacts. This avoids asking someone to judge whether they can outrun falling rocks."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e3e1af74e5c5dec2",
       "findings": []
     }
   ],

@@ -117,7 +117,7 @@ extension SceneDrawing {
         }
     }
 
-    private mutating func waterBottle(_ p: V3) {
+    mutating func waterBottle(_ p: V3) {
         cylinder(p + [0, 0.017, 0], radius: 0.183, height: 0.034, .water)
         turned(p + [0, 0.446, 0], [0.41, 0.85, 0.41], .canteen, .water)
         cylinder(p + [0, 0.406, 0], radius: 0.202, height: 0.245, .porcelain)
