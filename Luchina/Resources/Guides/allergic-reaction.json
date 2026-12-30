@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "allergic-reaction",
-  "version": 3,
+  "version": 4,
   "urgency": "immediate",
   "medical": true,
   "symbol": "allergens.fill",
@@ -50,8 +50,8 @@
   "steps": [
     {
       "text": {
-        "en": "Suspect anaphylaxis? If unresponsive and not breathing normally call an ambulance and start CPR now. Otherwise act immediately. Self-inject adrenaline now or have a trained helper use the auto-injector on the outer thigh as directed on the device. Call an ambulance immediately, even without an injector. If less responsive but breathing normally without trauma, turn onto the side. If alert lay them down. For breathing difficulty let them sit up slowly with legs extended. In pregnancy lie on the left side. No standing or walking. Signs include sudden throat or tongue swelling, breathing or swallowing problems, confusion or collapse. Also look for sudden lip or mouth swelling, tight throat, fast or noisy breathing, pale, blue or grey skin, severe dizziness, drowsiness or a limp or poorly responsive child.",
-        "ru": "Подозреваете анафилаксию? Если нет реакции и нормального дыхания, вызовите скорую и немедленно начните СЛР. Иначе действуйте сразу. Сразу введите себе адреналин автоинъектором или попросите обученного помощника сделать это по инструкции на нём в наружную сторону бедра. Немедленно вызовите скорую, даже если инъектора нет. При сниженной реакции и нормальном дыхании без травмы поверните на бок. Человека в ясном сознании уложите. При затруднённом дыхании можно медленно сесть с вытянутыми ногами. Беременную уложите на левый бок. Не давайте вставать и ходить. Признаки включают внезапный отёк горла или языка, проблемы с дыханием или глотанием, спутанность сознания или обморок. Также обратите внимание на внезапный отёк губ или рта, сдавление горла, частое или шумное дыхание, бледность, синюшность или серый оттенок кожи, сильное головокружение, сонливость или вялость или слабую реакцию у ребёнка."
+        "en": "If there is no response and no normal breathing, call an ambulance and start CPR. Otherwise, for suspected anaphylaxis, use the adrenaline auto-injector in the outer thigh now; the person or a trained helper gives it. Call an ambulance, even without an injector. Do not let them stand. Sudden signs: swollen lips, mouth, tongue or throat, tight throat, hard or very fast breathing, trouble swallowing, pale, blue or grey skin, dizziness, confusion, drowsiness, limpness or collapse.",
+        "ru": "Если человек не реагирует и не дышит нормально, вызовите скорую и начните СЛР. Иначе при подозрении на анафилаксию сразу введите адреналин автоинъектором в наружную сторону бедра: укол делает сам человек или обученный помощник. Вызовите скорую, даже без инъектора. Не давайте вставать. Внезапные признаки: отёк губ, рта, языка или горла, сдавило горло, трудно или очень часто дышит, трудно глотать, кожа бледная, синяя или серая, головокружение, спутанность сознания, сонливость, вялость или обморок."
       },
       "support": [
         {
@@ -113,8 +113,8 @@
     },
     {
       "text": {
-        "en": "Do not pause CPR for an injection. The timer is silent. Count from the first injection. If not already given, use the adrenaline auto-injector immediately for suspected anaphylaxis. Follow its instructions for the outer thigh. Call an ambulance immediately. Do not wait for the timer before calling. If signs persist {second} minutes after the injection, use a second injector if available. Do not delay if the timer started late. Do not let the person stand or walk even after improvement. Self-inject or use a trained helper. If untrained follow the dispatcher.",
-        "ru": "Не прерывайте СЛР ради укола. Таймер без звука. Отсчитывайте время от первой инъекции. При подозрении на анафилаксию, если ещё не сделали инъекцию, немедленно используйте автоинъектор адреналина по его инструкции в наружную сторону бедра. Сразу вызовите скорую. Не откладывайте звонок до конца отсчёта. Если через {second} минут после инъекции признаки сохраняются, используйте второй автоинъектор при наличии. Не ждите, если таймер запустили поздно. Не давайте человеку вставать или ходить даже после улучшения. Сделайте укол себе или попросите обученного помощника. Без подготовки следуйте инструкциям диспетчера."
+        "en": "If CPR is not needed and nobody has given an injection yet, inject now as the device says. Count {second} minutes from the first injection; the timer is silent. If signs remain then, use a second injector, if there is one. If you started the timer late, go by the time of the injection.",
+        "ru": "Если укол ещё никто не сделал и СЛР не нужна, сделайте его сейчас по инструкции на инъекторе. Отсчитайте {second} минут от первого укола: таймер без звука. Если тогда признаки остались, используйте второй инъектор, если он есть. Если таймер запустили позже, ориентируйтесь на время укола."
       },
       "support": [
         {
@@ -159,7 +159,7 @@
     {
       "text": {
         "en": "If you have not called yet, call the emergency number at once, even if there is no injector. Say that it is anaphylaxis. Turn on the speaker. There can also be a cough, cold skin, a rash, belly pain, vomiting or diarrhoea. On dark skin, look for blue, grey or pale colour on the palms.",
-        "ru": "Если ещё не звонили, сразу звоните в экстренную службу, даже без автоинъектора. Скажите, что это анафилаксия. Включите громкую связь. Ещё могут быть кашель, холодная кожа, сыпь, боль в животе, рвота и понос. На тёмной коже синий, серый или бледный цвет ищите на ладонях."
+        "ru": "Если ещё не звонили, сразу звоните в экстренную службу, даже без автоинъектора. Скажите, что это анафилаксия. Включите громкую связь. Ещё могут быть кашель, холодная кожа, сыпь, боль в животе, рвота и понос. Если кожа тёмная, посмотрите на ладони: не стали ли они бледными, синеватыми или серыми."
       },
       "support": [
         {
@@ -186,8 +186,8 @@
     },
     {
       "text": {
-        "en": "Call an ambulance now if you have not. If unresponsive and not breathing normally start CPR immediately. Otherwise if the first dose is still needed, self-inject adrenaline now or get trained or dispatcher-guided help. For reduced response with normal breathing and no trauma turn onto the side. If alert lie down. The legs may be raised. If breathing is hard, raise the shoulders or slowly sit the person up with legs stretched out. A pregnant person lies on the left side. Do not let the person stand or walk, even if they feel better.",
-        "ru": "Если скорую ещё не вызвали, вызовите сейчас. При отсутствии реакции и нормального дыхания сразу начните СЛР. В остальных случаях, если первого укола ещё не было, сразу введите себе адреналин автоинъектором или попросите помощи обученного человека либо диспетчера. При сниженной реакции и нормальном дыхании без травмы поверните на бок. Человека в ясном сознании уложите, ноги можно приподнять. Если ему трудно дышать, приподнимите плечи или медленно посадите его с вытянутыми ногами. Беременную положите на левый бок. Не давайте человеку вставать или ходить, даже если ему стало лучше."
+        "en": "If they respond poorly or not at all, but breathe normally and have no injury, turn them onto the side. If they are alert, lay them down; the legs may be raised. If breathing is hard, raise the shoulders or slowly sit them up with legs stretched out. A pregnant person lies on the left side. Do not let them stand or walk, even if they feel better.",
+        "ru": "Если человек реагирует слабо или совсем не реагирует, но дышит нормально и травм нет, поверните на бок. Если он в ясном сознании, уложите, ноги можно приподнять. Если трудно дышать, приподнимите плечи или медленно посадите с вытянутыми ногами. Беременную кладите на левый бок. Не давайте вставать и ходить, даже если стало лучше."
       },
       "support": [
         {
@@ -226,8 +226,8 @@
     },
     {
       "text": {
-        "en": "Call an ambulance now if you have not. If unresponsive and not breathing normally start CPR immediately. Otherwise if the first dose is still needed, self-inject adrenaline now or get trained or dispatcher-guided help. If at any time the person does not respond and does not breathe normally, call if you have not, start CPR and follow the operator. Gasping is not breathing.",
-        "ru": "Если скорую ещё не вызвали, вызовите сейчас. При отсутствии реакции и нормального дыхания сразу начните СЛР. В остальных случаях, если первого укола ещё не было, сразу введите себе адреналин автоинъектором или попросите помощи обученного человека либо диспетчера. Если в любой момент человек не реагирует и не дышит нормально, позвоните, если ещё не звонили, начинайте СЛР и слушайте оператора. Судорожные вдохи — это не дыхание."
+        "en": "If nobody has called an ambulance, call now. If the person does not respond and does not breathe normally, start CPR and follow the dispatcher. Gasps are not normal breathing.",
+        "ru": "Если скорую ещё не вызвали, вызовите сейчас. Если человек не реагирует и не дышит нормально, начните СЛР и слушайте диспетчера. Редкие судорожные вдохи — это не нормальное дыхание."
       },
       "support": [
         {
@@ -250,8 +250,8 @@
     },
     {
       "text": {
-        "en": "If less responsive but breathing normally without trauma, turn onto the side and monitor breathing. If unresponsive and not breathing normally, continue CPR as directed by the dispatcher.",
-        "ru": "При сниженной реакции и нормальном дыхании без травмы поверните на бок и следите за дыханием. Если нет реакции и нормального дыхания, продолжайте СЛР по указаниям диспетчера."
+        "en": "If they respond poorly or not at all, but breathe normally and have no injury, turn them onto the side and watch their breathing. If they do not respond and do not breathe normally, continue CPR as the dispatcher directs.",
+        "ru": "Если человек реагирует слабо или совсем не реагирует, но дышит нормально и травм нет, поверните на бок и следите за дыханием. Если не реагирует и не дышит нормально, продолжайте СЛР по указаниям диспетчера."
       },
       "support": [
         {
@@ -270,8 +270,8 @@
     },
     {
       "text": {
-        "en": "If an ambulance has not been called, call now. Do not interrupt CPR for an injection. Only if the first injection was given and the second has not been given yet, check elapsed time. The earlier timer is silent. If symptoms persist {second} minutes after the first injection, use another auto-injector if available, ideally in the opposite outer thigh. Self-inject or get trained or dispatcher-guided help.",
-        "ru": "Если скорую ещё не вызвали, вызовите сейчас. Не прерывайте СЛР ради укола. Только если первый укол уже сделан, а второго ещё не было, проверьте время. Таймер на предыдущем шаге без звука. Если через {second} минут после первого укола симптомы сохраняются, используйте другой автоинъектор при наличии, лучше в наружную сторону другого бедра. Сделайте укол себе или попросите помощи обученного человека либо диспетчера."
+        "en": "If exactly one dose has been given, check the time since it. If signs are still there after {second} minutes, use another auto-injector, if there is one, ideally in the other thigh. Do not stop CPR for an injection.",
+        "ru": "Если сделан только один укол, проверьте, сколько прошло после него. Если через {second} минут признаки остались, сделайте укол другим автоинъектором, если он есть, лучше в другое бедро. Не прерывайте СЛР ради укола."
       },
       "support": [
         {
@@ -299,7 +299,7 @@
     {
       "text": {
         "en": "The person needs hospital treatment at once, even if they feel better. Do not let them stand or walk.",
-        "ru": "Человеку срочно нужна больница, даже если ему стало лучше. Вставать и ходить ему нельзя."
+        "ru": "Даже если человеку стало лучше, ему срочно нужно лечение в больнице. Вставать и ходить ему нельзя."
       },
       "support": [
         {

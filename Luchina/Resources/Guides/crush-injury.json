@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "crush-injury",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
@@ -83,8 +83,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay clear of hazards. Minimise neck movement. Call rescuers and an ambulance even after release. When safe check response and breathing. If unresponsive and not breathing normally start CPR. For actual or expected life-threatening limb bleeding follow dispatcher instructions to use a tourniquet before or immediately after release. Do not delay release. Remove pressure as soon as safe and physically possible, however long trapped. Hospital assessment is essential even without symptoms. Minimise neck movement during release.",
-        "ru": "Не подвергайте себя опасности. Сведите движения шеи к минимуму. Вызовите спасателей и скорую даже после освобождения. Когда безопасно, проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, начните СЛР. При имеющемся или ожидаемом опасном для жизни кровотечении из конечности по указанию диспетчера наложите жгут до освобождения или сразу после. Не задерживайте освобождение. Устраните сдавление при первой безопасной физической возможности независимо от длительности. Даже без симптомов нужен осмотр в больнице. При освобождении сведите движения шеи к минимуму."
+        "en": "Stay clear of hazards. Call rescuers and an ambulance, even after release. For life-threatening limb bleeding, actual or expected, open that step now, but do not delay release. As soon as safe and possible, remove the pressure, however long the person was trapped. Try not to move their neck. As soon as you can do it safely, if the person does not respond and does not breathe normally, start CPR, even before release. Hospital care is essential even without symptoms.",
+        "ru": "Не подвергайте себя опасности. Вызовите спасателей и скорую, даже если человека уже освободили. При опасном кровотечении из конечности или его угрозе сразу откройте нужный шаг, но освобождение не задерживайте. Как только это безопасно и возможно, устраните сдавление, как бы долго человек ни был придавлен. Старайтесь не двигать его шею. Если человек не реагирует и не дышит нормально, начните СЛР, как только это безопасно и возможно, даже до освобождения. Осмотр в больнице нужен даже без жалоб."
       },
       "support": [
         {
@@ -124,8 +124,8 @@
     },
     {
       "text": {
-        "en": "Stay safe. Call rescuers and an ambulance. Check response and breathing. If unresponsive and not breathing normally start CPR. Do not delay safe release. Only for actual or expected life-threatening limb bleeding, use a tourniquet before or immediately after release if trained or as the dispatcher directs. For severe bleeding press firmly on the wound until bleeding stops, around any fracture or embedded object. Never remove embedded objects. Every crush injury needs hospital assessment.",
-        "ru": "Сначала безопасность. Вызовите спасателей и скорую. Проверьте реакцию и дыхание. При отсутствии реакции и нормального дыхания начните СЛР. Не задерживайте безопасное освобождение. Только при опасном для жизни кровотечении из конечности или его угрозе примените жгут до или сразу после освобождения, если обучены или по указанию диспетчера. При сильном кровотечении сильно прижимайте рану до остановки крови, обходя перелом или застрявший предмет. Застрявшие в ране предметы не вынимайте. После любого сдавления нужен осмотр в больнице."
+        "en": "Use a tourniquet only for actual or expected life-threatening limb bleeding, before or immediately after release, if trained or as the dispatcher directs. Do not delay safe release. For severe bleeding, press until it stops: around any fracture or embedded object, otherwise directly on the wound. Never remove embedded objects.",
+        "ru": "Жгут — только при опасном для жизни кровотечении из конечности или его угрозе: до освобождения или сразу после, если вы обучены или так велит диспетчер. Освобождение не задерживайте. При сильном кровотечении давите, пока кровь не остановится: если есть перелом или предмет — вокруг них, иначе прямо на рану. Застрявший предмет не вынимайте."
       },
       "support": [
         {
@@ -156,8 +156,8 @@
     },
     {
       "text": {
-        "en": "If life-threatening limb bleeding is expected but has not started, place a tourniquet as emergency services direct. For active life-threatening limb bleeding place the tourniquet around the limb {above-min}–{above-max} cm above the injury, off joints and above any stuck object. Tighten until bleeding stops. Record time. Do not loosen. Never delay safe release. If bleeding continues a second tourniquet may be needed above the first.",
-        "ru": "Если опасное для жизни кровотечение из конечности ожидается, но ещё не началось, накладывайте жгут по указаниям экстренной службы. При опасном для жизни кровотечении из конечности наложите жгут вокруг неё на {above-min}–{above-max} см выше травмы, вне сустава и выше застрявшего предмета. Затяните до остановки крови. Запишите время. Не ослабляйте. Не задерживайте безопасное освобождение. Если кровь продолжает идти, может понадобиться второй жгут выше первого."
+        "en": "Only for life-threatening limb bleeding. If it is only expected, place and tighten a tourniquet as the dispatcher directs. If it has started, place it {above-min}–{above-max} cm above the injury, off joints and above any stuck object, and tighten until bleeding stops. Record the time. Do not loosen. If bleeding continues, a second one above the first may be needed.",
+        "ru": "Жгут — только при опасном для жизни кровотечении из конечности. Если оно лишь ожидается, накладывайте и затягивайте жгут по указанию диспетчера. Если уже идёт, наложите на {above-min}–{above-max} см выше травмы, вне сустава и выше застрявшего предмета, затяните до остановки крови. Запишите время. Не ослабляйте. Если кровь идёт дальше, может понадобиться второй жгут выше первого."
       },
       "support": [
         {
@@ -180,8 +180,8 @@
     },
     {
       "text": {
-        "en": "Only if safe and physically possible, remove the pressure as soon as possible, regardless of how long the person was trapped. Otherwise wait for rescuers. After release, control any bleeding at once. Once controlled, secure the dressing and watch for fresh bleeding. Check circulation before and after securing a bandage. If bleeding returns remove the outer bandage and press on the original dressing. Never loosen a tourniquet.",
-        "ru": "Только если это безопасно и вам по силам, устраните сдавление как можно скорее независимо от его длительности. Иначе дождитесь спасателей. После освобождения сразу остановите кровотечение, если оно есть. После остановки крови закрепите повязку и следите, не возобновилось ли кровотечение. Проверяйте кровообращение до и после закрепления повязки. При повторном кровотечении снимите наружный бинт и давите на первую салфетку. Жгут не ослабляйте."
+        "en": "Only if safe and physically possible, remove the pressure as soon as possible, however long it lasted. Otherwise wait for rescuers. After release, stop the bleeding at once. Before and after you secure the dressing, check colour, warmth and feeling in the hand or foot beyond the injury. If bleeding returns, remove only the outer bandage and press on the dressing. Never loosen a tourniquet.",
+        "ru": "Только если это безопасно и вам по силам, устраните сдавление как можно скорее, сколько бы оно ни длилось. Иначе дождитесь спасателей. После освобождения сразу остановите кровотечение. Перед тем как закрепить повязку, и после этого проверьте цвет, тепло и чувствительность кисти или стопы ниже травмы. Кровь пошла снова — снимите только наружный бинт и давите на салфетку. Жгут не ослабляйте."
       },
       "support": [
         {
@@ -224,8 +224,8 @@
     },
     {
       "text": {
-        "en": "Stay with the person. Move the neck as little as possible. If they look pale, cool, clammy or confused, let them lie flat unless another position is easier for breathing or comfort. Do not raise the legs. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
-        "ru": "Оставайтесь рядом. Как можно меньше двигайте шею человека. Если он бледный, кожа холодная или влажная либо сознание спутано, пусть лежит ровно, если в другом положении ему не легче дышать и не удобнее. Ноги не поднимайте. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+        "en": "Stay with the person. Move the neck as little as possible. If they are pale or confused, or their skin is cold or clammy, let them lie flat on their back, but only if the airway stays open and no other position is easier for breathing or more comfortable. Do not raise the legs. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
+        "ru": "Оставайтесь рядом. Как можно меньше двигайте шею человека. Если он бледный, сознание спутано или кожа холодная либо влажная, пусть лежит на спине, но только если дыхательные пути остаются открытыми и в другой позе ему не удобнее и не легче дышать. Ноги не поднимайте. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
       },
       "support": [
         {

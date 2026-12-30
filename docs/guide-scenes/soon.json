@@ -18,8 +18,8 @@
     ]
   },
   "animal-bite": {
-    "version": 2,
-    "content": "5bf3ad6105c2d8de",
+    "version": 4,
+    "content": "1c677f69db5a6ae2",
     "steps": [
       ["hand", "A clean cloth covers the wound under steady hand pressure on the heavy bleeding branch. The bleeding guide stays visible.", "Pause at first contact and verify that the cloth lies between the hand and wound before the linked sequence."],
       ["decision", "Get emergency care now for a deep or large wound, continuing bleeding or loss of a body part.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -35,13 +35,13 @@
     ]
   },
   "broken-bone": {
-    "version": 2,
-    "content": "f3e0e58296723139",
+    "version": 4,
+    "content": "552bac5ff463a72a",
     "steps": [
       ["decision", "The listed signs reveal emergency care options. A serious accident or possible head, neck or back injury brings up the emergency call. The figure stays still unless danger appears.", "Compare the emergency care choices with the serious accident view. Check that a call appears without moving the figure unless danger is shown."],
       ["decision", "Call an ambulance for severe pain, deformity, colour change, numbness, tingling or a serious cut.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Call for an ambulance if a bone comes through the skin, or after a fall or injury the hip hurts severely or the person cannot walk or put weight on the leg.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["body", "The fall view separates hip or groin pain and inability to bear weight from the skin and breathing warnings. All show the emergency call.", "Trace the emergency call from the breathing branch with the leg view closed. Check that no walking test appears."],
+      ["decision", "Call an ambulance for signs of shock: cold sweaty skin, a change of skin or lip colour, a fast or weak pulse, or difficult or fast shallow breathing. Keep the person warm.", "Text first. Keep the conditions and exceptions in the reviewed step. Do not raise the legs if a leg, the hip or the pelvis may be injured."],
+      ["body", "The fall view marks pain in the hip, groin or upper leg, numbness or tingling, and inability to walk or bear weight. Each sign alone shows the emergency call. The legs stay down.", "Select one sign at a time, including mild hip pain. Check that help appears each time, that the legs are not raised and that no walking test appears."],
       ["decision", "The injured person must keep as still as possible and must not eat or drink: surgery may be needed.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["hand", "The cloth lies across the supported injury.", "Pressure stays around the wound. No force is applied over bone."],
       ["hand", "Jewellery and a watch slide clear of the injured arm before a towel sling supports it.", "Pause before the sling takes the weight and check the fingers and wrist for remaining jewellery."],
@@ -50,8 +50,8 @@
     ]
   },
   "burns": {
-    "version": 2,
-    "content": "4e537f36586e22f8",
+    "version": 4,
+    "content": "5e42992f13ea940f",
     "steps": [
       ["decision", "Show the timer with its indication and the full text.", "Text first. Check the time against the value table and keep the stop condition visible."],
       ["body", "A loose cuff moves away as water continues to flow.", "Keep any adhered material in place."],
@@ -166,14 +166,14 @@
     ]
   },
   "eye-injury": {
-    "version": 2,
-    "content": "1e543dc6baeadb3c",
+    "version": 4,
+    "content": "d9987a42ae208489",
     "steps": [
       ["body", "The chemical branch starts with a gentle flow of clean water over an open eye. Hot water stays blocked and the guide interval remains visible.", "Turn to the side to see the open eyelids and continuous stream. Compare the water source options without shortening the interval."],
       ["pair", "For chemicals that can burn, the emergency call appears after rinsing starts. A helper calls if present. Rinsing continues until medical handover and the container stays in view.", "Compare the solo and helper views. Identify who places the call while the rinse and the handover sequence remain visible."],
       ["hand", "A hand stops short of the eye. The sharp object stays fixed as emergency options appear.", "Rotate around the affected side and check that the object stays fixed as the hand stops before contact."],
       ["decision", "A high-speed impact marker and the listed eye and head symptoms converge on emergency help.", "Compare the impact branch with a change in vision alone. Both reveal emergency help without requiring a visible object."],
-      ["body", "The dust or shampoo branch shows clean water without rubbing. Persistent discomfort reveals medical help at the guide interval.", "Compare the dust and chemical branches. Locate the follow-up interval only in the dust or shampoo view and check that the hand stays away."],
+      ["body", "The dust or shampoo branch shows washed fingers holding the lids open under a gentle flow of clean water. After the rinse, a red and painful eye reveals emergency help. One of these signs alone reveals a doctor. Warning signs reveal emergency help at once.", "Compare the dust and chemical branches. Check that the fingers hold only the lids and never rub the eye, and that the warning signs do not wait for the end of the rinse."],
       ["decision", "Get medical advice urgently if an eye injury is not better after {better} hours or worries you, especially in a child.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Until the eye is better, do not touch or rub it and do not wear contact lenses or eye make-up.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
@@ -262,10 +262,10 @@
     ]
   },
   "frostbite": {
-    "version": 1,
-    "content": "04a2857f04290752",
+    "version": 3,
+    "content": "6674cef2489387c9",
     "steps": [
-      ["decision", "Severe shivering, confusion or difficulty staying awake brings the hypothermia guide to the front.", "Compare a local skin change with a whole-body warning and check which condition puts the hypothermia guide first."],
+      ["decision", "Shivering, confusion, slurred speech, drowsiness or slow breathing brings the hypothermia guide to the front. A separate baby view shows a cold, floppy, quiet or sleepy baby.", "Compare a local skin change with each whole-body warning. Shivering of any severity must bring the hypothermia guide first."],
       ["decision", "Hard frozen skin, swelling with numbness or blisters each reveal emergency and hospital options. Other frostbite still leads to a doctor.", "Compare the paired skin signs and the blister example with the other frostbite branch. Locate the doctor option on the latter."],
       ["terrain", "A figure moves into a building or behind a wind barrier as the airflow stays outside.", "Rotate the wind view behind the barrier and compare the figure's shelter there with the indoor route."],
       ["decision", "A route that returns to freezing conditions blocks warming. The alternative route ends in a warm place where the person can stay.", "Compare a temporary stop with a lasting warm shelter. Check which route keeps warming blocked because the affected part could freeze again."],
@@ -398,8 +398,8 @@
     ]
   },
   "older-fall": {
-    "version": 4,
-    "content": "abcbb6e914a1c956",
+    "version": 5,
+    "content": "90d89b3c8591129f",
     "steps": [
       ["decision", "Response and breathing", "Text first. Distinguish gasping from normal breathing and locate the emergency action."],
       ["decision", "Severe bleeding", "Text first. Check the exception for a fracture before applying pressure."],
@@ -646,8 +646,8 @@
     ]
   },
   "nosebleed": {
-    "version": 2,
-    "content": "6fa3dc28782a58dd",
+    "version": 4,
+    "content": "b65a90f3e8a8dcd0",
     "steps": [
       ["body", "A seated figure bends forwards from the hips. The head follows with a small additional forward tilt. The mouth opens while both feet stay planted.", "Check the profile from the side. The chin moves forwards and down, the pelvis stays on the seat and the head never tips back."],
       ["hand", "Show two finger pads meeting the soft part just above the nostrils while the mouth stays open. Leave the hold interval to the guide.", "Check the side and front views. Distinguish the contact from the hard bridge. No release is triggered by the end of a short loop."],
@@ -698,10 +698,10 @@
     ]
   },
   "tick-bite": {
-    "version": 2,
-    "content": "74a3711095aa0a1d",
+    "version": 4,
+    "content": "18ce779e40653006",
     "steps": [
-      ["decision", "Group the emergency signs by airway, breathing, colour and responsiveness. Keep the child example distinct and the allergy card in reach.", "Any one urgent sign must reveal help. No skin colour, rash or set of combined symptoms is required."],
+      ["decision", "Group the emergency signs by breathing, swelling, colour and responsiveness. Keep the auto-injector, the call and the allergy card in reach.", "Any one urgent sign must reveal help. No skin colour, rash or set of combined symptoms is required."],
       ["decision", "Choose removal advice by exposure location.", "Text first. Keep Australian advice separate from Moscow and the US or UK route."],
       ["equipment", "For the US and UK only, close fine tips at skin level before the straight upward lift. Keep the attachment and lift on the same step.", "Compare front and side projections. Lift must follow contact with no twist, lateral drag or squeezing of the body. The example cannot confirm complete removal."],
       ["supplies", "The same skin mark is cleaned with soap and water or antiseptic.", "Show the site after removal. No treatment or test result is implied."],
@@ -712,8 +712,8 @@
     ]
   },
   "minor-wound": {
-    "version": 1,
-    "content": "8483eeeb50011c12",
+    "version": 3,
+    "content": "ed3463046490a507",
     "steps": [
       ["decision", "If nothing is stuck in the cut, press a clean cloth on it to stop the bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get emergency help for uncontrolled bleeding, a deep or very large cut, loss of feeling or movement, or a stuck object.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -723,8 +723,8 @@
     ]
   },
   "puncture-wound": {
-    "version": 1,
-    "content": "bd654b33086b8aa3",
+    "version": 3,
+    "content": "19a90b01b725eb6b",
     "steps": [
       ["decision", "Get emergency help for uncontrolled bleeding, a deep or very large cut, loss of feeling or movement, or a stuck object.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Seek prompt medical assessment for a puncture or contamination with soil or saliva.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -734,8 +734,8 @@
     ]
   },
   "wound-infection": {
-    "version": 1,
-    "content": "2e69db5c7666f514",
+    "version": 3,
+    "content": "88c0f2cedd8e8913",
     "steps": [
       ["decision", "Call an ambulance for possible shock.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get urgent medical advice for increasing pain, redness, swelling, pus, fever or feeling ill.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -744,8 +744,8 @@
     ]
   },
   "sprain": {
-    "version": 1,
-    "content": "f21bc7a00eab76d4",
+    "version": 3,
+    "content": "def21291dabd3e89",
     "steps": [
       ["decision", "Get emergency care for a crack at injury, an odd angle, numbness, tingling, blue or grey skin or a cold limb.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Seek urgent advice for severe or increasing pain, swelling or bruising, stiffness, trouble walking or bearing weight on the injured part, very high temperature or chills.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -754,27 +754,27 @@
     ]
   },
   "rib-injury": {
-    "version": 1,
-    "content": "9bfcf3b3848fb0a4",
+    "version": 3,
+    "content": "b4b2785795aa719c",
     "steps": [
       ["decision", "Call an ambulance after a serious accident or for difficulty breathing, increasing chest pain, belly or shoulder pain or coughing up blood.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For a minor closed injury, breathe normally and cough when needed.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Watch response and breathing. Turn onto the side only if breathing is normal and the airway needs it, with head, neck and body aligned.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Use a cold pack wrapped in cloth.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
   "tooth-injury": {
-    "version": 1,
-    "content": "3654bfd0a0ad5e24",
+    "version": 3,
+    "content": "f39480fcda16a9ea",
     "steps": [
       ["decision", "Hold a knocked-out tooth only by the white crown.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Separate the crown and root on a permanent tooth.", "The contact marker must stay on the crown."],
-      ["decision", "For your own permanent tooth, if it fits easily, put it back and bite gently on clean cloth.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "A permanent tooth that is already back stays in place with a gentle bite on a clean cloth. A tooth that is not back stays in a container with milk or saliva.", "Text first. No view forces a tooth in or puts back a baby tooth."],
       ["decision", "If only a piece broke off, keep the piece in milk or saliva and take it to a dentist.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
   "face-injury": {
-    "version": 1,
-    "content": "f249f328225d8741",
+    "version": 3,
+    "content": "cfd32caafdffc87b",
     "steps": [
       ["decision", "Call emergency services for breathing difficulty, bleeding that will not stop, a deep wound, clear nasal fluid, collapse, vomiting, double vision or neck pain with tingling arms.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get immediate hospital care for purple swelling inside the nose or a suspected jaw fracture.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -782,8 +782,8 @@
     ]
   },
   "sunburn": {
-    "version": 1,
-    "content": "292c309ee08d7609",
+    "version": 3,
+    "content": "adb3543b6a0abd47",
     "steps": [
       ["decision", "Get out of the sun.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get urgent advice for a baby or young child, blisters, swelling, high temperature, chills, dizziness, nausea, severe tiredness, headache or cramps.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -792,8 +792,8 @@
     ]
   },
   "splinter": {
-    "version": 1,
-    "content": "42d7fec6e38b1d2c",
+    "version": 3,
+    "content": "aae8a8ef783676aa",
     "steps": [
       ["decision", "For a hook or shard in the eye seek emergency care now.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Only for a tiny surface splinter you can grasp, away from the eye and not glass or a hook, wash your hands with soap and water.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -801,8 +801,8 @@
     ]
   },
   "finger-injury": {
-    "version": 1,
-    "content": "56af3651c70e002f",
+    "version": 3,
+    "content": "aa3d820b47d21d23",
     "steps": [
       ["decision", "Get emergency help for a severed tip, heavy bleeding, a crooked, blue or numb finger, or visible bone.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Show the ring clearing the supported finger before swelling.", "Keep the finger still. Do not show forced removal."],

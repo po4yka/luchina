@@ -1,5 +1,5 @@
 {
-  "content": "723a2a051f8728eb",
+  "content": "d1208d4fb3ae0031",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -770,6 +770,32 @@
         {
           "text": "Steps 2 and 10: For an adult without drowning, put the lone-rescuer no-connection instructions before the CPR link, which skips the urgent call required by RCUK Adult BLS: “If you think no one will come to help, then you will have to leave the person and call 999.”",
           "resolution": "The isolated adult call instruction already precedes the button in both steps. GuideView displays the complete step text before place.destinations. In step 2 the first sentence also requires an immediate emergency call. Keep the target at compressions so a rescuer after drowning does not repeat the ordinary adult call sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d1208d4fb3ae0031",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d1208d4fb3ae0031",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
         }
       ]
     }

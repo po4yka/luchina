@@ -1,5 +1,5 @@
 {
-  "content": "22e7ad21dd23054d",
+  "content": "1c677f69db5a6ae2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -926,6 +926,359 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "22e7ad21dd23054d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "460a15a2d52bb78e",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The instruction to press and never let go comes before the emergency call and CPR. A lone rescuer could continue pressing a relatively minor wound while an unresponsive person needs CPR. RCUK, Structured first aid assessment, lines 57–59, prioritises responsiveness and life-threatening bleeding. Red Cross, Bleeding, lines 167–173, gives limits on continuous pressure. Replace the opening instructions and the final CPR sentence with the following, and remove 'no response' from the later list.",
+          "resolution": "No change. Step 1: pressure on severe bleeding comes first by the rule for this card set, and the same step already gives the CPR condition."
+        },
+        {
+          "text": "Step 1 | wording | medium | The instruction to press on a bleeding wound can sound like an instruction to seal an open chest wound, even though the later sentence says not to cover it. RCUK, Open chest wounds, lines 164–165, distinguishes keeping the opening clear from pressing on local bleeding points. Replace 'Do not cover a chest wound' and shorten 'an open chest wound' in the emergency list to 'a chest opening'.",
+          "resolution": "Step 1 now says \"open chest wound\"; the source (RCUK) allows local pressure, so no more words were added."
+        },
+        {
+          "text": "Step 1 | wording | low | The Russian phrase 'есть холодная липкая кожа или спутанность' is unnatural and leaves 'спутанность' incomplete. Red Cross, Shock, lines 130–133, describes changes in responsiveness and cold or moist skin. Replace this part of the emergency list.",
+          "resolution": "Step 1: the Russian phrase now reads \"спутанность сознания\"."
+        },
+        {
+          "text": "Step 2 | error | high | The pressure-dressing instruction applies to every wound once bleeding stops. This conflicts with the instruction in steps 1 and 5 to leave chest openings uncovered. RCUK, Open chest wounds, line 164, explicitly prohibits an ordinary dressing. Red Cross, Bleeding, lines 178–182, requires padding around embedded objects. Replace both dressing sentences.",
+          "resolution": "No change. Step 1, which every reader passes before step 2, already forbids covering an open chest wound, and step 2 forbids pressure on an object or fracture."
+        },
+        {
+          "text": "Step 2 | wording | medium | Russian 'ниже повязки' can mean vertically below it. The correct side depends on the position of the limb. 'Если они ухудшаются' also makes the listener interpret three different changes. Red Cross, Bleeding, line 177, specifies the side farthest from the heart. NHS Cuts and grazes, line 18, permits slight loosening of a tight bandage. Step 11 prohibits loosening a tourniquet. Replace the final two sentences.",
+          "resolution": "Step 2 now checks farther from the heart than the dressing, as the bleeding source says; step 11 already forbids loosening a tourniquet."
+        },
+        {
+          "text": "Step 3 | wording | low | The listener cannot tell whose name or which time to record. The Russian 'Она' also has an unclear reference after several nouns. RCUK, Preservation of an amputated body part, lines 172–175, specifies the patient's name, the storage time and transport with the patient. Replace the last three sentences.",
+          "resolution": "Step 3 now says to write the person's name and the time on the bag (RCUK)."
+        },
+        {
+          "text": "Step 4 | harm | high | The button for a minor skin wound leads directly here. 'Do not delay help' does not tell someone with a small, possibly rabies-exposed scratch to obtain immediate medical care. Steps 6 and 7 explain this, but the minor-wound route can end after dressing the wound in step 5. WHO, Key facts, line 137, requires immediate washing and medical attention. WHO, line 184, includes scratches without bleeding. Replace 'The timer is only for this. Do not delay help.'",
+          "resolution": "Step 4 now sends the reader for help at once after the wash, even with a small scratch."
+        },
+        {
+          "text": "Step 4 | wording | medium | The instruction to wash even a deep wound comes before the exceptions. A listener could begin washing an open fracture or disturb bleeding control before hearing the restriction. St John Ambulance, Fractures, lines 27–29, instructs covering and supporting an open fracture. RCUK, lines 164–165, requires an open chest wound to remain clear. Replace the step, moving these conditions before washing and shortening the timer explanation.",
+          "resolution": "Step 4 now states the fracture, chest, dressing and tourniquet limits before the wash."
+        },
+        {
+          "text": "Step 6 | error | high | The unconditional final instruction to wash and cover a skin wound conflicts with the restrictions in steps 1, 4 and 5. The direct button to step 6 bypasses step 4. Washing could disturb bleeding control, and covering a chest opening could obstruct airflow. RCUK, lines 154–165, and St John Ambulance, lines 27–29, distinguish these injuries. Replace the last sentence. Shorten 'Abroad, do not wait to get home' to 'Abroad, seek help locally'.",
+          "resolution": "Step 6 now excludes an open fracture and open chest wound and waits for bleeding to stop before the wash."
+        },
+        {
+          "text": "Step 6 | wording | medium | The English wording can make 'bare skin' qualify bites and scratches as well as nibbling. Russian 'прихватило голую кожу' is also an unclear description of nibbling. WHO, lines 184–185, distinguishes nibbling uncovered skin, scratches without bleeding and bites through the skin. Replace the exposure list and shorten 'even after vaccination' to 'even if vaccinated'.",
+          "resolution": "Step 6 now says \"nibbled your bare skin\" and \"покусывало открытую кожу\"."
+        },
+        {
+          "text": "Step 6 | language | low | Russian explicitly says to flush saliva immediately. English omits the timing. The previous bilingual step and the cited NSW passage specify immediate flushing, but the NSW source file is missing, so independent verification of that passage is uncertain. Replace the opening sentence.",
+          "resolution": "Step 6: the English now also says to flush at once."
+        },
+        {
+          "text": "Step 8 | error | high | 'Do the same' extends the ordinary human-bite wash to wild or stray animal bites. This can override the 15-minute rabies wash in steps 4 and 6. WHO, line 137, requires at least 15 minutes for possible exposure. It also extends self-treatment to wounds with retained material. Replace 'Do the same' and the list through 'teeth in the wound' with separate instructions. Remove the repeated washing instructions for minor human bites if space is needed, referring to step 4.",
+          "resolution": "Step 8 no longer says \"Do the same\": wild and stray bites get urgent help, the wash sentence is only for a human bite, and the rabies wash is in step 4."
+        },
+        {
+          "text": "Step 8 | error | medium | The card requires dirt, hair or teeth to be present. NHS Animal and human bites, line 19, says to obtain urgent help if you think these materials may be present. A person cannot reliably inspect a narrow bite. Replace the relevant list item.",
+          "resolution": "Step 8 now says dirt, hair or teeth \"may be\" in the wound (NHS bites)."
+        },
+        {
+          "text": "Step 8 | wording | medium | The long final list makes 'or unsure' ambiguous. It also loses the distinction between an incomplete vaccination course and the time since the last dose. NHS Animal and human bites, line 26, supports the 10-year criterion. The US 5-year rule, incomplete-course guidance and HIV or severe immune deficiency criteria are uncertain because the cited CDC tetanus file is absent. The previous step explicitly included incomplete vaccination. Replace the vaccination clause and remove the repeated minor-bite washing instructions to make room.",
+          "resolution": "Step 8 now names incomplete or unknown vaccination apart from the time since the last shot."
+        },
+        {
+          "text": "Step 11 | wording | medium | '5–7 cm above the wound and any stuck object' can sound like two separate measurements. RCUK, line 156, measures from the injury. Red Cross, Bleeding, line 183, additionally requires placement above the object. The final 'a second one above' also lacks an explicit reference point. Replace these two clauses.",
+          "resolution": "Step 11 now says above the wound and above any stuck object, and the second tourniquet goes above the first."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "460a15a2d52bb78e",
+      "findings": [
+        {
+          "text": "Step 4 | error | medium | 'Do not touch a chest wound' / 'Рану груди не трогайте' lost the word 'open'. The source rule is only for an open chest wound (rcuk, Open chest wounds: 'Leave an open chest wound exposed'), and even there 'If necessary, control localised bleeding with direct pressure'. A person with an ordinary bite or scratch on the skin of the chest would not wash it, although WHO asks for washing with soap and water for at least 15 minutes after a possible rabies exposure.",
+          "resolution": "Step 4 now says \"open chest wound\" (RCUK)."
+        },
+        {
+          "text": "Step 1 | error | low | Same lost condition as in step 4: 'Do not cover a chest wound' / 'Рану груди не закрывайте' reads as any chest wound. Source rcuk (Open chest wounds) says this only of an open chest wound. The previous sentence names an open wound, but heard alone this sentence is broader, and it can look like a ban on pressing a bleeding skin bite on the chest.",
+          "resolution": "Step 1 now says \"open chest wound\" (RCUK)."
+        },
+        {
+          "text": "Step 6 | harm | medium | The 15-minute wash comes last, after 'Get medical help at once' and 'do not wait to get home'. WHO (Key facts) gives the opposite order: 'immediately and always wash the wound with water and soap for at least 15 minutes and seek medical attention'. The button 'Animal saliva or contact with a bat' leads straight to this step, so a person can leave for help without washing. Put the wash directly after the flushing sentence and delete the last sentence of the step.",
+          "resolution": "Step 6 now puts flushing and washing before the call for help, as WHO does."
+        },
+        {
+          "text": "Step 6 | language | low | Russian says 'сразу смойте' (flush at once), English has only 'Flush'.",
+          "resolution": "Step 6: \"at once\" was added to the English."
+        },
+        {
+          "text": "Step 8 | harm | medium | 'Do the same for a wild or stray animal' refers to 'Wash ... with warm water and soap, cover it and get urgent help'. For a wild or stray animal this replaces the 15-minute wash and immediate help of steps 4 and 6 with a short wash and a lower urgency. WHO: wash 'for at least 15 minutes'; rabies (When and where to get medical help): 'Get medical help immediately'. The person hears the weaker rule last. Remove 'a wild or stray animal' from the list in this step or add the time.",
+          "resolution": "Step 8 no longer applies the short wash to wild or stray animals; the rabies wash is in step 4."
+        },
+        {
+          "text": "Step 8 | wording | low | 'HIV or severe immune deficiency' / 'ВИЧ или тяжёлом иммунодефиците' does not say whose. In a step about a human bite it can be heard as HIV of the person who bit. Uncertain which is intended: the tetanus source page is not in the pack.",
+          "resolution": "Step 8 now says the bitten person has HIV or severe immune deficiency."
+        },
+        {
+          "text": "Step 8 | wording | low | The last Russian sentence is one long chain with changing grammar ('после укуса ..., укуса ..., при грязи ..., ВИЧ ..., если 10 лет ... или вы не уверены'). Heard once, it is not clear what 'вы не уверены' refers to. Split it.",
+          "resolution": "Step 8: the long Russian chain is split into short sentences."
+        },
+        {
+          "text": "Step 3 | wording | low | Russian 'Подпишите имя и время' does not say what to label or whose name. Source rcuk: 'Label the container with the person's name and the time the part was stored'. Also 'Она не должна касаться льда' stands after two bags, so 'она' is hard to connect to the part.",
+          "resolution": "Step 3 now says to write the person's name and the time on the bag and names the part that must not touch ice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "214a38d0ef80bc35",
+      "findings": [
+        {
+          "text": "Step 2 | harm | high | The instruction to apply a pressure dressing after any bleeding stops includes minor bites. Step 4 then says not to disturb the dressing, so a person may leave a potentially rabies-contaminated wound unwashed. RCUK places pressure dressings under “Control of life-threatening bleeding”. WHO, “Key facts”, requires washing potentially rabid bites and scratches for at least 15 minutes. Replace the existing dressing instruction.",
+          "resolution": "Step 2 now limits the pressure dressing to severe bleeding and names the open chest wound."
+        },
+        {
+          "text": "Step 2 | wording | medium | The Russian phrase “дальше повязки от сердца” is difficult to interpret on hearing it once. The reader must check the correct side of the dressing. American Red Cross, “How do I check for circulation?”, specifies the side farthest from the heart, such as the hand or foot. Replace the existing circulation-check sentence.",
+          "resolution": "The Russian text of step 2 now says below the dressing, for example the hand or foot."
+        },
+        {
+          "text": "Step 3 | wording | low | “The time” and “время” could mean the time of injury or the time of packing. RCUK, “Preservation of an amputated body part”, specifies “the time the part was stored”. Remove “Only for a torn-off part” and “Только при отрыве части тела” if space is needed.",
+          "resolution": "Step 3 now says the time when the part was packed."
+        },
+        {
+          "text": "Step 4 | error | medium | “Then get medical help” explicitly postpones seeking help until the 15-minute wash is complete. NHS Rabies, “When and where to get medical help”, says to get medical help immediately. WHO, “Key facts”, also calls for immediate washing. The previous text instructed the reader to arrange help while washing. Replace the two sentences about washing and seeking help.",
+          "resolution": "Steps 4 and 6 now say to get help at once and to wash while help is arranged."
+        },
+        {
+          "text": "Step 6 | error | medium | This direct route from step 1 again tells the listener to finish washing and covering the wound before seeking help. NHS Rabies, “When and where to get medical help”, requires immediate help even after vaccination. WHO, “Post-exposure prophylaxis”, requires at least 15 minutes of washing. Move the existing medical-help sentence before the washing instruction and remove both occurrences of “then” introducing the sequence.",
+          "resolution": "Steps 4 and 6 now say to get help at once and to wash while help is arranged."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "214a38d0ef80bc35",
+      "findings": [
+        {
+          "text": "Step 2 | harm | medium | Uncertain. Step 2 tells the user to put a pressure dressing on any bite as soon as bleeding stops. Step 4 then says not to disturb a dressing and to wash only 'other' skin wounds. A person who follows the steps in order after an ordinary bleeding dog bite can conclude that the dressed bite must not be washed. Harm: the 15-minute rabies wash is skipped. WHO, Key facts: 'immediately and always wash the wound with water and soap for at least 15 minutes'. Step 6 has the correct order (wash, then cover), but a reader who meets steps 2 and 4 first may not apply it. RCUK, Control of life-threatening bleeding, gives the pressure dressing for life-threatening bleeding only, and the long text said 'Once severe bleeding stops'. The fix adds only one word.",
+          "resolution": "Step 2 now limits the pressure dressing to severe bleeding."
+        },
+        {
+          "text": "Step 9 | wording | low | Russian grammar: in 'вам жарко, холодно или знобит' the dative 'вам' also governs 'знобит', which needs the accusative 'вас'. The meaning is the same as the English.",
+          "resolution": "The Russian grammar of step 9 is corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "b50f2d3eedbb4026",
+      "findings": [
+        {
+          "text": "Step 1 | wording | high | The instruction to press firmly on a bleeding wound and not let go can be followed by pressing over a bleeding chest opening. The later instruction not to cover it does not clearly distinguish pressure on the bleeding points from blocking the opening. RCUK, Open chest wounds, lines 164–165, requires free communication with the outside air and permits pressure on localised bleeding only. Replace the pressure sentence and remove the later sentence about covering the chest.",
+          "resolution": "Step 1 now says to press on the bleeding points and to leave the chest opening clear."
+        },
+        {
+          "text": "Step 6 | wording | high | In English, 'unless it is an open fracture or chest wound, then cover it' can sound like an instruction to cover the excluded wounds. RCUK, Open chest wounds, line 164, explicitly prohibits covering the opening. The Russian sentence more clearly excludes these wounds from both actions. Replace the final sentence.",
+          "resolution": "Step 6 now has a separate sentence for an open fracture and an open chest wound."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "b50f2d3eedbb4026",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "a405460f40f41a04",
+      "findings": [
+        {
+          "text": "Step 4 | harm | medium | The instruction not to disturb any dressing also covers a plaster already covering a minor, non-bleeding scratch. This can prevent the required rabies wound washing. WHO, Key facts, says to 'immediately and always wash the wound with water and soap for at least 15 minutes'. The previous restriction applied specifically to bleeding control. The frequency of this situation is uncertain. Replace the existing dressing sentence.",
+          "resolution": "Step 4 now protects only a tourniquet or a dressing that controls bleeding."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "a405460f40f41a04",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "19ada58c080e517d",
+      "findings": [
+        {
+          "text": "Step 8 | language | low | English calls for an ambulance for a stuck object. Russian says «предмет в ране», which includes loose material. NHS Cuts and grazes, Immediate action, specifies «something stuck in the cut». NHS Animal and human bites, Urgent advice, separately covers possible teeth, hair or dirt in the wound.",
+          "resolution": "The Russian text of step 8 now says a stuck object."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "19ada58c080e517d",
+      "findings": [
+        {
+          "text": "Step 1 | harm | low | Uncertain. The step says to press firmly on the bleeding points and gives exceptions only for objects, fractures and a chest opening. No step of this card excludes an injured eye or an open belly wound, although the card covers bites to the face. A helper could press on an injured eyeball after a dog bite to the face, or on protruding organs. The eye and abdominal injury source pages are not in this folder and the card does not cite them, so this rests on general first aid knowledge, not on a passage in the folder. The previous long text has the same gap. To make room, replace 'cold clammy skin or confusion' with 'signs of shock' in the same step.",
+          "resolution": "Step 1 now says not to press on an eye or an open belly wound. The sources of the card about severe bleeding for this rule are added."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "8e812b451a8aba51",
+      "findings": [
+        {
+          "text": "Step 2 | harm | high | An eyeball scratch can be missed as an emergency, particularly after a scratch from a person or a non-mammal. Step 1 prohibits pressure but does not direct the reader to emergency care for this injury. MedlinePlus 000054, “When to Contact a Medical Professional”, requires emergency care if “There appears to be a scratch, cut, or something has gone into (penetrated) the eyeball.” Delayed treatment risks damage to vision. Remove “for example in the hand or foot” to make room.",
+          "resolution": "Step 2 now names a scratch or cut on the eyeball."
+        },
+        {
+          "text": "Step 2 | error | high | The pressure-dressing instruction excludes chest wounds, objects and fractures but directs the reader to apply pressure to other wounds after severe bleeding stops. This contradicts the eye and abdominal precautions in step 1. Red Cross, “General Care: Open Abdominal Injury”, says “do not apply direct pressure” and “Loosely apply moistened dressings over the wound.” MedlinePlus 000054 says “Do not press or rub an injured eye.” A pressure dressing can damage exposed organs or an injured eyeball. Shorten the existing dressing instruction to accommodate both exceptions.",
+          "resolution": "Step 2 now excludes an eye and an open belly wound from the pressure dressing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "8e812b451a8aba51",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "5de3158d8a30014e",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | An open abdominal wound is excluded from direct pressure but omitted from the ambulance criteria. A small puncture of uncertain depth with little external bleeding may therefore go without emergency care despite possible internal bleeding. Red Cross, Abdominal Injury, Emergency Steps, marks 'Open wound*' as requiring immediate emergency medical treatment and instructs the rescuer to call 9-1-1. Replace the existing ambulance sentence.",
+          "resolution": "Step 1 now names an open belly wound as a reason to call an ambulance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "5de3158d8a30014e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "a8265f39168a1739",
+      "findings": [
+        {
+          "text": "Step 6 | language | medium | In Russian, «открытую кожу» can qualify all three actions, suggesting that bites and scratches through clothing do not require immediate medical help. English limits this condition to nibbling. WHO, Post-exposure prophylaxis, distinguishes «nibbling of uncovered skin» from «single or multiple transdermal bites or scratches».",
+          "resolution": "The Russian text of step 6 now limits bare skin to nibbling."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "a8265f39168a1739",
+      "findings": [
+        {
+          "text": "Step 4 | harm | low | Uncertain. Only an open fracture and an open chest wound are excluded from washing; then the step says to wash 'other skin wounds, even deep ones' with soap and water for at least 15 minutes. Steps 1 and 2 name an open belly wound as a separate case, but no step says not to wash it. A person with possible rabies exposure could wash soap and water into an open belly wound. The abdominal source (General Care: Open Abdominal Injury) says to apply no direct pressure and to cover the wound loosely with dressings moistened with clean warm water or saline; it does not tell the helper to wash it. Step 6 has the same gap ('Do not wash an open fracture or an open chest wound'). The risk is small because step 1 already calls an ambulance for this wound. The fix adds two words; if space is needed, remove 'The timer is only for this.' / 'Таймер только для этого.' only if the timer label says it.",
+          "resolution": "Steps 4 and 6 now also exclude an open belly wound from washing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "23a1bbc55d6ac7e8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "23a1bbc55d6ac7e8",
+      "findings": [
+        {
+          "text": "Step 6 | harm | low | Uncertain. Steps 4 and 6 name only an open fracture and an open chest wound as wounds not to wash. Step 1 treats an open belly wound as a separate emergency, but no step says not to wash it. A person with a deep belly bite and a rabies risk could wash the open abdomen with soap for 15 minutes ('wash other skin wounds, even deep ones' in step 4). Source abdomen, General Care: Open Abdominal Injury: 'DO NOT push protruding organs back in and do not apply direct pressure', then loosely applied moistened dressings; it gives no washing of the wound. Step 1 already calls an ambulance and the text says 'skin wound', so the likelihood is low. The same addition applies to the first sentence of step 4.",
+          "resolution": "Steps 4 and 6 now also exclude an open belly wound from washing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "2788fa1ef20eed68",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "2788fa1ef20eed68",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "1c677f69db5a6ae2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "1c677f69db5a6ae2",
       "findings": []
     }
   ],

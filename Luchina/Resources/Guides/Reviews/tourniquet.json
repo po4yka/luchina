@@ -200,8 +200,161 @@
       "date": "2026-12-30",
       "content": "596cdb735cb53e67",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e44c9fd10c96b82d",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | «Keep yourself safe» is a general warning rather than an actionable first instruction for uncontrolled limb bleeding. Scene safety is supported by RCUK, line 59, but Red Cross, Bleeding, line 112, also emphasizes immediate pressure. Combine safety and pressure in the first sentence. Remove the separate safety sentence.",
+          "resolution": "No change. A few words about danger to the helper before the action are allowed, and RCUK puts safety with severe bleeding."
+        },
+        {
+          "text": "Step 1 | language | medium | English «continuous» describes the flow. Russian «не останавливается» can suggest waiting to find out whether it stops. English also explicitly says to press beside a fracture or object, while «обходите» only says to avoid it. Red Cross, Bleeding, lines 111 and 180, and St John Ambulance, Fractures, line 27, give the applicable signs and pressure location.",
+          "resolution": "Step 1 Russian now says continuous flow and to press around the fracture or object."
+        },
+        {
+          "text": "Step 2 | wording | high | «Maintain pressure until bleeding stops» can sound like a prerequisite for proceeding to the tourniquet. The following sentence explains simultaneous application, but an audio listener may wait. RCUK, line 155, calls for application as soon as possible when pressure fails. Red Cross, Bleeding, lines 168–170, supports continued pressure during application. Replace the opening two sentences.",
+          "resolution": "Step 2 now says to apply the tourniquet at once and to keep pressing meanwhile."
+        },
+        {
+          "text": "Step 2 | wording | high | The direction of «above» is ambiguous on a raised or bent limb. RCUK, line 156, specifies 5–7 cm above the injury and off joints. Red Cross, Bleeding, line 183, requires placement above an embedded object. There is room to specify the direction toward the body.",
+          "resolution": "The step now says toward the body, which removes the doubt about above on a raised limb."
+        },
+        {
+          "text": "Step 4 | harm | high | The no-tourniquet instruction specifies pressure only around fractures or objects. A listener with an ordinary wound and no tourniquet may think the only remaining treatment is trained packing. Steps 1–2 start pressure but do not clearly explain this fallback for an ordinary wound after pressure has failed. Continued blood loss is the risk. Red Cross, Bleeding, lines 156 and 168–173, requires maintaining manual pressure. Replace the third sentence.",
+          "resolution": "Step 4 now says to keep pressing on the wound itself when there is no tourniquet."
+        },
+        {
+          "text": "Step 4 | wording | low | «При отсутствии жгута и наличии навыка тампонады тампонируйте ... согласно обучению» is difficult to understand aloud. Red Cross, Bleeding, line 145, gives two simple conditions for limb packing. Replace the final sentence.",
+          "resolution": "Step 4 packing sentence is now short and plain."
+        },
+        {
+          "text": "Step 5 | error | high | «If breathing is at risk» permits turning someone with abnormal breathing or ordinary breathing difficulty. It does not require normal breathing or an airway that cannot otherwise be kept open. This can delay CPR or cause unnecessary movement after trauma. RCUK, lines 63–64 and 146, and St John Ambulance, Recovery position, lines 33–37, distinguish these situations. Replace the turning sentence. Remove the repeated «Жгут не ослабляйте» here because steps 2–4 already state it.",
+          "resolution": "Step 5 turns the person only with normal breathing and when the airway cannot otherwise stay open (RCUK, St John)."
+        },
+        {
+          "text": "Step 5 | wording | medium | «Press on the first pad» can direct pressure onto a protruding bone or object during renewed bleeding. Earlier steps contain the exception, but this renewed-pressure command does not. St John Ambulance, Fractures, line 27, and Red Cross, Bleeding, lines 164–165 and 180, specify where to press. Replace the rebleeding sentence and shorten the opening monitoring sentence.",
+          "resolution": "Step 5 rebleeding now says to press around a fracture or object."
+        },
+        {
+          "text": "Step 5 | wording | low | «Следите за ... кровью» and «Возможный перелом не двигайте» are unnatural and imprecise. St John Ambulance, Fractures, line 29, refers to keeping the injured part still. Red Cross, Bleeding, lines 152 and 162, refers to responsiveness, breathing and renewed bleeding.",
+          "resolution": "Step 5 wording about bleeding and a possibly broken limb is now natural."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e44c9fd10c96b82d",
+      "findings": [
+        {
+          "text": "Step 1 | first | low | The first sentence is 'Keep yourself safe', not pressure on the wound. Uncertain: RCUK does name safety and life-threatening bleeding together ('Pay immediate attention to safety ... and life-threatening bleeding').",
+          "resolution": "No change. The first sentence is a three-word safety warning, then pressure follows; RCUK names both."
+        },
+        {
+          "text": "Step 1 | wording | medium | 'Перелом и предмет обходите' does not say 'press beside', as the EN does. Heard once it can mean 'keep away'. SJA and Red Cross tell the person to apply pressure around the fracture or object.",
+          "resolution": "The Russian now says to press around the fracture or object, as the English does."
+        },
+        {
+          "text": "Step 4 | harm | medium | 'If no tourniquet is available maintain pressure around any fracture or embedded object' says only to press around a fracture or object. For an ordinary wound without a tourniquet, no sentence of the card says to continue to press on the wound itself (step 2 presses only until the tourniquet is on). A listener can press beside the wound and not control the bleeding. Red Cross: 'Apply steady, firm pressure directly over wound' and hold until bleeding stops.",
+          "resolution": "Step 4 now says to keep pressing on the wound, or around a fracture or object."
+        },
+        {
+          "text": "Step 4 | wording | medium | The last Russian sentence is bureaucratic and hard to understand when heard: 'при отсутствии жгута и наличии навыка тампонады тампонируйте угрожающую жизни рану конечности согласно обучению'.",
+          "resolution": "Step 4 packing sentence is now short and plain."
+        },
+        {
+          "text": "Step 5 | harm | low | Uncertain. New bleeding with a tourniquet in place can mean that the tourniquet does not hold. This step gives only pressure and does not repeat the second tourniquet, which is in step 3. RCUK: 'you may need to apply a second tourniquet, above the first'. To make room, remove 'Protect from heat and cold'.",
+          "resolution": "No change. Step 3, the screen before, already gives the second tourniquet and no shortcut passes it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f63f72703b979af4",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The listener is told to press firmly on the wound immediately before hearing the fracture and embedded-object exceptions. Direct pressure can drive an object farther in or press on a protruding bone. NHS, Cuts and grazes, line 14, says to press either side of the object. St John Ambulance, Fractures, line 27, excludes pressure over a suspected fracture. Replace both pressure sentences together.",
+          "resolution": "Step 1 now gives the rule for a fracture or object in the same sentence as the pressure, before the wound itself."
+        },
+        {
+          "text": "Step 2 | error | medium | Step 1 restricts tourniquet use to trained or dispatcher-directed rescuers. Step 2 gives a fresh instruction to apply it whenever pressure fails, without that condition. RCUK, Expectations of a first aid provider, lines 44–45, and Red Cross, External bleeding, line 144, retain the training requirement or emergency-service direction. The step has room for the condition.",
+          "resolution": "Step 2 now repeats the condition: trained, or told by the dispatcher."
+        },
+        {
+          "text": "Step 5 | wording | medium | Uncertain whether a frightened listener will distinguish the outer bandage from the tourniquet. This card never instructed the listener to apply an outer bandage, yet now tells them to remove one whenever bleeding returns. Red Cross, External bleeding, lines 158–165, describes removing a roller bandage after dressing a wound. RCUK, line 159, prohibits releasing a tourniquet. Replace the rebleeding sentence, removing 'the first pad' where no dressing is present.",
+          "resolution": "Step 5 now applies to a bandaged wound and says to remove only the bandage, never the tourniquet."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f63f72703b979af4",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | Russian only: \"Берегите себя\" is the everyday farewell \"take care\". Heard once, it does not say to check for danger before approaching. EN says \"Stay safe\"/\"Keep yourself safe\"; source: rcuk, Expectations of a first aid provider (\"Check for scene safety\"/\"Check the scene safety\").",
+          "resolution": "The Russian text of step 1 now says to make sure that nothing threatens the helper."
+        },
+        {
+          "text": "Step 5 | wording | low | Russian only: \"только если он дышит нормально, но иначе дыхательные пути не удержать открытыми\". Heard once, \"но иначе\" can be taken as \"if he does not breathe normally\", so the two joint conditions (normal breathing AND no other way to keep the airway open) are unclear. Source: sja recovery position, Spinal recovery position (\"cannot maintain an open airway\").",
+          "resolution": "The Russian text now says that both conditions apply: normal breathing, and an airway that cannot stay open without the turn."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b96705786c463fc6",
+      "findings": [
+        {
+          "text": "Step 2 | wording | low | «Место жгута — … не на сустав» is grammatically inconsistent. The location requires «не на суставе», or an instruction to apply the tourniquet requires «не на сустав». RCUK, line 156, specifies placement around the limb, 5–7 cm above the injury and off a joint. Replace «Место жгута» with «Наложите жгут» and omit «его» from the preceding instruction if necessary.",
+          "resolution": "The Russian grammar of step 2 is corrected."
+        },
+        {
+          "text": "Step 5 | language | low | English limits lying flat to an alert person. Russian «в сознании» also includes someone who is conscious but drowsy. Red Cross shock, line 145, identifies decreased alertness as an airway risk. Replace «Человека в сознании» with «При ясном сознании».",
+          "resolution": "The Russian text now says an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b96705786c463fc6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "19bfc9ed40a466c5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "19bfc9ed40a466c5",
+      "findings": []
     }
   ],
-  "content": "596cdb735cb53e67",
+  "content": "19bfc9ed40a466c5",
   "decision": null
 }

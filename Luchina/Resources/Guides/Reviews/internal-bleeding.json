@@ -231,8 +231,165 @@
       "date": "2026-12-30",
       "content": "b30ec90f4d58672b",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0384c28fc764609a",
+      "findings": [
+        {
+          "text": "Step 1 | wording | high | The unrestricted command to press comes before exceptions for the eye, open abdomen, fractures, objects and chest. A listener can start dangerous pressure before hearing them. MedlinePlus, Eye emergencies, line 118, Red Cross, Abdominal injury, line 157, RCUK, lines 164–165, and St John Ambulance, Fractures, line 27, require these distinctions. Replace the four pressure-related sentences with the proposed sequence.",
+          "resolution": "Step 1 now gives the eye, abdomen and chest exceptions before pressure."
+        },
+        {
+          "text": "Step 1 | error | medium | The tourniquet link is triggered by any persistent arm or leg bleeding. The previous version and RCUK, line 155, require life-threatening bleeding despite direct pressure. The linked card restores the threshold, which reduces the risk, but the instruction here can still misdirect the listener. Replace the link sentence.",
+          "resolution": "Step 1 link now requires life-threatening bleeding that pressure does not stop (RCUK)."
+        },
+        {
+          "text": "Step 1 | wording | low | English «outside bleeding» is less clear than «external bleeding». Russian «кровотечение ... прижмите» and «перелом и предмет обходите» do not clearly identify the tissue to press. Red Cross, Bleeding, lines 143, 156 and 180, specifies pressure on the wound or around an object.",
+          "resolution": "Step 1 says external bleeding and to press around a fracture or object."
+        },
+        {
+          "text": "Step 2 | wording | medium | The single spoken list combines more than ten signs. «Неровное движение груди» can mean irregular breathing, and «всасывание воздуха через рану» does not identify a chest wound. Red Cross, Chest injury, lines 138–140, describes asymmetric chest movement and a sucking sound from the wound. Split the list into two sentences. Remove the repeated conjunctions and «есть синяки, вздутый живот» in favour of «синяках и вздутии живота».",
+          "resolution": "Step 2 splits the list and names the chest wound and the unequal chest movement."
+        },
+        {
+          "text": "Step 2 | error | low | The dressing instruction omits warm water. Red Cross, Abdominal injury, lines 158–159, specifies clean warm tap water or saline. Add «тёплой» and remove «открытую» from the repeated description of the wound.",
+          "resolution": "Step 2 says clean warm water or saline."
+        },
+        {
+          "text": "Step 3 | harm | high | The card orders lying flat and bending the knees before mentioning spinal protection, and restricts that protection to a crash. Its scope also includes a blow. No other step protects a person with a suspected head, neck or back injury from this movement. The risk is worsening an existing injury. Red Cross, Abdominal injury, line 148, and Chest injury, line 150, apply the restriction whenever injury is suspected. RCUK, lines 143–145, identifies additional mechanisms. Replace the first three sentences and remove «After a crash, protect the spine» as a separate sentence.",
+          "resolution": "Step 3 applies the movement limit to a crash or any possible head, neck or back injury, before positioning."
+        },
+        {
+          "text": "Step 3 | wording | high | The instruction to turn comes before the trauma exception. Russian «если иначе дыхательные пути не открыты» is unnatural. The instruction also omits alignment during the necessary turn. RCUK, lines 63–64 and 146–147, and St John Ambulance, Recovery position, lines 33–37, support the distinction. Replace the last two sentences. To keep the step near 60 words, shorten the earlier positioning instruction to «Иначе помогите лечь удобно».",
+          "resolution": "Step 3 puts the injury condition before the turn and keeps the airway test only after injury."
+        },
+        {
+          "text": "Step 4 | wording | medium | English «Once controlled» has no clear antecedent after monitoring breathing and response. Russian «проверьте цвет, тепло и чувствительность в сторону кисти или стопы» does not name the skin and sounds unnatural. Red Cross, Bleeding, lines 158–161 and 177, specifies what to check and where. Replace the circulation sentences.",
+          "resolution": "Step 4 says when limb bleeding stops and to check the hand or foot."
+        },
+        {
+          "text": "Step 4 | wording | medium | «With the same precautions» and «с теми же предосторожностями» require remembering several exceptions from step 1. For rebleeding, the intended action is unclear on a fracture or embedded object. Red Cross, Bleeding, lines 162–165 and 180, and St John Ambulance, Fractures, line 27, specify pressure location. Replace the last two sentences, removing the separate warning to watch for fresh bleeding.",
+          "resolution": "Step 4 says where to press on rebleeding instead of referring to another screen."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0384c28fc764609a",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | 'Перелом и предмет обходите' does not say 'press around', as the EN does.",
+          "resolution": "The Russian now says to press around the fracture or object, as the English does."
+        },
+        {
+          "text": "Step 2 | wording | low | One sentence has about 13 signs. It cannot be remembered when heard once. Divide it into two sentences: signs of shock, then signs in the chest and belly.",
+          "resolution": "Step 2 now uses two shorter sentences for the signs."
+        },
+        {
+          "text": "Step 3 | wording | medium | 'If drowsy or vomiting ... turn onto the side. After injury, do this only if the airway cannot stay open.' The scope is a blow, crash or blood loss, so the exception applies to nearly every user and contradicts the sentence before it. RU 'только если иначе дыхательные пути не открыты' is not natural. SJA (spinal recovery position): 'cannot maintain an open airway'.",
+          "resolution": "Step 3 splits the no-injury and after-injury cases."
+        },
+        {
+          "text": "Step 3 | harm | low | Uncertain. The card is about shock after injury but does not say to leave the legs down. Raised legs are well-known advice for shock and can harm a person with a pelvis or leg fracture. SJA: 'do not raise the legs if either are suspected to be broken or there is injury to the pelvis or a hip'; Red Cross: raise only 'if there is no evidence of trauma or injury'. To make room, remove 'After a crash, protect the spine and' and keep 'move only if you must'.",
+          "resolution": "Step 3 now says not to raise the legs after injury."
+        },
+        {
+          "text": "Step 4 | wording | low | 'Once controlled' has no subject (after 'breathing and response'), and 'with the same precautions' / 'с теми же предосторожностями' refers to another screen.",
+          "resolution": "Step 4 now names what stops and where to press."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "95d1d3ebcc5a37ad",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | The Russian phrase 'Другое сильное наружное кровотечение сразу прижмите' is unnatural and does not name what to press. RCUK, Control of life-threatening bleeding, line 152, specifies the bleeding injury site. Replace this sentence and the following fracture instruction together.",
+          "resolution": "Step 1 now names the wound as the place to press."
+        },
+        {
+          "text": "Step 3 | harm | high | The airway instruction covers drowsiness and vomiting but excludes an entirely unresponsive person who is breathing normally and has no traumatic injury. Neither CPR instruction covers that situation. Such a person can be left on their back with an obstructed airway. RCUK, Recovery position, lines 63–64, includes decreased responsiveness without a CPR indication and distinguishes trauma. St John Ambulance, Recovery position, line 11, explicitly includes unresponsive people breathing normally. Shorten 'After a crash or with a possible head, neck or back injury' elsewhere in the step if needed.",
+          "resolution": "Step 3 now names a person who breathes normally but does not respond."
+        },
+        {
+          "text": "Step 3 | wording | medium | The separate Russian command 'При травме живота согните колени' can be heard as applying even after a crash or with suspected spinal injury, despite the earlier restriction on movement. It also does not say that the person must be lying on their back. Red Cross, Abdominal injury, lines 147–148, ties bent knees to the supine position and limits movement with suspected head, neck or back injury. Replace both positioning sentences together.",
+          "resolution": "Step 3 now ties the bent knees to a person who already lies on the back."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "95d1d3ebcc5a37ad",
+      "findings": [
+        {
+          "text": "Step 3 | harm | medium | Uncertain. The side position is given only for a person who is \"drowsy or vomiting\". No step covers a person who does not respond but breathes normally: steps 1 and 5 speak only of abnormal breathing. Harm: such a person, likely after a crash, can stay on the back with a blocked airway. Source: rcuk, Recovery position (decreased responsiveness without CPR criteria); sja recovery, Spinal recovery position. The severe-bleeding and amputation cards do name this case.",
+          "resolution": "Step 3 now names a person who breathes normally but does not respond."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "48ea965357427def",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The instruction excludes chest wounds from pressure without explaining how to control severe bleeding beside an opening. No later step gives that instruction. A rescuer could leave accessible external chest bleeding uncontrolled. RCUK, lines 164–165, requires keeping the opening exposed and permits direct pressure for local bleeding. Replace the existing chest prohibition and shorten «For other severe external bleeding» to «For other severe bleeding».",
+          "resolution": "Step 1 now says to press only where blood escapes beside the chest opening."
+        },
+        {
+          "text": "Step 3 | error | medium | The unconditional instruction not to raise the legs also applies to shock from blood loss without injury, which the scope includes. Red Cross shock, line 144, specifies raising the feet in the absence of trauma unless another position is preferable for comfort or breathing. The previous text limited the prohibition to injury. Remove «If they lie on the back» from the following positioning explanation by combining it with the preceding sentence.",
+          "resolution": "Step 3 now limits the rule on the legs to an injury."
+        },
+        {
+          "text": "Step 3 | wording | high | The listener hears the instruction to turn the person before hearing the trauma restriction. A rescuer after a crash could start rolling the person prematurely. RCUK, lines 63–64 and 143–147, advises against routine recovery positioning after trauma and gives airway opening priority. St John recovery, lines 33–37, gives the airway exception. Replace the final sentence with the conditions first.",
+          "resolution": "Step 3 now gives the condition for an injury before the turn."
+        },
+        {
+          "text": "Step 3 | language | medium | Russian «в сознании» includes a drowsy person, while English requires alertness. The same Russian step then gives a different instruction for drowsiness. Red Cross shock, line 145, identifies decreased alertness as an airway risk. Replace «пусть человек в сознании лежит» with «при ясном сознании помогите лечь».",
+          "resolution": "The Russian text now says an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "48ea965357427def",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "db582515216c7a3f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "db582515216c7a3f",
+      "findings": []
     }
   ],
-  "content": "b30ec90f4d58672b",
+  "content": "db582515216c7a3f",
   "decision": null
 }

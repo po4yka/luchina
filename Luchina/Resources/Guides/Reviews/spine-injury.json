@@ -174,8 +174,116 @@
       "date": "2026-12-30",
       "content": "40d8cfc527e20a2a",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b3d2b93a0aa544a5",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | «Ради дыхания» is vague, and «СЛР и остановки крови» can sound as though both conditions must be present. The instruction concerns separate exceptions to keeping the person still. RCUK, Cervical spinal motion restriction, prioritises opening the airway. Red Cross, Chest Injury, General Care, permits movement for safety, CPR or bleeding control.",
+          "resolution": "Step 1 now lists the reasons to move as separate reasons."
+        },
+        {
+          "text": "Step 1 | language | low | English says «alert», while Russian says «в сознании». A confused or barely responsive person may be conscious without being able to maintain neck position reliably. RCUK, Cervical spinal motion restriction, specifies awake and alert and says not to force an uncooperative person.",
+          "resolution": "Step 1 now says fully alert and, in Russian, in clear consciousness."
+        },
+        {
+          "text": "Step 2 | wording | high | «Умеете — на спине выдвиньте нижнюю челюсть» can sound as if the rescuer should lie on their back. English «If trained, on their back use a jaw thrust» has the same attachment problem. «Пути надо открыть» also loses the airway noun. RCUK, Cervical spinal motion restriction, describes the unresponsive person lying on their back, with the neck in a neutral position. Replace the existing jaw-thrust sentence and shorten «как единое целое» to «всем телом».",
+          "resolution": "Step 2 now names the person as the one on their back before the jaw thrust, for trained helpers only."
+        },
+        {
+          "text": "Step 2 | wording | medium | Rolling the body «as one unit» does not explicitly tell a frightened helper to keep supporting the neck throughout the turn. RCUK, Cervical spinal motion restriction, says to keep the neck in line with the body and as stable as possible while rolling. Replace the current face-down sentence.",
+          "resolution": "Step 2 now says to keep the neck in line while rolling."
+        },
+        {
+          "text": "Step 4 | wording | low | «Не ждите помощи» can sound like a general instruction not to wait for the ambulance. The intended meaning is to act without waiting for another helper when the airway is threatened. SJA, Spinal recovery position, explicitly describes what to do alone.",
+          "resolution": "Step 4 now says to turn at once even without a helper only if the airway will not stay open."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b3d2b93a0aa544a5",
+      "findings": [
+        {
+          "text": "Step 2 | wording | medium | 'Умеете — на спине выдвиньте нижнюю челюсть' is not clear: 'на спине' has no subject, and it can be heard as the helper on his back. English 'If trained, on their back use a jaw thrust' has the same problem. RCUK: 'If the person is unresponsive and lying on their back ... jaw-thrust'.",
+          "resolution": "Step 2 now makes clear that the person, not the helper, is on their back."
+        },
+        {
+          "text": "Step 4 | wording | low | 'Turn onto the side only if the airway will not stay open, and do not wait for help' joins a limit and an urgent order. Heard once, it is not clear that 'do not wait' applies only when the airway closes.",
+          "resolution": "Step 4 now separates the limit from the urgent action and adds 'otherwise do not turn'."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "713f2bb9f158c920",
+      "findings": [
+        {
+          "text": "Step 2 | error | medium | The instruction makes a jaw thrust automatic for every unresponsive person on their back when the rescuer is trained, even if the airway is already open. RCUK, Cervical spinal motion restriction, says “Consider the need to open the person’s airway” and specifies airway opening “if required”. Shorten the opening to “No response? Check the airway while supporting the neck.”",
+          "resolution": "Step 2 now limits the jaw thrust to an airway that is not open."
+        },
+        {
+          "text": "Step 4 | wording | medium | “Otherwise do not turn them. Turn head and body together” gives opposite consecutive commands when heard once. The Russian has the same problem. RCUK, Recovery position, advises against routine turning after trauma. St John Ambulance, Spinal recovery position, makes turning conditional on inability to maintain an open airway. Put the technique inside that condition and remove the separate turning command.",
+          "resolution": "Step 4 now says first not to turn the person while the airway stays open, then when and how to turn."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "713f2bb9f158c920",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9b770dad39d369c2",
+      "findings": [
+        {
+          "text": "Step 4 | wording | low | The Russian instruction ends with the disconnected phrase “голову и туловище вместе, на одной линии”. When heard once, it is unclear how the helper should move the head during the turn. SJA, Spinal recovery position, lines 35–37, says to keep the head and spine aligned during the turn. Replace the whole turning sentence.",
+          "resolution": "The Russian text of step 4 now has a full sentence for the turn."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9b770dad39d369c2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "59207eef17174149",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "59207eef17174149",
+      "findings": []
     }
   ],
-  "content": "40d8cfc527e20a2a",
+  "content": "59207eef17174149",
   "decision": null
 }

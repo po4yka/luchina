@@ -190,8 +190,166 @@
       "date": "2026-12-30",
       "content": "a39286cd640bab1e",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d5e41c551c4681a9",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The final instruction to press beside a bleeding object immediately follows the eye instructions and has no eye exclusion. A listener could press around an object in the eye and cause further injury. MedlinePlus Fishhook removal, line 69, prohibits pressure and contact with the hook. NHS Cuts and grazes, line 14, concerns skin wounds. Replace the last sentence and shorten 'An object in the eye is also an emergency' to 'Object in the eye? Emergency'.",
+          "resolution": "Step 1 now limits pressure beside the object to a wound away from the eye."
+        },
+        {
+          "text": "Step 1 | harm | high | The emergency list covers glass in a cut but fails to direct a person with another embedded object in a cut to emergency care. It also omits very large wounds. Step 2 only permits removal of a small surface splinter and supplies no alternative for these cases. NHS Cuts and grazes, lines 44–45, includes any stuck object and very large or deep wounds. Replace 'a deep wound or splinter' and 'glass in a cut' with the following.",
+          "resolution": "Step 1 sends anything stuck in a cut to emergency care and includes a very large or deep wound."
+        },
+        {
+          "text": "Step 1 | language | high | Russian includes a hook near the eye. English omits it. Both versions fail to give a clear medical route for other objects close to the eye. MedlinePlus Fishhook removal, line 68, requires immediate help for a hook in or near an eye or eyelid. MedlinePlus Splinter removal, line 56, also includes a splinter close to the eye. Replace the opening and eye-related list items, removing the repeated 'glass in a cut' because the general embedded-object rule covers it.",
+          "resolution": "Step 1 now forbids pulling out anything in or near the eye and calls for emergency help in both languages."
+        },
+        {
+          "text": "Step 1 | wording | medium | 'Shield it without pressure' can be interpreted as placing material directly on an object projecting from the eye. MedlinePlus Fishhook removal, line 69, explicitly prohibits touching the hook as well as pressure. The Russian 'Предмет в глазу — срочно' also leaves the required action unstated. Replace the eye sentence.",
+          "resolution": "Step 1 now says to shield the eye without touching the object or pressing."
+        },
+        {
+          "text": "Step 1 | error | medium | The card classifies any face or palm cut, any barb and a hook merely near a tendon or joint as emergencies. NHS Cuts and grazes, line 43, specifies a bad cut. MedlinePlus Fishhook removal, lines 55 and 68–69, distinguishes superficial hooks from deep hooks and hooks in a joint or tendon. An embedded barb alone does not establish an emergency in that source. Keep the clinician assessment in step 2. Replace these emergency list items and remove 'a barb'.",
+          "resolution": "Step 1 now says a bad face or palm cut; the barb stays because the long text keeps it and caution suits an untrained helper."
+        },
+        {
+          "text": "Step 1 | wording | low | 'Press beside a bleeding object' describes the object as bleeding. Russian 'Застрявшее глубоко или в порезе не вынимайте' lacks a clear noun, and 'засела бородка' is difficult to understand without naming the hook. NHS Cuts and grazes, line 14, describes pressure on the wound beside an object. MedlinePlus Fishhook removal, line 55, refers to the barb of a hook. Use explicit nouns and the eye exclusion.",
+          "resolution": "Step 1 now presses on both sides of the object and names the fishhook with its barb."
+        },
+        {
+          "text": "Step 2 | wording | medium | The long opening condition grammatically restricts washing hands. The following extraction instruction can sound unconditional when heard separately. MedlinePlus Splinter removal, lines 48–56, distinguishes removal from the need for medical attention. Replace the first two sentences and shorten the concluding fishhook sentence to 'Have any fishhook injury assessed by a clinician'.",
+          "resolution": "Step 2 now states what may be removed, then forbids glass and hooks."
+        },
+        {
+          "text": "Step 3 | error | medium | Russian requires soil or body fluids to remain in the wound. English can also be heard that way. NHS Cuts and grazes, line 33, distinguishes contamination with soil or body fluids from dirt remaining after cleaning. The Russian version also changes the approximate 5 cm threshold into an exact one. Replace the relevant urgent-care clause.",
+          "resolution": "Step 3 now separates soil or body fluids from dirt left and says \"about\" in Russian."
+        },
+        {
+          "text": "Step 3 | harm | medium | Only pus is named among wound secretions. MedlinePlus Fishhook removal, lines 62 and 74, includes drainage after removal as a reason to contact a clinician. A person with non-purulent drainage may delay assessment. Replace 'pus' with 'pus or other drainage' and shorten 'increasing pain, redness, swelling' to 'worsening pain, redness or swelling'.",
+          "resolution": "Step 3 now lists other fluid as well as pus (MedlinePlus fishhook)."
+        },
+        {
+          "text": "Step 3 | wording | medium | Russian 'не заклеивая края' does not clearly communicate that the edges must not be brought together with tape. 'Прививка ... неизвестна' and 'растут боль, краснота' are unnatural. MedlinePlus Fishhook removal, lines 61 and 73–74, specifies a loose sterile dressing, no tape closure and an uncertain vaccination history. Replace the dressing and vaccination sentences. Remove 'Только' from the opening if space is needed.",
+          "resolution": "Step 3: the dressing, tape and tetanus sentences were rewritten."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d5e41c551c4681a9",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | 'Press beside a bleeding object' / 'При кровотечении давите по бокам предмета' follows directly after the sentences about an object in the eye and has no exception. A frightened person can press on an injured eye. Source hook (Do not): the eye cover must not 'touch the hook or put pressure on it'. The previous text limited pressing to skin wounds away from the eye. Put the pressing sentence before the eye sentences and add the limit. To make room, shorten 'An object in the eye is also an emergency' to 'Object in the eye: get emergency help'.",
+          "resolution": "Step 1 now limits pressure to a wound away from the eye and forbids pressing on the eye object."
+        },
+        {
+          "text": "Step 1 | language | medium | Russian lists a hook near the eye ('крючок у артерии, сухожилия, сустава или глаза'), English lists only 'artery, tendon or joint'. In English an object near the eye or in the eyelid is not named as urgent anywhere; step 2 only says 'away from the eye'. Sources: hook 'located in or near an eye, eyelid, or artery. Get medical help right away'; splinter 'if the splinter is in your eye or close to it'. Neither language names a splinter near the eye.",
+          "resolution": "Step 1 now names anything in or near the eye in both languages."
+        },
+        {
+          "text": "Step 1 | error | low | The emergency list names only 'glass in a cut'. Source cuts-and-grazes (Immediate action required): 'there's something stuck in the cut, such as a shard of glass'. Metal or wood stuck in a cut is also an emergency. The first sentence forbids pulling it out but does not say to get help.",
+          "resolution": "Step 1 now sends anything stuck in a cut to emergency care."
+        },
+        {
+          "text": "Step 1 | error | low | 'a face or palm cut' / 'порезаны лицо или ладонь' lost the condition 'bad' (cuts-and-grazes: 'a bad cut on your face or the palm of your hand').",
+          "resolution": "Step 1 now says a bad face or palm cut."
+        },
+        {
+          "text": "Step 1 | wording | low | 'a barb' / 'засела бородка' comes before any mention of a hook, so a listener who does not fish will not understand it. 'Press beside a bleeding object' also says that the object bleeds.",
+          "resolution": "Step 1 now says it is the barb of a fishhook."
+        },
+        {
+          "text": "Step 3 | wording | low | 'прикройте свободно, не заклеивая края' can be heard as 'do not stick down the edges of the dressing'. Source hook: 'Do not close the wound with tape'.",
+          "resolution": "Step 3 now says not to tape the wound shut."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e340e9603eab7d33",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | “Прижмите по бокам предмета” can be heard as pressing the sides of the object itself. NHS Cuts and grazes says “Make sure not to press down on the object” and instructs the reader to press the wound on either side. Pressure on the object could drive it farther into the tissue. Replace the existing bleeding sentence.",
+          "resolution": "Step 1 now says to press the tissue on both sides of the object, not the object."
+        },
+        {
+          "text": "Step 2 | error | low | The blanket prohibition on removing a hook directly differs from MedlinePlus Fishhook removal, “First Aid”, which says to pull the tip back out if the barb has not entered the skin. The previous card also chose clinician assessment for every hook, so it is uncertain whether this is an intentional conservative restriction. Keep the referral without presenting it as a universal prohibition from the source. Replace the two hook instructions.",
+          "resolution": "No change. The card sends every fishhook to a clinician on purpose. This is stricter than MedlinePlus and causes no harm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e340e9603eab7d33",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4d217e02e7063504",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | The Russian instruction 'прикройте, не касаясь и не надавливая' leaves the object of both actions unstated. A listener may understand it as closing the eyelid over the embedded object. MedlinePlus, Fishhook removal, line 69, describes protecting the eye without touching the hook or applying pressure. Replace the final sentence and shorten the opening to 'Не вынимайте предмет, застрявший глубоко, в порезе, в глазу или рядом с ним.'",
+          "resolution": "The Russian text of step 1 now names the object and the eye."
+        },
+        {
+          "text": "Step 2 | wording | medium | The first imperative tells the listener to remove the splinter before the handwashing instruction is heard. MedlinePlus, Splinter removal, line 48, explicitly says to wash hands first. Replace the first three sentences with the following instructions.",
+          "resolution": "Step 2 now gives the conditions and the hand wash before the removal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4d217e02e7063504",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | Russian 'трудно двигаться' means that the person has difficulty moving about, not that the injured part is hard to move. A listener with a finger that does not bend can miss the sign. NHS cuts and grazes: 'you lose feeling near the wound or have trouble moving it'. The minor-wound and puncture-wound cards use 'трудно двигать повреждённой частью'. The English 'trouble moving' has the same, smaller ambiguity.",
+          "resolution": "Step 1 now says trouble moving the injured part."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "aae8a8ef783676aa",
+      "findings": [
+        {
+          "text": "Step 2 | error | low | The blanket prohibition on removing a hook contradicts MedlinePlus, Fishhook removal, First Aid: 'If the barb of the hook has not entered the skin, pull the tip of the hook out in the opposite direction it went in.' The source also supports professional removal. The stricter approach is conservative, and harm from referral is uncertain. Replace the first and last sentences with the following, retaining the emergency exclusions in step 1.",
+          "resolution": "No change. The source also has methods that a clinician uses, and the reader cannot be sure that the barb is not in the skin. The more cautious instruction stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "aae8a8ef783676aa",
+      "findings": []
     }
   ],
-  "content": "a39286cd640bab1e",
+  "content": "aae8a8ef783676aa",
   "decision": null
 }

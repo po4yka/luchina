@@ -262,8 +262,209 @@
       "date": "2026-12-30",
       "content": "88336ce4d5bc2563",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f4fb51546feac175",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | Gloves are mentioned after direct contact with the wound. Red Cross, Bleeding, lines 131 and 194–195, and NHS, Cuts and grazes, lines 11–14, put available protective equipment before contact. The current order can expose the rescuer to blood. Move the existing gloves sentence before the pressure instruction without delaying urgent pressure.",
+          "resolution": "Step 1 mentions gloves before the pressure instruction, only if at hand."
+        },
+        {
+          "text": "Step 1 | wording | high | The instruction to press on both sides comes before the eye, abdominal and chest exceptions. A listener can press on an injured eye or exposed organs before hearing the warning. MedlinePlus, Eye emergencies, lines 98 and 118, Red Cross, Abdominal injury, line 157, and RCUK, lines 164–165, require these exceptions. Replace the pressure and exception sentences in this order.",
+          "resolution": "Step 1 gives the exceptions before the pressure instruction."
+        },
+        {
+          "text": "Step 2 | error | high | The first sentence instructs pressure beside any object until bleeding stops, including an object in the eye or open abdomen. This conflicts with step 1 and the source-specific exceptions. MedlinePlus, Eye emergencies, lines 98 and 118, and Red Cross, Abdominal injury, line 157, prohibit pressure. Move the pressure instruction into the existing «Elsewhere» branch and remove the opening sentence.",
+          "resolution": "Step 2 moved pressing beside the object into the branch for other places."
+        },
+        {
+          "text": "Step 2 | wording | medium | «Свободно прикройте оба, крупный накройте» leaves both nouns implicit. «Без касания» does not identify what must not be touched. English «cover both» also relies on the heading being heard correctly. MedlinePlus, Eye emergencies, lines 98–100, specifies both eyes and a clean cup secured without pressure. Replace the eye instruction.",
+          "resolution": "Step 2 names both eyes and the large object, and says not to touch it."
+        },
+        {
+          "text": "Step 2 | language | high | English says to cover the abdomen loosely. Russian omits «свободно» and says to cover the abdomen rather than the wound. Both versions omit clean warm water. Red Cross, Abdominal injury, lines 157–159, specifies avoiding direct pressure and loosely applying dressings moistened with clean warm water or saline. A tight dressing could press on exposed organs. Replace the abdominal instruction and use the space freed by moving the initial pressure sentence.",
+          "resolution": "Step 2 covers the open abdomen loosely with a clean warm moistened dressing."
+        },
+        {
+          "text": "Step 2 | wording | medium | «Check warmth and feeling beyond» and «Проверьте тепло и чувствительность ниже» lack a clear location. «If worse» has no established baseline. Red Cross, Bleeding, lines 159–161 and 177, specifies checking temperature, colour and sensation before and after securing the dressing. Replace the last two sentences and shorten «В других местах обложите предмет тканью и забинтуйте» to «Обложите предмет тканью, закрепите бинтом».",
+          "resolution": "Step 2 checks below the wound before and after bandaging."
+        },
+        {
+          "text": "Step 3 | language | medium | Russian uses «опасное» where English specifies life-threatening bleeding. RCUK, line 155, requires the life-threatening threshold and failure of direct pressure. The button states the threshold, but it is missing from the spoken step.",
+          "resolution": "The Russian now names life-threatening bleeding that pressure does not stop, as RCUK does."
+        },
+        {
+          "text": "Step 3 | wording | high | «5–7 cm above the wound and the object» and «выше раны и предмета» can suggest measuring from both landmarks. The direction is also unclear on a raised limb. RCUK, line 156, measures from the injury. Red Cross, Bleeding, line 183, separately requires placement above the object. Replace the placement phrase.",
+          "resolution": "The step now says toward the body, which removes the doubt about above on a raised limb."
+        },
+        {
+          "text": "Step 3 | harm | high | The direct button from step 1 skips step 2. Step 3 mentions continued pressure only when a tourniquet is unavailable. A rescuer following that route can release pressure while preparing the tourniquet and allow severe blood loss. Red Cross, Bleeding, lines 168–170, says to maintain pressure until the tourniquet is applied and bleeding has stopped. Replace the final two sentences, since step 1 already prohibits removing the object.",
+          "resolution": "Step 3 says to keep pressing while applying the tourniquet, because the shortcut skips step 2."
+        },
+        {
+          "text": "Step 3 | wording | high | «If needed, add a second above» does not say when or above what. No other step explains this. RCUK, lines 157–160, specifies continuing bleeding and placement above the first tourniquet. Replace the time, loosening and second-tourniquet sentences together.",
+          "resolution": "The step now says to add the second tourniquet above the first only if blood still flows (RCUK)."
+        },
+        {
+          "text": "Step 4 | wording | low | The step switches from instructions for a rescuer to «Do not drive yourself». A rescuer may be unsure whether they can drive the injured person. NHS, Cuts and grazes, lines 39–48, says the injured person should have someone else drive or call an ambulance. Clarify who must not drive.",
+          "resolution": "Step 4 now says that the injured person must not drive."
+        },
+        {
+          "text": "Step 5 | error | high | Turning for drowsiness or vomiting is unconditional despite the traumatic injury. RCUK, lines 63–64, excludes routine recovery positioning after trauma. Red Cross, Shock, line 145, recommends recovery positioning for airway risk, so the precise threshold is uncertain across sources. St John Ambulance, Recovery position, lines 33–37, supports turning when an open airway cannot otherwise be maintained. Replace the turning sentence. Remove «спину ровно», which is grammatically incomplete.",
+          "resolution": "Step 5 turns only with normal breathing when the airway cannot otherwise stay open."
+        },
+        {
+          "text": "Step 5 | language | high | English restricts movement for a possible head or back injury. Russian «если травмированы» suggests a confirmed injury. Both omit the neck and place the restriction after positioning instructions. Red Cross, Chest injury, line 150, and Abdominal injury, line 148, apply the restriction to suspected head, neck or back injuries. Replace the positioning and movement sentences together, removing «В сознании пусть лежит».",
+          "resolution": "Step 5 starts positioning with the possible head, neck or back injury."
+        },
+        {
+          "text": "Step 5 | error | high | The final command to press beside the object if bleeding returns applies to every injury on this card, including the eye and open abdomen. It conflicts with step 1. MedlinePlus, Eye emergencies, lines 98 and 118, and Red Cross, Abdominal injury, line 157, prohibit pressure. Red Cross, Bleeding, lines 162–165 and 180, supports renewed pressure at suitable sites. Replace the last sentence and shorten the earlier comfort instruction to «Иначе помогите лечь удобно».",
+          "resolution": "Step 5 excludes the eye and abdomen from renewed pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f4fb51546feac175",
+      "findings": [
+        {
+          "text": "Step 2 | harm | medium | The first sentence, 'Press only beside the object until bleeding stops', applies to every place, and only then come the eye and abdomen. On this screen nothing says not to press there; that is only in step 1. A person with an object in the eye can press beside it and damage the eye. MedlinePlus: 'Do not touch it or apply any pressure to it'; Red Cross (open abdomen): 'do not apply direct pressure'. To make room, remove 'If worse, loosen the bandage'.",
+          "resolution": "Step 2 no longer presses beside an object in the eye or abdomen: pressing is only for other places."
+        },
+        {
+          "text": "Step 2 | language | medium | EN 'Abdomen: cover loosely'; RU 'Живот прикройте салфеткой' has no 'свободно'. Red Cross: 'Loosely apply moistened dressings over the wound'.",
+          "resolution": "Step 2 Russian now says to cover the abdomen loosely."
+        },
+        {
+          "text": "Step 2 | wording | medium | RU 'Предмет в глазу: свободно прикройте оба, крупный накройте бумажным стаканчиком без касания': 'оба' has no noun (both objects?), and 'без касания' is not natural. The EN 'cover both loosely' has the same problem. MedlinePlus: 'Loosely bandage both eyes'.",
+          "resolution": "Step 2 eye sentence now names both eyes and the object."
+        },
+        {
+          "text": "Step 5 | wording | medium | RU 'В сознании пусть лежит, как легче дышать, или на спине' has no subject and is not grammatical.",
+          "resolution": "Step 5 Russian grammar is fixed."
+        },
+        {
+          "text": "Step 5 | language | medium | EN 'With a possible head or back injury'; RU 'Если травмированы голова или спина' means a known injury. A person who only suspects an injury can then move the casualty. Red Cross: 'If a head, neck or back injury is suspected, leave them in the position found'.",
+          "resolution": "Step 5 now says a possible injury, not a known one."
+        },
+        {
+          "text": "Step 5 | language | low | EN 'If blood returns'; RU 'Пошла кровь' has no 'снова'.",
+          "resolution": "Step 5 Russian now says bleeding started again."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f0919d6047fcf997",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The instruction to press only for bleeding elsewhere excludes the chest. Step 2 only says to keep the opening clear, and step 5 addresses renewed bleeding. A rescuer following these instructions could leave severe initial bleeding beside an embedded chest object uncontrolled. RCUK, Open chest wounds, lines 164–165, permits direct pressure on local bleeding while keeping the opening exposed. NHS, Cuts and grazes, line 14, prohibits pressure on the object. Add the chest instruction here. Remove 'if they are at hand' by shortening the glove instruction to 'Use available gloves'.",
+          "resolution": "Step 1 now says where to press on the chest and to keep the opening clear."
+        },
+        {
+          "text": "Step 2 | wording | medium | In 'закрепите бумажный стаканчик, не касаясь его', the pronoun can refer to the cup or the embedded object. A listener needs to know exactly what must not be touched. MedlinePlus, Object stuck or embedded in the eye, lines 98–100, prohibits touching the object and instructs the rescuer to secure the cup. Replace the eye instruction and remove the repeated 'предмет' from its opening.",
+          "resolution": "The Russian text of step 2 now says not to touch the object itself."
+        },
+        {
+          "text": "Step 2 | wording | low | The Russian instruction 'обложите его и забинтуйте' does not say what to surround the object with, and 'До и после' has no explicit reference to bandaging. English specifies padding and the timing of the circulation checks. Red Cross, External bleeding, lines 159–161 and 181–182, specifies dressings around the object and circulation checks before and after securing them. Replace the two sentences together.",
+          "resolution": "The Russian text of step 2 now says to put cloth around the object and to check before and after the bandage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f0919d6047fcf997",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c55f7d1b6888a4b0",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | The glove instruction follows firm pressure on both sides of the object. This exposes the rescuer to blood before protection and can require interruption of pressure. NHS cuts-and-grazes, lines 11–14, puts gloves before pressure. Red Cross bleed, lines 168–173, specifies sustained pressure. Move the existing glove sentence before the bleeding instruction.",
+          "resolution": "Step 1 now has the gloves before the pressure."
+        },
+        {
+          "text": "Step 2 | wording | low | «Открытый живот» can mean a bare belly. Red Cross abdomen, lines 155–159, directs the rescuer to cover the open wound. Replace «Открытый живот свободно накройте» with «Рану живота свободно прикройте».",
+          "resolution": "The Russian text now says an open belly wound."
+        },
+        {
+          "text": "Step 2 | wording | medium | «If worse» and «Стало хуже» can refer to worsening bleeding or the person's general condition. Loosening the bandage for either reason could reduce bleeding control. NHS cuts-and-grazes, line 18, ties loosening to impaired circulation. Remove the repeated «самого» and shorten «положите ткань вокруг него» to «обложите его тканью».",
+          "resolution": "The Russian text of step 2 now refers to warmth and feeling."
+        },
+        {
+          "text": "Step 5 | language | low | Russian «в сознании» includes a drowsy person, while English restricts lying on the back to someone alert. Red Cross shock, line 145, identifies decreased alertness as an airway risk. Replace «человеку в сознании» with «при ясном сознании» and remove the awkward «или как легче дышать».",
+          "resolution": "The Russian text now says an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c55f7d1b6888a4b0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "08272bccd6909650",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | The scope preceding step 1 gives glass, metal and a knife as examples in English. Russian presents them as the qualifying objects. A Russian reader with a deeply embedded wooden object could dismiss the card. NHS, Cuts and grazes, line 45, applies to anything stuck in the cut and gives glass as an example.",
+          "resolution": "The Russian scope now gives glass, metal and a knife as examples."
+        },
+        {
+          "text": "Step 2 | language | medium | English says to put the cup over the object. Russian says to secure it. An unsecured cup can move and press on the object. MedlinePlus, Eye emergencies, lines 98–100, says to place the cup over the injured eye and tape it in place to prevent further injury.",
+          "resolution": "The English text of step 2 now says to tape the cup."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "08272bccd6909650",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2d0be94aca602057",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2d0be94aca602057",
+      "findings": []
     }
   ],
-  "content": "88336ce4d5bc2563",
+  "content": "2d0be94aca602057",
   "decision": null
 }
