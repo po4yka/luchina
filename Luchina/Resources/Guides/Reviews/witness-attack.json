@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "859d0f3990945777",
+      "findings": [
+        {
+          "text": "Step 3. EN and RU: for heavy bleeding the card says only to call an ambulance and follow the dispatcher's instructions. The cited passage in source aid says to call 999 and apply firm, direct manual pressure to the bleeding site. The immediate life-saving action is missing from the step and is left to the dispatcher or a linked card. Add direct pressure.",
+          "resolution": "The first aid step now gives the immediate bleeding action, with separate conditions for open chest wounds and objects in a wound."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "859d0f3990945777",
+      "findings": [
+        {
+          "text": "Step 1. run: Requiring an exact location first can delay reporting when the address is unknown. Give as much location information as possible without waiting to establish an exact address.",
+          "resolution": "The call can start with an approximate location."
+        },
+        {
+          "text": "Step 3. aid: Both versions omit immediate firm direct pressure on life-threatening bleeding after calling for an ambulance. Following dispatcher instructions alone leaves the reader without the essential bleeding-control action while awaiting guidance.",
+          "resolution": "The first aid step now gives the immediate bleeding action, with separate conditions for open chest wounds and objects in a wound."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5aab6862f3d2a10b",
+      "findings": [
+        {
+          "text": "Step 3. EN and RU: 'Leave an open chest wound uncovered. For other heavy bleeding, press firmly' implies that a bleeding chest wound must never be pressed. Source aid ('Open chest wounds') says to leave the wound exposed without a dressing, but also 'If necessary, control localised bleeding with direct pressure'. Correct the wording so that uncovered does not exclude direct pressure on localised bleeding at a chest wound.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5aab6862f3d2a10b",
+      "findings": [
+        {
+          "text": "Step 3. Both languages direct readers to press firmly on the wound before checking for an embedded object. Source cuts requires checking first and explicitly prohibits pressing on the object. Put that exception before the direct-pressure instruction.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        },
+        {
+          "text": "Step 3. Restricting pressure to other wounds can lead readers to leave serious localised bleeding from an open chest wound uncontrolled. Source aid directs responders to leave the opening uncovered while controlling localised bleeding with direct pressure if necessary. Distinguish these two actions.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e206b84f8c874784",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e206b84f8c874784",
+      "findings": []
+    }
+  ],
+  "content": "e206b84f8c874784",
+  "decision": null
+}

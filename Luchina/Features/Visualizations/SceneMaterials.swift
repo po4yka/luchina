@@ -61,6 +61,74 @@ import UIKit
     }
 }
 
+/// Soft light from all sides, as in a photo studio. A fixed picture gives the same look on each iPhone and iOS version.
+@MainActor enum SceneStudio {
+    private static var made: EnvironmentResource?
+
+    static func light() async throws -> EnvironmentResource {
+        if let made { return made }
+        let width = 128, height = 64
+        var pixels: [Float] = []
+        pixels.reserveCapacity(width * height * 4)
+        for y in 0 ..< height {
+            let up = cos(.pi * (Float(y) + 0.5) / Float(height)), level = sqrt(1 - up * up)
+            for x in 0 ..< width {
+                let turn = 2 * .pi * (Float(x) + 0.5) / Float(width)
+                // The picture runs from left to right with -Z in the middle, so the first quarter is -X.
+                let way = SIMD3(-level * sin(turn), up, level * cos(turn))
+                // A light ceiling, a gray floor, one large lamp in front that fills the shadows of the main light, and a cool one behind.
+                let room = 0.42 + 0.3 * smooth(up, -0.5, 0.9)
+                let lamp = 2.4 * smooth(simd_dot(way, simd_normalize([0.4, 0.8, 0.5])), 0.72, 0.95)
+                let back = 0.9 * smooth(simd_dot(way, simd_normalize([-0.7, 0.35, -0.7])), 0.7, 0.95)
+                let color = room * SIMD3(1, 0.99, 0.98) + lamp * SIMD3(1, 0.97, 0.93) + back * SIMD3(0.86, 0.94, 1)
+                // A bright room keeps the shadows light next to the weaker main light.
+                let lit = 1.12 * color
+                pixels += [lit.x, lit.y, lit.z, 1]
+            }
+        }
+        guard let space = CGColorSpace(name: CGColorSpace.extendedLinearSRGB),
+              let provider = CGDataProvider(data: pixels.withUnsafeBytes { Data($0) } as CFData),
+              let image = CGImage(width: width, height: height, bitsPerComponent: 32, bitsPerPixel: 128, bytesPerRow: width * 16, space: space,
+                                  bitmapInfo: [.floatComponents, .byteOrder32Little, .init(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue)],
+                                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        else { throw CocoaError(.coderInvalidValue) }
+        let light = try await EnvironmentResource(equirectangular: image)
+        made = light
+        return light
+    }
+
+    /// A faint soft patch under the whole model, so that a mat or a board does not float.
+    static func floor() -> UnlitMaterial? {
+        let side = 128
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(side * side * 4)
+        for y in 0 ..< side {
+            for x in 0 ..< side {
+                let at = SIMD2(Float(x), Float(y)) / Float(side - 1) * 2 - 1
+                // A rounded square, so that the patch follows a rectangular mat or board.
+                let reach = pow(pow(at.x, 4) + pow(at.y, 4), 0.25)
+                let value = UInt8(255 * (1 - smooth(reach, 0.3, 1)))
+                bytes += [value, value, value, 255]
+            }
+        }
+        guard let provider = CGDataProvider(data: Data(bytes) as CFData),
+              let image = CGImage(width: side, height: side, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: side * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent),
+              let falloff = try? TextureResource(image: image, options: .init(semantic: .scalar))
+        else { return nil }
+        var material = UnlitMaterial(color: .black)
+        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
+        material.writesDepth = false
+        return material
+    }
+
+    private static func smooth(_ value: Float, _ low: Float, _ high: Float) -> Float {
+        let t = simd_clamp((value - low) / (high - low), 0, 1)
+        return t * t * (3 - 2 * t)
+    }
+}
+
 extension SceneTint {
     func rgb(dark: Bool) -> Int {
         switch self {
@@ -76,14 +144,18 @@ extension SceneTint {
         case .amber: 0xFC8122
         case .gold: 0xFFC453
         case .sand: 0xE1C7A6
+        case .mat: dark ? 0x5F7088 : 0x8FA9C4
+        case .still: dark ? 0x4F6078 : 0xA3B1C1
         case .clay: 0xC87855
         case .sage: 0x73AE92
         case .wood: 0xC68B58
-        case .skin: 0xD99F7B
-        case .nail: 0xE9B599
-        case .helperSkin: 0x7C4C33
-        case .helperNail: 0xC08E74
+        case .skin: 0xF4C9B0
+        case .nail: 0xF8DDD0
+        case .helperSkin: 0xE6B08D
+        case .helperNail: 0xF0CDB8
         case .grayHair: 0xA4A2A0
+        case .chestnut: 0x7A5238
+        case .darkHair: 0x4A352B
         case .bone: 0xF5E6CE
         case .fabric: 0x37658C
         case .rubber: dark ? 0x333F51 : 0x202C38
@@ -94,10 +166,24 @@ extension SceneTint {
         }
     }
 
-    @MainActor func material(dark: Bool) -> PhysicallyBasedMaterial {
+    /// Red, green and blue from 0 to 1. With Increase Contrast, pale parts become darker on the light background
+    /// and dark parts become lighter on the dark background. The hue and the order of the tints stay the same.
+    func color(dark: Bool, contrast: Bool) -> SIMD3<Double> {
         let rgb = rgb(dark: dark)
-        let tint = UIColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
-                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        let color = SIMD3(Double(rgb >> 16), Double(rgb >> 8 & 255), Double(rgb & 255)) / 255
+        guard contrast else { return color }
+        let light = Self.luminance(color)
+        return color * pow((dark ? max(light, 0.13 + 0.3 * light) : min(light, 0.12 + 0.4 * light)) / light, 1 / 2.2)
+    }
+
+    static func luminance(_ color: SIMD3<Double>) -> Double {
+        func linear(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+        return 0.2126 * linear(color.x) + 0.7152 * linear(color.y) + 0.0722 * linear(color.z)
+    }
+
+    @MainActor func material(dark: Bool, contrast: Bool) -> PhysicallyBasedMaterial {
+        let color = color(dark: dark, contrast: contrast)
+        let tint = UIColor(red: color.x, green: color.y, blue: color.z, alpha: 1)
         var surface = PhysicallyBasedMaterial()
         surface.roughness = 0.53
         var texture: TextureResource?
@@ -117,7 +203,7 @@ extension SceneTint {
         case .wood:
             texture = SurfaceMaps.grain
             surface.roughness = 0.64
-        case .rubber, .sand, .clay, .sage:
+        case .rubber, .sand, .mat, .still, .clay, .sage:
             surface.roughness = 0.85
         case .glass:
             surface.roughness = 0.11
@@ -132,7 +218,7 @@ extension SceneTint {
         case .graphite, .ink, .slate:
             surface.metallic = 0.23
             surface.roughness = 0.46
-        case .bone, .skin, .helperSkin, .grayHair:
+        case .bone, .skin, .helperSkin, .grayHair, .chestnut, .darkHair:
             surface.roughness = 0.72
             surface.specular = 0.24
         case .nail, .helperNail:

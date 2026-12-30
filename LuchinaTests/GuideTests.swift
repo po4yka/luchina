@@ -54,9 +54,9 @@ func `every guide is in the list and in the search unless its version is withdra
         #expect(guide.medical)
         let isCurrent = !withdrawn.contains(id, guide.version)
         #expect(shown.contains(id) == isCurrent, "\(id)")
-        let item = Guide(guide, app.guides.language)
-        // The title must find a current guide. No text of a withdrawn guide can show it.
-        for text in [item.title] + (isCurrent ? [] : [item.keywords] + item.steps.map(\.text)) {
+        let item = Guide(guide, app.guides.language, region: app.region)
+        // Test the instructions for the selected country, including shared and phrase-only text.
+        for text in [item.title, item.keywords] + item.steps.map(\.text) {
             #expect(search.find(text).contains { $0.id == id } == isCurrent, "\(id)")
         }
     }
@@ -162,7 +162,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
 
 /// These numbers come from the sources. Keep them separate from the guide files.
 @Test(arguments: [
-    ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "attempts": 2]),
+    ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "attempts": 2,
+                    "check": 10, "breath": 1, "swap-min": 1, "swap-max": 2]),
     ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100,
                     "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "trained-compressions": 15, "weight": 25, "age": 8, "infant-depth": 4, "child-depth": 5]),
     ("severe-bleeding", ["above-min": 5, "above-max": 7, "check": 10]),
@@ -287,9 +288,11 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("unexploded-device", ["phone": 100]),
     ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
     ("wood-stove", ["clear": 1]),
-    ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["early": 24, "hiv": 72, "contraception": 120]),
-    ("intimate-image-threats", ["minor": 18]),
-    ("spiked-drink", ["watch": 24, "trace": 12]),
+    ("after-strangulation", ["drive": 24]),
+    ("after-sexual-assault", ["early": 24, "hiv": 72, "contraception": 120, "course": 28, "trace": 12, "drive": 24, "vomit": 2]),
+    ("spiked-drink", ["watch": 24, "trace": 12, "hiv": 72]),
+    ("intimate-image-threats", ["minor": 18]), ("silent-help", ["call": 999, "prompt": 55]),
+    ("violence-at-home-now", ["call": 999, "prompt": 55]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
     let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)

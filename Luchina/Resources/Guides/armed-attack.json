@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "armed-attack",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "figure.run.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
     "protectuk": {
       "title": "RUN HIDE TELL",
@@ -14,6 +14,15 @@
       "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
       "region": "GB",
       "published": "2026-05-21",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -26,14 +35,14 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "rcuk": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+    "cuts": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -60,12 +69,15 @@
           "source": "protectuk",
           "passage": "If you can, get away from the danger."
         }
+      ],
+      "links": [
+        "weapon-threat"
       ]
     },
     {
       "text": {
-        "en": "If you cannot run, hide. If possible, get behind a thick or reinforced wall. Glass, ordinary brick, wood and metal may not stop bullets. If you can see the attacker, the attacker may see you.",
-        "ru": "Если бежать нельзя, спрячьтесь. По возможности укройтесь за толстой или укреплённой стеной. Стекло, обычный кирпич, дерево и металл могут не остановить пули. Если вы видите нападающего, он может видеть вас."
+        "en": "If you cannot escape, hide. Get behind a solid or reinforced wall if possible. Glass, ordinary brick, wood and metal may not stop bullets. If you see the attacker, they may see you.",
+        "ru": "Если уйти нельзя, спрячьтесь. По возможности укройтесь за прочной или укреплённой стеной. Стекло, обычная кирпичная кладка, дерево и металл могут не остановить пули. Если вы видите нападающего, он тоже может видеть вас."
       },
       "support": [
         {
@@ -80,8 +92,8 @@
     },
     {
       "text": {
-        "en": "Notice where the exits are, so that you are not trapped. Lock the door and block it with furniture. Move away from the door and the windows, and stay hidden, even if the door is locked. Be quiet. Turn off the sound and the vibration of your phone.",
-        "ru": "Заметьте, где выходы, чтобы не оказаться в ловушке. Заприте дверь и загородите её мебелью. Отойдите от двери и окон и не выходите из укрытия, даже если дверь заперта. Не шумите. Выключите звук и вибрацию телефона."
+        "en": "Look for exits to avoid getting trapped. Lock and barricade the door if possible. Stay hidden away from doors and windows. Keep quiet. Disable phone sound and vibration.",
+        "ru": "Заметьте выходы, чтобы не оказаться в ловушке. По возможности заприте и забаррикадируйте дверь. Оставайтесь в укрытии вдали от дверей и окон. Не шумите. Отключите звук и вибрацию телефона."
       },
       "support": [
         {
@@ -104,6 +116,9 @@
           "source": "protectuk",
           "passage": "When it is safe to do so, tell the police"
         }
+      ],
+      "links": [
+        "silent-help"
       ]
     },
     {
@@ -144,8 +159,8 @@
     },
     {
       "text": {
-        "en": "Give first aid only when it is safe. For strong bleeding, use the card “Severe bleeding”.",
-        "ru": "Оказывайте первую помощь, только когда это безопасно. При сильном кровотечении откройте карточку «Сильное кровотечение»."
+        "en": "Help only when safe. Call an ambulance for an open chest wound or heavy bleeding. Do not cover an open chest wound. Press only on local bleeding there. If an object is stuck, press on either side, never on the object. Leave it in place. For other heavy bleeding, press firmly on the wound. Follow the dispatcher.",
+        "ru": "Помогайте, только если это безопасно. При открытой ране груди или сильном кровотечении вызовите скорую. Открытую рану груди не закрывайте. Прижимайте только отдельный кровоточащий участок. Если в ране застрял предмет, давите по обе стороны от него, не на сам предмет. Не извлекайте его. При другом сильном кровотечении крепко прижмите рану. Следуйте указаниям диспетчера."
       },
       "support": [
         {
@@ -155,8 +170,20 @@
         {
           "source": "rcuk",
           "passage": "Life-threatening bleeding"
+        },
+        {
+          "source": "cuts",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
         }
+      ],
+      "links": [
+        "severe-bleeding"
       ]
     }
-  ]
+  ],
+  "discreet": true
 }

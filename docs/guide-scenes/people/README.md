@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, all 186 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). The studies are in the gallery and not in the guide player.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 197 movement storyboards in 78 guides. The original 145 models and the additional groups below describe the design history. On 29 December 2026, all 195 linked models had a current source. Two more models share steps with a primary model. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,8 +15,8 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 mo
 | --- | ---: | ---: | ---: | ---: |
 | Hands and objects | 6 | 43 | 43 | 43 |
 | Body position and movement | 23 | 85 | 84 | 84 |
-| People together | 14 | 60 | 59 | 59 |
-| Total | 43 | 188 | 186 | 186 |
+| People together | 23 | 69 | 68 | 68 |
+| Total | 52 | 197 | 195 | 195 |
 
 Two storyboards have no model link. The step on consent in `after-sexual-assault/9` keeps the text first. The roll in `home-fire/8` still needs a separate check. For `fell-through-ice/2`, check the position of the caller on land and compare both paths in the water.
 
@@ -54,7 +54,7 @@ Open **Now → Tools → 3D examples**. Select **Care, search and personal safet
 | earthquake/6 | On a chair | Rotate behind the shoulders. Check both hands at the neck, the seat and both feet. |
 | earthquake/4 | In bed | Follow the turn and the two hands at the pillow seams. Check the head and neck from above. |
 | stuck-in-lift/6 | Inside the lift | Compare the jacket seam with the wall through one breath. The vents stay open. The model gives no air reading. |
-| older-fall/8 | Within reach | The hand reaches the alarm from the floor. There is no reply. Other branches need separate examples. |
+| older-fall/9 | Within reach | The hand reaches the alarm from the floor. There is no reply. Other branches need separate examples. |
 | assisted-evacuation/1 | Exit rehearsal | Check each foot at the threshold and count the people on the far side. |
 | assisted-evacuation/8 | Quiet corner | The two people keep pace. Follow the blanket on the forearms from the opening to the mat. |
 | pets/2 | Leaving with pets | Follow the lead from hand to collar. Locate both animals after the crossing. |
@@ -62,13 +62,11 @@ Open **Now → Tools → 3D examples**. Select **Care, search and personal safet
 
 ### First aid studies
 
-These models are for design review only. They do not show a complete procedure. Do not infer force, depth, frequency or success from the motion. The numbers below refer to guide steps. Consecutive rows can have different starting conditions.
+Each model shows only part of a procedure. Do not infer force, depth, frequency or success from the motion. The numbers below refer to guide steps. Consecutive rows can have different starting conditions.
 
 | Guide and step | Model | What to inspect |
 | --- | --- | --- |
-| cpr-adult/1 | [Adult](../../../Luchina/Features/Visualizations/AdultAidStudies.swift) | The helper looks around before leaning towards the adult. The model gives no reply. |
-| cpr-adult/4 | Two hands | The lower hand reaches the marker on the training torso first. Check from above that the fingers interlock only after the hands meet. |
-| cpr-adult/5 | Chest return | Start in the last pose of step 4. The hands stay in contact with the insert. Follow the pointers down and back to the fixed lines. |
+| cpr-adult | [Adult CPR](../../../Luchina/Features/Visualizations/CPRPoses.swift) | Twelve scenes with complete people. Check each contact from the front, from the side and from above, also between two steps. The patient gives no reply. |
 | recovery-position/5 | [Two adults](../../../Luchina/Features/Visualizations/RecoveryStudies.swift) | The near elbow bends. Check the direction of the palm. The helper stays on both knees. |
 | recovery-position/6 | Cheek and knee | Follow the far hand across the body. Check the contact at the cheek while the far knee rises. |
 | recovery-position/7 | Turn | Both people start in the last pose of step 6. Check the hand at the cheek, the bent leg and the clearance between the two bodies. |
@@ -91,10 +89,59 @@ The three stages of the adult turn form one sequence for an adult with no respon
 
 Comparison on 2026-12-27 for the UK only. These checks do not give medical approval for any region.
 
-On 2026-12-29, we checked 16 studies against the English and Russian steps for adult CPR (3), child CPR (7), the recovery position (5) and severe bleeding (1). The pad locations moved to `cpr-child/12`. The supported turn after a serious injury moved to `recovery-position/9`. Keep these examples separate from the device selection and the usual turn without injury. The studies stay in Debug for review.
+On 2026-12-29, we checked 16 studies against the English and Russian steps for adult CPR (3), child CPR (7), the recovery position (5) and severe bleeding (1). The pad locations moved to `cpr-child/12`. The supported turn after a serious injury moved to `recovery-position/9`. Keep these examples separate from the device selection and the usual turn without injury.
 
 - Compare the adult models with the Resuscitation Council UK (RCUK) guidance for [adult life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines) and [first aid](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines). See also the St John Ambulance examples for [an adult](https://www.sja.org.uk/first-aid-advice/recovery-position/) and [a baby](https://www.sja.org.uk/first-aid-advice/baby-recovery-position/). Check limb supports and loose items against NHS guidance for [a leg](https://www.nhs.uk/conditions/broken-leg/) and [an arm or wrist](https://www.nhs.uk/conditions/broken-arm-or-wrist/).
 - The child and infant contacts follow the bundled guides and [RCUK paediatric guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines). Two details differ between official sources, and the cards keep RCUK. For `cpr-child/7`, RCUK uses the lower half of the sternum. The [NHS child CPR page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/) uses the lower third. For `choking-infant/4`, RCUK shows two thumbs with the hands around the chest. The [NHS choking page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/) shows two fingers.
+
+#### Adult CPR, 12 scenes
+
+Comparison on 2026-12-29 of the captions, the pictures and the movement with the sources below. The region is the UK. This is a check by two models. It is not a medical review.
+
+| Source | Date of the source | Used for |
+| --- | --- | --- |
+| [RCUK adult basic life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines) | 2025-10-27 | Safety, call, breathing, hands, depth, rate, breaths, AED |
+| [RCUK first aid](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines), sections "Cardiac arrest", "Choking in an adult" and "Recovery position" | 2025-10-27 | When to stop, no blind finger sweep |
+| [RCUK adult advanced life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines) | 2025-10-27 | Place of the left pad only |
+| [St John Ambulance, CPR](https://www.sja.org.uk/first-aid-advice/cpr/) | 2026-09-18 | Shake and question, call for help, head tilt, nose and mouth contact |
+| [St John Ambulance, defibrillator](https://www.sja.org.uk/first-aid-advice/how-to-use-a-defibrillator/) | 2026-09-18 | Clothes, wet chest, backing, warning before the shock, after a stop |
+
+The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read the same passages, captions and 58 pictures. Neither saw the answer of the other. After the corrections, both models did a second check of the new pictures and of the captions in all nine languages, again separately. Both also read version 1 of the card, which had the content code `dea0d6b0d60e7ab1`. Version 2 of the card, from 2026-12-30, adds the facts that only the scenes had. Its checks are in the [review record](../../../Luchina/Resources/Guides/Reviews/cpr-adult.json).
+
+| Step | Finding | Result from the source |
+| --- | --- | --- |
+| 1 | The helper only touched the shoulders. The caption said that the place is safe. | Corrected. The helper shakes the shoulders gently, asks loudly and shouts for help. The caption tells the reader to check the place. |
+| 2, 6, 7 | One hand covered the eyes and the nose. | Corrected. The palm is on the forehead. The captions say "gently". |
+| 2 | "Feel" and "normal breathing" were missing. | Corrected. |
+| 3 | Laboured breathing and panting were missing. | Corrected. |
+| 4, 5 | The hands looked too low. | Corrected. The contact moved 17 mm toward the head, onto the lower half of the breastbone. The caption names the heel of the second hand and the ribs. The depth of 5 to 6 cm comes from the guide. |
+| 6, 7 | The mouths did not make a seal. The end of the second breath was missing. | Corrected. The lips of the helper go around the mouth. The chest falls after each breath. |
+| 7 | A pause came before the compressions. The possible cause was missing. | Corrected. The hands go back at once. The caption about an object comes during the compressions. |
+| 8 | The hand covered both buttons. | Corrected. One finger is on the power button. |
+| 9 | The clothes, a wet chest and the backing of the pads were missing. The pads were not flat and the left pad was too far forward. | Corrected. The pads follow the skin. The left pad is below the armpit in the mid-axillary line. The captions name the side of the person. |
+| 10 | The device without a button came after the shock and looked like a second shock. The reason not to touch was missing. | Corrected. The device without a button comes first. |
+| 10 | A helper possibly touches the person. | Not confirmed. The smallest measured distance between a helper and the person is 10 cm, when the second helper reaches for the button. |
+| 11 | The caption did not say how long to continue. | Corrected. |
+| 1 | Second check: the caption shouted for help before it looked for a reply. | Corrected. |
+| 1 | Check of the card, 2026-12-30: any movement looked like a response. | Corrected. The caption asks for a movement on purpose. |
+| 10 to 12 | Check of the card, 2026-12-30: the captions gave a different signal to pause than the card, and the last caption did not say to watch the response. | Corrected in all nine languages. |
+| 8 | Check of the card, 2026-12-30: the first caption asked for a defibrillator also when it was already here. | Corrected in all nine languages. The caption has a condition. |
+| 3 | Check of the card, 2026-12-30: the caption could name slow breathing alone as a sign. | Corrected in eight languages. It names slow, laboured breathing together, as the Russian caption already did. |
+| 4, 5 | Second check: the fingers were not interlocked. | Corrected. |
+| 6 | Second check: St John Ambulance pinches the nose before the helper takes a breath. | Corrected. |
+| 9 to 11 | Second check: the pads had no cable. | Corrected. A cable goes from each pad to the device. |
+| 9 | Second check: "the left side" did not say whose side. | Corrected. |
+| 10 | Second check: the camera made the helpers look as if they touch the person. "The button" was not clear on a device with two buttons. | Corrected. The camera is higher and shows the space. The captions say "shock button". |
+| All | Second check: 34 translations were not exact or not natural, for example the Italian caption about when to stop. | Corrected. |
+| 12 | One sign of life must not be enough to stop. | Not changed. St John Ambulance asks for signs of life and normal breathing. RCUK names each sign as sufficient. The card uses RCUK. |
+| 12 | Exhaustion and the action after a stop were missing. | Corrected. |
+| 4 | St John Ambulance moves the person from a bed to the floor. | Not changed. RCUK advises against it and the card uses RCUK. |
+| 2, 6 | Add the limits of 10 seconds for the check and one second for a breath. | The card has both limits since version 2. The captions do not repeat them, because the text of the step is beside the scene. |
+| 1, 8 to 12 | The first caption stays for less than one second. | Not confirmed. The scene opens at rest and waits for the reader. |
+
+Known limits: the picture does not show the removal of the clothes and of the backing, the second helper already holds the device at the start of step 8, the phone is not in the later scenes, and the head of the helper hides the lips from the first camera position. The movement does not show the real force, depth or duration of a breath.
+
+The card has a change of helpers every one to two minutes in step 5, but the scene of step 5 has one helper. The approval of the owner is for version 1. Version 2 needs a new approval.
 
 ### Working together
 
@@ -118,7 +165,7 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | poisoning/2 | Compare the pauses in speech and the independent chest movement. The container stays aside. | Switch to no response with continued chest movement. |
 | sudden-confusion/6 | Watch the hand indicate the speaker and then the place. The other hand stays on the thigh. | Two short phrases. The house represents the location. |
 | heatstroke/8 | The fingers surround the handle as the fan turns. Keep the seated person in view. | Cooling and observation only. No time limit or outcome. |
-| eye-injury/1 | The wrists rest at the basin. The water continues while the helper raises a phone. | Switch to a phone on the counter with no helper. No call is made. |
+| eye-injury/2 | The wrists rest at the basin. The water continues while the helper raises a phone. | Switch to a phone on the counter with no helper. No call is made. |
 | hygiene-without-water/6 | Trace the adult's gaze to the child's sliding palms. Check both feet on the raised support. | Bottle away from the mouth. No quantity or duration. |
 | extreme-cold/4 | The forearms carry the infant towards the adult. The head and trunk move together. | Last resort in severe cold. The adult remains awake. |
 | infant-feeding/1 | Check the head and trunk on the forearms during a pause. The chair supports the adult. | Between feeds only. No feeding technique. |
@@ -171,7 +218,7 @@ In **Rest with support** and **Water level**, change the switch at a fixed point
 | power-line-down/10 | After landing | Follow the slides after landing. Both soles stay down. Only part of the route is shown. |
 | older-fall/5 | A pause after a fall | Only the mark moves. The model does not test for injury or show a decision to stand. |
 | older-fall/7 | From the floor to a support | Only for a person without injury who can get up. Follow the roll, then the transfer to palms, knees and fixed furniture. |
-| older-fall/7 | From one knee to the seat | Under the same conditions, check hand support, the planted foot and the final contact with the seat. |
+| older-fall/8 | From one knee to the seat | Under the same conditions, check hand support, the planted foot and the final contact with the seat. |
 | broken-bone/4 | Hip and groin | Check the hip and groin separately. The person does not stand or put weight on the injured leg. |
 | heart-attack/5 | Rest with support | Compare the back and foot supports on the floor and on the chair. No transfer is shown. |
 | car-in-snow/9 | Movement in the seat | Check knee clearance and the bend at the elbows. The feet rise in turn. The hips stay on the seat. |
@@ -311,7 +358,7 @@ Check the complete step, its sources and the applicable region before the merge.
 
 ### Verification
 
-[StudySources.json](../../../Luchina/Resources/StudySources.json) ties each model to one bundled version, content code and step. A replacement from a package cannot activate a model. A withdrawal, missing source or content change hides it. The public gallery and the guide player use a separate list of active examples.
+[StudySources.json](../../../Luchina/Resources/StudySources.json) ties each model to one bundled version, content code and step. A replacement from a package cannot activate a model. A withdrawal, missing source or content change hides it. The gallery and the guide use the same study sources. A regional replacement of a step omits its base model in the guide.
 
 The geometry tests cover [adult and limb contacts](../../../LuchinaTests/AdultAidStudyTests.swift), [pose continuity during the turn](../../../LuchinaTests/RecoveryStudyTests.swift), [child supports](../../../LuchinaTests/ChildStudyTests.swift) and [infant supports and finger motion](../../../LuchinaTests/InfantStudyTests.swift). They check model geometry only.
 

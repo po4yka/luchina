@@ -11,6 +11,7 @@ struct GuideBrowser: View {
 
     @Environment(\.appLocale) private var app
     @Environment(\.dynamicTypeSize) private var textSize
+    @State private var expanded: Set<SafetySection> = [.now]
     @State private var grouping = GuideGrouping.topic
     let page: Page
 
@@ -36,12 +37,18 @@ struct GuideBrowser: View {
             case .collection(.outdoors):
                 outdoorIndex(catalog)
             case let .outdoors(topic):
-                guides(topic.guides(in: catalog), label: topic.label(app))
+                // The same guide can also open from search or urgent access. Only this route uses a sheet.
+                let outdoors = topic.guides(in: catalog).map { original in
+                    var guide = original
+                    guide.openedFromOutdoors = true
+                    return guide
+                }
+                guides(outdoors, index: index, label: topic.label(app))
             case let .collection(group):
-                guides(index[group], label: group.label(app))
+                guides(index[group], index: index, label: group.label(app))
             }
         }
-        .discreetExit(page == .collection(.violence), identifier: "browse.quickClose")
+        .discreetExit(page == .collection(.violence) || page == .collection(.safety), identifier: "browse.quickClose")
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -89,9 +96,9 @@ struct GuideBrowser: View {
             }
             Section {
                 if selected == .topic, hasWeather { WeatherLink() }
-                ForEach(selected.groups.filter { $0 == .outdoors ? outdoorCount > 0 : !index[$0].isEmpty }) { group in
+                ForEach(selected.groups.filter { $0 == .outdoors ? outdoorCount > 0 : index.count(in: $0) > 0 }) { group in
                     let label = group.label(app)
-                    let count = group == .outdoors ? outdoorCount : index[group].count
+                    let count = group == .outdoors ? outdoorCount : index.count(in: group)
                     NavigationLink(value: Page.collection(group)) {
                         LabeledContent {
                             Text(count, format: .number).monospacedDigit()
@@ -136,7 +143,7 @@ struct GuideBrowser: View {
         }
     }
 
-    @ViewBuilder private func guides(_ cards: [Guide], label: (title: String, symbol: String)) -> some View {
+    @ViewBuilder private func guides(_ cards: [Guide], index: GuideTopics, label: (title: String, symbol: String)) -> some View {
         Section {
             rowTitle(label.title, symbol: label.symbol)
                 .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
@@ -145,10 +152,31 @@ struct GuideBrowser: View {
                 LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
             }
         }
-        if page == .collection(.safety), CoercionGuides.hasGuides(in: cards) {
-            Section { CoercionLink() }
-        }
-        if cards.isEmpty {
+        if page == .collection(.safety) {
+            if CoercionGuides.hasGuides(in: cards) {
+                Section { CoercionLink() }
+            }
+            ForEach(SafetySection.allCases) { section in
+                let guides = index.safetyGuides(in: section)
+                if !guides.isEmpty {
+                    Section {
+                        DisclosureGroup(isExpanded: Binding {
+                            expanded.contains(section)
+                        } set: { value in
+                            if value { expanded.insert(section) } else { expanded.remove(section) }
+                        }) {
+                            ForEach(guides) { GuideLink(guide: $0) }
+                        } label: {
+                            Text(section.title(app)).font(.headline)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(minHeight: 44)
+                                .accessibilityIdentifier("safety.\(section.id.rawValue)")
+                        }
+                    }
+                }
+            }
+            if index.count(in: .safety) == 0 { empty }
+        } else if cards.isEmpty {
             empty
         } else if page == .collection(.wash) {
             ForEach(WaterSection.allCases) { section in

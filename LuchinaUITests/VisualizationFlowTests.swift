@@ -16,6 +16,29 @@ import XCTest
         button.tap()
     }
 
+    /// The list of guides is too long to scroll to one guide.
+    private func openGuide(_ id: String, search query: String, file: StaticString = #filePath, line: UInt = #line) {
+        app.openTab(4, file: file, line: line)
+        let field = app.searchFields.firstMatch, card = app.descendants(matching: .any)["guide.\(id)"].firstMatch
+        XCTAssertTrue(app.reach(field), file: file, line: line)
+        field.tap()
+        field.typeText(query + "\n")
+        XCTAssertTrue(card.appears(), id, file: file, line: line)
+        // At large text sizes, a full swipe moves the first result from behind the tab bar to behind the search field.
+        for _ in 0 ..< 6 where card.frame.midY > app.frame.height * 0.7 { app.dragUp() }
+        card.tap()
+    }
+
+    /// The search can stop with the top of the model behind the bar. The model and the controls must fit on the screen together.
+    private func showTopOfModel() {
+        // The distance depends on where the search for the last control stopped.
+        for _ in 0 ..< 4 where !app.buttons["scene.viewpoint"].isHittable {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(
+                forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)),
+                withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
+    }
+
     private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
@@ -39,16 +62,23 @@ import XCTest
             let step = app.staticTexts["scene.step"].firstMatch
             if name == "height" {
                 XCTAssertEqual(step.label, "The phone points at the base of the tower.")
-                tap("scene.highlight")
-                XCTAssertTrue(app.buttons["scene.highlight"].wait(for: \.isSelected, toEqual: true, timeout: 3))
+                let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
+                tap("scene.viewpoint")
+                app.buttons["Highlight moving parts"].firstMatch.tap()
+                XCTAssertTrue(surface.wait(for: \.isSelected, toEqual: true, timeout: 3))
                 capture("height-highlight")
                 tap("scene.play")
                 XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
                 play.tap()
                 XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
-                tap("scene.in")
-                tap("scene.reset")
-                XCTAssertFalse(app.buttons["scene.highlight"].isSelected)
+                tap("scene.viewpoint")
+                app.buttons["Zoom in"].firstMatch.tap()
+                app.buttons["Reset view"].firstMatch.tap()
+                XCTAssertTrue(surface.wait(for: \.isSelected, toEqual: false, timeout: 3))
+                tap("scene.next")
+                XCTAssertTrue(step.wait(for: \.label, toEqual: "The phone points at the top of the tower.", timeout: 3))
+                tap("scene.previous")
+                XCTAssertTrue(step.wait(for: \.label, toEqual: "The phone points at the base of the tower.", timeout: 3))
             }
             slider.adjust(toNormalizedSliderPosition: 0.5)
             capture("\(name)-middle")
@@ -93,6 +123,8 @@ import XCTest
 
     #if DEBUG
     private func checkSource(_ position: String, file: StaticString = #filePath, line: UInt = #line) {
+        // A swipe from the middle of a small iPhone starts on the thumb of the slider, and then the page does not move.
+        app.dragUp()
         let source = app.staticTexts["scene.reviewSource"].firstMatch
         XCTAssertTrue(app.reach(source), file: file, line: line)
         XCTAssertTrue(source.label.components(separatedBy: "\n").first?.hasSuffix(" · " + position) == true,
@@ -103,6 +135,9 @@ import XCTest
         launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
+        // On a small iPhone, a full swipe moves this row from behind the tab bar to behind the navigation bar.
+        let row = app.buttons["scene.handStudies"]
+        for _ in 0 ..< 12 where !row.exists || row.frame.maxY > app.frame.height * 0.8 { app.dragUp() }
         tap("scene.handStudies")
         tap("scene.doorBackCheck")
         let slider = app.sliders["scene.progress"]
@@ -295,7 +330,11 @@ import XCTest
         let instruction = app.staticTexts["guide.instruction"].firstMatch
         XCTAssertTrue(instruction.appears())
         let first = instruction.label
-        tap("guide.study.navigationKit")
+        let entry = app.buttons["guide.study.navigationKit"]
+        XCTAssertTrue(app.reach(entry))
+        XCTAssertEqual(app.buttons.matching(identifier: "guide.study.navigationKit").count, 1)
+        XCTAssertFalse(app.buttons["scene.disclosure.navigationKit"].exists)
+        entry.tap()
         XCTAssertTrue(app.staticTexts["scene.previewNotice"].firstMatch.appears())
         let play = app.buttons["scene.play"].firstMatch
         XCTAssertTrue(app.reach(play))
@@ -312,21 +351,69 @@ import XCTest
         XCTAssertTrue(app.buttons["guide.study.navigationKit"].disappears())
     }
 
+    func testTwoModelsShareOneGuideStep() {
+        launch("en-GE")
+        app.openTab(4)
+        let search = app.searchFields.firstMatch
+        search.tap()
+        search.typeText("road crash\n")
+        tap("guide.road-crash")
+        let first = app.buttons["scene.disclosure.crashPerimeter"].firstMatch
+        let second = app.buttons["scene.disclosure.crashWarningLights"].firstMatch
+        XCTAssertTrue(app.reach(second))
+        XCTAssertFalse(app.buttons["scene.play"].exists)
+        XCTAssertTrue(first.isHittable)
+        first.tap()
+        let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
+        XCTAssertTrue(surface.wait(for: \.label, toEqual: "Approaching traffic", timeout: 8))
+        XCTAssertTrue(second.isHittable)
+        second.tap()
+        XCTAssertTrue(surface.wait(for: \.label, toEqual: "Hazard warning lights", timeout: 8))
+        let play = app.buttons["scene.play"]
+        XCTAssertTrue(app.reach(play))
+        XCTAssertEqual(play.label, "Play")
+        play.tap()
+        XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 4))
+        capture("guide-warning-lights")
+        XCTAssertTrue(app.descendants(matching: .any)["guide.call"].firstMatch.isHittable)
+        app.buttons["guide.next"].tap()
+        XCTAssertTrue(play.disappears())
+        XCTAssertTrue(app.reach(app.buttons["scene.disclosure.crashReport"]))
+        XCTAssertFalse(first.exists || second.exists)
+        app.buttons["guide.previous"].tap()
+        XCTAssertTrue(app.reach(second))
+        XCTAssertFalse(play.exists)
+    }
+
+    func testFirstAidModelBeforeSetup() {
+        launch("setup")
+        tap("public.urgent")
+        tap("guide.cpr-adult")
+        let button = app.buttons["scene.disclosure.adultResponse"].firstMatch
+        XCTAssertTrue(app.reach(button))
+        XCTAssertFalse(app.buttons["guide.study.adultResponse"].exists)
+        button.tap()
+        XCTAssertTrue(app.staticTexts["scene.medicalNotice"].firstMatch.appears())
+        XCTAssertTrue(app.reach(app.buttons["scene.play"]))
+        XCTAssertTrue(app.buttons["guide.next"].isHittable)
+        XCTAssertFalse(app.buttons["inventory.add"].exists)
+        capture("urgent-first-aid-model")
+        app.buttons["guide.next"].tap()
+        XCTAssertTrue(app.buttons["scene.play"].disappears())
+    }
+
     func testMeetingExampleStaysOnTheCurrentStep() {
         launch("ru-GE", large: true)
-        app.openTab(4)
-        // With large text, the list of all guides is too long to scroll.
-        app.searchFields.firstMatch.tap()
-        app.searchFields.firstMatch.typeText("место встречи\n")
-        tap("guide.meeting-point")
+        openGuide("meeting-point", search: "договориться о встрече")
         tap("scene.disclosure")
         tap("scene.play")
+        showTopOfModel()
         let next = app.buttons["guide.next"]
         XCTAssertTrue(next.isHittable)
         XCTAssertTrue(app.descendants(matching: .any)["guide.call"].firstMatch.isHittable)
-        let reset = app.buttons["scene.reset"]
-        XCTAssertTrue(reset.isHittable)
-        XCTAssertLessThanOrEqual(reset.frame.maxX, app.frame.maxX - 16)
+        let camera = app.buttons["scene.viewpoint"]
+        XCTAssertTrue(camera.isHittable)
+        XCTAssertLessThanOrEqual(camera.frame.maxX, app.frame.maxX - 16)
         capture("meeting-large")
         next.tap()
         XCTAssertTrue(app.buttons["scene.play"].disappears())
@@ -335,13 +422,12 @@ import XCTest
     }
 
     func testEachStepOpensItsOwnPausedModel() {
-        launch("en-GE")
-        app.openTab(4)
-        for (id, titles) in [
-            ("meeting-point", ["Meeting points", "Check-in time", "Plan copies"]),
-            ("share-status", ["Local status", "SMS draft", "Waiting for a reply"]),
+        for (id, query, titles) in [
+            ("meeting-point", "meeting point", ["Meeting points", "Check-in time", "Plan copies"]),
+            ("share-status", "share your status", ["Local status", "SMS draft", "Waiting for a reply"]),
         ] {
-            tap("guide.\(id)")
+            launch("en-GE")
+            openGuide(id, search: query)
             for title in titles {
                 let play = app.buttons["scene.play"]
                 XCTAssertTrue(app.buttons["scene.disclosure"].appears())
@@ -360,7 +446,7 @@ import XCTest
                     XCTAssertTrue(reply.shows("1"))
                     XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 3))
                     let description = app.staticTexts["scene.description"].firstMatch
-                    if !description.isHittable { app.swipeDown() }
+                    XCTAssertTrue(app.reach(description))
                     XCTAssertTrue(description.wait(for: \.label, toEqual: "A separate reply travels back to the sender.", timeout: 3))
                     capture("reply")
                 }
@@ -395,7 +481,10 @@ import XCTest
             let play = app.buttons["scene.play"]
             XCTAssertTrue(app.reach(play), locale)
             XCTAssertFalse(play.label.isEmpty, locale)
-            XCTAssertTrue(app.buttons["scene.reset"].isHittable, locale)
+            showTopOfModel()
+            XCTAssertTrue(app.buttons["scene.viewpoint"].isHittable, locale)
+            XCTAssertTrue(play.isHittable, locale)
+            XCTAssertLessThanOrEqual(app.buttons["scene.next"].frame.maxX, app.descendants(matching: .any)["scene.slow"].firstMatch.frame.minX, locale)
             XCTAssertTrue(app.sliders["scene.progress"].isHittable, locale)
             XCTAssertTrue(app.descendants(matching: .any)["scene.slow"].firstMatch.isHittable, locale)
             capture("controls-\(locale)")

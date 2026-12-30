@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8b14aa3cce5b9662",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8b14aa3cce5b9662",
+      "findings": [
+        {
+          "text": "Step 1. met: The card waits for explicit threats before directing the reader to seek an exit and create distance. Act when the situation appears to be getting worse, even before threats are made.",
+          "resolution": "Both languages now use escalating danger as the trigger to withdraw. No explicit threat is required."
+        },
+        {
+          "text": "Step 3. avon: Russian makes feeling afraid the trigger for disengaging and seeking help. Restore the broader English condition of feeling unsafe, which does not require fear.",
+          "resolution": "Both languages now use escalating danger as the trigger to withdraw. No explicit threat is required."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "04e899b1089b80e4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "04e899b1089b80e4",
+      "findings": []
+    }
+  ],
+  "content": "04e899b1089b80e4",
+  "decision": null
+}

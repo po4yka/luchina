@@ -113,14 +113,17 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertTrue(any("guide.related.tourniquet").appears())
             // A large text size can put the shortcut above the visible rows of the list.
             let jump = any("guide.jump.4")
+            // A partly visible shortcut can be hittable while its centre is under the bar.
+            let top = app.navigationBars.firstMatch.frame.maxY
             for _ in 0 ..< 8 {
-                if jump.exists && jump.isHittable { break }
+                if jump.exists && jump.isHittable && jump.frame.midY > top { break }
                 app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).press(
                     forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65)),
                     withVelocity: .slow, thenHoldForDuration: 0.1)
             }
-            XCTAssertTrue(jump.exists)
-            tap(jump)
+            XCTAssertTrue(jump.exists && jump.isHittable, locale)
+            XCTAssertGreaterThan(jump.frame.midY, top, locale)
+            jump.tap()
             XCTAssertTrue(app.navigationBars[russian ? "Шаг 4 из 8" : "Step 4 of 8"].appears())
             XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
             app.terminate()
@@ -147,6 +150,52 @@ final class SearchFlowTests: XCTestCase {
                 close.tap()
             }
             XCTAssertTrue(app.buttons["guide.next"].disappears())
+            app.terminate()
+        }
+    }
+
+    // A full swipe can take the row from behind the tab bar to above the visible list.
+    // Start the drag above the fixed guide controls, also on a small phone.
+    private func tapSafetyRow(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let element = any(id)
+        let bar = app.tabBars.firstMatch
+        let close = any("guide.quickClose")
+        for _ in 0 ..< 16 {
+            let bottom = close.exists ? close.frame.minY : bar.frame.minY
+            if element.exists, element.isHittable, element.frame.midY < bottom {
+                element.tap()
+                return
+            }
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.56))
+            start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.30)),
+                        withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
+        XCTFail("Cannot reach \(id)", file: file, line: line)
+    }
+
+    func testPersonalSafetyRoutes() {
+        for locale in ["en-GB", "ru-GE", "de-DE", "es-ES", "fr-FR", "it-IT", "ka-GE", "pl-PL", "uk-UA"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
+            app.openTab(4)
+            tapSafetyRow("guides.browse")
+            tapSafetyRow("browse.group.safety")
+            XCTAssertTrue(any("browse.quickClose").appears())
+            tapSafetyRow("guide.intruder-at-home")
+            XCTAssertTrue(any("guide.quickClose").appears())
+            tapSafetyRow("guide.jump.3")
+            let back = any("guide.previous")
+            XCTAssertTrue(back.appears(timeout: 8))
+            back.tap()
+            XCTAssertTrue(back.disappears(timeout: 8))
+            tapSafetyRow("guide.link.silent-help")
+            XCTAssertTrue(any("guide.quickClose").appears())
+            capture("Safety \(locale)")
+            tapSafetyRow("guide.return")
+            tapSafetyRow("guide.jump.3")
+            XCTAssertTrue(back.appears(timeout: 8))
+            XCTAssertTrue(any("guide.quickClose").appears())
+            tap(any("guide.quickClose"))
+            XCTAssertFalse(any("guide.instruction").exists)
             app.terminate()
         }
     }

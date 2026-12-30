@@ -1,5 +1,5 @@
 {
-  "content": "901e64a0162b7a4c",
+  "content": "4dcc6f3e1f9a86dd",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -3084,13 +3084,98 @@
           "resolution": "No change in this guide. The text belongs to the interface of all guides."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3f5c48cba2793b66",
+      "findings": [
+        {
+          "text": "Step 1. RU changes the condition for leaving: EN 'If there is a safe route' becomes 'Если путь свободен' (if the way is clear), so RU tells the user to go even when an unobstructed route is not safe. Use 'Если есть безопасный путь'. Source: met (personal safety is the most important thing).",
+          "resolution": "Both versions now require a safe route before leaving."
+        },
+        {
+          "text": "Step 2. EN and RU permit calling for help 'only if' it will not increase danger. The cited source gives the opposite default: scream loudly and keep it up to attract help. No available excerpt supports this restriction for a direct attack, and it may make a trapped person stay silent. Source: lmpd; qps is unavailable to confirm the condition.",
+          "resolution": "Ask for help in a direct attack. Keep quiet when hiding to avoid revealing the hiding place."
+        },
+        {
+          "text": "Step 5. The absolute instruction not to practise blows on another person, and the advice to rehearse without physical contact, are not supported by either cited excerpt. lmpd says nothing about training, and ifas covers only the danger of strangulation. This could steer users away from supervised training without evidence. Sources: lmpd, ifas.",
+          "resolution": "Removed the unsupported training rule. The instruction avoids neck pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3f5c48cba2793b66",
+      "findings": [
+        {
+          "text": "Step 1. met, lmpd: Russian says to leave if the route is clear, while English requires a safe route. Preserve the safety condition so an unobstructed but dangerous exit does not trigger departure.",
+          "resolution": "Both versions now require a safe route before leaving."
+        },
+        {
+          "text": "Step 4. met, lmpd: Both languages defer the emergency call until the victim reaches safety. The sources advise calling during the incident if possible, or at the first opportunity. Make clear that a safe opportunity to call need not wait until escape.",
+          "resolution": "Call when it is safe to do so even if escape is not yet possible."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a33cfd63817ff95c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a33cfd63817ff95c",
+      "findings": [
+        {
+          "text": "Step 2. Both languages tell the reader to shout before stating the exception for hiding. Make shouting conditional on not hiding so the reader does not reveal their position before reaching the warning (run).",
+          "resolution": "Hiding now has a separate instruction before any suggestion to shout."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1bce72984cefc3ce",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1bce72984cefc3ce",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4dcc6f3e1f9a86dd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4dcc6f3e1f9a86dd",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "901e64a0162b7a4c"
-  }
+  "decision": null
 }

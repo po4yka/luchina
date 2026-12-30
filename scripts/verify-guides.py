@@ -120,7 +120,8 @@ def check_references(guides, withdrawn=frozenset()):
             for link in links:
                 target, _, anchor = link.partition("#")
                 require(target in guides and target != name, f"{name} links to an unknown card or itself: {link}")
-                require(not guide.get("discreet") and not guides[target].get("discreet"),
+                # A format 1 link keeps quick close until the reader returns.
+                require(guide.get("format", 1) == 1 or not guide.get("discreet") and not guides[target].get("discreet"),
                         f"{name} has an invalid guide link to {target}")
                 require(not anchor or any(s.get("anchor") == anchor for s in guides[target]["steps"]),
                         f"{name}: missing step {link}")
