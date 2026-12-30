@@ -92,6 +92,27 @@ final class FireGuideFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["inventory.add"].exists)
     }
 
+    func testOvenModelOpensPausedFromTheLockedGuide() {
+        launch("en-GE")
+        openUrgent()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.becomesHittable(timeout: 5))
+        field.tap()
+        field.typeText("microwave\n")
+        XCTAssertTrue(app.keyboards.firstMatch.disappears())
+        tap("guide.oven-fire")
+        XCTAssertTrue(instruction.appears())
+        XCTAssertTrue(instruction.label.contains("Keep the appliance door shut"))
+        XCTAssertFalse(app.buttons["scene.play"].exists)
+        tap("scene.disclosure.ovenClosed")
+        let play = app.buttons["scene.play"].firstMatch
+        XCTAssertTrue(app.reach(play))
+        XCTAssertEqual(play.label, "Play")
+        let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
+        XCTAssertTrue(surface.wait(for: \.label, toEqual: "Closed oven door", timeout: 8))
+        XCTAssertTrue(app.descendants(matching: .any)["guide.call"].firstMatch.isHittable)
+    }
+
     func testFireSearchInEveryInterfaceLanguage() {
         for (locale, query, finish) in [
             ("en-001", "microwave", "Done"), ("ru-GE", "микроволновка", "Готово"),

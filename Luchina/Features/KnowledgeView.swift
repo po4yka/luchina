@@ -802,8 +802,9 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.related.\(other.id)")
                 }
-                if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
-                    VisualizationDisclosure(scene: scene, guideLanguage: true)
+                let models = VisualScene.guideScenes(for: guide, step: step, in: .bundled)
+                if !models.isEmpty {
+                    VisualizationDisclosure(guideScenes: models)
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {

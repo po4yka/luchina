@@ -100,42 +100,85 @@ import UIKit
             let open = Guide(document, language)
             #expect(open.steps.count == expected.count)
             for step in expected.indices {
-                #expect(VisualScene.guideScene(for: open, step: step, in: library) == expected[step])
+                #expect(VisualScene.guideScenes(for: open, step: step, in: library) == [expected[step]])
             }
-            #expect(VisualScene.guideScene(for: open, step: -1, in: library) == nil)
-            #expect(VisualScene.guideScene(for: open, step: expected.count, in: library) == nil)
+            #expect(VisualScene.guideScenes(for: open, step: -1, in: library).isEmpty)
+            #expect(VisualScene.guideScenes(for: open, step: expected.count, in: library).isEmpty)
         }
 
         var snapshot = Guide(document, .english)
         snapshot.version += 1
-        #expect(VisualScene.guideScene(for: snapshot, step: 0, in: library) == nil)
+        #expect(VisualScene.guideScenes(for: snapshot, step: 0, in: library).isEmpty)
         snapshot.version -= 1
         snapshot.bundledContent = nil
-        #expect(VisualScene.guideScene(for: snapshot, step: 0, in: library) == nil)
+        #expect(VisualScene.guideScenes(for: snapshot, step: 0, in: library).isEmpty)
         let changed = GuideLibrary(files: [id: data + Data([32])], withdrawals: list)
         let replacement = try #require(changed.guides.first)
-        #expect(VisualScene.guideScene(for: Guide(replacement, .english), step: 0, in: changed) == nil)
+        #expect(VisualScene.guideScenes(for: Guide(replacement, .english), step: 0, in: changed).isEmpty)
         let withdrawal = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(document.version)],"date":"2026-12-29","reason":"Test"}]}"#.utf8)
         let removed = GuideLibrary(files: files, withdrawals: withdrawal)
         #expect(removed.withdrawals.contains(id, document.version))
         for current in [changed, removed, GuideLibrary(files: files, withdrawals: Data())] {
             #expect(VisualScene.available(in: current) == VisualScene.examples)
             for step in expected.indices {
-                #expect(VisualScene.guideScene(for: Guide(document, .english), step: step, in: current) == nil)
+                #expect(VisualScene.guideScenes(for: Guide(document, .english), step: step, in: current).isEmpty)
             }
         }
     }
 
-    @Test func aSafetyGuideNeverShowsAModelInAStep() {
+    @Test func studiesStayOnTheirRegisteredSteps() throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let studies = VisualScene.studies(in: library)
+        struct Source: Decodable { let guide: String, step: Int }
+        let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
+        let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))
+        let grouped = Dictionary(grouping: studies) { sources[$0.id]?.guide ?? "" }
+        for language in AppLanguage.guideLanguages {
+            var found: [VisualScene] = []
+            for document in library.guides where document.medical {
+                let guide = Guide(document, language)
+                let registered = grouped[guide.id] ?? []
+                for index in guide.steps.indices {
+                    let expected = registered.filter { sources[$0.id]?.step == index + 1 }
+                    let models = VisualScene.guideScenes(for: guide, step: index, in: library)
+                    #expect(models == expected, "\(guide.id) step \(index + 1)")
+                    found += models
+                }
+            }
+            #expect(found.count == studies.count)
+            #expect(Set(found) == Set(studies))
+        }
         #expect(VisualScene.available(in: library) == VisualScene.examples +
                 [.meeting, .checkInTime, .planCopies, .localStatus, .messageDraft, .awaitReply])
-        for document in library.guides where document.medical {
-            let guide = Guide(document, .english)
-            #expect(guide.steps.indices.allSatisfy { VisualScene.guideScene(for: guide, step: $0, in: library) == nil })
-        }
         #expect(VisualScene.previews == [.backpack, .apartment, .filter, .hand, .body, .pair])
         #expect(Set(VisualScene.previews).isDisjoint(with: VisualScene.available(in: library)))
+    }
+
+    @Test func regionalAndReplacedStepsCannotShowTheOriginalStudy() throws {
+        let id = "earthquake"
+        let file = try #require(GuideLibrary.bundledFiles[id])
+        let files = [id: file]
+        let list = Data(#"{"format":1,"withdrawn":[]}"#.utf8)
+        let library = GuideLibrary(files: files, withdrawals: list)
+        let document = try #require(library.guides.first)
+        let regional = Guide(document, .russian, region: "GE")
+        #expect(regional.steps[0].isRegional)
+        #expect(VisualScene.guideScenes(for: regional, step: 0, in: library).isEmpty)
+        #expect(VisualScene.guideScenes(for: regional, step: 5, in: library) == [.seatedCover])
+        var open = Guide(document, .russian)
+        #expect(VisualScene.guideScenes(for: open, step: 0, in: library) == [.quakeDrop])
+        let changed = GuideLibrary(files: [id: file + Data([32])], withdrawals: list)
+        let update = try #require(changed.guides.first)
+        #expect(VisualScene.guideScenes(for: Guide(update, .russian), step: 0, in: changed).isEmpty)
+        let removed = Data(#"{"format":1,"withdrawn":[{"id":"earthquake","versions":[\#(document.version)],"date":"2026-12-30","reason":"Test"}]}"#.utf8)
+        for current in [changed, GuideLibrary(files: files, withdrawals: removed), GuideLibrary(files: files, withdrawals: Data())] {
+            #expect(VisualScene.guideScenes(for: open, step: 0, in: current).isEmpty)
+        }
+        open.version += 1
+        #expect(VisualScene.guideScenes(for: open, step: 0, in: library).isEmpty)
+        open.version -= 1
+        open.bundledContent = nil
+        #expect(VisualScene.guideScenes(for: open, step: 0, in: library).isEmpty)
     }
 
     // The app hides a study when its guide changes. The study returns after a new comparison renews its source.
@@ -381,7 +424,7 @@ import UIKit
                         let local = Guide(guide, language, region: region)
                         #expect(local.steps[step - 1].isRegional)
                         #expect(local.steps[step - 1].text == guide.render(variant.text, language))
-                        #expect(VisualScene.guideScene(for: local, step: step - 1, in: review) == nil)
+                        #expect(VisualScene.guideScenes(for: local, step: step - 1, in: review).isEmpty)
                     }
                 }
             }
