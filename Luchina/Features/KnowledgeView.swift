@@ -214,8 +214,13 @@ struct Guide: Identifiable {
 }
 
 extension Guide {
+    func needsOutageScope(at index: Int) -> Bool {
+        !actionFirst && (index == 0 || !steps[index].links.isEmpty) && Mode.blackout.guides.contains(id)
+    }
+
     func instruction(at index: Int) -> String {
         let action = steps[index].spoken
+        if needsOutageScope(at: index), let scope { return action + " " + scope }
         if discreet, !(actionFirst && index == 0), let scope { return action + " " + scope }
         guard !actionFirst, index == 0, let scope else { return action }
         return actionBeforeScope ? action + " " + scope : scope + " " + action
@@ -604,10 +609,8 @@ struct OpenGuide: Identifiable, Equatable {
     var spoken: String {
         let current = guide.steps[step]
         let text = current.spoken
-        if !guide.actionFirst, Mode.blackout.guides.contains(id), step == 0 || !current.links.isEmpty {
-            return [text, guide.scope].compactMap { $0 }.joined(separator: " ")
-        }
-        guard guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding" else { return guide.instruction(at: step) }
+        guard guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding",
+              !guide.needsOutageScope(at: step) else { return guide.instruction(at: step) }
         return [guide.scope, guide.steps[path.lowerBound].choice, text].compactMap { $0 }.joined(separator: " ")
     }
 

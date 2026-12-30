@@ -50,6 +50,9 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             for index in guide.steps.indices {
                 let speech = OpenGuide(guide: guide, step: index).spoken
                 #expect(speech == guide.instruction(at: index))
+                if index > 0, !guide.actionFirst, !guide.steps[index].links.isEmpty, Mode.blackout.guides.contains(id) {
+                    #expect(speech == guide.steps[index].spoken + " " + scope)
+                }
                 #expect(!speech.contains("{") && !speech.contains("СЛР") && !speech.contains("CPR"))
             }
             #expect(search.find(guide.title).prefix(3).contains { $0.id == id }, "\(guide.title)")
