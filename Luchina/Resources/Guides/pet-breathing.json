@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "pawprint.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "catcpr": {
       "title": "How to Perform CPR on a Cat",
@@ -97,6 +97,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "pulse": {
+      "title": "Pet first aid",
+      "publisher": "PDSA",
+      "region": "GB",
+      "checked": "2026-12-30",
+      "published": "2026-12-30",
+      "license": "Facts only, in our own words.",
+      "url": "https://www.pdsa.org.uk/media/4803/45716_pet-first-aid-a5-portrait_aw_hires_spreads.pdf#page=4"
     }
   },
   "values": {
@@ -182,8 +191,8 @@
   "steps": [
     {
       "text": {
-        "en": "Emergency vet now. Have someone call. If unresponsive check mouth, throat, breathing and heartbeat. Remove a visible, reachable object if safe. Never probe blindly. Neither breathing nor heartbeat confirmed within {assess} seconds? Start compressions now. Skip the obstruction screen. Choking on an object? Remove only a visible, reachable object if safe. No blind sweep. Only if an object blocks all airflow, use the next screen. If still breathing, keep calm and go now. Gasping or struggling to breathe is an emergency. Unconscious with a heartbeat but no breathing and airway clear? Open the airway, close the mouth and blow gently into the nose until the chest rises. If it does not rise, immediately check for obstruction. Once the chest rises give {rescue} breaths per minute. Go straight to rescue breathing instructions.",
-        "ru": "Срочно в ветклинику. Попросите позвонить. Нет реакции — проверьте пасть, горло, дыхание и сердцебиение. Уберите доступный видимый предмет, если безопасно. Не ищите вслепую. За {assess} секунд не обнаружили ни дыхания, ни сердцебиения? Начните надавливания, пропустите экран об инородном теле. Животное подавилось? Уберите только видимый доступный предмет, если безопасно. Не ищите вслепую. Следующий шаг — только если предмет полностью перекрыл воздух. Если дышит, обеспечьте покой и сразу везите к врачу. Судорожные вдохи и затруднённое дыхание требуют экстренной помощи. Животное без сознания, сердце бьётся, дыхания нет и путь свободен? Откройте дыхательные пути, закройте пасть и осторожно вдувайте воздух в нос до подъёма груди. Если грудь не поднимается, сразу проверьте проходимость. После подъёма груди делайте {rescue} вдохов в минуту. Перейдите сразу к искусственным вдохам."
+        "en": "Call an emergency vet now. No response? Check airway, breathing and heartbeat within {assess} seconds. Beware of bites. If unconscious and safe, gently pull the tongue forward. Remove only a visible, reachable object if safe. Never probe blindly. Check breathing and feel for a heartbeat where the elbow meets the ribs. Cannot confirm either breathing or a heartbeat? Start compressions now. Gasping or difficult breathing needs emergency care.",
+        "ru": "Срочно звоните в ветклинику. Нет реакции? За {assess} секунд проверьте дыхательные пути, дыхание и сердцебиение. Берегитесь укусов. Если животное без сознания и это безопасно, осторожно вытяните язык вперёд. Убирайте только видимый доступный предмет, если безопасно. Не ищите вслепую. Проверьте дыхание и приложите ладонь к груди у локтя, чтобы почувствовать сердцебиение. Не удаётся подтвердить ни дыхание, ни сердцебиение? Сразу начните надавливания. Судорожные вдохи или затруднённое дыхание требуют экстренной помощи."
       },
       "support": [
         {
@@ -229,13 +238,47 @@
         {
           "source": "dogchoke",
           "passage": "If the dog becomes unconscious"
+        },
+        {
+          "source": "pulse",
+          "passage": "Check for a heartbeat where the elbow meets the ribcage"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Neither breathing nor heartbeat confirmed — compressions",
+            "ru": "Не удалось подтвердить ни дыхание, ни сердцебиение — надавливания"
+          }
+        },
+        {
+          "step": 2,
+          "label": {
+            "en": "Choking — object blocks all air",
+            "ru": "Предмет полностью перекрыл воздух"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Heartbeat but no breathing, airway clear — rescue breaths",
+            "ru": "Сердце бьётся, дыхания нет, путь свободен — искусственные вдохи"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Breathing — emergency transport",
+            "ru": "Дышит — срочная перевозка"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Only for choking on an object with no airflow. Beware of bites. At every mouth check remove a visible, reachable object if safe. Never probe blindly. If consciousness is lost, interrupt the cycle immediately. Check breathing and heartbeat then and after every cycle. Suspect cardiac arrest? Start CPR now. Once on loss of consciousness, if not breathing but the heart beats, attempt {initial} gentle breaths. Seal the mouth and nose of a cat or small dog, or the nose of a larger dog. Watch for chest rise. If the object remains and spontaneous breathing has not returned, proceed even without chest rise. Hold a cat with its back to your chest or stand behind a dog. If you cannot lift a dog, give the thrusts with the dog on its side. Cover a fist with your other hand below the ribs. Give {thrusts} quick thrusts. Push up for a cat, in and up for a dog. Check the mouth. Still blocked? If safe, lift by the hips, head down, or lift a heavy dog’s hind legs. Check again. Only if still blocked, give {blows} sharp blows between the shoulder blades with your palm. While blocked repeat the thrusts, checks, lift and blows. Do not restart the initial breaths with each cycle. Stop maneuvers when the airway clears or breathing resumes. If breaths raise the chest but the animal still cannot breathe on its own and the heart beats, continue rescue breathing during transport. Go to the vet even after relief.",
-        "ru": "Только если животное подавилось предметом и воздух не проходит. Берегитесь укусов. При каждой проверке пасти уберите видимый доступный предмет, если безопасно. Не ищите вслепую. При потере сознания сразу прервите цикл. В этот момент и после каждого цикла проверяйте дыхание и сердцебиение. При подозрении на остановку сердца начните реанимацию. При потере сознания без дыхания, но с сердцебиением однократно сделайте {initial} попыток осторожно вдуть воздух. Обхватите губами пасть и нос кошки или маленькой собаки либо нос крупной собаки. Следите за подъёмом груди. Если предмет остался и самостоятельного дыхания нет, действуйте дальше, даже если грудь не поднялась. Прижмите кошку спиной к груди или встаньте позади собаки. Если собаку не поднять, делайте толчки, когда она лежит на боку. Под рёбрами накройте кулак другой рукой. Сделайте {thrusts} быстрых толчков. Кошке — вверх, собаке — внутрь и вверх. Проверьте пасть. Путь перекрыт? Если безопасно, поднимите за бёдра головой вниз, тяжёлой собаке приподнимите задние лапы. Проверьте снова. Только если предмет остался, нанесите ладонью {blows} резких ударов между лопатками. При закупорке повторяйте толчки, проверки, подъём и удары. Не начинайте каждый цикл с начальной серии вдохов. При освобождении дыхательных путей или возобновлении дыхания прекратите приёмы. Если грудь при вдохах поднимается, но самостоятельного дыхания нет и сердце бьётся, продолжайте искусственные вдохи при перевозке. Даже после облегчения езжайте к ветеринару."
+        "en": "Only for choking on an object with no airflow. Beware of bites. At every mouth check remove a visible, reachable object if safe. Never probe blindly. If consciousness is lost, interrupt the cycle immediately. Check breathing and heartbeat then and after every cycle. Suspect cardiac arrest? Start CPR now. Once on loss of consciousness, if not breathing but the heart beats, attempt {initial} gentle breaths. For these initial choking breaths, seal the mouth and nose of a cat or small dog, or the nose of a larger dog. Watch for chest rise. If the object remains and spontaneous breathing has not returned, proceed even without chest rise. Hold a cat with its back to your chest or stand behind a dog. If you cannot lift a dog, give the thrusts with the dog on its side. Cover a fist with your other hand below the ribs. Give {thrusts} quick thrusts. Push up for a cat, in and up for a dog. Check the mouth. Still blocked? If safe, lift by the hips, head down, or lift a heavy dog’s hind legs. Check again. Only if still blocked, give {blows} sharp blows between the shoulder blades with your palm. While blocked repeat the thrusts, checks, lift and blows. If unconscious with a heartbeat but still not breathing, continue rescue breaths between cycles and during transport. If the chest does not rise, recheck the airway immediately. Do not repeat the initial series each cycle. Stop maneuvers when the airway clears or breathing resumes. Immediately recheck breathing and heartbeat. Cannot confirm either breathing or a heartbeat? Start CPR now. Clear airway and heartbeat but no breathing? Start rescue breaths and continue during transport. Go to the vet even after relief.",
+        "ru": "Только если животное подавилось предметом и воздух не проходит. Берегитесь укусов. При каждой проверке пасти уберите видимый доступный предмет, если безопасно. Не ищите вслепую. При потере сознания сразу прервите цикл. В этот момент и после каждого цикла проверяйте дыхание и сердцебиение. При подозрении на остановку сердца начните реанимацию. При потере сознания без дыхания, но с сердцебиением однократно сделайте {initial} попыток осторожно вдуть воздух. Для этих первых вдохов при удушье обхватите губами пасть и нос кошки или маленькой собаки либо нос крупной собаки. Следите за подъёмом груди. Если предмет остался и самостоятельного дыхания нет, действуйте дальше, даже если грудь не поднялась. Прижмите кошку спиной к груди или встаньте позади собаки. Если собаку не поднять, делайте толчки, когда она лежит на боку. Под рёбрами накройте кулак другой рукой. Сделайте {thrusts} быстрых толчков. Кошке — вверх, собаке — внутрь и вверх. Проверьте пасть. Путь перекрыт? Если безопасно, поднимите за бёдра головой вниз, тяжёлой собаке приподнимите задние лапы. Проверьте снова. Только если предмет остался, нанесите ладонью {blows} резких ударов между лопатками. При закупорке повторяйте толчки, проверки, подъём и удары. Если животное без сознания, сердце бьётся, но дыхания нет, продолжайте искусственные вдохи между циклами и при перевозке. Если грудь не поднимается, сразу проверьте дыхательные пути. Не повторяйте начальную серию вдохов в каждом цикле. При освобождении дыхательных путей или возобновлении дыхания прекратите приёмы. Сразу проверьте дыхание и сердцебиение. Не удаётся подтвердить ни дыхание, ни сердцебиение? Сразу начните реанимацию. Путь свободен, сердце бьётся, но дыхания нет? Начните искусственные вдохи и продолжайте при перевозке. Даже после облегчения езжайте к ветеринару."
       },
       "support": [
         {
@@ -262,12 +305,35 @@
           "source": "vetnew",
           "passage": "Once the chest expands"
         }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Neither breathing nor heartbeat confirmed — compressions",
+            "ru": "Не удалось подтвердить ни дыхание, ни сердцебиение — надавливания"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Heartbeat but no breathing, airway clear — rescue breaths",
+            "ru": "Сердце бьётся, дыхания нет, путь свободен — искусственные вдохи"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Breathing — emergency transport",
+            "ru": "Дышит — срочная перевозка"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "Only for cardiac arrest. Use a firm surface. Lay a flat-chested or barrel-chested dog of any size on its back. Press with stacked hands over the highest point of the sternum. Lay other dogs and cats on one side. For any cat or a small dog that is neither flat-chested nor barrel-chested, wrap one hand around the chest at the level of the heart, near the sternum. Squeeze between the thumb on the upper side of the chest and the fingers underneath. For larger dogs use stacked hands over the widest part of a round chest or over the heart for a narrow deep chest. With both hands, press through the heel of the lower hand. Keep elbows straight and shoulders above hands. Give {compressions} compressions at {slow}–{fast} per minute, one-third to half the chest width. Allow full recoil each time. After these compressions give {breaths} breaths immediately as described next.",
-        "ru": "Только при остановке сердца. Нужна твёрдая поверхность. Собаку любого размера с плоской или бочкообразной грудью положите на спину. Давите одной ладонью поверх другой на самую высокую точку грудины. Остальных собак и кошек положите на бок. Кошке или маленькой собаке на боку, кроме собак с плоской или бочкообразной грудью, обхватите грудную клетку одной рукой у грудины на уровне сердца. Сжимайте грудную клетку между большим пальцем сверху и остальными пальцами снизу. У более крупных собак давите ладонью поверх другой в самом широком месте округлой груди или над сердцем при узкой глубокой груди. При работе двумя руками давите основанием нижней ладони. Локти прямые, плечи над руками. Сделайте {compressions} надавливаний с частотой {slow}–{fast} в минуту на глубину от трети до половины ширины груди. Каждый раз давайте груди полностью расправиться. Сразу после этих надавливаний сделайте {breaths} вдоха по инструкции на следующем экране."
+        "en": "Only for cardiac arrest. Use a firm surface. Lay a flat-chested or barrel-chested dog of any size on its back. Press with stacked hands over the highest point of the sternum. Lay other dogs and cats on one side. For any cat or a small dog that is neither flat-chested nor barrel-chested, wrap one hand around the chest at the level of the heart, near the sternum. Squeeze between the thumb on the upper side of the chest and the fingers underneath. For larger dogs use stacked hands over the widest part of a round chest or over the heart for a narrow deep chest. With both hands, press through the heel of the lower hand. Keep elbows straight and shoulders above hands. Give {compressions} compressions at {slow}–{fast} per minute, one-third to half the chest depth in the direction of compression. Allow full recoil each time. After these compressions give {breaths} breaths immediately as described next.",
+        "ru": "Только при остановке сердца. Нужна твёрдая поверхность. Собаку любого размера с плоской или бочкообразной грудью положите на спину. Давите одной ладонью поверх другой на самую высокую точку грудины. Остальных собак и кошек положите на бок. Кошке или маленькой собаке на боку, кроме собак с плоской или бочкообразной грудью, обхватите грудную клетку одной рукой у грудины на уровне сердца. Сжимайте грудную клетку между большим пальцем сверху и остальными пальцами снизу. У более крупных собак давите ладонью поверх другой в самом широком месте округлой груди или над сердцем при узкой глубокой груди. При работе двумя руками давите основанием нижней ладони. Локти прямые, плечи над руками. Сделайте {compressions} надавливаний с частотой {slow}–{fast} в минуту на глубину от трети до половины размера грудной клетки по направлению нажатия. Каждый раз давайте груди полностью расправиться. Сразу после этих надавливаний сделайте {breaths} вдоха по инструкции на следующем экране."
       },
       "support": [
         {
@@ -294,8 +360,8 @@
     },
     {
       "text": {
-        "en": "After the compressions on the previous screen give {breaths} breaths. Close the mouth, extend the neck and seal your lips over the nose. Give each breath over {duration} second until the chest rises. If the chest fails to rise, promptly recheck the airway for an obstruction. For arrest alternate {compressions} compressions at {slow}–{fast} per minute with {breaths} breaths. Compress one-third to half the chest width and allow full recoil. If arrest continues, resume compressions immediately after the breaths. Briefly recheck breathing and heartbeat every {check} minutes. If there are two rescuers, switch roles at each check. Keep pauses as short as possible. Continue during arrest until a vet takes over. If only the heartbeat returns, switch to rescue breaths. Stop CPR if normal breathing and heartbeat return.",
-        "ru": "После надавливаний с предыдущего экрана сделайте {breaths} вдоха. Закройте пасть, выпрямите шею и обхватите нос губами. Вдувайте воздух до подъёма груди, по {duration} секунде на вдох. Если грудь не поднимается, быстро проверьте проходимость дыхательных путей. При остановке сердца чередуйте {compressions} надавливаний с частотой {slow}–{fast} в минуту и {breaths} вдоха. Глубина — от трети до половины ширины груди. Дайте груди полностью расправиться. Если сердце не бьётся, после вдохов сразу возобновите надавливания. Каждые {check} минуты кратко проверяйте дыхание и сердцебиение. Если помогаете вдвоём, меняйтесь ролями при каждой проверке. Сократите паузы до минимума. При продолжающейся остановке сердца действуйте до передачи ветеринару. Если вернулось только сердцебиение, перейдите к искусственным вдохам. При восстановлении нормального дыхания и сердцебиения прекратите реанимацию."
+        "en": "After the compressions on the previous screen give {breaths} breaths. Close the mouth, extend the neck and seal your lips over the nose. Give each breath over {duration} second until the chest rises. If the chest fails to rise, promptly recheck the airway for an obstruction. For arrest alternate {compressions} compressions at {slow}–{fast} per minute with {breaths} breaths. Compress one-third to half the chest depth in the direction of compression and allow full recoil. If arrest continues, resume compressions immediately after the breaths. Briefly recheck breathing and heartbeat every {check} minutes. If there are two rescuers, switch roles at each check. Keep pauses as short as possible. Continue during arrest until a vet takes over. If only the heartbeat returns, switch to rescue breaths. Stop CPR if normal breathing and heartbeat return.",
+        "ru": "После надавливаний с предыдущего экрана сделайте {breaths} вдоха. Закройте пасть, выпрямите шею и обхватите нос губами. Вдувайте воздух до подъёма груди, по {duration} секунде на вдох. Если грудь не поднимается, быстро проверьте проходимость дыхательных путей. При остановке сердца чередуйте {compressions} надавливаний с частотой {slow}–{fast} в минуту и {breaths} вдоха. Глубина — от трети до половины размера грудной клетки по направлению нажатия. Дайте груди полностью расправиться. Если сердце не бьётся, после вдохов сразу возобновите надавливания. Каждые {check} минуты кратко проверяйте дыхание и сердцебиение. Если помогаете вдвоём, меняйтесь ролями при каждой проверке. Сократите паузы до минимума. При продолжающейся остановке сердца действуйте до передачи ветеринару. Если вернулось только сердцебиение, перейдите к искусственным вдохам. При восстановлении нормального дыхания и сердцебиения прекратите реанимацию."
       },
       "support": [
         {
@@ -318,8 +384,8 @@
     },
     {
       "text": {
-        "en": "Rescue breaths for an unconscious animal that is not breathing. If a heartbeat stops or cannot be confirmed, start compressions immediately. With a heartbeat, check the airway. If the chest fails to rise, recheck for a blockage. If an object blocks all airflow, return to the obstruction instructions. Gently close the mouth, extend the neck to open the airway and seal your mouth over the nose. Blow gently until the chest rises. Once the chest rises, with a heartbeat give {rescue} breaths per minute until breathing returns or a vet takes over. Recheck the heartbeat regularly. If absent or uncertain start compressions immediately.",
-        "ru": "Искусственные вдохи животному без сознания и дыхания. Если сердцебиение прекратилось или его не удалось обнаружить, сразу начните надавливания. Если сердце бьётся, проверьте дыхательные пути. Если грудь не поднимается, снова проверьте проходимость. Если предмет полностью перекрыл воздух, вернитесь к шагу об инородном теле. Осторожно закройте пасть, выпрямите шею для прохождения воздуха и плотно обхватите нос губами. Осторожно вдувайте воздух до подъёма груди. После подъёма груди при наличии сердцебиения делайте {rescue} вдохов в минуту до восстановления дыхания или передачи ветеринару. Регулярно проверяйте сердцебиение. Если его нет или вы не уверены, сразу начните надавливания."
+        "en": "Rescue breaths for an unconscious animal that is not breathing. If a heartbeat stops or cannot be confirmed, start compressions immediately. With a heartbeat, beware of bites. If safe, gently pull the tongue forward and check the airway. For a clear airway, gently close the mouth, extend the neck and seal your lips over the nose. Blow gently until the chest rises. If it does not rise, immediately recheck for a blockage. If an object blocks all airflow, return to the obstruction instructions. Once the chest rises, with a heartbeat give {rescue} breaths per minute until breathing returns or a vet takes over. Recheck the heartbeat regularly. If absent or uncertain start compressions immediately.",
+        "ru": "Искусственные вдохи животному без сознания и дыхания. Если сердцебиение прекратилось или его не удалось обнаружить, сразу начните надавливания. Если сердце бьётся, берегитесь укусов. Если безопасно, осторожно вытяните язык вперёд и проверьте дыхательные пути. Если они свободны, осторожно закройте пасть, выпрямите шею и плотно обхватите нос губами. Осторожно вдувайте воздух до подъёма груди. Если грудь не поднимается, сразу проверьте проходимость. Если предмет полностью перекрыл воздух, вернитесь к шагу об инородном теле. После подъёма груди при наличии сердцебиения делайте {rescue} вдохов в минуту до восстановления дыхания или передачи ветеринару. Регулярно проверяйте сердцебиение. Если его нет или вы не уверены, сразу начните надавливания."
       },
       "support": [
         {
@@ -349,6 +415,10 @@
         {
           "source": "petcpr",
           "passage": "Recheck heartbeat and breathing"
+        },
+        {
+          "source": "vetkit",
+          "passage": "Pet resuscitation"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "content": "913f43af8eef50cd",
+  "content": "eeb106d9c3469a69",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -46,6 +46,56 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "913f43af8eef50cd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "913f43af8eef50cd",
+      "findings": [
+        {
+          "text": "Step 3: No urgent route if a child talks of self-harm or suicide or is in immediate danger; the week thresholds could delay help. Add immediate emergency or crisis help. The supplied CDC coping page does not cover this, so it needs a source.",
+          "resolution": "Immediate danger and threats of harm come first, before the time limits for persistent symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "510d6cd8f094ddcc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "510d6cd8f094ddcc",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): NIMH says to seek help immediately if the child's behavior is unsafe or they talk about harming themselves or others. Both versions omit unsafe behavior as an independent trigger. Add immediate help for unsafe behavior even without a verbal threat.",
+          "resolution": "Step 1 includes unsafe behaviour without a verbal threat."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "eeb106d9c3469a69",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "eeb106d9c3469a69",
       "findings": []
     }
   ],

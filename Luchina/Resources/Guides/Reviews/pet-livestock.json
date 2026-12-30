@@ -1,5 +1,5 @@
 {
-  "content": "b61a85ec1f889402",
+  "content": "229d19600a6add4c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -61,6 +61,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "b61a85ec1f889402",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "b61a85ec1f889402",
+      "findings": [
+        {
+          "text": "Step 3: Water storage has no duration; asking a vet for the daily amount does not say how many days to store. State at least the same 72 hours as for feed, in EN and RU.",
+          "resolution": "The county source gives the minimum for feed and hay only. Step 3 separates water planning from that limit and asks for both daily needs and duration."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "229d19600a6add4c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "229d19600a6add4c",
       "findings": []
     }
   ],

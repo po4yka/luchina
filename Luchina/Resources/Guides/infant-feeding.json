@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "waterbottle",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cup": {
       "title": "Cup Feeding Infants During Emergencies",
@@ -142,6 +142,15 @@
       "checked": "2026-12-29",
       "published": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "emergency": {
+      "title": "Prepare and Store Powdered Infant Formula in an Emergency",
+      "publisher": "US CDC",
+      "region": "US",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/powdered-infant-formula.html",
+      "checked": "2026-12-30",
+      "published": "2026-08-10",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -246,6 +255,12 @@
       "unit": "minute",
       "source": "clean",
       "quote": "Boil for 5 minutes."
+    },
+    "hands": {
+      "amount": 20,
+      "unit": "second",
+      "source": "clean",
+      "quote": "Wash your hands well with soap and water for 20 seconds."
     }
   },
   "title": {
@@ -263,8 +278,8 @@
   "steps": [
     {
       "text": {
-        "en": "Radiation release? Get inside and stay there. If you stayed inside with doors and windows closed, continue breastfeeding. Follow local washing instructions. If tap water use is prohibited, use a safe alternative. Follow local feeding advice. The rest of this step applies only after possible exposure outdoors. Remove contamination from yourself and the baby first. See “Radiation emergency”. Wipe supplies with a damp cloth. Use safe milk stored before exposure or safe formula on hand. No safe alternative? Wash hands, nipples and breasts with soap and warm water and continue breastfeeding. If you pause, express regularly and discard. Do not store milk expressed in the affected area. Resume when officials advise or after evacuation and decontamination.",
-        "ru": "Радиационная авария? Укройтесь в помещении и оставайтесь там. Если оставались внутри с закрытыми окнами и дверями, продолжайте кормить грудью. Следуйте местным указаниям о мытье. При запрете пользоваться водопроводной водой берите другую безопасную воду. Следуйте местным указаниям о кормлении. Дальше в этом шаге — только для тех, кто мог подвергнуться загрязнению на улице. Сначала удалите загрязнение с себя и ребёнка. См. «Радиационная опасность». Протрите принадлежности влажной тканью. Дайте безопасное молоко, запасённое до аварии, или безопасную смесь из своих запасов. Нет безопасной замены? Вымойте руки, соски и грудь тёплой водой с мылом и продолжайте кормить грудью. При перерыве регулярно сцеживайте и выливайте молоко. Не храните молоко, сцеженное в зоне загрязнения. Возобновите кормление по указанию служб или после эвакуации и удаления загрязнения."
+        "en": "Radiation release? Get inside and stay there. Follow local washing and feeding instructions. If tap water use is prohibited, use a safe alternative. Remove contamination from anyone exposed, including the baby, before holding or feeding the baby. See “Radiation emergency”. Wipe potentially contaminated feeding supplies and formula containers with a damp cloth before use. Let the powder container and lid dry completely before opening. If the breastfeeding parent stayed inside with doors and windows closed, continue breastfeeding. If the parent was outside during the release, use safe milk stored before exposure or safe formula on hand. No safe alternative? Wash hands, nipples and breasts with soap and warm water and continue breastfeeding. If you pause, express regularly and discard. Do not store milk expressed in the affected area. Resume when officials advise or after evacuation and decontamination.",
+        "ru": "Радиационная авария? Укройтесь в помещении и оставайтесь там. Следуйте местным указаниям о мытье и кормлении. При запрете пользоваться водопроводной водой берите другую безопасную воду. Прежде чем брать ребёнка на руки или кормить, удалите загрязнение со всех, кого оно затронуло, включая ребёнка. См. «Радиационная опасность». Перед использованием протрите влажной тканью принадлежности и упаковки смеси, если на них могло попасть загрязнение. Открывайте упаковку порошка только после полного высыхания упаковки и крышки. Если кормящая мать оставалась внутри с закрытыми окнами и дверями, продолжайте кормить грудью. Если она была на улице во время выброса, дайте безопасное молоко, запасённое до аварии, или безопасную смесь из своих запасов. Нет безопасной замены? Вымойте руки, соски и грудь тёплой водой с мылом и продолжайте кормить грудью. При перерыве регулярно сцеживайте и выливайте молоко. Не храните молоко, сцеженное в зоне загрязнения. Возобновите кормление по указанию служб или после эвакуации и удаления загрязнения."
       },
       "support": [
         {
@@ -278,6 +293,10 @@
         {
           "source": "cdcadvisory",
           "passage": "Do not use advisories"
+        },
+        {
+          "source": "clean",
+          "passage": "Cleaning the outside of the powder container and lid before opening"
         }
       ]
     },
@@ -386,8 +405,8 @@
     },
     {
       "text": {
-        "en": "Use a clean mixing container and the clean, dry scoop from this formula. Wash the scoop only if dirty and dry it fully. After each use, take feeding items and pump parts apart. Rinse first. Wash in a clean dedicated basin with soap and hot safe water. Scrub with a dedicated brush. Flush teat holes. Rinse with fresh safe water. For babies under {premature} months, born early or with weak immunity, sanitize at least daily and wash basin and brush after each use. During a boil notice sanitize all bottles. Otherwise, older healthy babies may not need daily sanitizing. To sanitize items suitable for boiling, cover separated parts with safe water. Boil for {sanitize} minutes. Remove with clean tongs. Rinse and air-dry basin and brush after each use. Wash at least every few days. Include them in sanitizing if suitable. Air-dry everything fully.",
-        "ru": "Берите чистую ёмкость для смеси и чистую сухую мерную ложку из этой упаковки. Ложку мойте только при загрязнении и полностью высушите. После каждого использования разберите посуду и молокоотсос. Ополосните. В отдельном чистом тазу вымойте горячей безопасной водой с мылом. Прочистите отдельной щёткой. Промойте отверстия в сосках. Ополосните свежей безопасной водой. Если младенцу меньше {premature} месяцев, он родился недоношенным или у него слабый иммунитет, обеззараживайте не реже раза в день, мойте таз и щётку после каждого использования. Если воду велено кипятить, обеззараживайте все бутылочки. Вне таких условий здоровым детям постарше ежедневное обеззараживание может не понадобиться. Если детали можно кипятить, полностью залейте их в разобранном виде безопасной водой. Кипятите {sanitize} минут. Достаньте чистыми щипцами. Таз и щётку каждый раз ополаскивайте и сушите на воздухе. Мойте не реже раза в несколько дней. Если материал позволяет, обеззараживайте вместе с посудой. Полностью высушите всё на воздухе."
+        "en": "Before taking equipment apart, wash hands with soap and safe water for {hands} seconds. Use a clean mixing container and the clean, dry scoop from this formula. Wash the scoop only if dirty and dry it fully. After each use, take feeding items and pump parts apart. Rinse first. Wash in a clean dedicated basin with soap and hot safe water. Scrub with a dedicated brush. Flush teat holes. Rinse with fresh safe water. For babies under {premature} months, born early or with weak immunity, sanitize at least daily and wash basin and brush after each use. During a boil notice sanitize all bottles. Otherwise, older healthy babies may not need daily sanitizing. To sanitize items suitable for boiling, cover separated parts with safe water. Boil for {sanitize} minutes. Remove with clean tongs. Rinse and air-dry basin and brush after each use. Wash at least every few days. Include them in sanitizing if suitable. Air-dry everything fully.",
+        "ru": "Перед разборкой принадлежностей мойте руки с мылом безопасной водой {hands} секунд. Берите чистую ёмкость для смеси и чистую сухую мерную ложку из этой упаковки. Ложку мойте только при загрязнении и полностью высушите. После каждого использования разберите посуду и молокоотсос. Ополосните. В отдельном чистом тазу вымойте горячей безопасной водой с мылом. Прочистите отдельной щёткой. Промойте отверстия в сосках. Ополосните свежей безопасной водой. Если младенцу меньше {premature} месяцев, он родился недоношенным или у него слабый иммунитет, обеззараживайте не реже раза в день, мойте таз и щётку после каждого использования. Если воду велено кипятить, обеззараживайте все бутылочки. Вне таких условий здоровым детям постарше ежедневное обеззараживание может не понадобиться. Если детали можно кипятить, полностью залейте их в разобранном виде безопасной водой. Кипятите {sanitize} минут. Достаньте чистыми щипцами. Таз и щётку каждый раз ополаскивайте и сушите на воздухе. Мойте не реже раза в несколько дней. Если материал позволяет, обеззараживайте вместе с посудой. Полностью высушите всё на воздухе."
       },
       "support": [
         {
@@ -425,6 +444,10 @@
         {
           "source": "clean",
           "passage": "How to sanitize by boiling"
+        },
+        {
+          "source": "clean",
+          "passage": "How to clean by hand"
         }
       ]
     },
@@ -450,8 +473,8 @@
     },
     {
       "text": {
-        "en": "Keep the refrigerator and freezer closed. Discard opened or prepared refrigerated formula if power is off for {off} hours or more, or the refrigerator is warmer than {cold} °C ({cold-f} °F). Discard opened formula even at that exact temperature after more than {warm} hours. If unsure, discard it.",
-        "ru": "Держите холодильник и морозильник закрытыми. Если электричества нет {off} часа или дольше либо в холодильнике теплее {cold} °C ({cold-f} °F), выбросьте вскрытую или приготовленную смесь из холодильника. Даже при точно такой температуре выбросьте вскрытую смесь, если она так хранилась дольше {warm} часов. Если сомневаетесь, выбросьте смесь."
+        "en": "Keep the refrigerator and freezer closed. Discard opened or prepared refrigerated formula if power is off for {off} hours or more, or the refrigerator is warmer than {cold} °C ({cold-f} °F). Discard opened formula even at that exact temperature after more than {warm} hours. If unsure, discard it. Apply these limits to the entire outage, even after the refrigerator cools again.",
+        "ru": "Держите холодильник и морозильник закрытыми. Если электричества нет {off} часа или дольше либо в холодильнике теплее {cold} °C ({cold-f} °F), выбросьте вскрытую или приготовленную смесь из холодильника. Даже при точно такой температуре выбросьте вскрытую смесь, если она так хранилась дольше {warm} часов. Если сомневаетесь, выбросьте смесь. Учитывайте длительность отключения и температуру за всё это время, даже если холодильник снова остыл."
       },
       "support": [
         {
@@ -468,14 +491,14 @@
         }
       ],
       "speech": {
-        "en": "Keep the refrigerator and freezer closed. Discard opened or prepared refrigerated formula if power is off for {off} hours or more, or the refrigerator is warmer than {cold} degrees Celsius ({cold-f} degrees Fahrenheit). Discard opened formula even at that exact temperature after more than {warm} hours. If unsure, discard it.",
-        "ru": "Держите холодильник и морозильник закрытыми. Если электричества нет {off} часа или дольше либо в холодильнике теплее {cold} градуса Цельсия ({cold-f} градусов Фаренгейта), выбросьте вскрытую или приготовленную смесь из холодильника. Даже при точно такой температуре выбросьте вскрытую смесь, если она так хранилась дольше {warm} часов. Если сомневаетесь, выбросьте смесь."
+        "en": "Keep the refrigerator and freezer closed. Discard opened or prepared refrigerated formula if power is off for {off} hours or more, or the refrigerator is warmer than {cold} degrees Celsius ({cold-f} degrees Fahrenheit). Discard opened formula even at that exact temperature after more than {warm} hours. If unsure, discard it. Apply these limits to the entire outage, even after the refrigerator cools again.",
+        "ru": "Держите холодильник и морозильник закрытыми. Если электричества нет {off} часа или дольше либо в холодильнике теплее {cold} градуса Цельсия ({cold-f} градусов Фаренгейта), выбросьте вскрытую или приготовленную смесь из холодильника. Даже при точно такой температуре выбросьте вскрытую смесь, если она так хранилась дольше {warm} часов. Если сомневаетесь, выбросьте смесь. Учитывайте длительность отключения и температуру за всё это время, даже если холодильник снова остыл."
       }
     },
     {
       "text": {
-        "en": "Without refrigeration, prepare a fresh single feed each time. Refrigerate any untouched extra feed immediately or discard. Check the label and expiry date. Ready-to-feed liquid formula is safest among formulas. Add no water. Prefer sterile liquid formula especially after premature birth, with low birth weight or weak immunity. Use single servings without refrigeration. Cover and refrigerate unused opened liquid immediately or discard it. Discard leftovers after feeding.",
-        "ru": "Без холодильника готовьте свежую порцию на одно кормление. Нетронутый излишек сразу уберите в холодильник или вылейте. Проверьте инструкцию и срок годности. Из смесей безопаснее всего готовая жидкая. Воду в неё не добавляйте. Стерильная жидкая смесь особенно важна при недоношенности, низкой массе тела при рождении или слабом иммунитете. Без холодильника берите разовые порции. Сразу закройте и уберите неиспользованную жидкую смесь в холодильник или выбросьте. Остатки после кормления выбросьте."
+        "en": "Never use homemade formula. Without refrigeration, prepare a fresh single feed each time. Refrigerate any untouched extra feed immediately or discard. Check the label and expiry date. Ready-to-feed liquid formula is safest among formulas. Add no water. Prefer sterile liquid formula especially for babies under {premature} months, those born early or with low birth weight, or those with weak immunity. Use single servings without refrigeration. Cover and refrigerate unused opened liquid immediately or discard it. Discard leftovers after feeding.",
+        "ru": "Не используйте самодельные смеси. Без холодильника готовьте свежую порцию на одно кормление. Нетронутый излишек сразу уберите в холодильник или вылейте. Проверьте инструкцию и срок годности. Из смесей безопаснее всего готовая жидкая. Воду в неё не добавляйте. Стерильная жидкая смесь особенно важна для детей младше {premature} месяцев, при недоношенности, низкой массе тела при рождении или слабом иммунитете. Без холодильника берите разовые порции. Сразу закройте и уберите неиспользованную жидкую смесь в холодильник или выбросьте. Остатки после кормления выбросьте."
       },
       "support": [
         {
@@ -505,6 +528,14 @@
         {
           "source": "mix",
           "passage": "Prepare only enough for one feeding"
+        },
+        {
+          "source": "emergency",
+          "passage": "Do not make or feed your baby homemade infant formula"
+        },
+        {
+          "source": "emergency",
+          "passage": "Ready-to-feed formula for higher-risk infants"
         }
       ]
     },
@@ -542,8 +573,8 @@
     },
     {
       "text": {
-        "en": "Standard powder only. For heat-sensitive medical products consult your clinician and follow the product instructions instead. If sterile liquid formula is unavailable, use the hot-water method for these CDC risk groups: under {premature} months, born before {weeks} full weeks of pregnancy or weak immunity. For other babies skip the timer and follow the ordinary mixing instructions.",
-        "ru": "Только для обычного порошка. Для чувствительных к нагреву лечебных смесей проконсультируйтесь с врачом и следуйте специальной инструкции к продукту. Если стерильной жидкой смеси нет, используйте способ с горячей водой для групп риска CDC: возраст до {premature} месяцев, рождение до {weeks} полных недель беременности или слабый иммунитет. Для остальных младенцев пропустите таймер и перейдите к обычному смешиванию."
+        "en": "Standard powder only. For heat-sensitive medical products consult your clinician and follow the product instructions instead. If sterile liquid formula is unavailable, use the hot-water method for these CDC risk groups: under {premature} months, born before {weeks} full weeks of pregnancy or weak immunity. Check the water instructions next for every baby. Only the high-risk group needs the powder timer.",
+        "ru": "Только для обычного порошка. Для чувствительных к нагреву лечебных смесей проконсультируйтесь с врачом и следуйте специальной инструкции к продукту. Если стерильной жидкой смеси нет, используйте способ с горячей водой для групп риска CDC: возраст до {premature} месяцев, рождение до {weeks} полных недель беременности или слабый иммунитет. Прочтите следующий шаг о воде для любого ребёнка. Таймер для порошка нужен только в группе риска."
       },
       "support": [
         {
@@ -626,8 +657,8 @@
     },
     {
       "text": {
-        "en": "High-risk babies on standard powder only. Boil even safe water. Boiling only kills germs. Use the times above. Start this timer after boiling ends. Wait about {wait} minutes. Measure water first, then add powder, in the exact amounts on the label. Mix while the water is about {hot} °C. Swirl in a clean closed feeding bottle or a suitable clean food container with a lid. For cup feeding transfer to a clean disposable cup. Cool before feeding. Skip the next two mixing steps. Cannot boil? Use ready-to-feed formula.",
-        "ru": "Только для младенцев из группы риска на обычной порошковой смеси. Кипятите даже безопасную воду. Кипячение помогает только против микробов. Время указано выше. Запустите таймер после окончания кипячения. Подождите около {wait} минут. Сначала отмерьте воду, затем добавьте порошок, строго по инструкции на упаковке. Смешайте при температуре воды около {hot} °C. Перемешайте круговыми движениями в чистой закрытой бутылочке или чистой пищевой ёмкости с крышкой. Для кормления из чашки перелейте в чистую одноразовую чашку. Остудите смесь до кормления. Пропустите два следующих шага смешивания. Нельзя кипятить? Возьмите готовую жидкую смесь."
+        "en": "High-risk babies on standard powder only. Boil even safe water. Boiling only kills germs. Use the times above. Start this timer after boiling ends. Wait about {wait} minutes. Measure water first, then add powder, in the exact amounts on the label. Mix while the water is about {hot} °C. Swirl in a clean closed feeding bottle or a suitable clean food container with a lid. For cup feeding transfer to a clean disposable cup. Cool before feeding. Skip the next two mixing steps. Cannot boil? Use ready-to-feed formula. If no safe feed is available, ask a health worker or emergency responders for immediate feeding help. Never use homemade formula.",
+        "ru": "Только для младенцев из группы риска на обычной порошковой смеси. Кипятите даже безопасную воду. Кипячение помогает только против микробов. Время указано выше. Запустите таймер после окончания кипячения. Подождите около {wait} минут. Сначала отмерьте воду, затем добавьте порошок, строго по инструкции на упаковке. Смешайте при температуре воды около {hot} °C. Перемешайте круговыми движениями в чистой закрытой бутылочке или чистой пищевой ёмкости с крышкой. Для кормления из чашки перелейте в чистую одноразовую чашку. Остудите смесь до кормления. Пропустите два следующих шага смешивания. Нельзя кипятить? Возьмите готовую жидкую смесь. Если безопасного питания нет, срочно попросите медработника или спасателей помочь с кормлением. Не используйте самодельные смеси."
       },
       "support": [
         {
@@ -665,18 +696,26 @@
         {
           "source": "cup",
           "passage": "Using a clean disposable cup"
+        },
+        {
+          "source": "emergency",
+          "passage": "Do not make or feed your baby homemade infant formula"
+        },
+        {
+          "source": "radiation",
+          "passage": "If you do not have breast milk or formula milk"
         }
       ],
       "timer": "wait",
       "speech": {
-        "en": "High-risk babies on standard powder only. Boil even safe water. Boiling only kills germs. Use the times above. Start this timer after boiling ends. Wait about {wait} minutes. Measure water first, then add powder, in the exact amounts on the label. Mix while the water is about {hot} degrees Celsius. Swirl in a clean closed feeding bottle or a suitable clean food container with a lid. For cup feeding transfer to a clean disposable cup. Cool before feeding. Skip the next two mixing steps. Cannot boil? Use ready-to-feed formula.",
-        "ru": "Только для младенцев из группы риска на обычной порошковой смеси. Кипятите даже безопасную воду. Кипячение помогает только против микробов. Время указано выше. Запустите таймер после окончания кипячения. Подождите около {wait} минут. Сначала отмерьте воду, затем добавьте порошок, строго по инструкции на упаковке. Смешайте при температуре воды около {hot} градусов Цельсия. Перемешайте круговыми движениями в чистой закрытой бутылочке или чистой пищевой ёмкости с крышкой. Для кормления из чашки перелейте в чистую одноразовую чашку. Остудите смесь до кормления. Пропустите два следующих шага смешивания. Нельзя кипятить? Возьмите готовую жидкую смесь."
+        "en": "High-risk babies on standard powder only. Boil even safe water. Boiling only kills germs. Use the times above. Start this timer after boiling ends. Wait about {wait} minutes. Measure water first, then add powder, in the exact amounts on the label. Mix while the water is about {hot} degrees Celsius. Swirl in a clean closed feeding bottle or a suitable clean food container with a lid. For cup feeding transfer to a clean disposable cup. Cool before feeding. Skip the next two mixing steps. Cannot boil? Use ready-to-feed formula. If no safe feed is available, ask a health worker or emergency responders for immediate feeding help. Never use homemade formula.",
+        "ru": "Только для младенцев из группы риска на обычной порошковой смеси. Кипятите даже безопасную воду. Кипячение помогает только против микробов. Время указано выше. Запустите таймер после окончания кипячения. Подождите около {wait} минут. Сначала отмерьте воду, затем добавьте порошок, строго по инструкции на упаковке. Смешайте при температуре воды около {hot} градусов Цельсия. Перемешайте круговыми движениями в чистой закрытой бутылочке или чистой пищевой ёмкости с крышкой. Для кормления из чашки перелейте в чистую одноразовую чашку. Остудите смесь до кормления. Пропустите два следующих шага смешивания. Нельзя кипятить? Возьмите готовую жидкую смесь. Если безопасного питания нет, срочно попросите медработника или спасателей помочь с кормлением. Не используйте самодельные смеси."
       }
     },
     {
       "text": {
-        "en": "Only for other babies on standard powder, cool boiled water to room temperature before mixing. If bottled or boiled water is unavailable, treat water only against germs and only if local officials allow it. Never override a do-not-drink or do-not-use notice. See the card “Make water safer”. Chemical contamination cannot be treated this way. Water treatment alone cannot replace the hot-water step for high-risk infants.",
-        "ru": "Только для других младенцев на обычной порошковой смеси. Перед смешиванием остудите кипячёную воду до комнатной температуры. Если нет ни бутилированной, ни кипячёной воды, обеззараживайте воду только от микробов и с разрешения местных служб. Запрет на питьё или использование воды остаётся в силе. Смотрите карточку «Как сделать воду безопаснее». При химическом загрязнении это не поможет. Обработка воды не заменяет приготовление порошковой смеси с горячей водой для младенцев из группы риска."
+        "en": "Only for other babies on standard powder, cool boiled water to room temperature before mixing. If bottled or boiled water is unavailable, treat water only against germs and only if local officials allow it. Never override a do-not-drink or do-not-use notice. See the card “Make water safer”. Chemical contamination cannot be treated this way. Water treatment alone cannot replace the hot-water step for high-risk infants. Follow a boil notice unless officials specifically allow another method.",
+        "ru": "Только для других младенцев на обычной порошковой смеси. Перед смешиванием остудите кипячёную воду до комнатной температуры. Если нет ни бутилированной, ни кипячёной воды, обеззараживайте воду только от микробов и с разрешения местных служб. Запрет на питьё или использование воды остаётся в силе. Смотрите карточку «Как сделать воду безопаснее». При химическом загрязнении это не поможет. Обработка воды не заменяет приготовление порошковой смеси с горячей водой для младенцев из группы риска. Если воду велено кипятить, заменяйте кипячение другим способом только с прямого разрешения служб."
       },
       "support": [
         {

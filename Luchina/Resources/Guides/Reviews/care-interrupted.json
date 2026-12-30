@@ -1,5 +1,5 @@
 {
-  "content": "fc81577cc21698e7",
+  "content": "2fb4ee8a38193af5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -24,6 +24,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "fc81577cc21698e7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "fc81577cc21698e7",
+      "findings": [
+        {
+          "text": "Step 3: 'With permission' gives no route if the person cannot consent or communicate, so essential care instructions might be withheld. Say to share what is needed for their safety in that case.",
+          "resolution": "Step 3 directs urgent care information to responders without a general permission to share private details with others."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2fb4ee8a38193af5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2fb4ee8a38193af5",
       "findings": []
     }
   ],

@@ -59,6 +59,11 @@ struct Guide: Identifiable {
     var familyActionFirst: Bool { isFamily && urgency != .plan }
     var isAnimal: Bool { id == "pets" || id.hasPrefix("pet-") }
 
+    func showsEmergencyCall(at index: Int) -> Bool {
+        // In a building fire the first instruction is to get out and call the fire service.
+        !isAnimal || (index == 0 && (id == "pets" || id == "pet-evacuate"))
+    }
+
     func spokenStep(_ index: Int) -> String {
         let instruction = steps[index].speech ?? steps[index].text
         guard let scope, isFamily else { return instruction }
@@ -483,7 +488,7 @@ struct GuideView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn || place.selecting ? guide.title : app.text("Step \(position) of \(count)"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { if !guide.isAnimal { CallItem() } } }
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { if guide.showsEmergencyCall(at: step) { CallItem() } } }
         .onChange(of: step) {
             stopReading()
             if guide.steps[step].rhythm == nil { rhythm.stop() }
@@ -660,7 +665,7 @@ struct GuideView: View {
             }
             // The note at the top has a size limit. This one has the full text size and covers each call below.
             if guide.discreet { callNote }
-            if !guide.isAnimal { EmergencyCall() }
+            if guide.showsEmergencyCall(at: step) { EmergencyCall() }
             let suppliers = WaterSupplier.directory(region: app.region, guide: guide.id)
             if step == 0, !suppliers.isEmpty {
                 Section(app.text("Check your water supplier on your bill", table: "GuideBrowser")) {

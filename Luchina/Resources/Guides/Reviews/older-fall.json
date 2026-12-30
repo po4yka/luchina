@@ -1,5 +1,5 @@
 {
-  "content": "cb139f07ee3dc950",
+  "content": "a6adf8184d9fecb2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -496,6 +496,56 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "cb139f07ee3dc950",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cb139f07ee3dc950",
+      "findings": [
+        {
+          "text": "Step 10: the advice on keeping still, moving limbs and changing position every 30 minutes does not say it is for someone still on the floor waiting for help. Coming after the get-up steps, it is unclear who it applies to. Begin with 'While waiting on the floor for help' in EN and RU.",
+          "resolution": "Step 10 states that it applies on the floor while waiting for help."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cfd6cef9371d77f0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cfd6cef9371d77f0",
+      "findings": [
+        {
+          "text": "Step 3 (RU): «серьёзно пострадал» requires apparent serious injury, whereas Healthdirect’s Fractures warning calls for an ambulance when a fracture results from a major accident. Replace it with «попал в серьёзную аварию или стал участником другого серьёзного происшествия» to preserve the mechanism-based trigger.",
+          "resolution": "The Russian call trigger is the serious accident itself."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a6adf8184d9fecb2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a6adf8184d9fecb2",
       "findings": []
     }
   ],

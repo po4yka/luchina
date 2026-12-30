@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "pawprint.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "petcdc": {
       "title": "Be Prepared: Pet Safety in Emergencies",
@@ -25,6 +25,15 @@
       "published": "2026-09-03",
       "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "lost": {
+      "title": "Lost and Found Pets",
+      "publisher": "NYC Health",
+      "region": "US",
+      "url": "https://www.nyc.gov/site/doh/services/lost-and-found-pets.page",
+      "checked": "2026-12-30",
+      "published": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -71,13 +80,17 @@
     },
     {
       "text": {
-        "en": "Report the loss to the microchip registry and update your number. Prepare proof of ownership and vaccination. On reunion use a carrier or leash only if safe. Get trained help for a frightened or aggressive animal.",
-        "ru": "Сообщите о потере в реестр чипов и обновите свой номер. Подготовьте документы о владении и прививках. При встрече используйте переноску или поводок только если безопасно. Если животное испугано или агрессивно, попросите помощи у специалистов."
+        "en": "Report the loss to the microchip registry and update your number. Prepare proof of ownership and vaccination. When you find the pet, stay back and get trained help if the animal is fearful or aggressive or if handling is unsafe. Only if safe, secure the pet with a carrier or leash.",
+        "ru": "Сообщите о потере в реестр чипов и обновите свой номер. Подготовьте документы о владении и прививках. Когда найдёте питомца, держитесь на расстоянии и позовите специалистов, если животное напугано, агрессивно или к нему опасно подходить. Только если это безопасно, поместите питомца в переноску или возьмите на поводок."
       },
       "support": [
         {
           "source": "petcdc",
           "passage": "Identification and microchips"
+        },
+        {
+          "source": "lost",
+          "passage": "Do not handle or restrain a fearful or aggressive dog or cat"
         }
       ]
     }

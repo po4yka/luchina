@@ -1,5 +1,5 @@
 {
-  "content": "a93c0f871a3b8c29",
+  "content": "814625c84636f633",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -103,6 +103,43 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "a93c0f871a3b8c29",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a93c0f871a3b8c29",
+      "findings": [
+        {
+          "text": "Step 3: Yellow skin is omitted in both languages. The NHS under-5 page lists it as a sign of serious illness, and jaundice is particularly relevant to newborns. Add it with urgent medical assessment.",
+          "resolution": "Step 3 adds urgent assessment for yellow skin."
+        },
+        {
+          "text": "Step 3: A bulging or swollen soft spot is missing from the whole guide, although the NHS page lists it as a serious sign. Add it with urgent medical help.",
+          "resolution": "Step 3 includes a swollen or bulging fontanelle."
+        },
+        {
+          "text": "Step 4: 'Feels hot or cold' is buried in the vomiting step, and 'feels cold' gets only 'immediate help'. NHS advice is to call emergency services for a baby who feels cold. Move this to step 2 and make feeling cold a 'call now' sign.",
+          "resolution": "Step 2 already calls for cold or clammy skin. Step 4 no longer gives a different instruction for it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "814625c84636f633",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "814625c84636f633",
       "findings": []
     }
   ],

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "person.fill.questionmark",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "co": {
       "title": "Carbon monoxide poisoning",
@@ -118,8 +118,8 @@
     },
     {
       "text": {
-        "en": "Unresponsive and not breathing normally? Gasping is not normal. Call and start CPR. See “CPR for an adult” or “CPR for a child or an infant”. Poor or no response but normal breathing? Call, keep the airway clear, do not turn after trauma unless needed for the airway. Nothing by mouth if swallowing is unsafe. Without trauma, turn a person with poor or no response who breathes normally onto their side.",
-        "ru": "Нет реакции и нормального дыхания? Редкие судорожные вдохи не норма. Вызовите скорую и начните СЛР. См. «СЛР взрослому» или «СЛР ребёнку или младенцу». Нет реакции или она слабая при нормальном дыхании? Вызовите скорую, обеспечьте проходимость дыхательных путей. После травмы поворачивайте только для обеспечения дыхания. Если глотать небезопасно, ничего не давайте через рот. Если травмы нет, при слабой реакции или её отсутствии и нормальном дыхании поверните человека на бок."
+        "en": "Unresponsive and not breathing normally? Gasping is not normal. Call and start CPR. See “CPR for an adult” or “CPR for a child or an infant”. Poor or no response but normal breathing? Call, keep the airway clear, do not turn after trauma unless needed for the airway. Nothing by mouth if response is poor or absent or swallowing is unsafe. Without trauma, turn a person with poor or no response who breathes normally onto their side.",
+        "ru": "Нет реакции и нормального дыхания? Редкие судорожные вдохи не норма. Вызовите скорую и начните СЛР. См. «СЛР взрослому» или «СЛР ребёнку или младенцу». Нет реакции или она слабая при нормальном дыхании? Вызовите скорую, обеспечьте проходимость дыхательных путей. После травмы поворачивайте только для обеспечения дыхания. Если реакция слабая, её нет или глотать небезопасно, ничего не давайте через рот. Если травмы нет, при слабой реакции или её отсутствии и нормальном дыхании поверните человека на бок."
       },
       "support": [
         {
@@ -138,8 +138,8 @@
     },
     {
       "text": {
-        "en": "Look for a drooping face, weakness on one side, trouble speaking, sudden vision loss or loss of balance. Tell the dispatcher when the change started. See the card “Stroke”.",
-        "ru": "Проверьте, нет ли перекоса лица, слабости с одной стороны, нарушений речи, внезапной потери зрения или равновесия. Скажите диспетчеру, когда начались изменения. Откройте карточку «Инсульт»."
+        "en": "Look for a drooping face, weakness or numbness on one side, trouble speaking, sudden blurred vision or loss of sight or loss of balance. Tell the dispatcher when the change started. See the card “Stroke”.",
+        "ru": "Проверьте, нет ли перекоса лица, слабости или онемения с одной стороны, нарушений речи, внезапной нечёткости или потери зрения или равновесия. Скажите диспетчеру, когда начались изменения. Откройте карточку «Инсульт»."
       },
       "support": [
         {
@@ -170,8 +170,8 @@
     },
     {
       "text": {
-        "en": "Call an ambulance even if any stroke symptoms within the last {window} hours have stopped. Take the person’s medicines with you. Tell the team about recent head injuries or possible exposure to heat. For suspected heatstroke start cooling now with cool wet cloths and fanning. See “Heatstroke and heat exhaustion”.",
-        "ru": "Вызывайте скорую, даже если любые признаки инсульта за последние {window} часа уже прошли. Возьмите лекарства человека. Сообщите о недавних травмах головы и возможном перегреве. При подозрении на тепловой удар сразу охлаждайте влажной прохладной тканью и обмахивайте. См. «Тепловой удар и перегрев»."
+        "en": "Call an ambulance even if any stroke symptoms within the last {window} hours have stopped. If safe, bring their medicines with you to hospital. Never go back into possible carbon monoxide exposure. Tell the team about recent head injuries or possible exposure to heat. For suspected heatstroke move to a cool place, remove unnecessary clothing and start cooling now with cool wet cloths and fanning. See “Heatstroke and heat exhaustion”.",
+        "ru": "Вызывайте скорую, даже если любые признаки инсульта за последние {window} часа уже прошли. Если это безопасно, захватите с собой в больницу лекарства, которые принимает человек. Не возвращайтесь туда, где возможен угарный газ. Сообщите о недавних травмах головы и возможном перегреве. При подозрении на тепловой удар переместите человека в прохладное место, снимите лишнюю одежду и сразу охлаждайте влажной прохладной тканью и обмахивайте. См. «Тепловой удар и перегрев»."
       },
       "support": [
         {
@@ -193,6 +193,10 @@
         {
           "source": "nhsheat",
           "passage": "Signs of heatstroke"
+        },
+        {
+          "source": "co",
+          "passage": "Do not go back into the affected building"
         }
       ]
     },

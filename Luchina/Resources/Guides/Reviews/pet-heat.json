@@ -1,5 +1,5 @@
 {
-  "content": "4c51b9b666e612cf",
+  "content": "245fb89685035096",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -45,6 +45,39 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "4c51b9b666e612cf",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4c51b9b666e612cf",
+      "findings": [
+        {
+          "text": "Step 1 (RU): \"Внезапное падение\" suggests an accidental fall, not collapse. Say the animal becomes very weak, falls or cannot stand.",
+          "resolution": "The Russian text now describes sudden weakness or inability to stand."
+        },
+        {
+          "text": "Step 3 (RU): Grammar error \"об частом\". Use \"о частом\".",
+          "resolution": "The Russian preposition is corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "245fb89685035096",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "245fb89685035096",
       "findings": []
     }
   ],

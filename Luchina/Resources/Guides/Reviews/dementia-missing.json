@@ -1,5 +1,5 @@
 {
-  "content": "3931ee261de9a416",
+  "content": "ccce78444c92a5de",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -28,6 +28,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "3931ee261de9a416",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3931ee261de9a416",
+      "findings": [
+        {
+          "text": "Step 3: The US 15-minute search threshold conflicts with step 1's report without delay and could make users postpone calling. Remove the threshold, or state clearly that police and, if at risk, emergency calls must not wait for it.",
+          "resolution": "Step 3 now explicitly prohibits delaying either call. The local search threshold does not authorize waiting."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ccce78444c92a5de",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ccce78444c92a5de",
       "findings": []
     }
   ],

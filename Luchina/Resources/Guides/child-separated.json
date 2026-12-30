@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.2.and.child.holdinghands",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "lost": {
       "title": "The Personal Safety Guide",
@@ -34,6 +34,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {},
@@ -43,7 +52,7 @@
   },
   "scope": {
     "en": "For a child apart from their adult in a shop. Elsewhere see “I lost my parents”.",
-    "ru": "Для ребёнка, который потерялся в магазине. В другом месте см. «Я потерял родителей»."
+    "ru": "Для ребёнка, который потерялся в магазине. В другом месте см. «Не могу найти родителей»."
   },
   "terms": {
     "en": "lost parents child alone separated mum dad help",
@@ -52,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay in a safe spot in the shop. If in danger, call emergency services or ask someone to call. Do not go looking for your family. Do not leave with a stranger.",
-        "ru": "Останься в безопасном месте в магазине. Если тебе грозит опасность, вызови экстренную помощь или попроси кого-нибудь позвонить. Не уходи искать родных. Не уходи с незнакомцем."
+        "en": "Fire, smoke or evacuation? Leave with staff or other shoppers. Stay outside. Otherwise stay in a safe spot in the shop. In danger, call emergency services or ask someone to call. Do not go looking for your family or leave with a stranger.",
+        "ru": "Пожар, дым или эвакуация? Выходи с сотрудниками или другими покупателями. Не возвращайся внутрь. В остальных случаях оставайся в безопасном месте в магазине. Если тебе грозит опасность, вызови экстренную помощь или попроси кого-нибудь позвонить. Не уходи искать родных. Не уходи с незнакомцем."
       },
       "support": [
         {
@@ -63,6 +72,10 @@
         {
           "source": "ut",
           "passage": "What to do during the call"
+        },
+        {
+          "source": "escape",
+          "passage": "Get out and stay out"
         }
       ]
     },

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "pawprint.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "petcdc": {
       "title": "Be Prepared: Pet Safety in Emergencies",
@@ -25,6 +25,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -55,20 +64,24 @@
     },
     {
       "text": {
-        "en": "Check first for downed power lines, debris, wildlife and snakes. Keep pets away from other animals, damaged areas, floodwater and contaminated food.",
-        "ru": "Сначала проверьте, нет ли упавших проводов, обломков, диких животных и змей. Держите питомцев подальше от других животных, повреждённых мест, паводковой воды и загрязнённой еды."
+        "en": "Check first for downed power lines, debris, wildlife and snakes. Keep pets away from other animals, damaged areas, floodwater and contaminated food. Keep people and animals well away from fallen lines. Do not touch them. Report them to the power company.",
+        "ru": "Сначала проверьте, нет ли упавших проводов, обломков, диких животных и змей. Держите питомцев подальше от других животных, повреждённых мест, паводковой воды и загрязнённой еды. Не подпускайте людей и животных к упавшим проводам. Не трогайте их. Сообщите в электросетевую службу."
       },
       "support": [
         {
           "source": "petcdc",
           "passage": "After an emergency and disease prevention"
+        },
+        {
+          "source": "electric",
+          "passage": "Avoid and report fallen power lines"
         }
       ]
     },
     {
       "text": {
-        "en": "Handle a frightened animal carefully. If it appears sick or injured, call a vet. Report any bite to medical personnel immediately. Immediately wash bites and scratches with soap and water and seek medical care. See “Animal or human bite”.",
-        "ru": "Обращайтесь с испуганным животным осторожно. Если оно выглядит больным или раненым, позвоните ветеринару. О любом укусе сразу сообщите медикам. Сразу промойте укусы и царапины водой с мылом и обратитесь за медицинской помощью. См. «Укус животного или человека»."
+        "en": "Immediately wash bites and scratches with soap and water. Report any bite to medical staff at once and seek medical care for bites or scratches. See “Animal or human bite”. Handle a frightened animal carefully. If it appears sick or injured, call a vet.",
+        "ru": "Сразу промойте укусы и царапины водой с мылом. Немедленно сообщите медикам о любом укусе и обратитесь за медицинской помощью при укусах и царапинах. См. «Укус животного или человека». Обращайтесь с испуганным животным осторожно. Если оно выглядит больным или раненым, позвоните ветеринару."
       },
       "support": [
         {

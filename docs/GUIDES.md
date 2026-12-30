@@ -86,7 +86,7 @@ The family topic includes the guides for a missing child and a missing relative.
 
 To link to a related guide, put its exact title in curly double quotes in English and in « » in Russian. The app looks for a title in the current step and in the scope on the first step. A discreet guide has no outgoing links. A target must be in the current library. Keep the immediate action in the original guide in case the link is unavailable.
 
-For animal care, use the ID `pets` or the prefix `pet-`. Give the veterinary action in the text. A regional emergency number for people does not identify a veterinary service. A bite to a person still needs the human first aid guide.
+For animal care, use the ID `pets` or the prefix `pet-`. Give the veterinary action in the text. Hide the regional call button for veterinary care. Keep it on the first step of `pets` and `pet-evacuate`, where a person must call the fire service. In `pet-breathing`, keep the airway check before the links to compressions and rescue breaths. A bite to a person still needs the human first aid guide.
 
 ### Links and choices
 

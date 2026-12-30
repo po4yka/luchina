@@ -1,5 +1,5 @@
 {
-  "content": "8019e9fe63fe49bb",
+  "content": "7ec5ac344aec9100",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -57,6 +57,43 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "8019e9fe63fe49bb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "8019e9fe63fe49bb",
+      "findings": [
+        {
+          "text": "Step 1 (RU): \"Внезапное падение\" suggests an accidental fall, not collapse. Say the animal becomes very weak, falls or cannot stand.",
+          "resolution": "The Russian text names weakness or inability to stand."
+        },
+        {
+          "text": "Step 2: The 3-minute pressure instruction does not say that heavy bleeding needs pressure kept on during transport and that departure must not wait. Add this.",
+          "resolution": "Step 2 continues pressure while travelling and excludes waiting."
+        },
+        {
+          "text": "Step 3: A possible fracture, including after a car strike, gets only \"promptly\". The AVMA source calls for immediate veterinary care after first aid. Say to go to a vet now.",
+          "resolution": "Step 3 requires immediate veterinary attention."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7ec5ac344aec9100",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7ec5ac344aec9100",
       "findings": []
     }
   ],

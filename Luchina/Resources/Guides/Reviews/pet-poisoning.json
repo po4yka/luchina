@@ -1,5 +1,5 @@
 {
-  "content": "53694f23d2d6249a",
+  "content": "6ee6be1ebff645b8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -58,6 +58,85 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "53694f23d2d6249a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "53694f23d2d6249a",
+      "findings": [
+        {
+          "text": "Step 1: The scope includes inhaled poisons, but no step says to get the animal away from fumes, or not to enter a contaminated space if unsafe. Add this so the owner is not exposed and the animal's exposure does not continue.",
+          "resolution": "Step 1 protects the rescuer and specifies fresh air when safe."
+        },
+        {
+          "text": "Step 1 (RU): \"Внезапное падение\" suggests an accidental fall, not collapse. Say the animal suddenly becomes very weak, falls or cannot stand.",
+          "resolution": "The Russian text now describes sudden weakness or inability to stand."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1267bf7bf8865dd0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1267bf7bf8865dd0",
+      "findings": [
+        {
+          "text": "Step 1 (both languages): Removal from ongoing exposure is addressed only for fumes. Pet Poison Helpline, ‘Triaging a Potentially Poisoned Pet’, says to remove the pet from the affected area first to prevent further exposure. Stop further exposure immediately if safe, regardless of the exposure route.",
+          "resolution": "Step 1 first stops exposure by any route if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ddfeb1e71ddc01cd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ddfeb1e71ddc01cd",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Excessive bleeding is missing from the immediate emergency transport criteria. Pet Poison Helpline, “Triaging a Potentially Poisoned Pet,” explicitly requires immediate veterinary care for excessive bleeding. Add it to the emergency signs.",
+          "resolution": "Step 1 includes heavy bleeding as an emergency sign in both languages."
+        },
+        {
+          "text": "Step 1 (RU): “В ветклинику” loses the English requirement for emergency veterinary care. Cornell’s “Urgent Care” excludes collapse, respiratory distress and seizures from ordinary urgent care. Specify “в ветеринарную клинику неотложной помощи” to avoid misrouting.",
+          "resolution": "The Russian text now specifies an emergency veterinary clinic."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6ee6be1ebff645b8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6ee6be1ebff645b8",
       "findings": []
     }
   ],

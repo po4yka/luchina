@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "person.2.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "care": {
       "title": "Steps for Creating and Maintaining a Care Plan",
@@ -71,8 +71,8 @@
     },
     {
       "text": {
-        "en": "With permission give the helper the necessary care instructions and provider contacts. Agree on the next check and who will take over if the plan fails.",
-        "ru": "С согласия человека передайте помощнику нужные инструкции и контакты медиков. Договоритесь о следующей проверке и о замене, если план сорвётся."
+        "en": "With permission give the helper the necessary care instructions and provider contacts. Agree on the next check and who will take over if the plan fails. If they cannot communicate and safety is at risk, ask emergency responders for help. Explain only the immediate care needs.",
+        "ru": "С согласия человека передайте помощнику нужные инструкции и контакты медиков. Договоритесь о следующей проверке и о замене, если план сорвётся. Если человек не может общаться и ему грозит опасность, обратитесь к спасателям. Сообщите только о неотложных потребностях в уходе."
       },
       "support": [
         {
@@ -82,6 +82,10 @@
         {
           "source": "network",
           "passage": "Stay connected"
+        },
+        {
+          "source": "care",
+          "passage": "Care plan for emergencies"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "c39195b7aa7b9915",
+  "content": "8de9e403bf392939",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -112,6 +112,72 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "c39195b7aa7b9915",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c39195b7aa7b9915",
+      "findings": [
+        {
+          "text": "Step 1: Hypothermia signs omit drowsiness or unusual tiredness, clumsy or fumbling hands and cold skin. An older person who is not visibly shivering could be missed.",
+          "resolution": "Step 1 includes these additional signs."
+        },
+        {
+          "text": "Step 2: Heatstroke care omits moving the person to a cool place and removing excess clothing, and does not say the wet cloths should be cool. Add these while waiting for help.",
+          "resolution": "Step 2 gives the full cooling sequence."
+        },
+        {
+          "text": "Steps 1 and 5: After removing wet clothing, the steps omit covering the person with dry blankets or layers. 'Gently warm the trunk' gives no safe method, so users might apply direct strong heat.",
+          "resolution": "Steps 1 and 5 specify dry layers and exclude direct heat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ef0a40fbec51a298",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ef0a40fbec51a298",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): drowsiness, tiredness, clumsy hands and cold skin come after the hypothermia actions as a loose 'also' list, followed by 'Cover with dry blankets'. Drowsiness or tiredness in heat could be read as a reason to cover the person. Correction: put these signs in the cold-sign list, and keep blankets and no direct heat explicitly within the suspected-hypothermia actions.",
+          "resolution": "Step 1 puts the signs in the cold section and the blankets in the hypothermia response."
+        },
+        {
+          "text": "Step 1 (EN): 'After heat' and 'After cold' suggest watching only once exposure has ended; the RU says during heat and cold, and the danger applies during exposure. Correction: use 'In heat' and 'In cold'.",
+          "resolution": "Step 1 now includes the period of exposure."
+        },
+        {
+          "text": "Step 4 (EN/RU): 'drink more water' / «пейте больше воды» tells the helper to drink, not the older person being checked. Correction: tell the helper to encourage the older person to drink more without waiting for thirst, keeping the doctor-limit and water-pill exception.",
+          "resolution": "Step 4 asks the caregiver to encourage the person to drink and keeps the medical exceptions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "8de9e403bf392939",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "8de9e403bf392939",
       "findings": []
     }
   ],

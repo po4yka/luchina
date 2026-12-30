@@ -1,5 +1,5 @@
 {
-  "content": "69259b380b2ca4a7",
+  "content": "cd737e595a46edee",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -49,6 +49,60 @@
       "date": "2026-12-29",
       "version": 1,
       "content": "69259b380b2ca4a7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "69259b380b2ca4a7",
+      "findings": [
+        {
+          "text": "Step 1: 'Stay in the shop' has no exception for fire, smoke or an evacuation, so a child might stay inside a dangerous building. Say to get out with staff or other shoppers if there is a fire or an evacuation.",
+          "resolution": "Step 1 puts escape from fire, smoke or an evacuation before the safe waiting instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "43d167458ec56272",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "43d167458ec56272",
+      "findings": [
+        {
+          "text": "Step 1: The fire/evacuation branch never says to stay out. 'Do not go looking for your family' falls only under 'Otherwise', so a child could go back into the shop for them. The cited fire source says to get out and stay out. Correction, in both languages: leave at once, with staff or shoppers if they are nearby; do not go back inside for family.",
+          "resolution": "Step 1 says to stay outside and keeps the search warning on both paths."
+        },
+        {
+          "text": "Step 1 (RU): 'Если опасности нет' does not match EN 'Otherwise' (no fire, smoke or evacuation). It makes staying put conditional on there being no danger at all, then immediately addresses being in danger, which is contradictory and unclear for a child. Correction: use 'В остальных случаях'.",
+          "resolution": "The Russian alternative now matches the English one."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cd737e595a46edee",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cd737e595a46edee",
       "findings": []
     }
   ],

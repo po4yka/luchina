@@ -103,8 +103,10 @@ import UIKit
         #expect(library.withdrawals.contains("missing-child", 1))
         let corrected = try #require(library.guides.first { $0.id == "missing-child" })
         #expect(corrected.version > 1)
-        let locked = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
-        #expect(GuideSearch(app, library: locked).find("пропал ребёнок").first?.id == SearchTerms.call)
+        #expect(GuideSearch(app, library: library).find("пропал ребёнок").first?.id == corrected.id)
+        let recall = Data(#"{"format":1,"withdrawn":[{"id":"missing-child","versions":[1,\#(corrected.version)]}]}"#.utf8)
+        let revoked = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: recall)
+        #expect(GuideSearch(app, library: revoked).find("пропал ребёнок").first?.id == SearchTerms.call)
     }
 
     @Test func withdrawalRemovesTheLastItemAndUnknownPackagesRemainDiscoverable() {

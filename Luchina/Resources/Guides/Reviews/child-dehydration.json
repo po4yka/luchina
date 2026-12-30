@@ -1,5 +1,5 @@
 {
-  "content": "975c534f6b6b6743",
+  "content": "7b7b9c4ba2853883",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -606,6 +606,94 @@
       "date": "2026-12-29",
       "content": "975c534f6b6b6743",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "975c534f6b6b6743",
+      "findings": [
+        {
+          "text": "Step 3 (EN): 'either sign with fever or sudden severe head or belly pain' can be read as meaning that severe pain counts only alongside neck or light signs. Make sudden severe head or belly pain its own 'call now' item.",
+          "resolution": "Step 3 now has a separate call for severe pain."
+        },
+        {
+          "text": "Step 6: In a possible cholera case, this step says to start oral rehydration solution now but does not say to make it with safe water; that appears only in step 11. Add 'make with safe water, following the packet' here in both languages.",
+          "resolution": "Step 6 repeats the safe water and packet requirements before giving the solution."
+        },
+        {
+          "text": "Step 7: Rapid breathing or drowsiness is listed as only 'urgent help' beside dehydration signs. Step 4 and NHS 999 advice make these an emergency when dehydration signs are present. Say 'call the emergency number' for them, or remove them from this lower tier.",
+          "resolution": "Step 7 repeats the emergency escalation in step 4."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c21cadf77fd476e2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c21cadf77fd476e2",
+      "findings": [
+        {
+          "text": "Step 7 (EN/RU): Fast breathing without other recognised dehydration signs has no urgent action unless it is very fast or difficult. NHS Dehydration, Urgent advice, lists quick breathing independently. Advise urgent medical help for fast breathing alone and retain emergency escalation with dehydration.",
+          "resolution": "Step 7 adds urgent assessment for fast breathing alone and keeps the emergency response with dehydration."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "5edb65c9cab2e54d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "5edb65c9cab2e54d",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU). Red vomit is omitted unless recognized as blood. NHS under-5 guidance explicitly lists red, black or brown vomit. Include red vomit as an urgent warning and retain emergency escalation for blood.",
+          "resolution": "Step 3 includes red vomit with escalation for suspected blood."
+        },
+        {
+          "text": "Steps 4 and 7 (EN/RU). Drowsiness without other recognized dehydration signs has no explicit urgent assessment instruction. NHS Dehydration lists a child seeming drowsy independently under urgent advice. Add urgent assessment for drowsiness alone, retaining emergency escalation with dehydration.",
+          "resolution": "Step 7 now covers drowsiness alone."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7b7b9c4ba2853883",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7b7b9c4ba2853883",
+      "findings": [
+        {
+          "text": "Step 7 (EN and RU): says rapid breathing alone needs only urgent assessment. For under-5s this downgrades an emergency sign and conflicts with step 1. The NHS under-5 passage says to call 999 or go to A&E if the child is breathing very fast, with no dehydration needed. Correction: call emergency services now for very fast breathing, with or without dehydration signs.",
+          "resolution": "Step 1 requires an emergency call for very fast breathing without any other sign. Step 7 starts by excluding those emergencies. It follows NHS Dehydration for rapid breathing and escalates with dehydration signs."
+        }
+      ]
     }
   ],
   "decision": null

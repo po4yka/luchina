@@ -32,9 +32,9 @@ An exact match selects the same guide in the list, in question suggestions and i
 
 ### Children, older adults and pets
 
-The 30 new subjects have a search name in each interface language. The app checks those names separately. It uses separate indexes for their examples in English and Russian and for animal care. This keeps the terms of a new scenario from changing the weights for unrelated questions. A hidden guide can never supply an instruction. When a single word occurs in several instructions, the search also checks the titles and search terms. A word in the body alone cannot select a subject from several guides. The emergency call keeps its priority.
+The 30 new subjects have a search name in each interface language. The app checks those names separately. It uses separate indexes for their examples in English and Russian and for animal care. This keeps the terms of a new scenario from changing the weights for unrelated questions. For a complete title, keyword list or step copied from a guide, the index returns all exact matches in catalog order. It uses only the guides available in the selected language and region. A withdrawn version can never supply an instruction. When a single word occurs in several instructions, the search also checks the titles and search terms. A word in the body alone cannot select a subject from several guides. The emergency call keeps its priority.
 
-A question about a sick animal can find veterinary guides. If the guide is hidden, do not substitute a human emergency call or first aid for a person. A bite to a person and a question about an injured child still use the search for people. [Search tests](../LuchinaTests/SearchTests.swift) check the distinction with both the complete and the public catalog.
+A question about a sick animal can find veterinary guides. If the guide is hidden, do not substitute a human emergency call or first aid for a person. A bite to a person and a question about an injured child still use the search for people. [Search tests](../LuchinaTests/SearchTests.swift) check the distinction with the complete catalog and a catalog with only the app guides.
 
 ## Ranking
 

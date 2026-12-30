@@ -243,6 +243,7 @@ class GuideTests(unittest.TestCase):
             "household-diarrhoea": {"wash": wash, "wait": ("hour", cdc + "norovirus/prevention/index.html")},
             "hygiene-without-water": {"wash": wash, "alcohol": alcohol},
             "infant-feeding": {
+                "hands": ("second", cdc + "hygiene/about/clean-sanitize-store-infant-feeding-items.html"),
                 "sanitize": ("minute", cdc + "hygiene/about/clean-sanitize-store-infant-feeding-items.html"),
                 **altitude, "boil": ("minute", special), "boil-high": ("minute", special), "off": ("hour", special),
                 "wait": ("minute", formula), "premature": ("month", formula), "weeks": ("week", formula),

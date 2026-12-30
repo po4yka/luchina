@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "pawprint.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "vet": {
       "title": "First aid tips for pet owners",
@@ -34,6 +34,24 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "fumes": {
+      "title": "Household Hazards",
+      "publisher": "Merck Veterinary Manual",
+      "url": "https://www.merckvetmanual.com/special-pet-topics/poisoning/household-hazards",
+      "region": "US",
+      "checked": "2026-12-30",
+      "published": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "triage": {
+      "title": "Triaging a Potentially Poisoned Pet at Home",
+      "publisher": "Pet Poison Helpline",
+      "region": "US",
+      "url": "https://www.petpoisonhelpline.com/uncategorized/triaging-a-potentially-poisoned-pet-at-home/",
+      "checked": "2026-12-30",
+      "published": "2026-05-27",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -52,8 +70,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the label calls for flushing skin or eyes with water, start immediately if safe. Call a vet or animal poison service now. Collapse, impaired consciousness, trouble breathing or seizures? Go to the emergency vet immediately.",
-        "ru": "Если этикетка требует промыть кожу или глаза водой, сразу начните, если безопасно. Немедленно позвоните ветеринару или в ветеринарную токсикологическую службу. Внезапное падение, нарушение сознания, затруднённое дыхание или судороги? Сразу везите в ветклинику."
+        "en": "If safe, immediately move the pet away from the poison. Fumes? Stay out of contaminated areas. Move the animal to fresh air only if safe. If the label calls for flushing skin or eyes with water, start immediately if safe. Call a vet or animal poison service now. Collapse, impaired consciousness, heavy bleeding, trouble breathing or seizures? Go to the emergency vet immediately.",
+        "ru": "Если безопасно, сразу удалите животное от источника отравления. Опасные пары? Не входите в загрязнённую зону. Если это безопасно, вынесите животное на свежий воздух. Если этикетка требует промыть кожу или глаза водой, сразу начните, если безопасно. Немедленно позвоните ветеринару или в ветеринарную токсикологическую службу. Резкая слабость или невозможность стоять, нарушение сознания, сильное кровотечение, затруднённое дыхание или судороги? Сразу везите в ветеринарную клинику неотложной помощи."
       },
       "support": [
         {
@@ -67,6 +85,18 @@
         {
           "source": "vet",
           "passage": "Poisoning"
+        },
+        {
+          "source": "fumes",
+          "passage": "Animals exposed to fumes"
+        },
+        {
+          "source": "triage",
+          "passage": "Prevent further exposure"
+        },
+        {
+          "source": "triage",
+          "passage": "Signs that require immediate veterinary care"
         }
       ]
     },

@@ -193,18 +193,20 @@ Status on 28 December 2026: the phrasebook has 34 phrases in 22 languages. Model
 
 ### Children, older adults and pets
 
-29 December 2026. The [topic](../Luchina/App/GuideTopics.swift) now has **45 guides with 231 steps** in English and Russian. It includes the seven new family guides from the evacuation update and the guide for sudden confusion. We added 30 guides and revised the steps for fever, dehydration, infant feeding, falls and sudden confusion. We kept the current evacuation guides for pets and missing people. The first version of `missing-child` stays withdrawn.
+30 December 2026. The [topic](../Luchina/App/GuideTopics.swift) now has **46 guides with 234 steps** in English and Russian. It includes the seven new family guides from the evacuation update and the guides for sudden confusion and a child in a hot car. We added 30 guides and revised the steps for fever, dehydration, infant feeding, falls and sudden confusion. We also corrected the sequence of actions for missing people, evacuation, animal poisoning and breathing emergencies. The first version of `missing-child` stays withdrawn.
 
 | Group | Added | Total | New subjects |
 | --- | ---: | ---: | --- |
-| Children and infants | 11 | 17 | Danger signs, a sick newborn, a seizure with fever, a swallowed battery or magnet, cup feeding, expressed milk, safe sleep, separation, school pickup, distress and extra support |
+| Children and infants | 11 | 18 | Danger signs, a sick newborn, a seizure with fever, a swallowed battery or magnet, cup feeding, expressed milk, safe sleep, separation, school pickup, distress and extra support |
 | Older adults and people who need help | 8 | 11 | A fall when alone, fall prevention, a missing person with dementia, evacuation with dementia, interrupted care, medicine supply, accessible warnings and checks in heat or cold |
 | Pets and other animals | 11 | 12 | Poisoning, overheating, breathing and collapse, injuries, evacuation, a lost pet, shelter, supplies, small animals, livestock and return home |
 | Family contact | 0 | 5 | Family drills, separation, tracing, a missed check-in and a missing relative come from the evacuation and communication guides. |
 
-The app has search names in nine languages. It separates veterinary care from first aid for a person. The check of all 45 guides also covered the linked food and water guides. Only `missing-child` and `missing-relative` have model checks from two vendors for the current version. All 45 guides still need the owner’s decision. Keep them hidden. Check linked guides before approval.
+The app has search names in nine languages. It separates veterinary care from first aid for a person. The first step about a building fire in each of the two pet evacuation guides keeps the regional call button. The breathing guide for dogs and cats links directly to the action for each condition.
 
-All 108 steps of the 30 new guides have a design or a reason to keep the text first. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 14 existing studies in Debug. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
+We checked the content codes and review records of all 46 guides and the two linked guides `food-supply` and `safer-water`. Each current version has checks from two model vendors. The [records](../Luchina/Resources/Guides/Reviews) list the findings and their resolutions. These checks do not constitute a professional review or an owner decision. The app shows valid guides unless their version is withdrawn.
+
+All 108 steps of the 30 new guides have a design or a reason to keep the text first. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 14 existing studies. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
 
 ## 0.9 — Maps and travel
 

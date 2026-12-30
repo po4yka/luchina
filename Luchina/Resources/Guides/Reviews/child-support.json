@@ -1,5 +1,5 @@
 {
-  "content": "3d9742855f220026",
+  "content": "35a2249b7b6240af",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -36,6 +36,39 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "3d9742855f220026",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3d9742855f220026",
+      "findings": [
+        {
+          "text": "Title/scope, steps 1-2: 'Evacuate a child' suggests live evacuation, but the steps are advance planning (care-team meetings, practice). Label it as planning ahead so it does not delay leaving.",
+          "resolution": "Both titles now identify a plan."
+        },
+        {
+          "text": "Scope (RU): 'Если нужна медицинская помощь' means 'if medical help is needed', not a child with ongoing medical needs. Reword as a child with medical, mobility, sensory or communication needs.",
+          "resolution": "The Russian scope names ongoing needs and advance preparation."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "35a2249b7b6240af",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "35a2249b7b6240af",
       "findings": []
     }
   ],

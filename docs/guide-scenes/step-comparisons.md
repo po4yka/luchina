@@ -129,7 +129,7 @@ The following comparison uses the [source steps](../../Luchina/Resources/Guides)
 
 ## Revised family guides
 
-On 29 December 2026 we compared the actions with the revised steps. These steps differ from the unchanged steps above. The register uses the current guide codes. The comparison with `784545b` restores 12 studies in Debug. The two infant feeding studies stay available at new steps. All six public scenes stay available. This check covers the source and the step assignment. It does not approve a scene for release.
+On 30 December 2026 we checked these 14 studies again against the revised instructions. The register uses the current guide codes. The two infant feeding studies follow their actions to new steps. All six public scenes stay available. This comparison checks the sources and step assignments. It does not test playback on an iPhone.
 
 | Guide | Earlier step | Current step | Study |
 | --- | ---: | ---: | --- |

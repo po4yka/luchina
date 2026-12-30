@@ -1,5 +1,5 @@
 {
-  "content": "65be396f2d557580",
+  "content": "8f58350b4c89a6fa",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1239,6 +1239,126 @@
           "resolution": "Step 9 gives the single-feed and refrigeration rules before mixing."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "65be396f2d557580",
+      "findings": [
+        {
+          "text": "Step 1: The outdoor-exposure branch does not distinguish the breastfeeding parent's exposure from the baby's. If only the baby was outside, the advice could unnecessarily interrupt breastfeeding. Base the feeding decision on the parent's exposure and decontaminate anyone exposed.",
+          "resolution": "Step 1 distinguishes decontamination of the exposed person from precautions for the breastfeeding parent."
+        },
+        {
+          "text": "Step 6: Handwashing before preparation in step 3 does not cover cleaning after a feed. Wash hands with soap and safe water for 20 seconds before dismantling and cleaning feeding items.",
+          "resolution": "Step 6 adds the CDC handwashing time before taking equipment apart."
+        },
+        {
+          "text": "Step 8: The discard rule refers to current refrigerator conditions and can miss an earlier unsafe period after power returns. Apply the limits to the entire outage and temperature history, even if the refrigerator is cold again.",
+          "resolution": "Step 8 applies the limits to the entire outage."
+        },
+        {
+          "text": "Step 11: Telling other caregivers to proceed to ordinary mixing can bypass the water safety instructions on the next screen. Direct them through step 12 before skipping the high-risk timer.",
+          "resolution": "Step 11 sends everyone through the water instructions before the timer."
+        },
+        {
+          "text": "Step 13: The only fallback when boiling is impossible is ready-to-feed formula, which this branch already assumes is unavailable. If no safe feed is available, direct caregivers to seek immediate feeding assistance and warn against homemade formula.",
+          "resolution": "Step 13 asks for immediate feeding assistance and rules out homemade formula."
+        },
+        {
+          "text": "Step 14: The treatment fallback does not explicitly preserve a boil-water advisory. State that alternative treatment cannot replace required boiling unless local officials specifically authorize that alternative.",
+          "resolution": "Step 14 keeps the boil notice in force unless officials allow an alternative."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6bbc2bc4989b0946",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6bbc2bc4989b0946",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Wiping feeding supplies is conditional on outdoor exposure of the breastfeeding parent. Contaminated supplies can also expose formula-fed infants. Apply this precaution to potentially contaminated formula containers and feeding supplies before use, regardless of parental exposure (CDC Clinical Care, feeding supplies passage).",
+          "resolution": "Step 1 places cleaning before the branch for an exposed parent."
+        },
+        {
+          "text": "Step 13 (EN/RU): The warning against homemade formula appears only in the high-risk powder branch. Move it to step 9 so it applies to all infants. CDC Prepare and Store Powdered Infant Formula in an Emergency, line 68, warns that homemade formula can cause serious health problems.",
+          "resolution": "Step 9 now gives the warning before any formula choice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "83475ba1460ccef9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "83475ba1460ccef9",
+      "findings": [
+        {
+          "text": "Step 9 (EN and RU): The priority for sterile liquid formula names premature birth, low birth weight and weak immunity but omits babies under 2 months. The CDC emergency powdered-formula page says ready-to-feed formula is especially important for this age group, including term babies. Correction: add babies under 2 months to the priority group.",
+          "resolution": "Step 9 now includes all infants below the CDC age limit."
+        },
+        {
+          "text": "Step 1 (EN/RU discrepancy): RU says to remove contamination first, but EN gives no order and places this after the feeding instructions. CDC radiation guidance puts washing and clean clothes among the immediate steps, and warns that a contaminated caregiver can pass radioactive material while holding and feeding the baby. Correction: in EN, say to decontaminate first, before holding or feeding the baby, and align RU.",
+          "resolution": "Both languages put decontamination before handling and feeding the baby."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "19169a80a24bffb8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "19169a80a24bffb8",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Wiping powdered formula containers with a damp cloth omits the drying step, risking moisture contamination of the powder. Wait until the container and lid are completely dry before opening (CDC, How to Clean, Sanitize, and Store Infant Feeding Items, lines 52–53).",
+          "resolution": "Step 1 requires the powder container and lid to dry completely before opening."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "8f58350b4c89a6fa",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "8f58350b4c89a6fa",
+      "findings": []
     }
   ],
   "decision": null

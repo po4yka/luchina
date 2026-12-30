@@ -1,5 +1,5 @@
 {
-  "content": "f36bed1801140804",
+  "content": "ff5a5e66630a2e3e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -461,6 +461,131 @@
           "resolution": "Step 2 requires a heartbeat and breathing check after every cycle, including the cycle that clears the obstruction. Suspected arrest triggers CPR. For a clear airway with a heartbeat and absent breathing, steps 1 and 5 start ventilation and check for chest rise. The AVMA maintenance rate applies only after an effective breath. No earlier successful attempt is required."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f36bed1801140804",
+      "findings": [
+        {
+          "text": "Step 1: Triage, choking, CPR referral and rescue breathing are packed into one dense screen, which can delay action. Split it into short decision steps.",
+          "resolution": "The first screen now gives a short assessment and direct routes to separate action screens."
+        },
+        {
+          "text": "Step 1: \"Start compressions now\" and \"go straight to rescue breathing\" do not identify the destination screens. Compressions are on step 3 and rescue breaths on step 5. Name or link each target in EN and RU.",
+          "resolution": "The shortcuts name the actions and link to the obstruction, compression, rescue breathing and transport screens."
+        },
+        {
+          "text": "Steps 1, 3-5: The user must check for a heartbeat, but no step says where or how to feel for it. This can cause wrong or delayed CPR decisions. Add the method.",
+          "resolution": "Step 1 shows the heartbeat check at the elbow and ribcage, per PDSA."
+        },
+        {
+          "text": "Steps 1 and 5: Opening the airway omits gently pulling the tongue forward, which the AVMA source includes. Add it, with bite precautions.",
+          "resolution": "Steps 1 and 5 include gentle tongue movement for an unconscious animal if safe and warn about bites."
+        },
+        {
+          "text": "Step 3: Depth is given as a share of chest \"width\", including for dogs lying on their backs. There the relevant measure is front-to-back depth, so \"width\" may cause over-compression. Say depth of the chest in the direction of compression.",
+          "resolution": "Steps 3 and 4 measure depth in the direction of the push."
+        },
+        {
+          "text": "Step 5: It tells what to do if the chest does not rise before telling how to give the breath. Put head position, seal and breath first, then the chest-rise check.",
+          "resolution": "Step 5 gives the breath before the chest-rise check."
+        },
+        {
+          "text": "Steps 2, 4, 5: Step 2 seals mouth and nose for cats and small dogs, while steps 4 and 5 say to seal only the nose. Make the technique consistent with the species and size sources.",
+          "resolution": "The Red Cross choking instructions specify the size-dependent seal for the initial attempts only. Step 2 now labels that exception. Steps 4 and 5 follow the separate instructions for CPR and rescue breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c5ac9adda81ba1d7",
+      "findings": [
+        {
+          "text": "Step 1: The airway actions (pull tongue forward, remove a visible object) come after 'Start compressions now', and the compressions shortcut skips to step 3. An unresponsive animal may then get CPR without an airway check until a breath fails. The Red Cross ABC sequence, PDSA airway-then-breathing-then-circulation checks and the AVMA instruction to quickly check mouth and throat put the airway first. Correction: in both languages, place a quick, safe airway check before the breathing and heartbeat check and compressions, without delaying CPR.",
+          "resolution": "The initial assessment checks the airway before breathing and heartbeat. All three checks share one time limit."
+        },
+        {
+          "text": "Step 2: It says to stop maneuvers once the airway clears but does not say what to do if the animal is then still not breathing. The only continued-breathing instruction is conditional on breaths having raised the chest, and initial breaths are not repeated each cycle. The Red Cross dog choking passage says to start rescue breaths if the pet stops breathing and CPR if the heart stops. Correction: after clearing, immediately check breathing and heartbeat. With a heartbeat but no breathing, go to step 5. If the heartbeat is absent or uncertain, start CPR.",
+          "resolution": "After relief, the reader checks breathing and heartbeat again and has direct links to CPR and rescue breaths."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "c5ac9adda81ba1d7",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The instruction to start compressions precedes the airway check, so the compression shortcut can bypass it. The Red Cross dog and cat CPR passages require a quick check of airway, breathing and circulation before compressions. Move the airway check and safe removal of visible obstructions into the initial 15-second assessment before directing users to compressions.",
+          "resolution": "Step 1 now checks the airway within the initial assessment before the instruction to start compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "b2c9177b61125c62",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "b2c9177b61125c62",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU): for an unconscious, non-breathing animal with a heartbeat, breaths are attempted only once. The repeat cycle has only thrusts, checks, lifting and blows, and rescue breathing returns only once the airway is clear. This applies even if the initial breaths made the chest rise while the object remained. The Red Cross dog choking passage says to continue rescue breathing on the way to the veterinarian after the unconscious-animal breaths and thrusts. Correction: keep attempting rescue breaths between obstruction-removal cycles and during transport while the animal is not breathing, especially if the chest rises. Keep the obstruction checks and switch to CPR if cardiac arrest is suspected.",
+          "resolution": "Step 2 continues rescue breaths between cycles and during transport if the animal has a heartbeat but is not breathing. It distinguishes continued breathing support from repeating the initial series."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "74a7733701790c75",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "74a7733701790c75",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Requiring confirmed absence of breathing leaves no CPR instruction when both breathing and heartbeat are uncertain. Red Cross dog and cat CPR passages say to start compressions if breathing and heartbeat cannot be confirmed within 15 seconds. Include this condition in the text and compression shortcut.",
+          "resolution": "Both assessment steps and the compression shortcuts cover uncertainty about both breathing and heartbeat within the Red Cross time limit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ff5a5e66630a2e3e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ff5a5e66630a2e3e",
+      "findings": []
     }
   ],
   "decision": null

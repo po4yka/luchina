@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "car.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "heat": {
       "title": "Child Heatstroke Prevention",
@@ -54,7 +54,14 @@
       "license": "Facts only. No source text is reproduced."
     }
   },
-  "values": {},
+  "values": {
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    }
+  },
   "title": {
     "en": "Child locked in a hot car",
     "ru": "Ребёнок в закрытой машине на жаре"
@@ -86,8 +93,8 @@
     },
     {
       "text": {
-        "en": "If the child is in distress, get them out as quickly as safely possible. Follow the dispatcher’s instructions. Check response and normal breathing. If unresponsive and not breathing normally, start CPR immediately.",
-        "ru": "Если ребёнку плохо, как можно скорее безопасно извлеките его. Следуйте указаниям диспетчера. Проверьте реакцию и нормальное дыхание. Если ребёнок без сознания и не дышит нормально, сразу начните реанимацию."
+        "en": "Locked car? Tell the dispatcher and get help with entry immediately. Stay by the car, watch the child and report changes even if the child seems well. If the child is in distress, get them out as quickly as safely possible. Follow the dispatcher’s instructions. Check response. If unresponsive, open the airway and check breathing for no more than {check} seconds. Gasping is abnormal. If unresponsive and not breathing normally, start CPR immediately.",
+        "ru": "Машина заперта? Скажите диспетчеру и сразу позовите на помощь, чтобы открыть её. Оставайтесь рядом, следите за ребёнком и сообщайте об изменениях, даже если сначала он кажется здоровым. Если ребёнку плохо, как можно скорее безопасно извлеките его. Следуйте указаниям диспетчера. Проверьте реакцию. Если её нет, откройте дыхательные пути и проверяйте дыхание не дольше {check} секунд. Редкие судорожные вдохи не норма. Если ребёнок без сознания и не дышит нормально, сразу начните реанимацию."
       },
       "support": [
         {
@@ -101,6 +108,10 @@
         {
           "source": "pls",
           "passage": "Paediatric basic life support. Calling for help when alone"
+        },
+        {
+          "source": "pls",
+          "passage": "Airway opening and breathing check"
         }
       ],
       "links": [
@@ -109,8 +120,8 @@
     },
     {
       "text": {
-        "en": "If breathing normally, move the child to a cool place and start cooling promptly with cool water. Keep watching their breathing until help arrives.",
-        "ru": "При нормальном дыхании перенесите ребёнка в прохладу и сразу начните охлаждать прохладной водой. Следите за дыханием до прибытия помощи."
+        "en": "If responsive, even with rapid breathing, or if breathing normally, move the child to a cool place and start cooling promptly with cool water. Keep watching their breathing until help arrives. Unresponsive but breathing normally and no suspected trauma? Place on the side, keep the airway open and continue cooling. Start CPR if breathing stops or becomes abnormal.",
+        "ru": "Если ребёнок реагирует, даже при частом дыхании, или дышит нормально, перенесите ребёнка в прохладу и сразу начните охлаждать прохладной водой. Следите за дыханием до прибытия помощи. Нет реакции, но дыхание нормальное и нет подозрения на травму? Поверните ребёнка на бок, обеспечьте проходимость дыхательных путей и продолжайте охлаждать. Если нет реакции и нормального дыхания, начните СЛР."
       },
       "support": [
         {
@@ -124,6 +135,10 @@
         {
           "source": "heatcare",
           "passage": "Cooling while waiting for help"
+        },
+        {
+          "source": "pls",
+          "passage": "Unresponsive child who is breathing effectively"
         }
       ],
       "links": [

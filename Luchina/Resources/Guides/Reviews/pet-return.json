@@ -1,5 +1,5 @@
 {
-  "content": "75cac9ed927808ac",
+  "content": "1d635e676fd4b629",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -28,6 +28,56 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "75cac9ed927808ac",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "75cac9ed927808ac",
+      "findings": [
+        {
+          "text": "Step 2: Says to check for downed power lines but not what to do if one is found. Say to keep people and pets well away, not touch it, and report it.",
+          "resolution": "Step 2 gives the CDC precautions and reporting route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2eb2d5a71664fa70",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2eb2d5a71664fa70",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU: reporting a bite to medical personnel comes before washing it, which can delay first aid. The CDC evacuation-centre pet passage says to clean a bite or scratch with soap and water immediately, then talk to a healthcare provider. Put washing first, then reporting and seeking care.",
+          "resolution": "Step 3 starts with washing the wound and then tells the reader to report it and get medical care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1d635e676fd4b629",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1d635e676fd4b629",
       "findings": []
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "content": "a327f0eb729e2f3c",
+  "content": "674446c0eb8bed7d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -159,6 +159,98 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "a327f0eb729e2f3c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a327f0eb729e2f3c",
+      "findings": [
+        {
+          "text": "Step 1: Floppiness is missing from the warning signs in both languages, although the NHS under-5 page lists it as a sign of serious illness. Add unusual floppiness as a reason to get immediate help.",
+          "resolution": "Step 1 includes unusual floppiness with the urgent assessment in the NHS guidance."
+        },
+        {
+          "text": "Step 2: Yellow skin and peeling or blistering skin (not from chickenpox or sunburn) are omitted, although the NHS page lists them as signs of serious illness. Add them with urgent medical help.",
+          "resolution": "Step 2 includes the skin signs and the NHS exceptions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2603806924194edf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2603806924194edf",
+      "findings": [
+        {
+          "text": "Step 1 (RU): The wording requires both unusual lethargy and limp muscles. NHS under-5 guidance lists floppiness alone as a serious sign. Advise immediate help for unusual floppiness alone.",
+          "resolution": "Step 1 now treats floppiness alone as urgent."
+        },
+        {
+          "text": "Step 5 (EN/RU): The rash advice misses fever with a rash that still fades and has not worsened. NHS fever guidance calls for urgent advice for fever with a rash. Add this trigger while retaining emergency action for a non-fading rash.",
+          "resolution": "Step 5 includes fever with any rash and retains the emergency call for a rash that does not fade."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4be2324136bd9dcd",
+      "findings": [
+        {
+          "text": "Step 1 (RU): 'Если ребёнок внезапно обмяк' means the child suddenly went limp. It narrows the English 'unusual floppiness', so gradual or persisting floppiness may be dismissed. NHS 'Behaviour and movement changes' lists 'is floppy' with no sudden-onset condition. Correct to 'Если ребёнок необычно вялый или обмякший, немедленно обратитесь за медицинской помощью'.",
+          "resolution": "Step 1 no longer requires sudden onset."
+        },
+        {
+          "text": "Step 2 (RU): the clause 'сыпи, которая не бледнеет при нажатии, если кожа, губы или язык синие, серые, бледные или пятнистые' makes the emergency call for a non-fading rash appear to depend on abnormal skin colour. NHS 'Immediate action required' lists each as a separate reason to call. Correct to '…сыпи, которая не бледнеет при нажатии, а также если кожа, губы или язык синие, серые, бледные или пятнистые'.",
+          "resolution": "Step 2 makes the rash and skin colour independent triggers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4be2324136bd9dcd",
+      "findings": [
+        {
+          "text": "Step 1 (RU). «Внезапно обмяк» restricts the warning to sudden floppiness. NHS under-5 guidance lists «is floppy» without an onset restriction. Advise immediate help for unusual floppiness regardless of onset.",
+          "resolution": "The wording no longer requires sudden onset."
+        },
+        {
+          "text": "Step 5 (EN/RU). Red vomit is omitted unless recognized as blood. NHS under-5 guidance explicitly lists red, black or brown vomit. Include red vomit as an urgent warning and retain emergency escalation for blood.",
+          "resolution": "Step 5 now distinguishes red vomit from suspected blood."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "674446c0eb8bed7d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "674446c0eb8bed7d",
       "findings": []
     }
   ],

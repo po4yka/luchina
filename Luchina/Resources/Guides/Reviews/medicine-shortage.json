@@ -1,5 +1,5 @@
 {
-  "content": "2df118a34813be20",
+  "content": "a8d30c97687e48a6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -113,6 +113,56 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "2df118a34813be20",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2df118a34813be20",
+      "findings": [
+        {
+          "text": "Step 5: The refrigeration exception omits FDA's warning that the medicine may have lost potency. Users may rely on weakened insulin or similar. Say it may work less well, to watch its effect and to get medical advice.",
+          "resolution": "Step 5 adds the FDA warning about loss of potency, monitoring and medical advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "92a14e7eda19d98d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "92a14e7eda19d98d",
+      "findings": [
+        {
+          "text": "Step 4 (RU): «при угрозе жизни» suggests use is allowed only during a current threat to life. The FDA exception covers a medicine needed to treat a life-threatening condition, so a needed medicine could be wrongly discarded. Correction: say the medicine is needed to treat a life-threatening condition, keeping the other conditions.",
+          "resolution": "Step 4 refers to the condition the medicine treats."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a8d30c97687e48a6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a8d30c97687e48a6",
       "findings": []
     }
   ],

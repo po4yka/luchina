@@ -21,9 +21,9 @@ struct SearchTerms {
         groups.contains(.family) ? id : nil
     }).subtracting(["child-fever", "child-dehydration", "older-fall", "infant-feeding", "pets",
                     "sudden-confusion", "missing-child", "missing-relative", "family-drill", "family-separated",
-                    "family-tracing", "lost-child", "missed-check-in", "missing-vulnerable-adult", "school-reunification"])
+                    "family-tracing", "lost-child", "missed-check-in", "missing-vulnerable-adult", "school-reunification", "hot-car"])
 
-    /// The urgent subjects, also of the guides that wait for a review.
+    /// Include urgent subjects even if a version is withdrawn.
     static let urgent = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { $0.urgency == .immediate }
 
     static func join(_ id: String, _ languages: [AppLanguage], _ words: KeyPath<Words, String?>) -> String {
@@ -59,6 +59,9 @@ struct GuideSearch: Sendable {
 
     private let guides: [String: Guide]
     private let index: SearchIndex
+    // Keep exact matches for a copied title, keyword list or complete step. A step can belong
+    // to several guides. Only the catalog of the current language and region supplies entries.
+    private let verbatim: [String: [String]]
     private let scenarioNames: [String: String]
     private let topicIndex: SearchIndex
     private let specificIndex: SearchIndex
@@ -102,6 +105,12 @@ struct GuideSearch: Sendable {
             }
         }
         exact = aliases
+        var texts: [String: [String]] = [:]
+        for guide in guides where guide.id != SearchTerms.call {
+            let fields = Set([guide.title, guide.keywords] + guide.steps.map(\.text))
+            for field in fields where !field.isEmpty { texts[field, default: []].append(guide.id) }
+        }
+        verbatim = texts
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
         phrases = GuidePhrases.indexes[language]
@@ -268,6 +277,7 @@ struct GuideSearch: Sendable {
     }
 
     func find(_ text: String) -> [Guide] {
+        if let ids = verbatim[text] { return ids.compactMap { guides[$0] } }
         if let id = exact[Self.key(text)] { return [exactGuide(id)].compactMap(\.self) }
         if let id = scenarioNames[text.foldedForSearch] {
             if let guide = guides[id] { return [guide] }

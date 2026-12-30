@@ -1,5 +1,5 @@
 {
-  "content": "407c13e0030026b1",
+  "content": "457bd516766d37e4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -15,6 +15,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "407c13e0030026b1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "407c13e0030026b1",
+      "findings": [
+        {
+          "text": "Step 3: 'Say... where you are' (RU 'где вы находитесь') points to the caregiver's location. The person needs to be told where they themselves are. Use 'who you are and where they are'.",
+          "resolution": "Step 3 identifies the location of the person who needs support."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "457bd516766d37e4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "457bd516766d37e4",
       "findings": []
     }
   ],

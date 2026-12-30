@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.2.and.child.holdinghands",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "disaster": {
       "title": "Feeding Your Child Safely During a Disaster",
@@ -89,8 +89,8 @@
   "steps": [
     {
       "text": {
-        "en": "Keep refrigerator and freezer doors closed during an outage. If unsure whether the milk is safe, discard it. Ask shelter staff about cold storage and label the milk. An unopened fridge stays cold about {off} hours. Check for {cold-f} °F (about {cold} °C) or lower.",
-        "ru": "При отключении света не открывайте холодильник и морозильник без необходимости. При сомнениях в безопасности молока вылейте его. Спросите в убежище, где есть холодильник, и подпишите ёмкость. Закрытый холодильник держит холод около {off} часов. Проверьте, что внутри не выше {cold-f} °F (около {cold} °C)."
+        "en": "Before the refrigerator warms up, move milk to a cooler with frozen ice packs if available. Keep refrigerator and freezer doors closed during an outage. Ask shelter staff about cold storage and label the milk. An unopened fridge stays cold about {off} hours. Check for {cold-f} °F (about {cold} °C) or lower. After an outage or transport, refreeze milk only if ice crystals remain. If fully thawed but still cold, refrigerate and use within {chilled} hours of complete thawing. Discard if unsure.",
+        "ru": "Пока холодильник не нагрелся, по возможности переложите молоко в сумку-холодильник с замороженными хладоэлементами. При отключении света не открывайте холодильник и морозильник без необходимости. Спросите в убежище, где есть холодильник, и подпишите ёмкость. Закрытый холодильник держит холод около {off} часов. Проверьте, что внутри не выше {cold-f} °F (около {cold} °C). После отключения света или перевозки повторно замораживайте молоко только при наличии кристаллов льда. Если оно полностью оттаяло, но осталось холодным, поставьте в холодильник и используйте в течение {chilled} часов после полного оттаивания. При сомнении выбросьте."
       },
       "support": [
         {
@@ -100,6 +100,10 @@
         {
           "source": "special",
           "passage": "Power outage considerations"
+        },
+        {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies"
         }
       ]
     },

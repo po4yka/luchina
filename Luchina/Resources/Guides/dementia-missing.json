@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "person.2.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "az": {
       "title": "Preparing for Emergencies",
@@ -95,8 +95,8 @@
     },
     {
       "text": {
-        "en": "Start checking the immediate area at once if safe. Ask others to help. Check less-used rooms, the yard, familiar routes and places the person went before. Do not enter danger. Check fences and trees. Alert rescuers to water. US guidance calls for an emergency report if still missing after {search} minutes of searching. Never wait in danger.",
-        "ru": "Если безопасно, сразу проверяйте ближайшие места. Попросите других помочь. Проверьте редко используемые комнаты, двор, привычные маршруты и места, куда человек уходил раньше. Не подвергайте себя опасности. Проверьте места у оград и деревьев. Укажите спасателям на водоёмы. В США при безуспешном поиске в течение {search} минут рекомендуют звонить в экстренную службу. При опасности не ждите."
+        "en": "Start checking the immediate area at once if safe. Ask others to help. Check less-used rooms, the yard, familiar routes and places the person went before. Do not enter danger. Check fences and trees. Alert rescuers to water. US guidance calls for an emergency report if still missing after {search} minutes of searching. Never wait in danger. Do not delay the police report or an emergency call for this search.",
+        "ru": "Если безопасно, сразу проверяйте ближайшие места. Попросите других помочь. Проверьте редко используемые комнаты, двор, привычные маршруты и места, куда человек уходил раньше. Не подвергайте себя опасности. Проверьте места у оград и деревьев. Укажите спасателям на водоёмы. В США при безуспешном поиске в течение {search} минут рекомендуют звонить в экстренную службу. При опасности не ждите. Не откладывайте обращение в полицию или вызов экстренных служб ради этих поисков."
       },
       "support": [
         {
@@ -106,6 +106,18 @@
         {
           "source": "az",
           "passage": "Prevent wandering"
+        },
+        {
+          "source": "ukmissing",
+          "passage": "Report a missing person"
+        },
+        {
+          "source": "wander",
+          "passage": "When someone with dementia is missing"
+        },
+        {
+          "source": "wander",
+          "passage": "When a person is missing"
         }
       ]
     }

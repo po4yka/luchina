@@ -70,7 +70,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(urgent.spokenStep(0).hasPrefix(urgent.steps[0].text))
     }
     @Test(arguments: AppLanguage.allCases)
-    func familyAliasesRespectApproval(_ language: AppLanguage) throws {
+    func familyAliasesRespectWithdrawals(_ language: AppLanguage) throws {
         let locale = app(language)
         let full = GuideSearch(locale, library: complete)
         let publicSearch = GuideSearch(locale, library: withdrawn)
@@ -79,6 +79,23 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             #expect(full.find(name).first?.id == id, "\(name) → \(id)")
             if !withdrawn.guides.contains(where: { $0.id == id }) {
                 #expect(!publicSearch.find(name).contains { $0.id == id })
+            }
+        }
+    }
+
+    @Test(arguments: [AppLanguage.russian, .english])
+    func fireCallsAndVeterinaryActions(_ language: AppLanguage) throws {
+        let catalog = Guide.catalog(app(language), library: complete)
+        let breathing = try #require(catalog.first { $0.id == "pet-breathing" })
+        #expect(breathing.steps[0].shortcuts.map(\.step) == [2, 1, 4, 5])
+        #expect(breathing.steps[1].shortcuts.map(\.step) == [2, 4, 5])
+        for id in ["pets", "pet-evacuate", "pet-poisoning", "pet-breathing", "animal-bite"] {
+            let guide = try #require(catalog.first { $0.id == id })
+            let calls = guide.steps.indices.filter { guide.showsEmergencyCall(at: $0) }
+            if id == "animal-bite" {
+                #expect(calls == Array(guide.steps.indices))
+            } else {
+                #expect(calls == (["pets", "pet-evacuate"].contains(id) ? [0] : []))
             }
         }
     }

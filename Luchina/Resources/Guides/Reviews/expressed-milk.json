@@ -1,5 +1,5 @@
 {
-  "content": "6c02d2bd0d138821",
+  "content": "e2738f9c8eddf417",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -74,6 +74,77 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "6c02d2bd0d138821",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6c02d2bd0d138821",
+      "findings": [
+        {
+          "text": "Step 1: It says to check for 40 °F (4 °C) or lower and that a closed fridge stays cold about 4 hours, but not what to do with the milk if either limit is exceeded. State the action, or say that these limits alone do not decide whether breast milk is safe.",
+          "resolution": "Step 1 distinguishes refrigerator limits from evidence of safe storage and requires disposal if uncertain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e29e5487a689a2e6",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e29e5487a689a2e6",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): After the 4-hour and 40 °F checks, the text says they cannot establish safety and to discard milk if safe storage cannot be confirmed. It gives no way to confirm it there, so a reader may discard usable milk before reaching step 4. CDC (Power outage considerations) says milk with ice crystals can be refrozen, and fully thawed but still cold milk can be refrigerated and used within the allowed time. Correction: put these criteria before the discard instruction, and limit discarding to milk that does not meet them or remains in doubt.",
+          "resolution": "Step 1 now gives the milk-specific checks for ice crystals, thawing and use before the discard instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "593d155002b32b6a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "593d155002b32b6a",
+      "findings": [
+        {
+          "text": "Step 1: it says an unopened fridge stays cold for about 4 hours and to check for 40 °F (4 °C) or lower, but gives no action for refrigerated, never-frozen milk when cold may be lost. The thawing advice covers frozen milk only, so warm milk may be left in the fridge. CDC 'Power outage considerations' says the fridge or cooler should be 40 °F or below and to use ice to keep expressed milk cold. Add in both languages: before the fridge warms above this limit, move the milk to a cooler with frozen ice packs.",
+          "resolution": "Step 1 now gives an action for milk in the refrigerator before it warms."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e2738f9c8eddf417",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e2738f9c8eddf417",
       "findings": []
     }
   ],
