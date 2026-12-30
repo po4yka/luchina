@@ -20,61 +20,68 @@ struct StormView: View {
     @State private var timedOut = false
 
     var body: some View {
-        Form {
-            Section {
-                Label(app.text("No distance is safe. If you hear thunder, lightning can strike you. Go into a substantial building or a closed vehicle with a metal roof.", table: "Storm"),
-                      systemImage: "exclamationmark.triangle.fill")
-                    .accessibilityIdentifier("storm.warning")
-                let _ = PackageStore.shared.guideRevision
-                if let guide = Guide.catalog(app).first(where: { $0.id == "lightning" }) {
-                    NavigationLink { GuideView(guide: guide) } label: {
-                        Label(guide.title, systemImage: guide.icon)
-                    }
-                    .accessibilityIdentifier("storm.lightning")
+        ScrollViewReader { proxy in
+            Form {
+                Section {
+                    Label(app.text("No distance is safe. If you hear thunder, lightning can strike you. Go into a substantial building or a closed vehicle with a metal roof.", table: "Storm"),
+                          systemImage: "exclamationmark.triangle.fill")
+                        .accessibilityIdentifier("storm.warning")
                 }
-            }
-            Section {
-                Button {
+                Section {
+                    Button {
+                        if let flash {
+                            let elapsed = (ContinuousClock.now - flash) / .seconds(1)
+                            delay = elapsed
+                            timedOut = stormDistance(seconds: elapsed) == nil
+                            self.flash = nil
+                        } else {
+                            delay = nil
+                            timedOut = false
+                            flash = .now
+                        }
+                    } label: {
+                        LargeActionLabel(title: flash == nil ? app.text("I see lightning", table: "Storm") : app.text("I hear thunder", table: "Storm"),
+                                         symbol: flash == nil ? "bolt.fill" : "ear.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .accessibilityIdentifier("storm.toggle")
+                }
+                Section {
                     if let flash {
-                        let elapsed = (ContinuousClock.now - flash) / .seconds(1)
-                        delay = elapsed
-                        timedOut = stormDistance(seconds: elapsed) == nil
-                        self.flash = nil
-                    } else {
-                        delay = nil
-                        timedOut = false
-                        flash = .now
+                        TimelineView(.periodic(from: .now, by: 0.1)) { _ in
+                            LabeledContent(app.text("Delay", table: "Storm"), value: seconds((ContinuousClock.now - flash) / .seconds(1)))
+                                .monospacedDigit()
+                        }
+                        Button(app.text("Cancel")) { self.flash = nil }
                     }
-                } label: {
-                    LargeActionLabel(title: flash == nil ? app.text("I see lightning", table: "Storm") : app.text("I hear thunder", table: "Storm"),
-                                     symbol: flash == nil ? "bolt.fill" : "ear.fill")
-                }
-                .buttonStyle(.borderedProminent)
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
-                .accessibilityIdentifier("storm.toggle")
-            }
-            Section {
-                if let flash {
-                    TimelineView(.periodic(from: .now, by: 0.1)) { _ in
-                        LabeledContent(app.text("Delay", table: "Storm"), value: seconds((ContinuousClock.now - flash) / .seconds(1)))
-                            .monospacedDigit()
+                    if let delay, let distance = stormDistance(seconds: delay) {
+                        LabeledContent(app.text("Delay", table: "Storm"), value: seconds(delay))
+                        LabeledContent(app.text("Estimated distance", table: "Storm"),
+                                       value: app.text("about \(app.decimal(distance, fraction: 1 ... 1)) km", table: "Storm"))
+                            .font(.headline)
+                            .accessibilityIdentifier("storm.distance")
+                            .id("distance")
                     }
-                    Button(app.text("Cancel")) { self.flash = nil }
+                    if timedOut {
+                        Text(app.text("No thunder was recorded in two minutes. This does not mean that the storm is far away.", table: "Storm"))
+                    }
+                } footer: {
+                    Text(app.text("Tap when you see the flash and again when you hear its thunder. The estimate uses a speed of sound of 343 m/s. Temperature, wind and your reaction time change the result.", table: "Storm"))
                 }
-                if let delay, let distance = stormDistance(seconds: delay) {
-                    LabeledContent(app.text("Delay", table: "Storm"), value: seconds(delay))
-                    LabeledContent(app.text("Estimated distance", table: "Storm"),
-                                   value: app.text("about \(app.decimal(distance, fraction: 1 ... 1)) km", table: "Storm"))
-                        .font(.headline)
-                        .accessibilityIdentifier("storm.distance")
+                Section {
+                    let _ = PackageStore.shared.guideRevision
+                    if let guide = Guide.catalog(app).first(where: { $0.id == "lightning" }) {
+                        NavigationLink { GuideView(guide: guide) } label: {
+                            Label(guide.title, systemImage: guide.icon)
+                        }
+                        .accessibilityIdentifier("storm.lightning")
+                    }
                 }
-                if timedOut {
-                    Text(app.text("No thunder was recorded in two minutes. This does not mean that the storm is far away.", table: "Storm"))
-                }
-            } footer: {
-                Text(app.text("Tap when you see the flash and again when you hear its thunder. The estimate uses a speed of sound of 343 m/s. Temperature, wind and your reaction time change the result.", table: "Storm"))
             }
+            // With large text, the result is below the screen.
+            .onChange(of: delay) { _, new in if new != nil { proxy.scrollTo("distance") } }
         }
         .navigationTitle(app.text("Distance to a storm", table: "Storm"))
         .navigationBarTitleDisplayMode(.inline)
