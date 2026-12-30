@@ -9,11 +9,11 @@
       "findings": [
         {
           "text": "Step 2 | High | Both languages place continued manual pressure after tightening and recording the time, obscuring the need to maintain pressure during application (Red Cross Bleeding 158–161).",
-          "resolution": null
+          "resolution": "American Red Cross Bleeding, lines 158–161. Step 2 now starts with continuous pressure and requires that it continue during application."
         },
         {
           "text": "Step 5 | High | Both languages omit the emergency call and CPR response if the person becomes unresponsive and stops breathing normally on the final monitoring screen (RCUK 69–71).",
-          "resolution": null
+          "resolution": "RCUK, cardiac arrest, lines 69–71. The final monitoring step now includes an emergency call, CPR for no response and no normal breathing, and dispatcher instructions."
         }
       ]
     },
@@ -24,8 +24,184 @@
       "date": "2026-12-29",
       "content": "6e81b936759266f2",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c160774b6e539aaf",
+      "findings": [
+        {
+          "text": "Step 1 — High: Both languages instruct users to apply a tourniquet before stating the training restriction. Require training or explicit dispatcher direction before application, especially when offline. Source: RCUK L55–58, Red Cross Bleeding L132.",
+          "resolution": "Step 1 includes training or dispatcher direction with first use per RCUK."
+        },
+        {
+          "text": "Step 1 — High: The warning against pressing on a suspected fracture comes after the instruction to press firmly and omits the alternative of pressing around the wound while avoiding protruding bone. Source: St John Ambulance L160.",
+          "resolution": "Step 1 specifies pressure beside the fracture or object on first contact per St John."
+        },
+        {
+          "text": "Steps 1 and 4 — High: When no tourniquet is available and pressure fails, the card omits wound packing by a trained rescuer and the use of an available haemostatic dressing. Source: Red Cross Bleeding L131–133, RCUK L184–185.",
+          "resolution": "Step 4 adds the trained no-tourniquet packing option per Red Cross."
+        },
+        {
+          "text": "Steps 1 and 5 — High: The card tells users to start CPR but never specifies when to continue or stop. The subsequent bleeding instructions could interrupt CPR. Source: RCUK L69–71.",
+          "resolution": "Step 5 adds full RCUK CPR endpoints."
+        },
+        {
+          "text": "Step 5 — High: Monitoring omits checking for renewed bleeding and resuming firm manual pressure if bleeding recurs. Source: Red Cross Bleeding L150–153.",
+          "resolution": "Step 5 covers renewed pressure without loosening the tourniquet per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c160774b6e539aaf",
+      "findings": [
+        {
+          "text": "Step 5 | severity: moderate | Issue: EN and RU cover temperature, food and drink, and monitoring, but never say to lay the person flat, or in the position they tolerate for comfort and breathing. Shock is the expected complication of life-threatening limb bleeding, so basic shock positioning is missing from immediate care. | Source: American Red Cross Shock, L131-L132; American Red Cross Bleeding, L136 and L138.",
+          "resolution": "Step 5 adds safe positioning and breathing exceptions per Red Cross Shock."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "34b8be57abb2f954",
+      "findings": [
+        {
+          "text": "Step 1 — High — Neither language explains how to recognize life-threatening bleeding. Include continuous or spurting blood and substantial blood loss so laypeople can apply the tourniquet eligibility condition. Source: American Red Cross, Bleeding, L89–91, L112–116.",
+          "resolution": "Step 1 includes Red Cross continuous and spurting blood."
+        },
+        {
+          "text": "Steps 1–4 — Moderate — The pressure-only treatment path omits applying a dressing or clean material and securing a pressure dressing once bleeding is controlled. Source: RCUK L184–186; American Red Cross, Bleeding, L142–149.",
+          "resolution": "Step 1 uses clean material and secures a dressing if pressure controls bleeding per RCUK."
+        },
+        {
+          "text": "Step 5 — High — The instruction to help the person lie flat does not explicitly protect a suspected fracture from movement before stabilization. The Russian wording actively directs assistance with repositioning. Source: St John Ambulance, Broken bones and fractures, L164–166, L183.",
+          "resolution": "Step 5 protects fractures and a threatened airway before shock positioning per St John and RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "34b8be57abb2f954",
+      "findings": [
+        {
+          "text": "Step 5 | Severity: medium | Issue: The card gives no instruction for a casualty who becomes drowsy or unresponsive, or who vomits, while still breathing normally. This is a foreseeable course of severe bleeding. The only positioning advice is to lie flat unless another position is more comfortable or eases breathing, which leaves the airway unprotected. The card cites the recovery position and cervical spine passages but does not turn them into an instruction, such as keep the airway open, minimise neck movement, and follow the dispatcher on positioning. Same gap in EN and RU. | Source: RCUK Recovery position L80-83 and Cervical spinal motion restriction L177 (airway opening has priority; no recovery position in trauma); Red Cross Shock L133 (airway risk with decreased alertness or vomiting).",
+          "resolution": "Step 5 protects fractures and a threatened airway before shock positioning per St John and RCUK."
+        },
+        {
+          "text": "Step 5 | Severity: low | Issue: The CPR instructions are split. 'Start CPR' is followed by advice on lying flat, comfort and leg position, and only then by 'Continue CPR until...'. Read or spoken in order, the positioning advice can seem to apply to the person receiving CPR, or to interrupt it. The CPR start and stop criteria should be adjacent, with positioning clearly limited to a person who does not need CPR. Same order in EN and RU. | Source: RCUK Cardiac arrest L69-71; Red Cross Shock L132.",
+          "resolution": "The step now groups CPR start and stop criteria per RCUK."
+        },
+        {
+          "text": "Step 4 | Severity: low | Issue: 'Pack a suitable life-threatening limb wound' / 'подходящую рану' does not say what makes a wound suitable, so the reader cannot act on the limit. The source condition is simply life-threatening limb bleeding, a trained rescuer and no tourniquet available. If the word is meant to exclude wounds with an embedded object, the card should say so. | Source: Red Cross Bleeding L133 and L173-176.",
+          "resolution": "Packing is limited to trained helpers using their training for life-threatening limb bleeding without a tourniquet per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fa33b98e871b11d0",
+      "findings": [
+        {
+          "text": "Step 1 — Moderate — When pressure alone controls bleeding, both languages instruct users to secure the dressing without checking circulation beyond the injury before and after bandaging. This can leave impaired circulation undetected. Source: bleed L146–149 and L168–170.",
+          "resolution": "Step 1 checks distal colour, warmth and feeling before and after ordinary bandaging per Red Cross."
+        },
+        {
+          "text": "Step 5 — High — For recurrent bleeding after bandaging, both languages say only to press again. They omit removing the outer bandage while retaining the original wound dressing before applying direct manual pressure. This applies to the bandage, never the tourniquet. Source: bleed L150–153.",
+          "resolution": "Step 5 distinguishes the outer bandage from the original dressing and never loosens the tourniquet per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fa33b98e871b11d0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "baaba0c7a29ff7cc",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages specify a dressing or clean cloth without explaining that immediate manual pressure is appropriate if neither is available. Searching for materials could delay lifesaving pressure. Source: bleed L91; rcuk L183–185.",
+          "resolution": "Immediate manual pressure now precedes materials per RCUK. No need to look for a cloth."
+        },
+        {
+          "text": "Step 1 — Moderate — Both languages omit where to check colour, warmth and sensation before and after securing the dressing. Check beyond the injury, toward the hand or foot, to detect impaired circulation. Source: bleed L146–149, L168–170.",
+          "resolution": "Red Cross checks now explicitly apply beyond the injury toward the hand or foot."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "baaba0c7a29ff7cc",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU) | Severity: low | Issue: 'Check colour, warmth and feeling before and after securing the dressing' / 'проверьте цвет, тепло и чувствительность' does not say where to check. A layperson may check at the wound, which would not show whether the bandage is cutting off circulation. State that the check is beyond the injury, on the side farthest from the heart, e.g. the hand or foot. | Source: American Red Cross Bleeding, L147-149 ('Check circulation beyond injury') and L170 ('the side of the injury farthest from the heart (e.g., the hand or foot)').",
+          "resolution": "Red Cross checks now explicitly apply beyond the injury toward the hand or foot."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "154f23cc5630b727",
+      "findings": [
+        {
+          "text": "Step 5 — High — Both languages describe renewed pressure on the first dressing only around fractures or embedded objects. This leaves the pressure location unclear when an ordinary wound starts bleeding again. Specify direct pressure on the original pad for an ordinary wound. American Red Cross Bleeding L144, L150–153, L173–174.",
+          "resolution": "The rebleeding step now specifies direct pressure for an ordinary wound as well as the Red Cross object and fracture exceptions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "154f23cc5630b727",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "596cdb735cb53e67",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "596cdb735cb53e67",
+      "findings": []
     }
   ],
-  "content": "6e81b936759266f2",
+  "content": "596cdb735cb53e67",
   "decision": null
 }

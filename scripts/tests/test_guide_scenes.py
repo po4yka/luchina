@@ -78,7 +78,14 @@ class GuideSceneTests(unittest.TestCase):
         for group, count in (("pair", 59), ("body", 84), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
         self.assertEqual(len(studies), 417)
-        self.assertEqual(len(boards["objects"]), 229)
+        # Two object studies now share one step. Count and verify both studies.
+        self.assertEqual(boards["objects"]["tick-bite/3"], "tickLift")
+        self.assertNotIn("tick-bite/2", boards["objects"])
+        self.assertNotIn("tickTips", boards["objects"].values())
+        revisions = verifier["load"](verifier["DESIGNS"] / "revisions.json")
+        companions = {scene for scene, row in revisions.items() if row.get("companion") == "tickLift"}
+        self.assertEqual(companions, {"tickTips"})
+        self.assertEqual(len(set(boards["objects"].values()) | companions), 229)
 
     def test_water_studies_match_the_current_instructions(self):
         boards, studies = verifier["read_people"]()
@@ -104,10 +111,13 @@ class GuideSceneTests(unittest.TestCase):
                   "tsunami", "lost-outdoors", "distress-signals"}
         self.assert_visual_coverage(guides, 92)
 
-    def test_care_and_search_studies_cover_each_visual_step_once(self):
+    def test_care_and_search_studies_cover_each_visual_step(self):
         guides = {"armed-attack", "intruder-at-home", "kidnapped", "missing-child", "nosebleed",
                   "ransom-demand", "robbery", "snake-bite", "tick-bite", "under-attack"}
-        self.assert_visual_coverage(guides, 59)
+        self.assert_visual_coverage(guides, 58, companions=[("tick-bite", 3)])
+        _, studies = verifier["read_people"]()
+        for scene in ("tickTips", "tickLift"):
+            self.assertEqual((studies[scene]["guide"], studies[scene]["step"]), ("tick-bite", 3))
 
     def test_personal_safety_studies_cover_each_visual_step_once(self):
         guides = {"abuse-warning-signs", "after-assault", "after-sexual-assault", "after-strangulation",
@@ -126,10 +136,11 @@ class GuideSceneTests(unittest.TestCase):
     def test_revised_studies_need_both_the_original_and_current_step(self):
         boards, studies = verifier["read_people"]()
         rows = verifier["load"](verifier["DESIGNS"] / "revisions.json")
-        self.assertEqual(len(rows), 112)
+        self.assertEqual(len(rows), 113)
         for scene, field, value, error in [
             ("cabinBreath", "designStep", 4, "original design"),
             ("cabinBreath", "step", 5, "wrong step"),
+            ("tickTips", "companion", "tickClean", "missing companion"),
             ("smokeCrawl", "companion", "crashPerimeter", "missing companion"),
             ("crashWarningLights", "companion", "crashReport", "missing companion"),
             ("iceVoice", "check", "", "viewer check"),
@@ -140,6 +151,7 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_report_shows_both_actions_on_the_same_step(self):
         for guide, number, pair in [
+            ("tick-bite", 3, ("tickTips", "tickLift")),
             ("home-fire", 3, ("smokeCrawl", "doorBackCheck")),
             ("road-crash", 1, ("crashPerimeter", "crashWarningLights")),
         ]:

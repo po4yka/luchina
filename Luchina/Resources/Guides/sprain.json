@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "sprain",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "sprains-and-strains": {
       "title": "Sprains and strains",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
       "region": "GB",
       "published": "2024-04-23",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
@@ -24,11 +24,35 @@
       "unit": "minute",
       "source": "sprains-and-strains",
       "quote": "up to 20 minutes"
+    },
+    "days-min": {
+      "amount": 2,
+      "unit": "day",
+      "source": "sprains-and-strains",
+      "quote": "first 2 to 3 days"
+    },
+    "gap-min": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "sprains-and-strains",
+      "quote": "every 2 to 3 hours"
+    },
+    "days-max": {
+      "amount": 3,
+      "unit": "day",
+      "source": "sprains-and-strains",
+      "quote": "first 2 to 3 days"
+    },
+    "gap-max": {
+      "amount": 3,
+      "unit": "hour",
+      "source": "sprains-and-strains",
+      "quote": "every 2 to 3 hours"
     }
   },
   "title": {
-    "en": "Sprain, strain or bruise",
-    "ru": "Растяжение или ушиб"
+    "en": "Sprain or muscle strain",
+    "ru": "Растяжение связок или мышц"
   },
   "scope": {
     "en": "For a twisted joint or a minor muscle injury.",
@@ -41,8 +65,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get emergency care for a crack at injury, an odd angle, numbness, tingling, blue or grey skin or a cold limb. It may be a fracture.",
-        "ru": "Если был слышен треск, конечность искривлена, онемела, покалывает, посинела, посерела или холодная, немедленно обратитесь за экстренной помощью. Возможен перелом."
+        "en": "Get emergency care if you heard a crack, the injured part changed shape, is numb or tingling or skin nearby changed colour, for example to blue or grey, or feels cold. Suspect a fracture. Have someone drive you or call an ambulance. Never drive yourself.",
+        "ru": "При хрусте, изменении формы, онемении, покалывании, изменении цвета кожи рядом с травмой, например на синий или серый, или холодной коже нужна экстренная помощь. Возможен перелом. Пусть вас отвезут или вызовите скорую. Не садитесь за руль."
       },
       "support": [
         {
@@ -53,8 +77,8 @@
     },
     {
       "text": {
-        "en": "Seek urgent advice for severe or increasing pain, swelling or bruising, stiffness, trouble walking or bearing weight on the injured part, very high temperature or chills.",
-        "ru": "Срочно обратитесь к врачу при сильной или нарастающей боли, отёке или синяках, скованности, трудностях при ходьбе или опоре на повреждённую часть тела, очень высокой температуре или ознобе."
+        "en": "Seek urgent care for severe or worsening pain, large or increasing swelling or bruising, marked stiffness or difficulty moving, inability to bear weight or walk more than a few steps, a very high temperature or chills. This includes feeling hot or cold.",
+        "ru": "Срочно обратитесь к врачу при сильной или нарастающей боли, большом или растущем отёке или синяке, выраженной скованности, трудности движения, невозможности опереться или пройти больше нескольких шагов, очень высокой температуре или ознобе. Это касается и ощущения жара или холода."
       },
       "support": [
         {
@@ -65,8 +89,8 @@
     },
     {
       "text": {
-        "en": "For a minor sprain, stop the activity. Support the joint, avoid loading it and raise it on a pillow. During the day use a support bandage.",
-        "ru": "При лёгком растяжении прекратите нагрузку. Обеспечьте опору суставу, не нагружайте его и приподнимите на подушке. Днём используйте поддерживающую повязку."
+        "en": "For the first {days-min} to {days-max} days of a minor sprain or muscle strain stop the activity. Protect and rest the injured area, avoid loading it and raise it on a pillow. Use a support bandage during the day.",
+        "ru": "В первые {days-min}–{days-max} дня при лёгком растяжении связок или мышцы прекратите нагрузку. Защитите место травмы, обеспечьте покой, не опирайтесь на него, приподнимите на подушке. Днём используйте поддерживающую повязку."
       },
       "support": [
         {
@@ -77,8 +101,8 @@
     },
     {
       "text": {
-        "en": "Apply a cold pack wrapped in cloth for up to {cold} minutes at a time. Avoid heat and massage at first. Move gently when pain permits. Seek advice if it does not improve.",
-        "ru": "Прикладывайте холод через ткань не дольше {cold} минут за раз. Вначале избегайте тепла и массажа. Осторожно двигайте суставом, когда позволит боль. Если лучше не становится, обратитесь к врачу."
+        "en": "In the first {days-min} to {days-max} days apply a cold pack wrapped in cloth for up to {cold} minutes every {gap-min} to {gap-max} hours. Watch the silent timer and stop by {cold} minutes. Avoid heat and massage at first. Move the injured area gently when pain permits. Avoid alcohol in the first few days. Get urgent help if self-care does not help.",
+        "ru": "В первые {days-min}–{days-max} дня прикладывайте холод через ткань максимум на {cold} минут каждые {gap-min}–{gap-max} часа. Следите за беззвучным таймером и прекратите охлаждение не позднее чем через {cold} минут. Вначале избегайте нагревания и массажа. Осторожно двигайте повреждённой частью тела, когда позволит боль. В первые дни избегайте алкоголя. Если лечение дома не помогает, срочно обратитесь к врачу."
       },
       "support": [
         {
@@ -90,7 +114,11 @@
           "passage": "Urgent advice"
         }
       ],
-      "timer": "cold"
+      "timer": "cold",
+      "timerEnd": {
+        "en": "Stop cooling now.",
+        "ru": "Прекратите охлаждение."
+      }
     }
   ]
 }

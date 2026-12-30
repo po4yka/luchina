@@ -194,6 +194,21 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         let routes = bleeding.related(at: 0, in: locale, library: remaining)
         #expect(!routes.contains { $0.id == "tourniquet" })
         #expect(routes.contains { $0.id == "open-chest" })
+        let shock = try #require(bleeding.steps[2].shortcuts.first)
+        #expect(shock.step == 6)
+        for id in ["insect-sting", "marine-sting", "dislocation", "spider-scorpion"] {
+            #expect(try guide(id).urgency == .immediate)
+        }
+        let eye = try guide("eye-injury")
+        #expect(eye.steps[0].timer == 3600)
+        #expect(eye.steps[4].timer == 1200)
+        #expect(eye.steps[0].timerEnd?.contains(language == .russian ? "промывать" : "rinsing") == true)
+        #expect(try guide("older-fall").steps[9].timerEnd?.contains(language == .russian ? "безопасно" : "safe") == true)
+        for id in ["sprain", "broken-bone"] {
+            let timer = try #require(guide(id).steps.first { $0.timer != nil })
+            #expect(timer.timer == 1200)
+            #expect(timer.timerEnd?.contains(language == .russian ? "Прекратите" : "Stop") == true)
+        }
         let burns = try guide("burns")
         #expect(burns.steps.compactMap(\.timer) == [1200, 3600, 1200])
         #expect(try guide("nosebleed").steps[1].timer == 600)

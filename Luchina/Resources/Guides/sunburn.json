@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "sunburn",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "rcuk": {
       "title": "First Aid Guidelines 2025",
@@ -14,7 +14,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "sunburn": {
@@ -23,11 +23,24 @@
       "url": "https://www.nhs.uk/conditions/sunburn/",
       "region": "GB",
       "published": "2025-11-24",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
-  "values": {},
+  "values": {
+    "cooling": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "rcuk",
+      "quote": "continue cooling for 15 min or until neurological symptoms resolve"
+    },
+    "core": {
+      "amount": 39,
+      "unit": "celsius",
+      "source": "rcuk",
+      "quote": "until the core temperature falls below 39°C"
+    }
+  },
   "title": {
     "en": "Sunburn",
     "ru": "Солнечный ожог"
@@ -43,8 +56,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get out of the sun. For confusion or collapse in the heat, call an ambulance immediately and start cooling.",
-        "ru": "Уйдите с солнца. При спутанности сознания или потере сознания на жаре сразу вызывайте скорую и начинайте охлаждение."
+        "en": "Move to shade and remove excess clothing. Confusion, agitation, seizures, collapse or no response during heat or exertion? Call an ambulance. If unresponsive and not breathing normally start CPR. With reduced response and normal breathing without trauma turn onto the side. For suspected heatstroke start whole-body cooling immediately without interrupting CPR. Use any available method such as water and a fan. Without internal body temperature monitoring cool for {cooling} minutes or until the confusion or other nervous system signs stop, whichever comes first. For professionally monitored cold water immersion stop below {core} °C internal temperature. Follow rescue advice for cooling during transport. Next steps are for sunburn only.",
+        "ru": "Перейдите в тень и снимите лишнюю одежду. При жаре или нагрузке спутанность, возбуждение, судороги, обморок или нет реакции? Вызовите скорую. Если нет реакции и нормального дыхания, начните СЛР. При сниженной реакции и нормальном дыхании без травмы поверните на бок. При подозрении на тепловой удар сразу охлаждайте всё тело доступным способом, например водой и обдувом, не прерывая СЛР. Если внутренняя температура тела не измеряется, охлаждайте {cooling} минут или до исчезновения спутанности или других нарушений работы нервной системы, что наступит раньше. При погружении в холодную воду под медицинским контролем остановитесь при внутренней температуре ниже {core} °C. При перевозке следуйте указаниям спасателей. Следующие шаги только для солнечного ожога."
       },
       "support": [
         {
@@ -54,13 +67,21 @@
         {
           "source": "rcuk",
           "passage": "Heat stroke"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Heatstroke, lines 245–249"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
     {
       "text": {
-        "en": "Get urgent advice for a baby or young child, blisters, swelling, high temperature, chills, dizziness, nausea, severe tiredness, headache or cramps.",
-        "ru": "Срочно обратитесь к врачу, если обгорел младенец или маленький ребёнок, появились пузыри, отёк, жар, озноб, головокружение, тошнота, сильная усталость, головная боль или судороги мышц."
+        "en": "Get urgent advice for a baby or young child, blisters, swelling, high temperature, chills, dizziness, nausea, severe tiredness, headache or muscle cramps. This includes feeling hot or cold.",
+        "ru": "Срочно обратитесь к врачу, если обгорел младенец или маленький ребёнок, появились пузыри, отёк, жар, озноб, головокружение, тошнота, сильная усталость, головная боль или мышечные спазмы. Это касается и ощущения жара или холода."
       },
       "support": [
         {
@@ -83,8 +104,8 @@
     },
     {
       "text": {
-        "en": "Do not use ice or petroleum jelly, break blisters or peel skin. Cover the area from sunlight until it heals.",
-        "ru": "Не используйте лёд и вазелин, не вскрывайте пузыри и не сдирайте кожу. До заживления закрывайте это место от солнца."
+        "en": "For sunburn do not use ice, ice packs or petroleum jelly. Do not burst blisters or peel skin. Protect from sunlight with loose clothing until healed.",
+        "ru": "При солнечном ожоге не применяйте лёд, холодные пакеты или вазелин. Не вскрывайте волдыри и не отрывайте кожу. До заживления защищайте от солнца свободной одеждой."
       },
       "support": [
         {

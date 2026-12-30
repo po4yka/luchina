@@ -9,39 +9,39 @@
       "findings": [
         {
           "text": "Step 1 | High | EN/RU | The general soon urgency understates tropical Australian jellyfish stings and listed emergency symptoms, which require immediate escalation (Healthdirect Jellyfish L41, NHS Sea Stings L48–58).",
-          "resolution": null
+          "resolution": "Immediate priority reflects NHS emergency signs and the Healthdirect tropical rule."
         },
         {
           "text": "Step 3 | Moderate | EN/RU | Add medical assessment after tropical stings and for fever or a nonhealing wound after travel abroad (NHS Sea Stings L46–47).",
-          "resolution": null
+          "resolution": "Step 3 adds the NHS tropical and delayed post-travel referral criteria."
         },
         {
           "text": "Step 4 | Moderate | EN/RU | Add UK spine removal with tweezers or a card edge before soaking (NHS Sea Stings L25–29).",
-          "resolution": null
+          "resolution": "The UK step removes spines before soaking with the tools NHS specifies."
         },
         {
           "text": "Step 4 | Moderate | EN/RU | Add UK warnings against ice, cold packs and covering or closing the wound (NHS Sea Stings L36–40).",
-          "resolution": null
+          "resolution": "Step 4 excludes ice, cold packs and covering or closing the wound per NHS."
         },
         {
           "text": "Step 5 | High | EN/RU | Repeat the immediate tropical ambulance instruction and CPR priority before treatment on the Australian shortcut (Healthdirect Jellyfish L41,95,156, RCUK L68–71).",
-          "resolution": null
+          "resolution": "Step 5 starts with an ambulance and RCUK CPR criteria before species-specific actions."
         },
         {
           "text": "Step 5 | High | EN/RU | Define the northern Australian unknown-species boundary using Bundaberg and Geraldton and explicitly connect unknown stings to the box-jellyfish treatment sequence (Healthdirect Jellyfish L127,158–164).",
-          "resolution": null
+          "resolution": "The Australian shortcut gives the Healthdirect Bundaberg and Geraldton boundary for an unknown species and uses the box jellyfish sequence there."
         },
         {
           "text": "Step 5 | High | EN/RU | Add the hospital warning for delayed severe back, abdominal or muscle pain suggesting Irukandji syndrome (Healthdirect Jellyfish L98–106,122,170).",
-          "resolution": null
+          "resolution": "Step 5 calls for hospital care for possible delayed Irukandji symptoms per Healthdirect."
         },
         {
           "text": "Step 5 | Moderate | EN/RU | Supply Australian bluebottle care with seawater, tentacle removal and non-burning 45°C water for 20 minutes, distinct from the UK timer (Healthdirect Jellyfish L135–144).",
-          "resolution": null
+          "resolution": "Australian bluebottle care has its own sourced heat and duration values with a burn precaution. Only the UK step runs the UK timer."
         },
         {
           "text": "Step 5 | Moderate | EN/RU | Extend the vinegar prohibition to the other jellyfish covered by the Australian non-box treatment instructions (Healthdirect Jellyfish L145–153).",
-          "resolution": null
+          "resolution": "Step 5 excludes vinegar for bluebottles and other non-box species per Healthdirect."
         }
       ]
     },
@@ -52,8 +52,411 @@
       "date": "2026-12-29",
       "content": "8dec17618f8ea1a4",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3d7cc7c7a30f09f5",
+      "findings": [
+        {
+          "text": "Step 5 shortcut — Critical — Users starting at the Australian shortcut miss the ambulance criteria outside tropical waters, including breathing difficulty, chest pain, seizures, vomiting, severe swelling, severe bleeding, lightheadedness and loss of consciousness. Waiting for abnormal breathing and unresponsiveness can delay emergency care. NHS Sea Creature Stings L48–63, Healthdirect L177–183.",
+          "resolution": "Step 5 repeats safe exit, lifeguard, general emergency signs and RCUK response criteria."
+        },
+        {
+          "text": "Step 5 shortcut — High — The shortcut bypasses safe exit from the water, lifeguard assistance and recovery positioning for reduced responsiveness with normal breathing and no trauma. Repeat these immediate safety actions at the shortcut entry. RCUK L41, L55, L82–83, Healthdirect L129, L192–195.",
+          "resolution": "Step 5 repeats safe exit, lifeguard, general emergency signs and RCUK response criteria."
+        },
+        {
+          "text": "Step 5 shortcut — High — The shortcut omits medical assessment for severe pain that is not improving or other symptoms. Australian users outside tropical waters may continue home treatment despite complications. Healthdirect L118–122.",
+          "resolution": "The Healthdirect persistent pain and other symptom trigger is on the Australian step."
+        },
+        {
+          "text": "Step 5 — High — The delayed Irukandji warning lists only back, abdominal and muscle pain. It omits severe chest pain, rapid heartbeat, agitation, nausea and vomiting, which can appear 20–30 minutes after an initially unnoticed sting and warrant hospital assessment when the syndrome is suspected. Healthdirect L96–106, L168–172.",
+          "resolution": "The Irukandji warning now includes chest, cardiac, behavioural and stomach signs per Healthdirect."
+        },
+        {
+          "text": "Step 5 — Medium — The major box jellyfish branch omits ice packs after tentacle removal and vinegar. The preceding UK prohibition on ice must remain geographically distinct from this Australian treatment. Healthdirect L154–164.",
+          "resolution": "Australian major box jellyfish ice packs follow vinegar, distinct from the UK prohibition per Healthdirect."
+        },
+        {
+          "text": "Step 5 — Medium — Unknown jellyfish stings outside the northern boundary have no explicit treatment branch. For non-tropical Australian waters, specify seawater rinsing, tentacle removal and safe hot-water treatment. Healthdirect L45–46, L125–127, L145–153.",
+          "resolution": "For an unknown non-tropical sting step 5 now gives seawater and local hot-water guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3d7cc7c7a30f09f5",
+      "findings": [
+        {
+          "text": "Step 5 (via shortcut 'Jellyfish in Australia') | Severity: high | Issue: The shortcut bypasses the general emergency signs in step 1. Outside tropical waters, step 5 gives an ambulance instruction only for an unresponsive person who is not breathing normally. Someone with a bluebottle or other sting and breathing problems, chest pain, collapse, seizures or severe swelling is not told to call an ambulance. The recovery position for reduced response with normal breathing is also skipped. EN and RU are both affected. | Source: Healthdirect Jellyfish stings L26, L177-L183; NHS Jellyfish and other sea creature stings L48-L58; RCUK First Aid Guidelines 2025 L82",
+          "resolution": "Step 5 repeats safe exit, lifeguard, general emergency signs and RCUK response criteria."
+        },
+        {
+          "text": "Step 5 | Severity: moderate | Issue: Vinegar is advised only for major box jellyfish or an unknown species, and is ruled out for bluebottles and other non-box jellyfish with no regional limit. The source's key facts tell anyone stung in a tropical area to remove tentacles, pour on vinegar and go to hospital, and warn that species are hard to identify. The card gives no vinegar instruction for a known Irukandji or other tropical box jellyfish sting, and a mistaken 'bluebottle' identification in the tropics would lead to vinegar being withheld. EN and RU are both affected. | Source: Healthdirect Jellyfish stings L45, L125-L127, compared with L144 and L153",
+          "resolution": "Use the detailed Healthdirect species instructions over its general tropical summary. Unknown northern species follow the major box protocol. Confirmed bluebottles must not receive vinegar."
+        },
+        {
+          "text": "Step 5 | Severity: moderate | Issue: The Irukandji warning omits chest pain, nausea/vomiting, agitation and fast heart rate. It says only 'delayed' (RU 'спустя время') without the 20 to 30 minute onset, although the sting may go unnoticed at first. A shortcut user could miss the syndrome or stop watching too early. | Source: Healthdirect Jellyfish stings L98-L106",
+          "resolution": "The Irukandji warning now includes chest, cardiac, behavioural and stomach signs per Healthdirect."
+        },
+        {
+          "text": "Step 5 (RU) | Severity: moderate | Issue: 'Bluebottle' is translated as 'синий кораблик', which is not the usual Russian name. The recognised names are 'португальский кораблик' or 'физалия'. The vinegar and hot water instructions depend on identifying this species, so RU readers may not recognise which rule applies. | Source: Healthdirect Jellyfish stings L71 (bluebottle, also called Portuguese Man-of-War), L135-L144",
+          "resolution": "Russian identifies the bluebottle by the Portuguese man-of-war name also used by Healthdirect."
+        },
+        {
+          "text": "Steps 4-5 | Severity: low | Issue: Treatment is given only for 'UK coasts only' and 'Australia only'. Users on any other coast get no sting treatment and no clear instruction to seek local medical advice as soon as possible. 'Follow local rescue advice' appears only inside the Australia step. EN and RU are both affected. | Source: NHS Jellyfish and other sea creature stings L18-L22",
+          "resolution": "Step 1 now explicitly routes other coasts to local medical advice instead of extending a regional protocol."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1c7bce9ad7849235",
+      "findings": [
+        {
+          "text": "Step 2 — High — The instruction to press firmly on severe bleeding does not distinguish pressure around an embedded spine from pressure directly onto it. Avoiding bare-hand contact alone does not prevent forcing a spine deeper. Source: NHS Jellyfish and other sea creature stings L27, L38, RCUK L184–185.",
+          "resolution": "Step 2 protects embedded spines per Red Cross."
+        },
+        {
+          "text": "Steps 1 and 5 — Moderate — The Australian jellyfish shortcut bypasses the warning against bare-hand contact with tentacles. Step 5 specifies seawater removal but gives no warning against handling a jellyfish itself. Source: Healthdirect L192, NHS Jellyfish and other sea creature stings L38.",
+          "resolution": "Step 5 now repeats the NHS no-bare-hand rule."
+        },
+        {
+          "text": "Step 5 — High — The Australian instructions leave identified smaller box jellyfish without immediate local treatment directions unless Irukandji symptoms develop. The major-box instructions exclude them, and the other-jellyfish instructions explicitly exclude all box jellyfish. Source: Healthdirect L45–46, L77–83, L96–106, L145–153, L168–172.",
+          "resolution": "Other tropical box species route to emergency services and local advice. Healthdirect gives no separate home protocol for these."
+        },
+        {
+          "text": "Step 5 — High — The later direction for unknown non-tropical stings can conflict with the earlier geographic rule for unknown species north of Bundaberg or Geraldton. Explicitly preserve the northern box-jellyfish protocol wherever those categories overlap. Source: Healthdirect L125–127, L158–164.",
+          "resolution": "The non-tropical unknown branch now explicitly excludes the northern area per Healthdirect."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1c7bce9ad7849235",
+      "findings": [
+        {
+          "text": "Step 5 | medium | Conflicting urgency. Delayed severe chest pain, vomiting and other possible Irukandji signs lead to 'Go to hospital now' (RU 'Сразу в больницу'), which can be read as making your own way there. The same step and step 1 require an ambulance for chest pain, for vomiting and for any tropical jellyfish sting. The Irukandji sentence should also say to call an ambulance. | Source: Healthdirect L41 (tropical sting: call 000) and L98-106; NHS sea creature stings L48-58 and L63.",
+          "resolution": "Irukandji symptoms now lead to an ambulance for immediate hospital care."
+        },
+        {
+          "text": "Step 5 | medium | Care for jellyfish other than bluebottles outside the tropics is incomplete and differs from the source. The source gives seawater, no vinegar, and consideration of 45 °C water for 20 minutes if it will not burn. The card gives no hot-water advice for known other jellyfish and only defers to local rescue advice for unknown ones. It does not say to avoid vinegar for unknown non-tropical stings. By limiting the group to 'non-box jellyfish', it also leaves jimble and other smaller box jellyfish without first aid instructions. | Source: Healthdirect L46, L79-83 and L145-153.",
+          "resolution": "Healthdirect describes hot water as optional for other species. The guide uses local advice rather than prescribing universal heat."
+        },
+        {
+          "text": "Step 5 | medium | 'For bluebottles and other non-box jellyfish, no vinegar' is not limited to non-tropical areas. The source's key facts advise vinegar and hospital for stings in tropical areas and warn that the species is hard to identify. A layperson in the north who wrongly assumes it was not a box jellyfish would withhold vinegar. The card should say to treat as a box jellyfish sting in the north unless the species is certain. | Source: Healthdirect L45, L125-127 and L144.",
+          "resolution": "Healthdirect specifically excludes vinegar for a known bluebottle and other non-box jellyfish. The specific warning takes priority over the generic regional summary."
+        },
+        {
+          "text": "Steps 1 and 5 | low | 'Tropical Australia' decides whether to call an ambulance for every jellyfish sting but is never defined. The Bundaberg and Geraldton line appears only in step 5 and only for vinegar treatment, so readers near that boundary cannot tell whether the ambulance rule applies to them. | Source: Healthdirect L41 and L127.",
+          "resolution": "The northern boundary appears on step 5. If geography is uncertain step 1 calls for help and lifeguard advice."
+        },
+        {
+          "text": "Step 3 | low | Translation. 'Fever' is rendered as 'при жаре', which in writing is identical to 'in hot weather', so the warning sign after travel can be misunderstood. 'При высокой температуре тела' would be clear. | Source: NHS sea creature stings L47 (high temperature).",
+          "resolution": "Russian now explicitly refers to raised body temperature, not weather."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "375e313305518620",
+      "findings": [
+        {
+          "text": "Steps 2 and 4 — High (EN/RU): The UK instruction to remove spines does not exclude deeply embedded spines associated with severe bleeding. Step 2 prohibits pressing on them but never prohibits extraction. Distinguish superficial skin spines from embedded objects that must remain in place. Sources: NHS, Jellyfish and other sea creature stings, L25–29; American Red Cross, Bleeding, L171–176.",
+          "resolution": "Step 4 limits NHS removal to superficial spines. Deep objects stay in place under Red Cross precautions."
+        },
+        {
+          "text": "Step 5 — High (EN/RU): For other tropical box jellyfish, the card gives only a direction to follow local emergency instructions, leaving no immediate tentacle-removal or vinegar instructions if guidance is unavailable. Healthdirect specifies tentacle removal, vinegar and hospital care for tropical stings. Source: Healthdirect, Jellyfish stings, L41–46, L158–164.",
+          "resolution": "The Australian route already calls an ambulance for every tropical jellyfish sting. Healthdirect specifies hospital care for suspected Irukandji syndrome. Do not extrapolate the major box sequence to every identified species."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "375e313305518620",
+      "findings": [
+        {
+          "text": "Steps 2 and 4 (EN and RU) | Severity: medium | Issue: Step 2 says to press around an embedded spine in severe bleeding but never says to leave it in place. Step 4 then tells UK users to remove spines with tweezers or a card edge, with no exception for a deeply embedded spine or severe bleeding. Followed in order, this could lead someone to pull out a deep spine, such as a stingray barb, and worsen the bleeding. Limit removal in step 4 to small superficial spines, and say to leave a deeply embedded or heavily bleeding spine for emergency services. | Source: American Red Cross Bleeding (Life-Threatening External), embedded object, L173-L174 (do not attempt to remove it, removal can make the bleeding much worse, apply pressure around it). NHS Jellyfish and other sea creature stings, L27, gives general spine removal, while L48-L56 sends severe bleeding to A&E or 999.",
+          "resolution": "Step 4 limits NHS removal to superficial spines. Deep objects stay in place under Red Cross precautions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a5b9bcc32b769632",
+      "findings": [
+        {
+          "text": "Step 1 — Moderate — Russian explicitly calls for an ambulance for any bleeding. The English wording is ambiguous about whether 'severe' also qualifies bleeding. The NHS emergency threshold is severe bleeding. Source: NHS Jellyfish and other sea creature stings L48–58.",
+          "resolution": "Both versions specify severe bleeding per NHS."
+        },
+        {
+          "text": "Step 5 — Moderate — Both languages exclude all box jellyfish from the general seawater and no-vinegar instructions but provide separate directions only for major or tropical box jellyfish. Identified non-tropical minor box jellyfish such as jimble are left without applicable sting-site care. Source: Healthdirect Jellyfish stings L77–83, L145–153.",
+          "resolution": "Healthdirect includes jimble in other jellyfish. The seawater advice now includes minor non-tropical box jellyfish while preserving the northern unknown-species rule."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a5b9bcc32b769632",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "74b481e66e17a990",
+      "findings": [
+        {
+          "text": "Step 5 — High — Both languages defer care for other tropical box jellyfish entirely to local emergency instructions, omitting the immediate tropical first aid of removing tentacles and applying vinegar before hospital care. Healthdirect Jellyfish stings L41–46, L96–106, L168–170.",
+          "resolution": "The tropical box jellyfish branch now covers immediate tentacle removal, vinegar and hospital care per Healthdirect. Ice packs remain specific to major box jellyfish."
+        },
+        {
+          "text": "Step 5 — Moderate — Both languages defer hot-water treatment for unidentified non-tropical Australian stings to local rescue advice. The source directs hot-water treatment after seawater rinsing and tentacle removal, even when the species is unknown outside the northern risk area. Healthdirect Jellyfish stings L46, L125–129, L147–153.",
+          "resolution": "The unknown non-tropical branch outside the northern area now specifies safe hot water after seawater per Healthdirect."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "74b481e66e17a990",
+      "findings": [
+        {
+          "text": "Step 3 | Severity: low | Issue: 'Do not rub the sting' / 'Не трите кожу' is not supported by the passages cited for this step. This is a source-traceability gap only, not an unsafe instruction. Either cite a source that says this or remove the clause. The rest of the sentence, about not touching spines or tentacles with bare hands, is supported. | Source: NHS Jellyfish and other sea creature stings, Don't list, L32-L40 (covers urine, ice or cold packs, bare hands, and covering or closing the wound; rubbing is not mentioned).",
+          "resolution": "Removed the unsupported clause. The NHS warning about bare hands remains."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c52e309ed4afbacd",
+      "findings": [
+        {
+          "text": "Step 5 | High | Both languages leave the Australian geographic boundaries ambiguous. Bundaberg applies to Queensland and Geraldton to Western Australia. Treating either latitude as a nationwide boundary could select the wrong treatment for an unidentified jellyfish sting. Source: Healthdirect Jellyfish stings, L125–127.",
+          "resolution": "Each northern boundary now names the corresponding state per Healthdirect."
+        },
+        {
+          "text": "Step 5 | High | Both languages direct users to treat unidentified northern jellyfish stings as box jellyfish stings but reserve ice packs for identified major box jellyfish. The unidentified northern branch should receive the same first aid, including ice packs after vinegar. Source: Healthdirect Jellyfish stings, L127, L158–164.",
+          "resolution": "Unknown northern stings now follow the major box jellyfish sequence including ice packs after vinegar."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c52e309ed4afbacd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d2a4428548639f3c",
+      "findings": [
+        {
+          "text": "Step 2 — High (EN): Severe bleeding instructions specify pressure around an embedded spine but omit direct pressure on the wound when no spine is embedded. The Russian version includes wound pressure. Source: RCUK First Aid Guidelines L183–185; American Red Cross L131–132, L173–174.",
+          "resolution": "The English instruction now separates direct wound pressure from pressure beside an object per Red Cross."
+        },
+        {
+          "text": "Steps 2 and 4 — High (EN/RU): Neither version instructs rescuers to maintain firm pressure until severe bleeding stops or help takes over. The subsequent rinsing, soaking and prohibition on covering the wound could interrupt bleeding control. Make routine sting care conditional on bleeding being controlled. Source: American Red Cross L144–145, L156–164, L173–176; RCUK First Aid Guidelines L183–187.",
+          "resolution": "Step 2 keeps pressure until bleeding stops or care is transferred. Both regional steps protect bleeding control before any routine care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d2a4428548639f3c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "79c14c7ae29de329",
+      "findings": [
+        {
+          "text": "Step 2 — High — Both languages instruct continuous pressure for severe bleeding but omit escalation when direct pressure fails to control life-threatening limb bleeding. A trained or dispatcher-directed rescuer should apply a tourniquet as soon as possible. RCUK L55–58, L183–192.",
+          "resolution": "For life-threatening limb bleeding that pressure cannot stop, step 2 now links to the immediate tourniquet procedure per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "79c14c7ae29de329",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU) | Severity: low | Issue: For unknown stings outside the northern area, the card says 'use hot water only if it will not burn' / 'используйте горячую воду только без риска ожога' with no temperature or duration. The {warm} °C and {blue} minute limits are tied to bluebottles only, so the reader has no usable limit for this heat treatment. Fix: apply the same 45 °C for 20 minutes limit here, keeping the burn warning. | Source: Healthdirect Australia, Jellyfish stings, 'First aid for other jellyfish stings' L151 (consider hot water at 45ºC for 20 minutes, making sure it will not burn); Key facts L46.",
+          "resolution": "The non-tropical branch now carries the safe time and temperature from Healthdirect for other stings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a964a731a2d4ecf5",
+      "findings": [
+        {
+          "text": "Steps 1 and 5 (EN/RU), high: The Australian jellyfish shortcut bypasses step 2. For severe bleeding, step 1 calls an ambulance and step 5 says not to interrupt bleeding control, but neither initiates direct pressure. Source: RCUK, L74–76 and L183–185.",
+          "resolution": "Immediate pressure now precedes the regional shortcut. Severe bleeding stays on the emergency path through step 2."
+        },
+        {
+          "text": "Step 5 (EN/RU), moderate: For bluebottles and other non-box jellyfish, washing tentacles off does not explicitly require rinsing the sting site when no tentacles remain visible. The Australian guidance requires seawater rinsing independently of tentacle removal. Source: Healthdirect Australia, Jellyfish stings, L137–141 and L147–151.",
+          "resolution": "The Healthdirect seawater rinse now applies to the sting site even without visible tentacles."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a964a731a2d4ecf5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "aaed1ffaca633d32",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages postpone direct pressure for severe bleeding until after instructions about species, location and obtaining local advice. A rescuer following the spoken sequence may delay bleeding control. RCUK L74–76, L183–185 and American Red Cross Bleeding L91 require immediate attention and pressure.",
+          "resolution": "Severe bleeding control now follows the CPR check before species and location advice per RCUK."
+        },
+        {
+          "text": "Steps 1 and 5 — High — Both languages leave an uncertain tropical boundary unresolved when no lifeguard is available. The instruction to call for help does not specify an ambulance or how to treat an unidentified sting that may be in northern Australia. Healthdirect L41, L125–129 and L158–164 require emergency escalation for tropical stings and box-jellyfish treatment for unidentified northern stings.",
+          "resolution": "Possible tropical exposure now calls an ambulance regardless of lifeguard availability. Confirm uncertain geography with the dispatcher. Step 5 applies the box jellyfish route to unknown northern stings per Healthdirect."
+        },
+        {
+          "text": "Step 5 — Moderate — Russian translates “major box jellyfish” as “крупной кубомедузой” and “minor” as “мелкими,” suggesting that physical size determines treatment. Small box jellyfish can cause dangerous Irukandji syndrome. Distinguish the medically relevant groups without using size as the treatment criterion. Healthdirect L89–106, L145–162 and L168–172.",
+          "resolution": "Both languages now use the Healthdirect group and species names instead of physical size to select treatment."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "aaed1ffaca633d32",
+      "findings": [
+        {
+          "text": "Step 5 (both languages) | Severity: low | Issue: Ambiguity, not a wrong treatment. For tropical box jellyfish or unknown northern stings the card says only 'then use vinegar' / 'примените уксус', without saying where or how. This is a key first aid action for a potentially fatal sting, and the source specifies the sting site. State 'pour vinegar on the sting site' / 'полейте уксусом место ужаливания'. | Source: Healthdirect Jellyfish stings, L45 ('pour vinegar on the sting site') and L161 ('putting vinegar on the sting site').",
+          "resolution": "Both languages now specify pouring vinegar on the sting site in the relevant Healthdirect branch."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f1a9eee27bfc493d",
+      "findings": [
+        {
+          "text": "Step 5 — High — Both languages restrict this step to Australia but do not explicitly restrict it to jellyfish. In sequential use, the unknown-species instructions could direct someone to apply vinegar and ice to an unidentified non-jellyfish injury. Healthdirect, Jellyfish stings, L125–127 and L154–164, limits this treatment to suspected box jellyfish stings.",
+          "resolution": "The step itself and the shortcut both limit the Healthdirect treatment to jellyfish in Australia."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f1a9eee27bfc493d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b4e61731e21f1a75",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages instruct rescuers to press on a bleeding wound before warning them to protect their hands from spines and tentacles. Following the spoken instructions immediately could injure the rescuer. Put hand protection before contact. Source: NHS, Jellyfish and other sea creature stings, L38; American Red Cross, Bleeding, L104.",
+          "resolution": "NHS hand protection now precedes any contact for pressure."
+        },
+        {
+          "text": "Steps 1, 2 and 5 — High — Neither language instructs rescuers to continue monitoring breathing and responsiveness while awaiting help. A person initially breathing normally can deteriorate into cardiac arrest after a major box jellyfish sting. Source: Healthdirect, Jellyfish stings, L93–95; American Red Cross, Bleeding, L134–140.",
+          "resolution": "Continuous reassessment until help arrives appears in step 1 before the regional shortcut per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b4e61731e21f1a75",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "eeec8c15e5f77f5d",
+      "findings": [
+        {
+          "text": "Step 5 (moderate, EN/RU): Identified non-tropical box jellyfish and other non-box jellyfish receive seawater instructions but no heat treatment option. The subsequent hot-water instruction is restricted to bluebottles and unidentified non-tropical stings. Healthdirect Jellyfish stings L46, L145–153 recommends considering safe 45°C immersion for 20 minutes for other jellyfish too.",
+          "resolution": "Healthdirect lists immersion for other identified stings as an option to consider, not a prerequisite. Retain the species-specific rinse and no-vinegar instructions and local advice. The separate bluebottle and unknown non-tropical instructions cover the specified hot-water routes."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "eeec8c15e5f77f5d",
+      "findings": []
     }
   ],
-  "content": "8dec17618f8ea1a4",
+  "content": "eeec8c15e5f77f5d",
   "decision": null
 }

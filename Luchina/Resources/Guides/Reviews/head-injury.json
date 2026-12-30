@@ -1,5 +1,5 @@
 {
-  "content": "aabac06601624ac7",
+  "content": "c65ba243a4ecc787",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -477,39 +477,39 @@
       "findings": [
         {
           "text": "Step 1 — High — Both languages request a severe bleeding check without directing immediate bleeding control when found (RCUK L76, L183–186).",
-          "resolution": null
+          "resolution": "Step 1 now orders immediate control of severe bleeding per RCUK and links the procedure."
         },
         {
           "text": "Step 1 — High — Russian omits explicit refusal to breastfeed and describes unequal pupils without specifying unequal size (CDC L82, L90–91).",
-          "resolution": null
+          "resolution": "Step 1 identifies unequal pupil size and refusal of feeds including breastfeeding in Russian per CDC."
         },
         {
           "text": "Steps 1–2 — High — Both languages should direct rescuers to follow emergency dispatcher CPR instructions instead of relying on navigation to another guide (RCUK L68–71).",
-          "resolution": null
+          "resolution": "Steps 1 and 2 now use the dispatcher immediately for CPR per RCUK."
         },
         {
           "text": "Step 3 — High — Both languages redirect an unresponsive person with an unmaintainable airway to another guide without stating the immediate side-position action or explaining the conflicting trauma guidance (St John Ambulance L172–179, RCUK L82–83, L177).",
-          "resolution": null
+          "resolution": "Steps 3 and 4 avoid routine turning after trauma per RCUK. If airway protection fails, St John side positioning takes priority with spinal alignment."
         },
         {
           "text": "Step 5 — Moderate — Both languages should tell alert people to maintain their own neck in a comfortable stable position (RCUK L175–176).",
-          "resolution": null
+          "resolution": "Step 5 asks alert people to hold their neck comfortably and steadily per RCUK."
         },
         {
           "text": "Steps 6–7 — High — Both languages leave the emergency call destination implicit on standalone screens, particularly when entering through the infant shortcut (NHS Head injury L19–34).",
-          "resolution": null
+          "resolution": "Steps 6 and 7 specify emergency services on entry, including the infant shortcut, per NHS."
         },
         {
           "text": "Step 8 — Moderate — Both languages omit that alcohol or drug use must relate to the time of injury for this urgent assessment criterion (NHS Head injury L43).",
-          "resolution": null
+          "resolution": "The NHS urgent alcohol or drug criterion now applies at the time of injury."
         },
         {
           "text": "Step 10 — High — Both languages allow home observation and sleep based on perceived minor severity without first excluding injuries requiring hospital assessment (NHS Head injury L52–65).",
-          "resolution": null
+          "resolution": "Step 10 permits home observation only after excluding urgent and emergency assessment criteria per NHS."
         },
         {
           "text": "Step 11 — Moderate — Both languages omit medical review for symptoms lasting over two weeks or uncertainty about returning to driving, work, school or sport (NHS Head injury L79–82).",
-          "resolution": null
+          "resolution": "Step 11 includes the NHS two-week follow-up threshold and uncertainty about return to activities."
         }
       ]
     },
@@ -519,6 +519,105 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "aabac06601624ac7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "599e1c2dc5c3deea",
+      "findings": [
+        {
+          "text": "Steps 1–2 — High — The No response shortcut skips the immediate safety and life-threatening bleeding checks. It also directs the rescuer to assess breathing and start CPR before explaining how to open the airway or turn a face-down casualty safely. Sources: rcuk L34, L74–77, L177–178.",
+          "resolution": "The no-response route now includes safety, bleeding and a face-down airway check per RCUK."
+        },
+        {
+          "text": "Steps 1 and 5 — High — Emergency signs omit decreased coordination beyond walking or balance problems and marked drowsiness before the person repeatedly falls asleep or cannot keep their eyes open. Both warrant immediate emergency care. Source: cdctbi L77–84.",
+          "resolution": "Steps 1 and 5 include CDC coordination and alertness warnings and repeat important danger signs at the shortcut."
+        },
+        {
+          "text": "Steps 5–7 — High — The Other emergency signs shortcut bypasses the initial warnings about worsening persistent headache, unequal pupils and inconsolable crying or refusal to feed. It provides no instruction to check those earlier signs before proceeding to home care. Source: cdctbi L77–91.",
+          "resolution": "Steps 1 and 5 include CDC coordination and alertness warnings and repeat important danger signs at the shortcut."
+        },
+        {
+          "text": "Step 8 — High — The Awake after passing out shortcut permits private transport before checking for suspected neck injury or other ambulance-only signs. It also bypasses the earlier emergency checklist. Require those checks before offering transport. Sources: head L19–35, rcuk L174–178, cdctbi L77–84.",
+          "resolution": "Step 8 screens for neck injury before any assisted transport per RCUK."
+        },
+        {
+          "text": "Step 11 — Moderate — Recovery restrictions omit avoiding recreational drugs, staying away from work or school until feeling better, and keeping children away from rough play for several days. The contact-sport restriction and advice to consult a doctor when uncertain do not cover these precautions. Source: head L66–78.",
+          "resolution": "Step 11 includes NHS drug, work, school and rough play restrictions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "599e1c2dc5c3deea",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "05769347c1a4f77c",
+      "findings": [
+        {
+          "text": "Step 1 shortcut to step 8 — High. Someone who regained consciousness can bypass emergency signs in steps 5–7 and be taken by private transport despite a seizure, skull fracture signs or another indication for an ambulance. Require checking those signs before allowing private transport. Source: NHS Head injury and concussion, lines 19–35.",
+          "resolution": "Step 8 checks emergency signs before assisted transport per NHS."
+        },
+        {
+          "text": "Step 3 — High. Both languages give the instruction to turn the person immediately, then refer to another card before explaining spinal alignment. Give the alignment and helper instructions before the turn to minimise neck movement during it. Source: St John Ambulance, lines 172–179; RCUK, lines 175–178.",
+          "resolution": "Step 3 states alignment before any turn per St John."
+        },
+        {
+          "text": "Step 5 — Moderate. Russian uses 'в сознании' for 'alert', which includes conscious but confused or drowsy people. Encourage independent neck stabilisation only when the person is awake and alert. Source: RCUK, lines 175–176.",
+          "resolution": "Russian now explicitly requires full alertness per RCUK."
+        },
+        {
+          "text": "Step 11 — Moderate. Russian limits the restriction on rough play to noisy games involving pushing and wrestling. This can exclude other rough physical play. Advise avoiding all rough play for a few days. Source: NHS Head injury and concussion, line 72.",
+          "resolution": "The Russian restriction now covers all rough play per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "05769347c1a4f77c",
+      "findings": [
+        {
+          "text": "Steps 1-4 | Severity: moderate | Issue: The card repeatedly says to keep the airway open, and in step 3 to turn the person if it 'does not stay open'. It never says how a layperson recognises an airway that is not open, and it does not name vomit as a reason to turn the person. The only opening technique is a jaw thrust limited to trained people (step 4). Step 3 does not say to keep the airway open once the person is on their side. The choice between 'turn now' (step 3) and 'do not turn' (step 4) depends on this unexplained judgement. EN and RU share this gap. | Source: St John Ambulance recovery position L133 (airway kept open, vomit can drain), L164 (tilt head and lift chin so the airway stays open), L172-L179 (spinal recovery position while maintaining an open airway); RCUK L177 (airway opening has priority).",
+          "resolution": "Step 3 identifies vomit as an example airway threat and calls for dispatcher guidance per Red Cross and RCUK."
+        },
+        {
+          "text": "Steps 6 and 7 | Severity: low | Issue: Both steps open with 'For these signs call emergency services immediately' / 'При этих признаках...' before naming any sign. In step 6 it is unclear whether this means the signs in step 5 or those that follow. In step 7, reached directly through the 'Infant' shortcut from step 1, the phrase has nothing clear to refer to when read or heard. Name the signs first or drop the sentence. | Source: internal wording and shortcut order; the signs are listed in NHS Head injury L19-L35.",
+          "resolution": "Steps 6 and 7 now connect the emergency call to the signs that follow."
+        },
+        {
+          "text": "Steps 1 and 5 | Severity: low | Issue: EN 'refuses feeds' / 'refusing feeds' reads as applying only to babies, so a carer may miss the danger sign in an older child who will not eat. RU step 1 correctly says refusal of the breast or food ('отказе от груди или еды'), so the languages differ. RU step 5 'отказе ребёнка от кормления' is also narrower than RU step 1. | Source: CDC Symptoms of Mild TBI and Concussion L87-L91 (danger signs in children: 'Will not nurse or eat').",
+          "resolution": "Both languages now include refusal of food or feeds per CDC."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c65ba243a4ecc787",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c65ba243a4ecc787",
       "findings": []
     }
   ],

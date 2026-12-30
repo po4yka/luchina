@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "finger-injury",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "bleed": {
       "title": "Bleeding (Life-Threatening External)",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "broken-finger": {
@@ -23,7 +23,7 @@
       "url": "https://www.nhs.uk/conditions/broken-finger/",
       "region": "GB",
       "published": "2025-11-20",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "fracture": {
@@ -32,7 +32,7 @@
       "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
       "region": "GB",
       "published": "2025-04-28",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nail": {
@@ -41,7 +41,34 @@
       "url": "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/trauma-orthopaedics/hand-clinic/hand-trauma/fingertip-injuries/",
       "region": "GB",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
@@ -61,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get emergency help for a severed tip, heavy bleeding, a crooked, blue or numb finger, or visible bone. Do not press on bone. Also seek emergency care for a partially detached tip or wound over a possible fracture. Press firmly on bleeding soft tissue, around any fracture or stuck object.",
-        "ru": "Немедленно вызовите помощь, если кончик пальца оторван, кровь идёт сильно, палец искривлён, посинел, онемел или видна кость. Не давите на кость. Частичный отрыв кончика пальца или рана над возможным переломом тоже требуют экстренной помощи. Сильно прижмите кровоточащие мягкие ткани вокруг места перелома или застрявшего предмета."
+        "en": "Call an ambulance for heavy, continuous or spurting blood, a finger or tip torn off, a wound near a suspected break even without visible bone, or shock signs such as pale clammy skin, rapid breathing, fast weak pulse or confusion. Use clean hands and gloves if available. Cover an open fracture with sterile dressing or clean cloth. For bleeding press firmly around any break or object, directly on a simple wound. Do not pull objects out. Keep pressing until bleeding stops or help takes over. For uncontrolled life-threatening limb bleeding use the tourniquet guide now. Get emergency care for deep or very large cuts, embedded objects, trouble moving after a cut, a crooked, blue or numb finger or partly detached tip. Do not drive. For a detached finger or tip see the amputation guide after bleeding control.",
+        "ru": "При сильном, непрерывном или пульсирующем кровотечении, отрыве пальца или кончика, ране у возможного перелома, даже если кости не видно, либо признаках шока, таких как бледная липкая кожа, частое дыхание, частый слабый пульс или спутанность, вызовите скорую. Руки должны быть чистыми, по возможности наденьте перчатки. Открытый перелом прикройте стерильной салфеткой или чистой тканью. При кровотечении сильно давите вокруг перелома или предмета, простую рану прижмите прямо. Предмет не вынимайте. Давите до остановки крови или передачи помощи. При неостановимом опасном для жизни кровотечении из конечности сразу следуйте карточке о жгуте. При глубокой или очень большой ране, застрявшем предмете, трудности движения после пореза, деформации, синюшности, онемении или частичном отрыве кончика нужна экстренная помощь. Не садитесь за руль. При отрыве пальца или его кончика после остановки крови следуйте карточке об ампутации."
       },
       "support": [
         {
@@ -92,25 +119,74 @@
         {
           "source": "nail",
           "passage": "Fingertip amputation"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
+        },
+        {
+          "source": "shock",
+          "passage": "Signs of shock"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Traumatic amputation"
+        },
+        {
+          "source": "broken-finger",
+          "passage": "Emergency action"
+        },
+        {
+          "source": "nail",
+          "passage": "Partial or complete amputation"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
         }
+      ],
+      "links": [
+        "amputation",
+        "severe-bleeding",
+        "tourniquet"
       ]
     },
     {
       "text": {
-        "en": "Remove rings from the injured hand before swelling worsens. Keep the finger still, raise the hand and cover cuts with a clean dressing.",
-        "ru": "Снимите кольца с пострадавшей руки до усиления отёка. Не двигайте пальцем, приподнимите кисть, прикройте порезы чистой повязкой."
+        "en": "Keep warm and monitor response and breathing. If unresponsive and not breathing normally call and start CPR. With trauma and normal breathing turn onto the side only for a threatened airway, keeping the spine aligned. For shock if alert lie flat when safe and comfortable. For shock give nothing by mouth. Remove rings and keep the finger still. Once bleeding stops wash minor cuts with clean water. Check warmth, colour and feeling, secure the dressing and check again. If circulation worsens loosen only the ordinary bandage slightly and report changes immediately. If bleeding returns remove the outer bandage, keep the first pad and press directly on a simple wound or around fractures or objects.",
+        "ru": "Берегите от холода, следите за реакцией и дыханием. Если нет реакции и нормального дыхания, вызовите помощь и начните СЛР. После травмы при нормальном дыхании поворачивайте на бок только для защиты дыхательных путей, удерживая позвоночник ровно. При шоке в ясном сознании можно лечь ровно, если безопасно и удобно. При шоке ничего не давайте через рот. Снимите кольца и не двигайте пальцем. После остановки крови промойте небольшие порезы чистой водой. Проверьте тепло, цвет и чувствительность, закрепите повязку и проверьте снова. При ухудшении кровообращения слегка ослабьте только обычную повязку и сразу сообщите об изменениях. При повторном кровотечении снимите наружный бинт, оставьте первую салфетку и давите прямо на простую рану либо вокруг перелома или предмета."
       },
       "support": [
         {
           "source": "broken-finger",
           "passage": "When to get help and what to do while waiting"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "shock",
+          "passage": "General care"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Cleaning and covering"
+        },
+        {
+          "source": "bleed",
+          "passage": "Circulation and rebleeding"
         }
       ]
     },
     {
       "text": {
-        "en": "An injured nail can hide damage to the fingertip. Get urgent care for a displaced nail, an open wound, painful swelling, bruising or difficulty moving the finger.",
-        "ru": "Под повреждённым ногтем может быть травма кончика пальца. При смещении ногтя, открытой ране, болезненном отёке, синяке или затруднении движений срочно обратитесь к врачу."
+        "en": "A nail injury may involve the bone. Seek urgent care for a painful, swollen and bruised finger or for stiffness or difficulty moving. Get any suspected fracture assessed promptly. For a cut with difficulty moving get emergency help immediately.",
+        "ru": "При травме ногтя может пострадать кость. Срочно обратитесь за помощью, если палец болит, отёк и появился синяк, а также при скованности или трудности движения. При подозрении на перелом сразу обратитесь к врачу. При порезе с трудностью движения нужна экстренная помощь."
       },
       "support": [
         {
@@ -120,6 +196,14 @@
         {
           "source": "nail",
           "passage": "Treatment of Fingertip Injuries"
+        },
+        {
+          "source": "broken-finger",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Wound care"
         }
       ]
     }
