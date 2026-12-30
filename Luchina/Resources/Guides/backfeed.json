@@ -1,0 +1,160 @@
+{
+  "format": 1,
+  "id": "backfeed",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "bolt.slash",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "station": {
+      "title": "RIVER Gen4 portable power station user manual",
+      "publisher": "EcoFlow",
+      "region": "US",
+      "url": "https://manuals.ecoflow.com/us/product/river-gen4-portable-power-station?lang=en_US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cordwarning": {
+      "title": "CPSC warns consumers to stop using male-to-male extension cords",
+      "publisher": "U.S. Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/Warnings/2022/CPSC-Warns-Consumers-to-Immediately-Stop-Using-Male-to-Male-Extension-Cords-Sold-on-Amazon-com-Due-to-Electrocution-Fire-and-Carbon-Monoxide-Poisoning-Hazards",
+      "published": "2022-09-15",
+      "checked": "2026-12-30",
+      "region": "US",
+      "license": "Facts only, in our own words."
+    },
+    "watts": {
+      "title": "What wattage generator do I need?",
+      "publisher": "Honda Power Equipment",
+      "region": "US",
+      "url": "https://powerequipment.honda.com/generators/generator-wattage-estimation-guide",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Keep backup power out of the grid",
+    "ru": "Как не подать ток обратно в электросеть"
+  },
+  "scope": {
+    "en": "Before using a generator, inverter or battery station at home.",
+    "ru": "Перед использованием генератора, инвертора или аккумуляторной станции дома."
+  },
+  "terms": {
+    "en": "backfeed generator inlet outlet transfer switch inverter cable",
+    "ru": "обратная подача генератор розетка вилка вилка инвертор ввод переключатель сеть"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Never supply home wiring through a wall socket. Never use a cord with a plug at each end. Exposed pins can become live. Switching off a breaker does not make such a cord safe.",
+        "ru": "Не подавайте ток в проводку через розетку. Никогда не используйте кабель с двумя вилками. На открытых контактах может появиться напряжение. Выключенный автомат не делает такой кабель безопасным."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cordwarning",
+          "passage": "Exposed live prongs and fire risk"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A generator connected through a wall outlet can send power back to the grid, kill repair workers or neighbours and bypass household circuit protection.",
+        "ru": "Генератор, подключённый через розетку, может подать ток обратно в сеть, убить ремонтников или соседей и обойти защиту домашней проводки."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep backup outputs separate from home wiring. Use approved appliance outlets only. Keep combined running and starting loads within their limits. For generators use intact heavy-duty outdoor cords rated above the load with all three plug pins intact.",
+        "ru": "Не подключайте выходы резерва к проводке дома. Используйте только разрешённые выходы для приборов. Не превышайте пределы суммарной рабочей и пусковой мощности. Для генератора нужны исправные усиленные уличные удлинители с запасом по нагрузке и всеми тремя исправными контактами вилки."
+      },
+      "support": [
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "station",
+          "passage": "Safety instructions, specifications and powering appliances"
+        },
+        {
+          "source": "watts",
+          "passage": "Running and starting loads"
+        }
+      ],
+      "links": [
+        "extension-cords"
+      ]
+    },
+    {
+      "text": {
+        "en": "Backfeed can kill line workers. Never connect to building wiring yourself. Consult the utility. A qualified electrician must install approved equipment that automatically isolates the building from the grid before backup power can feed it.",
+        "ru": "Обратная подача тока может убить ремонтника. Не подключайте резерв к проводке дома сами. Обратитесь в сетевую компанию. Квалифицированный электрик должен установить разрешённое оборудование, которое автоматически отделяет дом от сети до подачи резервного питания."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "canada",
+          "passage": "Prepare for an outage, connection to household wiring"
+        }
+      ]
+    }
+  ]
+}

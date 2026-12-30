@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "assisted-evacuation",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "symbol": "figure.roll",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "disabready": {
       "title": "People with Disabilities",
@@ -61,6 +61,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -79,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "Choose nearby helpers and a backup. Keep their numbers on paper in a waterproof bag. Practise leaving without a lift. If stairs are impossible, plan how to call for rescue and shelter from fire behind a closed door.",
-        "ru": "Договоритесь с помощниками поблизости и найдите замену. Храните их номера на бумаге в непромокаемом пакете. Отработайте выход без лифта. Если лестница недоступна, продумайте, как при пожаре вызвать спасателей и укрыться за закрытой дверью."
+        "en": "Choose nearby helpers and a backup. Keep their numbers on paper in a waterproof bag. Agree how to call and where to meet. Practise leaving together without a lift. In a fire close doors behind you. If stairs are impossible, plan how to call for rescue and shelter from fire behind a closed door. In a fire raise the alarm, leave immediately by safe stairs, never by lift, and call emergency services from outside. If unable to leave, call rescuers and give your exact location.",
+        "ru": "Договоритесь с помощниками поблизости и найдите замену. Храните их номера на бумаге в непромокаемом пакете. Согласуйте связь и место встречи. Вместе отработайте выход без лифта. При пожаре закрывайте за собой двери. Если лестница недоступна, продумайте, как при пожаре вызвать спасателей и укрыться за закрытой дверью. При пожаре поднимите тревогу, сразу выходите по безопасной лестнице без лифта и снаружи вызовите экстренную службу. Если выйти нельзя, вызовите спасателей и укажите точное место."
       },
       "support": [
         {
@@ -89,7 +98,7 @@
         },
         {
           "source": "planready",
-          "passage": "Step 4: Practice Your Plan"
+          "passage": "Make a plan and practise it together"
         },
         {
           "source": "tower",
@@ -103,8 +112,8 @@
     },
     {
       "text": {
-        "en": "If safe, give a trusted helper a spare key. Show where supplies are and how to use essential equipment. If you need help with medicines, make sure the helper knows your prescribed routine.",
-        "ru": "Если это безопасно, дайте доверенному помощнику запасной ключ. Покажите, где лежат запасы и как пользоваться приборами. Если нужна помощь с приёмом лекарств, убедитесь, что помощник знает назначения врача."
+        "en": "If safe, give a trusted helper a spare key. Show where supplies are and how to use essential equipment. If you need help with medicines, make sure the helper knows your prescribed routine. Confirm they can give the prescribed help.",
+        "ru": "Если это безопасно, дайте доверенному помощнику запасной ключ. Покажите, где лежат запасы и как пользоваться приборами. Если нужна помощь с приёмом лекарств, убедитесь, что помощник знает назначения врача. Убедитесь, что помощник умеет оказывать назначенную помощь."
       },
       "support": [
         {
@@ -119,8 +128,8 @@
     },
     {
       "text": {
-        "en": "Arrange accessible transport and an accessible backup with local providers. Check whether the shelter can take you, your helper, devices and assistance dog. Ask about assistance registers.",
-        "ru": "Договоритесь с местными перевозчиками о доступном для вас транспорте и такой же замене. Уточните, примет ли пункт размещения вас с помощником, приборами и собакой-помощником. Спросите о реестре нуждающихся в помощи."
+        "en": "Arrange accessible transport and an accessible backup with local providers. Check whether the shelter can take you, your helper, devices and assistance dog. Ask about assistance registers. Allow extra time. Ask for evacuation assistance before severe weather.",
+        "ru": "Договоритесь с местными перевозчиками о доступном для вас транспорте и такой же замене. Уточните, примет ли пункт размещения вас с помощником, приборами и собакой-помощником. Спросите о реестре нуждающихся в помощи. Предусмотрите дополнительное время. Запросите помощь с эвакуацией до начала непогоды."
       },
       "support": [
         {
@@ -134,13 +143,17 @@
         {
           "source": "aid",
           "passage": "Page 2: personal support network and accessible transportation"
+        },
+        {
+          "source": "devices",
+          "passage": "General Safety, Power Outage and generator exhaust"
         }
       ]
     },
     {
       "text": {
-        "en": "Plan a medicine reserve and any necessary cold storage with your doctor or pharmacist. List diagnoses, medicine names, prescribed doses and times, allergies, medical supplies and care contacts.",
-        "ru": "Обсудите запас лекарств и хранение в холоде с врачом или фармацевтом. Запишите диагнозы, названия лекарств, назначенные дозы и время приёма, аллергии, нужные медизделия и контакты тех, кто оказывает вам помощь."
+        "en": "Plan a medicine reserve and any necessary cold storage with your doctor or pharmacist. List diagnoses, medicine names, prescribed doses and times, allergies, medical supplies and care contacts. Keep copies of prescriptions and clinician contacts. Pack medicines and necessary medical supplies.",
+        "ru": "Обсудите запас лекарств и хранение в холоде с врачом или фармацевтом. Запишите диагнозы, названия лекарств, назначенные дозы и время приёма, аллергии, нужные медизделия и контакты тех, кто оказывает вам помощь. Сохраните копии рецептов и контакты врачей. Уложите лекарства и необходимые медицинские принадлежности."
       },
       "support": [
         {
@@ -155,8 +168,8 @@
     },
     {
       "text": {
-        "en": "Prepare what you need every day: glasses, hearing aid batteries, a cane or walker, chargers. If you do not see well, mark the supplies in large print or Braille.",
-        "ru": "Подготовьте то, что нужно каждый день: очки, батарейки для слухового аппарата, трость или ходунки, зарядные устройства. Если вы плохо видите, подпишите запасы крупным шрифтом или шрифтом Брайля."
+        "en": "Prepare what you need every day: glasses, hearing aid batteries, a cane or walker, chargers. If you do not see well, mark the supplies in large print or Braille. Carry a note that explains the help you need if you cannot speak.",
+        "ru": "Подготовьте то, что нужно каждый день: очки, батарейки для слухового аппарата, трость или ходунки, зарядные устройства. Если вы плохо видите, подпишите запасы крупным шрифтом или шрифтом Брайля. Возьмите записку о нужной вам помощи на случай, если не сможете говорить."
       },
       "support": [
         {
@@ -174,6 +187,10 @@
         {
           "source": "disabready",
           "passage": "Tips for People Who are Blind or Have Low Vision"
+        },
+        {
+          "source": "aid",
+          "passage": "Go Kit"
         }
       ]
     },
@@ -191,8 +208,8 @@
     },
     {
       "text": {
-        "en": "Plan how to manage without your devices and how to replace them. Keep a communication card, pen and paper in case a device fails. If you cannot hear alerts, arrange visual signals.",
-        "ru": "Продумайте, как обойтись без устройств и где найти замену. На случай отказа прибора держите карточку с подсказками для общения, ручку и бумагу. Если не слышите оповещений, настройте текстовые или световые сигналы."
+        "en": "Plan how to manage without your devices and how to replace them. Keep a communication card, pen and paper in case a device fails. If you cannot hear alerts, arrange visual signals. Record device models, serial numbers and instructions.",
+        "ru": "Продумайте, как обойтись без устройств и где найти замену. На случай отказа прибора держите карточку с подсказками для общения, ручку и бумагу. Если не слышите оповещений, настройте текстовые или световые сигналы. Запишите модели, серийные номера и инструкции к приборам."
       },
       "support": [
         {
@@ -223,8 +240,8 @@
     },
     {
       "text": {
-        "en": "For dialysis or other regular treatment, ask your clinic about its emergency plan. Together, find another provider and confirm that it can take you.",
-        "ru": "Если нужен диализ или другое регулярное лечение, узнайте план клиники на случай ЧС. Вместе найдите другое учреждение и убедитесь, что там вас примут."
+        "en": "For dialysis or other regular treatment, ask your clinic about its emergency plan. Together, find another provider and confirm that it can take you. Check both your area and your destination. Include home care and oxygen delivery as needed.",
+        "ru": "Если нужен диализ или другое регулярное лечение, узнайте план клиники на случай ЧС. Вместе найдите другое учреждение и убедитесь, что там вас примут. Проверьте варианты рядом с домом и в месте эвакуации. При необходимости предусмотрите уход на дому и доставку кислорода."
       },
       "support": [
         {
@@ -234,19 +251,31 @@
         {
           "source": "olderready",
           "passage": "Make a Plan"
+        },
+        {
+          "source": "aid",
+          "passage": "Plan for essential services"
         }
       ]
     },
     {
       "text": {
-        "en": "If medical equipment needs electricity, plan backup power with your care provider. See the card “Medical devices and medicines without power”.",
-        "ru": "Если медицинскому прибору нужно электричество, обсудите резервное питание с теми, кто оказывает вам медицинскую помощь. См. карточку «Медицинские приборы и лекарства без электричества»."
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Plan backup power and transport with your care team in advance.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Заранее обсудите с медработниками резервное питание и транспорт."
       },
       "support": [
         {
           "source": "disabready",
-          "passage": "Make a Plan"
+          "passage": "People with Disabilities"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
         }
+      ],
+      "links": [
+        "medical-devices-without-power",
+        "generator-safety"
       ]
     }
   ]
