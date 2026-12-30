@@ -538,7 +538,7 @@ enum CPRStories {
         var first = crew(P.released, secondKneels, open: 0)
         first.focus = shot(.adultDefibrillator, [0.10, 0.62, 0.30], 1.02, yaw: -0.52, up: 0.36)
         bring(&first, -1.36, -1.36)
-        var story = SceneStory("Continue compressions. Ask somebody to bring a defibrillator.", hold: 0.4, first)
+        var story = SceneStory("If there is no defibrillator here, continue compressions and ask somebody to bring one.", hold: 0.4, first)
         story.go(1.09, cycle: P.compressions(2)) { bring(&$0, -0.90, -1.36) }
         story.go(1.64, hold: 0.2, "Another person brings the device to the free side.", cycle: P.compressions(3)) { bring(&$0, -0.90, -0.90) }
         story.go(2.18, hold: 0.3, "Put the device beside the person.", cycle: P.compressions(4)) {
@@ -618,7 +618,7 @@ enum CPRStories {
             $0.focus = shot(.adultPads, P.chest + [-0.08, 0.26, 0.06], 0.62, yaw: -0.30, up: 0.42)
         }
         story.go(2.18, hold: 1.5, "Stick it on the left side of the person, directly below the armpit.", cycle: P.compressions(4)) { hold(&$0, 2, .side, 0) }
-        story.go(3.27, "Continue compressions until the device tells you not to touch the person.", cycle: P.compressions(6)) {
+        story.go(3.27, "Continue compressions until the device tells you to stop.", cycle: P.compressions(6)) {
             $0.people[2].pose = second(secondKneels)
             $0.point = P.chest
             $0.focus = team(.adultPads)
@@ -662,7 +662,7 @@ enum CPRStories {
     static let clear: SceneStory = {
         var looks = secondAway
         looks.head = P.yaw(-0.5) * P.tilt(0.3)
-        var story = SceneStory("Continue compressions until the device tells you not to touch the person.", hold: 0.3, { var first = ready(P.released, secondKneels); first.focus = team(.adultClear); return first }())
+        var story = SceneStory("Continue compressions until the device tells you to stop.", hold: 0.3, { var first = ready(P.released, secondKneels); first.focus = team(.adultClear); return first }())
         story.go(0.9, hold: 4.2, "Take the hands away. Nobody touches the person while the device checks the heart rhythm.") {
             $0.people[1].pose = away
             $0.people[1].expression = .speech
@@ -700,7 +700,7 @@ enum CPRStories {
             $0.focus = team(.adultResume)
         }
         story.go(2.18, "Start compressions again at once.", cycle: P.compressions(4))
-        story.go(5.45, "Continue compressions until the next instruction of the device. The pads stay on.", cycle: P.compressions(10))
+        story.go(5.45, "Continue CPR until the device tells you to pause. The pads stay on.", cycle: P.compressions(10))
         story.mirror = true
         return story
     }()
@@ -724,7 +724,7 @@ enum CPRStories {
             $0.people[0].expression = .calm
             $0.focus = shot(.adultUntil, [0.0, 0.46, 0.0], 0.84, yaw: -0.80, up: 0.50)
         }
-        story.go(5, "Stop also if the breathing is normal. Leave the pads on and watch the breathing.", cycle: .init { stage, part in
+        story.go(5, "Stop also if the breathing is clearly normal. Leave the pads on. Watch the response and the breathing.", cycle: .init { stage, part in
             stage.people[0].breath = 0.5 - 0.5 * cos(2 * .pi * 1.5 * part)
         }) { $0.people[0].breath = 1 }
         story.mirror = true

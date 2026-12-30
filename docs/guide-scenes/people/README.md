@@ -124,6 +124,8 @@ The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each
 | 11 | The caption did not say how long to continue. | Corrected. |
 | 1 | Second check: the caption shouted for help before it looked for a reply. | Corrected. |
 | 1 | Check of the card, 2026-12-30: any movement looked like a response. | Corrected. The caption asks for a movement on purpose. |
+| 10 to 12 | Check of the card, 2026-12-30: the captions gave a different signal to pause than the card, and the last caption did not say to watch the response. | Corrected in all nine languages. |
+| 8 | Check of the card, 2026-12-30: the first caption asked for a defibrillator also when it was already here. | Corrected in all nine languages. The caption has a condition. |
 | 4, 5 | Second check: the fingers were not interlocked. | Corrected. |
 | 6 | Second check: St John Ambulance pinches the nose before the helper takes a breath. | Corrected. |
 | 9 to 11 | Second check: the pads had no cable. | Corrected. A cable goes from each pad to the device. |

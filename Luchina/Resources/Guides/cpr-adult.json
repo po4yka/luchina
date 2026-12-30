@@ -178,8 +178,8 @@
     },
     {
       "text": {
-        "en": "If the person does not respond and does not breathe normally, start CPR immediately. If in doubt, start CPR anyway: do not be afraid of harming the person. The emergency operator will help you. If somebody is near, ask them to bring a defibrillator (AED). If the person has a seizure, check the breathing as soon as the seizure stops: it can be a sign of cardiac arrest. Only if the breathing is clearly normal, use the card “Unconscious but breathing”.",
-        "ru": "Если человек не реагирует и не дышит нормально, сразу начинайте СЛР. Если сомневаетесь, всё равно начинайте СЛР: не бойтесь навредить человеку. Оператор экстренной службы вам поможет. Если рядом кто-то есть, попросите его принести дефибриллятор (АНД). Если у человека судороги, проверьте дыхание, как только они прекратятся: это может быть признак остановки сердца. Только если дыхание явно нормальное, откройте карточку «Без сознания, но дышит»."
+        "en": "If the person has a seizure, check the breathing as soon as the seizure stops. If the person does not respond and does not breathe normally, start CPR immediately. If in doubt, start CPR anyway: do not be afraid of harming the person. If the person does not respond but clearly breathes normally, use the card “Unconscious but breathing”. Follow the instructions of the emergency operator. If a defibrillator (AED) is already here, ask a helper to turn it on while you start compressions. Both of you do what it says. If the AED is here and you are alone, go to the steps about it at once; the two steps after this one show how to press. If there is no AED here, ask somebody near to bring one.",
+        "ru": "Если у человека судороги, проверьте дыхание, как только они прекратятся. Если человек не реагирует и не дышит нормально, сразу начинайте СЛР. Если сомневаетесь, всё равно начинайте СЛР: не бойтесь навредить человеку. Если человек не реагирует, но явно дышит нормально, откройте карточку «Без сознания, но дышит». Следуйте указаниям оператора экстренной службы. Если дефибриллятор (АНД) уже здесь, попросите помощника включить его, а сами начинайте нажатия. Оба делайте то, что говорит прибор. Если прибор здесь, а вы одни, сразу переходите к шагам о нём; как нажимать, показано в двух шагах сразу после этого шага. Если прибора здесь нет, попросите того, кто рядом, его принести."
       },
       "support": [
         {
@@ -201,6 +201,19 @@
         {
           "source": "aid",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 8,
+          "label": {
+            "en": "AED here, no helper",
+            "ru": "АНД уже здесь, помощника нет"
+          }
         }
       ]
     },
@@ -273,8 +286,8 @@
     },
     {
       "text": {
-        "en": "If there is no defibrillator (AED) here yet, ask somebody to bring one. The operator can say where the nearest one is. If you are alone, do not leave the person to look for one. Continue CPR until the AED is here. If you cannot get one, continue CPR and go to the final step. Use the AED as soon as you have it: you do not need training. Open it. If it does not start by itself, turn it on. If you have a helper, one of you continues CPR. Do what the AED says and shows.",
-        "ru": "Если дефибриллятора (АНД) здесь ещё нет, попросите кого-нибудь его принести. Оператор может подсказать, где ближайший. Если вы одни, не оставляйте человека, чтобы искать прибор. Продолжайте СЛР, пока прибора нет. Если достать его нельзя, продолжайте СЛР и переходите к последнему шагу. Используйте прибор сразу, как только он появится: обучение не нужно. Откройте его. Если он не включился сам, включите. Если есть помощник, один из вас продолжает СЛР. Делайте то, что прибор говорит и показывает."
+        "en": "If there is no defibrillator (AED) here yet, ask somebody to bring one. The operator can say where the nearest one is. If you are alone, do not leave the person to look for one. Continue CPR. If you cannot get an AED, go to the final step and come back here if one arrives. Use the AED as soon as you have it: you do not need training. If you have a helper, one of you continues CPR. Open the case, if there is one. If the AED does not start by itself, turn it on. Do what the AED says and shows.",
+        "ru": "Если дефибриллятора (АНД) здесь ещё нет, попросите кого-нибудь его принести. Оператор может подсказать, где ближайший. Если вы одни, не оставляйте человека, чтобы искать прибор. Продолжайте СЛР. Если прибор достать нельзя, переходите к последнему шагу, а если его принесут, вернитесь сюда. Используйте прибор сразу, как только он появится: обучение не нужно. Если есть помощник, один из вас продолжает СЛР. Откройте футляр, если он есть. Если прибор не включился сам, включите его. Делайте то, что прибор говорит и показывает."
       },
       "support": [
         {
@@ -302,12 +315,21 @@
           "passage": "Using an Automated External Defibrillator (AED)"
         }
       ],
-      "rhythm": "rhythm"
+      "rhythm": "rhythm",
+      "shortcuts": [
+        {
+          "step": 12,
+          "label": {
+            "en": "Cannot get an AED",
+            "ru": "АНД достать нельзя"
+          }
+        }
+      ]
     },
     {
       "text": {
-        "en": "If you have a helper, one of you continues CPR while the other attaches the AED pads. Do not worry about baring the chest: remove or cut the clothes. If a bra is in the way of the pads, remove it. If the chest is wet, dry it. Peel the backing off the pads. Stick them on the bare chest as the pictures on the pads or the AED show: usually one below the person’s right collarbone and the other on the person’s left side, directly below the armpit. If a pad goes under the hands that press, stop compressions briefly to place it.",
-        "ru": "Если есть помощник, один из вас продолжает СЛР, а другой клеит электроды дефибриллятора. Не стесняйтесь оголить грудь: снимите или разрежьте одежду. Если бюстгальтер мешает электродам, снимите его. Если грудь мокрая, вытрите её. Снимите с электродов защитную плёнку. Наклейте их на голую грудь, как показано на них или на приборе: обычно один под правой ключицей человека, другой на его левом боку, прямо под подмышкой. Если электрод нужно положить под руки того, кто нажимает, ненадолго прервите нажатия."
+        "en": "If you have a helper, one of you continues CPR while the other attaches the AED pads. Do not hesitate to bare the chest: remove or cut the clothes. If a bra is in the way of the pads, remove it. If the chest is wet, dry it. Peel the backing off the pads. Stick them on the bare chest as the pictures on the pads or the AED show: usually one just below the person’s right collarbone and the other on the person’s left side, below the armpit. If there is a sensor that goes under the hands, stop compressions briefly to put the sensor on the centre of the chest.",
+        "ru": "Если есть помощник, один из вас продолжает СЛР, а другой клеит электроды дефибриллятора. Не стесняйтесь оголить грудь: снимите или разрежьте одежду. Если бюстгальтер мешает электродам, снимите его. Если грудь мокрая, вытрите её. Снимите с электродов защитную плёнку. Наклейте их на голую грудь, как показано на них или на приборе: обычно один сразу под правую ключицу человека, другой на его левый бок, ниже подмышки. Если есть датчик, который кладут под руки, ненадолго прервите нажатия и поместите датчик на середину груди."
       },
       "support": [
         {
@@ -361,8 +383,8 @@
     },
     {
       "text": {
-        "en": "Follow the instructions of the emergency operator and the AED. Continue CPR until professionals take over or tell you to stop, or you are exhausted. Stop also if the person speaks, opens the eyes, moves on purpose or clearly breathes normally. After such a sign, keep checking if the person responds and breathes normally. If the person does not respond and does not breathe normally, start CPR again at once. If the AED pads are on, leave them on and connected. If the person breathes normally but does not respond, use the card “Unconscious but breathing”.",
-        "ru": "Следуйте указаниям оператора экстренной службы и прибора. Продолжайте СЛР, пока вас не сменят специалисты, пока они не скажут остановиться или пока у вас есть силы. Остановитесь также, если человек заговорил, открыл глаза, осмысленно двигается или явно дышит нормально. После такого признака следите, реагирует ли человек и нормально ли дышит. Если он не реагирует и не дышит нормально, сразу снова начинайте СЛР. Если электроды наклеены, не снимайте их и не отсоединяйте от прибора. Если он нормально дышит, но не реагирует, откройте карточку «Без сознания, но дышит»."
+        "en": "Follow the instructions of the emergency operator and of the AED, if you have one. Continue CPR until professionals take over or tell you to stop, or you are exhausted. Stop also if the person speaks, opens the eyes, moves on purpose or clearly breathes normally. After such a sign, check at once if the person responds and breathes normally, and keep checking. If the person does not respond and does not breathe normally, or if you are in doubt, start CPR again at once. If the AED pads are on, leave them on and connected. If the person breathes normally but does not respond, use the card “Unconscious but breathing”.",
+        "ru": "Следуйте указаниям оператора экстренной службы и дефибриллятора, если он есть. Продолжайте СЛР, пока вас не сменят специалисты, пока они не скажут остановиться или пока у вас не кончатся силы. Остановитесь также, если человек заговорил, открыл глаза, осмысленно двигается или явно дышит нормально. После такого признака сразу проверьте, реагирует ли человек и нормально ли дышит, и продолжайте проверять. Если он не реагирует и не дышит нормально или если вы сомневаетесь, сразу снова начинайте СЛР. Если электроды наклеены, не снимайте их и не отсоединяйте от прибора. Если человек нормально дышит, но не реагирует, откройте карточку «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -388,6 +410,10 @@
         {
           "source": "abls",
           "passage": "Guidelines: 3 steps to save a life, CPR"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
         }
       ],
       "rhythm": "rhythm"
