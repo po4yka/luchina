@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "id": "child-separated",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "lost": {
+      "title": "The Personal Safety Guide",
+      "publisher": "City of Charlottesville",
+      "url": "https://www.charlottesville.gov/DocumentCenter/View/600/The-Personal-Safety-Guide-PDF",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "school": {
+      "title": "Before, During, and After an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/index.html",
+      "region": "US",
+      "published": "2025-12-24",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "ut": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "I am lost in a shop",
+    "ru": "Я потерялся в магазине"
+  },
+  "scope": {
+    "en": "For a child apart from their adult in a shop. Elsewhere see “I lost my parents”.",
+    "ru": "Для ребёнка, который потерялся в магазине. В другом месте см. «Не могу найти родителей»."
+  },
+  "terms": {
+    "en": "lost parents child alone separated mum dad help",
+    "ru": "потерял маму папу родителей я один потерялась помощь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Fire, smoke or evacuation? Leave with staff or other shoppers. Stay outside. Otherwise stay in a safe spot in the shop. In danger, call emergency services or ask someone to call. Do not go looking for your family or leave with a stranger.",
+        "ru": "Пожар, дым или эвакуация? Выходи с сотрудниками или другими покупателями. Не возвращайся внутрь. В остальных случаях оставайся в безопасном месте в магазине. Если тебе грозит опасность, вызови экстренную помощь или попроси кого-нибудь позвонить. Не уходи искать родных. Не уходи с незнакомцем."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Separated from a parent in a store or park"
+        },
+        {
+          "source": "ut",
+          "passage": "What to do during the call"
+        },
+        {
+          "source": "escape",
+          "passage": "Get out and stay out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask a police officer or a store worker with a name badge for help. Say that you are lost. Ask them to call your family. You can also ask a security officer or uniformed staff.",
+        "ru": "Обратись к полицейскому или сотруднику магазина с бейджем. Скажи, что потерялся. Попроси позвонить родным. Можно также обратиться к охраннику или сотруднику в форме."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Getting help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the helper your name and your family’s phone number or show your contact card. Do not leave with a stranger.",
+        "ru": "Назови помощнику своё имя и телефон родных или покажи карточку с контактами. Не уходи с незнакомым человеком."
+      },
+      "support": [
+        {
+          "source": "school",
+          "passage": "Family contacts"
+        },
+        {
+          "source": "lost",
+          "passage": "Getting help"
+        }
+      ]
+    }
+  ]
+}

@@ -228,6 +228,23 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
+    @Test func aLostChildAndAPlannedMeetingHaveDifferentRoutes() async throws {
+        let lost = "I got separated from the adults!"
+        let question = try await ask(lost, books: [])
+        #expect(question.isUrgent && question.urgent?.id == "lost-child-outdoors")
+        let hidden = try await ask(lost, AppLocale(language: .english, region: "GE"), books: [], library: appGuides)
+        #expect(hidden.isUrgent && hidden.urgent?.id == SearchTerms.call)
+        for (app, query) in [(english, "Where should we meet without phone service?"), (russian, "Где встречаемся без связи?")] {
+            let plan = try await ask(query, app, books: [])
+            #expect(plan.isEnough && !plan.isUrgent)
+            guard case let .step(guide, _) = plan.passages.first?.target else {
+                Issue.record("The family meeting guide is missing")
+                continue
+            }
+            #expect(guide.id == "meeting-point")
+        }
+    }
+
     /// The name of the guide is in the question, so the nearest phrase, which is about a stroke, is not first.
     @Test func aNamedEmergencyIsFirst() async throws {
         let result = try await ask("What helps against heatstroke symptoms on a hike?", books: [book("en")], library: everyGuide)

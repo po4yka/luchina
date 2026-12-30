@@ -83,31 +83,40 @@
   },
   "child-dehydration": {
     "version": 1,
-    "content": "d103f71734b7e151",
+    "content": "7b7b9c4ba2853883",
     "steps": [
-      ["decision", "A child model groups warning signs by responsiveness, breathing, skin and the other listed symptoms. A separate suspected poisoning path reaches the same emergency call.", "Compare a breathing warning with suspected poisoning. Verify that neither path requires another sign to appear first."],
-      ["body", "A child model shows eyes and the soft spot from different angles. Nappy, alertness, tear and feeding changes have separate urgent care paths.", "Move above the head to locate the soft spot and compare that branch with feeding difficulty alone."],
-      ["decision", "The worried caregiver branch pairs infant age with urgent care. Blood in diarrhoea and the two illness durations have independent paths.", "Compare the diarrhoea and vomiting timelines. Verify that the blood branch does not wait for either time limit."],
-      ["supplies", "Small feeds repeat on a timeline while the formula proportions stay fixed.", "Compare consecutive small feeds. Check that changing the interval leaves the powder and water proportions fixed."],
-      ["decision", "Water appears between formula or solid feeds. The younger infant branch shows boiling and cooling first.", "Switch the age band and trace the safe water path between formula or solid feeds. Locate cooling before the younger infant branch rejoins."],
-      ["supplies", "The suitable packet turns to its directions before the sip sequence. The missing packet branch retains feeds and water beside urgent care.", "Compare the age-appropriate packet and no-packet paths. Identify what continues when mixing is unavailable."],
-      ["decision", "Juice and fizzy drinks move aside. Each medicine stays behind its own age restriction.", "Move between the age bands and compare each medicine restriction. Check that the juice and fizzy drink paths stay closed."],
-      ["hand", "Soapy hands turn under running water as soiled clothes and bedding move into a separate wash.", "Trace the soiled fabric to its own wash and verify it never joins the clean laundry during handwashing."]
+      ["decision", "Breathing and urine output", "Text first. Distinguish no urine from reduced output."],
+      ["decision", "Other emergency signs", "Text first. Find the infant fever reference before home care."],
+      ["decision", "Vomit and poisoning", "Text first. Stop all oral intake on the poisoning path."],
+      ["decision", "Severe dehydration", "Text first. Check breathing and ability to drink independently."],
+      ["decision", "Possible cholera", "Text first. Find the emergency signs in the outbreak branch."],
+      ["decision", "Cholera and oral fluids", "Text first. Check safe swallowing and exclude poisoning before offering fluids."],
+      ["body", "Eyes and soft spot", "Compare the contour from the front and above. No pressing on the head."],
+      ["decision", "Urgent assessment", "Text first. Check feeding refusal and duration separately."],
+      ["decision", "Feeding after vomiting", "Text first. Keep the poisoning exception visible with feeding advice."],
+      ["decision", "Water between feeds", "Text first. Identify when the water must have cooled."],
+      ["decision", "Oral rehydration", "Text first. Find the packet instruction and the fallback without changing the proportions."],
+      ["decision", "What to avoid", "Text first. Keep the medicine age limits separate."],
+      ["hand", "Laundry and hygiene", "Separate soiled bedding and clothing. Follow the handwashing motion."]
     ]
   },
   "child-fever": {
     "version": 1,
-    "content": "633413495a1a6912",
+    "content": "0c0b48b990454aa2",
     "steps": [
-      ["decision", "The view compares response and activity changes, neck and light sensitivity and a rash that remains visible under a clear glass. Each branch reveals the emergency call.", "Rotate the glass view to check that the rash stays visible during contact. Compare this with the response branch."],
-      ["body", "The child model shows breathing, lip and skin changes and cold hands and feet. Persistent crying has its own emergency call path.", "Compare the chest and extremity views and verify that the crying branch does not depend on a visible colour change."],
-      ["decision", "The seizure guide opens with the emergency marker for a first event. Clothing stays in place and water stays away.", "Switch between first and previous events. Locate the first-event call while the seizure guide stays available in both views."],
-      ["equipment", "A thermometer aligns with each infant age band. Suspected high temperature without a thermometer retains the urgent care path.", "Move between infant age bands and compare the temperature boundaries. Remove the thermometer and check the suspected fever path."],
-      ["decision", "Rash, refusal of food, the fever timeline and dehydration signs each draw attention to urgent care.", "Compare refusal of food with the duration branch. Verify that the separate warning signs can lead to care before the duration limit."],
-      ["supplies", "Fluids and feeds return on a day and night check cycle. Food appears only on the appetite branch.", "Move the clock into the night and locate the next check. Change appetite and verify that only the food choice changes."],
-      ["body", "A clothed figure stays still while a wet sponge and excess layers stop short.", "Inspect the figure from the side. Confirm that normal clothing remains as both the wet sponge and excess covers stop."],
-      ["decision", "For distress, each age-specific option opens its own leaflet. Switching requires advice and aspirin keeps its age restriction.", "Compare both medicine leaflets and locate the advice boundary before any switch. Check the aspirin restriction independently."],
-      ["decision", "Separate age and weight limits unfold beside the medicine packs. Illness restrictions and the asthma consultation remain distinct.", "Switch the age, weight and illness conditions one at a time and identify which pack stays blocked or requires a consultation."]
+      ["body", "Breathing effort", "Look for the moving chest marker. Keep the emergency action available without waiting for a count."],
+      ["decision", "Infant fever thresholds", "Text first. Compare the age bands and the upper boundary. Suspected fever still needs advice."],
+      ["decision", "Neck stiffness and rash", "Text first. Read the individual call criteria without waiting for a rash."],
+      ["decision", "Changes in colour or urine output", "Text first. Check that skin tone cannot rule out an emergency."],
+      ["decision", "Start of a seizure", "Text first. Locate the hazard and the head protection before looking for a timer."],
+      ["decision", "Response and breathing", "Text first. Separate abnormal breathing from reduced response with normal breathing."],
+      ["decision", "After a seizure", "Text first. Find the hospital check for a first seizure."],
+      ["decision", "Persistent fever", "Text first. Identify earlier reasons to seek help without waiting for the duration limit."],
+      ["equipment", "Digital thermometer", "Place the sensor high in the armpit and keep the arm close to the body."],
+      ["decision", "Ordinary care", "Text first. Find the overnight check and the drinking advice."],
+      ["body", "Clothing and covers", "Leave normal clothing on the child. Keep the wet sponge and excessive covers away."],
+      ["decision", "Ibuprofen restrictions", "Text first. Compare the UK and US rules. Do not infer a dose."],
+      ["decision", "Paracetamol restrictions", "Text first. Check weight and birth history as well as age. No dosing calculator appears."]
     ]
   },
   "dehydration": {
@@ -167,6 +176,30 @@
       ["body", "The dust or shampoo branch shows clean water without rubbing. Persistent discomfort reveals medical help at the guide interval.", "Compare the dust and chemical branches. Locate the follow-up interval only in the dust or shampoo view and check that the hand stays away."],
       ["decision", "Get medical advice urgently if an eye injury is not better after {better} hours or worries you, especially in a child.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Until the eye is better, do not touch or rub it and do not wear contact lenses or eye make-up.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "family-separated": {
+    "version": 1,
+    "content": "68a63d655b79aaf3",
+    "steps": [
+      ["decision", "Safety before contact", "Text first. Identify the immediate danger and evacuation instructions before attempts to reunite."],
+      ["decision", "An order to shelter", "Text first. Check that a search does not take anyone out of shelter."],
+      ["communication", "Household members send separate updates to the agreed contact outside the area.", "Distinguish a message sent from a reply received."],
+      ["decision", "Collection from school", "Text first. Find the instructions from staff before selecting a destination."],
+      ["terrain", "Two meeting points serve different situations.", "Check that both routes wait for permission to travel. Use the backup if home is unsafe."],
+      ["decision", "A family member is still missing", "Text first. Find the police report before the next planned contact when safety is in doubt."]
+    ]
+  },
+  "family-tracing": {
+    "version": 1,
+    "content": "1762f2a54f901607",
+    "steps": [
+      ["decision", "Immediate danger or a missing person at risk", "Text first. Find emergency help or police before the tracing service."],
+      ["communication", "A person asks the local Red Cross or Red Crescent office about tracing.", "Check the country and the name of the free service."],
+      ["decision", "Information for a search", "Text first. Identify a safe return contact. Do not display a real identity or number."],
+      ["decision", "Consent to share details", "Text first. Find who will see the information and what could put a person at risk."],
+      ["decision", "Contact with a relative", "Text first. Check that neither a successful search nor a reply is guaranteed."],
+      ["decision", "Closing a tracing request", "Text first. Find the option to stop and the services to notify after the person is found."]
     ]
   },
   "flood-warning": {
@@ -283,20 +316,25 @@
   },
   "infant-feeding": {
     "version": 1,
-    "content": "d55a1726e321025e",
+    "content": "8f58350b4c89a6fa",
     "steps": [
-      ["pair", "A caregiver and infant stay together as the existing breastfeeding routine repeats.", "Move along the feeding timeline and check that the infant stays with the caregiver between feeds."],
-      ["decision", "Do not use water with possible chemicals, toxins or radioactive material, even for washing. Boiling, disinfecting and filtering cannot make it safe. Also reject dark water, unusual smells or floating debris. Use bottled water or ready-to-feed formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Clean and sanitize the work surface. Before preparation and feeding, wash hands with soap and safe water. Only if these are unavailable, use hand sanitizer with at least 60% alcohol. It does not kill Cryptosporidium.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Before each use wash bottles, teats and pump parts with soap and safe water, then sanitize. If you cannot, let the baby lap from a clean disposable cup. Discard it after use. Discard teats, dummies, hard-to-clean items and food if flood or storm water may have touched them.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "If you use formula, ready-to-feed liquid is safest. Never add water. Follow the storage label after opening. Keep opened powder tightly closed in a cool, dry place outside the refrigerator. Mark the opening date and check how soon to use it. Never use expired formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Check local warnings first. Under a “do not drink” or “do not use” notice, never use tap water for formula, even boiled. For germs only, let cloudy water settle and pour off the clear layer. Keep a rolling boil for 1 minute, or 3 minutes above 1981 metres (6500 feet). Read both steps below. Only higher-risk babies need hot water. For others, cool to room temperature before mixing. After treatment measure water, then powder, exactly as labelled.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Under 2 months, born before 37 full weeks of pregnancy or weak immune system? Boil even safe water. Boiling only kills germs. Use the times above. Start this timer after boiling ends. Wait about 5 minutes. Mix while the water is about 70 °C. Cool the formula before feeding. Cannot boil? Use ready-to-feed formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "For other infants use bottled or officially safe tap water, or cool boiled water to room temperature. If you cannot boil water to kill germs for these infants, see “Make water safer”.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["hand", "Drops land on the wrist before feeding. The hot branch blocks the bottle.", "Change the temperature branch at the wrist check and verify that a hot result prevents the feeding motion."],
-      ["decision", "Use prepared formula within 2 hours, and within 1 hour after the feed begins, and throw away the rest as soon as the feed ends. Only a bottle that the child has not drunk from, put at once into a working refrigerator keeps for 24 hours.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Keep the refrigerator and freezer closed. Discard opened or prepared refrigerated formula if power is off for 4 hours or more, or the refrigerator is warmer than 4 °C (40 °F). Discard opened formula even at that exact temperature after more than 2 hours.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Check frozen breast milk for ice crystals. If any remain, you may refreeze it. If fully thawed but still cold, keep it cold and use within 24 hours from complete thawing. Do not refreeze it. If in doubt, discard it.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."]
+      ["decision", "Radiation exposure", "Text first. Find shelter and distinguish exposure outdoors from staying inside."],
+      ["decision", "Unsafe water", "Text first. Identify contamination for which boiling cannot help."],
+      ["decision", "Clean hands", "Text first. Find the fallback for hands only."],
+      ["pair", "Breastfeeding during an outage", "Keep the caregiver and baby together. Identify the hand-expression alternative."],
+      ["decision", "Flood exposure", "Text first. Separate affected supplies from cleanable items."],
+      ["decision", "Cleaning equipment", "Text first. Distinguish washing from extra sanitizing under a boil notice."],
+      ["equipment", "Feeding equipment", "Locate the head support and the warning against pouring."],
+      ["decision", "Refrigerator outage", "Text first. Check the time and temperature independently before using stored formula."],
+      ["decision", "Ready-to-feed formula", "Text first. Keep water out and check refrigeration after opening."],
+      ["decision", "Formula types", "Text first. Distinguish concentrate from ready-to-feed liquid."],
+      ["decision", "Check the risk group", "Text first. Identify when to use the timer and exclude special products."],
+      ["decision", "Safe water", "Text first. Check the local restriction and altitude before boiling."],
+      ["decision", "Powder for high-risk babies", "Text first. Start the wait after boiling. It must not time the boil."],
+      ["decision", "Other babies", "Text first. Keep the ordinary cooling path separate from high-risk preparation."],
+      ["decision", "Measure and mix", "Text first. Follow water before powder and use the label quantities."],
+      ["hand", "Temperature check", "Inspect drops on the wrist. Heating and a microwave are unnecessary."],
+      ["decision", "Storage and leftovers", "Text first. Identify the earlier deadline and discard leftovers after a feed."]
     ]
   },
   "light-and-heat-without-power": {
@@ -315,6 +353,17 @@
       ["decision", "No generators, grills or camping stoves inside, in a garage, tent or vehicle, or on a balcony.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Outdoors only. Keep a generator at least 6 metres from all buildings and more than 20 feet from garages, windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "If you cannot get warm or it is very cold, go to an open heated public place. Babies, young children, older people and people with long-term illness are most likely to become ill from cold.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "missed-check-in": {
+    "version": 1,
+    "content": "46d12d59a1dcaa64",
+    "steps": [
+      ["decision", "Concern for a missing person", "Text first. Check that a report about danger or a missing child comes before any routine checks."],
+      ["communication", "Two clocks show the agreed contact time in different zones.", "A missed call alone gives no safety status."],
+      ["communication", "One person tries the agreed channel and contacts the relay.", "Check the escalation if the person cannot be located and there is concern."],
+      ["decision", "Last contact and attempts to reach the person", "Text first. Check what to tell police without delaying the report."],
+      ["decision", "The person is found", "Text first. Find who needs an update and how to protect the location of an adult."]
     ]
   },
   "missing-relative": {
@@ -349,20 +398,20 @@
     ]
   },
   "older-fall": {
-    "version": 2,
-    "content": "3986ef5625438b5b",
+    "version": 4,
+    "content": "abcbb6e914a1c956",
     "steps": [
-      ["decision", "No response reveals the emergency call and separate breathing branches. Possible head, back, neck or hip injury or inability to rise also highlights the call.", "Compare the breathing branches after the call and verify that inability to rise also reveals the call without an unresponsive figure."],
-      ["decision", "For heavy bleeding call an ambulance.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Call the emergency number if the head, back, neck or hip may be injured, the person cannot get up, it was a major accident or a fall from a height, the pain is severe, an arm or leg has an unusual colour or shape, or a bone has broken the skin.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "If the neck or back may be injured, do not move the person unless they are in danger.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["body", "A figure stays on the floor while the view moves over possible pain and injury sites.", "Replay the pause on the floor and identify where the injury check occurs before any attempt to rise."],
-      ["pair", "A helper brings a warm cover without lifting. Assistance appears only if the person can rise.", "Turn to the helper's side and check that placing the cover does not lift the person. Change the ability to rise independently."],
-      ["body", "Only an uninjured figure able to rise rolls sideways, pushes onto hands and knees and crawls to grip fixed furniture.", "Pause at each support change from side to hands and knees to furniture. Verify that suspected injury prevents this sequence."],
-      ["body", "The same figure plants a foot, rises slowly with the grip intact and then sits to rest.", "Use floor level to see full foot contact. Track the grip from the slow rise to the seated rest."],
-      ["body", "From the floor, the reach arc finds a phone, alarm or cover. If devices are out of reach, voice and tapping signals appear.", "Move the phone and alarm beyond the reach arc and locate the sound options and cover still accessible from the floor."],
-      ["decision", "The waiting timeline shows gentle movement and position changes. Possible neck, back, hip or leg injury keeps the figure still.", "Toggle the listed injury concerns before the first position change. Check that movement stays blocked for each of them."],
-      ["communication", "Every fall links to a doctor. Pain or feeling unwell moves urgent advice to the front.", "Compare the follow-up paths with and without pain. Both reach a doctor and the pain branch shows urgency."]
+      ["decision", "Response and breathing", "Text first. Distinguish gasping from normal breathing and locate the emergency action."],
+      ["decision", "Severe bleeding", "Text first. Check the exception for a fracture before applying pressure."],
+      ["body", "Possible injury", "Move the inspection markers while the fallen person remains supported. The model cannot rule out injury."],
+      ["decision", "Neck or back injury", "Text first. Do not use the later rising sequence after possible injury."],
+      ["decision", "Possible stroke", "Text first. Check recent symptoms even if the signs have stopped."],
+      ["body", "Personal alarm", "Track the supported arm to the alarm. The button does not confirm that a call went through."],
+      ["pair", "Warm cover", "Watch the helper place the cover without lifting the person."],
+      ["body", "Approach to stable furniture", "Inspect the roll, hand support and knee contact. Show only the unaided, well and uninjured case."],
+      ["body", "Return to a seat", "Keep the foot flat and the furniture steady. End seated without a walking sequence."],
+      ["decision", "Waiting for help", "Text first. Read the restrictions before using the movement reminder."],
+      ["decision", "Follow-up", "Text first. Separate urgent assessment from routine review after any fall."]
     ]
   },
   "overloaded-networks": {
@@ -394,6 +443,18 @@
       ["decision", "In the cold, wear layers. In great cold or heat, go to a public building that is open and has power.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Check on neighbours, especially older people, babies, young children and people with long-term illness.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "When power returns, check for sparks, frayed wires or burning smells. If present without fire, smoke or gas, switch off mains immediately only if safe and dry. Otherwise keep clear and get urgent help. Avoid cords in storms. After wetting, keep power off until dry and inspected by an electrician. After sparks, damaged wiring or burning smells, wait for an electrician’s clearance before restoring power. Once safe, turn off heaters and cookers, reconnect essentials gradually and check medical settings.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "school-reunification": {
+    "version": 1,
+    "content": "762f87e9e3ef7aa9",
+    "steps": [
+      ["decision", "A child may be missing", "Text first. Find the police report before the collection arrangements."],
+      ["terrain", "A route leads to the entrance that school staff selected.", "Check the time and entrance against the latest message. An unsafe route stays closed."],
+      ["decision", "Another adult will collect the child", "Text first. Find the permission check with staff before travel."],
+      ["terrain", "The check-in queue leaves an open route for emergency vehicles.", "Follow the collection point and wait for staff."],
+      ["decision", "The child cannot be located", "Text first. Find immediate contact with police and staff and the description to give."],
+      ["communication", "A parent reports that the child is safe.", "Check the update to police after a report and the separate family message."]
     ]
   },
   "sewage-spill": {
@@ -918,7 +979,7 @@
   },
   "safer-water": {
     "version": 1,
-    "content": "21c50373ce94091a",
+    "content": "2108ca112066dc3a",
     "steps": [
       ["decision", "Stop if you suspect fuel, toxic chemicals, radioactive material or an algal bloom. Do not use that water. Boiling, disinfection and ordinary filters cannot make it safe. Ask health officials for another source.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
       ["decision", "Follow local warnings. Prefer bottled or known safe water. Never use heating system water. In a flood area, have private well water tested before use. If the well flooded, have it disinfected first. Wait for results that confirm safety.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
@@ -1226,6 +1287,111 @@
       ["decision", "Never use frozen insulin, even after thawing. Avoid ice contact, heat and sunlight. Extreme cold or heat can reduce potency. Seek urgent medical advice. In an emergency you may still need overheated injectable insulin. Replace insulin exposed to extreme temperatures as soon as properly stored insulin is available.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Follow the specific insulin and pump instructions. Unless they say otherwise, discard insulin in the infusion set, including reservoir, tubing and catheter, 48 hours after filling. Limits can differ by part. An outage does not reset the clock.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Discard pump insulin exposed to temperatures above 37 °C (98.6 °F). Seek urgent medical help if you have no replacement.", "Text first. Compare spoken units and limits with the displayed quantities."]
+    ]
+  },
+  "care-interrupted": {
+    "version": 1,
+    "content": "2fb4ee8a38193af5",
+    "steps": [
+      ["decision", "Loss of essential care", "Text first. Find emergency help before looking for a replacement carer."],
+      ["supplies", "The person and a helper check the essentials at the bedside.", "Compare what the person can reach alone and with help."],
+      ["decision", "Consent to share care instructions", "Text first. Identify the minimum information to give the new helper."]
+    ]
+  },
+  "child-separated": {
+    "version": 1,
+    "content": "cd737e595a46edee",
+    "steps": [
+      ["home", "The child stays in the safe building by a fixed landmark.", "Compare the safe waiting point with the exit."],
+      ["communication", "A worker with a name badge stays in public view.", "Identify the badge without following the person outside."],
+      ["decision", "Contact information for a helper", "Text first. Check which details let the helper contact the family."]
+    ]
+  },
+  "cup-feeding": {
+    "version": 1,
+    "content": "c49d44ee3feb0630",
+    "steps": [
+      ["decision", "Hand hygiene before feeding", "Text first. Identify the safe water requirement and the warning against pouring."],
+      ["supplies", "Milk stops below the fill limit of a disposable cup.", "Turn the cup in profile and locate the free space."],
+      ["decision", "Supported upright infant", "Text first. Find support for the head and neck before the cup moves."],
+      ["decision", "Milk touches the lower lip", "Text first. Check that the baby controls intake. A future study must show no pouring."],
+      ["supplies", "The used cup and remaining milk go to waste.", "Check that leftover milk never returns to the supply."]
+    ]
+  },
+  "dementia-evacuation": {
+    "version": 1,
+    "content": "457bd516766d37e4",
+    "steps": [
+      ["decision", "Sudden change in behaviour", "Text first. Find the emergency call before travel planning."],
+      ["terrain", "The person and helper take the early exit together.", "Follow both figures through the transfer point."],
+      ["communication", "The helper reintroduces themself at a quieter place.", "Compare one short direction with many simultaneous signals."]
+    ]
+  },
+  "expressed-milk": {
+    "version": 1,
+    "content": "e2738f9c8eddf417",
+    "steps": [
+      ["home", "The refrigerator and freezer stay closed when power stops.", "Watch the door seals through the outage."],
+      ["supplies", "Clean hands and clean containers stay apart from used items.", "Trace the path from washing to storage."],
+      ["equipment", "An insulated cooler surrounds the milk with frozen packs.", "Remove the lid in section and inspect pack coverage."],
+      ["decision", "Milk after an outage or transport", "Text first. Separate ice crystals from fully thawed milk before selecting storage."]
+    ]
+  },
+  "medicine-shortage": {
+    "version": 1,
+    "content": "a8d30c97687e48a6",
+    "steps": [
+      ["decision", "Life at risk after interrupted treatment", "Text first. Find the emergency route before a refill request."],
+      ["communication", "A label and prescription go to the pharmacist.", "Identify the product without an on-screen dose calculation."],
+      ["decision", "Water and heat damage", "Text first. Distinguish damaged medicine from possible heat exposure."],
+      ["decision", "FDA exception after fire or unsafe water", "Text first. Check each condition for temporary use and replacement."],
+      ["decision", "Loss of refrigeration", "Text first. Find product advice and the limits of the outage exception."]
+    ]
+  },
+  "pet-evacuate": {
+    "version": 1,
+    "content": "4214686bfb0c4cf0",
+    "steps": [
+      ["decision", "Fire in a building", "Text first. Find the instruction to stay out and tell responders."],
+      ["equipment", "An animal moves to a carrier or a lead before departure.", "Check the fastening before the door opens."],
+      ["equipment", "The carrier stays secured in the vehicle.", "Follow the restraint to its attachment point."],
+      ["communication", "The helper checks pet admission before travel.", "Switch to an alternative when the shelter cannot take pets."]
+    ]
+  },
+  "pet-lost": {
+    "version": 1,
+    "content": "c6bb9e9515514e9d",
+    "steps": [
+      ["decision", "Unsafe return to the last location", "Text first. Find the ban on re-entry during a fire."],
+      ["communication", "A recent photograph accompanies a report to local animal services.", "Find each place to report a loss."],
+      ["communication", "The keeper checks contact details in the microchip record.", "Verify that the registry receives a loss report, not a location signal."]
+    ]
+  },
+  "pet-return": {
+    "version": 1,
+    "content": "1d635e676fd4b629",
+    "steps": [
+      ["equipment", "The animal stays secured as the surroundings change.", "Check the lead or carrier before opening the door."],
+      ["terrain", "The route stops before a fallen line and debris.", "Inspect for hazards from the safe side."],
+      ["decision", "Frightened or ill animal", "Text first. Find the veterinary route and avoid a bite."]
+    ]
+  },
+  "pet-shelter": {
+    "version": 1,
+    "content": "140fefc102734ac0",
+    "steps": [
+      ["home", "An interior room closes around a secure pet area.", "Check doors, windows and escape gaps."],
+      ["communication", "Staff identify a permitted area and an alternative.", "Compare the two routes before moving the animal."],
+      ["supplies", "Handwashing supplies stay separate from contaminated water.", "Trace the clean route after animal care."]
+    ]
+  },
+  "pet-supplies": {
+    "version": 1,
+    "content": "44e71f8a0747c3ee",
+    "steps": [
+      ["decision", "Essential medicine or a special diet", "Text first. Find veterinary advice before a substitution."],
+      ["supplies", "A clean water bowl stays out of the flooded area.", "Trace the water back to its safe source."],
+      ["communication", "Shelter staff identify a supply point.", "Find another source through local animal services."]
     ]
   },
   "gas-appliance-fault": {

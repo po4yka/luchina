@@ -78,6 +78,21 @@ struct Guide: Identifiable {
          "gas-appliance-fault", "gas-cylinder-safety"].contains(id)
     }
 
+    var isFamily: Bool { GuideTopics.membership[id]?.contains(.family) == true }
+    var familyActionFirst: Bool { isFamily && urgency != .plan }
+    var isAnimal: Bool { id == "pets" || id.hasPrefix("pet-") }
+
+    func showsEmergencyCall(at index: Int) -> Bool {
+        // In a building fire the first instruction is to get out and call the fire service.
+        !isAnimal || (index == 0 && (id == "pets" || id == "pet-evacuate"))
+    }
+
+    func spokenStep(_ index: Int) -> String {
+        let instruction = steps[index].speech ?? steps[index].text
+        guard let scope, isFamily else { return instruction }
+        return familyActionFirst ? instruction + " " + scope : scope + " " + instruction
+    }
+
     var isInjury: Bool { GuideTopics.membership[id]?.contains(.injuries) == true }
 
     private func injuryRoutes(at index: Int) -> [String] {
@@ -136,6 +151,7 @@ struct Guide: Identifiable {
         let text = (step == 0 ? scope ?? "" : "") + " " + steps[step].text
         // The step numbers below belong to version one. New packages can reorder the steps.
         let routes: [String] = switch (version == 1 ? id : "", step) {
+        case ("fall-alone", 0): ["older-fall"]
         case ("evacuate-or-shelter", 0): ["home-fire", "trapped-by-fire", "leave-now", "cannot-evacuate"]
         case ("evacuate-or-shelter", 1): ["earthquake"]
         case ("evacuate-or-shelter", 2...3): ["tsunami"]
@@ -609,6 +625,7 @@ struct OpenGuide: Identifiable, Equatable {
     var spoken: String {
         let current = guide.steps[step]
         let text = current.spoken
+        if guide.isFamily && !guide.hasChoices { return guide.spokenStep(step) }
         guard guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding",
               !guide.needsOutageScope(at: step) else { return guide.instruction(at: step) }
         return [guide.scope, guide.steps[path.lowerBound].choice, text].compactMap { $0 }.joined(separator: " ")
@@ -710,7 +727,7 @@ struct GuideView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn || place.selecting ? guide.title : app.text("Step \(position) of \(count)"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { CallItem() } }
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { if guide.showsEmergencyCall(at: step) { CallItem() } } }
         .onChange(of: SearchTarget.step(guide, step).id) {
             stopReading()
             if guide.steps[step].rhythm == nil { rhythm.stop() }
@@ -838,7 +855,7 @@ struct GuideView: View {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
                     if guide.discreet { heading }
-                    if step > 0 || guide.discreet || guide.actionFirst || guide.actionBeforeScope || weather { scope.accessibilityHidden((guide.actionFirst || guide.actionBeforeScope || weather) && step == 0) }
+                    if step > 0 || guide.discreet || guide.familyActionFirst || guide.actionFirst || guide.actionBeforeScope || weather { scope.accessibilityHidden(guide.isFamily || (guide.actionFirst || guide.actionBeforeScope || weather) && step == 0) }
                 }
                 .padding(.vertical, 8)
                 shortcuts
@@ -923,7 +940,7 @@ struct GuideView: View {
                     TextServiceSection()
                 }
             }
-            EmergencyCall()
+            if guide.showsEmergencyCall(at: step) { EmergencyCall() }
             if ["gas-smell", "gas-leak-outside", "gas-appliance-fault", "carbon-monoxide"].contains(guide.id) {
                 Section {
                     let ru = app.guides.language == .russian
@@ -961,7 +978,7 @@ struct GuideView: View {
 
     @ViewBuilder private var heading: some View {
         Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        if step == 0 && !guide.discreet && !guide.actionFirst && !guide.actionBeforeScope && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
+        if step == 0 && !guide.discreet && !guide.actionFirst && !guide.familyActionFirst && !guide.actionBeforeScope && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
         if let choice = guide.steps[place.path.lowerBound].choice {
             Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
         }

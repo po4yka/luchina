@@ -1,0 +1,170 @@
+{
+  "content": "a8d30c97687e48a6",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "09424c7760299eeb",
+      "findings": [
+        {
+          "text": "Step 1: Requiring other help to be unavailable before calling about an immediate threat to life can delay emergency care. Put the emergency instruction first and remove that condition.",
+          "resolution": "Steps 1–2 separate emergency help from local refill arrangements and include allergies, health conditions and prescription details."
+        },
+        {
+          "text": "Step 2: Both languages omit allergies from the information supplied for an emergency refill. Include known allergies and relevant medical conditions.",
+          "resolution": "Steps 1–2 separate emergency help from local refill arrangements and include allergies, health conditions and prescription details."
+        },
+        {
+          "text": "Step 3: Both languages omit the FDA prohibition on using wet or visibly altered medicine. State that it must not be used and should be discarded.",
+          "resolution": "Steps 3–4 distinguish heat, water and wet or altered medicine. The FDA lifesaving exception precedes the general water-exposure disposal rule and requires a dry unchanged product."
+        },
+        {
+          "text": "Step 3: The guide omits the default rule to discard medicine exposed to floodwater or unsafe water, even in ordinary closed containers. State the rule alongside the narrow lifesaving exception.",
+          "resolution": "Steps 3–4 distinguish heat, water and wet or altered medicine. The FDA lifesaving exception precedes the general water-exposure disposal rule and requires a dry unchanged product."
+        },
+        {
+          "text": "Step 3: Mandatory consultation before use omits the FDA exception for fire or unsafe-water exposure. Explain that only unchanged medicine needed for a life-threatening condition may be used when no replacement is readily available. Replace it as soon as possible.",
+          "resolution": "Steps 3–4 distinguish heat, water and wet or altered medicine. The FDA lifesaving exception precedes the general water-exposure disposal rule and requires a dry unchanged product."
+        },
+        {
+          "text": "Step 3: Loss of refrigeration requires separate guidance. Check labeled storage instructions or consult a pharmacist, clinician or manufacturer. Preserve the temporary exception for life-sustaining medicine when replacement is unavailable and arrange prompt replacement.",
+          "resolution": "Step 5 restricts the FDA temporary exception to loss of refrigeration during a power outage and requires prompt replacement. Storage advice must be product specific."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "51d42fee4c0519b3",
+      "findings": [
+        {
+          "text": "Step 3: Both languages mention the lifesaving exception for fire exposure but omit the general warning that excessive heat can destroy effectiveness even without visible changes. Advise considering replacement of heat-exposed medicines before explaining the exception.",
+          "resolution": "Steps 3–4 distinguish heat, water and wet or altered medicine. The FDA lifesaving exception precedes the general water-exposure disposal rule and requires a dry unchanged product."
+        },
+        {
+          "text": "Step 3: The Russian wording can imply that medicine must be both wet and altered before disposal. State explicitly that medicine that is wet OR otherwise altered must never be used, even under the lifesaving exception.",
+          "resolution": "Steps 3–4 distinguish heat, water and wet or altered medicine. The FDA lifesaving exception precedes the general water-exposure disposal rule and requires a dry unchanged product."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5d586d7c6d40ea20",
+      "findings": [
+        {
+          "text": "Steps 3–4 (EN/RU): The instruction to discard water-exposed medicine precedes the lifesaving exception on a separate screen. Users could discard their only usable supply. Show the exception before the disposal instruction on the same screen.",
+          "resolution": "Steps 3–4 distinguish heat, water and wet or altered medicine. The FDA lifesaving exception precedes the general water-exposure disposal rule and requires a dry unchanged product."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "34f46398c6597f34",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): The FDA exception for temporary loss of refrigeration during a power outage is presented as applying to any refrigeration failure, without a time or cause limitation. Restrict the exception to the temporary outage context and seek product-specific advice for other storage failures.",
+          "resolution": "Step 5 restricts the FDA temporary exception to loss of refrigeration during a power outage and requires prompt replacement. Storage advice must be product specific."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1ebe72958225e30e",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): Limiting the lifesaving exception to the duration of a temporary power outage could cause treatment to stop when power returns but replacement medicine is still unavailable. State that after refrigeration is lost during an outage, life-sustaining medicine may be used until a new supply is obtainable if no replacement is readily available.",
+          "resolution": "Step 5 now limits the cause to a power outage and allows the FDA exception until a replacement is obtainable."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7cadcfc1e83861e2",
+      "findings": [
+        {
+          "text": "Step 4: Both languages make replacement of heat-exposed medicine unconditional. FDA advises considering replacement after excessive heat exposure. Preserve that distinction so users do not unnecessarily interrupt essential treatment.",
+          "resolution": "Step 4 recommends discussing replacement after excessive heat rather than immediate disposal. See FDA heat guidance."
+        },
+        {
+          "text": "Step 5: Both languages restrict the lifesaving refrigeration exception to when no replacement is available. FDA permits temporary use when a replacement is not readily available. Restore that condition to avoid interruption while obtaining a replacement.",
+          "resolution": "Step 5 now uses the FDA condition that replacement is not readily available."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2df118a34813be20",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2df118a34813be20",
+      "findings": [
+        {
+          "text": "Step 5: The refrigeration exception omits FDA's warning that the medicine may have lost potency. Users may rely on weakened insulin or similar. Say it may work less well, to watch its effect and to get medical advice.",
+          "resolution": "Step 5 adds the FDA warning about loss of potency, monitoring and medical advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "92a14e7eda19d98d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "92a14e7eda19d98d",
+      "findings": [
+        {
+          "text": "Step 4 (RU): «при угрозе жизни» suggests use is allowed only during a current threat to life. The FDA exception covers a medicine needed to treat a life-threatening condition, so a needed medicine could be wrongly discarded. Correction: say the medicine is needed to treat a life-threatening condition, keeping the other conditions.",
+          "resolution": "Step 4 refers to the condition the medicine treats."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a8d30c97687e48a6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a8d30c97687e48a6",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,5 +1,5 @@
 {
-  "content": "9ad36ce5a585e940",
+  "content": "dc14ce83d567c555",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -234,6 +234,136 @@
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
       "version": 1,
+      "date": "2026-12-29",
+      "content": "87965045a46b4faa",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: The carbon monoxide instructions omit the NHS prohibition on re-entry. Tell users to stay outside until advised it is safe and never return for medicines.",
+          "resolution": "Step 1 adds the NHS prohibition on re-entry without clearance after suspected carbon monoxide."
+        },
+        {
+          "text": "Step 2: The breathing decision does not explain that gasping is abnormal. Add this distinction before the CPR and recovery-position branches.",
+          "resolution": "Step 2 distinguishes gasping from normal breathing and covers poor or absent response, the side position and the RCUK trauma exception."
+        },
+        {
+          "text": "Step 2: The referral for reduced responsiveness omits the RCUK trauma exception. State that suspected trauma precludes routine recovery positioning and that the airway remains the priority.",
+          "resolution": "Step 2 distinguishes gasping from normal breathing and covers poor or absent response, the side position and the RCUK trauma exception."
+        },
+        {
+          "text": "Step 4: Possible heatstroke is only reported to responders. Add immediate cooling while waiting, as directed by NHS, when heatstroke is suspected.",
+          "resolution": "Step 4 begins cooling during the wait and links to the heatstroke guide. See NHS heatstroke."
+        },
+        {
+          "text": "Step 5: The supplied passages do not establish long-term malnutrition as a trigger for the diabetes-specific guide. Provide supporting evidence and an appropriate pathway for people without diabetes, or narrow the referral.",
+          "resolution": "Step 5 limits the low blood sugar reference to diabetes. No nutritional diagnosis is inferred."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf50caebf9a1e43f",
+      "findings": [
+        {
+          "text": "Step 2: The guide omits the side-lying recovery position for adults and children with reduced responsiveness who breathe normally and have no trauma. Include it while retaining the exceptions for trauma and agonal breathing.",
+          "resolution": "Step 2 distinguishes gasping from normal breathing and covers poor or absent response, the side position and the RCUK trauma exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "eadd71683b4527a6",
+      "findings": [
+        {
+          "text": "Step 2: Neither language explicitly covers a completely unresponsive person who is breathing normally. Include absent as well as reduced responsiveness in the airway and recovery-position instructions, retaining the trauma exception.",
+          "resolution": "Step 2 distinguishes gasping from normal breathing and covers poor or absent response, the side position and the RCUK trauma exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d00cec2d4fa4a988",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d00cec2d4fa4a988",
+      "findings": [
+        {
+          "text": "Step 2: 'Nothing by mouth if swallowing is unsafe' implies that a helper may give food or drink to someone with poor or no response if swallowing seems safe, with a choking risk. In EN and RU, say to give nothing by mouth to anyone with poor or no response, or who cannot swallow safely.",
+          "resolution": "Step 2 forbids oral intake in all three cases."
+        },
+        {
+          "text": "Step 3: the stroke signs omit one-sided numbness and blurred vision, both listed in the stroke source. A helper may miss a stroke or a resolved episode. Add both in EN and RU.",
+          "resolution": "Step 3 includes numbness and blurred vision."
+        },
+        {
+          "text": "Step 4: 'Take the person’s medicines with you' can conflict with step 1 in a carbon monoxide case and send someone back inside for them. Add that medicines must not be fetched from a suspected carbon monoxide area, in EN and RU.",
+          "resolution": "Step 4 keeps the carbon monoxide exclusion in force."
+        },
+        {
+          "text": "Step 4: heatstroke first aid gives only wet cloths and fanning. It omits moving the person to a cool place and removing unnecessary clothing, so cooling may start while they stay in the heat. Add both first in EN and RU.",
+          "resolution": "Step 4 adds the cool place and removal of excess clothing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1ade659bde90ddfd",
+      "findings": [
+        {
+          "text": "Step 4: \"Take their medicines only if safe\" can be read as giving the confused person their medicines to swallow. The source says to bring medicines with you to hospital. RU \"Возьмите лекарства\" also omits that purpose. Correct to: \"If safe to collect them, bring their medicines with you to hospital\" / «Если это безопасно, захватите с собой в больницу лекарства, которые принимает человек».",
+          "resolution": "Both languages now say to bring the medicines to hospital, with the safety condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "1ade659bde90ddfd",
+      "findings": [
+        {
+          "text": "Step 4 (EN): “Take their medicines” can mean ingesting someone else’s medication. NHS Sudden confusion says to bring medicines along or record what the person takes. Say “Bring their medicines with you if safe.”",
+          "resolution": "Both languages now say to bring the medicines to hospital, with the safety condition."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7881d761f104ec58",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7881d761f104ec58",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
       "date": "2026-12-30",
       "content": "7fa99d2df5629574",
       "findings": [
@@ -299,6 +429,22 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "9ad36ce5a585e940",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dc14ce83d567c555",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dc14ce83d567c555",
       "findings": []
     }
   ],

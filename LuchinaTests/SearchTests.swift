@@ -74,6 +74,85 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(GuideSearch(app(.russian, "001"), library: withdrawn).find(sting).isEmpty)
     }
 
+    @Test(arguments: [
+        ("ru", "как развести смесь", "infant-feeding"), ("ru", "как приготовить детскую смесь", "infant-feeding"),
+        ("ru", "ребёнка рвёт", "child-dehydration"), ("ru", "ребёнка тошнит и рвёт", "child-dehydration"),
+        ("ru", "собака отравилась", "pet-poisoning"), ("en", "my dog ate poison", "pet-poisoning"),
+        ("en", "my cat collapsed", "pet-breathing"), ("ru", "ребёнок проглотил магнит", "swallowed-battery-magnet"),
+        ("ru", "бабушка не узнаёт меня", "sudden-confusion"), ("ru", "бабушка упала не может встать", "older-fall"),
+        ("ru", "младенец не ест и вялый", "newborn-ill"), ("ru", "у малыша понос", "child-dehydration"),
+        ("en", "seizure after fever", "febrile-seizure"), ("ru", "у ребёнка жар и судороги", "febrile-seizure"),
+        ("en", "a dog bit me", "animal-bite"), ("ru", "меня укусила собака", "animal-bite")
+    ])
+    func familyQuestions(_ language: String, _ query: String, _ id: String) throws {
+        let locale = app(try #require(AppLanguage(rawValue: language)))
+        let full = GuideSearch(locale, library: complete)
+        #expect(full.find(query).first?.id == id, "\(query): \(full.find(query).prefix(3).map(\.id))")
+        if id.hasPrefix("pet-") {
+            #expect(full.find(query).allSatisfy { $0.isAnimal })
+            #expect(full.near(query).allSatisfy { $0.guide.isAnimal })
+            let hidden = GuideSearch(locale, library: withdrawn)
+            #expect(hidden.find(query).isEmpty)
+            #expect(hidden.urgent(query, certain: [id]) == nil)
+        }
+    }
+
+    @Test(arguments: [AppLanguage.russian, .english])
+    func familyGuideLinksAndSpeech(_ language: AppLanguage) throws {
+        let locale = app(language)
+        let catalog = Guide.catalog(locale, library: complete)
+        let alone = try #require(catalog.first { $0.id == "fall-alone" })
+        let helper = try #require(alone.related(at: 0, in: locale, library: complete).first { $0.id == "older-fall" })
+        #expect(helper.related(at: 0, in: locale, library: complete).contains { $0.id == alone.id })
+        #expect(alone.related(at: 0, in: locale, library: withdrawn).isEmpty)
+        #expect(helper.steps[0].shortcuts.map(\.step) == [1, 9])
+        let guide = try #require(catalog.first { $0.id == "infant-feeding" })
+        let index = try #require(guide.steps.indices.first { guide.related(at: $0, in: locale, library: complete).contains { $0.id == "cup-feeding" } })
+        #expect(guide.related(at: index, in: locale, library: withdrawn).isEmpty)
+        let scope = try #require(guide.scope)
+        #expect(guide.spokenStep(index).contains(scope))
+        let timed = try #require(guide.steps.first { $0.timer == 300 })
+        #expect(timed.text.contains("70 °C"))
+        let urgent = try #require(catalog.first { $0.id == "sudden-confusion" })
+        #expect(urgent.spokenStep(0).hasPrefix(urgent.steps[0].text))
+    }
+    @Test(arguments: AppLanguage.allCases)
+    func familyAliasesRespectWithdrawals(_ language: AppLanguage) throws {
+        let locale = app(language)
+        let full = GuideSearch(locale, library: complete)
+        let publicSearch = GuideSearch(locale, library: withdrawn)
+        for id in SearchTerms.specific {
+            let name = try #require(SearchTerms.bundled[id]?[language.rawValue]?.names)
+            #expect(full.find(name).first?.id == id, "\(name) → \(id)")
+            if !withdrawn.guides.contains(where: { $0.id == id }) {
+                #expect(!publicSearch.find(name).contains { $0.id == id })
+            }
+        }
+    }
+
+    @Test(arguments: [AppLanguage.russian, .english])
+    func fireCallsAndVeterinaryActions(_ language: AppLanguage) throws {
+        let catalog = Guide.catalog(app(language), library: complete)
+        let breathing = try #require(catalog.first { $0.id == "pet-breathing" })
+        #expect(breathing.steps[0].shortcuts.map(\.step) == [2, 1, 4, 5])
+        #expect(breathing.steps[1].shortcuts.map(\.step) == [2, 4, 5])
+        for id in ["pets", "pet-evacuate", "pet-poisoning", "pet-breathing", "animal-bite"] {
+            let guide = try #require(catalog.first { $0.id == id })
+            let calls = guide.steps.indices.filter { guide.showsEmergencyCall(at: $0) }
+            if id == "animal-bite" {
+                #expect(calls == Array(guide.steps.indices))
+            } else {
+                #expect(calls == (["pets", "pet-evacuate"].contains(id) ? [0] : []))
+            }
+        }
+    }
+
+    @Test func humanEmergenciesDoNotOpenPetInstructions() {
+        for query in ["dog scratched baby", "собака укусила ребёнка", "child not breathing near dog", "ugryzł pies"] {
+            #expect(!GuideSearch.animalQuery(query))
+        }
+    }
+
     @Test(arguments: ["001", "GE"])
     func specificInjuryDoesNotOpenASimilarGuide(_ region: String) {
         let locale = app(.russian, region)

@@ -1675,6 +1675,12 @@
   },
   "uk": {
    "terms": "дитина немовля малюк пронос діарея блювання зневоднення підгузок регідратація"
+  },
+  "ru": {
+   "names": "рвёт тошнит вырвало малыша"
+  },
+  "en": {
+   "names": "child vomiting throwing up"
   }
  },
  "child-fever": {
@@ -2668,7 +2674,11 @@
    "names": "alarmowy telefon pomoc pomocy ratunku SOS ratownicy pogotowie karetka lekarz policja straż pożarna pożar ogień pali dym wybuch wypadek uraz ranny rana krwotok krwawienie krwawi krew nieprzytomny omdlenie zemdlał oddycha dusi dławi krztusi zadławienie zakrztuszenie resuscytacja RKO zatrzymanie krążenia serca zawał ból klatce piersiowej udar paraliż drgawki napad padaczka anafilaksja wstrząs anafilaktyczny alergia astma zatrucie trucizna przedawkowanie tlenek węgla czad zaczadzenie gaz ulatnia wyciek porażenie prądem oparzenie poparzenie hipoglikemia niedocukrzenie wstrząśnienie majaczenie tonie utonął napaść uwięziony trzęsienie powódź"
   },
   "ru": {
-   "names": "экстренный вызов звонок помощь помогите спасите спасатели скорая врач полиция пожар пожарные горит дым взрыв авария дтп травма ранен ранение кровотечение кровь сознание обморок упал дышит дыхание задыхается подавился поперхнулся слр реанимация остановка сердца инфаркт приступ боль в груди инсульт паралич судороги припадок эпилепсия анафилаксия аллергический шок аллергия астма отравление отравился яд передозировка проглотил угарный газ утечка запах газа ток ударило ожог обжёгся гипогликемия сотрясение спутанность бред тонет утонул нападение заблокированы землетрясение наводнение"
+   "names": "экстренный вызов звонок помощь помогите спасите спасатели скорая врач полиция пожар пожарные горит дым взрыв авария дтп травма ранен ранение кровотечение кровь сознание обморок упал дышит дыхание задыхается подавился поперхнулся слр реанимация остановка сердца инфаркт приступ боль в груди инсульт паралич судороги припадок эпилепсия анафилаксия аллергический шок аллергия астма отравление отравился яд передозировка проглотил угарный газ утечка запах газа ток ударило ожог обжёгся гипогликемия сотрясение спутанность бред тонет утонул нападение заблокированы землетрясение наводнение",
+   "exact": [
+    "мужу плохо",
+    "жене плохо"
+   ]
   },
   "uk": {
    "names": "екстрений виклик дзвінок допомога допоможіть рятуйте рятувальники швидка лікар поліція пожежа пожежники горить дим вибух аварія ДТП травма поранення поранений кровотеча кров непритомний непритомність знепритомнів дихає дихання задихається вдавився подавився похлинувся СЛР реанімація зупинка серця інфаркт напад біль у грудях інсульт параліч судоми епілепсія анафілаксія алергічний шок алергія астма отруєння отруївся отрута передозування чадний газ витік запах газу струмом вдарило опік обпікся гіпоглікемія струс сплутаність марення тоне втопився заблоковані землетрус повінь"
@@ -4888,6 +4898,12 @@
   },
   "uk": {
    "terms": "немовля годування суміш молоко пляшечка грудне вигодовування вода"
+  },
+  "ru": {
+   "names": "развести смесь приготовить детскую смесь"
+  },
+  "en": {
+   "names": "mix prepare baby formula"
   }
  },
  "intimate-image-threats": {
@@ -5439,25 +5455,75 @@
  },
  "meeting-point": {
   "de": {
-   "terms": "Treffpunkt Familie Verbindung kein Internet"
+   "terms": "Treffpunkt Familie Verbindung kein Internet",
+   "exact": [
+    "Treffpunkt der Familie",
+    "Wo ist unser Treffpunkt"
+   ]
+  },
+  "en": {
+   "exact": [
+    "family meeting point",
+    "our meeting point",
+    "where is our meeting point",
+    "where is the family meeting point",
+    "where should we meet without phone service",
+    "where do we meet if there is no connection",
+    "where can we meet without a signal"
+   ]
   },
   "es": {
-   "terms": "punto de encuentro familia contacto sin internet"
+   "terms": "punto de encuentro familia contacto sin internet",
+   "exact": [
+    "punto de encuentro familiar",
+    "dónde está nuestro punto de encuentro"
+   ]
   },
   "fr": {
-   "terms": "point de rencontre famille contact pas d'internet"
+   "terms": "point de rencontre famille contact pas d'internet",
+   "exact": [
+    "point de rendez-vous familial",
+    "où est notre point de rendez-vous"
+   ]
   },
   "it": {
-   "terms": "punto d'incontro famiglia contatto senza internet"
+   "terms": "punto d'incontro famiglia contatto senza internet",
+   "exact": [
+    "punto di incontro della famiglia",
+    "dove si trova il nostro punto di incontro"
+   ]
   },
   "ka": {
-   "terms": "შეხვედრის ადგილი ოჯახი კავშირი ინტერნეტი"
+   "terms": "შეხვედრის ადგილი ოჯახი კავშირი ინტერნეტი",
+   "exact": [
+    "ოჯახის შეხვედრის ადგილი",
+    "სად არის ჩვენი შეხვედრის ადგილი"
+   ]
   },
   "pl": {
-   "terms": "punkt spotkania rodzina kontakt brak internetu"
+   "terms": "punkt spotkania rodzina kontakt brak internetu",
+   "exact": [
+    "miejsce spotkania rodziny",
+    "gdzie jest nasze miejsce spotkania"
+   ]
+  },
+  "ru": {
+   "exact": [
+    "место встречи семьи",
+    "наше место встречи",
+    "где наше место встречи",
+    "где семейное место встречи",
+    "где встретиться без связи",
+    "где встретиться если нет связи",
+    "где встречаемся без связи"
+   ]
   },
   "uk": {
-   "terms": "місце зустрічі родина зв'язок немає інтернету"
+   "terms": "місце зустрічі родина зв'язок немає інтернету",
+   "exact": [
+    "місце зустрічі родини",
+    "де наше місце зустрічі"
+   ]
   }
  },
  "menstrual-hygiene": {
@@ -5851,10 +5917,10 @@
    "terms": "upadek starsza osoba senior babcia dziadek wstać biodro podłoga"
   },
   "ru": {
-   "names": "упал упала встать лестницы лестница лестнице"
+   "names": "упал упала встать лестницы лестница лестнице неможетвстать невстаёт"
   },
   "uk": {
-   "names": "впав впала встати сходів сходи",
+   "names": "впав впала встати сходів сходи неможевстати",
    "terms": "впав впала падіння літня людина бабуся дідусь встати стегно підлога"
   }
  },
@@ -7213,7 +7279,8 @@
    "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение хлещеткровь идеткровь",
    "terms": "удар ударили ножом",
    "exact": [
-    "упал сильное кровотечение"
+    "упал сильное кровотечение",
+    "сильно идет кровь"
    ]
   },
   "uk": {
@@ -9210,7 +9277,9 @@
   "en": {
    "names": "lostinwoods",
    "exact": [
-    "child lost in woods"
+    "child lost in woods",
+    "I got separated from adults",
+    "I got separated from the adults"
    ]
   },
   "es": {
@@ -13069,6 +13138,1152 @@
   },
   "uk": {
    "names": "свідок нападу"
+  }
+ },
+ "accessible-alerts": {
+  "de": {
+   "names": "barrierefreie Warnungen"
+  },
+  "fr": {
+   "names": "alertes accessibles"
+  },
+  "es": {
+   "names": "alertas accesibles"
+  },
+  "it": {
+   "names": "avvisi accessibili"
+  },
+  "pl": {
+   "names": "dostępne alerty"
+  },
+  "uk": {
+   "names": "доступні сповіщення"
+  },
+  "ka": {
+   "names": "ხელმისაწვდომი გაფრთხილებები"
+  },
+  "en": {
+   "names": "accessible alerts"
+  },
+  "ru": {
+   "names": "доступные оповещения"
+  }
+ },
+ "care-interrupted": {
+  "de": {
+   "names": "Pflege ausgefallen"
+  },
+  "fr": {
+   "names": "aidant absent"
+  },
+  "es": {
+   "names": "cuidador ausente"
+  },
+  "it": {
+   "names": "assistente assente"
+  },
+  "pl": {
+   "names": "opiekun nieobecny"
+  },
+  "uk": {
+   "names": "доглядальниця відсутня"
+  },
+  "ka": {
+   "names": "მომვლელი არ მოვიდა"
+  },
+  "en": {
+   "names": "caregiver absent"
+  },
+  "ru": {
+   "names": "нет сиделки"
+  }
+ },
+ "child-coping": {
+  "de": {
+   "names": "KindAngstKatastrophe",
+   "exact": [
+    "Kind Angst Katastrophe"
+   ],
+   "terms": "Kind Angst Katastrophe"
+  },
+  "fr": {
+   "names": "enfantpeurcatastrophe",
+   "exact": [
+    "enfant peur catastrophe"
+   ],
+   "terms": "enfant peur catastrophe"
+  },
+  "es": {
+   "names": "niñomiedodesastre",
+   "exact": [
+    "niño miedo desastre"
+   ],
+   "terms": "niño miedo desastre"
+  },
+  "it": {
+   "names": "bambinopauradisastro",
+   "exact": [
+    "bambino paura disastro"
+   ],
+   "terms": "bambino paura disastro"
+  },
+  "pl": {
+   "names": "dzieckostrachkatastrofa",
+   "exact": [
+    "dziecko strach katastrofa"
+   ],
+   "terms": "dziecko strach katastrofa"
+  },
+  "uk": {
+   "names": "дитинастрахкатастрофа",
+   "exact": [
+    "дитина страх катастрофа"
+   ],
+   "terms": "дитина страх катастрофа"
+  },
+  "ka": {
+   "names": "ბავშვიშიშისტიქია",
+   "exact": [
+    "ბავშვი შიში სტიქია"
+   ],
+   "terms": "ბავშვი შიში სტიქია"
+  },
+  "en": {
+   "names": "childstresstrauma",
+   "exact": [
+    "child stress trauma"
+   ]
+  },
+  "ru": {
+   "names": "детскийстресс",
+   "exact": [
+    "детский стресс"
+   ]
+  }
+ },
+ "child-danger": {
+  "de": {
+   "names": "Kindschwerkrank",
+   "exact": [
+    "Kind schwer krank"
+   ],
+   "terms": "Kind schwer krank"
+  },
+  "fr": {
+   "names": "enfantgravementmalade",
+   "exact": [
+    "enfant gravement malade"
+   ],
+   "terms": "enfant gravement malade"
+  },
+  "es": {
+   "names": "niñomuyenfermo",
+   "exact": [
+    "niño muy enfermo"
+   ],
+   "terms": "niño muy enfermo"
+  },
+  "it": {
+   "names": "bambinomoltomalato",
+   "exact": [
+    "bambino molto malato"
+   ],
+   "terms": "bambino molto malato"
+  },
+  "pl": {
+   "names": "ciężkochoredziecko",
+   "exact": [
+    "ciężko chore dziecko"
+   ],
+   "terms": "ciężko chore dziecko"
+  },
+  "uk": {
+   "names": "дитинідужепогано",
+   "exact": [
+    "дитині дуже погано"
+   ],
+   "terms": "дитині дуже погано"
+  },
+  "ka": {
+   "names": "ბავშვიმძიმედაა",
+   "exact": [
+    "ბავშვი მძიმედაა"
+   ],
+   "terms": "ბავშვი მძიმედაა"
+  },
+  "en": {
+   "names": "seriouslyillchild",
+   "exact": [
+    "seriously ill child"
+   ]
+  },
+  "ru": {
+   "names": "ребёнкуоченьплохо",
+   "exact": [
+    "ребёнку очень плохо"
+   ]
+  }
+ },
+ "child-separated": {
+  "de": {
+   "names": "im Laden verirrt"
+  },
+  "fr": {
+   "names": "perdu au magasin"
+  },
+  "es": {
+   "names": "perdido en la tienda"
+  },
+  "it": {
+   "names": "perso nel negozio"
+  },
+  "pl": {
+   "names": "zgubiłem się w sklepie"
+  },
+  "uk": {
+   "names": "загубився в магазині"
+  },
+  "ka": {
+   "names": "მაღაზიაში დავიკარგე"
+  },
+  "en": {
+   "names": "lost in a shop"
+  },
+  "ru": {
+   "names": "потерялся в магазине"
+  }
+ },
+ "child-support": {
+  "de": {
+   "names": "Autismus Kind Evakuierung"
+  },
+  "fr": {
+   "names": "autisme enfant évacuation"
+  },
+  "es": {
+   "names": "autismo niño evacuación"
+  },
+  "it": {
+   "names": "autismo bambino evacuazione"
+  },
+  "pl": {
+   "names": "autyzm dziecko ewakuacja"
+  },
+  "uk": {
+   "names": "аутизм дитина евакуація"
+  },
+  "ka": {
+   "names": "აუტიზმი ბავშვი ევაკუაცია"
+  },
+  "en": {
+   "names": "autism sensory overload"
+  },
+  "ru": {
+   "names": "аутизм сенсорная нагрузка"
+  }
+ },
+ "cup-feeding": {
+  "de": {
+   "names": "Becherfütterung Baby"
+  },
+  "fr": {
+   "names": "nourrir bébé au gobelet"
+  },
+  "es": {
+   "names": "bebé alimentar vaso"
+  },
+  "it": {
+   "names": "neonato bicchierino"
+  },
+  "pl": {
+   "names": "karmienie kubeczkiem"
+  },
+  "uk": {
+   "names": "годування з чашки"
+  },
+  "ka": {
+   "names": "ჩვილის ჭიქით კვება"
+  },
+  "en": {
+   "names": "cup feeding baby"
+  },
+  "ru": {
+   "names": "кормление из чашки"
+  }
+ },
+ "dementia-evacuation": {
+  "de": {
+   "names": "Demenz Evakuierung"
+  },
+  "fr": {
+   "names": "démence évacuation"
+  },
+  "es": {
+   "names": "demencia evacuación"
+  },
+  "it": {
+   "names": "demenza evacuazione"
+  },
+  "pl": {
+   "names": "demencja ewakuacja"
+  },
+  "uk": {
+   "names": "деменція евакуація"
+  },
+  "ka": {
+   "names": "დემენცია ევაკუაცია"
+  },
+  "en": {
+   "names": "dementia evacuation"
+  },
+  "ru": {
+   "names": "деменция эвакуация"
+  }
+ },
+ "dementia-missing": {
+  "de": {
+   "names": "Demenz vermisst"
+  },
+  "fr": {
+   "names": "démence disparu"
+  },
+  "es": {
+   "names": "demencia desaparecido"
+  },
+  "it": {
+   "names": "demenza scomparsa"
+  },
+  "pl": {
+   "names": "demencja zaginiony"
+  },
+  "uk": {
+   "names": "деменція зник"
+  },
+  "ka": {
+   "names": "დემენცია დაკარგული"
+  },
+  "en": {
+   "names": "missing dementia"
+  },
+  "ru": {
+   "names": "деменция пропал"
+  }
+ },
+ "expressed-milk": {
+  "de": {
+   "names": "Muttermilch aufgetaut"
+  },
+  "fr": {
+   "names": "lait maternel décongelé"
+  },
+  "es": {
+   "names": "leche materna descongelada"
+  },
+  "it": {
+   "names": "latte materno scongelato"
+  },
+  "pl": {
+   "names": "rozmrożone mleko matki"
+  },
+  "uk": {
+   "names": "розморожене грудне молоко"
+  },
+  "ka": {
+   "names": "დედის რძის შენახვა"
+  },
+  "en": {
+   "names": "expressed milk thawed"
+  },
+  "ru": {
+   "names": "сцеженное молоко разморозилось"
+  }
+ },
+ "fall-alone": {
+  "de": {
+   "names": "ichbingestürzt",
+   "exact": [
+    "ich bin gestürzt"
+   ],
+   "terms": "gestürzt"
+  },
+  "fr": {
+   "names": "jesuistombé",
+   "exact": [
+    "je suis tombé seul"
+   ],
+   "terms": "tombé seul"
+  },
+  "es": {
+   "names": "mecaí",
+   "exact": [
+    "me caí solo"
+   ],
+   "terms": "caí solo"
+  },
+  "it": {
+   "names": "solocaduto",
+   "exact": [
+    "sono caduto da solo"
+   ],
+   "terms": "caduto solo"
+  },
+  "pl": {
+   "names": "upadłemsam",
+   "exact": [
+    "upadłem sam"
+   ],
+   "terms": "upadłem sam"
+  },
+  "uk": {
+   "names": "неможувстати",
+   "exact": [
+    "я впав на підлогу"
+   ],
+   "terms": "впав підлогу"
+  },
+  "ka": {
+   "names": "დავეცივერვდგები",
+   "exact": [
+    "დავეცი ვერ ვდგები"
+   ],
+   "terms": "დავეცი ვერ ვდგები"
+  },
+  "en": {
+   "names": "aloneandfell",
+   "exact": [
+    "I fell alone"
+   ]
+  },
+  "ru": {
+   "names": "немогувстать",
+   "exact": [
+    "я упал не встаю"
+   ]
+  }
+ },
+ "fall-prevention": {
+  "de": {
+   "names": "Stürze vermeiden"
+  },
+  "fr": {
+   "names": "prévenir chutes"
+  },
+  "es": {
+   "names": "prevenir caídas"
+  },
+  "it": {
+   "names": "prevenire cadute"
+  },
+  "pl": {
+   "names": "zapobieganie upadkom"
+  },
+  "uk": {
+   "names": "запобігання падінню"
+  },
+  "ka": {
+   "names": "დაცემის პრევენცია"
+  },
+  "en": {
+   "names": "fall prevention"
+  },
+  "ru": {
+   "names": "профилактика падений"
+  }
+ },
+ "febrile-seizure": {
+  "de": {
+   "names": "Fieberkrampf"
+  },
+  "fr": {
+   "names": "convulsion fébrile"
+  },
+  "es": {
+   "names": "convulsión febril"
+  },
+  "it": {
+   "names": "convulsioni febbrili"
+  },
+  "pl": {
+   "names": "drgawki gorączkowe"
+  },
+  "uk": {
+   "names": "фебрильні судоми"
+  },
+  "ka": {
+   "names": "ფებრილური კრუნჩხვა"
+  },
+  "en": {
+   "names": "fever seizure"
+  },
+  "ru": {
+   "names": "судороги при температуре"
+  }
+ },
+ "infant-sleep": {
+  "de": {
+   "names": "Baby sicher schlafen"
+  },
+  "fr": {
+   "names": "sommeil sûr bébé"
+  },
+  "es": {
+   "names": "sueño seguro bebé"
+  },
+  "it": {
+   "names": "sonno sicuro neonato"
+  },
+  "pl": {
+   "names": "bezpieczny sen niemowlęcia"
+  },
+  "uk": {
+   "names": "безпечний сон немовляти"
+  },
+  "ka": {
+   "names": "ჩვილის უსაფრთხო ძილი"
+  },
+  "en": {
+   "names": "safe infant sleep"
+  },
+  "ru": {
+   "names": "безопасный сон младенца"
+  }
+ },
+ "medicine-shortage": {
+  "de": {
+   "names": "Medikamente fehlen"
+  },
+  "fr": {
+   "names": "médicaments manquants"
+  },
+  "es": {
+   "names": "faltan medicamentos"
+  },
+  "it": {
+   "names": "farmaci finiti"
+  },
+  "pl": {
+   "names": "brak leków"
+  },
+  "uk": {
+   "names": "закінчуються ліки"
+  },
+  "ka": {
+   "names": "წამალი მთავრდება"
+  },
+  "en": {
+   "names": "medicine shortage"
+  },
+  "ru": {
+   "names": "заканчиваются лекарства"
+  }
+ },
+ "newborn-ill": {
+  "de": {
+   "names": "Neugeborenes krank"
+  },
+  "fr": {
+   "names": "nouveau né malade"
+  },
+  "es": {
+   "names": "recién nacido enfermo"
+  },
+  "it": {
+   "names": "neonato malato"
+  },
+  "pl": {
+   "names": "chory noworodek"
+  },
+  "uk": {
+   "names": "захворіло немовля"
+  },
+  "ka": {
+   "names": "ახალშობილი ავადაა"
+  },
+  "en": {
+   "names": "sick newborn"
+  },
+  "ru": {
+   "names": "новорождённыйвялый",
+   "exact": [
+    "новорождённому плохо"
+   ]
+  }
+ },
+ "older-weather": {
+  "de": {
+   "names": "Senioren Hitze Kälte"
+  },
+  "fr": {
+   "names": "seniors chaleur froid"
+  },
+  "es": {
+   "names": "mayores calor frío"
+  },
+  "it": {
+   "names": "anziani caldo freddo"
+  },
+  "pl": {
+   "names": "seniorzy upał mróz"
+  },
+  "uk": {
+   "names": "літні люди спека холод"
+  },
+  "ka": {
+   "names": "ხანდაზმული სიცხე სიცივე"
+  },
+  "en": {
+   "names": "older adults heat cold"
+  },
+  "ru": {
+   "names": "пожилые жара холод"
+  }
+ },
+ "pet-breathing": {
+  "de": {
+   "names": "HundAtemnot",
+   "exact": [
+    "Hund Katze Atemnot"
+   ],
+   "terms": "Hund Katze Atemnot"
+  },
+  "fr": {
+   "names": "chienrespiremal",
+   "exact": [
+    "chien chat détresse respiratoire"
+   ],
+   "terms": "chien chat détresse respiratoire"
+  },
+  "es": {
+   "names": "perronorespira",
+   "exact": [
+    "perro gato dificultad respirar"
+   ],
+   "terms": "perro gato dificultad respirar"
+  },
+  "it": {
+   "names": "canenonrespira gattononrespira",
+   "exact": [
+    "cane gatto non respira"
+   ],
+   "terms": "cane gatto respira"
+  },
+  "pl": {
+   "names": "piesdusisię",
+   "exact": [
+    "pies kot duszność"
+   ],
+   "terms": "pies kot duszność"
+  },
+  "uk": {
+   "names": "собакакітзадихається",
+   "exact": [
+    "собака кіт задихається"
+   ],
+   "terms": "собака кіт задихається"
+  },
+  "ka": {
+   "names": "ძაღლისუნთქვა",
+   "exact": [
+    "ძაღლი კატა სუნთქვა უჭირს"
+   ],
+   "terms": "ძაღლი კატა სუნთქვა უჭირს"
+  },
+  "en": {
+   "names": "petbreathingcollapse",
+   "exact": [
+    "pet breathing collapse"
+   ]
+  },
+  "ru": {
+   "names": "животноезадыхается",
+   "exact": [
+    "животное задыхается"
+   ]
+  }
+ },
+ "pet-evacuate": {
+  "de": {
+   "names": "Hund Katze Evakuierung"
+  },
+  "fr": {
+   "names": "évacuation chien chat"
+  },
+  "es": {
+   "names": "evacuación perro gato"
+  },
+  "it": {
+   "names": "evacuazione cane gatto"
+  },
+  "pl": {
+   "names": "ewakuacja psa kota"
+  },
+  "uk": {
+   "names": "евакуація тварини"
+  },
+  "ka": {
+   "names": "ცხოველის ევაკუაცია"
+  },
+  "en": {
+   "names": "evacuatepets",
+   "exact": [
+    "evacuate pets now"
+   ]
+  },
+  "ru": {
+   "names": "эвакуация с животными"
+  }
+ },
+ "pet-heat": {
+  "de": {
+   "names": "Hundüberhitzt",
+   "exact": [
+    "Hund Katze Hitzschlag"
+   ],
+   "terms": "Hund Katze Hitzschlag"
+  },
+  "fr": {
+   "names": "chientropchaud",
+   "exact": [
+    "chien chat coup de chaleur"
+   ],
+   "terms": "chien chat coup chaleur"
+  },
+  "es": {
+   "names": "perromuchocalor",
+   "exact": [
+    "perro gato golpe de calor"
+   ],
+   "terms": "perro gato golpe calor"
+  },
+  "it": {
+   "names": "caneaccaldato",
+   "exact": [
+    "cane gatto colpo di calore"
+   ],
+   "terms": "cane gatto colpo calore"
+  },
+  "pl": {
+   "names": "piesprzegrzany",
+   "exact": [
+    "pies kot udar cieplny"
+   ],
+   "terms": "pies kot udar cieplny"
+  },
+  "uk": {
+   "names": "собакакітперегрів",
+   "exact": [
+    "собака кіт перегрів"
+   ],
+   "terms": "собака кіт перегрів"
+  },
+  "ka": {
+   "names": "ძაღლიკატაგადახურება",
+   "exact": [
+    "ძაღლი კატა გადახურება"
+   ],
+   "terms": "ძაღლი კატა გადახურება"
+  },
+  "en": {
+   "names": "petoverheating",
+   "exact": [
+    "pet overheating"
+   ]
+  },
+  "ru": {
+   "names": "перегревпитомца",
+   "exact": [
+    "перегрев питомца"
+   ]
+  }
+ },
+ "pet-injury": {
+  "de": {
+   "names": "HundKatzeverletzt",
+   "exact": [
+    "Hund Katze verletzt"
+   ],
+   "terms": "Hund Katze verletzt"
+  },
+  "fr": {
+   "names": "chienchatblessé",
+   "exact": [
+    "chien chat blessé"
+   ],
+   "terms": "chien chat blessé"
+  },
+  "es": {
+   "names": "perrogatoherido",
+   "exact": [
+    "perro gato herido"
+   ],
+   "terms": "perro gato herido"
+  },
+  "it": {
+   "names": "canegattoferito",
+   "exact": [
+    "cane gatto ferito"
+   ],
+   "terms": "cane gatto ferito"
+  },
+  "pl": {
+   "names": "pieskotranny",
+   "exact": [
+    "pies kot ranny"
+   ],
+   "terms": "pies kot ranny"
+  },
+  "uk": {
+   "names": "собакакіттравма",
+   "exact": [
+    "собака кіт травма"
+   ],
+   "terms": "собака кіт травма"
+  },
+  "ka": {
+   "names": "ძაღლიკატატრავმა",
+   "exact": [
+    "ძაღლი კატა ტრავმა"
+   ],
+   "terms": "ძაღლი კატა ტრავმა"
+  },
+  "en": {
+   "names": "petbleedinginjury",
+   "exact": [
+    "pet bleeding injury"
+   ]
+  },
+  "ru": {
+   "names": "травмаживотного",
+   "exact": [
+    "травма животного"
+   ]
+  }
+ },
+ "pet-livestock": {
+  "de": {
+   "names": "Pferde Vieh Evakuierung"
+  },
+  "fr": {
+   "names": "chevaux bétail évacuation"
+  },
+  "es": {
+   "names": "caballos ganado evacuación"
+  },
+  "it": {
+   "names": "cavalli bestiame evacuazione"
+  },
+  "pl": {
+   "names": "konie bydło ewakuacja"
+  },
+  "uk": {
+   "names": "коні худоба евакуація"
+  },
+  "ka": {
+   "names": "ცხენები პირუტყვი ევაკუაცია"
+  },
+  "en": {
+   "names": "livestock horses"
+  },
+  "ru": {
+   "names": "эвакуация скота"
+  }
+ },
+ "pet-lost": {
+  "de": {
+   "names": "Haustier vermisst"
+  },
+  "fr": {
+   "names": "animal perdu"
+  },
+  "es": {
+   "names": "mascota perdida"
+  },
+  "it": {
+   "names": "animale smarrito"
+  },
+  "pl": {
+   "names": "zaginione zwierzę"
+  },
+  "uk": {
+   "names": "зник улюбленець"
+  },
+  "ka": {
+   "names": "დაკარგული ცხოველი"
+  },
+  "en": {
+   "names": "lost pet"
+  },
+  "ru": {
+   "names": "потерялся питомец"
+  }
+ },
+ "pet-poisoning": {
+  "de": {
+   "names": "Hund Katze Vergiftung"
+  },
+  "fr": {
+   "names": "chien chat empoisonnement"
+  },
+  "es": {
+   "names": "perro gato intoxicación"
+  },
+  "it": {
+   "names": "cane gatto avvelenamento"
+  },
+  "pl": {
+   "names": "pies kot zatrucie"
+  },
+  "uk": {
+   "names": "собака кіт отруєння"
+  },
+  "ka": {
+   "names": "ძაღლი კატა მოწამვლა"
+  },
+  "en": {
+   "names": "pet poisoning"
+  },
+  "ru": {
+   "names": "отравление животного"
+  }
+ },
+ "pet-return": {
+  "de": {
+   "names": "Haustiere Heimkehr"
+  },
+  "fr": {
+   "names": "retour animaux maison"
+  },
+  "es": {
+   "names": "regreso mascotas casa"
+  },
+  "it": {
+   "names": "rientro animali casa"
+  },
+  "pl": {
+   "names": "powrót zwierząt do domu"
+  },
+  "uk": {
+   "names": "повернення тварин додому"
+  },
+  "ka": {
+   "names": "ცხოველის სახლში დაბრუნება"
+  },
+  "en": {
+   "names": "pet return home"
+  },
+  "ru": {
+   "names": "возвращение с питомцем"
+  }
+ },
+ "pet-shelter": {
+  "de": {
+   "names": "Haustiere Notunterkunft"
+  },
+  "fr": {
+   "names": "animaux abri"
+  },
+  "es": {
+   "names": "mascotas refugio"
+  },
+  "it": {
+   "names": "animali rifugio"
+  },
+  "pl": {
+   "names": "zwierzęta schronienie"
+  },
+  "uk": {
+   "names": "тварини укриття"
+  },
+  "ka": {
+   "names": "ცხოველები თავშესაფარი"
+  },
+  "en": {
+   "names": "pets shelter"
+  },
+  "ru": {
+   "names": "питомцы в укрытии"
+  }
+ },
+ "pet-small": {
+  "de": {
+   "names": "Vögel Reptilien Nager"
+  },
+  "fr": {
+   "names": "oiseaux reptiles rongeurs"
+  },
+  "es": {
+   "names": "aves reptiles roedores"
+  },
+  "it": {
+   "names": "uccelli rettili roditori"
+  },
+  "pl": {
+   "names": "ptaki gady gryzonie"
+  },
+  "uk": {
+   "names": "птахи рептилії гризуни"
+  },
+  "ka": {
+   "names": "ფრინველები ქვეწარმავლები მღრღნელები"
+  },
+  "en": {
+   "names": "birds reptiles rodents"
+  },
+  "ru": {
+   "names": "птицы рептилии грызуны"
+  }
+ },
+ "pet-supplies": {
+  "de": {
+   "names": "TierfutterMedikamente",
+   "exact": [
+    "Tierfutter Medikamente"
+   ],
+   "terms": "Tierfutter Medikamente"
+  },
+  "fr": {
+   "names": "nourrituremédicamentsanimaux",
+   "exact": [
+    "nourriture médicaments animaux"
+   ],
+   "terms": "nourriture médicaments animaux"
+  },
+  "es": {
+   "names": "alimentomedicamentosmascotas",
+   "exact": [
+    "alimento medicamentos mascotas"
+   ],
+   "terms": "alimento medicamentos mascotas"
+  },
+  "it": {
+   "names": "cibofarmacianimali",
+   "exact": [
+    "cibo farmaci animali"
+   ],
+   "terms": "cibo farmaci animali"
+  },
+  "pl": {
+   "names": "karmalekizwierząt",
+   "exact": [
+    "karma leki zwierząt"
+   ],
+   "terms": "karma leki zwierząt"
+  },
+  "uk": {
+   "names": "кормлікитварини",
+   "exact": [
+    "корм ліки тварини"
+   ],
+   "terms": "корм ліки тварини"
+  },
+  "ka": {
+   "names": "ცხოველისსაკვებიწამლები",
+   "exact": [
+    "ცხოველის საკვები წამლები"
+   ]
+  },
+  "en": {
+   "names": "petfoodmedicine",
+   "exact": [
+    "pet food medicine"
+   ]
+  },
+  "ru": {
+   "names": "кормлекарствапитомца",
+   "exact": [
+    "корм лекарства питомца"
+   ]
+  }
+ },
+ "school-pickup": {
+  "de": {
+   "names": "Abholplan Schule"
+  },
+  "fr": {
+   "names": "plan de sortie scolaire en urgence"
+  },
+  "es": {
+   "names": "plan de recogida escolar"
+  },
+  "it": {
+   "names": "piano ritiro da scuola"
+  },
+  "pl": {
+   "names": "plan odbioru ze szkoły"
+  },
+  "uk": {
+   "names": "план отримання дитини зі школи"
+  },
+  "ka": {
+   "names": "სკოლიდან წამოყვანის გეგმა"
+  },
+  "en": {
+   "names": "school pickup plan"
+  },
+  "ru": {
+   "names": "план встречи у школы"
+  }
+ },
+ "swallowed-battery-magnet": {
+  "de": {
+   "names": "KnopfzelleMagnetverschluckt",
+   "exact": [
+    "Knopfzelle Magnet verschluckt"
+   ],
+   "terms": "Knopfzelle Magnet verschluckt"
+  },
+  "fr": {
+   "names": "pileavalée",
+   "exact": [
+    "pile bouton aimant avalé"
+   ],
+   "terms": "pile bouton aimant avalé"
+  },
+  "es": {
+   "names": "tragópila tragóimán",
+   "exact": [
+    "pila botón imán tragado"
+   ],
+   "terms": "pila botón imán tragado"
+  },
+  "it": {
+   "names": "pilaingerita",
+   "exact": [
+    "pila bottone magnete ingerito"
+   ],
+   "terms": "pila bottone magnete ingerito"
+  },
+  "pl": {
+   "names": "połknąłbaterię połknąłmagnes",
+   "exact": [
+    "połknięty magnes bateria guzikowa"
+   ],
+   "terms": "połknięty magnes bateria guzikowa"
+  },
+  "uk": {
+   "names": "проковтнувбатарейкумагніт",
+   "exact": [
+    "проковтнув батарейку магніт"
+   ]
+  },
+  "ka": {
+   "names": "ბატარეამაგნიტიგადაყლაპა",
+   "exact": [
+    "ბატარეა მაგნიტი გადაყლაპა"
+   ],
+   "terms": "ბატარეა მაგნიტი გადაყლაპა"
+  },
+  "en": {
+   "names": "swallowedbattery swallowedmagnet",
+   "exact": [
+    "swallowed magnet button battery"
+   ]
+  },
+  "ru": {
+   "names": "проглотилмагнитбатарейку",
+   "exact": [
+    "проглотил магнит батарейку"
+   ]
   }
  }
 }

@@ -1,5 +1,5 @@
 {
-  "content": "e7de61adb4468eaa",
+  "content": "abcbb6e914a1c956",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -639,6 +639,391 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "e7de61adb4468eaa",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4295a12210cf3d6b",
+      "findings": [
+        {
+          "text": "Step 1: The standalone CPR question can be read as applying to a responsive person with abnormal breathing. Explicitly require unresponsiveness and absent or abnormal breathing, including gasping.",
+          "resolution": "Step 1 checks severe bleeding, response and breathing together. The RCUK CPR branch requires no response and no normal breathing. Gasps are abnormal."
+        },
+        {
+          "text": "Steps 1–2: The first screen omits the immediate check for life-threatening bleeding required by RCUK. Include that check in the initial assessment and direct users immediately to bleeding control when needed.",
+          "resolution": "Step 1 checks severe bleeding, response and breathing together. The RCUK CPR branch requires no response and no normal breathing. Gasps are abnormal."
+        },
+        {
+          "text": "Step 3: The emergency criteria omit suspected pelvic and long-bone fractures and open fractures without visible bone. Add these St John Ambulance indications before any attempt to get up.",
+          "resolution": "Step 3 includes head, neck, back, hip, open, pelvic and long-bone injuries and changes in sensation or temperature. It uses the NHS and St John Ambulance criteria."
+        },
+        {
+          "text": "Step 3: Russian «бедро» can mean the thigh and does not clearly identify the hip joint. Explicitly include «тазобедренный сустав», as in step 8.",
+          "resolution": "Step 3 includes head, neck, back, hip, open, pelvic and long-bone injuries and changes in sensation or temperature. It uses the NHS and St John Ambulance criteria."
+        },
+        {
+          "text": "Step 5: The stroke instruction omits symptoms that have already resolved. Include immediate emergency contact for stroke signs within the last 24 hours even if they stopped.",
+          "resolution": "Step 5 applies the emergency route to all suspected stroke signs within 24 hours, even if resolved. Sudden confusion alone is sufficient."
+        },
+        {
+          "text": "Step 6: Russian «Не поднимайте его на руках» can be read as prohibiting only carrying the person. Explicitly prohibit lifting the person yourself.",
+          "resolution": "Steps 7–9 tell the helper to call if the person cannot rise and never to lift. The NHS self-rise sequence requires feeling well, no pain, no injury and no reason to call."
+        },
+        {
+          "text": "Step 7: The instructions switch from helper to casualty and drop step 6's exclusion of pain or any injury. Address the helper and repeat all safety conditions before describing movement.",
+          "resolution": "Steps 7–9 tell the helper to call if the person cannot rise and never to lift. The NHS self-rise sequence requires feeling well, no pain, no injury and no reason to call."
+        },
+        {
+          "text": "Step 8: The helper guide switches to instructions for the fallen person. Tell the helper to encourage safe movement only when the stated injuries are excluded. Make clear that the timer never overrides immobilization.",
+          "resolution": "Step 10 directs the helper to protect injured parts and only encourage safe movement of uninjured limbs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5c305d29f09de92b",
+      "findings": [
+        {
+          "text": "Step 1: Gasping is not identified as abnormal breathing. Explicitly exclude gasping from normal breathing so it does not delay CPR.",
+          "resolution": "Step 1 checks severe bleeding, response and breathing together. The RCUK CPR branch requires no response and no normal breathing. Gasps are abnormal."
+        },
+        {
+          "text": "Steps 3 and 9: The emergency fracture criteria omit altered sensation, including numbness, tingling or an unusually cold limb. Include these signs in the immediate-call criteria before directing other fractures to a doctor.",
+          "resolution": "Step 3 includes head, neck, back, hip, open, pelvic and long-bone injuries and changes in sensation or temperature. It uses the NHS and St John Ambulance criteria."
+        },
+        {
+          "text": "Steps 5 and 7: The stroke check is limited to FAST signs. Sudden confusion, one-sided numbness, vision changes or loss of balance can also indicate stroke after a fall. Call immediately for suspected stroke, including recent resolved signs, before attempting to stand.",
+          "resolution": "Step 5 applies the emergency route to all suspected stroke signs within 24 hours, even if resolved. Sudden confusion alone is sufficient."
+        },
+        {
+          "text": "Step 6 (English): 'Get help' weakens the earlier ambulance instruction for someone unable to get up. Repeat the immediate emergency call instruction as in Russian.",
+          "resolution": "Steps 7–9 tell the helper to call if the person cannot rise and never to lift. The NHS self-rise sequence requires feeling well, no pain, no injury and no reason to call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fa40041d13e5c534",
+      "findings": [
+        {
+          "text": "Step 3: Possible spine injury is narrower than the NHS emergency criteria for any suspected neck or back injury. Explicitly include both neck and back injuries.",
+          "resolution": "Step 3 includes head, neck, back, hip, open, pelvic and long-bone injuries and changes in sensation or temperature. It uses the NHS and St John Ambulance criteria."
+        },
+        {
+          "text": "Step 3: The emergency criteria omit an unusually hot sensation at a suspected fracture site. Include this alongside coldness, tingling and numbness.",
+          "resolution": "Step 3 includes head, neck, back, hip, open, pelvic and long-bone injuries and changes in sensation or temperature. It uses the NHS and St John Ambulance criteria."
+        },
+        {
+          "text": "Step 5: The immediate call and 24-hour rule are explicitly attached only to FAST symptoms. Apply them to any suspected stroke, including the other listed signs even if they have stopped.",
+          "resolution": "Step 5 applies the emergency route to all suspected stroke signs within 24 hours, even if resolved. Sudden confusion alone is sufficient."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b488ccef1b0a0862",
+      "findings": [
+        {
+          "text": "Step 8: The conditions for attempting to stand omit feeling unwell. An uninjured person who feels ill could try to stand before receiving urgent advice. Require that the person also feels well before attempting to get up.",
+          "resolution": "Steps 7–9 tell the helper to call if the person cannot rise and never to lift. The NHS self-rise sequence requires feeling well, no pain, no injury and no reason to call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a6e7f4e10ba2fd8c",
+      "findings": [
+        {
+          "text": "Step 5: Sudden confusion is presented only as a possible stroke sign. Both languages should direct immediate emergency help for sudden confusion even when the helper does not suspect stroke.",
+          "resolution": "Step 5 applies the emergency route to all suspected stroke signs within 24 hours, even if resolved. Sudden confusion alone is sufficient."
+        },
+        {
+          "text": "Step 10: The movement exception omits possible arm injuries without an identified fracture. The instruction can encourage movement of an injured arm. Restrict gentle movement to uninjured limbs and avoid moving a suspected injury.",
+          "resolution": "Step 10 directs the helper to protect injured parts and only encourage safe movement of uninjured limbs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb139f07ee3dc950",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cb139f07ee3dc950",
+      "findings": [
+        {
+          "text": "Step 10: the advice on keeping still, moving limbs and changing position every 30 minutes does not say it is for someone still on the floor waiting for help. Coming after the get-up steps, it is unclear who it applies to. Begin with 'While waiting on the floor for help' in EN and RU.",
+          "resolution": "Step 10 states that it applies on the floor while waiting for help."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cfd6cef9371d77f0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cfd6cef9371d77f0",
+      "findings": [
+        {
+          "text": "Step 3 (RU): «серьёзно пострадал» requires apparent serious injury, whereas Healthdirect’s Fractures warning calls for an ambulance when a fracture results from a major accident. Replace it with «попал в серьёзную аварию или стал участником другого серьёзного происшествия» to preserve the mechanism-based trigger.",
+          "resolution": "The Russian call trigger is the serious accident itself."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a6adf8184d9fecb2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a6adf8184d9fecb2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "d4281c2f865e97cc",
+      "findings": [
+        {
+          "text": "Step 7 (EN and RU): 'Do not try to stand in these cases' / 'не пытайтесь встать' is addressed to the helper, not the fallen person, who is the one that must stay down. This leaves unclear whether someone possibly hurt or unwell should be kept from getting up (NHS Falls: get up only if able; if unable, get help). Correct to: 'In these cases, do not encourage or help the person to stand' / 'В этих случаях не предлагайте и не помогайте человеку вставать'.",
+          "resolution": "Step 7 tells the helper to keep the person from attempting to stand in these cases."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "d4281c2f865e97cc",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): An embedded object without heavy bleeding can fall through to general urgent advice. NHS Cuts and grazes, lines 55–62, requires immediate emergency care for an object stuck in a cut. Tell helpers to call emergency services or go to an emergency department immediately, even without heavy bleeding.",
+          "resolution": "Step 2 directs the helper to emergency care for a stuck object even without heavy bleeding."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "cc18084faea4d76a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "cc18084faea4d76a",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): After trauma it allows turning for the airway but does not say how to protect the neck and spine. RCUK says to get others to help roll the person as one unit, keeping the neck in line with the body and as stable as possible. Add this to the turning instruction, without delaying airway care if the helper is alone.",
+          "resolution": "Step 1 calls for help with a roll if available, keeps the neck and body in line and gives airway care priority."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "005d3facff60c8f7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "005d3facff60c8f7",
+      "findings": [
+        {
+          "text": "Step 10 (EN): “When it rings” implies an audible alert, but the interface states “The timer has no sound.” A helper could miss the NHS Falls recommendation to change position about every 30 minutes. Say to watch the silent timer and reassess movement safety when it expires.",
+          "resolution": "Both texts tell the reader to watch the silent timer and check safety again when it ends."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "a32df755e265e81b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "a32df755e265e81b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "ec88e222f10e49c4",
+      "findings": [
+        {
+          "text": "Step 3 — Moderate — Both languages describe hot or cold skin near the injury instead of a change in sensation reported by the injured person. This can miss abnormal sensations when the skin temperature appears normal. Source: St John Ambulance, Broken bones and fractures, L169–179.",
+          "resolution": "Step 3 includes the sensation of heat or cold even when the skin looks normal."
+        },
+        {
+          "text": "Step 10 and timer end — High — Both languages switch from addressing the helper to instructing the reader to stay still, move their limbs or change position. This obscures who must remain still when injury is suspected and who should move if safe. Explicitly direct the helper to advise the fallen person. Sources: NHS Falls L26–31, L39; Healthdirect Fractures L96, L112; RCUK First Aid Guidelines L174–178.",
+          "resolution": "Step 10 and the reminder now address the helper. Only an uninjured person moves their own limbs when safe."
+        },
+        {
+          "text": "Step 11 — Moderate — The Russian instruction «покажитесь врачу» directs the helper to see a doctor after every fall. The follow-up applies to the person who fell. Source: NHS Falls L46–49.",
+          "resolution": "The helper now arranges the medical check for the person who fell in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "ec88e222f10e49c4",
+      "findings": [
+        {
+          "text": "Step 10 (EN and RU, also timerEnd) | severity: low | Issue: the person being addressed changes without notice. The card is scoped to a helper, and this step opens with helper commands ('Keep the person warm. Never lift them.' / 'Укройте человека. Не поднимайте его.'). It then gives commands meant for the fallen person in the same form: 'Stay still for a possible head, spine, hip... injury' / 'не двигайтесь', and 'gently move arms and legs and change position' / 'двигайте руками и ногами и меняйте положение'. Read literally, the helper is told to stay still and is never told in this step to keep the injured person still. The movement line can also be read as the helper moving the person's limbs or repositioning them. This step can be reached directly from the step 1 shortcut, which skips step 4 ('do not move the person'). Name the actor in both languages, e.g. 'Ask the person to stay still if...' / 'Попросите человека не двигаться, если...' and 'If uninjured, suggest they gently move their own arms and legs...' / 'Если травмы нет, предложите человеку самому осторожно двигать руками и ногами...'. Apply the same fix to timerEnd. | Source: NHS Falls L27-L31 (movement and position-change advice is addressed to the person who fell) and L39 (separate helper advice: keep them comfortable and warm, do not lift); Healthdirect Fractures L112 ('Keep the injured person as still as possible'); RCUK First Aid 2025 L175 (encourage an alert person to self-maintain their neck position).",
+          "resolution": "The helper asks the person to stay still or, only when safe and uninjured, to move their own limbs. The reminder applies the same conditions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "3c7ade7cc845fd55",
+      "findings": [
+        {
+          "text": "Step 4 — High — In both languages, the blanket instruction to cover a wound near a suspected fracture can override step 2 for an open chest wound over a fractured rib. Explicitly exclude open chest wounds from this dressing instruction. RCUK First Aid Guidelines, L195–199, require leaving chest openings exposed unless a trained responder uses a specialised dressing.",
+          "resolution": "Step 4 limits the dressing instruction to limb fractures and repeats the open chest wound exception."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "3c7ade7cc845fd55",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "e9a6b803cfe18241",
+      "findings": [
+        {
+          "text": "Step 1 — Moderate — Both languages require pale and clammy skin together for this emergency trigger. Pallor or cool, moist skin can independently indicate shock. Source: American Red Cross, Shock, L107–119.",
+          "resolution": "Pallor and cool, moist skin are separate warning signs."
+        },
+        {
+          "text": "Steps 1–2 — High — Both languages delay the actionable bleeding-control instruction until step 2 and describe direct pressure only for ordinary wounds. Explicitly instruct immediate firm direct pressure for severe bleeding where safe, retaining the listed exceptions. Source: RCUK, Control of life-threatening bleeding, L183–187.",
+          "resolution": "Step 1 now gives immediate pressure instructions after specific exclusions. Step 2 states that firm pressure applies to other heavy bleeding."
+        },
+        {
+          "text": "Step 4 — Moderate — Both languages omit prompt removal of rings, watches and other constricting items from an injured limb before swelling compromises circulation. Source: St John Ambulance, Broken bones and fractures, L159; NHS, Broken arm or wrist, L68.",
+          "resolution": "Step 4 includes safe removal of constricting items before swelling, without force or movement of the limb."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "e9a6b803cfe18241",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "17df8f5c2747a30e",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU) — Moderate: After heavy bleeding stops, neither version instructs the helper to secure a pressure dressing to maintain bleeding control. RCUK, Control of life-threatening bleeding, L184–186; NHS, Cuts and grazes, L27–28.",
+          "resolution": "For other heavy bleeding, apply a pressure dressing once bleeding stops. Keep the exceptions before this instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "17df8f5c2747a30e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "abcbb6e914a1c956",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU), moderate — After securing a pressure dressing, neither language instructs the helper to check circulation beyond the bandage every 10 minutes and loosen it slightly if colour fails to return within 2 seconds after 5 seconds of pressure. An excessively tight dressing can compromise circulation. Source: NHS Cuts and grazes, L28–29.",
+          "resolution": "Step 2 links directly to Severe bleeding. Its ordinary wound step covers colour, warmth, sensation, repeat circulation checks and loosening only an ordinary bandage. Keep those limits with the checks. The NHS timing for a cut is not a direction to loosen a tourniquet or interrupt control of life-threatening bleeding."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "abcbb6e914a1c956",
       "findings": []
     }
   ],
