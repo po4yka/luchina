@@ -1,5 +1,5 @@
 {
-  "content": "dfe340fbb39c8bc6",
+  "content": "d11fbf4d304afae0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -315,6 +315,228 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4a4cf33f1ff80048",
+      "findings": [
+        {
+          "text": "High · Step 1 — Standalone evacuation instructions omit staying outside and calling emergency services from safety. Both lithium and escape require these actions.",
+          "resolution": "USFA escape guidance covers the door and handle, a second exit, stairs and a call from outside. The jump warning is limited to height. Stay out until responders permit return."
+        },
+        {
+          "text": "High · Steps 1–3 — Missing unreachable-person instructions. Fires says leave, call immediately and tell the dispatcher where the person is.",
+          "resolution": "The USFA door check covers the handle and the door. Use another exit if either is warm. If trapped, call and signal through a window."
+        },
+        {
+          "text": "High · Step 2 — A warm or smoky door blocks the route. Fires instructs using the second exit, which is omitted.",
+          "resolution": "USFA escape guidance covers the door and handle, a second exit, stairs and a call from outside. The jump warning is limited to height. Stay out until responders permit return."
+        },
+        {
+          "text": "High · Step 2 — Fires requires opening doors slowly and preparing to close them immediately against heavy smoke or flames.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Medium · Step 2 — English “if it is warm” ambiguously covers the handle. Russian and fires explicitly cover either surface.",
+          "resolution": "USFA escape guidance covers the door and handle, a second exit, stairs and a call from outside. The jump warning is limited to height. Stay out until responders permit return."
+        },
+        {
+          "text": "Medium · Step 2 — Escape recommends covering the nose and mouth with cloth if possible while escaping through smoke.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Medium · Step 3 — Escape requires gathering at the agreed meeting point and accounting for everyone before reporting missing people.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "High · Step 5 — Recovery-position referral omits trauma and agonal-breathing exclusions explicitly required by RCUK lines 82–83.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "High · Step 5 — CPR instructions omit following the emergency dispatcher's directions. RCUK lines 68–69 explicitly require this.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "High · Step 6 — Swelling, leakage, cracking and unusual odours lack emergency escalation. Signs directs leaving and calling for any listed warning.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "High · Steps 6–8 — Missing explicit prohibition on using or charging suspected damaged batteries, including unusually slow or incomplete charging. See lithium.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Medium · Step 6 — Signs specifies shutdown and unplugging before leaving. The guide omits both without distinguishing safe intervention from immediate evacuation.",
+          "resolution": "The charging and warning steps distinguish a fault from acute danger. Stop use, disconnect only if safe, follow charging time and use intact approved equipment. Never approach the fire to unplug."
+        },
+        {
+          "text": "High · Step 7 — Standalone “these danger signs” identifies no symptoms. Recycling advice could displace emergency evacuation for an actively failing battery.",
+          "resolution": "Fire services and the battery guidance require clearance after an incident and advice from the waste service or qualified installer before moving damaged equipment. No ordinary rubbish or recycling."
+        },
+        {
+          "text": "Medium · Step 7 — Lithium recommends consulting recycling services but does not explicitly require consultation before transporting damaged batteries.",
+          "resolution": "Fire services and the battery guidance require clearance after an incident and advice from the waste service or qualified installer before moving damaged equipment. No ordinary rubbish or recycling."
+        },
+        {
+          "text": "Medium · Step 8 — Lithium requires unplugging after full charge, following charging-time instructions and preventing overcharging. All three safeguards are omitted.",
+          "resolution": "The charging and warning steps distinguish a fault from acute danger. Stop use, disconnect only if safe, follow charging time and use intact approved equipment. Never approach the fire to unplug."
+        },
+        {
+          "text": "Medium · Step 8 — Lithium prohibits overloaded sockets and unsuitable extension leads, requiring correctly rated, fully uncoiled leads. These precautions are missing.",
+          "resolution": "The charging and warning steps distinguish a fault from acute danger. Stop use, disconnect only if safe, follow charging time and use intact approved equipment. Never approach the fire to unplug."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "588e63a5fb667040",
+      "findings": [
+        {
+          "text": "Steps 1–4 (escape): The trapped-person branch follows repeated instructions to call outside, potentially delaying an emergency call when escape is impossible.",
+          "resolution": "Step one now includes trapped occupants and early warning signs. Step eight includes charge duration and disconnection on completion. See signs, escape and lithium."
+        },
+        {
+          "text": "Steps 1–6 (signs): Users with warning signs but no visible fire encounter five fire-response steps before receiving applicable evacuation instructions.",
+          "resolution": "Step one now includes trapped occupants and early warning signs. Step eight includes charge duration and disconnection on completion. See signs, escape and lithium."
+        },
+        {
+          "text": "Step 5 (rcuk): Recovery positioning is restricted to completely unresponsive people, excluding those with reduced responsiveness who do not require CPR.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Step 6 (signs, charging): Both versions omit switching off and disconnecting a failing device when possible without approaching the hazard.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Step 6 (lithium): Slow or incomplete charging is omitted as a reason to stop using and charging the battery.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Step 8 (lithium): Both versions omit unplugging the charger when charging finishes and following manufacturer charging-time limits.",
+          "resolution": "Step one now includes trapped occupants and early warning signs. Step eight includes charge duration and disconnection on completion. See signs, escape and lithium."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a236758354afefc0",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (escape, signs) delay warning others until after evacuation instructions, potentially leaving other occupants unaware of the fire.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Steps 1 and 6 (signs) defer leaks, unusual odours and popping until after rescue instructions, despite requiring immediate evacuation and emergency contact.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Steps 1 and 6 (lithium, signs) omit cracking sounds as a warning sign requiring immediate action.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Step 6 (signs, charging) omits stopping use and safely disconnecting a failing device before leaving when no fire is present.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Steps 7–8 (lithium) never explicitly prohibit using or charging a suspected damaged battery without listed warning signs before giving routine charging instructions.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "36a3fa49662277e3",
+      "findings": [
+        {
+          "text": "Steps 1–2: omit closing doors behind you while escaping (escape); battery-warning step 2 includes it.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Step 4: escape limits “don’t jump” to upper floors; unqualified EN/RU ban could keep ground-floor occupants inside.",
+          "resolution": "USFA escape guidance covers the door and handle, a second exit, stairs and a call from outside. The jump warning is limited to height. Stay out until responders permit return."
+        },
+        {
+          "text": "Step 5, EN/RU: casualty never named; aloud, “If unresponsive” follows “dispatcher”. State whom to assess and turn.",
+          "resolution": "The casualty is now explicit before the breathing check and CPR instruction."
+        },
+        {
+          "text": "Steps 1, 6: scope covers damaged batteries, but dropped or crashed ones without signs get no explicit stop-use instruction (lithium).",
+          "resolution": "The charging and warning steps distinguish a fault from acute danger. Stop use, disconnect only if safe, follow charging time and use intact approved equipment. Never approach the fire to unplug."
+        },
+        {
+          "text": "Step 7: “after the danger is over” gives no criterion; never says who clears return or handling after fire.",
+          "resolution": "Stop using a suspect battery, even without flames. Wait for responder clearance before re-entry and obtain disposal instructions before moving it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "36a3fa49662277e3",
+      "findings": [
+        {
+          "text": "Шаги 1, 6 (signs, charging): при вздутии, течи или шипении пропущено немедленное прекращение использования и безопасное отключение питания.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Шаги 1–2 (escape): при эвакуации пропущено закрытие дверей за собой для замедления распространения огня и дыма.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Шаг 3 (escape, fires): пропущены сбор и проверка присутствующих, сообщение диспетчеру известного местонахождения оставшихся внутри.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2027cf9ee9b761c6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2027cf9ee9b761c6",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, signs, lithium): Cracking sounds alone are omitted as a trigger for evacuation and emergency calls.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d11fbf4d304afae0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d11fbf4d304afae0",
+      "findings": []
     }
   ],
   "decision": null

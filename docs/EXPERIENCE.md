@@ -11,7 +11,7 @@ The user selects one of five modes on Now. The app never changes the mode. The m
 | Normal | Readiness check, package updates | Review of supplies, medicines and documents, plans to check |
 | Preparation | Battery, offline packages | Next contact time, cash, plan confirmation |
 | No internet | Communication | Trusted iPhones, family status, trusted contacts, meeting points |
-| Power outage | Battery, guides | Water, food, medicine storage |
+| Power outage | Battery, [household power budget and six guide groups](POWER.md) | Water, food, medicine storage |
 | Evacuation | Guides, when the library has a reviewed evacuation guide | Meeting point, expected people, route, documents, things to take |
 
 - With a locked plan, one line gives the names of the hidden subjects and unlocks the plan. It shows no value from the plan.

@@ -64,11 +64,11 @@
     "scene": "coolPatch"
   },
   "cpr-adult/5": {
-    "content": "dea0d6b0d60e7ab1",
-    "view": "Side view of the chest insert and fixed height line.",
-    "start": "The stacked palms rest on the insert at its initial level.",
-    "motion": "Move the hands with the insert and return to the reference line.",
-    "check": "Inspect the contact through reversal. The line marks a position, not a target depth or rate.",
+    "content": "541371e7e8d9a996",
+    "view": "View from the open side with the hands, both arms and the chest.",
+    "start": "The hands are on the chest without pressure.",
+    "motion": "One slow compression, one complete return and then a row of compressions.",
+    "check": "The hands stay on the chest. The chest is at its first level after each return.",
     "scene": "adultRecoil"
   },
   "cpr-child/3": {
@@ -208,23 +208,23 @@
     "scene": "eyeFlow"
   },
   "power-line-down/2": {
-    "content": "a345e0e6474efb0d",
+    "content": "5a6418fe44ef3b4f",
     "view": "Ground-level view across both soles with a plan view of the line and boundary.",
     "start": "Place the person on foot inside the specified distance. Orient the route away from the line.",
     "motion": "Slide one sole until its heel is level with the toe of the other foot. Then slide the other sole in the same way. Both soles stay on the ground.",
     "check": "Inspect every transfer for ground contact and close spacing until the guide distance is reached. No normal stride appears.",
     "scene": "soleShuffle"
   },
-  "power-line-down/8": {
-    "content": "a345e0e6474efb0d",
+  "power-line-down/9": {
+    "content": "5a6418fe44ef3b4f",
     "view": "Strict side view of the car threshold, hands, clothing and both feet.",
     "start": "Keep the exit sequence unavailable unless leaving is unavoidable. Place the feet inside the car.",
     "motion": "Show loose clothing removed and the door opened. Bring the arms close. Separate the body from the car before landing with feet together.",
     "check": "Pause before landing. There is a gap to the vehicle and to the ground. No part touches both at once.",
     "scene": "sillJump"
   },
-  "power-line-down/9": {
-    "content": "a345e0e6474efb0d",
+  "power-line-down/10": {
+    "content": "5a6418fe44ef3b4f",
     "view": "Oblique view from the door sill toward the ground and distance marker.",
     "start": "Use the preceding landing position with the two feet together and clear of the vehicle.",
     "motion": "Follow short sliding steps away from the line. Keep the door sill stationary as the camera tracks the feet.",
@@ -248,7 +248,7 @@
     "scene": "oneBodySide"
   },
   "sudden-confusion/3": {
-    "content": "b9a96b8ce4b92bd6",
+    "content": "7881d761f104ec58",
     "view": "Front close-up of mouth corners and both arms, with a speech cue.",
     "start": "Show the same person throughout and keep the stroke guide in view.",
     "motion": "Isolate one drooping mouth corner, one weak arm or a change in speech. Restore the other examples to their reference state.",
@@ -319,24 +319,24 @@
     "check": "The movements stay inside the cabin. The example gives no prescribed exercise count or pace.",
     "scene": "cabinMobility"
   },
-  "child-dehydration/2": {
-    "content": "d103f71734b7e151",
+  "child-dehydration/7": {
+    "content": "7b7b9c4ba2853883",
     "view": "Child face from the front, then infant crown from above.",
     "start": "Use distinct age models and a reference contour for the eyes and soft spot.",
     "motion": "Compare changes in contour without touch. Offer separate examples for tears, wet nappies, alertness, feeding and fluid retention.",
-    "check": "A feeding change alone still leads to urgent help. No animation presses the soft spot or requires all signs.",
+    "check": "Compare the contour from the front and above. No pressing on the head.",
     "scene": "childEyeContour"
   },
-  "child-fever/2": {
-    "content": "633413495a1a6912",
+  "child-fever/1": {
+    "content": "0c0b48b990454aa2",
     "view": "Child chest and face, with close views of the hands and feet.",
     "start": "Keep the child supported and the emergency option visible. Use separate skin tone examples.",
-    "motion": "Compare the listed breathing and skin changes. Select reported cold hands and feet or persistent crying independently.",
-    "check": "Crying alone retains the call path. A temperature or breathing rate cannot be read from animation speed or colour.",
+    "motion": "Compare the chest marker with the fixed reference. Read the breathing signs on the same step.",
+    "check": "Look for the moving chest marker. Keep the emergency action available without waiting for a count.",
     "scene": "childBreathing"
   },
-  "child-fever/7": {
-    "content": "633413495a1a6912",
+  "child-fever/11": {
+    "content": "0c0b48b990454aa2",
     "view": "Side view across a clothed child and the layers above the bed.",
     "start": "Keep the existing clothes on the child. Place a sponge and extra blankets outside the body outline.",
     "motion": "Show the wet sponge and excess layers stopping before contact. Reveal the unchanged clothing underneath.",
@@ -423,40 +423,40 @@
     "check": "Each option has a distinct water path. The viewer need not perform all three in sequence.",
     "scene": "coolCloth"
   },
-  "older-fall/5": {
-    "content": "3986ef5625438b5b",
+  "older-fall/3": {
+    "content": "a32df755e265e81b",
     "view": "View down toward the floor, including the shoulders, hips and limbs.",
     "start": "Keep the fallen person in the original supported position.",
     "motion": "Move the inspection focus across possible areas of pain or injury. Keep the body at rest during the guide pause.",
     "check": "No rise begins automatically. The end of the pause cannot establish that the person has no injury.",
     "scene": "restAfterFall"
   },
-  "older-fall/7": {
-    "content": "3986ef5625438b5b",
+  "older-fall/8": {
+    "content": "a32df755e265e81b",
     "view": "Low three-quarter view with the floor and heavy furniture fixed.",
-    "start": "Show the movement only for someone uninjured and able to get up. Mark the stable furniture edge.",
+    "start": "Only start this sequence when the person feels well, is uninjured and able to rise unaided and has no reason to call.",
     "motion": "Roll onto the side, transfer support to hands and knees, then crawl toward the furniture and close the hand on it.",
     "check": "Inspect each change of support. The furniture stays still. An injury or inability to rise blocks the entire movement.",
     "scene": "rollToSupport"
   },
-  "older-fall/8": {
-    "content": "3986ef5625438b5b",
+  "older-fall/9": {
+    "content": "a32df755e265e81b",
     "view": "Side view showing the full sole, gripping hand and nearby seat.",
     "start": "Continue from the previous supported position and retain the same eligibility conditions.",
     "motion": "Plant one foot flat. Extend the knee and hip slowly while holding the furniture, then lower the pelvis onto the seat.",
     "check": "The grip holds through the rise. The sequence finishes seated at rest with no automatic walk.",
     "scene": "riseToSeat"
   },
-  "older-fall/9": {
-    "content": "3986ef5625438b5b",
+  "older-fall/6": {
+    "content": "a32df755e265e81b",
     "view": "High oblique view across the shoulder, elbow, wrist and alarm button.",
     "start": "Keep the person on the floor, unable to rise. Place an alarm within the reach of one arm.",
     "motion": "Extend the forearm until the palm meets the button. Depress the button while the head, trunk and legs remain supported.",
-    "check": "No confirmation or rescue follows contact. For unreachable devices plan separate voice and tapping examples. Retain the guide text about available covers.",
+    "check": "Track the supported arm to the alarm. The button does not confirm that a call went through.",
     "scene": "floorReach"
   },
-  "stuck-in-lift/5": {
-    "content": "e03bab799cb4328f",
+  "stuck-in-lift/6": {
+    "content": "85c374680c4b4f5d",
     "view": "Open side of a cutaway cabin with the chest in profile and vents above it.",
     "start": "The occupant stands inside. Keep the door seam closed and the feet on the floor.",
     "motion": "Expand the rib cage gradually and let it return. Follow a jacket seam against the stationary wall to see the excursion.",
@@ -567,8 +567,8 @@
     "check": "The nose and mouth stay clear in this example. No arm pushes on a missing ice edge.",
     "scene": "iceScull"
   },
-  "kidnapped/9": {
-    "content": "8a4066a328bc496c",
+  "kidnapped/10": {
+    "content": "9090474657792187",
     "view": "Side view level with the floor and an overhead inset.",
     "start": "A prone figure already rests on the floor. Door and window edges appear separately.",
     "motion": "Reveal the hands and face orientation, then hold still. No rescue team moves through the room.",

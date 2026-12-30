@@ -1,0 +1,249 @@
+{
+  "content": "c554c50789599efc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f023bfb7d8ee5ad6",
+      "findings": [
+        {
+          "text": "Шаг 1 — критично. При искрах, повреждённой проводке или запахе гари без огня пропущено немедленное безопасное отключение ввода, предусмотренное electric.",
+          "resolution": "Step one now includes immediate main shutoff when safe after restoration, following CDC electrical hazards."
+        },
+        {
+          "text": "Шаг 1 — высокая. При пожаре не указано звонить снаружи и не возвращаться. Это требует escape, отсутствующий среди источников шага.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 2 — высокая. Проверка медицинского оборудования не исключает мокрые приборы, шнуры и повреждённые батареи. devices требует проверить их до подключения.",
+          "resolution": "FDA and Electrical Safety First require dry, intact equipment. The medical route rejects wet cords and batteries and calls for professional checks after flooding, even after drying. The call for help comes first."
+        },
+        {
+          "text": "Шаг 2 — средняя. Русская версия ограничивает проверку жизненно важными приборами. devices требует проверить настройки медицинского оборудования после перебоя.",
+          "resolution": "FDA Power Outage calls for checking settings after an interruption. The device route requires good light, comparison with the care plan and immediate help for changes or doubts."
+        },
+        {
+          "text": "Шаг 3 — критично. Высохшее оборудование после затопления не обязательно безопасно. electric и wet требуют профессиональной проверки перед включением.",
+          "resolution": "Step three requires inspection after flooding, even if equipment looks dry. See wet."
+        },
+        {
+          "text": "Шаг 3 — высокая. Неясно, что проверять у плит и нагревателей. restore рекомендует начинать с необходимых приборов, включая их по одному.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Шаг 3 — средняя. Указанные выдержки не определяют стабильность питания или действия при продолжающемся мигании. Не указан получатель сообщения.",
+          "resolution": "The CDC danger conditions precede gradual restart. Flicker prompts a utility report. There is no universal delay or stability interval."
+        },
+        {
+          "text": "Шаг 3 — высокая. Не учтён работающий генератор, подключённый к домашней сети. electric предупреждает об опасности пожара и поражения ремонтников.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 4 — высокая. Проверка температуры без длительности отключения недостаточна. foodafter требует выбросить скоропортящиеся продукты после четырёх часов без охлаждения.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаг 4 — высокая. Пропущены запрет пробовать сомнительную пищу и правило выбрасывать её при сомнениях, установленные foodafter.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаг 4 — высокая. Не указаны действия при нарушении хранения лекарств. canada описывает планирование, но не подтверждает безопасность препаратов после отключения.",
+          "resolution": "The restoration checklist covers safe recharging and links to the specific food and medicine decisions. Discard uncertain food without tasting."
+        },
+        {
+          "text": "Шаг 4 — средняя. Английское «backup batteries» и русское «батареи» не уточняют возможность перезарядки. Приведённые выдержки не устанавливают порядок зарядки.",
+          "resolution": "The restoration checklist covers safe recharging and links to the specific food and medicine decisions. Discard uncertain food without tasting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "da58f80835eec2ae",
+      "findings": [
+        {
+          "text": "Step 1 (escape): The fire branch omits staying outside and calling for help from inside if trapped.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        },
+        {
+          "text": "Step 1 (wet): Dryness alone does not exclude panel arcing or overheating. Explicitly prohibit operating a panel showing either hazard.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        },
+        {
+          "text": "Steps 1–3 (electric, wet): Calling an electrician does not establish safety. Require clearance before reusing damaged wiring or equipment.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        },
+        {
+          "text": "Steps 2–3 (devices, wet): Medical equipment checks precede flood clearance and omit checking cords and devices for water damage before connection.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        },
+        {
+          "text": "Step 3 (restore, wet): The supplied extracts do not establish persistent flicker as the threshold for leaving appliances off. Russian applies this to any flicker.",
+          "resolution": "Steps one and two now include an inside call if trapped, a stay-out instruction, panel hazards, professional clearance, dry equipment and cords. Step three aligns both languages on flicker. See escape, wet, devices and electric."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a3fd05757652e2a4",
+      "findings": [
+        {
+          "text": "Step 1 (gasleak, nwslightin): Main switch instructions omit prohibitions during suspected gas leaks and thunderstorms.",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Step 1 (wet): The panel exclusion omits buzzing or crackling, which can indicate arcing without visible sparks.",
+          "resolution": "FDA emergency food safety supports screening cans and jars before opening. Reject damage and contamination, never taste to test and use a clean opener. The detailed preparation is in the cooking card."
+        },
+        {
+          "text": "Step 2 (devices): Russian restricts emergency escalation to device failure, excluding threatened life support before actual failure.",
+          "resolution": "The call applies whenever life support is at risk, even on backup. Check dry equipment and settings separately."
+        },
+        {
+          "text": "Step 3 (wet, electric): Inspection alone does not establish permission to reconnect flooded equipment. Require professional clearance and complete drying.",
+          "resolution": "FDA and Electrical Safety First require dry, intact equipment. The medical route rejects wet cords and batteries and calls for professional checks after flooding, even after drying. The call for help comes first."
+        },
+        {
+          "text": "Step 4 (foodafter): Temperature checks alone cannot establish safety after prolonged warming. Discard uncertain food and never taste it to test safety.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d0d448e40900ecda",
+      "findings": [
+        {
+          "text": "S1: omits avoiding switches and phones indoors for suspected gas, despite citing gasleak; no gas-smell link (EN, RU).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "S1: omits stairs-not-lift for fire; escape requires it, and linked electrical-fire omits it too.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "S1: 'Get help' doesn't say whether to call emergency services or an electrician for a hot, sparking panel.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "S3: English final sentence lacks 'after flooding', requiring professional clearance for every outage; Russian limits it to flooding.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "S3: 'Report flicker' names no recipient; no cited passage covers flicker (EN, RU).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Source date: restore lists 2026-12-29; supplied page says published 2.9 years ago.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d0d448e40900ecda",
+      "findings": [
+        {
+          "text": "Step 1: Missing prohibition on switches and lifts during suspected gas leaks (gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Step 1: Frayed wiring during restoration also requires immediate safe isolation (electric).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Steps 1–3: Thunderstorm precautions cover the panel but omit reconnecting appliances and touching cords (nwslightin).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 3 EN: Unqualified professional clearance requirement appears to cover ordinary outages. Russian limits it to flooding (wet).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 3: Reporting flicker and leaving appliances off lacks explicit support in the cited restoration passages.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f756d8d3844da029",
+      "findings": [
+        {
+          "text": "Step 3 omits main shutoff for sparks, frayed wires or burning smells, contradicting step 1 and electric.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 3 EN: “Stay clear and get urgent help” lacks the “if danger” condition present in RU.",
+          "resolution": "The CDC danger conditions precede gradual restart. Flicker prompts a utility report. There is no universal delay or stability interval."
+        },
+        {
+          "text": "Step 1 RU: “утечка газа” drops “suspected”; with only a suspected leak, users may switch mains (gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Scope and search terms include repeated interruptions and flickering, but no step says what to do.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f756d8d3844da029",
+      "findings": [
+        {
+          "text": "Шаг 1 RU: пропущено подозрение на утечку газа. Формулировка допускает переключение до подтверждения утечки (gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Шаг 1 RU: запрет звонков внутри уже запрета любого использования телефона при утечке газа (gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Шаг 1: при пожаре пропущено сообщение спасателям о людях, оставшихся внутри (escape).",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 3 EN: требование отойти и срочно вызвать помощь звучит безусловно, даже при отсутствии признаков опасности (electric).",
+          "resolution": "The CDC danger conditions precede gradual restart. Flicker prompts a utility report. There is no universal delay or stability interval."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c554c50789599efc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c554c50789599efc",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

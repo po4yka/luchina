@@ -6,24 +6,24 @@
   "medical": true,
   "symbol": "person.fill.questionmark",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
     "confusion": {
       "title": "Sudden confusion (delirium)",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/symptoms/confusion/",
       "region": "GB",
       "published": "2024-05-28",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "stroke": {
-      "title": "Symptoms of a stroke",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
-      "region": "GB",
-      "published": "2024-09-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "hypo": {
@@ -35,12 +35,12 @@
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "co": {
-      "title": "Carbon monoxide poisoning",
+    "nhsheat": {
+      "title": "Heat exhaustion and heatstroke",
       "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
       "region": "GB",
-      "published": "2025-12-16",
+      "published": "2026-05-28",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
@@ -50,8 +50,17 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "stroke": {
+      "title": "Symptoms of a stroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "region": "GB",
+      "published": "2024-09-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -67,8 +76,8 @@
     "ru": "Внезапная спутанность сознания"
   },
   "scope": {
-    "en": "For a person who suddenly becomes confused: cannot think or speak clearly, does not know where they are, cannot pay attention or remember, or sees or hears things that are not there.",
-    "ru": "Для человека, у которого внезапно спуталось сознание: он не может ясно думать или говорить, не понимает, где находится, не может сосредоточиться или запомнить, видит или слышит то, чего нет."
+    "en": "A sudden change, even in someone with dementia.",
+    "ru": "Внезапная перемена, в том числе у человека с деменцией."
   },
   "terms": {
     "en": "confusion confused delirium disoriented hallucinations older elderly dementia delirium disoriented hallucinations",
@@ -77,8 +86,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure you are safe. If others are unwell too, it may be carbon monoxide, which has no smell. In that case, turn off the boiler, stove or heater only if you can do it at once, get everybody outside, call the emergency number and do not go back in without medical advice.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Если другим рядом тоже плохо, возможно, это угарный газ, он не пахнет. Тогда выключите котёл, плиту или обогреватель, только если это можно сделать сразу, выведите всех на улицу, звоните в экстренную службу и не возвращайтесь без совета медиков."
+        "en": "If you suspect carbon monoxide, get everyone outside immediately and call from there, even if only one person is ill. Otherwise call the emergency number now for any sudden confusion. Do not drive. Do not go back inside until advised it is safe.",
+        "ru": "Если подозреваете угарный газ, сразу выведите всех наружу и звоните оттуда, даже если плохо только одному. При любой внезапной спутанности сознания сразу вызывайте скорую. Не садитесь за руль. Не возвращайтесь внутрь без разрешения специалистов."
       },
       "support": [
         {
@@ -100,13 +109,17 @@
         {
           "source": "rcuk",
           "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "confusion",
+          "passage": "Immediate action required"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person does not respond and does not breathe normally, call and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they respond poorly or not at all but breathe normally, call and use the card “Unconscious but breathing”. Give nothing by mouth to a person who does not respond or cannot swallow safely.",
-        "ru": "Если человек не реагирует и не дышит нормально, звоните и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он реагирует плохо или никак, но дышит нормально, звоните: карточка «Без сознания, но дышит». Если он не реагирует или не может безопасно глотать, ничего не давайте в рот."
+        "en": "Unresponsive and not breathing normally? Gasping is not normal. Call and start CPR. See “CPR for an adult” or “CPR for a child or an infant”. Poor or no response but normal breathing? Call, keep the airway clear, do not turn after trauma unless needed for the airway. Nothing by mouth if response is poor or absent or swallowing is unsafe. Without trauma, turn a person with poor or no response who breathes normally onto their side.",
+        "ru": "Нет реакции и нормального дыхания? Редкие судорожные вдохи не норма. Вызовите скорую и начните СЛР. См. «СЛР взрослому» или «СЛР ребёнку или младенцу». Нет реакции или она слабая при нормальном дыхании? Вызовите скорую, обеспечьте проходимость дыхательных путей. После травмы поворачивайте только для обеспечения дыхания. Если реакция слабая, её нет или глотать небезопасно, ничего не давайте через рот. Если травмы нет, при слабой реакции или её отсутствии и нормальном дыхании поверните человека на бок."
       },
       "support": [
         {
@@ -125,8 +138,8 @@
     },
     {
       "text": {
-        "en": "For any sudden confusion, call the emergency number or go to an emergency department at once: it can be life-threatening. With signs of a stroke, call; do not drive them. The person must not drive. Take their medicines with you.",
-        "ru": "При любой внезапной спутанности сразу звоните в экстренную службу или везите человека в приёмное отделение: это может быть опасно для жизни. При признаках инсульта звоните, не везите сами. Самому за руль ему нельзя. Возьмите его лекарства с собой."
+        "en": "Look for a drooping face, weakness or numbness on one side, trouble speaking, sudden blurred vision or loss of sight or loss of balance. Tell the dispatcher when the change started. See the card “Stroke”.",
+        "ru": "Проверьте, нет ли перекоса лица, слабости или онемения с одной стороны, нарушений речи, внезапной нечёткости или потери зрения или равновесия. Скажите диспетчеру, когда начались изменения. Откройте карточку «Инсульт»."
       },
       "support": [
         {
@@ -148,13 +161,17 @@
         {
           "source": "confusion",
           "passage": "Go to A&E or call 999 if: Information"
+        },
+        {
+          "source": "stroke",
+          "passage": "FAST and other symptoms"
         }
       ]
     },
     {
       "text": {
-        "en": "If the face droops, an arm is weak, speech is unclear or the person cannot find words, call an ambulance, even if this stopped but was there within the last {window} hours. Use the card “Stroke”.",
-        "ru": "Если лицо перекошено, рука слабая, речь невнятная или человек не может подобрать слова, вызывайте скорую, даже если это прошло, но было в последние {window} часа. Действуйте по карточке «Инсульт»."
+        "en": "Call an ambulance even if any stroke symptoms within the last {window} hours have stopped. If safe, bring their medicines with you to hospital. Never go back into possible carbon monoxide exposure. Tell the team about recent head injuries or possible exposure to heat. For suspected heatstroke move to a cool place, remove unnecessary clothing and start cooling now with cool wet cloths and fanning. See “Heatstroke and heat exhaustion”.",
+        "ru": "Вызывайте скорую, даже если любые признаки инсульта за последние {window} часа уже прошли. Если это безопасно, захватите с собой в больницу лекарства, которые принимает человек. Не возвращайтесь туда, где возможен угарный газ. Сообщите о недавних травмах головы и возможном перегреве. При подозрении на тепловой удар переместите человека в прохладное место, снимите лишнюю одежду и сразу охлаждайте влажной прохладной тканью и обмахивайте. См. «Тепловой удар и перегрев»."
       },
       "support": [
         {
@@ -168,13 +185,25 @@
         {
           "source": "stroke",
           "passage": "Call 999 now if"
+        },
+        {
+          "source": "confusion",
+          "passage": "Causes and medicines"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Signs of heatstroke"
+        },
+        {
+          "source": "co",
+          "passage": "Do not go back into the affected building"
         }
       ]
     },
     {
       "text": {
-        "en": "With diabetes or long-term malnutrition it may be low blood sugar: card “Low blood sugar in diabetes”.",
-        "ru": "При диабете или длительном недоедании это может быть низкий сахар: карточка «Низкий сахар при диабете»."
+        "en": "In diabetes, low blood sugar is possible. See “Low blood sugar in diabetes”. Do not delay the emergency call.",
+        "ru": "При диабете возможен низкий сахар. См. «Низкий сахар при диабете». Не откладывайте вызов скорой."
       },
       "support": [
         {

@@ -222,25 +222,50 @@ private struct PreviewNotice: View {
 
 /// Stay on the same step so closing the model cannot end the guide session or interrupt its clock.
 struct VisualizationDisclosure: View {
-    let scene: VisualScene
-    var guideLanguage = false
+    private let scenes: [VisualScene]
+    private let guideLanguage: Bool
     @Environment(\.appLocale) private var app
-    @State private var expanded = false
+    @State private var selected: VisualScene?
+
+    init(scene: VisualScene) {
+        scenes = [scene]
+        guideLanguage = false
+    }
+
+    init(guideScenes: [VisualScene]) {
+        scenes = guideScenes
+        guideLanguage = true
+    }
 
     var body: some View {
-        if scene.availableNow {
-            VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(scenes) { scene in
+                let expanded = scene == selected
                 Button {
-                    expanded.toggle()
+                    selected = expanded ? nil : scene
                 } label: {
-                    Label(expanded ? app.text("Hide 3D", table: "Visualizations") : app.text("Show in 3D", table: "Visualizations"),
-                          systemImage: expanded ? "chevron.up" : "cube")
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .contentShape(.rect)
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(expanded ? app.text("Hide 3D", table: "Visualizations") : app.text("Show in 3D", table: "Visualizations"))
+                            if scene.isStudy {
+                                Text(scene.title(app.guides)).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    } icon: {
+                        Image(systemName: expanded ? "chevron.up" : "cube")
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(.rect)
                 }
                 .buttonStyle(.borderless)
-                .accessibilityIdentifier("scene.disclosure")
-                if expanded { VisualizationPlayer(scene: scene, guideLanguage: guideLanguage) }
+                .accessibilityAddTraits(expanded ? .isSelected : [])
+                .accessibilityIdentifier(scene.isStudy ? "scene.disclosure.\(scene.id)" : "scene.disclosure")
+            }
+            if let selected, scenes.contains(selected) {
+                if selected.isStudy { PreviewNotice(firstAid: selected.firstAidStudy) }
+                VisualizationPlayer(scene: selected, guideLanguage: guideLanguage)
+                    .id(selected)
             }
         }
     }

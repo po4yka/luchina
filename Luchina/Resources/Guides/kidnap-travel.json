@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "kidnap-travel",
+  "version": 2,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "airplane",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "canabroad": {
+      "title": "Kidnappings outside Canada",
+      "publisher": "Government of Canada",
+      "url": "https://travel.gc.ca/assistance/if-things-go-wrong/hijacking-kidnappings",
+      "region": "CA",
+      "published": "2026-08-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukabroad": {
+      "title": "Reduce your risk from terrorism while abroad",
+      "publisher": "UK Foreign, Commonwealth and Development Office",
+      "url": "https://www.gov.uk/guidance/reduce-your-risk-from-terrorism-while-abroad",
+      "region": "GB",
+      "published": "2026-12-24",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "bka": {
+      "title": "Prevention and coping strategies: kidnapping, hostage-taking, extortion, attacks",
+      "publisher": "German Federal Criminal Police Office, published by the UK National Crime Agency",
+      "url": "https://www.nationalcrimeagency.gov.uk/who-we-are/publications/113-prevention-and-coping-strategies-kidnapping-hostage-taking-extortion-attacks/file",
+      "region": "DE",
+      "published": "2017-06-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ai": {
+      "title": "Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud",
+      "publisher": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "region": "US",
+      "published": "2024-12-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Reduce kidnapping risks abroad",
+    "ru": "Как снизить риск похищения в поездке"
+  },
+  "scope": {
+    "en": "For travel to areas where kidnapping is a risk.",
+    "ru": "Для поездок туда, где есть риск похищения."
+  },
+  "terms": {
+    "en": "kidnapping prevention abroad travel driver taxi hotel check in",
+    "ru": "поездка похищение профилактика командировка водитель такси гостиница маршрут"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Read current travel advice from your foreign ministry. Avoid areas with elevated kidnapping risk. Change or cancel plans if risks rise. Save emergency and consular contacts. Keep your phone charged.",
+        "ru": "Проверьте рекомендации МИД своей страны. Избегайте мест с повышенным риском похищения. При росте риска измените или отмените поездку. Сохраните контакты экстренных служб и консульства. Держите телефон заряженным."
+      },
+      "support": [
+        {
+          "source": "canabroad",
+          "passage": "Before you go and While you are away"
+        },
+        {
+          "source": "ukabroad",
+          "passage": "Before you go"
+        },
+        {
+          "source": "bka",
+          "passage": "Travelling safely, pp. 17–18"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Check the driver",
+            "ru": "Проверить водителя"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave a detailed itinerary with a trusted person. Agree on regular calls, private identity questions and whom to alert if you miss a call. If kidnapping is suspected, they should seek emergency consular help and alert police if safe. Public appeals can put you at risk.",
+        "ru": "Оставьте подробный маршрут надёжному человеку. Договоритесь о сеансах связи, тайных вопросах для проверки личности и о том, кого предупредить, если вы не ответите. При подозрении на похищение нужно срочно обратиться в консульскую службу и, если безопасно, в полицию. Огласка может вам навредить."
+      },
+      "support": [
+        {
+          "source": "canabroad",
+          "passage": "Before you go and While you are away"
+        },
+        {
+          "source": "canabroad",
+          "passage": "If someone you know has been kidnapped abroad and Engaging with media"
+        },
+        {
+          "source": "bka",
+          "passage": "If a kidnapping is suspected, p. 45"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use licensed taxis. Arrange a separate pickup word in advance through a trusted provider. Keep the family identity word private. Limit details on signs. Check the vehicle registration. If you cannot verify the driver, do not get in.",
+        "ru": "Пользуйтесь лицензированным такси. Заранее согласуйте через проверенную службу отдельный пароль для встречи. Не раскрывайте семейный пароль. Укажите минимум данных на табличке. Сверьте номер машины. Если не удалось проверить водителя, не садитесь."
+      },
+      "support": [
+        {
+          "source": "bka",
+          "passage": "Travelling safely, pp. 17–18"
+        },
+        {
+          "source": "ai",
+          "passage": "AI-generated audio and tips to protect yourself"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep in touch as agreed. Vary routes and times if safe and feasible. Watch your surroundings and local news. Follow local safety instructions. Hide valuables and avoid isolated places with people you do not trust.",
+        "ru": "Выходите на связь по договорённости. Меняйте маршруты и время, если это безопасно и возможно. Следите за обстановкой вокруг и местными новостями. Соблюдайте местные меры безопасности. Прячьте ценности и избегайте безлюдных мест с теми, кому не доверяете."
+      },
+      "support": [
+        {
+          "source": "canabroad",
+          "passage": "Before you go and While you are away"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Avoid public posts about your travels. Keep plans and room numbers private. Only admit people you know or can identify to your room or home. Avoid romantic or business offers made online.",
+        "ru": "Не публикуйте сведения о поездках. Не разглашайте планы и номер комнаты. Впускайте домой или в номер только знакомых или тех, чью личность можете проверить. Избегайте романтических и деловых предложений из интернета."
+      },
+      "support": [
+        {
+          "source": "canabroad",
+          "passage": "Before you go and While you are away"
+        }
+      ]
+    }
+  ],
+  "discreet": true
+}

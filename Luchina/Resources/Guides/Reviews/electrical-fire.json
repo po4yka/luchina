@@ -1,0 +1,329 @@
+{
+  "content": "a7495584db10da2a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "32f8f3d8d64ed25b",
+      "findings": [
+        {
+          "text": "Шаг 1 — критично. При невозможности выйти нет немедленной альтернативы. escape требует укрыться за закрытой дверью у окна и вызвать помощь.",
+          "resolution": "Steps one to three now include refuge if trapped and prioritize escape in smoke or suspected gas. See escape and gasleak."
+        },
+        {
+          "text": "Шаг 1 — высокая. Пропущены движение ниже дыма и запрет открывать горячую дверь или дверь с проникающим дымом, предусмотренные escape и fires.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 1 — высокая. «Выведите всех» может задержать эвакуацию при недоступном пострадавшем. fires требует выйти и сообщить спасателям его местонахождение.",
+          "resolution": "The fire route now reports missing occupants and their last known location to the dispatcher, without going back inside."
+        },
+        {
+          "text": "Шаг 1 — высокая. Пропущен запрет пользоваться лифтом при пожаре. escape прямо требует использовать лестницу.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаги 2–3 — критично. Отсутствие пламени не исключает дым. Отдельно открытые шаги допускают поиск щитка вместо немедленной эвакуации по escape.",
+          "resolution": "Steps one to three now include refuge if trapped and prioritize escape in smoke or suspected gas. See escape and gasleak."
+        },
+        {
+          "text": "Шаг 2 — высокая. «Прекратите пользоваться этой линией» не объясняет безопасное действие, когда прибор уже работает, а вилку трогать нельзя.",
+          "resolution": "Both languages identify the affected electrical circuit. This avoids confusing it with the emergency telephone line."
+        },
+        {
+          "text": "Шаг 3 — высокая. Неясно, относится запрет при искрении к розетке или щитку. electric предусматривает безопасное отключение ввода при искрах после восстановления.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Шаг 3 — критично. При сильном запахе газа или сомнениях выход нельзя откладывать до дополнительной оценки опасности. gasleak требует немедленной эвакуации.",
+          "resolution": "Steps one to three now include refuge if trapped and prioritize escape in smoke or suspected gas. See escape and gasleak."
+        },
+        {
+          "text": "Шаг 3 — высокая. Сухой щиток не исключает мокрых рук или влажного пола. canada запрещает касаться щитка в обоих случаях.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Шаг 4 — средняя. wet называет срабатывание автомата тревожным признаком. Ни wet, ни socket не устанавливают допустимое число повторных включений.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "570cbff856d15720",
+      "findings": [
+        {
+          "text": "Step 1 (escape, fires): The smoke escape branch omits crawling low and avoiding hot doors or doors with smoke coming around them.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 1 (escape): The trapped branch omits blocking door gaps and warning occupants on upper floors against jumping.",
+          "resolution": "The escape advice restricts the jumping prohibition to upper floors."
+        },
+        {
+          "text": "Steps 2–3 (gasleak): The gas branch omits avoiding lifts and powered equipment and staying outside until the gas company confirms safety.",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Step 3 (electric, canada): A dry panel and dry hands do not establish dry footing. Explicitly prohibit switching while standing on damp ground.",
+          "resolution": "Step three now excludes wet footing and panel noise in both languages. See wet and canada."
+        },
+        {
+          "text": "Step 3 (wet): Russian 'искры' excludes audible arcing without visible sparks. Buzzing or crackling at the panel also warrants staying away.",
+          "resolution": "Step three now excludes wet footing and panel noise in both languages. See wet and canada."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "803e3ecdcab15c00",
+      "findings": [
+        {
+          "text": "Step 1 (escape, fires): Smoke evacuation omits crawling low and avoiding warm doors or doors with smoke around them.",
+          "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
+        },
+        {
+          "text": "Step 1 (escape, fires): Evacuation omits immediately reporting missing occupants and their known locations to emergency responders.",
+          "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
+        },
+        {
+          "text": "Steps 2–3 (gasleak): Suspected gas instructions omit avoiding phones and other spark-producing equipment indoors and awaiting clearance before returning.",
+          "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
+        },
+        {
+          "text": "Steps 2–3 (escape): Repeated unconditional evacuation instructions contradict the preceding trapped-by-fire branch when escape remains impossible.",
+          "resolution": "The opening covers smoke, doors and missing people. Both later steps include entrapment, safe escape and precautions for suspected gas."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "79f5389b8a5e2247",
+      "findings": [
+        {
+          "text": "Step 1 (fires, escape) omits checking the door and handle for heat before opening and using another exit if unsafe.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Step 1 (escape) omits blocking door gaps against smoke and avoiding jumps from upper floors when trapped.",
+          "resolution": "The escape advice restricts the jumping prohibition to upper floors."
+        },
+        {
+          "text": "Step 3 (electric) does not specify immediate shutdown at the main breaker for burning odors without visible fire.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 3 (wet, electric) ambiguously prohibits approaching the panel when arcing occurs anywhere, potentially preventing safe isolation of a distant faulty outlet.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 4 (wet, socket) lacks explicit source evidence for the repeated-breaker-reset prohibition, although the extracts identify tripping as a warning sign.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cfc0c01891a59bda",
+      "findings": [
+        {
+          "text": "S4: bans resetting only after repeated trips, implying one reset is acceptable despite sparks or burning; contradicts local-outage S3.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "S4: electrician check reads as breaker-only; after S3 isolation, nothing explicitly says keep power off until inspected.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "S1: omits using stairs, never lifts; escape explicitly requires it (EN, RU).",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "S1: blanket 'Do not jump' exceeds escape, which limits it to upper floors; may deter ground-floor window exit.",
+          "resolution": "The escape advice restricts the jumping prohibition to upper floors."
+        },
+        {
+          "text": "S3: buzzing and melted plastic are in scope but trigger no isolation; wet treats buzzing as arcing.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "S3: 'get help' doesn't specify emergency services or electrician when the panel is hot or sparking.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Evidence, S3: no action if burning smell or heat persists after isolation; supplied sources don't address it.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cfc0c01891a59bda",
+      "findings": [
+        {
+          "text": "Steps 1–2: Neither language explicitly identifies emergency services as the intended caller destination during fire or entrapment (escape, fires).",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Steps 1–2: Missing prohibition on lifts during fire or suspected gas leaks (escape, gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Steps 1–3: Isolation criteria exclude fire and gas but omit smoke, potentially directing users back toward electrical equipment (escape).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Steps 2–4: Buzzing or melted outlets may remain energised under load. No explicit safe disconnection instruction covers these cases (wet).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2fe02cda1a073dc5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2fe02cda1a073dc5",
+      "findings": [
+        {
+          "text": "Step 1 (escape): Both languages omit seeking medical attention after smoke inhalation, even when evacuation succeeds.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "81dcd3406d7da876",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "81dcd3406d7da876",
+      "findings": [
+        {
+          "text": "Шаг 1 (fires, During a Fire). При невозможности помочь оставшемуся внутри сообщите диспетчеру известное местонахождение человека.",
+          "resolution": "The fire route now reports missing occupants and their last known location to the dispatcher, without going back inside."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a7495584db10da2a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a7495584db10da2a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7890584bd1f8101a",
+      "findings": [
+        {
+          "text": "Step 3 switches off mains; step 4 keeps only “the circuit” off, leaving mains restoration before inspection ambiguous.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 2 RU: “прекратите пользоваться линией” is unclear; after calling instructions, it may be heard as a phone line.",
+          "resolution": "Both languages identify the affected electrical circuit. This avoids confusing it with the emergency telephone line."
+        },
+        {
+          "text": "Weak support, step 3: canada citation names the preparation section; panel advice is under “During a power outage”.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7890584bd1f8101a",
+      "findings": [
+        {
+          "text": "Шаг 1 EN: запрещено открывать только горячую дверь. По escape уже тёплую дверь открывать нельзя.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 1: отсутствует указание медленно открывать проверенную дверь и немедленно закрыть её при обнаружении огня или густого дыма (fires).",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 1: при обнаружении пожара пропущено предупреждение остальных жильцов о необходимости немедленно выйти (escape).",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 2 RU: при утечке газа запрещены только звонки вместо любого использования телефона в опасной зоне (gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Шаг 3: немедленное отключение всего ввода при одном гудении розетки прямо не подтверждено приведёнными фрагментами (electric, wet).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51542903fe6e90a0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "51542903fe6e90a0",
+      "findings": [
+        {
+          "text": "Шаг 1, RU. «Виден дым» может исключить пригодный выход при дыме внутри комнаты. Источник указывает дым вокруг двери (fires).",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

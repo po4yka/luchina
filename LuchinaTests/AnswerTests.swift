@@ -43,6 +43,22 @@ private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_, hit, _) = passage.target { hit.path } else { nil } }
 
 @MainActor @Suite struct AnswerFinderTests {
+    @Test func anAirportAloneDoesNotIndicateForcedTravel() async throws {
+        let timetable = try await ask("When does the train to the airport leave?", books: [])
+        #expect(!timetable.isEnough && !timetable.isUrgent)
+        let airport = try await ask("I am at the airport being forced to travel!", books: [])
+        #expect(airport.isUrgent && airport.urgent?.id == "forced-travel")
+        #expect(airport.evidence.isEmpty)
+        let train = try await ask("Когда поезд в аэропорт?", russian, books: [])
+        #expect(!train.isEnough && !train.isUrgent)
+        let forced = try await ask("Увозят против воли!", russian, books: [])
+        #expect(forced.isUrgent && forced.urgent?.id == "forced-travel")
+        #expect(forced.evidence.isEmpty)
+        let marriage = try await ask("куда обратиться если семья принуждает к браку", russian, books: [])
+        #expect(marriage.needsReview && marriage.evidence.isEmpty)
+        #expect(marriage.urgent?.id == "forced-marriage")
+    }
+
     @Test func aPassageNamesItsSourceAndItsPlace() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let first = try #require(result.passages.first)
@@ -218,13 +234,22 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.isUrgent && result.urgent?.id == "heatstroke", "\(result.urgent?.id ?? "")")
     }
 
-    /// Each result has the best urgent guides, because the check of the words can miss an emergency.
-    @Test func aQuestionWithoutTheUrgentMarkShowsUrgentGuides() async throws {
-        let result = try await ask("my phone batery is swolen and getting really hot", books: [book("en")], library: everyGuide)
-        #expect(!result.isUrgent && result.danger.contains { $0.id == "battery-fire" } && result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
-        let ferry = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
-        #expect(!ferry.isUrgent && ferry.danger.count <= 2)
+    @Test(arguments: ["my phone batery is swolen and getting really hot", "batery is swolen and getting hot"])
+    func aSwollenBatteryIsUrgentEvenWithTypos(_ question: String) async throws {
+        let result = try await ask(question, books: [book("en")], library: everyGuide)
+        #expect(result.isUrgent)
+        #expect(result.urgent?.id == "battery-warning")
+        #expect(result.evidence.isEmpty)
     }
+
+    /// The price question is ordinary. Keep the emergency guide nearby in case the search missed a danger.
+    @Test func aQuestionWithoutTheUrgentMarkShowsUrgentGuides() async throws {
+        let result = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
+        #expect(!result.isUrgent)
+        #expect(result.danger.contains { $0.id == "ferry-emergency" })
+        #expect(result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
+    }
+
     /// The links below "No answer found" are only for near guides. They do not make an answer, and they are not in the danger section too.
     @Test func onlyNearGuidesAreLinks() async throws {
         let near = try await ask("how do we keep the baby fed when we had to leave home", books: [], library: everyGuide)
@@ -263,6 +288,11 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let app = language == "en" ? english : russian
         let result = try await ask(question, app, books: [], library: everyGuide)
         #expect(result.isUrgent || result.danger.contains { $0.id == id }, "\(result.danger.map(\.id))")
+        if id == "medical-devices-without-power" {
+            let match = GuideSearch(app, library: everyGuide).near(question).first
+            #expect(match?.guide.id == id && match?.isDanger == true)
+            return
+        }
         // A phrase of the same guide without the mark.
         let plain = try #require(GuidePhrases.bundled[language]?[id]?.first { !$0.danger })
         let other = GuideSearch(app, library: everyGuide).near(plain.text).first

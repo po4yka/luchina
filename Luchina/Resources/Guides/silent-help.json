@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "silent-help",
+  "version": 2,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "ear.badge.waveform",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "silent": {
+      "title": "I'm a victim of domestic abuse (adult)",
+      "publisher": "Middlesbrough Council",
+      "url": "https://www.middlesbrough.gov.uk/crime-and-safety/domestic-abuse/im-a-victim-of-domestic-abuse-adult/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hotlineplan": {
+      "title": "Safety Planning Information",
+      "publisher": "US National Human Trafficking Hotline",
+      "url": "https://humantraffickinghotline.org/en/safety-planning-information",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ge": {
+      "title": "Mobile Application – 112Georgia",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=22696",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "govuk": {
+      "title": "Domestic abuse: how to get help",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
+      "region": "GB",
+      "published": "2026-11-25",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "stanford": {
+      "title": "Hostage Situation",
+      "publisher": "Stanford University",
+      "url": "https://cardinalready.stanford.edu/emergency/hostage-situation",
+      "region": "US",
+      "published": "2026-12-18",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "canhotline": {
+      "title": "Safety planning",
+      "publisher": "Canadian Human Trafficking Hotline",
+      "url": "https://canadianhumantraffickinghotline.ca/safety-planning/",
+      "region": "CA",
+      "published": "2025-12-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukcall": {
+      "title": "Silent Solution",
+      "publisher": "Independent Office for Police Conduct",
+      "url": "https://www.policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "callback": {
+      "title": "The two-digit number everyone needs to know in an emergency",
+      "publisher": "Office of the Police and Crime Commissioner for Surrey",
+      "url": "https://www.surrey-pcc.gov.uk/two-digit-number-everyone-needs-to-know-in-an-emergency/",
+      "region": "GB",
+      "published": "2023-06-18",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "prompt": {
+      "amount": 55,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "press 55"
+    },
+    "call": {
+      "amount": 999,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "Dial 999"
+    }
+  },
+  "title": {
+    "en": "I cannot speak to call for help",
+    "ru": "Не могу говорить и вызвать помощь"
+  },
+  "scope": {
+    "en": "When speaking is unsafe or impossible. Local services and procedures vary.",
+    "ru": "Если говорить опасно или невозможно. Способы связи зависят от места."
+  },
+  "terms": {
+    "en": "cannot speak silent call deaf hard hearing emergency chat mute",
+    "ru": "не могу говорить молча позвонить тихо без слов глухой не слышу чат"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "The operator’s voice or a call back could give you away. Messages may be monitored. In an emergency, if safe and you can hear prompts, call local emergency services now and follow the prompts. Otherwise use a verified emergency chat or ask someone you trust to call, if safe. Give your location and the danger only if safe. Silence alone may not bring help.",
+        "ru": "Голос оператора или обратный звонок могут вас выдать, а сообщения могут прочитать. В экстренной ситуации, если безопасно и вы слышите подсказки, сразу звоните в местную экстренную службу и следуйте подсказкам. Иначе, если безопасно, используйте проверенный экстренный чат или попросите надёжного человека позвонить. Укажите место и угрозу, только если безопасно. На молчаливый звонок помощь может не приехать."
+      },
+      "support": [
+        {
+          "source": "silent",
+          "passage": "If you are in immediate danger"
+        },
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        },
+        {
+          "source": "ge",
+          "passage": "Chat with the call-taker and Silent Alarm – SOS"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety and Steps to Increase Security"
+        },
+        {
+          "source": "callback",
+          "passage": "Surrey Police may call back after a silent call"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "On a safe emergency call, listen for prompts and stay connected while safe. Respond as directed if safe, for example by tapping when asked. A special key sequence in one country may not work elsewhere.",
+        "ru": "Если звонок в экстренную службу безопасен, слушайте подсказки и оставайтесь на линии, пока безопасно. Отвечайте по инструкции, если нет риска, например постучите по просьбе оператора. Комбинация клавиш одной страны может не работать в другой."
+      },
+      "support": [
+        {
+          "source": "silent",
+          "passage": "If you are in immediate danger"
+        },
+        {
+          "source": "govuk",
+          "passage": "How to call the police when you can’t speak"
+        },
+        {
+          "source": "stanford",
+          "passage": "If you are taken hostage"
+        }
+      ],
+      "regional": {
+        "GB": {
+          "text": {
+            "en": "In the UK, call {call} as soon as safe. Name the service you need if you can. Otherwise listen and, if safe, whisper your location, cough or tap. If you need police, press {prompt} only on a mobile and only when prompted. If you stay silent and miss this prompt, the call will end. The key presses do not tell police where you are.",
+            "ru": "В Великобритании наберите {call}, как только безопасно. Если можете, назовите нужную службу. Иначе слушайте оператора и, если безопасно, шёпотом назовите место, кашляните или постучите по телефону. Если нужна полиция, нажмите {prompt} только с мобильного и только по подсказке. Если промолчать и не нажать по подсказке, звонок прервётся. Нажатия не передают полиции ваше местоположение."
+          },
+          "support": [
+            {
+              "source": "ukcall",
+              "passage": "What to do on a mobile phone"
+            },
+            {
+              "source": "govuk",
+              "passage": "How to call the police when you can’t speak"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": {
+        "en": "If you cannot hear or speak, use a verified local emergency text service if safe and available. Some emergency video services are for deaf and hard of hearing people only. Ordinary texts may not reach emergency services. If contact is uncertain, seek another safe way to get help.",
+        "ru": "Если не можете слышать или говорить, по возможности безопасно используйте проверенный местный сервис экстренной текстовой связи. Некоторые экстренные видеосервисы доступны только глухим и слабослышащим людям. Обычное сообщение может не дойти до службы. Если связь не подтверждена, ищите другой безопасный способ вызвать помощь."
+      },
+      "support": [
+        {
+          "source": "ge",
+          "passage": "Chat with the call-taker and Silent Alarm – SOS"
+        },
+        {
+          "source": "silent",
+          "passage": "If you are in immediate danger"
+        },
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Plan ahead in private. If you suspect monitoring, use a device and account the person has never accessed, even remotely. Agree on a distress signal and what a trusted person should do, such as call emergency services and give your location. Memorise important numbers.",
+        "ru": "Подготовьтесь заранее наедине. При подозрении на слежку используйте устройство и аккаунт, к которым у человека никогда не было доступа, даже удалённого. Договоритесь с тем, кому доверяете, о сигнале бедствия и действиях в ответ, например о вызове экстренной помощи с указанием вашего местоположения. Запомните важные номера."
+      },
+      "support": [
+        {
+          "source": "hotlineplan",
+          "passage": "Safety planning, safety words and online safety"
+        },
+        {
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety and Steps to Increase Security"
+        }
+      ]
+    }
+  ]
+}

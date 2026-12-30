@@ -126,8 +126,8 @@ The references below support the design checks of 2026-12-28. They do not approv
 | intruder-at-home 1–5 | Check the outside call point and the separate paths. Silence does not unlock the room. The house address comes first in the call. The place of the caller can differ. Only the inspection marks move on the floor. Read in the source that the police first say when it is safe to go in. | [Nashville Police, US](https://www.nashville.gov/departments/police/safety-information/burglary-victim-information) |
 | robbery 2–6 | Check the stop instead of pursuit. In both conditions, the call starts at the safe place and not before. Medical care does not wait for police. Keep the direction separate from unknown details. Trace the card to the bank. Trace the document to its issuer and to the bank. | [Toronto Police, Canada](https://www.tps.ca/crime-prevention/street-robbery-safety/) |
 | under-attack 1, 2, 6, 7 | Close the shop. Check the other destination, the voice cue, the witnesses and the two separate guide options. No one confronts an attacker. | [Avon and Somerset Police, UK](https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/) |
-| [kidnapped](../../Luchina/Features/Visualizations/SupportStudies.swift) 3, 6, 7, 9, 11, 12 | Stop at the request. Check the repeated routine and the private recall cues. During release only the marks beside the hands move. The destination path starts after release. The case moves only after both items land. | [Fairfax County Sheriff, US](https://www.fairfaxcounty.gov/sheriff/sites/sheriff/files/assets/documents/sop%20106%20att.%202%2C%20hostage%20survival.pdf#page=3) and [FCDO, UK](https://www.gov.uk/guidance/kidnappings-or-hostages-abroad). The sources differ on hand position. See the [open review](../../Luchina/Resources/Guides/Reviews/kidnapped.json). |
-| ransom-demand 2, 3, 6, 7, 9 | Compare the two lines with the later check. Police contact does not depend on a reply. The message and the copy remain separate. Where the phone feature is available, both ends get the notice. No path reaches the wider list. | [FBI IC3, US](https://www.ic3.gov/PSA/2025/PSA251205) and [Apple, feature availability varies by region](https://support.apple.com/guide/iphone/record-and-transcribe-a-call-iph57c6590e9/ios) |
+| [kidnapped](../../Luchina/Features/Visualizations/SupportStudies.swift) 3, 7, 8, 10, 11, 12 | Stop at the request. Check the repeated routine and the private recall cues. During release only the marks beside the hands move. The destination path starts after release. The case moves only after both items land. | [Fairfax County Sheriff, US](https://www.fairfaxcounty.gov/sheriff/sites/sheriff/files/assets/documents/sop%20106%20att.%202%2C%20hostage%20survival.pdf#page=3) and [FCDO, UK](https://www.gov.uk/guidance/kidnappings-or-hostages-abroad). The sources differ on hand position. See the [open review](../../Luchina/Resources/Guides/Reviews/kidnapped.json). |
+| ransom-demand 1, 2, 7, 8, 9 | Compare the two lines with the later check. Police contact does not depend on a reply. The message and the copy remain separate. Where the phone feature is available, both ends get the notice. No path reaches the wider list. | [FBI IC3, US](https://www.ic3.gov/PSA/2025/PSA251205) and [Apple, feature availability varies by region](https://support.apple.com/guide/iphone/record-and-transcribe-a-call-iph57c6590e9/ios) |
 | [being-followed](../../Luchina/Features/Visualizations/MeetingSafetyStudies.swift) 1, 2, 4, 5 | Compare two routes. The route with the crossings takes longer. Compare the shout condition. Remove the alarm. Check four windows and five locks as the car moves. The phone stays in its holder during the call. Read the condition for the station in the source. | [PSNI, Northern Ireland](https://www.psni.police.uk/safety-and-support/keeping-safe/protecting-yourself/out-and-about/protect-yourself-outdoors) |
 | danger-at-home 2, 5, 6 | Clear the history and hide one phone. Find the history entry, the messages and the contact options that remain. The second phone is one that the other person does not know about. Check the separate supplies. A different device cannot guarantee privacy. Keep the immediate danger exception in the full step. | [Office on Women’s Health, US](https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship) |
 | safer-meeting 1–6 | Check which details remain private, the public meeting point, the two times, the independent return route, the view of the pour and access to the exit. | [Avon and Somerset Police, UK](https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/) |
@@ -141,6 +141,20 @@ The references below support the design checks of 2026-12-28. They do not approv
 
 All steps of `after-sexual-assault` keep the text first. The movement storyboard for step 9 describes the limit on a future illustration. No model interprets consent. Read the exact viewer check for any step with `python3 scripts/verify-guide-scenes.py GUIDE_ID`.
 
+### Abduction and ransom steps in version 2
+
+The [register](../../Luchina/Resources/StudySources.json) uses the new content codes. The table compares the old and new instructions. The examples show only the part in the last column. They cannot place a call, check a location or record sound.
+
+| Guide | Old step → new step | Check in the viewer |
+| --- | --- | --- |
+| kidnapped | 3 → 3, 6 → 8, 7 → 7 | Request permission before movement. The daily routine and recall of safe observations do not require a device. |
+| kidnapped | 9 → 10 | Both hands are visible. Follow officers’ commands. The position on the floor is one example. |
+| kidnapped | 11 → 11, 12 → 12 | Contact police as soon as safe, even before the destination in the example. Urgent care takes priority over belongings. |
+| missing-child | 2 → 1, 1 → 2 | Call police immediately. Ask another adult to check hazards in parallel. The pool is a hazard, not an instruction to enter water. |
+| missing-child | 3–8 → 3–8 | Report both times and urgent needs. Check hiding places, protect the room, share the search route and prepare information for police. |
+| ransom-demand | 3 → 1, 2 → 2 | Alert police without waiting for a reply. A second phone is optional. Coordinate the independent check with police. |
+| ransom-demand | 6 → 7, 7 → 8, 9 → 9 | Keep notes. The notification shows the risk of a recording. Limit disclosure. |
+
 ## Check a new model
 
 1. Read the step and its conditions. Write a test that a viewer can do without coaching. Keep **Text first** if motion could imply consent, diagnosis, contact with a service or a safe outcome.
@@ -148,3 +162,20 @@ All steps of `after-sexual-assault` keep the text first. The movement storyboard
    Record the viewer check and current guide and step in [revisions.json](revisions.json). If a model moved and the design still refers to an earlier revision, put its old step in `designStep`. Remove that field when the full design matches the guide. If the separate design row no longer exists, use `companion` to name the primary study on the same step. Each model still needs its own source record.
 3. Check the pose at the start, middle and end, then seek in reverse. Test contact, clearance and the order of events. Compare alternate conditions without a change of time or camera. With Reduce Motion, each still must show a meaningful state.
 4. Complete the [medical review](../SPECIFICATION.md#medical-content-review) before the merge. The study is visible to users as soon as it merges.
+
+
+## Power outage
+
+In the home gallery, compare the [power models](../../Luchina/Features/Visualizations/PowerStudies.swift) with the full [instructions](../POWER.md). The distance, heat and charge displays are schematic. The emergency instructions take priority.
+
+| Step | Model | Check |
+| --- | --- | --- |
+| `generator-safety/3` | `exhaustPath` | Trace the markers away from the windows. Check the clearance in the text. The view has no scale. |
+| `fridge-without-power/1` | `coolerSeal` | Rotate to the hinge side and check the door seals against the cabinet without passing through it. |
+| `power-line-down/1` | `groundGradient` | Compare the two column heights at equal and unequal radii. The contours have no distance scale. |
+| `electricity-water/3` | `wetPanel` | Raise the water across the approach. All controls must remain still. |
+| `battery-warning/3` | `swollenCell` | View the widening gap from the side. Check that no hand approaches the device. |
+| `backfeed/2` | `reverseSupply` | Follow the markers from the building to the pole. No connector or wiring procedure appears. |
+| `extension-cords/2` | `cableHeating` | Watch the markers grow above the windings. The display gives no thermal limit. |
+| `power-budget/4` | `usableCharge` | Follow both columns to the same point in time. The reserve stays fixed and the heavier load leaves less charge. |
+| `solar-outage/1` | `daylightArray` | Follow the light across the array. No part of the animation indicates a safe touch point. |

@@ -10,6 +10,8 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 [GuideTopics](../Luchina/App/GuideTopics.swift) groups only the guides that the current catalog can show. A guide can occur once in each of several collections. The number on a row counts only those guides. Empty collections do not appear. The regional call is separate. A new guide from a package without a topic appears under **Other guides**. [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift) reads the catalog again after a package change. The app does not save a history of selections.
 
+**Personal safety and self-defence** has seven sections. Immediate danger opens first. The other sections cover the street and transport, violence and coercion, stalking and digital safety, self-defence and conflict prevention, children and helping others, and help after an incident. A section can also show a related guide from another topic, including domestic and sexual violence. Quick close is available in the list and in discreet guides. The topic count includes each visible ID once. A section with no visible guide stays hidden.
+
 **Injuries, wounds and bites** follows **Health and first aid**. The topic has no row when the catalog has no available injury guides. The severe allergy guide stays under Health and first aid. A link to it can appear in bite and sting guides when both guides are available.
 
 An injury guide puts the first action before the scope on screen and in speech. A shortcut goes to a step of the same guide. A related guide opens at its first step. Use Back to return to the previous step and its timer. The app omits unavailable and discreet guides from these links. Country instructions refer to the place of the incident. Do not infer it from the interface language.
@@ -29,6 +31,7 @@ Weather steps give the action before the scope. Each related link opens the firs
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
+- For a safety guide, also add its ID to at least one list in `SafetySection.ids`. Put urgent action first. Keep the primary topic of a related guide.
 - The catalog supplies **Immediate danger** for `immediate` and **Prepare in advance** for `plan`. Select at least one applicable stage for a `soon` guide. A stage helps people find a guide. It must not change the urgency or the order of the instructions.
 - To add a collection, add a `GuideGroup` case, put it in one ordered list in `GuideGrouping.groups`, and add a symbol and a title. Translate the title in [GuideBrowser.xcstrings](../Luchina/Resources/GuideBrowser.xcstrings). Use the interface language for navigation and the selected guide language for the instructions. Keep navigation labels outside the catalogs that the approval covers.
 - Run `python3 scripts/verify-regions.py` and `python3 scripts/verify-guides.py`. Check [GuideTopicsTests](../LuchinaTests/GuideTopicsTests.swift) and the browser flows in [SearchFlowTests](../LuchinaUITests/SearchFlowTests.swift). Check the list with a withdrawn guide too.
@@ -74,7 +77,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides and discreet guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
+| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, injury guides, discreet guides and immediate or soon family guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
@@ -97,9 +100,19 @@ Use format 2 when the first action depends on the situation. Keep the format 1 f
 - For a non-discreet format 2 guide, add `callWarning` in both guide languages when using a phone could cause harm or delay escape. The warning stays near the call control and precedes each spoken action. The app does not make a call automatically.
 - The industrial and transport collection in `GuideTopics.incidentGroups` spans several topics. Keep one primary topic for each guide. Show a section only if it has a visible guide. Use the same ID for all entry points.
 
+The guide language controls step text and shortcut labels. The region controls which local instructions appear in the guide, search and answers. The review code covers these fields. In a discreet guide, speech and answer excerpts include the scope after the action. A link from a discreet guide keeps quick close and speech confirmation active until the reader returns. The app does not save this route.
+
+## Children, older adults and pets
+
+The family topic includes the guides for a missing child and a missing relative. See the [roadmap](ROADMAP.md#children-older-adults-and-pets) for the complete count. Speech includes the scope of each family guide. Keep the first action short. Give the conditions for that action in the step itself.
+
+To link to a related guide, put its exact title in curly double quotes in English and in « » in Russian. The app looks for a title in the current step and in the scope on the first step. A target must be in the current library. Keep the immediate action in the original guide in case the link is unavailable.
+
+For animal care, use the ID `pets` or the prefix `pet-`. Give the veterinary action in the text. Hide the regional call button for veterinary care. Keep it on the first step of `pets` and `pet-evacuate`, where a person must call the fire service. In `pet-breathing`, keep the airway check before the links to compressions and rescue breaths. A bite to a person still needs the human first aid guide.
+
 ### Links and choices
 
-Use a link to a named step only if the reader can start there safely. Put the conditions and warnings at that step. For example, [diaper-change](../Luchina/Resources/Guides/diaper-change.json) links to `hygiene-without-water#wash`. Keep the name when you move the step. If its meaning changes, check each guide that links to it. The verifier rejects links to the same guide, unknown guides and missing steps. [KnowledgeView](../Luchina/Features/KnowledgeView.swift) checks the current catalog again after an update. It omits a link if the guide is hidden or discreet, or if the step is missing. Back returns to the source guide.
+Use a link to a named step only if the reader can start there safely. Put the conditions and warnings at that step. For example, [diaper-change](../Luchina/Resources/Guides/diaper-change.json) links to `hygiene-without-water#wash`. Keep the name when you move the step. If its meaning changes, check each guide that links to it. The verifier rejects links to the same guide, unknown guides and missing steps. [KnowledgeView](../Luchina/Features/KnowledgeView.swift) checks the current catalog again after an update. It omits a link if the guide is hidden or the step is missing. Only personal safety and discreet routes can open a discreet target. Back returns to the source guide.
 
 For alternatives, give the common safety instructions in the first step. Put the first `choice` on the second step. Supply at least two choices. A path ends before the next choice or at the end of the guide. Back from the start of a path returns to the choices. In [tap-water-notice](../Luchina/Resources/Guides/tap-water-notice.json), the reader can select an unknown notice, a boil water notice, a ban on drinking or a ban on all use. Check each path separately in both languages. Check that Next cannot enter a different path.
 

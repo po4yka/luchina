@@ -1,0 +1,126 @@
+{
+  "content": "ed99f1ea78271985",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "642063739761f356",
+      "findings": [
+        {
+          "text": "Шаг 1, высокая. Пропущена проверка длительности резервного питания телефона и доступности экстренных вызовов через провайдера, предусмотренная Ready.gov и powercut.",
+          "resolution": "Steps one and two now cover backup duration, emergency calls, personal alarms, medical monitors and loss of a mobile tower."
+        },
+        {
+          "text": "Шаг 1, высокая. Powercut рекомендует отдельно проверить работоспособность подключённых медицинских устройств и персональных тревожных кнопок с поставщиком.",
+          "resolution": "Steps one and two now cover backup duration, emergency calls, personal alarms, medical monitors and loss of a mobile tower."
+        },
+        {
+          "text": "Шаг 2, средняя. Не указано, что мобильная сеть тоже может отключиться при обесточивании вышки. Powercut прямо предупреждает об этом.",
+          "resolution": "Steps one and two now cover backup duration, emergency calls, personal alarms, medical monitors and loss of a mobile tower."
+        },
+        {
+          "text": "Шаг 3, высокая. Совет перейти на сообщения не ограничен бытовой связью. FEMA говорит о близких, грузинский 112 предусматривает специальные текстовые сервисы.",
+          "resolution": "Texts are for family check-ins. Ask for a reply. Try the emergency call even if the usual network is unavailable."
+        },
+        {
+          "text": "Шаг 3, средняя. Требование ответа для подтверждения доставки непосредственно не обосновано выдержками FEMA и powercut. Более надёжная передача не гарантирует получение.",
+          "resolution": "Texts are for family check-ins. Ask for a reply. Try the emergency call even if the usual network is unavailable."
+        },
+        {
+          "text": "Шаг 4, высокая. Не объяснено, что отсутствие сети своего оператора не исключает экстренный вызов через другую сеть. Powercut рекомендует всё равно звонить.",
+          "resolution": "Texts are for family check-ins. Ask for a reply. Try the emergency call even if the usual network is unavailable."
+        },
+        {
+          "text": "Шаг 4, высокая. Не указаны доступные региональные номера. Gridge подтверждает 112 для Грузии, powercut — 999 или 112 для Великобритании.",
+          "resolution": "The app uses the selected region for emergency contacts. A fixed number in this worldwide text could direct a reader to the wrong service."
+        },
+        {
+          "text": "Шаг 4, средняя. Поиск помощи поблизости при отсутствии связи прямо не описан в приведённых выдержках powercut и gridge.",
+          "resolution": "Emergency calls take priority. Another network may carry the call but needs coverage. Try a wired phone or nearby help only if safe. The regional emergency number remains independent of language."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "30f321db7a4b56b3",
+      "findings": [
+        {
+          "text": "Step 2 (canada) omits limiting phone use and enabling power-saving settings when recharging is unavailable, despite explicitly covering limited charge.",
+          "resolution": "Canada recommends limiting use and enabling battery saving. Keep a charged phone, backup, paper contacts and a radio for official local updates."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2b4250e26485f0f9",
+      "findings": [
+        {
+          "text": "Step 3, order: texts come only after failed calls; femacall favours texts as lower-bandwidth and more reliable.",
+          "resolution": "FEMA family communications advice favors short texts first for routine updates and confirmation. This is separate from the emergency call, and delivery is not promised."
+        },
+        {
+          "text": "Step 4: omits trying a corded landline, which powercut says may still work.",
+          "resolution": "Emergency calls take priority. Another network may carry the call but needs coverage. Try a wired phone or nearby help only if safe. The regional emergency number remains independent of language."
+        },
+        {
+          "text": "Step 4, missing evidence: roaming claim rests on UK powercut only; gridge says operator coverage is required.",
+          "resolution": "Emergency calls take priority. Another network may carry the call but needs coverage. Try a wired phone or nearby help only if safe. The regional emergency number remains independent of language."
+        },
+        {
+          "text": "Step 3, missing evidence: supplied femacall text comes from other FEMA documents, not the cited page.",
+          "resolution": "FEMA family communications advice favors short texts first for routine updates and confirmation. This is separate from the emergency call, and delivery is not promised."
+        },
+        {
+          "text": "Steps 1–2: telecom is dated 2026-12-29, but the supplied passage is FCC 15-98, about eleven years old.",
+          "resolution": "FCC backup service guidance concerns customer equipment. Step 1 checks provider support, handset, base and network terminal. Backup duration is provider-specific. The FCC order number identifies the edition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2b4250e26485f0f9",
+      "findings": [
+        {
+          "text": "Step 1 (telecom, paragraph 11): Checking the router, modem or terminal omits independently powered telephone equipment required for calls.",
+          "resolution": "FCC backup service guidance concerns customer equipment. Step 1 checks provider support, handset, base and network terminal. Backup duration is provider-specific. The FCC order number identifies the edition."
+        },
+        {
+          "text": "Step 2 (powercut, canada): Keeping a radio omits identifying local stations and monitoring official outage updates.",
+          "resolution": "Canada recommends limiting use and enabling battery saving. Keep a charged phone, backup, paper contacts and a radio for official local updates."
+        },
+        {
+          "text": "Step 3 (femacall): FEMA recommends texting to reduce congestion. Both versions present texts only after attempted family calls fail.",
+          "resolution": "FEMA family communications advice favors short texts first for routine updates and confirmation. This is separate from the emergency call, and delivery is not promised."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ed99f1ea78271985",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ed99f1ea78271985",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

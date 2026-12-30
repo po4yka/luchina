@@ -1,5 +1,5 @@
 {
-  "content": "2c3a0f6feb174d92",
+  "content": "46d12d59a1dcaa64",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -75,6 +75,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "2c3a0f6feb174d92",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "2c3a0f6feb174d92",
+      "findings": [
+        {
+          "text": "Steps 2–4 (EN/RU): after the 'otherwise' branch, there is no instruction to report if checks and contact attempts fail. Step 4 mentions a report and police without saying when this applies. Correction: if the person still cannot be reached or located and you are concerned, contact police; there is no need to wait 24 hours.",
+          "resolution": "Step 3 covers concern after failed checks and makes clear there is no waiting period."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "46d12d59a1dcaa64",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "46d12d59a1dcaa64",
       "findings": []
     }
   ],

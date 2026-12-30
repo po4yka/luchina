@@ -32,6 +32,85 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
 @Suite struct GuideSearchTests {
+    @Test(arguments: [
+        ("ru", "как развести смесь", "infant-feeding"), ("ru", "как приготовить детскую смесь", "infant-feeding"),
+        ("ru", "ребёнка рвёт", "child-dehydration"), ("ru", "ребёнка тошнит и рвёт", "child-dehydration"),
+        ("ru", "собака отравилась", "pet-poisoning"), ("en", "my dog ate poison", "pet-poisoning"),
+        ("en", "my cat collapsed", "pet-breathing"), ("ru", "ребёнок проглотил магнит", "swallowed-battery-magnet"),
+        ("ru", "бабушка не узнаёт меня", "sudden-confusion"), ("ru", "бабушка упала не может встать", "older-fall"),
+        ("ru", "младенец не ест и вялый", "newborn-ill"), ("ru", "у малыша понос", "child-dehydration"),
+        ("en", "seizure after fever", "febrile-seizure"), ("ru", "у ребёнка жар и судороги", "febrile-seizure"),
+        ("en", "a dog bit me", "animal-bite"), ("ru", "меня укусила собака", "animal-bite")
+    ])
+    func familyQuestions(_ language: String, _ query: String, _ id: String) throws {
+        let locale = app(try #require(AppLanguage(rawValue: language)))
+        let full = GuideSearch(locale, library: complete)
+        #expect(full.find(query).first?.id == id, "\(query): \(full.find(query).prefix(3).map(\.id))")
+        if id.hasPrefix("pet-") {
+            #expect(full.find(query).allSatisfy { $0.isAnimal })
+            #expect(full.near(query).allSatisfy { $0.guide.isAnimal })
+            let hidden = GuideSearch(locale, library: withdrawn)
+            #expect(hidden.find(query).isEmpty)
+            #expect(hidden.urgent(query, certain: [id]) == nil)
+        }
+    }
+
+    @Test(arguments: [AppLanguage.russian, .english])
+    func familyGuideLinksAndSpeech(_ language: AppLanguage) throws {
+        let locale = app(language)
+        let catalog = Guide.catalog(locale, library: complete)
+        let alone = try #require(catalog.first { $0.id == "fall-alone" })
+        let helper = try #require(alone.related(at: 0, in: locale, library: complete).first { $0.id == "older-fall" })
+        #expect(helper.related(at: 0, in: locale, library: complete).contains { $0.id == alone.id })
+        #expect(alone.related(at: 0, in: locale, library: withdrawn).isEmpty)
+        #expect(helper.steps[0].shortcuts.map(\.step) == [1, 9])
+        let guide = try #require(catalog.first { $0.id == "infant-feeding" })
+        let index = try #require(guide.steps.indices.first { guide.related(at: $0, in: locale, library: complete).contains { $0.id == "cup-feeding" } })
+        #expect(guide.related(at: index, in: locale, library: withdrawn).isEmpty)
+        let scope = try #require(guide.scope)
+        #expect(guide.spokenStep(index).contains(scope))
+        let timed = try #require(guide.steps.first { $0.timer == 300 })
+        #expect(timed.text.contains("70 °C"))
+        let urgent = try #require(catalog.first { $0.id == "sudden-confusion" })
+        #expect(urgent.spokenStep(0).hasPrefix(urgent.steps[0].text))
+    }
+    @Test(arguments: AppLanguage.allCases)
+    func familyAliasesRespectWithdrawals(_ language: AppLanguage) throws {
+        let locale = app(language)
+        let full = GuideSearch(locale, library: complete)
+        let publicSearch = GuideSearch(locale, library: withdrawn)
+        for id in SearchTerms.specific {
+            let name = try #require(SearchTerms.bundled[id]?[language.rawValue]?.names)
+            #expect(full.find(name).first?.id == id, "\(name) → \(id)")
+            if !withdrawn.guides.contains(where: { $0.id == id }) {
+                #expect(!publicSearch.find(name).contains { $0.id == id })
+            }
+        }
+    }
+
+    @Test(arguments: [AppLanguage.russian, .english])
+    func fireCallsAndVeterinaryActions(_ language: AppLanguage) throws {
+        let catalog = Guide.catalog(app(language), library: complete)
+        let breathing = try #require(catalog.first { $0.id == "pet-breathing" })
+        #expect(breathing.steps[0].shortcuts.map(\.step) == [2, 1, 4, 5])
+        #expect(breathing.steps[1].shortcuts.map(\.step) == [2, 4, 5])
+        for id in ["pets", "pet-evacuate", "pet-poisoning", "pet-breathing", "animal-bite"] {
+            let guide = try #require(catalog.first { $0.id == id })
+            let calls = guide.steps.indices.filter { guide.showsEmergencyCall(at: $0) }
+            if id == "animal-bite" {
+                #expect(calls == Array(guide.steps.indices))
+            } else {
+                #expect(calls == (["pets", "pet-evacuate"].contains(id) ? [0] : []))
+            }
+        }
+    }
+
+    @Test func humanEmergenciesDoNotOpenPetInstructions() {
+        for query in ["dog scratched baby", "собака укусила ребёнка", "child not breathing near dog", "ugryzł pies"] {
+            #expect(!GuideSearch.animalQuery(query))
+        }
+    }
+
     @Test(arguments: ["001", "GE"])
     func specificInjuryDoesNotOpenASimilarGuide(_ region: String) {
         let locale = app(.russian, region)
@@ -304,6 +383,32 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(!GuideSearch(app(.english, "001"), library: complete).find("heart attack").contains { $0.id == "emergency-call" })
     }
 
+    /// "Emergency call" found the guide for an emergency in an aircraft first. A region without numbers has no call, and no guide is better than a similar one.
+    @Test(arguments: AppLanguage.allCases)
+    func theNameOfTheCallFindsTheCall(_ language: AppLanguage) throws {
+        let name = switch language {
+        case .english: "emergency call"
+        case .russian: "экстренный вызов"
+        case .german: "Notruf"
+        case .french: "appel d’urgence"
+        case .spanish: "llamada de emergencia"
+        case .italian: "chiamata di emergenza"
+        case .polish: "telefon alarmowy"
+        case .ukrainian: "екстрений виклик"
+        case .georgian: "გადაუდებელი ზარი"
+        }
+        let fire = try #require(Queries.load(language).urgent.first { $0[1] == "home-fire" })[0]
+        for region in ["RU", "GE", "001"] {
+            let search = GuideSearch(app(language, region), library: complete)
+            for query in [name, name.uppercased(), "emergency call"] {
+                let found = search.find(query).map(\.id)
+                #expect(region == "001" ? found.isEmpty : found.first == SearchTerms.call, "\(region) \(query) -> \(found.prefix(3))")
+                #expect(!search.subjects(query).contains { $0.guide.id == SearchTerms.call }, "\(region) \(query)")
+            }
+            #expect(search.find(fire).first?.id == "home-fire", "\(region) \(fire)")
+        }
+    }
+
     /// Without a number to call, no guide is better than a guide for another person or another injury.
     @Test func aRegionWithoutNumbersShowsNoSimilarGuide() throws {
         for query in try Queries.load(.english).urgent {
@@ -455,5 +560,89 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let data = #"{"format":1,"date":"2026-12-25","places":[\#(names.map(place).joined(separator: ","))]}"#
         let found = try SearchSources.find("vella", in: PlaceIndex(Data(data.utf8)), app(.english))
         #expect(found.map(\.id) == ["3", "2", "1", "4"])
+    }
+}
+
+@Suite struct CoercionGuideTests {
+    @Test(arguments: [("меня похитили", "kidnapped"), ("Сына похитили!", "child-abducted"),
+                      ("похитили ребенка", "child-abducted"), ("похитили мужа", "relative-abducted"),
+                      ("позвонили сказали что похитили дочь", "ransom-demand"), ("идет штурм", "hostage-rescue"),
+                      ("работодатель забрал паспорт", "forced-labour"), ("отец увёз ребёнка", "family-abduction"),
+                      ("ребёнка заталкивают в машину", "hostage-witness"), ("меня не выпускают", "unlawful-confinement"),
+                      ("не могу говорить", "silent-help"), ("похищение невесты", "forced-marriage")])
+    func routeByRole(_ words: String, _ id: String) throws {
+        let search = GuideSearch(app(.russian), library: complete)
+        let guide = try #require(search.find(words).first)
+        #expect(guide.id == id)
+        if guide.urgency == .immediate {
+            #expect(search.urgent(words, certain: []).map(\.id) == id)
+            #expect(GuideSearch(app(.russian), library: withdrawn).find(words).map(\.id) == [SearchTerms.call])
+            #expect(GuideSearch(app(.russian, "001"), library: withdrawn).find(words).isEmpty)
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func collectionsAndRegionalHelp(_ language: AppLanguage) throws {
+        let ids = CoercionGuides.groups.flatMap { $0 }
+        #expect(Set(ids).count == 20 && ids.count == 20)
+        let bundled = Guide.catalog(app(language), library: complete)
+        let shown = bundled.filter { ids.contains($0.id) }
+        #expect(shown.count == ids.count)
+        #expect(!CoercionGuides.hasGuides(in: Guide.catalog(app(language), library: withdrawn)))
+        let helpers = shown.filter { CoercionGuides.helperStep(for: $0) != nil }
+        #expect(Set(helpers.map(\.id)) == ["forced-marriage", "forced-labour", "forced-crime", "sexual-exploitation"])
+        for guide in helpers {
+            #expect(guide.discreet)
+            #expect(guide.steps.last?.text.contains(app(language).guides.language == .russian ? "Если" : "If") == true)
+        }
+        let search = GuideSearch(app(language), library: complete)
+        for guide in shown {
+            #expect(search.find(guide.title).first?.id == guide.id, "\(guide.title)")
+        }
+        for id in ["hostage-witness", "silent-help", "child-abducted", "forced-travel", "relative-abducted", "sexual-exploitation"] {
+            let name = try #require(SearchTerms.bundled[id]?[language.rawValue]?.phrase)
+            #expect(search.find(name).first?.id == id, "\(name)")
+        }
+        let silent = try #require(shown.first { $0.id == "silent-help" })
+        #expect(silent.localHelp?.contains("112Georgia") == true)
+        #expect(silent.localHelp?.contains("GPS") == true)
+        for region in ["001", "PL", "RU"] {
+            let other = Guide.catalog(app(language, region), library: complete).first { $0.id == "silent-help" }
+            #expect(other != nil && other?.localHelp == nil)
+        }
+        for id in ["forced-labour", "forced-crime", "sexual-exploitation"] {
+            #expect(app(language).resources.helplines(for: id).map(\.digits) == ["116006"])
+            #expect(app(language, "001").resources.helplines(for: id).isEmpty)
+        }
+        for id in ["child-abducted", "family-abduction"] {
+            #expect(app(language, "PL").resources.helplines(for: id).map(\.digits) == ["116000"])
+            #expect(app(language).resources.helplines(for: id).isEmpty)
+        }
+    }
+
+    @Test func dangerInAWorkplaceAndDiscreetSearchResults() {
+        let query = "не выпускают с работы"
+        let search = GuideSearch(app(.russian), library: withdrawn)
+        #expect(search.find(query).map(\.id) == [SearchTerms.call])
+        #expect(search.isNearDanger(query))
+        #expect(search.find("Меня похитили!").map(\.id) == [SearchTerms.call])
+        let all = GuideSearch(app(.russian), library: complete)
+        #expect(all.find(query).first?.id == "forced-labour")
+        #expect(all.urgent(query, certain: [])?.id == SearchTerms.call)
+        #expect(all.near(query).first?.isDanger == true)
+        #expect(all.find("похитили ребёнка").first?.discreet == true)
+    }
+
+    @Test func anUnavailableChildGuideNeverOpensTheGuideForAnAdult() {
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"child-abducted","versions":[1]}]}"#.utf8)
+        let partial = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
+        for region in ["GE", "001"] {
+            let search = GuideSearch(app(.english, region), library: partial)
+            let expected = region == "GE" ? [SearchTerms.call] : []
+            let text = "My child was kidnapped!"
+            #expect(search.find(text).map(\.id) == expected)
+            #expect(search.near(text).map(\.guide.id) == expected)
+            #expect(search.urgent(text, certain: ["kidnapped"])?.id == expected.first)
+        }
     }
 }

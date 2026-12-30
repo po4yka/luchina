@@ -1,5 +1,5 @@
 {
-  "content": "09c7b1093c337e1d",
+  "content": "2c6d17497c16f67e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,7 +18,7 @@
         },
         {
           "text": "Step 2, both, medium: The card permits candles as a last resort, consistent with the Scottish guidance. The US Fire Administration gives stricter advice to use flashlights instead of candles during a power outage. US Fire Administration: use flashlights, not candles, in a power outage. Scottish FRS, Lighting: if you must use candles, follow these rules. The card says torches and not candles (as card \"Power cut\" does) and keeps the fallback. The owner decides.",
-          "resolution": "No change. The card tells the reader to use a torch and not candles, which is the US Fire Administration advice. The candle rules are only for a person who has no other light; without them that person would use candles with no safety rule. Scottish Fire and Rescue gives the same kind of rules."
+          "resolution": "USFA battery lighting comes first. The conditional candle precautions from Fire Kills apply only if there is no alternative. No flame near oxygen."
         },
         {
           "text": "Step 2, both, medium: “Far from” and “подальше” replace the specified minimum candle clearance of 12 inches. Readers have no measurable minimum distance to follow.",
@@ -345,7 +345,7 @@
         },
         {
           "text": "Step 8, both, low: The card permits outdoor grill use at the stated distance. The Scottish passage says never to use outdoor cooking items such as barbecues during a power cut, although Ready.gov permits outdoor grill use with precautions. The Scottish service excludes barbecues, Ready.gov permits them outdoors.",
-          "resolution": "No change. The card keeps outdoor use. Scottish Fire and Rescue says never to use outdoor cooking items such as barbecues and gives carbon monoxide as the reason; the card forbids them in every enclosed or sheltered place for that reason. Ready.gov Power Outages permits them outdoors at a distance from windows, and a ban would leave many homes with no way to cook."
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
         },
         {
           "text": "Step 8, both, high: Distance alone does not convey the instruction to direct generator exhaust away from open windows and doors and close nearby or downwind windows and doors. Readers following this card before opening the generator card could allow exhaust into the building.",
@@ -399,11 +399,11 @@
         },
         {
           "text": "Step 9, both, high: The card makes any listed symptom alone a reason to evacuate and call the emergency number, without requiring suspected carbon monoxide exposure. The NHS distinguishes suspected mild symptoms requiring urgent medical advice from specified emergency symptoms, while Health Canada requires an emergency call when an alarm sounds. The step follows Health Canada and calls in both cases, which is the safer side.",
-          "resolution": "No change. The card treats the listed signs near fuel appliances as possible poisoning, and calling from outside is the safer action. The card keeps the emergency call (Health Canada). NHS sends mild signs to NHS 111, which exists only in the UK, and a reader cannot reliably grade carbon monoxide poisoning. An extra call is the lesser risk. "
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 9, both, medium: For suspected poisoning without an alarm, the NHS advises stopping suspected appliances if possible before going outside. The card applies the immediate alarm-evacuation sequence to both situations and omits this conditional step. The step follows Health Canada: everyone goes out at once.",
-          "resolution": "No change. The card follows Health Canada, which says to leave at once when an alarm sounds; NHS says to stop suspected appliances first only \"if you can\". Leaving first is the safer order, because time spent at the appliance is more exposure to the gas. "
+          "resolution": "The new wording requires an alarm or suspected exposure. Follow CPSC and Health Canada for immediate evacuation and an outside call. Do not delay exit to find the appliance."
         },
         {
           "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 17 medium, 26 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -438,6 +438,382 @@
         {
           "text": "Step 2, both, low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a56bafda5e20d0e6",
+      "findings": [
+        {
+          "text": "Step 1 — High: Suspected poisoning need not occur near an appliance. CPSC requires immediate evacuation for suspected symptoms even without alarms.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Step 3 — High: During outages, UK guidance says switch off electric heaters. Unqualified instructions to plug them in risk unexpected restart.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 3 — Medium: USFA explicitly prohibits extension cords for major appliances. Neither language names them, and Russian lists only splitters and filters.",
+          "resolution": "The direct wall connection in step 3 concerns large appliances and electric heaters after restoration. USFA covers major appliances. The heating leaflet supports preferring a direct heater connection."
+        },
+        {
+          "text": "Step 3 — Medium: The socket excerpt does not establish unconditional heater restrictions. Gloucestershire recommends direct connection where possible and gives extension precautions.",
+          "resolution": "The CPSC generator sheet requires intact heavy-duty outdoor cords above the total load with all three contacts. Keep connections dry and protect the cord from damage. Household heater advice is separate."
+        },
+        {
+          "text": "Step 4 — High: USFA specifies at least 12 inches between candles and combustibles. “Away” loses the measurable minimum.",
+          "resolution": "USFA recommends battery lighting. The oxygen ban has no exception. Elsewhere a stable holder, one foot of clearance per Presidio and USFA, supervision and extinguishing before leaving apply."
+        },
+        {
+          "text": "Step 4 — Critical: Standalone candle permission omits the medical oxygen exception. FDA specifies battery lighting when oxygen is in use.",
+          "resolution": "Steps one, four and nine now cover suspicion alone, the oxygen exception and immediate precautions for a gas leak. See carbon, devices and gasleak."
+        },
+        {
+          "text": "Step 7 — High: Ready.gov requires battery-backed CO detectors on every level. Room and sleeping-area placement alone may leave floors uncovered.",
+          "resolution": "The CPSC requires dry ground without pooling, an open canopy and dry hands. The generator card also requires isolation and inspection after water damage."
+        },
+        {
+          "text": "Step 8 — High: Standalone fuel-heater guidance omits CO alarms. Scottish Fire and Rescue requires them in every gas or paraffin heater room.",
+          "resolution": "CDC and Health Canada support working carbon monoxide alarms with backup, coverage near sleeping areas and on each level, regular tests and replacement according to the maker. The prevention card gives placement details."
+        },
+        {
+          "text": "Step 8 — Medium: Three feet equals 0.9144 metres. The source rounds these distances, but the displayed alternatives permit less than one metre.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 8 — Medium: Supplied passages specify numerical clearance for heaters, not lamps. Scottish guidance requires lamps away from curtains and fabrics.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 8 — High: Gloucestershire requires unobstructed air grilles, ventilation openings and flues. General room ventilation does not establish these conditions.",
+          "resolution": "Health Canada warns about obstructed exhaust openings after snow. Step 7 now calls for checking flues."
+        },
+        {
+          "text": "Step 9 — High: Gloucestershire requires keeping the replacement cylinder valve closed until properly connected. Outdoor replacement alone omits this safeguard.",
+          "resolution": "The Scottish heating leaflet requires changing cylinders outdoors and excludes portable gas-cylinder heaters in high-rise flats. Step 7 includes both."
+        },
+        {
+          "text": "Step 9 — Critical: Gas-smell instructions require navigating another card before giving immediate precautions. Gloucestershire prohibits operating electrical switches.",
+          "resolution": "Steps one, four and nine now cover suspicion alone, the oxygen exception and immediate precautions for a gas leak. See carbon, devices and gasleak."
+        },
+        {
+          "text": "Step 9 — High: Scottish guidance specifies emergency gas contact, no smoking and ventilation. These actions depend entirely on unavailable linked passages.",
+          "resolution": "For a suspected leak, warn others and leave without operating equipment. Call the gas emergency service outside. This avoids delaying escape to ventilate or operate valves."
+        },
+        {
+          "text": "Step 10 — High: Ready.gov requires grills and camping stoves outdoors at least 20 feet from windows. The clearance is missing.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Steps 10–11 — Medium: Supplied passages do not explicitly establish a blanket balcony prohibition for generators, grills or camping stoves.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 11 — High: Standalone generator placement omits outdoor-only operation and working battery-backed home alarms required by CDC.",
+          "resolution": "CDC and Health Canada support working carbon monoxide alarms with backup, coverage near sleeping areas and on each level, regular tests and replacement according to the maker. The prevention card gives placement details."
+        },
+        {
+          "text": "Step 11 — High: English “Direct exhaust away” lacks a target. Health Canada specifies open windows and doors.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 11 — Medium: Health Canada requires keeping people and pets away from operating generators and automatic shutdown at high CO concentrations.",
+          "resolution": "Health Canada requires keeping people and pets away from the generator. Both languages include this."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "d18b921ffc9d29cf",
+      "findings": [
+        {
+          "text": "Step 3 (outage, powercut): Plugging in appliances during an outage conflicts with switching them off or disconnecting them before power returns.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 4 (candle): The candle fallback omits the specified minimum clearance of 12 inches from combustible materials.",
+          "resolution": "USFA recommends battery lighting. The oxygen ban has no exception. Elsewhere a stable holder, one foot of clearance per Presidio and USFA, supervision and extinguishing before leaving apply."
+        },
+        {
+          "text": "Step 7 (outage): Alarm placement omits every level of the home, potentially leaving floors without sleeping areas or fuel appliances unprotected.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 9 (gasleak): Routine cylinder-changing instructions interrupt the gas-leak branch and could prompt handling leaking equipment before clearance.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 9 (heaters): Cylinder replacement omits keeping the new cylinder valve closed until the connection is secure.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 11 (cohome): Generator instructions omit keeping people and pets away during operation.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        },
+        {
+          "text": "Step 11 EN (cohome, heaters): Closing all nearby openings could obstruct essential ventilation. The generator guidance specifies windows and doors.",
+          "resolution": "The revision separates the outage from reconnection and a leak from routine use. It specifies the valve position, alarms on all levels, people and pets, windows and doors. See outage, heaters, gasleak and cohome."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "47ae1e1320e5cfa6",
+      "findings": [
+        {
+          "text": "Step 4 (candle): 'Away from anything that can burn' omits the minimum candle clearance of 12 inches in both languages.",
+          "resolution": "USFA recommends battery lighting. The oxygen ban has no exception. Elsewhere a stable holder, one foot of clearance per Presidio and USFA, supervision and extinguishing before leaving apply."
+        },
+        {
+          "text": "Steps 8–9 (cuts): Indoor-rated heaters are permitted without excluding portable gas-cylinder heaters in high-rise flats, which the source expressly prohibits.",
+          "resolution": "The Scottish heating leaflet requires changing cylinders outdoors and excludes portable gas-cylinder heaters in high-rise flats. Step 7 includes both."
+        },
+        {
+          "text": "Step 8 (heaters): Omits keeping heater air grilles and gas-appliance vents unobstructed. General room ventilation does not ensure these openings remain clear.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 9 (gasleak): 'Call from outside' does not identify the gas company or emergency services as the required contact.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        },
+        {
+          "text": "Step 11 (cohome): Omits checking that the generator automatically shuts down when carbon monoxide levels become high.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9b85eb9afe2a1f26",
+      "findings": [
+        {
+          "text": "Step 4 EN/RU: 'If unavoidable' directly follows the oxygen ban and can sound like permission for candles near oxygen.",
+          "resolution": "USFA recommends battery lighting. The oxygen ban has no exception. Elsewhere a stable holder, one foot of clearance per Presidio and USFA, supervision and extinguishing before leaving apply."
+        },
+        {
+          "text": "Step 8 EN/RU: recommends an electric heater without power, contradicting step 3's instruction to leave heaters off during outages.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Steps 7–8 omit fuel-heater and lamp rules: indoor-rated only, ventilate, never move lit heaters (Health Canada, Scottish Fire).",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 3 EN/RU: 'these' precedes any named appliance; heard after step 2, it can mean battery lights.",
+          "resolution": "The load step names heaters and large appliances directly. Battery lights remain available. Keep heater grilles clear and use a suitable outlet only when safe power returns."
+        },
+        {
+          "text": "Step 3 EN/RU: omits extension cords, which USFA prohibits; cited USFA passage does not mention portable heaters.",
+          "resolution": "The direct wall connection in step 3 concerns large appliances and electric heaters after restoration. USFA covers major appliances. The heating leaflet supports preferring a direct heater connection."
+        },
+        {
+          "text": "Step 4 EN/RU: 1 metre candle clearance comes from heater guidance; cited USFA candle passage says 12 inches.",
+          "resolution": "USFA recommends battery lighting. The oxygen ban has no exception. Elsewhere a stable holder, one foot of clearance per Presidio and USFA, supervision and extinguishing before leaving apply."
+        },
+        {
+          "text": "Step 11 RU: opening distance appears only in feet; 6 m is below 'more than 20 feet' (6.1 m).",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 9 evidence conflict: cited Scottish Fire says turn off appliances and cylinder valve, open windows; card only says leave.",
+          "resolution": "The Scottish heating leaflet requires changing cylinders outdoors and excludes portable gas-cylinder heaters in high-rise flats. Step 7 includes both."
+        },
+        {
+          "text": "Missing evidence, step 8: supplied Ready.gov excerpt lacks 'Portable Space Heaters' and the quoted three-foot text; Gloucestershire supports 1 m.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9b85eb9afe2a1f26",
+      "findings": [
+        {
+          "text": "Step 3 (outage): «These» and «эти приборы» initially refer listeners back to battery lights, obscuring which appliances to switch off.",
+          "resolution": "The load step names heaters and large appliances directly. Battery lights remain available. Keep heater grilles clear and use a suitable outlet only when safe power returns."
+        },
+        {
+          "text": "Step 4 (candle, heaters): Unsupported candle clearance. The one-metre threshold concerns heaters. USFA specifies at least 12 inches for candles.",
+          "resolution": "USFA recommends battery lighting. The oxygen ban has no exception. Elsewhere a stable holder, one foot of clearance per Presidio and USFA, supervision and extinguishing before leaving apply."
+        },
+        {
+          "text": "Step 4 (candle): A stable holder alone does not address placement where candles cannot easily be knocked over.",
+          "resolution": "USFA recommends battery lighting. The oxygen ban has no exception. Elsewhere a stable holder, one foot of clearance per Presidio and USFA, supervision and extinguishing before leaving apply."
+        },
+        {
+          "text": "Steps 7–9 (cohome, cuts): Indoor fuel use lacks restrictions to indoor-rated heaters and lamps and adequate ventilation for combustion lamps.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 8 (heaters, fires): Three feet is shorter than one metre. Presenting both as equivalent permits less than the metric minimum.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 8 (heaters, fires): Evidence gap. Neither supplied clearance threshold applies to battery lamps.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 9 (gasleak): Neither language tells users to warn others to leave and keep people away from leaking gas.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b6b953724db62875",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): omits headache, listed first by NHS (co) and CDC (cobasics); poisoning without alarm may be missed.",
+          "resolution": "The opening now names headache alongside other possible symptoms. CPSC and NHS do not require an alarm or a particular symptom to leave."
+        },
+        {
+          "text": "Step 7 (EN/RU): omits changing heater gas cylinders only in open air, required by cuts, 'Heating your home'.",
+          "resolution": "The Scottish heating leaflet requires changing cylinders outdoors and excludes portable gas-cylinder heaters in high-rise flats. Step 7 includes both."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b6b953724db62875",
+      "findings": [
+        {
+          "text": "Step 7, both languages: Missing check for blocked heater flues, particularly after snowstorms (heaters L101, cohome).",
+          "resolution": "Health Canada warns about obstructed exhaust openings after snow. Step 7 now calls for checking flues."
+        },
+        {
+          "text": "Step 11, both languages: Six metres permits less than the required 20 feet from attached garages (outage, Generator Safety).",
+          "resolution": "The fuel generator step now applies the opening clearance to garages as well. It retains the separate minimum distance from all buildings."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2c6d17497c16f67e",
+      "findings": [
+        {
+          "text": "Step 7 omission: nothing says extinguish and cool fuel heaters/lamps before refuelling; supplied passages address only generators (outage).",
+          "resolution": "The heating step does not instruct the user to refuel a lamp or heater. Use only indoor-rated units as directed. The fuel guide covers generators. A generator manual does not establish a universal filling procedure for heaters."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2c6d17497c16f67e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f672d13a1f9bab1f",
+      "findings": [
+        {
+          "text": "Steps 7–8, EN/RU: fuel heaters lack clearance, stability and switch-off before sleeping or leaving; cuts \"Heating your home\" requires these.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 7, EN/RU: fuel lamps lack clearance from curtains and fabrics; cuts \"Gas and paraffin lamps\" requires it.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 7, EN/RU: omits ban on portable gas-cylinder heaters in high-rise flats; cuts \"Heating your home\".",
+          "resolution": "The Scottish heating leaflet requires changing cylinders outdoors and excludes portable gas-cylinder heaters in high-rise flats. Step 7 includes both."
+        },
+        {
+          "text": "Step 1, RU: omits EN's \"fresh air away from exhaust\"; carbon and cohome alarm passages specify fresh air.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f672d13a1f9bab1f",
+      "findings": [
+        {
+          "text": "Шаг 1, RU (carbon, cohome): пропущено требование выйти на свежий воздух вдали от выхлопа.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Шаг 4, EN/RU (candle, L139): пропущено минимальное расстояние от свечи до горючих предметов — 12 дюймов.",
+          "resolution": "USFA recommends battery lighting. The oxygen ban has no exception. Elsewhere a stable holder, one foot of clearance per Presidio and USFA, supervision and extinguishing before leaving apply."
+        },
+        {
+          "text": "Шаги 7–8, EN/RU (cuts): требования устойчивости, удаления от горючих предметов и выключения перед сном или уходом ограничены электрообогревателями.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Шаг 7, EN/RU (cuts): пропущен запрет переносных обогревателей с газовыми баллонами в квартирах высотных домов.",
+          "resolution": "The Scottish heating leaflet requires changing cylinders outdoors and excludes portable gas-cylinder heaters in high-rise flats. Step 7 includes both."
+        },
+        {
+          "text": "Шаг 7, EN/RU (cuts): пропущены запреты размещать газовые и керосиновые лампы возле тканей и накрывать их тканью.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Шаг 9, EN/RU (gasleak): предупреждение остальных отложено до звонка. При сильном запахе газа предупреждать нужно при эвакуации.",
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5aaa8c71b2c269df",
+      "findings": [
+        {
+          "text": "Step 7 omits 3-foot clearance for fuel heaters; `fires` quote covers portable heating devices, step 8 only electric.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5aaa8c71b2c269df",
+      "findings": [
+        {
+          "text": "Шаг 7 (cohome, Carbon monoxide alarms). Перед использованием топливных приборов не предусмотрена проверка наличия исправных дымовых извещателей.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Шаг 7 (cuts, Heating your home). Неясно, что переносной обогреватель необходимо выключать даже при выходе из комнаты.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
         }
       ]
     }

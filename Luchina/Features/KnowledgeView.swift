@@ -45,6 +45,7 @@ struct Guide: Identifiable {
     var scope: String?
     var actionWarning: String?
     var actionFirst = false
+    var localHelp: String?
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
     var discreet = false
@@ -58,6 +59,21 @@ struct Guide: Identifiable {
     var updated: String?
     var version = 0
     var bundledContent: String?
+
+    var isFamily: Bool { GuideTopics.membership[id]?.contains(.family) == true }
+    var familyActionFirst: Bool { isFamily && urgency != .plan }
+    var isAnimal: Bool { id == "pets" || id.hasPrefix("pet-") }
+
+    func showsEmergencyCall(at index: Int) -> Bool {
+        // In a building fire the first instruction is to get out and call the fire service.
+        !isAnimal || (index == 0 && (id == "pets" || id == "pet-evacuate"))
+    }
+
+    func spokenStep(_ index: Int) -> String {
+        let instruction = steps[index].speech ?? steps[index].text
+        guard let scope, isFamily else { return instruction }
+        return familyActionFirst ? instruction + " " + scope : scope + " " + instruction
+    }
 
     var isInjury: Bool { GuideTopics.membership[id]?.contains(.injuries) == true }
 
@@ -87,7 +103,16 @@ struct Guide: Identifiable {
 
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
-        let guides = library.guides.map { Guide($0, app.language, region: app.region) }
+        let guides = library.guides.map { document in
+            var guide = Guide(document, app.language, region: app.region)
+            if document.id == "silent-help", let help = app.resources.silentHelp,
+               let text = help.text[app.language.rawValue] {
+                guide.localHelp = text
+                guide.sources.removeAll { $0.url == help.source }
+                guide.sources.append(Source(title: "112Georgia", publisher: "112.gov.ge", region: app.region, checked: help.checked, url: help.source))
+            }
+            return guide
+        }
         let order = GuideLibrary.urgentOrder
         let sorted = GuideDocument.Urgency.allCases.flatMap { urgency in
             guides.filter { $0.urgency == urgency }.sorted {
@@ -108,6 +133,7 @@ struct Guide: Identifiable {
         let text = (step == 0 ? scope ?? "" : "") + " " + steps[step].text
         // The step numbers below belong to version one. New packages can reorder the steps.
         let routes: [String] = switch (version == 1 ? id : "", step) {
+        case ("fall-alone", 0): ["older-fall"]
         case ("evacuate-or-shelter", 0): ["home-fire", "trapped-by-fire", "leave-now", "cannot-evacuate"]
         case ("evacuate-or-shelter", 1): ["earthquake"]
         case ("evacuate-or-shelter", 2...3): ["tsunami"]
@@ -166,6 +192,19 @@ struct Guide: Identifiable {
                      sources: [Source(title: source.host ?? "", publisher: "", region: app.region, checked: checked, url: source)])
     }
 
+    /// Older cards refer to other guides by their translated titles. New links use stable IDs.
+    func destinations(at index: Int, in catalog: [Guide]) -> [OpenGuide] {
+        let step = steps[index]
+        let text = (index == 0 ? scope ?? "" : "") + " " + step.text
+        var links = step.links
+        for other in catalog where other.id != id && !links.contains(where: { $0 == other.id || $0.hasPrefix(other.id + "#") }) {
+            if text.contains("«" + other.title + "»") || text.contains("“" + other.title + "”") {
+                links.append(other.id)
+            }
+        }
+        return links.compactMap { Guide.destination($0, in: catalog, allowDiscreet: true) }
+    }
+
     /// The best guide first. Without a text, the complete catalog.
     static func matching(_ text: String, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         text.trimmed.isEmpty ? catalog(app, library: library) : GuideSearch(app, library: library).find(text)
@@ -175,6 +214,7 @@ struct Guide: Identifiable {
 extension Guide {
     func instruction(at index: Int) -> String {
         let action = steps[index].spoken
+        if discreet, !(actionFirst && index == 0), let scope { return action + " " + scope }
         guard !actionFirst, index == 0, let scope else { return action }
         return isInjury ? action + " " + scope : scope + " " + action
     }
@@ -195,7 +235,9 @@ extension Guide {
         updated = guide.updated
         version = guide.version
         bundledContent = guide.bundledContent
-        sources = guide.sources.values.sorted { $0.title < $1.title }.map {
+        let regional = guide.steps.contains { $0.regional != nil }
+        let cited = Set(guide.steps.flatMap { $0.regional?[region]?.support ?? $0.support ?? [] }.map(\.source))
+        sources = guide.sources.filter { !regional || cited.contains($0.key) }.values.sorted { $0.title < $1.title }.map {
             Source(title: $0.title, publisher: $0.publisher, region: $0.region, checked: $0.checked, url: $0.url)
         }
         let firstScope = guide.format == 2 ? scope : nil
@@ -260,10 +302,14 @@ struct KnowledgeView: View {
                 }
             }
             // The urgent screen shows only what helps at once.
-            if session?.urgent == false, SpeechModels.package(for: app.language.rawValue, in: store.installed.values) != nil {
+            // The offer of the download must not push the results down.
+            if session?.urgent == false, words.isEmpty ? SpeechModels.hasRows(for: app.language.rawValue, in: store) : SpeechModels.package(for: app.language.rawValue, in: store.installed.values) != nil {
                 Section { SpeechRows(store: store, input: speech, language: app.language.rawValue) { query = $0 } }
             }
             let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
+            if words.isEmpty, session?.urgent != false, CoercionGuides.hasGuides(in: cards) {
+                Section { CoercionLink() }
+            }
             if words.isEmpty, session?.urgent == false, cards.contains(where: { $0.id != SearchTerms.call }) {
                 Section {
                     NavigationLink(value: GuideBrowser.Page.index) {
@@ -320,9 +366,77 @@ struct KnowledgeView: View {
         .onChange(of: app) { _ = cache.search(app, revision: revision) }
         // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
         .navigationDestination(for: WeatherLink.Route.self) { _ in WeatherGuideList() }
+        .navigationDestination(for: CoercionLink.Route.self) { _ in CoercionGuides() }
         .navigationDestination(for: GuideBrowser.Page.self) { GuideBrowser(page: $0) }
         .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
         .fullScreenCover(item: $opened) { SearchCover(target: $0) }
+    }
+}
+
+struct CoercionLink: View {
+    struct Route: Hashable {}
+    @Environment(\.appLocale) private var app
+
+    var body: some View {
+        NavigationLink(value: Route()) {
+            Label(app.text("Abduction, hostages and coercion", table: "Search"), systemImage: "hand.raised.fill")
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityIdentifier("guides.coercion")
+    }
+}
+
+struct CoercionGuides: View {
+    @Environment(\.appLocale) private var app
+
+    nonisolated static let groups = CoercionTopics.groups
+
+    nonisolated static func hasGuides(in cards: [Guide]) -> Bool {
+        cards.contains { CoercionTopics.ids.contains($0.id) }
+    }
+
+    private var headings: [String] {
+        [app.text("In danger now", table: "Search"), app.text("Family and witnesses", table: "Search"),
+         app.text("Coercion and exploitation", table: "Search"), app.text("After release", table: "Search"),
+         app.text("Prevention", table: "Search")]
+    }
+
+    // A different package version can have a different last step.
+    nonisolated static func helperStep(for guide: Guide) -> Int? {
+        let versions = ["forced-marriage": 2, "forced-labour": 3, "sexual-exploitation": 1, "forced-crime": 1]
+        guard versions[guide.id] == guide.version, guide.discreet else { return nil }
+        return guide.steps.indices.last
+    }
+
+    var body: some View {
+        let _ = PackageStore.shared.guideRevision
+        let cards = Dictionary(uniqueKeysWithValues: Guide.catalog(app).map { ($0.id, $0) })
+        List {
+            EmergencyCall()
+            if app.guides.language != app.language {
+                LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+            }
+            ForEach(Self.groups.indices, id: \.self) { index in
+                let group = Self.groups[index].compactMap { cards[$0] }
+                if !group.isEmpty {
+                    Section(headings[index]) {
+                        ForEach(group) { guide in
+                            GuideLink(guide: guide)
+                            if let step = Self.helperStep(for: guide) {
+                                NavigationLink(value: SearchTarget.step(guide, step)) {
+                                    Label(app.text("Helping someone else", table: "Search"), systemImage: "person.2")
+                                        .accessibilityHint(guide.title)
+                                }
+                                .accessibilityIdentifier("helper.\(guide.id)")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle(app.text("Guides"))
+        .navigationBarTitleDisplayMode(.inline)
+        .discreetExit(true, identifier: "coercion.quickClose")
     }
 }
 
@@ -450,6 +564,7 @@ struct OpenGuide: Identifiable, Equatable {
     }
 
     var id: String { guide.id }
+    var routeID: String { "\(id)#\(step)" }
 
     /// A choice replaces the linear sequence with the selected branch. Never continue into a different notice.
     var choices: [Int] { guide.steps.indices.filter { guide.steps[$0].choice != nil } }
@@ -473,6 +588,10 @@ struct OpenGuide: Identifiable, Equatable {
     var spoken: String {
         let current = guide.steps[step]
         let text = current.spoken
+        if guide.isFamily && !guide.hasChoices { return guide.spokenStep(step) }
+        if !guide.actionFirst, Mode.blackout.guides.contains(id), step == 0 || !current.links.isEmpty {
+            return [text, guide.scope].compactMap { $0 }.joined(separator: " ")
+        }
         guard guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding" else { return guide.instruction(at: step) }
         return [guide.scope, guide.steps[path.lowerBound].choice, text].compactMap { $0 }.joined(separator: " ")
     }
@@ -502,6 +621,8 @@ struct GuideView: View {
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
     @State private var place: OpenGuide
+    @State private var trail: [OpenGuide] = []
+    private var sensitive: Bool { guide.discreet || trail.contains { $0.guide.discreet } }
     @State private var speaker = AVSpeechSynthesizer()
     @State private var speechStart: Task<Void, Never>?
     @State private var rhythm = Rhythm()
@@ -527,7 +648,7 @@ struct GuideView: View {
     var body: some View {
         VStack(spacing: 0) {
             // The call button in the bar above is on the screen in each step, so the note is there too.
-            if guide.discreet {
+            if sensitive {
                 callNote.font(.footnote).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .padding(.horizontal).padding(.vertical, 4)
                     .accessibilityIdentifier("guide.callNote")
@@ -547,18 +668,18 @@ struct GuideView: View {
                                 symbol: "exclamationmark.octagon.fill", color: .red)
                         .accessibilityIdentifier("guide.withdrawn")
                 }
-                if guide.discreet { quickClose.padding(.horizontal).padding(.vertical, 8) }
+                if sensitive { quickClose.padding(.horizontal).padding(.vertical, 8) }
             } else {
                 instructions
-                if !place.selecting { stepControls }
+                if !place.selecting { stepControls } else if sensitive { quickClose }
             }
         }
-        .id(step)
+        .id(SearchTarget.step(guide, step).id)
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn || place.selecting ? guide.title : app.text("Step \(position) of \(count)"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { CallItem() } }
-        .onChange(of: step) {
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { if guide.showsEmergencyCall(at: step) { CallItem() } } }
+        .onChange(of: SearchTarget.step(guide, step).id) {
             stopReading()
             if guide.steps[step].rhythm == nil { rhythm.stop() }
             reading = true
@@ -570,13 +691,13 @@ struct GuideView: View {
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
-        .onAppear { session?.guide = place }
-        .onChange(of: place) { session?.guide = place }
+        .onAppear { session?.guide = sensitive ? nil : place }
+        .onChange(of: place) { session?.guide = sensitive ? nil : place }
         .onDisappear {
             stopReading()
             rhythm.stop()
             // A related guide can already be open when its parent disappears.
-            if session?.guide?.id == guide.id || session?.guide == nil || guide.discreet {
+            if session?.guide?.id == guide.id || session?.guide == nil || sensitive {
                 session?.guide = nil
                 session?.leaveGuide()
             }
@@ -585,7 +706,7 @@ struct GuideView: View {
             stopReading()
             rhythm.stop()
             // The lock keeps Settings and the tour open, and the setup has no lock.
-            if guide.discreet { closeQuickly() }
+            if sensitive { closeQuickly() }
         }
     }
 
@@ -613,7 +734,7 @@ struct GuideView: View {
 
     private func readAloud() {
         stopReading()
-        let text = place.spoken
+        let text = [place.spoken, step == 0 ? guide.localHelp : nil].compactMap { $0 }.joined(separator: " ")
         let language = app.guides.language.voice
         speechStart = Task {
             // The voice service can take minutes to answer. The buttons must work during this time.
@@ -630,6 +751,40 @@ struct GuideView: View {
         speaker.stopSpeaking(at: .immediate)
     }
 
+    private func open(_ next: OpenGuide) {
+        stopReading()
+        rhythm.stop()
+        if let earlier = trail.firstIndex(where: { $0.guide.id == next.guide.id && $0.step == next.step }) {
+            place = trail[earlier]
+            trail.removeSubrange(earlier...)
+        } else {
+            trail.append(place)
+            place = next
+        }
+    }
+
+    private func finish() {
+        if let previous = trail.popLast() { place = previous } else { dismiss() }
+    }
+
+    private var usesSafetyRoutes: Bool {
+        GuideTopics.routes[guide.id] == nil && (sensitive || GuideTopics.membership[guide.id]?.contains(.safety) == true)
+    }
+
+    @ViewBuilder private var routes: some View {
+        let links = usesSafetyRoutes ? guide.destinations(at: step, in: Guide.catalog(app)) : []
+        ForEach(links, id: \.routeID) { target in
+            Button { open(target) } label: {
+                Label(target.guide.title, systemImage: "arrow.right.circle").frame(minHeight: 44)
+            }.accessibilityIdentifier("guide.link.\(target.id)")
+        }
+        if let previous = trail.last, !GuideLibrary.bundled.withdrawals.contains(previous.id, previous.guide.version) {
+            Button { finish() } label: {
+                Label(previous.guide.title, systemImage: "arrow.uturn.backward").frame(minHeight: 44)
+            }.accessibilityIdentifier("guide.return")
+        }
+    }
+
     private var instructions: some View {
         List {
             Section {
@@ -643,11 +798,15 @@ struct GuideView: View {
                         .accessibilityLabel(place.selecting ? place.spoken : app.text("Step \(position) of \(count). \(place.spoken)"))
                         .accessibilityFocused($reading)
                         .accessibilityIdentifier("guide.instruction")
+                    if step == 0, let help = guide.localHelp {
+                        Text(help).fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("guide.localHelp")
+                    }
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
                     if guide.discreet { heading }
-                    if step > 0 || guide.discreet || guide.actionFirst || guide.isInjury || weather { scope.accessibilityHidden((guide.actionFirst || guide.isInjury || weather) && step == 0) }
+                    if step > 0 || guide.discreet || guide.familyActionFirst || guide.actionFirst || guide.isInjury || weather { scope.accessibilityHidden(guide.isFamily || (guide.actionFirst || guide.isInjury || weather) && step == 0) }
                 }
                 .padding(.vertical, 8)
                 shortcuts
@@ -661,12 +820,13 @@ struct GuideView: View {
                     }
                 }
                 destinations
+                routes
                 if verticalSize == .compact { rhythmControl }
                 if let length = guide.steps[step].timer {
                     StepTimer(length: length, message: guide.steps[step].timerEnd,
                               end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
-                if !guide.discreet && !guide.steps[step].links.isEmpty {
+                if !usesSafetyRoutes && !sensitive && !guide.steps[step].links.isEmpty {
                     RelatedGuides(links: guide.steps[step].links)
                 }
                 if guide.id == "water-supply", step == 0, let session, !session.urgent,
@@ -681,7 +841,7 @@ struct GuideView: View {
                     .accessibilityIdentifier("guide.waterStocks")
                 }
                 Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
-                    if guide.discreet { asksToRead = true } else { readAloud() }
+                    if sensitive { asksToRead = true } else { readAloud() }
                 }
                 .accessibilityIdentifier("guide.read")
                 // A dialog at the row is too small for large text.
@@ -690,15 +850,18 @@ struct GuideView: View {
                     // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
+                } message: {
+                    Text(app.text("The other person on a call can hear the app read aloud. Do not play audio if it could put anyone in danger.", table: "Search"))
                 }
-                ForEach(guide.related(at: step, in: app)) { other in
+                ForEach(usesSafetyRoutes ? [] : guide.related(at: step, in: app)) { other in
                     NavigationLink { GuideView(guide: other) } label: {
                         Label(other.title, systemImage: other.icon).fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityIdentifier("guide.related.\(other.id)")
                 }
-                if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
-                    VisualizationDisclosure(scene: scene, guideLanguage: true)
+                let models = VisualScene.guideScenes(for: guide, step: step, in: .bundled)
+                if !models.isEmpty {
+                    VisualizationDisclosure(guideScenes: models)
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
@@ -710,10 +873,10 @@ struct GuideView: View {
                         Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides")).font(.subheadline.bold())
                             .accessibilityIdentifier("guide.supportDisclaimer")
                     }
-                    if !guide.discreet { references }
+                    if !sensitive { references }
                 }
             }
-            if guide.discreet {
+            if sensitive {
                 callNote
                 Text(app.text("Quick close does not erase call, message or browser history. Links may leave traces.", table: "GuideBrowser"))
                     .font(.subheadline).accessibilityIdentifier("guide.traces")
@@ -721,7 +884,7 @@ struct GuideView: View {
                     TextServiceSection()
                 }
             }
-            EmergencyCall()
+            if guide.showsEmergencyCall(at: step) { EmergencyCall() }
             let suppliers = WaterSupplier.directory(region: app.region, guide: guide.id)
             if step == 0, !suppliers.isEmpty {
                 Section(app.text("Check your water supplier on your bill", table: "GuideBrowser")) {
@@ -734,7 +897,7 @@ struct GuideView: View {
                 }
             }
             HelplineSection(guide: guide.id)
-            if guide.discreet {
+            if sensitive {
                 VStack(alignment: .leading, spacing: 4) { references }
                     .font(.footnote).buttonStyle(.borderless)
             }
@@ -743,7 +906,7 @@ struct GuideView: View {
 
     @ViewBuilder private var heading: some View {
         Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        if step == 0 && !guide.discreet && !guide.actionFirst && !guide.isInjury && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
+        if step == 0 && !guide.discreet && !guide.actionFirst && !guide.familyActionFirst && !guide.isInjury && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
         if let choice = guide.steps[place.path.lowerBound].choice {
             Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
         }
@@ -807,7 +970,7 @@ struct GuideView: View {
         let layout = verticalSize == .compact ? AnyLayout(HStackLayout()) : AnyLayout(VStackLayout(spacing: 8))
         return GlassEffectContainer {
             layout {
-                if guide.discreet { quickClose }
+                if sensitive { quickClose }
                 HStack {
                     if place.previous != nil {
                         Button(app.text("Back"), systemImage: "chevron.backward") { place.goBack() }
@@ -818,7 +981,7 @@ struct GuideView: View {
                     Spacer()
                     if guide.steps[step].choices.isEmpty {
                         Button(place.canAdvance ? app.text("Next") : app.text("Done")) {
-                            if place.canAdvance { place.advance(to: step + 1) } else { dismiss() }
+                            if place.canAdvance { place.advance(to: step + 1) } else { finish() }
                         }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
                     }
                 }
@@ -874,9 +1037,9 @@ extension Guide {
     var isWaterGuide: Bool { GuideTopics.membership[id]?.contains(.wash) == true }
 
     /// Resolve only against the current public catalog. An update may have removed the named entry.
-    static func destination(_ link: String, in catalog: [Guide]) -> OpenGuide? {
+    static func destination(_ link: String, in catalog: [Guide], allowDiscreet: Bool = false) -> OpenGuide? {
         let parts = link.split(separator: "#", omittingEmptySubsequences: false)
-        guard let id = parts.first, let target = catalog.first(where: { $0.id == id }), !target.discreet else { return nil }
+        guard let id = parts.first, let target = catalog.first(where: { $0.id == id }), allowDiscreet || !target.discreet else { return nil }
         if parts.count == 1 { return OpenGuide(guide: target) }
         guard parts.count == 2, let step = target.steps.firstIndex(where: { $0.anchor == String(parts[1]) }) else { return nil }
         return OpenGuide(guide: target, step: step)
