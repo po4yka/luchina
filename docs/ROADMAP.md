@@ -290,7 +290,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 30 December 2026
 
-Readers can open **417 studies on 413 steps in 105 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **423 models on 419 distinct steps in 107 guides** for the base instructions. The three tools and six examples of objects and people are separate.
+Readers can open **426 studies on 422 steps in 113 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **432 models on 428 distinct steps in 115 guides** for the base instructions. The count includes the original 417 studies and nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift). The three tools and six examples of objects and people are separate.
 
 The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, call, timer, rhythm and navigation in the guide. Choose a model by name. Only one player opens and it starts paused. Changing the model or step ends playback. The [source check](../Luchina/Features/Visualizations/VisualScene.swift) compares the open guide with the current library. A replacement, withdrawal, missing step or changed content hides the model. A regional instruction replaces only the affected step. That step keeps its text without the base model.
 
@@ -326,16 +326,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle at `ff5882bd` contains **285 guides and 1,995 steps**. The [design register](guide-scenes/README.md) has 182 records with 1,375 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+The bundle at `32e4c9cc` contains **305 guides and 2,084 steps**. The [design register](guide-scenes/README.md) has 202 records with 1,478 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 112 | 809 | 227 | 582 |
-| Compare again | 70 | 609 | 192 | 417 |
+| Current | 144 | 1,004 | 243 | 761 |
+| Compare again | 58 | 503 | 185 | 318 |
 | First design needed | 103 | 577 | 0 | 577 |
-| Total | 285 | 1,995 | 419 | 1,576 |
+| Total | 305 | 2,084 | 428 | 1,656 |
 
-Of the 582 current steps without a model, 420 use text first. The other **162 proposals** cover 42 decisions, 31 equipment tasks, 31 communication tasks, 29 supply tasks, 19 terrain examples and 10 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 761 current steps without a model, 599 use text first. The other **162 proposals** cover 42 decisions, 31 equipment tasks, 31 communication tasks, 29 supply tasks, 19 terrain examples and 10 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
 #### The next 45 cards
 
