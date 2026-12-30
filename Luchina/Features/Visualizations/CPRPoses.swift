@@ -252,7 +252,7 @@ enum CPRStories {
             stage.people[1].pose.right.wrist.z += shake
             stage.people[0].pose.chest = simd_quatf(angle: shake * 2, axis: [1, 0, 0]) * stage.people[0].pose.chest
         })
-        story.go(1, hold: 3.3, "Watch for a reply or a movement. If there is none, shout for help.") {
+        story.go(1, hold: 4, "Watch for a reply or a movement on purpose. If there is none, shout for help.") {
             // The helper looks up and shouts. The hands stay on the shoulders.
             $0.people[1].pose.head = P.yaw(0.5) * P.tilt(0.35)
         }

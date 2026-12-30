@@ -106,7 +106,7 @@ Comparison on 2026-12-29 of the captions, the pictures and the movement with the
 | [St John Ambulance, CPR](https://www.sja.org.uk/first-aid-advice/cpr/) | 2026-09-18 | Shake and question, call for help, head tilt, nose and mouth contact |
 | [St John Ambulance, defibrillator](https://www.sja.org.uk/first-aid-advice/how-to-use-a-defibrillator/) | 2026-09-18 | Clothes, wet chest, backing, warning before the shock, after a stop |
 
-The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read the same passages, captions and 58 pictures. Neither saw the answer of the other. After the corrections, both models did a second check of the new pictures and of the captions in all nine languages, again separately. Both also read the card with the content code `dea0d6b0d60e7ab1`. The card did not change.
+The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read the same passages, captions and 58 pictures. Neither saw the answer of the other. After the corrections, both models did a second check of the new pictures and of the captions in all nine languages, again separately. Both also read version 1 of the card, which had the content code `dea0d6b0d60e7ab1`. Version 2 of the card, from 2026-12-30, adds the facts that only the scenes had. Its checks are in the [review record](../../../Luchina/Resources/Guides/Reviews/cpr-adult.json).
 
 | Step | Finding | Result from the source |
 | --- | --- | --- |
@@ -123,6 +123,7 @@ The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each
 | 10 | A helper possibly touches the person. | Not confirmed. The smallest measured distance between a helper and the person is 10 cm, when the second helper reaches for the button. |
 | 11 | The caption did not say how long to continue. | Corrected. |
 | 1 | Second check: the caption shouted for help before it looked for a reply. | Corrected. |
+| 1 | Check of the card, 2026-12-30: any movement looked like a response. | Corrected. The caption asks for a movement on purpose. |
 | 4, 5 | Second check: the fingers were not interlocked. | Corrected. |
 | 6 | Second check: St John Ambulance pinches the nose before the helper takes a breath. | Corrected. |
 | 9 to 11 | Second check: the pads had no cable. | Corrected. A cable goes from each pad to the device. |
@@ -132,12 +133,12 @@ The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each
 | 12 | One sign of life must not be enough to stop. | Not changed. St John Ambulance asks for signs of life and normal breathing. RCUK names each sign as sufficient. The card uses RCUK. |
 | 12 | Exhaustion and the action after a stop were missing. | Corrected. |
 | 4 | St John Ambulance moves the person from a bed to the floor. | Not changed. RCUK advises against it and the card uses RCUK. |
-| 2, 6 | Add the limits of 10 seconds for the check and one second for a breath. | Not changed. Only St John Ambulance gives them, and the card has no such values. |
+| 2, 6 | Add the limits of 10 seconds for the check and one second for a breath. | The card has both limits since version 2. The captions do not repeat them, because the text of the step is beside the scene. |
 | 1, 8 to 12 | The first caption stays for less than one second. | Not confirmed. The scene opens at rest and waits for the reader. |
 
 Known limits: the picture does not show the removal of the clothes and of the backing, the second helper already holds the device at the start of step 8, the phone is not in the later scenes, and the head of the helper hides the lips from the first camera position. The movement does not show the real force, depth or duration of a breath.
 
-Open for the owner, because each item changes the text of the approved card: the wet chest, the clothes and the backing in step 9, no search for an AED by a lone helper in step 8, a change of helpers every one to two minutes in step 12, "if needed" for the deeper compressions on a soft surface in step 4, a person who does not want to give breaths in step 6, and the limit of 10 seconds for the breathing check in step 2. The two St John Ambulance pages belong in the sources of the card with that change. Until then, the app does not show the source of the added captions.
+The card has a change of helpers every one to two minutes in step 5, but the scene of step 5 has one helper. The approval of the owner is for version 1. Version 2 needs a new approval.
 
 ### Working together
 
