@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "56af3651c70e002f",
+      "findings": [
+        {
+          "text": "Step 1, High, EN/RU: Include continuous or spurting bleeding and signs of shock as emergency indications and maintain firm pressure until bleeding stops or help takes over (American Red Cross Bleeding L110–121, L156–164).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, High, RU: The pressure instruction only describes bleeding around a fracture or embedded object and omits direct pressure for uncomplicated severe bleeding (American Red Cross Bleeding L131–145).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, High, EN/RU: Explicitly prohibit removing embedded objects while controlling bleeding around them (American Red Cross Bleeding L171–176).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, Moderate, EN/RU: The supplied fingertip excerpt describes partial and complete amputations but does not establish their emergency referral criteria or preservation procedure (Gloucestershire Fingertip Injuries L137–145).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, Moderate, EN/RU: The excerpts do not establish displaced nails, any open wound or isolated bruising as independent urgent referral criteria (Gloucestershire Fingertip Injuries L141–145 and NHS Broken finger L28–33).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "56af3651c70e002f",
+      "findings": []
+    }
+  ],
+  "content": "56af3651c70e002f",
+  "decision": null
+}

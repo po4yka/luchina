@@ -147,7 +147,8 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty)
         #expect(try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide).urgent == nil)
         // A withdrawn guide is not on the screen, but the subject is still urgent.
-        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1]}]}"#.utf8)
+        let version = try #require(everyGuide.guides.first { $0.id == id }).version
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(version)]}]}"#.utf8)
         let withdrawn = try await ask(question, books: [], library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list))
         #expect(withdrawn.isUrgent && withdrawn.urgent?.id != id && !(withdrawn.danger + withdrawn.guides).contains { $0.id == id })
         #expect(!withdrawn.passages.contains { if case let .step(guide, _) = $0.target { guide.id == id } else { false } })

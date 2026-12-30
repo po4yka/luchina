@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "907ab5790ea41a4d",
+      "findings": [
+        {
+          "text": "Steps 1–2 | High | Both languages direct immediate release before the next screen explains the option of applying a tourniquet before release for anticipated life-threatening limb bleeding (ANZCOR 84–85, 96).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 2–3 | High | Both languages direct tourniquet application for anticipated bleeding but reserve placement instructions for active bleeding, leaving the pre-release procedure unclear (ANZCOR 96).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2 | High | Both languages recommend pressure on bleeding wounds without excluding embedded objects despite mentioning them on the next screen (Red Cross Bleeding 173–177).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 | High | Both languages omit the option of a second tourniquet above the first if life-threatening bleeding continues (RCUK 192).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "907ab5790ea41a4d",
+      "findings": []
+    }
+  ],
+  "content": "907ab5790ea41a4d",
+  "decision": null
+}

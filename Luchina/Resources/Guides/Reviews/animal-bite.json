@@ -1,5 +1,5 @@
 {
-  "content": "2e9be154c2ff0806",
+  "content": "5bf3ad6105c2d8de",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -378,6 +378,59 @@
           "resolution": "No change, left out on purpose. A comma; the meaning is clear."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5bf3ad6105c2d8de",
+      "findings": [
+        {
+          "text": "Steps 1 and 11 | High | The normal Next sequence places urgent tourniquet instructions after nine intervening screens, including routine wound care and prevention advice, despite the shortcut (RCUK 187–192).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 | Moderate | Both languages omit labelling the detached part with the patient’s name and storage time before transport (RCUK 208–209).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 4–6 | High | Both languages restrict rabies wound washing to minor injuries, excluding deeper exposures once bleeding is controlled and washing can proceed without delaying emergency care (WHO 506–517).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 4–6 | High | Both languages place immediate rabies assessment after a timed wash and dressing, so repeat that users should seek help without waiting for the timer (WHO 506–517, NHS Rabies 39–51).",
+          "resolution": null
+        },
+        {
+          "text": "Step 4 | Moderate | The supplied WHO excerpt supports the 15-minute minimum for rabies exposure but does not establish that duration for ordinary human bites in either language (WHO 506–517, NHS Bites 25–31).",
+          "resolution": null
+        },
+        {
+          "text": "Step 6 | Moderate | Both languages extend immediate rabies-related assessment to every animal exposure without distinguishing mammals or potential rabies exposure (NHS Rabies 26–44, WHO 513–517).",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 | Moderate | Russian replaces suspected retained material with general contamination, obscuring the need for urgent assessment of embedded teeth or hair (NHS Bites 37).",
+          "resolution": null
+        },
+        {
+          "text": "Step 8 | Moderate | Both languages omit the NHS urgent referral trigger of no tetanus vaccination within 10 years, which is distinct from CDC vaccination thresholds for dirty wounds (NHS Bites 44, CDC 66–68, 95–108).",
+          "resolution": null
+        },
+        {
+          "text": "Step 11 | High | Both languages omit continued pressure if no tourniquet is available and a second tourniquet if bleeding persists (Red Cross Bleeding 158–161, RCUK 192).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "5bf3ad6105c2d8de",
+      "findings": []
     }
   ],
   "decision": null

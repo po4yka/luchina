@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "id": "sprain",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "sprains-and-strains": {
+      "title": "Sprains and strains",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "region": "GB",
+      "published": "2024-04-23",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {
+    "cold": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "sprains-and-strains",
+      "quote": "up to 20 minutes"
+    }
+  },
+  "title": {
+    "en": "Sprain, strain or bruise",
+    "ru": "Растяжение или ушиб"
+  },
+  "scope": {
+    "en": "For a twisted joint or a minor muscle injury.",
+    "ru": "Если подвернули сустав или слегка повредили мышцу."
+  },
+  "terms": {
+    "en": "ankle sprained twisted strain bruising ligament",
+    "ru": "подвернул растяжение ушиб синяк голеностоп связки щиколотка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get emergency care for a crack at injury, an odd angle, numbness, tingling, blue or grey skin or a cold limb. It may be a fracture.",
+        "ru": "Если был слышен треск, конечность искривлена, онемела, покалывает, посинела, посерела или холодная, немедленно обратитесь за экстренной помощью. Возможен перелом."
+      },
+      "support": [
+        {
+          "source": "sprains-and-strains",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Seek urgent advice for severe or increasing pain, swelling or bruising, stiffness, trouble walking or bearing weight on the injured part, very high temperature or chills.",
+        "ru": "Срочно обратитесь к врачу при сильной или нарастающей боли, отёке или синяках, скованности, трудностях при ходьбе или опоре на повреждённую часть тела, очень высокой температуре или ознобе."
+      },
+      "support": [
+        {
+          "source": "sprains-and-strains",
+          "passage": "Urgent advice"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a minor sprain, stop the activity. Support the joint, avoid loading it and raise it on a pillow. During the day use a support bandage.",
+        "ru": "При лёгком растяжении прекратите нагрузку. Обеспечьте опору суставу, не нагружайте его и приподнимите на подушке. Днём используйте поддерживающую повязку."
+      },
+      "support": [
+        {
+          "source": "sprains-and-strains",
+          "passage": "How to treat sprains and strains yourself"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Apply a cold pack wrapped in cloth for up to {cold} minutes at a time. Avoid heat and massage at first. Move gently when pain permits. Seek advice if it does not improve.",
+        "ru": "Прикладывайте холод через ткань не дольше {cold} минут за раз. Вначале избегайте тепла и массажа. Осторожно двигайте суставом, когда позволит боль. Если лучше не становится, обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "sprains-and-strains",
+          "passage": "How to treat sprains and strains yourself"
+        },
+        {
+          "source": "sprains-and-strains",
+          "passage": "Urgent advice"
+        }
+      ],
+      "timer": "cold"
+    }
+  ]
+}

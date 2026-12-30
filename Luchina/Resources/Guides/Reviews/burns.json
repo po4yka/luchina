@@ -1,5 +1,5 @@
 {
-  "content": "c974ae432e60f562",
+  "content": "4e537f36586e22f8",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -647,6 +647,116 @@
           "resolution": "No change, left out on purpose. The scope names the emergency call, and the operator directs the next acts."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "327924185d42907c",
+      "findings": [
+        {
+          "text": "Step 1 | High | Both languages place thermal cooling before explicit electrical safety precautions and omit the warning against touching someone still connected to electricity (Healthdirect 93–101, Better Health Channel 190–192).",
+          "resolution": "Steps 1 and 5 include the electrical no-contact warning from Healthdirect. Step 1 now distinguishes heat burns before describing cooling."
+        },
+        {
+          "text": "Steps 1–3 | High | Both languages direct dry chemical removal before displaying rescuer protection and contaminated clothing removal, reversing the recommended sequence (NHS Chemical Burns 38–42).",
+          "resolution": "Step 3 follows the NHS sequence for chemical burns. The helper avoids exposure and removes clothing before brushing off dry material."
+        },
+        {
+          "text": "Steps 1–3 | High | The first screen offers a 20-minute cooling timer without explicitly restricting the timer to thermal burns, while chemical skin exposure requires about an hour of rinsing (NHS Chemical Burns 42, NHS Burns 26).",
+          "resolution": "Steps 1 and 3 explicitly assign the timers to heat burns and chemical burns of the skin respectively. The NHS chemical burn procedure stays separate."
+        },
+        {
+          "text": "Steps 1–4 | High | Both languages defer smoke inhalation, genital and buttock burns, and white or charred skin to a later screen despite their need for prompt assessment (NHS Burns 29–35, nidirect 190–202).",
+          "resolution": "Step 1 now includes these reasons for emergency care from NHS and nidirect."
+        },
+        {
+          "text": "Steps 1 and 5 | High | Both languages omit medical assessment after an electrical shock without visible burns and emergency escalation for transient unconsciousness, abnormal heartbeat or a fall (Healthdirect 80–88).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 | High | Both languages defer eye irrigation instructions to another card without specifying immediate water irrigation on this screen, and its one-hour timer is labelled only by duration (NHS Chemical Burns 31–42).",
+          "resolution": "Step 3 now starts eye irrigation with clean water on this screen and restricts the hour timer to skin, in line with NHS chemical burn guidance."
+        },
+        {
+          "text": "Step 5 | Moderate | Both languages use an undefined stability threshold before electrical burn cooling instead of specifying responsiveness and steady breathing (Better Health Channel 198–200).",
+          "resolution": "Step 5 now requires disconnection, response and normal breathing before cooling, in line with Better Health Channel."
+        },
+        {
+          "text": "Step 9 | Moderate | The supplied nidirect excerpt ends before establishing a non-healing wound threshold, so the additional advice in both languages lacks supporting evidence here (nidirect 210–216).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "327924185d42907c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4e537f36586e22f8",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages omit the immediate responsiveness and breathing check and reserve CPR instructions for electrical injuries (RCUK L66–77).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — High — Both languages place emergency calls after lengthy cooling and hazard instructions, delaying urgent advice during read-aloud (NHS L29–40, NHS Chemical L31–38).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–2 — High — Both languages put clothing and jewellery removal on the next screen without prompting users to advance while the 20-minute timer runs (SJA L150–156).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — Moderate — Both languages omit alternative cooling with bottled water or a wet towel when running water is unavailable (NHS L26).",
+          "resolution": null
+        },
+        {
+          "text": "Step 1 — Moderate — The 20-minute timer follows NHS guidance, but both languages leave the conflicting 30-minute recommendation unresolved (NHS L26, nidirect L159).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3 — High — Both languages give no eye-rinsing duration or instruction to continue rinsing while opening the other guide, whose contents cannot be verified here (NHS Chemical L18, L33–42).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1 and 4 — Moderate — Both languages give inconsistent transport instructions for serious thermal burns, initially requiring an ambulance and later allowing assisted travel to hospital (NHS L29–40).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 — High — Both languages omit the recovery position for an unresponsive person breathing normally when trauma is absent (RCUK L78–83).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5 — High — Both languages omit the need for medical assessment as soon as possible after even a mild shock (Healthdirect L86–88, L147).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 5–6 — Moderate — Both languages omit covering a cooled electrical burn with a non-stick dressing because the covering step applies only to heat burns (BHC L198–201, Healthdirect L103–104).",
+          "resolution": null
+        },
+        {
+          "text": "Step 9 — Moderate — Both languages give no threshold for delayed healing, and the supplied nidirect excerpt does not establish this referral criterion (nidirect L210–216, NHS L50).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4e537f36586e22f8",
+      "findings": []
     }
   ],
   "decision": null
