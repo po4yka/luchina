@@ -41,7 +41,9 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             for phrase in try #require(entries[id]) {
                 let query = phrase.text + "?"
                 #expect(search.find(query).first?.id == id, "\(query) → \(search.find(query).prefix(3).map(\.id))")
+                #expect(search.near(query).first?.guide.id == id)
                 #expect(!hidden.find(query).contains { $0.id == id })
+                #expect(!hidden.near(query).contains { $0.guide.id == id })
             }
         }
     }
@@ -52,8 +54,9 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         for id in DigitalSection.sections.keys {
             let guide = try #require(complete.guides.first { $0.id == id })
             let words = SearchTerms.bundled[id]?[language.rawValue]
-            let query = words?.names ?? words?.terms ?? Guide(guide, language).title
-            let text = try #require(query)
+            let title = Guide(guide, language).title
+            #expect(search.find(title).first?.id == id)
+            let text = words?.names ?? words?.terms ?? title
             let results = search.find(text).prefix(3).map(\.id)
             #expect(results.contains(id), "\(text) → \(results)")
         }

@@ -21,6 +21,9 @@ The search reads only the guides that the user can open. The title and the text 
 In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong.
 
 For a complete English or Russian example from a digital guide, the search ignores punctuation, case and the Russian spelling difference between е and ё.
+Search and Answers use the same complete examples and visible titles.
+For a digital guide, Answers needs a certain subject and a close match before it can show a passage.
+It opens the first step with its safety conditions. An unrelated question that includes "phone" must not select a surveillance warning.
 A hidden immediate example gives only the available emergency call. A hidden title cannot become a link.
 For a longer or different multiword query, a digital phrase needs a similarity of at least 0.75 to move to the front.
 This rule does not change a first emergency result or an exact first title. It does not apply to phrases marked as dangerous or text with a danger signal.

@@ -43,6 +43,23 @@ private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_, hit, _) = passage.target { hit.path } else { nil } }
 
 @MainActor @Suite struct AnswerFinderTests {
+    @Test func digitalQuestionsKeepTheFirstWarningAndExcludeUnrelatedPhoneQuestions() async throws {
+        let question = "I think there is spyware on my phone?"
+        let result = try await ask(question, books: [])
+        #expect(result.needsReview && result.evidence.isEmpty)
+        #expect(result.guides.first?.id == "phone-surveillance")
+        let first = try #require(result.passages.first)
+        guard case let .step(guide, index) = first.target else { Issue.record("Missing guide step"); return }
+        #expect(guide.id == "phone-surveillance" && index == 0 && !first.isForModel)
+
+        let hidden = try await ask(question, books: [], library: appGuides)
+        #expect(hidden.guides.isEmpty && hidden.passages.isEmpty)
+        let unrelated = try await ask("What is the phone number of the baker?", books: [])
+        for passage in unrelated.passages {
+            if case let .step(card, _) = passage.target { #expect(card.digitalSection == nil) }
+        }
+    }
+
     @Test func aPassageNamesItsSourceAndItsPlace() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let first = try #require(result.passages.first)
