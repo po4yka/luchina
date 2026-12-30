@@ -1,5 +1,5 @@
 {
-  "content": "a7d6402127e8c5bf",
+  "content": "f4ce2ea5ef942114",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1223,13 +1223,45 @@
           "resolution": "No change. Both texts have the same result: the word must not be in the messages."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "14ce2df60b92dc69",
+      "findings": [
+        {
+          "text": "The instruction could withhold names from police. In Russian the request for time to take notes could suggest audio recording.",
+          "resolution": "The instruction now identifies the caller. The Russian text specifies writing on paper. Step 8 warns that recording can be heard."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f4ce2ea5ef942114",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f4ce2ea5ef942114",
+      "findings": [
+        {
+          "text": "The model warned that iPhone recording can alert the caller and may be unavailable in some countries.",
+          "resolution": "Step 8 warns against starting a recording without safety and local checks with police. It explicitly describes Apple's audible notice, says the feature may be unavailable and offers written notes. No earlier step asks for audio recording."
+        },
+        {
+          "text": "The model requested medical and psychological support after the event.",
+          "resolution": "This is the immediate response to a threat. The steps for medical and psychological care after release are in after-captivity. The medical flag is required on all safety guides by docs/GUIDES.md."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "a7d6402127e8c5bf"
-  }
+  "decision": null
 }

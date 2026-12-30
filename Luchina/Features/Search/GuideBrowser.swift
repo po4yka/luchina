@@ -119,6 +119,9 @@ struct GuideBrowser: View {
                 }
             }
         }
+        if group == .safety, CoercionGuides.hasGuides(in: cards) {
+            Section { CoercionLink() }
+        }
         if group == .health, FirstAidSection.hasGuides(in: catalog) {
             ForEach(FirstAidSection.sections(in: catalog)) { section in
                 Section(app.text(section.title, table: "GuideBrowser")) {

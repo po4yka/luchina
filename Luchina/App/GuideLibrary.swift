@@ -301,7 +301,10 @@ struct GuideLibrary {
         "sepsis", "meningitis", "maternal-emergency", "ketoacidosis", "chemical-burn", "smoke-inhalation", "abdominal-pain",
         "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk", "suicide-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "lost-child", "missing-vulnerable-adult", "kidnapped", "ransom-demand",
+        "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
+        "missing-child", "lost-child", "missing-vulnerable-adult", "child-abducted", "family-abduction", "relative-abducted",
+        "ransom-demand", "virtual-kidnapping",
+        "forced-travel", "forced-marriage", "sexual-exploitation", "forced-crime", "after-captivity",
     ]
 
     let guides: [GuideDocument]
