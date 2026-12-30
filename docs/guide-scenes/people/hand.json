@@ -216,7 +216,7 @@
     "scene": "wristDrops"
   },
   "stuck-in-lift/1": {
-    "content": "e03bab799cb4328f",
+    "content": "85c374680c4b4f5d",
     "view": "Oblique view along the button axis showing the index fingertip, button rim and speaker.",
     "start": "Keep the cabin panel fixed. Hold the fingertip clear of the raised alarm button. Show no incoming response.",
     "motion": "Move the finger to the button. The cap travels inward with the fingertip, then returns as the hand withdraws. Pause at the panel.",
@@ -240,20 +240,12 @@
     "scene": "wipeAndGel"
   },
   "assisted-evacuation/2": {
-    "content": "a937a5379818c3bd",
+    "content": "526413a0d7e1552e",
     "view": "View from the trusted helper’s side, with a close view of the key and a wider view of the supplies.",
     "start": "Distinguish the owner’s hand from the helper’s open hand. Keep the supply location and device visible.",
     "motion": "Transfer the key only between the two hands. Follow the owner’s pointing hand to the supplies and then to the device controls.",
     "check": "Check who holds the key and who demonstrates the controls. Do not simulate operation of an unspecified medical device.",
     "scene": "keyPass"
-  },
-  "cook-without-power/5": {
-    "content": "0e6f6e213291ce2c",
-    "view": "Bench view with the can rim, moving label and separate heat control visible.",
-    "start": "Keep the can upright, the lid attached and the heat control inactive.",
-    "motion": "The fingers lift the label clear. Show washing and disinfection as separate stages. Reveal the opened lid before the heating stage.",
-    "check": "Seek back from the heat control. The lid must already be open and both cleaning stages must precede opening. Show no chemical recipe.",
-    "scene": "tinBeforeHeat"
   },
   "food-supply/3": {
     "content": "a34f46e077760712",
@@ -342,5 +334,13 @@
     "motion": "For the first two branches, show the request for official guidance before any handwashing. Keep the hands clear of the tap on the all-use branch.",
     "check": "Compare all three notices. No water flows without permission. The all-use restriction never permits this wash.",
     "scene": "tapDecision"
+  },
+  "cook-without-power/2": {
+    "content": "c81c8a21314f3c3a",
+    "view": "Bench view with the can rim, moving label and separate heat control visible.",
+    "start": "Keep the can upright, the lid attached and the heat control inactive.",
+    "motion": "The fingers lift the label clear. Show washing and disinfection as separate stages. Reveal the opened lid before the heating stage.",
+    "check": "Seek back from the heat control. The lid must already be open and both cleaning stages must precede opening. Show no chemical recipe.",
+    "scene": "tinBeforeHeat"
   }
 }

@@ -131,7 +131,7 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | evacuation/6 | The person slows and turns towards the neighbour at the door. | Switch to departure with no time to stop. |
 | contact-plan/7 | Each line joins a relative and a contact as the portraits turn on their bases. | A plan, with no call or message. |
 | evacuation-plan/8 | Follow the helpers to the child, the older person and the person with a walking aid. | The model shows assigned positions. No lifting. |
-| cook-without-power/5 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to smoke. Check that the knob turns and the flame goes out. |
+| cook-without-power/6 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to smoke. Check that the knob turns and the flame goes out. |
 | pets/3 | The helper turns towards the dog. Check the lead at the hand and the collar. | Compare care in place and departure. |
 
 The [airway](../../../Luchina/Features/Visualizations/AirwayPairStudies.swift), [floor and infant](../../../Luchina/Features/Visualizations/SupportPairStudies.swift), [observer](../../../Luchina/Features/Visualizations/ObserverPairStudies.swift), [supervision](../../../Luchina/Features/Visualizations/SupervisionStudies.swift) and [route](../../../Luchina/Features/Visualizations/RoutePairStudies.swift) models use the conditions in the matching bundled steps. For each step, see the source and passage in its `support` entries. The review compares geometry with those conditions. It does not add a new instruction or change any approval.
@@ -254,7 +254,7 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | home-fire/3 | Back of the hand | Smoke only after opening | Check contact with the door, then the handle. The door stays closed with smoke outside. Compare this with a brief opening and closure when smoke appears behind it. |
 | toilet-without-water/7 | Changing the liner | Partly full at day’s end | The tie closes before the inner bag clears the rim. A new liner seats inside the same support in both cases. |
 | food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
-| cook-without-power/7 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
+| cook-without-power/2 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
 | water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
 | infant-feeding/16 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
 

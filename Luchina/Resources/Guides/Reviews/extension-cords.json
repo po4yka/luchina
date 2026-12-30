@@ -1,0 +1,227 @@
+{
+  "content": "a05d97f467d94087",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "44b0de3ce65e4c44",
+      "findings": [
+        {
+          "text": "Step 1 — High: Electrical Safety First also identifies burning smells, sparks, melted plastic and unexplained breaker trips as danger signs. These are missing.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 1 — Medium: USFA requires immediate replacement of damaged cords and loose outlets. Stopping use alone omits the replacement instruction.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 1 — Medium: The cited excerpts identify smoke as hazardous but do not establish the evacuation and emergency-call sequence.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Step 2 — High: Electrical Safety First prohibits reels without clear ratings or thermal cut-outs. Fully unwinding alone is insufficient.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 2 — High: USFA requires power strips with internal overload protection. Neither language specifies this safeguard.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 2 — High: Electrical Safety First limits each socket to one extension device. The chaining prohibition does not explicitly cover block adaptors.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 2 — Medium: 'Add the loads' does not identify current or compatible units. Electrical Safety First specifies the maximum current rating.",
+          "resolution": "Electrical Safety First and USFA distinguish reel and strip protections. Sum currents in amps. Use overload protection, a marked reel with thermal cut-out and no chaining. Heaters have a separate direct-connection preference."
+        },
+        {
+          "text": "Step 3 — High: Explicitly prohibit extension cords for major appliances. USFA states this directly, while both versions expressly prohibit only adapters and strips.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 3 — Medium: The supplied USFA excerpt addresses major appliances but does not establish the portable-heater prohibition.",
+          "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        },
+        {
+          "text": "Step 4 — High: English permits matching the full load. Russian and CPSC require generator cord ratings above the combined appliance wattage.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 4 — High: CPSC requires heavy-duty generator cords and intact three-prong plugs. USFA prohibits forcing three-prong plugs into two-slot outlets.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 4 — Medium: Russian narrows traffic to wheels, omitting pedestrian traffic. The cited excerpts do not explicitly establish either traffic restriction.",
+          "resolution": "USFA supports uncovered cords and CPSC requires protection from damage. The outdoor step includes rugs, foot traffic, wheels and sharp edges as practical examples."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "eba47668a1cafee1",
+      "findings": [
+        {
+          "text": "Step 1: burning smells get no power cut-off; electric says immediately shut off the main breaker.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 2 RU: 'Нужна защита от перегрузки' omits what needs protection; EN and socket specify power strips.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 3 RU: bans 'разветвители', not power strips ('сетевые фильтры') named in EN and the RU title.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 3: absolute extension ban conflicts with generator-safety step 9 and cpsc, which connect generator-powered appliances by cord.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Weak support: step 3 absolute heater ban; heaters says direct connection 'where possible' and permits fully unwound leads.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Citation gap: step 4 rug warning comes from uncited socket; feet, wheels and sharp edges lack supplied support.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "eba47668a1cafee1",
+      "findings": [
+        {
+          "text": "Step 1 (escape): Neither language explicitly identifies emergency services as the call recipient, including when trapped.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Step 1 (reel): Both omit unexplained fuse failures or breaker trips as warning signs requiring attention.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 3 (heaters, lines 70–72): Absolute heater extension prohibition exceeds the cited guidance, which permits conditional use.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        },
+        {
+          "text": "Step 4 (socket): Both omit fully inserting plugs and never forcing three-prong plugs into two-slot sockets.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b2543a7a1e5cfbcd",
+      "findings": [
+        {
+          "text": "Step 4: outdoor use omits RCD protection; wet advises an RCD plug where none exists. Omission, not contradiction.",
+          "resolution": "Electrical Safety First, Protect with an RCD, recommends a protected plug where fixed protection is absent. The outdoor step includes both options."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b2543a7a1e5cfbcd",
+      "findings": [
+        {
+          "text": "Step 4 EN/RU: Outdoor use omits RCD protection and an RCD plug when fixed protection is absent (wet).",
+          "resolution": "Electrical Safety First, Protect with an RCD, recommends a protected plug where fixed protection is absent. The outdoor step includes both options."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a05d97f467d94087",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a05d97f467d94087",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d8e078b2abaeec3a",
+      "findings": [
+        {
+          "text": "Step 1 EN/RU omission: sparks or burning smell need immediate main-breaker shutoff if safely reachable, not awaiting electrician (electric).",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d8e078b2abaeec3a",
+      "findings": [
+        {
+          "text": "Step 1 EN/RU (electric): Waiting for an electrician omits immediate safe mains isolation for burning smells without visible fire.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 3 EN/RU (heaters L72): If using an extension with a heater, never operate other appliances on that extension.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ed9f9671e5ec3d75",
+      "findings": [
+        {
+          "text": "Step 1 EN/RU, order: sparks or burning smell: mains shut-off follows calling an electrician; source electric requires it immediately.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 1 EN/RU, omission: hot or damaged cords stay energised until an electrician arrives; source wet says unplug.",
+          "resolution": "USFA and Electrical Safety First distinguish household socket use from generator cords. Replace damaged leads, use one protected extension per socket, plug large loads directly into mains and never share a heater lead. Protect cords and connections outdoors."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ed9f9671e5ec3d75",
+      "findings": [
+        {
+          "text": "Step 1 EN/RU (electric): Calling an electrician precedes immediate safe mains shutdown for sparks or burning smells, risking delay.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 1 EN/RU (electric): Frayed wiring discovered when restoring power also requires immediate mains shutdown when safe.",
+          "resolution": "The CPSC requires dry ground without pooling, an open canopy and dry hands. The generator card also requires isolation and inspection after water damage."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
