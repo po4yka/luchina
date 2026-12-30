@@ -188,6 +188,8 @@ final class AccessTests: XCTestCase {
         let urgent = app.buttons["public.urgent"].firstMatch
         XCTAssertTrue(urgent.appears(timeout: 12))
         urgent.tap()
+        // Use the first aid index. The complete catalog can put burns below hundreds of guides.
+        open(app.buttons["guides.firstAid"], in: app)
         open(app.buttons["guide.burns"], in: app)
         let timer = app.buttons["guide.timer"]
         open(timer, in: app)
