@@ -230,8 +230,172 @@
       "date": "2026-12-30",
       "content": "f15484892ae6f162",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0f6d4c2baf21ca32",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The card identifies possible anaphylaxis from faintness, clammy skin, vomiting or abdominal pain but only tells the person to use adrenaline. It does not explicitly require an ambulance for these signs. RCUK, Anaphylaxis, says to call 999. A person with isolated early symptoms could delay emergency treatment. Replace the anaphylaxis sentence and shorten «feeling ill all over» to «widespread symptoms».",
+          "resolution": "Step 1 now calls an ambulance for the anaphylaxis signs as well as giving adrenaline."
+        },
+        {
+          "text": "Step 1 | harm | high | Breathing trouble and throat swelling trigger an ambulance but are absent from the separate instruction to use adrenaline. RCUK, Anaphylaxis, identifies breathing difficulty and upper airway swelling. Someone with these signs alone could miss immediate adrenaline treatment. Combine the two symptom lists and remove the repeated emergency-call wording.",
+          "resolution": "Breathing trouble and throat swelling are now in the anaphylaxis sentence of step 1."
+        },
+        {
+          "text": "Step 1 | language | high | English specifies an injector and immediate use. Russian «пусть введёт свой адреналин» omits the device and urgency. It also leaves no useful instruction if the person cannot inject themselves. RCUK, Anaphylaxis, specifies immediate auto-injection into the outer thigh or administration by a trained person. Replace the injection clause.",
+          "resolution": "Step 1 Russian now tells the reader to use the adrenaline auto-injector in the outer thigh at once."
+        },
+        {
+          "text": "Step 1 | language | medium | Russian drops «sudden» from the anaphylaxis symptom list. This changes the timing cue in English and in the previous step 1. NHS Anaphylaxis, Symptoms, describes rapid onset.",
+          "resolution": "The Russian anaphylaxis sentence in step 1 now starts with \"sudden\"."
+        },
+        {
+          "text": "Step 1 | wording | medium | «Feeling ill all over», «плохо всему телу», «после скорпиона», «долгая боль» and «предобморочность» are vague or unnatural. Poison Control, The bottom line and Symptoms, describes prolonged pain, effects throughout the body and abnormal muscle activity. Replace the corresponding clauses.",
+          "resolution": "Step 1 now uses clearer words for body-wide effects and pain that does not stop."
+        },
+        {
+          "text": "Step 1 | harm | medium | The instruction to use adrenaline precedes the cardiac-arrest condition. A rescuer could delay CPR for an injection. RCUK, Cardiac arrest, prioritises CPR when indicated. Move the existing CPR sentence before the injection instruction and make the latter conditional.",
+          "resolution": "The CPR condition is now before the injection in step 1."
+        },
+        {
+          "text": "Step 2 | error | low | For a scorpion sting, washing has moved after poison-centre contact and the spider instructions in step 3. Poison Control, How to treat a scorpion sting, expressly says to wash with soap and water, then contact poison control. Move the washing clause from step 3 to the beginning of step 2, after any emergency actions.",
+          "resolution": "Washing after a scorpion sting moved to the start of step 2, before the poison centre, as Poison Control orders it."
+        },
+        {
+          "text": "Step 2 | error | low | uncertain — The cited CDC venomous-spiders file is absent. The instruction to seek immediate medical care for every spider bite is unchanged from the previous text, but its scope and urgency cannot be verified from the available source passages.",
+          "resolution": "No change. Step 2 keeps the long source-checked advice for every spider bite; the CDC page refuses the download, so its wording was not checked again."
+        },
+        {
+          "text": "Step 3 | error | low | uncertain — The cited CDC venomous-spiders file is absent. The US-specific washing, cold cloth, elevation and venom-removal instructions match the previous text, but the underlying passage cannot be checked. Poison Control supports washing and avoiding a tourniquet for scorpion stings.",
+          "resolution": "No change. Step 3 keeps the long source-checked US method; the CDC page refuses the download, so its wording was not checked again."
+        },
+        {
+          "text": "Step 4 | language | medium | Russian specifies extended legs when seated. English does not. RCUK, Anaphylaxis, specifies sitting with legs extended when breathing is difficult. Both versions should also distinguish the alert person from the poorly responsive person described immediately before. Replace the positioning sentence.",
+          "resolution": "English step 4 now says legs stretched out and limits positioning to an alert person."
+        },
+        {
+          "text": "Step 4 | wording | high | The five-minute interval has no starting point, and the second injection instruction follows CPR without excluding interruption. RCUK, Anaphylaxis, specifies persistent symptoms five minutes after the first dose. RCUK, Cardiac arrest, requires continued CPR. Replace the final sentence and shorten the opening to «Monitor breathing and response».",
+          "resolution": "Step 4 now counts from the first injection and says not to stop CPR for it."
+        },
+        {
+          "text": "Step 4 | wording | medium | «Respond poorly» and «реакция снижена» can be understood to exclude complete unresponsiveness with normal breathing. RCUK, Recovery position, covers decreased responsiveness without a CPR indication. The previous step 4 explicitly included absent response.",
+          "resolution": "Step 4 now covers poor or no response with normal breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0f6d4c2baf21ca32",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | Throat swelling and trouble breathing or swallowing are listed only as reasons to call an ambulance. Anaphylaxis and adrenaline are connected only to faintness, clammy skin, vomiting and belly pain. RCUK Anaphylaxis starts with 'Breathing difficulties'; the long text named 'sudden breathing trouble, throat swelling'. No other step gives these signs. A person with a swollen throat and an injector would wait for the ambulance without adrenaline. To make room, remove 'throat swelling, trouble breathing or swallowing' from the ambulance list, because the new sentence also calls an ambulance.",
+          "resolution": "Step 1 now links throat swelling and breathing trouble to anaphylaxis, ambulance and adrenaline."
+        },
+        {
+          "text": "Step 1 | harm | medium | For faintness, clammy skin, vomiting or belly pain the step says to use the injector but not to call an ambulance, and step 4 does not say it either. RCUK Anaphylaxis: 'Call 999'. The person may inject and stay at home. The fix for the finding above corrects this too.",
+          "resolution": "The anaphylaxis sentence in step 1 now says to call an ambulance."
+        },
+        {
+          "text": "Step 1 | wording | medium | 'Плохо всему телу' is not natural Russian. The source has 'body-wide symptoms'.",
+          "resolution": "Russian step 1 now says a poor general condition."
+        },
+        {
+          "text": "Step 1 | wording | low | 'Long pain' is not natural English and gives no meaning. Poison Control: 'if prolonged pain or body-wide symptoms occur'.",
+          "resolution": "English step 1 now says pain that does not stop."
+        },
+        {
+          "text": "Step 3 | wording | low | 'Do not try to remove venom' stands inside the US sentence group and before 'Elsewhere', so it can be heard as a rule for the US only. Uncertain: the CDC page is not in the pack.",
+          "resolution": "No change. Step 3 names the US first and \"elsewhere\" closes that group, so the venom sentence is correctly heard as part of the US method."
+        },
+        {
+          "text": "Step 4 | wording | low | 'If signs remain after 5 minutes' does not say after what; the first injection is three steps earlier. NHS and RCUK count from the first injection. It also does not say 'if there is one'.",
+          "resolution": "Step 4 now says after the first injection and \"if any\"."
+        },
+        {
+          "text": "Step 4 | language | low | Russian adds 'с вытянутыми ногами' (RCUK: 'sit up with their legs extended'); English does not have it.",
+          "resolution": "English step 4 now says legs stretched out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cba37e80383f71c7",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | Breathing trouble triggers an ambulance call only when sudden and presented as possible anaphylaxis. A person with progressively worsening breathing after a scorpion sting could miss the emergency. Poison Control, lines 29 and 32, describes difficulty breathing that can worsen over hours and requires emergency treatment for body-wide effects. The long version included breathing trouble independently. Remove 'effects on the whole body' only if replacing it with the shorter 'widespread symptoms'.",
+          "resolution": "Step 1 now names trouble breathing as its own reason to call."
+        },
+        {
+          "text": "Step 1 | wording | medium | The Russian instruction 'используйте его автоинъектор адреналина в бедро снаружи' is ungrammatical. 'Используйте' does not take an injection site this way, and 'его' has no clear human antecedent. RCUK, Anaphylaxis, line 82, specifies injection into the outer thigh. Replace the injection clause.",
+          "resolution": "The Russian text of step 1 now says to inject adrenaline with an auto-injector into the outer thigh."
+        },
+        {
+          "text": "Step 4 | language | medium | Russian 'если в сознании' includes someone responding poorly, whom the previous sentence directs onto their side. English requires the person to be alert. RCUK, Recovery position, lines 63–64, distinguishes decreased responsiveness. Remove 'если' and use the more precise condition.",
+          "resolution": "The Russian text of step 4 now says an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cba37e80383f71c7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "bb2615e6a8ab4386",
+      "findings": [
+        {
+          "text": "Step 1 | error | high | The instruction starts CPR before telling the rescuer to call an ambulance. A lone listener who acts immediately may never hear the call instruction. RCUK, Cardiac arrest, line 54, puts the emergency call first. Remove 'poor or no response' from the following sentence and retain the separate indication for reduced response with normal breathing.",
+          "resolution": "Step 1 now gives the call for poor or no response before CPR."
+        },
+        {
+          "text": "Step 1 | language | medium | English 'effects on the whole body' means systemic symptoms. Russian «плохое общее состояние» means feeling generally unwell and can miss a specific systemic effect such as a change in heart rate. Poison Control, What are the symptoms of a scorpion sting?, lists changes in heart rate and agitation. Its treatment section requires emergency care for body-wide effects.",
+          "resolution": "The Russian text of step 1 now says symptoms in the whole body."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "bb2615e6a8ab4386",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a00a16bbbc3993c1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a00a16bbbc3993c1",
+      "findings": []
     }
   ],
-  "content": "f15484892ae6f162",
+  "content": "a00a16bbbc3993c1",
   "decision": null
 }

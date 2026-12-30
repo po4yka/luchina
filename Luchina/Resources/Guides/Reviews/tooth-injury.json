@@ -90,8 +90,130 @@
       "date": "2026-12-30",
       "content": "94fe09e49cda97bf",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b0160263776fccfc",
+      "findings": [
+        {
+          "text": "Step 1 | first | low | The first spoken sentence is a question. NHS Knocked-out tooth, What to do if a tooth has been knocked out, begins with handling the tooth by the crown and avoiding the root. Combine the question and action.",
+          "resolution": "Step 1 now starts with the action."
+        },
+        {
+          "text": "Step 1 | harm | high | The card no longer gives an explicit safe action when the helper cannot tell whether a child's tooth is permanent. The instruction 'Put it back' can be followed after the uncertainty is overlooked. NHS Knocked-out tooth, Important, says that reinserting a baby tooth can damage the tooth growing underneath. The later step repeats the prohibition but does not address uncertainty. Replace the reinsertion and storage sentences.",
+          "resolution": "Step 1 now says to keep the tooth in milk or saliva if the reader is not sure."
+        },
+        {
+          "text": "Step 1 | language | medium | English requires the person to hold the tooth safely. Russian only says «сможет его удержать». NHS Knocked-out tooth describes holding a replaced tooth by gently biting a clean cloth. The omitted qualifier matters when the person cannot reliably keep the tooth in place. Replace the existing reinsertion condition.",
+          "resolution": "Both languages of step 1 now say to bite gently on a clean cloth."
+        },
+        {
+          "text": "Step 1 | wording | medium | Keeping a tooth 'in the person's own saliva' without mentioning a container can be interpreted as keeping it loose in the mouth. NHS Knocked-out tooth explicitly instructs the person or child to spit into a container. Step 3 supplies the container, but a listener may already have acted on step 1. Replace the existing storage sentence.",
+          "resolution": "Step 1 now names a container."
+        },
+        {
+          "text": "Step 1 | wording | low | Russian «Срочно к дежурному стоматологу» suggests a particular duty dentist and is an incomplete spoken instruction. NHS Knocked-out tooth, Immediate action required, says to obtain an emergency dental appointment even if the tooth cannot be found.",
+          "resolution": "The Russian text of step 1 now tells the reader to get dental care urgently and names no particular dentist."
+        },
+        {
+          "text": "Step 2 | wording | low | The final command to rinse dirt is detached from the condition that the tooth is still outside the socket. Heard separately, it could suggest removing a tooth that has already been put back. NHS Knocked-out tooth gives rinsing before reinsertion. Combine the handling and rinsing conditions.",
+          "resolution": "Step 2 now limits rinsing to a tooth that is still out."
+        },
+        {
+          "text": "Step 4 | language | low | English covers a cracked or broken tooth. Russian «при трещине или сколе» does not explicitly cover a more extensive break. The previous text uses the same wording. The cited NHS chipped, broken or cracked tooth page is absent from sources, so the exact source wording is uncertain. Align the two languages without changing the advice.",
+          "resolution": "Both languages of step 4 now say cracked, chipped or broken."
+        },
+        {
+          "text": "Step 4 | wording | low | Russian «собственной слюной пострадавшего» is redundant. The intended meaning is the injured person's saliva. The cited NHS chipped, broken or cracked tooth source was not downloaded, so the fragment-storage recommendation itself remains uncertain and could only be compared with the previous text.",
+          "resolution": "The Russian text of step 4 now says the saliva of the injured person. The NHS page could not be read in this check; the earlier check of the long text covers this advice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b0160263776fccfc",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | 'the person can hold it safely' / 'сможет его удержать' does not say how; it can mean holding the tooth with fingers. Step 3 explains the cloth. NHS: 'Bite down gently on a clean cloth to hold the tooth in place'. To make room, remove 'For a chip or crack, see the last step' only if a button replaces it.",
+          "resolution": "Step 1 now says to bite gently on a clean cloth."
+        },
+        {
+          "text": "Step 4 | error | low | Uncertain. The source page for a chipped or broken tooth is not in the folder, so this step could not be checked. The storage of the fragment in milk or saliva agrees with the NHS page for a knocked-out tooth.",
+          "resolution": "No change. The advice did not change. The NHS page on knocked-out teeth gives the same storage in milk or saliva."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "83a62aef1290f3ff",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "83a62aef1290f3ff",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "83a62aef1290f3ff",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "83a62aef1290f3ff",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "83a62aef1290f3ff",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "83a62aef1290f3ff",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f39480fcda16a9ea",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "f39480fcda16a9ea",
+      "findings": []
     }
   ],
-  "content": "94fe09e49cda97bf",
+  "content": "f39480fcda16a9ea",
   "decision": null
 }

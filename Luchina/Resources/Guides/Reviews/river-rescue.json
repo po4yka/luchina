@@ -1,5 +1,5 @@
 {
-  "content": "8fa4ebe368548e15",
+  "content": "6fac027f8e1b54aa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -316,6 +316,40 @@
       "date": "2026-12-30",
       "content": "8fa4ebe368548e15",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6fac027f8e1b54aa",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 5 | contradiction | high | Для взрослого после утопления исходный шаг предписывает: «Если можете, чередуйте 30 нажатий и 2 вдоха». В cpr-adult на шаге 6 сказано: «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов». Необученный спасатель, способный делать вдохи и уже выполнивший начальные вдохи, может прекратить искусственное дыхание, усугубив нехватку кислорода у пострадавшего.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6fac027f8e1b54aa",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 5 | contradiction | low | Button \"Chest compressions for an adult\". For the same drowned adult, the two cards tell an untrained but able helper different things about rescue breaths. This card, step 5: \"If you can, alternate 30 compressions with 2 breaths.\" / «Если можете, чередуйте 30 нажатий и 2 вдоха.» The target card, step 6, which the reader reaches two screens after the button: \"If you are not trained to give rescue breaths, or you cannot or do not want to give them, continue compressions without pauses for breaths.\" / «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов.» Harm: a helper without training who could give breaths stops giving them, although cardiac arrest after drowning is caused by lack of oxygen. Severity is low because step 4 itself and the compressions are correct and compression-only CPR is still useful help.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
     }
   ],
   "decision": null

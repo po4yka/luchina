@@ -152,8 +152,128 @@
       "date": "2026-12-30",
       "content": "af1bc853a5e36675",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4361626caaee0de9",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | The call comes after two sentences. MedlinePlus Dislocation, First Aid, explicitly says to call the emergency number before beginning treatment. Put the existing call first and combine the next two sentences.",
+          "resolution": "Step 1 now starts with the call, as MedlinePlus gives the order."
+        },
+        {
+          "text": "Step 1 | harm | medium | The pressure instruction no longer covers an embedded object. A helper pressing around a suspected fracture could press directly on an object and worsen bleeding. Red Cross, What do I do if the wound is from an embedded object, says to leave it in place and press around it. No later step gives this exception. Replace the heavy bleeding sentence.",
+          "resolution": "Step 1 now says to press around a possible break or a stuck object."
+        },
+        {
+          "text": "Step 1 | language | low | English specifies firm pressure. Russian «давите вокруг» omits the force of pressure. RCUK, Control of life-threatening bleeding, specifies firm manual pressure.",
+          "resolution": "The Russian text of step 1 now says to press firmly."
+        },
+        {
+          "text": "Step 2 | error | medium | The spoken sequence immobilises the areas above and below the joint before treating broken skin. MedlinePlus Dislocation, First Aid, explicitly says to cover broken skin with sterile dressings before immobilising the joint. Reorder the existing sentences. Remove 'in the position in which you found it' in favour of 'as found'.",
+          "resolution": "Step 2 now covers broken skin before it supports the joint."
+        },
+        {
+          "text": "Step 2 | harm | medium | The movement restriction applies only to the listed injuries. A helper could move someone with a dislocated shoulder or elbow before securing the joint, increasing pain and the risk of further injury. MedlinePlus Dislocation, DO NOT, says not to move the person until the injury is completely immobilised. Replace the last sentence, shortening the earlier support instruction to make room.",
+          "resolution": "Step 2 now says not to move any person before the joint is supported, with the exceptions for danger, the airway and CPR."
+        },
+        {
+          "text": "Step 2 | language | high | English permits movement to help breathing. Russian «он не может дышать» suggests waiting until breathing is impossible. RCUK, Cervical spinal motion restriction, says that opening the airway when required takes priority. A threatened airway can require action before breathing stops.",
+          "resolution": "The Russian text of step 2 now says help with breathing or CPR, not that the person cannot breathe."
+        },
+        {
+          "text": "Step 3 | error | medium | The source prohibits giving anything by mouth. 'Give no food or drink' leaves oral medicines outside the prohibition. MedlinePlus Dislocation, DO NOT, says 'Do not give the person anything by mouth.'",
+          "resolution": "Step 3 now says to give nothing by mouth. The Russian text names food, water and medicine."
+        },
+        {
+          "text": "Step 3 | wording | low | Russian «кожа ниже» does not say below what. MedlinePlus Dislocation, When to Contact a Medical Professional, identifies the area below the injured joint. The circulation test should also clearly apply only when the skin at the injury is intact.",
+          "resolution": "Step 3 now says the skin below the joint, and the test applies only if the skin at the injury is not broken."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4361626caaee0de9",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | EN 'press firmly around the possible break'; RU 'давите вокруг возможного перелома' has no 'сильно'.",
+          "resolution": "The Russian text of step 1 now says to press firmly."
+        },
+        {
+          "text": "Step 2 | language | medium | EN 'or to help breathing'; RU 'или он не может дышать' waits until the person cannot breathe. A person with vomit or a partly blocked airway would not be moved in time.",
+          "resolution": "The Russian text of step 2 now says help with breathing or CPR."
+        },
+        {
+          "text": "Step 2 | harm | low | The movement limit is given only for some injuries, so a reader can think that a person with a shoulder or elbow dislocation may move before the joint is supported. MedlinePlus: 'Do not move the person unless the injury has been completely immobilized'. To make room, remove 'Gently'.",
+          "resolution": "Step 2 now gives the rule for every dislocation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "53a940e4d1b6ec86",
+      "findings": [
+        {
+          "text": "Step 2 | error | high | The restriction on moving someone with a possible head, neck, back, hip, pelvis or leg injury appears to end once the joint is supported. MedlinePlus 000014, First Aid and DO NOT, separately prohibits moving someone with a suspected head, back or leg injury and permits movement with hip, pelvic or upper-leg injury only when absolutely necessary. Supporting the joint does not remove that restriction. Replace the last two sentences.",
+          "resolution": "Step 2 now says not to move a person with a possible injury of the head, neck, back, hip, pelvis or leg at all, with the three exceptions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "53a940e4d1b6ec86",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3c4b95e173fe6cdf",
+      "findings": [
+        {
+          "text": "Step 2 | language | medium | The Russian exception 'помощь дыханию' is broader than the English 'to open the airway'. It could be understood as permission to reposition someone with a spinal injury simply because breathing is difficult. RCUK, Cervical spinal motion restriction, specifically gives priority to opening the airway. Replace the final two Russian sentences.",
+          "resolution": "The Russian text of step 2 now says to open the airway."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3c4b95e173fe6cdf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3e57e8c975b39e6a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3e57e8c975b39e6a",
+      "findings": []
     }
   ],
-  "content": "af1bc853a5e36675",
+  "content": "3e57e8c975b39e6a",
   "decision": null
 }

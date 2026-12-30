@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "embedded-object",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
@@ -101,7 +101,7 @@
   },
   "scope": {
     "en": "For a deeply embedded object such as glass, metal or a knife.",
-    "ru": "Если глубоко застряло стекло, металл или нож."
+    "ru": "Если в ране глубоко застрял предмет, например стекло, металл или нож."
   },
   "terms": {
     "en": "impaled impalement shard knife rebar lodged glass",
@@ -110,8 +110,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Do not pull it out or push it in. Do not press on an eye or open abdomen. Leave a chest wound uncovered. Use gloves if available. For severe external bleeding elsewhere press firmly on both sides of the object now. Do not push organs back. Loosely cover an open abdominal wound with clean dressings moistened with warm water or saline.",
-        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Не вынимайте предмет и не вдавливайте его. Не давите на глаз или открытую рану живота. Рану груди не закрывайте. По возможности наденьте перчатки. При другом сильном наружном кровотечении сразу сильно прижмите ткани с обеих сторон от предмета. Не вправляйте органы. Открытую рану живота свободно прикройте чистыми салфетками, смоченными тёплой водой или физраствором."
+        "en": "Do not pull the object out or push it in. Call an ambulance. Do not press on an eye or open abdomen, and keep a chest opening clear. Wear gloves if at hand. For severe bleeding, press firmly on both sides of the object; on the chest, only where blood escapes. If the person does not respond and does not breathe normally, start CPR.",
+        "ru": "Не вынимайте предмет и не вдавливайте его. Вызовите скорую. Не давите на глаз или открытую рану живота, не закрывайте отверстие в груди. Наденьте перчатки, если они под рукой. При сильном кровотечении крепко прижмите ткани с обеих сторон от предмета, на груди — только там, где идёт кровь. Если человек не реагирует и не дышит нормально, начните СЛР."
       },
       "support": [
         {
@@ -171,8 +171,8 @@
     },
     {
       "text": {
-        "en": "Do not press on an eye or open abdomen or block the chest opening. For chest bleeding press only on bleeding points beside the object without blocking the opening. For an embedded eye object loosely cover both eyes without pressure. For a large object in the eye tape a clean paper cup over it without touching it. For bleeding elsewhere press firmly beside the object, never on it. Do not remove it. If pressure fails for life-threatening limb bleeding keep pressing and use the tourniquet instructions in the next step now. Otherwise maintain pressure until bleeding stops. Away from eye, chest or open abdomen, check circulation and secure padding around the object with a bandage. Recheck warmth, colour and feeling beyond it. Loosen only the ordinary bandage if circulation worsens.",
-        "ru": "Не давите на глаз или открытую рану живота, не закрывайте отверстие в груди. При кровотечении из груди прижимайте только кровоточащие участки рядом с предметом, не закрывая отверстие. При застрявшем предмете в глазу свободно прикройте оба глаза без давления. Над крупным предметом в глазу закрепите пластырем чистый бумажный стаканчик без касания. При другом кровотечении сильно прижимайте ткани рядом с предметом, не сам предмет. Не вынимайте его. При продолжающемся вопреки давлению опасном для жизни кровотечении из конечности продолжайте давить и сразу следуйте указаниям о жгуте на следующем шаге. Иначе давите до остановки крови. Кроме случаев травмы глаза, груди или открытой раны живота, проверьте кровообращение и закрепите бинтом салфетки вокруг предмета. Снова проверьте тепло, цвет и чувствительность ниже. При ухудшении ослабьте только обычную повязку."
+        "en": "Eye: do not press; cover both eyes loosely; tape a paper cup over a large object without touching it. Open abdomen: cover loosely with a dressing moistened with clean warm water or saline; do not push organs back. Chest: do not block the opening. Elsewhere, press beside the object until bleeding stops, pad around it and bandage without pressing on it. Before and after bandaging, check warmth and feeling beyond the wound. If worse, loosen the bandage.",
+        "ru": "Предмет в глазу: не давите, свободно прикройте оба глаза, над крупным предметом закрепите бумажный стаканчик, не касаясь самого предмета. Открытую рану живота свободно накройте салфеткой, смоченной чистой тёплой водой или физраствором, органы не вправляйте. Отверстие в груди не закрывайте. В других местах давите рядом с предметом до остановки крови, положите ткань вокруг него и забинтуйте, не нажимая на предмет. До и после перевязки проверьте тепло и чувствительность ниже раны. Если они ухудшились, ослабьте бинт."
       },
       "support": [
         {
@@ -227,8 +227,8 @@
     },
     {
       "text": {
-        "en": "Only for life-threatening limb bleeding such as continuous or spurting blood despite pressure. Call an ambulance. Never remove or press on the object. Keep pressing beside it until bleeding stops, including without a tourniquet. If trained or dispatcher-directed apply a tourniquet now {above-min}–{above-max} cm above the wound, above the object and off joints. Tighten until bleeding stops. Record time. Never loosen it. If needed use a second above it.",
-        "ru": "Только при угрожающем жизни кровотечении из конечности, например если кровь продолжает течь непрерывно или бить струёй несмотря на давление. Вызовите скорую. Не вынимайте предмет и не давите на него. Прижимайте рядом до остановки крови, в том числе если жгута нет. Если обучены или по указанию диспетчера сразу наложите жгут на {above-min}–{above-max} см выше раны, выше предмета, вне сустава. Затяните до остановки крови. Запишите время. Не ослабляйте. Если нужно, наложите второй выше первого."
+        "en": "If pressure does not stop life-threatening arm or leg bleeding, apply a tourniquet now if trained or if the dispatcher tells you: {above-min}–{above-max} cm above the wound, toward the body, above the object, not on a joint. Keep pressing beside the object while applying it, or if you have none. Tighten until bleeding stops. Note the time. Never loosen it. If blood still flows, add a second above the first.",
+        "ru": "Прижатие не останавливает опасное для жизни кровотечение из руки или ноги? Сразу наложите жгут, если обучены или так велит диспетчер: на {above-min}–{above-max} см выше раны, ближе к туловищу, выше предмета, не на сустав. Пока накладываете или если жгута нет, давите рядом с предметом. Затяните до остановки крови. Запишите время. Не ослабляйте. Если кровь ещё идёт, наложите второй выше первого."
       },
       "support": [
         {
@@ -255,8 +255,8 @@
     },
     {
       "text": {
-        "en": "Get emergency department care immediately, even if the bleeding stops. Do not drive yourself. Wait for the ambulance if one is coming.",
-        "ru": "Даже если кровь остановилась, немедленно обратитесь в приёмное отделение больницы. Не садитесь за руль сами. Если скорая уже едет, дождитесь её."
+        "en": "Get emergency department care immediately, even if the bleeding stops. The injured person must not drive. Wait for the ambulance if one is coming.",
+        "ru": "Даже если кровь остановилась, немедленно обратитесь в приёмное отделение больницы. Пострадавшему нельзя садиться за руль. Если скорая уже едет, дождитесь её."
       },
       "support": [
         {
@@ -267,8 +267,8 @@
     },
     {
       "text": {
-        "en": "After injury do not routinely turn the person. If less responsive or vomiting with normal breathing, turn onto the side only if needed to protect the airway, keeping the spine aligned. For suspected head, neck or back injury move only for safety, airway, CPR or bleeding control. Otherwise if alert lie flat if safe. Choose another position if it helps breathing or comfort. Do not raise legs. Avoid heat and cold. Give nothing by mouth. Watch response and breathing. If unresponsive and not breathing normally call emergency services and start CPR. Avoid pressure on the object. For abdominal injury without suspected head, neck or back injury bend knees if safe and painless. Check circulation. If an ordinary wound bleeds again remove the outer bandage and press on the original dressing beside the object.",
-        "ru": "После травмы не поворачивайте человека без необходимости. При снижении реакции или рвоте и нормальном дыхании поверните на бок только для защиты дыхательных путей, удерживая позвоночник ровно. При возможной травме головы, шеи или спины перемещайте только ради безопасности, проходимости дыхательных путей, СЛР или остановки крови. Иначе в ясном сознании можно лечь ровно, если безопасно. Выберите другую позу, если так удобнее или легче дышать. Не поднимайте ноги. Берегите от жары и холода. Не давайте есть или пить. Следите за реакцией и дыханием. При отсутствии реакции и нормального дыхания вызовите экстренную помощь и начните СЛР. Не давите на предмет. При травме живота без подозрения на травму головы, шеи или спины согните колени, если безопасно и не больно. Следите за кровообращением. Если обычная рана снова кровоточит, снимите наружный бинт и давите на первую салфетку рядом с предметом."
+        "en": "Watch breathing and response. With a possible head, neck or back injury, move them only if you must. Otherwise, help an alert person lie on the back, or as breathing is easiest. Do not raise the legs. Turn onto the side only if breathing is normal and the airway cannot otherwise stay open. Keep warm, not hot; no food or drink. If bleeding returns, except at the eye or abdomen, remove the outer bandage and press beside the object.",
+        "ru": "Следите за дыханием и реакцией. При возможной травме головы, шеи или спины перемещайте только по необходимости. Иначе помогите человеку в ясном сознании лечь на спину или принять позу, в которой легче дышать. Ноги не поднимайте. На бок поверните, только если он дышит нормально и без этого дыхательные пути не удержать открытыми. Берегите от холода и жары. Не кормите, не поите. Если кровь пошла снова (кроме глаза и живота), снимите наружный бинт и давите рядом с предметом."
       },
       "support": [
         {

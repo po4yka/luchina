@@ -166,8 +166,140 @@
       "date": "2026-12-30",
       "content": "7c7359e83d30ba6e",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8e1bcc2ece3f9bf0",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | «Возможный перелом или предмет обходите» does not explicitly direct pressure around the injury as English does. The first instruction also precedes the exception. St John Ambulance, Fractures, line 27, and Red Cross, Bleeding, lines 179–180, require pressure around the suspected fracture or object. Replace the first three sentences.",
+          "resolution": "Step 1 gives the pressure-around exception in the first sentence in both languages."
+        },
+        {
+          "text": "Step 2 | language | medium | Russian «опасное кровотечение» is less specific than English «life-threatening». RCUK, line 155, restricts tourniquet use to life-threatening extremity bleeding uncontrolled by direct pressure. Replace the opening question.",
+          "resolution": "The Russian now names life-threatening bleeding that pressure does not stop, as RCUK does."
+        },
+        {
+          "text": "Step 2 | wording | high | The direction of «above» is unclear, and English «5–7 cm above the wound and any object» can suggest measuring the distance from the object as well. RCUK, line 156, measures from the injury. Red Cross, Bleeding, line 183, separately requires placement above the object. Replace «Жгут ставьте» with «Наложите жгут».",
+          "resolution": "The step now says toward the body, which removes the doubt about above on a raised limb."
+        },
+        {
+          "text": "Step 2 | harm | high | «If needed, add a second one above» does not explain the trigger or what it goes above. No other step explains it. A listener may leave uncontrolled bleeding untreated or place the second tourniquet incorrectly. RCUK, lines 157–160, links the second tourniquet to continued bleeding and specifies above the first. Replace the sentences from «Note the time» through «If needed» with the proposed sequence.",
+          "resolution": "The step now says to add the second tourniquet above the first only if blood still flows (RCUK)."
+        },
+        {
+          "text": "Step 2 | language | medium | «Затем перевяжите и следите за кровью» fails to say what to dress and what change to watch for. English specifies the wound and new bleeding. RCUK, line 154, and Red Cross, Bleeding, lines 158–162, specify securing the dressing after control and monitoring for renewed bleeding. Replace the last sentence. Shorten «Пока накладываете, давите» to «Продолжайте давить».",
+          "resolution": "Step 2 now says to dress the wound and watch whether bleeding starts again."
+        },
+        {
+          "text": "Step 4 | wording | medium | The instruction puts the sealed container in ice and then says to keep «it» away from ice. Russian similarly leaves the object of «без ... контакта со льдом» unstated. The listener may avoid cooling the container. RCUK, lines 173–174, keeps the body part itself from direct ice contact while cooling the container. Name the body part explicitly.",
+          "resolution": "Step 4 now names the part that must not freeze or touch ice."
+        },
+        {
+          "text": "Step 4 | wording | low | «Mark the patient’s name and storage time» and «Укажите имя ... и время упаковки» do not say where to write them. English «storage time» may also mean duration. RCUK, line 174, specifies labelling the container with the time the part was stored.",
+          "resolution": "Step 4 now says to write the name and time on the container."
+        },
+        {
+          "text": "Step 5 | error | high | The specific command to turn for drowsiness or vomiting overrides the preceding general warning against unnecessary turning. This card always concerns trauma. RCUK, lines 63–64, excludes routine recovery positioning after trauma. Red Cross, Shock, line 145, recommends it for airway risk. The precise threshold is uncertain across these sources. St John Ambulance, Recovery position, lines 33–37, supports turning when the airway cannot otherwise remain open. Replace both turning sentences.",
+          "resolution": "Step 5 turns only with normal breathing when the airway cannot otherwise stay open (RCUK excludes routine turning after trauma)."
+        },
+        {
+          "text": "Step 5 | wording | low | «Уложите на спину ... или в позе» combines incompatible grammatical constructions. Red Cross, Shock, line 144, permits a different position for comfort or breathing.",
+          "resolution": "Step 5 Russian grammar is fixed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8e1bcc2ece3f9bf0",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | 'Возможный перелом или предмет обходите' does not say 'press around', as the EN does. SJA: 'Apply pressure around the wound, but not over the protruding bone'.",
+          "resolution": "The Russian now says to press around the fracture or object, as the English does."
+        },
+        {
+          "text": "Step 2 | harm | low | Uncertain. The scope includes a torn-off finger, but 5–7 cm above such a wound and off a joint cannot be done on a finger. The card does not say what to do. RCUK and Red Cross give the tourniquet for a limb ('extremity', 'arms or legs'). Firm pressure is the general instruction.",
+          "resolution": "No change. The tourniquet text applies only to arm or leg bleeding, and step 1 already says to press firmly on the wound."
+        },
+        {
+          "text": "Step 5 | wording | medium | Russian 'Ноги не поднимайте, без нужды не поворачивайте' is heard as 'do not raise the legs and do not turn the legs'. EN says 'Do not turn them [the person] without need'.",
+          "resolution": "The sentence about turning without need was replaced by one explicit condition in step 5."
+        },
+        {
+          "text": "Step 5 | harm | low | Uncertain. 'Drowsy' / 'вялый' does not include a person who does not respond but breathes normally. No step says how to protect that airway. RCUK (Recovery position) uses 'decreased level of responsiveness', with an exception for trauma.",
+          "resolution": "Step 5 now includes a person who does not respond but breathes normally."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cbe4013196fcea7d",
+      "findings": [
+        {
+          "text": "Step 2 | error | high | The instruction to dress the wound follows application of the second tourniquet without requiring bleeding to have stopped. A rescuer could stop active bleeding control while blood is still flowing. RCUK, Control of life-threatening bleeding, line 154, says 'Once bleeding is under control, apply a pressure dressing.' Red Cross, External bleeding, lines 168–170, requires pressure until bleeding stops. Replace the final sentence.",
+          "resolution": "Step 2 now says to bandage the wound only when the bleeding stops."
+        },
+        {
+          "text": "Step 5 | wording | low | The Russian phrase 'помогите лечь на спину, если безопасно, или в позу, где легче дышать' is grammatically awkward and can suggest that the alternative must also be a lying position. Red Cross, Shock, line 144, allows a different position for comfort and breathing. Replace the first sentence.",
+          "resolution": "The Russian text of step 5 now says to help the person take a position in which breathing is easier."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cbe4013196fcea7d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "849ae68fcae7db74",
+      "findings": [
+        {
+          "text": "Step 5 | language | low | English says «alert», while «в сознании» includes a drowsy person. This makes the Russian instruction to lie on the back overlap with the following airway instruction. Red Cross shock, line 145, specifically identifies decreased alertness as an airway risk. Replace «Человеку в сознании» with «При ясном сознании» and shorten «занять позу, в которой легче дышать» to «принять удобную для дыхания позу».",
+          "resolution": "The Russian text now says an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "849ae68fcae7db74",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5285fdba5be28c4b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5285fdba5be28c4b",
+      "findings": []
     }
   ],
-  "content": "7c7359e83d30ba6e",
+  "content": "5285fdba5be28c4b",
   "decision": null
 }
