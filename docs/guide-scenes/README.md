@@ -85,7 +85,7 @@ Read the scope and full step below the player. Pause at a contact and turn the m
 
 ### Water and ice safety
 
-The 34 water and ice guides have 129 steps. The gallery has 49 studies for these guides. The other 80 steps keep the text first. Read the conditions for calling for help, medical care and local hazards in the guide. A model cannot determine symptoms or decide when entry is safe.
+The 34 water and ice guides have 129 steps. Open any of the 49 studies from the gallery or from the corresponding guide step. The other 80 steps keep the text first. Read the conditions for calling for help, medical care and local hazards in the guide. A model cannot determine symptoms or decide when entry is safe.
 
 The [water models](../../Luchina/Features/Visualizations/WaterSafetyStudies.swift), [flotation studies](../../Luchina/Features/Visualizations/IceRescueStudies.swift) and [river studies](../../Luchina/Features/Visualizations/CurrentStudies.swift) add these checks. Each linked step contains the source and passage for review.
 
