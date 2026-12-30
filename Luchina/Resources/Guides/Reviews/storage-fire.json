@@ -1,0 +1,164 @@
+{
+  "content": "feb2e5f739f56bb3",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "36ab6ca470546784",
+      "findings": [
+        {
+          "text": "High · Scope — Bess addresses residential storage installations. Its applicability to large portable power stations is unestablished in the supplied excerpts.",
+          "resolution": "The scope and emergency report identify a home battery storage system. Portable stations have a separate guide."
+        },
+        {
+          "text": "High · Step 1 — Bess requires explicitly telling dispatchers a battery storage system is involved. Reporting battery location alone may omit system type.",
+          "resolution": "The scope and emergency report identify a home battery storage system. Portable stations have a separate guide."
+        },
+        {
+          "text": "High · Step 1 — Bess requires medical assistance after smoke or chemical exposure. The guide gives no exposure-related medical instructions.",
+          "resolution": "The second step covers exposure, cooling a thermal burn in safety and the emergency call. The burns link uses the current catalog."
+        },
+        {
+          "text": "High · Step 1 — Bess requires cooling burns with water for 20 minutes and calling emergency services. Both burn-specific actions are missing.",
+          "resolution": "The second step covers exposure, cooling a thermal burn in safety and the emergency call. The burns link uses the current catalog."
+        },
+        {
+          "text": "High · Step 3 — “Even without smoke” can include hissing, fumes or extreme heat. Distinguish emergency evacuation from routine installer contact.",
+          "resolution": "The damage route excludes emergencies. It warns about live panels and restricts shutdown to safe conditions. It names the manufacturer or technician."
+        },
+        {
+          "text": "High · Step 3 — Bess requires following the shutdown procedure if safe. The guide omits this conditional action for damaged systems.",
+          "resolution": "The damage route excludes emergencies. It warns about live panels and restricts shutdown to safe conditions. It names the manufacturer or technician."
+        },
+        {
+          "text": "High · Step 3 — Pv warns solar equipment can remain live after mains disconnection or flooding. This persistent electric-shock hazard is unexplained.",
+          "resolution": "The damage route excludes emergencies. It warns about live panels and restricts shutdown to safe conditions. It names the manufacturer or technician."
+        },
+        {
+          "text": "Medium · Step 3 — Bess specifies manufacturer or technician inspection and disposal. The excerpts do not establish mandatory electricity-company contact for every incident.",
+          "resolution": "The damage route excludes emergencies. It warns about live panels and restricts shutdown to safe conditions. It names the manufacturer or technician."
+        },
+        {
+          "text": "Medium · Steps 1–2 — The cited BESS excerpt does not specify hissing or extreme heat as evacuation triggers or explicitly prohibit cable disconnection.",
+          "resolution": "The warning signs cite Scottish Fire and Rescue Service. The text describes the explosion risk without attributing it to a gas. It keeps the re-entry restriction without a separate reignition claim."
+        },
+        {
+          "text": "Medium · Step 2 — Bess identifies explosion and chemical hazards but does not specifically establish that emitted gases can explode.",
+          "resolution": "The warning signs cite Scottish Fire and Rescue Service. The text describes the explosion risk without attributing it to a gas. It keeps the re-entry restriction without a separate reignition claim."
+        },
+        {
+          "text": "Medium · Step 4 — The supplied bess excerpt supports restricted re-entry but does not explicitly establish battery reignition.",
+          "resolution": "The warning signs cite Scottish Fire and Rescue Service. The text describes the explosion risk without attributing it to a gas. It keeps the re-entry restriction without a separate reignition claim."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4af98b51dc0146a8",
+      "findings": [
+        {
+          "text": "Step 1 (escape) requires calling from outside without explaining what to do if the battery fire blocks escape.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Step 3 (pv) permits shutdown when deemed safe without specifying professional shutdown when floodwater threatens photovoltaic inverters or cables.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "348364ef28ba2132",
+      "findings": [
+        {
+          "text": "Step 1 omits swelling, leaks, popping and odour, emergencies in sister cards; step 3 could misroute them to technicians.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Step 1 omits closing doors, blocking gaps when trapped and reporting missing people (escape); no fire-escape card linked.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Step 2: bess says “burns”; card narrows cooling to thermal burns, leaving chemical burns without immediate first aid.",
+          "resolution": "The NSW cooling passage concerns burns. Chemical and smoke exposure trigger medical help separately. Cooling in the guide is for thermal burns in a safe place."
+        },
+        {
+          "text": "Step 3: “keep clear” conflicts with doing shutdown yourself; no criterion for “safe” with damaged or flooded equipment.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "348364ef28ba2132",
+      "findings": [
+        {
+          "text": "Шаг 1 (escape): пропущено закрытие дверей за собой при эвакуации для ограничения распространения огня и дыма.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Шаг 3 (pv): при угрозе затопления требование профессионального отключения следует после разрешения самостоятельного отключения. При озвучивании возможна преждевременная попытка.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        },
+        {
+          "text": "Шаг 3 (pv): при угрозе затопления не указана необходимая квалификация исполнителя — лицензированный электроподрядчик или аккредитованный установщик.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1b14387f6edd61b3",
+      "findings": [
+        {
+          "text": "Step 1 omits sealing door gaps when trapped and crawling under smoke; no linked escape card (escape: smoke, can’t escape).",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1b14387f6edd61b3",
+      "findings": [
+        {
+          "text": "Steps 2–3 (EN/RU, bess): Non-emergency damage guidance omits following the prescribed shutdown procedure when safe, potentially leaving damaged equipment operating.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "feb2e5f739f56bb3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "feb2e5f739f56bb3",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

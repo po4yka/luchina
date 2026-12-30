@@ -1,0 +1,179 @@
+{
+  "content": "f3c156c2bb15866c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1c822fa6187b3cde",
+      "findings": [
+        {
+          "text": "Шаг 1, высокая. Energex требует профессионального отключения системы при угрозе затопления инверторов или кабелей. Одного предупреждения не входить в воду недостаточно.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        },
+        {
+          "text": "Шаг 1, высокая. Energex предупреждает об остаточной влаге после затопления. Опасность сохраняется после ухода воды даже без видимых повреждений.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        },
+        {
+          "text": "Шаг 1, критическая. При аварии накопителя NSW требует немедленной эвакуации, вызова спасателей с указанием батареи и запрета возвращаться до разрешения.",
+          "resolution": "Step one now includes an immediate evacuation and a call about the battery. Step three prohibits restarting after damage or flooding. See bess."
+        },
+        {
+          "text": "Шаг 3, критическая. Разрешение использовать резерв не исключает повреждённую или затопленную систему. NSW запрещает её повторный запуск.",
+          "resolution": "Step one now includes an immediate evacuation and a call about the battery. Step three prohibits restarting after damage or flooding. See bess."
+        },
+        {
+          "text": "Шаг 3, средняя. Приведённые выдержки DOE и Energex прямо не обосновывают запреты вскрытия корпусов, обхода защиты и изменения проводки.",
+          "resolution": "DOE and Energex distinguish installed backup from ordinary grid connection. The installer confirms usable circuits and checks damaged equipment. Do not rely on sunshine, battery charge or a mains outage as proof of safe operation."
+        },
+        {
+          "text": "Шаг 4, высокая. Проверка заряда предшествует предупреждению о повреждении. NSW требует сначала исключить использование повреждённой системы и обратиться к специалисту.",
+          "resolution": "DOE and Energex distinguish installed backup from ordinary grid connection. The installer confirms usable circuits and checks damaged equipment. Do not rely on sunshine, battery charge or a mains outage as proof of safe operation."
+        },
+        {
+          "text": "Шаг 4, средняя. Английское «inspected» не уточняет квалификацию проверяющего. Русский текст и NSW предусматривают специалиста.",
+          "resolution": "DOE and Energex distinguish installed backup from ordinary grid connection. The installer confirms usable circuits and checks damaged equipment. Do not rely on sunshine, battery charge or a mains outage as proof of safe operation."
+        },
+        {
+          "text": "Шаг 4, средняя. Выдержки DOE и EcoFlow не подтверждают заявленную зависимость выработки от освещения и отсутствие выработки ночью.",
+          "resolution": "DOE and Energex distinguish installed backup from ordinary grid connection. The installer confirms usable circuits and checks damaged equipment. Do not rely on sunshine, battery charge or a mains outage as proof of safe operation."
+        },
+        {
+          "text": "Шаг 4, средняя. EcoFlow описывает переносную станцию. Проверка стационарного накопителя перед использованием этими выдержками не обоснована.",
+          "resolution": "DOE and Energex distinguish installed backup from ordinary grid connection. The installer confirms usable circuits and checks damaged equipment. Do not rely on sunshine, battery charge or a mains outage as proof of safe operation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0e2b12df7a70bedd",
+      "findings": [
+        {
+          "text": "Step 1 (bess): The evacuation trigger omits visible flames, making the response ambiguous when a battery burns without the listed warning signs.",
+          "resolution": "The opening now includes flames, emergency services and medical help for exposure. See bess."
+        },
+        {
+          "text": "Step 1 (bess): Russian asks users to call for help without specifying emergency services.",
+          "resolution": "The opening now includes flames, emergency services and medical help for exposure. See bess."
+        },
+        {
+          "text": "Step 1 (bess): Both versions omit seeking medical assistance after smoke or chemical exposure.",
+          "resolution": "The opening now includes flames, emergency services and medical help for exposure. See bess."
+        },
+        {
+          "text": "Step 1 (bess): Both versions omit cooling burns with water for 20 minutes and calling emergency services.",
+          "resolution": "The battery emergency route names smoke, heat and failure signs. Leave first, call emergency services outside, report the battery and obtain medical help for exposure. The linked storage procedure covers burns."
+        },
+        {
+          "text": "Steps 1–3 (pv): Neither version directs users to arrange professional shutdown before approaching floodwater reaches inverters or cables.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        },
+        {
+          "text": "Step 3 (bess): Both versions omit following the shutdown procedure when a damaged battery system remains operating and shutdown is safe.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        },
+        {
+          "text": "Step 4 (bess): English does not specify professional inspection, potentially allowing users to assess damaged equipment themselves.",
+          "resolution": "DOE and Energex distinguish installed backup from ordinary grid connection. The installer confirms usable circuits and checks damaged equipment. Do not rely on sunshine, battery charge or a mains outage as proof of safe operation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f279763216f2736f",
+      "findings": [
+        {
+          "text": "Step 1 (lithium, bess) omits extreme battery heat from emergency triggers, unlike the linked home battery guide.",
+          "resolution": "The battery emergency route names smoke, heat and failure signs. Leave first, call emergency services outside, report the battery and obtain medical help for exposure. The linked storage procedure covers burns."
+        },
+        {
+          "text": "Steps 1–3 (pv) omit arranging professional photovoltaic shutdown when floodwater threatens inverters or cables.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        },
+        {
+          "text": "Step 4 (solar, station) lacks evidence for reduced photovoltaic output in poor light and zero nighttime generation. Neither supplied extract addresses illumination.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bda22064796b710e",
+      "findings": [
+        {
+          "text": "Step 1 EN: 'Call outside' names no emergency service; RU 'вызовите помощь' is equally vague. bess specifies the emergency number.",
+          "resolution": "The battery emergency route names smoke, heat and failure signs. Leave first, call emergency services outside, report the battery and obtain medical help for exposure. The linked storage procedure covers burns."
+        },
+        {
+          "text": "Step 1 RU: drops 'avoid damaged equipment'; 'Не входите в воду' lacks the flood context.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        },
+        {
+          "text": "Step 1 EN: 'after exposure' does not name smoke or chemicals, unlike RU and bess.",
+          "resolution": "The battery emergency route names smoke, heat and failure signs. Leave first, call emergency services outside, report the battery and obtain medical help for exposure. The linked storage procedure covers burns."
+        },
+        {
+          "text": "Step 1: omits swelling, leaks and unusual odour listed by lithium; vehicle-charging treats them as evacuation signs.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Step 3: gives no shutdown route for a damaged battery; bess says follow the shutdown procedure if safe.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        },
+        {
+          "text": "Step 4, missing evidence: solar excerpt says nothing about poor-light or night output; station covers a portable unit.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bda22064796b710e",
+      "findings": [
+        {
+          "text": "Step 1 (bess): Neither language explicitly identifies emergency services as the call recipient when the battery fails.",
+          "resolution": "The battery emergency route names smoke, heat and failure signs. Leave first, call emergency services outside, report the battery and obtain medical help for exposure. The linked storage procedure covers burns."
+        },
+        {
+          "text": "Step 1 RU (pv): Omits the English instruction to stay away from damaged equipment, which may remain energized.",
+          "resolution": "The battery emergency route names smoke, heat and failure signs. Leave first, call emergency services outside, report the battery and obtain medical help for exposure. The linked storage procedure covers burns."
+        },
+        {
+          "text": "Step 4 (solar, station): Evidence gap. Neither excerpt establishes reduced photovoltaic output in poor light or zero nighttime generation.",
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f3c156c2bb15866c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f3c156c2bb15866c",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

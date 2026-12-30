@@ -208,7 +208,9 @@ The table above records the original target of six guides. The audit found
 seven guides across several topics. The new section has 18 guides in English
 and Russian. It includes the vehicle fire guide that is also in the transport
 collection. The count excludes carbon monoxide, burns, electric shock,
-cooking during a power cut and wildfire on a trail.
+cooking during a power cut, home battery storage and wildfire on a trail.
+The [power outage guide group](POWER.md) also includes `electrical-fire`,
+`battery-warning` and `battery-fire`. Use `storage-fire` for a home battery system.
 
 | Priority | Guides in this change | What to check |
 | --- | --- | --- |
@@ -225,13 +227,13 @@ cooking during a power cut and wildfire on a trail.
 - [Search](SEARCH.md#fire-and-smoke) uses terms in nine interface languages.
   Check the locked route, large text, the local call and a region without a
   number. Check that an urgent match cannot suggest an opposite action.
-- The [gallery](guide-scenes/README.md#fire-and-smoke) has 23 models for 20 steps.
+- The [gallery](guide-scenes/README.md#fire-and-smoke) has 24 models for 21 steps.
   Check contact, visibility, reduced motion and cost on a physical device.
 - The release shows each valid guide unless its version is withdrawn.
   Before merge, check the final texts and interface with models from two
   vendors. Resolve findings from primary sources and report gaps to the owner.
 - P2. Assess separate needs for chimney fires, balconies and façades, tunnels,
-  campsites, solar panels and home storage batteries, regional extinguisher
+  campsites, solar panels, regional extinguisher
   guidance and alarms with an unknown source. Keep these outside the 18 guides.
 
 ## 0.9 — Maps and travel
@@ -322,7 +324,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Current gallery and earlier comparisons
 
-The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 425 studies on 420 steps in 113 guides**. The road crash example now shows the hazard warning switch in a stopped car. It no longer shows engine controls. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
+The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 434 studies on 429 steps in 121 guides**. The road crash example now shows the hazard warning switch in a stopped car. It no longer shows engine controls. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -338,9 +340,7 @@ The [revised viewer checks](guide-scenes/revisions.json) now cover 113 models on
 | Shared step | What to compare |
 | --- | --- |
 | `choking-infant/3` | Support of the head and forearm, then hand contact on the back |
-| `eye-injury/1` | Water flow during a call and the position of the eyelids |
 | `clothes-on-fire/1` | One continuous sequence and three close views of the stop, drop and roll |
-| `older-fall/7` | Transfer to a support and the rise to a seat |
 | `road-crash/1` | Approaching traffic and a close view of the hazard switch and lamps |
 
 The ice rescue now shows a call from land before a flat exit or a float on the back. The stove shows smoke before the burner goes off. The water level changes in small steps in place of the old meal example. Check the arms during the jump from a car, the fixed back during chest movement and the start of water flow in the eye example. The dressing example states its limit. Run `python3 scripts/verify-guide-scenes.py home-fire` to compare the door check on step 2 with movement below smoke on step 3. The report omits obsolete design instructions when the full guide needs review.
@@ -357,31 +357,31 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle contains **295 guides and 2,022 steps**. The design register contains 193 records with 1,410 rows. **131 complete records with 910 steps** match the current guides. Another 62 records with 538 current steps need a new comparison. The other 103 guides with 583 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
+The bundle contains **313 guides and 2,105 steps**. The design register contains 211 records with 1,502 rows. **159 complete records with 1,081 steps** match the current guides. Another 52 records with 450 current steps need a new comparison. The other 102 guides with 574 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
 | Register by urgency | Cards | Stored rows | Steps with a player in the guide | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 75 | 540 | 0 | 375 | 165 |
-| [Soon](guide-scenes/soon.json) | 88 | 647 | 0 | 313 | 334 |
-| [Plan](guide-scenes/plan.json) | 30 | 223 | 6 | 149 | 68 |
-| Total | 193 | 1,410 | 6 | 837 | 567 |
+| [Immediate](guide-scenes/immediate.json) | 78 | 557 | 0 | 365 | 192 |
+| [Soon](guide-scenes/soon.json) | 91 | 668 | 0 | 270 | 398 |
+| [Plan](guide-scenes/plan.json) | 42 | 277 | 6 | 137 | 134 |
+| Total | 211 | 1,502 | 6 | 772 | 724 |
 
 #### Additional gallery studies
 
-These 280 studies refer to 59 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the first 145 studies. A guide can also have models in that earlier set.
+These 289 studies refer to 68 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the first 145 studies. A guide can also have models in that earlier set.
 
 | Group | Guides with studies | Linked models | Available in the gallery | Of these, in Safety examples |
 | --- | ---: | ---: | ---: | ---: |
-| At home and at camp, roads and water supply | 26 | 98 | 98 | 4 |
+| At home and at camp, roads and water supply | 35 | 107 | 107 | 4 |
 | Snow, water and other outdoor hazards | 13 | 92 | 92 | 4 |
 | Care, search, protection and personal safety | 20 | 90 | 90 | 7 |
-| Total | 59 | 280 | 280 | 15 |
+| Total | 68 | 289 | 289 | 15 |
 
-The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 94 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
+The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 103 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
 
-The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers all 18 guides and 90 steps. There are 23 models for 20 steps across 12 guides. The other 70 steps keep the text first. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
+The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers all 18 guides and 91 steps. There are 24 models for 21 steps across 13 guides. The other 70 steps keep the text first. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 
 The [water and sanitation models](../Luchina/Features/Visualizations/WaterStudies.swift) show the two water circuits, separate containers, a handwashing station, a temporary toilet and the boundary between clean and dirty areas. The gallery checks these five models and nine existing studies against their steps in eight guides.
 

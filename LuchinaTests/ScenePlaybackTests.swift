@@ -256,7 +256,8 @@ import UIKit
                             .supportChoices,
                             .lateSymptoms,
                             .listeningPause, .offerChoices, .supportRemains,
-                            .imageFingerprint, .otherDevice]
+                            .imageFingerprint, .otherDevice,
+                            .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal]
         #expect(all.filter(\.firstAidStudy).count == 149)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
@@ -272,7 +273,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 94)
+        #expect(home.count == 103)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -319,6 +320,7 @@ import UIKit
             ("cooking-fire", [(.panExit, 1)]),
             ("oven-fire", [(.ovenClosed, 1)]),
             ("battery-fire", [(.packExit, 1)]),
+            ("battery-warning", [(.swollenCell, 3)]),
             ("vehicle-fire", [(.vehicleExit, 2)]),
             ("cook-without-power", [(.watchPan, 5), (.tinBeforeHeat, 7)]),
             ("wildfire-near-home", [(.wildfireLeave, 1), (.shelterBulletin, 2)]),
@@ -355,13 +357,13 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 280)
+        #expect(additional.count == 289)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 59)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 68)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

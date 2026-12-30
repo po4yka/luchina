@@ -17,7 +17,7 @@ The 10 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. The group has 94 entries, including five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. The four earlier studies above stay in **Safety examples**. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. In `crashWarningLights`, the switch is in the driver's own stopped car and within safe reach. Compare the front and rear views. Check that the cap returns and the left and right lights flash together. Other drivers might not stop. Read the full step about calling from safety. See [The Highway Code, Annex 7, section 1](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road).
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. The group has 103 entries, including five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. The four earlier studies above stay in **Safety examples**. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. In `crashWarningLights`, the switch is in the driver's own stopped car and within safe reach. Compare the front and rear views. Check that the cap returns and the left and right lights flash together. Other drivers might not stop. Read the full step about calling from safety. See [The Highway Code, Annex 7, section 1](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road).
 
 Use the same camera position and time when you change a condition. The comparison switches show states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. Use the references below to check what each study shows and what it omits.
 
@@ -37,7 +37,7 @@ Use the same camera position and time when you change a condition. The compariso
 
 ### Fire and smoke
 
-The 18 fire guides have 90 steps. The release gallery shows 23 models for 20 steps in 12 of these guides. The other 70 steps keep the text first. The fire guides themselves show the instructions without a 3D player. Three detail views share the first step of the complete clothing fire sequence. Two more models refer to cooking without power. To compare the full instruction, run `python3 scripts/verify-guide-scenes.py clothes-on-fire` or use another guide ID from the table. The source record of each [guide](../../Luchina/Resources/Guides) lists the references for each step.
+The 18 fire guides have 91 steps. The release gallery shows 24 models for 21 steps in 13 of these guides. The other 70 steps keep the text first. The fire guides themselves show the instructions without a 3D player. Three detail views share the first step of the complete clothing fire sequence. Two more models refer to cooking without power. To compare the full instruction, run `python3 scripts/verify-guide-scenes.py clothes-on-fire` or use another guide ID from the table. The source record of each [guide](../../Luchina/Resources/Guides) lists the references for each step.
 
 Open **Home, camp and roadside → Fire and smoke** for the [new models](../../Luchina/Features/Visualizations/FireStudies.swift) and [continuous movement](../../Luchina/Features/Visualizations/GroundBodyStudies.swift). The eight [wildfire models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) stay under **Wildfire near home**. The gallery uses the base text of the source step in the selected language. Check regional instructions in the guide. For close views of individual movements, see [Human movement studies](people/README.md).
 
@@ -46,6 +46,7 @@ Open **Home, camp and roadside → Fire and smoke** for the [new models](../../L
 | `home-fire/2–3` | In **Hands and objects**, check the back of the hand on the door, then on the handle. Smoke around the closed door keeps the latch still. Smoke behind the door reverses the opening. In **Body movements**, inspect the face below the smoke layer. The model cannot identify a safe route. |
 | `trapped-by-fire/2–3` | The door shuts before the towel covers the gap. Look at the window from outside. The light moves behind the glass. There is no climb or jump. |
 | `clothes-on-fire/1, 3` | Follow the last stride, descent and both turns in one playback. Pause on each side and check both hands. Cooling appears in a separate study after the flames go out. |
+| `battery-warning/3` | Compare the gap under the screen with the [power outage model](#power-outage). No hand presses the cell. |
 | `cooking-fire/1`, `oven-fire/1`, `battery-fire/1` | Follow the person through the opening. The crossed-out drop stays away from the pan. The oven stays shut. The battery stays in place. |
 | `vehicle-fire/2` | Start after the occupants get out. The model does not show the exit with a fallen power line in step 1. Both move away from traffic and the stationary car. Read the distance in the guide. The diagram has no scale. |
 | `wildfire-near-home/1–2` | Compare departure with and without the bag. Remove the shelter opening notice and check that the marks disappear. The example cannot confirm a real opening. Check both Georgian regional instructions separately. The models cover only the base steps. |
@@ -171,3 +172,20 @@ The [register](../../Luchina/Resources/StudySources.json) uses the new content c
    Record the viewer check and current guide and step in [revisions.json](revisions.json). If a model moved and the design still refers to an earlier revision, put its old step in `designStep`. Remove that field when the full design matches the guide. If the separate design row no longer exists, use `companion` to name the primary study on the same step. Each model still needs its own source record.
 3. Check the pose at the start, middle and end, then seek in reverse. Test contact, clearance and the order of events. Compare alternate conditions without a change of time or camera. With Reduce Motion, each still must show a meaningful state.
 4. Complete the [medical review](../SPECIFICATION.md#medical-content-review) before the merge. The study is visible to users as soon as it merges.
+
+
+## Power outage
+
+In the home gallery, compare the [power models](../../Luchina/Features/Visualizations/PowerStudies.swift) with the full [instructions](../POWER.md). The distance, heat and charge displays are schematic. The emergency instructions take priority.
+
+| Step | Model | Check |
+| --- | --- | --- |
+| `generator-safety/3` | `exhaustPath` | Trace the markers away from the windows. Check the clearance in the text. The view has no scale. |
+| `fridge-without-power/1` | `coolerSeal` | Rotate to the hinge side and check the door seals against the cabinet without passing through it. |
+| `power-line-down/1` | `groundGradient` | Compare the two column heights at equal and unequal radii. The contours have no distance scale. |
+| `electricity-water/3` | `wetPanel` | Raise the water across the approach. All controls must remain still. |
+| `battery-warning/3` | `swollenCell` | View the widening gap from the side. Check that no hand approaches the device. |
+| `backfeed/2` | `reverseSupply` | Follow the markers from the building to the pole. No connector or wiring procedure appears. |
+| `extension-cords/2` | `cableHeating` | Watch the markers grow above the windings. The display gives no thermal limit. |
+| `power-budget/4` | `usableCharge` | Follow both columns to the same point in time. The reserve stays fixed and the heavier load leaves less charge. |
+| `solar-outage/1` | `daylightArray` | Follow the light across the array. No part of the animation indicates a safe touch point. |

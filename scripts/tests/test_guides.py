@@ -85,7 +85,7 @@ class GuideTests(unittest.TestCase):
         original = verifier["load"](GUIDES / "power-line-down.json")
         for target in (0, 1, True, len(original["steps"]) + 1, 6):
             guide = copy.deepcopy(original)
-            guide["steps"][0]["choices"][0]["step"] = target
+            guide["steps"][0]["choices"][2]["step"] = target
             with self.assertRaisesRegex(ValueError, "invalid step destination|unreachable step"):
                 verifier["check_guide"](guide, guide["id"])
         choices = original["steps"][0]["choices"]

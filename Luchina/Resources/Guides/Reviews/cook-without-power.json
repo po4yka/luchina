@@ -1,5 +1,5 @@
 {
-  "content": "4589f724426c339b",
+  "content": "c1d8f141553c3a9d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -600,6 +600,697 @@
         {
           "text": "Step 7: in both languages, 'Open before heating' sits at the end of the branch for cans untouched by flood water. A flood-salvaged can, which the preceding sentences allow to be kept, could be heated sealed and burst. Make opening any can before heating an unconditional instruction near the start of the step (foodstock, Cooking).",
           "resolution": "Opening the can before heating the food is now unconditional at the start of step 7. Opening follows the applicable cleaning and disinfection procedure. This distinguishes food heating from the FDA flood treatment, which is performed on an intact sealed package."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "0e6f6e213291ce2c",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium: Cold canned food had no warning about damaged cans or food that looks or smells unusual.",
+          "resolution": "Corrected. Step 2 now names swollen, dented, rusty and leaking cans and unusual look or smell. Source: Ready.gov Food, Food Safety and Sanitation; FDA, damaged cans."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium: Food without cooking must also need no fridge, and canned food can be opened or refrigerated.",
+          "resolution": "Corrected. Step 1 limits this to food that needs no fridge and to unopened, undamaged cans that need no fridge. Source: Ready.gov Food; FoodSafety.gov, Refrigerated Food."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not warn against eating food that may have been contaminated by flood water. The ordinary can-cleaning instructions in step 5 do not cover the FDA procedure for salvaging eligible flood-exposed packages.",
+          "resolution": "Corrected. Step 2 sends flood-touched food to card \"Food after a flood\". Source: Ready.gov Food, Food Safety and Sanitation."
+        },
+        {
+          "text": "Step 1, both, low: The recommendation to use canned food omits the practical need for a manual can opener during a power cut.",
+          "resolution": "No change, left out on purpose. A manual opener is preparation; card \"Emergency food supply\" has it. It does not change a safety action here."
+        },
+        {
+          "text": "Step 2, both, medium: The card permits outdoor grill use, consistent with Ready.gov, but the Scottish passage says never to use outdoor cooking items such as barbecues during a power cut. The supplied sources conflict on this point. Scottish FRS, Cooking: never use outdoor cooking items like barbecues. Ready.gov Power Outages: grills and camp stoves outdoors, 20 feet from windows. The card keeps Ready.gov (NHS and Health Canada prohibit indoor use). The owner decides.",
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
+        },
+        {
+          "text": "Step 2, both, 2 low: The word grill and the Russian word for it were too narrow or too broad.",
+          "resolution": "Corrected. Step 3 names a grill and a camping stove. Source: Ready.gov Power Outages; NHS, prevention."
+        },
+        {
+          "text": "Step 2, ru, high: «Зажигайте» applies the outdoor location and minimum window clearance explicitly to lighting the equipment. The English text and the source require these conditions throughout use, including after ignition.",
+          "resolution": "Corrected. Russian now says to use them only outdoors, not only to light them there."
+        },
+        {
+          "text": "Step 2, both, medium: The list of prohibited locations omits campers, which Health Canada names separately from vehicles and tents. A reader might not consider a parked camper or caravan a vehicle.",
+          "resolution": "Corrected. Step 3 adds a camper. Source: Health Canada, Keep carbon monoxide out."
+        },
+        {
+          "text": "Step 2, both, high: The window clearance does not cover the separate fire precautions for barbecue grills. The card omits the minimum 10-foot distance from siding and deck railings and the warning against placement under eaves or overhanging branches.",
+          "resolution": "Corrected. Step 4 adds 10 feet from walls and deck railings, not below a roof edge or branches. Source: Ready.gov Home Fires, Cooking. The source gives feet only."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explain that using outdoor cooking equipment inside can cause a dangerous build-up of carbon monoxide, which cannot be seen or smelled. The later reference to a carbon monoxide card does not explain this hazard.",
+          "resolution": "Corrected. Step 3 says that the equipment gives off carbon monoxide that cannot be seen or smelled. Source: NHS, Symptoms."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the warning never to use a gas stovetop or oven to heat the home during a power cut.",
+          "resolution": "No change, left out on purpose. This card is about cooking; the rule against heating with a gas cooker or oven is in card \"Light and heat without power\"."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not tell readers to switch off or disconnect the cooker and other affected electrical cooking appliances during the outage. The sources warn about power returning unexpectedly with surges.",
+          "resolution": "No change, left out on purpose. Card \"Power cut\" tells the reader to turn off cookers and ovens. It does not change how to cook now."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the recommendation for working carbon monoxide alarms with battery backup, which is particularly relevant during a power cut.",
+          "resolution": "No change, left out on purpose. Alarms are preparation; cooking here is outdoors. Step 10 now reacts to an alarm, and card \"Light and heat without power\" asks for one."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: The cartridge warning listed only flames and sparks and used a less familiar Russian word.",
+          "resolution": "Corrected. Step 4 adds all other things that can light the gas and says баллончик (картридж). Source: Scottish FRS, Cooking."
+        },
+        {
+          "text": "Step 4, both, 2 high, 1 medium, 1 low: The card lacked turning off the burner, pot handles and the baking tray.",
+          "resolution": "Corrected. Step 5 says to turn off the burner on leaving, smoke or boiling grease, to turn the handles and to keep a lid near. Source: US Fire Administration, Messages to share."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to keep children away is stricter than the supplied cooking-specific warning, which says never to leave children unattended near operating stoves. The source does not specify complete exclusion.",
+          "resolution": "Corrected. Step 5 now says not to leave children alone near the stove or grill, as the source says. Source: Ready.gov Home Fires, Keeping Children Safe."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 1 low: The burning pan instruction did not give the immediate action and the Russian trigger and lid wording were inexact.",
+          "resolution": "Corrected. Step 6 refers to a pan, sends to card \"Kitchen fire\" and permits the lid only for a very small fire with a clear way out, as that card does. Source: US Fire Administration."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the warning against oversized cooking pots that cover more than one gas ring.",
+          "resolution": "No change, left out on purpose. The NHS advice is for a home gas ring; this card is about outdoor equipment."
+        },
+        {
+          "text": "Step 4, 5, both, 3 low: Sleeves, a fire extinguisher and clean utensils are not mentioned.",
+          "resolution": "No change, left out on purpose. General kitchen hygiene and preparation; no immediate danger specific to this card. The fire card covers extinguishers."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to disinfect the can gives no method or dilution. The cooking passage specifies thorough washing and a solution of one part bleach to ten parts water.",
+          "resolution": "Corrected. Step 7 gives 1 part bleach to 10 parts water and excludes flood-touched cans. Source: Ready.gov Food, Cooking; FDA, flood cans."
+        },
+        {
+          "text": "Step 6, both, high: The card permits food that remained at exactly 4 °C (40 °F) without a time limit. Some supplied passages accept this temperature, but FoodSafety.gov says to discard the listed perishables after more than two hours at or above it, and Ready.gov Power Outages also uses an inclusive discard threshold.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Food after a power cut\" has the time limits, and step 8 names it. Step 8 keeps the stricter rule: discard if not sure that the food stayed at 4 °C or below."
+        },
+        {
+          "text": "Step 6, both, medium: Requiring food to have stayed continuously at or below 4 °C is stricter than several source criteria. The FDA also permits cooking frozen food that still contains ice crystals and gives additional conditions for assessing refrigerated food after power returns.",
+          "resolution": "No change, left out on purpose. Step 8 is stricter on purpose: discard if not sure that the food stayed at 4 °C or below. The time limits are in the card \"Food after a power cut\", which step 8 names."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the explicit instruction to discard perishables held at room temperature for two hours or more, or one hour when the outdoor temperature is above 90 °F. These limits matter during outdoor food preparation.",
+          "resolution": "No change, left out on purpose. Left out for length: the 2 hour and 1 hour limits are in the card \"Food after a power cut\", which step 8 names."
+        },
+        {
+          "text": "Step 6, both, medium: No food thermometer.",
+          "resolution": "No change, left out on purpose. Left out for length: step 9 says to cook completely, and the card \"Food after a power cut\" has more."
+        },
+        {
+          "text": "Step 6, both, high: No discard on doubt, no taste warning and no thermometer.",
+          "resolution": "Corrected. Step 8 says never taste and discard when not sure. Source: FoodSafety.gov; FDA, Once Power is Restored."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the instruction to keep refrigerator and freezer doors closed as much as possible and the approximate safe holding times of four hours for an unopened refrigerator, 48 hours for a full freezer and 24 hours for a half-full freezer.",
+          "resolution": "No change, left out on purpose. Door and holding times are in cards \"Fridge and freezer without power\" and \"Food after a power cut\"."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not explicitly include poultry, which the FDA lists separately from meat. Readers may also overlook other refrigerated perishables, including leftovers, when deciding what is safe to eat.",
+          "resolution": "Corrected. Steps 8 and 9 name poultry, leftovers and other quickly spoiling food."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to cook food completely omits the FDA requirement to reach a safe minimum internal temperature. An untrained reader may interpret apparent doneness as sufficient, and the supplied passages do not give the individual cooking temperatures.",
+          "resolution": "No change, left out on purpose. Left out for length: step 9 says to cook completely, without the temperature check."
+        },
+        {
+          "text": "Step 6, both, high: The card does not explicitly warn that thorough cooking cannot reliably make inadequately refrigerated or frozen perishable food safe.",
+          "resolution": "Corrected. Step 8 says that cooking does not make such food safe. Source: FDA, Once Power is Restored."
+        },
+        {
+          "text": "Step 6, ru, 2 low: The Russian temperature condition and doneness wording were awkward.",
+          "resolution": "Corrected. Steps 8 and 9 are rewritten. Source: FDA."
+        },
+        {
+          "text": "Step 7, both, medium: No advice to stop the appliance.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Carbon monoxide\", which this card names, has it."
+        },
+        {
+          "text": "Step 7, both, 5 high: The carbon monoxide step needed an alarm, everyone outside, turning off the appliance, the emergency call and no dependence on a visible flame.",
+          "resolution": "Corrected. Step 10 takes everyone outside and calls from outside. Source: NHS; Health Canada."
+        },
+        {
+          "text": "Step 7, both, high: The symptom list omits weakness, confusion, breathing difficulty, chest or muscle pain and loss of consciousness, all of which the NHS identifies as reasons for immediate emergency action after suspected exposure.",
+          "resolution": "Corrected. Step 10 has weakness, confusion, breathing trouble, chest pain and fainting. Left out for length: muscle pain. Source: NHS, Immediate action required."
+        },
+        {
+          "text": "Step 7, both, medium: The card also omits vomiting, tiredness, flushing and loss of vision as possible symptoms. It does not explain that symptoms may come and go or improve outside.",
+          "resolution": "No change, left out on purpose. The step lists the common and urgent signs; tiredness, flushing and vision are in card \"Carbon monoxide\" or add length without changing the action."
+        },
+        {
+          "text": "Step 7, en, low: 'Feels sick' can mean nausea or general illness depending on the reader's variety of English. The Russian «его тошнит» specifically means nausea.",
+          "resolution": "No change, left out on purpose. \"Feels sick\" is normal British and Simplified Technical English for nausea; the step lists other signs too and the action is the same."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "a27c279a8e733075",
+      "findings": [
+        {
+          "text": "Card, both, 3 medium: Electric appliances, heating with a gas oven and installing alarms.",
+          "resolution": "No change, left out on purpose. Same decisions as before; other cards cover them."
+        },
+        {
+          "text": "Step 1, 8, both, 3 medium: Fridge doors, freezer times and appliance thermometers.",
+          "resolution": "No change, left out on purpose. They are in the fridge card and the food cards; step 9 names the card \"Food after a power cut\"."
+        },
+        {
+          "text": "Step 1, 2, both, 2 medium, 3 low: Water and preparation criteria, opener, formula, opened cans and covered food.",
+          "resolution": "No change, left out on purpose. None of the five types: the card is stricter or another card covers them."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 2 low: No texture rule, \"do not eat\" without discard, and no immediate flood precaution.",
+          "resolution": "Corrected. Step 2. Source: Ready.gov Food; FDA, Keep Food Safe."
+        },
+        {
+          "text": "Step 3, both, medium: The Scottish passage says never to use outdoor cooking equipment such as barbecues during a power cut, although it separately discusses outdoor camping stoves. The card permits outdoor barbecue use without acknowledging this conflict with the other passages. Same decision as before: Scottish FRS against barbecues, Ready.gov allows them outdoors. The card keeps Ready.gov.",
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
+        },
+        {
+          "text": "Step 3, 4, 5, both, 5 medium, 5 low: Distance wording, monoxide wording, walls, inspection, children, pot size, sleeves, extinguisher and alarm advice.",
+          "resolution": "No change, left out on purpose. Same decisions as before or a stricter rule with no added danger."
+        },
+        {
+          "text": "Step 4, both, low: The grill clearance is given only in feet, unlike the window clearance in step 3. Readers accustomed to metres have no equivalent distance to use immediately.",
+          "resolution": "No change, left out on purpose. The source gives feet only and conversion is not permitted."
+        },
+        {
+          "text": "Step 4, 5, ru, 2 low: Russian lost the barbecue in the distance and children warnings.",
+          "resolution": "Corrected. Steps 4 and 5."
+        },
+        {
+          "text": "Step 4, both, high: The card explains how to change a gas cartridge but gives no action for a suspected gas leak. The Scottish passage instructs readers to turn off appliances and the main cylinder valve, open doors and windows, and avoid smoking.",
+          "resolution": "Corrected. Step 4 sends to card \"Smell of gas\". Source: Scottish FRS, During a power cut."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Watching the food and turning handles to the back were missing.",
+          "resolution": "Corrected. Step 5. Source: US Fire Administration."
+        },
+        {
+          "text": "Step 5, both, medium: The instructions to turn off the burner do not explain how the supervision rule applies to the charcoal grills and barbecues recommended earlier, which may have no burner. The passages do not supply a corresponding shutdown procedure for those appliances.",
+          "resolution": "No change, left out on purpose. No source gives a shutdown procedure for charcoal; the card says to stay near the flame."
+        },
+        {
+          "text": "Step 6, both, 2 high, 1 medium: The card came before the action and had no fallback.",
+          "resolution": "Corrected. Step 6 covers the pan first under the same conditions as card \"Kitchen fire\", else leave and call. Source: US Fire Administration; Ready.gov Home Fires."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: Can washing lacked thoroughness and safe water, and the flood exclusion was narrow.",
+          "resolution": "Corrected. Step 7. Source: Ready.gov Food; FDA."
+        },
+        {
+          "text": "Step 7, 9, both, 1 high, 1 low: Bleach concentration and safe internal temperatures.",
+          "resolution": "No change, left out on purpose. The passages of this card give no numbers; none are invented."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the four-hour refrigerator rule for an outage when the temperature history is unknown. Readers without a thermometer may have no way to apply the stated two-hour temperature rule.",
+          "resolution": "Corrected. Step 8 has the 4 hour rule for a fridge without power and ice. Source: FoodSafety.gov, chart."
+        },
+        {
+          "text": "Step 8, both, medium: The inclusive threshold of 4 °C or warmer for two hours or more is supported by Ready.gov's post-outage guidance, but the supplied sources disagree at the boundary. Ready.gov's Food passage says above 40 °F, the FoodSafety.gov tables say more than two hours, and the FDA gives a four-hour rule for refrigerated perishables above 40 °F after restoration. Same decision as before for the thresholds.",
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 2 low: Item exceptions and wording of the limit and of cooking.",
+          "resolution": "No change, left out on purpose. The linked food card gives the exceptions; the wording is clear."
+        },
+        {
+          "text": "Step 8, ru, medium: «Варка и жарка» names only boiling and frying, whereas the English warning covers cooking by any method. A reader may infer that another cooking method could make the food safe.",
+          "resolution": "Corrected. Russian says heat treatment. Source: FDA."
+        },
+        {
+          "text": "Step 9, both, 2 high, 1 medium, 1 low: Cooking could apply to unsafe food and the doubt rule was weakened.",
+          "resolution": "Corrected. Step 9. Source: FDA, When the Power Goes Out."
+        },
+        {
+          "text": "Step 10, both, 2 high: No warning not to look for the source, and the burner shutdown order.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Carbon monoxide\", which this card names, has it."
+        },
+        {
+          "text": "Step 10, both, 2 high, 1 medium, 1 low: The monoxide step did not say fresh air, not to search or return, and the Russian list was broken.",
+          "resolution": "Corrected. Step 10, consistent with card \"Carbon monoxide\". Source: Health Canada; NHS."
+        },
+        {
+          "text": "Step 10, both, medium: The symptom list omits vomiting, tiredness, facial flushing and loss of vision. The NHS also warns that facial redness may be harder to see on brown and black skin.",
+          "resolution": "Corrected. Step 10 adds vomiting; tiredness and flushing are not added as emergency signs. Source: NHS, symptoms."
+        },
+        {
+          "text": "Step 10, both, 3 medium: Extra monoxide advice.",
+          "resolution": "No change, the card already covers this. The card calls for more signs than the source requires, forbids return even when better, and sends to the monoxide card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "c518279e62470c0b",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction to eat canned food comes before the warnings about abnormal contents and possible flood-water exposure. A reader who stops after step 1 could eat unsafe food from an apparently intact can.",
+          "resolution": "No change, left out on purpose. The warnings are in the next step of the same card."
+        },
+        {
+          "text": "Step 1, 7, both, 2 medium: Food that needs water, thorough washing and clean utensils",
+          "resolution": "No change, left out on purpose. Small kitchen details; step 7 asks to wash the can with safe water."
+        },
+        {
+          "text": "Step 2, both, medium: The discard instruction omits unusual texture. Food can have an abnormal texture without an obvious change in appearance or smell.",
+          "resolution": "No change, left out on purpose. Unusual look and smell lead to discard; texture is a small addition."
+        },
+        {
+          "text": "Step 3, both, medium: The passages disagree about barbecue use during a power cut. Ready.gov permits outdoor use, but the Scottish Fire and Rescue Service says never to use outdoor cooking items such as barbecues, without stating an outdoor exception for barbecues. Scottish FRS against barbecues and Ready.gov allows them outdoors (earlier decision).",
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
+        },
+        {
+          "text": "Step 3, ru, high: «Зажигайте только на улице» restricts where equipment is lit. It does not prohibit moving it indoors and operating it there after lighting, as the English version and the passages do.",
+          "resolution": "Corrected. Russian step 3 forbids only lighting the equipment indoors, English forbids use."
+        },
+        {
+          "text": "Step 3, 4, both, 1 medium, 2 low: Charcoal scope, feet without metres and suspicion of a gas leak",
+          "resolution": "No change, left out on purpose. The wider rule is safe and the source gives feet only."
+        },
+        {
+          "text": "Step 4, ru, medium: Step 3 names «гриль» and «мангал» separately, but step 4 gives the fire clearance only for «гриль». A reader using a мангал may think the clearance does not apply.",
+          "resolution": "Corrected. Russian step 4 names only one kind of grill after step 3 named two."
+        },
+        {
+          "text": "Step 5, 10, both, 3 medium: Watching the pan, children and the burner order",
+          "resolution": "No change, the card already covers this. Steps 5 and 10 say to turn off on leaving, keep children away and not to delay."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 3 low: Details of boiling grease, handles, pot size and sleeves",
+          "resolution": "No change, left out on purpose. No change of an urgent action."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium: Pan fire rules and a blocked exit",
+          "resolution": "No change, the card already covers this. The card Kitchen fire, named in step 6, has each rule."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium: Time at room temperature and closed doors",
+          "resolution": "No change, the card already covers this. The card Food after a power cut, named in step 8, gives the limits (earlier decision)."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 2 low: Ice, exact hour, stricter doubt rule and thermometer",
+          "resolution": "No change, left out on purpose. Each is the stricter side and the linked food card has the detail."
+        },
+        {
+          "text": "Step 8, both, medium: The sources disagree at exactly 40 °F (4 °C). The card accepts that temperature indefinitely, consistent with some FDA guidance, but Ready.gov and the FoodSafety.gov charts include that temperature in their time-based discard thresholds. Sources differ at exactly the limit temperature (earlier decision).",
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 low: Doneness temperature and the word other",
+          "resolution": "No change, left out on purpose. The food card has more and the passages of step 9 ask to cook fully."
+        },
+        {
+          "text": "Step 10, both, 1 high, 1 medium, 1 low: Step 10 lacks vomiting, breathing trouble and chest pain, and the Russian confusion word is bare",
+          "resolution": "Corrected. NHS lists them; the reader reaches the card Carbon monoxide only after step 10 triggers."
+        },
+        {
+          "text": "Step 10, both, medium: The card directs an emergency call for any listed symptom without requiring suspected carbon monoxide exposure. The NHS distinguishes suspected mild symptoms requiring urgent medical advice from severe symptoms requiring an emergency call, while Health Canada recommends an emergency call when an alarm sounds.",
+          "resolution": "No change, left out on purpose. Calling for each listed sign after cooking is the safe side."
+        },
+        {
+          "text": "Card, both, medium: The card does not tell readers to switch off the electric cooker, oven or fryer that stopped working during the outage. The power-cut passages explicitly advise switching off these appliances during the outage.",
+          "resolution": "No change, left out on purpose. The card Power cut says to switch off cookers (earlier decision)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0ea39e9b32b305b7",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The passages disagree about barbecue use during a power cut. The card follows Ready.gov in permitting outdoor use, while the Scottish fire service says never to use outdoor cooking items such as barbecues and separately discusses outdoor camping stoves. The Scottish service excludes barbecues, Ready.gov permits them outdoors.",
+          "resolution": "The cooking guide now recommends a meal without a barbecue during an outage, following Scottish Fire and Rescue. Outdoor cooking remains subject to local restrictions."
+        },
+        {
+          "text": "Step 5, both, high: The card does not explicitly say to stay beside the pan and watch the food continuously. Turning off a burner when leaving does not cover unattended cooking on a charcoal grill or inattention while remaining nearby.",
+          "resolution": "No change, the card already covers this. The step says to turn the burner off when the reader leaves and to watch the oil."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the rule to discard perishable food left at room temperature for two hours or more, or after one hour when the outdoor temperature exceeds 90 °F (32 °C). The refrigerator and freezer rules do not clearly cover food left out during preparation or outdoor cooking.",
+          "resolution": "No change, the card already covers this. The step holds the limits for food from the refrigerator, and the card for food after a power cut holds the rest."
+        },
+        {
+          "text": "Step 9, both, high: The instruction to cook food 'completely' omits the requirement that each item reach a safe minimum internal temperature. An untrained reader has no objective criterion for deciding when cooking is sufficient.",
+          "resolution": "No change, left out on purpose. The table of temperatures is long; the step asks to cook completely."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 1 high, 20 medium, 19 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f893cf28edfe568f",
+      "findings": [
+        {
+          "text": "Шаг 1 — высокая. Подозрение ограничено близостью прибора. NHS и CPSC требуют выйти при симптомах независимо от расположения источника.",
+          "resolution": "CPSC directs fresh air, immediate help, a headcount and no return without clearance. The response does not require seeing a particular appliance."
+        },
+        {
+          "text": "Шаг 1 — высокая. Не названы признаки отравления. NHS указывает головную боль, головокружение, тошноту, слабость и спутанность сознания.",
+          "resolution": "The opening now names headache alongside other possible symptoms. CPSC and NHS do not require an alarm or a particular symptom to leave."
+        },
+        {
+          "text": "Шаг 1 — высокая. Пропущен пересчёт людей после вызова помощи. CPSC требует убедиться, что все вышли.",
+          "resolution": "CPSC directs fresh air, immediate help, a headcount and no return without clearance. The response does not require seeing a particular appliance."
+        },
+        {
+          "text": "Шаг 1 — высокая. Пропущены условия возвращения и повторного использования неисправного прибора. CPSC требует разрешения спасателей и профессионального ремонта соответственно.",
+          "resolution": "CPSC directs fresh air, immediate help, a headcount and no return without clearance. The response does not require seeing a particular appliance."
+        },
+        {
+          "text": "Шаг 3 — высокая. При контакте еды с паводковой водой дана только ссылка. Ready.gov требует выбросить загрязнённую еду.",
+          "resolution": "FDA emergency food handling covers flood contact and unusual texture. Reject contamination first, wash before preparation and separate raw food."
+        },
+        {
+          "text": "Шаг 3 — средняя. Пропущена необычная консистенция как самостоятельная причина выбросить продукт по Ready.gov.",
+          "resolution": "FDA emergency food handling covers flood contact and unusual texture. Reject contamination first, wash before preparation and separate raw food."
+        },
+        {
+          "text": "Шаг 4 — высокая. «Выберите еду без мангала» ослабляет прямой запрет Scottish Fire and Rescue Service на использование барбекю.",
+          "resolution": "The Scottish outage leaflet advises against barbecue use in a cut. Keep children away from heat, turn off an unattended burner and switch off the electric cooker before power returns."
+        },
+        {
+          "text": "Шаги 4–5 — высокая. Пропущен запрет использовать плиту или духовку для отопления. Ready.gov предупреждает об отравлении угарным газом.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Шаг 4 — средняя. Запрет использования на балконе отсутствует в предоставленных отрывках. Запрет нагревать закрытую банку подтверждает foodstock, отсутствующий среди ссылок шага.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Шаг 5 — высокая. В outageko расстояние отсчитывается также от гаражей и других входов в здания. Они пропущены.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Шаг 5 — высокая. Отрывок outageko требует минимум 20 футов. Указанные 6 метров короче, а заявленная метрическая цитата отсутствует.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Шаг 5 — высокая. Отдельно открытый шаг допускает балкон как открытое место, вопреки запрету шага 4.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Шаг 6 — высокая. Держать детей подальше от огня недостаточно. Ready.gov запрещает оставлять их без присмотра около работающей плиты.",
+          "resolution": "The Scottish outage leaflet advises against barbecue use in a cut. Keep children away from heat, turn off an unattended burner and switch off the electric cooker before power returns."
+        },
+        {
+          "text": "Шаг 7 — высокая. Нет указания эвакуироваться и вызвать помощь, если крышка не потушила первоначально маленький пожар.",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        },
+        {
+          "text": "Шаг 7 — высокая. Отрывок USFA подтверждает накрывание крышкой, но не запрет воды, критерии размера пожара и свободного выхода.",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        },
+        {
+          "text": "Шаги 8–9 — высокая. Проверка пригодности продуктов следует после приготовления. FDA разрешает готовить перечисленные продукты только при сохранении безопасной температуры.",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Шаг 8 — высокая. Предлагается проверить внутреннюю температуру, но отсутствуют целевые значения и доступная офлайн ссылка на них.",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Шаг 8 — высокая. Пропущены раздельное обращение с сырыми продуктами и готовой едой, очистка рук и поверхностей, указанные USDA.",
+          "resolution": "FDA emergency food handling covers flood contact and unusual texture. Reject contamination first, wash before preparation and separate raw food."
+        },
+        {
+          "text": "Шаг 9 — средняя. Текст и озвучка соответствуют time, но foodchart включает ровно 4 °C и требует более двух часов. Различие не объяснено.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "4166f446ab6fdea0",
+      "findings": [
+        {
+          "text": "Step 2 (foodstock): Disinfection is extended to every intact can before opening. The supplied procedure specifically concerns heating food in its can.",
+          "resolution": "The can procedure now applies only before heating in the can. The Russian pan step now requires a very small fire. See foodstock and pan."
+        },
+        {
+          "text": "Step 5 (outageko): The supplied Korean extract establishes 20 feet, without the attributed six-metre quotation. The combined distance remains protective.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 7 (escape): A large fire or blocked exit lacks an explicit immediate escape or shelter branch. Evacuation is conditional on persistence or uncertainty.",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        },
+        {
+          "text": "Step 7 RU (escape): «Небольшом пламени» permits intervention for a small flame, weakening the source's restriction to a very small fire.",
+          "resolution": "The can procedure now applies only before heating in the can. The Russian pan step now requires a very small fire. See foodstock and pan."
+        },
+        {
+          "text": "Step 7 (pan, escape): Neither supplied extract establishes the prohibition on water for pan fires. This is an evidence gap.",
+          "resolution": "USFA cooking and escape guidance restricts covering to a small pan fire with a clear exit and safe shutoff. Never pour water on burning oil. Leave if the fire persists and call from outside."
+        },
+        {
+          "text": "Steps 8–9 (foodpower, time): Cooking precedes checking whether perishables remained safe. Establish storage safety before cooking, including the four-hour refrigerator limit.",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Step 9, text and speech (foodchart, time): The threshold follows time but conflicts with foodchart for food held exactly at 4°C beyond two hours.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "791aff1e7dec2a62",
+      "findings": [
+        {
+          "text": "Step 2 (foodstock): 'Disinfect as instructed' provides no accessible disinfection procedure for intact cans untouched by floodwater. The linked guide concerns flooding.",
+          "resolution": "FDA emergency food safety supports screening cans and jars before opening. Reject damage and contamination, never taste to test and use a clean opener. The detailed preparation is in the cooking card."
+        },
+        {
+          "text": "Step 7 (escape): The larger-fire branch directs immediate evacuation but does not explicitly require calling emergency services outside or staying out.",
+          "resolution": "USDA emergency food guidance distinguishes freezing water in containers outdoors from storing food directly in snow, which does not ensure a safe temperature."
+        },
+        {
+          "text": "Step 7 (escape): The trapped branch omits moving to a room with a window, blocking door gaps and signalling for rescue.",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        },
+        {
+          "text": "Step 7 (pan, escape): Neither supplied extract establishes the prohibition on using water for pan fires. This is an evidence gap.",
+          "resolution": "USFA cooking and escape guidance restricts covering to a small pan fire with a clear exit and safe shutoff. Never pour water on burning oil. Leave if the fire persists and call from outside."
+        },
+        {
+          "text": "Step 8 (foodfsis, foodstock): Omits cleaning hands and utensils and separating raw food and its juices from ready-to-eat food before preparation.",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bcfc5dd8ecaaada4",
+      "findings": [
+        {
+          "text": "Error, step 7 RU: «безопасно надвиньте» drops the English condition “turn off the heat if safe”; shut-off becomes unconditional.",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        },
+        {
+          "text": "Omission: no step says switch off the dead electric cooker before power returns; cited powercut advises turning ovens off.",
+          "resolution": "The Scottish outage leaflet advises against barbecue use in a cut. Keep children away from heat, turn off an unattended burner and switch off the electric cooker before power returns."
+        },
+        {
+          "text": "Step 8: requires a safe internal temperature but gives no values or place to find them; sources supply none.",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Step 4: barbecue ban follows cuts but contradicts cited outage, which permits outdoor grills 20 feet from windows.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Order, steps 8–9: pre-cooking storage and discard checks come after stove-use steps 5–7.",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Missing evidence, steps 4–5: supplied passages never mention balconies; quote “20피트(6미터)” is absent from supplied outageko.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Missing evidence, step 7: “never use water” does not appear in the supplied pan or escape passages.",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        },
+        {
+          "text": "Missing evidence, step 8: handwashing and raw-food separation are absent from cited passages; foodfsis supports them but is uncited.",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Source date: time lists published 2026-12-29, but its supplied passage says published 3.3 years ago.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bcfc5dd8ecaaada4",
+      "findings": [
+        {
+          "text": "Steps 2–3: Can damage and contamination checks follow opening instructions. Reject unsafe cans before opening (foodstock, foodafter).",
+          "resolution": "FDA emergency food safety supports screening cans and jars before opening. Reject damage and contamination, never taste to test and use a clean opener. The detailed preparation is in the cooking card."
+        },
+        {
+          "text": "Steps 4–5: Supplied passages do not establish a categorical balcony prohibition for camping stoves (cuts, cohome, outageko).",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 5: The supplied outageko passage establishes 20 feet but lacks the attributed six-metre quotation.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 7: Neither language explicitly requires evacuation if covering the pan fails to extinguish the fire (escape).",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        },
+        {
+          "text": "Step 7: The supplied pan and escape passages do not substantiate the prohibition on water.",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        },
+        {
+          "text": "Step 8: Handwashing and separation follow cooking instructions. Both must begin before handling raw food (foodfsis).",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Step 8: Neither language provides food-specific minimum internal temperatures, leaving thermometer readings uninterpretable (foodpower, time).",
+          "resolution": "FDA requires clean handling, separation and checking food-specific safe temperatures. Reject contaminated food first. Use ready-to-eat food when the time, temperature or ability to check is uncertain."
+        },
+        {
+          "text": "Steps 8–9: Storage discard thresholds follow cooking instructions, risking preparation of already unsafe ingredients (foodpower, time).",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "33ac3c220219b671",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): omits headache, the first symptom listed by NHS (co); poisoning without alarm may be missed.",
+          "resolution": "The opening now names headache alongside other possible symptoms. CPSC and NHS do not require an alarm or a particular symptom to leave."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "33ac3c220219b671",
+      "findings": [
+        {
+          "text": "Step 9, both languages and speech: Count two hours from leaving refrigeration at room temperature, regardless of measured warming (foodpower L106).",
+          "resolution": "FDA advice for food left out at room temperature starts the clock on removal from refrigeration. Text and speech now say so independently of measured warming."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c81c8a21314f3c3a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c81c8a21314f3c3a",
+      "findings": [
+        {
+          "text": "Steps 2–3 (EN/RU): Missing explicit discard instruction for cans spurting liquid or foam when opened (foodafter).",
+          "resolution": "The CDC signs are examples of abnormal appearance. The discard instruction already rejects all suspect contents without tasting, including foam or spurting. No exception for a can that looked intact before opening."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "40ad29418d4b51e0",
+      "findings": [
+        {
+          "text": "Step 1 RU says only \"выйдите\", omitting EN's \"fresh air away from exhaust\"; source carbon requires fresh air.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "40ad29418d4b51e0",
+      "findings": [
+        {
+          "text": "Шаг 1, RU (carbon, cohome). Пропущено требование выйти на свежий воздух вдали от выхлопов. На улице воздействие газа может продолжаться.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Шаг 7 (escape). Не указано вывести всех и немедленно сообщить пожарным, если кто-то остался внутри.",
+          "resolution": "The cooking fire route allows a lid only with a small fire, safe heat control and a clear exit. No water on burning oil. If unsafe or the fire continues, warn others, leave and report anyone missing. Trapped occupants call immediately."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b3d5e5ed7720764b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b3d5e5ed7720764b",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU: Handwashing follows opening and transferring food, risking contamination. Wash hands before handling food (foodfsis).",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
         }
       ]
     }

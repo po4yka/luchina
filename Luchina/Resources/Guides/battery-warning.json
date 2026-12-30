@@ -1,7 +1,7 @@
 {
   "format": 2,
   "id": "battery-warning",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "battery.25percent",
@@ -52,6 +52,33 @@
       "published": "2026-10-05",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bess": {
+      "title": "Residential Battery Energy Storage Systems",
+      "publisher": "Fire and Rescue NSW",
+      "region": "AU",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/battery-and-charging-safety/residential-battery-energy-storage-systems",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "region": "GB",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -77,8 +104,8 @@
   "steps": [
     {
       "text": {
-        "en": "Smoke or flames now or recently? Get everyone out. Avoid fumes. Do not fight the fire. Call the emergency number outside even if the smoke or flames have stopped.\nNo safe exit? Shut the door between you and the battery and call for rescue now.\nUnusual heat, change of shape or colour, swelling, blisters, rupture, leaks, fumes, unusual smells, hissing, popping or crackling? Stop use. Do not touch the device. For any of these signs, get everyone away and call the emergency number now.\nOnly a small device just starting to overheat, no other signs? Unplug only if already at a safe wall socket away from the device. Never approach or return to unplug it. Even then, get everyone away and call now.",
-        "ru": "Есть или недавно были дым или огонь? Уведите всех. Избегайте паров. Не тушите сами. С улицы звоните в экстренную службу, даже если дыма или огня уже нет.\nВыход отрезан? Закройте дверь между вами и аккумулятором и сразу вызовите спасателей.\nНеобычный нагрев, изменение формы или цвета, вздутие, пузыри, разрыв, течь, испарения, необычный запах, шипение, хлопки или треск? Прекратите использование. Не трогайте устройство. При любом из этих признаков уведите всех и сразу звоните в экстренную службу.\nНебольшой прибор только начал перегреваться, других признаков нет? Выньте вилку, только если вы уже у розетки вдали от прибора и это безопасно. Не приближайтесь и не возвращайтесь ради отключения. Даже в этом случае уведите всех и сразу звоните в экстренную службу."
+        "en": "Smoke or fire now or recently? Warn others. Get everyone out. Close doors if safe. Avoid fumes. Do not approach, carry or fight a burning battery. Call the emergency number outside even if the smoke or fire has stopped.\nTrapped? Shut the door between you and the battery. Call for rescue now.\nUnusual heat, change in shape or colour, swelling, blisters, rupture, leaks, fumes, unusual smells, hissing, popping or crackling? Stop use. Do not touch it. Get everyone away and call the emergency number.\nSmall device just starting to overheat, no other signs? Unplug only if already at a safe wall socket away from the device. Never return. Still leave and call now.",
+        "ru": "Есть или недавно были дым или огонь? Предупредите остальных. Уведите всех. Если безопасно, закройте двери. Избегайте паров. Не подходите к горящему аккумулятору, не переносите и не тушите его. Звоните в экстренную службу с улицы, даже если дыма и огня уже нет.\nВыход отрезан? Закройте дверь между вами и аккумулятором. Сразу вызовите спасателей.\nНеобычный нагрев, изменение формы или цвета, вздутие, пузыри, разрыв, течь, пары, необычный запах, шипение, хлопки или треск? Прекратите использование. Не трогайте устройство. Уведите всех и вызовите спасателей.\nНебольшой прибор только начал перегреваться, других признаков нет? Выньте вилку, только если вы уже у розетки вдали от прибора и это безопасно. Не возвращайтесь. В любом случае уходите и сразу звоните в экстренную службу."
       },
       "support": [
         {
@@ -116,6 +143,14 @@
         {
           "source": "raleigh",
           "passage": "How Do I Know If My Battery Is Defective?"
+        },
+        {
+          "source": "bess",
+          "passage": "In Case of Emergency"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
         }
       ],
       "choices": [
@@ -147,12 +182,15 @@
           },
           "step": 5
         }
+      ],
+      "links": [
+        "storage-fire"
       ]
     },
     {
       "text": {
-        "en": "If the battery is or was smoking or burning, avoid toxic smoke and vapours. Get everyone out by a safe exit. Close doors if safe.\nIf trapped, gather everyone in the safest room away from the fire. Shut the door, call for rescue now and block the gap below with cloth.\nOutside, stay out. Call the emergency number even if smoke and flames have stopped. The battery can reignite.\nReport any burns during the call. Get urgent medical help for anyone exposed to smoke, vapours, leaking liquid, flames or flying debris.\nIn safety, cool any burn immediately under cool running water for {cooling} minutes.",
-        "ru": "Если аккумулятор дымит или горит сейчас либо дымил или горел раньше, избегайте ядовитого дыма и паров. Выведите всех безопасным путём. Если безопасно, закройте за собой двери.\nЕсли выход отрезан, соберитесь в самой безопасной комнате подальше от огня. Закройте дверь, сразу вызывайте спасателей и заложите щель под дверью тканью.\nВыйдя, не возвращайтесь. Звоните в экстренную службу, даже если дыма и огня уже нет. Аккумулятор может вспыхнуть снова.\nПри звонке сообщите об ожогах. Срочная медицинская помощь нужна всем, кто подвергся воздействию дыма, паров, вытекшей жидкости, огня или осколков.\nВ безопасном месте сразу охлаждайте ожог прохладной проточной водой {cooling} минут."
+        "en": "If the battery is or was smoking or burning, avoid toxic smoke and vapours. Warn others and get everyone out by a safe exit. Do not fight the fire. Close doors if safe.\nIf trapped, gather everyone in the safest room away from the fire. Shut the door, call for rescue now and block the gap below with cloth. Signal from a window.\nStay out until responders say it is safe. Call the emergency number even if smoke and flames have stopped. The battery can reignite.\nReport any burns during the call. Get urgent medical help for anyone exposed to smoke, vapours, leaking liquid, flames or flying debris.\nIn safety, cool any burn immediately under cool running water for {cooling} minutes.",
+        "ru": "Если аккумулятор дымит или горит сейчас либо дымил или горел раньше, избегайте ядовитого дыма и паров. Предупредите остальных и выведите всех безопасным путём. Не тушите сами. Если безопасно, закройте за собой двери.\nЕсли выход отрезан, соберитесь в самой безопасной комнате подальше от огня. Закройте дверь, сразу вызывайте спасателей и заложите щель под дверью тканью. Подайте сигнал из окна.\nНе возвращайтесь без разрешения спасателей. Звоните в экстренную службу, даже если дыма и огня уже нет. Аккумулятор может вспыхнуть снова.\nПри звонке сообщите об ожогах. Срочная медицинская помощь нужна всем, кто подвергся воздействию дыма, паров, вытекшей жидкости, огня или осколков.\nВ безопасном месте сразу охлаждайте ожог прохладной проточной водой {cooling} минут."
       },
       "support": [
         {
@@ -170,6 +208,18 @@
         {
           "source": "nsw",
           "passage": "If overheating"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        },
+        {
+          "source": "bess",
+          "passage": "In Case of Emergency"
         }
       ],
       "end": true,
@@ -183,8 +233,8 @@
     },
     {
       "text": {
-        "en": "Stop use. Avoid fumes. Even for early overheating, get everyone away by a safe route and call the emergency number now. If trapped, gather in the safest room away from the battery. Shut the door, call for rescue now and give your location.\nIf a small device is just starting to overheat with no other signs, unplug only if already at a safe wall socket away from the device. Do not approach the device.\nStay away. Wait for firefighters in a safe place. Never use or charge the device again.\nReport any burns during the call. Get urgent medical help for anyone exposed to smoke, vapours, leaking liquid, flames or flying debris.\nIn safety, cool any burn immediately under cool running water for {cooling} minutes.",
-        "ru": "Прекратите использование. Избегайте паров. Даже в начале перегрева уведите всех безопасным путём и сразу звоните в экстренную службу. Если выход отрезан, соберитесь в самой безопасной комнате подальше от аккумулятора. Закройте дверь, сразу вызовите спасателей и скажите, где вы.\nНебольшой прибор только начал перегреваться, других признаков нет? Выньте вилку, только если вы уже у розетки вдали от прибора и это безопасно. Не приближайтесь к прибору.\nНе возвращайтесь. Ждите пожарных в безопасном месте. Больше не используйте и не заряжайте устройство.\nПри звонке сообщите об ожогах. Срочная медицинская помощь нужна всем, кто подвергся воздействию дыма, паров, вытекшей жидкости, огня или осколков.\nВ безопасном месте сразу охлаждайте ожог прохладной проточной водой {cooling} минут."
+        "en": "Stop use. Never press on a swollen device or touch a leaking battery. Avoid fumes. Even for early overheating, get everyone away by a safe route and call the emergency number now. If trapped, gather in the safest room away from the battery. Shut the door, call for rescue now and give your location.\nIf a small device is just starting to overheat with no other signs, unplug only if already at a safe wall socket away from the device. Do not approach the device.\nStay away. Wait for firefighters in a safe place. Do not open, repair, reuse or charge the device. Contact the manufacturer from safety.\nReport any burns during the call. Get urgent medical help for anyone exposed to smoke, vapours, leaking liquid, flames or flying debris.\nIn safety, cool any burn immediately under cool running water for {cooling} minutes.",
+        "ru": "Прекратите использование. Не нажимайте на вздувшийся корпус и не трогайте протекающий аккумулятор. Избегайте паров. Даже в начале перегрева уведите всех безопасным путём и сразу звоните в экстренную службу. Если выход отрезан, соберитесь в самой безопасной комнате подальше от аккумулятора. Закройте дверь, сразу вызовите спасателей и скажите, где вы.\nНебольшой прибор только начал перегреваться, других признаков нет? Выньте вилку, только если вы уже у розетки вдали от прибора и это безопасно. Не приближайтесь к прибору.\nНе возвращайтесь. Ждите пожарных в безопасном месте. Не вскрывайте, не ремонтируйте, не используйте и не заряжайте устройство. В безопасном месте свяжитесь с производителем.\nПри звонке сообщите об ожогах. Срочная медицинская помощь нужна всем, кто подвергся воздействию дыма, паров, вытекшей жидкости, огня или осколков.\nВ безопасном месте сразу охлаждайте ожог прохладной проточной водой {cooling} минут."
       },
       "support": [
         {
@@ -214,6 +264,10 @@
         {
           "source": "raleigh",
           "passage": "How Do I Know If My Battery Is Defective?"
+        },
+        {
+          "source": "charging",
+          "passage": "Warning signs to look out for if a battery is failing"
         }
       ],
       "end": true,
@@ -227,8 +281,8 @@
     },
     {
       "text": {
-        "en": "A damaged battery can catch fire without warning. If it may be damaged or charges slowly or incompletely, stop using and charging it.\nSmoke, fire, unusual heat, smells, noises, swelling, leaks or a change of shape or colour? Do not touch it. Get everyone away and call the emergency number. Stay away even if the smoke stops.\nWithout danger signs, keep it out of household waste. Do not store it along escape routes, near heat or near flammable items. Ask the local recycling service how to handle and dispose of it safely before moving it.",
-        "ru": "Повреждённый аккумулятор может внезапно загореться. Если возможно повреждение, зарядка идёт медленно или не до конца, прекратите использование и зарядку.\nДым, огонь, необычный нагрев, запах, шум, вздутие, течь, изменение формы или цвета? Не трогайте аккумулятор. Уведите всех и звоните в экстренную службу. Не возвращайтесь, даже если дыма уже нет.\nДаже без опасных признаков не выбрасывайте его с бытовым мусором. Не храните на путях выхода, у источников тепла или горючих предметов. Прежде чем перемещать аккумулятор, узнайте в местной службе утилизации, как безопасно с ним обращаться и куда его сдать."
+        "en": "A damaged battery can catch fire without warning. If it may be damaged or charges slowly or incompletely, stop use and charging.\nSmoke, fire, unusual heat, smells, noises, swelling, leaks or a change of shape or colour? Do not touch it. Get everyone away and call the emergency number. Stay away even if the smoke stops.\nWithout danger signs, switch off and unplug only if safe. Never approach danger or delay escape. Do not open, repair, reuse or charge a suspect battery. Contact the manufacturer from safety.\nDo not store it on escape routes or near heat or flammable items. Do not put it in household waste or regular recycling bins. Ask the local waste service about safe disposal before moving it.",
+        "ru": "Повреждённый аккумулятор может внезапно загореться. Если возможно повреждение, зарядка идёт медленно или не до конца, прекратите использование и зарядку.\nДым, огонь, необычный нагрев, запах, шум, вздутие, течь, изменение формы или цвета? Не трогайте аккумулятор. Уведите всех и звоните в экстренную службу. Не возвращайтесь, даже если дыма уже нет.\nЕсли опасных признаков нет, выключите прибор и выньте вилку из розетки, только если это безопасно. Не приближайтесь к опасности и не задерживайте выход. Не вскрывайте, не ремонтируйте, не используйте и не заряжайте подозрительный аккумулятор. Из безопасного места свяжитесь с производителем.\nНе храните аккумулятор на пути к выходу, у источников тепла или горючих предметов. Не кладите его в бытовой мусор или обычный контейнер для вторсырья. Прежде чем перемещать его, узнайте в местной службе утилизации, как безопасно его сдать."
       },
       "support": [
         {
@@ -266,6 +320,14 @@
         {
           "source": "raleigh",
           "passage": "How Do I Know If My Battery Is Defective?"
+        },
+        {
+          "source": "charging",
+          "passage": "Warning signs to look out for if a battery is failing"
+        },
+        {
+          "source": "charging",
+          "passage": "Disposal and recycling"
         }
       ],
       "end": true
@@ -285,7 +347,12 @@
           "passage": "Storing a lithium-ion battery"
         }
       ],
-      "end": true
+      "end": true,
+      "links": [
+        "power-bank",
+        "power-station",
+        "vehicle-charging"
+      ]
     }
   ]
 }

@@ -27,6 +27,7 @@ struct EnergyView: View {
                     external
                     history(at: date)
                 }
+                Section { PowerPlannerLink() }
                 lowPower(at: date)
                 Section {
                     Text(app.text("iOS gives an app only an approximate battery level, usually in steps of 5 percent. It does not give the battery use of other apps. The app records nothing while it is closed.", table: "Energy"))
