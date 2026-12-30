@@ -12,6 +12,10 @@ In **Guides**, select **Browse guides**. The menu starts at **By topic**. You ca
 
 **Personal safety and self-defence** has seven sections. Immediate danger opens first. The other sections cover the street and transport, violence and coercion, stalking and digital safety, self-defence and conflict prevention, children and helping others, and help after an incident. A section can also show a related guide from another topic, including domestic and sexual violence. Quick close is available in the list and in discreet guides. The topic count includes each visible ID once. A section with no visible guide stays hidden.
 
+**Injuries, wounds and bites** follows **Health and first aid**. The topic has no row when the catalog has no available injury guides. The severe allergy guide stays under Health and first aid. A link to it can appear in bite and sting guides when both guides are available.
+
+An injury guide puts the first action before the scope on screen and in speech. A shortcut goes to a step of the same guide. A related guide opens at its first step. Use Back to return to the previous step and its timer. The app omits unavailable and discreet guides from these links. Country instructions refer to the place of the incident. Do not infer it from the interface language.
+
 Select **Evacuation, family and communication** in the menu to find guides by task. You can act now, find each other, contact your family, leave the danger area, check what to do after evacuation or prepare as a family. A task can include guides from different topics. The **Evacuation** and **No internet** modes on **Now** also show relevant guides with the plan locked.
 
 A step can link to a guide by its exact title in the language of the steps. Some steps also offer related actions by ID for that version of the guide. [GuideView](../Luchina/Features/KnowledgeView.swift) resolves each link in the current library. It omits a hidden or withdrawn target. Back returns to the previous step. Keep the first action in the text even if a link is available. A link must never be necessary to start an emergency action.
@@ -79,7 +83,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
 | `choice` | Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
-| `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
+| `timer` | Optional name of a value in seconds, minutes or hours. The step shows a countdown. The timer does not detect when care starts or ends. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `shortcuts` | Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |

@@ -16,6 +16,8 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
+For injury guides, an exact match with a search name or an example phrase selects that guide in the guide list and in the question search. The comparison ignores case and punctuation and treats Russian ё and е alike. It uses the interface language, the guide language and English. For example, “рана груди засасывает воздух” selects `open-chest`. If the guide is unavailable, the list shows a general notice. A dangerous phrase or an urgent subject can still give a verified regional call. Without a verified number the app gives no substitute guide. Other queries use the ordinary index.
+
 For domestic and sexual violence, the full Russian or English phrase can identify an event that the title omits. Compare complete words after case folding, punctuation removal and the Russian ё to е conversion. A whole example from `GuidePhrases.json` moves its visible guide to the front. An extra symptom prevents this shortcut. The ordinary search then ranks the full query. A hidden exact target gives only the regional emergency call, or no result where the app has no number. The shortcut does not open a guide, make a call or save a query.
 
 The search reads only the guides that the user can open. The title and the text of a withdrawn guide are not in the index, so the app shows neither its title nor a count.

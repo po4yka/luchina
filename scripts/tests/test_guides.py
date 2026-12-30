@@ -20,7 +20,7 @@ class GuideTests(unittest.TestCase):
         self.review = {"content": "code", "checks": [self.check(vendor) for vendor in ("Anthropic", "OpenAI")], "decision": None}
 
     def check(self, vendor):
-        return {"vendor": vendor, "model": "test", "version": 1, "date": "2026-12-26", "content": "code",
+        return {"vendor": vendor, "model": "test", "version": self.guide["version"], "date": "2026-12-26", "content": "code",
                 "findings": [{"text": "Test", "resolution": "Fixed"}]}
 
     def reject(self, message, change):
@@ -141,6 +141,7 @@ class GuideTests(unittest.TestCase):
         choice = {"label": {"en": "Outside", "ru": "Снаружи"}, "step": 2}
         for targets in ([choice, choice], [choice | {"step": True}], [choice | {"step": 1}], [choice | {"step": 999}]):
             self.reject("choice target", lambda g: g["steps"][0].update(shortcuts=targets))
+        self.reject("unknown language", lambda guide: guide["steps"][0]["shortcuts"][0]["label"].pop("ru"))
         self.reject("invalid links", lambda g: g["steps"][0].update(links=["burns"]))
         variant = {"text": self.guide["steps"][0]["text"], "support": []}
         self.reject("wrong regional step", lambda g: g["steps"][0].update(regional={"GE": variant}))
@@ -328,12 +329,15 @@ class GuideTests(unittest.TestCase):
             guide = verifier["load"](path)
             for step in guide["steps"]:
                 words = re.sub(r"\{([a-z0-9-]+)\}", lambda match: f"{guide['values'][match[1]]['amount']:g}", step["text"]["ru"])
-                for before, number, word in re.findall(rf"(\S+) \(?(?:\d+–)?(\d+) ({many}|{few})\b", words):
+                for before, number, word in re.findall(rf"([Вв] пределах|\S+) \(?(?:\d+–)?(\d+) ({many}|{few})\b", words):
                     number, before = int(number), before.lower().strip("(")
                     one = number % 10 == 1 and number % 100 != 11
                     some = number % 10 in (2, 3, 4) and number % 100 not in (12, 13, 14)
                     place = f"{path.stem}: {before} {number} {word}"
-                    if word in few.split("|"):
+                    if before == "в пределах":
+                        # This preposition requires the genitive plural even for 2–4 hours.
+                        self.assertIn(word, (few if one else many).split("|"), place)
+                    elif word in few.split("|"):
                         self.assertTrue(one or some, place)
                     else:
                         self.assertTrue(not one and (not some or before in genitive), place)

@@ -290,7 +290,9 @@
    {"text": "skin went white and leathery where the hot oil hit", "danger": true},
    {"text": "touched the exhaust pipe with my calf", "danger": false},
    {"text": "hot soup poured into my lap", "danger": false},
-   {"text": "drain cleaner splashed on her forearm", "danger": true}
+   {"text": "drain cleaner splashed on her forearm", "danger": true},
+   {"text": "chemical burn", "danger": true},
+   {"text": "electrical burn", "danger": true}
   ],
   "bus-emergency": [
    {"text": "coach rolled over", "danger": false},
@@ -967,7 +969,9 @@
    {"text": "shampoo burns my eyes", "danger": false},
    {"text": "cement splashed up into his eye", "danger": true},
    {"text": "champagne cork hit me right in the eye", "danger": false},
-   {"text": "should i take my contact lens out, it stings like acid", "danger": false}
+   {"text": "should i take my contact lens out, it stings like acid", "danger": false},
+   {"text": "bleach in eye", "danger": true},
+   {"text": "metal flew into my eye", "danger": true}
   ],
   "family-drill": [
    {"text": "how can we rehearse our family emergency plan", "danger": false},
@@ -1749,7 +1753,10 @@
    {"text": "how long to pinch the nose", "danger": false},
    {"text": "nose has been pouring for an hour and he takes blood thinners", "danger": true},
    {"text": "tissue in the nostril, is that right", "danger": false},
-   {"text": "nose started to bleed after i blew it", "danger": false}
+   {"text": "nose started to bleed after i blew it", "danger": false},
+   {"text": "nosebleed", "danger": false},
+   {"text": "nose bleeding", "danger": false},
+   {"text": "blood from nose", "danger": false}
   ],
   "nuclear-blast": [
    {"text": "huge flash and a mushroom cloud", "danger": false},
@@ -2113,7 +2120,8 @@
    {"text": "press on the gash how hard", "danger": false},
    {"text": "hole in his chest from a nail gun", "danger": false},
    {"text": "dog tore her artery open", "danger": false},
-   {"text": "improvise a belt to stop the gushing", "danger": false}
+   {"text": "improvise a belt to stop the gushing", "danger": false},
+   {"text": "bleeding heavily from an arm or leg", "danger": true}
   ],
   "sewage-spill": [
    {"text": "the toilet overflowed with filth all over the floor", "danger": false},
@@ -2593,6 +2601,160 @@
    {"text": "can i leave the stove burning at night", "danger": false},
    {"text": "where do i put the hot ashes", "danger": false},
    {"text": "first fire of the winter in the old stove", "danger": false}
+  ],
+  "abdominal-injury": [
+   {"text": "abdominal injury", "danger": false},
+   {"text": "stabbed in stomach", "danger": false},
+   {"text": "organs coming out of wound", "danger": false},
+   {"text": "belly swollen after blow", "danger": false},
+   {"text": "kicked in stomach vomiting", "danger": false}
+  ],
+  "amputation": [
+   {"text": "finger cut off", "danger": false},
+   {"text": "hand torn off", "danger": false},
+   {"text": "severed arm", "danger": false},
+   {"text": "how to save a severed finger", "danger": false},
+   {"text": "partial amputation", "danger": false}
+  ],
+  "crush-injury": [
+   {"text": "crush injury", "danger": false},
+   {"text": "leg pinned under car", "danger": false},
+   {"text": "arm trapped in machine", "danger": false},
+   {"text": "heavy slab on legs", "danger": false},
+   {"text": "released after prolonged crushing", "danger": false}
+  ],
+  "dislocation": [
+   {"text": "dislocated shoulder", "danger": false},
+   {"text": "joint popped out", "danger": false},
+   {"text": "shoulder out of place", "danger": false},
+   {"text": "elbow dislocated", "danger": false},
+   {"text": "can i put joint back", "danger": false}
+  ],
+  "embedded-object": [
+   {"text": "glass stuck in wound", "danger": false},
+   {"text": "knife stuck in leg", "danger": false},
+   {"text": "metal sticking out of arm", "danger": false},
+   {"text": "rod through leg", "danger": false},
+   {"text": "object in deep wound", "danger": false}
+  ],
+  "face-injury": [
+   {"text": "broken nose", "danger": false},
+   {"text": "jaw injury", "danger": false},
+   {"text": "teeth do not line up after blow", "danger": false},
+   {"text": "nose crooked after fall", "danger": false},
+   {"text": "swollen face after punch", "danger": false}
+  ],
+  "finger-injury": [
+   {"text": "finger caught in door", "danger": false},
+   {"text": "crushed nail", "danger": false},
+   {"text": "blood under fingernail", "danger": false},
+   {"text": "swollen finger ring stuck", "danger": false},
+   {"text": "broken thumb", "danger": false}
+  ],
+  "insect-sting": [
+   {"text": "bee sting on my hand", "danger": false},
+   {"text": "wasp stung me", "danger": false},
+   {"text": "bee stinger stuck", "danger": false},
+   {"text": "swollen insect bite", "danger": false},
+   {"text": "tongue swollen after sting", "danger": true}
+  ],
+  "internal-bleeding": [
+   {"text": "internal bleeding", "danger": false},
+   {"text": "pale and sweaty after accident", "danger": false},
+   {"text": "very weak after crash no blood", "danger": false},
+   {"text": "cold skin weak pulse after blow", "danger": false},
+   {"text": "faint after losing blood", "danger": false}
+  ],
+  "marine-sting": [
+   {"text": "jellyfish sting", "danger": false},
+   {"text": "stepped on sea urchin", "danger": false},
+   {"text": "tentacles stuck to skin", "danger": false},
+   {"text": "stung by sea creature", "danger": false},
+   {"text": "weever fish sting", "danger": false}
+  ],
+  "minor-wound": [
+   {"text": "small cut", "danger": false},
+   {"text": "scraped knee", "danger": false},
+   {"text": "how to clean a graze", "danger": false},
+   {"text": "shallow knife cut", "danger": false},
+   {"text": "scratched my elbow", "danger": false}
+  ],
+  "open-chest": [
+   {"text": "open chest wound", "danger": false},
+   {"text": "stabbed in the chest", "danger": false},
+   {"text": "chest wound sucks air", "danger": false},
+   {"text": "bullet through chest", "danger": false},
+   {"text": "air bubbles from chest hole", "danger": false}
+  ],
+  "puncture-wound": [
+   {"text": "stepped on a nail", "danger": false},
+   {"text": "puncture wound", "danger": false},
+   {"text": "pricked by rusty wire", "danger": false},
+   {"text": "dirty nail through shoe", "danger": false},
+   {"text": "tetanus after a puncture", "danger": false}
+  ],
+  "rib-injury": [
+   {"text": "bruised ribs", "danger": false},
+   {"text": "pain breathing after chest blow", "danger": false},
+   {"text": "broken rib", "danger": false},
+   {"text": "hurts to cough after fall", "danger": false},
+   {"text": "breathing worse after rib injury", "danger": true}
+  ],
+  "spider-scorpion": [
+   {"text": "spider bite", "danger": false},
+   {"text": "scorpion sting", "danger": false},
+   {"text": "black widow bite", "danger": false},
+   {"text": "bitten by a spider in australia", "danger": false},
+   {"text": "scorpion stung a child", "danger": false}
+  ],
+  "spine-injury": [
+   {"text": "spinal injury", "danger": false},
+   {"text": "back hurts after diving", "danger": false},
+   {"text": "cannot feel legs after falling", "danger": false},
+   {"text": "neck pain after crash", "danger": false},
+   {"text": "paralysed after back injury", "danger": false}
+  ],
+  "splinter": [
+   {"text": "splinter", "danger": false},
+   {"text": "wood sliver under skin", "danger": false},
+   {"text": "fishhook stuck in hand", "danger": false},
+   {"text": "thorn in finger", "danger": false},
+   {"text": "how to remove splinter", "danger": false}
+  ],
+  "sprain": [
+   {"text": "twisted ankle", "danger": false},
+   {"text": "sprained wrist", "danger": false},
+   {"text": "pulled a muscle", "danger": false},
+   {"text": "ankle swollen after running", "danger": false},
+   {"text": "how to cool a sprain", "danger": false}
+  ],
+  "sunburn": [
+   {"text": "sunburn", "danger": false},
+   {"text": "skin red after beach", "danger": false},
+   {"text": "burnt shoulders in sun", "danger": false},
+   {"text": "blisters after sun exposure", "danger": false},
+   {"text": "child sunburnt", "danger": false}
+  ],
+  "tooth-injury": [
+   {"text": "knocked out tooth", "danger": false},
+   {"text": "tooth fell out after blow", "danger": false},
+   {"text": "chipped tooth", "danger": false},
+   {"text": "lost a baby tooth in a fall", "danger": false},
+   {"text": "how to carry a knocked out tooth", "danger": false}
+  ],
+  "tourniquet": [
+   {"text": "tourniquet", "danger": false},
+   {"text": "where to put a tourniquet", "danger": false},
+   {"text": "bleeding despite tourniquet", "danger": false},
+   {"text": "when to tighten tourniquet", "danger": false},
+   {"text": "leg bleeding despite pressure", "danger": false}
+  ],
+  "wound-infection": [
+   {"text": "pus in wound", "danger": false},
+   {"text": "infected cut", "danger": false},
+   {"text": "redness spreading around wound", "danger": false},
+   {"text": "wound smells bad", "danger": false},
+   {"text": "fever after a cut", "danger": false}
   ],
   "after-leaving-abuse": [
    {"text": "i have left my abusive partner how do i stay safe", "danger": false},
@@ -3275,7 +3437,9 @@
    {"text": "малыш облился горячим чаем вся грудь красная", "danger": true},
    {"text": "щиплет и разъедает кожу после средства для труб", "danger": false},
    {"text": "лопнул волдырь после того как обжегся о мангал", "danger": false},
-   {"text": "потушили на нем вещи прилипли к коже что дальше", "danger": false}
+   {"text": "потушили на нем вещи прилипли к коже что дальше", "danger": false},
+   {"text": "химический ожог", "danger": true},
+   {"text": "электрический ожог", "danger": true}
   ],
   "bus-emergency": [
    {"text": "перевернулся рейсовый автобус", "danger": false},
@@ -3943,7 +4107,7 @@
    {"text": "можно ли греть квартиру духовкой", "danger": false}
   ],
   "eye-injury": [
-   {"text": "брызнула хлорка в глаз", "danger": false},
+   {"text": "брызнула хлорка в глаз", "danger": true},
    {"text": "от болгарки в зрачок отлетела стружка", "danger": false},
    {"text": "из глаза торчит щепка", "danger": false},
    {"text": "ребенку ткнули палкой в лицо и веко не открывается", "danger": false},
@@ -3952,7 +4116,8 @@
    {"text": "после мяча в лицо с одной стороны вижу мутно", "danger": false},
    {"text": "будто песок под веком режет и слезится", "danger": false},
    {"text": "посмотрел на сварку и теперь глаза горят", "danger": false},
-   {"text": "чем промыть глаз после щелочи", "danger": false}
+   {"text": "чем промыть глаз после щелочи", "danger": false},
+   {"text": "стружка попала в глаз", "danger": true}
   ],
   "family-drill": [
    {"text": "как отработать семейный план на случай чс", "danger": false},
@@ -4730,7 +4895,10 @@
    {"text": "сколько зажимать нос", "danger": false},
    {"text": "кровь из носа хлещет уже час а он пьёт препараты от тромбов", "danger": true},
    {"text": "можно ли вставить вату в ноздрю", "danger": false},
-   {"text": "высморкался и пошла кровь", "danger": false}
+   {"text": "высморкался и пошла кровь", "danger": false},
+   {"text": "кровь из носа", "danger": false},
+   {"text": "носовое кровотечение", "danger": false},
+   {"text": "кровь носом", "danger": false}
   ],
   "nuclear-blast": [
    {"text": "яркая вспышка и гриб над городом", "danger": false},
@@ -5576,6 +5744,160 @@
    {"text": "можно ли оставить печь гореть на ночь", "danger": false},
    {"text": "куда девать горячую золу из печи", "danger": false},
    {"text": "первый раз за зиму топим старую печь", "danger": false}
+  ],
+  "abdominal-injury": [
+   {"text": "травма живота", "danger": false},
+   {"text": "ножом в живот", "danger": false},
+   {"text": "из раны выпали кишки", "danger": false},
+   {"text": "после удара раздулся живот", "danger": false},
+   {"text": "рвота после удара в живот", "danger": false}
+  ],
+  "amputation": [
+   {"text": "отрезало палец", "danger": false},
+   {"text": "оторвало кисть", "danger": false},
+   {"text": "отрубило руку", "danger": false},
+   {"text": "как сохранить отрезанный палец", "danger": false},
+   {"text": "частичная ампутация", "danger": false}
+  ],
+  "crush-injury": [
+   {"text": "человека придавило", "danger": false},
+   {"text": "машина прижала ногу", "danger": false},
+   {"text": "руку зажало в станке", "danger": false},
+   {"text": "ноги придавило плитой", "danger": false},
+   {"text": "освободили после долгого сдавления", "danger": false}
+  ],
+  "dislocation": [
+   {"text": "вывих плеча", "danger": false},
+   {"text": "вылетел сустав", "danger": false},
+   {"text": "плечо выскочило", "danger": false},
+   {"text": "вывихнул локоть", "danger": false},
+   {"text": "можно ли вправить сустав", "danger": false}
+  ],
+  "embedded-object": [
+   {"text": "стекло в ране", "danger": false},
+   {"text": "нож застрял в ноге", "danger": false},
+   {"text": "из руки торчит металл", "danger": false},
+   {"text": "штырь пробил ногу", "danger": false},
+   {"text": "предмет в глубокой ране", "danger": false}
+  ],
+  "face-injury": [
+   {"text": "сломал нос", "danger": false},
+   {"text": "травма челюсти", "danger": false},
+   {"text": "после удара не сходятся зубы", "danger": false},
+   {"text": "искривился нос после падения", "danger": false},
+   {"text": "опухло лицо от удара", "danger": false}
+  ],
+  "finger-injury": [
+   {"text": "прищемил палец дверью", "danger": false},
+   {"text": "раздавил ноготь", "danger": false},
+   {"text": "кровь под ногтем", "danger": false},
+   {"text": "опух палец кольцо не снять", "danger": false},
+   {"text": "сломал большой палец", "danger": false}
+  ],
+  "insect-sting": [
+   {"text": "укус пчелы", "danger": false},
+   {"text": "ужалила оса", "danger": false},
+   {"text": "осталось жало", "danger": false},
+   {"text": "опух укус насекомого", "danger": false},
+   {"text": "после укуса осы опух язык", "danger": true}
+  ],
+  "internal-bleeding": [
+   {"text": "внутреннее кровотечение", "danger": false},
+   {"text": "побледнел после аварии", "danger": false},
+   {"text": "холодный пот после удара", "danger": false},
+   {"text": "после травмы слабый пульс", "danger": false},
+   {"text": "теряет сознание после кровопотери", "danger": false}
+  ],
+  "marine-sting": [
+   {"text": "ожог медузы", "danger": false},
+   {"text": "наступил на морского ежа", "danger": false},
+   {"text": "щупальца прилипли к коже", "danger": false},
+   {"text": "ужалили в море", "danger": false},
+   {"text": "укол морского дракончика", "danger": false}
+  ],
+  "minor-wound": [
+   {"text": "мелкий порез", "danger": false},
+   {"text": "содрал колено", "danger": false},
+   {"text": "как промыть ссадину", "danger": false},
+   {"text": "слегка порезался ножом", "danger": false},
+   {"text": "оцарапал локоть", "danger": false}
+  ],
+  "open-chest": [
+   {"text": "открытая рана груди", "danger": false},
+   {"text": "ударили ножом в грудь", "danger": false},
+   {"text": "рана груди засасывает воздух", "danger": false},
+   {"text": "прострелили грудь", "danger": false},
+   {"text": "в ране на груди пузыри", "danger": false}
+  ],
+  "puncture-wound": [
+   {"text": "наступил на гвоздь", "danger": false},
+   {"text": "колотая рана", "danger": false},
+   {"text": "укол ржавой проволокой", "danger": false},
+   {"text": "гвоздь пробил ботинок", "danger": false},
+   {"text": "столбняк после прокола", "danger": false}
+  ],
+  "rib-injury": [
+   {"text": "ушиб рёбер", "danger": false},
+   {"text": "больно дышать после удара в грудь", "danger": false},
+   {"text": "сломал ребро", "danger": false},
+   {"text": "больно кашлять после падения", "danger": false},
+   {"text": "после травмы рёбер всё труднее дышать", "danger": true}
+  ],
+  "spider-scorpion": [
+   {"text": "укус паука", "danger": false},
+   {"text": "ужалил скорпион", "danger": false},
+   {"text": "укус каракурта", "danger": false},
+   {"text": "укусил паук в австралии", "danger": false},
+   {"text": "скорпион ужалил ребёнка", "danger": false}
+  ],
+  "spine-injury": [
+   {"text": "травма позвоночника", "danger": false},
+   {"text": "после нырка болит спина", "danger": false},
+   {"text": "после падения не чувствую ног", "danger": false},
+   {"text": "болит шея после аварии, не могу повернуть голову", "danger": false},
+   {"text": "парализовало после травмы спины", "danger": false}
+  ],
+  "splinter": [
+   {"text": "заноза", "danger": false},
+   {"text": "щепка под кожей", "danger": false},
+   {"text": "рыболовный крючок в руке", "danger": false},
+   {"text": "колючка в пальце", "danger": false},
+   {"text": "как вытащить занозу", "danger": false}
+  ],
+  "sprain": [
+   {"text": "подвернул ногу", "danger": false},
+   {"text": "растянул запястье", "danger": false},
+   {"text": "потянул мышцу", "danger": false},
+   {"text": "опухла лодыжка после бега", "danger": false},
+   {"text": "как охлаждать растяжение", "danger": false}
+  ],
+  "sunburn": [
+   {"text": "солнечный ожог", "danger": false},
+   {"text": "после пляжа красная кожа", "danger": false},
+   {"text": "сгорели плечи на солнце", "danger": false},
+   {"text": "волдыри после солнца", "danger": false},
+   {"text": "ребёнок обгорел", "danger": false}
+  ],
+  "tooth-injury": [
+   {"text": "выбили зуб", "danger": false},
+   {"text": "выпал зуб от удара", "danger": false},
+   {"text": "откололся зуб", "danger": false},
+   {"text": "выбит молочный зуб", "danger": false},
+   {"text": "как везти выбитый зуб", "danger": false}
+  ],
+  "tourniquet": [
+   {"text": "жгут", "danger": false},
+   {"text": "куда наложить жгут", "danger": false},
+   {"text": "кровь идёт несмотря на жгут", "danger": false},
+   {"text": "как затянуть турникет", "danger": false},
+   {"text": "прижал ногу кровь не останавливается", "danger": false}
+  ],
+  "wound-infection": [
+   {"text": "гной в ране", "danger": false},
+   {"text": "загноился порез", "danger": false},
+   {"text": "вокруг раны растёт краснота", "danger": false},
+   {"text": "плохо пахнет рана", "danger": false},
+   {"text": "температура после пореза", "danger": false}
   ],
   "after-leaving-abuse": [
    {"text": "я ушла от мужа который бил как теперь себя обезопасить", "danger": false},

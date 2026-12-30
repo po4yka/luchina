@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2e69db5c7666f514",
+      "findings": [
+        {
+          "text": "Step 1, High, EN/RU: Add airway protection through recovery positioning when alertness decreases or vomiting threatens the airway (American Red Cross Shock L132–133).",
+          "resolution": null
+        },
+        {
+          "text": "Steps 1–3, High, EN/RU: Move uncontrolled bleeding, embedded objects and large or deep wounds to the first screen and include bleeding control (NHS Bites L29, L46–51 and Red Cross Shock L131).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, High, EN/RU: Add urgent assessment for bites to hands, feet, face or head, human bites, suspected retained material and tetanus vaccination overdue by 10 years (NHS Bites L34–44).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, High, EN/RU: Include urgent assessment after wild or stray animal bites even without infection symptoms (NHS Cuts and grazes L46–49).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2e69db5c7666f514",
+      "findings": [
+        {
+          "text": "Step 3 (medium): Omits urgent advice for human bites and bites on the hands, feet, face or head (source animal-and-human-bites).",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "content": "2e69db5c7666f514",
+  "decision": null
+}

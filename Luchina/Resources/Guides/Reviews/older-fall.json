@@ -1,5 +1,5 @@
 {
-  "content": "9f5ca0221ff7f28b",
+  "content": "3986ef5625438b5b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -372,6 +372,51 @@
           "resolution": "No change, left out on purpose. The rule protects a broken bone, as the source for an open fracture asks."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "3986ef5625438b5b",
+      "findings": [
+        {
+          "text": "High — Steps 1–3, EN/RU: Put suspected head, back, neck or hip injury and inability to get up on the first emergency-call screen because the current shortcut covers only inability to rise (NHS Falls L32–37).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 2, EN/RU: State the eye and abdominal exceptions before directing pressure around embedded objects to prevent pressure on a penetrating eye or abdominal injury (MedlinePlus L112–116, Red Cross Abdominal Injury L142–147).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 3, EN/RU: Include suspected pelvic and long-bone fractures among ambulance indications even without visible deformity or severe pain (St John Ambulance L154–156).",
+          "resolution": null
+        },
+        {
+          "text": "High — Step 3, EN/RU: Include wounds over suspected fractures even when bone is invisible because the current emergency criterion requires bone penetration (St John Ambulance L148–154).",
+          "resolution": null
+        },
+        {
+          "text": "Moderate — Steps 6–8 and 11, EN/RU: Present the urgent advice for possible pain, injury or illness before the standing instructions so users can determine whether they should get up (NHS Falls L18 and L41–43).",
+          "resolution": null
+        },
+        {
+          "text": "High — Steps 9–10, EN/RU: Repeat the suspected-injury movement restriction on the inability-to-rise shortcut screen because it bypasses the spinal precautions in step 4 (Healthdirect Fractures L96 and L112).",
+          "resolution": null
+        },
+        {
+          "text": "Moderate — Step 10, EN/RU: Make the optional timer conditional on safe repositioning and identify its expiry as a reminder to reassess rather than an unconditional movement cue (NHS Falls L30–31, Healthdirect Fractures L96).",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "google/gemini-4-neon",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "3986ef5625438b5b",
+      "findings": []
     }
   ],
   "decision": null

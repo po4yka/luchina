@@ -46,6 +46,7 @@ struct GuideSearch: Sendable {
     private let index: SearchIndex
     private let exact: [String: String]
     private let completeTexts: [String: [String]]
+    private let injuries: [String: (id: String, danger: Bool)]
     // Verbs such as "hit" and common nouns such as "current" also describe assault or electrical injury.
     // Index the hazard names and complete phrases for these guides, without isolated words from the steps.
     private static let phraseSubjects: Set<String> = ["lightning-strike", "swept-away"]
@@ -69,8 +70,46 @@ struct GuideSearch: Sendable {
 
     static func violenceGuide(_ text: String) -> String? { violencePhrases[key(text)] }
 
-    private func exactGuide(_ id: String) -> Guide? {
-        guides[hidden.contains(id) ? SearchTerms.call : id]
+    /// Only exact, public search aliases. Do not index instructions from a hidden guide.
+    private static func injuryAliases(_ languages: [AppLanguage]) -> [String: (id: String, danger: Bool)] {
+        var result: [String: (String, Bool)] = [:]
+        let urgent = Set(SearchTerms.urgent.map(\.id))
+        var ambiguous: Set<String> = []
+        func add(_ text: String, _ id: String, danger: Bool) {
+            let key = Self.key(text)
+            guard !key.isEmpty, !ambiguous.contains(key) else { return }
+            if let previous = result[key], previous.0 != id {
+                // Keep the ordinary ranking for a phrase shared by two subjects.
+                result.removeValue(forKey: key)
+                ambiguous.insert(key)
+                return
+            }
+            result[key] = (id, danger || result[key]?.1 == true)
+        }
+        for (id, groups) in GuideTopics.membership where groups.contains(.injuries) {
+            for language in languages {
+                let code = language.rawValue
+                if let name = SearchTerms.bundled[id]?[code]?.names {
+                    add(name, id, danger: urgent.contains(id))
+                }
+                for phrase in GuidePhrases.bundled[code]?[id] ?? [] {
+                    add(phrase.text, id, danger: urgent.contains(id) || phrase.danger)
+                }
+            }
+        }
+        return result
+    }
+
+    func isUnavailable(_ text: String) -> Bool {
+        guard let match = injuries[Self.key(text)] else { return false }
+        return guides[match.id] == nil
+    }
+
+    private func exactGuide(_ id: String, text: String) -> Guide? {
+        if let injury = injuries[Self.key(text)], injury.id == id, guides[id] == nil {
+            return injury.danger ? guides[SearchTerms.call] : nil
+        }
+        return guides[hidden.contains(id) ? SearchTerms.call : id]
     }
     private let phrases: PhraseIndex?
     /// The urgent guides that the user cannot open.
@@ -98,7 +137,9 @@ struct GuideSearch: Sendable {
                 }
             }
         }
-        exact = aliases
+        let injuryTerms = Self.injuryAliases(languages).filter { aliases[$0.key] == nil || aliases[$0.key] == $0.value.id }
+        injuries = injuryTerms
+        exact = aliases.merging(injuryTerms.mapValues { $0.id }) { original, _ in original }
         // Keep a complete visible instruction searchable even when its individual words are too broad
         // for the emergency index. The same instruction can occur in several guides.
         var texts: [String: [String]] = [:]
@@ -161,8 +202,8 @@ struct GuideSearch: Sendable {
     /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
     func near(_ text: String) -> [Near] {
         if let id = exact[Self.key(text)] {
-            guard let guide = exactGuide(id) else { return [] }
-            return [Near(guide: guide, isDanger: guide.urgency == .immediate, score: 1)]
+            guard let guide = exactGuide(id, text: text) else { return [] }
+            return [Near(guide: guide, isDanger: guide.urgency == .immediate || injuries[Self.key(text)]?.danger == true, score: 1)]
         }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
@@ -178,7 +219,7 @@ struct GuideSearch: Sendable {
 
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
     func isNearDanger(_ text: String) -> Bool {
-        if let id = exact[Self.key(text)] { return id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate }
+        if let id = exact[Self.key(text)] { return id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate || injuries[Self.key(text)]?.danger == true }
         return phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false
     }
 
@@ -199,7 +240,7 @@ struct GuideSearch: Sendable {
     func find(_ text: String) -> [Guide] {
         // A violence guide starts with the emergency action. Keep its exact route in ordinary search.
         // The urgent and answer paths still use the danger flag.
-        if Self.violenceGuide(text) == nil, let id = exact[Self.key(text)] { return [exactGuide(id)].compactMap(\.self) }
+        if Self.violenceGuide(text) == nil, let id = exact[Self.key(text)] { return [exactGuide(id, text: text)].compactMap(\.self) }
         if let matches = completeTexts[text] { return matches.compactMap { guides[$0] } }
         var found = index.search(query: text)
         if let id = Self.violenceGuide(text) {
