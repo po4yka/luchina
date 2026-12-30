@@ -229,22 +229,22 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.isUrgent && result.urgent?.id == "heatstroke", "\(result.urgent?.id ?? "")")
     }
 
-    @Test func aSwollenBatteryIsUrgentEvenWithTypos() async throws {
-        let result = try await ask("my phone batery is swolen and getting really hot", books: [book("en")], library: everyGuide)
+    @Test(arguments: ["my phone batery is swolen and getting really hot", "batery is swolen and getting hot"])
+    func aSwollenBatteryIsUrgentEvenWithTypos(_ question: String) async throws {
+        let result = try await ask(question, books: [book("en")], library: everyGuide)
         #expect(result.isUrgent)
         #expect(result.urgent?.id == "battery-warning")
         #expect(result.evidence.isEmpty)
     }
 
-    /// The shorter question lacks a person or a place. The warning must still be visible.
+    /// The price question is ordinary. Keep the emergency guide nearby in case the search missed a danger.
     @Test func aQuestionWithoutTheUrgentMarkShowsUrgentGuides() async throws {
-        let result = try await ask("batery is swolen and getting hot", books: [book("en")], library: everyGuide)
+        let result = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
         #expect(!result.isUrgent)
-        #expect(result.danger.contains { $0.id == "battery-warning" })
+        #expect(result.danger.contains { $0.id == "ferry-emergency" })
         #expect(result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
-        let ferry = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
-        #expect(!ferry.isUrgent && ferry.danger.count <= 2)
     }
+
     /// The links below "No answer found" are only for near guides. They do not make an answer, and they are not in the danger section too.
     @Test func onlyNearGuidesAreLinks() async throws {
         let near = try await ask("how do we keep the baby fed when we had to leave home", books: [], library: everyGuide)
