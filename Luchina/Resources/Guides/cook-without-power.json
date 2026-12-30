@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "cook-without-power",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "flame",
@@ -151,6 +151,24 @@
       "published": "2018-09-27",
       "checked": "2026-12-29",
       "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "switch": {
+      "title": "Power Outage Information",
+      "publisher": "Redding Electric Utility",
+      "url": "https://files.cityofredding.gov/government/departments/redding_electric_utility/residential/power_outage_information.php",
+      "region": "US",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "kitchen": {
+      "title": "Kitchen safety",
+      "publisher": "West Sussex Fire and Rescue Service",
+      "url": "https://www.westsussex.gov.uk/fire-emergencies-and-crime/west-sussex-fire-and-rescue-service/home-fire-safety/kitchen-safety",
+      "region": "GB",
+      "published": "2025-09-09",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -231,8 +249,8 @@
     },
     {
       "text": {
-        "en": "Headache, dizziness, nausea or confusion near a stove can mean carbon monoxide poisoning. Never use a camping stove indoors, in a tent or garage, even with windows open. Do not use a barbecue during the outage.",
-        "ru": "Головная боль, головокружение, тошнота или спутанность сознания у плиты могут указывать на отравление угарным газом. Не используйте туристическую горелку в помещении, палатке или гараже даже при открытых окнах. Откажитесь от гриля и мангала на время отключения."
+        "en": "Headache, dizziness, nausea or confusion near a stove can mean carbon monoxide poisoning. Never use a camping stove indoors, in a tent or garage, even with windows open. Do not use a barbecue during the outage. Never heat a room with a stove or oven. If safe, switch off the electric cooker before power returns.",
+        "ru": "Головная боль, головокружение, тошнота или спутанность сознания у плиты могут указывать на отравление угарным газом. Не используйте туристическую горелку в помещении, палатке или гараже даже при открытых окнах. Откажитесь от гриля и мангала на время отключения. Не обогревайте комнату плитой или духовкой. Если безопасно, выключите электроплиту до возвращения света."
       },
       "support": [
         {
@@ -242,6 +260,14 @@
         {
           "source": "scot",
           "passage": "Cooking"
+        },
+        {
+          "source": "ready",
+          "passage": "Power outage, page 23"
+        },
+        {
+          "source": "switch",
+          "passage": "Turn off electrical equipment"
         }
       ],
       "links": [
@@ -273,8 +299,8 @@
     },
     {
       "text": {
-        "en": "Choose intact factory-sealed shelf-stable food marked ready to eat. Clean the lid with safe water before opening a can. Eat the food cold or transfer to a clean pan for heating. Do not heat a closed can.",
-        "ru": "Берите целые заводские упаковки готовой еды, не требующей холодильника. Перед открытием банки очистите крышку безопасной водой. Ешьте еду холодной или для нагрева переложите в чистую кастрюлю. Не грейте закрытую банку."
+        "en": "Discard food that floodwater may have touched. Choose intact factory-sealed shelf-stable food marked ready to eat. Clean the lid with safe water before opening a can. Eat the food cold or transfer to a clean pan for heating. Do not heat a closed can.",
+        "ru": "Выбросьте еду, которой могла коснуться паводковая вода. Берите целые заводские упаковки готовой еды, не требующей холодильника. Перед открытием банки очистите крышку безопасной водой. Ешьте еду холодной или для нагрева переложите в чистую кастрюлю. Не грейте закрытую банку."
       },
       "support": [
         {
@@ -296,10 +322,15 @@
         {
           "source": "lids",
           "passage": "Clean lids before opening"
+        },
+        {
+          "source": "cdc",
+          "passage": "After a flood"
         }
       ],
       "links": [
-        "unsafe-cans"
+        "unsafe-cans",
+        "food-after-flood"
       ]
     },
     {
@@ -351,8 +382,8 @@
     },
     {
       "text": {
-        "en": "Change gas cartridges only outdoors away from flames and ignition sources. Stay by the pan. Keep children and flammable items away. If there is a leak or fire, move away and call for emergency help from safety.",
-        "ru": "Меняйте баллон только снаружи вдали от пламени и источников зажигания. Не оставляйте посуду на огне без присмотра. Держите детей и горючие предметы подальше. При утечке или пожаре отойдите и из безопасного места вызовите экстренную службу."
+        "en": "Change gas cartridges only outdoors away from flames and ignition sources. Stay by the pan. Turn handles towards the back. If you leave, see smoke or the fat starts to boil, turn off the burner if safe. Never pour water on burning fat. Keep children and flammable items away. If there is a leak or fire, move away and call for emergency help from safety.",
+        "ru": "Меняйте баллон только снаружи вдали от пламени и источников зажигания. Не оставляйте посуду на огне без присмотра. Поверните ручки посуды назад. Если отходите, пошёл дым или жир закипел, выключите горелку, если это безопасно. Не лейте воду на горящий жир. Держите детей и горючие предметы подальше. При утечке или пожаре отойдите и из безопасного места вызовите экстренную службу."
       },
       "support": [
         {
@@ -362,6 +393,10 @@
         {
           "source": "pan",
           "passage": "Cooking safety tips"
+        },
+        {
+          "source": "kitchen",
+          "passage": "Pan fires"
         }
       ],
       "links": [

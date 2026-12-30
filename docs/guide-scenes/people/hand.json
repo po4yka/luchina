@@ -208,7 +208,7 @@
     "scene": "waterproofPatch"
   },
   "stuck-in-lift/1": {
-    "content": "e03bab799cb4328f",
+    "content": "85c374680c4b4f5d",
     "view": "Oblique view along the button axis showing the index fingertip, button rim and speaker.",
     "start": "Keep the cabin panel fixed. Hold the fingertip clear of the raised alarm button. Show no incoming response.",
     "motion": "Move the finger to the button. The cap travels inward with the fingertip, then returns as the hand withdraws. Pause at the panel.",
@@ -232,20 +232,12 @@
     "scene": "wipeAndGel"
   },
   "assisted-evacuation/2": {
-    "content": "a937a5379818c3bd",
+    "content": "526413a0d7e1552e",
     "view": "View from the trusted helper’s side, with a close view of the key and a wider view of the supplies.",
     "start": "Distinguish the owner’s hand from the helper’s open hand. Keep the supply location and device visible.",
     "motion": "Transfer the key only between the two hands. Follow the owner’s pointing hand to the supplies and then to the device controls.",
     "check": "Check who holds the key and who demonstrates the controls. Do not simulate operation of an unspecified medical device.",
     "scene": "keyPass"
-  },
-  "cook-without-power/5": {
-    "content": "0e6f6e213291ce2c",
-    "view": "Bench view of the pull tab, lid and separate heat control.",
-    "start": "Keep the can upright, the lid attached and the heat control inactive.",
-    "motion": "Rinse the lid with safe water. The flow stops before the hand lifts the tab.",
-    "check": "The control stays off. Check that the lid stays closed until the rinse ends. No disinfectant bath is shown.",
-    "scene": "tinBeforeHeat"
   },
   "food-supply/3": {
     "content": "de77abf620d16367",
@@ -342,5 +334,13 @@
     "motion": "For the first two branches, show the request for official guidance before any handwashing. Keep the hands clear of the tap on the all-use branch.",
     "check": "Compare all three notices. No water flows without permission. The all-use restriction never permits this wash.",
     "scene": "tapDecision"
+  },
+  "cook-without-power/4": {
+    "content": "85ca7cf330cb7afd",
+    "view": "Bench view of the pull tab, lid and separate heat control.",
+    "start": "Keep the can upright, the lid attached and the heat control inactive.",
+    "motion": "Rinse the lid with safe water. The flow stops before the hand lifts the tab.",
+    "check": "The control stays off. Check that the lid stays closed until the rinse ends. No disinfectant bath is shown.",
+    "scene": "tinBeforeHeat"
   }
 }

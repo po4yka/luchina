@@ -131,7 +131,7 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | evacuation/6 | The person slows and turns towards the neighbour at the door. | Switch to departure with no time to stop. |
 | contact-plan/7 | Each line joins a relative and a contact as the portraits turn on their bases. | A plan, with no call or message. |
 | evacuation-plan/8 | Follow the helpers to the child, the older person and the person with a walking aid. | The model shows assigned positions. No lifting. |
-| cook-without-power/5 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to smoke. Check that the knob turns and the flame goes out. |
+| cook-without-power/7 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to smoke. Check that the knob turns and the flame goes out. |
 | pets/3 | The helper turns towards the dog. Check the lead at the hand and the collar. | Compare care in place and departure. |
 
 The [airway](../../../Luchina/Features/Visualizations/AirwayPairStudies.swift), [floor and infant](../../../Luchina/Features/Visualizations/SupportPairStudies.swift), [observer](../../../Luchina/Features/Visualizations/ObserverPairStudies.swift), [supervision](../../../Luchina/Features/Visualizations/SupervisionStudies.swift) and [route](../../../Luchina/Features/Visualizations/RoutePairStudies.swift) models use the conditions in the matching bundled steps. For each step, see the source and passage in its `support` entries. The review compares geometry with those conditions. It does not add a new instruction or change any approval.

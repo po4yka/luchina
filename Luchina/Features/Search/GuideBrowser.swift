@@ -136,6 +136,22 @@ struct GuideBrowser: View {
                     }
                 }
             }
+        } else if group == .noPower {
+            Section { PowerPlannerLink() }
+            ForEach(OutageGroup.allCases, id: \.self) { section in
+                let matches = section.visible(in: cards)
+                if !matches.isEmpty {
+                    Section(section.title(app)) {
+                        ForEach(matches) { GuideLink(guide: $0) }
+                    }
+                }
+            }
+            let other = cards.filter { !Mode.blackout.guides.contains($0.id) }
+            if !other.isEmpty {
+                Section(GuideGroup.other.label(app).title) {
+                    ForEach(other) { GuideLink(guide: $0) }
+                }
+            }
         } else {
             if group == .supplies {
                 ForEach(FoodGuideSection.allCases, id: \.self) { section in

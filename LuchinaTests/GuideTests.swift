@@ -57,6 +57,8 @@ private func recordedContent(_ data: Data) throws -> String {
         #expect(outage.categories(at: 7) == 5 ..< 8)
         #expect(freezer.categories(at: 2).isEmpty)
         #expect(freezer.categories(at: 4) == 3 ..< 6)
+        #expect(fridge.steps[0].links == ["cold-medicines", "insulin-outage"])
+        #expect(outage.steps[0].text.contains(ru ? "Не ждите других признаков" : "Do not wait for other signs"))
         #expect(fridge.steps[3].links.contains("food-hygiene"))
         #expect(fridge.steps[5].text.contains(ru ? "оттаявшую" : "thawed"))
         #expect(outage.steps[6].text.contains(ru ? "фруктовый сок" : "fruit juice"))
@@ -262,7 +264,9 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("home-fire", ["escape": 2]),
     ("wildfire-smoke", ["mask": 95, "child": 2]),
     ("power-line-down", ["line": 10, "line-feet": 33]),
+    ("storage-fire", ["cooling": 20]),
     ("generator-safety", ["away": 6, "away-feet": 20]),
+    ("generator-fuel", ["away-feet": 20]),
     ("food-supply", ["days": 3, "water": 3, "fridge": 4, "cold": 4]),
     ("food-plan", ["fridge": 4, "weeks": 2, "cold": 4]),
     ("dry-food", ["air": 30]),
@@ -316,9 +320,10 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("chemical-exposure", ["eye": 20, "mist": 10, "mist-end": 15, "cleanup": 10, "rinse": 1, "wash": 2, "wash-end": 3]),
     ("evacuation-with-infant", ["fresh": 24, "alcohol": 60, "age": 2, "thawed": 24]),
     ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
-    ("light-and-heat-without-power", ["clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
-    ("medical-devices-without-power", ["away": 6, "pump": 48, "hot": 37, "hot-f": 98.6, "weeks": 2, "away-feet": 20, "cold-low": 2, "cold-high": 8, "warm": 25, "days": 28]),
-    ("power-cut", ["away-feet": 20, "away": 6]),
+    ("light-and-heat-without-power", ["candle-gap": 1, "clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
+    ("medical-devices-without-power", ["away": 6]),
+    ("insulin-outage", ["hot": 37, "hot-f": 98.6, "set": 48, "weeks": 2]),
+    ("power-cut", ["away-feet": 20, "away": 6, "line": 10, "fridge": 4]),
     ("sudden-confusion", ["window": 24]),
     ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
     ("avalanche", ["time": 15, "slope": 30, "strip": 40, "edge": 20]),
@@ -626,7 +631,12 @@ func incidentChoicesFollowOnlyTheSelectedPath(_ language: AppLanguage) throws {
     reader.advance(to: 6) // The second step of the vehicle path cannot bypass the choice.
     #expect(reader.step == 0)
     reader.advance(to: 5)
-    #expect(reader.canAdvance)
+    #expect(!reader.canAdvance)
+    #expect(reader.guide.steps[5].choices.compactMap(\.step) == [7, 6])
+    reader.advance(to: 7)
+    #expect(reader.step == 7 && reader.canAdvance)
+    reader.goBack()
+    #expect(reader.step == 5)
     reader.advance(to: 6)
     #expect(!reader.canAdvance)
     reader.advance(to: 7)
@@ -647,8 +657,8 @@ func incidentChoicesFollowOnlyTheSelectedPath(_ language: AppLanguage) throws {
     var steps = try #require(file["steps"] as? [[String: Any]])
     var choices = try #require(steps[0]["choices"] as? [[String: Any]])
     for invalid in [0, 1, 6, steps.count + 1] {
-        // A duplicate of step six leaves the original fire escape path unreachable.
-        choices[0]["step"] = invalid
+        // Only this choice leads to the pedestrian path. Two choices lead to the emergency exit.
+        choices[2]["step"] = invalid
         steps[0]["choices"] = choices
         file["steps"] = steps
         let data = try JSONSerialization.data(withJSONObject: file)

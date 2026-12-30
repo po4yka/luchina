@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "id": "electrical-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bolt.trianglebadge.exclamationmark",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwslightin": {
+      "title": "Lightning Indoors",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-indoors",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "socket": {
+      "title": "Appliance and Electrical Fire Safety",
+      "publisher": "US Fire Administration",
+      "region": "US",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/appliance-and-electrical/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Sparks or a burning smell at an outlet",
+    "ru": "Искрит розетка или пахнет горелой проводкой"
+  },
+  "scope": {
+    "en": "For sparks, buzzing, melted plastic or smoke at a socket or cable.",
+    "ru": "Для искр, треска, оплавления или дыма у розетки или провода."
+  },
+  "terms": {
+    "en": "outlet socket arcing plug smoke hot fusebox wiring",
+    "ru": "розетка искры греется вилка трещит щиток пахнет горелым проводка дым"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For smoke or fire, warn others and leave now by stairs, never by lift. Crawl low under smoke. Check door and handle with the back of your hand. If either is warm or smoke comes around the door use another exit. Otherwise open slowly. Close at once for flames or heavy smoke. Close doors. Call emergency services outside and report anyone missing and their last known location. Stay out. If trapped, close the door, block gaps, call now and signal at a window. Never jump from an upper floor. Get medical help after inhaling smoke.",
+        "ru": "При дыме или огне предупредите других и выходите по лестнице, без лифта. Под дымом ползите. Проверьте дверь и ручку тыльной стороной кисти. Если дверь или ручка тёплая либо из щелей идёт дым, ищите другой выход. Иначе открывайте медленно. При огне или густом дыме сразу закройте. Закрывайте двери. Снаружи вызовите экстренную службу и сообщите, кто остался внутри и где его видели в последний раз. Не возвращайтесь. Если выход отрезан, закройте дверь, заделайте щели, сразу звоните и подайте сигнал из окна. Не прыгайте с высоты. Если надышались дымом, обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
+        },
+        {
+          "source": "fires",
+          "passage": "Home Fires"
+        }
+      ],
+      "links": [
+        "home-fire",
+        "trapped-by-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "Trapped by fire? Close the door and call emergency services now. For smoke, fire or suspected gas, leave without a lift. For gas avoid switches and phones indoors. Call emergency services outside. Stay out. Otherwise stop using the circuit. Avoid hot plugs or damaged outlets. Keep others away.",
+        "ru": "Огонь отрезал выход? Закройте дверь и сразу вызовите экстренную службу. При дыме, огне или подозрении на утечку газа выйдите без лифта. При утечке не трогайте выключатели и не пользуйтесь телефоном внутри. Снаружи вызовите экстренную службу. Не возвращайтесь. В остальных случаях прекратите пользоваться этой электрической цепью. Не трогайте горячие вилки и повреждённые розетки. Никого не подпускайте."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "socket",
+          "passage": "Outlets, power strips, extension cords and appliances"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
+        },
+        {
+          "source": "gasleak",
+          "passage": "What To Do If You Smell Natural Gas"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For smoke, fire or suspected gas, escape first. Otherwise for sparks, buzzing, melting or a burning smell, switch off mains immediately only with dry hands on dry ground at a safe dry panel. If hot, wet, buzzing or sparking at the panel or during a storm, stay back. Call emergency services for danger, an electrician for isolation.",
+        "ru": "При дыме, огне или подозрении на газ сначала спасайтесь. В остальных случаях при искрах, гудении, плавлении или запахе гари сразу отключите главный выключатель, только если руки, пол и исправный щиток сухие. В грозу, при нагреве, сырости, гудении или искрении щитка не подходите. При опасности вызовите экстренную службу, для отключения — электрика."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "gasleak",
+          "passage": "What To Do If You Smell Natural Gas"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Lightning indoors"
+        },
+        {
+          "source": "escape",
+          "passage": "Escape plan and what to do if there is a fire"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
+        }
+      ],
+      "links": [
+        "electricity-water",
+        "gas-smell"
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the power off. Do not reset the breaker. Have an electrician check it before use. If heat or burning smells persist, get out and call emergency services outside.",
+        "ru": "Не восстанавливайте питание. Не включайте автомат снова. До использования нужна проверка электрика. Если нагрев или запах гари сохраняется, выйдите и снаружи вызовите экстренную службу."
+      },
+      "support": [
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "socket",
+          "passage": "Outlets, power strips, extension cords and appliances"
+        },
+        {
+          "source": "escape",
+          "passage": "Leaving a fire, smoke, trapped occupants and missing people"
+        }
+      ]
+    }
+  ]
+}

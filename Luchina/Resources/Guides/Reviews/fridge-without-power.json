@@ -1,6 +1,485 @@
 {
-  "content": "a22daf276aab733f",
+  "content": "fd616f836a703226",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "265d5a55bc25e224",
+      "findings": [
+        {
+          "text": "Card, ru, low: The Russian title mentions only the refrigerator. The English title explicitly includes the freezer, so Russian readers looking for freezer instructions may overlook the card.",
+          "resolution": "No change, left out on purpose. Card \"Power cut\" refers to the current Russian title, and this task must not edit that card. The scope and search words include the freezer. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: Writing down when the power went off is a reasonable way to track the time limits, but none of the passages explicitly recommends this step.",
+          "resolution": "No change, left out on purpose. Writing down the time is kept on purpose: it helps to apply the 4-hour limit and adds no risk."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to keep the doors closed can appear to conflict with the later instructions to move food, check temperatures and add ice. The FDA qualifies the instruction with “as much as possible.”",
+          "resolution": "Corrected. Step 1 says open the doors as little as possible. Source: FDA, When the Power Goes Out."
+        },
+        {
+          "text": "Step 2, both, low: “About 4 hours” follows the FDA and Ready.gov wording, but the CDC and USDA describe 4 hours as the upper limit for refrigerated food safety. Readers may interpret “about” as allowing extra time.",
+          "resolution": "Corrected. Step 2 says up to 4 hours. Source: CDC; USDA."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the warning that food at the front of the freezer, in the door or in small, thin packages defrosts faster. Readers may assume that every item will remain frozen for the stated period.",
+          "resolution": "No change, left out on purpose. Left out for length: the order of thawing does not change an action."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: The transfer deadline was unclear and stricter than any passage.",
+          "resolution": "Corrected. Step 3: no later than 4 hours after the power went off. Source: CDC, during an outage; FDA, coolers."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium, 1 low: The food list was incomplete and could mean freezer or any ready food.",
+          "resolution": "Corrected. Step 3 names perishable food from the fridge and the other items; Russian says остатки блюд. Source: CDC; FoodSafety.gov chart."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the instruction to use enough ice to maintain the required temperature and to add more ice as it melts. A reader may assume that the initial supply is sufficient for the entire outage.",
+          "resolution": "Corrected. Step 3: add ice as it melts. Source: USDA."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the option of obtaining block ice or dry ice for a prolonged outage. The USDA also warns against touching dry ice with bare hands or placing it in direct contact with food.",
+          "resolution": "Corrected. Step 3 has the two dry-ice warnings. Source: USDA; FDA."
+        },
+        {
+          "text": "Step 3, 4, both, 2 high, 1 medium: No action without a cold source or when food got warm, and no taste warning.",
+          "resolution": "Corrected. New step 5, the same rule as in card \"Cook without power\". Source: FoodSafety.gov; Ready.gov; FDA; CDC."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The temperature check did not say where or how often.",
+          "resolution": "No change, left out on purpose. Left out for length: the card says to check with a thermometer, and step 1 says to open the doors little."
+        },
+        {
+          "text": "Step 4, both, medium: The single temperature limit could be mistaken for the normal freezer storage target. The FDA and CDC specify 0 °F or below for the freezer and 40 °F or below for the refrigerator, while the latter limit also applies to food in coolers.",
+          "resolution": "No change, left out on purpose. The freezer target of 0 °F is for normal storage; step 5 now limits 4 °C to the fridge and the cool box."
+        },
+        {
+          "text": "Step 4, both, medium: The passages disagree about the boundary at exactly 40 °F. The card follows the CDC and USDA cooler guidance allowing 40 °F, but Ready.gov says to discard food at 40 degrees or higher, and the FoodSafety.gov charts use 40 °F or above for more than 2 hours for many foods. CDC and USDA: keep food at 40 °F or below. Ready.gov: throw out at 40 degrees or higher. The card keeps 4 °C or below as the target and discards at 4 °C or warmer after 2 hours. The owner decides.",
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the FDA instruction to thoroughly cook refrigerated or frozen meat, poultry, fish and eggs to a safe minimum internal temperature if eating them during the outage while they are still safe. It also omits the warning that thorough cooking cannot make inadequately refrigerated food reliably safe.",
+          "resolution": "No change, left out on purpose. Eating food during the cut is in card \"Cook without power\"; step 6 says that cooking does not rescue unsafe food."
+        },
+        {
+          "text": "Step 5, both, 3 low: The snow step was broader than the source and unclear.",
+          "resolution": "Corrected. Step 7 says not to put food in the snow and to freeze water outside instead. Source: USDA."
+        },
+        {
+          "text": "Step 6, both, low: The cross-reference provides no immediate warning that refrigerated medicines may have different storage limits. Ready.gov advises obtaining medicine-specific guidance and gives a disposal rule for outages longer than a day, subject to the drug label. The referenced card is unavailable for verification.",
+          "resolution": "No change, left out on purpose. Card \"Medical devices and medicines without power\" covers medicines."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "86776901802ee3c0",
+      "findings": [
+        {
+          "text": "Step card, 1, both, 2 low: Title and the advice to write down the time.",
+          "resolution": "No change, left out on purpose. Same decisions as before."
+        },
+        {
+          "text": "Step 2, both, 4 low: Thawing order was stated as certain and unclear in Russian.",
+          "resolution": "No change, left out on purpose. Left out for length: the order of thawing does not change an action."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Transfer time and amount of ice.",
+          "resolution": "No change, the card already covers this. Step 3 covers an unknown length of the cut, and step 4 gives the temperature."
+        },
+        {
+          "text": "Step 3, ru, 2 low: The Russian list looked complete and ice seemed to be added continuously.",
+          "resolution": "Corrected. Step 3. Source: USDA."
+        },
+        {
+          "text": "Step 4, 5, 8, both, 4 low: Place of the ice, dry ice quantity, freezer thermometer and medicine detail.",
+          "resolution": "No change, left out on purpose. None of the five types; medicines are in the linked card."
+        },
+        {
+          "text": "Step 4, ru, 2 medium: The Russian dry ice warnings were narrower than English.",
+          "resolution": "Corrected. Step 3. Source: USDA."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to check temperatures often could lead readers to open the refrigerator repeatedly, contrary to step 1. The passages recommend monitoring temperatures and keeping the doors closed as much as possible, without specifying frequent opening or a check interval.",
+          "resolution": "Corrected. Step 4 says to open as little as possible. Source: Ready.gov; FDA."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium: Temperature and time thresholds. Same decision as before: keep at 4 °C or below; discard at 4 °C or warmer for 2 hours or more.",
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
+        },
+        {
+          "text": "Step 6, both, medium: The general two-hour rule does not distinguish foods with different limits or exceptions. For example, the charts give opened mayonnaise, tartar sauce and horseradish a limit of more than eight hours above 50°F (10°C), and certain frozen vegetables a six-hour limit above 40°F (4°C).",
+          "resolution": "No change, left out on purpose. Longer limits for some foods only make the card stricter."
+        },
+        {
+          "text": "Step 6, both, 3 medium: No rule for doubt, unusual food or raw juice.",
+          "resolution": "Corrected. New step 6. Source: USDA, Unsafe Foods; CDC."
+        },
+        {
+          "text": "Step 6, both, high: The card omits FDA's instruction to thoroughly cook refrigerated or frozen meat, poultry, fish and eggs to a safe minimum internal temperature if they are eaten during the outage while still at safe storage temperatures. The warning about cooking unsafe food does not cover this separate precaution.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Food after a power cut\", which this card names, says it."
+        },
+        {
+          "text": "Step 6, both, medium: The one-hour limit appears as an exception to the room-temperature sentence, so readers could apply the preceding two-hour rule even when food is exposed to temperatures above 32°C (90°F). The shorter FDA passage directly specifies disposal after one hour above that temperature.",
+          "resolution": "No change, the card already covers this. Step 5 gives 1 hour in great heat in the same sentence."
+        },
+        {
+          "text": "Step 6, both, 1 high, 3 medium: The no-cooling rule needed both items to be absent and did not name the fridge.",
+          "resolution": "Corrected. Step 5. Source: CDC; FoodSafety.gov."
+        },
+        {
+          "text": "Step 6, 7, both, 3 low: Russian cooking word and the unclean wording.",
+          "resolution": "No change, left out on purpose. Left out for length: the cooking advice and the reason about snow are not on the card now."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "d274e034e007d4cb",
+      "findings": [
+        {
+          "text": "Card, ru, low: The Russian title omits the freezer. A reader looking for advice about a freezer may overlook this card.",
+          "resolution": "No change, left out on purpose. Renaming needs a change in another card too; open owner point."
+        },
+        {
+          "text": "Step 1, ru, low: «Открывайте реже» means to open the doors less often. It is weaker than the English instruction to open them as little as possible.",
+          "resolution": "Corrected. Russian says less often and English says as little as possible."
+        },
+        {
+          "text": "Step 1, both, low: The passages give time limits but do not explicitly instruct readers to write down when the power went off. This is a practical addition.",
+          "resolution": "No change, the source does not support this. Writing the time helps to apply the time limit and does no harm."
+        },
+        {
+          "text": "Step 3, both, low: The card instructs readers to transfer food before four hours have passed if a longer outage is possible. CDC specifies transfer at four hours, and USDA describes transfer if the outage lasts longer.",
+          "resolution": "No change, the source does not support this. An earlier transfer is the safe side."
+        },
+        {
+          "text": "Step 3, both, medium: The transfer instruction does not specify refrigerated food. Readers could unnecessarily open the freezer and move frozen food to a cooler after only four hours.",
+          "resolution": "Corrected. Step 3 does not say fridge food, so the freezer can be opened and emptied."
+        },
+        {
+          "text": "Step 3, ru, 1 high, 1 medium, 2 low: The Russian step 3 drops frozen packs, leftovers, cut produce and ice melting, and widens dairy.",
+          "resolution": "Corrected. English and Russian differ and unfrozen packs do not cool."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction gives one temperature target for all food without distinguishing the freezer from the refrigerator or cooler. Readers could mistake 4 °C for the recommended freezer temperature, which the sources give as 0 °F or below.",
+          "resolution": "No change, the source does not support this. One limit during the cut is correct for the fridge and the cool box."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not clearly say to monitor the temperature throughout the outage. A reader could interpret the instruction as a single check, particularly after moving food to a cooler.",
+          "resolution": "No change, left out on purpose. The check is left without a frequency for length, as before."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: The exact temperature and time limits differ between sources. Same decision as before; open owner point.",
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
+        },
+        {
+          "text": "Step 5, both, medium: The one-hour rule does not clearly distinguish the surrounding temperature from the food temperature. FDA specifies outdoor temperatures above 90 °F for the shortened limit on food held at room temperature, whereas the card can be read as applying it to food kept at 4 °C in a cooler during hot weather.",
+          "resolution": "No change, left out on purpose. The words about great heat mean the air around."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 2 low: The no cooling sentence of step 5 is unclear in both languages and Russian has a wrong pronoun.",
+          "resolution": "Corrected. The pronoun can mean only food that already passed the warm limit."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the instruction to cook meat, poultry, fish and eggs thoroughly to a safe internal temperature if they are still cold enough to eat during the outage. The warning about cooking unsafe food does not cover this separate precaution.",
+          "resolution": "No change, left out on purpose. Full cooking is in the power cut food card."
+        },
+        {
+          "text": "Step 6, both, medium: The card requires disposal when raw juices have actually dripped onto food. USDA also requires disposal when contamination from dripping juices is possible, even if the reader did not see it happen.",
+          "resolution": "No change, the card already covers this. Step 6 discards food that the person is not sure about."
+        },
+        {
+          "text": "Step 6, ru, medium: «Еду с каплями сока» can imply that visible droplets must still be present. The English instruction also covers food onto which juices previously dripped.",
+          "resolution": "No change, left out on purpose. The Russian wording is understood as food that juice reached."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits unusual texture as a reason to discard food. A change in texture may not be apparent from appearance or smell.",
+          "resolution": "No change, left out on purpose. Texture is in the card that the scope names."
+        },
+        {
+          "text": "Step 7, both, low: The prohibition on putting food in the snow extends to all food. USDA specifically refers to perishable food during a snowstorm.",
+          "resolution": "No change, the source does not support this. Keeping all food out of the snow is the safe side."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "08be1ab007449534",
+      "findings": [
+        {
+          "text": "Step 5, both, medium: Steps 4 and 5 give conflicting instructions at exactly 4 °C (40 °F). Readers can meet the stated cooling target continuously and still be told to discard the food after two hours. The passages themselves differ on this boundary. USDA and FoodSafety.gov differ at exactly this temperature.",
+          "resolution": "Use the FoodSafety.gov emergency rule above the chilled limit for at least the stated time. Apply the CDC rule separately to coolers and added ice. Use the CDC outage cutoff without extra cooling and the FoodSafety.gov freezer test only for freezer contents."
+        },
+        {
+          "text": "Step 6, ru, medium: “Еду с каплями сока” suggests that drops must still be visible on the food. The English instruction also covers food onto which juice previously dripped.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now covers food that juice dripped onto earlier."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, both, 9 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e0885b0f046b78fd",
+      "findings": [
+        {
+          "text": "Step 5, both, high: The four-hour discard rule depends on whether ice or gel packs are available, without stating that they must actually have kept the food cold. Readers who have unused or insufficient ice could keep food that spent four hours in an uncooled fridge.",
+          "resolution": "No change, the card already covers this. The first sentence rejects food that was warm for the time limit, with or without ice."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, both, 8 medium, 10 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e0885b0f046b78fd",
+      "findings": [
+        {
+          "text": "Step 5, 6, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "c3448a184bdf8d86",
+      "findings": [
+        {
+          "text": "Шаг 2 — высокая. USDA относит 48 и 24 часа к отдельному морозильнику. Морозильное отделение холодильника может оттаять раньше.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Шаг 3 — средняя. Перенос предписан до четырёх часов, тогда как CDC указывает перенос через четыре часа при наличии льда.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаг 4 — средняя. Пропущены термометр морозильника и ориентир 0 °F или ниже, указанные CDC и FDA.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Шаг 4 — низкая. В русской озвучке «при 4 градуса» грамматически неверно. Требуется «при четырёх градусах Цельсия».",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаг 5 — средняя. Английское «or» допускает выбрасывание при работающем дополнительном охлаждении. Русское «и» задаёт другое условие.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаг 5 — высокая. Пропущены холодильник с добавленным льдом и оттаявшие продукты. CDC требует отдельной проверки и выбрасывания в этих условиях.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Шаги 4–5 — высокая. Проверяется температура холодильника или сумки, хотя CDC требует проверять температуру самих продуктов при дополнительном охлаждении.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаги 5–6 — высокая. Не объяснён приоритет немедленного выбрасывания из сумки со льдом над общим двухчасовым правилом.",
+          "resolution": "The USDA and FDA discard checks apply before the more general exposure clock. Never keep food with suspect texture or raw drippings. An ice cooler is not proof of safe temperature."
+        },
+        {
+          "text": "Шаг 6 — средняя. Текст и озвучка соответствуют time, но foodchart включает ровно 4 °C и требует более двух часов. Различие не объяснено.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаг 7 — средняя. Пропущена необычная консистенция как самостоятельная причина выбросить продукт по CDC.",
+          "resolution": "The USDA and FDA discard checks apply before the more general exposure clock. Never keep food with suspect texture or raw drippings. An ice cooler is not proof of safe temperature."
+        },
+        {
+          "text": "Шаг 7 — средняя. USDA требует выбрасывать загрязнённые мясным соком продукты, которые не будут готовить. Это ограничение пропущено.",
+          "resolution": "The USDA and FDA discard checks apply before the more general exposure clock. Never keep food with suspect texture or raw drippings. An ice cooler is not proof of safe temperature."
+        },
+        {
+          "text": "Шаг 8 — средняя. Отрывки USDA поддерживают предварительное замораживание воды, но не содержат запрета снега или инструкции замораживать воду снаружи.",
+          "resolution": "USDA emergency food guidance distinguishes freezing water in containers outdoors from storing food directly in snow, which does not ensure a safe temperature."
+        },
+        {
+          "text": "Шаг 9 — высокая. Пропущено требование Broome County оставить вентиляционные отверстия открытыми для выхода газа от сухого льда.",
+          "resolution": "The dry ice step combines the county ventilation and pressure precautions with Ready.gov food storage. Use dry insulated gloves or tongs. No bare skin or direct food contact."
+        },
+        {
+          "text": "Шаг 9 — средняя. Ready.gov требует сухих плотных перчаток. Указана только теплоизоляция, без требования сухости.",
+          "resolution": "The dry ice step combines the county ventilation and pressure precautions with Ready.gov food storage. Use dry insulated gloves or tongs. No bare skin or direct food contact."
+        },
+        {
+          "text": "Шаг 10 — высокая. «Проверьте» не задаёт действия. Ready.gov требует уточнить допустимое время хранения и получить рекомендации по жизненно важным лекарствам.",
+          "resolution": "The last step links to the separate medicine guide. It gives the label rule, replacement action and urgent exception. The food clock never decides medicine safety."
+        },
+        {
+          "text": "Шаг 10 — высокая. Пропущены правило Ready.gov при отключении дольше суток, исключение по маркировке и срочное обращение за заменой.",
+          "resolution": "The last step links to the separate medicine guide. It gives the label rule, replacement action and urgent exception. The food clock never decides medicine safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "ef7199c1e27c706b",
+      "findings": [
+        {
+          "text": "Step 2 (foodfsis): The 48-hour and 24-hour estimates omit that a refrigerator's freezer compartment may lose cold sooner than a standalone freezer.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Step 4 (foodafter, foodpower): Freezer monitoring omits the appliance thermometer and target of 0°F or below.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Step 5, text and speech (foodafter): The ice-cooled storage branch omits thawed food and refrigerators with added ice.",
+          "resolution": "Step five and its spoken variant now include thawed food and the fridge with added ice. Step nine requires open vents. See foodafter and ice."
+        },
+        {
+          "text": "Step 6, text and speech (foodchart, time): The threshold follows time but conflicts with foodchart for food held exactly at 4°C beyond two hours.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Step 8 (foodfsis): The supplied extract does not establish outdoor snow storage restrictions or the outdoor ice-making procedure.",
+          "resolution": "USDA emergency food guidance distinguishes freezing water in containers outdoors from storing food directly in snow, which does not ensure a safe temperature."
+        },
+        {
+          "text": "Step 9 (ice): Room ventilation alone is insufficient. The source also requires leaving air vents open so dry-ice gas can escape.",
+          "resolution": "Step five and its spoken variant now include thawed food and the fridge with added ice. Step nine requires open vents. See foodafter and ice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "8f9c3c62510dec68",
+      "findings": [
+        {
+          "text": "Step 2 (foodfsis): The 48-hour and 24-hour estimates omit the warning that refrigerator freezer compartments may keep food frozen for less time.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Step 4 (foodafter, foodpower): Omits monitoring the freezer with an appliance thermometer, which supports safe decisions when power returns.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Step 7 (foodafter): Omits unusual texture as an independent reason to discard food, even when appearance and smell remain normal.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Step 8 (foodfsis): The supplied extracts do not establish the snow-storage prohibition or the recommendation to freeze water outdoors. Evidence is missing.",
+          "resolution": "USDA emergency food guidance distinguishes freezing water in containers outdoors from storing food directly in snow, which does not ensure a safe temperature."
+        },
+        {
+          "text": "Step 9 (foodstock): The glove instruction omits keeping protective gloves dry when handling dry ice.",
+          "resolution": "The dry ice step combines the county ventilation and pressure precautions with Ready.gov food storage. Use dry insulated gloves or tongs. No bare skin or direct food contact."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "cef7a79d36136b6a",
+      "findings": [
+        {
+          "text": "Omission: no step says what to do with freezer food once it thaws or 24/48 hours pass; foodafter does.",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Missing evidence, step 8: snow warning and outdoor ice-making are absent from the supplied foodfsis passage.",
+          "resolution": "USDA emergency food guidance distinguishes freezing water in containers outdoors from storing food directly in snow, which does not ensure a safe temperature."
+        },
+        {
+          "text": "Weak support, step 9: dry insulated gloves and food-contact ban lack cited text; uncited foodstock supports them.",
+          "resolution": "The dry ice step combines the county ventilation and pressure precautions with Ready.gov food storage. Use dry insulated gloves or tongs. No bare skin or direct food contact."
+        },
+        {
+          "text": "Source dates: ice and time list published 2026-12-29; supplied passages say 10.0 and 3.3 years ago.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "cef7a79d36136b6a",
+      "findings": [
+        {
+          "text": "Step 3: Specify refrigerated perishables. Moving frozen food into an ordinary ice cooler can accelerate thawing (foodafter).",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Steps 2–4: Freezer thermometer instructions omit the recommended 0°F or lower operating temperature (foodpower, foodafter).",
+          "resolution": "The CDC and USDA estimates apply to a closed freezer and depend on fullness. Keep frozen food separate from the chilled-food transfer. On restoration check each package for crystals or at most 4 °C before refreezing. The chart excludes ice cream and frozen yoghurt."
+        },
+        {
+          "text": "Step 8: Supplied foodfsis excerpts do not establish the snow-storage prohibition or outdoor water-freezing procedure.",
+          "resolution": "USDA emergency food guidance distinguishes freezing water in containers outdoors from storing food directly in snow, which does not ensure a safe temperature."
+        },
+        {
+          "text": "Step 9: Russian prohibits placing dry ice on food but leaves other direct contact unaddressed (ice, foodstock).",
+          "resolution": "The dry ice step combines the county ventilation and pressure precautions with Ready.gov food storage. Use dry insulated gloves or tongs. No bare skin or direct food contact."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3936e5545723e4bd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3936e5545723e4bd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "76bb1a8830eed908",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "76bb1a8830eed908",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -237,36 +716,6 @@
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
       "version": 1,
-      "date": "2026-12-28",
-      "content": "e0885b0f046b78fd",
-      "findings": [
-        {
-          "text": "Step 5, both, high: The four-hour discard rule depends on whether ice or gel packs are available, without stating that they must actually have kept the food cold. Readers who have unused or insufficient ice could keep food that spent four hours in an uncooled fridge.",
-          "resolution": "No change, the card already covers this. The first sentence rejects food that was warm for the time limit, with or without ice."
-        },
-        {
-          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, both, 8 medium, 10 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
-          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
-        }
-      ]
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-sonnet-5-6",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "e0885b0f046b78fd",
-      "findings": [
-        {
-          "text": "Step 5, 6, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
-          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
       "date": "2026-12-29",
       "content": "f7b04671c3866f54",
       "findings": [
@@ -319,6 +768,38 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "a22daf276aab733f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dd6e3c085bb145b5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dd6e3c085bb145b5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fd616f836a703226",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fd616f836a703226",
       "findings": []
     }
   ],

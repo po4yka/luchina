@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "fridge-without-power",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "refrigerator",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cdc": {
       "title": "Keep Food Safe After a Disaster or Emergency",
@@ -51,6 +51,42 @@
       "region": "US",
       "published": "2026-08-12",
       "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "ice": {
+      "title": "Do not be left in the dark",
+      "publisher": "Broome County",
+      "region": "US",
+      "url": "https://broomecountyny.gov/wp-content/uploads/dept/e911/pdfs/flood_power_outages.pdf",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "dryice": {
+      "title": "Primer on Safe Handling of Dry Ice",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/sites/default/files/publications/Insights_Primer_on_Safe_Handling_of_Dry_Ice.pdf#page=1",
+      "region": "US",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "winter": {
+      "title": "Food Safety During a Power Outage",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/emergencies/be-prepared-be-safe/power-outages/food-safety",
+      "region": "US",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "drugs": {
+      "title": "Refrigerated Drugs",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/natural-disasters/psa-toolkit/refrigerated-drugs.html",
+      "region": "US",
+      "published": "2024-05-15",
+      "checked": "2026-12-30",
       "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
@@ -107,6 +143,10 @@
           "source": "fda",
           "passage": "When the Power Goes Out"
         }
+      ],
+      "links": [
+        "cold-medicines",
+        "insulin-outage"
       ]
     },
     {
@@ -229,6 +269,50 @@
       "links": [
         "infant-feeding",
         "medical-devices-without-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not store food outdoors, even in snow. The temperature can change and animals can contaminate food.",
+        "ru": "Не храните еду на улице даже в снегу. Температура меняется, а животные могут загрязнить еду."
+      },
+      "support": [
+        {
+          "source": "winter",
+          "passage": "Storing food outside during winter"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use dry ice only with good ventilation. Never seal the container. Use dry insulated gloves or tongs. Do not touch it with bare hands or let it touch food.",
+        "ru": "Используйте сухой лёд только при хорошей вентиляции. Не закрывайте ёмкость герметично. Нужны сухие теплоизолирующие перчатки или щипцы. Не касайтесь льда голыми руками. Не допускайте контакта сухого льда с продуктами."
+      },
+      "support": [
+        {
+          "source": "ice",
+          "passage": "Handling dry ice, page 18"
+        },
+        {
+          "source": "dryice",
+          "passage": "Dry ice handling guidance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check refrigerated medicines separately.",
+        "ru": "Отдельно проверьте лекарства из холодильника."
+      },
+      "support": [
+        {
+          "source": "drugs",
+          "passage": "Refrigerated drugs during a power outage"
+        }
+      ],
+      "links": [
+        "cold-medicines",
+        "insulin-outage"
       ]
     }
   ]

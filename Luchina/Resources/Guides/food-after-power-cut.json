@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "food-after-power-cut",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "fork.knife",
@@ -128,8 +128,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number now for suspected botulism, double or blurred vision, drooping eyelids, trouble moving the eyes, speaking, swallowing or breathing, muscle weakness, paralysis or a limp child. Do not drive yourself.",
-        "ru": "При подозрении на ботулизм, двоении или тумане в глазах, опущении век, нарушении движения глаз, речи, глотания или дыхания, мышечной слабости, параличе или если ребёнок обмяк, сразу вызывайте экстренную службу. Не садитесь за руль сами."
+        "en": "Call the emergency number now for suspected botulism, double or blurred vision, drooping eyelids, trouble moving the eyes, speaking, swallowing or breathing, muscle weakness, paralysis or a limp child. Do not drive yourself. If a baby has a weak or changed cry, feeds poorly or is unusually sleepy, suspect botulism and call now. Do not wait for other signs.",
+        "ru": "При подозрении на ботулизм, двоении или тумане в глазах, опущении век, нарушении движения глаз, речи, глотания или дыхания, мышечной слабости, параличе или если ребёнок обмяк, сразу вызывайте экстренную службу. Не садитесь за руль сами. Если младенец слабо или иначе плачет, плохо ест или необычно сонлив, возможен ботулизм. Сразу вызывайте экстренную службу. Не ждите других признаков."
       },
       "support": [
         {
@@ -139,6 +139,10 @@
         {
           "source": "sym",
           "passage": "When to seek emergency help"
+        },
+        {
+          "source": "nhsbot",
+          "passage": "Symptoms in babies and young children"
         }
       ],
       "links": [
@@ -318,7 +322,8 @@
       ],
       "links": [
         "food-poisoning",
-        "botulism"
+        "botulism",
+        "dehydration"
       ]
     }
   ]
