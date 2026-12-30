@@ -58,6 +58,7 @@ struct GuideSearch: Sendable {
         guides[hidden.contains(id) ? SearchTerms.call : id]
     }
     private let phrases: PhraseIndex?
+    static let digitalSimilarity: Float = 0.75
     private let hasDigitalGuides: Bool
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
@@ -187,7 +188,7 @@ struct GuideSearch: Sendable {
         // A partial match cannot replace an emergency, a hidden guide or a more specific title.
         guard hasDigitalGuides, key.contains(" "), ordinary.first?.urgency != .immediate,
               !tellsDanger(text: text, language: language),
-              let best = phrases?.find(text: text, ordinary: []).first, best.score >= 0.75,
+              let best = phrases?.find(text: text, ordinary: []).first, best.score >= Self.digitalSimilarity,
               !best.danger, let guide = guides[best.id], guide.digitalSection != nil,
               ordinary.first.map({ Self.key($0.title) }) != key else { return ordinary }
         return [guide] + ordinary.filter { $0.id != best.id }

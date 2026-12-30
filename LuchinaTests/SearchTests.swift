@@ -54,7 +54,8 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         for id in DigitalSection.sections.keys {
             let guide = try #require(complete.guides.first { $0.id == id })
             let words = SearchTerms.bundled[id]?[language.rawValue]
-            let title = Guide(guide, language).title
+            let title = Guide(guide, app(language).guides.language).title
+            #expect(!title.isEmpty)
             #expect(search.find(title).first?.id == id)
             let text = words?.names ?? words?.terms ?? title
             let results = search.find(text).prefix(3).map(\.id)

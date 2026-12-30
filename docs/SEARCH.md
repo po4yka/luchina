@@ -22,7 +22,7 @@ In a region with verified numbers, the terms of all urgent subjects also belong 
 
 For a complete English or Russian example from a digital guide, the search ignores punctuation, case and the Russian spelling difference between е and ё.
 Search and Answers use the same complete examples and visible titles.
-For a digital guide, Answers needs a certain subject and a close match before it can show a passage.
+For a digital guide, Answers requires a score of at least 0.75 for a regular link and also a certain subject for a passage. Emergency results use their own rules.
 It opens the first step with its safety conditions. An unrelated question that includes "phone" must not select a surveillance warning.
 A hidden immediate example gives only the available emergency call. A hidden title cannot become a link.
 For a longer or different multiword query, a digital phrase needs a similarity of at least 0.75 to move to the front.

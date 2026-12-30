@@ -55,6 +55,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let hidden = try await ask(question, books: [], library: appGuides)
         #expect(hidden.guides.isEmpty && hidden.passages.isEmpty)
         let unrelated = try await ask("What is the phone number of the baker?", books: [])
+        #expect(!unrelated.guides.contains { $0.digitalSection != nil })
         for passage in unrelated.passages {
             if case let .step(card, _) = passage.target { #expect(card.digitalSection == nil) }
         }

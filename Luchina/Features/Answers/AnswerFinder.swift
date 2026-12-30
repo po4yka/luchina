@@ -117,9 +117,12 @@ final class AnswerFinder {
             // For an urgent question, a guide about another subject is wrong.
             let danger = near.filter { $0.isDanger && $0.guide.id != urgent?.id && $0.guide.id != SearchTerms.call && (!isUrgent || $0.score >= Self.nearGuide || certain.contains($0.guide.id)) }
                 .prefix(2).map(\.guide)
+            // Shared words such as “phone number” can select a digital subject without a matching situation.
+            // Keep emergency results above independent of this check.
+            let relevant = near.filter { $0.guide.digitalSection == nil || $0.score >= GuideSearch.digitalSimilarity }
             let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
-                                guides: Array(near.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
-            let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
+                                guides: Array(relevant.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
+            let best = relevant.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
             // A word in a surveillance warning is not a reason to show that warning for an unrelated question.
             let candidates = Guide.catalog(app, library: library).filter { $0.digitalSection == nil || $0.id == best }
             return (result, Self.steps(candidates, app), certain, best)
