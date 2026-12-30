@@ -236,7 +236,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
                 Issue.record("The family meeting guide is missing")
                 continue
             }
-            #expect(guide.id == "meeting-point")
+            #expect(guide.id == "meeting-point", "\(query) → \(guide.id)")
         }
         let search = GuideSearch(english, library: everyGuide)
         #expect(search.near("Our family got split up during the evacuation").first?.guide.id == "family-separated")
