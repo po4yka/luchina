@@ -29,7 +29,7 @@ National alternatives, text access and separately coded territories require indi
 | AM | Armenia | 112 for the Ministry of Internal Affairs emergency center. No claim about specific medical dispatch. | [Ministry of Internal Affairs](https://mia.gov.am/en/emergency-call-management) |
 | AZ | Azerbaijan | 112 for emergency rescue. The source lists Azercell, Bakcell and Nar Mobile. It lists Baku, Sumgayit and Absheron for landlines. | [Ministry of Emergency Situations](https://fhn.gov.az/en/contacts/telephone-service-112) |
 | BY | Belarus | Fire 101, police 102, ambulance 103. Verify against a national service before release. | [UK Foreign, Commonwealth & Development Office](https://www.gov.uk/foreign-travel-advice/belarus/getting-help) |
-| GE | Georgia | 112 for police, rescue and ambulance. Mobile calls require coverage. Describe the event and answer questions. | [112 Georgia](https://112.gov.ge/?lang=en&page_id=1715) |
+| GE | Georgia | 112 for police, rescue and ambulance. Mobile calls require coverage. Describe the event and answer questions. [112Georgia](https://112.gov.ge/?lang=en&page_id=22696) supports chat, a silent alarm with GPS and video calls for deaf and hard of hearing people. | [112 Georgia](https://112.gov.ge/?lang=en&page_id=1715) |
 | KZ | Kazakhstan | Emergency 112, fire 101, police 102, ambulance 103. | [Civil Aviation Administration](https://caa.gov.kz/ru/tiaca) |
 | KG | Kyrgyzstan | 112 for emergency services. | [Ministry of Emergency Situations](https://www.mchs.gov.kg/ky/news/112-kyzmaty-sizdi-zhana-zhakyndarynyzdy-saktait/img/) |
 | MD | Moldova | 112 for the national emergency call service. | [National 112 service](https://papyrus.112.md/docs/Portal_ghidul_utilizatorului.pdf#page=3) |
@@ -61,7 +61,7 @@ A guide shows the helplines of the selected region that name this guide. The lin
 | AM | 099 887808 | People who face domestic violence and need shelter | [Women’s Support Center](https://womensupportcenter.com/contact-us/): 24 hours for shelter protection. A non-governmental organization with a mobile number. The screen says so. The [ministry](https://welfare.gov.am/en/support-center-services-for-survivors-of-domestic-and-family-violence-1) lists the same number for Yerevan and other numbers for the provinces. |
 | AZ | 152 | People affected by human trafficking | [Ministry of Internal Affairs](https://mia.gov.az/en/menu/153/). The page gives no hours. |
 | AZ | 116 111 | Women and girls who face violence | [State Committee for Family, Women and Children Affairs](https://www.family.gov.az/en/post/3126/24-saat-fealiyyet-gosterecek-qadin-destek-xetti-xidmeti-yaradilib): 24 hours, shared with the line for children. [Azercell](https://azercell.com/en/about-us/press-releases/news/qadin-destk-xettine-zenglerin-sayi-iki-defe-artib.html) confirms it in 2026. Calls are free only for its subscribers. |
-| GE | 116 006 | Violence against women and domestic violence | [112 Georgia](https://112.gov.ge/?page_id=7650&lang=en): 24 hours, free, anonymous. Georgian, English, Russian, Azerbaijani, Turkish, Armenian, Arabic and Persian. The page does not name human trafficking. [UK travel advice](https://www.gov.uk/guidance/information-for-uk-nationals-affected-by-domestic-abuse-in-georgia) also names sexual violence. |
+| GE | 116 006 | Violence against women, domestic violence and human trafficking | [112 Georgia](https://112.gov.ge/?page_id=7650&lang=en): 24 hours, free, anonymous. Georgian, English, Russian, Azerbaijani, Turkish, Armenian, Arabic and Persian. The [operator](https://atipfund.moh.gov.ge/eng/list/show/482-116-006) and its [trafficking leaflet](https://atipfund.moh.gov.ge/res/docs/one-pager-trefikingi-eng.pdf) confirm this service for human trafficking. The [Georgian ministry page](https://mia.police.ge/ge/projects/adamianit-vachroba) also lists it. The English ministry page gives a different number. Use the number from the operator. [UK travel advice](https://www.gov.uk/guidance/information-for-uk-nationals-affected-by-domestic-abuse-in-georgia) also names sexual violence. |
 | KG | 5200 | Domestic violence | [Ministry of Labour, Social Security and Migration](https://mlsp.gov.kg/ru/2026/12/01/v-bishkeke-obsudili-rol-smi-v-protivodejstvii-gendernomu-nasiliyu/): free and confidential. The page gives no hours. The [half-year report](https://mlsp.gov.kg/ru/2026/07/27/bolee-34-tysyachi-obrashhenij-po-voprosam-nasiliya-postupilo-na-telefon-doveriya-5200-s-nachala-goda/) also counts calls about stalking. |
 | KZ | 111 | Family matters, and the rights of women and children | [Government portal](https://www.gov.kz/situations/677/1457?lang=ru): 24 hours, in Kazakh and Russian. |
 | MD | 0 8008 8008 | Domestic violence, and violence against women and girls | [National agency against violence](https://anpcv.gov.md/en/asistenta.html): free, 24 hours. The specialized service covers domestic and sexual violence. |
@@ -115,9 +115,23 @@ Belarus, Tajikistan and Turkmenistan have no line. Do not add these numbers with
 - **Turkmenistan, +993 12 229389** — [UK advice](https://www.gov.uk/guidance/turkmenistan-information-for-victims-of-rape-and-sexual-assault) lists it without hours. The only hours, Monday to Friday, are from a [UNFPA text of 2022](https://turkmenistan.unfpa.org/en/news/ngo-keyik-okara-bring-critical-relief-women-amid-domestic-violence).
 - **Azerbaijan, 860** — it needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022.
 
-A line names a guide only if a source confirms help in that case. Guides about kidnapping for ransom, a street attack, strangulation, a spiked drink or a safer meeting have no line.
+For violence guides, show the documented audience with each line. A domestic violence service applies when the event involves violence at home or in a relationship. A support line cannot replace medical care after neck pressure, blocked breathing, suspected spiking or sexual assault. The child guides use lines for children, families, domestic violence or violence in general. Never substitute a missing-child line. A country without an applicable line shows the absence of a verified service.
 
 To add a line, record it here and in `HELPLINES` in `scripts/verify-regions.py`.
+
+## Help without speaking
+
+The data in `Regions.json` use an exact country code, even for countries with a shared emergency profile. The app shows the text in the guide language, with a country label in the interface language. It does not send a message, open an app, request location or promise a response. The instructions are available offline. The services and source links can require connectivity. A region without a record shows that the app has no verified text service there.
+
+| Region | Type | Scope and source |
+| --- | --- | --- |
+| GE | Emergency | [112Georgia](https://112.gov.ge/?lang=en&page_id=22696) has Chat. GPS can send the location, including by SMS when mobile data runs out. SOS requires GPS and dispatches police. |
+| FR | Emergency | [Urgence 114 eligibility](https://info.urgence114.fr/faqia/) covers a real inability to speak safely. SMS is a last resort. The [instructions](https://info.urgence114.fr/mode-emploi/) specify the address and the retry after one minute without a reply. |
+| ES | Support | The [Ministry of Equality](https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/) offers the 016 online chat for women who face violence. Some phones omit a call to this line from their history. |
+| IT | Support | The [1522 app](https://www.1522.eu/per-te/app.html) has a chat for women who face violence or stalking. |
+| DE | Support | [Hilfetelefon Gewalt gegen Frauen](https://www.hilfetelefon.de/das-hilfetelefon/angebot-im-ueberblick/) offers online counselling. |
+
+On 2026-12-29, OpenAI gpt-6.3-astra and NVIDIA Nemotron 3.5 Super VL checked the five records in English and Russian against the source passages. After the first checks, the text gives the SMS location risk in Georgia, the address and retry procedure in France, and links to both French sources. The violence guides show only the conditional call-history warning. Quick close cannot erase external records. Both models checked the revised records. This was a model review. No one placed a call or sent a message.
 
 ## Review before distribution
 

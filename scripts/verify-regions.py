@@ -43,7 +43,7 @@ HELPLINES = {
     "SI": {"080 11 55": ["women"]},
     "ES": {"016": ["women"]},
     "SE": {"116 016": ["women"]},
-    "GE": {"116 006": ["domesticViolence", "women"]},
+    "GE": {"116 006": ["domesticViolence", "women", "trafficking"]},
     "RU": {"8 800 7000 600": ["women"], "8 800 2000 122": ["children"]},
     "AM": {"099 887808": ["shelter"]},
     "AZ": {"152": ["trafficking"], "116 111": ["women"]},
@@ -53,8 +53,12 @@ HELPLINES = {
     "UA": {"1547": ["domesticViolence", "trafficking"]},
     "MD": {"0 8008 8008": ["domesticViolence", "women"], "116 111": ["children"], "0 800 77777": ["trafficking"]},
 }
-HELPLINE_GUIDES = {"missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
-                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance"}
+HELPLINE_GUIDES = {"child-abducted", "family-abduction", "sexual-exploitation", "forced-crime",
+                   "missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
+                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance",
+                   "after-leaving-abuse", "staying-safe-at-home", "financial-abuse", "caregiver-abuse", "partner-stalking",
+                   "after-violence-support", "sexual-coercion", "reproductive-coercion", "after-strangulation", "spiked-drink",
+                   "assault-medical-follow-up", "unsafe-at-home-child", "child-discloses-abuse", "cannot-call-safely"}
 
 
 def require(condition, message):
@@ -80,12 +84,36 @@ def check_regions(catalog):
     date.fromisoformat(catalog["checked"])
     expected = {"001": "world", **dict.fromkeys(EU, "eu"), **{c: c for c in OTHER}}
     require(catalog["countries"] == expected, "Update the reviewed country mapping")
+    channels = catalog["nonVoice"]
+    reviewed_channels = {
+        "GE": ("emergency", "112.gov.ge", {"112"}), "FR": ("emergency", "info.urgence114.fr", {"114"}),
+        "ES": ("support", "violenciagenero.igualdad.gob.es", {"016"}), "IT": ("support", "www.1522.eu", {"1522"}),
+        "DE": ("support", "www.hilfetelefon.de", set()),
+    }
+    require(set(channels) == set(reviewed_channels), "Review the text services for each country")
+    for code, (kind, host, digits) in reviewed_channels.items():
+        service = channels[code]
+        url = urlsplit(service["source"])
+        require(url.scheme == "https" and url.hostname == host and service["kind"] == kind, f"{code} text service changed")
+        instructions = "https://info.urgence114.fr/mode-emploi/" if code == "FR" else None
+        require(service.get("instructions") == instructions, f"{code} text instructions changed")
+        date.fromisoformat(service["checked"])
+        require(set(service["text"]) == GUIDES and all(t.strip() and set(re.findall(r"\d+", t)) == digits
+                for t in service["text"].values()), f"{code} text service needs the reviewed numbers in each language")
     profiles = catalog["profiles"]
     require(set(profiles) == set(expected.values()), "Missing or unused regional profile")
     require(profiles["world"] == {"contacts": []}, "Worldwide must have no call target")
     for code, profile in profiles.items():
         if code == "world":
             continue
+        if code == "GE":
+            help_text = profile["silentHelp"]
+            require(set(help_text["text"]) == GUIDES and all(t.strip() for t in help_text["text"].values()),
+                    "GE needs both translations of the emergency app instructions")
+            require(urlsplit(help_text["source"]).hostname == "112.gov.ge", "Check the emergency app source")
+            date.fromisoformat(help_text["checked"])
+        else:
+            require("silentHelp" not in profile, "Check local emergency app instructions before adding a region")
         # Each check sends one request to each site, so keep the number small.
         probes = profile["probes"]
         require(1 <= len(set(probes)) == len(probes) <= 2, f"{code} needs one or two different sites")

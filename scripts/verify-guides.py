@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
-VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
+VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
          "day", "week", "month", "celsius", "fahrenheit", "foot", "yard", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
@@ -262,7 +262,7 @@ def check_guide(guide, stem, resources=RESOURCES):
             require(set(item) == {"source", "passage"} and item["passage"].strip() and item["source"] in guide["sources"],
                     f"{name} has a wrong source passage")
             cited.add(item["source"])
-        for field, units in {"timer": {"second", "minute"}, "rhythm": {"per-minute"}}.items():
+        for field, units in {"timer": {"second", "minute", "hour"}, "rhythm": {"per-minute"}}.items():
             if field in step:
                 require(guide["values"].get(step[field], {}).get("unit") in units, f"{name} has a wrong {field}")
         if image := step.get("illustration"):

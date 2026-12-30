@@ -1,0 +1,81 @@
+{
+  "content": "dea1813b95c6c273",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4473cc8b810939dc",
+      "findings": [
+        {
+          "text": "Step 2, both languages restrict immediate transport to an emergency department to cases where calling is impossible, whereas NHS urgent and self present assisted transport as an equally available emergency option.",
+          "resolution": "Step 2 now gives immediate assisted transport as an alternative, as in NHS Help for suicidal thoughts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee467f4d94cefe6d",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee467f4d94cefe6d",
+      "findings": [
+        {
+          "text": "Step 2 omits the NHS urgent guidance to bring any medicines you take with you when going to an emergency department, which is important after an overdose or for urgent assessment.",
+          "resolution": "Step 2 now includes the medicines instruction in NHS Immediate action required."
+        },
+        {
+          "text": "Step 4 omits recommending a crisis or suicide helpline (without needing a national number) even though NHS self and WHO who both highlight it, and the Russian phrasing «Если вам помогает кризисная служба» is an awkward rendering of NHS self's «if you have» a mental health crisis team.",
+          "resolution": "Step 4 names a crisis line as an additional option and clarifies existing crisis team support in both languages, as in NHS Help for suicidal thoughts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "28539f10f81cccdb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a40143bb414f44a3",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU) omits feeling unable to keep yourself safe as an independent reason to seek emergency help immediately, as specified in NHS urgent, “Immediate action required”.",
+          "resolution": "Added inability to stay safe to the first emergency instruction, as in NHS Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dea1813b95c6c273",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dea1813b95c6c273",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

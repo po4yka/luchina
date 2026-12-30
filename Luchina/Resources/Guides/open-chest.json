@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "id": "open-chest",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "chest": {
+      "title": "Chest Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Open chest wound",
+    "ru": "Проникающее ранение груди"
+  },
+  "scope": {
+    "en": "For a puncture, stab or gunshot wound to the chest.",
+    "ru": "При проколе, ножевом или огнестрельном ранении грудной клетки."
+  },
+  "terms": {
+    "en": "penetrating chest gunshot stab sucking air hole",
+    "ru": "рана груди прострел пуля нож дырка свист воздух грудная клетка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Leave the opening uncovered so air can pass. Do not seal it with plastic or a dressing. Do not pull out a stuck object.",
+        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Оставьте отверстие открытым для прохода воздуха. Не закрывайте его плёнкой или повязкой. Не вынимайте застрявший предмет."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "chest",
+          "passage": "Emergency Steps"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Control local bleeding if needed. Press only where blood escapes. Do not block the opening, remove or press on any stuck object.",
+        "ru": "При необходимости прижмите только кровоточащий участок. Не закрывайте отверстие. Не вытаскивайте застрявший предмет и не давите на него."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "What to do if the wound is bleeding a lot"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report sucking sounds, worse breathing, uneven chest movement, blue or grey skin or coughing blood. If head, neck or back injury is possible, move only for safety, CPR or bleeding control.",
+        "ru": "Сообщите оператору о звуке всасывания воздуха, ухудшении дыхания, неравномерном движении груди, синюшности, серой коже или крови при кашле. При возможной травме головы, шеи или спины перемещайте только ради безопасности, СЛР или остановки крови."
+      },
+      "support": [
+        {
+          "source": "chest",
+          "passage": "Emergency Steps and General Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
+        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+      },
+      "support": [
+        {
+          "source": "shock",
+          "passage": "Giving First Aid Care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "id": "frightened-child",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "child": {
+      "title": "How to support your child during conflict and crisis situations",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/parenting/emergencies/how-support-your-child-during-conflict-and-crisis-situations",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pfa": {
+      "title": "Psychological first aid: Guide for field workers",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789241548205",
+      "region": "001",
+      "published": "2011-10-02",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kids": {
+      "title": "Helping Children Cope with a Disaster",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/helping-children-cope.html",
+      "region": "US",
+      "published": "2026-01-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "talk": {
+      "title": "How to talk to your children about conflict and war",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/parenting/child-care/how-talk-your-children-about-conflict-and-war",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "low": {
+      "amount": 2,
+      "unit": "count",
+      "source": "kids",
+      "quote": "for more than two to four weeks after the disaster"
+    },
+    "high": {
+      "amount": 4,
+      "unit": "count",
+      "source": "kids",
+      "quote": "for more than two to four weeks after the disaster"
+    }
+  },
+  "title": {
+    "en": "Comfort a frightened child",
+    "ru": "Ребёнок сильно испугался"
+  },
+  "scope": {
+    "en": "For a parent or caregiver with a frightened child during a crisis.",
+    "ru": "Для родителя или другого взрослого, который заботится об испуганном ребёнке во время кризиса."
+  },
+  "terms": {
+    "en": "child frightened scared afraid crying disaster",
+    "ru": "ребёнок испугался боится плачет страх напуган"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to safety together if you can. Tell the child what you are doing next in simple words, such as “We are going together to a safer place.”",
+        "ru": "Если можете, вместе перейдите в безопасное место. Простыми словами скажите ребёнку, что будете делать дальше. Например, можно сказать так: «Мы вместе пойдём туда, где безопаснее»."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "We had to leave our home. How can I explain this to my child?"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, slow your own breathing. Invite the child to breathe slowly with you. You can make it a game with a young child.",
+        "ru": "Когда будете в безопасности, замедлите дыхание. Предложите ребёнку подышать медленно вместе с вами. С малышом можно сделать из этого игру."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "What are some ways to calm myself and my children?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask what scares them. Listen and take their fear seriously. Give them time if they do not want to talk.",
+        "ru": "Спросите, что пугает ребёнка. Выслушайте и отнеситесь к страху серьёзно. Если ребёнок не хочет говорить, дайте ему время."
+      },
+      "support": [
+        {
+          "source": "kids",
+          "passage": "Asking how they feel"
+        },
+        {
+          "source": "talk",
+          "passage": "Find out what they know and how they feel"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.1 Good communication"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Limit upsetting news. Bring back a familiar routine, such as eating together or going to bed at the usual time.",
+        "ru": "Ограничьте просмотр тревожных новостей. Верните привычное занятие, например совместный ужин или укладывание спать в обычное время."
+      },
+      "support": [
+        {
+          "source": "kids",
+          "passage": "Being mindful of what they see and Recreating normal routines"
+        },
+        {
+          "source": "child",
+          "passage": "What are some ways to calm myself and my children?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Consider talking to a paediatrician or child psychologist if things get worse, anxiety, fear, sadness or anger last more than {low} to {high} weeks after the disaster, or problems with behaviour in childcare, schoolwork or relationships persist.",
+        "ru": "Стоит поговорить с педиатром или детским психологом, если ребёнку становится хуже, тревога, страх, грусть или гнев сохраняются дольше {low}–{high} недель после бедствия либо надолго возникли трудности с поведением в детском саду, учёбой или общением."
+      },
+      "support": [
+        {
+          "source": "kids",
+          "passage": "Get help from a professional"
+        }
+      ]
+    }
+  ]
+}

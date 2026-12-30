@@ -6,6 +6,16 @@ struct RegionalCatalog: Decodable {
     let checked: String
     let countries: [String: String]
     let profiles: [String: RegionalResources]
+    let nonVoice: [String: TextService]?
+
+    struct TextService: Decodable {
+        enum Kind: String, Decodable { case emergency, support }
+        let kind: Kind
+        let instructions: URL?
+        let source: URL
+        let checked: String
+        let text: [String: String]
+    }
 
     static let bundled: RegionalCatalog? = {
         guard let url = Bundle.main.url(forResource: "Regions", withExtension: "json"),
@@ -16,11 +26,17 @@ struct RegionalCatalog: Decodable {
     static func load(_ data: Data) throws -> Self {
         let catalog = try JSONDecoder().decode(Self.self, from: data)
         guard catalog.version == 1, !catalog.checked.isEmpty,
+              (catalog.nonVoice ?? [:]).allSatisfy({ code, service in
+                  code != "001" && catalog.countries[code] != nil && service.source.scheme == "https"
+                      && service.source.host != nil && !service.checked.isEmpty
+                      && (service.instructions.map { $0.scheme == "https" && $0.host == service.source.host } ?? true)
+                      && AppLanguage.guideLanguages.allSatisfy { service.text[$0.rawValue]?.trimmed.isEmpty == false }
+              }),
               catalog.countries["001"] == "world",
               catalog.profiles["world"]?.contacts.isEmpty == true,
               Set(catalog.countries.values) == Set(catalog.profiles.keys),
               catalog.profiles.allSatisfy({ key, profile in
-                  profile.valid && (key == "world" || !profile.contacts.isEmpty)
+                  (profile.silentHelp == nil || key == "GE") && profile.valid && (key == "world" || !profile.contacts.isEmpty)
                       && (profile.helplines ?? []).allSatisfy { $0.countries?.allSatisfy { catalog.countries[$0] == key } ?? true }
               })
         else { throw CocoaError(.fileReadCorruptFile) }
@@ -142,6 +158,14 @@ struct RegionalResources: Decodable {
     let probes: [String]?
     var helplines: [Helpline]?
 
+    struct SilentHelp: Decodable {
+        let source: URL
+        let checked: String
+        let text: [String: String]
+    }
+
+    var silentHelp: SilentHelp?
+
     static let general = Self(contacts: [], emergencySource: nil, instructions: nil, probes: nil, helplines: nil)
 
     func helplines(for guide: String) -> [Helpline] {
@@ -156,6 +180,10 @@ struct RegionalResources: Decodable {
         guard Set(hosts).count == hosts.count, hosts.count <= 4,
               hosts.allSatisfy({ $0.wholeMatch(of: /[a-z0-9-]+(\.[a-z0-9-]+)+/) != nil }) else { return false }
         if contacts.isEmpty { return emergencySource == nil && instructions == nil && helplines == nil }
+        if let help = silentHelp {
+            guard help.source.scheme == "https", help.source.host == "112.gov.ge", !help.checked.isEmpty,
+                  AppLanguage.guideLanguages.allSatisfy({ help.text[$0.rawValue]?.trimmed.isEmpty == false }) else { return false }
+        }
         let lines = helplines ?? []
         // A number can occur again in another country, but not twice in one country.
         let targets = lines.flatMap { line in (line.countries ?? [""]).map { line.digits + $0 } }

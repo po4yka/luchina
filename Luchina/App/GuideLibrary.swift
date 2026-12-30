@@ -201,6 +201,7 @@ struct GuideDocument: Decodable {
         return switch value.unit {
         case "second": value.amount
         case "minute": value.amount * 60
+        case "hour": value.amount * 3600
         default: nil
         }
     }
@@ -236,8 +237,11 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "swept-away", "under-attack", "allergic-reaction",
-        "armed-attack", "violence-at-home-now", "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "tourniquet", "amputation",
+        "open-chest", "abdominal-injury", "internal-bleeding", "embedded-object", "spine-injury", "crush-injury",
+        "person-in-water", "swept-away", "under-attack", "allergic-reaction",
+        "armed-attack", "violence-at-home-now", "cannot-call-safely", "unsafe-at-home-child", "child-discloses-abuse",
+        "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire",
         "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "nuclear-blast",
         "fell-through-ice", "cold-water", "rip-current",
         "avalanche-caught", "avalanche", "asthma-attack", "recovery-position", "power-line-down",
@@ -253,8 +257,12 @@ struct GuideLibrary {
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "lost-child", "missing-vulnerable-adult", "kidnapped", "ransom-demand",
+        "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
+        "missing-child", "lost-child", "missing-vulnerable-adult", "child-abducted", "family-abduction", "relative-abducted",
+        "ransom-demand", "virtual-kidnapping",
+        "forced-travel", "forced-marriage", "sexual-exploitation", "forced-crime", "after-captivity",
     ]
 
     let guides: [GuideDocument]

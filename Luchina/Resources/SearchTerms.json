@@ -149,7 +149,7 @@
    "terms": "vergewaltigt sexuelle Gewalt Notfallverhütung Pille danach HIV PEP"
   },
   "en": {
-   "names": "rape raped sexual assault"
+   "names": "rape raped sexual assault sexual assault rape without consent"
   },
   "es": {
    "names": "violación sexual",
@@ -157,7 +157,10 @@
   },
   "fr": {
    "names": "viol",
-   "terms": "violée agression sexuelle contraception pilule du lendemain VIH"
+   "terms": "violée agression sexuelle contraception pilule du lendemain VIH",
+   "exact": [
+    "viol"
+   ]
   },
   "it": {
    "names": "stupro violenza sessuale",
@@ -172,7 +175,7 @@
    "terms": "zgwałcona napaść seksualna antykoncepcja tabletka dzień po HIV"
   },
   "ru": {
-   "names": "изнасилование изнасиловали"
+   "names": "изнасилование изнасиловали сексуализированное насилие сексуальное насилие изнасилование секс без согласия"
   },
   "uk": {
    "names": "зґвалтування зґвалтували",
@@ -246,7 +249,7 @@
    "terms": "Hals zugedrückt"
   },
   "en": {
-   "names": "strangled strangulation"
+   "names": "strangled strangulation smothered suffocated neck squeezed"
   },
   "es": {
    "names": "estrangulada estrangulamiento",
@@ -269,7 +272,7 @@
    "terms": "ręce na gardle uduszenie"
   },
   "ru": {
-   "names": "душили удушение сдавили шею"
+   "names": "душили удушение сдавили шею придушили перекрыли дыхание душили подушкой закрыли рот нос"
   },
   "uk": {
    "names": "душили удушення",
@@ -347,7 +350,7 @@
    "terms": "Allergie allergischer Schock Anaphylaxie Bienenstich Wespe Nüsse Schwellung Hals Zunge Adrenalin Ausschlag Quaddeln"
   },
   "en": {
-   "names": "allergic allergy anaphylaxis anaphylactic sting reaction"
+   "names": "allergic allergy anaphylaxis anaphylactic sting reaction beesting"
   },
   "es": {
    "names": "alergia alérgico anafilaxia picadura",
@@ -451,11 +454,11 @@
  },
  "armed-attack": {
   "de": {
-   "names": "Amoklauf Schießerei Terroranschlag Messerangriff Messer",
+   "names": "Amoklauf Schießerei Terroranschlag Messerangriff Messer Stichwunde",
    "terms": "Amoklauf Schießerei Schüsse Schütze Waffe Messer Terror fliehen verstecken Messerstich Stichwunde niedergestochen"
   },
   "en": {
-   "names": "shooting shooter gunman stabbing terrorist knife",
+   "names": "shooting shooter gunman stabbing terrorist knife stabwound stabbed",
    "terms": "stab stabbed"
   },
   "es": {
@@ -475,7 +478,7 @@
    "terms": "სროლა ისვრიან იარაღი დანა ტერორისტი ტერაქტი გაქცევა დამალვა დაჭრილი"
   },
   "pl": {
-   "names": "strzelanina zamach terrorysta nożownik nóż nożem",
+   "names": "strzelanina zamach terrorysta nożownik nóż nożem ranakłuta",
    "terms": "strzelanina strzały broń nóż terrorysta zamach uciekać ukryć się kłuta dźgnięty"
   },
   "ru": {
@@ -1127,44 +1130,6 @@
   "uk": {
    "names": "пологи народжує перейми",
    "terms": "відійшли води вагітна"
-  }
- },
- "call.suicide": {
-  "de": {
-   "names": "Selbstmord Suizid umbringen",
-   "terms": "sterben"
-  },
-  "en": {
-   "names": "suicide suicidal todie",
-   "terms": "kill killed himself herself myself themselves dying"
-  },
-  "es": {
-   "names": "suicidio suicidarse",
-   "terms": "morir"
-  },
-  "fr": {
-   "names": "suicide suicider",
-   "terms": "mourir"
-  },
-  "it": {
-   "names": "suicidio suicidarsi",
-   "terms": "morire"
-  },
-  "ka": {
-   "names": "თვითმკვლელობა",
-   "terms": "სიკვდილი"
-  },
-  "pl": {
-   "names": "samobójstwo zabić",
-   "terms": "umrzeć"
-  },
-  "ru": {
-   "names": "самоубийство суицид покончить собой",
-   "terms": "умереть"
-  },
-  "uk": {
-   "names": "самогубство суїцид покінчити собою",
-   "terms": "померти"
   }
  },
  "camp-site": {
@@ -3627,25 +3592,38 @@
  },
  "forced-marriage": {
   "de": {
-   "terms": "Zwangsheirat Zwangsehe gegen meinen Willen verheiraten Hochzeit Ausland Reisepass Botschaft"
+   "terms": "Zwangsheirat Zwangsehe gegen meinen Willen verheiraten Hochzeit Ausland Reisepass Botschaft",
+   "names": "Zwangsheirat"
   },
   "es": {
-   "terms": "matrimonio forzado boda contra mi voluntad obligada a casarse extranjero pasaporte embajada"
+   "terms": "matrimonio forzado boda contra mi voluntad obligada a casarse extranjero pasaporte embajada",
+   "names": "matrimonio forzado"
   },
   "fr": {
-   "terms": "mariage forcé contre ma volonté obligée de se marier étranger passeport ambassade"
+   "terms": "mariage forcé contre ma volonté obligée de se marier étranger passeport ambassade",
+   "names": "mariage forcé"
   },
   "it": {
-   "terms": "matrimonio forzato nozze contro la mia volontà costretta a sposarsi estero passaporto ambasciata"
+   "terms": "matrimonio forzato nozze contro la mia volontà costretta a sposarsi estero passaporto ambasciata",
+   "names": "matrimonio forzato"
   },
   "ka": {
-   "terms": "იძულებითი ქორწინება ქორწილი ნების საწინააღმდეგოდ საზღვარგარეთ პასპორტი საელჩო"
+   "terms": "იძულებითი ქორწინება ქორწილი ნების საწინააღმდეგოდ საზღვარგარეთ პასპორტი საელჩო",
+   "names": "იძულებითი ქორწინება"
   },
   "pl": {
-   "terms": "przymusowe małżeństwo ślub wbrew woli zmuszają do ślubu zagranica paszport ambasada"
+   "terms": "przymusowe małżeństwo ślub wbrew woli zmuszają do ślubu zagranica paszport ambasada",
+   "names": "przymusowe małżeństwo"
   },
   "uk": {
-   "terms": "примусовий шлюб весілля проти волі змушують вийти заміж одружитися за кордон паспорт посольство"
+   "terms": "примусовий шлюб весілля проти волі змушують вийти заміж одружитися за кордон паспорт посольство",
+   "names": "примусовий шлюб"
+  },
+  "en": {
+   "names": "forced marriage"
+  },
+  "ru": {
+   "names": "принудительный брак"
   }
  },
  "fridge-without-power": {
@@ -4012,7 +3990,7 @@
    "terms": "Herzinfarkt Herzanfall Brustschmerzen Brust Druck Angina Kiefer Aspirin Thorax"
   },
   "en": {
-   "names": "heart attack chest pain"
+   "names": "heart attack chest pain chestpain"
   },
   "es": {
    "names": "infarto corazón dolor pecho",
@@ -4245,7 +4223,7 @@
  "help-someone-abused": {
   "de": {
    "names": "Opfer von Gewalt unterstützen",
-   "terms": "misshandelt geschlagen Gewalt helfen"
+   "terms": "wird misshandelt geschlagen Gewalt helfen"
   },
   "en": {
    "names": "support abused victim friend",
@@ -4311,6 +4289,11 @@
   },
   "en": {
    "names": "tracker"
+  },
+  "ru": {
+   "exact": [
+    "трекер"
+   ]
   }
  },
  "home-fire": {
@@ -4659,7 +4642,7 @@
    "terms": "Nacktbilder intime Fotos droht zu veröffentlichen Racheporno Geld"
   },
   "en": {
-   "names": "sextortion blackmail nudes"
+   "names": "sextortion blackmail nudes sextortion nudes blackmail"
   },
   "es": {
    "names": "sextorsión chantaje",
@@ -4682,7 +4665,7 @@
    "terms": "nagie zdjęcia intymne grozi publikacją pieniądze"
   },
   "ru": {
-   "names": "шантаж интимные фото"
+   "names": "шантаж интимные фото шантажируют снимками фото интимными фотографиями нюдсы слить"
   },
   "uk": {
    "names": "шантаж",
@@ -4727,42 +4710,46 @@
  },
  "kidnap-prevention": {
   "de": {
-   "terms": "Entführung vorbeugen Kind abholen Schule Codewort Fremder Reise"
+   "terms": "Entführung vorbeugen Kind abholen Schule Codewort Fremder"
   },
   "es": {
-   "terms": "prevenir secuestro recoger al niño escuela palabra clave desconocido viaje"
+   "terms": "prevenir secuestro recoger al niño escuela palabra clave desconocido"
   },
   "fr": {
-   "terms": "prévenir un enlèvement récupérer l'enfant école mot de code inconnu voyage"
+   "terms": "prévenir un enlèvement récupérer l'enfant école mot de code inconnu"
   },
   "it": {
-   "terms": "prevenire rapimento prendere il bambino scuola parola in codice sconosciuto viaggio"
+   "terms": "prevenire rapimento prendere il bambino scuola parola in codice sconosciuto"
   },
   "ka": {
-   "terms": "გატაცების პრევენცია ბავშვის წაყვანა სკოლა კოდური სიტყვა უცნობი მოგზაურობა"
+   "terms": "გატაცების პრევენცია ბავშვის წაყვანა სკოლა კოდური სიტყვა უცნობი"
   },
   "pl": {
-   "terms": "zapobieganie porwaniu odbiór dziecka szkoła hasło nieznajomy podróż"
+   "terms": "zapobieganie porwaniu odbiór dziecka szkoła hasło nieznajomy"
   },
   "uk": {
-   "terms": "запобігти викраденню забрати дитину школа кодове слово незнайомець поїздка"
+   "terms": "запобігти викраденню забрати дитину школа кодове слово незнайомець"
   }
  },
  "kidnapped": {
   "de": {
    "names": "entführt Geisel Geiselnahme",
-   "terms": "entführt Entführung Geisel Geiselnahme gefangen gehalten"
+   "terms": "entführt Entführung Geisel Geiselnahme gefangen gehalten",
+   "phrase": "ich wurde entführt"
   },
   "en": {
-   "names": "kidnapped abducted hostage"
+   "names": "kidnapped abducted hostage",
+   "phrase": "i was kidnapped"
   },
   "es": {
    "names": "secuestrado secuestro rehén",
-   "terms": "secuestrado secuestro rehén cautiverio retenido"
+   "terms": "secuestrado secuestro rehén cautiverio retenido",
+   "phrase": "me han secuestrado"
   },
   "fr": {
    "names": "enlevé kidnappé otage",
-   "terms": "enlèvement kidnapping prise d’otage otage captivité"
+   "terms": "enlèvement kidnapping prise d’otage otage captivité",
+   "phrase": "prise d’otage"
   },
   "it": {
    "exact": [
@@ -4770,22 +4757,27 @@
     "mi hanno rapita"
    ],
    "names": "rapito sequestrato ostaggio",
-   "terms": "rapimento sequestro ostaggio prigionia"
+   "terms": "rapimento sequestro ostaggio prigionia",
+   "phrase": "mi hanno rapito"
   },
   "ka": {
    "names": "გატაცება მძევალი",
-   "terms": "გამიტაცეს გატაცება მძევალი ტყვეობა"
+   "terms": "გამიტაცეს გატაცება მძევალი ტყვეობა",
+   "phrase": "გამიტაცეს"
   },
   "pl": {
    "names": "porwany uprowadzony zakładnik",
-   "terms": "porwanie uprowadzenie zakładnik niewola"
+   "terms": "porwanie uprowadzenie zakładnik niewola",
+   "phrase": "zakładnik"
   },
   "ru": {
-   "names": "похитили похищение заложник"
+   "names": "похитили похищение заложник",
+   "phrase": "меня похитили"
   },
   "uk": {
    "names": "викрали викрадення заручник",
-   "terms": "викрадення заручник полон утримують"
+   "terms": "викрадення заручник полон утримують",
+   "phrase": "мене викрали"
   }
  },
  "landslide": {
@@ -5568,7 +5560,7 @@
    "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen kommt hoch"
   },
   "en": {
-   "names": "fall fell fallen down stairs ladder floor",
+   "names": "fall fell fallen down stairs ladder floor felldown",
    "terms": "grandma grandpa granny fell down"
   },
   "es": {
@@ -5780,7 +5772,10 @@
    "terms": "ჯაშუშური პროგრამა ტელეფონს აკონტროლებს ტელეფონზე წვდომა შეტყობინებები მდებარეობა"
   },
   "pl": {
-   "terms": "program szpiegujący podsłuch telefonu dostęp do telefonu wiadomości konto lokalizacja"
+   "terms": "program szpiegujący podsłuch telefonu dostęp do telefonu wiadomości konto lokalizacja",
+   "exact": [
+    "ktoś czyta moje wiadomości"
+   ]
   },
   "uk": {
    "terms": "шпигунська програма стежать через телефон доступ до телефону повідомлення обліковий запис геолокація"
@@ -6911,8 +6906,11 @@
    "terms": "Blutung starke Blutung blutet Blut Wunde Tourniquet Verband Druckverband verblutet Verletzung Messerstich"
   },
   "en": {
-   "names": "bleeding bleed blood tourniquet stab stabbed wound",
-   "terms": "knife"
+   "names": "bleeding bleed blood tourniquet stab stabbed wound stabwound",
+   "terms": "knife",
+   "exact": [
+    "my husband hit me and i am bleeding"
+   ]
   },
   "es": {
    "names": "hemorragia sangrado sangra sangre torniquete pérdida apuñalado puñalada herida",
@@ -6931,15 +6929,15 @@
    "terms": "სისხლდენა სისხლი ჭრილობა ლახტი ტურნიკეტი ნახვევი ბინტი დაწოლა დანით დანა დაარტყეს"
   },
   "pl": {
-   "names": "krwotok krwawienie krwawi krew krwi kłuta dźgnięty rana",
+   "names": "krwotok krwawienie krwawi krew krwi kłuta dźgnięty rana ranakłuta",
    "terms": "krwotok krwawienie krwawi krew rana opaska uciskowa staza bandaż opatrunek ucisk cios nożem"
   },
   "ru": {
-   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули",
+   "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение хлещеткровь идеткровь",
    "terms": "удар ударили ножом"
   },
   "uk": {
-   "names": "кровотеча кров джгут ножове ножова рана поранення",
+   "names": "кровотеча кров джгут ножове ножова рана поранення течекров йдекров",
    "terms": "кровотеча кров рана джгут турнікет пов'язка бинт тиснення стікає удар вдарили ножем"
   }
  },
@@ -7208,7 +7206,7 @@
    "terms": "Getränk gemischt betäubt Bar Club"
   },
   "en": {
-   "names": "spiked drink drugged"
+   "names": "spiked drink drugged spiking drink tampered"
   },
   "es": {
    "names": "sumisión química",
@@ -7231,7 +7229,7 @@
    "terms": "dosypał coś do drinka odurzona bar klub"
   },
   "ru": {
-   "names": "подмешали подсыпали клофелин"
+   "names": "подмешали подсыпали клофелин подмешали подсыпали бокал напиток амнезия"
   },
   "uk": {
    "names": "підмішали підсипали",
@@ -7306,7 +7304,10 @@
    "terms": "Schlaganfall Gesicht hängt Arm Sprache Lähmung taub Schwäche Hirnschlag Mund schief spricht lallt hängend"
   },
   "en": {
-   "names": "stroke",
+   "exact": [
+    "face drooping cant talk"
+   ],
+   "names": "stroke facedrooping",
    "terms": "mouth crooked slurred"
   },
   "es": {
@@ -7993,7 +7994,7 @@
    "terms": "Schläge misshandelt bedroht"
   },
   "en": {
-   "names": "hitting beating domestic violence threatens threatening beats beat",
+   "names": "hitting beating domestic violence threatens threatening beats beat domestic violence hitting me",
    "terms": "hit"
   },
   "es": {
@@ -8017,10 +8018,10 @@
    "terms": "pobicie grozi"
   },
   "ru": {
-   "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют"
+   "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют домашнее насилие муж бьет избивает"
   },
   "uk": {
-   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють",
+   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють партнерпогрожує погрожуємені",
    "terms": "побиття погрожує"
   }
  },
@@ -8579,6 +8580,2213 @@
   "uk": {
    "names": "піч камін",
    "terms": "піч камін дрова димохід попіл"
+  }
+ },
+ "abdominal-injury": {
+  "de": {
+   "names": "Bauchverletzung"
+  },
+  "en": {
+   "names": "abdominal injury"
+  },
+  "es": {
+   "names": "lesión abdominal"
+  },
+  "fr": {
+   "names": "traumatisme abdominal"
+  },
+  "it": {
+   "names": "trauma addominale"
+  },
+  "ka": {
+   "names": "მუცლის ტრავმა"
+  },
+  "pl": {
+   "names": "uraz brzucha"
+  },
+  "ru": {
+   "names": "травма живота"
+  },
+  "uk": {
+   "names": "травма живота"
+  }
+ },
+ "amputation": {
+  "de": {
+   "names": "Amputation"
+  },
+  "en": {
+   "names": "amputation"
+  },
+  "es": {
+   "names": "amputación"
+  },
+  "fr": {
+   "names": "amputation"
+  },
+  "it": {
+   "names": "amputazione"
+  },
+  "ka": {
+   "names": "ამპუტაცია"
+  },
+  "pl": {
+   "names": "amputacja"
+  },
+  "ru": {
+   "names": "ампутация"
+  },
+  "uk": {
+   "names": "ампутація"
+  }
+ },
+ "crush-injury": {
+  "de": {
+   "names": "Quetschverletzung"
+  },
+  "en": {
+   "names": "crush injury"
+  },
+  "es": {
+   "names": "aplastamiento"
+  },
+  "fr": {
+   "names": "écrasement"
+  },
+  "it": {
+   "names": "schiacciamento"
+  },
+  "ka": {
+   "names": "სხეულის მოყოლა"
+  },
+  "pl": {
+   "names": "przygniecenie"
+  },
+  "ru": {
+   "names": "сдавление тела"
+  },
+  "uk": {
+   "names": "здавлення тіла"
+  }
+ },
+ "dislocation": {
+  "de": {
+   "names": "Verrenkung"
+  },
+  "en": {
+   "names": "dislocated joint"
+  },
+  "es": {
+   "names": "luxación"
+  },
+  "fr": {
+   "names": "luxation"
+  },
+  "it": {
+   "names": "lussazione"
+  },
+  "ka": {
+   "names": "ამოვარდნილობა"
+  },
+  "pl": {
+   "names": "zwichnięcie"
+  },
+  "ru": {
+   "names": "вывих"
+  },
+  "uk": {
+   "names": "вивих"
+  }
+ },
+ "embedded-object": {
+  "de": {
+   "names": "Fremdkörper in der Wunde"
+  },
+  "en": {
+   "names": "object stuck in wound"
+  },
+  "es": {
+   "names": "objeto clavado"
+  },
+  "fr": {
+   "names": "objet dans la plaie"
+  },
+  "it": {
+   "names": "oggettonellaferita",
+   "exact": [
+    "oggetto nella ferita"
+   ],
+   "terms": "oggetto nella ferita"
+  },
+  "ka": {
+   "names": "უცხო სხეული ჭრილობაში"
+  },
+  "pl": {
+   "names": "ciało obce w ranie"
+  },
+  "ru": {
+   "names": "предмет в ране"
+  },
+  "uk": {
+   "names": "предмет у рані"
+  }
+ },
+ "face-injury": {
+  "de": {
+   "names": "Gesichtsverletzung"
+  },
+  "en": {
+   "names": "facial injury"
+  },
+  "es": {
+   "names": "lesión facial"
+  },
+  "fr": {
+   "names": "blessure au visage"
+  },
+  "it": {
+   "names": "trauma facciale"
+  },
+  "ka": {
+   "names": "სახის ტრავმა"
+  },
+  "pl": {
+   "names": "uraz twarzy"
+  },
+  "ru": {
+   "names": "травма лица"
+  },
+  "uk": {
+   "names": "травма обличчя"
+  }
+ },
+ "finger-injury": {
+  "de": {
+   "names": "Fingerverletzung"
+  },
+  "en": {
+   "names": "finger injury"
+  },
+  "es": {
+   "names": "lesión de dedo"
+  },
+  "fr": {
+   "names": "blessure au doigt"
+  },
+  "it": {
+   "names": "trauma al dito"
+  },
+  "ka": {
+   "names": "თითის ტრავმა"
+  },
+  "pl": {
+   "names": "uraz palca"
+  },
+  "ru": {
+   "names": "травма пальца"
+  },
+  "uk": {
+   "names": "травма пальця"
+  }
+ },
+ "insect-sting": {
+  "de": {
+   "names": "Insektenstich"
+  },
+  "en": {
+   "names": "insectsting",
+   "exact": [
+    "insect sting"
+   ]
+  },
+  "es": {
+   "names": "picaduradeinsecto",
+   "exact": [
+    "picadura de insecto"
+   ],
+   "terms": "picadura insecto"
+  },
+  "fr": {
+   "names": "piqûredinsecte",
+   "exact": [
+    "piqûre d’insecte"
+   ],
+   "terms": "piqûre d’insecte"
+  },
+  "it": {
+   "names": "punturadiinsetto",
+   "exact": [
+    "puntura di insetto"
+   ],
+   "terms": "puntura insetto"
+  },
+  "ka": {
+   "names": "მწერისნაკბენი",
+   "exact": [
+    "მწერის ნაკბენი"
+   ],
+   "terms": "მწერის ნაკბენი"
+  },
+  "pl": {
+   "names": "użądlenie"
+  },
+  "ru": {
+   "names": "укуснасекомого",
+   "exact": [
+    "укус насекомого"
+   ]
+  },
+  "uk": {
+   "names": "укускомахи",
+   "exact": [
+    "укус комахи"
+   ],
+   "terms": "укус комахи"
+  }
+ },
+ "internal-bleeding": {
+  "de": {
+   "names": "innere Blutung"
+  },
+  "en": {
+   "names": "internal bleeding"
+  },
+  "es": {
+   "names": "hemorragia interna"
+  },
+  "fr": {
+   "names": "hémorragie interne"
+  },
+  "it": {
+   "names": "emorragia interna"
+  },
+  "ka": {
+   "names": "შინაგანი სისხლდენა"
+  },
+  "pl": {
+   "names": "krwotok wewnętrzny"
+  },
+  "ru": {
+   "names": "внутреннее кровотечение"
+  },
+  "uk": {
+   "names": "внутрішня кровотеча"
+  }
+ },
+ "marine-sting": {
+  "de": {
+   "names": "Quallenstich"
+  },
+  "en": {
+   "names": "jellyfish sting"
+  },
+  "es": {
+   "names": "picadura de medusa"
+  },
+  "fr": {
+   "names": "piqûre de méduse"
+  },
+  "it": {
+   "names": "puntura di medusa"
+  },
+  "ka": {
+   "names": "მედუზის ნაკბენი"
+  },
+  "pl": {
+   "names": "poparzenie meduzy"
+  },
+  "ru": {
+   "names": "ожог медузы"
+  },
+  "uk": {
+   "names": "опік медузи"
+  }
+ },
+ "minor-wound": {
+  "de": {
+   "names": "SchnittwundeSchürfwunde",
+   "exact": [
+    "Schnittwunde Schürfwunde"
+   ],
+   "terms": "Schnittwunde Schürfwunde"
+  },
+  "en": {
+   "names": "smallcutscrape",
+   "exact": [
+    "small cut scrape"
+   ]
+  },
+  "es": {
+   "names": "corteraspadura",
+   "exact": [
+    "corte raspadura"
+   ],
+   "terms": "corte raspadura"
+  },
+  "fr": {
+   "names": "coupureéraflure",
+   "exact": [
+    "coupure éraflure"
+   ],
+   "terms": "coupure éraflure"
+  },
+  "it": {
+   "names": "taglioabrasione",
+   "exact": [
+    "taglio abrasione"
+   ],
+   "terms": "taglio abrasione"
+  },
+  "ka": {
+   "names": "გაჭრანაკაწრი",
+   "exact": [
+    "გაჭრა ნაკაწრი"
+   ],
+   "terms": "გაჭრა ნაკაწრი"
+  },
+  "pl": {
+   "names": "skaleczenieotarcie",
+   "exact": [
+    "skaleczenie otarcie"
+   ],
+   "terms": "skaleczenie otarcie"
+  },
+  "ru": {
+   "names": "порезссадина",
+   "exact": [
+    "порез ссадина"
+   ]
+  },
+  "uk": {
+   "names": "порізсадно",
+   "exact": [
+    "поріз садно"
+   ],
+   "terms": "поріз садно"
+  }
+ },
+ "open-chest": {
+  "de": {
+   "names": "offeneBrustwunde",
+   "exact": [
+    "offene Brustwunde"
+   ],
+   "terms": "offene Brustwunde"
+  },
+  "en": {
+   "names": "openchestwound",
+   "exact": [
+    "open chest wound"
+   ]
+  },
+  "es": {
+   "names": "heridadeltórax",
+   "exact": [
+    "herida abierta del tórax"
+   ],
+   "terms": "herida abierta tórax"
+  },
+  "fr": {
+   "names": "plaiethoraciqueouverte",
+   "exact": [
+    "plaie thoracique ouverte"
+   ],
+   "terms": "plaie thoracique ouverte"
+  },
+  "it": {
+   "names": "feritaaltorace",
+   "exact": [
+    "ferita aperta al torace"
+   ],
+   "terms": "ferita aperta torace"
+  },
+  "ka": {
+   "names": "გულმკერდისღიაჭრილობა",
+   "exact": [
+    "გულმკერდის ღია ჭრილობა"
+   ],
+   "terms": "გულმკერდის ღია ჭრილობა"
+  },
+  "pl": {
+   "names": "ranaklatkipiersiowej",
+   "exact": [
+    "otwarta rana klatki piersiowej"
+   ],
+   "terms": "otwarta rana klatki piersiowej"
+  },
+  "ru": {
+   "names": "открытаяранагруди",
+   "exact": [
+    "открытая рана груди"
+   ]
+  },
+  "uk": {
+   "names": "відкритаранагрудей",
+   "exact": [
+    "відкрита рана грудей"
+   ],
+   "terms": "відкрита рана грудей"
+  }
+ },
+ "puncture-wound": {
+  "de": {
+   "names": "Stichwunde Nagel"
+  },
+  "en": {
+   "names": "puncture wound"
+  },
+  "es": {
+   "names": "herida punzante"
+  },
+  "fr": {
+   "names": "plaie perforante"
+  },
+  "it": {
+   "names": "ferita da punta"
+  },
+  "ka": {
+   "names": "ნაჩხვლეტი ჭრილობა"
+  },
+  "pl": {
+   "names": "rana kłuta gwóźdź"
+  },
+  "ru": {
+   "names": "колотая рана"
+  },
+  "uk": {
+   "names": "колота рана"
+  }
+ },
+ "rib-injury": {
+  "de": {
+   "names": "Rippenbruch"
+  },
+  "en": {
+   "names": "broken ribs"
+  },
+  "es": {
+   "names": "costillas rotas"
+  },
+  "fr": {
+   "names": "côtes cassées"
+  },
+  "it": {
+   "names": "costole rotte"
+  },
+  "ka": {
+   "names": "ნეკნის მოტეხილობა"
+  },
+  "pl": {
+   "names": "złamane żebra"
+  },
+  "ru": {
+   "names": "перелом рёбер"
+  },
+  "uk": {
+   "names": "зламані ребра"
+  }
+ },
+ "spider-scorpion": {
+  "de": {
+   "names": "Spinnenbiss Skorpionstich"
+  },
+  "en": {
+   "names": "spider bite scorpion sting"
+  },
+  "es": {
+   "names": "mordedura de araña escorpión"
+  },
+  "fr": {
+   "names": "morsure d’araignée scorpion"
+  },
+  "it": {
+   "names": "morso di ragno scorpione"
+  },
+  "ka": {
+   "names": "ობობის ნაკბენი მორიელი"
+  },
+  "pl": {
+   "names": "ukąszenie pająka skorpion"
+  },
+  "ru": {
+   "names": "укус паука скорпиона"
+  },
+  "uk": {
+   "names": "укус павука скорпіона"
+  }
+ },
+ "spine-injury": {
+  "de": {
+   "names": "Wirbelsäulenverletzung"
+  },
+  "en": {
+   "names": "spinal injury"
+  },
+  "es": {
+   "names": "lesión de columna"
+  },
+  "fr": {
+   "names": "traumatisme de la colonne"
+  },
+  "it": {
+   "names": "trauma spinale"
+  },
+  "ka": {
+   "names": "ხერხემლის ტრავმა"
+  },
+  "pl": {
+   "names": "uraz kręgosłupa"
+  },
+  "ru": {
+   "names": "травма позвоночника"
+  },
+  "uk": {
+   "names": "травма хребта"
+  }
+ },
+ "splinter": {
+  "de": {
+   "names": "Splitter Angelhaken"
+  },
+  "en": {
+   "names": "splinter fishhook"
+  },
+  "es": {
+   "names": "astilla anzuelo"
+  },
+  "fr": {
+   "names": "écharde hameçon"
+  },
+  "it": {
+   "names": "scheggia amo"
+  },
+  "ka": {
+   "names": "ხიჭვი კაუჭი"
+  },
+  "pl": {
+   "names": "drzazga haczyk"
+  },
+  "ru": {
+   "names": "заноза крючок"
+  },
+  "uk": {
+   "names": "скалка гачок"
+  }
+ },
+ "sprain": {
+  "de": {
+   "names": "Verstauchung"
+  },
+  "en": {
+   "names": "sprain strain"
+  },
+  "es": {
+   "names": "esguince"
+  },
+  "fr": {
+   "names": "entorse"
+  },
+  "it": {
+   "names": "distorsione"
+  },
+  "ka": {
+   "names": "იოგების დაჭიმვა"
+  },
+  "pl": {
+   "names": "skręcenie"
+  },
+  "ru": {
+   "names": "растяжение связок"
+  },
+  "uk": {
+   "names": "розтягнення зв’язок"
+  }
+ },
+ "sunburn": {
+  "de": {
+   "names": "Sonnenbrand"
+  },
+  "en": {
+   "names": "sunburn"
+  },
+  "es": {
+   "names": "quemadura solar"
+  },
+  "fr": {
+   "names": "coup de soleil"
+  },
+  "it": {
+   "names": "scottatura solare"
+  },
+  "ka": {
+   "names": "მზის დამწვრობა"
+  },
+  "pl": {
+   "names": "oparzenie słoneczne"
+  },
+  "ru": {
+   "names": "солнечный ожог"
+  },
+  "uk": {
+   "names": "сонячний опік"
+  }
+ },
+ "tooth-injury": {
+  "de": {
+   "names": "ausgeschlagener Zahn"
+  },
+  "en": {
+   "names": "knocked out tooth"
+  },
+  "es": {
+   "names": "diente arrancado"
+  },
+  "fr": {
+   "names": "dent expulsée"
+  },
+  "it": {
+   "names": "dente avulso"
+  },
+  "ka": {
+   "names": "ამოვარდნილი კბილი"
+  },
+  "pl": {
+   "names": "wybity ząb"
+  },
+  "ru": {
+   "names": "выбитый зуб"
+  },
+  "uk": {
+   "names": "вибитий зуб"
+  }
+ },
+ "tourniquet": {
+  "de": {
+   "names": "Tourniquet Abbinden"
+  },
+  "en": {
+   "names": "tourniquet"
+  },
+  "es": {
+   "names": "torniquete",
+   "exact": [
+    "torniquete"
+   ]
+  },
+  "fr": {
+   "names": "garrot",
+   "exact": [
+    "garrot"
+   ]
+  },
+  "it": {
+   "names": "laccio emostatico"
+  },
+  "ka": {
+   "names": "ლახტი"
+  },
+  "pl": {
+   "names": "opaska uciskowa"
+  },
+  "ru": {
+   "names": "жгут турникет"
+  },
+  "uk": {
+   "names": "джгут турнікет"
+  }
+ },
+ "wound-infection": {
+  "de": {
+   "names": "Wundinfektion"
+  },
+  "en": {
+   "names": "infected wound"
+  },
+  "es": {
+   "names": "herida infectada"
+  },
+  "fr": {
+   "names": "plaie infectée"
+  },
+  "it": {
+   "names": "ferita infetta"
+  },
+  "ka": {
+   "names": "ინფიცირებული ჭრილობა"
+  },
+  "pl": {
+   "names": "zakażona rana"
+  },
+  "ru": {
+   "names": "нагноение раны"
+  },
+  "uk": {
+   "names": "інфікована рана"
+  }
+ },
+ "after-leaving-abuse": {
+  "de": {
+   "names": "Sicherheit nach Trennung",
+   "terms": "Gewalt ausgezogen Adresse schützen Schule"
+  },
+  "en": {
+   "names": "safety after leaving abuse",
+   "terms": "separated moved hiding address school"
+  },
+  "es": {
+   "names": "seguridad tras la separación",
+   "terms": "dejé maltratador dirección escuela refugio"
+  },
+  "fr": {
+   "names": "sécurité après séparation",
+   "terms": "quitté conjoint violent adresse école refuge"
+  },
+  "it": {
+   "names": "sicurezza dopo separazione",
+   "terms": "lasciato partner violento indirizzo scuola rifugio"
+  },
+  "ka": {
+   "names": "დაშორების შემდეგ უსაფრთხოება",
+   "terms": "მოძალადეს დავშორდი მისამართი სკოლა თავშესაფარი"
+  },
+  "pl": {
+   "names": "bezpieczeństwo po rozstaniu",
+   "terms": "odeszłam sprawca przemocy adres szkoła"
+  },
+  "ru": {
+   "names": "безопасность после ухода расставания",
+   "terms": "ушла сбежала от мужа адрес школа убежище"
+  },
+  "uk": {
+   "names": "безпека після розриву",
+   "terms": "пішла втекла від чоловіка адреса школа притулок"
+  }
+ },
+ "after-violence-support": {
+  "de": {
+   "names": "Unterstützung nach Gewalt",
+   "terms": "Scham Schuld Albträume Trauma Beratung"
+  },
+  "en": {
+   "names": "support after violence",
+   "terms": "guilt shame nightmares coping trauma counselling"
+  },
+  "es": {
+   "names": "apoyo tras violencia",
+   "terms": "culpa vergüenza pesadillas trauma ayuda psicológica"
+  },
+  "fr": {
+   "names": "soutien après violences",
+   "terms": "culpabilité honte cauchemars traumatisme psychologue"
+  },
+  "it": {
+   "names": "sostegno dopo violenza",
+   "terms": "colpa vergogna incubi trauma psicologo"
+  },
+  "ka": {
+   "names": "დახმარება ძალადობის შემდეგ",
+   "terms": "დანაშაული სირცხვილი კოშმარები ტრავმა ფსიქოლოგი"
+  },
+  "pl": {
+   "names": "wsparcie po przemocy",
+   "terms": "wina wstyd koszmary trauma psycholog"
+  },
+  "ru": {
+   "names": "психологическая поддержка после насилия",
+   "terms": "вина стыд кошмары пережить травма психолог"
+  },
+  "uk": {
+   "names": "психологічна підтримка після насильства",
+   "terms": "провина сором кошмари пережити травма психолог"
+  }
+ },
+ "assault-medical-follow-up": {
+  "de": {
+   "names": "Nachsorge nach sexueller Gewalt",
+   "terms": "Kontrolltermin Nachuntersuchung Tests Infektionen"
+  },
+  "en": {
+   "names": "sexual assault follow up care",
+   "terms": "repeat tests clinic checkup appointment infections"
+  },
+  "es": {
+   "names": "seguimiento médico tras agresión sexual",
+   "terms": "revisión repetir pruebas infecciones cita"
+  },
+  "fr": {
+   "names": "suivi médical après agression sexuelle",
+   "terms": "contrôle refaire tests infections rendez-vous"
+  },
+  "it": {
+   "names": "controlli dopo violenza sessuale",
+   "terms": "visita ripetere test infezioni appuntamento"
+  },
+  "ka": {
+   "names": "სამედიცინო მეთვალყურეობა სექსუალური ძალადობის შემდეგ",
+   "terms": "განმეორებითი გამოკვლევა ანალიზები ინფექციები ვიზიტი"
+  },
+  "pl": {
+   "names": "kontrola po napaści seksualnej",
+   "terms": "ponowne badania zakażenia wizyta lekarz"
+  },
+  "ru": {
+   "names": "повторный осмотр после изнасилования",
+   "terms": "контрольные анализы инфекции повторно сдать приём врач"
+  },
+  "uk": {
+   "names": "повторний огляд після зґвалтування",
+   "terms": "контрольні аналізи інфекції повторно здати прийом лікар"
+  }
+ },
+ "cannot-call-safely": {
+  "de": {
+   "names": "stillerNotruf",
+   "terms": "unbemerkt Polizei mithören SMS Chat stiller Notruf kann sprechen",
+   "exact": [
+    "stiller Notruf kann nicht sprechen"
+   ]
+  },
+  "en": {
+   "names": "silentcall silentemergencycall",
+   "terms": "overhear quiet text dispatcher police",
+   "exact": [
+    "silent emergency call cannot speak"
+   ]
+  },
+  "es": {
+   "names": "llamadasilenciosa",
+   "terms": "sin voz policía pueden oírme chat llamada silenciosa puedo hablar",
+   "exact": [
+    "llamada silenciosa no puedo hablar"
+   ]
+  },
+  "fr": {
+   "names": "appelsilencieux",
+   "terms": "discrètement police sans parler entendu SMS appel silencieux impossible",
+   "exact": [
+    "appel silencieux impossible de parler"
+   ]
+  },
+  "it": {
+   "names": "chiamatasilenziosa",
+   "terms": "senza voce polizia sente messaggio chat chiamata silenziosa posso parlare",
+   "exact": [
+    "chiamata silenziosa non posso parlare"
+   ]
+  },
+  "ka": {
+   "names": "ჩუმიზარი",
+   "terms": "უხმოდ პოლიცია გაიგონებს შეტყობინება ჩატი ჩუმი ზარი ვერ ვლაპარაკობ",
+   "exact": [
+    "ჩუმი ზარი ვერ ვლაპარაკობ"
+   ]
+  },
+  "pl": {
+   "names": "cichewezwanie",
+   "terms": "policja po cichu usłyszy wiadomość ciche wezwanie mówić",
+   "exact": [
+    "ciche wezwanie nie mogę mówić"
+   ]
+  },
+  "ru": {
+   "names": "молчаливыйвызов",
+   "terms": "тихо бесшумно вызвать полицию услышит смс",
+   "exact": [
+    "молчаливый вызов нельзя говорить"
+   ]
+  },
+  "uk": {
+   "names": "тихийвиклик",
+   "terms": "мовчки викликати поліцію почує смс тихий виклик можу говорити",
+   "exact": [
+    "тихий виклик не можу говорити"
+   ]
+  }
+ },
+ "caregiver-abuse": {
+  "de": {
+   "names": "Gewalt in der Pflege",
+   "terms": "Pflegeperson verweigert Medikamente Essen Rollstuhl"
+  },
+  "en": {
+   "names": "caregiver carer abuse neglect",
+   "terms": "care worker withholds medication food wheelchair"
+  },
+  "es": {
+   "names": "maltrato del cuidador",
+   "terms": "cuida niega medicación comida silla de ruedas"
+  },
+  "fr": {
+   "names": "maltraitance par un aidant",
+   "terms": "soignant prive médicaments repas fauteuil"
+  },
+  "it": {
+   "names": "maltrattamenti da chi presta assistenza",
+   "terms": "badante nega medicine cibo carrozzina"
+  },
+  "ka": {
+   "names": "მომვლელის ძალადობა უგულებელყოფა",
+   "terms": "წამლებს საკვებს ეტლს არ მაძლევს"
+  },
+  "pl": {
+   "names": "przemoc ze strony opiekuna",
+   "terms": "opiekunka odmawia leków jedzenia wózka"
+  },
+  "ru": {
+   "names": "насилие со стороны опекуна сиделки",
+   "terms": "ухаживает не даёт лекарства еду коляску уход"
+  },
+  "uk": {
+   "names": "насильство з боку опікуна доглядальниці",
+   "terms": "не дає ліки їжу крісло колісне догляд"
+  }
+ },
+ "child-discloses-abuse": {
+  "de": {
+   "names": "Kind berichtet Missbrauch",
+   "terms": "Kinderschutz anvertraut erzählt Gewalt melden"
+  },
+  "en": {
+   "names": "child disclosed abuse",
+   "terms": "told me hurt touched neglect child protection"
+  },
+  "es": {
+   "names": "menor revela abuso",
+   "terms": "niña contó maltrato protección infantil denunciar"
+  },
+  "fr": {
+   "names": "enfant révèle violences",
+   "terms": "confié maltraitance signaler protection enfance"
+  },
+  "it": {
+   "names": "minore racconta abusi",
+   "terms": "bambina confidato maltrattamenti segnalazione"
+  },
+  "ka": {
+   "names": "ბავშვმა ძალადობაზე მომიყვა",
+   "terms": "ბავშვის დაცვა მითხრა ძალადობის შეტყობინება"
+  },
+  "pl": {
+   "names": "dziecko powiedziało o przemocy",
+   "terms": "wyznało molestowanie krzywdzenie zgłosić"
+  },
+  "ru": {
+   "names": "ребёнок рассказал о насилии",
+   "terms": "дочь сообщила сын признался трогали куда сообщить"
+  },
+  "uk": {
+   "names": "дитина розповіла про насильство",
+   "terms": "донька зізналася син чіпали повідомити"
+  }
+ },
+ "financial-abuse": {
+  "de": {
+   "names": "finanzielle wirtschaftliche Gewalt",
+   "terms": "Geld kontrolliert Gehalt Konto Schulden"
+  },
+  "en": {
+   "names": "financial economic abuse",
+   "terms": "withholds wages controls spending debts bank"
+  },
+  "es": {
+   "names": "violencia económica financiera",
+   "terms": "controla dinero sueldo cuenta deudas"
+  },
+  "fr": {
+   "names": "violence économique financière",
+   "terms": "contrôle argent salaire compte dettes"
+  },
+  "it": {
+   "names": "violenza economica finanziaria",
+   "terms": "controlla soldi stipendio conto debiti"
+  },
+  "ka": {
+   "names": "ფინანსური ეკონომიკური ძალადობა",
+   "terms": "ფულს მართმევს ხელფასი ანგარიში ვალები"
+  },
+  "pl": {
+   "names": "przemoc ekonomiczna finansowa",
+   "terms": "zabiera pieniądze wypłatę konto długi"
+  },
+  "ru": {
+   "names": "финансовое экономическое насилие",
+   "terms": "забирает зарплату деньги долги кредиты счёт"
+  },
+  "uk": {
+   "names": "фінансове економічне насильство",
+   "terms": "забирає зарплату гроші борги кредити рахунок"
+  }
+ },
+ "partner-stalking": {
+  "de": {
+   "names": "Stalking Nachstellung",
+   "terms": "verfolgt lauert wartet ständig Nachrichten Expartner",
+   "exact": [
+    "Stalking Nachstellung Expartner"
+   ]
+  },
+  "en": {
+   "names": "stalking",
+   "terms": "repeated unwanted contact waiting outside",
+   "exact": [
+    "stalking ex partner following"
+   ]
+  },
+  "es": {
+   "names": "acosodeexpareja",
+   "terms": "sigue vigila espera insiste mensajes acoso expareja",
+   "exact": [
+    "acoso de expareja"
+   ]
+  },
+  "fr": {
+   "names": "partenaireharcèle",
+   "terms": "suit surveille attend messages incessants",
+   "exact": [
+    "harcèlement par ex partenaire"
+   ]
+  },
+  "it": {
+   "names": "stalking",
+   "terms": "perseguita pedina aspetta messaggi continui partner",
+   "exact": [
+    "stalking ex partner"
+   ]
+  },
+  "ka": {
+   "names": "ყოფილიპარტნიორისდევნა",
+   "terms": "მითვალთვალებს დამყვება მელოდება მწერს ყოფილი პარტნიორის დევნა",
+   "exact": [
+    "ყოფილი პარტნიორის დევნა"
+   ]
+  },
+  "pl": {
+   "names": "stalking",
+   "terms": "śledzi czeka nachodzi wydzwania nękanie byłego partnera",
+   "exact": [
+    "nękanie przez byłego partnera stalking"
+   ]
+  },
+  "ru": {
+   "names": "сталкинг сталкер",
+   "terms": "ходит по пятам караулит поджидает названивает",
+   "exact": [
+    "преследование бывшим сталкинг"
+   ]
+  },
+  "uk": {
+   "names": "переслідуванняколишнімсталкінг",
+   "terms": "ходить слідом чатує підстерігає надзвонює переслідування колишнім сталкінг",
+   "exact": [
+    "переслідування колишнім сталкінг"
+   ]
+  }
+ },
+ "reproductive-coercion": {
+  "de": {
+   "names": "reproduktiver Zwang",
+   "terms": "Schwangerschaft erzwingt Verhütung sabotiert Kondom"
+  },
+  "en": {
+   "names": "reproductive coercion contraception sabotage",
+   "terms": "forced pregnancy birth control tampered condom abortion"
+  },
+  "es": {
+   "names": "coerción reproductiva",
+   "terms": "embarazo forzado anticonceptivos sabotea preservativo aborto"
+  },
+  "fr": {
+   "names": "coercition reproductive",
+   "terms": "grossesse forcée contraception sabotage préservatif avortement"
+  },
+  "it": {
+   "names": "coercizione riproduttiva",
+   "terms": "gravidanza forzata contraccezione preservativo aborto"
+  },
+  "ka": {
+   "names": "რეპროდუქციული იძულება",
+   "terms": "ორსულობა კონტრაცეფცია პრეზერვატივი აბორტი მაიძულებს"
+  },
+  "pl": {
+   "names": "przymus reprodukcyjny",
+   "terms": "zmusza ciąża antykoncepcja prezerwatywa aborcja"
+  },
+  "ru": {
+   "names": "репродуктивное принуждение",
+   "terms": "заставляет забеременеть рожать аборт контрацепция проколол презерватив"
+  },
+  "uk": {
+   "names": "репродуктивний примус",
+   "terms": "змушує завагітніти народжувати аборт контрацепція проколов презерватив"
+  }
+ },
+ "sexual-coercion": {
+  "de": {
+   "names": "sexuelle Nötigung",
+   "terms": "erzwingt Sex Druck Zustimmung Ehe Nein"
+  },
+  "en": {
+   "names": "sexual coercion pressure",
+   "terms": "forced sex partner consent marriage refusal"
+  },
+  "es": {
+   "names": "coacción sexual",
+   "terms": "presiona relaciones sexuales consentimiento pareja matrimonio"
+  },
+  "fr": {
+   "names": "contrainte sexuelle",
+   "terms": "force rapports pression consentement couple mariage"
+  },
+  "it": {
+   "names": "coercizione sessuale",
+   "terms": "costringe rapporti pressione consenso partner matrimonio"
+  },
+  "ka": {
+   "names": "სექსუალური იძულება",
+   "terms": "სექსს მაიძულებს თანხმობა ზეწოლა ქორწინება"
+  },
+  "pl": {
+   "names": "przymus seksualny",
+   "terms": "zmusza seks nacisk zgoda małżeństwo odmowa"
+  },
+  "ru": {
+   "names": "сексуальное принуждение",
+   "terms": "принуждает заставляет заниматься сексом согласие отказ брак"
+  },
+  "uk": {
+   "names": "сексуальний примус",
+   "terms": "змушує займатися сексом згода відмова шлюб"
+  }
+ },
+ "staying-safe-at-home": {
+  "de": {
+   "names": "Sicherheitsplan zu Hause bleiben",
+   "terms": "Gewalt noch nicht gehen Schutz Codewort"
+  },
+  "en": {
+   "names": "safety plan while staying",
+   "terms": "cannot leave yet safer rooms code word"
+  },
+  "es": {
+   "names": "plan de seguridad en casa",
+   "terms": "no puedo irme todavía palabra clave"
+  },
+  "fr": {
+   "names": "plan de sécurité à domicile",
+   "terms": "rester partir impossible mot de code"
+  },
+  "it": {
+   "names": "piano di sicurezza a casa",
+   "terms": "restare non posso andarmene parola in codice"
+  },
+  "ka": {
+   "names": "სახლში უსაფრთხოების გეგმა",
+   "terms": "ჯერ ვერ მივდივარ დარჩენა კოდური სიტყვა"
+  },
+  "pl": {
+   "names": "plan bezpieczeństwa w domu",
+   "terms": "zostaję nie mogę odejść hasło"
+  },
+  "ru": {
+   "names": "план безопасности остаюсь дома",
+   "terms": "не могу уйти пока живём вместе кодовое слово"
+  },
+  "uk": {
+   "names": "план безпеки залишаюся вдома",
+   "terms": "не можу піти живемо разом кодове слово"
+  }
+ },
+ "unsafe-at-home-child": {
+  "de": {
+   "names": "Elternschlagensich",
+   "terms": "Papa Mama streiten Kind Jugendliche Angst Hause Eltern schlagen",
+   "exact": [
+    "Angst zu Hause Eltern schlagen"
+   ]
+  },
+  "en": {
+   "names": "parentsfighting scaredathome",
+   "terms": "hits afraid",
+   "exact": [
+    "scared at home parents fighting"
+   ]
+  },
+  "es": {
+   "names": "padrespelean",
+   "terms": "papá mamá pega niño adolescente miedo casa padres pelean",
+   "exact": [
+    "miedo en casa padres pelean"
+   ]
+  },
+  "fr": {
+   "names": "parentssebattent",
+   "terms": "papa frappe maman enfant ado peur maison parents battent",
+   "exact": [
+    "peur à la maison parents se battent"
+   ]
+  },
+  "it": {
+   "names": "genitorilitigano",
+   "terms": "papà picchia mamma bambino adolescente paura casa genitori litigano",
+   "exact": [
+    "paura a casa genitori litigano"
+   ]
+  },
+  "ka": {
+   "names": "მშობლებიჩხუბობენ",
+   "terms": "მამა დედას სცემს ბავშვი მოზარდი სახლში მეშინია მშობლები ჩხუბობენ",
+   "exact": [
+    "სახლში მეშინია მშობლები ჩხუბობენ"
+   ]
+  },
+  "pl": {
+   "names": "rodzicesiębiją",
+   "terms": "tata bije mamę dziecko nastolatek boję domu rodzice biją",
+   "exact": [
+    "boję się w domu rodzice się biją"
+   ]
+  },
+  "ru": {
+   "names": "родителидерутся страшнодома",
+   "terms": "папа бьёт маму боюсь идти домой",
+   "exact": [
+    "мне страшно дома родители дерутся"
+   ]
+  },
+  "uk": {
+   "names": "батькибються",
+   "terms": "тато б'є маму боюся йти додому мені страшно вдома батьки б'ються",
+   "exact": [
+    "мені страшно вдома батьки б'ються"
+   ]
+  }
+ },
+ "acute-distress": {
+  "de": {
+   "names": "akute Belastungsreaktion"
+  },
+  "en": {
+   "names": "acute distress"
+  },
+  "es": {
+   "names": "estrés agudo"
+  },
+  "fr": {
+   "names": "détresse aiguë"
+  },
+  "it": {
+   "names": "stress acuto"
+  },
+  "ka": {
+   "names": "მწვავე სტრესი"
+  },
+  "pl": {
+   "names": "ostry stres"
+  },
+  "ru": {
+   "names": "острый стресс"
+  },
+  "uk": {
+   "names": "гострий стрес"
+  }
+ },
+ "after-disaster-support": {
+  "de": {
+   "names": "Katastrophe Beistand"
+  },
+  "en": {
+   "names": "support after disaster"
+  },
+  "es": {
+   "names": "apoyo tras desastre"
+  },
+  "fr": {
+   "names": "soutenir après catastrophe"
+  },
+  "it": {
+   "names": "sostegno dopo disastro"
+  },
+  "ka": {
+   "names": "მხარდაჭერა კატასტროფის შემდეგ"
+  },
+  "pl": {
+   "names": "wsparcie po katastrofie"
+  },
+  "ru": {
+   "names": "поддержка после катастрофы"
+  },
+  "uk": {
+   "names": "підтримка після катастрофи"
+  }
+ },
+ "bereavement": {
+  "de": {
+   "names": "Trauer Trauerfall"
+  },
+  "en": {
+   "names": "bereavement grief mourning"
+  },
+  "es": {
+   "names": "duelo pérdida"
+  },
+  "fr": {
+   "names": "deuil perte"
+  },
+  "it": {
+   "names": "lutto perdita"
+  },
+  "ka": {
+   "names": "გლოვა დანაკარგი"
+  },
+  "pl": {
+   "names": "żałoba strata"
+  },
+  "ru": {
+   "names": "горе утрата скорбь"
+  },
+  "uk": {
+   "names": "горе втрата"
+  }
+ },
+ "caregiver-exhaustion": {
+  "de": {
+   "names": "Pflege Erschöpfung"
+  },
+  "en": {
+   "names": "caregiver burnout"
+  },
+  "es": {
+   "names": "agotamiento cuidador"
+  },
+  "fr": {
+   "names": "épuisement aidant"
+  },
+  "it": {
+   "names": "esaurimento caregiver"
+  },
+  "ka": {
+   "names": "მომვლელის გადაღლა"
+  },
+  "pl": {
+   "names": "wyczerpanie opiekuna"
+  },
+  "ru": {
+   "names": "выгорание ухаживаю"
+  },
+  "uk": {
+   "names": "виснаження догляд"
+  }
+ },
+ "crisis-anxiety": {
+  "de": {
+   "names": "Angst Unruhe"
+  },
+  "en": {
+   "names": "anxiety anxious"
+  },
+  "es": {
+   "names": "ansiedad angustia"
+  },
+  "fr": {
+   "names": "angoisse anxiété"
+  },
+  "it": {
+   "names": "ansia angoscia"
+  },
+  "ka": {
+   "names": "შფოთვა"
+  },
+  "pl": {
+   "names": "lęk niepokój"
+  },
+  "ru": {
+   "names": "тревога тревожно"
+  },
+  "uk": {
+   "names": "тривожність тривога"
+  }
+ },
+ "explain-crisis-to-child": {
+  "de": {
+   "names": "Kindern Krise erklären"
+  },
+  "en": {
+   "names": "explain crisis children"
+  },
+  "es": {
+   "names": "explicar crisis niños"
+  },
+  "fr": {
+   "names": "expliquer crise enfants"
+  },
+  "it": {
+   "names": "spiegare crisi bambini"
+  },
+  "ka": {
+   "names": "ბავშვს კრიზისი ავუხსნათ"
+  },
+  "pl": {
+   "names": "wyjaśnić kryzys dzieciom"
+  },
+  "ru": {
+   "names": "объяснить детям происходящее"
+  },
+  "uk": {
+   "names": "пояснити дітям кризу"
+  }
+ },
+ "frightened-child": {
+  "de": {
+   "names": "verängstigtes Kind"
+  },
+  "en": {
+   "names": "frightened child"
+  },
+  "es": {
+   "names": "niño asustado"
+  },
+  "fr": {
+   "names": "enfant effrayé"
+  },
+  "it": {
+   "names": "bambino spaventato"
+  },
+  "ka": {
+   "names": "შეშინებული ბავშვი"
+  },
+  "pl": {
+   "names": "przestraszone dziecko"
+  },
+  "ru": {
+   "names": "ребёнок испугался"
+  },
+  "uk": {
+   "names": "дитина злякалася"
+  }
+ },
+ "frozen-or-unresponsive": {
+  "de": {
+   "names": "Schockstarre erstarrt"
+  },
+  "en": {
+   "names": "froze frozen blankstare"
+  },
+  "es": {
+   "names": "paralizado susto"
+  },
+  "fr": {
+   "names": "sidération figé"
+  },
+  "it": {
+   "names": "immobile spavento"
+  },
+  "ka": {
+   "names": "გაშეშდა გაშეშება"
+  },
+  "pl": {
+   "names": "znieruchomiał osłupienie"
+  },
+  "ru": {
+   "names": "оцепенение ступор замер"
+  },
+  "uk": {
+   "names": "заціпеніння завмер"
+  }
+ },
+ "living-with-uncertainty": {
+  "de": {
+   "names": "Ungewissheit Zukunft"
+  },
+  "en": {
+   "names": "uncertainty uncertain future"
+  },
+  "es": {
+   "names": "incertidumbre futuro"
+  },
+  "fr": {
+   "names": "incertitude avenir"
+  },
+  "it": {
+   "names": "incertezza futuro"
+  },
+  "ka": {
+   "names": "გაურკვევლობა მომავალი"
+  },
+  "pl": {
+   "names": "niepewność przyszłość"
+  },
+  "ru": {
+   "names": "неопределённость неизвестность"
+  },
+  "uk": {
+   "names": "невизначеність майбутнє"
+  }
+ },
+ "panic-attack": {
+  "de": {
+   "names": "Panikattacke Panik"
+  },
+  "en": {
+   "names": "panic panicking"
+  },
+  "es": {
+   "names": "ataque pánico"
+  },
+  "fr": {
+   "names": "crise panique"
+  },
+  "it": {
+   "names": "attacco panico"
+  },
+  "ka": {
+   "names": "პანიკის შეტევა"
+  },
+  "pl": {
+   "names": "atak paniki"
+  },
+  "ru": {
+   "names": "паника паническая"
+  },
+  "uk": {
+   "names": "панічна атака паніка"
+  }
+ },
+ "self-harm-risk": {
+  "de": {
+   "names": "Selbstverletzung ritzen"
+  },
+  "en": {
+   "names": "selfharm selfinjury"
+  },
+  "es": {
+   "names": "autolesión autolesiones"
+  },
+  "fr": {
+   "names": "automutilation mutiler"
+  },
+  "it": {
+   "names": "autolesionismo ferirsi"
+  },
+  "ka": {
+   "names": "თვითდაზიანება"
+  },
+  "pl": {
+   "names": "samookaleczenie samouszkodzenie"
+  },
+  "ru": {
+   "names": "самоповреждение селфхарм"
+  },
+  "uk": {
+   "names": "самоушкодження селфхарм"
+  }
+ },
+ "suicidal-thoughts": {
+  "de": {
+   "names": "Selbstmord Suizid umbringen sterben"
+  },
+  "en": {
+   "names": "suicide suicidal todie killmyself",
+   "terms": "kill killed himself herself myself themselves dying"
+  },
+  "es": {
+   "names": "suicidio suicidarse morir"
+  },
+  "fr": {
+   "names": "suicide suicider mourir"
+  },
+  "it": {
+   "exact": [
+    "voglio morire"
+   ],
+   "names": "suicidio suicidarsi morire vogliomorire"
+  },
+  "ka": {
+   "names": "თვითმკვლელობა სიკვდილი"
+  },
+  "pl": {
+   "names": "samobójstwo zabić umrzeć"
+  },
+  "ru": {
+   "names": "самоубийство суицид покончить собой умереть хочуумереть хочупокончить"
+  },
+  "uk": {
+   "names": "самогубство суїцид покінчити собою померти"
+  }
+ },
+ "suicide-concern": {
+  "de": {
+   "names": "willsichumbringen",
+   "terms": "will sich umbringen Abschiedsbrief"
+  },
+  "en": {
+   "names": "killhimself killherself killthemselves goodbyemessage",
+   "terms": "kill himself herself themselves goodbye"
+  },
+  "es": {
+   "names": "quieresuicidarse",
+   "terms": "quiere suicidarse despedida"
+  },
+  "fr": {
+   "names": "veutsesuicider",
+   "terms": "veut se suicider adieux"
+  },
+  "it": {
+   "names": "vuolesuicidarsi",
+   "terms": "vuole suicidarsi addio"
+  },
+  "ka": {
+   "names": "თავსიკლავს",
+   "terms": "თავს იკლავს გამოსამშვიდობებელი წერილი"
+  },
+  "pl": {
+   "names": "chcesięzabić",
+   "terms": "chce się zabić pożegnanie"
+  },
+  "ru": {
+   "names": "хочетпокончить хочетумереть прощальноесообщение",
+   "terms": "хочет покончить собой прощальное"
+  },
+  "uk": {
+   "names": "хочепокінчити",
+   "terms": "хоче покінчити прощальне"
+  }
+ },
+ "abduction-attempt": {
+  "de": {
+   "names": "Entführungsversuch",
+   "phrase": "Entführungsversuch"
+  },
+  "en": {
+   "names": "grab drag snatch",
+   "phrase": "abduction attempt"
+  },
+  "es": {
+   "names": "rapto",
+   "phrase": "intento de secuestro"
+  },
+  "fr": {
+   "names": "enlèvement",
+   "phrase": "tentative d’enlèvement"
+  },
+  "it": {
+   "names": "rapimento",
+   "phrase": "tentato rapimento"
+  },
+  "ka": {
+   "names": "გატაცება",
+   "phrase": "გატაცების მცდელობა"
+  },
+  "pl": {
+   "names": "porwanie",
+   "phrase": "próba porwania"
+  },
+  "ru": {
+   "names": "тащат заталкивают схватили",
+   "phrase": "пытаются похитить"
+  },
+  "uk": {
+   "names": "викрасти",
+   "phrase": "спроба викрадення"
+  }
+ },
+ "after-captivity": {
+  "de": {
+   "names": "Freilassung",
+   "phrase": "nach der Geiselhaft"
+  },
+  "en": {
+   "names": "released escaped",
+   "phrase": "after captivity"
+  },
+  "es": {
+   "names": "cautiverio",
+   "phrase": "tras el cautiverio"
+  },
+  "fr": {
+   "names": "captivité",
+   "phrase": "après la captivité"
+  },
+  "it": {
+   "names": "prigionia",
+   "phrase": "dopo la prigionia"
+  },
+  "ka": {
+   "names": "ტყვეობა",
+   "phrase": "ტყვეობიდან გათავისუფლების შემდეგ"
+  },
+  "pl": {
+   "names": "niewola",
+   "phrase": "po uwolnieniu z niewoli"
+  },
+  "ru": {
+   "names": "освободили отпустили",
+   "phrase": "после плена"
+  },
+  "uk": {
+   "names": "звільнення визволення",
+   "phrase": "після полону",
+   "exact": [
+    "полон"
+   ]
+  }
+ },
+ "child-abducted": {
+  "de": {
+   "names": "Kindesentführung",
+   "phrase": "Kind entführt"
+  },
+  "en": {
+   "names": "abducted",
+   "phrase": "child abducted"
+  },
+  "es": {
+   "names": "secuestrado",
+   "phrase": "niño secuestrado"
+  },
+  "fr": {
+   "names": "enlevé",
+   "phrase": "enfant enlevé"
+  },
+  "it": {
+   "names": "rapito",
+   "phrase": "bambino rapito"
+  },
+  "ka": {
+   "names": "გაიტაცეს",
+   "phrase": "ბავშვი გაიტაცეს"
+  },
+  "pl": {
+   "names": "uprowadzenie",
+   "phrase": "porwano dziecko"
+  },
+  "ru": {
+   "names": "похитили",
+   "phrase": "похитили ребёнка"
+  },
+  "uk": {
+   "names": "викрали",
+   "phrase": "викрали дитину"
+  }
+ },
+ "family-abduction": {
+  "de": {
+   "names": "Kindesentziehung",
+   "phrase": "Kindesentziehung"
+  },
+  "en": {
+   "names": "custody",
+   "phrase": "parental abduction"
+  },
+  "es": {
+   "names": "parental",
+   "phrase": "sustracción parental"
+  },
+  "fr": {
+   "names": "parental",
+   "phrase": "enlèvement parental"
+  },
+  "it": {
+   "names": "genitore",
+   "phrase": "sottrazione di minore"
+  },
+  "ka": {
+   "names": "მეურვეობა",
+   "phrase": "მშობელმა ბავშვი წაიყვანა"
+  },
+  "pl": {
+   "names": "rodzicielskie",
+   "phrase": "porwanie rodzicielskie"
+  },
+  "ru": {
+   "names": "опека",
+   "phrase": "похищение родителем"
+  },
+  "uk": {
+   "names": "опіка",
+   "phrase": "викрадення одним із батьків"
+  }
+ },
+ "forced-crime": {
+  "de": {
+   "names": "Zwangskriminalität",
+   "phrase": "erzwungene Kriminalität"
+  },
+  "en": {
+   "names": "compound exploitation",
+   "phrase": "criminal exploitation"
+  },
+  "es": {
+   "names": "delinquir",
+   "phrase": "explotación delictiva"
+  },
+  "fr": {
+   "names": "criminalité",
+   "phrase": "criminalité forcée"
+  },
+  "it": {
+   "names": "delinquere",
+   "phrase": "sfruttamento criminale"
+  },
+  "ka": {
+   "names": "დანაშაული",
+   "phrase": "დანაშაულის იძულება"
+  },
+  "pl": {
+   "names": "przestępstwa",
+   "phrase": "zmuszanie do przestępstw"
+  },
+  "ru": {
+   "names": "мошенничать закладки",
+   "phrase": "криминальная эксплуатация"
+  },
+  "uk": {
+   "names": "злочин",
+   "phrase": "примус до злочину"
+  }
+ },
+ "forced-travel": {
+  "de": {
+   "names": "Zwangsreise",
+   "phrase": "Zwangsreise"
+  },
+  "en": {
+   "names": "forcedtravel takenabroad",
+   "phrase": "forced travel"
+  },
+  "es": {
+   "names": "viajeforzado",
+   "phrase": "viaje forzado"
+  },
+  "fr": {
+   "names": "voyageforcé",
+   "phrase": "voyage forcé"
+  },
+  "it": {
+   "names": "miportanovia",
+   "phrase": "viaggio forzato"
+  },
+  "ka": {
+   "names": "ძალითმიჰყავთ",
+   "phrase": "იძულებითი მგზავრობა"
+  },
+  "pl": {
+   "names": "wywożąmnie",
+   "phrase": "przymusowy wyjazd"
+  },
+  "ru": {
+   "names": "увозятзаграницу",
+   "phrase": "увозят против воли",
+   "exact": [
+    "аэропорт увозят"
+   ]
+  },
+  "uk": {
+   "names": "вивозятьзакордон",
+   "phrase": "примусова поїздка"
+  }
+ },
+ "hostage-rescue": {
+  "de": {
+   "names": "Geiselbefreiung",
+   "phrase": "Geiselbefreiung"
+  },
+  "en": {
+   "names": "storming raid",
+   "phrase": "hostage rescue"
+  },
+  "es": {
+   "names": "liberación",
+   "phrase": "liberación de rehenes"
+  },
+  "fr": {
+   "names": "libération",
+   "phrase": "libération des otages"
+  },
+  "it": {
+   "names": "liberazione",
+   "phrase": "liberazione degli ostaggi"
+  },
+  "ka": {
+   "names": "გათავისუფლება",
+   "phrase": "მძევლების გათავისუფლება"
+  },
+  "pl": {
+   "names": "odbicie",
+   "phrase": "odbicie zakładników"
+  },
+  "ru": {
+   "names": "штурм спецназ",
+   "phrase": "штурм освобождение заложников"
+  },
+  "uk": {
+   "names": "штурм",
+   "phrase": "звільнення заручників"
+  }
+ },
+ "hostage-witness": {
+  "de": {
+   "names": "Geiselnahme",
+   "phrase": "Entführung beobachtet"
+  },
+  "en": {
+   "names": "witness abducting",
+   "phrase": "witness to abduction"
+  },
+  "es": {
+   "names": "testigo",
+   "phrase": "testigo de secuestro"
+  },
+  "fr": {
+   "names": "témoin",
+   "phrase": "témoin d’enlèvement"
+  },
+  "it": {
+   "names": "testimone",
+   "phrase": "testimone di rapimento"
+  },
+  "ka": {
+   "names": "მოწმე",
+   "phrase": "გატაცების მოწმე"
+  },
+  "pl": {
+   "names": "świadek",
+   "phrase": "świadek porwania"
+  },
+  "ru": {
+   "names": "очевидец свидетель вижу",
+   "phrase": "свидетель похищения"
+  },
+  "uk": {
+   "names": "свідок",
+   "phrase": "свідок викрадення"
+  }
+ },
+ "kidnap-travel": {
+  "de": {
+   "names": "Entführungsrisiko",
+   "phrase": "Entführungsrisiko im Ausland"
+  },
+  "en": {
+   "names": "kidnapping abroad",
+   "phrase": "kidnapping risk abroad"
+  },
+  "es": {
+   "names": "secuestro",
+   "phrase": "riesgo de secuestro en viaje"
+  },
+  "fr": {
+   "names": "enlèvement",
+   "phrase": "risque d’enlèvement à l’étranger"
+  },
+  "it": {
+   "names": "rapimento",
+   "phrase": "rischio rapimento in viaggio"
+  },
+  "ka": {
+   "names": "გატაცება",
+   "phrase": "გატაცების რისკი საზღვარგარეთ"
+  },
+  "pl": {
+   "names": "porwanie",
+   "phrase": "ryzyko porwania za granicą"
+  },
+  "ru": {
+   "names": "похищение поездка",
+   "phrase": "риск похищения в поездке"
+  },
+  "uk": {
+   "names": "викрадення",
+   "phrase": "ризик викрадення за кордоном"
+  }
+ },
+ "relative-abducted": {
+  "de": {
+   "names": "entführt",
+   "phrase": "Angehöriger entführt"
+  },
+  "en": {
+   "names": "relative kidnapped",
+   "phrase": "relative kidnapped"
+  },
+  "es": {
+   "names": "secuestrado",
+   "phrase": "familiar secuestrado"
+  },
+  "fr": {
+   "names": "enlevé",
+   "phrase": "proche enlevé"
+  },
+  "it": {
+   "names": "rapito",
+   "phrase": "familiare rapito"
+  },
+  "ka": {
+   "names": "გაიტაცეს",
+   "phrase": "ახლობელი გაიტაცეს"
+  },
+  "pl": {
+   "names": "porwany",
+   "phrase": "porwano bliskiego"
+  },
+  "ru": {
+   "names": "похитили близкого",
+   "phrase": "похитили близкого"
+  },
+  "uk": {
+   "names": "викрали",
+   "phrase": "викрали рідну людину"
+  }
+ },
+ "sexual-exploitation": {
+  "de": {
+   "names": "Prostitution",
+   "phrase": "sexuelle Ausbeutung"
+  },
+  "en": {
+   "names": "exploitation prostitution",
+   "phrase": "sexual exploitation"
+  },
+  "es": {
+   "names": "prostitución",
+   "phrase": "explotación sexual"
+  },
+  "fr": {
+   "names": "prostitution",
+   "phrase": "exploitation sexuelle"
+  },
+  "it": {
+   "names": "prostituzione",
+   "phrase": "sfruttamento sessuale"
+  },
+  "ka": {
+   "names": "პროსტიტუცია",
+   "phrase": "სექსუალური ექსპლუატაცია"
+  },
+  "pl": {
+   "names": "prostytucja",
+   "phrase": "wykorzystywanie seksualne"
+  },
+  "ru": {
+   "names": "эксплуатация проституция",
+   "phrase": "сексуальная эксплуатация"
+  },
+  "uk": {
+   "names": "проституція",
+   "phrase": "сексуальна експлуатація"
+  }
+ },
+ "silent-help": {
+  "de": {
+   "names": "gehörlos",
+   "phrase": "kann nicht sprechen"
+  },
+  "en": {
+   "names": "silent deaf",
+   "phrase": "cannot speak"
+  },
+  "es": {
+   "names": "sordo",
+   "phrase": "no puedo hablar"
+  },
+  "fr": {
+   "names": "muet",
+   "phrase": "je ne peux pas parler"
+  },
+  "it": {
+   "names": "sordo",
+   "phrase": "non posso parlare"
+  },
+  "ka": {
+   "names": "უხმოდ",
+   "phrase": "ვერ ვლაპარაკობ"
+  },
+  "pl": {
+   "names": "niesłyszący",
+   "phrase": "nie mogę mówić"
+  },
+  "ru": {
+   "names": "молча глухой",
+   "phrase": "не могу говорить"
+  },
+  "uk": {
+   "names": "мовчки",
+   "phrase": "не можу говорити"
+  }
+ },
+ "unlawful-confinement": {
+  "de": {
+   "names": "eingesperrt",
+   "phrase": "eingesperrt"
+  },
+  "en": {
+   "names": "confined imprisonment",
+   "phrase": "locked in"
+  },
+  "es": {
+   "names": "encerrado",
+   "phrase": "me tienen encerrado"
+  },
+  "fr": {
+   "names": "séquestration",
+   "phrase": "séquestration"
+  },
+  "it": {
+   "names": "rinchiuso",
+   "phrase": "rinchiuso a chiave"
+  },
+  "ka": {
+   "names": "ჩამკეტეს",
+   "phrase": "ჩამკეტეს"
+  },
+  "pl": {
+   "names": "uwięziony",
+   "phrase": "przetrzymywanie siłą"
+  },
+  "ru": {
+   "names": "заперли взаперти выпускают",
+   "phrase": "заперли взаперти"
+  },
+  "uk": {
+   "names": "замкнули",
+   "phrase": "мене замкнули"
+  }
+ },
+ "virtual-kidnapping": {
+  "de": {
+   "names": "vorgetäuscht",
+   "phrase": "virtuelle Entführung"
+  },
+  "en": {
+   "names": "isolate staged",
+   "phrase": "virtual kidnapping"
+  },
+  "es": {
+   "names": "virtual",
+   "phrase": "secuestro virtual"
+  },
+  "fr": {
+   "names": "virtuel",
+   "phrase": "enlèvement virtuel"
+  },
+  "it": {
+   "names": "virtuale",
+   "phrase": "rapimento virtuale"
+  },
+  "ka": {
+   "names": "ინსცენირება",
+   "phrase": "ვირტუალური გატაცება"
+  },
+  "pl": {
+   "names": "wirtualne",
+   "phrase": "wirtualne porwanie"
+  },
+  "ru": {
+   "names": "инсценировать изолироваться",
+   "phrase": "виртуальное похищение"
+  },
+  "uk": {
+   "names": "інсценувати",
+   "phrase": "віртуальне викрадення"
   }
  }
 }

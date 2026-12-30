@@ -7,6 +7,23 @@ import UIKit
 private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
 
 @Suite struct GuideTopicsTests {
+    @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        for language in AppLanguage.guideLanguages {
+            let app = AppLocale(language: language, region: "001")
+            let catalog = Guide.catalog(app, library: library)
+            let topic = GuideTopics(catalog)[.violence]
+            #expect(Set(GuideTopics.routes.keys) == Set(topic.map(\.id)))
+            for guide in topic {
+                let ids = try #require(GuideTopics.routes[guide.id])
+                let links = guide.related(at: 0, in: app, library: library)
+                #expect(Set(ids).isSubset(of: Set(links.map(\.id))))
+                #expect(links.allSatisfy { $0.discreet && $0.id != guide.id })
+                #expect(guide.related(at: 0, in: app, library: GuideLibrary(files: [:], withdrawals: GuideLibrary.bundledWithdrawals)).isEmpty)
+            }
+        }
+    }
+
     @Test func everyBundledGuideHasOneSubjectAndAStage() throws {
         let groups = GuideGrouping.allCases.flatMap(\.groups)
         #expect(Set(groups) == Set(GuideGroup.allCases))
@@ -17,7 +34,18 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         let catalog = Guide.catalog(app, library: library)
         let index = GuideTopics(catalog)
         let topics = index.groups(in: .topic)
-        #expect(topics.count == 13)
+        #expect(topics == GuideGrouping.topic.groups.filter { $0 != .other })
+        #expect(Set(index[.violence].map(\.id)) == [
+            "abuse-warning-signs", "after-leaving-abuse", "after-sexual-assault", "after-strangulation",
+            "after-violence-support", "assault-medical-follow-up", "cannot-call-safely", "caregiver-abuse",
+            "child-discloses-abuse", "danger-at-home", "financial-abuse", "help-someone-abused",
+            "intimate-image-threats", "partner-stalking", "reproductive-coercion", "sexual-coercion",
+            "spiked-drink", "staying-safe-at-home", "unsafe-at-home-child", "violence-at-home-now",
+        ])
+        #expect(index[.violence].allSatisfy { $0.discreet })
+        #expect(index[.injuries].count == 34)
+        #expect(index[.injuries].contains { $0.id == "severe-bleeding" })
+        #expect(index[.injuries].contains { $0.id == "marine-sting" })
         #expect(index[.infant].contains { $0.id == "cpr-child" })
         #expect(!index[.infant].contains { $0.id == "cpr-adult" })
         #expect(index[.noPower].contains { $0.id == "power-cut" })
@@ -34,6 +62,32 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
             let ids = index[group].map(\.id)
             #expect(ids == catalog.map(\.id).filter { ids.contains($0) })
         }
+    }
+
+    @Test(arguments: [AppLanguage.english, .russian])
+    func crisisGuideLinksToFirstAidInBothGuideLanguages(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let guides = GuideTopics(Guide.catalog(app, library: library))[.psychology]
+        let guide = try #require(guides.first { $0.id == "frozen-or-unresponsive" })
+        for (step, target) in [(2, "cpr-adult"), (4, "recovery-position")] {
+            #expect(guide.related(at: step, in: app, library: library).contains { $0.id == target })
+        }
+    }
+
+    @Test func crisisGuidesProtectPrivacyAndKeepTheExistingViolenceNotice() {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let index = GuideTopics(Guide.catalog(AppLocale(language: .english, region: "001"), library: library))
+        let guides = index[.psychology]
+        let crisis = ["suicidal-thoughts", "suicide-concern", "self-harm-risk"]
+        for id in crisis {
+            #expect(guides.contains { $0.id == id && $0.discreet && $0.medical && !$0.showsViolenceNotice })
+        }
+        #expect(index[.violence].contains { $0.id == "help-someone-abused" && $0.showsViolenceNotice })
+        #expect(index[.child].contains { $0.id == "frightened-child" })
+        #expect(index[.recovery].contains { $0.id == "bereavement" })
+        #expect(index[.extended].contains { $0.id == "caregiver-exhaustion" })
+        for guide in guides { #expect(UIImage(systemName: guide.icon) != nil, "\(guide.id)") }
     }
 
     @Test(arguments: AppLanguage.allCases)
@@ -116,6 +170,55 @@ private let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides
         #expect(updated.groups(in: .topic) == [.digital, .other])
         #expect(updated[.other].map(\.id) == [extra.id])
         #expect(updated[.prepare].map(\.id) == ["share-status", extra.id])
+    }
+
+    @Test(arguments: [AppLanguage.russian, .english])
+    func injuryStepsAndTimers(_ language: AppLanguage) throws {
+        let files = GuideLibrary.bundledFiles
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+        func guide(_ id: String) throws -> Guide {
+            Guide(try #require(library.guides.first { $0.id == id }), language)
+        }
+        let locale = AppLocale(language: language, region: "GE")
+        let bleeding = try guide("severe-bleeding")
+        #expect(bleeding.steps.first?.shortcuts.first?.step == 3)
+        #expect(bleeding.steps[3].text.contains("5") && bleeding.steps[3].text.contains("7"))
+        #expect(!bleeding.steps.contains { $0.timer != nil })
+        #expect(bleeding.related(at: 0, in: locale, library: library).contains { $0.id == "tourniquet" })
+        let revoked = Data(#"{"format":1,"withdrawn":[{"id":"severe-bleeding","versions":[\#(bleeding.version)]}]}"#.utf8)
+        let restricted = GuideLibrary(files: files, withdrawals: revoked)
+        #expect(bleeding.related(at: 0, in: locale, library: restricted).isEmpty)
+        let tourniquet = try guide("tourniquet")
+        let removed = Data(#"{"format":1,"withdrawn":[{"id":"tourniquet","versions":[\#(tourniquet.version)]}]}"#.utf8)
+        let remaining = GuideLibrary(files: files, withdrawals: removed)
+        let routes = bleeding.related(at: 0, in: locale, library: remaining)
+        #expect(!routes.contains { $0.id == "tourniquet" })
+        #expect(routes.contains { $0.id == "open-chest" })
+        let burns = try guide("burns")
+        #expect(burns.steps.compactMap(\.timer) == [1200, 3600, 1200])
+        #expect(try guide("nosebleed").steps[1].timer == 600)
+        #expect(try guide("animal-bite").steps[3].timer == 900)
+        #expect(try guide("marine-sting").steps[3].timer == 1800)
+        #expect(try guide("sprain").steps[3].timer == 1200)
+        #expect(burns.instruction(at: 0).hasPrefix(burns.steps[0].text))
+        let scope = try #require(burns.scope)
+        #expect(burns.instruction(at: 0).hasSuffix(scope))
+        for item in library.guides {
+            let card = Guide(item, language)
+            for shortcut in card.steps[0].shortcuts {
+                #expect(!shortcut.label.isEmpty && shortcut.step > 0 && card.steps.indices.contains(shortcut.step))
+            }
+        }
+    }
+
+    @Test func badShortcutCannotOpenAnotherStep() throws {
+        let data = try #require(GuideLibrary.bundledFiles["burns"])
+        let source = String(decoding: data, as: UTF8.self)
+        for target in [0, 1, 4, 999] {
+            let changed = source.replacingOccurrences(of: #""step": 3"#, with: "\"step\": \(target)")
+            #expect(source != changed)
+            #expect(throws: (any Error).self) { try GuideDocument.load(Data(changed.utf8), id: "burns") }
+        }
     }
 
     @Test(arguments: AppLanguage.allCases)

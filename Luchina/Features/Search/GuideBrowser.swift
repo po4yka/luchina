@@ -35,6 +35,7 @@ struct GuideBrowser: View {
                 guides(index[group], in: group)
             }
         }
+        .discreetExit(page == .collection(.violence), identifier: "browse.quickClose")
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -111,6 +112,9 @@ struct GuideBrowser: View {
             if app.guides.language != app.language {
                 LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
             }
+        }
+        if group == .safety, CoercionGuides.hasGuides(in: cards) {
+            Section { CoercionLink() }
         }
         if cards.isEmpty {
             empty

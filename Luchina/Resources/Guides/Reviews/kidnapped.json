@@ -1,5 +1,5 @@
 {
-  "content": "badbdb0e869ba34a",
+  "content": "9090474657792187",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1484,13 +1484,46 @@
           "resolution": "No change. The services differ between countries. The card gives no telephone number of a helpline on purpose."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "6272f99d8fd574e6",
+      "findings": [
+        {
+          "text": "The call did not identify the hostage situation. The model also proposed a face-down position with hands over the head.",
+          "resolution": "Step 2 now includes the hostage situation and location when safe. SSU and Fairfax differ about hand position. Follow commands first and keep hands visible as in the earlier owner decision."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "9090474657792187",
+      "findings": [
+        {
+          "text": "The model questioned whether every call leaves a history entry.",
+          "resolution": "The app warns the reader to assume that the phone can expose the call. This is the conservative privacy rule for all discreet guides in docs/GUIDES.md. Do not rely on a call being absent from history."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "9090474657792187",
+      "findings": [
+        {
+          "text": "The model requested muting the phone in both languages.",
+          "resolution": "Stanford warns about audible phones. Muting a microphone cannot silence the operator. Step 2 warns about both sounds before any action and permits the call and the open line only while safe. This keeps the earlier decision against a general mute instruction."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "badbdb0e869ba34a"
-  }
+  "decision": null
 }
