@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "nosebleed",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "symbol": "nose.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "nhsnose": {
       "title": "Nosebleed",
@@ -59,27 +59,36 @@
   "steps": [
     {
       "text": {
-        "en": "Sit down and lean forward. Hold your head forward, not back, and keep your mouth open.",
-        "ru": "Сядьте и наклонитесь вперёд. Голову держите наклонённой вперёд, не запрокидывайте. Рот держите открытым."
+        "en": "Sit down and lean forward. Hold your head forward, not back, and keep your mouth open. Seek emergency care now after a head injury or for heavy bleeding, weakness, dizziness, trouble breathing or vomiting from swallowed blood.",
+        "ru": "Сядьте и наклонитесь вперёд. Голову держите наклонённой вперёд, не запрокидывайте. Рот держите открытым. После удара головой, при обильной крови, слабости, головокружении, затруднённом дыхании или рвоте из-за проглоченной крови срочно обратитесь за экстренной помощью."
       },
       "support": [
         {
           "source": "nhsnose",
           "passage": "How to stop a nosebleed yourself"
+        },
+        {
+          "source": "nhsnose",
+          "passage": "Immediate action"
         }
       ]
     },
     {
       "text": {
-        "en": "Pinch the nose just above the nostrils for {hold} to {hold-end} minutes. Breathe through your mouth.",
-        "ru": "Зажмите нос пальцами чуть выше ноздрей на {hold}–{hold-end} минут. Дышите ртом."
+        "en": "Pinch the soft part just above the nostrils continuously for {hold} to {hold-end} minutes. Breathe through your mouth. The timer marks the lower limit. If still bleeding beyond this interval, seek emergency care. Do not drive yourself.",
+        "ru": "Непрерывно сжимайте мягкую часть носа чуть выше ноздрей {hold}–{hold-end} минут. Дышите ртом. Таймер отсчитывает минимальное время. Если после этого кровь всё ещё идёт, срочно обратитесь за экстренной помощью. Не садитесь за руль."
       },
       "support": [
         {
           "source": "nhsnose",
           "passage": "How to stop a nosebleed yourself"
+        },
+        {
+          "source": "nhsnose",
+          "passage": "Immediate action"
         }
-      ]
+      ],
+      "timer": "hold"
     },
     {
       "text": {

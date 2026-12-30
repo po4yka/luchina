@@ -1,13 +1,22 @@
 {
   "format": 1,
   "id": "head-injury",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
+    "cdctbi": {
+      "title": "Symptoms of Mild TBI and Concussion",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2025-09-15",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "head": {
       "title": "Head injury and concussion",
       "publisher": "NHS",
@@ -33,15 +42,6 @@
       "region": "GB",
       "published": "2025-04-28",
       "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "cdctbi": {
-      "title": "Symptoms of Mild TBI and Concussion",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html",
-      "region": "US",
-      "published": "2025-09-15",
-      "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -92,8 +92,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure you are safe. Check if the person responds and if there is severe bleeding (card “Severe bleeding”). If the neck may be hurt (fall or dive from a height, road or sports accident, crush), call the emergency number and move the head and neck as little as possible. Ask them to keep the neck still; never force a position.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Проверьте, реагирует ли человек и нет ли сильного кровотечения (карточка «Сильное кровотечение»). Если шея могла пострадать (падение с высоты, ныряние, ДТП, спортивная травма, сдавление), звоните в экстренную службу и как можно меньше двигайте голову и шею. Попросите не двигать шеей; не меняйте положение силой."
+        "en": "Check safety, response and severe bleeding. No response? Call an ambulance now. Keep the airway open. If face down, roll as a unit if needed. If not breathing normally start CPR. Minimise neck movement. Call now for confusion, worsening persistent headache, repeated vomiting, unequal pupils or a child who cannot be comforted or refuses feeds, even later.",
+        "ru": "Проверьте безопасность, реакцию и сильное кровотечение. Нет реакции? Вызовите скорую. Откройте дыхательные пути. Если человек лицом вниз, при необходимости поверните всем телом. Если не дышит нормально, начните СЛР. Берегите шею от движения. Срочно вызывайте скорую при спутанности, нарастающей непрекращающейся головной боли, повторной рвоте, разных зрачках, безутешном плаче или отказе от еды у ребёнка, даже позднее."
       },
       "support": [
         {
@@ -107,6 +107,48 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "cdctbi",
+          "passage": "Danger signs in adults and children"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "No response",
+            "ru": "Нет реакции"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Other emergency signs",
+            "ru": "Другие опасные признаки"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Infant",
+            "ru": "Младенец"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "Awake after passing out",
+            "ru": "Пришёл в сознание"
+          }
         }
       ]
     },
@@ -132,8 +174,8 @@
     },
     {
       "text": {
-        "ru": "Свободное дыхание важнее неподвижной шеи. Если человек лежит лицом вниз и нужна СЛР или надо открыть дыхательные пути, переверните его на спину целиком, держа голову на одной линии с телом, лучше с помощниками. Если он дышит нормально, но дыхательные пути не остаются открытыми, действуйте по карточке «Без сознания, но дышит».",
-        "en": "An open airway matters more than a still neck. If the person lies face down and needs CPR or an open airway, roll them onto the back as one unit, head in line with the body, with helpers if possible. If they breathe normally but the airway does not stay open, use the card “Unconscious but breathing”."
+        "ru": "Свободное дыхание важнее неподвижной шеи. Если человек лежит лицом вниз и нужна СЛР или надо открыть дыхательные пути, переверните его на спину целиком, держа голову на одной линии с телом, лучше с помощниками. Если он дышит нормально, но дыхательные пути не остаются открытыми, действуйте по карточке «Без сознания, но дышит». При повороте держите голову и позвоночник на одной линии, насколько возможно.",
+        "en": "An open airway matters more than a still neck. If the person lies face down and needs CPR or an open airway, roll them onto the back as one unit, head in line with the body, with helpers if possible. If they breathe normally but the airway does not stay open, use the card “Unconscious but breathing”. When turning, keep the head and spine aligned as far as possible."
       },
       "support": [
         {
@@ -151,6 +193,10 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "sja",
+          "passage": "Spinal recovery position"
         }
       ]
     },
@@ -176,13 +222,17 @@
     },
     {
       "text": {
-        "en": "After a blow to the head, call the emergency number if the person was knocked out and has not woken up, keeps falling asleep, cannot keep the eyes open, has had a seizure, has trouble seeing, hearing, walking, balancing, understanding, speaking or writing, has new weakness or numbness anywhere, or behaves differently.",
-        "ru": "После ушиба головы звоните в экстренную службу, если человек был без сознания и не очнулся, всё время засыпает, не может держать глаза открытыми, у него были судороги, ему трудно видеть, слышать, ходить, держать равновесие, понимать, говорить или писать, появилась слабость или онемение в любой части тела либо изменилось поведение."
+        "en": "After a blow to the head, call the emergency number if the person was knocked out and has not woken up, keeps falling asleep, cannot keep the eyes open, has had a seizure, has trouble seeing, hearing, walking, balancing, understanding, speaking or writing, has new weakness or numbness anywhere, or behaves differently. After a crash, sports injury, fall or dive from height or crush, suspect a neck injury. Call an ambulance and keep the neck still without force.",
+        "ru": "После ушиба головы звоните в экстренную службу, если человек был без сознания и не очнулся, всё время засыпает, не может держать глаза открытыми, у него были судороги, ему трудно видеть, слышать, ходить, держать равновесие, понимать, говорить или писать, появилась слабость или онемение в любой части тела либо изменилось поведение. После аварии, спортивной травмы, падения или нырка с высоты, сдавления подозревайте травму шеи. Вызовите скорую. Обеспечьте неподвижность шеи без применения силы."
       },
       "support": [
         {
           "source": "head",
           "passage": "Call 999 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
         }
       ]
     },
