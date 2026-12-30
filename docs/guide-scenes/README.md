@@ -17,7 +17,7 @@ The 10 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. The group has 94 entries. The bundled gallery can show 93, including five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. For example, the model of two engines (`crashIgnition`) has no step of its own after a text change. The four earlier studies above stay in **Safety examples**.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. The group has 93 entries, including five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. The four earlier studies above stay in **Safety examples**.
 
 Use the same camera position and time when you change a condition. The comparison switches show states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. Use the references below to check what each study shows and what it omits.
 

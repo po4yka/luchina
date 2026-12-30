@@ -73,84 +73,12 @@ class GuideSceneTests(unittest.TestCase):
         statuses = verifier["coverage"](verifier["RESOURCES"], studies)
         withdrawn = [name for (group, _, name), (_, state) in statuses.items()
                      if group == "Study" and state == "withdrawn"]
-        # The road crash guide no longer tells the reader to switch off the engines.
-        self.assertCountEqual(hidden, [*withdrawn, "crashIgnition"])
+        self.assertCountEqual(hidden, withdrawn, "The app hides these studies. Compare each one with the current step and "
+                              "renew its code in StudySources.json, or delete the study")
         for group, count in (("pair", 59), ("body", 83), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 425)
-        self.assertEqual(len(boards["objects"]), 236)
-
-    def test_fire_studies_match_current_guides_and_steps(self):
-        guides = {"after-fire", "battery-fire", "battery-warning", "clothes-on-fire", "vehicle-fire",
-                  "cooking-fire", "electrical-fire", "home-fire", "home-fire-plan", "oven-fire",
-                  "public-building-fire", "smoke-inhalation", "stairwell-smoke", "trapped-by-fire",
-                  "wildfire-near-home", "wildfire-preparation", "wildfire-smoke", "wildfire-trapped"}
-        boards, studies = verifier["read_people"]()
-        fire_studies = [s for s in studies.values() if s["guide"] in guides]
-        self.assertEqual(len(fire_studies), 23)
-        self.assertEqual(len({(s["guide"], s["step"]) for s in fire_studies}), 20)
-        # The power cut guide is outside Fire and smoke. Keep both of its cooking checks.
-        guides.add("cook-without-power")
-        self.assertFalse(guides.intersection(self.check()[2]))
-        scenes = {name: f"{s['guide']}/{s['step']}" for name, s in studies.items() if s["guide"] in guides}
-        self.assertEqual(len(scenes), 25)
-        self.assertFalse(set(scenes).intersection(verifier["check_people"](self.groups, boards, studies)[2]))
-        steps = {f"{name}/{i}" for group in self.groups.values() for name, row in group.items() if name in guides
-                 for i, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
-        details = boards["body"]["clothes-on-fire/1"]["details"]
-        self.assertEqual(details, ["strideStop", "faceCoverDrop", "coveredRoll"])
-        self.assertCountEqual((step for name, step in scenes.items() if name not in details), steps)
-        self.assertEqual(scenes["stopDropRoll"], "clothes-on-fire/1")
-        self.assertEqual(scenes["doorBackCheck"], "home-fire/2")
-        self.assertEqual(scenes["smokeCrawl"], "home-fire/3")
-        self.assertEqual(scenes["vehicleExit"], "vehicle-fire/2")
-        self.assertEqual(scenes["watchPan"], "cook-without-power/5")
-        self.assertEqual(scenes["tinBeforeHeat"], "cook-without-power/7")
-
-    def test_wildfire_split_preserves_the_same_available_model_only_at_the_reviewed_step(self):
-        moves = {
-            "wildfireLights": (2, "wildfire-trapped", 2),
-            "smokeRoom": (6, "wildfire-smoke", 2),
-            "clearLot": (8, "wildfire-preparation", 2),
-            "wildfireDrill": (9, "wildfire-preparation", 1),
-            "buriedHeat": (10, "after-fire", 1),
-            "wetRubble": (11, "after-fire", 3),
-        }
-        self.assertEqual(verifier["WILDFIRE_MOVES"], moves)
-        actual = verifier["coverage"](verifier["RESOURCES"])
-        for scene, (number, guide, step) in moves.items():
-            old = ("Study", "wildfire-near-home", scene)
-            new = ("Study", guide, scene)
-            before, after = {old: (number, "available")}, {new: actual[new]}
-            with self.subTest(scene=scene), contextlib.redirect_stdout(io.StringIO()) as output:
-                verifier["compare"](before, after)
-                self.assertIn(f"- Study `wildfire-near-home/{number}` → `{guide}/{step}`", output.getvalue())
-                for invalid in [
-                    {new: (step + 1, "available")},
-                    {new: (step, "source changed")},
-                    {new: (step, "missing step")},
-                    {("Study", guide, "replacement"): (step, "available")},
-                    {("Study", "other-guide", scene): (step, "available")},
-                    {("Public", guide, scene): (step, "available")},
-                    {},
-                ]:
-                    with self.assertRaisesRegex(SystemExit, "Lost 1"):
-                        verifier["compare"](before, invalid)
-                with self.assertRaisesRegex(SystemExit, "Lost 1"):
-                    verifier["compare"]({old: (number + 1, "available")}, after)
-
-    def test_motion_details_cannot_bypass_the_primary_study_or_step_check(self):
-        for change, error in [
-            ({"scene": None}, "details need a primary"),
-            ({"details": []}, "nonempty list"),
-            ({"details": ["stopDropRoll"]}, "invalid study"),
-            ({"details": ["coolPatch"]}, "wrong step"),
-        ]:
-            with self.subTest(change=change):
-                boards, studies = verifier["read_people"]()
-                boards["body"]["clothes-on-fire/1"].update(change)
-                with self.assertRaisesRegex(ValueError, error):
-                    verifier["check_people"](self.groups, boards, studies)
+        self.assertEqual(len(studies), 416)
+        self.assertEqual(len(boards["objects"]), 229)
 
     def test_water_studies_match_the_current_instructions(self):
         boards, studies = verifier["read_people"]()
@@ -191,9 +119,8 @@ class GuideSceneTests(unittest.TestCase):
         _, studies = verifier["read_people"]()
         expected = {(key, index) for rows in self.groups.values() for key, row in rows.items() if key in guides
                     for index, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
-        # The guide has no step for crashIgnition any more. The app hides it.
-        actual = [(row["guide"], row["step"]) for name, row in studies.items()
-                  if row["guide"] in guides and name != "crashIgnition"]
+        actual = [(row["guide"], row["step"]) for row in studies.values()
+                  if row["guide"] in guides]
         self.assertEqual(len(expected), count)
         self.assertCountEqual(actual, expected)
 

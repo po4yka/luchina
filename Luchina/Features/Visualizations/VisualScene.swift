@@ -68,7 +68,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case wipeSeals, returnNotice
     case dryRefuge, leaveTrailer, roadCover, wheelGap, reportWire
     case stormKit, wetEquipment
-    case crashPerimeter, crashIgnition, crashReport, crashCabin, crashResponse
+    case crashPerimeter, crashReport, crashCabin, crashResponse
     case crashDressing, crashCover
     case fieldStop, fieldVoice, fieldSurvey, fieldRetreat, fieldHelp
     case fieldVerge, fieldBoundaries
@@ -362,7 +362,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .dryRefuge, .leaveTrailer, .roadCover, .wheelGap, .reportWire, .stormKit, .wetEquipment,
         ]),
         ("Road crash", [
-            .crashPerimeter, .crashIgnition, .crashReport, .crashCabin, .crashResponse, .crashDressing,
+            .crashPerimeter, .crashReport, .crashCabin, .crashResponse, .crashDressing,
             .crashCover,
         ]),
         ("Suspected explosive object", [
@@ -511,7 +511,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .wheelGap: "No sturdy building"
         case .wetEquipment: "Standing in water"
         case .crashPerimeter: "Fire at the scene"
-        case .crashIgnition: "Right engine first"
         case .crashReport: "Three cars, opposite direction"
         case .crashCabin: "Fire inside the car"
         case .crashResponse: "The person replies"
@@ -917,7 +916,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .stormKit: "battery.100.bolt"
         case .wetEquipment: "powerplug.fill"
         case .crashPerimeter: "exclamationmark.triangle"
-        case .crashIgnition: "engine.combustion"
         case .crashReport: "arrow.left.arrow.right"
         case .crashCabin: "car.side"
         case .crashResponse: "person.2"
@@ -1362,7 +1360,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .stormKit: app.text("Before the wind rises", table: "Visualizations")
         case .wetEquipment: app.text("Water and electricity", table: "Visualizations")
         case .crashPerimeter: app.text("Approaching traffic", table: "Visualizations")
-        case .crashIgnition: app.text("Two engines at rest", table: "Visualizations")
         case .crashReport: app.text("Details from the road", table: "Visualizations")
         case .crashCabin: app.text("Cabin and helmet", table: "Visualizations")
         case .crashResponse: app.text("Response at the scene", table: "Visualizations")
@@ -1825,7 +1822,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .stormKit: app.text("The outdoor chair moves inside while the phone charges and supplies come together.", table: "Visualizations")
         case .wetEquipment: app.text("Wet equipment or standing in water rules out touching the equipment.", table: "Visualizations")
         case .crashPerimeter: app.text("The marker stops short of the vehicles when there is a fire.", table: "Visualizations")
-        case .crashIgnition: app.text("Both engines stop. Compare the switch order as the hazard lights flash.", table: "Visualizations")
         case .crashReport: app.text("Match the pin, direction and vehicle count to the diagram.", table: "Visualizations")
         case .crashCabin: app.text("The danger inside changes. The separate helmet example stays the same.", table: "Visualizations")
         case .crashResponse: app.text("Only the example with no reply continues to the breathing check.", table: "Visualizations")
@@ -2274,7 +2270,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .stormKit: drawing.stormKit(t)
         case .wetEquipment: drawing.wetEquipment(t, alternate: alternate)
         case .crashPerimeter: drawing.crashPerimeter(t, alternate: alternate)
-        case .crashIgnition: drawing.crashIgnition(t, alternate: alternate)
         case .crashReport: drawing.crashReport(t, alternate: alternate)
         case .crashCabin: drawing.crashCabin(t, alternate: alternate)
         case .crashResponse: drawing.crashResponse(t, alternate: alternate)

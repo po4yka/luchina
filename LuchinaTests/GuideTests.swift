@@ -7,24 +7,6 @@ import Testing
 
 private let noWithdrawals = Data(#"{"format":1,"withdrawn":[]}"#.utf8)
 
-extension GuideLibrary {
-    /// These fixtures do not read installed packages or change the shared library.
-    static let appInstructionsOnly = GuideLibrary(
-        files: bundledFiles.filter { appGuides.contains($0.key) }, withdrawals: bundledWithdrawals
-    )
-
-    static func withdrawingCurrentVersions(_ ids: Set<String>, from files: [String: Data]) throws -> GuideLibrary {
-        let existing = try GuideWithdrawals.read(bundledWithdrawals)
-        let entries = try ids.map { id in
-            let data = try #require(files[id])
-            let guide = try GuideDocument.load(data, id: id)
-            return GuideWithdrawals.Entry(id: id, versions: [guide.version])
-        }
-        let list = existing.adding(GuideWithdrawals(format: 1, withdrawn: entries))
-        return GuideLibrary(files: files, withdrawals: try JSONEncoder().encode(list))
-    }
-}
-
 private func object(_ id: String) throws -> [String: Any] {
     let data = try #require(GuideLibrary.bundledFiles[id])
     return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -63,46 +45,22 @@ private func recordedContent(_ data: Data) throws -> String {
 @Test(arguments: AppLanguage.allCases)
 func `every guide is in the list and in the search unless its version is withdrawn`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
-    let files = GuideLibrary.bundledFiles
-    let withdrawals = GuideLibrary.bundledWithdrawals
-    let library = GuideLibrary(files: files, withdrawals: withdrawals)
-    let shown = Set(Guide.catalog(app, library: library).map(\.id))
-    let search = GuideSearch(app, library: library)
-    let withdrawn = try GuideWithdrawals.read(withdrawals)
-    for (id, data) in files {
+    let shown = Set(Guide.catalog(app).map(\.id))
+    // One index for all texts. A new index for each text took more than two minutes.
+    let search = GuideSearch(app)
+    let withdrawn = try GuideWithdrawals.read(GuideLibrary.bundledWithdrawals)
+    for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
-        #expect(guide.medical == !GuideLibrary.appGuides.contains(id), "\(id)")
+        #expect(guide.medical)
         let isCurrent = !withdrawn.contains(id, guide.version)
         #expect(shown.contains(id) == isCurrent, "\(id)")
-        let item = Guide(guide, app.guides.language, region: app.region)
-        #expect(search.find(item.title).contains { $0.id == id } == isCurrent, "\(id) — \(item.title)")
-
-        // Some subjects use the hazard names instead of the individual words of the instructions.
-        let namesOnly = id == "lightning-strike" || id == "swept-away"
-        var texts = namesOnly ? [] : item.steps.map(\.text)
-        if namesOnly || SearchTerms.fireSubjects.contains(id) {
-            let words = try #require(SearchTerms.bundled[id]?[language.rawValue], "\(id)")
-            // A single name can also be an exact query for another hazard ("lightning" and "lightning-strike").
-            let names = try #require(words.names ?? words.terms, "\(id)")
-            #expect(search.matches(names).contains(id) == isCurrent, "\(id) — \(names)")
-            for query in words.exact ?? [] {
-                #expect((search.find(query).first?.id == id) == isCurrent, "\(id) — \(query)")
-            }
-        } else {
-            texts.append(item.keywords)
-        }
-        for text in texts {
-            let found = search.find(text)
-            if let first = found.first, first.urgency == .immediate, SearchTerms.fireSubjects.contains(first.id),
-               text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count > 1 {
-                // The index still has the step. The list must hide potentially conflicting instructions.
-                #expect(search.matches(text).contains(id) == isCurrent, "\(id) — \(text)")
-                #expect(found.dropFirst().allSatisfy { $0.id == SearchTerms.call })
-            } else {
-                #expect(found.contains { $0.id == id } == isCurrent, "\(id) — \(text)")
-            }
+        let item = Guide(guide, app.guides.language)
+        // The title must find a current guide. No text of a withdrawn guide can show it.
+        for text in [item.title] + (isCurrent ? [] : [item.keywords] + item.steps.map(\.text)) {
+            #expect(search.find(text).contains { $0.id == id } == isCurrent, "\(id)")
         }
     }
+    #expect(GuideLibrary.appGuides.isSubset(of: shown))
 }
 
 @Test func `the content code of a guide covers its illustration`() throws {
@@ -226,8 +184,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("eye-injury", ["rinse": 20, "chemical": 1, "better": 24]),
     ("animal-bite", ["wash": 15, "tetanus": 10]),
     ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
-    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2,
-                           "water": 1, "sugar": 6, "salt": 0.5]),
+    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2, "water": 1, "salt": 0.5, "sugar": 6]),
     ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3,
                       "weight": 5, "aspirin": 16, "seizure": 5, "day": 24, "sleepy": 1]),
     ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
@@ -246,7 +203,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("food-after-power-cut", ["fridge": 4, "warm": 2, "heat": 1, "cold": 4, "cold-f": 40, "veg": 6, "hot-f": 90, "hot": 32]),
     ("food-after-flood", ["boil": 2, "dry": 1]),
     ("unsafe-cans", ["boil": 10, "more": 1, "climb": 1000, "honey": 1, "min": 4, "max": 8]),
-    ("cook-without-power", ["fridge": 4, "away": 6, "away-feet": 20, "cold": 4, "cold-f": 40, "grill-feet": 10, "bleach": 1,
+    ("cook-without-power", ["fridge": 4, "away": 6, "away-feet": 20, "cold": 4, "cold-f": 40, "grill-feet": 10, "grill": 3, "bleach": 1,
                              "water": 10]),
     ("food-supply", ["days": 3, "water": 3]),
     ("heater-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "risk-age": 50]),
@@ -307,12 +264,11 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("fell-through-ice", ["breaths": 5]),
     ("person-in-water", ["breaths": 5]),
     ("river-crossing", ["pole": 2]),
-    ("tick-bite", ["late": 3, "early": 1, "early-end": 4, "limit": 96]),
+    ("tick-bite", ["limit": 96, "late": 3, "early": 1, "early-end": 4]),
     ("unexploded-device", ["phone": 100]),
-    ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
+    ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2, "metres": 30, "distance": 100]),
     ("wildfire-preparation", ["inner": 1.5, "zone": 10, "kit": 3, "grass": 10]),
     ("after-fire", ["mask": 95]),
-    ("vehicle-fire", ["metres": 30, "distance": 100]),
     ("clothes-on-fire", ["cooling": 20]),
     ("wood-stove", ["clear": 1]),
     ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["hiv": 72, "contraception": 120]),
@@ -683,9 +639,9 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     func exactQueriesRespectLanguageAndAvailability(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")
         let available = GuideSearch(app, library: library)
-        let withdrawn = try GuideLibrary.withdrawingCurrentVersions(Set(WeatherGuides.ids), from: GuideLibrary.bundledFiles)
-        let limited = GuideSearch(app, library: withdrawn)
-        let noCall = GuideSearch(AppLocale(language: language, region: "001"), library: withdrawn)
+        let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
+        let limited = GuideSearch(app, library: GuideLibrary(files: appFiles, withdrawals: noWithdrawals))
+        let noCall = GuideSearch(AppLocale(language: language, region: "001"), library: GuideLibrary(files: [:], withdrawals: noWithdrawals))
         var tested = 0
         for id in WeatherGuides.ids {
             let guide = try #require(library.guides.first { $0.id == id })

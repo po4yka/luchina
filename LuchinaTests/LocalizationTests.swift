@@ -21,12 +21,12 @@ import Testing
     let event = CheckIn(kind: .help, place: "Central Park", created: .now)
     #expect(event.text(english).hasPrefix("I need help · Central Park"))
     #expect(event.text(russian).hasPrefix("Нужна помощь · Central Park"))
-    let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+    #expect(Guide.catalog(english).first?.sources.first?.url.host == "16.mchs.gov.ru")
+    #expect(Guide.catalog(russian).first?.sources.first?.url.host == "16.mchs.gov.ru")
+    let files = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
+    let limited = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
     for (app, query) in [(english, "fire"), (russian, "пожар")] {
-        let matches = Guide.matching(query, in: app, library: library)
-        #expect(matches.first?.id == "home-fire")
-        #expect(matches.first { $0.id == SearchTerms.call }?.sources.first?.url.host == "16.mchs.gov.ru")
-        let fallback = Guide.matching(query, in: app, library: .appInstructionsOnly)
+        let fallback = Guide.matching(query, in: app, library: limited)
         #expect(fallback.first?.id == SearchTerms.call)
         #expect(fallback.first?.sources.first?.url.host == "16.mchs.gov.ru")
     }

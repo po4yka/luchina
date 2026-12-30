@@ -309,6 +309,9 @@ import XCTest
     func testMeetingExampleStaysOnTheCurrentStep() {
         launch("ru-GE", large: true)
         app.openTab(4)
+        // With large text, the list of all guides is too long to scroll.
+        app.searchFields.firstMatch.tap()
+        app.searchFields.firstMatch.typeText("место встречи\n")
         tap("guide.meeting-point")
         tap("scene.disclosure")
         tap("scene.play")

@@ -47,6 +47,21 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func fireTitlesAndInstructionsAreIndexed(_ language: AppLanguage) throws {
+        let locale = app(language)
+        let search = GuideSearch(locale, library: complete)
+        for id in SearchTerms.fireSubjects {
+            let document = try #require(complete.guides.first { $0.id == id })
+            let guide = Guide(document, locale.guides.language, region: locale.region)
+            #expect(search.find(guide.title).first?.id == id, "\(id) — \(guide.title)")
+            // The list can omit lower ranked matches when the first instruction is urgent.
+            for step in guide.steps {
+                #expect(search.matches(step.text).contains(id), "\(id) — \(step.text)")
+            }
+        }
+    }
+
     /// The same object can need opposite actions. Leave a burning vehicle, but do not confuse it with a vehicle surrounded by a wildfire.
     @Test(arguments: AppLanguage.guideLanguages)
     func fireSearchDistinguishesAllScenarios(_ language: AppLanguage) throws {
