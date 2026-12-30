@@ -1,0 +1,67 @@
+{
+  "content": "a9512f0398f92515",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f69b4d93bff9efab",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU text and speech: Pushing broken ice aside and moving towards shore while the edge keeps breaking is unsupported by the supplied ice passages. Minnesota DNR directs the person towards the ice they came from, and Cheshire describes moving towards the bank after climbing onto sufficiently strong ice.",
+          "resolution": "Cheshire, If you fall through the ice, specifies pushing fragments aside and moving slowly to shore only if the ice continues to break. The initial turn follows Minnesota DNR."
+        },
+        {
+          "text": "Step 3, EN/RU text and speech: The supplied passages do not establish that everyone who escapes through ice must immediately attend hospital, including those who escape unaided. NWS supports calling emergency services after cold-water submersion.",
+          "resolution": "The final instruction in Cheshire, If you fall through the ice, requires an immediate hospital check once safe, without an exception for self-rescue."
+        },
+        {
+          "text": "Step 4, EN/RU text and speech: The cited Cheshire ice passage does not describe the prescribed belly-up position or gentle hand and foot movements. The supplied general cold-water guidance supports back flotation and extended limbs, but does not establish this full technique for a person trapped in an ice hole.",
+          "resolution": "Cheshire, If you fall through the ice, explicitly gives the raised stomach, extended limbs and hand and foot movements when unable to climb out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f69b4d93bff9efab",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b1ad5ea43314f13d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b1ad5ea43314f13d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9512f0398f92515",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9512f0398f92515",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

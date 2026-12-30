@@ -199,6 +199,16 @@ struct GuideBrowser: View {
             }
         } else if cards.isEmpty {
             empty
+        } else if page == .collection(.waterSafety) {
+            let visible = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
+            ForEach(WaterSafetySection.allCases) { section in
+                let matches = section.ids.compactMap { visible[$0] }
+                if !matches.isEmpty {
+                    Section(section.title(app)) {
+                        ForEach(matches) { GuideLink(guide: $0) }
+                    }
+                }
+            }
         } else if page == .collection(.wash) {
             ForEach(WaterSection.allCases) { section in
                 let matches = section.guides(in: cards)

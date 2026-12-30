@@ -1,0 +1,136 @@
+{
+  "format": 2,
+  "id": "bath-safety",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "bathtub.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bath": {
+      "title": "5 Bathroom Safety Tips for Infants & Young Children",
+      "publisher": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Bathroom-Safety.aspx",
+      "region": "US",
+      "published": "2017-01-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdc": {
+      "title": "Preventing Drowning",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/drowning/prevention/index.html",
+      "region": "US",
+      "published": "2025-09-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "signs": {
+      "title": "Facts About Drowning",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/local/pennsylvania/southeastern-pennsylvania/about-us/news-and-events/news/facts-about-drowning.html",
+      "region": "US",
+      "published": "2026-08-13",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "toddler": {
+      "title": "Safety for Your Child: 1 to 2 Years",
+      "publisher": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Safety-for-Your-Child-1-to-2-Years.aspx?form=HealthyChildren",
+      "region": "US",
+      "published": "2022-02-25",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "portable": {
+      "title": "Safety Tips for Portable Pools",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/s3fs-public/367.pdf#page=2",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "A child in the bath",
+    "ru": "Ребёнок в ванне"
+  },
+  "scope": {
+    "en": "For bathing a baby or young child and keeping water out of reach at home.",
+    "ru": "Для купания малыша и защиты от опасностей воды дома."
+  },
+  "terms": {
+    "en": "bathtub bath baby toddler bathroom bucket small pool paddling tub unattended bath ring seat drowning",
+    "ru": "малыш младенец ванна ванная ванночка купание дома ведро тазик детский бассейн сиденье круг для купания"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Put towels and supplies within reach before you start. Stay within arm’s reach of the child and watch them all the time. A child can drown in shallow water, even in a bath seat or ring.",
+        "ru": "Положите полотенце и всё для купания под рукой заранее. Оставайтесь на расстоянии вытянутой руки от ребёнка и всё время смотрите на него. Ребёнок может утонуть даже в мелкой воде. Сиденье и круг для купания этого не предотвратят."
+      },
+      "speech": {
+        "en": "Before the bath, put everything you need within reach. Keep the child within arm’s reach and in sight at all times. A bath seat or ring cannot prevent drowning, even in shallow water.",
+        "ru": "Перед купанием положите всё нужное под рукой. Держите ребёнка на расстоянии вытянутой руки и всё время смотрите на него. Сиденье и круг для купания не защищают от утопления даже в мелкой воде."
+      },
+      "support": [
+        {
+          "source": "bath",
+          "passage": "Supervision and supplies"
+        },
+        {
+          "source": "cdc",
+          "passage": "Supervise closely"
+        },
+        {
+          "source": "signs",
+          "passage": "Water watcher and arm’s reach"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never leave a child alone near water, even for a moment. Ignore the phone or doorbell. If you must leave the room, lift the child out, wrap them in a towel and take them with you.",
+        "ru": "Не оставляйте ребёнка одного у воды ни на мгновение. Не отвлекайтесь на звонки в дверь или по телефону. Если нужно выйти, достаньте ребёнка из воды, заверните в полотенце и возьмите с собой."
+      },
+      "support": [
+        {
+          "source": "bath",
+          "passage": "Supervision, telephone or doorbell"
+        },
+        {
+          "source": "toddler",
+          "passage": "Drowning, buckets and bath"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After each use, empty baths, buckets and small paddling pools. Put the pools away. Keep the bathroom door closed so the child cannot go in alone.",
+        "ru": "После каждого использования сливайте воду из ванны, вёдер и маленьких детских бассейнов. Убирайте пустой бассейн. Держите дверь ванной закрытой, чтобы ребёнок не мог зайти туда один."
+      },
+      "support": [
+        {
+          "source": "bath",
+          "passage": "Keep the bathroom inaccessible and empty the tub"
+        },
+        {
+          "source": "toddler",
+          "passage": "Drowning, empty buckets"
+        },
+        {
+          "source": "portable",
+          "passage": "Small pools after each use"
+        }
+      ],
+      "links": [
+        "after-drowning",
+        "children-near-water"
+      ]
+    }
+  ]
+}

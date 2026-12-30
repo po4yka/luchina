@@ -157,32 +157,71 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "withdrawn card"):
             verifier["check_references"](guides, {"unexploded-device"})
 
+    def test_a_second_title_in_speech_cannot_bypass_review(self):
+        for language, line in [("ru", "Откройте карточку «A» или «B»."), ("en", "Open cards “A” or “B”.")]:
+            guides = {key: dict(id=key, title=dict(ru=key, en=key), scope={}, steps=[]) for key in "ABC"}
+            guides["C"]["steps"] = [{"text": {}, "speech": {language: line}}]
+            with self.assertRaisesRegex(ValueError, "withdrawn card B"):
+                verifier["check_references"](guides, set(guides) - {"A", "C"} - verifier["APP_GUIDES"])
+            del guides["B"]
+            with self.assertRaisesRegex(ValueError, "unknown card B"):
+                verifier["check_references"](guides, set(guides) - verifier["APP_GUIDES"])
+
+    def test_steps_have_valid_choices_and_no_unreachable_instructions(self):
+        self.guide = verifier["load"](GUIDES / "ice-self-rescue.json")
+        labels = [dict(en="A", ru="А"), dict(en="B", ru="Б")]
+        choices = [dict(label=label, step=n) for n, label in enumerate(labels, 2)]
+        self.guide["steps"][0]["choices"] = choices
+        verifier["check_guide"](self.guide, "ice-self-rescue")
+        self.reject("invalid step destination", lambda g: g["steps"][0]["choices"][0].update(step=1))
+        self.reject("one destination", lambda g: g["steps"][0]["choices"][0].update(guide="other"))
+        self.reject("duplicate choice", lambda g: g["steps"][0]["choices"][1].update(label=labels[0]))
+        self.reject("unreachable", lambda g: g["steps"][0]["choices"][0].update(step=3))
+        self.reject("invalid end", lambda g: g["steps"][0].update(end=True))
+        self.reject("unknown step field", lambda g: g.update(format=1))
+
+    def test_continuation_requires_the_exact_visible_destination(self):
+        guides = {key: dict(id=key, title=dict(ru=key, en=key), scope={}, steps=[{"text": {}}]) for key in "AB"}
+        link = dict(guide="B", step=1, content="a" * 16, label=dict(ru="Б", en="B"))
+        guides["A"]["steps"][0]["continuations"] = [link]
+        codes = {"B": link["content"]}
+        verifier["check_references"](guides, codes=codes)
+        with self.assertRaisesRegex(ValueError, "approved card"):
+            verifier["check_references"](guides, set(guides) - {"A"} - verifier["APP_GUIDES"], codes=codes)
+        with self.assertRaisesRegex(ValueError, "invalid continuation"):
+            verifier["check_references"](guides, set(guides) - verifier["APP_GUIDES"], codes={"B": "b" * 16})
+        link["step"] = 2
+        with self.assertRaisesRegex(ValueError, "invalid continuation"):
+            verifier["check_references"](guides, set(guides) - verifier["APP_GUIDES"], codes=codes)
+
     def test_bundled_app_references_respect_withdrawals(self):
         guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
+        codes = {path.stem: verifier["content"](path.read_bytes()) for path in GUIDES.glob("*.json")}
         for source, target in [("contact-plan", "meeting-point"), ("overloaded-networks", "share-status")]:
             with self.subTest(source=source):
                 with self.assertRaisesRegex(ValueError, f"withdrawn card {target}"):
-                    verifier["check_references"](guides, {target})
+                    verifier["check_references"](guides, {target}, codes=codes)
 
     def test_links_are_versioned_and_bounded(self):
         guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
+        codes = {path.stem: verifier["content"](path.read_bytes()) for path in GUIDES.glob("*.json")}
         step = guides["recovery-position"]["steps"][2]
         for field, value in [("version", 3), ("step", 99), ("step", 3), ("guide", "missing")]:
             with self.subTest(field=field, value=value):
                 link = step["links"][0]
                 previous, link[field] = link[field], value
                 with self.assertRaisesRegex(ValueError, "destination"):
-                    verifier["check_references"](guides, set(guides) - verifier["APP_GUIDES"])
+                    verifier["check_references"](guides, set(guides) - verifier["APP_GUIDES"], codes=codes)
                 link[field] = previous
         step["links"].append(copy.deepcopy(step["links"][0]))
         with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
-            verifier["check_references"](guides)
+            verifier["check_references"](guides, codes=codes)
         step["links"].pop()
         # Check the source before a different guide can reject its own link to it.
         source = guides["recovery-position"]
         source["discreet"] = True
         with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
-            verifier["check_references"]({"recovery-position": source, **guides})
+            verifier["check_references"]({"recovery-position": source, **guides}, codes=codes)
         self.reject("missing or unknown language", lambda guide: guide["steps"][0].update(timerAction={"en": "Stop"}))
         source["discreet"] = False
         step["links"][0]["step"] = 0
@@ -353,7 +392,7 @@ class GuideTests(unittest.TestCase):
         """The app replaces a value with the number only, so "under {infant}" becomes "under 1"."""
         units = {
             "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|ден|дн|сут", "week": "week|недел",
-            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C|degrees? Celsius|градус(?:ов|а)? Цельсия", "fahrenheit": "°F|degrees? Fahrenheit|градус(?:ов|а)? Фаренгейта", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут", "yard": "yard|ярд",
+            "month": "month|месяц", "year": "year|лет|год", "degree": "degree|градус", "celsius": "°C|degrees? Celsius|градус(?:ов|а)? Цельсия", "fahrenheit": "°F|degrees? Fahrenheit|градус(?:ов|а)? Фаренгейта", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут", "yard": "yard|ярд",
             "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
             "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
         }
