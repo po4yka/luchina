@@ -87,6 +87,23 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.passages.count <= AnswerFinder.limit && !result.isUrgent && !result.needsReview)
     }
 
+    @Test func petRulesAndWaterRescueHaveDifferentSources() async throws {
+        let camp = try await ask("dogs in camp allowed?", books: [book("en")])
+        #expect(!camp.isUrgent && camp.isEnough && camp.danger.isEmpty)
+        #expect(camp.passages.first.flatMap(page) == "camp")
+        let rescue = try await ask("dog fell through ice", books: [book("en")])
+        #expect(rescue.isUrgent && rescue.urgent?.id == "pet-in-water" && rescue.evidence.isEmpty)
+    }
+
+    @Test func aPoolSafetyStepDoesNotConfirmThatACampHasAPool() async throws {
+        let camp = try await ask("Is there a swimming pool in the camp?", books: [book("en")])
+        #expect(!camp.isUrgent && !camp.isEnough && camp.evidence.isEmpty)
+        let safety = try await ask("pool fence for kids", books: [])
+        #expect(safety.isEnough && safety.evidence.isEmpty)
+        guard case let .step(guide, index) = safety.passages.first?.target else { Issue.record("Missing pool safety guide"); return }
+        #expect(guide.id == "children-near-water" && index == 0)
+    }
+
     @Test func anEmptyLibraryGivesNoAnswer() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [])
         #expect(!result.isEnough && result.evidence.isEmpty)

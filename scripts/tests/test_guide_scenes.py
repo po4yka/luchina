@@ -67,7 +67,9 @@ class GuideSceneTests(unittest.TestCase):
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (195, 197))
+        self.assertEqual((total, linked), (200, 202))
+        self.assertEqual(boards["pair"]["fell-through-ice/2"]["scene"], "iceVoice")
+        self.assertNotIn("iceVoice", hidden)
         self.assertEqual(boards["body"]["home-fire/3"]["scene"], "smokeCrawl")
         self.assertEqual(boards["hand"]["home-fire/2"]["scene"], "doorBackCheck")
         statuses = verifier["coverage"](verifier["RESOURCES"], studies)
@@ -75,9 +77,9 @@ class GuideSceneTests(unittest.TestCase):
                      if group == "Study" and state == "withdrawn"]
         self.assertCountEqual(hidden, withdrawn, "The app hides these studies. Compare each one with the current step and "
                               "renew its code in StudySources.json, or delete the study")
-        for group, count in (("pair", 68), ("body", 83), ("hand", 43)):
+        for group, count in (("pair", 70), ("body", 86), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 467)
+        self.assertEqual(len(studies), 478)
         # Two object studies now share one step. Count and verify both studies.
         self.assertEqual(boards["objects"]["tick-bite/3"], "tickLift")
         self.assertNotIn("tick-bite/2", boards["objects"])
@@ -85,7 +87,7 @@ class GuideSceneTests(unittest.TestCase):
         revisions = verifier["load"](verifier["DESIGNS"] / "revisions.json")
         companions = {scene for scene, row in revisions.items() if row.get("companion") == "tickLift"}
         self.assertEqual(companions, {"tickTips"})
-        self.assertEqual(len(set(boards["objects"].values()) | companions), 269)
+        self.assertEqual(len(set(boards["objects"].values()) | companions), 275)
 
     def test_fire_studies_match_current_guides_and_steps(self):
         guides = {"after-fire", "battery-fire", "battery-warning", "clothes-on-fire", "vehicle-fire",
@@ -182,8 +184,11 @@ class GuideSceneTests(unittest.TestCase):
     def test_outdoor_studies_cover_each_visual_step_once(self):
         guides = {"emergency-shelter", "avalanche", "landslide", "lightning", "altitude-sickness",
                   "cold-water", "fell-through-ice", "person-in-water", "river-crossing", "rip-current",
-                  "tsunami", "lost-outdoors", "distress-signals"}
-        self.assert_visual_coverage(guides, 92)
+                  "tsunami", "lost-outdoors", "distress-signals", "ice-self-rescue", "after-drowning",
+                  "self-rescue-water", "spot-drowning", "submerged-person", "swept-downstream",
+                  "man-overboard", "capsized-boat", "life-jacket", "sinking-car", "ice-safety",
+                  "drifting-ice", "pet-in-water", "cut-off-by-tide"}
+        self.assert_visual_coverage(guides, 104)
 
     def test_new_outdoor_guides_have_one_study_at_the_selected_step(self):
         first = {"lost-child-outdoors", "report-coordinates", "hiking-kit", "trip-plan",

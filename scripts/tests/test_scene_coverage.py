@@ -47,6 +47,25 @@ class SceneCoverageTests(unittest.TestCase):
         self.assertIn("`paperBag` (removed)", report)
         self.assertIn("`secondModel` (available)", report)
 
+    def test_a_split_preserves_the_same_debug_study_only_at_the_reviewed_destination(self):
+        old = ("Study", "fell-through-ice", "iceLip")
+        new = ("Study", "ice-self-rescue", "iceLip")
+        before = {old: (7, "available")}
+        after = {new: (2, "available")}
+        report = self.report(after, before)
+        self.assertIn("Transferred (1)", report)
+        self.assertIn("`fell-through-ice/7` → `ice-self-rescue/2` · `iceLip`", report)
+        self.assertNotIn("New (", report)
+        for invalid in [{}, {new: (1, "available")}, {new: (2, "source changed")},
+                        {("Study", "other", "iceLip"): (2, "available")},
+                        {("Study", "ice-self-rescue", "iceRoll"): (2, "available")},
+                        {("Public", "ice-self-rescue", "iceLip"): (2, "available")}]:
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(SystemExit, "Lost 1"):
+                self.report(invalid, before)
+        for invalid in [{old: (8, "available")}, before | after]:
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(SystemExit, "Lost 1"):
+                self.report(after, invalid)
+
     def test_incorrect_step_version_and_content_are_hidden(self):
         for change in [{"step": 0}, {"step": 999}, {"version": -1}, {"content": "old"}]:
             with self.subTest(change=change):

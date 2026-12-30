@@ -59,6 +59,73 @@ final class SearchFlowTests: XCTestCase {
         XCTFail("Could not reach \(id)")
     }
 
+    func testWaterTopicInAllInterfaceLanguages() {
+        let languages = [
+            ("en-US", "Water and ice safety"),
+            ("ru-KZ", "Безопасность на воде и льду"),
+            ("de-DE", "Sicherheit am Wasser und auf Eis"),
+            ("fr-FR", "Sécurité dans l’eau et sur la glace"),
+            ("es-ES", "Seguridad en el agua y el hielo"),
+            ("it-IT", "Sicurezza in acqua e sul ghiaccio"),
+            ("uk-UA", "Безпека на воді та льоду"),
+            ("pl-PL", "Bezpieczeństwo nad wodą i na lodzie"),
+            ("ka-GE", "უსაფრთხოება წყალსა და ყინულზე"),
+        ]
+        for (locale, title) in languages {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            let water = any("guides.waterSafety")
+            XCTAssertTrue(app.reach(water), locale)
+            XCTAssertTrue(water.label.contains(title), "\(locale) \(water.label)")
+            tap(water)
+            XCTAssertTrue(app.reach(any("guide.self-rescue-water")), locale)
+            capture("Water " + locale)
+            app.terminate()
+        }
+    }
+
+    func testWaterChoiceAndBackWithLockedPlan() {
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        tap(any("public.urgent"))
+        tap(any("guides.waterSafety"))
+        capture("Water groups")
+        tap(any("guide.ice-self-rescue"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.ice-self-rescue").disappears(timeout: 4))
+        let call = any("guide.call")
+        XCTAssertTrue(call.isHittable && call.label.contains("112"))
+        capture("Ice first action")
+        tap(any("guide.read"))
+        tap(any("guide.stopReading"))
+        XCTAssertTrue(any("guide.read").appears())
+        tap(any("guide.next"))
+        let options = any("guide.choices")
+        XCTAssertTrue(options.appears() && !options.label.isEmpty)
+        XCTAssertLessThan(options.frame.height, app.frame.height / 5)
+        capture("Ice exit controls")
+        tap(options)
+        tap(any("guide.choice.4"))
+        XCTAssertFalse(any("guide.choice.3").exists)
+        tap(any("guide.previous"))
+        XCTAssertTrue(any("guide.instruction").label.contains("Шаг 2 из 4"))
+        tap(any("guide.choices"))
+        XCTAssertTrue(app.reach(any("guide.choice.3")))
+        XCTAssertFalse(any("inventory.add").exists)
+    }
+
+    func testWaterSearchOpensCompressionsAfterBreaths() {
+        launch("en-001")
+        app.openTab(4)
+        search("pulled from water not breathing")
+        tap(any("guide.after-drowning"))
+        tap(any("guide.choice.6"))
+        tap(any("guide.link.cpr-child.7"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        XCTAssertFalse(any("guide.call").exists)
+        capture("Child compressions")
+    }
+
     func testTopicLabelsInAllInterfaceLanguages() {
         let languages = [
             ("en-GE", "Health and first aid", "Children, older adults and pets"), ("ru-KZ", "Здоровье и первая помощь", "Дети, пожилые и домашние животные"),
@@ -583,10 +650,18 @@ extension SearchFlowTests {
         tap(any("guides.outdoors"))
         tap(any("outdoors.water"))
         tap(any("guide.fell-through-ice"))
-        tap(any("guide.jump.6"))
+        tap(any("guide.choices"))
+        tap(any("guide.choice.2"))
         XCTAssertTrue(any("guide.previous").appears())
         tap(any("guide.previous"))
-        tap(any("guide.jump.10"))
+        tap(any("guide.choices"))
+        tap(any("guide.choice.6"))
+        capture("Care on land controls")
+        tap(any("guide.links"))
+        tap(any("guide.link.after-drowning"))
+        tap(any("guide.choices"))
+        tap(any("guide.choice.6"))
+        tap(any("guide.links"))
         tap(any("guide.link.cpr-child.7"))
         XCTAssertTrue(any("guide.instruction").appears())
         XCTAssertTrue(any("guide.instruction").label.contains("7"))

@@ -15,7 +15,7 @@ INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"version", "second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
-         "day", "week", "month", "celsius", "fahrenheit", "foot", "yard", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
+         "day", "week", "month", "degree", "celsius", "fahrenheit", "foot", "yard", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
 
@@ -125,8 +125,21 @@ def check_review(review, guide, code):
                 and decision["result"] == "approved", f"{name} has an invalid decision. Withdraw a rejected version")
         date.fromisoformat(decision["date"])
 
-def check_references(guides, withdrawn=frozenset()):
-    """Check every button. A card can send the reader to another card. That card must exist, and its version must not be withdrawn."""
+def named_cards(text, language):
+    """Read each title in a list such as 'cards “A” or “B”'."""
+    prefix, title, join = (r"cards?", r"“([^”]+)”", r"(?:and|or)") if language == "en" else (
+        r"карточ\w+", r"«([^»]+)»", r"(?:и|или)")
+    for first in re.finditer(rf"\b{prefix}\s+{title}", text, re.I):
+        yield first[1]
+        pos = first.end()
+        following = re.compile(rf"(?:\s*[,/]\s*(?:{join}\s+)?|\s+{join}\s+){title}", re.I)
+        while item := following.match(text, pos):
+            yield item[1]
+            pos = item.end()
+
+
+def check_references(guides, withdrawn=frozenset(), *, codes=None):
+    """A card can send the reader to another card. That card must exist, and its version must not be withdrawn."""
     visible = set(guides) - withdrawn
     for name, guide in guides.items():
         for index, step in enumerate(guide["steps"]):
@@ -143,6 +156,12 @@ def check_references(guides, withdrawn=frozenset()):
                             f"{name}/{index + 1} has a missing, stale or circular destination {link}")
             links = [link for link in step.get("links", []) if isinstance(link, str)] + [c["guide"] for c in step.get("choices", []) if "guide" in c]
             require(len(set(links)) == len(links), f"{name} has duplicate guide links")
+            for jump in step.get("continuations", []):
+                target = jump["guide"]
+                require(target in guides and target != name and not guides[target].get("discreet")
+                        and jump["step"] <= len(guides[target]["steps"]) and codes and codes.get(target) == jump["content"],
+                        f"{name} has an invalid continuation to {target}")
+                require(name not in visible or target in visible, f"{name} needs the approved card {target}")
             targets = set()
             for link in links:
                 target, _, anchor = link.partition("#")
@@ -168,16 +187,14 @@ def check_references(guides, withdrawn=frozenset()):
                 texts.extend([guide["scope"] or {}, guide.get("callWarning", {})])
             # Format 2 buttons disappear if a target is withdrawn. Prose still needs a visible target.
             required = targets.copy() if guide.get("format", 1) == 1 else set()
-            for language, prefix, quote in (("en", r"\bcards?\s+", r"“([^”]+)”"), ("ru", r"\bкарточ\w+\s+", r"«([^»]+)»")):
+            for language in LANGUAGES:
                 titles = {other["title"][language]: key for key, other in guides.items()}
-                pattern = prefix + quote + r"(?:\s*(?:,(?:\s*(?:or|and|или|и)(?=\s))?|or|and|или|и)\s*" + quote + r")*"
                 for text in texts:
-                    for match in re.finditer(pattern, text.get(language, ""), re.I):
-                        for title in re.findall(quote, match[0]):
-                            require(title in titles, f"{name}/{language} names an unknown card {title}")
-                            if "entries" in step or any(isinstance(link, str) for link in step.get("links", [])):
-                                require(titles[title] in targets, f"{name}/{language} needs a link to {titles[title]}")
-                            required.add(titles[title])
+                    for title in named_cards(text.get(language, ""), language):
+                        require(title in titles, f"{name}/{language} names an unknown card {title}")
+                        if "entries" in step or any(isinstance(link, str) for link in step.get("links", [])):
+                            require(titles[title] in targets, f"{name}/{language} needs a link to {titles[title]}")
+                        required.add(titles[title])
             for target in required:
                 require(target != name, f"{name} links to an unknown card or itself: {target}")
                 require(name not in visible or target in visible,
@@ -230,7 +247,7 @@ def check_guide(guide, stem, resources=RESOURCES):
     if guide["format"] == 1:
         fields |= {"shortcuts", "entries", "next"}
     else:
-        fields |= {"choices", "end"}
+        fields |= {"choices", "continuations", "end"}
     reachable = {1}
     for number, step in enumerate(guide["steps"], 1):
         require(number in reachable, f"{name} has an unreachable step {number}")
@@ -287,6 +304,16 @@ def check_guide(guide, stem, resources=RESOURCES):
                         f"{name} has duplicate choice labels")
         elif not step.get("end"):
             reachable.add(number + 1)
+        jumps = step.get("continuations", [])
+        require(isinstance(jumps, list), f"{name} needs a list of continuations")
+        seen = set()
+        for link in jumps:
+            require(isinstance(link, dict) and set(link) == {"guide", "step", "label", "content"}
+                    and isinstance(link["guide"], str) and link["guide"] and type(link["step"]) is int and link["step"] > 0
+                    and isinstance(link["content"], str) and re.fullmatch("[0-9a-f]{16}", link["content"])
+                    and (link["guide"], link["step"]) not in seen, f"{name} has an invalid continuation")
+            seen.add((link["guide"], link["step"]))
+            check_text(guide, link["label"], used)
         if "speech" in step:
             check_text(guide, step["speech"], used)
             for language in LANGUAGES:
@@ -353,7 +380,7 @@ def main():
     withdrawals = load(RESOURCES / "GuideWithdrawals.json")
     check_withdrawals(withdrawals)
     folder = RESOURCES / "Guides"
-    guides = {}
+    guides, codes = {}, {}
     require({path.name for path in folder.iterdir() if path.suffix != ".json"} == {"Reviews"}, "Unexpected file in Guides")
     for path in sorted(folder.glob("*.json")):
         guide = load(path)
@@ -363,12 +390,12 @@ def main():
     reviews = {path.stem for path in (folder / "Reviews").iterdir()}
     require(reviews == set(guides) - APP_GUIDES, f"Guides and review records differ: {reviews ^ (set(guides) - APP_GUIDES)}")
     for name, guide in guides.items():
-        code = content((folder / f"{name}.json").read_bytes())
+        code = codes[name] = content((folder / f"{name}.json").read_bytes())
         if name in reviews:
             check_review(load(folder / "Reviews" / f"{name}.json"), guide, code)
         print(f"{name} version {guide['version']}, content {code}")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
-    check_references(guides, withdrawn)
+    check_references(guides, withdrawn, codes=codes)
 
 
 if __name__ == "__main__":

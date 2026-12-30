@@ -54,6 +54,7 @@ struct GuideDocument: Decodable {
             let guide: String?
         }
 
+        let continuations: [Link]?
         let choices: [Choice]?
         let end: Bool?
 
@@ -159,7 +160,13 @@ struct GuideDocument: Decodable {
         var reachable: Set = [0]
         for (index, step) in steps.enumerated() {
             guard reachable.contains(index), valid(step, at: index) else { return false }
-            if format == 1, step.choices != nil || step.end != nil { return false }
+            if format == 1, step.continuations != nil || step.choices != nil || step.end != nil { return false }
+            var destinations = Set<String>()
+            for target in step.continuations ?? [] {
+                guard readable(target.label), !target.guide.isEmpty, target.guide != id, target.step > 0,
+                      target.content.wholeMatch(of: /[0-9a-f]{16}/) != nil,
+                      destinations.insert("\(target.guide)/\(target.step)").inserted else { return false }
+            }
             if let end = step.end, !end || step.choices != nil { return false }
             var links = step.links?.names ?? []
             if let choices = step.choices {
@@ -190,12 +197,12 @@ struct GuideDocument: Decodable {
 
     private func valid(_ step: Step, at index: Int) -> Bool {
         if let next = step.next {
-            guard next > index + 1, next <= steps.count,
+            guard format == 1, next > index + 1, next <= steps.count,
                   steps[(index + 1)..<next].allSatisfy({ $0.choice == nil }) else { return false }
         }
         if let entries = step.entries {
             let linked = Set((step.links?.names ?? []).map { String($0.prefix { $0 != "#" }) } + (step.links?.destinations ?? []).map(\.guide))
-            guard !entries.isEmpty, Set(entries.map(\.guide)).count == entries.count,
+            guard format == 1, !entries.isEmpty, Set(entries.map(\.guide)).count == entries.count,
                   entries.allSatisfy({ entry in
                       entry.guide != id && !linked.contains(entry.guide) && entry.step > 1 &&
                       entry.guide.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil &&
@@ -312,12 +319,14 @@ struct GuideLibrary {
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "unresponsive", "difficulty-breathing", "opioid-overdose",
         "tourniquet", "amputation",
         "open-chest", "abdominal-injury", "internal-bleeding", "embedded-object", "spine-injury", "crush-injury",
-        "person-in-water", "swept-away", "under-attack", "allergic-reaction",
+        "person-in-water", "self-rescue-water", "after-drowning", "submerged-person", "swept-away", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "cannot-call-safely", "unsafe-at-home-child", "child-discloses-abuse",
         "earthquake", "home-fire", "electrical-fire", "storage-fire", "trapped-by-fire", "clothes-on-fire",
         "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "smoke-inhalation", "stairwell-smoke",
         "public-building-fire", "wildfire-trapped", "nuclear-blast",
-        "fell-through-ice", "cold-water", "swept-downstream", "river-rescue", "rip-current",
+        "fell-through-ice", "ice-self-rescue", "cold-water", "rip-current", "swept-downstream", "river-rescue",
+        "man-overboard", "capsized-boat", "water-seizure", "diving-injury", "drowning-symptoms", "spot-drowning",
+        "cracking-ice", "drifting-ice", "cut-off-by-tide", "swept-off-rocks", "storm-on-water", "pet-in-water", "marine-injury",
         "avalanche-caught", "avalanche", "asthma-attack", "medical-devices-without-power", "recovery-position", "power-line-down", "electricity-water",
         "electric-shock", "heart-attack", "after-strangulation",
         "flood-warning", "snow-squall", "flash-flood", "canyon-flood", "dam-failure", "storm-surge", "tsunami",
@@ -423,6 +432,14 @@ struct GuideLibrary {
         }
         guides = Array(found.values)
         self.withdrawals = list
+    }
+
+    /// A package can move an instruction. Never enter a different revision by position.
+    func destination(_ id: String, step: Int = 0, content: String? = nil) -> GuideDocument? {
+        guides.first { guide in
+            guide.id == id && guide.discreet != true && guide.steps.indices.contains(step)
+                && (content.map { $0 == guide.navigationContent } ?? (step == 0))
+        }
     }
 
     private static func updates(_ folder: PackageFolder) -> [(id: String, data: Data)] {

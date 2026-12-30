@@ -42,6 +42,12 @@ These guides require `discreet: true`. See [review notes](DIGITAL_SAFETY.md).
 The review code also covers the [digital warnings](../Luchina/Resources/DigitalSafety.xcstrings).
 Use the `version` unit for an iOS release such as 17.5. Keep the dot in all languages. It is a version identifier.
 
+### Water and ice safety
+
+Select **By topic → Water and ice safety** or open the shortcut in **Urgent**. The shortcut requires a visible guide. The five sections in `WaterSafetySection` distinguish self-rescue, help for another person, care after a rescue, boats and vehicles, and prevention. The place **On the water** also includes other topics, such as floods. The language of the interface determines the section labels. The guide language determines the instructions, choices and voice.
+
+Review all 34 guides. Check the first spoken action and the Stop control. For an ice rescue, take both paths after the attempt to climb out. For a child out of the water, compare the paths before and after the initial breaths. Check [the scene review](guide-scenes/README.md) separately. All builds include these guides. Check each destination again after a withdrawal.
+
 ### First aid
 
 Open **First aid** from the guide list, also when the plan is locked. The first group contains urgent situations. The other groups include related guides from family, outdoor safety and other topics. The list only shows groups with available guides. Add each first aid ID once to `FirstAidSection` in [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift). Keep its main topic in `GuideTopics`.
@@ -52,7 +58,7 @@ The gallery shows a study only for a guide with the same content code and step n
 
 ### Maintain the collections
 
-- For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
+- For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. The shared guide `sinking-car` belongs to both natural disasters and water safety. Both topics open the same instructions. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
 - For a safety guide, also add its ID to at least one list in `SafetySection.ids`. Put urgent action first. Keep the primary topic of a related guide.
 - The catalog supplies **Immediate danger** for `immediate` and **Prepare in advance** for `plan`. Select at least one applicable stage for a `soon` guide. A stage helps people find a guide. It must not change the urgency or the order of the instructions.
 - To add a collection, add a `GuideGroup` case, put it in one ordered list in `GuideGrouping.groups`, and add a symbol and a title. Translate the title in [GuideBrowser.xcstrings](../Luchina/Resources/GuideBrowser.xcstrings). Use the interface language for navigation and the selected guide language for the instructions. Keep navigation labels outside the catalogs that the approval covers.
@@ -103,8 +109,8 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, injury guides, discreet guides and immediate or soon family guides, which show it below. In landscape, the first action comes before the scope in all guides, because a low screen has no space for both. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Format 1 only. Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
-| `next` | Optional number of a later step in this branch. The first step is one. Back returns to the step before the jump. |
-| `entries` | To open a numbered step in another guide, give the `guide` ID, one-based `step` above one, exact target `content` code and a `label` in both languages. Check this step again if the code changes. A hidden, withdrawn, discreet or changed target has no button. Prefer named steps when available. |
+| `next` | Format 1 only. Optional number of a later step in this branch. The first step is one. Back returns to the step before the jump. |
+| `entries` | Format 1 only. To open a numbered step in another guide, give the `guide` ID, one-based `step` above one, exact target `content` code and a `label` in both languages. Check this step again if the code changes. A hidden, withdrawn, discreet or changed target has no button. Prefer named steps when available. |
 | `links` | Use one link format per step. Use `guide-id` for the first step in either format. Only format 1 accepts `guide-id#anchor` for a named step and requires at least one entry if this field is present. Remove duplicates. Review both languages of each target title. The app shows links only to available guides. For a link to a specific version, use labelled shortcuts. Each has a bilingual `label`, a target `guide`, its exact `version` and a one-based `step`. Include essential instructions in the step itself. A shortcut cannot make a withdrawn guide available. |
 | `choice` | Format 1 only. Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `choices` | Format 2 only. Optional list of labelled destinations in place of Next. |
@@ -127,6 +133,8 @@ Use format 2 when the first action depends on the situation. Keep the format 1 f
 - Use `links` for optional guide IDs. Only visible guides can open. Discreet guides cannot send or receive links. A reference in prose or speech must not name a withdrawn guide.
 - For a non-discreet format 2 guide, add `callWarning` in both guide languages when using a phone could cause harm or delay escape. The warning stays near the call control and precedes each spoken action. The app does not make a call automatically.
 - The industrial and transport collection in `GuideTopics.incidentGroups` spans several topics. Keep one primary topic for each guide. Show a section only if it has a visible guide. Use the same ID for all entry points.
+- Use `continuations` for a reviewed entry step in another guide. Supply a bilingual `label`, a target `guide`, its `step` and its exact `content` code. Back cannot return to earlier steps of that guide. A change to the target hides the shortcut until the author checks the destination again.
+- For format 2, the reader sees and hears the first action before the scope. Stop, a new step, leaving the screen and the background event cancel pending speech. For guides with choices, search can match a later step but must show the first step.
 
 Before merge, check every guide title in the instructions, speech, labels and regional text.
 The verifier checks each named guide, including the second title in a pair.
@@ -150,9 +158,9 @@ from the guide goes to a valid guide that has not been withdrawn.
 
 Use a link to a named step only if the reader can start there safely. Put the conditions and warnings at that step. For example, [diaper-change](../Luchina/Resources/Guides/diaper-change.json) links to `hygiene-without-water#wash`. Keep the name when you move the step. If its meaning changes, check each guide that links to it. The verifier rejects links to the same guide, unknown guides and missing steps. [KnowledgeView](../Luchina/Features/KnowledgeView.swift) checks the current catalog again after an update. It omits a link if the guide is hidden or the step is missing. Only personal safety and discreet routes can open a discreet target. Back returns to the source guide.
 
-For alternatives, give the common safety instructions in the first step. Put the first `choice` on the second step. Supply at least two choices. A path ends before the next choice or at the end of the guide. Back from the start of a path returns to the choices. In [tap-water-notice](../Luchina/Resources/Guides/tap-water-notice.json), the reader can select an unknown notice, a boil water notice, a ban on drinking or a ban on all use. Check each path separately in both languages. Check that Next cannot enter a different path.
+For format 1 alternatives, give the common safety instructions in the first step. Put the first `choice` on the second step. Supply at least two choices. A path ends before the next choice or at the end of the guide. Back from the start of a path returns to the choices. In [tap-water-notice](../Luchina/Resources/Guides/tap-water-notice.json), the reader can select an unknown notice, a boil water notice, a ban on drinking or a ban on all use. Check each path separately in both languages. Check that Next cannot enter a different path.
 
-For water, hygiene and sanitation, speech includes the scope and the selected choice before the instruction. [AnswerFinder](../Luchina/Features/Answers/AnswerFinder.swift) searches all steps but returns the scope and the first step. This keeps a quantity or a timer with its safety conditions. Check both the written and spoken instructions. Keep the source for each unit and quantity. For a mixture, check that the quantities refer to the same product, strength, volume and use. Keep the [container cleaning instructions](../Luchina/Resources/Guides/water-containers.json) separate from [drinking water treatment](../Luchina/Resources/Guides/safer-water.json).
+For drinking water, hygiene and sanitation, speech includes the scope and the selected choice before the instruction. [AnswerFinder](../Luchina/Features/Answers/AnswerFinder.swift) searches all steps but returns the scope and the first step. This keeps a quantity or a timer with its safety conditions. Check both the written and spoken instructions. Keep the source for each unit and quantity. For a mixture, check that the quantities refer to the same product, strength, volume and use. Keep the [container cleaning instructions](../Luchina/Resources/Guides/water-containers.json) separate from [drinking water treatment](../Luchina/Resources/Guides/safer-water.json).
 
 ### Conditional steps
 

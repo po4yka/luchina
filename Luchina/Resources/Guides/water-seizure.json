@@ -1,0 +1,240 @@
+{
+  "format": 2,
+  "id": "water-seizure",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "waveform.path.ecg",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcseizure": {
+      "title": "First Aid for Seizures",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+      "region": "US",
+      "published": "2024-05-15",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cheswater": {
+      "title": "What to do in a water emergency",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjahelp": {
+      "title": "Drowning",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "water": {
+      "title": "Sports and leisure",
+      "publisher": "Epilepsy Action",
+      "url": "https://www.epilepsy.org.uk/living/daily-life/sports-and-leisure/",
+      "region": "GB",
+      "published": "2025-11-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsplan": {
+      "title": "What to do if someone has a seizure (fit)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/",
+      "region": "GB",
+      "published": "2023-12-19",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nhschild": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    }
+  },
+  "title": {
+    "en": "Seizure in water",
+    "ru": "Приступ в воде с судорогами или без них"
+  },
+  "scope": {
+    "en": "A seizure in a pool, bath or open water, even without shaking or after it stops.",
+    "ru": "Приступ в бассейне, ванне или водоёме, даже если судорог нет или приступ уже закончился."
+  },
+  "terms": {
+    "en": "seizure in water epileptic fit convulsions bath swimming pool epilepsy shaking",
+    "ru": "приступ эпилепсии в бассейне судороги припадок в воде в ванне при купании потеря сознания"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call emergency services now for any seizure in water, even if it has stopped. Shout for a lifeguard. Do not enter the water. Only if already within safe reach, support the head from behind to keep the face above water. Guide the person to shallow water if safe. Time the seizure.",
+        "ru": "При любом приступе в воде сразу вызовите экстренную помощь, даже если судорог нет или приступ уже прошёл. Зовите спасателя. Не входите в воду. Только если уже можете безопасно дотянуться, поддерживайте голову сзади, чтобы лицо было над водой. Если безопасно, помогите человеку переместиться на мелководье. Засеките длительность приступа."
+      },
+      "speech": {
+        "en": "Call emergency services now for any seizure in water, even if it has stopped. Shout for a lifeguard. Do not enter the water. Only if already within safe reach, support the head from behind to keep the face above water. Guide the person to shallow water if safe. Time the seizure.",
+        "ru": "При любом приступе в воде сразу вызовите экстренную помощь, даже если судорог нет или приступ уже прошёл. Зовите спасателя. Не входите в воду. Только если уже можете безопасно дотянуться, поддерживайте голову сзади, чтобы лицо было над водой. Если безопасно, помогите человеку переместиться на мелководье. Засеките длительность приступа."
+      },
+      "support": [
+        {
+          "source": "cdcseizure",
+          "passage": "When to call for help"
+        },
+        {
+          "source": "water",
+          "passage": "How to deal with a seizure in the water"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "Time the seizure"
+        }
+      ],
+      "links": [
+        "person-in-water",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not restrain the person, put anything in their mouth or give mouth-to-mouth breaths during any seizure. Only if trained, give prescribed emergency medicine when the personal care plan directs. After the seizure, get the person out with help if safe. Leave dangerous rescues to trained rescuers.",
+        "ru": "Во время любого приступа не сдерживайте движения, ничего не кладите в рот и не делайте дыхание рот в рот. Только если вы обучены, примените назначенное экстренное лекарство в момент, указанный в индивидуальном плане помощи. После приступа с помощниками достаньте человека, если это безопасно. При опасности дождитесь спасателей."
+      },
+      "speech": {
+        "en": "Do not restrain the person, put anything in their mouth or give mouth-to-mouth breaths during any seizure. Only if trained, give prescribed emergency medicine when the personal care plan directs. After the seizure, get the person out with help if safe. Leave dangerous rescues to trained rescuers.",
+        "ru": "Во время любого приступа не сдерживайте движения, ничего не кладите в рот и не делайте дыхание рот в рот. Только если вы обучены, примените назначенное экстренное лекарство в момент, указанный в индивидуальном плане помощи. После приступа с помощниками достаньте человека, если это безопасно. При опасности дождитесь спасателей."
+      },
+      "support": [
+        {
+          "source": "water",
+          "passage": "How to deal with a seizure in the water"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "What to avoid"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "nhsplan",
+          "passage": "Following an agreed care plan when trained"
+        }
+      ],
+      "links": [
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "After the seizure, out of the water, check response. If unresponsive, open the airway. If neck injury is possible, lift the jaw without tilting the neck. Otherwise lift the chin and tilt the head back, only slightly for a baby. Check chest movement and airflow for up to {check} seconds. Gasps or doubt mean abnormal breathing. No response and no normal breathing? Start resuscitation. Send a helper for a defibrillator. For an adult without drowning, start compressions immediately. After drowning or for a child or baby, if possible, attempt a total of {breaths} initial breaths on land or in a rescue boat, counting earlier attempts there. Watch for chest rise. During CPR, if a child or baby remains unresponsive with abnormal breathing but is clearly coughing or moving, continue rescue breaths without compressions. Gasps alone do not count. Otherwise, if still unresponsive without normal breathing, start chest compressions immediately, even if breaths are impossible. Switch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Use the recovery position only with normal breathing, reduced alertness and no suspected injury. Keep the airway open. Cover the person, stay and monitor response and breathing until help arrives.",
+        "ru": "После приступа вне воды проверьте реакцию. Если её нет, откройте дыхательные пути. При риске травмы шеи приподнимите нижнюю челюсть, не запрокидывая голову. Иначе поднимите подбородок и запрокиньте голову, младенцу лишь слегка. Проверяйте движения груди и поток воздуха не дольше {check} секунд. При судорожных вздохах или сомнениях считайте дыхание ненормальным. Нет реакции и нормального дыхания — начинайте реанимацию. Пошлите помощника за дефибриллятором. Взрослому без утопления сразу начинайте нажатия на грудь. После утопления, а также ребёнку или младенцу по возможности сделайте в общей сложности {breaths} начальных вдохов на суше или в спасательной лодке. Учитывайте уже сделанные там попытки. Следите за подъёмом груди. Если во время реанимации ребёнок или младенец по-прежнему не реагирует и дыхание не в норме, но он явно кашляет или двигается, продолжайте искусственные вдохи без нажатий. Одни судорожные вздохи не считаются признаками жизни. В остальных случаях, если по-прежнему нет реакции и нормального дыхания, сразу нажимайте на грудь, даже если вдохи невозможны. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Устойчивое боковое положение — только при нормальном дыхании, нарушенном сознании и отсутствии риска травмы. Держите дыхательные пути открытыми. Укройте человека, оставайтесь рядом, следите за реакцией и дыханием до прибытия помощи."
+      },
+      "speech": {
+        "en": "After the seizure, out of the water, check response. If unresponsive, open the airway. If neck injury is possible, lift the jaw without tilting the neck. Otherwise lift the chin and tilt the head back, only slightly for a baby. Check chest movement and airflow for up to {check} seconds. Gasps or doubt mean abnormal breathing. No response and no normal breathing? Start resuscitation. Send a helper for a defibrillator. For an adult without drowning, start compressions immediately. After drowning or for a child or baby, if possible, attempt a total of {breaths} initial breaths on land or in a rescue boat, counting earlier attempts there. Watch for chest rise. During CPR, if a child or baby remains unresponsive with abnormal breathing but is clearly coughing or moving, continue rescue breaths without compressions. Gasps alone do not count. Otherwise, if still unresponsive without normal breathing, start chest compressions immediately, even if breaths are impossible. Switch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Use the recovery position only with normal breathing, reduced alertness and no suspected injury. Keep the airway open. Cover the person, stay and monitor response and breathing until help arrives.",
+        "ru": "После приступа вне воды проверьте реакцию. Если её нет, откройте дыхательные пути. При риске травмы шеи приподнимите нижнюю челюсть, не запрокидывая голову. Иначе поднимите подбородок и запрокиньте голову, младенцу лишь слегка. Проверяйте движения груди и поток воздуха не дольше {check} секунд. При судорожных вздохах или сомнениях считайте дыхание ненормальным. Нет реакции и нормального дыхания — начинайте реанимацию. Пошлите помощника за дефибриллятором. Взрослому без утопления сразу начинайте нажатия на грудь. После утопления, а также ребёнку или младенцу по возможности сделайте в общей сложности {breaths} начальных вдохов на суше или в спасательной лодке. Учитывайте уже сделанные там попытки. Следите за подъёмом груди. Если во время реанимации ребёнок или младенец по-прежнему не реагирует и дыхание не в норме, но он явно кашляет или двигается, продолжайте искусственные вдохи без нажатий. Одни судорожные вздохи не считаются признаками жизни. В остальных случаях, если по-прежнему нет реакции и нормального дыхания, сразу нажимайте на грудь, даже если вдохи невозможны. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Устойчивое боковое положение — только при нормальном дыхании, нарушенном сознании и отсутствии риска травмы. Держите дыхательные пути открытыми. Укройте человека, оставайтесь рядом, следите за реакцией и дыханием до прибытия помощи."
+      },
+      "support": [
+        {
+          "source": "water",
+          "passage": "How to deal with a seizure in the water"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "When to call for help"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Assess the circulation (signs of life)"
+        }
+      ],
+      "links": [
+        "after-drowning",
+        "recovery-position"
+      ]
+    }
+  ]
+}

@@ -46,8 +46,9 @@ private func recordedContent(_ data: Data) throws -> String {
 func `every guide is in the list and in the search unless its version is withdrawn`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
     let shown = Set(Guide.catalog(app).map(\.id))
-    // One index for all texts. A new index for each text took more than two minutes.
+    // Reuse one index per region. A new index for each text took more than two minutes.
     let search = GuideSearch(app)
+    let worldwide = GuideSearch(AppLocale(language: language, region: AppLocale.worldwide))
     let withdrawn = try GuideWithdrawals.read(GuideLibrary.bundledWithdrawals)
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
@@ -55,9 +56,14 @@ func `every guide is in the list and in the search unless its version is withdra
         let isCurrent = !withdrawn.contains(id, guide.version)
         #expect(shown.contains(id) == isCurrent, "\(id)")
         let item = Guide(guide, app.guides.language, region: app.region)
-        // Test the instructions for the selected country, including shared and phrase-only text.
-        for text in [item.title, item.keywords] + item.steps.map(\.text) {
-            #expect(search.find(text).contains { $0.id == id } == isCurrent, "\(id)")
+        #expect(search.find(item.title).contains { $0.id == id } == isCurrent, "\(id) title")
+        #expect(search.find(item.keywords).contains { $0.id == id } == isCurrent, "\(id) keywords")
+        for (index, step) in item.steps.enumerated() {
+            #expect(search.find(step.text).contains { $0.id == id } == isCurrent, "\(id) step \(index + 1)")
+            if step.isRegional {
+                let original = Guide(guide, app.guides.language).steps[index]
+                #expect(worldwide.find(original.text).contains { $0.id == id } == isCurrent, "\(id) worldwide step \(index + 1)")
+            }
         }
     }
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
@@ -307,15 +313,22 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("road-crash", ["alone": 1, "cooling": 20]),
     ("chemical-decontamination", ["rinse": 20, "hour": 1, "wash": 3]),
     ("vehicle-fire", ["distance": 100, "metres": 30, "line": 10]),
-    ("fell-through-ice", ["breaths": 5, "alone": 1, "check": 10, "breath": 1, "rate-min": 100, "rate-max": 120, "depth-min": 5, "depth-max": 6, "pair": 2, "standard": 30, "trained": 15, "weight": 25]),
-    ("person-in-water", ["breaths": 5, "alone": 1, "check": 10, "breath": 1, "rate-min": 100, "rate-max": 120, "depth-min": 5, "depth-max": 6, "pair": 2, "standard": 30, "trained": 15, "weight": 25]),
+    ("fell-through-ice", ["breaths": 5, "check": 10, "alone": 1]),
+    ("person-in-water", ["breaths": 5, "check": 10, "alone": 1]),
+    ("water-seizure", ["breaths": 5, "check": 10]),
+    ("diving-injury", ["breaths": 5, "check": 10]),
+    ("submerged-person", ["breaths": 5]),
+    ("river-rescue", ["breaths": 5, "check": 10]),
+    ("drowning-symptoms", ["breaths": 5]),
+    ("children-near-water", ["fence": 4]),
+    ("marine-injury", ["check": 10, "alone": 1, "breath": 1, "breaths": 5, "heat": 45, "soak": 20]),
+    ("after-drowning", ["breaths": 5, "breath": 1, "alone": 1, "check": 10, "rate-min": 100, "rate-max": 120,
+                        "compressions": 30, "trained-compressions": 15, "cycle-breaths": 2]),
+    ("river-crossing", ["angle": 45, "pole": 2, "adults": 3, "children": 2, "group": 5]),
     ("exposed-heat", ["prolonged": 1]),
     ("out-of-water", ["prolonged": 1]),
-    ("swept-downstream", ["breaths": 5, "alone": 1, "check": 10, "breath": 1, "rate-min": 100, "rate-max": 120, "depth-min": 5, "depth-max": 6, "pair": 2, "standard": 30, "trained": 15, "weight": 25]),
-    ("river-rescue", ["breaths": 5, "alone": 1, "check": 10, "breath": 1, "rate-min": 100, "rate-max": 120, "depth-min": 5, "depth-max": 6, "pair": 2, "standard": 30, "trained": 15, "weight": 25]),
     ("bear-encounter", ["wash": 15]),
     ("wild-animals", ["wash": 15]),
-    ("river-crossing", ["pole": 2, "adults": 3, "children": 2, "line": 5]),
     ("tick-bite", ["limit": 96, "late": 3, "early": 1, "early-end": 4, "wait": 5, "repeat": 5]),
     ("unexploded-device", ["phone": 100]),
     ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2, "metres": 30, "distance": 100]),
@@ -701,8 +714,8 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     func exactQueriesRespectLanguageAndAvailability(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")
         let available = GuideSearch(app, library: library)
-        let appFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
-        let limited = GuideSearch(app, library: GuideLibrary(files: appFiles, withdrawals: noWithdrawals))
+        let otherFiles = GuideLibrary.bundledFiles.filter { !WeatherGuides.ids.contains($0.key) }
+        let limited = GuideSearch(app, library: GuideLibrary(files: otherFiles, withdrawals: GuideLibrary.bundledWithdrawals))
         let noCall = GuideSearch(AppLocale(language: language, region: "001"), library: GuideLibrary(files: [:], withdrawals: noWithdrawals))
         var tested = 0
         for id in WeatherGuides.ids {
@@ -820,8 +833,34 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     }
 
     @Test func initialBreathsAreNotRepeated() throws {
-        for (id, step) in [("person-in-water", 5), ("river-rescue", 4), ("fell-through-ice", 9),
-                           ("seizure", 8), ("hypothermia", 2)] {
+        let care = try #require(library.destination("after-drowning"))
+        for (id, step) in [("person-in-water", 5), ("river-rescue", 2), ("fell-through-ice", 5)] {
+            let document = try #require(library.destination(id))
+            let source = Guide(document, .english)
+            let action = try #require(source.steps.dropFirst(step).first)
+            #expect(action.links.contains(care.id))
+            #expect(!action.links.contains { $0.hasPrefix("cpr-") })
+            #expect(!source.related(at: step, in: AppLocale(language: .english, region: "001"), library: library)
+                .contains { $0.id.hasPrefix("cpr-") })
+        }
+        for (id, index, branch) in [("cpr-child", 6, 5), ("cpr-adult", 3, 4)] {
+            var place = OpenGuide(guide: Guide(care, .english))
+            place.advance(to: branch)
+            #expect(place.step == branch)
+            let links = try #require(care.steps[branch].continuations)
+            let targets = links.compactMap { $0.destination(in: library, language: .english) }
+            #expect(targets.map(\.id) == [id] && targets.map(\.step) == [index])
+            var current = try #require(targets.first)
+            #expect(!current.canGoBack)
+            if id == "cpr-child" {
+                let jump = try #require(current.destinations(in: library, language: .english).first)
+                current.follow(jump.guide, step: jump.index)
+                #expect(current.canGoBack)
+                current.back()
+                #expect(current.id == id && current.step == index && !current.canGoBack)
+            }
+        }
+        for (id, step) in [("seizure", 8), ("hypothermia", 2)] {
             let document = try #require(library.guides.first { $0.id == id })
             let place = OpenGuide(guide: Guide(document, .english), step: step)
             let links = place.destinations(in: library, language: .english).map { OpenGuide(guide: $0.guide, step: $0.index) }

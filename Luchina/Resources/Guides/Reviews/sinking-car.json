@@ -1,5 +1,5 @@
 {
-  "content": "655fab3d3598f7f4",
+  "content": "303382816cb49917",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -63,6 +63,35 @@
           "resolution": "Keep the escape warning by the call control and read it before each step. Keep the window and child rescue instructions together."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "655fab3d3598f7f4",
+      "findings": [
+        {
+          "text": "Step 1, EN and RU: the action order differs from both primary sources. The card says to undo your own belt, open the window, and only then free children and others. Houston lists your own belt, then the children's belts (cutting any that jam), then the window. MPI likewise puts releasing all belts, including those of children and people needing help, in step 2 and opening windows in step 3. As written, water may enter through the open window while children are still belted. Both sources also stress opening the window without delay, so the fix should keep that urgency: release belts quickly, then open the window at once. The card also omits MPI's instruction to release the oldest children first so they can help themselves, which matters when there are several children.",
+          "resolution": "Both languages now put rapid belt release first, with the oldest children released first among children and a cutter for jammed belts. Open the window immediately after that. Children leave first. The instruction still requires immediate escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "303382816cb49917",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "303382816cb49917",
+      "findings": []
     }
   ],
   "decision": null

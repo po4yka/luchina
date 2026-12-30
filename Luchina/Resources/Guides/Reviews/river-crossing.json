@@ -1,5 +1,5 @@
 {
-  "content": "d2e1b6a5085c479f",
+  "content": "5ff3533e26c313a7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -363,6 +363,76 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "d2e1b6a5085c479f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ccff2b68b667a2c2",
+      "findings": [
+        {
+          "text": "Step 1, RU text: “Не переходите в паводок, если…” can make the warning conditional on both flooding and another danger sign. DOC treats flooding and each listed warning sign as independent reasons not to cross.",
+          "resolution": "Step 1 separates the flood prohibition from each independent warning in DOC river safety."
+        },
+        {
+          "text": "Steps 1–2, EN/RU text and speech: The planning advice omits checking forecast rain across the catchment and preparing a backup route, emergency shelter and extra food before departure. DOC and MSC specify these preparations because the group may have to wait or turn back.",
+          "resolution": "Step 1 now includes forecast rain, a detour, shelter and dry clothes from MSC planning."
+        },
+        {
+          "text": "Step 5, EN/RU text and speech: The group formation omits placing a strong, experienced person next to the upstream leader for support. MSC specifies this position in addition to the strong person at the downstream end.",
+          "resolution": "Step 5 adds the experienced upstream helper from the MSC mutual support method. The instructions with children retain the adults at both ends."
+        },
+        {
+          "text": "Steps 5–7, EN/RU text and speech: The card tells the leader to signal retreat but never tells the group to agree on signals before entering. MSC requires advance agreement because river noise can prevent verbal communication.",
+          "resolution": "Step 5 includes the signal agreement before entering the river, as in MSC."
+        },
+        {
+          "text": "Step 5, EN/RU choice: “I lost my footing” goes directly to the swept-away instructions. MSC distinguishes a slip while still supported, when the leader stops so the person can regain balance, from being swept away. That distinction appears only on the alternative route.",
+          "resolution": "The choice now specifies being swept away. Step 7 tells the group to stop for a slip."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: The solo technique omits MSC’s specified 45-degree upstream pole placement. The speech also omits leaning on the firmly planted pole for balance while moving the feet.",
+          "resolution": "Step 6 gives the MSC angle and specifies leaning on the pole. Speech uses the complete step."
+        },
+        {
+          "text": "Step 7, EN/RU text and speech: The strong-current instruction to back out is not explicitly limited to groups and immediately precedes the solo instruction to turn. MSC distinguishes backing out as a group in strong flow from reversing the pole grip and turning slowly when alone.",
+          "resolution": "Step 7 distinguishes the MSC group and solo retreat techniques in both languages."
+        },
+        {
+          "text": "Step 9, EN/RU text and speech: Calling emergency services after cold-water submersion comes after sheltering and changing clothes. NWS places the emergency call first, before moving to warmth or removing wet clothing.",
+          "resolution": "Step 9 gives the NWS call instruction before shelter and warming."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ccff2b68b667a2c2",
+      "findings": [
+        {
+          "text": "Step 5, English and Russian: The group formation says strongest upstream and another strong person downstream, but omits the cited Mountain Safety Council instruction to place the strongest and most experienced person next to each other at the upstream end. The displayed text otherwise reflects the cited formation and child limits.",
+          "resolution": "Added the experienced helper beside the leader, as in MSC. Keep children between adults."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5ff3533e26c313a7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5ff3533e26c313a7",
       "findings": []
     }
   ],
