@@ -45,6 +45,7 @@ struct GuideSearch: Sendable {
     private let guides: [String: Guide]
     private let index: SearchIndex
     private let exact: [String: String]
+    private let completeTexts: [String: [String]]
     // Verbs such as "hit" and common nouns such as "current" also describe assault or electrical injury.
     // Index the hazard names and complete phrases for these guides, without isolated words from the steps.
     private static let phraseSubjects: Set<String> = ["lightning-strike", "swept-away"]
@@ -84,6 +85,15 @@ struct GuideSearch: Sendable {
             }
         }
         exact = aliases
+        // Keep a complete visible instruction searchable even when its individual words are too broad
+        // for the emergency index. The same instruction can occur in several guides.
+        var texts: [String: [String]] = [:]
+        for guide in guides where guide.id != SearchTerms.call {
+            for text in Set([guide.title, guide.keywords] + guide.steps.map(\.text)) where !text.isEmpty {
+                texts[text, default: []].append(guide.id)
+            }
+        }
+        completeTexts = texts
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
         phrases = GuidePhrases.indexes[language]
@@ -174,6 +184,7 @@ struct GuideSearch: Sendable {
 
     func find(_ text: String) -> [Guide] {
         if let id = exact[Self.key(text)] { return [exactGuide(id)].compactMap(\.self) }
+        if let matches = completeTexts[text] { return matches.compactMap { guides[$0] } }
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }

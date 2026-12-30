@@ -54,9 +54,9 @@ func `every guide is in the list and in the search unless its version is withdra
         #expect(guide.medical)
         let isCurrent = !withdrawn.contains(id, guide.version)
         #expect(shown.contains(id) == isCurrent, "\(id)")
-        let item = Guide(guide, app.guides.language)
-        // The title must find a current guide. No text of a withdrawn guide can show it.
-        for text in [item.title] + (isCurrent ? [] : [item.keywords] + item.steps.map(\.text)) {
+        let item = Guide(guide, app.guides.language, region: app.region)
+        // Test the instructions for the selected country, including shared and phrase-only text.
+        for text in [item.title, item.keywords] + item.steps.map(\.text) {
             #expect(search.find(text).contains { $0.id == id } == isCurrent, "\(id)")
         }
     }
