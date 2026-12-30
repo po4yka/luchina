@@ -161,7 +161,7 @@ Status on 27 December 2026: the code is complete and passes the simulator checks
 
 P0. Allow 4–6 engineering weeks. Content production and the [medical content review](SPECIFICATION.md#medical-content-review) start in 0.2. Plan for 80 core guides, with additional local guides.
 
-Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. On 29 December 2026 the owner removed the approval gate: the release shows all guides that are not withdrawn. Many current texts still have a check by one vendor only.
+Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. These are the original targets. See the [review records](../Luchina/Resources/Guides/Reviews) for the current status. On 29 December 2026 the owner removed the approval gate: the release shows all guides that are not withdrawn. Many current texts still have a check by one vendor only.
 
 On 29 December 2026 the **Water, hygiene and sanitation** topic expanded from 8 core guides to 30 guides in English and Russian. The 22 additions cover water use and supply, storage, hygiene, toilets, waste and recovery. The topic has six shortcuts and five sections. The revised infant feeding guide remains in the family topic. The [guide review rules](GUIDES.md#publication-check) apply to each new or revised version. These counts describe the files in the repository. Only approved versions appear in the release catalog.
 
@@ -187,7 +187,7 @@ The [injury topic](GUIDES.md#browse-guides) has 34 English and Russian guides. I
 | Earthquakes and floods | 4 each |
 | Extreme temperatures | 6 |
 | Evacuation and family communication | 5 each |
-| Children, older adults and pets | 6 |
+| [Children, older adults and pets](#children-older-adults-and-pets) | 6 core |
 
 Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, versions, sources, license, dates, review record, search terms, speech, illustrations and timers where useful. Test offline withdrawal of a known bad version after a signed update. Require the medical content review for medical material and the [check of urgent translations](PHRASEBOOK.md#checks-and-approval).
 
@@ -201,6 +201,23 @@ Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, version
 | LUC-065 | P1 | Add an offline phrasebook in 22 languages from the [language rollout](#language-rollout). Show a phrase in large text and speak it when a voice is available. Require checks by models from two vendors for urgent phrases. Track these languages separately from the interface. |
 
 Status on 28 December 2026: the phrasebook has 34 phrases in 22 languages. Models from two vendors checked all languages, and the owner approved them, so the app shows the 24 urgent phrases. No native speaker checked them.
+
+### Children, older adults and pets
+
+30 December 2026. The [topic](../Luchina/App/GuideTopics.swift) now has **45 guides with 223 steps** in English and Russian. It includes the seven new family guides from the evacuation update and the guides for sudden confusion and a child in a hot car. We added 30 guides and revised the steps for fever, dehydration, infant feeding, falls and sudden confusion. We also corrected the sequence of actions for missing people, evacuation, animal poisoning and breathing emergencies. The first version of `missing-child` stays withdrawn.
+
+| Group | Added | Total | New subjects |
+| --- | ---: | ---: | --- |
+| Children and infants | 11 | 18 | Danger signs, a sick newborn, a seizure with fever, a swallowed battery or magnet, cup feeding, expressed milk, safe sleep, separation, school pickup, distress and extra support |
+| Older adults and people who need help | 8 | 10 | A fall when alone, fall prevention, a missing person with dementia, evacuation with dementia, interrupted care, medicine supply, accessible warnings and checks in heat or cold |
+| Pets and other animals | 11 | 12 | Poisoning, overheating, breathing and collapse, injuries, evacuation, a lost pet, shelter, supplies, small animals, livestock and return home |
+| Family contact | 0 | 5 | Family drills, separation, tracing, a missed check-in and a missing relative come from the evacuation and communication guides. |
+
+The app has search names in nine languages. It separates veterinary care from first aid for a person. The first step about a building fire in each of the two pet evacuation guides keeps the regional call button. The breathing guide for dogs and cats links directly to the action for each condition.
+
+We checked the content codes and review records of all 45 guides and three linked guides, `older-fall`, `food-supply` and `safer-water`. Each current version has checks from two model vendors. The [records](../Luchina/Resources/Guides/Reviews) list the findings and their resolutions. These checks do not constitute a professional review or an owner decision. The app shows valid guides unless their version is withdrawn.
+
+The guide for a helper after a fall now belongs to Injuries. The guide for a person who fell alone links to it. The design register covers all 234 steps of the family topic and the linked fall guide, including the 108 steps of the 30 new guides. For 128 steps, keep text first. The other entries describe what an illustration must show and how to check it. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 14 existing studies. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
 
 ## 0.9 — Maps and travel
 
@@ -301,9 +318,9 @@ The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, 
 | Restore five [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) | Two models are in the sets above. Three more show the door and handle, observation of a seated person and head cover on a chair. A missing control now fails the test. Check the guide and step below the model. |
 | Prevent coverage loss in [CI](TESTING.md) | Compare available models by gallery, guide and model ID. Report moves, restored models, withdrawals and blocked sources. A new model cannot replace a lost one in this check. |
 
-The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
+The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [family guide comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers the infant studies that moved to new steps. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
-The [112 viewer checks](guide-scenes/revisions.json) cover 110 steps in 47 guides. In the revised injury guides, the open eye and the call appear on steps 1 and 2. The transfer to a support, the rise to a seat and the reach for an alarm appear on steps 7, 8 and 9 of `older-fall`. The road crash example shows the hazard switch within reach in a stopped car. The lamps flash together. Four steps still have two models each.
+The [112 viewer checks](guide-scenes/revisions.json) cover 110 steps in 47 guides. In the revised injury guides, the open eye and the call appear on steps 1 and 2. The reach for an alarm, the transfer to a support and the rise to a seat appear on steps 6, 8 and 9 of `older-fall`. The road crash example shows the hazard switch within reach in a stopped car. The lamps flash together. Four steps still have two models each.
 
 | Shared step | What to compare |
 | --- | --- |
@@ -326,14 +343,14 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle at `32e4c9cc` contains **305 guides and 2,084 steps**. The [design register](guide-scenes/README.md) has 202 records with 1,478 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the family update on top of `71dde966`, the bundle contains **354 guides and 2,246 steps**. The [design register](guide-scenes/README.md) has 240 records with 1,641 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 144 | 1,004 | 243 | 761 |
-| Compare again | 58 | 503 | 185 | 318 |
-| First design needed | 103 | 577 | 0 | 577 |
-| Total | 305 | 2,084 | 428 | 1,656 |
+| Current | 182 | 1,173 | 232 | 941 |
+| Compare again | 58 | 496 | 196 | 300 |
+| First design needed | 114 | 577 | 0 | 577 |
+| Total | 354 | 2,246 | 428 | 1,818 |
 
 Of the 761 current steps without a model, 599 use text first. The other **162 proposals** cover 42 decisions, 31 equipment tasks, 31 communication tasks, 29 supply tasks, 19 terrain examples and 10 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 

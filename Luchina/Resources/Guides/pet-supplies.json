@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "id": "pet-supplies",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "petcdc": {
+      "title": "Be Prepared: Pet Safety in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+      "region": "US",
+      "published": "2024-04-09",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "vetfda": {
+      "title": "Who Do You Call if You Have a Pet Emergency?",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/who-do-you-call-if-you-have-pet-emergency",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Pet food, water or medicine is running out",
+    "ru": "Питомцу не хватает корма, воды или лекарств"
+  },
+  "scope": {
+    "en": "Interrupted access to pet supplies.",
+    "ru": "Если запасы для животного заканчиваются."
+  },
+  "terms": {
+    "en": "pet food water medicine refill hungry dog cat",
+    "ru": "закончился корм кошка собака вода лекарства замена ветеринар"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For an essential medicine or special diet contact your vet promptly. Have the package and medical records ready. If the vet is unavailable, call an emergency veterinary hospital. If treatment has stopped, call now for instructions.",
+        "ru": "Если заканчивается необходимое лекарство или лечебный корм, сразу свяжитесь с ветеринаром. Подготовьте упаковку и сведения о лечении. Если ветеринар недоступен, звоните в дежурную ветклинику. Если лечение прервалось, сразу запросите указания ветеринара."
+      },
+      "support": [
+        {
+          "source": "vetfda",
+          "passage": "Urgent veterinary advice"
+        },
+        {
+          "source": "petcdc",
+          "passage": "Prepare a kit"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the animal away from floodwater and stagnant water. Do not let it drink contaminated water or eat contaminated food. Use bottled drinking water.",
+        "ru": "Не подпускайте животное к паводковой или стоячей воде. Не позволяйте ему пить загрязнённую воду или есть загрязнённый корм. Используйте бутилированную питьевую воду."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Leptospirosis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask shelter staff or local animal services where to obtain pet supplies. Check substitutions with a veterinarian before use. Do not give another animal’s medicine.",
+        "ru": "Уточните у сотрудников убежища или местной службы по работе с животными, где взять запасы. Прежде чем заменять корм или лекарство, посоветуйтесь с ветеринаром. Не давайте лекарства другого животного."
+      },
+      "support": [
+        {
+          "source": "petcdc",
+          "passage": "Evacuation centers"
+        },
+        {
+          "source": "vetfda",
+          "passage": "Veterinary advice"
+        }
+      ]
+    }
+  ]
+}

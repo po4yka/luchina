@@ -311,14 +311,6 @@
     "check": "Either incomplete waking or difficulty breathing reveals the call. Food and drink stay unavailable until full alertness.",
     "scene": "wakingCheck"
   },
-  "sudden-confusion/5": {
-    "content": "b9a96b8ce4b92bd6",
-    "view": "Two-person close view with a wider location reference.",
-    "start": "Keep the helper near the person with both faces visible. Use fictional identity and place cues.",
-    "motion": "Show a short introduction and a location cue with pauses. If response stops, interrupt the conversation and select the breathing state.",
-    "check": "The exchange contains no series of questions. Compare the recovery guide with the abnormal breathing path to CPR.",
-    "scene": "introduction"
-  },
   "car-in-snow/8": {
     "content": "e23fc68f5f73b10c",
     "view": "Overhead cutaway of the seats, then a side view of head and shoulder coverage.",
@@ -359,14 +351,6 @@
     "check": "From the side, verify that the hands and bottle stay away from the mouth throughout.",
     "scene": "handSupervision"
   },
-  "infant-feeding/1": {
-    "content": "d55a1726e321025e",
-    "view": "Clothed side view of the caregiver and infant with a separate routine timeline.",
-    "start": "Select an existing breastfeeding routine. Keep the supported infant and caregiver together.",
-    "motion": "Move between a feeding period and the time between feeds. The arms maintain support and the pair remain together.",
-    "check": "No separation, new feeding schedule or invented feeding technique appears.",
-    "scene": "feedingPause"
-  },
   "no-running-water/11": {
     "content": "bb036701bf16d4be",
     "view": "Three-quarter view across two neighbours with the water container on the speaker’s side.",
@@ -374,14 +358,6 @@
     "motion": "The speaker asks about water. After the question, the same person turns and extends an open hand towards the container to offer help.",
     "check": "Pause after the question. Trace the later offer back to the speaker. Neither an answer nor a completed delivery appears.",
     "scene": "waterOffer"
-  },
-  "older-fall/6": {
-    "content": "3986ef5625438b5b",
-    "view": "Low side view showing the floor under the resting person’s hips and shoulders.",
-    "start": "The helper kneels nearby with a cover. Keep the person on the original support.",
-    "motion": "Follow the helper’s hands as the cover settles over the person. Select the ability to rise separately from placement of the cover.",
-    "check": "The helper does not lift the person. The option to assist with rising appears only when the person can get up.",
-    "scene": "coverAtRest"
   },
   "assisted-evacuation/1": {
     "content": "526413a0d7e1552e",
@@ -416,7 +392,7 @@
     "scene": "routePartner"
   },
   "pets/2": {
-    "content": "59a15e1731713d00",
+    "content": "3a221573ef19c3e3",
     "view": "Low oblique doorway view with a top view of the person and both pets.",
     "start": "Start with the adult and pets on the home side. Keep the sill visible between the two floor finishes.",
     "motion": "The adult looks towards the dog as it approaches. Follow the dog on its lead and the cat in the carrier as they cross with the adult.",
@@ -424,7 +400,7 @@
     "scene": "petExit"
   },
   "pets/3": {
-    "content": "59a15e1731713d00",
+    "content": "3a221573ef19c3e3",
     "view": "Two household positions with a shared view of the owner, agreed substitute and pet.",
     "start": "Keep the pet in view. Select the neighbour, friend or relative who agreed to help.",
     "motion": "When the owner is unavailable, turn the selected person towards the pet. Compare care in place with departure together.",
@@ -550,5 +526,29 @@
     "motion": "Keep the adult’s attention on the pan. Show a separate pan fire state and bring the kitchen fire guide into view.",
     "check": "Locate the lid and both age groups throughout. Do not move a child towards the flame or demonstrate an unreviewed fire response.",
     "scene": "watchPan"
+  },
+  "infant-feeding/4": {
+    "content": "8f58350b4c89a6fa",
+    "view": "Clothed side view of the caregiver and infant with a separate routine timeline.",
+    "start": "Select an existing breastfeeding routine. Keep the supported infant and caregiver together.",
+    "motion": "Move between a feeding period and the time between feeds. The arms maintain support and the pair remain together.",
+    "check": "No separation, new feeding schedule or invented feeding technique appears.",
+    "scene": "feedingPause"
+  },
+  "older-fall/7": {
+    "content": "a32df755e265e81b",
+    "view": "Low side view showing the floor under the resting person’s hips and shoulders.",
+    "start": "The helper kneels nearby with a cover. Keep the person on the original support.",
+    "motion": "Follow the helper’s hands as the cover settles over the person. Select the ability to rise separately from placement of the cover.",
+    "check": "Watch the helper place the cover without lifting the person.",
+    "scene": "coverAtRest"
+  },
+  "sudden-confusion/6": {
+    "content": "7881d761f104ec58",
+    "view": "Two-person close view with a wider location reference.",
+    "start": "Keep the helper near the person with both faces visible. Use fictional identity and place cues.",
+    "motion": "Show a short introduction and a location cue with pauses. If response stops, interrupt the conversation and select the breathing state.",
+    "check": "The exchange contains no series of questions. Compare the recovery guide with the abnormal breathing path to CPR.",
+    "scene": "introduction"
   }
 }

@@ -77,7 +77,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides and discreet guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
+| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, injury guides, discreet guides and immediate or soon family guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step or `guide-id#anchor` for a named step. Give at least one link and remove duplicates. Use both languages of the target title in the review. The app shows links only to available guides. The verifier checks explicit links and titles in the text before approval. |
@@ -101,6 +101,14 @@ Use format 2 when the first action depends on the situation. Keep the format 1 f
 - The industrial and transport collection in `GuideTopics.incidentGroups` spans several topics. Keep one primary topic for each guide. Show a section only if it has a visible guide. Use the same ID for all entry points.
 
 The guide language controls step text and shortcut labels. The region controls which local instructions appear in the guide, search and answers. The review code covers these fields. In a discreet guide, speech and answer excerpts include the scope after the action. A link from a discreet guide keeps quick close and speech confirmation active until the reader returns. The app does not save this route.
+
+## Children, older adults and pets
+
+The family topic includes the guides for a missing child and a missing relative. See the [roadmap](ROADMAP.md#children-older-adults-and-pets) for the complete count. Speech includes the scope of each family guide. Keep the first action short. Give the conditions for that action in the step itself.
+
+To link to a related guide, put its exact title in curly double quotes in English and in « » in Russian. The app looks for a title in the current step and in the scope on the first step. A target must be in the current library. Keep the immediate action in the original guide in case the link is unavailable.
+
+For animal care, use the ID `pets` or the prefix `pet-`. Give the veterinary action in the text. Hide the regional call button for veterinary care. Keep it on the first step of `pets` and `pet-evacuate`, where a person must call the fire service. In `pet-breathing`, keep the airway check before the links to compressions and rescue breaths. A bite to a person still needs the human first aid guide.
 
 ### Links and choices
 

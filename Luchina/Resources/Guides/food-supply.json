@@ -6,16 +6,25 @@
   "medical": true,
   "symbol": "basket.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
-    "powercut": {
-      "title": "Power cuts",
-      "publisher": "Be Ready, UK Government",
-      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
-      "region": "GB",
-      "published": "2026-10-21",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    "cup": {
+      "title": "Cup Feeding Infants During Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/cup-feeding.html",
+      "region": "US",
+      "published": "2024-10-10",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     },
     "foodstock": {
       "title": "Food",
@@ -23,7 +32,7 @@
       "url": "https://www.ready.gov/food",
       "region": "US",
       "published": "2026-03-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "kit": {
@@ -32,17 +41,26 @@
       "url": "https://www.ready.gov/kit",
       "region": "US",
       "published": "2026-07-01",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "foodpower": {
-      "title": "Food and Water Safety During Power Outages and Floods",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "checklist": {
+      "title": "Emergency Preparation Checklist for Families with Infants and Young Children",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/media/pdfs/emergency-preparation-checklist-IYCF-E-508.pdf",
       "region": "US",
-      "published": "2024-03-05",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "checked": "2026-12-29",
+      "published": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -50,7 +68,7 @@
       "amount": 3,
       "unit": "day",
       "source": "powercut",
-      "quote": "at least 3 days’ worth of bottled water"
+      "quote": "at least 3 days’ worth of bottled water … and non-perishable food"
     },
     "water": {
       "amount": 3,
@@ -64,8 +82,8 @@
     "ru": "Запас еды на случай ЧС"
   },
   "scope": {
-    "en": "To prepare food for several days without shops, power or tap water.",
-    "ru": "Как подготовить еду на несколько дней без магазинов, электричества и воды из крана."
+    "en": "UK power-cut supply targets. Follow local guidance if it calls for more food or water.",
+    "ru": "Ориентиры Великобритании на случай отключения электричества. Если местные рекомендации предусматривают больше еды или воды, следуйте им."
   },
   "terms": {
     "en": "food supply stock emergency kit canned water storage water shelf expiry",
@@ -85,6 +103,10 @@
         {
           "source": "foodstock",
           "passage": "Suggested Emergency Food Supplies"
+        },
+        {
+          "source": "powercut",
+          "passage": "Keep at least three days of water and non-perishable food"
         }
       ]
     },
@@ -118,24 +140,20 @@
     },
     {
       "text": {
-        "en": "Keep at least {water} litres of bottled drinking water per person per day, for at least {days} days. Washing and cooking need extra water.",
-        "ru": "Держите не меньше {water} литров бутилированной питьевой воды на человека в день, не меньше чем на {days} дня. Для мытья и готовки нужна вода сверх этого."
+        "en": "Keep {water} litres of bottled water per person per day, for at least {days} days.",
+        "ru": "Держите по {water} литра бутилированной воды на человека в день, не меньше чем на {days} дня."
       },
       "support": [
         {
           "source": "powercut",
           "passage": "Actions to take to prepare for a power cut"
-        },
-        {
-          "source": "kit",
-          "passage": "Basic Disaster Supplies Kit"
         }
       ]
     },
     {
       "text": {
-        "en": "If needed, add special diet food, baby food, ready-to-feed formula that needs no water, bottles, pet food and pet water. See the cards “Feed an infant without safe water” and “Pets in an emergency”.",
-        "ru": "Если нужно, добавьте диетическое и детское питание, готовую жидкую смесь, не требующую воды, бутылочки, корм и воду для животных. См. карточки «Как кормить младенца без безопасной воды» и «Домашние животные в чрезвычайной ситуации»."
+        "en": "If needed, add special diet food, baby food, single servings of ready-to-feed formula that needs no water, bottles, pet food and pet water. See the cards “Feed an infant without safe water” and “Pets in an emergency”. Pack clean disposable feeding cups in case you cannot wash bottles safely.",
+        "ru": "Если нужно, добавьте диетическое и детское питание, готовую жидкую смесь в разовых упаковках без добавления воды, бутылочки, корм и воду для животных. См. карточки «Как кормить младенца без безопасной воды» и «Домашние животные в чрезвычайной ситуации». Положите чистые одноразовые стаканчики для кормления на случай, если бутылочки нельзя будет безопасно вымыть."
       },
       "support": [
         {
@@ -149,6 +167,14 @@
         {
           "source": "kit",
           "passage": "Additional Emergency Supplies"
+        },
+        {
+          "source": "cup",
+          "passage": "Before cup feeding"
+        },
+        {
+          "source": "checklist",
+          "passage": "For families feeding infant formula"
         }
       ]
     },
@@ -170,8 +196,8 @@
     },
     {
       "text": {
-        "en": "Check expiry dates and replace expired food. Once a year, review the household needs.",
-        "ru": "Проверяйте сроки годности, заменяйте просроченное и раз в год пересматривайте нужды семьи."
+        "en": "Check expiry dates and replace expired food. Once a year, review the household needs. Every month check that you have enough formula for your baby’s current needs for several days.",
+        "ru": "Проверяйте сроки годности, заменяйте просроченное и раз в год пересматривайте нужды семьи. Ежемесячно проверяйте, хватит ли смеси на несколько дней с учётом того, сколько теперь съедает ребёнок."
       },
       "support": [
         {
@@ -181,6 +207,10 @@
         {
           "source": "foodstock",
           "passage": "Food Safety and Sanitation"
+        },
+        {
+          "source": "checklist",
+          "passage": "For families feeding infant formula"
         }
       ]
     },

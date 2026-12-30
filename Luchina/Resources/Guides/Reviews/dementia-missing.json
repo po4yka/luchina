@@ -1,0 +1,64 @@
+{
+  "content": "ccce78444c92a5de",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e9dedc733d90f4f0",
+      "findings": [
+        {
+          "text": "Steps 1–3: Immediate searching is delayed until the third screen, after reporting and gathering details. Start a safe nearby search on the first screen and ask others to help while someone contacts police.",
+          "resolution": "Step 1 starts a safe nearby search in parallel with reporting. Steps 2–3 cover trees, fences, nearby water and dangerous places for rescuers."
+        },
+        {
+          "text": "Step 1: The guide merges different regional reporting instructions. The US source specifies an emergency call if the person is still missing after 15 minutes of searching. The UK passage says no 24-hour wait is required. Preserve the US escalation threshold where applicable without delaying an emergency call when danger is suspected.",
+          "resolution": "Step 3 labels the US Alzheimer's Association reporting threshold. Immediate danger always takes priority. The UK has no required waiting period."
+        },
+        {
+          "text": "Step 3: Both languages omit priority search locations identified by the source. Include safe checks near ponds, tree lines, fences and dense vegetation, and alert responders to hazardous areas.",
+          "resolution": "Step 1 starts a safe nearby search in parallel with reporting. Steps 2–3 cover trees, fences, nearby water and dangerous places for rescuers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3931ee261de9a416",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3931ee261de9a416",
+      "findings": [
+        {
+          "text": "Step 3: The US 15-minute search threshold conflicts with step 1's report without delay and could make users postpone calling. Remove the threshold, or state clearly that police and, if at risk, emergency calls must not wait for it.",
+          "resolution": "Step 3 now explicitly prohibits delaying either call. The local search threshold does not authorize waiting."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ccce78444c92a5de",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "ccce78444c92a5de",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

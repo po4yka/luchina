@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "id": "care-interrupted",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "person.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "care": {
+      "title": "Steps for Creating and Maintaining a Care Plan",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/caregiving/guidelines/",
+      "region": "US",
+      "published": "2024-09-03",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "network": {
+      "title": "Stay Connected",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/prepare-your-health/plan-ahead/stay-connected.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "An older person has lost daily support",
+    "ru": "Пожилой человек остался без ухода"
+  },
+  "scope": {
+    "en": "A usual caregiver cannot come.",
+    "ru": "Если привычный помощник не может прийти."
+  },
+  "terms": {
+    "en": "carer absent older alone support food medication backup",
+    "ru": "сиделка нет ухода пожилой один помощь еда лекарства"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If life is in danger, call the emergency number now. Contact a trusted backup caregiver. Confirm who can reach the person and when.",
+        "ru": "При угрозе жизни сразу вызывайте скорую. Свяжитесь с тем, кто может подменить помощника. Уточните, кто и когда придёт."
+      },
+      "support": [
+        {
+          "source": "network",
+          "passage": "Support network"
+        },
+        {
+          "source": "care",
+          "passage": "Emergency contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With the person, check what cannot wait. Review drinking water, meals, personal care, medicines and equipment against the care plan. Contact the care team about gaps. If the person cannot explain, check with someone who knows their care.",
+        "ru": "Вместе с человеком выясните, что не терпит отлагательства. Сверьте с планом ухода питьё, питание, гигиену, лекарства и оборудование. Обсудите недостающую помощь с лечащей командой. Если человек не может объяснить, уточните у того, кто знаком с уходом за ним."
+      },
+      "support": [
+        {
+          "source": "care",
+          "passage": "What to include in the care plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With permission give the helper the necessary care instructions and provider contacts. Agree on the next check and who will take over if the plan fails. If they cannot communicate and safety is at risk, ask emergency responders for help. Explain only the immediate care needs.",
+        "ru": "С согласия человека передайте помощнику нужные инструкции и контакты медиков. Договоритесь о следующей проверке и о замене, если план сорвётся. Если человек не может общаться и ему грозит опасность, обратитесь к спасателям. Сообщите только о неотложных потребностях в уходе."
+      },
+      "support": [
+        {
+          "source": "care",
+          "passage": "Developing a care plan"
+        },
+        {
+          "source": "network",
+          "passage": "Stay connected"
+        },
+        {
+          "source": "care",
+          "passage": "Care plan for emergencies"
+        }
+      ]
+    }
+  ]
+}

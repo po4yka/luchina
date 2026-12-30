@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "id": "child-danger",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "dv": {
+      "title": "Diarrhoea and vomiting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fever": {
+      "title": "High temperature (fever) in children",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fever-in-children/",
+      "region": "GB",
+      "published": "2024-01-03",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ill": {
+      "title": "When to get urgent medical help for babies and children under 5",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "region": "GB",
+      "published": "2026-08-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "child": {
+      "amount": 5,
+      "unit": "year",
+      "source": "ill",
+      "quote": "A baby or child under 5 years old"
+    },
+    "cold": {
+      "amount": 36,
+      "unit": "celsius",
+      "source": "ill",
+      "quote": "less than 36C"
+    },
+    "dry": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "ill",
+      "quote": "has not had a pee in the past 12 hours"
+    },
+    "young": {
+      "amount": 3,
+      "unit": "month",
+      "source": "fever",
+      "quote": "is under 3 months old and has a temperature of 38C or higher"
+    },
+    "youngtemp": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "fever",
+      "quote": "is under 3 months old and has a temperature of 38C or higher"
+    },
+    "low": {
+      "amount": 3,
+      "unit": "month",
+      "source": "fever",
+      "quote": "is 3 to 6 months old and has a temperature of 39C or higher"
+    },
+    "high": {
+      "amount": 6,
+      "unit": "month",
+      "source": "fever",
+      "quote": "is 3 to 6 months old and has a temperature of 39C or higher"
+    },
+    "hightemp": {
+      "amount": 39,
+      "unit": "celsius",
+      "source": "fever",
+      "quote": "is 3 to 6 months old and has a temperature of 39C or higher"
+    },
+    "times": {
+      "amount": 2,
+      "unit": "count",
+      "source": "ill",
+      "quote": "check 2 more times within 10 minutes"
+    },
+    "minutes": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "ill",
+      "quote": "check 2 more times within 10 minutes"
+    },
+    "awake": {
+      "amount": 8,
+      "unit": "hour",
+      "source": "ill",
+      "quote": "has not had a drink in the past 8 hours"
+    },
+    "vomiting": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "ill",
+      "quote": "keeps being sick (vomiting) for 24 hours"
+    },
+    "long": {
+      "amount": 5,
+      "unit": "day",
+      "source": "fever",
+      "quote": "a high temperature that's lasted for 5 days or more"
+    }
+  },
+  "title": {
+    "en": "Signs of serious illness in a child",
+    "ru": "Опасные признаки у ребёнка"
+  },
+  "scope": {
+    "en": "Children under {child} years, even without fever.",
+    "ru": "Для детей младше {child} лет, даже без жара."
+  },
+  "terms": {
+    "en": "child sick unwell floppy lethargy mottled not waking",
+    "ru": "ребёнок плохо вялый не просыпается бледный стонет задыхается без температуры"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call now for difficulty breathing, very fast breathing, grunting, pulling in under the ribs, seizures, fainting, difficulty waking, unusual responses or no interest in feeding or activities. Seek immediate medical help for pauses, irregular, slow or shallow breathing or serious concern. Get help immediately for wheezing, high-pitched breathing or pauses for breath when talking, eating or drinking. Seek immediate medical help for unusual floppiness.",
+        "ru": "Сразу вызывайте скорую при затруднённом или очень частом дыхании, кряхтении, втяжении под рёбрами, судорогах, обмороке, если ребёнка трудно разбудить, реакция необычная или пропал интерес к кормлению или занятиям. При паузах, неровном, редком или поверхностном дыхании либо серьёзной тревоге сразу обратитесь за медицинской помощью. При свистящем, пронзительном дыхании или паузах для вдоха во время речи, еды или питья немедленно обратитесь за помощью. Если ребёнок необычно вялый или обмякший немедленно обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "fever",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "ill",
+          "passage": "Urgent advice for children under five"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also call now for swelling of the lips, tongue or throat with trouble swallowing or speaking, a rash that does not fade under pressure or blue, grey, pale or blotchy skin, lips or tongue. Check palms and soles too. Even without difficulty swallowing or speaking, get urgent help for swelling inside the mouth or of the lips or tongue. Get urgent medical help for yellow skin or for peeling or blisters without chickenpox or sunburn.",
+        "ru": "Также сразу вызывайте скорую при отёке губ, языка или горла с затруднением глотания или речи, сыпи, которая не бледнеет при нажатии, а также если кожа, губы или язык синие, серые, бледные или пятнистые. Осмотрите ладони и подошвы. Даже если глотание и речь сохранены, при отёке во рту, губ или языка срочно обратитесь за помощью. Срочно обратитесь за медицинской помощью, если кожа пожелтела или если она шелушится либо покрылась волдырями без ветрянки или солнечного ожога."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "ill",
+          "passage": "Urgent advice for children under five"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call now for a weak, shrill or continuous cry, cold or clammy skin, a temperature below {cold} °C, shivering or no urine in {dry} hours. If below {cold} °C, recheck {times} times within {minutes} minutes without delaying the call.",
+        "ru": "Сразу вызывайте скорую при слабом, пронзительном или непрерывном плаче, холодной или липкой коже, температуре ниже {cold} °C, ознобе или отсутствии мочи за последние {dry} часов. Если ниже {cold} °C, повторите измерение ещё {times} раза за {minutes} минут, не откладывая вызов."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "ill",
+          "passage": "A low temperature"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call now under {young} months at {youngtemp} °C or above, or from {low} through {high} months at {hightemp} °C or above. Through {high} months seek urgent advice even for suspected fever. See “Fever in a child”. With fever call now for a stiff neck or discomfort with light. Even without fever, get urgent help if the neck is stiff. With fever also call for confusion or unusually cold hands and feet.",
+        "ru": "Сразу вызывайте скорую до {young} месяцев при {youngtemp} °C и выше, с {low} до {high} месяцев включительно при {hightemp} °C и выше. До {high} месяцев включительно даже при подозрении на жар срочно обратитесь за советом. См. «Высокая температура у ребёнка». При жаре со скованностью шеи или светобоязнью сразу вызывайте скорую. Даже без жара при скованности шеи срочно обратитесь за помощью. При жаре также вызывайте скорую при спутанности сознания или необычно холодных кистях и стопах."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "fever",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "fever",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "ill",
+          "passage": "Signs of serious illness"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get urgent medical help for a bulging soft spot, refusal of feeds, no drink in {awake} waking hours, vomiting for {vomiting} hours or brown or black vomit. Call now for blood, coffee-ground, green or yellow-green vomit. If unsure seek urgent advice. Check again, even at night. Seek urgent advice if fever lasts {long} days or more. Get urgent help if a rash worsens or the surrounding skin becomes red, swollen or hot. Get urgent advice for fever with any rash. If the rash does not fade under pressure, call emergency services immediately. Red vomit needs urgent help. If you suspect blood, call emergency services now.",
+        "ru": "Срочно обратитесь к врачу при выбухающем родничке, отказе от кормления, отсутствии питья {awake} часов бодрствования, рвоте в течение {vomiting} часов, коричневой или чёрной рвоте. При рвоте с кровью, вида кофейной гущи, зелёной или жёлто-зелёной вызывайте скорую. При сомнениях срочно обратитесь за советом. Проверяйте состояние снова, в том числе ночью. При жаре {long} дней или дольше срочно обратитесь к врачу. Срочно обратитесь за помощью при усилении сыпи, покраснении, отёке или жаре кожи вокруг неё. При температуре с любой сыпью срочно обратитесь к врачу. Если сыпь не бледнеет при надавливании, сразу вызывайте скорую. При красной рвоте срочно обратитесь к врачу. Если подозреваете кровь, сразу вызывайте скорую."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Trust your instincts"
+        },
+        {
+          "source": "dv",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "fever",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "fever",
+          "passage": "High temperature with a rash"
+        }
+      ]
+    }
+  ]
+}
