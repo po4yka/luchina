@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "id": "vehicle-charging",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "car",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "auto": {
+      "title": "Mustang Owner’s Guide",
+      "publisher": "Ford",
+      "region": "US",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/11musog3e.pdf",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "carbon": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/id/node/12",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "region": "GB",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpsc": {
+      "title": "Portable Generator Hazards",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "signs": {
+      "title": "Lithium-Ion Battery Fire Warning Signs",
+      "publisher": "New York State Division of Homeland Security and Emergency Services",
+      "url": "https://www.dhses.ny.gov/lithium-ion-battery-fire-warning-signs",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Charge a phone from a vehicle",
+    "ru": "Зарядка телефона от автомобиля"
+  },
+  "scope": {
+    "en": "For factory USB ports or an approved vehicle adapter.",
+    "ru": "Для штатного выхода USB в машине или разрешённого автомобильного адаптера."
+  },
+  "terms": {
+    "en": "car charger USB inverter starter battery engine garage",
+    "ru": "машина автомобиль зарядка прикуриватель инвертор стартерный аккумулятор гараж"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For a carbon monoxide alarm or suspected poisoning, pull over safely if driving. Get everyone into fresh air away from exhaust now. Call emergency services outside, count everyone and stay out. Never run an engine in a garage or other enclosed space, even briefly or with doors open. Keep exhaust clear of windows, doors and vents.",
+        "ru": "При сигнале датчика угарного газа или подозрении на отравление в пути остановитесь в безопасном месте. Сразу выведите всех на свежий воздух подальше от выхлопа. Снаружи вызовите экстренную службу, пересчитайте людей и не возвращайтесь. Не запускайте и не оставляйте работающим двигатель в гараже и другом закрытом месте даже ненадолго и с открытыми воротами. Направляйте выхлоп от окон, дверей и вентиляции."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "carbon",
+          "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        }
+      ],
+      "links": [
+        "carbon-monoxide"
+      ]
+    },
+    {
+      "text": {
+        "en": "If a battery smokes, burns, swells, leaks, smells unusual, hisses, cracks, pops or gets extremely hot, pull over safely if driving. Warn everyone and get out immediately. Move away. Call emergency services from safety. Stay away. Do not carry the battery or fight the fire.",
+        "ru": "Если батарея дымит, горит, вздулась, течёт, необычно пахнет, шипит, трещит, хлопает или перегрелась, при движении остановитесь в безопасном месте. Предупредите всех и немедленно выйдите. Отойдите и вызовите экстренную службу. Не возвращайтесь. Не переносите батарею и не тушите пожар."
+      },
+      "support": [
+        {
+          "source": "auto",
+          "passage": "Auxiliary power point, page 72"
+        },
+        {
+          "source": "charging",
+          "passage": "Charging, storage and signs of failure"
+        },
+        {
+          "source": "signs",
+          "passage": "If you notice any of these warning signs"
+        },
+        {
+          "source": "escape",
+          "passage": "Leaving a fire, smoke, trapped occupants and missing people"
+        }
+      ],
+      "links": [
+        "battery-warning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Charge intact devices only. Stay awake and present. Use an approved adapter within the socket rating. For unusual heating, a hot plug or slow or incomplete charging, stop using the device. Unplug only if safe. Do not open it. Contact the manufacturer. Unplug accessories after use. They can drain the starter battery with the engine off.",
+        "ru": "Заряжайте только исправные устройства. Будьте рядом и не спите. Используйте разрешённый адаптер в пределах нагрузки розетки. При необычном нагреве устройства, нагреве вилки, медленной или неполной зарядке прекратите использование прибора. Выньте вилку, только если безопасно. Не вскрывайте прибор. Свяжитесь с производителем. После использования отключите аксессуары. При заглушённом двигателе они могут разрядить стартерную батарею."
+      },
+      "support": [
+        {
+          "source": "auto",
+          "passage": "Auxiliary power point, page 72"
+        },
+        {
+          "source": "charging",
+          "passage": "Warning signs, charging and safe disconnection"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "An inverter does not increase the socket rating. Never connect its output to home wiring through a socket.",
+        "ru": "Инвертор не повышает допустимую нагрузку розетки. Никогда не подавайте с него питание в домашнюю проводку через розетку."
+      },
+      "support": [
+        {
+          "source": "auto",
+          "passage": "Auxiliary power point, page 72"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards and fire hazards"
+        }
+      ],
+      "links": [
+        "backfeed"
+      ]
+    }
+  ]
+}

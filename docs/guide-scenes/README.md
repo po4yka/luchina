@@ -17,7 +17,7 @@ The 11 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. This group shows 81 studies from the 11 guides below, five about water and sanitation and 12 about gas and heating. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. In `crashWarningLights`, the switch is in the driver's own stopped car and within safe reach. Compare the front and rear views. Check that the cap returns and the left and right lights flash together. Other drivers might not stop. Read the full step about calling from safety. See [The Highway Code, Annex 7, section 1](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road). The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. This group shows 81 studies from the 11 guides below, five about water and sanitation, nine about power and 12 more about gas and heating. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. In `crashWarningLights`, the switch is in the driver's own stopped car and within safe reach. Compare the front and rear views. Check that the cap returns and the left and right lights flash together. Other drivers might not stop. Read the full step about calling from safety. See [The Highway Code, Annex 7, section 1](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road). The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
 
 Use the same camera position and time when you change a condition. The 36 switches compare states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
 
@@ -37,7 +37,7 @@ Use the same camera position and time when you change a condition. The 36 switch
 
 ### Gas, carbon monoxide and heating
 
-Open the examples from the guide or the gallery. The 15 guides have 28 studies in the release build. Check the full step in both guide languages. The scene can show only one part of the instruction.
+Open the examples from the guide or the gallery. The 15 guides have 29 studies in the release build. Check the full step in both guide languages. The scene can show only one part of the instruction.
 
 | Studies | Check against the guide |
 | --- | --- |
@@ -173,3 +173,20 @@ The [register](../../Luchina/Resources/StudySources.json) uses the new content c
    Record the viewer check and current guide and step in [revisions.json](revisions.json). If a model moved and the design still refers to an earlier revision, put its old step in `designStep`. Remove that field when the full design matches the guide. If the separate design row no longer exists, use `companion` to name the primary study on the same step. Each model still needs its own source record.
 3. Check the pose at the start, middle and end, then seek in reverse. Test contact, clearance and the order of events. Compare alternate conditions without a change of time or camera. With Reduce Motion, each still must show a meaningful state.
 4. Complete the [medical review](../SPECIFICATION.md#medical-content-review) before the merge. The study is visible to users as soon as it merges.
+
+
+## Power outage
+
+In the home gallery, compare the [power models](../../Luchina/Features/Visualizations/PowerStudies.swift) with the full [instructions](../POWER.md). The distance, heat and charge displays are schematic. The emergency instructions take priority.
+
+| Step | Model | Check |
+| --- | --- | --- |
+| `generator-safety/3` | `exhaustPath` | Trace the markers away from the windows. Check the clearance in the text. The view has no scale. |
+| `fridge-without-power/1` | `coolerSeal` | Rotate to the hinge side and check the door seals against the cabinet without passing through it. |
+| `power-line-down/1` | `groundGradient` | Compare the two column heights at equal and unequal radii. The contours have no distance scale. |
+| `electricity-water/3` | `wetPanel` | Raise the water across the approach. All controls must remain still. |
+| `battery-warning/3` | `swollenCell` | View the widening gap from the side. Check that no hand approaches the device. |
+| `backfeed/2` | `reverseSupply` | Follow the markers from the building to the pole. No connector or wiring procedure appears. |
+| `extension-cords/2` | `cableHeating` | Watch the markers grow above the windings. The display gives no thermal limit. |
+| `power-budget/4` | `usableCharge` | Follow both columns to the same point in time. The reserve stays fixed and the heavier load leaves less charge. |
+| `solar-outage/1` | `daylightArray` | Follow the light across the array. No part of the animation indicates a safe touch point. |

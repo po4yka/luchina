@@ -1,13 +1,22 @@
 {
   "format": 1,
   "id": "medical-devices-without-power",
-  "version": 1,
-  "urgency": "soon",
+  "version": 3,
+  "urgency": "immediate",
   "medical": true,
   "symbol": "powerplug.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
       "publisher": "US FDA",
@@ -17,23 +26,23 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "outage": {
-      "title": "Power Outages",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/power-outages",
-      "region": "US",
-      "published": "2026-06-04",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+    "gridge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center",
+      "region": "GE",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     },
-    "insulin": {
-      "title": "Information Regarding Insulin Storage and Switching Between Products in an Emergency",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency",
-      "region": "US",
-      "published": "2026-09-28",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     },
     "cohome": {
       "title": "Carbon monoxide: Preventing exposure",
@@ -41,25 +50,7 @@
       "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
       "region": "CA",
       "published": "2024-11-12",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "ndss": {
-      "title": "The needs of people with diabetes in disasters and emergencies",
-      "publisher": "National Diabetes Services Scheme (NDSS), Diabetes Australia",
-      "url": "https://www.ndss.com.au/wp-content/uploads/resources/booklet-emergency-guide-services-councils-not-for-profit.pdf",
-      "region": "AU",
-      "published": "2025-04-01",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "humalog": {
-      "title": "HUMALOG (insulin lispro) prescribing and patient information",
-      "publisher": "DailyMed, US National Library of Medicine",
-      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f",
-      "region": "US",
-      "published": "2026-06-16",
-      "checked": "2026-12-28",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "cobasics": {
@@ -79,78 +70,30 @@
       "source": "cohome",
       "quote": "at least 6 metres (20 feet) from buildings"
     },
-    "pump": {
-      "amount": 48,
-      "unit": "hour",
-      "source": "insulin",
-      "quote": "should be thrown away after 48 hours"
-    },
-    "weeks": {
-      "amount": 2,
-      "unit": "count",
-      "source": "insulin",
-      "quote": "should be thrown away within two weeks"
-    },
     "away-feet": {
       "amount": 20,
       "unit": "foot",
       "source": "cobasics",
       "quote": "more than 20 feet away from any windows, doors, and vents"
-    },
-    "cold-low": {
-      "amount": 2,
-      "unit": "celsius",
-      "source": "ndss",
-      "quote": "Insulin should be refrigerated (2–8°C) where possible"
-    },
-    "cold-high": {
-      "amount": 8,
-      "unit": "celsius",
-      "source": "ndss",
-      "quote": "Insulin should be refrigerated (2–8°C) where possible"
-    },
-    "warm": {
-      "amount": 25,
-      "unit": "celsius",
-      "source": "ndss",
-      "quote": "insulin can be kept at room temperature (up to 25°C)"
-    },
-    "days": {
-      "amount": 28,
-      "unit": "day",
-      "source": "ndss",
-      "quote": "(up to 25°C) for up to 28 days"
-    },
-    "hot": {
-      "amount": 37,
-      "unit": "celsius",
-      "source": "humalog",
-      "quote": "if it has been exposed to temperatures higher than 98.6°F (37°C)"
-    },
-    "hot-f": {
-      "amount": 98.6,
-      "unit": "fahrenheit",
-      "source": "insulin",
-      "quote": "If the pump insulin is exposed to temperatures above 98.6°F, throw it away"
     }
   },
   "title": {
-    "en": "Medical devices and medicines without power",
-    "ru": "Медицинские приборы и лекарства без электричества"
+    "en": "Medical equipment without power",
+    "ru": "Медицинский прибор остался без питания"
   },
   "scope": {
-    "en": "For a person who needs a device that uses electricity, or a medicine from the fridge.",
-    "ru": "Для человека, которому нужен прибор, работающий на электричестве, или лекарство из холодильника."
+    "en": "For a ventilator, oxygen concentrator, feeding pump or other powered medical device.",
+    "ru": "Для аппарата вентиляции лёгких, кислородного концентратора, питательного насоса или другого медицинского прибора с электропитанием."
   },
   "terms": {
-    "en": "medical device ventilator oxygen concentrator insulin medicine fridge battery power cut pump glucose glucometer generator",
-    "ru": "медицинский прибор аппарат ивл кислород концентратор инсулин лекарство холодильник батарея отключили электричество помпа глюкометр генератор"
+    "en": "medical equipment ventilator oxygen concentrator suction feeding pump home dialysis outage battery",
+    "ru": "аппарат ИВЛ кислородный концентратор медицинский прибор отсасыватель диализ питание батарея отключение"
   },
   "steps": [
     {
       "text": {
-        "en": "If a life depends on the device, call the emergency number now, even if the battery still works.",
-        "ru": "Если от прибора зависит жизнь, звоните в экстренную службу сейчас, даже если батарея ещё работает."
+        "en": "If a life depends on the device, call the emergency number now, even if the battery still works. Start your agreed emergency plan immediately.",
+        "ru": "Если от прибора зависит жизнь, звоните в экстренную службу сейчас, даже если батарея ещё работает. Сразу выполняйте согласованный экстренный план."
       },
       "support": [
         {
@@ -161,190 +104,120 @@
     },
     {
       "text": {
-        "en": "Tell the electricity company and fire service that someone at home depends on a powered medical device.",
-        "ru": "Сообщите электросетевой компании и пожарным, что дома кому-то нужен электрический медицинский прибор."
+        "en": "If life depends on the device, call emergency services immediately, even on backup. Near oxygen use battery lights only. Check for moisture and damage first. Use only dry, intact equipment, cords and batteries. Follow the agreed backup plan now. Confirm any other supply with the manufacturer. If needed, request urgent transport to care. Check in good light. Have flooded equipment professionally tested before reuse, even if dry.",
+        "ru": "Если от прибора зависит жизнь, сразу вызовите экстренную службу, даже при работающем резерве. Рядом с кислородом используйте только фонари на батарейках. Сначала проверьте, сухие и целые ли прибор, шнур и батареи. Мокрое и повреждённое не трогайте. Сразу примените согласованный план резерва. Другие источники питания согласуйте с производителем. При необходимости срочно запросите перевозку к месту лечения. Проверяйте при хорошем освещении. После затопления даже сухой прибор до повторного использования должен проверить специалист."
       },
       "support": [
         {
           "source": "devices",
-          "passage": "Power Outage"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Check with the supplier or maker, or the instructions, if the device can run on a battery or generator. Contact them if it is damaged.",
-        "ru": "Узнайте в инструкции, у поставщика или производителя, работает ли прибор от батареи или генератора. Если прибор повреждён, свяжитесь с ними."
-      },
-      "support": [
-        {
-          "source": "devices",
-          "passage": "Power Outage"
+          "passage": "Power outage and general precautions"
         },
         {
-          "source": "devices",
-          "passage": "General Safety"
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
         }
+      ],
+      "links": [
+        "generator-safety"
       ]
     },
     {
       "text": {
-        "en": "Run a generator only outdoors, at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings. See the card “Use a generator safely”.",
-        "ru": "Генератор должен работать только на улице, не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и отдушин. Направьте выхлоп от проёмов. См. карточку «Как безопасно пользоваться генератором»."
+        "en": "Oxygen in use? No flames. Use battery lights. Never run a fuel generator indoors, in a garage or in a partly enclosed space. Keep it outdoors at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings.",
+        "ru": "Используете кислород? Исключите открытый огонь. Нужны фонари на батарейках. Не запускайте топливный генератор в помещении, гараже или полузакрытом пространстве. Ставьте его на улице не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и вентиляционных отверстий. Направьте выхлоп от проёмов."
       },
       "support": [
         {
+          "source": "devices",
+          "passage": "General Safety"
+        },
+        {
           "source": "cohome",
-          "passage": "Keep carbon monoxide out, portable fuel-burning generators"
+          "passage": "Portable generators and exhaust vents"
         },
         {
           "source": "cobasics",
-          "passage": "Portable generators"
+          "passage": "Portable generator clearance from windows, doors and vents"
         }
       ]
     },
     {
       "text": {
-        "en": "Check the device, cords and batteries for water damage. Do not plug in anything wet. If wiring or equipment got wet, turn off the main breaker, but do not step into water. Discard wet single-use supplies.",
-        "ru": "Проверьте, не повредила ли вода прибор, шнуры и батареи. Ничего мокрого не подключайте. Если намокли проводка или оборудование, отключите главный рубильник, но не заходите в воду. Намокшие одноразовые принадлежности выбросьте."
+        "en": "If life support is at risk, call emergency services now. Report wet equipment. Stay away from water, wet circuits, damaged plugs and exposed wires. Do not touch a panel with wet hands or from wet ground, or if wet, hot or sparking. Ask an electrician to isolate the supply safely. Request a replacement device.",
+        "ru": "При угрозе работе жизнеобеспечения сразу вызовите экстренную службу. Сообщите о намокшем оборудовании. Не приближайтесь к воде, мокрой проводке, повреждённым вилкам и оголённым проводам. Не трогайте щиток мокрыми руками, с мокрого пола, если он мокрый, горячий или искрит. Поручите электрику безопасно отключить ввод. Запросите замену прибора."
       },
       "support": [
         {
           "source": "devices",
-          "passage": "General Safety"
+          "passage": "Power outage and general precautions"
         },
         {
-          "source": "devices",
-          "passage": "Power Outage"
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
         },
         {
-          "source": "devices",
-          "passage": "Re-use of Medical Devices"
-        },
-        {
-          "source": "devices",
-          "passage": "Sterility"
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
         }
+      ],
+      "links": [
+        "electricity-water"
       ]
     },
     {
       "text": {
-        "en": "Where oxygen is in use, use only battery lights: no flames.",
-        "ru": "Где используют кислород, только фонари на батарейках: никакого огня."
+        "en": "Never use contaminated water for a device, even for cleaning. Follow water advisories. Until the supply tests safe, use only bottled water from a known safe source, boiled or treated water that meets the device requirements. Ask your care team. If you cannot get suitable water for essential care, seek urgent medical help.",
+        "ru": "Не используйте загрязнённую воду даже для очистки прибора. Выполняйте указания служб водоснабжения. До подтверждения безопасности водопровода используйте только бутилированную из заведомо безопасного источника, кипячёную или обработанную воду, если она отвечает требованиям прибора. Уточните их у медработника. Если нужной воды для лечения нет, срочно обратитесь за медицинской помощью."
       },
       "support": [
         {
           "source": "devices",
-          "passage": "General Safety"
+          "passage": "Water Contamination"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep medicines that need cold in the closed fridge or, if needed, a cooler with ice; do not let insulin freeze. Ask a pharmacist or doctor how long each can be at a higher temperature.",
-        "ru": "Лекарства, которым нужен холод, держите в закрытом холодильнике или, если нужно, в сумке-холодильнике со льдом; не дайте инсулину замёрзнуть. Спросите фармацевта или врача, сколько каждое можно хранить при более высокой температуре."
-      },
-      "support": [
-        {
-          "source": "outage",
-          "passage": "Know Your Medical Needs"
-        },
-        {
-          "source": "outage",
-          "passage": "Food Storage"
-        },
-        {
-          "source": "insulin",
-          "passage": "Extreme Temperatures"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If life depends on a medicine that needs cold and you have no other, call a doctor or the emergency number before you discard it or miss a dose. After more than a day without power, throw away other medicines that need cold, except insulin, unless the label says otherwise, and at once ask a doctor or pharmacist for new ones.",
-        "ru": "Если от лекарства, которому нужен холод, зависит жизнь, а другого нет, позвоните врачу или в экстренную службу, прежде чем выбросить его или пропустить приём. Если света не было больше суток, остальные лекарства, которым нужен холод, кроме инсулина, выбросьте, если на этикетке не сказано иное, и сразу попросите замену у врача или фармацевта."
-      },
-      "support": [
-        {
-          "source": "outage",
-          "passage": "Returning After A Power Outage"
-        },
-        {
-          "source": "outage",
-          "passage": "Know Your Medical Needs"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Insulin pump: discard insulin in the reservoir, tubing and catheter after {pump} hours, unless the pump instructions differ, and at once if it was in heat above {hot} °C ({hot-f} °F); with no other insulin, do the previous step first. The storage times in the next step are not for it. If the pump does not work properly or supplies run out, you may need injections: ask a doctor at once and check blood sugar often.",
-        "ru": "Инсулиновая помпа: инсулин в резервуаре, трубках и катетере выбрасывайте через {pump} часов, если инструкция помпы не говорит иначе, и сразу, если он был в тепле выше {hot} °C ({hot-f} °F); если другого инсулина нет, сначала предыдущий шаг; сроки хранения из следующего шага не для него. Если помпа плохо работает или нет расходных материалов, могут понадобиться уколы: сразу спросите врача и чаще проверяйте сахар в крови."
-      },
-      "support": [
-        {
-          "source": "insulin",
-          "passage": "Special Storage: Insulin Pumps"
-        },
-        {
-          "source": "insulin",
-          "passage": "Insulin Pumps"
-        },
-        {
-          "source": "humalog",
-          "passage": "How should I store HUMALOG?"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Keep insulin in the fridge at {cold-low} to {cold-high} °C. Never use insulin that has been frozen. Insulin in use or kept outside the fridge can be at room temperature, up to {warm} °C, for up to {days} days. Without a fridge, keep all insulin as cool as possible, out of the sun. Discard diluted insulin, or insulin moved from its vial, within {weeks} weeks.",
-        "ru": "Держите инсулин в холодильнике при {cold-low}–{cold-high} °C. Замерзавший не используйте. Инсулин, которым пользуетесь или который хранится вне холодильника, может быть при комнатной температуре, не выше {warm} °C, до {days} дней. Без холодильника держите весь инсулин как можно прохладнее, не на солнце. Разбавленный или извлечённый из флакона выбросьте не позже чем через {weeks} недели."
-      },
-      "support": [
-        {
-          "source": "insulin",
-          "passage": "Insulin for Injection"
-        },
-        {
-          "source": "insulin",
-          "passage": "Extreme Temperatures"
-        },
-        {
-          "source": "ndss",
-          "passage": "Medications and supplies: Insulin"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Heated insulin from a vial or pen can be weaker, but with no other, keep and use it if needed, and ask a doctor at once. When you get properly stored insulin, throw the heated one away. Heat and damp can make glucose meter and test strip readings wrong.",
-        "ru": "Нагревшийся инсулин во флаконе или ручке может действовать хуже, но если другого нет, не выбрасывайте его и при необходимости используйте. Сразу спросите врача. Когда получите правильно хранившийся инсулин, нагревшийся выбросьте. От жары и сырости глюкометр и тест-полоски могут показывать неверно."
-      },
-      "support": [
-        {
-          "source": "insulin",
-          "passage": "Extreme Temperatures"
-        },
-        {
-          "source": "devices",
-          "passage": "Special Information about Using Blood Glucose Meters"
-        },
-        {
-          "source": "ndss",
-          "passage": "Medications and supplies: Insulin"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When power returns, check the device settings.",
-        "ru": "Когда вернётся свет, проверьте настройки прибора."
+        "en": "Plan backup power, a care facility and transport with your care team and supplier. Save their numbers. Notify the electricity company and fire service about equipment that needs power. Use non-emergency contacts for planning.",
+        "ru": "Заранее согласуйте с медработниками и поставщиком резервное питание, место лечения и транспорт. Запишите их номера. Сообщите сетевой компании и пожарной службе о приборах, которым нужно питание. Для планирования используйте обычные, не экстренные номера."
       },
       "support": [
         {
           "source": "devices",
-          "passage": "Power Outage"
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "gridge",
+          "passage": "When to call and when not to call"
         }
+      ]
+    },
+    {
+      "text": {
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Check for moisture and damage before reconnecting the device, cord or batteries. Do not use wet or damaged parts. After flooding have equipment professionally tested and mains cleared by an electrician before reuse. When power returns, check for reset settings against your care plan. For changes or doubt, get immediate help from your care team.",
+        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Перед подключением проверьте прибор, шнур и батареи. Мокрое и повреждённое не используйте. После затопления перед использованием нужна проверка прибора специалистом и сети электриком. Когда питание восстановится, сверьте настройки с планом лечения. Они могут сброситься. При изменениях или сомнениях срочно свяжитесь с медработником."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        }
+      ],
+      "links": [
+        "cold-medicines",
+        "insulin-outage"
       ]
     }
   ]

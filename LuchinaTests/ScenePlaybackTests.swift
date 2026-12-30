@@ -258,7 +258,8 @@ import UIKit
                             .supportChoices,
                             .lateSymptoms,
                             .listeningPause, .offerChoices, .supportRemains,
-                            .imageFingerprint, .otherDevice]
+                            .imageFingerprint, .otherDevice,
+                            .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal]
         #expect(all.filter(\.firstAidStudy).count == 149)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
@@ -274,7 +275,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 98)
+        #expect(home.count == 107)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -341,14 +342,14 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 284)
+        #expect(additional.count == 293)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
         // All steps of after-sexual-assault keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 61)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 69)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

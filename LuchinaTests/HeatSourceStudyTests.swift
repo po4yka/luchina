@@ -27,7 +27,7 @@ import Testing
         let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))
             .filter { Guide.heatingGuides.contains($0.value.guide) }
         #expect(Set(sources.values.map(\.guide)) == Guide.heatingGuides)
-        #expect(sources.count == 28)
+        #expect(sources.count == 29)
         for id in sources.keys.sorted() {
             let scene = try #require(VisualScene(rawValue: id))
             #expect(available.contains(scene))

@@ -1,13 +1,58 @@
 {
   "format": 1,
   "id": "power-cut",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "flashlight.on.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
+    "candle": {
+      "title": "Candle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "carbon": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/id/node/12",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
       "publisher": "US FDA",
@@ -17,21 +62,75 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "foodafter": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gridge": {
+      "title": "Emergency calls in Georgia",
+      "publisher": "Public Safety Command Center",
+      "region": "GE",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "line": {
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "region": "CA",
+      "published": "2026-11-18",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwslightin": {
+      "title": "Lightning Indoors",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-indoors",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
     "outage": {
       "title": "Power Outages",
       "publisher": "US Ready.gov",
       "url": "https://www.ready.gov/power-outages",
       "region": "US",
       "published": "2026-06-04",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "candle": {
-      "title": "Candle Fire Safety",
-      "publisher": "US Fire Administration",
-      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle/",
-      "region": "US",
-      "published": "2026-09-03",
       "checked": "2026-12-26",
       "license": "US public domain"
     },
@@ -44,6 +143,33 @@
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
+    "restore": {
+      "title": "Storm Season Safety: After a Power Outage",
+      "publisher": "California Office of Emergency Services",
+      "region": "US",
+      "url": "https://www.news.caloes.ca.gov/storm-season-safety-after-a-power-outage/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "telasi": {
+      "title": "საინფორმაციო სამსახური",
+      "publisher": "Telasi",
+      "region": "GE",
+      "url": "https://www.telasi.ge/ka/call-center",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
     "foodpower": {
       "title": "Food and Water Safety During Power Outages and Floods",
       "publisher": "US FDA",
@@ -53,50 +179,32 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "co": {
-      "title": "Carbon monoxide poisoning",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
-      "region": "GB",
-      "published": "2025-12-16",
-      "checked": "2026-12-29",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "electric": {
-      "title": "What to Do to Protect Yourself From Electrical Hazards",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+    "shuffle": {
+      "title": "National Electrical Safety Month: Downed Power Lines",
+      "publisher": "Seattle City Light",
+      "url": "https://powerlines.seattle.gov/2018/05/08/national-electrical-safety-month-downed-power-lines/",
       "region": "US",
-      "published": "2026-08-26",
-      "checked": "2026-12-29",
-      "license": "US public domain"
-    },
-    "cobasics": {
-      "title": "Carbon Monoxide Poisoning Basics",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
-      "region": "US",
-      "published": "2026-10-26",
-      "checked": "2026-12-29",
-      "license": "US public domain"
-    },
-    "cohome": {
-      "title": "Carbon monoxide: Preventing exposure",
-      "publisher": "Health Canada",
-      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
-      "region": "CA",
-      "published": "2024-11-12",
-      "checked": "2026-12-29",
+      "published": "2018-05-08",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "portable": {
+    "cpsc": {
       "title": "Portable Generator Hazards",
-      "publisher": "US Consumer Product Safety Commission",
-      "url": "https://www.cpsc.gov/s3fs-public/portgen.pdf",
+      "publisher": "US CPSC",
       "region": "US",
+      "url": "https://www.cpsc.gov/s3fs-public/portgen_0.pdf",
+      "published": "2007-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
       "published": "2026-12-29",
       "checked": "2026-12-29",
-      "license": "Facts only. No text reproduced."
+      "license": "Facts only, in our own words."
     },
     "femaco": {
       "title": "Be Prepared for a Power Outage",
@@ -106,6 +214,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "cuts": {
+      "title": "Power cuts",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -120,6 +237,18 @@
       "unit": "metre",
       "source": "cohome",
       "quote": "at least 6 metres (20 feet) from buildings"
+    },
+    "line": {
+      "amount": 10,
+      "unit": "metre",
+      "source": "line",
+      "quote": "stay back 10 metres (33 feet)"
+    },
+    "fridge": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "keep food cold for about 4 hours if it is unopened"
     },
     "cooking-feet": {
       "amount": 20,
@@ -143,82 +272,139 @@
   "steps": [
     {
       "text": {
-        "en": "If a life depends on a powered medical device, call the emergency number now. For such devices and medicines from the fridge, use the card “Medical devices and medicines without power”.",
-        "ru": "Если от электрического медицинского прибора зависит жизнь, сразу звоните в экстренную службу. Для таких приборов и лекарств из холодильника есть карточка «Медицинские приборы и лекарства без электричества»."
+        "en": "Fire, smoke, suspected gas or carbon monoxide, a carbon monoxide alarm or sudden dizziness near a fuel appliance? Get out without a lift. Stay out. For gas avoid switches and phones inside. Call emergency services outside. Report missing people. If trapped by fire close the door and call now. If life depends on power call immediately from safety.",
+        "ru": "Огонь, дым, подозрение на утечку газа или угарный газ, сигнал датчика угарного газа или внезапное головокружение рядом с топливным прибором? Выйдите без лифта. Не возвращайтесь. При утечке газа не трогайте выключатели и телефон внутри. Снаружи вызовите экстренную службу. Скажите, кого не хватает. Если огонь отрезал выход, закройте дверь и звоните сразу. Если от питания зависит жизнь, сразу звоните из безопасного места."
       },
       "support": [
         {
           "source": "devices",
-          "passage": "General Safety"
+          "passage": "Power outage and general precautions"
         },
-        {
-          "source": "devices",
-          "passage": "Power Outage"
-        },
-        {
-          "source": "outage",
-          "passage": "Know Your Medical Needs"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "On foot or by car, keep away from power lines, fallen lines and water where they lie. If a line fell on your car, stay inside. Use the card “Fallen power line”.",
-        "ru": "Пешком и на машине держитесь подальше от линий электропередачи, упавших проводов и воды, где они лежат. Если провод упал на вашу машину, оставайтесь в ней. Действуйте по карточке «Упала линия электропередачи»."
-      },
-      "support": [
         {
           "source": "powercut",
           "passage": "Actions to take during a power cut"
         },
         {
-          "source": "electric",
-          "passage": "Protect yourself from electrical hazards"
+          "source": "carbon",
+          "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you smell gas"
+        },
+        {
+          "source": "escape",
+          "passage": "Get out, stay out"
         }
+      ],
+      "links": [
+        "medical-devices-without-power",
+        "carbon-monoxide",
+        "gas-smell",
+        "electrical-fire"
       ]
     },
     {
       "text": {
-        "en": "Run a generator only outdoors, at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings. Use grills and camp stoves only outdoors. Keep charcoal grills and camp stoves at least {cooking-feet} feet from any building opening. Never burn charcoal indoors, including on an enclosed balcony. Never heat with a cooker or oven. Never run an engine in a garage, shed or any other enclosed space. Stop the generator and let it cool before refuelling. See the card “Use a generator safely”.",
-        "ru": "Генератор должен работать только на улице, не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и отдушин. Направьте выхлоп от проёмов. Гриль, мангал и походную горелку используйте только на улице. Ставьте угольный гриль, мангал и походную горелку не ближе {cooking-feet} футов от любых проёмов зданий. Не жгите уголь в помещении, в том числе на застеклённом балконе. Не грейтесь плитой или духовкой. В гараже, сарае и других закрытых помещениях не запускайте двигатель и не оставляйте его работающим. Перед заправкой заглушите генератор и дайте ему остыть. См. карточку «Как безопасно пользоваться генератором»."
+        "en": "Stay at least {line} metres from fallen wires and anything touching them. On foot nearby, shuffle away with feet together on the ground. Never drive through water with fallen wires. In a car, drive clear if safe, otherwise stay inside. Only if forced out by danger, jump clear, never touching car and ground together. Land feet together and shuffle away. Warn others. Call emergency services and the utility.",
+        "ru": "Не приближайтесь к упавшим проводам и всему, чего они касаются, ближе чем на {line} метров. Рядом пешком? Уходите скользящими шажками, не размыкая и не поднимая стоп. Не въезжайте в воду с упавшими проводами. Если безопасно, отъедьте на машине, иначе оставайтесь в ней. Только при прямой угрозе отпрыгните, не касаясь машины и земли одновременно. Приземлитесь на сомкнутые стопы и так же отойдите. Предупредите других. Вызовите экстренную службу и сетевую компанию."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "line",
+          "passage": "Vehicle occupants and bystanders"
+        },
+        {
+          "source": "shuffle",
+          "passage": "National Electrical Safety Month: Downed Power Lines"
+        }
+      ],
+      "links": [
+        "power-line-down"
+      ]
+    },
+    {
+      "text": {
+        "en": "No fuel generators, grills or camping stoves inside, in a garage, tent or vehicle, or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, shed or other enclosed space, even with open doors. Use camp stoves only where permitted outdoors. Do not use a barbecue during a power cut. Keep camp stoves at least {cooking-feet} feet from any building opening. Never burn charcoal indoors, in a tent or in a vehicle. Keep outdoor cooking well away from air intakes.",
+        "ru": "Не используйте топливный генератор, гриль, мангал или походную горелку в помещении, гараже, палатке, машине или на балконе. Не грейтесь плитой или духовкой. Не запускайте и не оставляйте работающим двигатель в гараже, сарае или другом закрытом помещении даже с открытыми дверями. Походные горелки используйте только на улице, где это разрешено. При отключении электричества не используйте гриль или мангал. Ставьте походные горелки не ближе {cooking-feet} футов от любых проёмов зданий. Не жгите уголь в помещении, палатке или машине. Готовьте на улице вдали от воздухозаборников."
       },
       "support": [
         {
           "source": "cohome",
-          "passage": "Keep carbon monoxide out, portable fuel-burning generators"
+          "passage": "Keep carbon monoxide out"
         },
+        {
+          "source": "outage",
+          "passage": "During a power outage"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
+        },
+        {
+          "source": "cohome",
+          "passage": "Fuel-burning engines in enclosed spaces"
+        },
+        {
+          "source": "femaco",
+          "passage": "Page 23, power outage, distance from building openings for charcoal grills and camp stoves"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, charcoal and enclosed spaces"
+        },
+        {
+          "source": "cuts",
+          "passage": "Do not use a barbecue during a power cut"
+        }
+      ],
+      "links": [
+        "generator-safety",
+        "cook-without-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "Outdoors only. Keep a fuel generator at least {away} metres from all buildings and more than {away-feet} feet from garages, windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Use working carbon monoxide alarms with battery backup. Keep fuel generators dry. Stop and cool before refuelling. Use intact, grounded outdoor cords rated above the total load. Never pinch cords in windows or doors.",
+        "ru": "Только на открытом воздухе. От топливного генератора до любого здания оставьте не менее {away} м, до гаражей, окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Нужны исправные датчики угарного газа с резервным питанием. Берегите генератор от воды. Перед заправкой заглушите двигатель и дайте ему остыть. Нужны исправные уличные удлинители с заземлением, с запасом по суммарной нагрузке. Не зажимайте провода окнами и дверями."
+      },
+      "support": [
         {
           "source": "cobasics",
           "passage": "Portable generators"
         },
         {
-          "source": "portable",
-          "passage": "Carbon Monoxide Hazards and Fire Hazards"
-        },
-        {
-          "source": "femaco",
-          "passage": "Power outage, page 23, generators, camp stoves and charcoal grills"
-        },
-        {
           "source": "cohome",
-          "passage": "Keep carbon monoxide out, enclosed spaces"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If a carbon monoxide alarm sounds, or with headache, dizziness, nausea or vomiting, weakness or tiredness, confusion, hard breathing, chest or muscle pain or fainting, suspect carbon monoxide, which has no smell. Get everyone out at once, call the emergency number, do not go back, and use the card “Carbon monoxide”.",
-        "ru": "Если сработал датчик угарного газа или у кого-то головная боль, головокружение, тошнота или рвота, слабость, усталость, спутанность сознания, одышка, боль в груди или мышцах, обморок, это может быть угарный газ без запаха. Сразу выведите всех на улицу, звоните в экстренную службу, не возвращайтесь и действуйте по карточке «Угарный газ»."
-      },
-      "support": [
-        {
-          "source": "co",
-          "passage": "Symptoms of carbon monoxide poisoning"
+          "passage": "Keep carbon monoxide out"
         },
         {
-          "source": "co",
-          "passage": "What to do if you think you have carbon monoxide poisoning"
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cpsc",
+          "passage": "Electrical hazards, outdoor cords and fire hazards"
+        },
+        {
+          "source": "outage",
+          "passage": "Generator Safety, outdoor use of generators and fuel"
         }
+      ],
+      "links": [
+        "backfeed",
+        "generator-fuel"
       ]
     },
     {
@@ -239,8 +425,8 @@
     },
     {
       "text": {
-        "en": "Do not touch wet appliances or switches. While you stand in water, do not touch anything electrical. Do not plug in anything wet. If wiring or equipment got wet, turn off the main breaker without stepping into water, and have an electrician check it before you use it again.",
-        "ru": "Не трогайте мокрые приборы и выключатели. Стоя в воде, не трогайте ничего электрического. Ничего мокрого не подключайте. Если намокли проводка или приборы, отключите главный рубильник, не заходя в воду. До включения их должен проверить электрик."
+        "en": "Stay clear of wet equipment. If equipment is in or near water, isolate power only with dry hands at a dry intact panel from dry ground. Never cross water. Stay away in a storm or if gas, heat, sparks, noise or panel damage are present. Ask an electrician to disconnect if unsafe or unsure.",
+        "ru": "Не подходите к мокрому оборудованию. Если рядом с электрооборудованием или на нём вода, выключайте главный выключатель только сухими руками у сухого исправного щитка с сухого пола. Не пересекайте воду. При грозе, запахе газа, нагреве, искрах, шуме или повреждении щитка отойдите. При опасности или сомнении поручите отключение электрику."
       },
       "support": [
         {
@@ -248,19 +434,30 @@
           "passage": "Protect yourself from electrical hazards"
         },
         {
-          "source": "powercut",
-          "passage": "Actions to take during a power cut"
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
         },
         {
-          "source": "outage",
-          "passage": "Using Appliances During Power Outages"
+          "source": "gasleak",
+          "passage": "What To Do If You Smell Natural Gas"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Lightning indoors"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
         }
+      ],
+      "links": [
+        "electricity-water"
       ]
     },
     {
       "text": {
-        "en": "If safe, turn off cookers, irons, heaters and other appliances, and unplug the TV and computers: a surge when power returns can damage them. Do not turn off a needed medical device.",
-        "ru": "Если безопасно, выключите плиту, утюг, обогреватели и другие приборы, выньте вилки телевизора и компьютеров: скачок напряжения при возвращении тока может их повредить. Нужный медицинский прибор не выключайте."
+        "en": "Do not touch switches or plugs in a thunderstorm, near a gas leak or if wet. Only when safe, turn off heaters, irons and cookers and unplug sensitive electronics. For medical equipment follow the emergency plan.",
+        "ru": "Не трогайте выключатели и вилки в грозу, при утечке газа и сырости. Только если безопасно, выключите обогреватели, утюги и плиты, отключите от сети чувствительную электронику. Для медтехники следуйте аварийному плану."
       },
       "support": [
         {
@@ -272,41 +469,66 @@
           "passage": "Actions to take during a power cut"
         },
         {
-          "source": "outage",
-          "passage": "Using Appliances During Power Outages"
+          "source": "nwslightin",
+          "passage": "Lightning indoors"
+        },
+        {
+          "source": "gasleak",
+          "passage": "What To Do If You Smell Natural Gas"
         },
         {
           "source": "devices",
-          "passage": "Power Outage"
+          "passage": "Power outage and general precautions"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep the fridge and freezer closed. Use the card “Fridge and freezer without power”.",
-        "ru": "Не открывайте холодильник и морозильник. Действуйте по карточке «Холодильник без электричества»."
+        "en": "Record when power failed. Keep the fridge and freezer closed. If the outage may last longer than {fridge} hours, transfer refrigerated perishables to a cooler with ice before then. Check medicine storage separately.",
+        "ru": "Отметьте время отключения. Не открывайте холодильник и морозилку без необходимости. Если света может не быть дольше {fridge} часов, до истечения этого срока переложите скоропортящиеся продукты из холодильника в термоконтейнер со льдом. Отдельно проверьте условия хранения лекарств."
       },
       "support": [
+        {
+          "source": "foodafter",
+          "passage": "Steps to take during and after a power outage"
+        },
+        {
+          "source": "outage",
+          "passage": "During a power outage"
+        },
         {
           "source": "foodpower",
           "passage": "When the Power Goes Out"
-        },
-        {
-          "source": "powercut",
-          "passage": "Actions to take during a power cut"
         }
+      ],
+      "links": [
+        "fridge-without-power",
+        "cold-medicines",
+        "insulin-outage"
       ]
     },
     {
       "text": {
-        "en": "Report the cut to the electricity network company. Use a battery radio for news.",
-        "ru": "Сообщите об отключении в электросетевую компанию. Новости слушайте по радио на батарейках."
+        "en": "Check if neighbours have power. Report the outage to the network operator. Use a battery radio for news. Do not call emergency services for outage information.",
+        "ru": "Узнайте, есть ли свет у соседей. Сообщите об отключении в сетевую компанию. Слушайте радио на батарейках. Не звоните в экстренную службу за справкой об отключении."
       },
       "support": [
         {
           "source": "powercut",
           "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "telasi",
+          "passage": "Electricity service information"
+        },
+        {
+          "source": "gridge",
+          "passage": "When to call and when not to call"
         }
+      ],
+      "links": [
+        "local-outage",
+        "outage-communications"
       ]
     },
     {
@@ -327,6 +549,10 @@
           "source": "powercut",
           "passage": "Actions to take during a power cut"
         }
+      ],
+      "links": [
+        "no-running-water",
+        "tap-water-notice"
       ]
     },
     {
@@ -359,6 +585,41 @@
           "source": "powercut",
           "passage": "Actions to take during a power cut"
         }
+      ]
+    },
+    {
+      "text": {
+        "en": "When power returns, check for sparks, frayed wires or burning smells. If present without fire, smoke or gas, switch off mains immediately only if safe and dry. Otherwise keep clear and get urgent help. Avoid cords in storms. After wetting, keep power off until dry and inspected by an electrician. After sparks, damaged wiring or burning smells, wait for an electrician’s clearance before restoring power. Once safe, turn off heaters and cookers, reconnect essentials gradually and check medical settings.",
+        "ru": "Когда свет вернётся, проверьте, нет ли искр, повреждённой проводки или запаха гари. Если есть, но нет огня, дыма или утечки газа, сразу выключите главный выключатель, только если сухо и безопасно. При опасности отойдите и срочно вызовите помощь. В грозу не трогайте кабели. После намокания не включайте сеть до высыхания и проверки электрика. После искр, повреждения проводки или запаха гари включайте сеть только с разрешения электрика. Если безопасно, выключите плиты и обогреватели, по очереди подключите нужные приборы и проверьте настройки медтехники."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "restore",
+          "passage": "Turning essential devices on one at a time"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Stay away from electrical equipment during a thunderstorm"
+        }
+      ],
+      "links": [
+        "power-restored"
       ]
     }
   ]

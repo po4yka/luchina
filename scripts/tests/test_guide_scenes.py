@@ -77,7 +77,7 @@ class GuideSceneTests(unittest.TestCase):
                               "renew its code in StudySources.json, or delete the study")
         for group, count in (("pair", 59), ("body", 84), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 429)
+        self.assertEqual(len(studies), 438)
         # Two object studies now share one step. Count and verify both studies.
         self.assertEqual(boards["objects"]["tick-bite/3"], "tickLift")
         self.assertNotIn("tick-bite/2", boards["objects"])
@@ -85,7 +85,7 @@ class GuideSceneTests(unittest.TestCase):
         revisions = verifier["load"](verifier["DESIGNS"] / "revisions.json")
         companions = {scene for scene, row in revisions.items() if row.get("companion") == "tickLift"}
         self.assertEqual(companions, {"tickTips"})
-        self.assertEqual(len(set(boards["objects"].values()) | companions), 241)
+        self.assertEqual(len(set(boards["objects"].values()) | companions), 250)
 
     def test_water_studies_match_the_current_instructions(self):
         boards, studies = verifier["read_people"]()
