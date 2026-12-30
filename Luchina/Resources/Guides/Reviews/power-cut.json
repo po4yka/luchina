@@ -1,5 +1,5 @@
 {
-  "content": "3d3e0d9326089744",
+  "content": "a42b03fc5a104a41",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -454,6 +454,574 @@
         {
           "text": "Step 12, ru, low: Uncertain: 'Проверьте соседей' is a calque that reads as 'inspect the neighbours'; 'Проведайте соседей' or 'Узнайте, всё ли в порядке у соседей' matches 'Check on neighbours'.",
           "resolution": "No change, left out on purpose. A language error that does not change the action. It is in the list for the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "3efbc1b06c6513db",
+      "findings": [
+        {
+          "text": "Шаг 1 — критично. При одновременной утечке газа и зависимости от прибора первый призыв звонить опасен. gasleak запрещает телефон рядом с утечкой.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 1 — критично. Пропущено подозрение на отравление CO без сигнала датчика. carbon и co требуют немедленного выхода и медицинской помощи.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 1 — высокая. Не запрещено возвращаться после эвакуации. carbon требует разрешения спасателей, escape запрещает возвращение при пожаре.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 1 — высокая. При сигнале CO пропущены запрет искать источник и проверка присутствия всех после звонка, указанные carbon.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Шаг 1 — средняя. Русский текст распространяет рекомендацию FDA на любой электроприбор. devices говорит о жизнеобеспечивающем медицинском оборудовании.",
+          "resolution": "FDA General Safety calls for immediate emergency assistance if a life depends on a device during loss of power. Backup charge and estimates do not justify waiting. The care team plans any transfer."
+        },
+        {
+          "text": "Шаг 2 — критично. Исключение при пожаре допускает обычный выход из машины. line требует выпрыгнуть, не касаясь одновременно машины и земли.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 2 — критично. После вынужденного выхода line требует приземлиться на сомкнутые стопы и удалиться скользящими шагами минимум на 10 метров.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 2 — высокая. Пропущена возможность безопасно отъехать на 10 метров до остановки и звонка, предусмотренная line и electric.",
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
+        },
+        {
+          "text": "Шаг 2 — высокая. Не указана дистанция 10 метров для окружающих. line требует считать машину и оборванные провода под напряжением.",
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
+        },
+        {
+          "text": "Шаг 2 — высокая. Пропущены предупреждение окружающих не касаться машины и сообщение сетевой компании, предусмотренные electric.",
+          "resolution": "The line step warns others and calls both services. BC Hydro’s full clothing and evacuation procedure is linked."
+        },
+        {
+          "text": "Шаг 3 — высокая. Для мангалов и походных горелок пропущено расстояние минимум 20 футов от окон, установленное outage.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Шаг 3 — средняя. Русское «не запускайте» не запрещает оставлять работающий двигатель в гараже. cohome запрещает и холостой ход.",
+          "resolution": "The Russian warning now explicitly excludes both starting and leaving the engine running in an enclosed space, even with open doors."
+        },
+        {
+          "text": "Шаг 4 — критично. Отдельно открытый шаг не требует работы исключительно на открытом воздухе. cobasics прямо запрещает помещения и гаражи.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 4 — высокая. Пропущен работающий домашний датчик CO с батарейным питанием или резервом, обязательный по cobasics при использовании генератора.",
+          "resolution": "CDC and Health Canada support working carbon monoxide alarms with backup, coverage near sleeping areas and on each level, regular tests and replacement according to the maker. The prevention card gives placement details."
+        },
+        {
+          "text": "Шаг 4 — высокая. Не указано, от чего направить выхлоп в английском тексте. cohome указывает открытые окна и двери.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Шаг 4 — высокая. Пропущены защита генератора от воды и охлаждение перед заправкой. outage предупреждает об ударе током и возгорании.",
+          "resolution": "The CPSC requires dry ground without pooling, an open canopy and dry hands. The generator card also requires isolation and inspection after water damage."
+        },
+        {
+          "text": "Шаг 4 — критично. Нет запрета подключения генератора к домашней сети без защитного переключателя. electric предупреждает об угрозе ремонтникам.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 4 — средняя. cohome требует держать людей и животных подальше и предусмотреть автоматическое отключение при высоком CO.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Шаги 6–7 — высокая. Не исключены мокрые руки при работе с щитком и мокрые электрические соединения при отключении приборов. См. canada, electric.",
+          "resolution": "FDA and Electrical Safety First require dry, intact equipment. The medical route rejects wet cords and batteries and calls for professional checks after flooding, even after drying. The call for help comes first."
+        },
+        {
+          "text": "Шаг 6 — высокая. Запрет ограничен искрами. wet также требует обращения к электрику при перегреве, треске или воде внутри щитка.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Шаг 7 — критично. Запрет при утечке газа и грозе касается только вилок. gasleak и nwslightin запрещают также управление электроприборами.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 7 — высокая. Безусловное требование оставить медицинский прибор включённым не подтверждено devices. FDA требует проверить влажность, повреждения и совместимость резервного питания.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Шаг 7 — высокая. Русское «отключите электронику» шире английского «sensitive electronics» и может привести к отключению медицинского оборудования до прочтения исключения.",
+          "resolution": "FDA General Safety calls for immediate emergency assistance if a life depends on a device during loss of power. Backup charge and estimates do not justify waiting. The care team plans any transfer."
+        },
+        {
+          "text": "Шаг 8 — высокая. Не указан момент начала отсчёта и четырёхчасовой предел холодильника. foodafter рекомендует затем перенести скоропортящиеся продукты в холод.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаг 11 — средняя. outage советует уточнить у местных властей работающие места обогрева или охлаждения. Электричество само по себе этого не гарантирует.",
+          "resolution": "CDC distinguishes the closed-fridge limit from exposure time above safe temperature. Record the outage, transfer chilled perishables to ice early and check temperatures. Discard uncertain food. Milk for infants and medicines have separate instructions."
+        },
+        {
+          "text": "Шаг 13 — критично. Внешней сухости недостаточно после затопления. electric и wet требуют профессиональной проверки до повторного включения.",
+          "resolution": "Revised steps one to four, seven and thirteen. Escape precedes a call. The car exception includes a jump and shuffle. Outdoor use and no backfeed are explicit. Do not handle switches during storms or near gas. Require an inspection after flooding."
+        },
+        {
+          "text": "Шаг 13 — высокая. Не указано, что проверять у нагревателей и плит. restore предписывает включать необходимые приборы по одному.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Шаг 13 — высокая. Пропущена проверка настроек медицинского оборудования после восстановления питания. devices предупреждает о возврате заводских значений.",
+          "resolution": "FDA Power Outage calls for checking settings after an interruption. The device route requires good light, comparison with the care plan and immediate help for changes or doubts."
+        },
+        {
+          "text": "Шаг 13 — средняя. Указанные выдержки не подтверждают критерий стабильности питания и порядок действий при продолжающемся мигании. Не указан получатель сообщения.",
+          "resolution": "CDC requires isolation for damaged wiring when safe. The restoration step now names the triggers, professional clearance and gradual restart, with no invented stability interval."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "2995a88534cbc438",
+      "findings": [
+        {
+          "text": "Step 1 (escape): The blanket prohibition on indoor phone use prevents trapped occupants from calling emergency services when escape is impossible.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 1 (carbon, cohome, gasleak, escape): Missing stay-out instruction allows premature re-entry to perform subsequent household tasks.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 1 (carbon, escape): After evacuation, account for everyone and report missing people to responders.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 2 (line, electric): 'Call for help' does not specify emergency services and the electricity company for fallen lines.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 2 (shuffle, line): Pedestrians already within the danger zone receive no instruction to shuffle away with feet together instead of walking.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 2 (line): Vehicle escape instructions omit keeping both feet touching and grounded throughout the shuffle to safety.",
+          "resolution": "The opening now distinguishes gas from entrapment, includes a roll call and says to stay out. Step two names both calls and sets out the foot contact rule. See escape, gasleak, line and shuffle."
+        },
+        {
+          "text": "Step 3 (outage): Outdoor grills and camping stoves also require at least 20 feet of clearance from windows.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 4 (cobasics, cohome): Generator operation omits the precaution to use working battery-powered or battery-backed carbon monoxide alarms indoors.",
+          "resolution": "CDC and Health Canada support working carbon monoxide alarms with backup, coverage near sleeping areas and on each level, regular tests and replacement according to the maker. The prevention card gives placement details."
+        },
+        {
+          "text": "Step 4 (electric, canada): Prohibiting wall-outlet backfeeding omits the required approved transfer equipment for any connection to household wiring.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Step 4 (outage): Generator instructions omit protection from rain and flooding and cooling the engine before refueling.",
+          "resolution": "The CPSC requires dry ground without pooling, an open canopy and dry hands. The generator card also requires isolation and inspection after water damage."
+        },
+        {
+          "text": "Step 6 (electric, wet): The guide gives conditions for switching off the mains without identifying which hazards warrant disconnection during an ordinary outage.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 8 (foodafter): Planning extra cooling omits transferring refrigerated perishables to an iced cooler at four hours when available.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Step 13 (electric): Restoration instructions omit immediate safe mains disconnection for sparks, frayed wiring or a burning smell without visible fire.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 13 (restore, wet): The supplied extracts do not establish persistent flicker as the threshold for leaving appliances off. Russian applies this to any flicker.",
+          "resolution": "Both versions now use flicker without an additional duration threshold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "399219b4d9f91c40",
+      "findings": [
+        {
+          "text": "Step 1 (escape, gasleak): Evacuation instructions omit the prohibition on using lifts during fires or suspected gas leaks.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 1 (carbon, escape): Russian requests reporting people known to remain inside, potentially excluding unaccounted-for people.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 2 (line): Russian omits the pedestrian condition before shuffling away, potentially directing vehicle occupants to exit.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 2 (line): Emergency jumping instructions omit the prohibition on simultaneous vehicle and ground contact, including through clothing.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 2 (line): Restricting emergency exit to fire excludes other immediate dangers that make remaining inside unsafe.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 3 (outage): Outdoor grills and camping stoves also require at least 20 feet of separation from windows.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 4 (cobasics, cohome): Generator instructions omit using a working battery-powered or battery-backed carbon monoxide alarm indoors.",
+          "resolution": "The opening now excludes lifts and covers missing people. Step two separates walking and vehicle conditions, forced exit and contact. Step four adds battery-backed CO alarms."
+        },
+        {
+          "text": "Step 4 (electric, canada): Prohibiting outlet backfeeding alone omits the approved transfer equipment required for any connection to household circuits.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Step 4 (outage): Generator operation instructions omit protection from rain and flooding and cooling before refuelling.",
+          "resolution": "The CPSC requires dry ground without pooling, an open canopy and dry hands. The generator card also requires isolation and inspection after water damage."
+        },
+        {
+          "text": "Step 6 (electric, wet): Main supply shutdown lacks a triggering condition, potentially prompting unnecessary disconnection during an ordinary outage.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 8 (foodafter): Planning extra cooling omits transferring refrigerated perishables to available ice-cooled storage at four hours.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Step 13 (electric): Reconnection instructions omit immediate safe shutdown for sparks, frayed wiring or burning odour without visible fire.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "b49cc82afd190463",
+      "findings": [
+        {
+          "text": "Step 1 (escape) omits visible fire without smoke or an alarm as an explicit trigger for immediate evacuation.",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Step 1 (carbon, co) omits recognizable carbon monoxide symptoms that warrant immediate evacuation even without an alarm.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Step 2 (line) omits clothing from the prohibition against simultaneous vehicle and ground contact during an emergency jump.",
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
+        },
+        {
+          "text": "Step 3 (outage) omits the minimum 20-foot separation from windows for outdoor camping stoves and charcoal grills.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Steps 3–4 (canada, cohome) apply combustion-generator restrictions to all generators, potentially excluding safe indoor battery-powered backup equipment.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 4 (electric, canada) prohibits wall-outlet backfeeding but omits the required approved transfer equipment for other connections to household circuits.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Step 4 (outage) omits keeping generators dry and protected from rain or flooding to prevent electric shock.",
+          "resolution": "The CPSC requires dry ground without pooling, an open canopy and dry hands. The generator card also requires isolation and inspection after water damage."
+        },
+        {
+          "text": "Step 4 (outage) omits cooling the generator before refueling, risking ignition of spilled fuel.",
+          "resolution": "The CPSC fuel section supports stopping and cooling outdoors and labelled approved non-glass containers outside the home, clear of openings and ignition sources. The fuel card gives spill rules."
+        },
+        {
+          "text": "Step 6 (electric) omits calling an electrician to disconnect power when standing water prevents safe access to the panel.",
+          "resolution": "FDA Water Safety covers operation, cleaning and maintenance. Step 5 requires a known safe supply and device-specific water quality, follows advisories and directs urgent care if unavailable."
+        },
+        {
+          "text": "Step 8 (foodafter) recommends planning extra cooling but omits transferring perishables to ice at four hours or discarding inadequately cooled food.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Step 13 (electric) omits immediate safe main-breaker shutdown for sparks, frayed wiring or burning odors without visible fire upon restoration.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "60094aa3f1859072",
+      "findings": [
+        {
+          "text": "S2: omits driving 10 metres clear when safely possible; both electric and line advise this before staying put.",
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
+        },
+        {
+          "text": "S3–S4: Russian gives distances in feet; unfamiliar and hard to judge, especially spoken. Metric equivalent needed; S4 mixes units.",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "S13: never says 'when power returns'; opening 'After flooding' makes the whole step sound flood-only, especially spoken (EN, RU).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "S13: 'Report flicker' names no recipient; no cited passage covers flicker (EN, RU).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Evidence, S3: cooking distance draws on cobasics, which covers generators only; outage supports it but isn't the value source.",
+          "resolution": "The CPSC requires dry ground without pooling, an open canopy and dry hands. The generator card also requires isolation and inspection after water damage."
+        },
+        {
+          "text": "Evidence, S3–S4: balcony ban is prudent, but no cited passage mentions balconies.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Evidence, S6: dry-hands condition lacks cited support; canada states it but is absent from this guide.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Source dates: restore lists 2026-12-29, supplied page says 2.9 years ago; candle lists 2026, page reviewed April 2023.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "60094aa3f1859072",
+      "findings": [
+        {
+          "text": "Step 1: Unqualified alarm includes medical equipment alarms, potentially prompting inappropriate evacuation. Carbon and cohome specify carbon monoxide alarms.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 2 EN: Jump instruction sounds unconditional when spoken. Line permits jumping only when immediate danger forces evacuation.",
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
+        },
+        {
+          "text": "Step 2: Omits driving clear when safely possible and warning others away from the vehicle (line, electric).",
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
+        },
+        {
+          "text": "Step 3: Outdoor cooking clearance mentions windows alone, omitting open doors and air intakes (canada).",
+          "resolution": "The fire route uses the USFA escape sequence. Warn others, leave by safe stairs, close doors and call emergency services outside. If trapped call immediately, report location and signal for help. Stay out."
+        },
+        {
+          "text": "Step 4: Missing safeguards against overloaded, damaged or unsuitable generator extension cords (cpsc, Electrical Hazards).",
+          "resolution": "The CPSC generator sheet requires intact heavy-duty outdoor cords above the total load with all three contacts. Keep connections dry and protect the cord from damage. Household heater advice is separate."
+        },
+        {
+          "text": "Steps 6, 13: Inspection before reconnection covers flooding but misses equipment wetted by other causes (electric).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 8: Four-hour transfer instruction ambiguously includes frozen food. Foodafter specifies refrigerated perishables and separate freezer limits.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Step 13: Immediate isolation for sparks or burning smells follows reconnection instructions. Existing warning signs must take priority (electric).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 13: Frayed wiring during restoration also requires immediate safe isolation (electric).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "55608ebee2e41817",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "55608ebee2e41817",
+      "findings": [
+        {
+          "text": "Step 13 (wet, electric): After sparking or burning smells, reconnection lacks explicit professional clearance, risking renewed arcing or fire.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0f73f4974d795861",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0f73f4974d795861",
+      "findings": [
+        {
+          "text": "Шаг 3, RU (cohome, canada). Запрет запуска двигателя не запрещает оставлять уже работающий двигатель в гараже.",
+          "resolution": "The Russian warning now explicitly excludes both starting and leaving the engine running in an enclosed space, even with open doors."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "adad071949f30893",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "adad071949f30893",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a42b03fc5a104a41",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a42b03fc5a104a41",
+      "findings": [
+        {
+          "text": "Step 1 EN/RU omits warning others to evacuate during suspected gas leaks or fire (gasleak, escape).",
+          "resolution": "The first step gets the reader out immediately, reports missing people and links to gas and fire instructions. Warning others belongs to escape, never a search or a delay to departure."
+        },
+        {
+          "text": "Step 4 EN/RU requires more than 20 feet from all garages. Sources specify that strict threshold only for openings (cobasics, outage).",
+          "resolution": "Ready.gov gives at least 20 feet from attached garages and CDC gives more than 20 feet from openings. The guide uses the stricter placement for the whole garage so a user need not locate every opening. The separate building clearance also applies."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7ba2eb4fd16c4aca",
+      "findings": [
+        {
+          "text": "Step 1 RU: “сигнал тревоги” omits carbon monoxide; may be heard as another alarm, such as an air raid.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Step 2 RU: “к проводам” omits “fallen”; the 10-metre rule appears to cover all wires.",
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
+        },
+        {
+          "text": "Steps 3–4: feet are unfamiliar to Russian readers; step 4 mixes 6 metres with 20 feet (cobasics, cohome).",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Step 6 RU: “отключайте ввод” is technical jargon; it does not clearly name the main switch.",
+          "resolution": "FDA emergency food safety supports screening cans and jars before opening. Reject damage and contamination, never taste to test and use a clean opener. The detailed preparation is in the cooking card."
+        },
+        {
+          "text": "Step 13 omits immediate main shutoff, when safely reachable, for sparks, frayed wires or burning smells (electric).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 13 EN: “Stay clear and get urgent help” lacks the “if danger” condition present in RU.",
+          "resolution": "CDC requires isolation for damaged wiring when safe. The restoration step now names the triggers, professional clearance and gradual restart, with no invented stability interval."
+        },
+        {
+          "text": "Step 13: after wetting, “wait” never says to keep the power off until inspection (electric, wet).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7ba2eb4fd16c4aca",
+      "findings": [
+        {
+          "text": "Шаг 1 RU: «сигнал тревоги» не уточняет, что речь о срабатывании датчика угарного газа (carbon).",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        },
+        {
+          "text": "Шаг 2: при выезде из опасной зоны пропущен запрет ехать через воду с упавшими проводами (electric).",
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
+        },
+        {
+          "text": "Шаги 3–4: запрет использования генераторов внутри распространяется и на аккумуляторные модели, которые canada разрешает использовать внутри.",
+          "resolution": "The overview now specifies fuel generators. Battery power stations have separate instructions."
+        },
+        {
+          "text": "Шаг 3: расстояние 20 футов для приготовления пищи подтверждено для окон. Для дверей и воздухозаборников числового обоснования нет (outage, canada).",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Шаг 4: номинальная мощность удлинителя должна превышать суммарную мощность подключённых приборов. Формулировка допускает равенство (cpsc).",
+          "resolution": "The CPSC generator sheet requires intact heavy-duty outdoor cords above the total load with all three contacts. Keep connections dry and protect the cord from damage. Household heater advice is separate."
+        },
+        {
+          "text": "Шаг 13: при искрах, повреждении проводки или запахе гари пропущено немедленное отключение ввода, если безопасно (electric).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d7b64484032dd8d9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d7b64484032dd8d9",
+      "findings": [
+        {
+          "text": "Шаг 3. В outage подтверждены 20 футов от окон. Для дверей и воздухозаборников числовой предел не подтверждён (canada, cobasics).",
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
+        },
+        {
+          "text": "Шаг 4. При закрытии окон и дверей можно пережать удлинитель. Отсутствует предупреждение о защите кабеля (cpsc, Electrical Hazards).",
+          "resolution": "The CPSC generator sheet requires intact heavy-duty outdoor cords above the total load with all three contacts. Keep connections dry and protect the cord from damage. Household heater advice is separate."
+        },
+        {
+          "text": "Шаг 6. Отключение предусмотрено только при намокании проводки. CDC требует отключения также при воде рядом с электрооборудованием (electric).",
+          "resolution": "FDA and Electrical Safety First require dry, intact equipment. The medical route rejects wet cords and batteries and calls for professional checks after flooding, even after drying. The call for help comes first."
         }
       ]
     }

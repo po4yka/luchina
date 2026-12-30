@@ -212,21 +212,13 @@
   ],
   "battery-fire": [
    {"text": "my phone is smoking and smells sweet and chemical", "danger": false},
-   {"text": "the e bike is hissing and popping in the hallway", "danger": false},
-   {"text": "laptop got puffed up and very hot", "danger": false},
    {"text": "vape is smoking and hissing on the table", "danger": false},
    {"text": "scooter charger corner is shooting sparks and flames", "danger": false},
-   {"text": "power bank swelled like a pillow", "danger": false},
    {"text": "white smoke pouring from the drill pack on charge", "danger": false},
-   {"text": "dropped my phone and now it sizzles", "danger": false},
    {"text": "can i throw water on a burning tablet", "danger": false},
-   {"text": "kids toy started fizzing and melting where the batteries charge", "danger": false},
-   {"text": "headphone case is so hot i cant touch it", "danger": false},
    {"text": "e scooter went up in flames while plugged in overnight", "danger": false},
    {"text": "crackling noises from the cordless vacuum pack then smoke", "danger": false},
-   {"text": "is it ok to charge a dented cell overnight", "danger": false},
-   {"text": "neighbours electric bicycle is spitting fire in the stairwell", "danger": false},
-   {"text": "my old mobile is bulging and the back is lifting off", "danger": false}
+   {"text": "neighbours electric bicycle is spitting fire in the stairwell", "danger": false}
   ],
   "being-followed": [
    {"text": "a man has been walking behind me since the bus stop", "danger": false},
@@ -1643,13 +1635,10 @@
   ],
   "medical-devices-without-power": [
    {"text": "my oxygen machine stopped in the blackout", "danger": true},
-   {"text": "insulin in the fridge and no electricity", "danger": false},
    {"text": "dads CPAP has no power tonight", "danger": false},
    {"text": "home ventilator battery is running out", "danger": true},
-   {"text": "how to keep my medicine cold during the outage", "danger": false},
    {"text": "breathing concentrator, who do i tell that we lost power", "danger": false},
    {"text": "my electric wheelchair and nebuliser need charging", "danger": false},
-   {"text": "can frozen insulin still be used", "danger": false},
    {"text": "feeding pump needs electricity and the grid is down", "danger": false},
    {"text": "planning backup for a home dialysis machine", "danger": false}
   ],
@@ -3277,6 +3266,157 @@
    {"text": "they told me to hide from my family", "danger": false},
    {"text": "stranger wants a video of me tied up", "danger": false},
    {"text": "fake embassy tells me to stop calling home", "danger": false}
+  ],
+  "backfeed": [
+   {"text": "can i plug a generator into a wall socket", "danger": true},
+   {"text": "how to avoid backfeeding the grid", "danger": false},
+   {"text": "can i use a cable with two male plugs", "danger": true},
+   {"text": "feed the house through the outlet", "danger": false},
+   {"text": "connect my inverter to the wiring", "danger": false}
+  ],
+  "battery-warning": [
+   {"text": "my battery is leaking liquid", "danger": false},
+   {"text": "swollen phone battery but no smoke", "danger": false},
+   {"text": "portable charger is hissing", "danger": false},
+   {"text": "the scooter battery smells strange", "danger": false},
+   {"text": "my charger pack is getting extremely hot", "danger": false},
+   {"text": "the e bike is hissing and popping in the hallway", "danger": false},
+   {"text": "laptop got puffed up and very hot", "danger": false},
+   {"text": "power bank swelled like a pillow", "danger": false},
+   {"text": "dropped my phone and now it sizzles", "danger": false},
+   {"text": "kids toy started fizzing and melting where the batteries charge", "danger": false},
+   {"text": "headphone case is so hot i cant touch it", "danger": false},
+   {"text": "is it ok to charge a dented cell overnight", "danger": false},
+   {"text": "my old mobile is bulging and the back is lifting off", "danger": false}
+  ],
+  "cold-medicines": [
+   {"text": "my refrigerated medicine warmed up", "danger": false},
+   {"text": "power cut and i need to keep medicines chilled", "danger": false},
+   {"text": "pharmacy advice for temperature sensitive drugs", "danger": false},
+   {"text": "can i use medicine that froze", "danger": false},
+   {"text": "how to transport my refrigerated medication", "danger": false},
+   {"text": "how to keep my medicine cold during the outage", "danger": false}
+  ],
+  "electrical-fire": [
+   {"text": "smoke coming from the socket", "danger": false},
+   {"text": "the fuse box is sparking", "danger": false},
+   {"text": "burning smell by the plug", "danger": false},
+   {"text": "my wall outlet is crackling", "danger": false},
+   {"text": "wiring caught fire", "danger": false}
+  ],
+  "electricity-water": [
+   {"text": "hair dryer fell into the bath", "danger": false},
+   {"text": "water dripping on the breaker box", "danger": false},
+   {"text": "the sockets are under water", "danger": false},
+   {"text": "can i stand in the water to turn off power", "danger": false},
+   {"text": "flooded basement with live wires", "danger": false}
+  ],
+  "extension-cords": [
+   {"text": "can i chain two extension cords", "danger": false},
+   {"text": "how much can i plug into a power strip", "danger": false},
+   {"text": "do i need to unwind the cable reel", "danger": false},
+   {"text": "can i run an extension under a rug", "danger": false},
+   {"text": "choosing a lead for outdoor use", "danger": false}
+  ],
+  "generator-fuel": [
+   {"text": "where to store generator petrol", "danger": false},
+   {"text": "can i refuel a running generator", "danger": false},
+   {"text": "which fuel container for diesel", "danger": false},
+   {"text": "spilled gasoline near the generator", "danger": true},
+   {"text": "how much fuel do i need for the generator", "danger": false}
+  ],
+  "insulin-outage": [
+   {"text": "how long is insulin safe out of the fridge", "danger": false},
+   {"text": "my insulin pen got hot", "danger": false},
+   {"text": "what if the insulin pump ran out of power", "danger": true},
+   {"text": "no fridge for my diabetes injections", "danger": false},
+   {"text": "insulin vial on ice", "danger": false},
+   {"text": "insulin in the fridge and no electricity", "danger": false},
+   {"text": "can frozen insulin still be used", "danger": false}
+  ],
+  "local-outage": [
+   {"text": "only our flat has no power", "danger": false},
+   {"text": "neighbours have lights but we do not", "danger": false},
+   {"text": "one room has lost electricity", "danger": false},
+   {"text": "the breaker keeps tripping", "danger": false},
+   {"text": "how do i check a blown fuse", "danger": false}
+  ],
+  "outage-communications": [
+   {"text": "internet down even with router on backup", "danger": false},
+   {"text": "how do we stay in touch without power", "danger": false},
+   {"text": "does the fibre box need electricity", "danger": false},
+   {"text": "mobile signal lost in blackout", "danger": false},
+   {"text": "keeping the modem and optical terminal online", "danger": false}
+  ],
+  "outage-plan": [
+   {"text": "how to prepare for a long blackout", "danger": false},
+   {"text": "what to stock before a planned outage", "danger": false},
+   {"text": "make a family plan for power cuts", "danger": false},
+   {"text": "getting ready for days without electricity", "danger": false},
+   {"text": "what will stop in our building without power", "danger": false}
+  ],
+  "power-bank": [
+   {"text": "how to charge my phone from a power bank", "danger": false},
+   {"text": "choosing a portable phone charger", "danger": false},
+   {"text": "which usb cable for a battery pack", "danger": false},
+   {"text": "can i charge my powerbank overnight", "danger": false},
+   {"text": "how many charges from this phone bank", "danger": false}
+  ],
+  "power-budget": [
+   {"text": "how long will this battery last in hours", "danger": false},
+   {"text": "difference between watts and watt hours", "danger": false},
+   {"text": "calculate my daily electricity use", "danger": false},
+   {"text": "how many watt hours do i need", "danger": false},
+   {"text": "convert amp hours to energy", "danger": false}
+  ],
+  "power-restored": [
+   {"text": "power just came back what do i turn on", "danger": false},
+   {"text": "lights flickering after a blackout", "danger": false},
+   {"text": "can i reconnect everything now", "danger": false},
+   {"text": "voltage keeps jumping after restoration", "danger": false},
+   {"text": "electricity is back but unstable", "danger": false}
+  ],
+  "power-saving": [
+   {"text": "which loads do i switch off first", "danger": false},
+   {"text": "how to stretch my battery reserve", "danger": false},
+   {"text": "conserve electricity in a blackout", "danger": false},
+   {"text": "choose essential appliances for backup", "danger": false},
+   {"text": "save the last of the charge", "danger": false}
+  ],
+  "power-station": [
+   {"text": "choosing a portable power station", "danger": false},
+   {"text": "can my battery station start a fridge", "danger": false},
+   {"text": "portable inverter output limit", "danger": false},
+   {"text": "where do i put the charging station", "danger": false},
+   {"text": "which appliances can run on my station", "danger": false}
+  ],
+  "solar-outage": [
+   {"text": "will my solar panels work in a blackout", "danger": false},
+   {"text": "solar inverter turned off with grid", "danger": false},
+   {"text": "are rooftop panels live without mains", "danger": false},
+   {"text": "can i touch pv cables during an outage", "danger": false},
+   {"text": "backup from the sun when the grid is down", "danger": false}
+  ],
+  "storage-fire": [
+   {"text": "the home battery is smoking", "danger": false},
+   {"text": "garage storage system on fire", "danger": false},
+   {"text": "water reached our solar battery cabinet", "danger": false},
+   {"text": "vapour coming from the wall battery", "danger": false},
+   {"text": "house battery is making popping sounds", "danger": false}
+  ],
+  "ups": [
+   {"text": "which ups for a router", "danger": false},
+   {"text": "uninterruptible power for the computer", "danger": false},
+   {"text": "backup unit keeps beeping", "danger": false},
+   {"text": "how to check my ups battery", "danger": false},
+   {"text": "modem on an uninterruptible supply", "danger": false}
+  ],
+  "vehicle-charging": [
+   {"text": "can i charge a phone in the car", "danger": false},
+   {"text": "use a car inverter in a blackout", "danger": false},
+   {"text": "will charging drain my starter battery", "danger": false},
+   {"text": "charging from a cigarette lighter socket", "danger": false},
+   {"text": "can i idle in the garage for power", "danger": true}
   ]
  },
  "ru": {
@@ -3494,22 +3634,13 @@
    {"text": "как выжить если накрыло лавиной", "danger": false}
   ],
   "battery-fire": [
-   {"text": "телефон вздулся и шипит на зарядке", "danger": false},
    {"text": "из самоката в прихожей валит белый дым", "danger": false},
-   {"text": "пауэрбанк раскалился и воняет химией", "danger": false},
    {"text": "электровелосипед на балконе загорелся и стреляет искрами", "danger": false},
    {"text": "ноутбук на кровати задымился снизу", "danger": false},
    {"text": "вейп взорвался на столе и горит", "danger": false},
-   {"text": "батарея от шуруповерта надулась и потрескивает", "danger": false},
-   {"text": "планшет ребенка стал горячий как утюг и пахнет сладковатым", "danger": false},
    {"text": "аккумулятор пробил отверткой пошел дым", "danger": false},
    {"text": "павербанк пылает можно плеснуть на него из ведра", "danger": false},
-   {"text": "крышка телефона отошла внутри подушка раздулась это опасно", "danger": false},
-   {"text": "ночью хлопки из коридора где заряжается моноколесо", "danger": false},
-   {"text": "из корпуса наушников потекла жижа и греется", "danger": false},
-   {"text": "литиевая батарейка фыркает огнем как петарда", "danger": false},
-   {"text": "после падения самоката из батареи что-то капает", "danger": false},
-   {"text": "можно ли оставлять гироскутер заряжаться на ночь", "danger": false}
+   {"text": "литиевая батарейка фыркает огнем как петарда", "danger": false}
   ],
   "being-followed": [
    {"text": "за мной от остановки идёт мужчина", "danger": false},
@@ -4927,11 +5058,8 @@
   ],
   "medical-devices-without-power": [
    {"text": "нет света а у отца кислородный концентратор", "danger": true},
-   {"text": "инсулин без холодильника сколько протянет", "danger": false},
    {"text": "батарея аппарата для дыхания садится", "danger": true},
-   {"text": "лекарства из холодильника что с ними после суток без тока", "danger": false},
    {"text": "кого предупредить что дома человек на искусственной вентиляции", "danger": false},
-   {"text": "можно ли инсулин если он замерз", "danger": false},
    {"text": "отключают электричество а у нас прибор от сети для ребенка", "danger": false},
    {"text": "подключить отсасыватель к генератору", "danger": false},
    {"text": "свет мигнул и настройки медаппарата сбились", "danger": false},
@@ -6572,6 +6700,158 @@
    {"text": "лжеполиция требует изолироваться", "danger": false},
    {"text": "заставляют снять видео похищения", "danger": false},
    {"text": "запретили звонить домой по телефону мошенники", "danger": false}
+  ],
+  "backfeed": [
+   {"text": "можно включить генератор прямо в розетку", "danger": true},
+   {"text": "что такое обратная подача в сеть", "danger": false},
+   {"text": "подойдёт кабель с двумя вилками", "danger": true},
+   {"text": "как запитать дом от розетки", "danger": false},
+   {"text": "инвертор подключить к проводке", "danger": false}
+  ],
+  "battery-warning": [
+   {"text": "аккумулятор потёк", "danger": false},
+   {"text": "батарея вздулась пока без дыма", "danger": false},
+   {"text": "повербанк шипит", "danger": false},
+   {"text": "от батареи самоката странный запах", "danger": false},
+   {"text": "внешний аккумулятор сильно греется", "danger": false},
+   {"text": "телефон вздулся и шипит на зарядке", "danger": false},
+   {"text": "пауэрбанк раскалился и воняет химией", "danger": false},
+   {"text": "батарея от шуруповерта надулась и потрескивает", "danger": false},
+   {"text": "планшет ребенка стал горячий как утюг и пахнет сладковатым", "danger": false},
+   {"text": "крышка телефона отошла внутри подушка раздулась это опасно", "danger": false},
+   {"text": "ночью хлопки из коридора где заряжается моноколесо", "danger": false},
+   {"text": "из корпуса наушников потекла жижа и греется", "danger": false},
+   {"text": "после падения самоката из батареи что-то капает", "danger": false},
+   {"text": "можно ли оставлять гироскутер заряжаться на ночь", "danger": false}
+  ],
+  "cold-medicines": [
+   {"text": "лекарство в холодильнике нагрелось", "danger": false},
+   {"text": "отключили свет как сохранить лекарства в холоде", "danger": false},
+   {"text": "у кого спросить про температуру хранения лекарства", "danger": false},
+   {"text": "можно ли использовать замёрзшее лекарство", "danger": false},
+   {"text": "как перевезти препарат из холодильника", "danger": false},
+   {"text": "лекарства из холодильника что с ними после суток без тока", "danger": false}
+  ],
+  "electrical-fire": [
+   {"text": "из розетки идёт дым", "danger": false},
+   {"text": "искрит щиток в коридоре", "danger": false},
+   {"text": "от вилки пахнет горелым", "danger": false},
+   {"text": "трещит розетка на кухне", "danger": false},
+   {"text": "загорелась проводка", "danger": false}
+  ],
+  "electricity-water": [
+   {"text": "фен упал в ванну", "danger": false},
+   {"text": "вода льётся на электрощит", "danger": false},
+   {"text": "розетки под водой", "danger": false},
+   {"text": "можно ли отключить свет стоя в луже", "danger": false},
+   {"text": "подвал залило а там провода под током", "danger": false}
+  ],
+  "extension-cords": [
+   {"text": "можно соединить два удлинителя", "danger": false},
+   {"text": "что выдержит сетевой фильтр", "danger": false},
+   {"text": "надо ли разматывать катушку кабеля", "danger": false},
+   {"text": "протянуть удлинитель под ковром", "danger": false},
+   {"text": "как выбрать удлинитель на улицу", "danger": false}
+  ],
+  "generator-fuel": [
+   {"text": "где хранить бензин для генератора", "danger": false},
+   {"text": "можно заправить работающий генератор", "danger": false},
+   {"text": "канистра для дизеля", "danger": false},
+   {"text": "пролил бензин рядом с генератором", "danger": true},
+   {"text": "сколько топлива запасти для генератора", "danger": false}
+  ],
+  "insulin-outage": [
+   {"text": "где хранить инсулин без света", "danger": false},
+   {"text": "шприц ручка с инсулином нагрелась", "danger": false},
+   {"text": "инсулиновая помпа разрядилась", "danger": true},
+   {"text": "нет холодильника для инсулина", "danger": false},
+   {"text": "флакон инсулина на льду", "danger": false},
+   {"text": "инсулин без холодильника сколько протянет", "danger": false},
+   {"text": "можно ли инсулин если он замерз", "danger": false}
+  ],
+  "local-outage": [
+   {"text": "нет света только у нас в квартире", "danger": false},
+   {"text": "у соседей свет есть а у нас нет", "danger": false},
+   {"text": "погас свет в одной комнате", "danger": false},
+   {"text": "постоянно выбивает автомат", "danger": false},
+   {"text": "как проверить пробки", "danger": false}
+  ],
+  "outage-communications": [
+   {"text": "света нет роутер работает а интернета нет", "danger": false},
+   {"text": "как оставаться на связи без света", "danger": false},
+   {"text": "нужно ли питание оптическому терминалу", "danger": false},
+   {"text": "при отключении пропала мобильная связь", "danger": false},
+   {"text": "как запитать модем и оптику", "danger": false}
+  ],
+  "outage-plan": [
+   {"text": "как подготовиться к долгому блэкауту", "danger": false},
+   {"text": "что запасти перед отключением света", "danger": false},
+   {"text": "семейный план на случай отключений", "danger": false},
+   {"text": "готовимся жить несколько дней без света", "danger": false},
+   {"text": "что перестанет работать в доме без электричества", "danger": false}
+  ],
+  "power-bank": [
+   {"text": "как зарядить телефон от пауэрбанка", "danger": false},
+   {"text": "как выбрать внешний аккумулятор для телефона", "danger": false},
+   {"text": "какой кабель нужен для повербанка", "danger": false},
+   {"text": "оставить пауэрбанк на зарядке на ночь", "danger": false},
+   {"text": "сколько раз можно зарядить телефон от банки", "danger": false}
+  ],
+  "power-budget": [
+   {"text": "на сколько часов хватит батареи", "danger": false},
+   {"text": "чем ватты отличаются от ватт часов", "danger": false},
+   {"text": "как посчитать расход энергии за сутки", "danger": false},
+   {"text": "сколько ватт часов нужно", "danger": false},
+   {"text": "перевести ампер часы в энергию", "danger": false}
+  ],
+  "power-restored": [
+   {"text": "свет дали что включить сначала", "danger": false},
+   {"text": "после отключения мигают лампы", "danger": false},
+   {"text": "можно уже включить все приборы", "danger": false},
+   {"text": "скачет напряжение после аварии", "danger": false},
+   {"text": "свет вернулся но пропадает", "danger": false}
+  ],
+  "power-saving": [
+   {"text": "что отключать в первую очередь для экономии", "danger": false},
+   {"text": "как растянуть заряд батареи", "danger": false},
+   {"text": "экономия энергии во время отключения", "danger": false},
+   {"text": "какие приборы оставить на резерве", "danger": false},
+   {"text": "как сохранить остаток заряда", "danger": false}
+  ],
+  "power-station": [
+   {"text": "как выбрать зарядную станцию", "danger": false},
+   {"text": "потянет ли станция пуск холодильника", "danger": false},
+   {"text": "ограничение мощности портативного инвертора", "danger": false},
+   {"text": "куда поставить портативную электростанцию", "danger": false},
+   {"text": "что можно подключить к станции", "danger": false}
+  ],
+  "solar-outage": [
+   {"text": "будут ли работать солнечные панели без сети", "danger": false},
+   {"text": "солнечный инвертор отключился вместе со светом", "danger": false},
+   {"text": "панели на крыше под напряжением без сети", "danger": false},
+   {"text": "можно трогать кабели солнечных батарей", "danger": false},
+   {"text": "резерв от солнца при отключении", "danger": false}
+  ],
+  "storage-fire": [
+   {"text": "дым из домашнего накопителя", "danger": false},
+   {"text": "в гараже горит система хранения энергии", "danger": false},
+   {"text": "вода дошла до батарей солнечной станции", "danger": false},
+   {"text": "пар из настенного аккумулятора", "danger": false},
+   {"text": "хлопки внутри домашней батареи", "danger": false}
+  ],
+  "ups": [
+   {"text": "какой ибп нужен роутеру", "danger": false},
+   {"text": "бесперебойное питание компьютера", "danger": false},
+   {"text": "пищит бесперебойник", "danger": false},
+   {"text": "как проверить батарею ибп", "danger": false},
+   {"text": "модем подключить через ибп", "danger": false}
+  ],
+  "vehicle-charging": [
+   {"text": "зарядить телефон в машине", "danger": false},
+   {"text": "автомобильный инвертор при отключении света", "danger": false},
+   {"text": "не сядет ли стартерный аккумулятор", "danger": false},
+   {"text": "зарядка от прикуривателя", "danger": false},
+   {"text": "завести машину в гараже ради зарядки", "danger": true}
   ]
  }
 }

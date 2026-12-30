@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "id": "outage-plan",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "list.bullet",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kitready": {
+      "title": "Build A Kit",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/kit",
+      "region": "US",
+      "published": "2026-07-01",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "Preparing Makes Sense for People with Disabilities",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/sites/default/files/2020-03/preparing-makes-sense-for-people-with-disabilities_0.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Prepare for a long power cut",
+    "ru": "Как подготовиться к длительному отключению"
+  },
+  "scope": {
+    "en": "For a household that may lose power for several days.",
+    "ru": "Для семьи, которая может остаться без электричества на несколько дней."
+  },
+  "terms": {
+    "en": "blackout plan supplies radio torch heating water lift pump",
+    "ru": "долгое отключение запас фонарь радио отопление вода насос лифт"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Plan with the care team for medical equipment, refrigerated medicines and accessible transport. Agree on a route that needs no lift. Notify the utility and fire service of powered medical equipment. Ask a pharmacist about time limits without cooling.",
+        "ru": "Если от медицинского прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Обсудите с медиками питание приборов, охлаждение лекарств и доступный транспорт. Выберите путь без лифта. Сообщите сетевой компании и пожарной службе о медоборудовании. Уточните у фармацевта сроки хранения без холода."
+      },
+      "support": [
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "devices",
+          "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "aid",
+          "passage": "Accessible transportation"
+        }
+      ],
+      "links": [
+        "medical-devices-without-power",
+        "cold-medicines",
+        "assisted-evacuation"
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep battery lights, spare batteries, a battery radio, charged power banks, water and shelf-stable food that needs no cooking. Make them easy to find in the dark.",
+        "ru": "Запасите фонари, батарейки, радиоприёмник на батарейках, заряженные пауэрбанки, воду и продукты, не требующие готовки и охлаждения. Разместите их так, чтобы найти в темноте."
+      },
+      "support": [
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "kitready",
+          "passage": "Build A Kit"
+        }
+      ],
+      "links": [
+        "water-supply",
+        "cook-without-power",
+        "food-supply"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check whether heating, water or a drain pump needs power. Arrange alternatives and a warm or cool place to stay. Test smoke and carbon monoxide alarms and their battery backup. Use carbon monoxide alarms with battery backup on every level. Never heat with a gas stove or oven.",
+        "ru": "Узнайте, зависят ли от электричества отопление, вода или дренажный насос. Подготовьте замену и место, где можно согреться или охладиться. Проверьте датчики дыма, угарного газа и их резервные батареи. На каждом этаже нужны датчики угарного газа с резервным питанием. Не грейтесь газовой плитой или духовкой."
+      },
+      "support": [
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "outage",
+          "passage": "During a power outage"
+        },
+        {
+          "source": "cohome",
+          "passage": "Portable generators and exhaust vents"
+        }
+      ],
+      "links": [
+        "light-and-heat-without-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "Write down utility and supplier contacts. Ask providers whether emergency calls and personal alarms will work without mains power. Agree on check-in times. Practise finding the lights and using backup equipment as instructed.",
+        "ru": "Запишите контакты сетевой компании и поставщиков. Уточните у них, будут ли доступны экстренные звонки и заработает ли тревожная кнопка без сетевого питания. Согласуйте время связи. Потренируйтесь находить фонари и пользоваться резервом по инструкции."
+      },
+      "support": [
+        {
+          "source": "canada",
+          "passage": "How to prepare for a power outage"
+        },
+        {
+          "source": "powercut",
+          "passage": "Preparing for a power cut, emergency calls and personal alarms"
+        }
+      ],
+      "links": [
+        "outage-communications",
+        "power-budget"
+      ]
+    }
+  ]
+}
