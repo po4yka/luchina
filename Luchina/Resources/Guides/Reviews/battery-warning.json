@@ -1,5 +1,5 @@
 {
-  "content": "c1ccbdfbd815db61",
+  "content": "d34d795310b125f0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -119,6 +119,31 @@
         {
           "text": "Step 5: The charging branch omits damaged chargers, overloaded sockets and unsuitable or coiled extension leads, leaving preventable charging-fire risks. Scottish Fire and Rescue L96–97 advises replacing damaged chargers, avoiding overload and using correctly rated, uncoiled leads. Add these safeguards.",
           "resolution": "Added charger replacement, socket load, cable rating and full unwinding in the intact-device branch, as in Scottish Fire and Rescue, Charging a lithium-ion battery."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c1ccbdfbd815db61",
+      "findings": [
+        {
+          "text": "Step 1 to step 3, warning signs without smoke (EN and RU): the reader is told to leave but not to warn others or get them out, so others may stay beside a battery that can ignite. Source signs L97 (leave the area) and nsw L22: say to get everyone away.",
+          "resolution": "Corrected. Steps 1 and 3 direct everyone away from the device. New York DHSES directs people to leave the area. Fire and Rescue NSW describes the rapid onset and the risk to bystanders."
+        },
+        {
+          "text": "Step 1 to step 3, warning signs with the only exit blocked (for example, a hissing e-bike in the hallway): the trapped instruction applies only to smoke or fire, and step 3 just says to leave. Sources escapeplan and lithium L93: add what to do if leaving is unsafe. The excerpts' refuge advice is written for fire, so this case lacks a direct source.",
+          "resolution": "Corrected. Steps 1 and 3 cover a blocked exit before visible flames. Leicestershire Fire and Rescue Service describes the closed room for a blocked fire escape. Applying this precaution when a failing battery blocks the only exit avoids sending anyone past it. See also Scottish Fire and Rescue Service on blocked routes and Fire and Rescue NSW on rapid ignition."
+        },
+        {
+          "text": "Step 4, damaged or slow-charging battery without warning signs, end branch: it says the battery can ignite without warning but not where to keep it until disposal, so it may stay in an escape route or near combustibles. Source lithium L106-112: keep it away from escape routes, heat and flammable materials, without handling a swollen or ruptured one.",
+          "resolution": "Corrected. Step 4 covers storage only without warning signs. It keeps escape routes clear and addresses heat, flammable items and unsafe handling. See Scottish Fire and Rescue Service, Storing a lithium-ion battery, and New York DHSES, warning signs and precautions."
+        },
+        {
+          "text": "Step 5, RU: 'только устройством, одобренным производителем' drops 'charger' and can be read as referring to the powered device. Source lithium L94: use 'только зарядным устройством, одобренным производителем'.",
+          "resolution": "Corrected. Step 5 in Russian now specifies a charger. See Scottish Fire and Rescue Service, Charging a lithium-ion battery."
         }
       ]
     }

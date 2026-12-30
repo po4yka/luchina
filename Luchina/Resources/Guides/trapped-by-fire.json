@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "door.left.hand.closed",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "escapeplan": {
       "title": "Escape Routes and Bedtime Checks",
@@ -88,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "On stairs or in a corridor? Stay low under smoke. Reach your flat or a neighbour’s flat only if safe. Check the door and handle with the back of your hand. Keep it shut if either is warm or smoke comes through. Otherwise open slowly. Shut it at once against fire or thick smoke.\n\nGather everyone nearby in a safe room, preferably with a window. Keep children with you. Close the door. Call the emergency number now and give your exact location.",
-        "ru": "На лестнице или в коридоре? В дыму держитесь ниже. Доберитесь до своей квартиры или укройтесь у соседей, только если безопасно. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте. Иначе открывайте медленно. При огне или густом дыме сразу закройте.\n\nСоберите всех рядом в безопасной комнате, лучше с окном. Держите детей рядом. Закройте дверь. Сразу вызовите спасателей и назовите точное место."
+        "en": "Gather everyone nearby in a safe room, preferably with a window. Keep children with you. Close the door. Call the emergency number now and give your exact location.\n\nOn stairs or in a corridor? Stay low under smoke. Try your flat or a safer neighbour’s flat only if safe. Check the door and handle with the back of your hand. If either is warm or smoke comes through, keep it shut and try another safe refuge. Otherwise open slowly. Shut it at once against fire or thick smoke. If you cannot reach shelter, call for help now and say exactly where you are.",
+        "ru": "Соберите тех, кто рядом, в безопасной комнате, лучше с окном. Держите детей рядом. Закройте дверь. Сразу вызовите спасателей и точно укажите, где вы.\n\nНа лестнице или в коридоре? В дыму держитесь ниже. Укройтесь у себя или у соседей, где безопаснее, только если путь свободен. Проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая или идёт дым, не открывайте. Ищите другое безопасное укрытие. Иначе открывайте медленно. При огне или густом дыме сразу закройте. Если до укрытия не добраться, сразу вызовите спасателей и точно назовите место."
       },
       "support": [
         {
@@ -161,7 +161,7 @@
     {
       "text": {
         "en": "Keep the door closed and cover gaps and vents with cloth. Signal at the window with a light-coloured cloth or flashlight. Shout for help. Open the window only if safe. Close it immediately if smoke enters. Do not jump or climb down. Wait for rescue and follow the fire service’s instructions.",
-        "ru": "Держите дверь закрытой. Закройте тканью щели и вентиляцию. У окна подайте сигнал светлой тканью или фонариком. Зовите на помощь. Откройте окно, только если безопасно. Если идёт дым, сразу закройте. Не прыгайте и не спускайтесь из окна. Ждите спасателей и следуйте их указаниям."
+        "ru": "Держите дверь закрытой. Закройте тканью щели и вентиляцию. У окна подайте сигнал светлой тканью или фонариком. Зовите на помощь. Откройте окно, только если безопасно. Если идёт дым, сразу закройте. Не прыгайте и не спускайтесь с высоты ни из окна, ни с балкона. Ждите спасателей и следуйте их указаниям."
       },
       "support": [
         {
@@ -241,8 +241,8 @@
     },
     {
       "text": {
-        "en": "Stay away from the fire with the door closed. If you can now call, call the emergency number immediately. Give the address, floor, flat, room, total number trapped including you, what blocks your exit, assistance needs, where missing people may be and agreed evacuation arrangements. Follow the operator’s instructions.",
-        "ru": "Держитесь подальше от огня за закрытой дверью. Как только сможете, сразу вызовите спасателей. Назовите адрес, этаж, квартиру, комнату и сколько вас всего, включая вас. Скажите, что мешает выйти, кому нужна помощь, где могут быть пропавшие и какой порядок эвакуации согласован. Следуйте указаниям диспетчера."
+        "en": "Stay away from the fire with the door closed. If you can now call, call the emergency number immediately. Give the address, floor, flat, room, total number trapped including you, what blocks your exit, assistance needs, where missing people may be and agreed evacuation arrangements. Follow the operator’s instructions. Keep signalling and shouting for help at the window. Close it at once if smoke comes in.",
+        "ru": "Держитесь подальше от огня за закрытой дверью. Как только сможете, сразу вызовите спасателей. Назовите адрес, этаж, квартиру, комнату и сколько вас всего, включая вас. Скажите, что мешает выйти, кому нужна помощь, где могут быть пропавшие и какой порядок эвакуации согласован. Следуйте указаниям диспетчера. Продолжайте подавать сигналы у окна и звать на помощь. Если идёт дым, сразу закройте окно."
       },
       "support": [
         {
@@ -260,6 +260,18 @@
         {
           "source": "manchester",
           "passage": "Calling the fire service and what to do if you cannot leave your flat or the building"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape"
+        },
+        {
+          "source": "high",
+          "passage": "If you are trapped"
+        },
+        {
+          "source": "cheshire",
+          "passage": "What to do if you cannot escape your flat"
         }
       ],
       "end": true

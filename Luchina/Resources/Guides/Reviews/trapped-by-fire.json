@@ -1,5 +1,5 @@
 {
-  "content": "56a30bae2aa1a02e",
+  "content": "fca502463b55f0ce",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -346,6 +346,31 @@
         {
           "text": "Step 1 in English checks the handle but only explicitly prohibits opening warm or smoke-leaking doors. Ready.gov fires says heat in either the handle or door is sufficient. State this explicitly, as the Russian version does.",
           "resolution": "Step 1 now requires the door to stay closed if the handle alone is warm, as in During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "56a30bae2aa1a02e",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): for someone on stairs or in a corridor, a warm or smoking refuge door is to be kept shut, but no next action is given for that person, who remains in the smoke. Say to try another safe flat or refuge, and to call for help immediately from where they are if none can be reached. The supplied sources do not cover the case where no refuge is reachable, so this needs a source.",
+          "resolution": "The corridor instructions now cover another safe refuge and calling for help with the exact location. Cheshire describes the choice of flats. Manchester covers the call when the exit is blocked. No advice to remain in smoke."
+        },
+        {
+          "text": "Step 1 (EN and RU): a long corridor and door-check paragraph is read before the scope and before 'call now'. This delays readers already inside a room, the main case for this guide (sources escapeplan L80-L82, high L115-L117). Put 'get behind a closed door and call now' first, and the corridor case after it as a short conditional.",
+          "resolution": "Step 1 puts the closed door and the emergency call before the corridor case. Scottish Fire and Rescue Service, If you are trapped."
+        },
+        {
+          "text": "Step 3 (RU): 'не спускайтесь из окна' forbids only climbing out of a window, while the English forbids climbing down at all. A reader may try to climb down from a balcony (source cheshire L99). Use 'не спускайтесь с высоты ни из окна, ни с балкона'.",
+          "resolution": "The Russian warning now covers a window and a balcony. Cheshire Fire and Rescue Service warns against climbing from height."
+        },
+        {
+          "text": "Step 5 (EN and RU): this terminal step for people still trapped, including those who could not call, drops signalling and shouting at the window. Rescuers may not learn where they are (sources fires, escape L73, high L119). Say to keep signalling and shouting, and to close the window if smoke enters.",
+          "resolution": "Step 5 repeats the window signals and the condition for closing the window from step 3. Scottish Fire and Rescue Service, If you are trapped, and Fire Kills, If you cannot escape."
         }
       ]
     }

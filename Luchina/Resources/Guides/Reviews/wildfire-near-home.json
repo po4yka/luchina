@@ -1,5 +1,5 @@
 {
-  "content": "58886386c8833fa2",
+  "content": "7b04102267f92db5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -735,6 +735,63 @@
       "date": "2026-12-29",
       "content": "2c86504cd16f70aa",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "58886386c8833fa2",
+      "findings": [
+        {
+          "text": "Step 1, GE regional: \"Opposite to its spread\" can be read by someone ahead of the fire as heading toward it. The wording follows gedis, so this is an ambiguity rather than a source contradiction. Say to move away from the fire and out of its path by a safe or official route.",
+          "resolution": "The Georgian emergency service requires a fast departure from the danger area. Step 1 for Georgia now says to move away from the flames and out of their path on a safe route. It keeps the immediate call."
+        },
+        {
+          "text": "Step 2, default and GE (end): If the evacuation route becomes blocked, there is no instruction or required path to the trapped actions; the links are optional. Add a short cut-off fallback for building, car and foot (cal, Tips if trapped), or choices to steps 3 to 5.",
+          "resolution": "Both versions of step 2 now offer the three local routes to steps 3, 4 and 5 if escape is cut off. These routes remain available without any other guide."
+        },
+        {
+          "text": "Step 2 GE: The enclosed excerpt does not include the cited gedis passage \"After leaving the fire zone\", so reporting the fire's location, size and fuel is unverified (missing source, not a contradiction). Supply the passage.",
+          "resolution": "Verified directly on 112.gov.ge, Natural Disasters, Fire, After leaving the fire zone. The service asks for local notification of the location, scale and nature of the fire. The regional step retains that report."
+        },
+        {
+          "text": "Step 3, burning building with a safe exit (end): Essential escape actions are missing: crawl low under smoke, feel doors with the back of the hand and keep warm doors shut, use stairs not lifts, and do not go back in. Add them (escape excerpt).",
+          "resolution": "Step 3 now includes low movement under smoke, the back-of-hand check, warm doors, stairs, avoiding lifts and staying out. Added the applicable Fire Kills passages."
+        },
+        {
+          "text": "Step 3, no safe exit: There is no warning not to jump from an upper floor. Add it (escape, If you can't escape).",
+          "resolution": "Added the warning against jumping to the blocked-exit instructions in both languages, as in Fire Kills, If you cannot escape."
+        },
+        {
+          "text": "Step 3, safe building: \"Watch for embers\" gives no response. Add putting out small spot fires if safe (uc, Protect Yourself, Near Your Home).",
+          "resolution": "Added a response to small spot fires from embers only when safe, based on UC ANR, Protect Yourself, Near Your Home. The burning building branch still starts with escape."
+        },
+        {
+          "text": "Step 3: The preference for a room with two exits, one directly outdoors, cites sa, which is not enclosed (missing source). Supply the passage or remove the claim.",
+          "resolution": "Verified the South Australian Country Fire Service checklist directly. Its section on the passing fire front specifies a room with two exits. Surviving if you get caught in a building includes a direct exit outside."
+        },
+        {
+          "text": "Step 4, car catches fire (end): After getting out there is no safe distance and no next protection from the wildfire, and the call reads as waiting until protected. Add at least 30 metres from the car (road; uscar), then safe shelter or open ground with little to burn, and call without waiting (cal).",
+          "resolution": "Step 4 now gives the distance from USFA and Zorra, the immediate call, a shelter if safe to reach and the last resort outside from CAL FIRE, UC ANR and CFA. The car distance does not ensure safety from the wildfire."
+        },
+        {
+          "text": "Step 7: There is no warning that children, older adults and people with heart or lung disease should not take part in ash cleanup. Add it (air excerpt, cleanup work).",
+          "resolution": "Added the EPA exclusion of children, older adults and people with heart or lung disease from cleanup work. CDC also excludes children."
+        },
+        {
+          "text": "Step 7 EN: \"Only in an area cleared for cleanup, wear...\" reads as limiting protective gear to cleared areas, while RU limits the cleanup itself. Change EN to: clean up only in cleared areas, and wear the listed protection.",
+          "resolution": "Both texts now restrict cleanup itself to areas where officials allow it. The protective equipment follows as a separate instruction."
+        },
+        {
+          "text": "Step 7 RU: \"Под землёй\" narrows hidden heat to underground, so hot debris or ash piles may seem safe. Use wording equivalent to \"hidden heat\".",
+          "resolution": "Both texts identify hidden heat in debris. USFA describes burns from hot debris. Albuquerque Fire Rescue warns that hidden smouldering material can start another fire."
+        },
+        {
+          "text": "Step 7: The cited cleanup and readyfire passages are not enclosed. Daylight return, hidden heat, goggles and thick-soled shoes are unverified (missing source, not a contradiction).",
+          "resolution": "CDC, Safety Guidelines: After a Wildfire, confirms daylight and goggles. USFA and Albuquerque Fire Rescue support the hidden heat warning. Ready.gov was unavailable for this check. Replaced its cleanup citation and the sole thickness claim with the footwear and socks in CDC and EPA guidance."
+        }
+      ]
     }
   ],
   "decision": null

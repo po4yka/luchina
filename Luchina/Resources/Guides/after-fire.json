@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "wa": {
       "title": "Post-Fire Cleanup Guidance",
@@ -52,6 +52,15 @@
       "published": "2026-12-17",
       "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -77,8 +86,8 @@
   "steps": [
     {
       "text": {
-        "en": "Return only in daylight after officials allow it. Stay out of damaged sites and enclosed spaces with lithium-ion devices. Fire can restart. Buildings can collapse. Avoid fallen wires, burned trees, damaged gas cylinders and hot ash. After a wildfire, embers can burn underground. Check local air quality. Smoke can linger for days. Avoid exertion in smoke.",
-        "ru": "Возвращайтесь только днём с разрешения властей. Не заходите на повреждённые участки и в замкнутые помещения с устройствами на литий-ионных аккумуляторах. Огонь может вспыхнуть снова, здания — обрушиться. Избегайте упавших проводов, обгоревших деревьев, повреждённых газовых баллонов и горячей золы. Под землёй могут тлеть угли. Проверьте качество воздуха. Дым может держаться несколько дней. Избегайте нагрузок в дыму."
+        "en": "Return only in daylight after officials allow it. Do not enter or clean a damaged building until authorities confirm it is safe. Stay out of enclosed spaces with lithium-ion devices. Fire can restart. Buildings can collapse. Avoid fallen wires, burned trees, damaged gas cylinders and hot ash. After a wildfire, embers can burn underground. Check local air quality. Smoke can linger for days. Avoid exertion in smoke.",
+        "ru": "Возвращайтесь только днём с разрешения властей. Не входите в повреждённое здание и не начинайте уборку, пока власти не подтвердят, что это безопасно. Не заходите в замкнутые помещения с устройствами на литий-ионных аккумуляторах. Огонь может вспыхнуть снова, здания — обрушиться. Избегайте упавших проводов, обгоревших деревьев, повреждённых газовых баллонов и горячей золы. Под землёй могут тлеть угли. Проверьте качество воздуха. Дым может держаться несколько дней. Избегайте нагрузок в дыму."
       },
       "support": [
         {
@@ -112,8 +121,8 @@
     },
     {
       "text": {
-        "en": "If you smell gas, leave now and call the gas service from safety. Do not restore gas, power or water yourself. Drinking water may be contaminated. Private well water may be unsafe for any use. Do not use food, drinks or medicines exposed to heat, smoke, soot or firefighting water.",
-        "ru": "Если пахнет газом, сразу уйдите и из безопасного места позвоните в газовую службу. Не включайте сами отключённые газ, электричество или воду. Питьевая вода может быть загрязнена. Вода из частных колодцев и скважин может быть опасна и для других нужд. Не используйте продукты, напитки и лекарства, на которые попали дым, сажа или вода при тушении либо подействовал жар."
+        "en": "If you smell gas, leave now and call the gas service from safety. Do not restore gas, power or water yourself. To prevent carbon monoxide poisoning, never run a fuel-burning generator indoors, in a garage or in a shed. Do not drink tap water or use private well water until confirmed safe. Do not use food, drinks or medicines exposed to heat, smoke, soot or firefighting water.",
+        "ru": "Если пахнет газом, сразу уйдите и из безопасного места позвоните в газовую службу. Не включайте сами отключённые газ, электричество или воду. Чтобы избежать отравления угарным газом, не запускайте топливный генератор в доме, гараже или сарае. Пока безопасность воды не подтвердили, не пейте воду из крана и не пользуйтесь водой из частных колодцев и скважин. Не используйте продукты, напитки и лекарства, на которые попали дым, сажа или вода при тушении либо подействовал жар."
       },
       "support": [
         {
@@ -131,6 +140,10 @@
         {
           "source": "abq",
           "passage": "Cautions!"
+        },
+        {
+          "source": "cohome",
+          "passage": "Preventing exposure and Generator safety"
         }
       ],
       "links": [
@@ -160,8 +173,8 @@
     },
     {
       "text": {
-        "en": "If ash gets on your skin or in your eyes or mouth, rinse it off as soon as possible. Change shoes and clothes before leaving the cleanup site so you do not carry ash with you.",
-        "ru": "Если зола попала на кожу, в глаза или рот, как можно скорее смойте её водой. Перед уходом с места уборки смените обувь и одежду, чтобы не разнести золу."
+        "en": "If ash gets on your skin or in your eyes or mouth, rinse it off as soon as possible with clean water known to be safe. Seek medical help for symptoms after exposure to ash or smoke. Change shoes and clothes before leaving the cleanup site so you do not carry ash with you.",
+        "ru": "Если зола попала на кожу, в глаза или рот, как можно скорее смойте её чистой водой, в безопасности которой вы уверены. При недомогании после контакта с золой или дымом обратитесь за медицинской помощью. Перед уходом с места уборки смените обувь и одежду, чтобы не разнести золу."
       },
       "support": [
         {

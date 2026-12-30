@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "frying.pan.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "homefire": {
       "title": "Fire safety in the home",
@@ -79,6 +79,15 @@
       "published": "2012-11-20",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "fryermove": {
+      "title": "Deep Fryer Safety: Preventing Fires and Serious Injuries",
+      "publisher": "Upper Macungie Township Fire & Rescue Company",
+      "url": "https://www.umtfire.org/content/fryer/",
+      "region": "US",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -97,8 +106,8 @@
   "steps": [
     {
       "text": {
-        "en": "Never use water or move the pan. Shout “Fire!” Leave now. For a pan on the hob only, turn off the heat if safe without delay or reaching over the pan. Call the emergency number outside or now if trapped. Do not fight the fire. Crawl low under smoke. If a door is warm or leaks smoke, keep it shut and try another exit. Use stairs, never lifts. Close doors behind you. Leave and report anyone you cannot reach safely.",
-        "ru": "Не лейте воду. Не двигайте посуду. Крикните «Пожар!» Сразу выходите. Если горит посуда на плите, выключите конфорку только без риска и задержки. Не тянитесь над посудой. Звоните в экстренную службу с улицы, а если путь отрезан — сразу. Не тушите сами. В дыму ползите низко. Если дверь тёплая или из щелей идёт дым, не открывайте её. Ищите другой выход. Идите по лестнице, не на лифте. Закрывайте за собой двери. До человека не добраться без риска — выходите и сообщите, где он."
+        "en": "Never use water or move the pan or fryer. Shout “Fire!” Leave now. For a pan on the hob only, turn off the heat if safe without delay or reaching over the pan. Call the emergency number outside or now if trapped. Do not fight the fire. Crawl low under smoke. If a door is warm or leaks smoke, keep it shut and try another exit. Use stairs, never lifts. Close doors behind you. Leave and report anyone you cannot reach safely.",
+        "ru": "Не лейте воду. Не двигайте посуду или фритюрницу. Крикните «Пожар!» Сразу выходите. Если горит посуда на плите, выключите конфорку только без риска и задержки. Не тянитесь над посудой. Звоните в экстренную службу с улицы, а если путь отрезан — сразу. Не тушите сами. В дыму ползите низко. Если дверь тёплая или из щелей идёт дым, не открывайте её. Ищите другой выход. Идите по лестнице, не на лифте. Закрывайте за собой двери. До человека не добраться без риска — выходите и сообщите, где он."
       },
       "support": [
         {
@@ -144,6 +153,10 @@
         {
           "source": "high",
           "passage": "If you are trapped"
+        },
+        {
+          "source": "fryermove",
+          "passage": "Personal Protective Measures, moving a fryer in use"
         }
       ],
       "choices": [
@@ -152,27 +165,66 @@
             "en": "We are outside",
             "ru": "Мы на улице"
           },
-          "step": 2
+          "step": 3
         },
         {
           "label": {
             "en": "No safe exit",
             "ru": "Выход отрезан"
           },
-          "step": 3
+          "step": 4
         },
         {
           "label": {
             "en": "At a closed door",
             "ru": "Перед закрытой дверью"
           },
-          "step": 4
+          "step": 2
         }
       ],
       "links": [
         "clothes-on-fire",
         "oven-fire",
         "electrical-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "If smoke comes around a door on your way out, keep it shut and try another exit. Otherwise check the door and handle with the back of your hand. If either is warm, keep it shut and try another exit. If both are cool, open slowly. Shut it at once if you see fire or thick smoke.",
+        "ru": "Если из щелей двери на пути к выходу идёт дым, не открывайте её. Ищите другой выход. Иначе проверьте дверь и ручку тыльной стороной кисти. Если хотя бы одна из них тёплая, не открывайте. Ищите другой выход. Если обе холодные, открывайте медленно. При огне или густом дыме сразу закройте дверь."
+      },
+      "support": [
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "We are outside",
+            "ru": "Мы на улице"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "No safe exit",
+            "ru": "Выход отрезан"
+          },
+          "step": 4
+        }
+      ],
+      "links": [
+        "trapped-by-fire"
       ]
     },
     {
@@ -233,38 +285,6 @@
         {
           "source": "nidirect",
           "passage": "When to get medical attention, breathing in smoke or fumes"
-        }
-      ],
-      "end": true,
-      "links": [
-        "trapped-by-fire"
-      ]
-    },
-    {
-      "text": {
-        "en": "Before opening an exit-route door, check it and its handle with the back of your hand. Warm or leaking smoke? Keep it shut. Try another exit. Otherwise open slowly, ready to shut it immediately. Outside, call the emergency number and stay out. Count everyone and tell firefighters at once who is missing and where they may be. If trapped, shelter in a room away from fire. Shut the door. Call now and give your location. Block gaps and vents. Signal at the window. Never jump. Get medical help after breathing smoke or fumes. Symptoms can appear later.",
-        "ru": "Перед открытием двери на пути к выходу проверьте её и ручку тыльной стороной кисти. Тепло или дым из щелей? Не открывайте. Ищите другой выход. Иначе открывайте медленно, будьте готовы сразу закрыть. С улицы звоните в экстренную службу. Не возвращайтесь. Пересчитайте всех и сразу скажите пожарным, кого не хватает и где эти люди могут быть. Если путь отрезан, укройтесь в комнате вдали от огня. Закройте дверь. Сразу вызовите помощь и назовите точное место. Закройте щели и вентиляцию. Подайте знак у окна. Не прыгайте. После вдыхания дыма или паров нужна медицинская помощь. Симптомы могут появиться позже."
-      },
-      "support": [
-        {
-          "source": "escape",
-          "passage": "If you’re escaping through smoke, If you can’t escape and Never go back inside"
-        },
-        {
-          "source": "fires",
-          "passage": "During a Fire"
-        },
-        {
-          "source": "escapeplan",
-          "passage": "If you can’t get out"
-        },
-        {
-          "source": "nidirect",
-          "passage": "When to get medical attention, breathing in smoke or fumes"
-        },
-        {
-          "source": "escape",
-          "passage": "After you’ve escaped"
         }
       ],
       "end": true,

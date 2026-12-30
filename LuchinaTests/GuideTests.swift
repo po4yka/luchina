@@ -260,7 +260,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("radiation-emergency", ["stay": 24]),
     ("road-crash", ["alone": 1, "cooling": 20]),
     ("chemical-decontamination", ["rinse": 20, "hour": 1, "wash": 3]),
-    ("vehicle-fire", ["distance": 100, "metres": 30]),
+    ("vehicle-fire", ["distance": 100, "metres": 30, "line": 10]),
     ("fell-through-ice", ["breaths": 5]),
     ("person-in-water", ["breaths": 5]),
     ("river-crossing", ["pole": 2]),

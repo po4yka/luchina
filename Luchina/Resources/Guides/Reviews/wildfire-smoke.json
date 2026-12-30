@@ -1,5 +1,5 @@
 {
-  "content": "2d64b0a9327f5346",
+  "content": "69a856d98a767d2c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -449,6 +449,23 @@
       "date": "2026-12-29",
       "content": "9f533c70c88490e5",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2d64b0a9327f5346",
+      "findings": [
+        {
+          "text": "Step 1: The call for severe breathing trouble or a child struggling to breathe comes last in a long first step, after evacuation, shelter and monitoring advice. Move it near the start and shorten the step (breath, Immediate action).",
+          "resolution": "Both opening texts now put the NHS emergency call for severe breathing difficulty or a child struggling to breathe first. Evacuation and blocked escape follow immediately. The rest of the opening is shorter."
+        },
+        {
+          "text": "Steps 2 and 6: The indoor-air path (1 to 2) never offers step 6, which is reached only through the air-conditioning step. Readers can miss the warnings about gas, propane or wood stoves, candles, smoking and other indoor pollution. Add these warnings to step 2 or add a choice from step 2 to step 6 (air, Avoid activities; smoke, Keep smoke outside).",
+          "resolution": "Step 2 now links directly to step 6 through a local choice. Readers can reach the EPA indoor pollution precautions without going through air conditioning."
+        }
+      ]
     }
   ],
   "decision": null

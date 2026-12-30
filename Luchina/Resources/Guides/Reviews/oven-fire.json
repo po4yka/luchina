@@ -1,5 +1,5 @@
 {
-  "content": "6b3d7d83f11d6332",
+  "content": "1eeccbf4aec48462",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -112,6 +112,19 @@
         {
           "text": "Step 4 (EN/RU): This terminal branch bypasses step 3 and gives outside instructions before trapped-person protection. Fire Kills and Leicestershire Fire and Rescue advise gathering everyone in a safe room with a window if possible. Route readers to steps 2 or 3 after the door check so trapped readers receive those instructions promptly and escaped readers receive the full reporting guidance.",
           "resolution": "The door check is now step 2. It leads to the full outdoor or trapped instructions, including the safe room and window in Escape Routes and Bedtime Checks."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6b3d7d83f11d6332",
+      "findings": [
+        {
+          "text": "Step 1: the escape instructions say to leave and close doors behind, but give no warning against opening a warm or smoke-leaking door. That rule appears only if the reader selects the closed-door branch (step 2). Add to step 1: keep warm or smoke-leaking doors shut and use another exit (fires and homefire excerpts).",
+          "resolution": "The Home Office says to leave a warm door shut. Ready.gov also covers smoke around a door and using another exit. Step 1 now gives both warnings and the alternative in both languages before any choice."
         }
       ]
     }

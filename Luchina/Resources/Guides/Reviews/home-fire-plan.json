@@ -1,5 +1,5 @@
 {
-  "content": "ecdec9c7d392a28b",
+  "content": "9827277eb2b53bbe",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -41,6 +41,23 @@
       "date": "2026-12-29",
       "content": "ecdec9c7d392a28b",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ecdec9c7d392a28b",
+      "findings": [
+        {
+          "text": "Steps 1–5 (EN and RU), source escape L69–74: the plan has no fallback for when escape is blocked, so a household would not practise what to do if trapped. The home-fire link is optional. Add: close yourselves in a room with a window, block door gaps, call for help from the window, and do not jump from an upper floor.",
+          "resolution": "Step 5 now gives a blocked exit drill and distinguishes it from meeting outside. Fire Kills, If you cannot escape."
+        },
+        {
+          "text": "Steps 1 and 5 (EN and RU), source escape L61 and L65–67: the drill omits crawling low under smoke, checking a door for heat with the back of the hand before opening it, and closing doors behind you. A practised route could lead people into smoke or fire. Add these to the drill.",
+          "resolution": "Step 5 now includes door checks, low movement and closing doors during practice. Fire Kills, If you are escaping through smoke."
+        }
+      ]
     }
   ],
   "decision": null

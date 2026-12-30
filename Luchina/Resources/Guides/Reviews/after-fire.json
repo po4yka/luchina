@@ -1,5 +1,5 @@
 {
-  "content": "a9651f9998051054",
+  "content": "a4f2c771df5dd692",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -74,6 +74,35 @@
       "date": "2026-12-29",
       "content": "a9651f9998051054",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9651f9998051054",
+      "findings": [
+        {
+          "text": "Step 1 against steps 3–4 (EN and RU), sources abq L61 and wa: step 1 says flatly to stay out of damaged sites, then later steps give cleanup instructions with no condition for when entry is allowed. A reader may enter a structurally unsafe home to clean. State that a damaged building must not be entered or cleaned until officials or a qualified inspector confirm it is safe.",
+          "resolution": "Step 1 now requires confirmation that the damaged building is safe before entry or cleanup. USFA and CDC distinguish permission to return from unsafe conditions at the property."
+        },
+        {
+          "text": "Steps 1–3, source after L76: carbon monoxide poisoning is not mentioned, although the cited cleanup advice names it. A reader returning to a home without power may run fuel-burning equipment indoors. Add a short carbon monoxide warning. The excerpt names the hazard but gives no detailed rules for equipment, so those need a source.",
+          "resolution": "Step 2 now names carbon monoxide and the generator hazard. Added Health Canada, Preventing exposure."
+        },
+        {
+          "text": "Step 2 (EN and RU), sources wui L144 and after L53: it says drinking water may be contaminated but gives no action, so a reader may still drink it. The tap-water link is optional. Say not to drink it, or use private well water, until it is confirmed safe.",
+          "resolution": "Step 2 now says to wait for confirmation of water safety. USFA warns about drinking water and CDC about any use of private well water."
+        },
+        {
+          "text": "Step 4 (EN and RU), sources after L48 and L53: it says to rinse ash from eyes and mouth without requiring safe water, although step 2 warns that water, especially from a private well, may be unsafe. Say to rinse with clean water known to be safe.",
+          "resolution": "Step 4 now specifies clean water known to be safe. CDC covers ash exposure and well contamination."
+        },
+        {
+          "text": "Steps 3–4, source after L50: there is no instruction to get medical help for symptoms after ash or smoke exposure, particularly for people with asthma, COPD, heart disease, diabetes or pregnancy. Add it.",
+          "resolution": "Step 4 now directs people with symptoms to medical help. CDC, Protect yourself from ash."
+        }
+      ]
     }
   ],
   "decision": null

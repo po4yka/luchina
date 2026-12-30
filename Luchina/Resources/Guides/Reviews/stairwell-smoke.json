@@ -1,5 +1,5 @@
 {
-  "content": "29ed66f3f23a88ec",
+  "content": "900e4ae9b2b40efd",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -132,6 +132,31 @@
         {
           "text": "Step 1 uses undefined 'danger' to decide whether to evacuate or stay. Scottish high L107–110 identifies direct exposure to heat, smoke or fire. Name these triggers immediately in both languages so affected residents do not mistakenly stay inside.",
           "resolution": "Step 1 now names direct heat, smoke and fire as in Scottish Fire and Rescue, High rise."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "29ed66f3f23a88ec",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): it says to leave by a safe route now, but gives no stairs-not-lift warning. That warning is only in step 4, behind a button, so a reader who leaves directly may use a lift (sources high L97, plan L153, escape L53). Add it to step 1.",
+          "resolution": "Step 1 specifies the stairs unless firefighters direct otherwise. Scottish Fire and Rescue Service, high-rise guidance."
+        },
+        {
+          "text": "Step 3 (EN and RU): when heat, smoke or fire reaches the reader, the only instruction is to tell the operator. This may keep them in place although the source says to leave when directly affected (high L107-L109). It may also be impossible if no call connected. Say to leave at once by a safe route, or if blocked, move to a safer room, close the door and call. The button to step 4 alone does not state this.",
+          "resolution": "Step 3 now gives both the safe exit and the refuge actions if the danger changes. Scottish Fire and Rescue Service, If a fire is not in your flat and If you are trapped."
+        },
+        {
+          "text": "Step 4 (RU): 'Если застал дым, держитесь ниже' is garbled and can be read as 'if you found smoke' addressed to one man. Use wording such as 'Если дым застал вас в пути, держитесь ниже'.",
+          "resolution": "The Russian text now refers to smoke encountered on the way out. It keeps the prohibition on entering smoke."
+        },
+        {
+          "text": "Step 6 (RU): 'не спускайтесь из окна' forbids only climbing out of a window, while the English forbids climbing down at all. A reader may try to climb down from a balcony (source cheshire L99). Use 'не спускайтесь с высоты ни из окна, ни с балкона'.",
+          "resolution": "The Russian warning now covers a window and a balcony. Cheshire Fire and Rescue Service warns against climbing from height."
         }
       ]
     }

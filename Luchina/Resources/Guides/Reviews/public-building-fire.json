@@ -1,5 +1,5 @@
 {
-  "content": "cd33830ced079506",
+  "content": "ce53eec904859b7d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -140,6 +140,35 @@
         {
           "text": "Step 5 in English checks handles but only explicitly prohibits opening warm or smoke-leaking doors. Ready.gov fires in the enclosed excerpts treats a hot handle alone as sufficient. Specify either door or handle in both languages.",
           "resolution": "Added Ready.gov, During a Fire, to the sources for steps 2 and 5. A warm handle alone keeps the door closed in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cd33830ced079506",
+      "findings": [
+        {
+          "text": "Step 1 (RU): 'экстренные службы не требуют иного' narrows the English 'emergency instructions' to the emergency services. A reader may ignore staff or public-address instructions to shelter or change floors (source high L148). Use 'экстренные указания (объявления, персонал, спасатели) или план здания'.",
+          "resolution": "Step 1 now includes emergency announcements and staff in Russian. USFA, Safety messages to share."
+        },
+        {
+          "text": "Steps 2 and 5 (EN and RU): both cite the source 'fires', but no 'fires' excerpt is supplied for this guide. The handle check and the smoke-around-the-door condition are therefore not fully supported (escape L67 covers only warm doors). Supply the excerpt or revise the support.",
+          "resolution": "Checked the missing Ready.gov excerpt separately. During a Fire covers the handle, heat and smoke. The steps already cite this source."
+        },
+        {
+          "text": "Step 2 (EN and RU): it says when to keep a door shut but not to open a cool door slowly and shut it at once if there is fire or heavy smoke. The reader may throw it open into fire. Add this, with a supplied source; it is missing from the excerpts given for this guide.",
+          "resolution": "Steps 2 and 5 now specify opening slowly and shutting the door at once against fire or heavy smoke. Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5 (EN and RU), shelter-in-place branch: it says only to stay and report. Closing the door and sealing gaps appear only under 'Only if trapped', which a person told to shelter may skip (source high L170). Add them to the shelter branch, and say to tell the operator at once if smoke, heat or fire reaches them.",
+          "resolution": "The shelter instruction now covers the closed door, sealing gaps and updating the operator if conditions change. USFA, Additional considerations, and the emergency call guidance."
+        },
+        {
+          "text": "Step 5 (EN and RU), change-floor branch: a warm or smoking door is to be kept shut, but no other route is offered before the 'Only if trapped' paragraph. The reader may stall or wrongly assume there is no way out. Add 'try another safe exit' and say to shelter and call only if there is none.",
+          "resolution": "Step 5 now specifies an alternative safe route if the door must stay closed. Ready.gov, During a Fire."
         }
       ]
     }

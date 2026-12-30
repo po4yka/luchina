@@ -1,5 +1,5 @@
 {
-  "content": "b2b164f5f4228b8b",
+  "content": "fcc20a9f695867af",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -155,6 +155,43 @@
         {
           "text": "Step 3: If a responsive person deteriorates, this terminal branch does not explain that gasping, panting or uncertain breathing requires immediate CPR when unresponsive. ABLS L93–95 and PLS L356 support this distinction. Add the recognition criteria here.",
           "resolution": "The deterioration path now names gasps, panting and uncertain breathing while preserving the unresponsiveness condition. See RCUK, Recognising cardiac arrest and Paediatric basic life support."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b2b164f5f4228b8b",
+      "findings": [
+        {
+          "text": "Step 1 to step 4 (trapped), end branch: an unresponsive casualty gets no breathing check or CPR guidance in step 4 and cannot reach step 2. Step 1 only says to start CPR, and links are optional. Sources abls and pls: add the check-and-CPR action to step 4 or a choice to step 2, in both languages.",
+          "resolution": "Corrected. Step 4 now includes a breathing check if safe, the immediate CPR trigger, initial child breaths, the compression site and direct links for adult and child CPR. See Resuscitation Council UK (RCUK), Adult basic life support, and Paediatric life support, PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 1 to step 3 (responsive person), end branch: if the person deteriorates, step 3 says to start CPR immediately but gives no method and offers no route to step 2. Sources abls and pls: add a choice to step 2 or include the essential CPR actions.",
+          "resolution": "Corrected. Step 3 now gives the breathing check and first actions for CPR on deterioration. The direct links open age-specific CPR instructions. A backward branch is unnecessary. See RCUK, Recognising cardiac arrest and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 2, adult CPR (EN and RU): only untrained rescuers are told how to continue. A trained rescuer gets no rescue-breath instruction or ratio, although this is smoke-related arrest. This is a missing source, not a contradiction: the excerpts give no adult ratio. Add a sourced trained-adult instruction.",
+          "resolution": "Corrected. Step 2 gives trained adults the ratio of 30 compressions to 2 breaths and specifies continuous compressions otherwise. See RCUK, Adult basic life support, Rescue breaths."
+        },
+        {
+          "text": "Step 2, child and infant CPR: the chest position is given only for adults, and there is no child or infant compression technique, depth, rate or way to give breaths. Adult depth and rate are also absent. This is a missing source: pls calls for age-specific techniques but the excerpt does not describe them. Add sourced essentials.",
+          "resolution": "Added the paediatric compression site, hand placement, infant technique, mouth and nose seal for infants and visible chest rise. The linked cpr-adult and cpr-child guides give depth and rate alongside the full procedures. Repeating both protocols here would delay the next action. See RCUK, High-quality chest compressions and PBLS in paediatric OHCA, Rescue breaths without equipment and Chest compressions."
+        },
+        {
+          "text": "Step 2, infant airway (EN and RU): 'keep the head neutral' omits the slight head tilt and chin lift, without pressing soft tissue, so the airway may stay closed during the check and breaths. Source pls L354: state the full infant manoeuvre.",
+          "resolution": "Corrected. Step 2 now describes the slight tilt, lifting the bony chin with two fingers and avoiding pressure on soft tissues. See RCUK, Paediatric life support, Airway and assessment of breathing."
+        },
+        {
+          "text": "Step 2, defibrillator: 'follow any available defibrillator's prompts' does not say to attach and use one as soon as available, or that a lone rescuer should not delay the call or CPR to fetch it. Sources abls L152-154 and pls L348-349: state this.",
+          "resolution": "Corrected. Step 2 gives prompt AED use, pad placement by diagram and the priority of the call and CPR for a lone helper. See RCUK, When and how to use an AED and PBLS in paediatric OHCA."
+        },
+        {
+          "text": "Step 2, normal breathing then recovery position, end branch: there is no instruction to restart CPR if an adult's or child's breathing stops or becomes abnormal while being watched. Source smoke L209 and abls L95: add this in both languages.",
+          "resolution": "Corrected. Step 2 gives the trigger to start CPR after monitoring in the side position. See RCUK, Recognising cardiac arrest and PBLS in paediatric OHCA, reassessment of breathing."
         }
       ]
     }

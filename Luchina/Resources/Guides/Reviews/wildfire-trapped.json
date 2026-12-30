@@ -1,5 +1,5 @@
 {
-  "content": "eac94ea0acc7c0ba",
+  "content": "9ea163c1aca8292b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -171,6 +171,35 @@
         {
           "text": "Step 5 ends after directing people into another car or building without explaining how to shelter there. CAL FIRE L275–297 requires specific protective actions. Route readers who reach shelter to step 2 or 3 instead of ending the branch.",
           "resolution": "Step 5 now includes the CAL FIRE shelter actions for both destinations. A return to steps 2 or 3 could cycle back into the burning vehicle route. The forward-only path retains all three outcomes."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "eac94ea0acc7c0ba",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): A person on foot gets no action at all, and must read the car, burning-car and building branches before reaching the choices. Add a brief on-foot action (reach a safe building or nonburning car; otherwise go to a large area with little to burn, lie face down and cover up; cal, Tips if trapped) and shorten the other branches.",
+          "resolution": "Step 1 now gives the on-foot action before the nonburning car and building branches. CAL FIRE, Tips if trapped, covers the face-down position. UC ANR and CFA give the shelter and clearing conditions."
+        },
+        {
+          "text": "Step 1, burning-car branch: After leaving the car the reader is told this gives no wildfire protection, but gets no shelter action, and the only call instruction waits until they are protected. Add an immediate pointer to safe shelter or open ground, and do not defer the call (road, step 4; uscar).",
+          "resolution": "Step 1 calls for help immediately after the occupants get clear of the burning car. It directs them to the adjacent on-foot shelter instructions. The distance comes from USFA and Zorra and applies to the car only."
+        },
+        {
+          "text": "Step 2: \"Watch for embers inside\" gives no response to an ember or spot fire. Add putting out small spot fires if safe (uc, Protect Yourself, Near Your Home).",
+          "resolution": "Step 2 now pairs the ember check with putting out small spot fires only if safe, as in UC ANR, Protect Yourself, Near Your Home. The building fire branch stays separate."
+        },
+        {
+          "text": "Step 5: The emergency call is buried near the end of a very long block, after the building, car and open-ground instructions. Move it up, right after getting everyone clear of the car and traffic, and shorten the step (road, step 4; uscar).",
+          "resolution": "Step 5 now puts the call and location report immediately after clearing the car and traffic, before the shorter shelter instructions. This follows USFA and Zorra."
+        },
+        {
+          "text": "Steps 1 or 2 to 6 (end): Someone who escapes a burning building while all routes are cut off gets no next shelter action against the wildfire. Add reaching a nonburning car or another safe building, or else a large area with little to burn, lying face down and covered (cal, Tips if trapped; cfa).",
+          "resolution": "Step 6 now covers the remaining wildfire threat after escape. It gives a safe building or a nonburning car in a clearing first, then the last resort on foot in CAL FIRE and CFA."
         }
       ]
     }

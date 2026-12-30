@@ -1,5 +1,5 @@
 {
-  "content": "c99921e4a87e17a0",
+  "content": "a8d8c1468a576d50",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -156,6 +156,27 @@
         {
           "text": "Steps 1–2 → 5 (EN/RU): The direct shock branch bypasses instructions to keep away from the building and report trapped pets. Fire Kills and Ready.gov specify both. Add them to step 5 for those outside, without interrupting first aid.",
           "resolution": "The direct route now specifies the meeting distance and the report of missing people and pets without stopping first aid. See After you’ve escaped and During a Fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c99921e4a87e17a0",
+      "findings": [
+        {
+          "text": "Steps 1, 3 and 5: someone still in contact with electricity has no dependable route to being made safe. Step 1 only forbids touching and says to leave, and mains switch-off appears only in the optional closed-door branch (step 2). Steps 3 and 5 assume the danger has already cleared. The hd and electrical excerpts support switching off the mains. Add to step 1: switch off mains power only if safe without delay; otherwise stay clear, get out and tell the emergency operator at once that a person is still in contact and where.",
+          "resolution": "Healthdirect describes mains isolation and the danger of touching a person who is still in contact. San José covers isolation during a fire. Step 1 now tells readers to stay clear, isolate only if safe without delaying escape and immediately report the person and location when calling, as Ready.gov advises for anyone left behind."
+        },
+        {
+          "text": "Step 3: the post-shock assessment, CPR and ambulance criteria come before calling if not yet called and reporting who is trapped. This can delay the fire and rescue response (escape and fires excerpts). Put the call, trapped or missing people and staying out first, then the casualty checks.",
+          "resolution": "Step 3 now starts with staying out, calling if necessary and reporting trapped or missing people and their possible location. The shock checks follow. This keeps the call first as Fire Kills and Ready.gov advise."
+        },
+        {
+          "text": "Steps 3, 4 and 5, Russian: \"при краткой потере сознания\" narrows \"any blackout\" to a brief one and could be read as excluding a longer loss of consciousness. Change to \"при любой, даже кратковременной, потере сознания\" (hd excerpt: even for a second).",
+          "resolution": "Healthdirect includes loss of consciousness even for a second. The Russian text in steps 3, 4 and 5 now covers any loss of consciousness, including a momentary one."
         }
       ]
     }

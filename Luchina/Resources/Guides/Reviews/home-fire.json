@@ -1,5 +1,5 @@
 {
-  "content": "5cc3ca7ce8c88492",
+  "content": "f6777a711b9dfe2b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -434,6 +434,27 @@
         {
           "text": "Step 1 can prompt someone already outside to approach others before reaching the stay-out instruction in step 4. Fire Kills escape L77 prohibits re-entry even for people. Qualify the initial warning instruction for those still inside.",
           "resolution": "Only people still inside are told to wake others. The first line tells people outside to stay out, as in Fire Kills."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5cc3ca7ce8c88492",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): the step tells the reader to leave immediately, but the warning against lifts appears only in step 3, behind a button. A reader who acts on step 1 may take a lift (sources high L97, escape L53, plan L153). Add 'use stairs, not the lift' to step 1.",
+          "resolution": "Step 1 now specifies the stairs. Scottish Fire and Rescue Service, If a fire is in your flat."
+        },
+        {
+          "text": "Step 1 (EN and RU): a warm or smoking door is to be kept shut, followed only by 'Leave immediately', with no instruction to use another way out or what to do if there is none. This can push the reader back towards that door (source fires, During a Fire). Say to use another safe exit, and if none exists, stay behind the closed door and call.",
+          "resolution": "Step 1 now calls for another exit and gives the closed-door and call fallback. Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 1 (EN and RU): the first thing read is a long chain of outside, trapped, waking, smoke, door-check, firefighting and timing text. 'Leave' comes near the end, which can delay escape (sources homefire L294, plan L128). Lead with alerting others and getting out by a safe route, and move the secondary detail after it or into later steps.",
+          "resolution": "Step 1 starts with the alert and escape. The USFA time warning is in step 3, after the actions."
         }
       ]
     }

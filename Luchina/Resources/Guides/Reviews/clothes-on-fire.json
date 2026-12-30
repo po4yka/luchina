@@ -1,5 +1,5 @@
 {
-  "content": "7157165bd71366f1",
+  "content": "42dd2649db8b761e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -239,6 +239,23 @@
         {
           "text": "Step 4: The trapped branch ends without the alternative cooling methods or warning against removing stuck clothing supplied in step 3. NHS L26–27 supports cool bottled water or a wet towel when running water is unavailable and leaving stuck material in place. Include these precautions once safe.",
           "resolution": "Step 4 now covers both alternatives and stuck material only after reaching safety, as in NHS, What to do if you have a burn or scald."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7157165bd71366f1",
+      "findings": [
+        {
+          "text": "Steps 1 and 2 (EN and RU): 'get everyone out of the burning building' assumes a building fire. With clothes alight outdoors or with no building fire, it confuses the reader and can delay the call and burn cooling. Source homefire applies evacuation to a fire in the building: make it conditional.",
+          "resolution": "Corrected in both languages. Steps 1 and 2 now require a building fire before evacuation. The instruction to extinguish burning clothing comes first. See GOV.UK, Fire safety in the home, and Fire Kills, Escape."
+        },
+        {
+          "text": "Step 4, trapped branch (EN and RU): 'Once safe' can be read as after rescue, delaying cooling while water is available in the refuge room. Source nhs says to cool as soon as possible: say to start as soon as it can be done safely, including while waiting for rescue.",
+          "resolution": "Corrected in both languages. Step 4 starts cooling as soon as it is safe, even before rescue. It keeps the call and shelter first. See NHS, Burns and scalds, first aid."
         }
       ]
     }

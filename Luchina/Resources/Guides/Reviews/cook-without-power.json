@@ -1,5 +1,5 @@
 {
-  "content": "20c6d4d932190dcd",
+  "content": "4f960227a8e5e1b1",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -375,6 +375,35 @@
         {
           "text": "Step 6, 9, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "20c6d4d932190dcd",
+      "findings": [
+        {
+          "text": "Steps 1-5 and 7-10: missing source, not a shown contradiction. The foodstock, powercut, foodchart, foodpower, outage, outageko, co, cohome, cuts and pan passages are not enclosed, and the enclosed fires text lacks the cited Cooking and Keeping Children Safe passages. The short value quotes cover only some numbers and do not verify the surrounding advice. Supply these passages before treating the steps as verified.",
+          "resolution": "The earlier evidence omitted passages. The review packet now includes the food, outage, stove, fire and carbon monoxide material for these steps. The Ready.gov food and outage pages were checked in an archived copy and compared with Nevada and California emergency guidance. The current Raleigh fire page directly covers grill clearance and keeping children away, so it replaces the unconfirmed fire passages. The original model check did not include these additions."
+        },
+        {
+          "text": "Step 2: for food possibly touched by flood water, the text gives no action and relies on another card, which is an optional shortcut that may be unavailable. A reader may eat contaminated food. State in the step which items to discard and not to eat any item whose safety is uncertain. The cited foodpower flood passage is not enclosed, so verify the exceptions for intact cans against it.",
+          "resolution": "FDA excludes non-waterproof and damaged packages. Steps 1 and 2 now rule out ordinary use after flood exposure and say to discard suspect food. Only intact factory all-metal cans without pull tabs and intact retort pouches can be kept after the separate cleaning procedure. FoodSafety.gov advises discarding when in doubt."
+        },
+        {
+          "text": "Step 4: the grill clearance is given only in feet, while step 3 gives metres and feet. A metric reader may misjudge the distance from walls and railings. Add the metric equivalent, about 3 metres, in both languages.",
+          "resolution": "Raleigh specifies at least ten feet from walls and deck railings. The University of Ottawa gives the corresponding approximate distance of three metres. Step 4 now gives both units in both languages."
+        },
+        {
+          "text": "Step 7: \"Do not do this with a can that flood water may have touched\" does not say what to do instead. It could be read as permission to heat such a can without cleaning or opening it. State explicitly not to heat or eat it by this method, and give the source-supported discard or decontamination action, in both languages. The foodpower passage is not enclosed.",
+          "resolution": "The FDA procedure for flood-exposed packages is separate. Step 7 now forbids heating or eating the contents by the ordinary method and requires disposal unless the package can be cleaned and disinfected by the flood procedure. The ordinary instructions apply only to other safe cans."
+        },
+        {
+          "text": "Step 10: the emergency action for a carbon monoxide alarm or symptoms comes last, after food disposal and cooking advice. Step 3 warns of the gas but gives no escape action, so a reader using a burner may not reach it in time. Move step 10 directly after step 3. Its cited co and cohome passages are not enclosed.",
+          "resolution": "The immediate response is now in step 3 itself. Following Health Canada and NHS guidance, readers move to fresh air, call from outside and stay out on an alarm or suspected poisoning. Step 10 retains the full symptom list and reminder without moving the stove and fire precautions."
         }
       ]
     }

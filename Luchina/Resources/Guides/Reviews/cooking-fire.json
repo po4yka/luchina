@@ -1,5 +1,5 @@
 {
-  "content": "582f0f64d13b23d0",
+  "content": "56eddd7e6619bf42",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -340,6 +340,23 @@
         {
           "text": "Step 1 has a particularly long spoken opening, including hob-specific instructions for deep-fryer users, before the emergency call and branch choices. Health Canada line 113 and Home Office lines 294–296 prioritize getting everyone to safety and calling promptly. Shorten the opening and move conditional escape details to the relevant branches.",
           "resolution": "The first sentences give the immediate warning and escape action. Speech is optional and does not block the buttons. Retain the route precautions from Fire Kills because readers can leave before choosing a branch. The optional control applies only to a pan on the hob without risk or delay. It does not apply to a deep fryer."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "582f0f64d13b23d0",
+      "findings": [
+        {
+          "text": "Step 1: the scope includes a deep fryer, but the warning against moving names only the pan (Russian: \"посуду\"). A reader could try to carry a burning fryer out. Change to \"pan or fryer\" (Russian: \"посуду или фритюрницу\"). The kitchen excerpt supports not moving a pan; the fryer excerpt does not address moving a fryer.",
+          "resolution": "West Sussex covers a burning pan. Upper Macungie Township Fire & Rescue also warns against moving a fryer in use because hot oil can spill and ignite. Both languages now name the fryer explicitly."
+        },
+        {
+          "text": "Step 4: this long terminal step puts the outside actions ahead of the trapped actions, so a person facing a warm door with no other exit must read past irrelevant text before shelter and call instructions. Limit step 4 to the door check and replace its end with choices \"We are outside\" to step 2 and \"No safe exit\" to step 3 (escapeplan and fires excerpts).",
+          "resolution": "The door check now has separate choices for outside and no safe exit. Destinations must be forward, so the check is step 2 and the two existing outcomes are steps 3 and 4. Neither route requires reading the other outcome."
         }
       ]
     }

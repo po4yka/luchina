@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cooktop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "foodstock": {
       "title": "Food",
@@ -73,12 +73,12 @@
     },
     "fires": {
       "title": "Home Fires",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/home-fires",
+      "publisher": "City of Raleigh",
+      "url": "https://raleighnc.gov/fire/services/ready-raleigh-guide-emergency-preparedness/home-fires",
       "region": "US",
-      "published": "2026-12-15",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-05-20",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "foodpower": {
       "title": "Food and Water Safety During Power Outages and Floods",
@@ -133,6 +133,15 @@
       "published": "2026-03-25",
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "grill": {
+      "title": "Grilling Safety Tips on Campus",
+      "publisher": "University of Ottawa, Emergency Management",
+      "url": "https://www.uottawa.ca/about-us/sites/g/files/bhrskd336/files/2024-06/grilling_safety_tips_on_campus.pdf",
+      "region": "CA",
+      "published": "2024-06-22",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -183,6 +192,12 @@
       "unit": "hour",
       "source": "foodchart",
       "quote": "after 4 hours without power"
+    },
+    "grill": {
+      "amount": 3,
+      "unit": "metre",
+      "source": "grill",
+      "quote": "at least 3 metres (10 feet) from building walls"
     }
   },
   "title": {
@@ -200,8 +215,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you can, eat food that needs no cooking and no fridge. Eat factory-made canned food cold only if it needs no fridge and the can was not open or damaged.",
-        "ru": "По возможности ешьте то, что не требует готовки и холодильника. Заводские консервы можно есть холодными, только если им не нужен холодильник, а банка цела и не была открыта."
+        "en": "If you can, eat food that needs no cooking and no fridge. Eat factory-made canned food cold only if it needs no fridge and the can was unopened, undamaged and never touched by flood water.",
+        "ru": "По возможности ешьте то, что не требует готовки и холодильника. Заводские консервы можно есть холодными, только если им не нужен холодильник, а банка цела, не была открыта и не соприкасалась с паводковой водой."
       },
       "support": [
         {
@@ -219,18 +234,6 @@
         {
           "source": "foodchart",
           "passage": "Refrigerated Food and Power Outages"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Throw away food from a swollen, dented, rusty or leaking can, and food with an unusual look or smell. For food that flood water may have touched, use the card “Food after a flood”.",
-        "ru": "Выбросьте еду из вздутой, помятой, ржавой или текущей банки и еду с необычным видом или запахом. Если еды могла коснуться паводковая вода, см. карточку «Еда после наводнения»."
-      },
-      "support": [
-        {
-          "source": "foodstock",
-          "passage": "Food Safety and Sanitation"
         },
         {
           "source": "foodpower",
@@ -240,8 +243,35 @@
     },
     {
       "text": {
-        "en": "Use a grill or camping stove only outdoors, at least {away} metres ({away-feet} feet) from windows, never in a home, vehicle, camper, garage, shed or tent: it gives off carbon monoxide, a poison gas that you cannot see or smell.",
-        "ru": "Грилем, мангалом и туристической горелкой пользуйтесь только на улице, не ближе {away} метров ({away-feet} футов) от окон. Никогда не пользуйтесь ими в доме, машине, автодоме, гараже, сарае или палатке: они выделяют угарный газ, яд без цвета и запаха."
+        "en": "Throw away food from swollen, dented, rusty or leaking cans and food that looks or smells unusual. If flood water may have touched food or its packaging, discard it. The only exceptions are intact factory-sealed all-metal cans without pull tabs and intact shelf-stable retort pouches. Before use, clean and disinfect these as shown on the card “Food after a flood”. If in doubt, throw it away.",
+        "ru": "Выбросьте еду из вздутых, помятых, ржавых или текущих банок и еду с необычным видом или запахом. Выбросьте продукты, если их или упаковки могла коснуться паводковая вода. Исключение — целые заводские цельнометаллические банки без кольца и целые реторт-пакеты для хранения без холодильника. Перед использованием вымойте и обеззаразьте их по карточке «Еда после наводнения». Сомневаетесь в безопасности — выбросьте."
+      },
+      "support": [
+        {
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        },
+        {
+          "source": "foodpower",
+          "passage": "If Flooding Occurs"
+        },
+        {
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        }
+      ],
+      "links": [
+        "food-after-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a grill or camping stove only outdoors, at least {away} metres ({away-feet} feet) from windows. Never use one in a home, vehicle, camper, garage, shed or tent. Carbon monoxide is an invisible, odourless poison. If the carbon monoxide alarm sounds or you suspect poisoning, get everyone into fresh air immediately. Call the emergency number from outside and stay out.",
+        "ru": "Грилем, мангалом и туристической горелкой пользуйтесь только на улице, не ближе {away} метров ({away-feet} футов) от окон. Никогда не пользуйтесь ими в доме, машине, автодоме, гараже, сарае или палатке. Угарный газ ядовит, у него нет цвета и запаха. Если сработал датчик угарного газа или есть подозрение на отравление, сразу выведите всех на свежий воздух. С улицы вызовите экстренную службу и не возвращайтесь."
       },
       "support": [
         {
@@ -263,13 +293,21 @@
         {
           "source": "outageko",
           "passage": "정전 시 가전제품 사용"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
         }
       ]
     },
     {
       "text": {
-        "en": "Put a grill at least {grill-feet} feet from walls and railings, not under a roof edge or branches. Change a gas cartridge outdoors, away from flames, sparks and anything else that can light the gas. If you smell gas, use the card “Gas cylinder leak or fire”.",
-        "ru": "Ставьте гриль или мангал не ближе {grill-feet} футов от стен и перил, не под краем крыши и не под ветками. Газовый баллончик меняйте на улице, вдали от огня, искр и всего, что может поджечь газ. Если пахнет газом, действуйте по карточке «Утечка или пожар у газового баллона»."
+        "en": "Put a grill at least {grill-feet} feet (about {grill} metres) from walls and railings, not under a roof edge or branches. Change a gas cartridge outdoors, away from flames, sparks and anything else that can light the gas. If you smell gas, use the card “Gas cylinder leak or fire”.",
+        "ru": "Ставьте гриль или мангал не ближе {grill-feet} футов (около {grill} метров) от стен и перил, не под краем крыши и не под ветками. Газовый баллончик меняйте на улице, вдали от огня, искр и всего, что может поджечь газ. Если пахнет газом, действуйте по карточке «Утечка или пожар у газового баллона»."
       },
       "support": [
         {
@@ -279,6 +317,10 @@
         {
           "source": "cuts",
           "passage": "Cooking"
+        },
+        {
+          "source": "grill",
+          "passage": "Do’s, barbecue placement relative to building walls"
         }
       ]
     },
@@ -295,10 +337,6 @@
         {
           "source": "fires",
           "passage": "Cooking"
-        },
-        {
-          "source": "fires",
-          "passage": "Keeping Children Safe"
         }
       ]
     },
@@ -327,8 +365,8 @@
     },
     {
       "text": {
-        "en": "Before you heat a can, remove the label, wash it with safe water, disinfect it with {bleach} part bleach to {water} parts water and open it. Do not do this with a can that flood water may have touched.",
-        "ru": "Банку перед нагревом очистите от этикетки, вымойте безопасной водой, обеззаразьте ({bleach} часть отбеливателя на {water} частей воды) и откройте. Банки, которых могла коснуться паводковая вода, так не обрабатывают."
+        "en": "If flood water may have touched a can, do not use this method. Do not heat or eat the contents. Discard the can unless you can clean and disinfect it as shown on the card “Food after a flood”. For a safe can untouched by flood water, remove the label, wash with safe water, disinfect with {bleach} part bleach to {water} parts water and open before heating.",
+        "ru": "Если банки могла коснуться паводковая вода, не применяйте этот способ. Не грейте и не ешьте содержимое. Выбросьте банку, если её нельзя очистить и обеззаразить по карточке «Еда после наводнения». Если банка цела и паводковая вода её не касалась, снимите этикетку, вымойте банку безопасной водой, обеззаразьте ({bleach} часть отбеливателя на {water} частей воды) и откройте перед нагревом."
       },
       "support": [
         {
@@ -338,7 +376,14 @@
         {
           "source": "foodpower",
           "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
+        },
+        {
+          "source": "foodpower",
+          "passage": "If Flooding Occurs"
         }
+      ],
+      "links": [
+        "food-after-flood"
       ]
     },
     {

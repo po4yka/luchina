@@ -1,5 +1,5 @@
 {
-  "content": "d5566c886ef0d21c",
+  "content": "656ef639082ce42c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -8,6 +8,43 @@
       "date": "2026-12-29",
       "content": "d5566c886ef0d21c",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d5566c886ef0d21c",
+      "findings": [
+        {
+          "text": "Step 1 (RU): 'Провод на горящей машине?' does not say it is a power line. It can be read as the car's own wiring, leading to the wrong exit method, or the electrocution risk can be missed. Say 'Оборванный провод линии электропередачи на горящей машине?'.",
+          "resolution": "The Russian text now specifies a power line. It distinguishes this hazard from vehicle wiring in step 3."
+        },
+        {
+          "text": "Step 1 (EN and RU): the first step opens with the rare power-line case and its jumping technique before the ordinary stop, engine off and get out actions. This can delay escape, especially when read aloud. Lead with getting out, with a brief power-line exception that is clearly flagged, or branch to a separate step.",
+          "resolution": "The first instruction now covers stopping, switching off and the exception for live lines. The separate paragraph gives the exit procedure for a burning car in contact with a line."
+        },
+        {
+          "text": "Step 1, cited source line: its excerpt is not supplied, so the jump, feet-together landing and shuffle instructions cannot be verified. This is a missing source, not a contradiction. Supply the BC Hydro passage and check the wording against it, including how far to move and how others should exit.",
+          "resolution": "Checked BC Hydro, If your vehicle contacts a power pole. The text covers each occupant, simultaneous contact, feet together and the minimum shuffle distance. Step 2 requires more distance because of fire."
+        },
+        {
+          "text": "Steps 1–2, power-line path: nothing tells rescuers and bystanders not to approach or touch the energized car, or to keep clear of the line while moving away. 'Move everyone' and reporting people inside could draw someone into an electrocution hazard. Add an explicit stay-away warning, supported by the line source.",
+          "resolution": "Steps 1 and 2 now warn bystanders to keep away from the vehicle and fallen line. BC Hydro, If you witness a vehicle contact a power pole."
+        },
+        {
+          "text": "Step 2, power-line path (EN and RU): the emergency call does not include reporting the fallen power line, so responders may arrive unaware of it and the power may not be cut promptly. The linked guide is optional. Say to report the line.",
+          "resolution": "Step 2 adds the location and fallen line to the report. BC Hydro requires an emergency call for a downed line."
+        },
+        {
+          "text": "Step 3 (EN and RU), source uscar L140: the warning not to open the bonnet or boot comes only after evacuation and the emergency call. A driver seeing smoke may already have opened it and fed the fire. Move the warning into step 1.",
+          "resolution": "Step 1 now includes the USFA warning about the bonnet and boot."
+        },
+        {
+          "text": "Sources for steps 2–3: the burnaby, ge and hvb excerpts are not supplied, and the supplied Zorra 'road' excerpt is not among the document's cited sources. The electric or hybrid and exposed-wiring advice is therefore unverified (missing source). Supply the cited passages and align the evidence list.",
+          "resolution": "The metric distance now cites the supplied Zorra passage. Checked the Georgia emergency call guidance and NHTSA high-voltage precautions separately. Tell responders the vehicle type and avoid the cables. No procedure for trained responders is given."
+        }
+      ]
     }
   ],
   "decision": null

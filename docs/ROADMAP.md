@@ -358,16 +358,16 @@ Count each step once across languages. The table counts stored design rows, incl
 
 #### Additional gallery studies
 
-These 280 studies refer to 59 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the first 145 studies. A guide can also have models in that earlier set.
+These 279 studies refer to 59 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the first 145 studies. A guide can also have models in that earlier set.
 
 | Group | Guides with studies | Linked models | Available in the gallery | Of these, in Safety examples |
 | --- | ---: | ---: | ---: | ---: |
-| At home and at camp, roads and water supply | 26 | 98 | 97 | 4 |
+| At home and at camp, roads and water supply | 26 | 97 | 97 | 4 |
 | Snow, water and other outdoor hazards | 13 | 92 | 92 | 4 |
 | Care, search, protection and personal safety | 20 | 90 | 90 | 7 |
-| Total | 59 | 280 | 279 | 15 |
+| Total | 59 | 279 | 279 | 15 |
 
-The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) has 94 entries. The gallery shows 93. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
+The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 93 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
 
 The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers all 18 guides and 88 steps. There are 23 models for 20 steps across 12 guides. The other 68 steps keep the text first. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 

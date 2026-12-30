@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "smoke.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "air": {
       "title": "Wildfires and Indoor Air Quality (IAQ)",
@@ -14,7 +14,7 @@
       "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
       "region": "US",
       "published": "2026-12-17",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "US public domain"
     },
     "clean": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
       "region": "GB",
       "published": "2024-01-30",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "smoke": {
@@ -125,8 +125,8 @@
   "steps": [
     {
       "text": {
-        "en": "If fire threatens or you are told to leave, evacuate by a safe route now. If trapped, take cover and call the emergency number. Give your location. In a safe building, leave lights on for rescuers if possible. With smoke alone, shut windows and doors. Move to cleaner, cooler air if too hot or smoky. Monitor alerts and nearby fires. Call the emergency number for severe breathing trouble or if a child struggles to breathe.",
-        "ru": "При угрозе огня или указании об эвакуации сразу уходите безопасным путём. Если путь отрезан, укройтесь и вызовите экстренную службу. Назовите место. В безопасном здании по возможности оставьте свет для спасателей. Если снаружи только дым, закройте окна и двери. Если жарко или дымно, перейдите в прохладное место с более чистым воздухом. Следите за оповещениями и пожарами поблизости. При тяжёлой одышке или если ребёнку трудно дышать, вызывайте скорую."
+        "en": "Severe breathing trouble or a child struggling to breathe? Call the emergency number now. If fire threatens or you are told to leave, evacuate by a safe route now. Trapped? Take cover and call. Give your location. In a safe building, leave lights on if possible. For smoke alone, close windows and doors. Move to cleaner, cooler air if hot or smoky. Monitor alerts.",
+        "ru": "Сильная одышка или ребёнку трудно дышать? Сразу вызывайте скорую. При угрозе огня или указании об эвакуации немедленно уходите безопасным путём. Выход отрезан? Укройтесь и вызовите спасателей. Назовите место. В безопасном здании по возможности оставьте свет включённым. Если снаружи только дым, закройте окна и двери. Если жарко или дымно, перейдите в прохладное место с более чистым воздухом. Следите за оповещениями."
       },
       "support": [
         {
@@ -226,6 +226,13 @@
             "ru": "Стало плохо"
           },
           "step": 3
+        },
+        {
+          "label": {
+            "en": "Reduce indoor smoke",
+            "ru": "Уменьшить дым в доме"
+          },
+          "step": 6
         },
         {
           "label": {
