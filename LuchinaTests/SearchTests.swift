@@ -178,11 +178,13 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             let name = try #require(words.names)
             let urgent = ["botulism", "wild-food"].contains(id)
             let examples = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text) ?? []
-            let aliases = words.aliases?.split(separator: "|").map(String.init) ?? []
+            let aliases = words.exact ?? []
             for query in [name] + aliases + examples {
                 let text = "  \(query.uppercased())?"
                 #expect(all.find(text).first?.id == id, "\(language) \(query)")
                 #expect(all.near(text).first?.guide.id == id)
+                #expect(all.subjects(text).first?.guide.id == id)
+                #expect(hidden.subjects(text).isEmpty)
                 #expect(hidden.find(text).map(\.id) == (urgent ? [SearchTerms.call] : []))
                 #expect(worldwide.find(text).isEmpty)
                 if urgent {

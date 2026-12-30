@@ -8,8 +8,6 @@ struct SearchTerms {
         let terms: String?
         /// Complete queries only. A word such as "ice" must not select "ice storm".
         let exact: [String]?
-        /// Complete alternative questions, separated by a vertical bar.
-        let aliases: String?
     }
 
     static let call = "emergency-call"
@@ -49,7 +47,7 @@ struct GuideSearch: Sendable {
     private let exact: [String: String]
     // Verbs such as "hit" and common nouns such as "current" also describe assault or electrical injury.
     // Index the hazard names and complete phrases for these guides, without isolated words from the steps.
-    private static let phraseSubjects: Set<String> = ["lightning-strike", "swept-away"]
+    private static let phraseSubjects: Set<String> = ["lightning-strike", "swept-away", "botulism", "wild-food", "food-plan"]
 
     private static func key(_ text: String) -> String {
         text.lowercased().replacingOccurrences(of: "ё", with: "е")
@@ -63,59 +61,32 @@ struct GuideSearch: Sendable {
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
-    private let exactTopics: [String: String]
-
-    private static func normalized(_ text: String) -> String {
-        text.lowercased().replacingOccurrences(of: "ё", with: "е")
-            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
-    }
-
-    /// Only a complete, unambiguous topic may supersede the ranked results.
-    /// A longer query can describe another emergency, even if it starts with this topic.
-    private static func topics(_ languages: [AppLanguage]) -> [String: String] {
-        var matches = [String: Set<String>]()
-        for id in FoodGuideSection.allIDs {
-            for language in languages {
-                guard let words = SearchTerms.bundled[id]?[language.rawValue] else { continue }
-                let aliases = words.aliases?.split(separator: "|").map(String.init) ?? []
-                let examples = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text) ?? []
-                for name in [words.names].compactMap({ $0 }) + aliases + examples {
-                    let key = normalized(name)
-                    if !key.isEmpty { matches[key, default: []].insert(id) }
-                }
-            }
-        }
-        return matches.compactMapValues { $0.count == 1 ? $0.first : nil }
-    }
-
-    private func aliased(_ text: String) -> [Guide]? {
-        guard let id = exactTopics[Self.normalized(text)] else { return nil }
-        let target = hidden.contains(id) ? SearchTerms.call : id
-        return [guides[target]].compactMap { $0 }
-    }
 
     init(_ app: AppLocale, library: GuideLibrary = .bundled) {
         let guides = Guide.catalog(app, library: library)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
-        var aliases: [String: String] = [:]
+        // One word of a complete phrase can refer to a different emergency.
+        // A drooping face can indicate a stroke. The Russian word for menu resembles a pronoun.
+        var aliases: [String: Set<String>] = [:]
         for (id, entries) in SearchTerms.bundled {
+            let food = FoodGuideSection.allIDs.contains(id)
             for language in languages {
-                for query in entries[language.rawValue]?.exact ?? [] {
-                    aliases[Self.key(query)] = id
+                let words = entries[language.rawValue]
+                var queries = words?.exact ?? []
+                if food, let name = words?.names { queries.append(name) }
+                if food || Self.phraseSubjects.contains(id) {
+                    let phrases = GuidePhrases.bundled[language.rawValue]?[id] ?? []
+                    queries.append(contentsOf: phrases.map(\.text))
                 }
+                for query in queries { aliases[Self.key(query), default: []].insert(id) }
             }
         }
-        for id in Self.phraseSubjects {
-            for language in languages {
-                for phrase in GuidePhrases.bundled[language.rawValue]?[id] ?? [] {
-                    aliases[Self.key(phrase.text)] = id
-                }
-            }
+        for guide in guides where FoodGuideSection.allIDs.contains(guide.id) {
+            aliases[Self.key(guide.title), default: []].insert(guide.id)
         }
-        exact = aliases
+        exact = aliases.compactMapValues { $0.count == 1 ? $0.first : nil }
         let shown = Set(guides.map(\.id))
-        exactTopics = Self.topics(languages)
         language = app.language.rawValue
         phrases = GuidePhrases.indexes[language]
         hidden = Set(SearchTerms.urgent.map(\.id)).subtracting(shown)
@@ -144,7 +115,7 @@ struct GuideSearch: Sendable {
                                names: isCall ? names + " " + guide.keywords : names,
                                terms: isCall ? SearchTerms.urgent.map { SearchTerms.join($0.id, languages, \.names) + " " + terms($0) }.joined(separator: " ")
                                    : guide.keywords + " " + SearchTerms.join(guide.id, languages, \.terms),
-                               text: ([guide.scope ?? ""] + guide.steps.map(\.text)).joined(separator: " "),
+                               text: FoodGuideSection.allIDs.contains(guide.id) ? "" : ([guide.scope ?? ""] + guide.steps.map(\.text)).joined(separator: " "),
                                urgent: guide.urgency == .immediate, general: isCall)
         })
     }
@@ -171,9 +142,6 @@ struct GuideSearch: Sendable {
             guard let guide = exactGuide(id) else { return [] }
             return [Near(guide: guide, isDanger: guide.urgency == .immediate, score: 1)]
         }
-        if let matches = aliased(text) {
-            return matches.map { Near(guide: $0, isDanger: $0.urgency == .immediate, score: 1) }
-        }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
         // As in `find`: the call takes the place of a hidden urgent guide, and without a number a similar guide can be wrong.
@@ -189,9 +157,6 @@ struct GuideSearch: Sendable {
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
     func isNearDanger(_ text: String) -> Bool {
         if let id = exact[Self.key(text)] { return hidden.contains(id) || guides[id]?.urgency == .immediate }
-        if let id = exactTopics[Self.normalized(text)] {
-            return hidden.contains(id) || guides[id]?.urgency == .immediate
-        }
         return phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false
     }
 
@@ -199,9 +164,6 @@ struct GuideSearch: Sendable {
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
         if let id = exact[Self.key(text)] {
             return guides[id]?.urgency == .immediate ? guides[id] : guides[SearchTerms.call]
-        }
-        if let matches = aliased(text) {
-            return matches.first { $0.urgency == .immediate } ?? guides[SearchTerms.call]
         }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
@@ -214,7 +176,6 @@ struct GuideSearch: Sendable {
 
     func find(_ text: String) -> [Guide] {
         if let id = exact[Self.key(text)] { return [exactGuide(id)].compactMap(\.self) }
-        if let matches = aliased(text) { return matches }
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
