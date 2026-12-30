@@ -1,0 +1,35 @@
+{
+  "content": "bbef04c6590db235",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ee15ccdca47542f",
+      "findings": [
+        {
+          "text": "The Russian text assumed a known destination. Location clues and prevention of return were missing.",
+          "resolution": "The first two steps now allow an unknown destination and use landmarks and a private explanation of the danger, including being kept from returning."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bbef04c6590db235",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-3.5-flash",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bbef04c6590db235",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,21 +1,21 @@
 {
   "format": 1,
   "id": "kidnapped",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "person.fill.xmark",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
     "bka": {
-      "title": "Prevention and Coping Strategies: Kidnapping, Hostage Taking, Extortion, Attacks",
-      "publisher": "German Federal Criminal Police Office (BKA) and EuNAT, published by the UK National Crime Agency",
+      "title": "Prevention and coping strategies: kidnapping, hostage-taking, extortion, attacks",
+      "publisher": "German Federal Criminal Police Office, published by the UK National Crime Agency",
       "url": "https://www.nationalcrimeagency.gov.uk/who-we-are/publications/113-prevention-and-coping-strategies-kidnapping-hostage-taking-extortion-attacks/file",
       "region": "DE",
       "published": "2017-06-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "ssu": {
@@ -24,35 +24,8 @@
       "url": "https://ssu.gov.ua/en/yak-diiaty-yakshcho-vas-zakhopyly-zaruchnykom",
       "region": "UA",
       "published": "2026-12-28",
-      "checked": "2026-12-28",
+      "checked": "2026-12-29",
       "license": "CC BY 4.0. Facts only, in our own words."
-    },
-    "fairfax": {
-      "title": "Hostage Survival, Attachment 2 to SOP 106",
-      "publisher": "Fairfax County Sheriff's Office",
-      "url": "https://www.fairfaxcounty.gov/sheriff/sites/sheriff/files/Assets/Documents/SOP%20106%20Att.%202%2C%20Hostage%20Survival.pdf",
-      "region": "US",
-      "published": "2013-12-17",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "osac": {
-      "title": "Security Awareness Overseas: An Overview",
-      "publisher": "US Department of State, Overseas Security Advisory Council",
-      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-S-PURL-LPS35931/pdf/GOVPUB-S-PURL-LPS35931.pdf",
-      "region": "US",
-      "published": "1994-11-01",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
-    "fcdo": {
-      "title": "Kidnappings or hostages abroad",
-      "publisher": "UK Foreign, Commonwealth & Development Office",
-      "url": "https://www.gov.uk/guidance/kidnappings-or-hostages-abroad",
-      "region": "GB",
-      "published": "2024-05-20",
-      "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "stanford": {
       "title": "Hostage Situation",
@@ -60,7 +33,7 @@
       "url": "https://cardinalready.stanford.edu/emergency/hostage-situation",
       "region": "US",
       "published": "2026-12-18",
-      "checked": "2026-12-28",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "govuk": {
@@ -69,7 +42,34 @@
       "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
       "region": "GB",
       "published": "2026-11-25",
-      "checked": "2026-12-28",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fairfax": {
+      "title": "Hostage Survival, Attachment 2 to SOP 106",
+      "publisher": "Fairfax County Sheriff's Office",
+      "url": "https://www.fairfaxcounty.gov/sheriff/sites/sheriff/files/assets/documents/sop%20106%20att.%202%2C%20hostage%20survival.pdf",
+      "region": "US",
+      "published": "2013-12-17",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "canhotline": {
+      "title": "Safety planning",
+      "publisher": "Canadian Human Trafficking Hotline",
+      "url": "https://canadianhumantraffickinghotline.ca/safety-planning/",
+      "region": "CA",
+      "published": "2025-12-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsassault": {
+      "title": "Help after rape and sexual assault",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+      "region": "GB",
+      "published": "2024-11-06",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
@@ -79,67 +79,23 @@
     "ru": "Похищение, захват в заложники"
   },
   "scope": {
-    "en": "For a person whom kidnappers or hostage-takers hold by force.",
-    "ru": "Для человека, которого похитили или взяли в заложники."
+    "en": "For someone already under the control of kidnappers or hostage takers.",
+    "ru": "Для человека, который уже во власти похитителей или захватчиков."
   },
   "terms": {
-    "en": "kidnapped abducted hostage captive captivity held",
-    "ru": "похитили похищение похищен заложник заложники плен удерживают"
+    "en": "kidnapped abducted hostage captive captivity held tied van",
+    "ru": "похитили похищение похищен заложник заложники плен удерживают связали фургон"
   },
   "steps": [
     {
       "text": {
-        "en": "The start of a kidnapping is one of the most dangerous times, because the kidnappers are tense. Try to stay calm. Do what they say. Do not argue or make noise, do not move suddenly and do not look them in the eye.",
-        "ru": "Начало захвата — один из самых опасных моментов: похитители напряжены. Постарайтесь сохранять спокойствие. Делайте, что они говорят. Не спорьте, не шумите, не делайте резких движений и не смотрите им в глаза."
+        "en": "Stay as calm as you can. Avoid sudden movements, noise, arguments and direct eye contact. Do not resist or try to disarm anyone. Follow instructions. Ask before moving and wait until you have permission.",
+        "ru": "Постарайтесь сохранять спокойствие. Избегайте резких движений, шума и споров. Не смотрите в глаза нападающим. Не сопротивляйтесь и не пытайтесь никого обезоружить. Выполняйте указания. Перед движением спросите разрешения и дождитесь согласия."
       },
       "support": [
         {
           "source": "bka",
-          "passage": "The taking (page 28)"
-        },
-        {
-          "source": "ssu",
-          "passage": "Rules of conduct for hostages"
-        },
-        {
-          "source": "fairfax",
-          "passage": "Expectations During a Hostage Taking Incident"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not fight. Try to escape only if you are certain that you will succeed and you know how to reach a safe place. If an attempt fails, the kidnappers can punish you, hold you in worse conditions or hurt other hostages.",
-        "ru": "Не сопротивляйтесь. Бежать можно, только если вы уверены, что побег удастся, и знаете, как добраться до безопасного места. Если попытка сорвётся, похитители могут наказать вас, держать в худших условиях или причинить вред другим заложникам."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "The taking (page 28); If a group is taken (page 32); Release, rescue or escape (page 34)"
-        },
-        {
-          "source": "ssu",
-          "passage": "Rules of conduct for hostages"
-        },
-        {
-          "source": "fairfax",
-          "passage": "Actions and Emergency Plans During a Rescue Attempt"
-        },
-        {
-          "source": "osac",
-          "passage": "Avoidance of Capture or Escape"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Before you move, ask and wait for permission, even to pick up your child. Keep children close to you if there is no safer place for them. If you need medical help, say so as early as possible, calmly and briefly.",
-        "ru": "Прежде чем двигаться, спросите и дождитесь разрешения, даже чтобы взять ребёнка на руки. Держите детей рядом с собой, если для них нет места безопаснее. Если нужна медицинская помощь, скажите об этом как можно раньше, спокойно и коротко."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "The taking (page 28); Keeping physically and mentally fit (page 31)"
+          "passage": "The taking, p. 28"
         },
         {
           "source": "ssu",
@@ -149,65 +105,17 @@
     },
     {
       "text": {
-        "en": "Answer calmly and neutrally. Do not say anything that the kidnappers can check and find false. Do not accuse or threaten them, and do not talk about politics or religion. Do not show that you recognize them or know where you are. You can talk about your family or hobbies, so that they see you as a person.",
-        "ru": "Отвечайте спокойно и нейтрально. Не говорите ничего, что похитители могут проверить и опровергнуть. Не обвиняйте их, не угрожайте, не говорите о политике и религии. Не показывайте, что узнали их или знаете, где находитесь. Можно говорить о семье или увлечениях, чтобы в вас видели человека."
+        "en": "Phone sounds or the operator’s voice may give you away. Only if safe, call emergency services, report the hostage situation and location if you can and keep the line open while safe. Listen and respond as directed if safe. Local procedures vary. Silence alone may not bring help.",
+        "ru": "Звуки телефона или голос оператора могут вас выдать. Только если безопасно, позвоните в экстренную службу, по возможности скажите о захвате заложников, назовите место и оставайтесь на линии, пока это безопасно. Слушайте и отвечайте, как просит оператор, если можете без риска. Правила зависят от места. На молчаливый звонок помощь может не приехать."
       },
       "support": [
         {
           "source": "bka",
-          "passage": "Dealing with the offenders (page 29); Your role as a witness (page 33)"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not negotiate. Other people will do this. Do not make promises. If it is allowed, ask to speak to your family. If they let you call, speak briefly and say what the kidnappers tell you, even if it is a lie. If they film you or take photos, you can cooperate.",
-        "ru": "Не ведите переговоры: этим займутся другие. Ничего не обещайте. Если это разрешают, попросите поговорить с семьёй. Если вам дают позвонить, говорите коротко и повторяйте то, что велят похитители, даже если это неправда. Если вас снимают на видео или фото, можно согласиться."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "The negotiations (page 30)"
-        },
-        {
-          "source": "ssu",
-          "passage": "Rules of conduct for hostages"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Captivity can last for days or weeks. Eat, drink and sleep regularly. Exercise your body and mind, and keep a daily routine. Ask for small things, such as a book or a pen and paper. Be patient.",
-        "ru": "Вас могут удерживать несколько дней или недель. Регулярно ешьте, пейте и спите. Делайте упражнения, занимайте ум, соблюдайте распорядок дня. Просите мелочи, например книгу или ручку с бумагой. Наберитесь терпения."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "Keeping physically and mentally fit (page 31)"
-        },
-        {
-          "source": "ssu",
-          "passage": "Rules of conduct for hostages"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Without showing it, remember voices, names, clothes, vehicles, sounds and details of the place. If you can contact people outside, tell them where you are only if this does not put you in danger. If you can do it without danger, call the emergency number and leave the line open. If you cannot speak, listen to the operator and, if you can, answer in the way that the operator asks. Do not rely on a silent call.",
-        "ru": "Незаметно запоминайте голоса, имена, одежду, машины, звуки и приметы места. Если есть связь с людьми снаружи, сообщайте, где вы, только если это не опасно для вас. Если можете и это не опасно для вас, позвоните в экстренную службу и не завершайте вызов. Если говорить нельзя, слушайте оператора и, если можете, отвечайте так, как он просит. Не рассчитывайте на молчаливый звонок."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "Your role as a witness (page 33)"
-        },
-        {
-          "source": "ssu",
-          "passage": "Rules of conduct for hostages"
+          "passage": "Your role as a witness, p. 33"
         },
         {
           "source": "stanford",
-          "passage": "If you are taken hostage: Stay safe and observant"
+          "passage": "If you are taken hostage"
         },
         {
           "source": "govuk",
@@ -217,85 +125,185 @@
     },
     {
       "text": {
-        "en": "If you are in a group of hostages, stay with it and do not attract attention. If one person breaks the rules, all can suffer. Help each other to stay calm. If the kidnappers want to release only you, do not refuse.",
-        "ru": "Если вы в группе заложников, не отделяйтесь и не привлекайте внимания. Если правила нарушит один, могут пострадать все. Помогайте друг другу сохранять спокойствие. Если похитители хотят отпустить только вас, не отказывайтесь."
+        "en": "If safe and permitted, stay low, away from doors and windows. Before moving, ask permission and wait, even to pick up a child. Keep children close unless there is a safer place for them. If you need medical care, ask calmly and briefly as early as possible.",
+        "ru": "Если безопасно и разрешено, держитесь ниже, подальше от дверей и окон. Перед движением спросите разрешения и дождитесь его, даже чтобы взять ребёнка на руки. Если нет места безопаснее, держите детей рядом. Если нужна медицинская помощь, попросите её как можно раньше, спокойно и коротко."
       },
       "support": [
         {
           "source": "bka",
-          "passage": "If a group is taken (page 32)"
+          "passage": "The taking, p. 28"
+        },
+        {
+          "source": "ssu",
+          "passage": "Rules of conduct for hostages"
+        },
+        {
+          "source": "bka",
+          "passage": "Keeping physically and mentally fit, p. 31"
+        },
+        {
+          "source": "stanford",
+          "passage": "If you are taken hostage"
         }
       ]
     },
     {
       "text": {
-        "en": "If armed officers come to free you, this moment is also dangerous. Expect sudden darkness, loud noise and shots. Drop to the floor face down, keep your hands where the officers can see them and do not move until they tell you to. If you can choose a place before this, stay away from doors and windows.",
-        "ru": "Если вас освобождает спецназ, этот момент тоже опасен. Будьте готовы к внезапной темноте, громкому шуму и стрельбе. Сразу лягте на пол лицом вниз, держите руки на виду и не двигайтесь, пока вам не прикажут. Если до этого можно выбрать место, держитесь подальше от дверей и окон."
+        "en": "Do not resist forced movement. Protect your life. An escape attempt can endanger others too. Do not attempt escape unless you are sure you can succeed and reach safety. Failure may lead to punishment.",
+        "ru": "Не сопротивляйтесь, если вас перемещают. Берегите свою жизнь. Попытка побега опасна и для других. Не пытайтесь бежать, если нет уверенности и в успехе побега, и в том, что доберётесь до безопасного места. За неудачу могут наказать."
       },
       "support": [
+        {
+          "source": "bka",
+          "passage": "Release, rescue or escape, p. 34"
+        },
+        {
+          "source": "bka",
+          "passage": "Group of hostages, p. 32"
+        },
+        {
+          "source": "ssu",
+          "passage": "Rules of conduct for hostages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In ordinary conversation, answer calmly. Avoid accusations, claims they can disprove, politics and religion. Do not show that you recognise the captors or the place. Ordinary topics such as hobbies may help them see you as a person.",
+        "ru": "В обычном разговоре отвечайте спокойно. Избегайте обвинений, утверждений, которые легко опровергнуть, политики и религии. Не показывайте, что узнали похитителей или место. Разговор об увлечениях может помочь им увидеть в вас человека."
+      },
+      "support": [
+        {
+          "source": "bka",
+          "passage": "Dealing with the offenders, p. 29"
+        },
+        {
+          "source": "bka",
+          "passage": "Your role as a witness, p. 33"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave negotiations to others. Make no promises. If allowed and safe, ask to speak to someone you trust. During a supervised call or recording, follow instructions even if forced to say something untrue. This is not your fault.",
+        "ru": "Оставьте переговоры другим. Ничего не обещайте. С разрешения и если безопасно, попросите поговорить с тем, кому доверяете. При звонке под надзором или при съёмке следуйте указаниям, даже если вас заставляют говорить неправду. Вашей вины в этом нет."
+      },
+      "support": [
+        {
+          "source": "bka",
+          "passage": "The negotiations, p. 30"
+        },
+        {
+          "source": "ssu",
+          "passage": "Rules of conduct for hostages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Without drawing attention, remember voices, names, clothing, vehicles, weapons, sounds and features of the place. Do not put yourself at risk to collect or send information.",
+        "ru": "Не привлекая внимания, запоминайте голоса, имена, одежду, транспорт, оружие, звуки и приметы места. Не рискуйте ради сбора или передачи сведений."
+      },
+      "support": [
+        {
+          "source": "bka",
+          "passage": "Your role as a witness, p. 33"
+        },
+        {
+          "source": "ssu",
+          "passage": "Rules of conduct for hostages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During prolonged captivity, try to eat, drink and sleep regularly. Keep a routine and keep your mind active. Exercise only as safety, your strength and space permit.",
+        "ru": "При долгом удержании старайтесь регулярно есть, пить и спать. Соблюдайте распорядок, занимайте ум. Делайте упражнения, только если это безопасно и хватает сил и места."
+      },
+      "support": [
+        {
+          "source": "bka",
+          "passage": "Keeping physically and mentally fit, p. 31"
+        },
+        {
+          "source": "ssu",
+          "passage": "Rules of conduct for hostages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the group if allowed. Do not resist separation. Avoid drawing attention. Help each other stay calm. If the captors offer to release only you, accept.",
+        "ru": "Если разрешают, оставайтесь с группой. Не сопротивляйтесь, если вас разделяют. Не привлекайте внимания. Помогайте друг другу сохранять спокойствие. Если предлагают освободить только вас, соглашайтесь."
+      },
+      "support": [
+        {
+          "source": "bka",
+          "passage": "Group of hostages, p. 32"
+        },
+        {
+          "source": "ssu",
+          "passage": "Rules of conduct for hostages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When officers start a rescue, follow their commands. Avoid sudden movements. Unless told otherwise, get down on the floor, keep your hands visible and stay still. Do not try to help officers, run or go to doors or windows on your own.",
+        "ru": "Когда сотрудники начинают операцию по освобождению, выполняйте их команды. Избегайте резких движений. Если не приказали иначе, лягте на пол, держите руки на виду и не двигайтесь. Не пытайтесь помогать сотрудникам. Без команды не бегите и не подходите к дверям и окнам."
+      },
+      "support": [
+        {
+          "source": "bka",
+          "passage": "Release, rescue or escape, p. 34"
+        },
         {
           "source": "ssu",
           "passage": "During a hostage rescue"
         },
         {
           "source": "fairfax",
-          "passage": "Expectations During a Hostage Taking Incident; Actions and Emergency Plans During a Rescue Attempt"
+          "passage": "Actions and Emergency Plans During a Rescue Attempt, p. 3"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not run to the officers or away from them, and do not try to help them. Do exactly what they say. At first, they may take you for a kidnapper, search you, tie your hands or treat you roughly.",
-        "ru": "Не бегите ни к спецназу, ни от него и не пытайтесь ему помогать. Точно выполняйте его указания. Сначала вас могут принять за похитителя, обыскать, связать вам руки или обойтись с вами грубо."
+        "en": "If the captors release you, stay calm and follow instructions. Get to safety. Call emergency services as soon as safe if anyone is still held, there is danger or you need urgent care. Contact police promptly.",
+        "ru": "Если похитители вас отпускают, сохраняйте спокойствие и следуйте указаниям. Доберитесь до безопасного места. Если ещё есть заложники, сохраняется опасность или нужна срочная медицинская помощь, при первой безопасной возможности вызовите экстренные службы. Скорее свяжитесь с полицией."
       },
       "support": [
         {
           "source": "bka",
-          "passage": "Release, rescue or escape (page 34)"
+          "passage": "Release, rescue or escape, p. 34"
         },
         {
-          "source": "osac",
-          "passage": "Rescue: follow instructions, search and rough treatment"
+          "source": "bka",
+          "passage": "When you are free, p. 35"
         },
         {
-          "source": "ssu",
-          "passage": "During a hostage rescue"
+          "source": "stanford",
+          "passage": "If you see or hear a hostage situation and Tell the dispatcher"
         },
         {
-          "source": "fairfax",
-          "passage": "Actions and Emergency Plans During a Rescue Attempt"
+          "source": "canhotline",
+          "passage": "Planning for danger, leaving and staying safer afterwards"
         }
       ]
     },
     {
       "text": {
-        "en": "If the kidnappers release you, this moment is also dangerous, because they are tense. Stay calm and follow the instructions of the kidnappers or the police exactly. When you are free, go to a safe place, such as a hospital, an airport or a large hotel. Contact the police, your embassy or your family as soon as possible.",
-        "ru": "Если похитители вас отпускают, этот момент тоже опасен: они напряжены. Сохраняйте спокойствие и точно выполняйте указания похитителей или полиции. Когда окажетесь на свободе, идите в безопасное место, например в больницу, аэропорт или крупную гостиницу. Как можно скорее свяжитесь с полицией, посольством или семьёй."
+        "en": "After release, get medical help promptly for injuries or sexual assault, even if unsure about reporting. If possible, avoid washing or changing before an examination. Still get help if you already did. Never delay care. Keep belongings and ask how to preserve them.",
+        "ru": "После освобождения при травмах или сексуальном насилии сразу обратитесь за медицинской помощью, даже если ещё не решили, заявлять ли о насилии. По возможности не мойтесь и не переодевайтесь до осмотра. Если уже сделали это, всё равно обратитесь за помощью. Не откладывайте лечение. Спросите, как сохранить вещи."
       },
       "support": [
         {
           "source": "bka",
-          "passage": "Release, rescue or escape (page 34); When you are free (page 35)"
+          "passage": "When you are free, p. 35"
         },
         {
-          "source": "osac",
-          "passage": "Voluntary release: tension and precise instructions"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "After release, ask for a medical check if you need it. As soon as possible, pack the clothes and things that you had with you and give them to the police as evidence. Tell the police all that you remember. Ask the police before you speak to journalists. You and your family may also need support later. Ask for it.",
-        "ru": "После освобождения при необходимости попросите о медицинском осмотре. Как можно скорее упакуйте одежду и вещи, которые были с вами, и отдайте их полиции как улики. Расскажите полиции всё, что запомнили. Прежде чем говорить с журналистами, согласуйте это с полицией. Позже вам и вашей семье тоже может понадобиться поддержка. Не стесняйтесь за ней обратиться."
-      },
-      "support": [
-        {
-          "source": "bka",
-          "passage": "When you are free (page 35)"
-        },
-        {
-          "source": "fcdo",
-          "passage": "What the FCDO can do"
+          "source": "nhsassault",
+          "passage": "Where to get help and sexual assault referral centres"
         }
       ]
     }
