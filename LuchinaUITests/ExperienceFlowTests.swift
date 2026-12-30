@@ -201,7 +201,14 @@ final class ExperienceFlowTests: XCTestCase {
             XCTAssertTrue(app.reach(any("outage.unknown")), locale)
             XCTAssertFalse(any("outage.save").exists)
             capture("Outage-" + locale)
-            XCTAssertTrue(app.reach(any("outage.reserve")), locale)
+            // A full swipe can move the field from below the tab bar to behind the navigation bar.
+            let reserve = app.textFields["outage.reserve"]
+            for _ in 0 ..< 12 {
+                if reserve.exists, reserve.isHittable, reserve.frame.midY < app.frame.height * 0.8 { break }
+                app.dragUp()
+            }
+            XCTAssertTrue(reserve.exists && reserve.isHittable, locale)
+            XCTAssertFalse(reserve.label.isEmpty, locale)
             capture("Reserve-" + locale)
             app.terminate()
         }
