@@ -33,6 +33,7 @@ private struct PowerPlanner: View {
 
 private struct PowerSheet: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State var plan: StoredPowerPlan
     let session: Session?
     @State private var failed = false
@@ -68,6 +69,7 @@ private struct PowerSheet: View {
                 field("Capacity (Wh)", $plan.capacity)
                 field("Charge (%)", $plan.charge)
                 field("Reserve (% of full capacity)", $plan.reserve)
+                    .accessibilityIdentifier("outage.reserve")
                 field("Continuous limit (W)", $plan.rated)
                 field("Peak limit (W)", $plan.surge)
                 field("Minimum efficiency (%)", $plan.lower)
@@ -118,14 +120,18 @@ private struct PowerSheet: View {
 
     private func field(_ title: String.LocalizationValue, _ text: Binding<String>) -> some View {
         let name = label(title)
-        return LabeledContent {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout())
+        return layout {
+            Text(name)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityHidden(true)
             TextField("", text: text, prompt: Text("—"))
                 .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
-                .frame(minWidth: 64)
+                .multilineTextAlignment(stacked ? .leading : .trailing)
+                .frame(width: stacked ? nil : 100)
                 .accessibilityLabel(name)
-        } label: {
-            Text(name).fixedSize(horizontal: false, vertical: true)
         }
     }
 

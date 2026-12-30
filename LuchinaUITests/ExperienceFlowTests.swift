@@ -201,6 +201,8 @@ final class ExperienceFlowTests: XCTestCase {
             XCTAssertTrue(app.reach(any("outage.unknown")), locale)
             XCTAssertFalse(any("outage.save").exists)
             capture("Outage-" + locale)
+            XCTAssertTrue(app.reach(any("outage.reserve")), locale)
+            capture("Reserve-" + locale)
             app.terminate()
         }
     }
