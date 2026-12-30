@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "id": "snow-squall",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cloud.snow.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "squall": {
+      "title": "Snow Squall",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/winter-snow-squall",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Snow squall on the road",
+    "ru": "Снежный шквал на дороге"
+  },
+  "scope": {
+    "en": "For a snow squall warning or sudden loss of visibility in snow.",
+    "ru": "При предупреждении о снежном шквале или внезапной потере видимости в снегу."
+  },
+  "terms": {
+    "en": "snow squall sudden whiteout road driving headlights",
+    "ru": "снежный шквал белая мгла трасса дорога снег ничего не видно видимость"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Slow down gradually. Do not brake hard. If you can safely leave the highway before the squall, do so.",
+        "ru": "Плавно снизьте скорость. Не тормозите резко. Если до начала шквала можно безопасно съехать с трассы, съезжайте."
+      },
+      "support": [
+        {
+          "source": "squall",
+          "passage": "Snow Squall Warnings"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If still on the road, turn on headlights and use hazard lights where permitted. Leave much more space behind the vehicle ahead.",
+        "ru": "Если ещё едете, включите фары и, где это разрешено, аварийную сигнализацию. Значительно увеличьте дистанцию до машины впереди."
+      },
+      "support": [
+        {
+          "source": "squall",
+          "passage": "Snow Squall Warnings"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Expect ice even if very little snow falls. Visibility and grip can change suddenly.",
+        "ru": "Даже если снега выпало мало, ждите гололедицы. Видимость и сцепление с дорогой могут резко ухудшиться."
+      },
+      "support": [
+        {
+          "source": "squall",
+          "passage": "What are snow squalls?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have not started the trip, wait for the squall to pass. Check local warnings before leaving.",
+        "ru": "Если вы ещё не выехали, переждите шквал. Перед выездом проверьте местные предупреждения."
+      },
+      "support": [
+        {
+          "source": "squall",
+          "passage": "Snow Squall Warnings"
+        }
+      ]
+    }
+  ]
+}

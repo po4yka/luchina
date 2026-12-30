@@ -1,0 +1,160 @@
+{
+  "content": "22288b797ceb7085",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "335ad990c0436f7b",
+      "findings": [
+        {
+          "text": "Step 1 (abroad): For conflict-related sheltering, both languages omit staying away from windows and using an interior room or stairwell. These precautions matter even when no specific shelter is designated.",
+          "resolution": "Added shelter precautions specifically for conflict."
+        },
+        {
+          "text": "Step 2 (abroad, gecall, highrise): Asking hotel staff or a bystander to call when the number is unknown is unsupported by the supplied passages. The Georgian emergency guidance and US high-rise fire instructions do not establish this fallback abroad.",
+          "resolution": "Removed the unsupported bystander fallback. Added the locally applicable number and a written reminder."
+        },
+        {
+          "text": "Step 4 (abroad): Both languages present the insurer as an alternative to the carrier or tour operator. The source advises contacting the insurer as well as the travel provider.",
+          "resolution": "Both versions specify the insurer as well as the travel provider."
+        },
+        {
+          "text": "Step 4 (privacy): Russian replaces a trusted person with someone close to you. A close contact may be unsafe in an abuse or tracking situation.",
+          "resolution": "Russian now specifies a trusted person."
+        },
+        {
+          "text": "Step 5 (abroad): Both languages postpone the explicit route safety check until the border-crossing step. The source requires assessing whether it is safe to leave the area or country before departure, including journeys without a border crossing.",
+          "resolution": "The first action now checks route safety for departures even without a border crossing."
+        },
+        {
+          "text": "Step 6 (abroad): The source describes UK consular assistance and eligibility. It does not establish how other countries handle missing documents or evacuation requests. Both languages also omit the warning that passport and visa services may be unavailable during a crisis.",
+          "resolution": "Readers must verify their own eligibility and available services. Added possible passport and visa interruptions without promising evacuation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "01592cc7bf6e5e91",
+      "findings": [
+        {
+          "text": "Step 1 (evacready, abroad): Both languages make checking the official route's safety a prerequisite for obeying an evacuation order. This could delay departure. Follow official evacuation instructions promptly and watch for hazards along the recommended route.",
+          "resolution": "Replaced advance route verification with prompt departure on the official route and attention to hazards."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "01592cc7bf6e5e91",
+      "findings": [
+        {
+          "text": "Step 1 (abroad): EN 'Do not wait for consular help to escape danger.' is narrowed in RU to 'При прямой угрозе не ждите помощи консульства.' ('in case of a direct threat'), which could encourage waiting during a deteriorating crisis; EN 'If ordered to evacuate' also shifts in RU to 'При эвакуации' ('when evacuating').",
+          "resolution": "Both versions explicitly cover an evacuation order and say not to wait for consular help to get to safety."
+        },
+        {
+          "text": "Step 1 (evacready): 'check that the official route is safe and leave promptly' is unclear about how to verify an official route and could cause hesitation during an evacuation order; evacready ('During an Evacuation') advises following recommended routes without shortcuts and staying alert for hazards.",
+          "resolution": "Removed the verification prerequisite and added route hazards and shortcuts."
+        },
+        {
+          "text": "Step 3 (abroad): Omits the 'Conflict' sheltering instruction for high-rise buildings under air attack: move to the lowest floor possible, such as a basement or underground car park.",
+          "resolution": "No change. This general travel guide follows local shelter instructions. Advice for a high-rise under air attack is specific to that hazard and building."
+        },
+        {
+          "text": "Step 4 (usfire): The cited usfire ('Messages to share') passage covers home fire escape plans and does not support instructions about travel documents or not delaying escape to find papers.",
+          "resolution": "Removed the fire citation and used the travel source for keeping documents, medicines and a bag ready."
+        },
+        {
+          "text": "Step 5 (privacy): The cited privacy ('Steps to Increase Privacy') passage addresses domestic-abuse address/data privacy rather than post-evacuation check-ins (supported instead by abroad 'What to do in a crisis').",
+          "resolution": "Removed the domestic abuse source. The travel crisis source covers the check-in."
+        },
+        {
+          "text": "Steps 1-6 (abroad): Omits abroad's key movement-safety warnings during crisis or conflict: avoid crowds, demonstrations, or large gatherings ('What to do in a crisis') and stay away from security or military facilities ('Conflict').",
+          "resolution": "Added avoidance of crowds, demonstrations and military and security sites."
+        },
+        {
+          "text": "Step 7 (abroad): EN 'Do not count on government evacuation.' becomes RU 'Не рассчитывайте на гарантированный вывоз.' ('guaranteed extraction'), dropping 'government' and weakening the warning against expecting state evacuation.",
+          "resolution": "Russian now explicitly cautions against reliance on a government evacuation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "293dfefde7db5081",
+      "findings": [
+        {
+          "text": "Step 3 (abroad): The English wording can suggest any stairwell, including an exposed one. Specify an interior stairwell, as the Russian version does.",
+          "resolution": "Both versions explicitly specify an interior stairwell."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "335ad990c0436f7b",
+      "findings": [
+        {
+          "text": "Step 1 (abroad): EN/RU mismatch; EN says 'If told to shelter, take cover as directed', whereas RU says 'используйте указанное укрытие' ('use the designated shelter'), which could prompt someone told to shelter in place indoors to leave a safe room looking for a shelter.",
+          "resolution": "Both languages now say to shelter as directed."
+        },
+        {
+          "text": "Step 1 (abroad): Omits key conflict/unrest shelter-in-place and safety steps from 'Conflict' and 'What to do in a crisis': stay indoors away from windows (interior room or stairwell), go to the lowest floor or basement during air attacks, and avoid crowds, demonstrations, and areas around security or military facilities.",
+          "resolution": "Added interior shelter, window, crowd and military site precautions. High-rise air attack instructions are outside the scope of this general guide."
+        },
+        {
+          "text": "Step 2 (highrise, gecall): Mismatched and US/GE-specific citations; highrise is a US high-rise fire guide directing callers to dial 911 when trapped, and gecall is Georgia's 112 FAQ. Also omits staying on the line / answering call-taker questions, and EN 'say what help you need' shifts slightly in RU to 'что случилось' ('what happened').",
+          "resolution": "Added answers to call-taker questions. The local number comes from destination guidance. The other passages support the emergency threshold and location details only."
+        },
+        {
+          "text": "Step 3 (usfire, abroad): 'Do not delay escape to find papers.' is not stated in any supplied passage for this card, and usfire ('Messages to share') covers US home/high-rise fire escape plans (stairs, elevators, alarms, meeting places), not accommodation evacuation plans or travel documents.",
+          "resolution": "Removed the fire source and advised preparing papers in advance."
+        },
+        {
+          "text": "Step 4 (privacy, abroad): Cites 'Steps to Increase Privacy', a US domestic-violence technology safety guide about hiding your address and limiting personal data, which does not support contacting someone when safe. Also EN 'someone you trust' shifts in RU to 'близкому человеку' ('a close person/loved one'), losing the 'trusted' safety qualifier.",
+          "resolution": "Removed the privacy source. Both languages specify a trusted person."
+        },
+        {
+          "text": "Step 6 (abroad): Omits relevant limits from 'Preparing for travel abroad' and 'How the FCDO can help you in a crisis': passport/visa services may be unavailable in a crisis, consular help may not be possible if you stay or travelled against official travel advice, and government-arranged charter evacuations may carry a fee.",
+          "resolution": "Added possible interruptions to passport and visa services. Costs and eligibility vary by country, so the card calls for individual checks."
+        },
+        {
+          "text": "Steps 1, 5-6 (abroad): Jurisdiction scope; abroad is UK FCDO guidance tailored to British nationals (plus dual nationals, eligible immediate family with UK entry permission, and unrepresented Commonwealth nationals), generalized without noting that consular eligibility and assistance vary by country.",
+          "resolution": "Readers now check with their own consular service without any promise of assistance."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-helium-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "293dfefde7db5081",
+      "findings": [
+        {
+          "text": "Step 3 (abroad): EN 'interior room or stairwell' fails to specify that the stairwell must be interior (RU correctly says 'внутреннюю лестничную клетку'). Also omits going to the lowest floor possible (e.g., basement or underground car park) in a high-rise building under air attack.",
+          "resolution": "Specified an interior stairwell in English. High-rise procedures under air attack are outside this general travel guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "22288b797ceb7085",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

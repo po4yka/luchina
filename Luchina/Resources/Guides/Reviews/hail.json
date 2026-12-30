@@ -1,6 +1,53 @@
 {
-  "content": "6a78d4d532151d0e",
+  "content": "90b4f4abb307aa6d",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fb25444a30511e94",
+      "findings": [
+        {
+          "text": "High, step 3, EN/RU: During falling hail, the guide allows leaving the vehicle for shelter. Skywarn says stay inside. Thunderstorm guidance requires sufficient time beforehand.",
+          "resolution": "The NWS Skywarn instructions distinguish reaching sturdy shelter before hail starts from staying in the vehicle when hail is already falling. The text now covers glass and a safe stop."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "230883dd601ee28e",
+      "findings": [
+        {
+          "text": "High, step 1, EN/RU: Unqualified instruction to enter a building immediately conflicts with remaining inside a vehicle during falling hail in step 3.",
+          "resolution": "The NWS Skywarn instructions distinguish reaching sturdy shelter before hail starts from staying in the vehicle when hail is already falling. The text now covers glass and a safe stop."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b3b62b3616cbebeb",
+      "findings": [
+        {
+          "text": "Medium, step 1, EN/RU: Before hail arrives, drivers with sufficient time should head to the nearest secure shelter.",
+          "resolution": "The NWS Skywarn instructions distinguish reaching sturdy shelter before hail starts from staying in the vehicle when hail is already falling. The text now covers glass and a safe stop."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b19758cc853539f5",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -24,6 +71,14 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "6a78d4d532151d0e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "90b4f4abb307aa6d",
       "findings": []
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "content": "d996dbbd39b5be89",
+  "content": "8da6eef90d315959",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -186,6 +186,32 @@
         {
           "text": "Step 3: Linking back to step 1 after directing immediate adrenaline use risks an immediate repeat injection; RCUK requires persistent symptoms five minutes after administration.",
           "resolution": "Removed the return link and distinguished a first injection from a repeat injection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d996dbbd39b5be89",
+      "findings": [
+        {
+          "text": "Step 2: Limiting stinger removal to local reactions risks continued venom exposure during anaphylaxis, for which NHS explicitly advises removing any retained sting after emergency treatment begins.",
+          "resolution": "Included retained stings after emergency care starts. Do not delay adrenaline or an emergency call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "91878622149d85f3",
+      "findings": [
+        {
+          "text": "Step 2: Restrict scraping to stingers embedded in skin to prevent eye injury, as NHS Anaphylaxis specifies “if it's still in the skin.”",
+          "resolution": "Limited removal to a sting in the skin."
         }
       ]
     }

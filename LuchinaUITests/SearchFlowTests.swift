@@ -137,6 +137,26 @@ final class SearchFlowTests: XCTestCase {
         capture("Infant guide")
     }
 
+    func testEvacuationLinksWithLockedPlan() {
+        for locale in ["ru-GE", "en-001"] {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("guides.browse"))
+            tap(any("browse.grouping"))
+            tap(any("browse.by.evacuationFamily"))
+            capture("Family tasks " + locale)
+            tap(any("browse.group.familyPreparation"))
+            tap(any("guide.contact-plan"))
+            tap(any("guide.next"))
+            tap(any("guide.related.meeting-point"))
+            XCTAssertTrue(any("guide.next").appears())
+            capture("Meeting point " + locale)
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            XCTAssertTrue(app.reach(any("guide.related.meeting-point")))
+            app.terminate()
+        }
+    }
+
     func testBoilWaterNoticeReturnsFromRelatedGuideAndEndsBeforeNextNotice() {
         launch("ru-GE", ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)

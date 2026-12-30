@@ -15,21 +15,21 @@
     "check": "Hide the rash and all but one sign. Suspicion still points to the next step immediately.",
     "scene": "lipContour"
   },
-  "chemical-release/11": {
-    "content": "d982473606370767",
-    "view": "Over the basin, then a profile of the hands, eyes and hair.",
-    "start": "Show the glasses and lenses separately beside the basin. Keep the clean and used areas distinct.",
-    "motion": "Remove eyewear, wash hands with soap, then rinse eyes. Follow gentle washing and rinsing of the face and hair. Switch to the helper's exposed skin and hands.",
-    "check": "The glasses stay off until clean. The eye rinse follows handwashing. The helper's wash follows assistance immediately.",
-    "scene": "eyewearAside"
-  },
-  "chemical-release/12": {
-    "content": "d982473606370767",
-    "view": "Front view of the eyes, nose, throat and chest, then full body for coordination.",
-    "start": "Keep reported contact separate from the list of symptoms. Mark the safe access condition.",
-    "motion": "Move focus between the breathing, irritation, nausea and coordination examples. Select contact alone with all symptom markers off.",
-    "check": "Both paths lead to help when safe. Neither needs an odour or a visible cloud.",
+  "chemical-release/2": {
+    "content": "1b06eef1972e5fe4",
+    "view": "Front view of the eyes, nose and throat.",
+    "start": "Keep the emergency call instruction available from the start. Exposure alone is enough to call from safety.",
+    "motion": "Mark the eyes, nose and throat in turn to identify separate sites of possible irritation.",
+    "check": "No symptom sequence or wait for visible marks is required. The model cannot test for exposure.",
     "scene": "irritationSites"
+  },
+  "chemical-release/3": {
+    "content": "1b06eef1972e5fe4",
+    "view": "Over the basin with the hands and the tray in view.",
+    "start": "Keep the removed glasses on the tray. Show only handwashing after the person has reached safety.",
+    "motion": "Turn both hands under the tap while the glasses stay apart from the hands.",
+    "check": "The view sets no order or duration for eye care. Chemical contact with the eye needs immediate rinsing without interruption.",
+    "scene": "eyewearAside"
   },
   "clothes-on-fire/1": {
     "content": "62813c88e5e9a7cf",
@@ -352,7 +352,7 @@
     "scene": "mealAtRest"
   },
   "evacuation/4": {
-    "content": "490c85024fd163e0",
+    "content": "da54aa6358d063d9",
     "view": "Full-length rotating figure with close views of cuffs, ankles and soles.",
     "start": "Keep both feet planted and show the hat, sleeves, trousers and sturdy shoes as separate pieces.",
     "motion": "Fit each item to its body region. Bend one elbow to reveal the sleeve end and turn the view toward the footwear.",

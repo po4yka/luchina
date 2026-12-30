@@ -6,25 +6,70 @@
   "medical": true,
   "symbol": "map.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "sources": {
+    "nj": {
+      "title": "Evacuation",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan-prepare/evacuation.shtml",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "redcross": {
+      "title": "Make a Plan",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/make-a-plan.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "evacready": {
       "title": "Evacuation",
       "publisher": "US Ready.gov",
       "url": "https://www.ready.gov/evacuation",
       "region": "US",
       "published": "2026-03-20",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "shelterready": {
-      "title": "Shelter",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/shelter",
+    "sac": {
+      "title": "Evacuating",
+      "publisher": "Sacramento County",
+      "url": "https://sacramentoready.saccounty.gov/us/en/respond/evacuating.html",
       "region": "US",
-      "published": "2026-12-04",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+      "published": "2026-12-22",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shelter": {
+      "title": "Find an Open Shelter",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ev": {
+      "title": "Staying Safe with Electric Vehicles",
+      "publisher": "Hillsborough County",
+      "url": "https://hcfl.gov/residents/sustainability-and-green/green-hillsborough/staying-safe-with-electric-vehicles",
+      "region": "US",
+      "published": "2026-12-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "access": {
+      "title": "Evacuation & Transportation",
+      "publisher": "California Governor’s Office of Emergency Services",
+      "url": "https://www.caloes.ca.gov/office-of-the-director/policy-administration/access-functional-needs/evacuation-transportation/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "planready": {
       "title": "Make A Plan",
@@ -32,18 +77,34 @@
       "url": "https://www.ready.gov/plan",
       "region": "US",
       "published": "2026-09-01",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "disabready": {
+      "title": "People with Disabilities",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/disability",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "reserve": {
+      "amount": 0.5,
+      "unit": "count",
+      "source": "evacready",
+      "quote": "Keep a half tank of gas in it at all times"
+    }
+  },
   "title": {
     "en": "Evacuation plan",
     "ru": "План эвакуации"
   },
   "scope": {
-    "en": "To decide in advance how your family leaves and where it goes.",
-    "ru": "Чтобы заранее решить, как и куда уедет семья."
+    "en": "Plan how your family will leave and where to meet.",
+    "ru": "Чтобы заранее решить, как семья покинет опасное место и где соберётся."
   },
   "terms": {
     "en": "evacuation plan route destination car family prepare",
@@ -52,13 +113,57 @@
   "steps": [
     {
       "text": {
-        "en": "Ask local officials which dangers threaten your area, how they warn people, and which evacuation routes and shelters there are.",
-        "ru": "Узнайте у местных властей, какие опасности грозят вашему району, как предупреждают людей и какие есть маршруты эвакуации и пункты временного размещения."
+        "en": "Learn which hazards affect your area and how to receive official alerts. Sign up where available. Find the routes and shelters for each hazard.",
+        "ru": "Узнайте, что угрожает вашему району и как получать официальные оповещения. Если доступна подписка, подключите её. Для каждой угрозы узнайте маршруты и пункты временного размещения."
       },
       "support": [
         {
+          "source": "nj",
+          "passage": "What does it mean to Evacuate?"
+        },
+        {
+          "source": "redcross",
+          "passage": "Plan for the emergencies that are most likely to happen where you live"
+        },
+        {
           "source": "evacready",
-          "passage": "Know Your Risks"
+          "passage": "Know Your Information Sources"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose places in different directions, such as a relative’s home outside the area. Confirm who can receive you. Check again before departure if time permits.",
+        "ru": "Выберите места в разных направлениях, например дом родных за пределами района. Договоритесь, кто вас примет. Если есть время, перед выходом уточните это ещё раз."
+      },
+      "support": [
+        {
+          "source": "sac",
+          "passage": "Create an evacuation plan"
+        },
+        {
+          "source": "nj",
+          "passage": "Public Shelters"
+        },
+        {
+          "source": "shelter",
+          "passage": "Who can stay at a Red Cross Shelter?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Plan a main route, an alternative and a safe walking route if possible. Current official instructions always take priority.",
+        "ru": "Наметьте основной и запасной маршруты, по возможности также безопасный пеший путь. Всегда следуйте текущим указаниям властей, даже если они расходятся с планом."
+      },
+      "support": [
+        {
+          "source": "sac",
+          "passage": "Create an evacuation plan"
+        },
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
         },
         {
           "source": "evacready",
@@ -68,72 +173,68 @@
     },
     {
       "text": {
-        "en": "Choose several places where you can go, for example friends in another town. Choose them in different directions.",
-        "ru": "Выберите несколько мест, куда можно уехать, например к друзьям в другом городе. Выбирайте в разных направлениях."
+        "en": "For an unexpected evacuation, US guidance recommends keeping at least {reserve} of a tank of fuel. If evacuation is likely and it is safe, prepare the car you plan to use. Fill the tank or charge it early. Check range without relying on pumps or chargers. Never drive or charge a flooded electric car.",
+        "ru": "На случай внезапной эвакуации в США рекомендуют держать в машине не менее {reserve} бака топлива. При угрозе эвакуации подготовьте машину, на которой поедете. Если безопасно, заранее заполните бак или зарядите её. Проверьте запас хода без расчёта на заправки или зарядные станции. Затопленный электромобиль не водите и не заряжайте."
       },
       "support": [
         {
-          "source": "evacready",
-          "passage": "Before an Evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "For each place, learn the main route and another one. Plan also how you leave on foot.",
-        "ru": "Для каждого места узнайте основную и запасную дорогу. Продумайте и пеший путь."
-      },
-      "support": [
+          "source": "sac",
+          "passage": "Create an evacuation plan"
+        },
         {
-          "source": "evacready",
-          "passage": "Before an Evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you have a car, keep the tank at least half full. Petrol stations can be closed in an emergency.",
-        "ru": "Если есть машина, держите бак заполненным хотя бы наполовину. В ЧС заправки могут не работать."
-      },
-      "support": [
-        {
-          "source": "evacready",
-          "passage": "Before an Evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you have no car, agree now who will take you, or learn which transport the officials plan.",
-        "ru": "Если машины нет, договоритесь сейчас, кто возьмёт вас с собой, или узнайте, какой транспорт выделят власти."
-      },
-      "support": [
-        {
-          "source": "evacready",
-          "passage": "Before an Evacuation"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you have a pet, find a place that accepts it: many shelters do not.",
-        "ru": "Если есть животное, найдите место, куда с ним пустят: во многие пункты временного размещения с животными нельзя."
-      },
-      "support": [
+          "source": "ev",
+          "passage": "Evacuating in an EV"
+        },
         {
           "source": "evacready",
           "passage": "Before an Evacuation"
         },
         {
-          "source": "shelterready",
-          "passage": "Mass Care Shelter"
+          "source": "ev",
+          "passage": "EVs and flooding"
         }
       ]
     },
     {
       "text": {
-        "en": "Agree where the family meets and whom everybody contacts. The card “Family contact plan” helps.",
-        "ru": "Договоритесь, где семья встретится и кому каждый сообщит о себе. Поможет карточка «План связи для семьи»."
+        "en": "If you have no car, arrange a ride and a backup. Ask local officials about pickup points and accessible transport in case your driver cannot come.",
+        "ru": "Если у вас нет машины, договоритесь, кто вас подвезёт и кто сможет его заменить. Узнайте у местных властей о местах посадки и доступном транспорте на случай, если водитель не приедет."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "What does it mean to Evacuate?"
+        },
+        {
+          "source": "access",
+          "passage": "Evacuation"
+        },
+        {
+          "source": "sac",
+          "passage": "Create an evacuation plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Find a place that accepts your pets. If you use an assistance dog, ask about the rules for assistance animals separately.",
+        "ru": "Найдите место, где примут питомцев. Если вас сопровождает собака-помощник, отдельно уточните правила для таких животных."
+      },
+      "support": [
+        {
+          "source": "sac",
+          "passage": "Create an evacuation plan"
+        },
+        {
+          "source": "access",
+          "passage": "Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose a meeting place just outside home for a fire and another outside the neighbourhood if you must leave the area. Agree whom to contact. See “Family contact plan”.",
+        "ru": "Договоритесь, где встретиться у дома при пожаре и где за пределами района, если из него придётся уехать. Выберите, кому сообщить о себе. См. карточку «План связи для семьи»."
       },
       "support": [
         {
@@ -143,18 +244,30 @@
         {
           "source": "planready",
           "passage": "Make A Plan"
+        },
+        {
+          "source": "redcross",
+          "passage": "Plan what to do in case you are separated during an emergency"
         }
       ]
     },
     {
       "text": {
-        "en": "Decide who helps the children, the older people and the people who cannot walk well.",
-        "ru": "Решите, кто поможет детям, пожилым и тем, кому трудно ходить."
+        "en": "Agree who will help each child, older adult or person with a disability, and who can take over. Check the pickup rules at school and childcare.",
+        "ru": "Договоритесь, кто поможет каждому ребёнку, пожилому человеку или человеку с инвалидностью и кто сможет заменить помощника. Уточните правила выдачи детей в школе и детском саду."
       },
       "support": [
         {
-          "source": "planready",
-          "passage": "Step 2: Assess Your Household Needs"
+          "source": "sac",
+          "passage": "Create an evacuation plan"
+        },
+        {
+          "source": "disabready",
+          "passage": "Make a Plan"
+        },
+        {
+          "source": "redcross",
+          "passage": "Plan what to do in case you are separated during an emergency"
         }
       ]
     },
@@ -172,13 +285,17 @@
     },
     {
       "text": {
-        "en": "Write the plan down and practise it with the whole family.",
-        "ru": "Запишите план и отработайте его всей семьёй."
+        "en": "Write down the plan. Practise the routes together. After a change, give everyone the new plan and practise again.",
+        "ru": "Запишите план. Пройдите маршруты вместе. После изменений раздайте всем обновлённый план и повторите тренировку."
       },
       "support": [
         {
           "source": "planready",
           "passage": "Step 3: Document Your Plan"
+        },
+        {
+          "source": "planready",
+          "passage": "Step 4: Practice Your Plan"
         },
         {
           "source": "planready",

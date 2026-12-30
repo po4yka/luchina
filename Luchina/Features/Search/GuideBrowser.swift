@@ -30,6 +30,7 @@ struct GuideBrowser: View {
     }
 
     @ViewBuilder private func collections(_ index: GuideTopics, catalog: [Guide]) -> some View {
+        let hasWeather = catalog.contains { WeatherGuides.ids.contains($0.id) }
         let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
         if available.isEmpty {
             empty
@@ -61,6 +62,7 @@ struct GuideBrowser: View {
                 .accessibilityIdentifier("browse.grouping")
             }
             Section {
+                if selected == .topic, hasWeather { WeatherLink() }
                 ForEach(index.groups(in: selected)) { group in
                     let label = group.label(app)
                     let count = group == .health ? catalog.filter { FirstAidSection.identifiers.contains($0.id) }.count : index[group].count
@@ -173,7 +175,7 @@ struct FirstAidSection: Identifiable {
         ("children", "Children and infants", ["febrile-seizure", "swallowed-battery-magnet", "child-fever", "child-dehydration"]),
         ("pregnancy", "Pregnancy and after birth", ["maternal-emergency"]),
         ("bites", "Bites and stings", ["snake-bite", "animal-bite", "insect-sting", "tick-bite"]),
-        ("temperature", "Heat and cold", ["heatstroke", "hypothermia", "frostbite"]),
+        ("temperature", "Heat and cold", ["heatstroke", "heat-exhaustion", "hypothermia", "frostbite"]),
     ]
 
     static let identifiers = Set(groups.flatMap(\.2))

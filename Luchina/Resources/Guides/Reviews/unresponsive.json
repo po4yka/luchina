@@ -1,5 +1,5 @@
 {
-  "content": "f6049176086ad343",
+  "content": "89fd571e20b57605",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -190,6 +190,44 @@
         {
           "text": "Step 3: The unconditional instruction to start CPR can delay emergency activation for a lone rescuer without a phone attending an adult; RCUK requires calling as quickly as possible and starting CPR on return.",
           "resolution": "Restricted immediate CPR in the helper branch to a helper making the call. The lone adult rescue branch now states when to start CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f6049176086ad343",
+      "findings": [
+        {
+          "text": "Step 2: The normal-breathing link bypasses step 3 for lone rescuers without a phone, risking no emergency call despite RCUK requiring a call for any unresponsive person.",
+          "resolution": "The normal breathing shortcut now requires that help was called."
+        },
+        {
+          "text": "Step 4: Explicitly restart compressions immediately after a shock or no-shock decision, as required by RCUK, to prevent prolonged CPR interruption.",
+          "resolution": "Added immediate resumption of compressions after a shock or a no-shock decision."
+        },
+        {
+          "text": "Step 5: Restrict infant cradling to normal breathing without suspected trauma, since RCUK prohibits recovery positioning in trauma.",
+          "resolution": "Repeated both conditions in the infant instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b6025a722d3db94a",
+      "findings": [
+        {
+          "text": "Step 1: Specify pressure on either side of embedded objects and around fractures to prevent uncontrolled bleeding, as directed by NHS Cuts and grazes and St John Ambulance Fractures.",
+          "resolution": "Added pressure beside embedded objects and around a bleeding fracture."
+        },
+        {
+          "text": "Step 2: Tell lone rescuers without a connection to shout before assessing breathing, as RCUK says “shout for help and then continue to assess breathing.”",
+          "resolution": "Added a call for nearby help before checking breathing when alone without a connection."
         }
       ]
     }
