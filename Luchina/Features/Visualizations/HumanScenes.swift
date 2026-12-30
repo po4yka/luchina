@@ -14,6 +14,7 @@ extension SceneProfile {
         [0, 0.16], [0.04, 0.5], [0.16, 0.74], [0.3, 0.91], [0.46, 0.98],
         [0.65, 1], [0.76, 0.97], [0.87, 0.85], [0.95, 0.59], [1, 0.14],
     ])
+    static let faceSize: V3 = [0.289, 0.362, 0.345]
     static let hair = SceneProfile([
         [0, 0.59], [0.1, 0.88], [0.28, 0.99], [0.48, 1], [0.72, 0.89], [0.9, 0.62], [1, 0.14],
     ])
@@ -239,12 +240,12 @@ extension SceneDrawing {
             let reach = phase(local, 0.02, 0.34)
             let grasp = phase(local, 0.34, 0.45)
             let balance = phase(local, 0, 0.385) - 0.63 * phase(local, 0.64, 1)
-            let actor = Mannequin(x: side * 1.09, yaw: -side * .pi / 2, shirt: side < 0 ? .blue : .teal,
+            let actor = Mannequin(x: side * 1.065, yaw: -side * .pi / 2, shirt: side < 0 ? .blue : .teal,
                                  shin: 0.056 + 0.117 * balance, thigh: 0.147 + 0.062 * balance,
                                  lean: 0.02 + 0.145 * balance, gaze: 0.185 + 0.25 * balance)
             let rail = center + V3(side * 0.34, 0, 0)
-            let rest = V3(side * 0.893, 1.16, 0)
-            let grip = rest + (rail - rest) * reach - vertical * (0.057 * sin(.pi * reach))
+            let rest = V3(side * 0.868, 1.2, 0)
+            let grip = rest + (rail - rest) * reach - vertical * (0.03 * sin(.pi * reach))
             person(actor, reach: reach, grip: grip, grasp: grasp)
         }
     }
@@ -277,6 +278,21 @@ extension SceneDrawing {
     }
 }
 
+/// Shared arm and trunk sizes for the adult models, in scene units. The standing figure is 2.36 units tall.
+/// The shoulder span and upper arm agree with two adult body models, Anny and MHR. The widths include clothing.
+enum AdultFigure {
+    static let shoulder: Float = 0.245
+    static let upperArm: Float = 0.36
+    static let forearm: Float = 0.37
+    static let reach = upperArm + forearm
+    /// The shoulder blade can carry the joint this far towards a distant hand.
+    static let girdle: Float = 0.06
+    static let jacket: Float = 0.57
+    static let sleeve: Float = 0.185
+    static let forearmWidth: Float = 0.125
+    static let elbow: Float = 0.132
+}
+
 /// Derive the pelvis and shoulders from planted feet. The gaze has its own pitch.
 struct Mannequin {
     let yaw: Float
@@ -287,7 +303,7 @@ struct Mannequin {
     var right: V3 { facing.act([1, 0, 0]) }
 
     func shoulder(side: Float, reach: Float) -> V3 {
-        chest + right * (side * 0.293) + forward * (0.028 * reach) + vertical * (0.018 * reach)
+        chest + right * (side * AdultFigure.shoulder) + forward * (0.028 * reach) + vertical * (0.018 * reach)
     }
 
     init(x: Float, yaw: Float, shirt: SceneTint, shin: Float, thigh: Float, lean: Float, gaze: Float,
@@ -331,12 +347,12 @@ extension SceneDrawing {
         func point(_ y: Float, _ z: Float = 0) -> V3 {
             actor.hip + actor.torso.act([0, y, z])
         }
-        turned(point(0.351), [0.631, 0.773, 0.419], .jacket, actor.shirt, rotation: actor.torso)
+        turned(point(0.351), [AdultFigure.jacket, 0.773, 0.419], .jacket, actor.shirt, rotation: actor.torso)
         turned(point(0.724), [0.275, 0.072, 0.259], .knuckle, .graphite, rotation: actor.torso)
         turned(point(0.75), [0.236, 0.035, 0.218], .knuckle, actor.shirt, rotation: actor.torso)
         for sign: Float in [-1, 1] {
-            let crest = point(0.69, 0.037) + actor.right * (sign * 0.157)
-            let shoulder = point(0.617, 0.055) + actor.right * (sign * 0.25)
+            let crest = point(0.69, 0.037) + actor.right * (sign * 0.142)
+            let shoulder = point(0.617, 0.055) + actor.right * (sign * 0.226)
             rod(crest, shoulder, radius: 0.015, .fabric)
         }
         turned(point(0.053), [0.545, 0.069, 0.365], .knuckle, .fabric, rotation: actor.torso)
@@ -351,9 +367,13 @@ extension SceneDrawing {
     }
 
     mutating func face(at head: V3, look: simd_quatf, tiedHair: Bool, closedEyes: Bool = false,
-                       grayHair: Bool = false, customExpression: Bool = false) {
+                       grayHair: Bool = false, customExpression: Bool = false, onePiece: Bool = false) {
         func point(_ offset: V3) -> V3 { head + look.act(offset) }
-        turned(head, [0.289, 0.362, 0.345], .face, .skin, rotation: look)
+        if onePiece {
+            wholeFace(head, rotation: look)
+        } else {
+            turned(head, SceneProfile.faceSize, .face, .skin, rotation: look)
+        }
         let hair: SceneTint = grayHair ? .grayHair : (tiedHair ? .leather : .ink)
         let tilt = look * simd_quatf(angle: -0.62, axis: [1, 0, 0])
         turned(point([0, 0.078, -0.04]), [0.307, 0.251, 0.363], .hair, hair, rotation: tilt)
@@ -381,14 +401,17 @@ extension SceneDrawing {
                     draw.ball(eye + look.act([-0.004, 0.006, 0.007]), V3(repeating: 0.008), .porcelain)
                 }
             }
-            ball(point([side * 0.067, -0.037, 0.127]), [0.097, 0.084, 0.066], .skin, rotation: look)
+            if !onePiece { ball(point([side * 0.067, -0.037, 0.127]), [0.097, 0.084, 0.066], .skin, rotation: look) }
         }
-        let bridge = look * simd_quatf(angle: -0.32, axis: [1, 0, 0])
-        ball(point([0, -0.006, 0.165]), [0.032, 0.079, 0.041], .skin, rotation: bridge)
-        ball(point([0, -0.033, 0.174]), [0.048, 0.034, 0.046], .skin, rotation: look)
+        if !onePiece {
+            let bridge = look * simd_quatf(angle: -0.32, axis: [1, 0, 0])
+            ball(point([0, -0.006, 0.165]), [0.032, 0.079, 0.041], .skin, rotation: bridge)
+            ball(point([0, -0.033, 0.174]), [0.048, 0.034, 0.046], .skin, rotation: look)
+        }
         if !customExpression {
-            ball(point([0, -0.077, 0.152]), [0.059, 0.01, 0.011], .leather, rotation: look)
+            ball(point([0, -0.077, onePiece ? 0.155 : 0.152]), [0.059, 0.01, 0.011], .leather, rotation: look)
         }
+        if onePiece { return }
         ball(point([0, -0.123, 0.101]), [0.124, 0.08, 0.08], .skin, rotation: look)
     }
 
@@ -433,8 +456,8 @@ extension SceneDrawing {
     }
 
     mutating func arm(_ actor: Mannequin, side: Float, reach: Float, grip: V3?, grasp: Float) {
-        let upper: Float = 0.415
-        let lower: Float = 0.37
+        let upper: Float = AdultFigure.upperArm
+        let lower: Float = AdultFigure.forearm
         let outward = actor.right * side
         let front = actor.forward
         let shoulder = actor.shoulder(side: side, reach: reach)
@@ -444,7 +467,7 @@ extension SceneDrawing {
             let angle = -1.16 * (1 - reach)
             direction = front * cos(angle) + vertical * sin(angle)
             normal = vertical * cos(angle) - front * sin(angle)
-            let target = grip + outward * 0.293
+            let target = grip + outward * AdultFigure.shoulder
             wrist = target - direction * 0.119 - normal * 0.038
             let delta = wrist - shoulder
             let distance = simd_length(delta)
@@ -470,14 +493,14 @@ extension SceneDrawing {
             fingers(wrist: wrist, forward: direction, palm: normal, side: side, flex: flex)
             return
         }
-        ball(shoulder - outward * 0.04, [0.221, 0.19, 0.223], actor.shirt, rotation: actor.torso)
-        limb(shoulder, elbow, width: 0.202, overlap: 0.136, profile: .sleeve, tint: actor.shirt)
-        ball(elbow, V3(repeating: 0.152), .skin)
-        limb(elbow, wrist, width: 0.145, overlap: 0.041, profile: .forearm, tint: .skin)
+        ball(shoulder - outward * 0.035, [0.2, 0.18, 0.2], actor.shirt, rotation: actor.torso)
+        limb(shoulder, elbow, width: AdultFigure.sleeve, overlap: 0.136, profile: .sleeve, tint: actor.shirt)
+        ball(elbow, V3(repeating: AdultFigure.elbow), .skin)
+        limb(elbow, wrist, width: AdultFigure.forearmWidth, overlap: 0.041, profile: .forearm, tint: .skin)
         let axis = (elbow - shoulder) / upper
         let sleeve = simd_quatf(from: vertical, to: axis)
-        cylinder(elbow - axis * 0.042, radius: 0.082, height: 0.047, .graphite, rotation: sleeve)
-        cylinder(elbow - axis * 0.075, radius: 0.083, height: 0.019, .sky, rotation: sleeve)
+        cylinder(elbow - axis * 0.042, radius: 0.074, height: 0.047, .graphite, rotation: sleeve)
+        cylinder(elbow - axis * 0.075, radius: 0.075, height: 0.019, .sky, rotation: sleeve)
         ball(wrist, V3(repeating: 0.085), .skin)
         fingers(wrist: wrist, forward: direction, palm: normal, side: side, flex: flex)
     }

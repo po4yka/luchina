@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -29,7 +28,7 @@ private struct FloorBody {
     var older = false
 
     func point(_ x: Float, _ y: Float, _ z: Float) -> V3 { hip + frame.act([x, y, z]) }
-    func shoulder(_ side: Float) -> V3 { point(0.293 * side, 0.64, 0) }
+    func shoulder(_ side: Float) -> V3 { point(AdultFigure.shoulder * side, 0.64, 0) }
 }
 
 private extension SceneDrawing {
@@ -50,8 +49,7 @@ private extension SceneDrawing {
         let reach = target - shoulder
         let ray = simd_normalize(reach)
         let wrist = shoulder + ray * min(0.7845, max(0.055, simd_length(reach)))
-        let elbow = recoveryElbow(shoulder, wrist, pole)
-        recoveryArmLinks(shoulder, elbow, wrist, body.tint)
+        recoveryArm(shoulder, wrist, pole: pole, body.tint)
         let direction = simd_normalize(axis)
         let normal = simd_normalize(palm - direction * simd_dot(direction, palm))
         fingers(wrist: wrist, forward: direction, palm: normal, side: side, flex: grip)
@@ -292,7 +290,10 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let ankle = V3(0.09 * side, 0.109 + level, z)
             floorLeg(hip + floorRight * side * 0.146, ankle, pole: floorFront, foot: pitchOnFloor(0))
-            armsClose(body, side)
+            // Keep both elbows tucked in and the hands against the chest throughout the jump.
+            floorArm(body, side, to: body.point(side * 0.151, 0.476, 0.251),
+                     fingers: body.frame.act([-side * 0.54, 0.83, 0.11]),
+                     palm: body.frame.act([0, 0, -1]), pole: body.frame.act([side * 0.11, -1, 0.23]), grip: 0.28)
             contact([ankle.x, 0.412, -0.36], width: 0.226, depth: 0.481, strength: 0.47 * (1 - phase(air, 0, 0.23)))
         }
     }
@@ -504,4 +505,3 @@ private extension SceneDrawing {
         }
     }
 }
-#endif

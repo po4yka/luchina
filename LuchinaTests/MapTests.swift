@@ -83,6 +83,26 @@ private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
     #expect(try index(bad + #",{"id":"far","kind":"water","lat":42.6,"lon":1.5}"#).nearest(from: center)[.water]?.id == "far")
 }
 
+@Test func aTileOfTheMapHasItsPlaces() throws {
+    let places = try index(#"""
+    {"id":"shop","kind":"shop","lat":42.5,"lon":1.5},{"id":"hospital","kind":"hospital","lat":42.5001,"lon":1.5001},
+    {"id":"far","kind":"water","lat":42.9,"lon":1.9},{"id":"south","kind":"water","lat":-42.5,"lon":1.5},
+    {"id":"pole","kind":"water","lat":90,"lon":180}
+    """#)
+    func ids(_ x: Int, _ y: Int, _ zoom: Int) -> [String] { places.places(tileX: x, y: y, zoom: zoom).map(\.id).sorted() }
+    // One tile has the world. The hospital covers the shop and also the water 55 km away.
+    #expect(ids(0, 0, 0) == ["hospital", "pole", "south"])
+    #expect(ids(1, 0, 1) == ["hospital", "pole"] && ids(1, 1, 1) == ["south"] && ids(0, 0, 1).isEmpty)
+    #expect(ids(516, 378, 10) == ["hospital"])
+    // Near the ground, the two places have their own icons.
+    #expect(ids(8260, 6051, 14) == ["hospital", "shop"] && ids(8261, 6051, 14).isEmpty)
+    // Each place is in one tile of each level.
+    for zoom in [9, 11, 14] {
+        let near = (0 ..< 4 << (zoom - 9)).flatMap { x in (0 ..< 4 << (zoom - 9)).flatMap { ids((257 << (zoom - 9)) + x, (187 << (zoom - 9)) + $0, zoom) } }
+        #expect(near.sorted() == (zoom == 14 ? ["far", "hospital", "shop"] : ["far", "hospital"]), "\(zoom)")
+    }
+}
+
 @Test func directionsHaveEightSectors() {
     let targets = [(1.0, 0.0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
     let start = CLLocationCoordinate2D(latitude: 0, longitude: 0)
@@ -203,12 +223,14 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
 }
 
 /// Writes a package with images. The sample is red, and its archive comes from `build-images.py`.
-private func images(id: String = "images.andorra", _ data: Data? = nil, date: String = "2026-06-30") throws -> InstalledPackage {
+private func images(id: String = "images.andorra", _ data: Data? = nil, date: String = "2026-06-30", regions: [String]? = nil) throws -> InstalledPackage {
     let files = try ["images.pmtiles": data ?? sample("andorra-images", "pmtiles")]
     let folder = URL.temporaryDirectory.appending(path: "images \(UUID().uuidString)")
     try FileManager.default.createDirectory(at: folder.appending(path: "Files"), withIntermediateDirectories: true)
     for (path, data) in files { try data.write(to: folder.appending(path: "Files/" + path)) }
-    return InstalledPackage(manifest: try PackageManifest.read(TestPackage(id: id, type: "images", files: files, changes: ["published": date]).manifest, app: "9.0.0"), folder: folder)
+    var fields: [String: any Sendable] = ["published": date]
+    if let regions { fields["regions"] = regions }
+    return InstalledPackage(manifest: try PackageManifest.read(TestPackage(id: id, type: "images", files: files, changes: fields).manifest, app: "9.0.0"), folder: folder)
 }
 
 @Test func imagesAreNotAMapAndAMapHasNoImages() throws {
@@ -518,12 +540,12 @@ private func images(id: String = "images.andorra", _ data: Data? = nil, date: St
     #expect(model.areaImages?.manifest.id == "images.andorra" && model.images == nil)
     model.showsImages = true
     #expect(model.images != nil && MapModel(settings: settings).showsImages)
-    func box(_ id: String, _ values: [Double], date: String = "2026-03-31") throws -> InstalledPackage {
+    func box(_ id: String, _ values: [Double], date: String = "2026-03-31", regions: [String]? = nil) throws -> InstalledPackage {
         var data = try sample("andorra-images", "pmtiles")
         for (index, degrees) in values.enumerated() {
             withUnsafeBytes(of: Int32(degrees * 1e7).littleEndian) { data.replaceSubrange(102 + 4 * index ..< 106 + 4 * index, with: $0) }
         }
-        return try images(id: id, data, date: date)
+        return try images(id: id, data, date: date, regions: regions)
     }
     let far = try box("images.far", [44, 41, 45, 42])
     model.drawingFailed = true
@@ -542,6 +564,11 @@ private func images(id: String = "images.andorra", _ data: Data? = nil, date: St
     // Two boxes cover the complete map, so the size of the rest has no effect and the later date wins.
     await model.openImages([try box("images.new", [0.9, 42, 2.1, 43], date: "2026-06-30"), country])
     #expect(model.images?.manifest.id == "images.new")
+    // A large neighbor covers the map with its box, but only the package of the same country has the images there.
+    await model.open([try package(regions: ["AD"])])
+    let own = try box("images.own", [1.4, 42.4, 1.53, 42.6], regions: ["AD"])
+    await model.openImages([own, try box("images.neighbor", [-7, 41, 10, 52], date: "2026-09-30", regions: ["FR"])])
+    #expect(model.images?.manifest.id == "images.own")
     model.drawingFailed = true
     model.showsImages = false
     #expect(!model.drawingFailed && model.images == nil)

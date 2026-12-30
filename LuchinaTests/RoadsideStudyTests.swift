@@ -1,4 +1,3 @@
-#if DEBUG
 @testable import Luchina
 import simd
 import Testing
@@ -31,24 +30,24 @@ import Testing
         }
     }
 
-    @Test func bothShaftsStopBeforeTheLidMovesAndTheGlovesRise() throws {
-        func blades(_ t: Float) -> [V3] { parts(.crashIgnition, t).filter { $0.tint == .gold }.map(\.center) }
-        let final = blades(1)
-        try #require(final.count == 2)
-        #expect(blades(0.4)[0] == final[0])
-        #expect(blades(0.4)[1] != final[1])
-        #expect(blades(0.566) == final)
-        func lid(_ t: Float) throws -> Part {
-            try #require(parts(.crashIgnition, t).first { $0.size == [1.191, 0.065, 0.675] })
+    @Test(arguments: [false, true])
+    func switchesStopBothEnginesAndTheLightsFlashTogether(_ reverse: Bool) throws {
+        func blades(_ t: Float) -> [V3] {
+            parts(.crashIgnition, t, reverse).filter { $0.tint == .gold }.map(\.center)
         }
-        let closed = try lid(0)
-        let before = try lid(0.566)
-        let open = try lid(0.81)
-        #expect(before.center == closed.center && open.center.y > before.center.y + 0.27)
-        let axis = V3(0, 0.027, 0.332)
-        #expect(simd_distance(closed.center - axis, open.center - open.rotation.act(axis)) < 0.0001)
-        #expect(parts(.crashIgnition, 1, true).allSatisfy { $0.tint != .sky && $0.tint != .teal })
-        #expect(parts(.crashIgnition, 1).contains { $0.tint == .sky && $0.center.y > 0.5 })
+        let final = blades(1)
+        let between = blades(0.4)
+        try #require(final.count == 2 && between.count == 2)
+        let first = reverse ? 1 : 0
+        #expect(between[first] == final[first])
+        #expect(between[1 - first] != final[1 - first])
+        #expect(blades(0.68) == final)
+        for i in 0 ... 4 {
+            let pose = parts(.crashIgnition, Float(i) / 4, reverse)
+            let lights = pose.filter { $0.tint == .amber && $0.size.x == 0.254 }
+            #expect(lights.count == (i.isMultiple(of: 2) ? 2 : 0))
+            #expect(!pose.contains { $0.size == [1.191, 0.065, 0.675] })
+        }
     }
 
     @Test func theReportCountsCarsAndTheHelmetIsIndependentOfTheFire() {
@@ -79,7 +78,7 @@ import Testing
                     #expect(frame.contains { $0.size == V3(repeating: 0.208) && $0.center.x == pad.center.x
                         && $0.center.z == pad.center.z && abs($0.center.y - 0.104 - pad.size.y) < 0.0001 })
                 }
-                for (diameter, length): (Float, Float) in [(0.202, 0.538), (0.145, 0.411)] {
+                for (diameter, length): (Float, Float) in [(AdultFigure.sleeve, AdultFigure.upperArm + 0.123), (AdultFigure.forearmWidth, AdultFigure.forearm + 0.041)] {
                     let links = frame.filter { $0.size.x == diameter && $0.size.z == diameter }
                     #expect(links.count == 4 && links.allSatisfy { abs($0.size.y - length) < 0.0001 })
                 }
@@ -132,4 +131,3 @@ import Testing
         }
     }
 }
-#endif

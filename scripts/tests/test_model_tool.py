@@ -44,6 +44,12 @@ class ModelToolTests(unittest.TestCase):
             tool.write(output, tool.gemma_manifest(1), lambda files: self.assertTrue((files / "model.litertlm").exists()))
             self.assertTrue((output / tool.LANGUAGE_MODEL / "manifest.json").exists())
 
+    def test_mlx_packages_have_the_files_that_the_app_needs(self):
+        for name, model in tool.MLX_MODELS.items():
+            self.assertEqual(tool.mlx_manifest(name, 1)["id"], name)
+            self.assertLessEqual({"config.json", "model.safetensors", "tokenizer.json", "chat_template.jinja"}, set(model["files"]))
+            self.assertTrue(any(file.startswith("LICENSE") for file in model["files"]))
+
 
 if __name__ == "__main__":
     unittest.main()

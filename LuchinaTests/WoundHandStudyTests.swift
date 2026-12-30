@@ -1,4 +1,3 @@
-#if DEBUG
 @testable import Luchina
 import simd
 import Testing
@@ -53,7 +52,7 @@ import Testing
             #expect(!eye.contains { $0.tint == .amber || $0.tint == .nail })
             #expect(!eye.contains { $0.shape == .turned(.palm) })
             #expect(eye.contains { $0.tint == .ink && $0.shape == .ball })
-            #expect(runningWater(eye) == (t > 0))
+            #expect(runningWater(eye))
         }
         #expect(!runningWater(parts(.chemicalCall, 0.21)))
     }
@@ -132,4 +131,3 @@ import Testing
         }
     }
 }
-#endif

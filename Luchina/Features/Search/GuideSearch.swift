@@ -210,10 +210,10 @@ struct GuideSearch: Sendable {
     }
 }
 
-/// Tells which subject a text has, also if its guide waits for a review. Use the result only to decide what the app must not write. Never show it.
+/// Tells which subject a text has, also if its guide is withdrawn. Use the result only to decide what the app must not write. Never show it.
 struct SubjectCheck: Sendable {
     /// A withdrawn guide is still a dangerous subject.
-    private static let guides = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: Data(#"{"format":1,"withdrawn":[]}"#.utf8), showHidden: true)
+    private static let guides = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: Data(#"{"format":1,"withdrawn":[]}"#.utf8))
     private let search: GuideSearch
     private let language: String
 

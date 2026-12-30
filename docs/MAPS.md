@@ -31,18 +31,34 @@ Before the map opens, the app checks each directory of the archive and the metad
 
 You need `pmtiles`, Python 3, an OpenStreetMap extract, for example from [Geofabrik](https://download.geofabrik.de), and a [Protomaps build](https://maps.protomaps.com/builds/). `--tiles` accepts a file or an HTTPS address. With an address, `pmtiles` downloads only the selected area. The OpenStreetMap extract must cover the complete box. An extract of one country has no places on the other side of the border, but the tiles show that area.
 
+For a country, use `--outline` with the `.poly` file of the same Geofabrik extract in place of `--box`. The map then has only the tiles that touch the outline. The box of France needs 11 GB, because it has parts of its neighbors, and the outline needs 5.4 GB.
+
 ```sh
 ./scripts/build-map.py --osm andorra-latest.osm.pbf --tiles 20261225.pmtiles --box 1.40,42.42,1.79,42.66 files/
+./scripts/build-map.py --osm cyprus-latest.osm.pbf --tiles 20261225.pmtiles --outline cyprus.poly files/
 ```
 
 Then write the manifest and [sign the package](PACKAGES.md#create-a-key-and-sign). Set `published` to the older one of the two dates that the script prints. Use the license `ODbL-1.0`, the attribution `© OpenStreetMap contributors` and the source `https://www.openstreetmap.org/copyright`. The script unpacks each tile and stops if a tile is damaged, larger than 2 MB, or larger than 8 MB after unpacking. It prints the date of each input and the number of places of each kind. Compare it with the previous version before you sign.
 
-The script leaves out places with the access `private` or `no` and places that are marked as closed, disused or abandoned. A place is a hospital only with the tag `amenity=hospital`. A hospital point without a name and without `emergency=yes` is in the list of clinics, because the data does not show what it is. In the data of Andorra, 11 places have a hospital tag. The rules keep four of them. The others are six points without a name and a Reiki practice. If a place has an outline and a point with the same name within 200 m, the script removes the point. Two points or two outlines with the same name stay, because they can be two places. The reader is plain Python and uses all processor cores. Andorra (3.5 MB) takes less than one second. A large country was not tested.
+The script leaves out places with the access `private` or `no` and places that are marked as closed, disused or abandoned. A place is a hospital only with the tag `amenity=hospital`. A hospital point without a name and without `emergency=yes` is in the list of clinics, because the data does not show what it is. In the data of Andorra, 11 places have a hospital tag. The rules keep four of them. The others are six points without a name and a Reiki practice. If a place has an outline and a point with the same name within 200 m, the script removes the point. Two points or two outlines with the same name stay, because they can be two places. The reader is plain Python and uses all processor cores. Andorra (3.5 MB) takes less than one second. France (5.1 GB) took 28 minutes with the download of the tiles, at a low priority on a busy Mac.
 
 | Area | `map.pmtiles` | `places.json` | Places |
 | --- | --- | --- | --- |
 | Andorra, zoom 0–15 | 8.7 MB | 30 KB | 309 |
 | Georgia, zoom 0–15, box `39.9,41.0,46.8,43.6` | 338 MB | 1.8 MB | 17,097 |
+| Armenia, zoom 0–15, outline | 93 MB | 0.9 MB | 9,278 |
+| Cyprus, zoom 0–15, outline | 56 MB | 0.4 MB | 3,980 |
+| France, zoom 0–15, outline | 5.4 GB | 18 MB | 178,822 |
+| Azerbaijan, zoom 0–15, outline | 120 MB | 1.1 MB | 10,892 |
+| Belgium, zoom 0–15, outline | 766 MB | 2.3 MB | 21,727 |
+| Luxembourg, zoom 0–15, outline | 71 MB | 0.2 MB | 2,049 |
+| Malta, zoom 0–15, outline | 8.4 MB | 0.1 MB | 1,034 |
+| Moldova, zoom 0–15, outline | 167 MB | 1.5 MB | 14,175 |
+| Netherlands, zoom 0–15, outline | 1.2 GB | 2.6 MB | 23,963 |
+| Slovakia, zoom 0–15, outline | 459 MB | 2.7 MB | 28,346 |
+| Slovenia, zoom 0–15, outline | 436 MB | 0.8 MB | 7,119 |
+
+The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it keeps the list in memory: the 178,822 places of France need about 160 MB. `build-map.py` stops if an area has more places. Without zoom 15, the tiles of France need 2.5 GB.
 
 ### Road tiles
 
@@ -68,7 +84,7 @@ The road tiles have a fixed grid, so they can cover more than the map. The app r
 
 ## Satellite images
 
-Images are a separate [package](PACKAGES.md) of the type `images` with one file, `images.pmtiles`. The user downloads them separately, because they have their own date and license, and a new map must not repeat their download. An image package adds a layer to a map. Without a map of the same area, the app does not show it. If the box of an image package overlaps the open map, the map has a button that shows and hides the images. The options of the map have the same switch. At accessibility text sizes, only the options have it, because the map has no space for the button. If more than one package overlaps the map, the one that covers most of it wins, and then the latest date. The app stores this choice.
+Images are a separate [package](PACKAGES.md) of the type `images` with one file, `images.pmtiles`. The user downloads them separately, because they have their own date and license, and a new map must not repeat their download. An image package adds a layer to a map. Without a map of the same area, the app does not show it. If the box of an image package overlaps the open map, the map has a button that shows and hides the images. The options of the map have the same switch. At accessibility text sizes, only the options have it, because the map has no space for the button. If more than one package overlaps the map, a package with the same country in `regions` wins, then the one that covers most of the map, and then the latest date. The country is first, because the box of a large country can cover a neighbor where its archive has no images. The app stores this choice.
 
 The images replace the colors of the ground, water and vegetation. Streets, buildings, names, places and routes stay on top, in the light colors also in the dark appearance, because the dark streets have too little contrast on forest. While the images are visible, the map shows their attribution, the last day of their period and a text that they do not show the present situation. An image has 10 m for each pixel. It shows forest, fields, snow, lakes and large rivers, but no houses and no paths. It is sharp up to zoom 13. Below zoom 5, the map shows no images.
 
@@ -79,17 +95,57 @@ The images replace the colors of the ground, water and vegetation. Streets, buil
 | [Sentinel-2 quarterly mosaics](https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel2.html) of the Copernicus Data Space | [Legal notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice). Attribution: `Contains modified Copernicus Sentinel data [Year]` | For the packages. The download needs a free account. |
 | [ESA WorldCover composites](https://registry.opendata.aws/esa-worldcover-vito-composites/) of 2021 | CC BY 4.0 | For tests, without an account |
 
-You need `uv` and `pmtiles`. The script gets `rasterio` (BSD-3-Clause) and `numpy` (BSD-3-Clause) into a separate environment. They are not in the app. A source is one file with red, green and blue, or a folder with `B04.tif`, `B03.tif` and `B02.tif`. With more than one source, the first one with data for a pixel wins.
+You need `uv` and `pmtiles`. The script gets `rasterio`, `numpy` and `scipy` (all BSD-3-Clause) into a separate environment. They are not in the app. A source is one file with red, green and blue, or a folder with `B04.tif`, `B03.tif` and `B02.tif`. With more than one source, the first one with data for a pixel wins.
 
 ```sh
 ./scripts/build-images.py mosaic-31TCH --box 1.40,42.42,1.79,42.66 --output files/
 ```
 
-The script prints the size and the share of pixels without data. Look at the result before you sign it: a mosaic can have clouds, gaps and different colors at the edge of two sources. The share includes the edges of the outer tiles that are outside the box. Set `published` to the last day of the quarter. A mosaic uses images of three months, so a single place has no exact date.
+The script prints the size and the share of pixels without data. Look at the result before you sign it: a mosaic can have clouds, gaps and different colors at the edge of two satellite passes. The share includes the edges of the outer tiles that are outside the box. Set `published` to the last day of the quarter. A mosaic uses images of three months, so a single place has no exact date.
 
-The box of Andorra with the four mosaics of the third quarter of 2026 has 3.0 MB (147 tiles) and no pixel without data. The four mosaics have 3.1 GB. The colors change a little at the edge of two mosaics. With the composite of 2021, the same box has 3.2 MB. The script fills the complete box. The box of Georgia (`39.9,41.0,46.8,43.6`, about 157,000 km²) with 30 mosaics of the same quarter has 258 MB (17,264 tiles) and 0.0 % of pixels without data. The 30 mosaics have 21 GB. The build took 24 minutes with the mosaics on an external disk and needed 2.2 GB of memory. In the parts that were examined, the edges of the mosaics are visible on the sea, but not on the land. A part of this box is sea, which needs little space, so other countries can need more for each square kilometer. The limits of the script: a box cannot cross the date line. The script keeps the tiles of low zoom levels in memory, so a large country needs several gigabytes. `--white` is the value of the source that becomes white. The default of 3000 is for reflectance values, and a file with 8 bits needs about 255. Georgia is the largest area that was built. The simulator installed this file from a local server as a package with a temporary key, and the map scrolled in Tbilisi, Batumi, Poti and at Kazbek without gaps. In a later check, the images were below the streets, names and places of the complete map of Georgia, at Tbilisi and in the east of the country. Snow has no visible detail with the default of `--white`.
+The box of Andorra with the four mosaics of the third quarter of 2026 has 3.0 MB (147 tiles) and no pixel without data. The four mosaics have 3.1 GB. With the composite of 2021, the same box has 3.2 MB. The script fills the complete box. The box of Georgia (`39.9,41.0,46.8,43.6`, about 157,000 km²) with 30 mosaics of the same quarter has 257 MB (17,264 tiles) and 0.0 % of pixels without data. The 30 mosaics have 21 GB. The build of version 1, without the correction of the colors below, took 24 minutes with the mosaics on an external disk and needed 2.2 GB of memory. Version 2 has the correction. A part of this box is sea, which needs little space, so other countries can need more for each square kilometer. The limits of the script: a box cannot cross the date line. The script keeps the tiles of low zoom levels in memory, so a large country needs several gigabytes. `--white` is the value of the source that becomes white. The default of 3000 is for reflectance values, and a file with 8 bits needs about 255. The simulator installed version 1 of the file of Georgia from a local server as a package with a temporary key, and the map scrolled in Tbilisi, Batumi, Poti and at Kazbek without gaps. In a later check, the images were below the streets, names and places of the complete map of Georgia, at Tbilisi and in the east of the country. Snow has no visible detail with the default of `--white`.
 
-Run the test of the script with `uv run --no-project --with rasterio==1.5.2 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio` or `pmtiles` is not installed there.
+### Colors of neighboring mosaics
+
+A Copernicus mosaic consists of scenes, and each scene has its own correction of the haze. The first 16 rows of a mosaic and its first 962 or 968 columns come from the scenes of its neighbors. This position is the same in all 135 mosaics of Armenia, Cyprus and France. At the edge of a UTM zone, the columns have no such line. The change is up to 6 % of white on the sea and is visible as a straight line. The script removes it in two steps:
+
+1. It measures the change along each line and adds it to the rows and columns of the neighbor. A mosaic then has one level of colors.
+2. It compares the mosaics where they overlap and gives each one a smooth correction. The correction is complete at the edge and becomes three times smaller each 20–30 km.
+
+The correction changes the colors a little and no shapes. It does not apply to a file that is not a complete Copernicus mosaic. The slanted edges between two passes of the satellite stay. They are weak and visible mostly on the sea.
+
+### Images of a country
+
+`build-country-images.py` does all steps for a country in [image-countries.json](../scripts/image-countries.json): it finds the mosaics, downloads their three bands, makes `files/images.pmtiles` and writes `manifest.json`. It signs and publishes nothing. A second start downloads only the files that are missing.
+
+```sh
+./scripts/build-country-images.py cyprus --folder /Volumes/Disk/images --list
+./scripts/build-country-images.py cyprus --folder /Volumes/Disk/images
+```
+
+`--list` shows the number of mosaics and tiles, and needs no account. The download needs `aws` and the profile `copernicus` with [S3 keys](https://documentation.dataspace.copernicus.eu/APIs/S3.html) of a free Copernicus account. An account can load 12 TB in 30 days with four connections, so set `s3.max_concurrent_requests` of the profile to 4. A mosaic has about 0.5 GB in three bands. Delete the folder `mosaics` after you accept the result.
+
+The outline is the `.poly` file of the [Geofabrik](https://download.geofabrik.de) extract that also supplies the places of the map. The archive has the complete tiles that touch the outline, so the images continue for some kilometers after the border. Without the outline, the archive of a country has all images of its box. An outline with a border at 180 degrees east does not work, so Russia needs parts.
+
+Select a quarter with few clouds and no snow: the third quarter in the north, the first in the south and the dry season near the equator.
+
+| Country | Mosaics | Download | Tiles of zoom 13 | Archive |
+| --- | --- | --- | --- | --- |
+| Armenia | 11 | 5.5 GB | 2,422 | 58 MB |
+| Azerbaijan | 36 | 17 GB | 10,636 | 213 MB |
+| Belgium | 14 | 6.8 GB | 3,663 | 102 MB |
+| Cyprus | 8 | 3.1 GB | 2,356 | 34 MB |
+| France | 116 | 53 GB | 70,307 | 1.6 GB |
+| Luxembourg | 5 | 2.5 GB | 320 | 9.0 MB |
+| Malta | 2 | 0.8 GB | 364 | 2.6 MB |
+| Moldova | 11 | 5.3 GB | 3,432 | 63 MB |
+| Netherlands | 17 | 7.7 GB | 6,710 | 113 MB |
+| Slovakia | 15 | 7.3 GB | 5,039 | 111 MB |
+| Slovenia | 7 | 3.4 GB | 2,022 | 56 MB |
+
+These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan and Georgia.
+
+Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 
 ## Display
 
@@ -147,8 +203,9 @@ The route engine added at most 20 MB of memory during 700 requests in Andorra, m
 ## Limits
 
 - The search looks at the name, the street and the type of the listed places. It does not find each street or address.
-- The search reads all places. The app refuses a list with more than 100,000 places and tells the user that the list cannot be opened.
+- The search reads all places. The app refuses a list with more than 250,000 places and tells the user that the list cannot be opened.
+- The map gets its places by tile. Below zoom 14, a square of 8 points shows only its most important place, such as a hospital before a shop.
 - A route has no live position, no spoken directions and no traffic. The app finds one route and no alternatives.
-- A search of 100,000 places took less than 0.1 seconds and the first load took 1.5 to 2.5 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
+- A search of the 178,822 places of France took less than 0.1 seconds and the read of the list took 0.8 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
 - Two saved maps do not show at the same time.
 - VoiceOver cannot read the drawn map. The list of places gives the same places with distance and direction.
