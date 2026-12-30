@@ -1,0 +1,134 @@
+{
+  "content": "ed9a5d4da0f27168",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b377ef4ede886e2b",
+      "findings": [
+        {
+          "text": "Steps 1–4, both languages ask about feelings but omit acknowledging them, reassuring the child about their present safety and responding if they remain distressed before ending the conversation, central safeguards in UNICEF talk sections 1, 2 and 5.",
+          "resolution": "Steps 1 and 4 now address feelings, present safety and further comfort. The scope requires a safe setting, as in UNICEF guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5a6666d8556f0eed",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5a6666d8556f0eed",
+      "findings": [
+        {
+          "text": "Step 1 omits UNICEF talk's advice to avoid starting this conversation just before bedtime when choosing a quiet moment.",
+          "resolution": "Added the timing advice from UNICEF Find out what they know and how they feel."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cf4c4237eb7778e8",
+      "findings": [
+        {
+          "text": "Step 4, both languages recommend checking in again but omit considering professional support if distress persists or worsens, as specified in UNICEF Continue to check in and CDC Get help from a professional.",
+          "resolution": "The follow-up step now includes professional support for continuing or worsening distress, as in UNICEF and CDC."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b6408704e9100616",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU) replaces prolonged distress with unspecified continuing distress and omits prolonged disruption of schoolwork or relationships as an independent reason to consider professional help, whereas CDC Get help from a professional specifies more than two to four weeks for persistent emotional symptoms, worsening problems or prolonged functional disruption.",
+          "resolution": "The follow-up now specifies prolonged distress as in UNICEF Continue to check in. It also covers worsening and prolonged functional effects. The CDC time range applies after a disaster and is given separately in frightened-child. The conversation guide also covers ongoing conflict."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3a0e2d7faa2fd6d4",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU) replaces the CDC's specific threshold of more than two to four weeks of continuing anxiety, fear, sadness or anger after a disaster with an undefined long time, which could delay consideration of professional help (CDC Helping Children Cope with a Disaster, Get help from a professional).",
+          "resolution": "The step on checking in follows UNICEF for ongoing conflict. A separate follow-up now gives the CDC time range specifically for disaster reactions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a9bea034f95593d7",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU): Restricting consideration of specialist support to an ongoing conflict excludes children whose distress persists after the conflict ends, whereas UNICEF’s “Continue to check in” bases this advice on prolonged reactions regardless of whether the conflict continues.",
+          "resolution": "Removed the condition that the conflict must still be in progress. UNICEF bases the referral on prolonged distress."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a37cb89ac7106c8c",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU) omits the instruction to make sure the child is not left distressed when the conversation ends, which UNICEF explicitly requires in Close conversations with care.",
+          "resolution": "Added the check before ending the conversation and the need to stay and comfort a distressed child, as in UNICEF Close conversations with care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7f1084faaaa71d34",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU) omits the instruction to speak calmly and monitor the child's reactions during the explanation, which UNICEF “Keep it calm and age-appropriate” identifies as necessary to avoid increasing distress.",
+          "resolution": "Step 2 now explicitly includes a calm voice and attention to the child's reactions, as in UNICEF Keep it calm and age-appropriate."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ed9a5d4da0f27168",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ed9a5d4da0f27168",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

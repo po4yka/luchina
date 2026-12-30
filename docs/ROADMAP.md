@@ -311,7 +311,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Current gallery and earlier comparisons
 
-The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 424 studies on 418 steps in 113 guides**. The study `crashIgnition` was deleted, because the road crash guide no longer tells the reader to switch off the engines. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
+The public gallery has three tools, six examples of objects and people, and six steps in two app guides. It also displays **all 425 studies on 418 steps in 113 guides**. The road crash example now shows the hazard warning switch in a stopped car. It no longer shows engine controls. A change to the guide version or content, a missing step or a withdrawal still hides the affected models.
 
 | LUC-084 P0 work | Result |
 | --- | --- |
@@ -322,7 +322,7 @@ The public gallery has three tools, six examples of objects and people, and six 
 
 The three sets restore **74 distinct models** (16 + 56 − 1 + 3). The count rose from 226 to 300 across 71 guides. At that point, 63 of the first 145 studies and 237 of the other 267 matched their guides. The [source register](../Luchina/Resources/StudySources.json) is separate from the [public sequences](../Luchina/Resources/GuideScenes.json). A model can match its step while other steps of that guide still need design review.
 
-The [revised viewer checks](guide-scenes/revisions.json) now cover 112 models on 107 steps in 47 guides. Some model sources changed again after that comparison. Use the [source register](../Luchina/Resources/StudySources.json) for the current step numbers. In the full gallery, four steps have more than one study. Count each step once.
+The [revised viewer checks](guide-scenes/revisions.json) now cover 113 models on 108 steps in 48 guides. The new `crashWarningLights` model shows the switch within safe reach in step 1. Some model sources changed again after that comparison. Use the [source register](../Luchina/Resources/StudySources.json) for the current step numbers. In the full gallery, five steps have more than one study. Count each step once.
 
 | Shared step | What to compare |
 | --- | --- |
@@ -330,6 +330,7 @@ The [revised viewer checks](guide-scenes/revisions.json) now cover 112 models on
 | `eye-injury/1` | Water flow during a call and the position of the eyelids |
 | `clothes-on-fire/1` | One continuous sequence and three close views of the stop, drop and roll |
 | `older-fall/7` | Transfer to a support and the rise to a seat |
+| `road-crash/1` | Approaching traffic and a close view of the hazard switch and lamps |
 
 The ice rescue now shows a call from land before a flat exit or a float on the back. The stove shows smoke before the burner goes off. The water level changes in small steps in place of the old meal example. Check the arms during the jump from a car, the fixed back during chest movement and the start of water flow in the eye example. The dressing example states its limit. Run `python3 scripts/verify-guide-scenes.py home-fire` to compare the door check on step 2 with movement below smoke on step 3. The report omits obsolete design instructions when the full guide needs review.
 
@@ -345,7 +346,7 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle contains **234 guides and 1,688 steps**. The design register contains 158 records with 1,219 rows. **88 complete records with 655 steps** match the current guides. Another 70 records with 617 current steps need a new comparison. The other 76 guides with 416 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
+The bundle contains **247 guides and 1,758 steps**. The design register contains 158 records with 1,219 rows. **88 complete records with 655 steps** match the current guides. Another 70 records with 617 current steps need a new comparison. The other 89 guides with 486 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
@@ -358,16 +359,16 @@ Count each step once across languages. The table counts stored design rows, incl
 
 #### Additional gallery studies
 
-These 279 studies refer to 59 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the first 145 studies. A guide can also have models in that earlier set.
+These 280 studies refer to 59 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the first 145 studies. A guide can also have models in that earlier set.
 
 | Group | Guides with studies | Linked models | Available in the gallery | Of these, in Safety examples |
 | --- | ---: | ---: | ---: | ---: |
-| At home and at camp, roads and water supply | 26 | 97 | 97 | 4 |
+| At home and at camp, roads and water supply | 26 | 98 | 98 | 4 |
 | Snow, water and other outdoor hazards | 13 | 92 | 92 | 4 |
 | Care, search, protection and personal safety | 20 | 90 | 90 | 7 |
-| Total | 59 | 279 | 279 | 15 |
+| Total | 59 | 280 | 280 | 15 |
 
-The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 93 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
+The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 94 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
 
 The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers all 18 guides and 88 steps. There are 23 models for 20 steps across 12 guides. The other 68 steps keep the text first. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 

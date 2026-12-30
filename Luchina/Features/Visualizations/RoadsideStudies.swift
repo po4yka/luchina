@@ -31,6 +31,55 @@ extension SceneDrawing {
         }
     }
 
+    /// The inset shows the switch in the observer's own stopped car.
+    mutating func crashWarningLights(_ t: Float, alternate: Bool) {
+        let travel = phase(t, 0.045, 0.18) - phase(t, 0.21, 0.32)
+        let lit = t >= 0.18 && cos((t - 0.21) * 8 * .pi) > 0
+
+        // Mount the switch on a separate panel. The triangle travels with the cap.
+        let panel = V3(-1.304, 0.508, 0.791)
+        box(panel, [0.976, 1.016, 0.358], .slate, radius: 0.104)
+        box(panel + front * 0.182, [0.814, 0.811, 0.072], .ink, radius: 0.095)
+        let cap = panel + front * (0.286 - 0.108 * travel)
+        box(cap, [0.746, 0.74, 0.256], .graphite, radius: 0.089)
+        let mark = cap + front * 0.133
+        for sign: Float in [-1, 1] {
+            let corner = mark + [0.242 * sign, -0.184, 0]
+            rod(corner, mark + up * 0.234, radius: 0.028, .clay)
+            rod(corner, mark - up * 0.184, radius: 0.028, .clay)
+        }
+        group(visible: lit) { $0.ball(mark, [0.082, 0.082, 0.022], .gold) }
+        contact([panel.x, 0, panel.z], width: 1.17, depth: 0.59)
+
+        // Turn the same car around its vertical axis. The switch stays in view.
+        let center = V3(0.51, 0, 0)
+        let facing = simd_quatf(angle: alternate ? .pi : 0, axis: up)
+        func point(_ x: Float, _ y: Float, _ z: Float) -> V3 { center + facing.act([x, y, z]) }
+        box(center + up * 0.524, [1.836, 0.576, 3.087], .teal, radius: 0.19)
+        box(point(0, 0.954, 0.124), [1.641, 0.563, 1.827], .slate, radius: 0.246)
+        box(point(0, 1.21, 0.13), [1.534, 0.132, 1.624], .teal, radius: 0.066)
+        box(point(0, 0.56, 1.549), [0.61, 0.179, 0.031], .porcelain, radius: 0.025)
+        for row in 0 ..< 3 {
+            box(point(0, 0.474 + Float(row) * 0.066, -1.541), [0.827, 0.042, 0.035], .graphite, radius: 0.012)
+        }
+        let axle = simd_quatf(angle: .pi / 2, axis: front)
+        for side: Float in [-1, 1] {
+            box(point(side * 0.81, 0.98, 0.076), [0.05, 0.443, 0.073], .teal, radius: 0.022)
+            for end: Float in [-1, 1] {
+                let wheel = point(side * 0.859, 0.286, end * 0.984)
+                cylinder(wheel, radius: 0.286, height: 0.194, .rubber, rotation: axle)
+                cylinder(point(side * 0.955, 0.286, end * 0.984), radius: 0.164, height: 0.024, .silver, rotation: axle)
+                contact([wheel.x, 0, wheel.z], width: 0.274, depth: 0.5)
+                let lamp = point(side * 0.691, 0.617, end * 1.529)
+                box(lamp, [0.346, 0.169, 0.068], end > 0 ? .clay : .porcelain, radius: 0.031)
+                let indicator = point(side * 0.791, 0.617, end * 1.566)
+                box(indicator, [0.143, 0.155, 0.055], .amber, radius: 0.024)
+                group(visible: lit) { $0.ball(indicator, [0.235, 0.246, 0.121], .gold) }
+            }
+        }
+        contact(center, width: 2.06, depth: 3.32)
+    }
+
     /// A model report uses the same horizontal direction and vehicle count as the road.
     mutating func crashReport(_ t: Float, alternate: Bool) {
         incidentRoad()

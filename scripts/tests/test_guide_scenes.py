@@ -77,7 +77,7 @@ class GuideSceneTests(unittest.TestCase):
                               "renew its code in StudySources.json, or delete the study")
         for group, count in (("pair", 59), ("body", 83), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 424)
+        self.assertEqual(len(studies), 425)
         self.assertEqual(len(boards["objects"]), 236)
 
     def test_fire_studies_match_current_guides_and_steps(self):
@@ -168,7 +168,7 @@ class GuideSceneTests(unittest.TestCase):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
                   "mercury-spill", "radiation-emergency", "strong-wind",
                   "road-crash", "unexploded-device"}
-        self.assert_visual_coverage(guides, 76)
+        self.assert_visual_coverage(guides, 76, companions=[("road-crash", 1)])
 
     def test_outdoor_studies_cover_each_visual_step_once(self):
         guides = {"emergency-shelter", "avalanche", "landslide", "lightning", "altitude-sickness",
@@ -187,23 +187,23 @@ class GuideSceneTests(unittest.TestCase):
                   "safer-meeting", "spiked-drink", "violence-at-home-now"}
         self.assert_visual_coverage(guides, 31)
 
-    def assert_visual_coverage(self, guides, count):
+    def assert_visual_coverage(self, guides, count, companions=()):
         _, studies = verifier["read_people"]()
         expected = {(key, index) for rows in self.groups.values() for key, row in rows.items() if key in guides
                     for index, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
-        actual = [(row["guide"], row["step"]) for row in studies.values()
-                  if row["guide"] in guides]
+        actual = [(row["guide"], row["step"]) for row in studies.values() if row["guide"] in guides]
         self.assertEqual(len(expected), count)
-        self.assertCountEqual(actual, expected)
+        self.assertCountEqual(actual, [*expected, *companions])
 
     def test_revised_studies_need_both_the_original_and_current_step(self):
         boards, studies = verifier["read_people"]()
         rows = verifier["load"](verifier["DESIGNS"] / "revisions.json")
-        self.assertEqual(len(rows), 112)
+        self.assertEqual(len(rows), 113)
         for scene, field, value, error in [
             ("cabinBreath", "designStep", 4, "original design"),
             ("cabinBreath", "step", 5, "wrong step"),
             ("smokeCrawl", "companion", "crashPerimeter", "missing companion"),
+            ("crashWarningLights", "companion", "crashReport", "missing companion"),
             ("iceVoice", "check", "", "viewer check"),
         ]:
             with (self.subTest(scene=scene, field=field), mock.patch.dict(rows[scene], {field: value}),
@@ -211,12 +211,17 @@ class GuideSceneTests(unittest.TestCase):
                 verifier["check_people"](self.groups, boards, studies, rows)
 
     def test_report_shows_both_actions_on_the_same_step(self):
-        output = io.StringIO()
-        with mock.patch("sys.argv", ["verify-guide-scenes.py", "older-fall"]), contextlib.redirect_stdout(output):
-            verifier["main"]()
-        step = output.getvalue().split("7. ", 1)[1].split("\n8. ", 1)[0]
-        self.assertIn("gallery study: rollToSupport", step)
-        self.assertIn("gallery study: riseToSeat", step)
+        for guide, number, pair in [
+            ("older-fall", 7, ("rollToSupport", "riseToSeat")),
+            ("road-crash", 1, ("crashPerimeter", "crashWarningLights")),
+        ]:
+            output = io.StringIO()
+            with (self.subTest(guide=guide), mock.patch("sys.argv", ["verify-guide-scenes.py", guide]),
+                  contextlib.redirect_stdout(output)):
+                verifier["main"]()
+                step = output.getvalue().split(f"{number}. ", 1)[1].split(f"\n{number + 1}. ", 1)[0]
+                for name in pair:
+                    self.assertIn(f"gallery study: {name}", step)
 
     def test_a_study_needs_an_exact_visual_step(self):
         for change, error in [
