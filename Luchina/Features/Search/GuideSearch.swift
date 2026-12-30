@@ -106,6 +106,8 @@ struct GuideSearch: Sendable {
         })
     }
 
+    /// The screen asks for it on each letter without a result, so do not build the catalog again.
+    let hasMedical: Bool
     private let guides: [String: Guide]
     private let index: SearchIndex
     private let scenarioNames: [String: String]
@@ -236,6 +238,7 @@ struct GuideSearch: Sendable {
 
     init(_ app: AppLocale, library: GuideLibrary = .bundled) {
         let guides = Guide.catalog(app, library: library)
+        hasMedical = guides.contains(where: \.medical)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
         var aliases: [String: String] = [:]

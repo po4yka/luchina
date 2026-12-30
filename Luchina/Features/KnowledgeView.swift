@@ -389,7 +389,7 @@ struct KnowledgeView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
                         DetailLabel(title: app.text("No results"),
-                                    detail: Guide.catalog(app).contains(where: \.medical)
+                                    detail: cache.search(app, revision: revision).hasMedical
                                         ? app.text("Try another word.", table: "Guides")
                                         : app.text("Try another word. This set has no medical instructions."),
                                     symbol: "magnifyingglass", color: .secondary)
@@ -959,7 +959,7 @@ struct GuideView: View {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
                     if guide.discreet { heading }
-                    if step > 0 || guide.discreet || guide.familyActionFirst || guide.actionFirst || guide.isInjury || weather { scope.accessibilityHidden(guide.isFamily || (guide.actionFirst || guide.isInjury || weather) && step == 0) }
+                    if !scopeFirst { scope.accessibilityHidden(guide.isFamily || (guide.actionFirst || guide.isInjury || weather || !guide.discreet) && step == 0) }
                 }
                 .padding(.vertical, 8)
                 shortcuts
@@ -1074,9 +1074,14 @@ struct GuideView: View {
         }
     }
 
+    /// A landscape screen is too short for the scope and two lines of the action. The title still names the subject.
+    private var scopeFirst: Bool {
+        step == 0 && verticalSize != .compact && !guide.discreet && !guide.actionFirst && !guide.familyActionFirst && !guide.isInjury && !weather
+    }
+
     @ViewBuilder private var heading: some View {
         Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        if step == 0 && !guide.discreet && !guide.actionFirst && !guide.familyActionFirst && !guide.isInjury && !weather { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
+        if scopeFirst { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1).accessibilityHidden(true) }
         if let choice = guide.steps[place.path.lowerBound].choice {
             Text(choice).font(.headline).accessibilityAddTraits(.isHeader)
         }
