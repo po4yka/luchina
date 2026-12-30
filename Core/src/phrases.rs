@@ -21,7 +21,7 @@ const PRICE: [&str; 6] = [
     " бесплатно ",
 ];
 
-fn is_price(text: &str) -> bool {
+pub(crate) fn is_price(text: &str) -> bool {
     let text = text.to_lowercase();
     let words: Vec<&str> = text
         .split(|c: char| !c.is_alphanumeric())
@@ -58,7 +58,7 @@ pub struct PhraseIndex {
 }
 
 /// Groups of 3, 4 and 5 letters inside each word, with a space at both ends, and how often each one occurs.
-fn groups(text: &str) -> HashMap<String, f32> {
+pub(crate) fn groups(text: &str) -> HashMap<String, f32> {
     let text = text.to_lowercase().replace('ё', "е");
     let mut found = HashMap::new();
     for word in text.split(|c: char| !c.is_alphanumeric()) {
