@@ -196,7 +196,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("burns", ["line": 10, "cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38, "healing": 2]),
     ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
                      "drops": 2, "stand": 30, "stand-again": 15, "epa-low": 6, "epa-high": 8.25]),
-    ("recovery-position", ["infant": 1, "turn": 30, "breaths": 5]),
+    ("recovery-position", ["infant": 1, "turn": 30, "breaths": 5, "check": 10, "alone": 1]),
     ("stroke", ["window": 24]),
     ("allergic-reaction", ["second": 5]),
     ("asthma-attack", ["again": 10, "doctor": 2]),
@@ -758,12 +758,15 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         reader.jumps[1] = 0
         reader.follow(child.guide, step: child.index)
         #expect(reader.jumps.isEmpty)
-        reader.advance(to: 1)
-        #expect(reader.step == 1)
+        #expect(reader.step == 4)
+        reader.advance(to: 5)
+        #expect(reader.step == 5)
         reader.back()
-        #expect(reader.id == "cpr-child" && reader.step == 0)
-        let scope = try #require(reader.guide.scope)
-        #expect(reader.spoken.hasPrefix(scope))
+        #expect(reader.id == "cpr-child" && reader.step == 4)
+        #expect(reader.spoken == reader.guide.steps[4].spoken)
+        let start = OpenGuide(guide: child.guide, step: 0)
+        let scope = try #require(start.guide.scope)
+        #expect(start.spoken.hasPrefix(scope))
         reader.back()
         #expect(reader.id == "recovery-position" && reader.step == 1)
         #expect(reader.jumps == [1: 0])
@@ -778,8 +781,16 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     @Test func firstAidLinksOpenTheCurrentSafetyInstructions() throws {
         let routes = [
             ("smoke-inhalation", 0, "carbon-monoxide", 0),
-            ("recovery-position", 1, "person-in-water", 5),
-            ("recovery-position", 9, "person-in-water", 5),
+            ("recovery-position", 1, "cpr-child", 4),
+            ("recovery-position", 1, "cpr-child", 14),
+            ("recovery-position", 3, "cpr-child", 14),
+            ("recovery-position", 9, "cpr-child", 14),
+            ("recovery-position", 3, "cpr-child", 4),
+            ("recovery-position", 3, "cpr-child", 6),
+            ("recovery-position", 1, "cpr-adult", 3),
+            ("recovery-position", 9, "cpr-adult", 3),
+            ("recovery-position", 1, "cpr-child", 6),
+            ("recovery-position", 9, "cpr-child", 6),
             ("cpr-child", 6, "cpr-child", 14),
             ("sudden-confusion", 0, "carbon-monoxide", 0),
             ("child-fever", 0, "cpr-child", 0),

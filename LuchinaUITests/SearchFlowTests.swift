@@ -181,8 +181,9 @@ final class SearchFlowTests: XCTestCase {
         tap(any("guide.previous"))
         XCTAssertTrue(any("guide.instruction").label.contains("3"))
         tap(any("guide.previous"))
-        followStepLink("guide.jump.cpr-child.1")
-        XCTAssertTrue(any("guide.instruction").label.contains("младен"))
+        followStepLink("guide.jump.cpr-child.5")
+        XCTAssertTrue(any("guide.instruction").label.contains("5"))
+        XCTAssertTrue(any("guide.instruction").label.localizedCaseInsensitiveContains("младен"))
         capture("Child CPR")
     }
 
