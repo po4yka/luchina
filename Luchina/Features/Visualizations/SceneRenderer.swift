@@ -755,7 +755,7 @@ extension VisualScene {
     }
 }
 
-/// One renderer per visible example. The mesh library is needed only during construction.
+/// One renderer per open example. The mesh library is needed only during construction.
 @MainActor final class SceneRenderer {
     private let camera = Entity()
     private let model = Entity()
@@ -769,6 +769,10 @@ extension VisualScene {
     /// The current frame already has its pose, so playback does not solve each body two times.
     private var posed = false
     private var life: EventSubscription?
+    /// Off screen, the people do not move and there is nothing to draw.
+    var visible = true {
+        didSet { if visible != oldValue { model.isEnabled = visible } }
+    }
     private var shadows: [ModelEntity] = []
     private var floor: ModelEntity?
     private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
@@ -849,7 +853,7 @@ extension VisualScene {
 
     /// The people move a little also in a pause. With Reduce Motion, each step is a still picture.
     private func live(_ elapsed: Float) {
-        guard let story = scene.story, let progress else { return }
+        guard visible, let story = scene.story, let progress else { return }
         let still = UIAccessibility.isReduceMotionEnabled
         guard !still || clock != 0 else { return }
         clock = still ? 0 : clock + min(elapsed, 0.1)
