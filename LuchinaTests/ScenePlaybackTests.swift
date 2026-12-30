@@ -244,6 +244,7 @@ import UIKit
                             .generatorExhaust, .boilerSoot, .uprightBottle, .winterFlue,
                             .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot,
                             .wildfireDrill, .buriedHeat, .wetRubble,
+                            .stopDropRoll, .sealDoor, .windowSignal, .panExit, .ovenClosed, .packExit, .vehicleExit, .recirculation,
                             .spillExit, .spreadBlocks, .shardWrap, .beadLift, .absorbentPatch,
                             .wasteLayers, .airAfterSpill,
                             .innerShelter, .coverThenMove, .dustyCoat, .washAfterDust, .shelterWait,
@@ -325,7 +326,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 107)
+        #expect(home.count == 115)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -364,7 +365,24 @@ import UIKit
             ("severe-bleeding", [(.bleedContact, 1)]),
             ("heart-attack", [(.responseWatch, 3)]),
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
-            ("home-fire", [(.doorBackCheck, 3)]),
+            ("earthquake-prepare", [(.householdDrill, 3)]),
+            ("after-earthquake", [(.aftershockHold, 4), (.selfCheck, 5)]),
+            ("food-after-flood", [(.floodTin, 4)]),
+            ("after-flood", [(.cleanupHands, 12)]),
+            ("home-fire", [(.doorBackCheck, 2), (.smokeCrawl, 3)]),
+            ("clothes-on-fire", [(.stopDropRoll, 1), (.strideStop, 1), (.faceCoverDrop, 1), (.coveredRoll, 1), (.coolPatch, 3)]),
+            ("trapped-by-fire", [(.sealDoor, 2), (.windowSignal, 3)]),
+            ("cooking-fire", [(.panExit, 1)]),
+            ("oven-fire", [(.ovenClosed, 1)]),
+            ("battery-fire", [(.packExit, 1)]),
+            ("battery-warning", [(.swollenCell, 3)]),
+            ("vehicle-fire", [(.vehicleExit, 2)]),
+            ("cook-without-power", [(.watchPan, 5), (.tinBeforeHeat, 7)]),
+            ("wildfire-near-home", [(.wildfireLeave, 1), (.shelterBulletin, 2)]),
+            ("wildfire-smoke", [(.smokeRoom, 2), (.chestToBack, 3), (.recirculation, 4)]),
+            ("wildfire-trapped", [(.wildfireLights, 2)]),
+            ("wildfire-preparation", [(.wildfireDrill, 1), (.clearLot, 2)]),
+            ("after-fire", [(.buriedHeat, 1), (.wetRubble, 3)]),
             ("missing-child", [(.searchNoWait, 1), (.searchPriority, 2), (.searchTimes, 3), (.searchAlert, 4),
                                (.roomSurvey, 5), (.searchThreshold, 6), (.searchCompanion, 7), (.searchFolder, 8)]),
             ("chemical-release", [(.irritationSites, 2), (.eyewearAside, 3)]),
@@ -394,14 +412,13 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 317)
+        #expect(additional.count == 325)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
-        // All steps of after-sexual-assault keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 93)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 103)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
@@ -414,6 +431,14 @@ import UIKit
                 #expect(label.contains(guide.render(scope, language)))
                 #expect(label.hasSuffix(guide.render(guide.steps[step - 1].text, language)))
                 #expect(!label.contains("{"))
+                if let variants = guide.steps[step - 1].regional {
+                    for (region, variant) in variants {
+                        let local = Guide(guide, language, region: region)
+                        #expect(local.steps[step - 1].isRegional)
+                        #expect(local.steps[step - 1].text == guide.render(variant.text, language))
+                        #expect(VisualScene.guideScenes(for: local, step: step - 1, in: review).isEmpty)
+                    }
+                }
             }
         }
         #expect(Set(studies).isDisjoint(with: VisualScene.available(in: review) + VisualScene.previews))

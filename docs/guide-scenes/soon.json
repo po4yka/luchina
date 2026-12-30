@@ -537,19 +537,14 @@
   },
   "wildfire-smoke": {
     "version": 1,
-    "content": "07938ffc19aa0e49",
+    "content": "266ac45b0439ec37",
     "steps": [
-      ["terrain", "An order to leave starts immediate departure. A second example shows a very near fire before an order.", "Compare the two starting conditions. Check that the first route does not wait for the flames to approach."],
-      ["communication", "When the exit is blocked, the view stays at the house. The emergency call, location and lights appear in order.", "Trace the location from the house to the call. Check that the lights identify the same house and no rescue is shown."],
-      ["body", "One example of pain spreading from the chest follows a line around the ribs to the back. The torso stays still.", "Turn the view to follow the line to the back. Check the other warning signs in the step. The line alone cannot establish a diagnosis."],
-      ["decision", "Keep the immediate call instruction beside the full list of warning signs in a child.", "Text first. A single breathing pattern, skin colour or response could suggest that the other signs do not count."],
-      ["decision", "Separate the signs that need urgent medical advice from the instruction to see a doctor for new or worse symptoms.", "Compare a listed urgent sign with another new symptom. Check that neither path depends on membership of a risk group."],
-      ["home", "With no order to leave and a safe place to stay, the doors and windows close. Heat or smoke can change the destination.", "Change heat and smoke separately. Check that either can end the stay and that an order to leave takes priority."],
-      ["home", "A cutaway shows a closed room with an optional ozone-free air cleaner. A separate view shows a person beside a box fan filter.", "Trace the room boundary. Check that the home-made filter never runs without someone there."],
-      ["equipment", "A damper closes the outdoor intake as air circulates indoors. A window unit with a fixed open intake stays off.", "Compare the two intakes. Follow outdoor smoke into the separate examples of a single-hose unit and an evaporative cooler."],
-      ["home", "The room view passes inactive sources of smoke and dust, including a stove, a spray can and a vacuum cleaner.", "Move from room to room. Locate the inactive sources and check the separate warning about heavy exercise in the step."],
-      ["equipment", "The outside view compares a close-fitting respirator and the mask option. The age limit blocks both for younger children.", "Change the age across the limit in the guide. For an eligible child, inspect the nose, the lower edge under the chin and the clear line of sight."],
-      ["home", "A brief improvement in outdoor air opens the windows. They close when smoke returns. A separate example keeps former occupants outside until official clearance.", "Move through both changes in air quality. Check that cleaner air alone does not permit a return home."]
+      ["decision", "Indoor shelter depends on immediate safety.", "Text first. Check that a fire threat or an order to leave takes priority over staying indoors."],
+      ["home", "A purifier runs in a closed room. An evacuation order changes the route immediately.", "Switch the order at the same time position. The exit stays clear of the purifier and outdoor smoke."],
+      ["body", "One example shows pain spreading from the chest to the back.", "Turn from the chest to the back. The marker does not diagnose the cause or replace the other signs in the guide."],
+      ["equipment", "An intake damper closes. Air then circulates inside the room.", "Check the fixed axle and confirm that the indoor path does not cross the outside intake."],
+      ["decision", "Particle protection has limits in outdoor smoke.", "Text first. Check the fit requirement, child restrictions and the difference between particles and gases."],
+      ["decision", "Indoor activity and changing outdoor air.", "Text first. Check pollution sources and when windows can open or must close again."]
     ]
   },
   "after-assault": {
@@ -813,6 +808,16 @@
       ["decision", "Get emergency help for a severed tip, heavy bleeding, a crooked, blue or numb finger, or visible bone.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Show the ring clearing the supported finger before swelling.", "Keep the finger still. Do not show forced removal."],
       ["decision", "An injured nail can hide damage to the fingertip.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "after-fire": {
+    "version": 1,
+    "content": "e520447e8110b96c",
+    "steps": [
+      ["terrain", "A cutaway below the return barrier shows pockets of heat.", "Remove the barrier and wait until the visible smoke clears. Check for heat below ground."],
+      ["decision", "Gas odour on return and disconnected utilities.", "Text first. Check that leaving takes priority over reopening an account or restoring service."],
+      ["equipment", "The protective equipment turns before a damp cloth wipes a light layer of cold ash from a flat surface.", "Trace the cloth. The ash remains on the surface ahead of the cloth. There is no spray or dry sweeping."],
+      ["decision", "Ash contacts skin or clothing.", "Text first. Check the rinsing and clothing instructions before entering a clean area."]
     ]
   },
   "algae-water": {

@@ -1,0 +1,82 @@
+{
+  "content": "f9b7836ae1c69503",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "26b80c6ad91b3e2e",
+      "findings": [
+        {
+          "text": "Step 1: The emergency bag instruction mentions only documents, risking inadequate supplies. Red Cross plan L355–360 and CAL FIRE L166 recommend portable food, water, medicines and first aid supplies. Include these essentials and the three-day go-kit target.",
+          "resolution": "The portable kit now includes food, water and medicines for the Red Cross three-day target plus first aid supplies and papers from CAL FIRE."
+        },
+        {
+          "text": "Step 2: The FireSmart example omits combustible vegetation around the structure and woody debris in the intermediate zone. FireSmart zones p13 specifies no flammable vegetation within 1.5 metres and no woody landscaping debris, including bark mulch, from 1.5 to 10 metres. Add both restrictions.",
+          "resolution": "The Canadian example now excludes flammable vegetation in the immediate zone and removes wood debris and bark mulch from the intermediate zone, as in FireSmart."
+        },
+        {
+          "text": "Step 2: 'Short' grass leaves the FireSmart maintenance threshold unclear. FireSmart zones p13 specifies watered grass no higher than 100 mm. Include the maximum height in both languages.",
+          "resolution": "The maximum grass height is stated in centimetres directly from the FireSmart intermediate-zone self-assessment. The residential guide specifies the same limit in millimetres."
+        },
+        {
+          "text": "Step 2: Mentioning only firewood leaves other major combustible items near the home. FireSmart zones p13 also places propane tanks, sheds and ancillary structures at least 10 metres away. Include these hazards.",
+          "resolution": "The FireSmart example now places propane tanks, sheds and other outbuildings at the same minimum distance as firewood."
+        },
+        {
+          "text": "Step 3: Learning how alerts are sent does not ensure receipt. Red Cross plan L365–369 recommends signing up for local emergency alerts and monitoring nearby fires and weather. Add these actions.",
+          "resolution": "Added local alert registration and monitoring of weather and nearby fires, as in the Red Cross plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bc3c52bce97833be",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Three days of medicines may leave users without treatment during prolonged disruption. Red Cross plan L357–359 specifies a three-day portable kit and a separate one-month medication supply in a childproof container. Include both.",
+          "resolution": "The three-day portable supply now applies to food and water. The step separates medicines for the trip from a reserve in a childproof container. The US Red Cross one-month target is a planning example, not a universal dispensing rule. The guide leaves the medicine supply estimate to the household."
+        },
+        {
+          "text": "Step 2 (EN/RU): Limiting the immediate zone to the home and attached decks leaves other attachments unprotected. FireSmart zones specifies the entire structure and all attachments. Extend the 1.5 m clearance accordingly.",
+          "resolution": "The FireSmart immediate zone now includes the entire building and every attachment, as specified in the Residential Development Guide."
+        },
+        {
+          "text": "Step 2 (EN/RU): Construction materials, debris, trailers and recreational vehicles can remain close to the home. FireSmart zones includes these in the intermediate-zone exclusions. Specify that they must also stay outside the 10 m zone.",
+          "resolution": "The Canadian example now keeps construction materials, debris, trailers and motorhomes outside the intermediate zone, as in FireSmart."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f9b7836ae1c69503",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU) omits the two-week home supply and leaves the medicine reserve unspecified, risking shortages during prolonged closures. Red Cross plan L355–359 specifies three days for evacuation, two weeks at home and one month of medication. Include all three durations.",
+          "resolution": "The American Red Cross distinguishes portable supplies, home stocks and medicines. This guide covers leaving with a kit. The home period is outside this step. The app uses the household estimate for medicines and gives no universal prescription supply duration."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f9b7836ae1c69503",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU), source plan L359: the separate medicine reserve has lost its stated quantity, so a household may keep only a few days' supply and run short if pharmacies close. Say to keep a 1-month supply in a childproof container.",
+          "resolution": "The American Red Cross gives a US planning example. The guide already separates the medicine reserve in a childproof container from food and water for the trip. The amount of medicine is specific to the household, prescription and local availability. The guide does not set a uniform supply target."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

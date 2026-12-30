@@ -1,21 +1,39 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "cook-without-power",
-  "version": 3,
+  "version": 4,
   "urgency": "plan",
   "medical": true,
   "symbol": "cooktop.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
-    "carbon": {
-      "title": "Carbon Monoxide Fact Sheet",
-      "publisher": "US CPSC",
+    "foodstock": {
+      "title": "Food",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/food",
       "region": "US",
-      "url": "https://www.cpsc.gov/id/node/12",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
+      "published": "2026-03-12",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     },
     "co": {
       "title": "Carbon monoxide poisoning",
@@ -44,21 +62,30 @@
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "fires": {
-      "title": "Home Fires",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/home-fires",
+    "pan": {
+      "title": "Cooking Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
       "region": "US",
-      "published": "2026-12-15",
+      "published": "2026-09-28",
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "foodafter": {
-      "title": "Keep Food Safe After a Disaster or Emergency",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "City of Raleigh",
+      "url": "https://raleighnc.gov/fire/services/ready-raleigh-guide-emergency-preparedness/home-fires",
       "region": "US",
-      "published": "2025-11-24",
+      "published": "2026-05-20",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
       "checked": "2026-12-26",
       "license": "US public domain"
     },
@@ -71,42 +98,6 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "foodhot": {
-      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
-      "region": "US",
-      "published": "2018-09-27",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
-    "foodpower": {
-      "title": "Food and Water Safety During Power Outages and Floods",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
-      "region": "US",
-      "published": "2024-03-05",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "foodstock": {
-      "title": "Food",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/food",
-      "region": "US",
-      "published": "2026-03-12",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
-    "outage": {
-      "title": "Power Outages",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/power-outages",
-      "region": "US",
-      "published": "2026-06-04",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
     "outageko": {
       "title": "정전 (Power Outages, Korean edition)",
       "publisher": "US Ready.gov",
@@ -116,23 +107,140 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "pan": {
-      "title": "Cooking Fire Safety",
-      "publisher": "US Fire Administration",
-      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "kitchen": {
+      "title": "Kitchen safety",
+      "publisher": "West Sussex Fire and Rescue Service",
+      "url": "https://www.westsussex.gov.uk/fire-emergencies-and-crime/west-sussex-fire-and-rescue-service/home-fire-safety/kitchen-safety",
+      "region": "GB",
+      "published": "2025-09-09",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "gassafe": {
+      "title": "Gas safety",
+      "publisher": "Queensland Government",
+      "url": "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety",
+      "region": "AU",
+      "published": "2026-09-03",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "portable": {
+      "title": "Safety Guide for Portable Propane Cylinders",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/safety-guide-for-portable-propane-cylinders/",
       "region": "US",
-      "published": "2026-09-28",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcstore": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "region": "US",
+      "published": "2025-06-27",
+      "checked": "2026-12-30",
+      "license": "US public domain"
+    },
+    "sja": {
+      "title": "How to put someone in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bbq": {
+      "title": "Guide to safer barbecues",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/outdoors/guide-to-safer-barbecues/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "propane": {
+      "title": "What To Do If You Smell Gas",
+      "publisher": "Propane Education and Research Council",
+      "url": "https://propane.com/safety/safety-articles/what-to-do-if-you-smell-gas/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "carbon": {
+      "title": "Carbon Monoxide Fact Sheet",
+      "publisher": "US CPSC",
+      "region": "US",
+      "url": "https://www.cpsc.gov/id/node/12",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "foodafter": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
       "checked": "2026-12-26",
       "license": "US public domain"
     },
-    "powercut": {
-      "title": "Power cuts",
-      "publisher": "Be Ready, UK Government",
-      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
-      "region": "GB",
-      "published": "2026-10-21",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    "foodhot": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     },
     "time": {
       "title": "Food Safety in a Disaster or Emergency",
@@ -143,14 +251,32 @@
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
     },
-    "escape": {
-      "title": "Escape",
-      "publisher": "Fire Kills, UK Government",
-      "url": "https://firekills.campaign.gov.uk/escape/",
-      "region": "GB",
-      "published": "2026-03-25",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    "handling": {
+      "title": "Safe Food Handling",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "outagesheet": {
+      "title": "Be Prepared for a Power Outage",
+      "publisher": "US FEMA",
+      "url": "https://www.ready.gov/sites/default/files/2025-02/fema_full-suite-hazard-info-sheets.pdf",
+      "region": "US",
+      "published": "2025-02-25",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "eci": {
+      "title": "Smoke inhalation",
+      "publisher": "NSW Health, Emergency Care Institute",
+      "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/ed-factsheets/smoke-inhalation",
+      "region": "AU",
+      "published": "2026-12-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -178,6 +304,24 @@
       "source": "foodchart",
       "quote": "40°F (4°C) or above for more than 2 hours"
     },
+    "bleach": {
+      "amount": 1,
+      "unit": "count",
+      "source": "foodstock",
+      "quote": "one part bleach to 10 parts water"
+    },
+    "water": {
+      "amount": 10,
+      "unit": "count",
+      "source": "foodstock",
+      "quote": "one part bleach to 10 parts water"
+    },
+    "fridge": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "foodchart",
+      "quote": "after 4 hours without power"
+    },
     "warm": {
       "amount": 2,
       "unit": "hour",
@@ -190,15 +334,15 @@
       "source": "foodpower",
       "quote": "1 hour if outdoor temperatures are above 90"
     },
-    "hot-f": {
-      "amount": 90,
-      "unit": "fahrenheit",
-      "source": "foodhot",
-      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
-    },
     "hot": {
       "amount": 32,
       "unit": "celsius",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
+    },
+    "hot-f": {
+      "amount": 90,
+      "unit": "fahrenheit",
       "source": "foodhot",
       "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
     }
@@ -218,8 +362,8 @@
   "steps": [
     {
       "text": {
-        "en": "If a carbon monoxide alarm sounds, you suspect exposure or anyone feels ill near a fuel appliance, everyone must get outside into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Check that everyone got out and tell responders who may still be inside. Do not search for the source. Get urgent medical advice after possible exposure. Stay out until a professional corrects the cause and responders allow entry.",
-        "ru": "При тревоге датчика угарного газа, возможном воздействии газа или недомогании рядом с топливным прибором всем нужно немедленно выйти на свежий воздух подальше от выхлопа. Головная боль, головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли, и скажите спасателям, кто мог остаться внутри. Не ищите источник. Если вы могли надышаться угарным газом, срочно обратитесь к медикам. Не возвращайтесь, пока специалист не устранит причину и спасатели не разрешат войти."
+        "en": "Carbon monoxide alarm, suspected poisoning or gas leak? Get into fresh air away from exhaust now. Help others out only if safe. Near a leak, do not smoke, vape or use flames, switches or phones. Call emergency services from safety outside. Report who is missing and where. Do not look for the source. Stay out until responders allow return. Do not reuse faulty equipment before professional servicing.\nHeadache, dizziness, weakness or nausea can signal poisoning even without an alarm.",
+        "ru": "Сработал датчик угарного газа, подозреваете отравление или утечку газа? Сразу выходите на свежий воздух подальше от выхлопа. Выведите тех, кому можете помочь без риска. Рядом с утечкой не зажигайте огонь, не курите и не используйте электронные сигареты. Не трогайте выключатели и не пользуйтесь телефоном. Из безопасного места на улице вызовите экстренную службу. Скажите, кто остался внутри и где. Не ищите источник. Не возвращайтесь без разрешения спасателей. Не пользуйтесь неисправным оборудованием до ремонта специалистом.\nГоловная боль, головокружение, слабость или тошнота могут указывать на отравление даже без сигнала."
       },
       "support": [
         {
@@ -228,176 +372,349 @@
         },
         {
           "source": "cohome",
-          "passage": "Keep carbon monoxide out"
+          "passage": "If your carbon monoxide alarm sounds"
         },
         {
           "source": "co",
-          "passage": "What to do if you think you have carbon monoxide poisoning"
+          "passage": "Symptoms and What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "portable",
+          "passage": "If There Are Signs of a Leak"
+        },
+        {
+          "source": "propane",
+          "passage": "No flames or sparks, leave the area immediately"
+        },
+        {
+          "source": "carbon",
+          "passage": "What to do after a CO alarm, malfunctioning appliances"
         }
       ],
       "links": [
-        "carbon-monoxide"
+        "carbon-monoxide",
+        "gas-smell"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "In fresh air, no response",
+            "ru": "На свежем воздухе нет реакции"
+          },
+          "step": 10
+        },
+        {
+          "label": {
+            "en": "Alarm or suspected poisoning",
+            "ru": "Сигнал датчика или подозрение на отравление"
+          },
+          "step": 9
+        },
+        {
+          "label": {
+            "en": "Possible gas leak, no poisoning signs or alarm",
+            "ru": "Возможна утечка, нет признаков отравления и сигнала"
+          },
+          "step": 11
+        },
+        {
+          "label": {
+            "en": "No alarm, no suspected poisoning and no suspected leak. Check food",
+            "ru": "Нет сигнала, нет подозрения на отравление или утечку. Проверить еду"
+          },
+          "step": 2
+        }
       ]
     },
     {
       "text": {
-        "en": "If safe, turn off the electric cooker before power returns. Prefer food that needs no heat or cooling. Check storage time and temperature first. Wash hands and utensils. Keep raw food separate. Discard damaged, rusty, leaking, swollen or flooded cans without tasting. Never heat a sealed can. Wash an intact lid with safe water, use a clean opener and transfer food to a pan.",
-        "ru": "Если безопасно, выключите электроплиту до возвращения света. Выберите еду без готовки и охлаждения. Сначала проверьте срок и температуру хранения. Вымойте руки и посуду. Держите сырые продукты отдельно. Повреждённые, ржавые, протекающие, вздутые и затопленные банки выбросьте без пробы. Не нагревайте закрытую банку. Вымойте целую крышку безопасной водой, откройте чистым ключом и переложите еду в кастрюлю."
+        "en": "If safe and no gas leak is suspected, turn off the electric cooker before power returns. Choose food that needs no heat or refrigeration. Wash hands and utensils. Keep raw food separate from ready-to-eat food.\nNever taste food to check it. Discard food with an unusual look, smell or texture and swollen, dented, rusty or leaking cans. Discard food and packages that flood water may have touched. If in doubt, throw it away.\nDiscard perishables from a fridge without power for {fridge} hours or more unless ice kept them cold. Discard perishables from the fridge or freezer if you are unsure they stayed at {cold} °C ({cold-f} °F) or below. Cooking cannot make unsafe food safe.",
+        "ru": "Если безопасно и нет подозрения на утечку газа, выключите электроплиту до возвращения света. Выберите еду, которой не нужны готовка и холодильник. Вымойте руки и посуду. Держите сырые продукты отдельно от готовых.\nНе пробуйте еду для проверки. Выбросьте продукты необычного вида, запаха или консистенции, вздутые, помятые, ржавые или протекающие банки. Выбросьте продукты, если их или упаковки могла коснуться паводковая вода. Сомневаетесь — выбросьте.\nВыбросьте скоропортящиеся продукты из холодильника, если света не было {fridge} часа или дольше и лёд не сохранял холод. Выбросьте такие продукты из холодильника и морозильника, если не уверены, что они всё время оставались при {cold} °C ({cold-f} °F) или ниже. Готовка не сделает их безопасными."
       },
       "support": [
         {
-          "source": "foodstock",
-          "passage": "Food"
-        },
-        {
-          "source": "powercut",
-          "passage": "Actions to take during a power cut"
-        },
-        {
-          "source": "foodstock",
-          "passage": "Cooking"
-        },
-        {
-          "source": "foodpower",
-          "passage": "Food handling"
-        }
-      ],
-      "links": [
-        "food-after-flood"
-      ]
-    },
-    {
-      "text": {
-        "en": "Discard food that floodwater may have touched. Discard swollen, dented, rusty or leaking cans and food with an unusual appearance, smell or texture. Never taste to check.",
-        "ru": "Выбросьте пищу, которой могла коснуться паводковая вода, вздутые, мятые, ржавые или протекающие банки, еду с необычным видом, запахом или консистенцией. Не пробуйте для проверки."
-      },
-      "support": [
-        {
-          "source": "foodstock",
-          "passage": "Food Safety and Sanitation"
-        },
-        {
-          "source": "foodpower",
-          "passage": "If Flooding Occurs"
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
         },
         {
           "source": "outage",
-          "passage": "During a power outage"
-        }
-      ],
-      "links": [
-        "food-after-flood"
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not use a barbecue in a power cut. Never use a camping stove inside, in a tent, car, shed, garage or on a balcony. Never heat a room with a cooker or oven.",
-        "ru": "При отключении света не используйте мангал или гриль. Не пользуйтесь походной горелкой в помещении, палатке, машине, сарае, гараже или на балконе. Не обогревайте помещение плитой или духовкой."
-      },
-      "support": [
-        {
-          "source": "cuts",
-          "passage": "Power cuts"
-        },
-        {
-          "source": "cohome",
-          "passage": "Keep carbon monoxide out"
-        },
-        {
-          "source": "outage",
-          "passage": "During a power outage"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Use a camping stove only where permitted outdoors, never on a balcony. Keep more than {away} metres and at least {away-feet} feet from windows, doors, garages and other openings. Change cartridges outside away from flames and sparks.",
-        "ru": "Используйте горелку только в разрешённом месте на улице, не на балконе. До окон, дверей, гаражей и других проёмов оставьте больше {away} м и не менее {away-feet} футов. Меняйте баллоны на улице вдали от огня и искр."
-      },
-      "support": [
-        {
-          "source": "cuts",
-          "passage": "Power cuts"
-        },
-        {
-          "source": "outageko",
-          "passage": "정전 (Power Outages, Korean edition)"
-        },
-        {
-          "source": "cohome",
-          "passage": "Keep carbon monoxide out"
-        }
-      ],
-      "links": [
-        "gas-cylinder"
-      ]
-    },
-    {
-      "text": {
-        "en": "Turn off the burner if you go away, see smoke or the grease boils. Turn pot handles back, keep children away from the fire and keep a lid near.",
-        "ru": "Выключайте горелку, если отходите, пошёл дым или закипел жир. Ручки кастрюль поворачивайте назад. Не подпускайте детей к огню, держите крышку рядом."
-      },
-      "support": [
-        {
-          "source": "pan",
-          "passage": "Messages to share"
-        },
-        {
-          "source": "fires",
-          "passage": "Cooking"
-        },
-        {
-          "source": "fires",
-          "passage": "Keeping Children Safe"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "For a pan fire, never use water. Only for a tiny fire with a clear exit, slide a lid over it and turn off the heat if safe. If unsafe or the fire continues, leave now, close doors and call outside. Stay out. If trapped, close the door, block gaps, call now and signal at a window. Warn others as you leave and report missing people to firefighters.",
-        "ru": "Если загорелась сковорода, не лейте воду. Только при крошечном огне и свободном выходе надвиньте крышку и выключите нагрев, только если это безопасно. Если опасно или огонь не погас, выйдите сразу, закройте двери и вызовите помощь снаружи. Не возвращайтесь. Если выход отрезан, закройте дверь, заделайте щели, звоните сразу и подайте сигнал из окна. При выходе предупредите остальных. Сообщите пожарным, кто остался внутри."
-      },
-      "support": [
-        {
-          "source": "pan",
-          "passage": "Messages to share"
-        },
-        {
-          "source": "escape",
-          "passage": "Escape plan and what to do if there is a fire"
-        }
-      ],
-      "links": [
-        "cooking-fire"
-      ]
-    },
-    {
-      "text": {
-        "en": "Check storage before cooking. Discard food if its safety is in doubt. Stay with the food. Cook meat, poultry, fish and eggs thoroughly. Check the safe internal temperature for the food with a food thermometer. If you do not know the required temperature or cannot check, choose ready-to-eat food. Wash hands and utensils. Separate raw food from ready-to-eat food.",
-        "ru": "До готовки проверьте условия хранения. При сомнении выбросьте еду. Не оставляйте еду без присмотра. Полностью приготовьте мясо, птицу, рыбу и яйца. Пищевым термометром проверьте безопасную для продукта температуру внутри. Если проверить нельзя, выберите готовую еду. Мойте руки и посуду. Отделяйте сырые продукты от готовых. Если нужная температура неизвестна, выберите готовую еду."
-      },
-      "support": [
-        {
-          "source": "pan",
-          "passage": "Cooking Fire Safety"
+          "passage": "Returning After A Power Outage"
         },
         {
           "source": "foodpower",
           "passage": "When the Power Goes Out"
         },
         {
+          "source": "foodpower",
+          "passage": "Once Power is Restored"
+        },
+        {
+          "source": "foodstock",
+          "passage": "Cooking"
+        },
+        {
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take to prepare for a power cut"
+        },
+        {
+          "source": "foodpower",
+          "passage": "If Flooding Occurs"
+        },
+        {
+          "source": "handling",
+          "passage": "Clean and Separate"
+        },
+        {
           "source": "foodafter",
           "passage": "Steps to take during and after a power outage"
+        },
+        {
+          "source": "propane",
+          "passage": "No flames or sparks during a suspected gas leak"
         }
       ],
       "links": [
-        "food-after-power-cut"
+        "food-after-power-cut",
+        "food-after-flood",
+        "fridge-without-power"
       ]
     },
     {
       "text": {
-        "en": "Check leftovers too. Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.",
-        "ru": "Проверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте. При комнатной температуре отсчитывайте время с момента, когда еду достали из холода. Не ждите, пока она согреется."
+        "en": "Do not use a barbecue in a power cut. Do not move a hot barbecue. Leave it outdoors until completely cold. Never heat a room with a cooker or oven. Use a camping stove only where allowed outdoors, more than {away} metres and at least {away-feet} feet from windows, doors, garages and other openings. Never use it on a balcony or in a home, vehicle, camper, garage, shed or tent.\nCarbon monoxide has no colour or smell. Headache, dizziness, nausea, vomiting, weakness, confusion, breathlessness, chest or muscle pain and fainting can be signs. For an alarm or suspected poisoning, get everyone you can help safely into fresh air. Call emergency services outside. Report anyone left inside and stay out. Do not restart faulty equipment before professional servicing.",
+        "ru": "При отключении света не используйте гриль или мангал. Не передвигайте горячий гриль или мангал. Оставьте его на улице до полного остывания. Не обогревайте помещение плитой или духовкой. Туристическую горелку используйте только в разрешённом месте на улице, дальше {away} метров и не ближе {away-feet} футов от окон, дверей, гаражей и других проёмов. Никогда не пользуйтесь ею на балконе, в доме, машине, автодоме, гараже, сарае или палатке.\nУгарный газ не имеет цвета и запаха. Возможны головная боль, головокружение, тошнота, рвота, слабость, спутанность сознания, одышка, боль в груди или мышцах, потеря сознания. При сигнале датчика или подозрении на отравление сразу выходите на свежий воздух. Выведите тех, кому можете помочь без риска. С улицы вызовите экстренную службу. Скажите, кто остался внутри. Не возвращайтесь. Не пользуйтесь неисправным оборудованием до ремонта специалистом."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "outageko",
+          "passage": "정전 시 가전제품 사용"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "bbq",
+          "passage": "Never Use a Portable Barbecue or Lit Charcoal Indoors and Cool the Barbecue Before Moving"
+        },
+        {
+          "source": "co",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "cuts",
+          "passage": "Cooking during a power cut"
+        },
+        {
+          "source": "outagesheet",
+          "passage": "Power Outage, Survive During, avoid carbon monoxide poisoning"
+        },
+        {
+          "source": "carbon",
+          "passage": "What to do after a CO alarm, malfunctioning appliances"
+        }
+      ],
+      "links": [
+        "carbon-monoxide"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "In fresh air, no response",
+            "ru": "На свежем воздухе нет реакции"
+          },
+          "step": 10
+        },
+        {
+          "label": {
+            "en": "Alarm or suspected poisoning",
+            "ru": "Сигнал датчика или подозрение на отравление"
+          },
+          "step": 9
+        },
+        {
+          "label": {
+            "en": "No alarm and no signs of poisoning",
+            "ru": "Нет сигнала и признаков отравления"
+          },
+          "step": 4
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Gas smell, hissing, a gas cloud or flames at the cylinder? Move everyone away immediately. No smoking, vaping or flames. Near the leak, do not use phones or switch any electrical device on or off. Call the emergency number only from safety.\nOnly if there is no suspected leak or fire, change gas cartridges outdoors away from flames and sparks.",
+        "ru": "У баллона пахнет газом, слышно шипение, видно облако газа или пламя? Сразу уведите всех. Не курите, не используйте электронные сигареты, не зажигайте огонь. Рядом с утечкой не пользуйтесь телефоном, не включайте и не выключайте электроприборы. Звоните в экстренную службу только из безопасного места.\nТолько если нет подозрения на утечку или пожар, меняйте баллончик на улице вдали от огня и искр."
+      },
+      "support": [
+        {
+          "source": "cuts",
+          "passage": "Cooking"
+        },
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        },
+        {
+          "source": "portable",
+          "passage": "Signs of a Cylinder Leak and If There are Signs of a Leak"
+        },
+        {
+          "source": "propane",
+          "passage": "No flames or sparks, Leave the area immediately and Report the leak"
+        }
+      ],
+      "links": [
+        "gas-cylinder"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Possible leak or cylinder fire",
+            "ru": "Возможна утечка или горит баллон"
+          },
+          "step": 11
+        },
+        {
+          "label": {
+            "en": "No signs of a leak or fire",
+            "ru": "Нет признаков утечки или пожара"
+          },
+          "step": 5
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the pan. Turn off the burner if you leave, see smoke or notice the grease boiling. Turn pot handles back, keep children out of the cooking area and keep a lid near.",
+        "ru": "Не оставляйте еду без присмотра. Выключите горелку, если отходите, пошёл дым или закипел жир. Ручки кастрюль поверните назад. Не подпускайте детей к месту готовки. Держите крышку рядом."
+      },
+      "support": [
+        {
+          "source": "pan",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "fires",
+          "passage": "Cooking"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pan on fire? Never use water or move the pan. Do not fight the fire. Turn off the heat only if safe without delay or reaching over the pan. Warn others. Move everyone away from the fire. If indoors, get everyone out now. Close doors behind you. Call emergency services from safety. Report missing people and stay out. If trapped, close the door, call now, give your location, block gaps and signal at a window.",
+        "ru": "Загорелась посуда? Не лейте воду и не двигайте посуду. Не тушите сами. Выключите нагрев только без риска и задержки. Не тянитесь над посудой. Предупредите других. Уведите всех от огня. Если вы в здании, сразу выведите всех наружу. Закрывайте двери за собой. Из безопасного места вызовите экстренную службу. Скажите, кого не хватает. Не возвращайтесь. Если выход отрезан, закройте дверь, сразу позвоните в экстренную службу, назовите своё место, закройте щели и подайте сигнал из окна."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if a pan catches fire"
+        },
+        {
+          "source": "kitchen",
+          "passage": "If a pan catches fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape, Never go back inside and After you’ve escaped"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        }
+      ],
+      "links": [
+        "cooking-fire",
+        "trapped-by-fire"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "A pan caught fire",
+            "ru": "Загорелась посуда"
+          },
+          "step": 11
+        },
+        {
+          "label": {
+            "en": "No fire",
+            "ru": "Пожара нет"
+          },
+          "step": 7
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never heat a sealed can. Discard damaged cans and any that flood water may have touched. For an intact factory can, wash the lid with safe water, use a clean opener and transfer the food to a pan. Eat it cold only if it is ready to eat and needs no refrigeration.\nIf heating food in its can instead, first remove the label, wash with safe water and disinfect the outside with {bleach} part regular unscented liquid household chlorine bleach to {water} parts water. Open before heating.",
+        "ru": "Не нагревайте закрытую банку. Выбросьте повреждённые банки и те, которых могла коснуться паводковая вода. У целой заводской банки вымойте крышку безопасной водой, откройте чистым консервным ножом и переложите еду в кастрюлю. Холодными ешьте только готовые консервы, которым не нужен холодильник.\nЕсли греете еду прямо в банке, сначала снимите этикетку, вымойте банку безопасной водой и обеззаразьте снаружи раствором обычного жидкого бытового хлорного отбеливателя без отдушек ({bleach} часть на {water} частей воды). Перед нагревом откройте банку."
+      },
+      "support": [
+        {
+          "source": "foodstock",
+          "passage": "Cooking"
+        },
+        {
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
+        },
+        {
+          "source": "foodpower",
+          "passage": "If Flooding Occurs"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Other considerations, unscented liquid household chlorine bleach for general sanitizing"
+        },
+        {
+          "source": "handling",
+          "passage": "Clean, lids before opening and clean utensils"
+        }
+      ],
+      "links": [
+        "food-after-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check storage before cooking. Discard food if in doubt. Stay with the food. Wash hands and utensils. Keep raw food separate. Cook meat, poultry, fish and eggs thoroughly. Check the required internal temperature with a food thermometer. If you cannot check or do not know the safe temperature, choose ready-to-eat food.\nCheck leftovers too. Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it. Refrigerate leftovers promptly if the fridge stays cold. Count time from preparation for freshly cooked food or from removal from refrigeration for chilled food. Do not wait for food to warm up.",
+        "ru": "Перед готовкой проверьте условия хранения. Сомневаетесь — выбросьте еду. Не оставляйте еду без присмотра. Мойте руки и посуду. Держите сырые продукты отдельно. Полностью приготовьте мясо, птицу, рыбу и яйца. Проверьте пищевым термометром температуру внутри продукта. Если не можете её проверить или не знаете безопасную температуру, выберите готовую еду.\nПроверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте. Сразу уберите остатки в холодильник, если он сохраняет холод. Для свежих блюд отсчитывайте время с момента приготовления, для охлаждённых — с момента, когда их достали из холода. Не ждите, пока еда согреется."
       },
       "support": [
         {
@@ -415,14 +732,170 @@
         {
           "source": "foodpower",
           "passage": "Food left out at room temperature"
+        },
+        {
+          "source": "foodhot",
+          "passage": "Two-Hour Rule"
+        },
+        {
+          "source": "handling",
+          "passage": "Clean, Separate, Cook and Chill"
+        },
+        {
+          "source": "pan",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
         }
       ],
       "links": [
         "food-after-power-cut"
       ],
       "speech": {
-        "en": "Check leftovers too. Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.",
-        "ru": "Проверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте. При комнатной температуре отсчитывайте время с момента, когда еду достали из холода. Не ждите, пока она согреется."
+        "en": "Check storage before cooking. Discard food if in doubt. Stay with the food. Wash hands and utensils. Keep raw food separate. Cook meat, poultry, fish and eggs thoroughly. Check the required internal temperature with a food thermometer. If you cannot check or do not know the safe temperature, choose ready-to-eat food.\nCheck leftovers too. Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it. Refrigerate leftovers promptly if the fridge stays cold. Count time from preparation for freshly cooked food or from removal from refrigeration for chilled food. Do not wait for food to warm up.",
+        "ru": "Перед готовкой проверьте условия хранения. Сомневаетесь — выбросьте еду. Не оставляйте еду без присмотра. Мойте руки и посуду. Держите сырые продукты отдельно. Полностью приготовьте мясо, птицу, рыбу и яйца. Проверьте пищевым термометром температуру внутри продукта. Если не можете её проверить или не знаете безопасную температуру, выберите готовую еду.\nПроверьте и остатки блюд. Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте. Сразу уберите остатки в холодильник, если он сохраняет холод. Для свежих блюд отсчитывайте время с момента приготовления, для охлаждённых — с момента, когда их достали из холода. Не ждите, пока еда согреется."
+      },
+      "end": true
+    },
+    {
+      "text": {
+        "en": "If the carbon monoxide alarm sounds or anyone has a headache, dizziness, nausea, vomiting, weakness, confusion, trouble breathing, chest or muscle pain or faints, get into fresh air now. Help others out only if safe. Call the emergency number from outside. Request an ambulance. Report anyone left inside and their location. Never go back in, even if the alarm stops or you feel better.",
+        "ru": "Если сработал датчик угарного газа или у кого-то болит или кружится голова, тошнит, есть рвота, слабость, спутанность сознания, трудно дышать, болит грудь или мышцы, кто-то потерял сознание — сразу выходите на свежий воздух. Помогайте другим выйти только без риска. С улицы вызовите экстренную службу. Попросите скорую. Сообщите, кто остался внутри и где. Не возвращайтесь, даже если датчик замолчал или стало лучше."
+      },
+      "support": [
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        }
+      ],
+      "links": [
+        "carbon-monoxide"
+      ]
+    },
+    {
+      "text": {
+        "en": "Give first aid only in a safe place in the fresh air. Check for a response. No response? Make sure an ambulance has been called and check breathing immediately. If the person is unresponsive and not breathing normally, start CPR now. Follow the operator’s CPR instructions. Gasping is not normal breathing. If unresponsive but breathing normally, keep the airway open and monitor breathing. Follow the emergency operator’s instructions on positioning.",
+        "ru": "Оказывайте помощь только в безопасном месте на свежем воздухе. Проверьте реакцию. Нет реакции? Убедитесь, что скорая вызвана, и сразу проверьте дыхание. Если нет реакции и нормального дыхания, сразу начните сердечно-лёгочную реанимацию. Выполняйте указания диспетчера по реанимации. Редкие судорожные вдохи не считаются нормальным дыханием. Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. Уточните у диспетчера, как уложить человека."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider and Cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and Cardiac arrest"
+        },
+        {
+          "source": "sja",
+          "passage": "When to put someone in the recovery position, What to do and Spinal recovery position"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
+      ],
+      "end": true,
+      "speech": {
+        "en": "Give first aid only in a safe place in the fresh air. Check for a response. No response? Make sure an ambulance has been called and check breathing immediately. If the person is unresponsive and not breathing normally, start cardiopulmonary resuscitation now. Follow the operator’s cardiopulmonary resuscitation instructions. Gasping is not normal breathing. If unresponsive but breathing normally, keep the airway open and monitor breathing. Follow the emergency operator’s instructions on positioning.",
+        "ru": "Оказывайте помощь только в безопасном месте на свежем воздухе. Проверьте реакцию. Нет реакции? Убедитесь, что скорая вызвана, и сразу проверьте дыхание. Если нет реакции и нормального дыхания, сразу начните сердечно-лёгочную реанимацию. Выполняйте указания диспетчера по реанимации. Редкие судорожные вдохи не считаются нормальным дыханием. Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. Уточните у диспетчера, как уложить человека."
+      }
+    },
+    {
+      "text": {
+        "en": "Stay away from the fire or leak. If no one has called, call emergency services from safety now. Give aid only in a safe place. No response? Request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing. If breathing normally, keep the airway open and monitor breathing.\nAfter breathing smoke or fumes, get medical help. Call an ambulance for hoarseness, prolonged coughing fits, difficulty breathing or confusion, even if these start later.\nDo not go back to the equipment. After a gas leak, stay out of the area until emergency responders, the gas supplier or a qualified technician say it is safe to return. Have a qualified professional check the equipment before reuse.",
+        "ru": "Оставайтесь вдали от огня или места утечки. Если ещё не звонили, сразу вызовите экстренную службу из безопасного места. Помогайте только в безопасном месте. Нет реакции? Сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием.\nПосле вдыхания дыма или паров обратитесь за медицинской помощью. При осиплости, затяжных приступах кашля, одышке или спутанности сознания вызовите скорую, даже если симптомы появились позже.\nНе возвращайтесь к оборудованию. После утечки газа не возвращайтесь к месту утечки, пока спасатели, поставщик газа или квалифицированный специалист не подтвердят, что там безопасно. Не пользуйтесь оборудованием до проверки специалистом."
+      },
+      "support": [
+        {
+          "source": "portable",
+          "passage": "If There are Signs of a Leak"
+        },
+        {
+          "source": "propane",
+          "passage": "Report the leak and Do not return to the building or area"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire and Never go back inside"
+        },
+        {
+          "source": "eci",
+          "passage": "What to expect, emergency symptoms after smoke inhalation"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider and Cardiac arrest"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and Alerting the ambulance service"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and Cardiac arrest"
+        },
+        {
+          "source": "sja",
+          "passage": "When to put someone in the recovery position, What to do and Spinal recovery position"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for untrained rescuers and dispatcher-assisted CPR"
+        }
+      ],
+      "end": true,
+      "links": [
+        "smoke-inhalation",
+        "cpr-adult",
+        "cpr-child"
+      ],
+      "speech": {
+        "en": "Stay away from the fire or leak. If no one has called, call emergency services from safety now. Give aid only in a safe place. No response? Request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start cardiopulmonary resuscitation and follow the operator. Gasping is not normal breathing. If breathing normally, keep the airway open and monitor breathing.\nAfter breathing smoke or fumes, get medical help. Call an ambulance for hoarseness, prolonged coughing fits, difficulty breathing or confusion, even if these start later.\nDo not go back to the equipment. After a gas leak, stay out of the area until emergency responders, the gas supplier or a qualified technician say it is safe to return. Have a qualified professional check the equipment before reuse.",
+        "ru": "Оставайтесь вдали от огня или места утечки. Если ещё не звонили, сразу вызовите экстренную службу из безопасного места. Помогайте только в безопасном месте. Нет реакции? Сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием.\nПосле вдыхания дыма или паров обратитесь за медицинской помощью. При осиплости, затяжных приступах кашля, одышке или спутанности сознания вызовите скорую, даже если симптомы появились позже.\nНе возвращайтесь к оборудованию. После утечки газа не возвращайтесь к месту утечки, пока спасатели, поставщик газа или квалифицированный специалист не подтвердят, что там безопасно. Не пользуйтесь оборудованием до проверки специалистом."
       }
     }
   ]

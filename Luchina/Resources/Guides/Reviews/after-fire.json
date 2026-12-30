@@ -1,0 +1,260 @@
+{
+  "content": "e520447e8110b96c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1ccfe6f0f7b85737",
+      "findings": [
+        {
+          "text": "Step 1: Restricting the entry warning to buildings leaves damaged outdoor sites accessible. Albuquerque Fire Rescue L61 warns against entering the damaged site because hidden remains can reignite. Extend the warning to the entire damaged site.",
+          "resolution": "The Albuquerque exclusion now covers the entire damaged site, including buildings."
+        },
+        {
+          "text": "Step 1: Returning in darkness increases exposure to hidden hazards. CDC after L72 recommends waiting until daylight before returning to buildings. Add this condition.",
+          "resolution": "Added the CDC daylight condition to the initial return warning."
+        },
+        {
+          "text": "Step 2: The warning covers drinking water only. CDC after L53 says contaminated private wells may also be unsafe for other uses. Extend the warning accordingly.",
+          "resolution": "The private-well warning now covers other uses as well as drinking, as in CDC guidance."
+        },
+        {
+          "text": "Step 3: Leaving suspected asbestos alone does not address contamination hidden in ash. Washington DOH wa says to assess hazards before cleanup and obtain certified testing if asbestos is suspected. Make this a prerequisite to cleaning.",
+          "resolution": "The cleanup step now requires hazard assessment and certified testing for suspected asbestos before work, as in Washington DOH."
+        },
+        {
+          "text": "Step 3: Avoiding visibly damaged batteries misses hazardous enclosed spaces and potentially damaged devices. Washington DOH wa says not to enter enclosed spaces containing lithium-ion products or touch items whose batteries may be damaged. Add both precautions before cleanup.",
+          "resolution": "The step now excludes enclosed areas with lithium-ion products and warns against touching devices with potentially damaged batteries, as in Washington DOH."
+        },
+        {
+          "text": "Step 3: The damp-cloth method is presented for any cold ash on hard surfaces. EPA air L181 limits this method to lightly dusted areas. Restrict the instruction accordingly to avoid disturbing heavier deposits.",
+          "resolution": "The damp cloth method now applies only to a light dusting of cold ash on safe hard surfaces, as in EPA guidance."
+        },
+        {
+          "text": "Step 3: The respirator instruction omits certification. CDC after L49 specifies a NIOSH-approved, correctly worn N95. Include the approval requirement.",
+          "resolution": "The cleanup step now requires a tight fit and NIOSH approval for the respirator, as in CDC guidance."
+        },
+        {
+          "text": "Step 3: Cleanup instructions omit decontamination, risking continued exposure and spread of ash. CDC after L48 and EPA air L180 advise promptly washing ash from skin, eyes or mouth and changing shoes and clothing before leaving the cleanup site.",
+          "resolution": "The final step now covers prompt rinsing of exposed skin, eyes and mouth and changing shoes and clothes before leaving, as in CDC and EPA guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6eb1643a3c1d4a38",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Returning residents may encounter lingering wildfire smoke. CDC after L41–43 says smoke can persist for days. Add an air-quality check and instructions to reduce smoke exposure.",
+          "resolution": "The first step now checks air quality, warns of lingering smoke and advises avoiding exertion in smoke, as in CDC and EPA."
+        },
+        {
+          "text": "Step 3 (EN/RU): A generic certified inspector may lack asbestos qualifications. Washington State wa specifies an AHERA-certified building inspector. Require an inspector certified specifically for asbestos assessment.",
+          "resolution": "The inspector must now be certified specifically for asbestos assessment. AHERA is a US credential, so the international guide states the qualification without imposing that jurisdiction’s scheme elsewhere."
+        },
+        {
+          "text": "Step 3 (EN/RU): The lithium-ion enclosure warning appears after users may already have entered. Washington State wa prohibits entry into such enclosed spaces. Move the warning to step 1 before entry.",
+          "resolution": "The warning against entering enclosed spaces with lithium-ion products now appears before entry. The cleanup step retains the separate no-touch rule for potentially damaged devices."
+        },
+        {
+          "text": "Step 3 (EN/RU): Users may resume cleanup after asbestos testing even if contamination is confirmed. Washington State wa directs residents to obtain guidance on removal and disposal. Tell users to suspend cleanup and obtain that guidance if asbestos is detected.",
+          "resolution": "Suspected asbestos stops cleanup. If confirmed, users are directed to local authorities for removal and disposal requirements, as in Washington DOH guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a9651f9998051054",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9651f9998051054",
+      "findings": [
+        {
+          "text": "Step 1 against steps 3–4 (EN and RU), sources abq L61 and wa: step 1 says flatly to stay out of damaged sites, then later steps give cleanup instructions with no condition for when entry is allowed. A reader may enter a structurally unsafe home to clean. State that a damaged building must not be entered or cleaned until officials or a qualified inspector confirm it is safe.",
+          "resolution": "Step 1 now requires confirmation that the damaged building is safe before entry or cleanup. USFA and CDC distinguish permission to return from unsafe conditions at the property."
+        },
+        {
+          "text": "Steps 1–3, source after L76: carbon monoxide poisoning is not mentioned, although the cited cleanup advice names it. A reader returning to a home without power may run fuel-burning equipment indoors. Add a short carbon monoxide warning. The excerpt names the hazard but gives no detailed rules for equipment, so those need a source.",
+          "resolution": "Step 2 now names carbon monoxide and the generator hazard. Added Health Canada, Preventing exposure."
+        },
+        {
+          "text": "Step 2 (EN and RU), sources wui L144 and after L53: it says drinking water may be contaminated but gives no action, so a reader may still drink it. The tap-water link is optional. Say not to drink it, or use private well water, until it is confirmed safe.",
+          "resolution": "Step 2 now says to wait for confirmation of water safety. USFA warns about drinking water and CDC about any use of private well water."
+        },
+        {
+          "text": "Step 4 (EN and RU), sources after L48 and L53: it says to rinse ash from eyes and mouth without requiring safe water, although step 2 warns that water, especially from a private well, may be unsafe. Say to rinse with clean water known to be safe.",
+          "resolution": "Step 4 now specifies clean water known to be safe. CDC covers ash exposure and well contamination."
+        },
+        {
+          "text": "Steps 3–4, source after L50: there is no instruction to get medical help for symptoms after ash or smoke exposure, particularly for people with asthma, COPD, heart disease, diabetes or pregnancy. Add it.",
+          "resolution": "Step 4 now directs people with symptoms to medical help. CDC, Protect yourself from ash."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a4f2c771df5dd692",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a4f2c771df5dd692",
+      "findings": [
+        {
+          "text": "Step 3 (en, ru): 'Never sweep dry ash' and the damp-cloth advice do not rule out an ordinary household vacuum, which can put fine ash back into the air. EPA ('After smoke clears, cleaning up ash') allows only a HEPA-type vacuum. Add: do not vacuum ash with a non-HEPA vacuum.",
+          "resolution": "Step 3 now excludes vacuuming without a HEPA filter. EPA, After smoke clears."
+        },
+        {
+          "text": "Step 3 (ru): translation is weaker than the English. 'Не привлекайте к уборке' only excludes children and higher-risk people from doing the work, while 'Keep ... away from cleanup' also keeps them away from the ash. Use wording equivalent to 'не подпускайте к месту уборки'.",
+          "resolution": "The Russian text now keeps people at higher risk away from the site. CDC, Protect yourself from ash."
+        },
+        {
+          "text": "Step 4 (ru): 'При недомогании' is narrower than 'for symptoms' and may not prompt help for cough or eye irritation. Use wording equivalent to 'при появлении симптомов'.",
+          "resolution": "The Russian text now covers symptoms after exposure, as in CDC guidance."
+        },
+        {
+          "text": "Step 4 (en, ru): missing source, not a contradiction. There is no emergency-call escalation for severe symptoms such as trouble breathing after smoke or ash exposure. The excerpts only support getting medical help if needed. Add a source and an instruction to call the emergency number for severe symptoms.",
+          "resolution": "Step 4 starts with a call for severe breathing difficulty. Added NHS, Shortness of breath, Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3cff3f246a983bf9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "3cff3f246a983bf9",
+      "findings": [
+        {
+          "text": "Step 4, en and ru: The only breathing emergency signs are severe difficulty, gasping and being unable to speak. The NHS passage also gives chest tightness or heaviness, pain spreading to the arms, back, neck or jaw, very pale, blue or grey lips or skin, and sudden confusion as reasons for immediate emergency help. A person with these signs after smoke or ash exposure may get only the general advice to seek medical help and delay an emergency call. Source: breath, 'Immediate action required'.",
+          "resolution": "The first step now includes the NHS warning signs, including chest symptoms and confusion."
+        },
+        {
+          "text": "Step 4, en and ru: The instruction to call for severe breathing trouble comes only in the last step, after the return, utility and cleanup steps. A reader who follows the guide in order, or stops once cleanup begins, may not see it before or during exposure. Move it ahead of the cleanup instructions. Sources: breath, 'Immediate action required'; after, 'Protect yourself from ash'.",
+          "resolution": "The emergency call is now in step 1 before return and cleanup. NHS, Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d9c723709e1fa09c",
+      "findings": [
+        {
+          "text": "Steps 1–2: The lengthy first step delays the gas-leak warning until after return instructions. Washington DOH requires immediate evacuation if gas is smelled. Move that warning and the instruction to call from safety into step 1.",
+          "resolution": "The gas warning now comes before return or cleanup in step 1. See wa on natural gas."
+        },
+        {
+          "text": "Step 1: The severe-breathlessness threshold can delay emergency care for children. NHS breath lines 29–33 require immediate help for any breathing difficulty in a child, limpness or abnormal responsiveness. Add these pediatric triggers in both languages.",
+          "resolution": "The first step now includes the lower threshold for children from the NHS child emergency section."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "d9c723709e1fa09c",
+      "findings": [
+        {
+          "text": "Step 1, emergency criteria (EN and RU): only severe breathing trouble and adult-type signs are listed. NHS 'breath' (L29-33) sets a lower threshold for children: any difficulty breathing, grunting or stomach sucking in under the ribs, or being limp or unresponsive. A parent could delay calling for a child after smoke or ash exposure. Add a short child-specific line.",
+          "resolution": "Step 1 names any breathing difficulty, limpness or changed response in a child in both languages. See breath on when to seek emergency help for a child."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7df411fc6a1c7d85",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU): General advice to seek medical help can delay urgent assessment of new or worsening breathlessness after smoke exposure. NHS breath L35–43 calls for urgent advice. Specify urgent medical assessment for breathing difficulty below the emergency threshold.",
+          "resolution": "Step 4 now calls for urgent medical advice for new or worsening breathing problems below the emergency threshold. See breath."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "7df411fc6a1c7d85",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU), source after L48: \"with clean water known to be safe\" can delay rinsing ash from eyes, skin or mouth while the reader tries to confirm water safety, especially after step 2's water warning. The source says to wash it off as soon as possible and gives no such precondition. Say to rinse immediately, preferring clean or bottled water, without waiting for confirmation.",
+          "resolution": "Step 4 now requires immediate rinsing with clean water without a separate confirmation step. See after, Protect yourself from ash."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0fef4d189012cb70",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: Urgent assessment for less severe breathing difficulty appears only after cleanup instructions and is limited to new or worsening symptoms. NHS breath L35–37 advises urgent contact for difficulty breathing. Put this advice alongside the initial emergency signs without that restriction.",
+          "resolution": "Both steps now call for urgent advice for any other difficulty breathing, as in NHS Shortness of breath."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "0fef4d189012cb70",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e520447e8110b96c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e520447e8110b96c",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
