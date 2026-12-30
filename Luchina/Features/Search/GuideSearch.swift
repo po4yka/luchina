@@ -13,8 +13,8 @@ struct SearchTerms {
 
     static let call = "emergency-call"
 
-    // The trail guide belongs to Natural disasters. It can compete with the home and car guides in search.
-    static let fireSubjects = GuideTopics.fireIDs.union(["wildfire-outdoors"])
+    // Trail and home storage fires belong to other collections but compete with the home and car guides.
+    static let fireSubjects = GuideTopics.fireIDs.union(["wildfire-outdoors", "storage-fire"])
 
     static let bundled: [String: [String: Words]] = Bundle.main.url(forResource: "SearchTerms", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: Words]].self, from: Data(contentsOf: $0)) } ?? [:]

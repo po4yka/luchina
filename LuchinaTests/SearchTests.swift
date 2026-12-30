@@ -198,7 +198,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     /// A similar visible guide must not replace a withdrawn urgent one, including in answers.
     @Test(arguments: AppLanguage.guideLanguages)
     func withdrawnFireGuideUsesOnlyAnAvailableRegionalCall(_ language: AppLanguage) throws {
-        let missing = ["battery-warning", "oven-fire", "stairwell-smoke"]
+        let missing = ["battery-warning", "oven-fire", "stairwell-smoke", "storage-fire"]
         let entries = try missing.map { id in
             let guide = try #require(complete.guides.first { $0.id == id })
             return GuideWithdrawals.Entry(id: id, versions: [guide.version])
@@ -210,6 +210,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let worldwide = GuideSearch(app(language, "001"), library: library)
         for (id, en, ru) in [
             ("battery-warning", "swollen battery", "вздулся аккумулятор"),
+            ("storage-fire", "the home battery is smoking", "дым из домашнего накопителя"),
             ("oven-fire", "microwave", "микроволновка"),
             ("stairwell-smoke", "smoke in stairwell", "дым в подъезде"),
         ] {

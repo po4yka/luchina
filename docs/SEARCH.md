@@ -45,7 +45,10 @@ An exact match selects the same guide in the list, in question suggestions and i
 Keep separate entries for a burning vehicle and a wildfire around a vehicle,
 a swollen battery and a smoking battery, and a smoke injury and outdoor haze.
 Keep the trail guide under Natural disasters. Use trail and hiking terms to
-distinguish it from a wildfire near a home.
+distinguish it from a wildfire near a home. Keep the home storage system in
+the power group. Use its storage terms for search. A house fire alone does not
+identify a storage system. Use signs such as arcing, sparks or a burning socket
+to distinguish a wiring fault from a person who received an electric shock.
 Use the complete example phrases in both guide languages before ranking single
 words. Match the full title of a visible fire guide before ranking its words.
 Index the scenario names separately from low-weight words in the full
