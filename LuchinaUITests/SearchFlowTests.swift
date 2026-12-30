@@ -136,31 +136,6 @@ final class SearchFlowTests: XCTestCase {
         XCTAssertEqual(any("guide.instruction").label, original)
     }
 
-    func testFoodCanExamples() {
-        for (query, id, step, title) in [
-            ("cook without power", "cook-without-power", 4, "Before heating"),
-            ("food in floodwater", "food-after-flood", 7, "Record before peeling"),
-        ] {
-            launch("en-GE")
-            app.openTab(4)
-            search(query)
-            tap(any("guide.\(id)"))
-            for _ in 1 ..< step { tap(any("guide.next")) }
-            tap(any("scene.disclosure"))
-            let surface = any("scene.surface")
-            XCTAssertTrue(surface.appears())
-            XCTAssertEqual(surface.label, title)
-            let slider = app.sliders["scene.progress"]
-            XCTAssertTrue(app.reach(slider))
-            for fraction in [0.0, 0.4, 1.0, 0.2] {
-                slider.adjust(toNormalizedSliderPosition: fraction)
-                capture("\(id) at \(fraction)")
-            }
-            XCTAssertTrue(any("guide.next").isHittable)
-            app.terminate()
-        }
-    }
-
     func testCrisisGuideQuickCloseWithLargeText() {
         // A full swipe can move a tall row behind the search field on a small screen.
         func open(_ id: String, above bottom: CGFloat) {

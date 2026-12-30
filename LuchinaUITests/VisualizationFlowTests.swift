@@ -99,6 +99,30 @@ import XCTest
                       "Expected guide step \(position)", file: file, line: line)
     }
 
+    func testFoodCanExamples() {
+        for (id, title, position) in [
+            ("tinBeforeHeat", "Before heating", "4/10"),
+            ("floodTin", "Record before peeling", "7/13"),
+        ] {
+            launch("en-GE")
+            tap("now.tools")
+            tap("tool.visualizations")
+            tap("scene.handStudies")
+            tap("scene.\(id)")
+            let slider = app.sliders["scene.progress"]
+            XCTAssertTrue(app.reach(slider))
+            let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
+            XCTAssertTrue(surface.appears())
+            XCTAssertEqual(surface.label, title)
+            for fraction in [0.0, 0.4, 1.0, 0.2] {
+                slider.adjust(toNormalizedSliderPosition: fraction)
+                capture("\(id) at \(fraction)")
+            }
+            checkSource(position)
+            app.terminate()
+        }
+    }
+
     func testHandGripKeepsTheSelectedPose() {
         launch("en-001")
         tap("now.tools")
