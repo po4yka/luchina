@@ -168,7 +168,7 @@ struct GuideBrowser: View {
                     }
                 }
             }
-        } else if group == .noPower {
+        } else if page == .collection(.noPower) {
             Section { PowerPlannerLink() }
             ForEach(OutageGroup.allCases, id: \.self) { section in
                 let matches = section.visible(in: cards)
