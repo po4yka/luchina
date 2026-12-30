@@ -42,7 +42,7 @@ import Testing
             for step in guide.steps.indices {
                 let examples = VisualScene.guideScenes(for: guide, step: step, in: review)
                 #expect(examples == (step == selected ? [scene] : []))
-                #expect(examples.allSatisfy(\.isStudy))
+                #expect(examples.allSatisfy { $0.isStudy })
             }
         }
     }

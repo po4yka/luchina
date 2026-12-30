@@ -333,6 +333,108 @@ func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
     #expect(subset.incidents.flatMap { $0.guides.map(\.id) } == ["sinking-car"])
 }
 
+@Suite struct PersonalSafetyTests {
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+
+    @Test(arguments: AppLanguage.allCases)
+    func sectionsCoverEverySafetyGuideAndOnlyVisibleTargets(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let catalog = Guide.catalog(app, library: library)
+        let index = GuideTopics(catalog)
+        let ids = Set(SafetySection.allCases.flatMap(\.ids))
+        #expect(SafetySection.allCases.count == 7)
+        #expect(Set(index[.safety].map(\.id)).isSubset(of: ids))
+        #expect(index.count(in: .safety) == ids.count)
+        for section in SafetySection.allCases {
+            #expect(!section.title(app).isEmpty)
+            #expect(index.safetyGuides(in: section).map(\.id) == section.ids)
+            #expect(Set(section.ids).count == section.ids.count)
+        }
+        let limited = GuideTopics(catalog.filter { $0.id == "hidden-tracker" })
+        #expect(limited.groups(in: .topic).contains(.safety))
+        #expect(limited.count(in: .safety) == 1)
+        #expect(limited.safetyGuides(in: .now).isEmpty)
+        #expect(GuideTopics([]).groups(in: .topic).isEmpty)
+    }
+
+    @Test(arguments: [AppLanguage.english, .russian])
+    func regionIsIndependentOfLanguage(_ language: AppLanguage) throws {
+        func guide(_ id: String, _ region: String) throws -> Guide {
+            try #require(Guide.catalog(AppLocale(language: language, region: region), library: library).first { $0.id == id })
+        }
+        let uk = try guide("silent-help", "GB")
+        let georgia = try guide("silent-help", "GE")
+        let other = try guide("silent-help", "001")
+        #expect(uk.steps[1].text.contains("999"))
+        #expect(uk.steps[1].text.contains("55"))
+        let domestic = try guide("violence-at-home-now", "GB")
+        #expect(domestic.steps[0].text.contains("999"))
+        #expect(domestic.steps[0].text.contains("55"))
+        for region in ["GE", "001"] {
+            let local = try guide("violence-at-home-now", region)
+            #expect(!local.steps[0].isRegional)
+            #expect(!local.steps[0].text.contains("999") && !local.steps[0].text.contains("55"))
+        }
+        #expect(georgia.localHelp?.contains("GPS") == true)
+        #expect(other.steps.count == uk.steps.count && !other.steps[1].isRegional)
+        #expect(!other.steps.contains { $0.text.contains("55") || $0.text.contains("GPS") })
+        #expect(!georgia.steps.contains { $0.text.contains("55") })
+        let sweden = try guide("after-assault", "SE")
+        let outside = try guide("after-assault", "001")
+        #expect(sweden.steps[0].isRegional && !outside.steps[0].isRegional)
+        #expect(sweden.steps[0].text.contains(language == .russian ? "В Швеции" : "In Sweden"))
+        #expect(!outside.steps[0].text.contains(language == .russian ? "В Швеции" : "In Sweden"))
+        let law = try guide("self-defence-law", "001")
+        for country in ["GE", "RU", "BY", "UA", "AM", "AZ", "KZ", "UZ", "TJ", "TM", "KG", "DE", "FR", "GB"] {
+            let local = try guide("self-defence-law", country)
+            #expect(local.steps.count == law.steps.count && local.steps[1].isRegional && !law.steps[1].isRegional)
+            #expect(local.steps.first?.text == law.steps.first?.text)
+        }
+    }
+
+    @Test func discreetLinksAndJumpLabels() throws {
+        let all = Guide.catalog(AppLocale(language: .russian, region: "GE"), library: library)
+        let guide = try #require(all.first { $0.id == "intruder-at-home" })
+        #expect(guide.discreet)
+        #expect(guide.steps[0].shortcuts.contains { $0.step == 2 })
+        #expect(guide.instruction(at: 2).hasPrefix(guide.steps[2].text))
+        let scope = try #require(guide.scope)
+        #expect(guide.instruction(at: 2).contains(scope))
+        #expect(OpenGuide(guide: guide, step: 2).spoken == guide.instruction(at: 2))
+        #expect(Guide.destination("silent-help", in: all) == nil)
+        let passages = AnswerFinder.steps([guide], AppLocale(language: .russian, region: "GE"))
+        #expect(String(passages[2].spoken.characters).contains(scope))
+        #expect(guide.destinations(at: 0, in: all).map(\.id) == ["silent-help"])
+        #expect(guide.destinations(at: 0, in: [guide]).isEmpty)
+    }
+
+    @Test func dangerInANonUrgentGuideDoesNotDependOnAvailableNumbers() {
+        let question = "she passed out at the club and i think her drink was drugged"
+        for region in ["GE", AppLocale.worldwide] {
+            let app = AppLocale(language: .english, region: region)
+            let search = GuideSearch(app, library: library)
+            #expect(search.isNearDanger(question))
+            #expect(search.subjects(question).isEmpty)
+            #expect(search.urgent(question, certain: [])?.id == (region == "GE" ? SearchTerms.call : nil))
+            #expect(search.find(question).first?.id == "spiked-drink")
+        }
+    }
+
+    @Test func exactQuestionsRespectVisibilityAndTheRegionalCall() {
+        for (language, query, id) in [(AppLanguage.english, "A man is attacking me!", "under-attack"),
+                                      (.russian, "Меня тащат к машине!", "abduction-attempt")] {
+            let app = AppLocale(language: language, region: "GE")
+            let search = GuideSearch(app, library: library)
+            #expect(search.find(query).first?.id == id)
+            #expect(search.isNearDanger(query))
+            #expect(search.urgent(query, certain: []).map(\.id) == id)
+            let hidden = GuideLibrary(files: [:], withdrawals: GuideLibrary.bundledWithdrawals)
+            #expect(GuideSearch(app, library: hidden).find(query).first?.id == SearchTerms.call)
+            #expect(GuideSearch(AppLocale(language: language, region: "001"), library: hidden).find(query).isEmpty)
+        }
+    }
+}
+
 @Suite struct NaturalDisasterTests {
     private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
 

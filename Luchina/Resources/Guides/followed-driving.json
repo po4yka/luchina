@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "id": "followed-driving",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "A vehicle is following me",
+    "ru": "За мной едет машина"
+  },
+  "scope": {
+    "en": "You are driving and think another driver is following you.",
+    "ru": "Вы за рулём и подозреваете, что вас преследуют."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "values": {},
+  "sources": {
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "psni": {
+      "title": "Protect yourself outdoors",
+      "publisher": "Police Service of Northern Ireland",
+      "url": "https://www.psni.police.uk/safety-and-support/keeping-safe/protecting-yourself/out-and-about/protect-yourself-outdoors",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "security": {
+      "title": "Personal security",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/personal-security",
+      "region": "GB",
+      "published": "2022-03-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "longbeach": {
+      "title": "Robbery Safety Tips",
+      "publisher": "Long Beach Police Department",
+      "url": "https://www.longbeach.gov/police/how-do-i/prevent-crime/robbery-safety-tips/",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "safercar": {
+      "title": "Safer Living",
+      "publisher": "Queensland Police Service",
+      "url": "https://www.police.qld.gov.au/sites/default/files/2024-02/QPS-Safer-Living.pdf",
+      "region": "AU",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Watch the road. Have a passenger call police now. If alone, call as soon as safe. Do not handle your phone while driving. Keep moving if safe, lock the doors and close the windows. Do not go home. Drive towards an open police station or a busy staffed place.",
+        "ru": "Следите за дорогой. Пусть пассажир сразу вызовет полицию. Если вы одни, позвоните, как только безопасно. Не берите телефон в руки за рулём. Если безопасно, продолжайте движение, заприте двери и закройте окна. Не езжайте домой. Направляйтесь к открытому отделению полиции или в людное место с персоналом."
+      },
+      "support": [
+        {
+          "source": "security",
+          "passage": "Motor vehicles and travel"
+        },
+        {
+          "source": "psni",
+          "passage": "What to do if you think you’re being followed"
+        },
+        {
+          "source": "longbeach",
+          "passage": "If you are driving and believe you are being followed"
+        },
+        {
+          "source": "safercar",
+          "passage": "Safety in the car, page 23. If you are being followed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the boot locked too. If you cannot reach an open police station, choose a busy place with staff who can help.",
+        "ru": "Багажник тоже держите запертым. Если нельзя доехать до открытого отделения полиции, выберите людное место, где сотрудники смогут помочь."
+      },
+      "support": [
+        {
+          "source": "security",
+          "passage": "Motor vehicles and travel"
+        },
+        {
+          "source": "psni",
+          "passage": "What to do if you think you’re being followed"
+        },
+        {
+          "source": "longbeach",
+          "passage": "If you are driving and believe you are being followed"
+        },
+        {
+          "source": "safercar",
+          "passage": "Safety in the car, page 23. If you are being followed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell police your location and direction. Do not follow the other car to read its plate.",
+        "ru": "Сообщите полиции, где вы и куда едете. Не преследуйте другую машину, чтобы узнать её номер."
+      },
+      "support": [
+        {
+          "source": "security",
+          "passage": "Motor vehicles and travel"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        }
+      ],
+      "links": [
+        "stalking"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "tailing car driving pursuit",
+    "ru": "погоня автомобиль преследование едет следом"
+  }
+}

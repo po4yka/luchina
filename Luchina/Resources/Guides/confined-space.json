@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "confined-space",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "Danger in a lift, entrance or garage",
+    "ru": "Опасность в лифте, подъезде или на парковке"
+  },
+  "scope": {
+    "en": "Someone makes you feel unsafe near a door, a lift or a parked car.",
+    "ru": "Рядом с дверью, лифтом или припаркованной машиной вы чувствуете опасность из-за другого человека."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "values": {},
+  "sources": {
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "security": {
+      "title": "Personal security",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/personal-security",
+      "region": "GB",
+      "published": "2022-03-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "spf": {
+      "title": "Outrage of Modesty",
+      "publisher": "Singapore Police Force",
+      "url": "https://www.police.gov.sg/advisories/sexual-crimes/outrage-of-modesty",
+      "region": "SG",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "lift": {
+      "title": "Stuck in an Elevator? 3 Things You Must Know",
+      "publisher": "Technical Safety BC",
+      "url": "https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know",
+      "region": "CA",
+      "published": "2019-08-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you feel unsafe, stay away from the lift or car. Turn back towards people or staff while you have a clear route.",
+        "ru": "Если чувствуете опасность, не подходите к лифту или машине. Пока путь свободен, вернитесь к людям или персоналу."
+      },
+      "support": [
+        {
+          "source": "security",
+          "passage": "Personal security when travelling"
+        },
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "spf",
+          "passage": "Crime prevention tips for lifts and personal alarms"
+        }
+      ],
+      "links": [
+        "being-followed"
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone rushes into the lift while you are alone, step out immediately if safe. If you cannot leave, use the alarm or intercom if safe. Leave at the first safe opportunity. Do not push past the person.",
+        "ru": "Если вы в лифте одни и туда вбегает человек, сразу выйдите, если это безопасно. Если выйти нельзя, нажмите кнопку тревоги или вызова диспетчера, если это безопасно. Выйдите при первой безопасной возможности. Не прорывайтесь мимо человека."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "spf",
+          "passage": "Crime prevention tips for lifts and personal alarms"
+        },
+        {
+          "source": "lift",
+          "passage": "Press the Call Button"
+        }
+      ],
+      "links": [
+        "blocked-exit"
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency services when safe. Give the building address, entrance and floor or the car park level. Ask staff to meet you.",
+        "ru": "Когда безопасно, вызовите экстренные службы. Назовите адрес, подъезд и этаж или уровень парковки. Попросите персонал вас встретить."
+      },
+      "support": [
+        {
+          "source": "met",
+          "passage": "Respond to a violent situation and keep your distance"
+        },
+        {
+          "source": "security",
+          "passage": "Personal security when travelling"
+        }
+      ],
+      "links": [
+        "silent-help"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "elevator lift garage parking stairs entrance",
+    "ru": "лифт подъезд гараж паркинг лестница"
+  }
+}
