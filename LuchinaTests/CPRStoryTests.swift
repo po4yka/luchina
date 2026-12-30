@@ -177,13 +177,16 @@ import Testing
         }
     }
 
-    @Test func onlyTheTwoRescueBreathsRaiseTheChestAndTheEyesOpenAtTheEnd() throws {
+    @Test func onlyTheRescueBreathsRaiseTheChestAndTheEyesOpenWithTheSignsOfLife() throws {
         func patient(_ scene: VisualScene) -> [ScenePerson] { (0 ... 400).map { people(scene, Float($0) / 400)[0].person } }
         let rises = patient(.adultBreaths).map { $0.breath > 0.9 }
         #expect(zip(rises, rises.dropFirst()).count { !$0 && $1 } == 2)
         for scene in [VisualScene.adultCall, .adultBlocked, .adultClear] { #expect(patient(scene).allSatisfy { $0.breath == 0 }, "\(scene)") }
         for scene in Self.scenes where scene != .adultUntil && scene != .childUntil { #expect(patient(scene).allSatisfy { $0.eyesClosed == 1 }, "\(scene)") }
-        #expect(patient(.adultUntil).last?.eyesClosed == 0 && patient(.childUntil).last?.eyesClosed == 0)
+        #expect(patient(.adultUntil).last?.eyesClosed == 0)
+        // The child shows signs of life. The last step is for a child who breathes but does not respond.
+        let child = patient(.childUntil).map(\.eyesClosed)
+        #expect(child.contains(0) && child.last == 1)
         // Five breaths before the compressions, two between them, and one after the object is out.
         for (scene, count) in [(VisualScene.childBreaths, 5), (.infantBreaths, 5), (.childCycle, 2), (.childObject, 1)] {
             let rises = patient(scene).map { $0.breath > 0.9 }
