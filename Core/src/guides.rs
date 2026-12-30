@@ -17,6 +17,8 @@ const COVERAGE: f32 = 0.6;
 /// The first guide needs this value, and the guides about danger need this part of the values of the first five.
 const DANGER: f32 = 0.15;
 const DANGER_PART: f32 = 0.3;
+/// Without a sign of danger, the first guide must also be an answer about danger, and this part of the values must be about danger.
+const CERTAIN_DANGER_PART: f32 = 0.6;
 const LIMIT: usize = 5;
 
 /// The names and the terms of a guide.
@@ -197,8 +199,8 @@ impl GuideIndex {
             .collect()
     }
 
-    /// Confirms a sign of danger in the words of the text: a guide about danger must also be near. The word "Australia" looked like a word of the guide about spiders.
-    pub fn is_danger(&self, text: &str) -> bool {
+    /// Tells if the text is about danger to life. `has_sign` is true if the words of the text have a sign of danger. Then a guide about danger must only be near: the word "Australia" looked like a word of the guide about spiders.
+    pub fn is_danger(&self, text: &str, has_sign: bool) -> bool {
         let found = self.find(text);
         let sum = |only_danger: bool| -> f32 {
             found
@@ -207,8 +209,12 @@ impl GuideIndex {
                 .map(|item| item.score)
                 .sum()
         };
-        found.first().is_some_and(|first| first.score >= DANGER)
-            && sum(true) >= DANGER_PART * sum(false)
+        let Some(first) = found.first() else {
+            return false;
+        };
+        let (score, part) = (first.score, sum(true) / sum(false));
+        has_sign && score >= DANGER && part >= DANGER_PART
+            || first.danger && first.is_answer && part >= CERTAIN_DANGER_PART
     }
 }
 
@@ -410,10 +416,17 @@ mod tests {
 
     #[test]
     fn a_sign_of_danger_needs_a_near_guide_about_danger() {
-        assert!(index().is_danger("горит сковородка"));
+        assert!(index().is_danger("горит сковородка", true));
         for text in ["сколько воды держать", "рецепт торта", ""] {
-            assert!(!index().is_danger(text), "{text}");
+            assert!(!index().is_danger(text, true), "{text}");
         }
+    }
+
+    #[test]
+    fn without_a_sign_the_first_guide_must_be_an_answer_about_danger() {
+        assert!(index().is_danger("горит сковородка", false));
+        assert!(!index().is_danger("сколько воды держать", false));
+        assert!(!index().is_danger("сковородка для торта", false));
     }
 
     #[test]

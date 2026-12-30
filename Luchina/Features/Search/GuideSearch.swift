@@ -103,7 +103,7 @@ private let guideIndexes: [String: GuideIndex] = {
     return Dictionary(uniqueKeysWithValues: GuidePhrases.bundled.map { language, guides in
         let phrases = guides.filter { !$0.key.hasPrefix("pet-") }.sorted { $0.key < $1.key }.flatMap { id, phrases in
             phrases.map { ExamplePhrase(id: id.hasPrefix("call.") ? SearchTerms.call : id, text: $0.text, danger: $0.danger || id.hasPrefix("call.") || urgent.contains(id)) }
-        }
+        } + documents.compactMap { guide in guide.title[language].map { ExamplePhrase(id: guide.id, text: $0, danger: urgent.contains(guide.id)) } }
         let words = documents.map { guide in
             let terms = SearchTerms.bundled[guide.id]?[language]
             return GuideWords(id: guide.id, text: [guide.title[language], guide.scope?[language], guide.terms[language], terms?.names, terms?.terms].compactMap(\.self).joined(separator: " "))
@@ -521,7 +521,10 @@ struct GuideSearch: Sendable {
         if !hasRule(text), Self.animalQuery(text) { return nil }
         guard let index = guideIndexes[language] else { return nil }
         guard !hasRule(text) else { return near(text).map { Near(guide: $0.guide, isDanger: $0.isDanger, score: $0.score, isAnswer: true) } }
-        return index.find(text: text).compactMap { match in
+        let found = index.find(text: text)
+        // As in `near`: without a number to call, a similar guide can be wrong.
+        if let first = found.first, hidden.contains(first.id) || first.id == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
+        return found.compactMap { match in
             guides[hidden.contains(match.id) ? SearchTerms.call : match.id].map { Near(guide: $0, isDanger: match.danger, score: match.score, isAnswer: match.isAnswer) }
         }
     }
@@ -530,7 +533,8 @@ struct GuideSearch: Sendable {
     func isDanger(_ text: String, isNamed: Bool) -> Bool {
         let hasSign = isNamed || isNearDanger(text)
         guard !hasRule(text), !Self.animalQuery(text), let index = guideIndexes[language] else { return hasSign }
-        return hasSign && index.isDanger(text: text)
+        // The name of a place or of a means of transport is near the guides about coercion.
+        return index.isDanger(text: text, hasSign: hasSign) && (hasSign || best(text)?.first.map { !CoercionTopics.ids.contains($0.guide.id) } == true)
     }
 
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
@@ -556,7 +560,9 @@ struct GuideSearch: Sendable {
         if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return exactGuide(id, text: text) }
         if Self.animalQuery(text) { return animalResults(text).first { $0.urgency == .immediate } }
         if let match = scenario(text), match.danger { return guides[match.id] ?? guides[SearchTerms.call] }
-        if let near = best(text)?.first(where: { $0.guide.urgency == .immediate || $0.guide.id == SearchTerms.call }), near.score >= Self.nearUrgent { return near.guide }
+        let nearest = (best(text) ?? []).filter { ($0.guide.urgency == .immediate || $0.guide.id == SearchTerms.call) && $0.score >= Self.nearUrgent }
+        // The guide that the text names is before a guide for a special case that is only a little nearer: "a person is choking" is not about a baby.
+        if let first = nearest.first { return (nearest.first { certain.contains($0.guide.id) && $0.score >= 0.7 * first.score } ?? first).guide }
         let ordinary = matches(text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
         func guide(_ id: String) -> Guide? { guides[id].flatMap { $0.urgency == .immediate && !$0.isAnimal ? $0 : nil } }

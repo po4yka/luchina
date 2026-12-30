@@ -59,6 +59,28 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(marriage.urgent?.id == "forced-marriage")
     }
 
+    /// One word with the letters of a guide is not a subject.
+    @Test(arguments: ["What is the capital of Australia?", "Какая столица Австралии?"])
+    func aQuestionAboutNoGuideHasNoAnswer(_ question: String) async throws {
+        let result = try await ask(question, question.first == "W" ? english : russian, books: [], library: everyGuide)
+        #expect(!result.isUrgent && !result.isEnough && result.evidence.isEmpty)
+    }
+
+    /// The Russian question in Latin letters finds the same guide.
+    @Test(arguments: ["горит сковородка", "gorit skovorodka", "GORIT SKOVORODKA"])
+    func aQuestionInLatinLettersFindsItsGuide(_ question: String) async throws {
+        let result = try await ask(question, russian, books: [], library: everyGuide)
+        #expect(result.isUrgent && result.urgent?.id == "cooking-fire", "\(result.urgent?.id ?? "")")
+    }
+
+    /// The rule for the first guide must not select the method for a baby.
+    @Test func aGuideForABabyIsNotFirstForAnotherPerson() async throws {
+        let person = try await ask("a person is choking", books: [], library: everyGuide)
+        #expect(person.urgent?.id == "choking")
+        let baby = try await ask("my baby is choking", books: [], library: everyGuide)
+        #expect(baby.urgent?.id == "choking-infant")
+    }
+
     @Test func aPassageNamesItsSourceAndItsPlace() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let first = try #require(result.passages.first)
