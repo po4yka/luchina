@@ -1,5 +1,5 @@
 {
-  "content": "933d296bda3128b2",
+  "content": "49d47ee2d9ceeed1",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -15,6 +15,100 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "933d296bda3128b2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0ef732055c9ef24a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0ef732055c9ef24a",
+      "findings": [
+        {
+          "text": "Step 2. Both languages refer to a single national emergency number. ukabroad specifies the local emergency numbers for the destination. Travellers may need different numbers for different emergency services.",
+          "resolution": "The guide now covers local numbers by service and regular contact on arrival."
+        },
+        {
+          "text": "Step 3. Both languages instruct travellers to agree on check-ins but omit the instruction to maintain regular contact during the trip. The On arrival shortcut also bypasses this step. Restore the ongoing check-in action required by canabroad.",
+          "resolution": "The guide now covers local numbers by service and regular contact on arrival."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2489aeac83af0cfd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2489aeac83af0cfd",
+      "findings": [
+        {
+          "text": "Step 4. The driver code-word procedure is unsupported by the supplied excerpts. seattle describes an unexpected child pickup using a secret family word, while bka contains no driver verification guidance. Remove the unsupported procedure or establish its applicability to travel pickups.",
+          "resolution": "The original PDF on pages 19 and 20 confirms a driver code word and licensed taxis. Removed the extra rules borrowed from child pickup."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "24ee1a8b125b88a1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "24ee1a8b125b88a1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4e4f76f725241828",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4e4f76f725241828",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "49d47ee2d9ceeed1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "49d47ee2d9ceeed1",
       "findings": []
     }
   ],

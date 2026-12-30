@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "child-disclosure",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "A child tells me about abuse",
+    "ru": "Ребёнок рассказал о насилии"
+  },
+  "scope": {
+    "en": "A child says someone hurt them or asks you to keep abuse secret.",
+    "ru": "Ребёнок говорит, что ему причинили вред, или просит скрыть насилие."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "values": {},
+  "sources": {
+    "child": {
+      "title": "Disclosure of abuse",
+      "publisher": "Buckinghamshire Council",
+      "url": "https://media.buckinghamshire.gov.uk/documents/nncee-a-guide-to-child-performance-licensing-august-2020.pdf",
+      "region": "GB",
+      "published": "2020-08-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nhsabuse": {
+      "title": "Getting help for domestic violence and abuse",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/getting-help-for-domestic-violence/",
+      "region": "GB",
+      "published": "2026-06-23",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "disclosure": {
+      "title": "Little Minds Matter",
+      "publisher": "City of London",
+      "url": "https://www.fis.cityoflondon.gov.uk/asset-library/littlemindsmatterguide2.0-final-27.06.23.pdf",
+      "region": "GB",
+      "published": "2023-06-27",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Make sure the child is safe from the person. In immediate danger or with serious injuries, call the emergency services now from a safe place.",
+        "ru": "Обеспечьте безопасность ребёнка вдали от этого человека. При непосредственной опасности или тяжёлой травме сразу вызовите экстренные службы из безопасного места."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Disclosure of abuse, page 98"
+        },
+        {
+          "source": "nhsabuse",
+          "passage": "Where to get help for domestic abuse"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay calm. Say that you believe the child, that telling you was right and that it was not their fault. Listen without suggesting answers or making them repeat the story.",
+        "ru": "Сохраняйте спокойствие. Скажите, что верите ребёнку, что он правильно сделал, рассказав вам, и что он не виноват. Слушайте без наводящих вопросов и не просите повторять рассказ."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Disclosure of abuse, page 98"
+        },
+        {
+          "source": "disclosure",
+          "passage": "Disclosure of abuse, page 31"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not promise secrecy. Explain whom you will tell. Report immediately to child protection or police. In an organisation, follow safeguarding procedures. If the lead is implicated, bypass them and go directly to child protection or police. Do not investigate or contact the suspected abuser.",
+        "ru": "Не обещайте хранить тайну. Объясните, кому сообщите. Сразу обратитесь в службу защиты детей или полицию. В организации действуйте по правилам защиты детей. Если ответственный причастен, минуйте его и обратитесь прямо в службу защиты детей или полицию. Не расследуйте сами и не связывайтесь с подозреваемым."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Disclosure of abuse, page 98"
+        },
+        {
+          "source": "disclosure",
+          "passage": "Disclosure of abuse, page 31"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "As soon as possible, record the child’s exact words, date and time. Keep the note private and share it only with people responsible for the child’s protection.",
+        "ru": "Как можно скорее дословно запишите слова ребёнка, дату и время. Храните запись в тайне и передайте её только тем, кто отвечает за защиту ребёнка."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Disclosure of abuse, page 98"
+        },
+        {
+          "source": "disclosure",
+          "passage": "Disclosure of abuse, page 31"
+        }
+      ]
+    }
+  ],
+  "terms": {
+    "en": "disclosed abuse safeguarding trusted adult",
+    "ru": "признался рассказал насилие ребёнок взрослый"
+  }
+}
