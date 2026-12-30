@@ -149,8 +149,8 @@
   "steps": [
     {
       "text": {
-        "en": "At altitude call for emergency help now for severe illness, confusion, poor balance or coordination, hallucinations, extreme sleepiness, difficulty waking, breathlessness at rest, cough, frothy or bloody spit, or blue or grey skin, lips, tongue or nails. On darker skin check palms and soles. Check response and breathing. If unresponsive and not breathing normally, start CPR now. Follow the dispatcher. With reduced response but normal breathing, keep the airway open and monitor breathing. Use the recovery position unless injury is suspected. With emergency signs, descend immediately if safe without interrupting care. Without emergency signs, rest at the same altitude.",
-        "ru": "На высоте срочно вызовите медицинскую помощь, если человеку очень плохо, он путается, теряет равновесие или координацию, видит или слышит то, чего нет, очень сонный или его трудно разбудить. Также вызывайте помощь при одышке в покое, кашле, пенистой или кровянистой мокроте, синюшной или серой коже, губах, языке или ногтях. На тёмной коже смотрите на ладони и подошвы. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, сразу начинайте СЛР. Следуйте указаниям диспетчера. Если человек реагирует слабо или не реагирует, но дышит нормально, держите дыхательные пути открытыми и следите за дыханием. Уложите на бок, если нет подозрения на травму. При опасных признаках сразу спускайтесь, если это безопасно и не прервёт помощь. Без опасных признаков отдыхайте на той же высоте."
+        "en": "At altitude call for emergency help now for severe illness, confusion, poor balance or coordination, hallucinations, extreme sleepiness, difficulty waking, breathlessness at rest, cough, frothy or bloody spit, or blue or grey skin, lips, tongue or nails. On darker skin check palms and soles. Check response and breathing. If unresponsive and not breathing normally, start CPR now. Follow the dispatcher. With reduced response but normal breathing, keep the airway open and monitor breathing. Use the recovery position unless injury is suspected. With emergency signs, descend immediately if safe without interrupting care. Without emergency signs, rest at the same altitude. If symptoms worsen or do not improve after {wait} day, descend if you can.",
+        "ru": "На высоте срочно вызовите медицинскую помощь, если человеку очень плохо, он путается, теряет равновесие или координацию, видит или слышит то, чего нет, очень сонный или его трудно разбудить. Также вызывайте помощь при одышке в покое, кашле, пенистой или кровянистой мокроте, синюшной или серой коже, губах, языке или ногтях. На тёмной коже смотрите на ладони и подошвы. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, сразу начинайте СЛР. Следуйте указаниям диспетчера. Если человек реагирует слабо или не реагирует, но дышит нормально, держите дыхательные пути открытыми и следите за дыханием. Уложите на бок, если нет подозрения на травму. При опасных признаках сразу спускайтесь, если это безопасно и не прервёт помощь. Без опасных признаков отдыхайте на той же высоте. Если становится хуже или через {wait} день не стало лучше, спускайтесь, если можете."
       },
       "support": [
         {
@@ -188,6 +188,10 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction, airway priority"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "Important, descend if symptoms worsen or do not improve after one day"
         }
       ],
       "links": [
@@ -254,8 +258,8 @@
     },
     {
       "text": {
-        "en": "Tell the people with you that you feel ill. If there are no emergency signs, rest at the same altitude. Do not go higher until all signs are gone.",
-        "ru": "Скажите спутникам, что вам плохо. Если опасных признаков нет, отдыхайте на той же высоте. Не поднимайтесь выше, пока не пройдут все признаки."
+        "en": "Tell your companions you feel ill. Without emergency signs, rest at the same altitude. If symptoms worsen or do not improve after {wait} day, descend if you can. Do not climb higher until all symptoms are gone.",
+        "ru": "Скажите спутникам, что вам плохо. Если опасных признаков нет, отдыхайте на той же высоте. Если становится хуже или через {wait} день не стало лучше, спускайтесь, если можете. Не поднимайтесь выше, пока не пройдут все симптомы."
       },
       "support": [
         {
@@ -265,6 +269,10 @@
         {
           "source": "nhsalt",
           "passage": "rest at the same altitude until you feel better"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "Important, descend if symptoms worsen or do not improve after one day"
         }
       ]
     },

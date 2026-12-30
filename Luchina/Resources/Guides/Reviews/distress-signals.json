@@ -1,5 +1,5 @@
 {
-  "content": "de57edc1e912a7f9",
+  "content": "80abd5d5f0d2d116",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -308,6 +308,47 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "96208bb0de88112b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "de57edc1e912a7f9",
+      "findings": [
+        {
+          "text": "Step 2, GB regional text (en and ru): emergency SMS is presented as only for people with hearing or speech difficulties who have registered. This may stop a registered hiker who cannot make a voice call from texting 999. Evidence: the cited Mountaineering Scotland page, written for hillwalkers in general, sets only one condition: 'You can contact the 999 emergency services using a text from your mobile only if you have already registered with the emergency SMS text service'. Mountain Rescue England and Wales also tells all walkers to 'Register your phone' with emergencySMS, although its emergency section mentions the service for people with hearing or speech difficulties. The Relay UK source cited for eligibility has no passage available, so the restriction is not confirmed by it.",
+          "resolution": "The operator BT Relay UK confirms the stated UK audience and advance registration. The Scottish rescue page stresses registration but does not supersede operator eligibility."
+        },
+        {
+          "text": "Step 4 (en and ru): the six-signal whistle or torch pattern is limited to England and Wales, and the only fallback for someone who does not know the local signals is SOS by torch. A person elsewhere with only a whistle, or in daylight, gets no usable sound pattern. Evidence: the supplied Mountaineering Scotland page says 'the internationally recognised emergency signals are six blasts on the whistle or six torch flashes repeated every minute', so the limit to England and Wales conflicts with it and leaves out Scotland. AdventureSmart Canada separately gives three whistle blasts as a distress signal, and the card does not mention this either.",
+          "resolution": "Added the NPS whistle fallback alongside flashlight SOS. Six long signals with a full minute of silence is a named local example. Other rescue services use different intervals."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "de57edc1e912a7f9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "80abd5d5f0d2d116",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "80abd5d5f0d2d116",
       "findings": []
     }
   ],

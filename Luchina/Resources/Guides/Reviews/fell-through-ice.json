@@ -1,5 +1,5 @@
 {
-  "content": "73681159b565af64",
+  "content": "3e5815df90616ff1",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -409,6 +409,64 @@
           "resolution": "Steps 8 and 9 now tell the reader to remove wet clothing only in shelter, dry off and warm gradually in dry clothes or blankets. The earlier advice to keep clothes on applies in the water."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "73681159b565af64",
+      "findings": [
+        {
+          "text": "Step 2: The witness is told to instruct the person to slide onto the ice but not to remain flat and roll away from the hole. Both Cheshire and Minnesota DNR require staying flat after escape to reduce the risk of breaking through again. The witness path skips the self-rescue instructions.",
+          "resolution": "The witness now tells the person to roll away from the hole in the direction they came from and stay flat all the way to the bank, as described by Minnesota DNR and Cheshire Fire and Rescue Service. The same instruction remains in the self-rescue branch."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "73681159b565af64",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "001e17430b3943ba",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "001e17430b3943ba",
+      "findings": [
+        {
+          "text": "Steps 1 and 10: The shortcut for someone already out of the water leads to instructions explicitly restricted to helpers. A self-rescued person can therefore bypass the immediate shelter, drying and gradual rewarming instructions in steps 8 and 9. Minnesota DNR and NWS require prompt shelter and rewarming after immersion.",
+          "resolution": "Separate shortcuts now lead to self-care in step 8 or to care for another person in step 10. The scope and return path distinguish these roles."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3e5815df90616ff1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3e5815df90616ff1",
+      "findings": []
     }
   ],
   "decision": null

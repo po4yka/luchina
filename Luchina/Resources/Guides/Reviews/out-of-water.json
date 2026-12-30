@@ -1,5 +1,5 @@
 {
-  "content": "d986cc18800914b9",
+  "content": "102abce763b01100",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -59,6 +59,85 @@
           "resolution": "Added very high body temperature, hot skin and the possibility of sweating to the initial heatstroke warning before any advice to drink."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d986cc18800914b9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d986cc18800914b9",
+      "findings": [
+        {
+          "text": "Step 3: The heat-exhaustion instructions omit the need for immediate medical attention if the person vomits, symptoms worsen or persist beyond one hour. NWS explicitly requires immediate attention in these cases.",
+          "resolution": "Added the NWS escalation criteria for vomiting, worsening symptoms and symptoms that last longer than an hour. Both guides already advise medical assessment."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4e5fdb79223165ee",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4e5fdb79223165ee",
+      "findings": [
+        {
+          "text": "Step 6: The instruction to check hazards and treat water omits when to reject the source. CDC explicitly advises avoiding water with discoloration, bad smells, scum or other signs of harmful algal blooms and warns that toxins may be present even without visible signs.",
+          "resolution": "The final step now rejects suspect water before treatment. It separates contamination that boiling cannot resolve from the risk of germs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6f5a1e1ffeb05b2c",
+      "findings": [
+        {
+          "text": "Step 3 (source metadata, instruction text not affected): the publication date of the Mountain Safety Council source \"mschelp\" is wrong. Evidence: the card gives \"published\": \"2026-12-29\", which is also its checked date, but the supplied page says \"Last edited: October 2026\". The swept-downstream card dates the same URL 2026-10-01.",
+          "resolution": "The New Zealand source gives only October 2026. Normalised the technical date to the first day of that month in all affected cards."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6f5a1e1ffeb05b2c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "102abce763b01100",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "102abce763b01100",
+      "findings": []
     }
   ],
   "decision": null

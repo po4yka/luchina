@@ -409,6 +409,27 @@
       "date": "2026-12-30",
       "content": "72148803d9cca344",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1e1b8ac1540937a7",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The evacuation instructions include low coastal areas even when outside the mapped hazard zone. Ready.gov and FEMA explicitly advise people outside the hazard zone who receive a warning to stay put unless officials direct otherwise.",
+          "resolution": "Kept both instructions after checking the complete NWS During a Tsunami page. Its outside-zone advice assumes a safe place. Its sections on official and natural warnings explicitly include low-lying coastal areas as well as mapped zones. Its beach note covers shaking of any strength. Step 1 protects people still exposed at the waterfront or on low ground. Step 3 retains the FEMA rule for people already safe outside the zone and gives priority to local instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1e1b8ac1540937a7",
+      "findings": []
     }
   ],
   "decision": null

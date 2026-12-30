@@ -45,7 +45,14 @@
       "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "prolonged": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "nwsheatill",
+      "quote": "symptoms worsen or last longer than 1 hour"
+    }
+  },
   "title": {
     "en": "Heat in open country",
     "ru": "Жара на открытой местности"
@@ -111,8 +118,8 @@
     },
     {
       "text": {
-        "en": "Only if heatstroke is not suspected, for headache, dizziness, weakness, heavy sweating or nausea, stop and cool down. Stay with the person and get medical assessment. Call for emergency help if care is unavailable. Offer sips of cool water only if fully alert and able to swallow.",
-        "ru": "Только если нет подозрения на тепловой удар, при головной боли, головокружении, слабости, сильном потоотделении или тошноте остановитесь и охладитесь. Оставайтесь рядом. Нужен медицинский осмотр. Если он недоступен, вызовите экстренную службу. Давайте прохладную воду маленькими глотками только при ясном сознании и способности глотать."
+        "en": "Only if heatstroke is not suspected, for headache, dizziness, weakness, heavy sweating or nausea, stop and cool down. Stay with the person and get medical assessment. Get medical help immediately for vomiting, worsening symptoms or symptoms lasting more than {prolonged} hour. If care is unavailable, call the emergency number. Offer sips of cool water only if fully alert and able to swallow.",
+        "ru": "Только если нет подозрения на тепловой удар, при головной боли, головокружении, слабости, сильном потоотделении или тошноте остановитесь и охладитесь. Оставайтесь рядом. Нужен медицинский осмотр. При рвоте, ухудшении или если симптомы сохраняются дольше {prolonged} часа, помощь нужна немедленно. Если врач недоступен, вызовите экстренную службу. Давайте прохладную воду маленькими глотками только при ясном сознании и способности глотать."
       },
       "support": [
         {

@@ -1,5 +1,5 @@
 {
-  "content": "a4d9530f905d3a99",
+  "content": "8055a93721531739",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -72,6 +72,107 @@
           "resolution": "Corrected the source date to 2021-10-26, the last update shown on the NPS Bear Identification page. The date of the source check is separate."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a4d9530f905d3a99",
+      "findings": [
+        {
+          "text": "Step 3 leads through Next to step 4, whose Next jumps to step 7. Users following Next bypass both ordinary brown and black bear attack responses in steps 5–6. NPS prescribes opposite responses for these species.",
+          "resolution": "Changed. The first and third steps already offer all three branches, but two labels still required a defensive motive. Both now distinguish other brown and black bear attacks from attacks in a tent or after stalking. Next from step 3 opens step 4, which now also offers both species branches. Each action still ends at first aid instead of continuing into the opposite response."
+        },
+        {
+          "text": "Step 7 exempts bites and scratches from immediate washing whenever there is an open chest wound or a severed part, even if a separate bite can safely be washed. WHO calls for immediate washing for at least 15 minutes. Neither supplied medical source supports this blanket exception.",
+          "resolution": "Changed. As in WHO guidance, wash each bite or scratch that can safely be washed at once. The exception now describes the wound itself. It does not exclude another wound. The instructions keep urgent bleeding control and emergency care first."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a4d9530f905d3a99",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0ce41bf5583797cb",
+      "findings": [
+        {
+          "text": "Step 3 (EN and RU): Issue: the step is about a charging bear, but it limits bear spray to \"an attacking bear\" (RU \"при нападении\") right after saying the bear may stop short. A reader could hold the spray until contact, and steps 4 to 6 do not mention spray again. Evidence: the NPS bear safety extract says spray is used defensively \"to stop an aggressive, charging, or attacking bear\", so charging and aggressive bears are also covered.",
+          "resolution": "Added aggressive and charging bears to the spray instruction. Physical contact is not required."
+        },
+        {
+          "text": "Step 7 (EN and RU): Issue: the instruction to get emergency care before washing a wound with heavy bleeding, an open chest wound or a torn-off body part is safety-critical but has no support in the supplied passages. The priority may be clinically reasonable, but it needs its own source. Evidence: the WHO extract says to \"immediately and always wash the wound with water and soap for at least 15 minutes\" after a bite or scratch by a potentially rabid animal. The NHS bites text sends large or deep wounds and bleeding that will not stop to A&E and explains how to pack a torn-off part, but it does not mention chest wounds or say to delay washing.",
+          "resolution": "Removed the blanket exceptions. Control heavy bleeding first and wash immediately when safe without delaying emergency care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0ce41bf5583797cb",
+      "findings": [
+        {
+          "text": "Step 7 instructs users to defer washing certain wounds until emergency care, even after bleeding is controlled and washing is safe. WHO calls for immediate washing for at least 15 minutes. The supplied NHS guidance supports bleeding control and emergency care but does not establish these blanket washing exceptions.",
+          "resolution": "Removed the blanket exceptions. Control heavy bleeding first and wash immediately when safe without delaying emergency care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b975d9ed743d301c",
+      "findings": [
+        {
+          "text": "Steps 3 and 4 (EN and RU): there is no usable action for a non-tent, non-stalking attack when the species is unknown and bear spray is unavailable or fails. Step 3 says not to guess and to use local ranger instructions, which is not practical during an attack. Step 4 offers other attacks only by known species, and Next then goes to aftercare in step 7. Evidence: the supplied Parks Canada page gives advice that does not depend on species: play dead if a surprised bear is defending itself and contact has occurred or is imminent, and fight back if it stalks you and then attacks, or attacks at night.",
+          "resolution": "Added pack protection and spray guidance to the unknown-species path. There is no reliable common contact tactic for both species under NPS guidance. Restrict the protocol to US national parks and do not infer the species from colour."
+        },
+        {
+          "text": "Step 5 (EN and RU): the trigger for playing dead is narrower than in the cited sources. The card says to play dead \"when it makes contact\" (RU: \"как только зверь вас коснётся\"), which tells the reader to wait for physical contact before taking the protective position. Evidence: Parks Canada says \"If contact has occurred or is imminent, PLAY DEAD!\", and the NPS says to play dead if attacked by a brown/grizzly bear, without requiring contact first.",
+          "resolution": "Included imminent contact for the defensive position. A charge alone does not meet this condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b975d9ed743d301c",
+      "findings": [
+        {
+          "text": "Step 5 advises playing dead during a nighttime brown bear attack outside a tent without prior stalking. This follows the stated NPS approach but conflicts with Parks Canada's explicit instruction to fight back during nighttime attacks.",
+          "resolution": "Restricted the attack instructions to US national parks. The Canadian rule for attacks at night is not the US NPS rule. The card directs readers to local guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8055a93721531739",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8055a93721531739",
+      "findings": []
     }
   ],
   "decision": null

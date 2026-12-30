@@ -100,8 +100,8 @@
     "ru": "Человек провалился под лёд"
   },
   "scope": {
-    "en": "If you fell in, choose “I fell through the ice”. If the person is out, choose “Already out of the water”. Otherwise help from the bank.",
-    "ru": "Если вы в воде, выберите «Я провалился под лёд». Если человека достали, выберите «Человек уже на берегу». В остальных случаях помогайте с берега."
+    "en": "Choose your situation. If you fell in, say whether you are still in the water or have got out. If you are helping, stay on shore. Choose “I am helping someone on shore” once the person is out.",
+    "ru": "Выберите свою ситуацию. Если вы провалились, укажите, в воде вы или уже выбрались. Если помогаете другому, оставайтесь на берегу. Когда человека достанут, выберите «Я помогаю человеку на берегу»."
   },
   "terms": {
     "en": "ice broke through frozen lake river pond fishing",
@@ -139,23 +139,30 @@
         {
           "step": 6,
           "label": {
-            "en": "I fell through the ice",
-            "ru": "Я провалился под лёд"
+            "en": "I am still in the water",
+            "ru": "Я ещё в воде"
+          }
+        },
+        {
+          "step": 8,
+          "label": {
+            "en": "I got out of the water",
+            "ru": "Я уже выбрался из воды"
           }
         },
         {
           "step": 10,
           "label": {
-            "en": "Already out of the water",
-            "ru": "Человек уже на берегу"
+            "en": "I am helping someone on shore",
+            "ru": "Я помогаю человеку на берегу"
           }
         }
       ]
     },
     {
       "text": {
-        "en": "Shout to the person: stay calm, first get control of your breathing, hold the edge of the ice, kick with your legs and slide out flat to the side from which you came. If this does not work, lie on your back and float.",
-        "ru": "Кричите человеку: успокойтесь, сначала выровняйте дыхание, держитесь за край льда, работайте ногами и выползайте лёжа туда, откуда пришли. Если не получается, лягте на спину и держитесь на воде."
+        "en": "Shout to the person: stay calm, control your breathing and hold the ice edge. Kick and slide onto the ice where you came from. If you get out, roll away from the hole the way you came. Stay flat all the way to the bank. If you cannot get out, lie on your back and float.",
+        "ru": "Кричите человеку: сохраняйте спокойствие, выровняйте дыхание и держитесь за край льда. Работайте ногами и выползайте лёжа туда, откуда пришли. Если выбрались, откатитесь от полыньи в ту же сторону. Двигайтесь лёжа до самого берега. Если выбраться не удаётся, лягте на спину и держитесь на воде."
       },
       "support": [
         {
@@ -173,6 +180,14 @@
         {
           "source": "dnrthin",
           "passage": "Get your breathing"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "After sliding out, lie flat and roll away from the hole"
+        },
+        {
+          "source": "chesice",
+          "passage": "If you fall through the ice, stay flat while moving to the bank"
         }
       ]
     },
@@ -206,8 +221,8 @@
     },
     {
       "text": {
-        "en": "Support the person with a float from firm ground. Stay out of the water. Check that help is on the way. If the call failed, ask others to call. Wait for assistance before lifting. Report any loss of response to the operator immediately. Once out, choose “Already out of the water”.",
-        "ru": "С твёрдого берега подайте плавучий предмет. Не входите в воду. Убедитесь, что помощь в пути. Если не дозвонились, попросите других вызвать спасателей. Для подъёма из воды дождитесь помощи. Если человек перестал реагировать, сразу сообщите диспетчеру. Когда человека достанут, выберите «Человек уже на берегу»."
+        "en": "Support the person with a float from firm ground. Stay out of the water. Check that help is on the way. If the call failed, ask others to call. Wait for assistance before lifting. Report any loss of response to the operator immediately. Once out, choose “I am helping someone on shore”.",
+        "ru": "С твёрдого берега подайте плавучий предмет. Не входите в воду. Убедитесь, что помощь в пути. Если не дозвонились, попросите других вызвать спасателей. Для подъёма из воды дождитесь помощи. Если человек перестал реагировать, сразу сообщите диспетчеру. Когда человека достанут, выберите «Я помогаю человеку на берегу»."
       },
       "support": [
         {
@@ -232,8 +247,8 @@
         {
           "step": 10,
           "label": {
-            "en": "Already out of the water",
-            "ru": "Человек уже на берегу"
+            "en": "I am helping someone on shore",
+            "ru": "Я помогаю человеку на берегу"
           }
         }
       ]
@@ -281,8 +296,8 @@
     },
     {
       "text": {
-        "en": "Roll away from the hole the way you came. Stay flat until you reach a safe bank. There, call the emergency number and get to warm, dry shelter immediately. In shelter, remove wet clothes, dry yourself and warm up slowly with dry clothes or blankets. Get an immediate hospital check. The next steps are for helpers.",
-        "ru": "Откатитесь от полыньи в ту сторону, откуда пришли. Двигайтесь лёжа до безопасного берега. Там вызовите экстренную службу и сразу укройтесь в тёплом сухом месте. В укрытии снимите мокрую одежду, вытритесь и постепенно согревайтесь в сухой одежде или под одеялом. Срочно пройдите осмотр в больнице. Дальнейшие шаги предназначены для тех, кто помогает другому человеку."
+        "en": "If you are still on the ice, roll away from the hole the way you came. Stay flat until you reach a safe bank. On shore, call the emergency number and get to warm, dry shelter immediately. In shelter, remove wet clothes, dry yourself and warm up slowly with dry clothes or blankets. Get an immediate hospital check. The next steps are for helpers.",
+        "ru": "Если вы ещё на льду, откатитесь от полыньи в ту сторону, откуда пришли. Двигайтесь лёжа до безопасного берега. На берегу вызовите экстренную службу и сразу укройтесь в тёплом сухом месте. В укрытии снимите мокрую одежду, вытритесь и постепенно согревайтесь в сухой одежде или под одеялом. Срочно пройдите осмотр в больнице. Дальнейшие шаги предназначены для тех, кто помогает другому человеку."
       },
       "support": [
         {

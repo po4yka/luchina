@@ -1,5 +1,5 @@
 {
-  "content": "e99a27e95d45f988",
+  "content": "4b27e06052309104",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -82,6 +82,69 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "e99a27e95d45f988",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d813ada2145b7e58",
+      "findings": [
+        {
+          "text": "Steps 1-3: The card never tells the group to return together to the place where the missing person was last seen and wait there. Step 2 only says to mark that place on the map, and step 3 tells the group to stay where it is after the call, which may be far from the last sighting. This applies to both the English and Russian text. Evidence: the NPS extract, 'If someone in your group becomes lost', puts this before the 911 call: 'Go to the last known place. Retrace your steps as a group to the last known location of the lost individual. Wait there for the person for as long as it is safe to do so.' Step 2 cites this passage but omits its instruction. The NZ advice to stay where you are is general advice for a party awaiting searchers and does not address this case.",
+          "resolution": "Added safe group return along the trail and waiting at the last sighting before the call. Danger still requires an immediate call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d813ada2145b7e58",
+      "findings": [
+        {
+          "text": "Steps 1–3 omit returning together to the missing person's last known location and waiting there while safe. NPS explicitly places this before calling. Marking the location on a map and remaining at the group's current position can prevent reunion.",
+          "resolution": "Added safe group return along the trail and waiting at the last sighting before the call. Danger still requires an immediate call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "219e0cb1b7346210",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "219e0cb1b7346210",
+      "findings": [
+        {
+          "text": "Step 1: Waiting at the last sighting has no clear endpoint before calling for help. NZMSC classifies a missing group member as an emergency. Waiting while conditions remain safe could delay rescue.",
+          "resolution": "Call immediately if the person is not at the last sighting. Do not wait to report a disappearance. Wait safely after the call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4b27e06052309104",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4b27e06052309104",
       "findings": []
     }
   ],

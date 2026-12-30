@@ -289,6 +289,27 @@ final class SearchFlowTests: XCTestCase {
 }
 
 extension SearchFlowTests {
+    func testOutdoorTopicsFromUrgentAccess() {
+        continueAfterFailure = false
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 15), locale)
+            urgent.tap()
+            tap(any("guides.outdoors"))
+            let actions = any("outdoors.urgent")
+            XCTAssertTrue(actions.appears(), locale)
+            XCTAssertFalse(actions.label.isEmpty, locale)
+            capture("Outdoor topics " + locale)
+            tap(actions)
+            tap(any("guide.cpr-adult"))
+            XCTAssertTrue(any("guide.instruction").appears(), locale)
+            app.terminate()
+        }
+    }
+
     func testOutdoorRescueRoutes() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)

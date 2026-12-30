@@ -416,6 +416,27 @@
       "date": "2026-12-30",
       "content": "72e6dfae976fc4d4",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "66f74843113bda52",
+      "findings": [
+        {
+          "text": "Step 8 restricts fire control to fires still contained in the pit. British Columbia explicitly requires immediate fire control if a campfire spreads beyond the fuel break or becomes uncontrolled, alongside prompt reporting. This conflicts with the card's blanket response in that jurisdiction.",
+          "resolution": "No change. The British Columbia control duty applies to local campfires. The scope and first step require compliance with local rules before lighting one. The Scottish Fire and Rescue Service directs the public to move away and leave a wildfire to firefighters. The general guide retains safe control of a contained fire, immediate reporting and evacuation when it escapes. It does not instruct untrained readers everywhere to fight an uncontrolled fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "66f74843113bda52",
+      "findings": []
     }
   ],
   "decision": null

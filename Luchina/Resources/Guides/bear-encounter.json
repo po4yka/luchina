@@ -76,8 +76,8 @@
     "ru": "Встреча с медведем"
   },
   "scope": {
-    "en": "For brown bears and American black bears. The attack advice here follows the US National Park Service. Local guidance can differ. Never identify a bear by colour alone.",
-    "ru": "Для бурого медведя и американского чёрного медведя (барибала). Действия при нападении даны по рекомендациям Службы национальных парков США. Местные правила могут отличаться. Не определяйте вид только по окраске."
+    "en": "The attack instructions are for US national parks and cover brown bears and American black bears. Follow local ranger guidance. Never identify a bear by colour alone.",
+    "ru": "Действия при нападении приведены для национальных парков США и касаются бурых медведей и барибалов. Следуйте местным указаниям сотрудников парка. Не определяйте вид только по окраске."
   },
   "terms": {
     "en": "bear encounter cubs brown grizzly American black bear charge attack trail stalking tent",
@@ -110,15 +110,15 @@
         {
           "step": 5,
           "label": {
-            "en": "Defensive attack by a brown bear",
-            "ru": "Бурый медведь напал, защищаясь"
+            "en": "Other attack by a brown bear",
+            "ru": "Бурый медведь напал в других условиях"
           }
         },
         {
           "step": 6,
           "label": {
-            "en": "Attack by an American black bear",
-            "ru": "Напал американский чёрный медведь"
+            "en": "Other attack by an American black bear",
+            "ru": "Барибал напал в других условиях"
           }
         }
       ]
@@ -145,8 +145,8 @@
     },
     {
       "text": {
-        "en": "If the bear rushes towards you, stay calm and do not run. It may stop short. If you carry bear spray, use it against an attacking bear according to its label. If unsure of the species, do not guess. Use local ranger instructions. Keep your pack on.",
-        "ru": "Если медведь бросился в вашу сторону, сохраняйте спокойствие и не бегите. Зверь может остановиться. Если у вас есть специальный аэрозоль от медведей, при нападении применяйте его по инструкции. Если не уверены, что это за вид, не гадайте. Следуйте местным указаниям сотрудников парка. Не снимайте рюкзак."
+        "en": "If the bear rushes towards you, stay calm and do not run. It may stop short. If you carry bear spray, follow its label to defend yourself against an aggressive, charging or attacking bear. If unsure of the species, do not guess. Use local ranger instructions. Keep your pack on.",
+        "ru": "Если медведь бросился в вашу сторону, сохраняйте спокойствие и не бегите. Зверь может остановиться. Если у вас есть специальный аэрозоль от медведей, применяйте его по инструкции для защиты от агрессивного, бросающегося на вас или нападающего медведя. Если не уверены, что это за вид, не гадайте. Следуйте местным указаниям сотрудников парка. Не снимайте рюкзак."
       },
       "support": [
         {
@@ -173,36 +173,56 @@
         {
           "step": 5,
           "label": {
-            "en": "Defensive attack by a brown bear",
-            "ru": "Бурый медведь напал, защищаясь"
+            "en": "Other attack by a brown bear",
+            "ru": "Бурый медведь напал в других условиях"
           }
         },
         {
           "step": 6,
           "label": {
-            "en": "Attack by an American black bear",
-            "ru": "Напал американский чёрный медведь"
+            "en": "Other attack by an American black bear",
+            "ru": "Барибал напал в других условиях"
           }
         }
       ]
     },
     {
       "text": {
-        "en": "If a bear attacks you in your tent or stalks you and then attacks, fight back. Do not play dead. This applies to both species.",
-        "ru": "Если медведь напал на вас в палатке или сначала выслеживал, а потом напал, отбивайтесь. Не притворяйтесь мёртвым. Это касается обоих видов."
+        "en": "If a bear attacks you in your tent or stalks you and then attacks, fight back. Do not play dead. This applies to both species. For other attacks, select the species below if you know it. If unsure, do not guess. Keep your pack on and defend yourself with bear spray as directed on its label if available.",
+        "ru": "Если медведь напал на вас в палатке или сначала выслеживал, а потом напал, отбивайтесь. Не притворяйтесь мёртвым. Это касается обоих видов. В остальных случаях выберите ниже вид медведя, если вы его знаете. Если вид неизвестен, не гадайте. Не снимайте рюкзак. Если есть специальный аэрозоль от медведей, защищайтесь с его помощью по инструкции."
       },
       "support": [
         {
           "source": "bears",
           "passage": "Bear Attacks, any bear attacking in a tent or after stalking"
+        },
+        {
+          "source": "bears",
+          "passage": "Bear pepper spray for charging or attacking bears and keeping the pack on"
         }
       ],
-      "next": 7
+      "next": 7,
+      "shortcuts": [
+        {
+          "step": 5,
+          "label": {
+            "en": "Other attack by a brown bear",
+            "ru": "Бурый медведь напал в других условиях"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Other attack by an American black bear",
+            "ru": "Барибал напал в других условиях"
+          }
+        }
+      ]
     },
     {
       "text": {
-        "en": "If a brown bear or grizzly attacks in your tent or after stalking you, fight back. In other attacks by a brown bear or grizzly, play dead when it makes contact. Lie face down with your pack on. Clasp your hands behind your neck and spread your legs. Stay still until the bear leaves. If the attack persists, fight back hard, aiming at its face.",
-        "ru": "Если бурый медведь, в том числе гризли, напал в палатке или после того, как выслеживал вас, отбивайтесь. В остальных случаях при нападении бурого медведя притворитесь мёртвым, как только зверь вас коснётся. Лягте на живот, не снимая рюкзака. Сцепите руки сзади на шее, расставьте ноги. Не двигайтесь, пока зверь не уйдёт. Если нападение продолжается, активно отбивайтесь, цельтесь в морду."
+        "en": "If a brown bear or grizzly attacks in your tent or after stalking you, fight back. In other attacks by a brown bear or grizzly, play dead if contact is imminent or has occurred. Lie face down with your pack on. Clasp your hands behind your neck and spread your legs. Stay still until the bear leaves. If the attack persists, fight back hard, aiming at its face.",
+        "ru": "Если бурый медведь, в том числе гризли, напал в палатке или после того, как выслеживал вас, отбивайтесь. В остальных случаях при нападении бурого медведя притворитесь мёртвым, если столкновение уже неизбежно или зверь коснулся вас. Лягте на живот, не снимая рюкзака. Сцепите руки сзади на шее, расставьте ноги. Не двигайтесь, пока зверь не уйдёт. Если нападение продолжается, активно отбивайтесь, цельтесь в морду."
       },
       "support": [
         {
@@ -211,7 +231,7 @@
         },
         {
           "source": "pcbear",
-          "passage": "Defensive attacks, protective position on contact"
+          "passage": "Defensive attacks, protective position if contact is imminent or has occurred"
         }
       ],
       "next": 7
@@ -234,8 +254,8 @@
     },
     {
       "text": {
-        "en": "Once safe, call the emergency number for serious injuries. Control heavy bleeding first. For a bite or scratch, unless there is heavy bleeding, an open chest wound or a severed part, wash immediately with soap and water for at least {wash} minutes. If washing is unsafe, get emergency care immediately and tell the team which wounds still need washing. Seek medical care at once for every bite or scratch. Use the card “Animal or human bite”. Report the incident to local wildlife staff.",
-        "ru": "В безопасности вызовите экстренную службу при тяжёлой травме. Сначала остановите сильное кровотечение. Если нет сильного кровотечения, открытой раны груди или отрыва части тела, сразу промывайте укус или царапину водой с мылом не менее {wash} минут. Если промывать опасно, срочно вызовите помощь и скажите медикам, какие раны ещё не промыты. Любой укус или царапина требуют срочного обращения за медицинской помощью. Откройте карточку «Укус животного или человека». Сообщите о случившемся местной службе охраны дикой природы."
+        "en": "Once safe, call the emergency number for serious injuries. Control heavy bleeding first. Wash bites and scratches immediately with soap and plenty of water for at least {wash} minutes as soon as it is safe. Do not delay emergency care. If you cannot wash a wound safely, tell the emergency team. Seek medical care at once for every bite or scratch. Use the card “Animal or human bite”. Report the incident to local wildlife staff.",
+        "ru": "В безопасности вызовите экстренную службу при тяжёлой травме. Сначала остановите сильное кровотечение. Как только это безопасно, сразу промывайте укусы и царапины большим количеством воды с мылом не менее {wash} минут. Не откладывайте экстренную помощь. Если промыть рану небезопасно, скажите об этом медикам. Любой укус или царапина требуют срочного обращения за медицинской помощью. Откройте карточку «Укус животного или человека». Сообщите о случившемся местной службе охраны дикой природы."
       },
       "support": [
         {

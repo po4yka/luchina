@@ -1,5 +1,5 @@
 {
-  "content": "c91c702973113df5",
+  "content": "a2ae7dd52f023525",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -99,6 +99,141 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "c91c702973113df5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5ad09dd3e4a201ca",
+      "findings": [
+        {
+          "text": "Step 4: The injury instruction does not work for a party of two. It says to send a pair for help and keep someone with the injured person, which needs at least three people besides the casualty, and gives no alternative for a lone companion. This applies to both the English and Russian text. Evidence: the NPS extract, 'If someone in your group gets injured', which the step cites, covers this case: 'If there is only you and the injured person, follow the steps above to help stabilize them and then go look for help. You will have to go on your own.'",
+          "resolution": "Added the single-companion case after loss of contact. Give first aid, assess the risks and use only a known safe route as a last resort."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5ad09dd3e4a201ca",
+      "findings": [
+        {
+          "text": "Step 4 leaves no workable way to seek help when only one companion is with an immobilized casualty and communication fails. NPS explicitly instructs the sole companion to stabilize the casualty and then seek help alone. NZMSC also permits considering a single messenger after assessing the risks.",
+          "resolution": "Added the single-companion case after loss of contact. Give first aid, assess the risks and use only a known safe route as a last resort."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3361b3d743ff2c52",
+      "findings": [
+        {
+          "text": "Step 4: First aid appears only in the last step and is conditional on both \"no call or signal gets through\" and \"an injured person cannot walk\" (same in Russian). On one-step screens, a user with a bleeding casualty is sent through calling, checking phones, using a beacon and asking a passing hiker before any first aid instruction, and a casualty who can walk gets none. Evidence: the cited NZ Mountain Safety Council page lists \"Apply first aid if required\" directly after \"Stop\" and before \"Get help\", without either condition. The NPS plan lists \"Control bleeding\" for major injuries without making it depend on a failed call.",
+          "resolution": "Added first aid and delegation of the call on the first screen. A failed call and inability to walk only affect the decision to send for help."
+        },
+        {
+          "text": "Step 4: \"Do not wander for reception\" / \"Не блуждайте в поисках сети\" is a separate sentence, so it can be read as applying to everyone, not only to people who are lost. The card never says that someone who is not lost may consider a safe move to another place to call from. Evidence: the cited Mountaineering Scotland page says \"If there is no mobile coverage at your location, consider whether it might be worth moving to another location to phone from.\" The stay-put advice in the NPS extract is for people who are lost or have already shared their location, so the prohibition should be limited to those cases.",
+          "resolution": "Qualified staying put for people who are lost or already located. Other groups may consider a safe nearby place to call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3361b3d743ff2c52",
+      "findings": [
+        {
+          "text": "Steps 1–4: First aid appears only after communication attempts fail and only if the injured person cannot walk. NZMSC directs users to give first aid when required before seeking help. The sequence could delay urgent care.",
+          "resolution": "Added first aid and delegation of the call on the first screen. A failed call and inability to walk only affect the decision to send for help."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f54bbedacf38e680",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f54bbedacf38e680",
+      "findings": [
+        {
+          "text": "Step 4: The last-resort instruction to leave an injured person alone lacks an exception for suspected hypothermia. NHS Hypothermia explicitly requires someone to stay with the person until help arrives.",
+          "resolution": "Added the hypothermia exception, a link to the dedicated guide and a requirement that the casualty can safely wait alone."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2a4acae473e3a21b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2a4acae473e3a21b",
+      "findings": [
+        {
+          "text": "Step 4: Both languages allow moving after rescuers know your location whenever there is danger. The NPS Outdoor Emergency Plan permits moving only if there is an immediate threat to life.",
+          "resolution": "Required an immediate threat to life to move after rescuers know the location."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6f3646b2c6a9ccca",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6f3646b2c6a9ccca",
+      "findings": [
+        {
+          "text": "Step 3: Both languages allow moving after beacon activation whenever the location is unsafe. The beacon transmits the location to rescuers, and the NPS requires an immediate threat to life before moving. This broader exception conflicts with step 4.",
+          "resolution": "Aligned both location instructions. Movement after a beacon transmits the location requires an immediate threat to life."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a2ae7dd52f023525",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a2ae7dd52f023525",
       "findings": []
     }
   ],

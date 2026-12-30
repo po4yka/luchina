@@ -40,7 +40,7 @@
       "publisher": "New Zealand Mountain Safety Council",
       "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
       "region": "NZ",
-      "published": "2026-12-29",
+      "published": "2026-10-01",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -99,14 +99,21 @@
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "wait": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "nwslight",
+      "quote": "Wait 30 minutes until after the last rumble of thunder"
+    }
+  },
   "title": {
     "en": "An unexpected night in the forest",
     "ru": "Вынужденная ночёвка в лесу"
   },
   "scope": {
-    "en": "If you must stop overnight. If you are lost, injured or in danger, call for emergency help now.",
-    "ru": "Если приходится ночевать в лесу. Если вы заблудились, травмированы или в опасности, сразу вызовите экстренную помощь."
+    "en": "For an unplanned night outdoors. Call for emergency help now if you are lost, in danger or unable to get out safely because of a moderate or severe injury.",
+    "ru": "Если приходится ночевать в лесу. Сразу вызовите экстренную помощь, если вы заблудились, в опасности или из-за травмы средней тяжести либо тяжёлой травмы не можете безопасно выбраться."
   },
   "terms": {
     "en": "stranded night outside forest dark unplanned bivouac sleep woods dusk shelter camp",
@@ -115,8 +122,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you have told rescuers your location, stay there unless your life is in immediate danger. Otherwise choose a nearby site before dark. Look for dry ground out of the wind, above flood level, clear of dead trees and loose branches. Avoid ravines and stream beds.",
-        "ru": "Если вы уже сообщили спасателям своё местоположение, оставайтесь там, пока нет непосредственной угрозы жизни. Если ещё не сообщали, до темноты выберите поблизости сухое место выше уровня паводка, защищённое от ветра, вдали от сухих деревьев и сломанных веток. Избегайте оврагов и русел ручьёв."
+        "en": "If you have told rescuers your location, stay there unless your life is in immediate danger. Otherwise choose a nearby site before dark. Look for dry ground out of the wind, above flood level, clear of dead trees. Look up. Do not camp under dead or loose branches. Avoid ravines and stream beds.",
+        "ru": "Если вы уже сообщили спасателям своё местоположение, оставайтесь там, пока нет непосредственной угрозы жизни. Если ещё не сообщали, до темноты выберите поблизости сухое место выше уровня паводка, защищённое от ветра, вдали от сухих деревьев. Посмотрите вверх. Не ночуйте под сухими или надломленными ветками. Избегайте оврагов и русел ручьёв."
       },
       "support": [
         {
@@ -130,6 +137,14 @@
         {
           "source": "npsemergency",
           "passage": "Stay put after reporting your location unless there is an immediate threat to life"
+        },
+        {
+          "source": "mschelp",
+          "passage": "What is an Emergency Situation? Injury and inability to get out safely"
+        },
+        {
+          "source": "npscamp",
+          "passage": "Check overhead for dead branches"
         }
       ],
       "links": [
@@ -138,8 +153,8 @@
     },
     {
       "text": {
-        "en": "Keep the group together. If you hear thunder outdoors, spread out from each other and seek a safe building or enclosed vehicle. If lost, use “Lost outdoors”. Make your shelter easy to see.",
-        "ru": "Держитесь группой. Если на открытом воздухе слышен гром, отойдите друг от друга и ищите укрытие в надёжном здании или закрытой машине. Если потеряли дорогу, откройте карточку «Заблудились на природе». Сделайте укрытие заметным."
+        "en": "Keep the group together. If you hear thunder, get into a safe building or enclosed hard-top vehicle if you can reach one safely. Stay inside for at least {wait} minutes after the last thunder. If you cannot reach shelter, no place outdoors is safe. Avoid open fields, hilltops and ridges. Spread out, stay near a group of lower trees and away from tall isolated trees and water. A tent offers no protection. Use “Lightning”. If lost, use “Lost outdoors”. Make your shelter easy to see.",
+        "ru": "Держитесь группой. Если слышите гром и можно безопасно добраться до надёжного здания или закрытой машины с жёсткой крышей, укройтесь там. Оставайтесь внутри не менее {wait} минут после последнего раската грома. Если до укрытия не добраться, помните, что на улице безопасных мест нет. Избегайте открытых полей, вершин и гребней. Отойдите друг от друга, держитесь рядом с группой невысоких деревьев, вдали от воды и высоких одиночных деревьев. Палатка не защищает. Откройте «Гроза и молния». Если потеряли дорогу, откройте «Заблудились на природе». Сделайте укрытие заметным."
       },
       "support": [
         {
@@ -153,9 +168,18 @@
         {
           "source": "nwslight",
           "passage": "When outdoors during a thunderstorm, separate group members and head for a safe building or vehicle"
+        },
+        {
+          "source": "nwslight",
+          "passage": "Camping, wait after the last thunder before returning to the campsite"
+        },
+        {
+          "source": "nwslight",
+          "passage": "When a Safe Location is not Nearby, groups and lower trees in a forest"
         }
       ],
       "links": [
+        "lightning",
         "lost-outdoors"
       ]
     },
@@ -184,8 +208,8 @@
     },
     {
       "text": {
-        "en": "Do not light a fire or use a fuel-burning stove, lamp or heater inside. Keep recently used barbecues outside. They can still give off carbon monoxide. Keep exhaust away from shelter openings. In a thunderstorm a tent gives no protection. Use the card “Lightning”.",
-        "ru": "Не разводите огонь и не включайте внутри горелку, лампу или обогреватель на топливе. Даже остывающий мангал выделяет угарный газ. Оставьте его снаружи. Не допускайте попадания выхлопных газов в укрытие. В грозу палатка не защищает. Откройте карточку «Гроза и молния»."
+        "en": "Do not light a fire or use a fuel-burning stove, lamp or heater inside. Keep recently used barbecues outside. They can still give off carbon monoxide. Keep barbecues, stoves and heaters away from entrances and vents so fumes cannot get inside. In a thunderstorm a tent gives no protection. Use the card “Lightning”.",
+        "ru": "Не разводите огонь и не включайте внутри горелку, лампу или обогреватель на топливе. Даже остывающий мангал выделяет угарный газ. Оставьте его снаружи. Держите мангалы, горелки и обогреватели вдали от входа и вентиляционных отверстий, чтобы продукты горения не попали внутрь. В грозу палатка не защищает. Откройте карточку «Гроза и молния»."
       },
       "support": [
         {

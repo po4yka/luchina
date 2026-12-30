@@ -1,5 +1,5 @@
 {
-  "content": "e6447bc685df72ca",
+  "content": "c64433d2a64677d7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -63,6 +63,43 @@
           "resolution": "Added very high body temperature, hot skin and the possibility of sweating to the initial heatstroke warning before any advice to drink."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e6447bc685df72ca",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e6447bc685df72ca",
+      "findings": [
+        {
+          "text": "Step 3: The heat-exhaustion instructions omit the need for immediate medical attention if the person vomits, symptoms worsen or persist beyond one hour. NWS explicitly requires immediate attention in these cases.",
+          "resolution": "Added the NWS escalation criteria for vomiting, worsening symptoms and symptoms that last longer than an hour. Both guides already advise medical assessment."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c64433d2a64677d7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c64433d2a64677d7",
+      "findings": []
     }
   ],
   "decision": null

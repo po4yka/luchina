@@ -300,6 +300,7 @@ import XCTest
         let play = app.buttons["scene.play"].firstMatch
         XCTAssertTrue(app.reach(play))
         XCTAssertEqual(play.label, "Play")
+        capture("Outdoor kit in 3D")
         let source = app.staticTexts["scene.reviewSource"].firstMatch
         XCTAssertTrue(app.reach(source))
         XCTAssertTrue(source.label.hasPrefix("What to pack for a hike · 1/5"))

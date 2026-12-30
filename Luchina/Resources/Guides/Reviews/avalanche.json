@@ -391,6 +391,31 @@
           "resolution": "Added the normal-breathing branch, airway protection, repeated breathing checks and the RCUK trauma exception. The link to the unconscious person card includes guidance for suspected neck injury."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b255b452ef462cb0",
+      "findings": [
+        {
+          "text": "Steps 1 and 6: Searching before calling when all rescuers are needed conflicts with Ready.gov, which says to call first. Avalanche Canada explicitly supports searching first in this situation.",
+          "resolution": "Kept the search sequence. Ready.gov gives the general rule to call first. Avalanche Canada, When to Call for Help, directly addresses a companion search with no spare rescuer. In this situation the search starts immediately. A spare helper calls without delaying the search. Steps 1 and 6 state both cases."
+        },
+        {
+          "text": "Steps 1, 5 and 6: Calling immediately upon finding an unresponsive person while others remain buried conflicts with Avalanche Canada's instruction to wait until all victims are recovered unless spare rescuers are available. RCUK supports immediate calling for an unresponsive person.",
+          "resolution": "Kept the immediate call for an unresponsive casualty. Avalanche Canada addresses how to avoid delaying the search. Once a person is reached, RCUK adult and paediatric basic life support require an immediate call for no response. Step 5 gives that first aid action without waiting for recovery of others. Steps 1 and 6 repeat this exception. The caller stays clear of active transceiver searches."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b255b452ef462cb0",
+      "findings": []
     }
   ],
   "decision": null

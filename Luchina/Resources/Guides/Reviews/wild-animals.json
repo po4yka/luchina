@@ -1,5 +1,5 @@
 {
-  "content": "ac66dead21768199",
+  "content": "6054d68a72b7264a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -54,6 +54,69 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "e11e86264916fdff",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ac66dead21768199",
+      "findings": [
+        {
+          "text": "Step 5 exempts bites and scratches from immediate washing whenever there is an open chest wound or a severed part, even if a separate bite can safely be washed. WHO calls for immediate washing for at least 15 minutes. Neither supplied medical source supports this blanket exception.",
+          "resolution": "Changed. WHO calls for immediate washing. A serious wound no longer postpones washing a separate bite or scratch when that can be done safely without delaying emergency care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ac66dead21768199",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "74ddf843fd4aef40",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU): Issue: the instruction to get emergency care before washing a wound with heavy bleeding, an open chest wound or a torn-off body part is safety-critical but has no support in the supplied passages. The priority may be clinically reasonable, but it needs its own source. Evidence: the WHO extract says to \"immediately and always wash the wound with water and soap for at least 15 minutes\" after a bite or scratch by a potentially rabid animal. The NHS bites text sends large or deep wounds and bleeding that will not stop to A&E and explains how to pack a torn-off part, but it does not mention chest wounds or say to delay washing.",
+          "resolution": "Removed the blanket exceptions. Control heavy bleeding first and wash immediately when safe without delaying emergency care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "74ddf843fd4aef40",
+      "findings": [
+        {
+          "text": "Step 5 instructs users to defer washing certain wounds until emergency care, even after bleeding is controlled and washing is safe. WHO calls for immediate washing for at least 15 minutes. The supplied NHS guidance supports bleeding control and emergency care but does not establish these blanket washing exceptions.",
+          "resolution": "Removed the blanket exceptions. Control heavy bleeding first and wash immediately when safe without delaying emergency care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6054d68a72b7264a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6054d68a72b7264a",
       "findings": []
     }
   ],

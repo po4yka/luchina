@@ -212,6 +212,18 @@ struct KnowledgeView: View {
 
     private static let start = "knowledge.start"
 
+    @ViewBuilder private func outdoorLink(in catalog: [Guide]) -> some View {
+        if catalog.contains(where: { OutdoorTopic.allIDs.contains($0.id) }) {
+            NavigationLink(value: GuideBrowser.Page.collection(.outdoors)) {
+                let label = GuideGroup.outdoors.label(app)
+                Label(label.title, systemImage: label.symbol)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("guides.outdoors")
+        }
+    }
+
     @ViewBuilder private var list: some View {
         // A signed update can withdraw a guide while this list is open.
         let revision = PackageStore.shared.guideRevision
@@ -243,15 +255,7 @@ struct KnowledgeView: View {
                         }
                     }
                     .accessibilityIdentifier("guides.browse")
-                    if cards.contains(where: { OutdoorTopic.allIDs.contains($0.id) }) {
-                        NavigationLink(value: GuideBrowser.Page.collection(.outdoors)) {
-                            let label = GuideGroup.outdoors.label(app)
-                            Label(label.title, systemImage: label.symbol)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .frame(minHeight: 44)
-                        }
-                        .accessibilityIdentifier("guides.outdoors")
-                    }
+                    outdoorLink(in: cards)
                 }
             }
             Section {
@@ -261,6 +265,7 @@ struct KnowledgeView: View {
                 if words.isEmpty, session?.urgent != false, cards.contains(where: { WeatherGuides.ids.contains($0.id) }) {
                     WeatherLink()
                 }
+                if words.isEmpty, session?.urgent != false { outdoorLink(in: cards) }
                 if cards.isEmpty {
                     // One row, because the next sections can have results.
                     DetailLabel(title: app.text("No results"),

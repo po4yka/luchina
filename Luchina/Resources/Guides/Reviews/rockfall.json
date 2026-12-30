@@ -84,6 +84,27 @@
       "date": "2026-12-30",
       "content": "bf9bf549aab3032e",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e3e1af74e5c5dec2",
+      "findings": [
+        {
+          "text": "Step 1: The instruction to shelter whenever rocks are falling overhead omits Zion NPS's condition that the person cannot quickly move away from the cliff. Yosemite NPS supports immediate shelter in this situation, so the supplied sources differ.",
+          "resolution": "Kept the distinction between overhead rockfall and an opportunity to escape beforehand. Yosemite NPS, What Should I do in the Event of a Rockfall, explicitly calls for immediate shelter at the cliff base or on loose rock when rocks are falling overhead. The step uses this specific trigger and retains early escape on a clear path before overhead impacts. This avoids asking someone to judge whether they can outrun falling rocks."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e3e1af74e5c5dec2",
+      "findings": []
     }
   ],
   "decision": null

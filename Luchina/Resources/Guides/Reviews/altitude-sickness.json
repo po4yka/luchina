@@ -1,5 +1,5 @@
 {
-  "content": "a4495e82756c7952",
+  "content": "d0fc8ba3783a8c9d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -294,6 +294,43 @@
           "resolution": "Airway protection now precedes any descent for decreased responsiveness with normal breathing. The first screen specifies the recovery position only without suspected trauma, continued breathing checks and the link to detailed care."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a4495e82756c7952",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: Unconditional rest at the same altitude without emergency signs can delay descent when symptoms worsen or persist for a day. NHS directs descent in either case, but this exception appears only on step 5.",
+          "resolution": "Steps 1 and 4 now state when to stop resting. The NHS directs descent if symptoms worsen at any time or fail to improve after one day. The existing day value and descent range in step 5 are unchanged. Emergency signs still require immediate action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a4495e82756c7952",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d0fc8ba3783a8c9d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d0fc8ba3783a8c9d",
+      "findings": []
     }
   ],
   "decision": null

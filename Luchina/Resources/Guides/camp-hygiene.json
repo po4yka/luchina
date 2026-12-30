@@ -70,9 +70,43 @@
       "published": "2024-09-09",
       "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "foodsafe": {
+      "title": "Four Steps to Food Safety",
+      "publisher": "US FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "region": "US",
+      "published": "2023-09-18",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of the text."
     }
   },
-  "values": {},
+  "values": {
+    "cook": {
+      "amount": 74,
+      "unit": "celsius",
+      "source": "foodsafe",
+      "quote": "165°F (74°C)"
+    },
+    "cook-f": {
+      "amount": 165,
+      "unit": "fahrenheit",
+      "source": "foodsafe",
+      "quote": "165°F (74°C)"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "foodsafe",
+      "quote": "40°F (4°C)"
+    },
+    "cold-f": {
+      "amount": 40,
+      "unit": "fahrenheit",
+      "source": "foodsafe",
+      "quote": "40°F (4°C)"
+    }
+  },
   "title": {
     "en": "Food, waste and hygiene at camp",
     "ru": "Еда, отходы и гигиена в лагере"
@@ -127,8 +161,8 @@
     },
     {
       "text": {
-        "en": "Cook outside, well away from the tent. Never use a stove in the tent or bring a cooling barbecue inside. Use the card “Carbon monoxide in tents and cabins”. Refrigerate perishable leftovers at once or discard them safely.",
-        "ru": "Готовьте на открытом воздухе подальше от палатки. Не включайте в палатке горелку и не заносите внутрь остывающий мангал. Откройте карточку «Угарный газ в палатке или каюте». Остатки скоропортящихся продуктов сразу уберите в холодильник или выбросьте в ёмкость для отходов."
+        "en": "Cook outside, well away from the tent. Never use a stove in the tent or bring a cooling barbecue inside. Use the card “Carbon monoxide in tents and cabins”. Use a food thermometer. Cook meat and poultry and reheat leftovers to {cook} °C ({cook-f} °F) inside. Keep all perishables at {cold} °C ({cold-f} °F) or below. Refrigerate perishable leftovers immediately or discard them safely.",
+        "ru": "Готовьте на открытом воздухе подальше от палатки. Не включайте в палатке горелку и не заносите внутрь остывающий мангал. Откройте карточку «Угарный газ в палатке или каюте». Измеряйте температуру пищевым термометром. При готовке мяса и птицы и при разогреве остатков температура внутри должна достичь {cook} °C ({cook-f} °F). Храните все скоропортящиеся продукты при {cold} °C ({cold-f} °F) или ниже. Остатки такой еды сразу уберите в холодильник или выбросьте в ёмкость для отходов."
       },
       "support": [
         {
@@ -141,7 +175,11 @@
         },
         {
           "source": "npsclean",
-          "passage": "Leftover perishable food"
+          "passage": "Food handling, cold storage of perishables, cooking of meat and poultry, immediate refrigeration and reheating of leftovers"
+        },
+        {
+          "source": "foodsafe",
+          "passage": "Cook and Chill, food thermometer, equivalent temperatures and refrigerator setting"
         }
       ],
       "links": [

@@ -1,5 +1,5 @@
 {
-  "content": "f92442319ab6aa90",
+  "content": "06acb7537b9443a6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -371,6 +371,43 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "26544ba3218f8e1d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f92442319ab6aa90",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f92442319ab6aa90",
+      "findings": [
+        {
+          "text": "Step 4 (EN and RU): The 6 metre generator distance is given only \"from buildings\" / \"от зданий\", but the card covers tents, awnings, caravans and boat cabins. A camper could read this as no minimum distance from an occupied tent or caravan. The advice to direct exhaust away from openings gives no distance, and the RU text names only windows and doors. Evidence: the card scope lists tent, awning, caravan and boat cabin; Health Canada says at least 6 metres from \"any home or building\"; Cheshire Fire says exhaust from fuel-burning devices used outdoors \"should not vent into enclosed shelters\". The supplied sources give no separate figure for tents, so applying the 6 metres to occupied shelters would be a cautious extension.",
+          "resolution": "Changed. Step 4 now names homes and buildings as in Health Canada guidance. It explicitly directs exhaust away from shelter openings and prevents fumes entering tents, awnings, caravans and cabins as required by Cheshire Fire. The source does not establish a separate measured distance for tents, so the card does not assign one."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "06acb7537b9443a6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "06acb7537b9443a6",
       "findings": []
     }
   ],
