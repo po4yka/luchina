@@ -1,5 +1,5 @@
 {
-  "content": "cdf12123c6e6498f",
+  "content": "f5f3803c6994dc61",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1208,6 +1208,48 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "cdf12123c6e6498f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "2ba6e7178f439582",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "2ba6e7178f439582",
+      "findings": [
+        {
+          "text": "Step 8 EN/RU: Only stuck clothing is excluded (burns L27). CDC electric also prohibits removing burned clothing.",
+          "resolution": "Step 8 now keeps burned clothing in place per CDC. Removal applies only to loose jewellery and undamaged clothing that is not stuck."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "f5f3803c6994dc61",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): broom separation requires dispatcher direction; hd, bhc, electric impose none. Unreachable dispatcher leaves the person energised.",
+          "resolution": "Keep the precaution for lay readers. Healthdirect permits a dry handle. NHS 111 Wales, First aid, Electric shock, advises staying away when isolation fails. The call and safe isolation come first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "f5f3803c6994dc61",
       "findings": []
     }
   ],

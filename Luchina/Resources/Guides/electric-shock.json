@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "electric-shock",
-  "version": 3,
+  "version": 4,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bolt.fill",
@@ -110,8 +110,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not touch the person. Stay at least {line} metres from fallen wires. If too close on foot, shuffle away with feet together on the ground. Stay out of water. Call emergency services from safety. Switch off household power only if safe and dry. Once clear of electricity check response and breathing. If unresponsive and not breathing normally, start CPR. Get medical care even after a mild shock.",
-        "ru": "Не трогайте человека. До упавшего провода должно быть не меньше {line} метров. Если вы пешком и ближе, отойдите скользящими шажками, не размыкая стоп и не отрывая их от земли. Не входите в воду. Из безопасного места вызовите экстренную службу. Дома отключите ток, только если сухо и безопасно. Когда ток уже не угрожает, проверьте реакцию и дыхание. Нет реакции и нормального дыхания — начните реанимацию. Даже после слабого удара током нужен врач."
+        "en": "Do not touch the person. If a wire touches your vehicle, stay inside unless in immediate danger. On foot, keep at least {line} metres from fallen wires and anything they touch. If closer, shuffle away with feet together on the ground. Stay out of water. Call emergency services from safety. Switch off household power only if safe and dry. Once clear of electricity check response, open the airway and check breathing. If unresponsive and not breathing normally, start CPR. Get medical care even after a mild shock.",
+        "ru": "Не трогайте человека. Если провод касается машины, оставайтесь внутри, пока нет непосредственной угрозы. Пешком держитесь не ближе {line} метров от упавших проводов и всего, чего они касаются. Если ближе, отойдите скользящими шажками, не размыкая стоп и не отрывая их от земли. Не входите в воду. Из безопасного места вызовите экстренную службу. Отключите бытовую сеть, только если сухо и безопасно. Когда ток уже не угрожает, проверьте реакцию, откройте дыхательные пути и проверьте дыхание. Нет реакции и нормального дыхания — начните реанимацию. Даже после слабого удара током нужен врач."
       },
       "support": [
         {
@@ -194,7 +194,7 @@
     {
       "text": {
         "en": "Stay away from water, wet appliances, fallen lines, high or unknown voltage. For household power only, switch off the mains only if the panel, your hands and the ground are dry and safe. Switch off the socket or unplug the appliance only if safe and dry. If you cannot cut the power, stay back and call emergency services. Only for known dry household power, if safe and directed by the dispatcher, use a dry wooden broom handle to separate the source. Do not touch the person.",
-        "ru": "Не подходите, если рядом вода, мокрый прибор или оборванный провод, напряжение высокое или неизвестно. Дома выключите главный выключатель, только если это безопасно, а щиток, руки и пол сухие. Выключите розетку или выньте вилку, только если сухо и безопасно. Если отключить ток нельзя, отойдите и вызовите экстренную службу. Только в заведомо сухой бытовой сети, если безопасно и диспетчер дал такое указание, отделите источник тока сухой деревянной ручкой метлы. Не трогайте человека."
+        "ru": "Не подходите, если рядом вода, мокрый прибор или оборванный провод, напряжение высокое или неизвестно. В бытовой сети выключите главный выключатель, только если это безопасно, а щиток, руки и пол сухие. Выключите розетку или выньте вилку, только если сухо и безопасно. Если отключить ток нельзя, отойдите и вызовите экстренную службу. Только в заведомо сухой бытовой сети, если безопасно и диспетчер дал такое указание, отделите источник тока сухой деревянной ручкой метлы. Не трогайте человека."
       },
       "support": [
         {
@@ -217,8 +217,8 @@
     },
     {
       "text": {
-        "en": "Assume fallen lines are live. Stay at least {line} metres from them and anything they touch. If too close on foot, shuffle away with feet together on the ground. If a line touches your vehicle, stay inside unless in immediate danger. See the fallen line guide for vehicle instructions. Warn others. Call emergency services. Wait for the utility to confirm safety.",
-        "ru": "Считайте упавшие провода под напряжением. Держитесь не ближе {line} метров от них и всего, чего они касаются. Если вы пешком и ближе, отойдите скользящими шажками, не размыкая стоп и не отрывая их от земли. Если провод касается машины, оставайтесь внутри, пока нет непосредственной угрозы. Откройте карточку об оборванном проводе для действий в машине. Предупредите окружающих. Вызовите экстренную службу и ждите подтверждения безопасности от сетевой компании."
+        "en": "For a fallen line only, assume it is live. If a wire touches your vehicle, stay inside unless in immediate danger. See the fallen line guide for vehicle instructions. On foot stay at least {line} metres from the line and anything it touches. If closer, shuffle away with feet together on the ground. Warn others. Call emergency services. Do not approach until the utility confirms safety.",
+        "ru": "Только при обрыве провода. Считайте его под напряжением. Если провод касается машины, оставайтесь внутри, пока нет непосредственной угрозы. Откройте карточку об оборванном проводе для действий в машине. Пешком держитесь не ближе {line} метров от провода и всего, чего он касается. Если ближе, отойдите скользящими шажками, не размыкая стоп и не отрывая их от земли. Предупредите окружающих. Вызовите экстренную службу. Не подходите без разрешения сетевой компании."
       },
       "support": [
         {
@@ -324,8 +324,8 @@
     },
     {
       "text": {
-        "en": "For an electrical burn, call emergency services. Only when clear of electrical danger, with the person responsive and breathing normally, cool the burn under cool running water for at least {cooling} minutes. Use cool bottled water if necessary. Do not move a person with a possible spinal injury for cooling. Remove nearby clothing and jewellery unless stuck. Do not burst blisters. After cooling, cover loosely with a clean, non-stick dressing.",
-        "ru": "При электрическом ожоге вызовите экстренную службу. Только когда ток уже не угрожает, а человек в сознании и нормально дышит, охлаждайте ожог прохладной проточной водой не менее {cooling} минут. При необходимости используйте прохладную воду из бутылки. При возможной травме позвоночника не перемещайте человека ради охлаждения. Снимите одежду и украшения рядом с ожогом, кроме прилипших. Не вскрывайте пузыри. После охлаждения прикройте ожог чистой неприлипающей повязкой без давления."
+        "en": "For an electrical burn, call emergency services. Do not touch until safe. Stay away from high voltage. If a wire touches your vehicle, stay inside unless in immediate danger. On foot keep at least {line} metres from fallen wires and anything they touch. Switch off household power only if safe and dry. When clear of electricity check response, open the airway and check breathing. If unresponsive and not breathing normally, start CPR. After a fall move only for danger, airway or CPR. If alert and breathing normally, cool the burn with cool running water for at least {cooling} minutes. Use cool bottled water if needed. Remove loose jewellery and undamaged clothing near the burn. Leave burnt clothing and anything stuck in place. No oils or creams. Do not burst blisters. Cover loosely with a clean non-stick dressing after cooling.",
+        "ru": "При электрическом ожоге вызовите экстренную службу. Не трогайте человека, пока опасно. Не подходите к высокому напряжению. Если провод касается машины, оставайтесь внутри, пока нет непосредственной угрозы. Пешком держитесь не ближе {line} метров от упавших проводов и всего, чего они касаются. Отключите бытовую сеть, только если сухо и безопасно. Когда ток уже не угрожает, проверьте реакцию, откройте дыхательные пути и проверьте дыхание. Нет реакции и нормального дыхания — начните реанимацию. После падения перемещайте человека только при опасности, для открытия дыхательных путей или реанимации. Если человек в сознании и нормально дышит, охлаждайте ожог прохладной проточной водой не менее {cooling} минут. При необходимости используйте прохладную воду из бутылки. Снимите украшения и целую одежду рядом с ожогом, если они легко снимаются. Оставьте обгоревшую одежду и всё, что прилипло. Не наносите масло и крем. Не вскрывайте пузыри. После охлаждения прикройте ожог чистой неприлипающей повязкой без давления."
       },
       "support": [
         {
@@ -343,11 +343,26 @@
         {
           "source": "rcuk",
           "passage": "First Aid Guidelines 2025"
+        },
+        {
+          "source": "line",
+          "passage": "Vehicle occupants and bystanders"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "wet",
+          "passage": "Switching off the supply"
         }
       ],
       "timer": "cooling",
       "links": [
-        "burns"
+        "burns",
+        "cpr-adult",
+        "cpr-child",
+        "power-line-down"
       ]
     },
     {
