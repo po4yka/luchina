@@ -1,28 +1,28 @@
 {
   "format": 1,
   "id": "intruder-at-home",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "house.lodge.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
+    "indiana": {
+      "title": "Home Protection",
+      "publisher": "Indiana Department of Homeland Security",
+      "url": "https://secure.in.gov/dhs/get-prepared/files/home-protection-safety.pdf",
+      "region": "US",
+      "published": "2026-07-24",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "nashville": {
       "title": "What To Do If You're a Victim of a Burglary",
       "publisher": "Metropolitan Nashville Police Department",
       "url": "https://www.nashville.gov/departments/police/safety-information/burglary-victim-information",
       "region": "US",
       "published": "2025-11-19",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "indiana": {
-      "title": "Home Protection",
-      "publisher": "Indiana Department of Homeland Security",
-      "url": "https://www.in.gov/dhs/get-prepared/files/home-protection-safety.pdf",
-      "region": "US",
-      "published": "2026-07-24",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -34,6 +34,15 @@
       "published": "2024-07-01",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -52,13 +61,54 @@
   "steps": [
     {
       "text": {
-        "en": "If you come back and think that someone broke in, do not go in. Go to another place, away from the home, and call the police.",
-        "ru": "Если вы вернулись и думаете, что в дом кто-то проник, не входите. Уйдите от дома в другое место и позвоните в полицию."
+        "en": "Outside? Stay outside and move to safety. Inside? Leave if the route is safe. Otherwise shelter in a room you can secure. Call the police when safe. Do not search the home.",
+        "ru": "Снаружи? Не входите, отойдите в безопасное место. Внутри? Если путь безопасен, уходите. Иначе укройтесь в комнате, где можно запереться. Вызовите полицию, когда безопасно. Не обыскивайте дом."
       },
       "support": [
         {
           "source": "nashville",
           "passage": "If you arrive at your home or business"
+        },
+        {
+          "source": "indiana",
+          "passage": "INSIDE THE HOME"
+        },
+        {
+          "source": "polizei",
+          "passage": "... man Einbrecher aufhalten muss?"
+        }
+      ],
+      "links": [
+        "silent-help"
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Inside with a safe exit",
+            "ru": "Внутри, есть безопасный выход"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "Cannot leave",
+            "ru": "Уйти нельзя"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "After the break-in",
+            "ru": "После взлома"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Prepare in advance",
+            "ru": "Подготовиться заранее"
+          }
         }
       ]
     },
@@ -80,8 +130,8 @@
     },
     {
       "text": {
-        "en": "If you are inside and cannot leave safely, go into a room that you can lock or secure from the inside, if you can get there without meeting the intruder. Lock or block the door, call the emergency number as soon as you can do it without danger, and stay there until the police arrive. If nobody answers, call again. If you cannot get to such a room, keep away from the intruder, leave when there is a safe way, and call when you can do it without danger.",
-        "ru": "Если вы внутри и безопасно уйти нельзя, зайдите в комнату, которую можно запереть или заблокировать изнутри, если туда можно попасть, не встретив постороннего. Заприте или заблокируйте дверь, позвоните в экстренную службу, как только это можно сделать без опасности, и оставайтесь там, пока не приедет полиция. Если не ответили, звоните снова. Если в такую комнату не попасть, держитесь подальше от постороннего, уходите, когда появится безопасный путь, и звоните, когда это можно сделать без опасности."
+        "en": "If you can reach a room safely, lock or block the door from inside. Keep quiet, stay away from the door and turn off sound and vibration. Call police as soon as safe. If the room remains safe, stay there until police arrive and follow their instructions.",
+        "ru": "Если можете безопасно добраться до комнаты, заприте дверь изнутри или заблокируйте её. Не шумите, отойдите от двери, отключите звук и вибрацию телефона. Вызовите полицию, как только безопасно. Если в комнате по-прежнему безопасно, оставайтесь там до прибытия полиции и следуйте её указаниям."
       },
       "support": [
         {
@@ -91,7 +141,14 @@
         {
           "source": "indiana",
           "passage": "PERSONAL TRAINING"
+        },
+        {
+          "source": "run",
+          "passage": "Run, hide and tell the police"
         }
+      ],
+      "links": [
+        "silent-help"
       ]
     },
     {
@@ -124,8 +181,8 @@
     },
     {
       "text": {
-        "en": "Before an emergency, choose a room that you can lock or secure from the inside. Keep a charged mobile phone or a working landline phone, a flashlight, a first aid kit and water there. Show everyone at home where to go, and practise different ways out. Teach everyone how to call the emergency number, and keep the words for the call ready to read. Never open the door to strangers, and teach this to children too. Teach children what to do if someone breaks in when no adult is at home: first get away or hide from the intruder, then call the emergency number and an adult whom they trust. Write down this plan. Put the plan and important numbers where children can see them.",
-        "ru": "Заранее выберите комнату, которую можно запереть или заблокировать изнутри. Держите там заряженный мобильный или работающий стационарный телефон, фонарь, аптечку и воду. Покажите всем дома, куда идти, и потренируйтесь выходить разными путями. Научите всех звонить в экстренную службу и держите наготове текст, который можно прочитать в трубку. Никогда не открывайте дверь незнакомым и научите этому детей. Научите детей, что делать, если кто-то проник в дом, а взрослых нет: сначала уйти или спрятаться от постороннего, потом позвонить в экстренную службу и взрослому, которому доверяют. Запишите этот план. Повесьте план и важные номера там, где их видят дети."
+        "en": "Before an emergency, choose a room with a door you can secure from inside. Keep a working phone and a torch there. Agree with others at home where to go and who will call for help.",
+        "ru": "Заранее выберите комнату, которую можно запереть изнутри. Держите там рабочий телефон и фонарь. Договоритесь с домашними, где укрыться и кто вызовет помощь."
       },
       "support": [
         {
@@ -138,5 +195,6 @@
         }
       ]
     }
-  ]
+  ],
+  "discreet": true
 }

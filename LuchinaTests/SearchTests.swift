@@ -63,6 +63,14 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test func theftAndLossKeepSeparateDestinations() {
+        let search = GuideSearch(app(.russian), library: complete)
+        for (query, id) in [("украли айфон", "stolen-phone"), ("потерял айфон как заблокировать", "lost-phone")] {
+            #expect(search.find(query).first?.id == id)
+            #expect(search.near(query).first?.guide.id == id)
+        }
+    }
+
     @Test func forcedAccessUsesOnlyAvailableEmergencyHelpWhileHidden() {
         let query = "заставляют разблокировать телефон"
         #expect(GuideSearch(app(.russian), library: withdrawn).find(query).map(\.id) == [SearchTerms.call])

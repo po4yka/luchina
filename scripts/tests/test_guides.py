@@ -116,7 +116,7 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown step field"):
             verifier["check_guide"](guide, guide["id"])
 
-    def test_links_are_optional_and_never_point_to_discreet_guides(self):
+    def test_format_two_links_are_optional_and_never_point_to_discreet_guides(self):
         guide = verifier["load"](GUIDES / "suspicious-item.json")
         target = verifier["load"](GUIDES / "unexploded-device.json")
         guides = {item["id"]: item for item in (guide, target)}
@@ -124,6 +124,18 @@ class GuideTests(unittest.TestCase):
         target["discreet"] = True
         with self.assertRaisesRegex(ValueError, "invalid guide link"):
             verifier["check_references"](guides)
+
+    def test_discreet_safety_link_requires_a_visible_destination(self):
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("intruder-at-home", "silent-help")}
+        source = guides["intruder-at-home"]
+        self.assertIn("silent-help", source["steps"][0]["links"])
+        self.assertTrue(source["discreet"] and guides["silent-help"]["discreet"])
+        # Only the first step of each card is relevant to this link.
+        for guide in guides.values():
+            guide["steps"] = guide["steps"][:1]
+        verifier["check_references"](guides)
+        with self.assertRaisesRegex(ValueError, "intruder-at-home.*withdrawn card silent-help"):
+            verifier["check_references"](guides, {"silent-help"})
 
     def test_both_titles_in_a_spoken_reference_must_be_visible(self):
         guides = {name: verifier["load"](GUIDES / f"{name}.json")
