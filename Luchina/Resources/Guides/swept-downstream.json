@@ -1,19 +1,19 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "swept-downstream",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "water.waves",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
   "sources": {
-    "emergency": {
-      "title": "Emergencies and Survival",
-      "publisher": "New Zealand Mountain Safety Council",
-      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
-      "region": "NZ",
-      "published": "2026-10-01",
+    "metcold": {
+      "title": "Cold water shock: what it is and how to stay safe",
+      "publisher": "UK Met Office",
+      "url": "https://www.metoffice.gov.uk/blog/2025/cold-water-shock-how-to-stay-safe",
+      "region": "GB",
+      "published": "2025-07-10",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -31,16 +31,25 @@
       "publisher": "US National Weather Service",
       "url": "https://www.weather.gov/safety/coldwater",
       "region": "US",
-      "published": "2026-12-27",
+      "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "US public domain"
     },
+    "nwsf": {
+      "title": "Flooding safety advice",
+      "publisher": "National Water Safety Forum",
+      "url": "https://www.shropshirefire.gov.uk/wp-content/uploads/2026/01/nwsf-flooding-safety-advice-document-v2-1.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "ozark": {
       "title": "River Safety",
-      "publisher": "US National Park Service, Ozark National Scenic Riverways",
+      "publisher": "US National Park Service",
       "url": "https://www.nps.gov/ozar/river-safety.htm",
       "region": "US",
-      "published": "2024-01-30",
+      "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "US public domain"
     },
@@ -61,181 +70,57 @@
       "published": "2017-03-01",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "abls": {
-      "title": "Adult basic life support Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-30",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "pls": {
-      "title": "Paediatric Life Support Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-30",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "metcold": {
-      "title": "Cold water shock: what it is and how to stay safe",
-      "publisher": "UK Met Office",
-      "url": "https://www.metoffice.gov.uk/blog/2025/cold-water-shock-how-to-stay-safe",
-      "region": "GB",
-      "published": "2025-07-10",
-      "checked": "2026-12-30",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "las": {
-      "title": "How to save a life - seven steps to learn",
-      "publisher": "London Ambulance Service NHS Trust",
-      "url": "https://www.londonambulance.nhs.uk/getting-involved/become-a-london-lifesaver/remember-these-steps-to-learn-how-to-save-a-life/",
-      "region": "GB",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "drowning": {
-      "title": "Drowning first aid: what to do in an emergency",
-      "publisher": "British Red Cross",
-      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
-      "region": "GB",
-      "published": "2026-12-30",
-      "checked": "2026-12-30",
-      "license": "Facts only, in our own words."
-    },
-    "nhs": {
-      "title": "How to resuscitate a child",
-      "publisher": "NHS",
-      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
-      "region": "GB",
-      "published": "2026-05-21",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "sjarescue": {
-      "title": "Drowning",
-      "publisher": "St John Ambulance",
-      "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
-      "region": "GB",
-      "published": "2025-04-28",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {
-    "breaths": {
-      "amount": 5,
-      "unit": "count",
-      "source": "rcuk",
-      "quote": "immediately give five rescue breaths, then begin standard CPR"
-    },
-    "check": {
-      "amount": 10,
-      "unit": "second",
-      "source": "pls",
-      "quote": "no longer than 10 s"
-    },
-    "alone": {
-      "amount": 1,
-      "unit": "minute",
-      "source": "drowning",
-      "quote": "one minute giving them rescue breaths and chest compressions"
-    },
-    "breath": {
-      "amount": 1,
-      "unit": "second",
-      "source": "pls",
-      "quote": "for about 1 s"
-    },
-    "rate-min": {
-      "amount": 100,
-      "unit": "per-minute",
-      "source": "abls",
-      "quote": "rate of 100"
-    },
-    "rate-max": {
-      "amount": 120,
-      "unit": "per-minute",
-      "source": "abls",
-      "quote": "120 min-1"
-    },
-    "depth-min": {
-      "amount": 5,
-      "unit": "cm",
-      "source": "abls",
-      "quote": "at least 5 cm"
-    },
-    "depth-max": {
-      "amount": 6,
-      "unit": "cm",
-      "source": "abls",
-      "quote": "not more than 6 cm"
-    },
-    "pair": {
-      "amount": 2,
-      "unit": "count",
-      "source": "pls",
-      "quote": "30:2"
-    },
-    "standard": {
-      "amount": 30,
-      "unit": "count",
-      "source": "pls",
-      "quote": "30:2"
-    },
-    "trained": {
-      "amount": 15,
-      "unit": "count",
-      "source": "pls",
-      "quote": "15:2"
-    },
-    "weight": {
-      "amount": 25,
-      "unit": "kilogram",
-      "source": "pls",
-      "quote": "less than 25 kg"
-    }
-  },
+  "values": {},
   "title": {
-    "en": "Swept down a river",
+    "en": "The river is sweeping me away",
     "ru": "Меня уносит течением реки"
   },
   "scope": {
-    "en": "For a person carried downstream by a river. For a current pulling you away from a beach, use the card “Rip current”.",
-    "ru": "Если вас несёт вниз по реке. Если течение уносит от пляжа в море или озеро, откройте карточку «Отбойное течение»."
+    "en": "You are in fast moving water. For a river or flood current.",
+    "ru": "Вы в быстром потоке на реке или при наводнении."
   },
   "terms": {
-    "en": "river current swept away capsize floating downstream rapids fallen in river fast stream",
-    "ru": "смывает сносит быстрое течение река поток пороги упал в реку перевернулась лодка тащит по реке"
+    "en": "swept downstream river current rapids fast water flood swept off feet washed away floating feet first",
+    "ru": "меня уносит река несёт сносит быстрый поток течение пороги паводок сбило с ног смыло в реку"
   },
   "steps": [
     {
       "text": {
-        "en": "Float on your back with your face above water. Point your feet downstream and keep them up near the surface. Do not try to stand in fast water. A foot can get trapped under a rock or a root.",
-        "ru": "Лягте на спину, держите лицо над водой. Ноги направьте вниз по течению и поднимите к поверхности. Не пытайтесь встать на дно в быстрой воде. Стопа может застрять под камнем или корнем."
+        "en": "Float on your back, feet up and pointing downstream. Keep your hips near the surface. Do not try to stand in the current. A foot can get caught under a rock or root. Let your breathing settle before you swim.",
+        "ru": "Лягте на спину, держите стопы у поверхности, ногами вниз по течению. Поднимите таз ближе к поверхности. Не пытайтесь встать в потоке. Стопа может застрять под камнем или корнем. Прежде чем плыть, восстановите дыхание."
+      },
+      "speech": {
+        "en": "Float on your back. Feet up and downstream. Hips near the surface. Do not stand in the current. Your foot can get trapped. Get your breath back before swimming.",
+        "ru": "Лягте на спину. Ноги вниз по течению. Стопы и таз у поверхности. В потоке не вставайте — нога может застрять. Перед тем как плыть, восстановите дыхание."
       },
       "support": [
         {
-          "source": "ozark",
-          "passage": "Bottom Down, Feet Up"
+          "source": "nwsf",
+          "passage": "Float on your back with your feet up, pointing downstream"
         },
         {
-          "source": "mscriver",
-          "passage": "What to do if swept away, floating downstream"
+          "source": "ozark",
+          "passage": "If your vessel capsizes"
+        },
+        {
+          "source": "metcold",
+          "passage": "What to do if you fall into cold water"
         }
       ],
       "links": [
-        "rip-current"
+        "river-rescue"
       ]
     },
     {
       "text": {
-        "en": "Look ahead. Avoid trees, tangles of branches and rocks. In cold water, float until the initial shock passes and you can control your breathing. Once you can control your breathing, shout for help. Use your arms and legs to reach a clear, safe exit. Only if the current forces you into tangled roots or branches and you cannot avoid them, roll onto your stomach, keep your feet up, swim headfirst downstream towards a low point and pull yourself up over it quickly to avoid being trapped underneath. In cold water, if no safe exit is within reach, keep floating, avoid obstacles and save energy and body heat while you wait for rescue.",
-        "ru": "Смотрите вперёд. Держитесь подальше от деревьев, сплетений веток и камней. В холодной воде оставайтесь на плаву, пока не пройдёт холодовой шок и не выровняется дыхание. Как только дыхание выровняется, зовите на помощь. Гребите руками и ногами туда, где можно безопасно выйти. Только если течение несёт прямо в сплетение корней или веток и уклониться уже нельзя, перевернитесь на живот, держите ноги у поверхности, плывите головой вперёд по течению к низкому участку завала и быстро подтянитесь наверх, чтобы вас не затянуло под ветки. Если в холодной воде до безопасного выхода не доплыть, оставайтесь на плаву, обходите препятствия, берегите силы и тепло, пока ждёте помощи."
+        "en": "Look ahead. Avoid rocks, trees and tangled branches. When breathing is steady, shout for help. Swim on your back across the current to a clear bank, feet up. Only if you cannot avoid a tangle of roots or branches, roll onto your stomach, feet up. Swim hard headfirst downstream to a low point and pull yourself up and over fast so you do not get pulled under. If a pack helps you float, lean back on it. If it catches, release the chest and waist straps, raise your arms and slip free. In cold water with no safe exit in reach, keep floating, avoid obstacles and save energy while waiting for rescue.",
+        "ru": "Смотрите вперёд. Избегайте камней, деревьев и сплетений веток. Когда дыхание выровняется, зовите на помощь. Плывите на спине поперёк потока к свободному берегу, не опуская ног. Только если обойти сплетение корней или веток невозможно, перевернитесь на живот, держа ноги у поверхности. Изо всех сил плывите головой вперёд по течению к низкому месту завала. Быстро подтянитесь и перелезьте через него, чтобы вас не затянуло под ветки. Если рюкзак держит вас на воде, откиньтесь на него. Если зацепился, расстегните нагрудный и поясной ремни, поднимите руки и выскользните из лямок. В холодной воде, если до безопасного выхода не добраться, оставайтесь на плаву, обходите препятствия и берегите силы в ожидании помощи."
+      },
+      "speech": {
+        "en": "Look ahead. Avoid rocks, trees and tangled branches. When breathing is steady, shout for help. Swim on your back across the current to a clear bank, feet up. Only if you cannot avoid a tangle of roots or branches, roll onto your stomach, feet up. Swim hard headfirst downstream to a low point and pull yourself up and over fast so you do not get pulled under. If a pack helps you float, lean back on it. If it catches, release the chest and waist straps, raise your arms and slip free. In cold water with no safe exit in reach, keep floating, avoid obstacles and save energy while waiting for rescue.",
+        "ru": "Смотрите вперёд. Избегайте камней, деревьев и сплетений веток. Когда дыхание выровняется, зовите на помощь. Плывите на спине поперёк потока к свободному берегу, не опуская ног. Только если обойти сплетение корней или веток невозможно, перевернитесь на живот, держа ноги у поверхности. Изо всех сил плывите головой вперёд по течению к низкому месту завала. Быстро подтянитесь и перелезьте через него, чтобы вас не затянуло под ветки. Если рюкзак держит вас на воде, откиньтесь на него. Если зацепился, расстегните нагрудный и поясной ремни, поднимите руки и выскользните из лямок. В холодной воде, если до безопасного выхода не добраться, оставайтесь на плаву, обходите препятствия и берегите силы в ожидании помощи."
       },
       "support": [
         {
@@ -257,162 +142,43 @@
         {
           "source": "metcold",
           "passage": "What to do if you fall into cold water, regain breathing control and recover from the initial shock before swimming to safety"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If the pack helps you float, lean back on it. If it catches, release the chest strap if fastened and undo the waist belt. Raise your arms and slip out of the shoulder straps.",
-        "ru": "Если рюкзак держит вас на воде, откиньтесь на него. Если он зацепился, расстегните грудную стяжку, если она застёгнута, и поясной ремень. Поднимите руки и выскользните из плечевых лямок."
-      },
-      "support": [
-        {
-          "source": "mscriver",
-          "passage": "Preparing to Cross, open chest strap so the pack can slip off"
         },
         {
           "source": "mscriver",
-          "passage": "If swept away, flotation with a sealed pack and release of the waist belt and shoulder straps if the pack catches"
+          "passage": "What to do if swept away, a pack caught on an obstacle"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep your feet up until you reach calm water or your bottom touches firm ground. Get out as soon as you can do so safely.",
-        "ru": "Держите ноги у поверхности, пока не окажетесь в спокойной воде или не коснётесь ягодицами твёрдого дна. Выбирайтесь, как только сможете сделать это безопасно."
+        "en": "Put your feet down only when you reach calm water at the edge and have firm footing. Get out carefully. Call emergency services. Shelter from the wind, dry off and put on dry clothes. Warm up gradually.",
+        "ru": "Опускайте ноги только у берега, где вода спокойная и есть надёжная опора. Осторожно выберитесь. Позвоните в экстренную службу. Укройтесь от ветра, вытритесь и переоденьтесь в сухое. Согревайтесь постепенно."
+      },
+      "speech": {
+        "en": "Feet down only on firm ground in calm water at the edge. Get out carefully. Call emergency services. Shelter, dry off, change into dry clothes and warm up slowly.",
+        "ru": "Встаньте только у берега в спокойной воде на твёрдое дно. Осторожно выберитесь. Вызовите экстренную помощь. Укройтесь от ветра, вытритесь, переоденьтесь в сухое. Согревайтесь постепенно."
       },
       "support": [
+        {
+          "source": "nwsf",
+          "passage": "Float on your back with your feet up, pointing downstream"
+        },
         {
           "source": "ozark",
-          "passage": "Bottom Down, Feet Up"
+          "passage": "If your vessel capsizes"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
         },
         {
           "source": "nwscold",
-          "passage": "Take Action, minimize time in water"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Change out of wet clothing, dry off, cover yourself with dry layers and warm up slowly. After a near-drowning, seek medical advice even if you feel well. Use the card “Hypothermia”. Helping someone else on shore? Check for a response. If unresponsive and help is unconfirmed, call emergency services immediately on speaker. If unresponsive, carefully turn onto the back if needed. Keep head, neck and body aligned. Ask for help if available. Gently tilt the head back, only slightly for infants. Lift the chin. Without waiting for an answer, check breathing for up to {check} seconds. Watch the chest. Listen and feel for airflow. Chest moving but no airflow? Reopen the airway immediately. Gasps are abnormal.\nNo response and breathing absent, abnormal or uncertain? If possible, try {breaths} initial rescue breaths on land, even after breaths in water. Pinch the nose and seal over the mouth. For infants, cover mouth and nose together instead. Blow for about {breath} second until the chest just rises. Let it fall. No rise? Remove only visible obstructions that are easy to reach. Adjust the head and chin for the next attempt.\nVomit blocking the airway? Roll onto the side with head, neck and body aligned. Clear only visible material that is easy to remove. Never sweep blindly. Return to the back and resume care immediately.\nUnless there are clear signs of life, start compressions immediately after these attempts or now if breaths are impossible.\nPress the lower half of the breastbone with the heel of your hand. Use both hands for adults, one or both for children. For infants encircle the chest and press with both thumbs. Let the chest recoil fully.\nPress {rate-min}–{rate-max} times per minute. For adults and adolescents press {depth-min}–{depth-max} cm deep. For children and infants press at least a third of chest depth. Never exceed {depth-max} cm.\nIf you can, alternate {standard} compressions with {pair} breaths. If trained in child CPR, use {trained} compressions for children and infants. Try only {pair} breaths between sets. If you cannot give breaths, press continuously.\nSend a helper for a defibrillator. Do not leave to fetch one. Use it as soon as available. Quickly dry the chest before applying pads and follow its prompts. Below {weight} kg use child mode if available. For adult pads below {weight} kg place one mid-chest just left of the breastbone and one between the shoulder blades. Keep pads apart. Continue CPR while a helper attaches pads. Do not touch during analysis or shock. Resume compressions immediately afterwards, even if no shock is advised.\nContinue CPR until clear signs of life such as normal breathing, professionals take over or tell you to stop, or you are exhausted.\nChild or infant with definite signs of life but no normal breathing? Continue rescue breaths. Restart compressions if signs stop.\nStill needs CPR and you are alone with no connection or help? Give CPR for {alone} minute before leaving to call. Return immediately. Check response and breathing again. If still unresponsive and not breathing normally, resume CPR without repeating the initial breaths. For a child with clear signs of life but no normal breathing continue breaths alone.\nIf unresponsive but breathing normally, keep the airway open and keep checking breathing. If no injury is suspected, place the person on their side. If injury is possible, keep the head and neck steady and turn only if needed to keep the airway clear, for example when vomiting. Keep head, neck and body aligned. Get help if available. Use “Unconscious but breathing”.\nBreathing normally but unresponsive and no way to call or get help? Leave only to summon help. Return immediately and check response and breathing again. Monitor breathing continuously. No response and breathing stops, becomes abnormal or is uncertain? Start CPR immediately as described above. Give the initial breaths on land only once. If breathing normally, shelter from wind, replace wet clothes with dry layers if safe and warm slowly.",
-        "ru": "Вызывайте спасателей, если вы в опасности или травма средней тяжести либо тяжёлая травма мешает безопасно выбраться. После погружения в холодную воду при необходимости медицинской помощи сразу звоните в экстренную службу. Укройтесь в тёплом сухом месте. Снимите мокрую одежду, вытритесь, укутайтесь в сухое и согревайтесь постепенно. Если вы тонули, обратитесь к врачу даже при хорошем самочувствии. Откройте карточку «Переохлаждение». Помогаете другому человеку на берегу? Проверьте реакцию. Если реакции нет и вызов помощи не подтверждён, сразу звоните в экстренную службу по громкой связи. Нет реакции? При необходимости осторожно поверните на спину. Держите голову, шею и туловище на одной линии. По возможности действуйте с помощником. Осторожно запрокиньте голову, младенцу лишь слегка. Поднимите подбородок. Не дожидаясь ответа, проверяйте дыхание не дольше {check} секунд. Смотрите на грудь, слушайте и ощущайте поток воздуха. Грудь движется, но потока нет? Сразу снова откройте дыхательные пути. Судорожные вздохи ненормальны.\nНет реакции, а дыхание отсутствует, ненормальное или под сомнением? Если можете, сделайте на берегу {breaths} попыток искусственного вдоха, даже если в воде уже делали вдохи. Зажмите нос и охватите губами рот. У младенца не зажимайте нос, охватите губами рот и нос вместе. Вдувайте около {breath} секунды до лёгкого подъёма груди. Дайте ей опуститься. Не поднялась? Уберите только видимые препятствия, которые легко достать. Перед следующей попыткой поправьте положение головы и подбородка.\nРвота перекрыла дыхательные пути? Поверните на бок, держа голову, шею и туловище на одной линии. Уберите только то, что видно и легко достать. Не ищите пальцами вслепую. Сразу верните на спину и продолжайте помощь.\nЕсли явных признаков жизни нет, сразу после этих попыток начинайте нажатия. Если вдохи невозможны, начинайте нажатия сразу.\nНажимайте на нижнюю половину грудины основанием ладони. Взрослому — двумя руками, ребёнку — одной или двумя. Младенцу обхватите грудь и нажимайте большими пальцами. Давайте груди полностью расправиться.\nНажимайте {rate-min}–{rate-max} раз в минуту. Взрослым и подросткам на глубину {depth-min}–{depth-max} см, детям и младенцам минимум на треть глубины груди. Не глубже {depth-max} см.\nЕсли можете, чередуйте {standard} нажатий и {pair} вдоха. Обучены детской реанимации? Детям и младенцам делайте по {trained} нажатий. Между сериями нажатий делайте только {pair} попытки вдоха. Если вдохи невозможны, нажимайте непрерывно.\nПошлите помощника за дефибриллятором. Сами не уходите за ним. Как только он появится, включите его. Перед наклеиванием электродов быстро вытрите грудь насухо. Следуйте подсказкам прибора. При весе менее {weight} кг включите детский режим, если есть. При весе менее {weight} кг взрослые электроды наклейте посередине груди сразу слева от грудины и на спине между лопатками. Электроды не должны касаться друг друга. Пока помощник клеит электроды, продолжайте реанимацию. При анализе и разряде не касайтесь человека. Сразу после этого возобновите нажатия, даже если разряд не нужен.\nПродолжайте до явных признаков жизни, например нормального дыхания, смены медиками, их команды остановиться или полного истощения сил.\nУ ребёнка или младенца есть явные признаки жизни, но нет нормального дыхания? Продолжайте вдохи. Если признаки исчезли, возобновите нажатия.\nРеанимация всё ещё нужна, а вы одни, связи нет и никто не придёт? Проводите реанимацию {alone} минуту, затем идите за помощью. Сразу вернитесь. Снова проверьте реакцию и дыхание. Если реакции и нормального дыхания по-прежнему нет, возобновите реанимацию без повторения начальной серии вдохов. Ребёнку с явными признаками жизни без нормального дыхания продолжайте только вдохи.\nЕсли реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и продолжайте проверять дыхание. Если травму не подозреваете, положите человека на бок. При возможной травме придерживайте голову и шею и поворачивайте только для защиты дыхательных путей, например при рвоте. Держите голову, шею и туловище на одной линии. По возможности действуйте с помощником. Откройте «Без сознания, но дышит».\nЧеловек дышит нормально, но не реагирует, связи нет и никто не придёт? Отойдите только для вызова помощи. Сразу вернитесь, снова проверьте реакцию и дыхание. Непрерывно следите за дыханием. Нет реакции, а дыхание прекратилось, стало ненормальным или под сомнением? Сразу начните реанимацию, как описано выше. Начальную серию вдохов на берегу делайте только один раз. При нормальном дыхании укройте от ветра, если безопасно, смените мокрую одежду на сухую и согревайте постепенно."
-      },
-      "support": [
-        {
-          "source": "nwscold",
-          "passage": "Take Action, treatment after cold water submersion, emergency call and shelter"
-        },
-        {
-          "source": "emergency",
-          "passage": "What is an Emergency Situation?"
-        },
-        {
-          "source": "nwscold",
-          "passage": "Take Action, monitoring and resuscitation after cold water submersion"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Drowning, assessment on land, rescue breaths and CPR"
-        },
-        {
-          "source": "abls",
-          "passage": "Immediate call for an unresponsive person, breathing check while awaiting connection"
-        },
-        {
-          "source": "pls",
-          "passage": "Immediate call for an unresponsive person, breathing check while awaiting connection"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Recovery position"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Cervical spinal motion restriction, airway priority and recovery position exclusion for trauma"
-        },
-        {
-          "source": "las",
-          "passage": "Open the airway and check for normal breathing"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Cervical spinal motion restriction. Airway opening takes priority"
-        },
-        {
-          "source": "drowning",
-          "passage": "Isolated rescuer without a connection after drowning"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Drowning. Initial breaths on land and immediate CPR"
-        },
-        {
-          "source": "pls",
-          "passage": "Paediatric basic life support. Rescue breaths, compression method, ratio and pads"
-        },
-        {
-          "source": "abls",
-          "passage": "High-quality chest compressions and AED use"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Recovery position for an unresponsive person breathing normally without trauma"
-        },
-        {
-          "source": "nhs",
-          "passage": "Assess the circulation. Signs of life without normal breathing"
-        },
-        {
-          "source": "sjarescue",
-          "passage": "Airway clearance during resuscitation and medical assessment after rescue"
-        },
-        {
-          "source": "pls",
-          "passage": "Remove visible obstructions only. No blind finger sweep"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Hypothermia prevention. Insulate the person, remove wet clothing and protect from wind"
-        },
-        {
-          "source": "abls",
-          "passage": "Recognising cardiac arrest"
-        },
-        {
-          "source": "sjarescue",
-          "passage": "Ask a helper to get a defibrillator, stay with the casualty"
-        },
-        {
-          "source": "pls",
-          "passage": "Watch the chest, listen and feel for airflow"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Airway opening in a face-down person with possible spinal injury"
-        },
-        {
-          "source": "abls",
-          "passage": "Alerting the ambulance service when alone without a connection"
-        },
-        {
-          "source": "nwscold",
-          "passage": "Treating yourself or someone else after cold water immersion"
+          "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
         }
       ],
       "links": [
-        "hypothermia",
-        "recovery-position"
-      ],
-      "entries": [
-        {
-          "guide": "river-rescue",
-          "step": 5,
-          "label": {
-            "en": "Rescue breaths and CPR on shore",
-            "ru": "Искусственные вдохи и реанимация на берегу"
-          },
-          "content": "8fa4ebe368548e15"
-        }
+        "drowning-symptoms",
+        "hypothermia"
       ]
     }
   ]

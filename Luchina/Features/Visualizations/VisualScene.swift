@@ -91,6 +91,9 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case riverStop, riverPace, riverBuckles, riverRehearsal, riverPole
     case riverShuffle, riverDrift, riverDryLayers
     case ripSurface, ripFooting, ripSignal, ripWitness, ripBreakers
+    case floatFirst, lowHead, lastSight
+    case overboardPoint, invertedHull, jacketFit, sideWindow
+    case unevenIce, floeSignal, petFromShore, tideGap
     case coastWarning, coastShaking, coastAscent, coastDamage, coastTimber
     case coastVessel, coastDebris
     case trailDistance, trailContact, trailBearing, trailDrop, trailWarmth
@@ -316,6 +319,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ]),
         ("Rip current", [
             .ripSurface, .ripFooting, .ripSignal, .ripWitness, .ripBreakers,
+        ]),
+        ("Water and ice safety", [
+            .floatFirst, .lowHead, .lastSight,
+            .overboardPoint, .invertedHull, .jacketFit, .sideWindow,
+            .unevenIce, .floeSignal, .petFromShore, .tideGap,
         ]),
         ("Tsunami", [
             .coastWarning, .coastShaking, .coastAscent, .coastDamage, .coastTimber, .coastVessel,
@@ -562,12 +570,12 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .coldLanding: "Out of reach"
         case .coldHuddle: "Together"
         case .coldVest: "Cool air"
-        case .iceBeacon: "Pet in the water"
         case .iceVoice: "Unable to get out"
         case .iceReach: "Pulled towards water"
         case .iceCast: "Life ring instead"
         case .iceLip: "Edge breaks"
-        case .iceAftercare: "No breathing · CPR guides"
+        case .iceAftercare: "No response and no normal breathing"
+        case .bankVoice: "Gentle movements"
         case .bankReach: "Pulled towards water"
         case .bankCast: "Life ring instead"
         case .riverStop: "Blocked exit"
@@ -598,7 +606,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .noseTransport: "Ambulance"
         case .noseInterval: "Later stop"
         case .noseReview: "Anticoagulant use"
-        case .snakeSupport: "On the side if possible"
         case .snakeRecall: "Safe distant view"
         case .tickAllergy: "Limp child"
         case .tickClean: "Soap and water"
@@ -1053,6 +1060,17 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .ripSignal: "hand.raised"
         case .ripWitness: "person.2"
         case .ripBreakers: "flag"
+        case .floatFirst: "water.waves"
+        case .lowHead: "eye"
+        case .lastSight: "eye"
+        case .overboardPoint: "hand.point.right"
+        case .invertedHull: "sailboat"
+        case .jacketFit: "person"
+        case .sideWindow: "car"
+        case .unevenIce: "snowflake"
+        case .floeSignal: "hand.raised"
+        case .petFromShore: "phone"
+        case .tideGap: "water.waves"
         case .coastWarning: "water.waves"
         case .coastShaking: "figure.fall"
         case .coastAscent: "figure.hiking"
@@ -1515,7 +1533,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .iceVoice: app.text("A voice from shore", table: "Visualizations")
         case .iceReach: app.text("A loose pole", table: "Visualizations")
         case .iceCast: app.text("Throw from shore", table: "Visualizations")
-        case .iceWait: app.text("Waiting at the edge", table: "Visualizations")
+        case .iceWait: app.text("Support at the bank", table: "Visualizations")
         case .iceCollar: app.text("Air in the coat", table: "Visualizations")
         case .iceLip: app.text("Towards the tracks", table: "Visualizations")
         case .iceRoll: app.text("Low on the ice", table: "Visualizations")
@@ -1525,7 +1543,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .bankVoice: app.text("A voice from shore", table: "Visualizations")
         case .bankReach: app.text("A loose pole", table: "Visualizations")
         case .bankCast: app.text("Throw from shore", table: "Visualizations")
-        case .bankWait: app.text("Waiting at the edge", table: "Visualizations")
+        case .bankWait: app.text("Support at the bank", table: "Visualizations")
         case .bankLayers: app.text("Covering the trunk", table: "Visualizations")
         case .riverStop: app.text("At the bank", table: "Visualizations")
         case .riverPace: app.text("Stick and walker", table: "Visualizations")
@@ -1540,6 +1558,17 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .ripSignal: app.text("Signal from the water", table: "Visualizations")
         case .ripWitness: app.text("A witness on shore", table: "Visualizations")
         case .ripBreakers: app.text("Gap in the breakers", table: "Visualizations")
+        case .floatFirst: app.text("Back float", table: "Visualizations")
+        case .lowHead: app.text("Mouth at the waterline", table: "Visualizations")
+        case .lastSight: app.text("Line of sight", table: "Visualizations")
+        case .overboardPoint: app.text("Person overboard", table: "Visualizations")
+        case .invertedHull: app.text("Capsized boat", table: "Visualizations")
+        case .jacketFit: app.text("Life jacket fit", table: "Visualizations")
+        case .sideWindow: app.text("Side window", table: "Visualizations")
+        case .unevenIce: app.text("Uneven ice", table: "Visualizations")
+        case .floeSignal: app.text("Drifting ice", table: "Visualizations")
+        case .petFromShore: app.text("Pet in the water", table: "Visualizations")
+        case .tideGap: app.text("Rising tide", table: "Visualizations")
         case .coastWarning: app.text("One warning", table: "Visualizations")
         case .coastShaking: app.text("During shaking", table: "Visualizations")
         case .coastAscent: app.text("Uphill and inland", table: "Visualizations")
@@ -1751,7 +1780,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .infantTurn: app.text("If back blows did not help the conscious infant. The model shows support and hand placement only.", table: "Visualizations")
         case .infantHold: app.text("The infant is unresponsive but breathing normally. The adult watches the chest while supporting the head.", table: "Visualizations")
         case .bleedContact: app.text("The palm covers the marker on the forearm. The model does not show whether bleeding stops.", table: "Visualizations")
-        case .clothContact: app.text("The hand presses through the dressing. In this example no bone is exposed and no fracture is suspected under the wound.", table: "Visualizations")
+        case .clothContact: app.text("A clean dressing covers the wound. The hand presses beside the wound, not on the bone.", table: "Visualizations")
         case .clearWrist: app.text("The strap opens and the ring slides clear. The wrist stays on the support.", table: "Visualizations")
         case .legSupport: app.text("Rolled blankets move in from both sides. The knee and ankle stay still.", table: "Visualizations")
         case .coughExchange: app.text("The helper turns to the coughing adult and keeps both hands free.", table: "Visualizations")
@@ -1828,7 +1857,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .eyewearAside: app.text("The glasses stay aside while both hands turn under the tap.", table: "Visualizations")
         case .eyeFlow: app.text("The stream reaches the eye before the guide symbol appears.", table: "Visualizations")
         case .openEye: app.text("The lids stay apart while water passes over the eye.", table: "Visualizations")
-        case .dustRinse: app.text("Dust only. The hand stays clear of the eye during the rinse.", table: "Visualizations")
+        case .dustRinse: app.text("Dust only. Clean fingers hold the lids open during the rinse. Nothing rubs the eye.", table: "Visualizations")
         case .coolPatch: app.text("After the fire is out, water crosses the marked area. The mark remains visible.", table: "Visualizations")
         case .looseCuff: app.text("Water keeps flowing as the loose cuff moves away from the marked area.", table: "Visualizations")
         case .heatSkin: app.text("The two examples show dry and damp skin in heatstroke.", table: "Visualizations")
@@ -1858,7 +1887,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .visibleAtLip: app.text("No chest rise in a child. Only a visible, easily reached object moves out. No blind search.", table: "Visualizations")
         case .protectEye: app.text("The object stays in place. The hand withdraws without touching the eye. The phone represents urgent help.", table: "Visualizations")
         case .freeFinger: app.text("Indoors in warmth, the hand rests on a support. A loose ring or mitten slides off without pulling the arm.", table: "Visualizations")
-        case .waterCheck: app.text("Help is distant and refreezing is unlikely. The unaffected hand checks first. The other stays clear of hot water.", table: "Visualizations")
+        case .waterCheck: app.text("Help is distant and there is no risk of refreezing. The unaffected hand checks first. The other stays clear of hot water.", table: "Visualizations")
         case .careWash: app.text("The hands return to the basin after care. The drinking water stays separate.", table: "Visualizations")
         case .soapBetweenFingers: app.text("The hands rub the backs, finger gaps and nail edges before rinsing. Playback does not measure the wash time.", table: "Visualizations")
         case .gelCoverage: app.text("Without water, hand sanitizer spreads from the palm to the fingers. The wet sheen fades as the hands rub.", table: "Visualizations")
@@ -1874,10 +1903,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .airIntakes: app.text("The window and door close and the outside air fan stops. The flue damper closes only after the fire is out and the embers are cold.", table: "Visualizations")
         case .floodFloors: app.text("An evacuation order takes priority. As water rises, the marker follows the stairs to the highest floor. The enclosed attic stays separate.", table: "Visualizations")
         case .probeLine: app.text("The transceiver moves downhill from the flag. The cutaway shows probe depth in a single example. This is not search training.", table: "Visualizations")
-        case .ripEscape: app.text("The bottom is out of reach. The marker moves parallel to the beach until the pull stops, then turns diagonally toward shore and away from the current.", table: "Visualizations")
+        case .ripEscape: app.text("If able to swim and breathe calmly, swim parallel to shore until free, then diagonally towards shore. If tired, float and signal.", table: "Visualizations")
         case .snowBed: app.text("The cutaway shows a layer of evergreen branches or leaves between the closed coat and the snow. It gives no temperature or thickness limit.", table: "Visualizations")
         case .waveSeries: app.text("In this example the second wave reaches farther inland. The return barrier stays closed until officials permit return. The model gives no forecast.", table: "Visualizations")
-        case .tickLift: app.text("The tips close near the skin. The tick rises with them. Its body keeps the same width.", table: "Visualizations")
+        case .tickLift: app.text("US and UK method. The tips close near the skin. The tick rises with them. Its body keeps the same width.", table: "Visualizations")
         case .forwardSeat: app.text("The seated person leans forward with the head inclined and mouth open. Both feet stay on the floor.", table: "Visualizations")
         case .roomSurvey: app.text("After the call to the police, the lines show two examples only. Look under the bed and inside the cupboard. The belongings stay in place.", table: "Visualizations")
         case .insideLatch: app.text("A room prepared in advance. The door closes before the bolt slides into the frame. A phone, torch, first aid kit and water stay inside.", table: "Visualizations")
@@ -2009,7 +2038,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .contourRest: app.text("The companions stay together at camp below the higher trail.", table: "Visualizations")
         case .descentTiming: app.text("Worsening symptoms trigger descent without waiting a day, if possible.", table: "Visualizations")
         case .overnightProfile: app.text("Tents at the same height show a pause in the ascent.", table: "Visualizations")
-        case .coldGasp: app.text("The chest moves rapidly near the waterline.", table: "Visualizations")
+        case .coldGasp: app.text("The person floats on their back as breathing settles.", table: "Visualizations")
         case .coldRecline: app.text("The hips rise as the arms and legs spread.", table: "Visualizations")
         case .coldSupport: app.text("The person takes hold of a float or calls for help.", table: "Visualizations")
         case .coldLanding: app.text("With calm breathing, the person swims only if safety is within reach.", table: "Visualizations")
@@ -2020,18 +2049,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .iceVoice: app.text("The caller stays ashore. Compare sliding out flat with floating on the back if the exit fails.", table: "Visualizations")
         case .iceReach: app.text("The helper keeps low and releases the pole if pulled towards the water.", table: "Visualizations")
         case .iceCast: app.text("One end stays on shore as the other lands beyond the person.", table: "Visualizations")
-        case .iceWait: app.text("The helper stays on the bank and keeps the person in sight.", table: "Visualizations")
+        case .iceWait: app.text("A float supports the shoulders. The face stays above water.", table: "Visualizations")
         case .iceCollar: app.text("The coat stays on as breathing settles before the call for help.", table: "Visualizations")
         case .iceLip: app.text("The arms rest on intact ice or push broken pieces aside.", table: "Visualizations")
         case .iceRoll: app.text("The body rolls away from the hole without standing up.", table: "Visualizations")
         case .iceScull: app.text("Hands and feet move gently with the face above the water.", table: "Visualizations")
-        case .iceAftercare: app.text("Check the breathing first. Without a response and normal breathing, rescue breaths and CPR come at once. Everyone then needs hospital care.", table: "Visualizations")
+        case .iceAftercare: app.text("On land, check response and breathing immediately. No response and no normal breathing means immediate resuscitation.", table: "Visualizations")
         case .bankBeacon: app.text("The caller stays on land and gives the location by the striped post.", table: "Visualizations")
         case .bankVoice: app.text("The caller stays on shore. The person in the water floats on their back with arms and legs apart.", table: "Visualizations")
         case .bankReach: app.text("The helper keeps low and releases the pole if pulled towards the water.", table: "Visualizations")
         case .bankCast: app.text("One end stays on shore as the other lands beyond the person.", table: "Visualizations")
-        case .bankWait: app.text("The helper stays on the bank and keeps the person in sight.", table: "Visualizations")
-        case .bankLayers: app.text("The observer watches the breathing. The Hypothermia guide explains the change to dry layers.", table: "Visualizations")
+        case .bankWait: app.text("A float supports the shoulders. The face stays above water.", table: "Visualizations")
+        case .bankLayers: app.text("The person responds and breathes normally. The helper watches their breathing while covering them.", table: "Visualizations")
         case .riverStop: app.text("Branches rush past. The group stays on land.", table: "Visualizations")
         case .riverPace: app.text("Compare the stick in the fastest current with the walker on land.", table: "Visualizations")
         case .riverBuckles: app.text("The chest strap opens. The waist belt stays fastened.", table: "Visualizations")
@@ -2044,7 +2073,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .ripFooting: app.text("Walking starts only where the feet can take weight.", table: "Visualizations")
         case .ripSignal: app.text("The ears rest in the water. One hand rises toward shore.", table: "Visualizations")
         case .ripWitness: app.text("The witness calls for help from dry land.", table: "Visualizations")
-        case .ripBreakers: app.text("A darker, smoother strip can indicate a rip current.", table: "Visualizations")
+        case .ripBreakers: app.text("A rip current can be present even without a visible gap in the waves.", table: "Visualizations")
+        case .floatFirst: app.text("The head tilts back as the arms spread.", table: "Visualizations")
+        case .lowHead: app.text("The body is upright. The hands press down without waving.", table: "Visualizations")
+        case .lastSight: app.text("The witness keeps watching the last position in line with the post.", table: "Visualizations")
+        case .overboardPoint: app.text("The witness keeps pointing at the person in the water.", table: "Visualizations")
+        case .invertedHull: app.text("The boat still floats. Both hands hold the rail.", table: "Visualizations")
+        case .jacketFit: app.text("The fastened jacket stays below the chin when lifted at the shoulders.", table: "Visualizations")
+        case .sideWindow: app.text("The seat belt releases and the side window opens immediately.", table: "Visualizations")
+        case .unevenIce: app.text("Snow hides the thin ice above the current.", table: "Visualizations")
+        case .floeSignal: app.text("The person signals from the middle of the ice floe.", table: "Visualizations")
+        case .petFromShore: app.text("The caller stays on land while the dog is in the water.", table: "Visualizations")
+        case .tideGap: app.text("The path goes under water. The person stays on high ground.", table: "Visualizations")
         case .coastWarning: app.text("One sign or an official warning starts the departure.", table: "Visualizations")
         case .coastShaking: app.text("The head and neck stay covered until the shaking stops.", table: "Visualizations")
         case .coastAscent: app.text("The signed path climbs away from the beach.", table: "Visualizations")
@@ -2095,8 +2135,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .noseInterval: app.text("The restriction starts when bleeding stops. The strip has no time scale.", table: "Visualizations")
         case .noseReview: app.text("Repeated bleeding and medicines that prevent clots are separate reasons to see a doctor.", table: "Visualizations")
         case .snakeDistance: app.text("The gap between the person and the snake grows with each step.", table: "Visualizations")
-        case .snakeUrgency: app.text("A suspected bite needs an emergency call at once, even without symptoms. Only if no ambulance can come, somebody else drives the person to hospital. The model makes no call.", table: "Visualizations")
-        case .snakeSupport: app.text("Keep the bitten limb still. A person who is able lies on one side in the recovery position.", table: "Visualizations")
+        case .snakeUrgency: app.text("A suspected bite needs an emergency call at once, even without symptoms. Wait for the ambulance. In the UK, somebody else can also drive the person to the emergency department. The model makes no call.", table: "Visualizations")
+        case .snakeSupport: app.text("Keep the person and the bitten limb still.", table: "Visualizations")
         case .snakeClasp: app.text("The clasp opens freely. The cuff loosens while the arm stays on the pad.", table: "Visualizations")
         case .snakeRecall: app.text("Colour and pattern can be recalled without a photo. A photo requires distance and safety.", table: "Visualizations")
         case .tickAllergy: app.text("Difficulty breathing or a child going limp each require an emergency call. See the Severe allergic reaction card.", table: "Visualizations")
@@ -2501,7 +2541,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .coldHuddle: drawing.coldHuddle(t, alternate: alternate)
         case .coldShelter: drawing.coldShelter(t)
         case .coldVest: drawing.coldVest(t, alternate: alternate)
-        case .iceBeacon: drawing.iceBeacon(t, alternate: alternate)
+        case .iceBeacon: drawing.iceBeacon(t)
         case .iceVoice: drawing.iceVoice(t, alternate: alternate)
         case .iceReach: drawing.iceReach(t, alternate: alternate)
         case .iceCast: drawing.iceCast(t, alternate: alternate)
@@ -2512,7 +2552,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .iceScull: drawing.iceScull(t)
         case .iceAftercare: drawing.iceAftercare(t, alternate: alternate)
         case .bankBeacon: drawing.bankBeacon(t)
-        case .bankVoice: drawing.bankVoice(t)
+        case .bankVoice: drawing.bankVoice(t, alternate: alternate)
         case .bankReach: drawing.bankReach(t, alternate: alternate)
         case .bankCast: drawing.bankCast(t, alternate: alternate)
         case .bankWait: drawing.bankWait(t)
@@ -2530,6 +2570,17 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .ripSignal: drawing.ripSignal(t)
         case .ripWitness: drawing.ripWitness(t, alternate: alternate)
         case .ripBreakers: drawing.ripBreakers(t, alternate: alternate)
+        case .floatFirst: drawing.floatFirst(t)
+        case .lowHead: drawing.lowHead(t)
+        case .lastSight: drawing.lastSight(t)
+        case .overboardPoint: drawing.overboardPoint(t)
+        case .invertedHull: drawing.invertedHull(t)
+        case .jacketFit: drawing.jacketFit(t)
+        case .sideWindow: drawing.sideWindow(t)
+        case .unevenIce: drawing.unevenIce(t)
+        case .floeSignal: drawing.floeSignal(t)
+        case .petFromShore: drawing.petFromShore(t)
+        case .tideGap: drawing.tideGap(t)
         case .coastWarning: drawing.coastWarning(t, alternate: alternate)
         case .coastShaking: drawing.coastShaking(t, alternate: alternate)
         case .coastAscent: drawing.coastAscent(t)
@@ -2581,7 +2632,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .noseReview: drawing.noseReview(t, alternate: alternate)
         case .snakeDistance: drawing.snakeDistance(t)
         case .snakeUrgency: drawing.snakeUrgency(t)
-        case .snakeSupport: drawing.snakeSupport(t, alternate: alternate)
+        case .snakeSupport: drawing.snakeSupport(t)
         case .snakeClasp: drawing.snakeClasp(t)
         case .snakeRecall: drawing.snakeRecall(t, alternate: alternate)
         case .tickAllergy: drawing.tickAllergy(t, alternate: alternate)

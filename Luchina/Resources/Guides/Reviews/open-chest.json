@@ -95,8 +95,128 @@
       "date": "2026-12-30",
       "content": "52b26148e39154b0",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1e5f048acb484f1d",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | The first sentence is a general safety reminder. The emergency call comes after the covering instructions. RCUK, Open chest wounds, lines 163–164, calls for emergency help first, followed by leaving the wound exposed. Preserve scene safety in the same opening sentence and remove the later call sentence.",
+          "resolution": "Step 1 now joins safety with the ambulance call in the first sentence."
+        },
+        {
+          "text": "Step 1 | wording | medium | Naming only plastic and a dressing can sound like permission to cover the wound with another material. Step 2 prohibits blocking the opening, but the immediate instruction should be unambiguous. RCUK, lines 164–166, says to leave it exposed, with a separate exception for trained use of specialized equipment. Replace the covering sentence.",
+          "resolution": "Step 1 says to leave the wound open and not cover it with anything (RCUK)."
+        },
+        {
+          "text": "Step 2 | wording | medium | English «Do not block the opening, remove or press on any stuck object» puts three actions under one distant negation. When heard once, «remove» can sound like a new command. NHS, Cuts and grazes, line 14, prohibits removing or pressing on the object. RCUK, lines 164–165, requires keeping the opening clear.",
+          "resolution": "Step 2 English now uses two separate sentences for the object."
+        },
+        {
+          "text": "Step 3 | wording | medium | «Слышно всасывание» does not identify the wound or breathing-related sound. «Грудь движется неровно» can mean an irregular breathing rhythm. Red Cross, Chest injury, lines 138–140, describes unusual chest wall movement, such as only one side moving, and a sucking sound from the wound with each breath. Replace the signs sentence and remove «Скажите диспетчеру, если» in favour of the shorter «Сообщите диспетчеру о».",
+          "resolution": "Step 3 names the sound from the wound and the unequal movement of the two sides."
+        },
+        {
+          "text": "Step 3 | language | medium | English specifies lying flat. Russian «уложите человека» does not specify lying on the back. Both versions give this command before the suspected spinal injury restriction. Red Cross, Chest injury, lines 150–151, puts the restriction first and specifies lying flat on the back unless another position is preferable. Replace the shock sentence and the final movement sentence together.",
+          "resolution": "Step 3 puts the head, neck and back limit first and says to lie on the back (Red Cross)."
+        },
+        {
+          "text": "Step 3 | error | high | «If breathing is at risk» and «если дыханию что-то мешает» can include the difficulty breathing caused by the chest wound itself, or abnormal breathing requiring CPR. Turning can worsen an injury or delay CPR. RCUK, lines 63–64 and 146, excludes routine turning after trauma and gives airway opening priority. Red Cross, Chest injury, line 166, is broader, so the precise threshold is uncertain. Replace «Do not turn them without need» and the following sentence with one explicit condition.",
+          "resolution": "Step 3 turns only with normal breathing when the airway cannot otherwise stay open; hard breathing alone is no reason."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1e5f048acb484f1d",
+      "findings": [
+        {
+          "text": "Step 3 | harm | medium | 'If breathing is at risk, turn onto the side' ('Если дыханию что-то мешает'). An open chest wound nearly always makes breathing difficult, so a reader will turn an alert, breathless person on the side. The Red Cross chest page says to let a responsive person take a position of comfort, and to use the recovery position for a person who is 'unresponsive and breathing or responsive but not fully awake'. The long text meant the airway, not difficult breathing.",
+          "resolution": "Step 3 no longer turns the person for hard breathing; the condition is now an airway that cannot otherwise stay open."
+        },
+        {
+          "text": "Step 3 | language | medium | EN 'lay an alert person flat'; RU 'уложите человека в сознании' does not say on the back or flat. Red Cross: 'have person lie flat on their back unless they prefer a different position'.",
+          "resolution": "Step 3 Russian now says to lay the person on the back."
+        },
+        {
+          "text": "Step 3 | wording | medium | 'слышно всасывание' is not natural and does not name the wound. The EN 'a sucking sound' does not name it either. Red Cross: '\"Sucking\" sound from the wound with each breath'.",
+          "resolution": "Step 3 Russian now says the wound draws air with a sound."
+        },
+        {
+          "text": "Step 3 | wording | low | 'With shock' / 'При шоке' is used, but no step of this card gives the signs of shock. Red Cross (shock): rapid breathing, pale, gray, cool or moist skin. To make room, remove 'Do not turn them without need', because the last sentence limits movement.",
+          "resolution": "No change. Adding shock signs lengthens the step; the step already lists grey skin and the dispatcher guides the helper."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9fc9edf7c0ced745",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9fc9edf7c0ced745",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | Russian only: \"Берегите себя\" is the everyday farewell \"take care\". Heard once, it does not say to check for danger before approaching. EN says \"Stay safe\"/\"Keep yourself safe\"; source: chest, Emergency Steps (\"Check for scene safety\"/\"Check the scene safety\").",
+          "resolution": "The Russian text of step 1 now says to make sure that nothing threatens the helper."
+        },
+        {
+          "text": "Step 3 | wording | low | Russian only: \"только если он дышит нормально, но иначе дыхательные пути не удержать открытыми\". Heard once, \"но иначе\" can be taken as \"if he does not breathe normally\", so the two joint conditions (normal breathing AND no other way to keep the airway open) are unclear. Source: sja recovery position, Spinal recovery position (\"cannot maintain an open airway\").",
+          "resolution": "The Russian text now says that both conditions apply: normal breathing, and an airway that cannot stay open without the turn."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "84e2c643edd4889d",
+      "findings": [
+        {
+          "text": "Step 3 | language | low | «В сознании» is broader than the English «alert». A person can be responsive without being fully awake. Red Cross chest, lines 165–166, explicitly distinguishes these states. Replace «человека в сознании» with «человека в ясном сознании» and remove «ему» later in the sentence.",
+          "resolution": "The Russian text now says an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "84e2c643edd4889d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "485839dbf6bd3b06",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "485839dbf6bd3b06",
+      "findings": []
     }
   ],
-  "content": "52b26148e39154b0",
+  "content": "485839dbf6bd3b06",
   "decision": null
 }

@@ -76,7 +76,7 @@ The models do not establish distances, time limits or slope angles. Read the cur
 
 ## Snow and water
 
-The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distress-signals`, `emergency-shelter`, `fell-through-ice`, `landslide`, `lightning`, `lost-outdoors`, `person-in-water`, `rip-current`, `river-crossing` and `tsunami`.
+The four examples below stay in the safety gallery. The next section lists the other outdoor examples and explains how to check them.
 
 | Step | What to inspect in the [models](../../Luchina/Features/Visualizations/OutdoorHazardStudies.swift) | Reference |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distr
 
 ## Snow, water and natural hazards
 
-Open **Now → Tools → 3D examples → Snow, water and natural hazards**. The original 13 guides have 100 steps. The expanded group has 112 studies, including 53 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
+Open **Now → Tools → 3D examples → Snow, water and natural hazards**. The group has 123 studies, including 54 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
 
 Read the scope and full step below the player. Pause at a contact and turn the model. Switch conditions without changing the time or the camera. With Reduce Motion, compare the start, middle and end positions. The models show selected conditions only. Water levels, flow speed, slope, travel time and distances have no measurement scale. Check the source and conditions in the full guide before you use a model.
 
@@ -98,16 +98,35 @@ Read the scope and full step below the player. Pause at a contact and turn the m
 | landslide 1–5, 7, 8 | Compare the direction of the debris with the route up the bank. Check the bridge approach, the changes in the stream and the location of the witness. | [USGS](https://www.usgs.gov/programs/landslide-hazards/what-are-signs-landslide-development-what-do-i-do-if-a-landslide-occurs) |
 | lightning 1, 3–6 | Check the available shelter, the high ground, the people near water and metal, the anchor on the open boat and the connections inside a building. | [National Weather Service, outdoors](https://www.weather.gov/safety/lightning-outdoors) and [indoors](https://www.weather.gov/safety/lightning-indoors) |
 | altitude-sickness 2–6 | Compare the vertical interval with the route. Keep the arrival clock separate from the altitude of the next sleep location. The example cannot assess symptoms. | [NHS](https://www.nhs.uk/conditions/altitude-sickness/) |
-| [cold-water](../../Luchina/Features/Visualizations/IceRescueStudies.swift) 1–7 | Check the initial breath, head position, buoyancy, the reach to shore, the life jackets and the supported posture in the water. Compare the two water levels with the same far bank. | [National Weather Service](https://www.weather.gov/safety/coldwater) |
-| fell-through-ice 1–10 | Check the helper’s position and the release of the pole under load. Inspect the forearms at the edge, kick, contact of the trunk and roll. Compare a failed exit. | [Cheshire Fire and Rescue Service](https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/), [Minnesota DNR](https://files.dnr.state.mn.us/education_safety/safety/ice/dangerthinice.pdf) |
-| [person-in-water](../../Luchina/Features/Visualizations/IceRescueRig.swift) 1–5, 7 | Follow the sight line from shore, the free end of the rope, the grip before tension, the approach of another helper and the dry cover. A wait before the lift is only for a person who responds when help is near. | [Cheshire Fire and Rescue Service](https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/) |
+| [cold-water](../../Luchina/Features/Visualizations/IceRescueStudies.swift) 1–7 | Check the initial breath, head position, buoyancy, the reach to shore, the life jackets and the supported posture in the water. Check that the head tilts back during the initial gasp. Compare a reachable exit with one that is out of reach. | [National Weather Service](https://www.weather.gov/safety/coldwater) |
+| fell-through-ice 1–6, ice-self-rescue 1–4 | In the shore view, check that both feet of the caller stay on land when the ice breaks. In the self-rescue view, inspect the forearms, kick, trunk contact and roll. Check flotation if the exit fails. | [Cheshire Fire and Rescue Service](https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/), [Minnesota DNR](https://files.dnr.state.mn.us/education_safety/safety/ice/dangerthinice.pdf) |
+| [person-in-water](../../Luchina/Features/Visualizations/IceRescueRig.swift) 1–5, after-drowning 2 | Follow the sight line, free end of the rope and grip before tension. The float supports the shoulders while the face stays clear. The dry cover applies to a person who responds and breathes normally. | [Cheshire Fire and Rescue Service](https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/) |
 | [river-crossing](../../Luchina/Features/Visualizations/CurrentStudies.swift) 1, 3–9 | Check the downstream obstruction, pack straps, practice on land and low foot travel. Locate the pole, hands and feet at each change of support. Compare drift with a step on the bed. | [New Zealand Department of Conservation](https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/river-crossing-safety/), [Mountain Safety Council](https://www.mountainsafety.org.nz/learn/skills/river-safety) |
 | [rip-current](../../Luchina/Features/Visualizations/RiverRig.swift) 1, 2, 4–6 | Compare the offshore flow with the breakers. Look for contact with the bottom, a raised hand and the witness on land. The drawing cannot identify a safe place to swim. | [National Weather Service](https://www.weather.gov/safety/ripcurrent-surviving), [HM Coastguard](https://hmcoastguard.uk/on-the-beach) |
 | tsunami 1–6, 8 | Compare independent warnings and starting points. Check support during shaking, the inland route, the obstacle, hand contact on floating wood and hazards below water. | [National Weather Service, during](https://www.weather.gov/safety/tsunami-during) and [after](https://www.weather.gov/safety/tsunami-after) |
 | [lost-outdoors](../../Luchina/Features/Visualizations/SignalStudies.swift) 1–6, 8 | Compare the trail distance with the walker at rest. Interrupt the call after the return number. Rotate the map relative to the compass, inspect the drop and compare the reply ranges and return times. | [AdventureSmart](https://www.adventuresmart.ca/the-three-ts/), [Mountaineering Scotland](https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help) |
 | distress-signals 1–7 | Check the report order, the unsent draft and the registration condition. Compare the silent signal sets with the pause. Look at the length of the whole signal, the reported location and the condition for beacon use. | [Mountain Rescue England and Wales](https://www.mountain.rescue.org.uk/safety/) |
 
-Keep these eight steps as text. They cover symptom assessment (altitude-sickness/1), night warnings (landslide/6), a lightning casualty and the wait after thunder (lightning/2, 7), conservation of energy (lost-outdoors/7), the breathing check (person-in-water/6), the cards after an ice rescue (fell-through-ice/11) and alternatives to crossing (river-crossing/2). The app does not start a call, send a message, operate a beacon or use the light or speaker in these studies.
+### Water and ice safety
+
+The 34 water and ice guides have 129 steps. Open any of the 50 studies from the gallery or from the corresponding guide step. The other 79 steps keep the text first. Read the conditions for calling for help, medical care and local hazards in the guide. A model cannot determine symptoms or decide when entry is safe.
+
+The [water models](../../Luchina/Features/Visualizations/WaterSafetyStudies.swift), [flotation studies](../../Luchina/Features/Visualizations/IceRescueStudies.swift) and [river studies](../../Luchina/Features/Visualizations/CurrentStudies.swift) add these checks. Each linked step contains the source and passage for review.
+
+| Step | What to inspect |
+| --- | --- |
+| [self-rescue-water/1](../../Luchina/Resources/Guides/self-rescue-water.json) and [spot-drowning/1](../../Luchina/Resources/Guides/spot-drowning.json) | Compare the face above the water during a back float with the low mouth and downward hand movements of a person in trouble. These are two examples only. |
+| [submerged-person/2](../../Luchina/Resources/Guides/submerged-person.json) and [man-overboard/1](../../Luchina/Resources/Guides/man-overboard.json) | Distinguish the fixed line to the last sighting from a witness pointing at a person who is still visible and moving. |
+| [swept-downstream/1](../../Luchina/Resources/Guides/swept-downstream.json) | Look across the bed. The feet stay high and downstream. Compare this view without a pack with the pack in river-crossing/8. |
+| [river-rescue/1](../../Luchina/Resources/Guides/river-rescue.json) | Compare the [two witnesses](../../Luchina/Features/Visualizations/BackcountryStudies.swift). One calls while the other follows the swimmer with their eyes. Both stay on the bank. |
+| [capsized-boat/2](../../Luchina/Resources/Guides/capsized-boat.json) and [life-jacket/2](../../Luchina/Resources/Guides/life-jacket.json) | Check the hands against the rail as the hull rises. On land, check that the jacket stays below the chin when the helper lifts it. |
+| [sinking-car/1](../../Luchina/Resources/Guides/sinking-car.json) | Pause at the belt buckle. Trace the side glass into the door. The example shows a working window. Read the full first step for the order of exit and help for children. |
+| [ice-safety/1](../../Luchina/Resources/Guides/ice-safety.json) and [drifting-ice/3](../../Luchina/Resources/Guides/drifting-ice.json) | Inspect the thinner section below the snow. Follow the person who signals from the centre of the moving floe. |
+| [pet-in-water/2](../../Luchina/Resources/Guides/pet-in-water.json) and [cut-off-by-tide/2](../../Luchina/Resources/Guides/cut-off-by-tide.json) | The caller stays on shore while the dog is in the water. The person on high ground stays there as the path floods. |
+
+When a guide splits, compare the model, old and new step, scope and conditions. The [coverage check](../../scripts/verify-guide-scenes.py) lists the five transfers to `ice-self-rescue` and `after-drowning` separately. A different model, changed destination step or stale source still fails the comparison.
+
+The app does not start a call, send a message, operate a beacon or use the light or speaker in these studies.
 
 ## Care and home safety
 

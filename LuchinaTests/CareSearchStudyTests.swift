@@ -84,26 +84,16 @@ import Testing
         #expect(last > 2.49)
     }
 
-    @Test(arguments: [true, false])
-    func breathingDoesNotTurnThePersonOrMoveTheLeg(_ side: Bool) {
+    @Test func breathingDoesNotTurnThePersonOrMoveTheLeg() {
         func supports(_ t: Float) -> [V3] {
             // The two thin slate rods on the jacket follow the ribs. Test both shins and soles.
-            parts(.snakeSupport, t, side).filter {
+            parts(.snakeSupport, t).filter {
                 $0.shape == .turned(.shin) || $0.shape == .turned(.outsole)
             }.map(\.center)
         }
         let initial = supports(0)
         #expect(initial.count == 4)
         for i in 1 ... 20 { #expect(supports(Float(i) / 20) == initial) }
-    }
-
-    @Test func inTheSidePositionTheUpperKneeRestsOnTheMat() throws {
-        let model = parts(.snakeSupport, 0.5, true)
-        let knee = try #require(model.first {
-            $0.shape == .ball && $0.tint == .graphite && $0.size.x == 0.208 && $0.center.z > 0
-        })
-        #expect(abs(knee.center.y - knee.size.y / 2) < 0.0001)
-        #expect(abs(simd_distance(knee.center, V3(0, 0.533, -0.181)) - 0.57) < 0.0001)
     }
 
     @Test func theOpenBraceletClearsTheWristBeforeItRises() throws {

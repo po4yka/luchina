@@ -265,8 +265,210 @@
       "date": "2026-12-30",
       "content": "4c9f401133292d5d",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6ca9468ccd8954ac",
+      "findings": [
+        {
+          "text": "Step 1 | first | high | The opening is a long list with no action until the next two sentences. NHS Insect bites and stings, Immediate action required, directs an emergency call for these signs. Put the action in the first sentence. Remove «This may be anaphylaxis» and combine the emergency signs with the call.",
+          "resolution": "Step 1 now gives the action before the list of signs."
+        },
+        {
+          "text": "Step 1 | harm | high | The card instructs injection and positioning before checking the CPR condition. This can delay CPR in a person who has collapsed and is not breathing normally. RCUK, Cardiac arrest and Recovery position, separates cardiac arrest from other care. Move the existing CPR sentence ahead of injection and positioning.",
+          "resolution": "The CPR condition now comes before injection and positioning in step 1."
+        },
+        {
+          "text": "Step 1 | language | high | English says to inject adrenaline without naming the auto-injector. Russian specifies the device. RCUK, Anaphylaxis, specifies an auto-injector into the outer thigh, self-administered or used by a trained person. The English instruction could be understood as permission to use another injectable preparation. Replace the injection clause.",
+          "resolution": "English step 1 now names the adrenaline auto-injector."
+        },
+        {
+          "text": "Step 1 | harm | high | Drowsiness and severe dizziness are absent from the emergency list. Step 2 routes dizziness to an urgent doctor instead. NHS Insect bites and stings, Call 999 if, includes marked confusion, drowsiness or dizziness. A person with a rapidly developing severe reaction could delay an ambulance. Replace «confused, limp or collapsed» with the expanded list.",
+          "resolution": "Step 1 now includes drowsiness and severe dizziness, and step 2 says mild dizziness."
+        },
+        {
+          "text": "Step 1 | harm | high | Sudden mouth swelling, very fast breathing and grey skin or lips are missing throughout this card. NHS Insect bites and stings, Immediate action required, lists them separately. A listener could miss early anaphylaxis. Replace the opening symptom clause, including the redundant separate diagnosis sentence.",
+          "resolution": "Step 1 now includes mouth swelling, very fast breathing and grey skin from the NHS list."
+        },
+        {
+          "text": "Step 1 | wording | medium | Russian «спутанный» cannot naturally describe a person in this context, and «упал» can describe a mechanical fall. NHS Anaphylaxis, Symptoms, refers to confusion and fainting.",
+          "resolution": "The Russian signs in step 1 no longer use an adjective for confusion or a word for an ordinary fall."
+        },
+        {
+          "text": "Step 1 | harm | high | There is no instruction for a person who is unresponsive but breathing normally. The general instruction to lay them down or sit them up can leave their airway unprotected. RCUK, Recovery position, specifies side-lying without trauma. Replace the current positioning sentence and remove «No standing» as a separate sentence.",
+          "resolution": "Step 1 now turns a poorly responding person onto the side and lays down only an alert person."
+        },
+        {
+          "text": "Step 1 | wording | high | «No better after 5 minutes» does not say when to start counting. A frightened listener could count from the sting, symptom onset or emergency call. RCUK, Anaphylaxis, specifies five minutes after administration. Replace the final fragment.",
+          "resolution": "Step 1 now counts the minutes from the injection."
+        },
+        {
+          "text": "Step 2 | language | medium | English says these symptoms mean anaphylaxis. Russian says possible anaphylaxis. RCUK, Anaphylaxis, says to suspect it. The English wording asserts a diagnosis that the source does not establish.",
+          "resolution": "English step 2 now says \"may be anaphylaxis\", which matches Russian and RCUK."
+        },
+        {
+          "text": "Step 2 | error | medium | Both languages require cold and clammy skin together. RCUK, Anaphylaxis, lists cold or clammy skin. The conjunction narrows the recognition condition.",
+          "resolution": "Step 2 now says cold or clammy skin."
+        },
+        {
+          "text": "Step 2 | error | high | «Many stings» and «ужалений много» raise the threshold for urgent assessment. NHS Insect bites and stings, Urgent advice, says more than once. Two stings qualify.",
+          "resolution": "Step 2 now says more than one sting, as the NHS page does."
+        },
+        {
+          "text": "Step 2 | wording | medium | Russian «без этих признаков» can refer only to the immediately preceding digestive symptoms, rather than all emergency signs in steps 1 and 2. NHS Insect bites and stings distinguishes emergency from urgent care. Replace this transition.",
+          "resolution": "Step 2 now says \"with no emergency signs\", which covers both steps."
+        },
+        {
+          "text": "Step 2 | error | medium | The urgent-care list makes abdominal pain with vomiting conditional on occurring later. NHS Insect bites and stings, Urgent advice, gives no timing restriction. The source also specifies a previous serious allergic reaction to an insect bite or sting, not any previous severe reaction. Replace these two list items.",
+          "resolution": "Step 2 now lists belly pain with vomiting without a time limit and an earlier severe allergy to a sting."
+        },
+        {
+          "text": "Step 2 | wording | low | «Always show a baby under 1 year to a doctor» is unnatural English. Russian «младенца младше» is repetitive. NHS Insect bites and stings, Non-urgent advice, specifies assessment of a child under one year.",
+          "resolution": "The sentence about the baby in step 2 is rewritten in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6ca9468ccd8954ac",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English says 'Inject adrenaline' without the device; Russian says 'автоинъектором'. NHS: 'Use an adrenaline auto-injector'; RCUK: 'via autoinjector into the outer thigh'.",
+          "resolution": "Step 1 now names the auto-injector in English."
+        },
+        {
+          "text": "Step 1 | harm | medium | Drowsiness and severe dizziness are not in the emergency list, and step 2 sends dizziness to a doctor. NHS insect bites, Call 999 if: 'you or a child feel very confused, drowsy or dizzy'. A person who is very drowsy or dizzy after a sting can miss anaphylaxis. To make room, remove 'No standing' only if the card button stays; otherwise accept two more words.",
+          "resolution": "Drowsiness and severe dizziness are in step 1."
+        },
+        {
+          "text": "Step 2 | language | medium | English 'means anaphylaxis' is a certain diagnosis; Russian says 'это возможная анафилаксия'. RCUK: 'Suspect anaphylaxis if someone has ...'.",
+          "resolution": "English step 2 now says \"may be anaphylaxis\"."
+        },
+        {
+          "text": "Step 2 | error | medium | Changed limit: 'many stings' / 'ужалений много'. NHS urgent advice: 'you were stung more than once'. Two or three stings no longer lead to advice.",
+          "resolution": "Step 2 now says more than one sting."
+        },
+        {
+          "text": "Step 2 | wording | medium | Two routes sound the same: 'faintness' is anaphylaxis (adrenaline, ambulance), but 'dizziness' in the next sentence is a doctor visit; 'sudden belly pain, vomiting' and 'later belly pain with vomiting' also differ by one word. NHS uses 'very ... dizzy' for 999 and 'dizzy or lightheaded' for urgent advice. Uncertain how often this misleads.",
+          "resolution": "Step 2 now says mild dizziness, and step 1 says severe dizziness."
+        },
+        {
+          "text": "Step 2 | language | low | Russian 'была тяжёлая реакция' does not say that it was in the past, after an earlier sting. NHS: 'you've had a serious allergic reaction to an insect bite or sting before'. It can be heard as a severe reaction now, which needs an ambulance.",
+          "resolution": "Step 2 now says that the severe allergy was earlier."
+        },
+        {
+          "text": "Step 3 | wording | low | 'Краем карты' can be heard as a map or playing card. NHS: 'the edge of a bank card'.",
+          "resolution": "Step 3 Russian now says the edge of a bank card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "98d3c01e6094f690",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The ambulance call is inside the 'otherwise' branch. Someone who starts CPR is never told to call for help anywhere on this card. This can delay emergency treatment. RCUK, Cardiac arrest, line 54, says to call 999 and follow CPR instructions. Russian also loses 'suspected' before anaphylaxis. Replace the first two sentences together and remove 'Внезапные признаки' before the symptom list if space is needed.",
+          "resolution": "Step 1 now puts the ambulance call in the branch for CPR too."
+        },
+        {
+          "text": "Step 1 | error | high | Russian 'Слабо реагирует — на бок' drops the normal-breathing condition present in English. Both versions omit the trauma exclusion. RCUK, Recovery position, lines 63–64, explicitly prohibits this position with agonal breathing or trauma. Russian also allows sitting up anyone who is conscious, including someone responding poorly. Replace the two positioning sentences together.",
+          "resolution": "Step 1 now gives the conditions for the side position: normal breathing and no injury."
+        },
+        {
+          "text": "Step 1 | language | medium | English says 'very fast breathing'. Russian says 'частое дыхание', which lowers the threshold for an emergency injection. NHS Insect bites and stings, line 107, says 'breathing very fast or struggling to breathe'. Remove 'сразу' before 'введите' only if necessary for space.",
+          "resolution": "The Russian text of step 1 now says very fast breathing."
+        },
+        {
+          "text": "Step 1 | language | high | English requires a second injection if signs persist. Russian requires no improvement, so someone with partial improvement but continuing breathing difficulty could miss the second dose. NHS Anaphylaxis, line 36, uses the improvement criterion, while RCUK, Anaphylaxis, line 83, uses persistence. The English and long versions follow RCUK. Replace the entire final sentence.",
+          "resolution": "The Russian text of step 1 now says to use the second injector if the signs remain."
+        },
+        {
+          "text": "Step 2 | error | medium | Both languages restrict the previous severe allergic reaction to a sting. NHS Insect bites and stings, line 102, includes a previous serious reaction to an insect bite or sting. The card explicitly covers bites too. Replace the existing history phrase.",
+          "resolution": "Step 2 now names an earlier severe reaction to a bite or a sting."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "98d3c01e6094f690",
+      "findings": [
+        {
+          "text": "Step 1 | harm | medium | In the branch for no response and no normal breathing, the card says only 'start CPR'. The call for an ambulance is after 'Otherwise' / 'Иначе', so it belongs only to the anaphylaxis branch. No other step of the card tells the helper to call for a person in cardiac arrest. Harm: CPR without an ambulance on the way. Source rcuk (Cardiac arrest): 'If you suspect a cardiac arrest, call 999 and follow the call handler's instructions'. The Russian fix adds two words; remove 'Внезапные' before 'признаки' to compensate in part.",
+          "resolution": "Step 1 now puts the ambulance call in the branch for CPR too."
+        },
+        {
+          "text": "Step 1 | language | low | English says to use the second injector 'if signs remain' 5 minutes after the injection. Russian says 'без улучшения' (without improvement), so with partial improvement the Russian listener would not give the second dose. Source rcuk (Anaphylaxis): 'If symptoms persist five minutes after administration, give a second dose of adrenaline'. NHS says 'have not improved', but the other cards of this set use 'признаки остались' in Russian.",
+          "resolution": "The Russian text of step 1 now says to use the second injector if the signs remain."
+        },
+        {
+          "text": "Step 2 | wording | low | Uncertain. Belly pain and vomiting are in both lists of this step: first as possible anaphylaxis (do step one), then as a reason to see a doctor urgently. Only the word 'sudden' separates them, and a listener who hears the step once may choose the slower action. Sources: rcuk (Anaphylaxis) lists 'Abdominal pain, vomiting, or diarrhoea'; NHS insect bites (Urgent advice) lists 'you have tummy pain and are being sick'. Possible fix without more words: remove 'belly pain with vomiting' / 'болит живот с рвотой' from the second list, because the first list gives the safer action.",
+          "resolution": "Step 2 now says that the second list applies only if none of the signs came on suddenly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1065c8ddfb9b24d2",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The injection instruction immediately follows the CPR instruction without excluding cardiac arrest. A lone rescuer could interrupt CPR to give adrenaline. No other step on this card resolves this. RCUK, Cardiac arrest, says to continue CPR until the stated stopping conditions. The previous text explicitly excluded this interruption. Replace the injection sentence and shorten the opening to 'No response and no normal breathing?' to make room.",
+          "resolution": "Step 1 now says otherwise before the injection and not to stop CPR for it."
+        },
+        {
+          "text": "Step 1 | language | high | English explicitly includes a person who does not respond at all but breathes normally. Russian says only «реагирует плохо», leaving the completely unresponsive person without a positioning instruction. RCUK, Recovery position, lines 63–64, covers decreased responsiveness without CPR criteria or trauma. Shorten «Не давайте вставать» to «Не вставать» to make room.",
+          "resolution": "Step 1 now sends the reader to the card about a severe allergic reaction, which has the positions."
+        },
+        {
+          "text": "Step 2 | wording | medium | The English condition 'If none of these signs came on suddenly' can refer only to the abdominal and circulatory signs in the preceding sentence. Someone with sudden throat swelling but none of those signs could follow the urgent-doctor branch instead of calling an ambulance. NHS Insect bites and stings, lines 105–112, requires emergency help for sudden throat swelling. Replace the condition with the shorter explicit distinction.",
+          "resolution": "Step 2 now says if there are no signs of anaphylaxis."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1065c8ddfb9b24d2",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English says 'If they respond poorly or not at all, but breathe normally ... turn them onto the side'. Russian says only 'Если реагирует плохо' (responds poorly) and drops 'not at all'. A Russian listener gets no instruction for a person who does not respond but breathes normally: the CPR sentence does not apply and the side position is given only for a weak response. No other step of this card says it. Source: Resuscitation Council UK first aid guidelines, Recovery position: 'Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position'.",
+          "resolution": "Step 1 now sends the reader to the card about a severe allergic reaction, which has the position for this person in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "09b19d4792a3bdb8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "09b19d4792a3bdb8",
+      "findings": []
     }
   ],
-  "content": "4c9f401133292d5d",
+  "content": "09b19d4792a3bdb8",
   "decision": null
 }

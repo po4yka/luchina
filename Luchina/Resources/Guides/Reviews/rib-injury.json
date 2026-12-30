@@ -232,8 +232,152 @@
       "date": "2026-12-30",
       "content": "f1b0de4f85b61ff5",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a1c0b046c1b58119",
+      "findings": [
+        {
+          "text": "Step 1 | language | high | English separates worsening chest pain from any belly or shoulder pain. Russian «усиливающейся боли в груди, животе или плече» applies worsening to all three. A person with new, steady abdominal or shoulder pain may miss an emergency caused by internal injury. NHS, Immediate action required, lists worsening chest pain and pain in the tummy or shoulder independently and mentions possible lung, liver or spleen damage. Replace this part of the list.",
+          "resolution": "Russian step 1 now states worsening chest pain separately from belly or shoulder pain (NHS)."
+        },
+        {
+          "text": "Step 1 | wording | high | The long emergency list precedes CPR, and «reduced response» or «слабой реакции» does not clearly include no response. No other step explicitly tells the listener to call for an unresponsive person. The listener may delay the call and CPR while checking the entire list. RCUK, Structured first aid assessment and Cardiac arrest, prioritises responsiveness and calling for help. Move the existing CPR instruction immediately after safety and combine it with the response criterion. Remove «reduced response» from the later list.",
+          "resolution": "Step 1 now starts with safety, then call and CPR for no response, before the list."
+        },
+        {
+          "text": "Step 1 | language | medium | English says breathing problems. Russian «одышка» can be understood more narrowly than difficulty breathing. Russian also adds «тяжёлой травме» alongside a serious accident, while English mentions only a serious accident. Red Cross, Chest Injury, Emergency Steps, uses «Trouble breathing». NHS lists a serious accident. The supplied long step includes serious trauma in both languages.",
+          "resolution": "Russian step 1 now says trouble breathing."
+        },
+        {
+          "text": "Step 1 | wording | medium | «Сильной боли или синяках» can mean any bruise. «Давите только на кровоточащее» does not specify the bleeding points and can lead someone to press across an open chest wound. Red Cross lists severe pain or bruising. RCUK, Open chest wounds, says to leave the opening exposed and control localised bleeding with direct pressure. Replace the two phrases, shortening the colour list if necessary.",
+          "resolution": "Russian step 1 now says to press only on bleeding places. Severe pain or bruising stays as the English and NHS list has it."
+        },
+        {
+          "text": "Step 2 | error | high | The side-turn instruction loses the normal-breathing condition. A person gasping or in cardiac arrest could be turned onto their side instead of receiving CPR, despite the correct CPR instruction on step 1. RCUK, Recovery position, excludes agonal breathing and routine positioning after trauma. SJA, Spinal recovery position, describes an airway exception. Restore normal breathing explicitly. Replace «for example from vomit» if space is needed.",
+          "resolution": "Step 2 now allows the side turn only with normal breathing."
+        },
+        {
+          "text": "Step 2 | language | medium | English allows another position for breathing or comfort. Russian «если так не хуже дышать» omits comfort, uses an awkward negative and does not specify lying on the back. «Иначе» is also unclear after several movement conditions. Red Cross, Chest Injury, General Care, says to lie on the back unless another position is preferable for comfort and breathing. Replace the existing shock sentence.",
+          "resolution": "Step 2 now names the condition and lying on the back, with comfort and breathing (Red Cross)."
+        },
+        {
+          "text": "Step 2 | wording | low | «Защитить дыхание» and «ради ... дыхания» are imprecise. The intended action is to maintain an open airway. RCUK, Cervical spinal motion restriction, explicitly prioritises opening the airway. Replace the movement sentence.",
+          "resolution": "Step 2 now says airway instead of protecting breathing."
+        },
+        {
+          "text": "Step 3 | wording | low | «При ... жаре, холоде или ознобе» can sound like exposure to hot or cold weather. NHS, Urgent advice, means feeling hot, cold or shivery. «Если боль не стихает за несколько недель» is also less natural than stating that it has not improved. Replace the final sentence.",
+          "resolution": "Russian step 3 now says feeling hot, cold or shivery (NHS)."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a1c0b046c1b58119",
+      "findings": [
+        {
+          "text": "Step 1 | error | high | Russian 'усиливающейся боли в груди, животе или плече' puts the condition 'getting worse' on belly and shoulder pain. NHS, Call 999: 'the chest pain is getting worse' and, separately, 'you have pain in your tummy or shoulder' ('a broken rib has damaged something else, like your lung, liver or spleen'). English is correct. A Russian reader with steady belly or shoulder pain can miss internal bleeding.",
+          "resolution": "Russian step 1 no longer applies 'worsening' to belly or shoulder pain."
+        },
+        {
+          "text": "Step 1 | wording | low | 'Worse chest pain' is not clear: worse than what? NHS: 'the chest pain is getting worse'.",
+          "resolution": "English step 1 now says chest pain that gets worse."
+        },
+        {
+          "text": "Step 2 | wording | medium | 'Иначе при шоке уложите человека' is not clear: 'иначе' can mean 'if you do not do this'. The condition is 'no head, neck or back injury'. A wrong reading moves a person with a spinal injury. To make room, remove 'не поите и' and write 'ничего не давайте внутрь'.",
+          "resolution": "Step 2 now says that the lying position applies only if there is no such injury."
+        },
+        {
+          "text": "Step 2 | language | low | English 'with head, neck and body aligned' and 'easier for breathing or comfort'; Russian drops the neck and comfort. Red Cross: 'unless they prefer a different position for comfort and breathing'.",
+          "resolution": "Russian step 2 now includes the neck and comfort."
+        },
+        {
+          "text": "Step 3 | wording | low | 'При ... жаре, холоде или ознобе' sounds like hot or cold weather. NHS: 'feel hot, cold or shivery'.",
+          "resolution": "Russian step 3 now says feeling hot, cold or shivery, not weather."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dfdd5ba9d3875e33",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The explicit call for an unresponsive person now requires abnormal breathing. The later phrase “weak response” does not clearly include no response at all. Step 2 only says to monitor. An unconscious person breathing normally could be left without emergency help. The Red Cross, Shock, lists “Unresponsive to confused, restless or irritable” as requiring immediate emergency treatment. Replace the opening CPR instruction and remove “weak response” from the later list.",
+          "resolution": "Step 1 now names no response as a reason to call."
+        },
+        {
+          "text": "Step 1 | language | low | Russian “сильная боль или синяки” makes any bruise an ambulance criterion. The Red Cross, Chest Injury, says “Severe pain or bruising”. The intended scope of “severe” in English is uncertain, but the previous Russian text explicitly specified severe bruising. NHS, Broken or bruised ribs, lists ordinary bruising as a common symptom. Remove the later “реакция слабая” as proposed above to make room.",
+          "resolution": "Step 1 now says severe pain and large bruises in both languages."
+        },
+        {
+          "text": "Step 2 | language | medium | English permits a different position if it is more comfortable OR makes breathing easier. Russian “как удобнее и легче дышать” requires both. It also substitutes consciousness for alertness. The Red Cross, Chest Injury, permits a position of comfort for a responsive person, and Shock identifies decreased alertness as an airway risk. Replace the existing positioning sentence.",
+          "resolution": "The Russian text of step 2 now says an alert person, and more comfortable or easier to breathe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dfdd5ba9d3875e33",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8b2949c823cd0f0a",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | The Russian list ends “реакции нет или она слабая, шок, после тяжёлой аварии или травмы”. Heard once, this can sound like shock after a serious accident is a single condition. Either alone requires emergency help. Red Cross, Chest Injury, lines 141–145, lists shock independently. NHS, Broken or bruised ribs, lines 40–42, lists a serious accident independently. Replace the end of the list starting at “реакции нет”.",
+          "resolution": "The Russian text of step 1 now names shock, a major accident and a serious injury separately."
+        },
+        {
+          "text": "Step 2 | language | medium | English says to turn when necessary to keep the airway open. Russian says “ради открытия дыхательных путей”, which can suggest waiting until the airway is already blocked. Red Cross, Shock, line 145, includes the risk of obstruction from active vomiting. Replace the second sentence.",
+          "resolution": "The Russian text of step 2 now says if the airway cannot otherwise stay open."
+        },
+        {
+          "text": "Step 2 | error | medium | “Give nothing by mouth” is unconditional in both languages, so it also applies to the minor closed injury in step 3. Red Cross, Shock, lines 141–147, gives this restriction for shock. The previous card explicitly limited it to possible shock. Replace the final two sentences and shorten “Protect from heat and cold” to make room.",
+          "resolution": "Step 2 now limits the rule on food and drink to possible shock."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8b2949c823cd0f0a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b4b2785795aa719c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b4b2785795aa719c",
+      "findings": []
     }
   ],
-  "content": "f1b0de4f85b61ff5",
+  "content": "b4b2785795aa719c",
   "decision": null
 }

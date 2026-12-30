@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "animal-bite",
-  "version": 3,
+  "version": 4,
   "urgency": "soon",
   "medical": true,
   "symbol": "dog.fill",
@@ -106,6 +106,33 @@
       "published": "2025-04-28",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "eye-injuries": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "eyepro": {
+      "title": "Eye emergencies",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000054.htm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {
@@ -161,8 +188,8 @@
   "steps": [
     {
       "text": {
-        "en": "Move to safety. If unresponsive and not breathing normally call and start CPR. Call an ambulance for no response, shock signs such as cold clammy skin or confusion, severe or uncontrolled bleeding, an open chest wound, a wound near a suspected fracture or loss of a body part. Leave chest openings clear. Press firmly on bleeding points, around any object or fracture. Keep pressing until bleeding stops or help takes over. Monitor response and breathing. Never remove objects. For life-threatening limb bleeding despite pressure use a tourniquet immediately if trained or dispatcher-directed. Seek immediate medical care for possible rabies exposure, including mammal bites or scratches abroad or direct bat contact. Immediately flush saliva from eyes, nose or mouth with plenty of water. Support suspected fractures without moving them. If the person is alert with shock and no suspected head or spine injury, help them lie flat if safe unless another position helps breathing or comfort. For shock prevent chilling or overheating and give nothing by mouth. With normal breathing turn onto the side only for airway protection, keeping the spine aligned.",
-        "ru": "Отойдите в безопасное место. Если нет реакции и нормального дыхания, вызовите помощь и начните СЛР. При отсутствии реакции, признаках шока, таких как холодная липкая кожа или спутанность, сильном или неостанавливающемся кровотечении, открытой ране груди, ране у возможного перелома или отрыве части тела вызовите скорую. Оставьте отверстия в груди открытыми. Сильно прижимайте кровоточащие участки, обходя предметы и переломы. Давите до остановки крови или передачи помощи другому человеку. Следите за реакцией и дыханием. Предметы не вынимайте. Если давление не останавливает опасное для жизни кровотечение из конечности, сразу примените жгут, если обучены или по указанию диспетчера. При риске бешенства, в том числе укусе или царапине млекопитающего за границей или прямом контакте с летучей мышью, немедленно обратитесь за медицинской помощью. Сразу смойте слюну с глаз, носа или рта большим количеством воды. Поддерживайте возможный перелом без движения. При шоке без подозрения на травму головы или позвоночника помогите пострадавшему в ясном сознании лечь ровно, если безопасно. Помогите принять другую позу, если так легче дышать или удобнее. При шоке берегите от холода и жары, ничего не давайте через рот. При нормальном дыхании поворачивайте на бок только для защиты дыхательных путей, удерживая позвоночник ровно."
+        "en": "Move to safety. Do not press on an eye or an open belly wound. Press other bleeding points firmly, around any object or fracture, and keep pressing. Leave the opening of a chest wound clear. Do not remove objects. Call an ambulance for no response, cold clammy skin or confusion, severe bleeding, an open chest or belly wound, a wound near a fracture or a torn-off part. If the person does not respond and does not breathe normally, start CPR.",
+        "ru": "Отойдите в безопасное место. Не давите на глаз и открытую рану живота. Другие кровоточащие места сильно прижимайте, обходя предметы и переломы, и не отпускайте. Отверстие в груди не закрывайте. Предметы не вынимайте. Вызовите скорую, если нет реакции, холодная липкая кожа или спутанность сознания, сильное кровотечение, открытая рана груди или живота, рана у перелома или отрыв части тела. Если человек не реагирует и не дышит нормально, начните СЛР."
       },
       "support": [
         {
@@ -228,6 +255,18 @@
         {
           "source": "sjabone",
           "passage": "Support the injury"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Giving care for protruding abdominal organs"
+        },
+        {
+          "source": "eye-injuries",
+          "passage": "Immediate action and what not to do"
+        },
+        {
+          "source": "eyepro",
+          "passage": "First aid for eye injuries"
         }
       ],
       "shortcuts": [
@@ -270,8 +309,8 @@
     },
     {
       "text": {
-        "en": "For a deep or large bite, serious face or palm cut, impaired movement, numbness, stuck object, open fracture or continued bleeding get emergency care. Do not drive. Never remove an object. For life-threatening limb bleeding despite pressure, if trained or dispatcher-directed place a tourniquet {above-min}–{above-max} cm above the wound, above any object and off joints. Tighten immediately until bleeding stops while maintaining pressure around fractures or objects. Record time. Never loosen. If needed add a second above the first. Once severe bleeding stops secure a pressure dressing on a simple wound. For an object or fracture secure padding around it without pressing on it. Leave chest openings clear. On limbs without a tourniquet check colour, warmth and feeling beyond the wound before and after securing the dressing and watch for rebleeding. If circulation worsens loosen only the ordinary bandage slightly. Never loosen a tourniquet. Recheck circulation beyond an ordinary bandage every {check} minutes. If bleeding resumes remove the outer bandage only. Press on the first dressing, around any object or fracture. Never loosen a tourniquet.",
-        "ru": "При глубоком или большом укусе, серьёзном порезе лица или ладони, трудности движения, онемении, застрявшем предмете, открытом переломе или продолжающемся кровотечении нужна экстренная помощь. Не садитесь за руль. Предмет не вынимайте. При неостановимом давлением опасном для жизни кровотечении из конечности, если обучены или по указанию диспетчера, наложите жгут на {above-min}–{above-max} см выше раны, выше предмета, вне сустава. Сразу затяните жгут до остановки крови, продолжая давить вокруг перелома или предмета. Запишите время. Не ослабляйте. При необходимости добавьте второй выше первого. После остановки сильного кровотечения на простую рану наложите давящую повязку. Вокруг предмета или перелома закрепите салфетки, не давя на него. Оставьте отверстия в груди открытыми. На конечности без жгута до и после закрепления повязки проверьте цвет, тепло и чувствительность в сторону кисти или стопы и следите за повторным кровотечением. При ухудшении кровообращения слегка ослабьте только обычную повязку. Жгут не ослабляйте. При обычной повязке проверяйте кровообращение за ней каждые {check} минут. Если кровь снова пошла, снимите только наружный бинт. Давите на первую салфетку, обходя предметы и переломы. Жгут не ослабляйте."
+        "en": "Get emergency care for a scratch or cut on the eyeball, a deep or large bite, a serious face or palm cut, numbness, trouble moving, a stuck object, an open fracture or bleeding that continues. Do not drive. When severe bleeding stops, put on a pressure dressing, but not over an eye, an object, a fracture or an open chest or belly wound. Every {check} minutes check colour, warmth and feeling beyond the dressing, for example in the hand or foot. If they get worse, loosen the dressing slightly.",
+        "ru": "Нужна экстренная помощь при царапине или порезе глазного яблока, глубоком или большом укусе, серьёзном порезе лица или ладони, онемении, трудности движения, застрявшем предмете, открытом переломе или если кровь не останавливается. Не садитесь за руль. Когда сильное кровотечение остановится, наложите давящую повязку, но не на глаз, предмет, перелом или открытую рану груди или живота. Каждые {check} минут проверяйте цвет, тепло и чувствительность ниже повязки, например кисти или стопы. Если они ухудшаются, слегка ослабьте повязку."
       },
       "support": [
         {
@@ -325,13 +364,21 @@
         {
           "source": "bleed",
           "passage": "Embedded object"
+        },
+        {
+          "source": "eyepro",
+          "passage": "When to Contact a Medical Professional"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
         }
       ]
     },
     {
       "text": {
-        "en": "Only for a torn-off part. Call an ambulance. Do not drive. Press firmly around any fracture or object. Control severe bleeding first. Then wrap a torn-off part in a clean damp cloth and put it in a clean watertight bag, and that bag into a bag with ice or ice water. The part must not touch ice or freeze. Take it to hospital with the person. Label the bag with the patient’s name and storage time. Send the part to the same hospital as the patient.",
-        "ru": "Только при отрыве части тела. Вызовите скорую. Не садитесь за руль. Сильно прижимайте ткани вокруг перелома или предмета. Сначала остановите сильное кровотечение. Затем оторванную часть тела заверните в чистую влажную ткань, положите в чистый непромокаемый пакет, а его — в пакет со льдом или ледяной водой. Часть не должна касаться льда или замёрзнуть. Везите её вместе с пострадавшим. Укажите на пакете имя пострадавшего и время упаковки. Отправьте отделившуюся часть в ту же больницу, что и пострадавшего."
+        "en": "Only for a torn-off part. Call an ambulance and stop severe bleeding first. Wrap the part in a clean damp cloth and put it in a watertight bag. Put that bag into a bag with ice or ice water. The part must not touch ice or freeze. Label the bag with the person's name and the time when you packed the part. Send it to the same hospital as the person.",
+        "ru": "Только при отрыве части тела. Вызовите скорую и сначала остановите сильное кровотечение. Оторванную часть заверните в чистую влажную ткань и положите в непромокаемый пакет, а его — в пакет со льдом или ледяной водой. Оторванная часть не должна касаться льда и замерзать. Напишите на пакете имя пострадавшего и время упаковки. Отправьте в ту же больницу, что и пострадавшего."
       },
       "support": [
         {
@@ -358,8 +405,8 @@
     },
     {
       "text": {
-        "en": "For skin wounds only. Leave chest openings uncovered and undisturbed. Get help immediately for possible rabies exposure. For suspected open fracture cover with a sterile dressing or clean cloth, keep still and have emergency staff clean the wound. For other skin wounds arrange help while washing. As soon as bleeding is controlled, wash these other wounds, even deep ones, with soap and plenty of water for at least {wash} minutes if rabies is possible. Never delay emergency care or disturb a dressing or tourniquet controlling bleeding. For other scratches and bites, including human bites, wash with soap and warm water. The timer is for rabies exposure only.",
-        "ru": "Только для кожных ран. Не закрывайте и не трогайте открытые раны груди. При риске бешенства немедленно обратитесь за помощью. При подозрении на открытый перелом накройте рану стерильной салфеткой или чистой тканью, обеспечьте неподвижность и оставьте обработку медикам. При других кожных ранах организуйте помощь одновременно с промыванием. После остановки кровотечения как можно скорее промойте такие раны, даже глубокие, водой с мылом в большом количестве не менее {wash} минут при риске бешенства. Не задерживайте экстренную помощь и не трогайте повязку или жгут, останавливающие кровь. При других царапинах и укусах, включая укус человека, рану промойте тёплой водой с мылом. Таймер только для риска бешенства."
+        "en": "Do not wash an open fracture or an open chest or belly wound. Leave a tourniquet or a dressing that controls bleeding in place. If rabies is possible, even after a small scratch, get medical help at once. While you arrange it and when bleeding is controlled, wash other skin wounds, even deep ones, with soap and water for at least {wash} minutes. The timer is only for this. Cover an open fracture with a clean cloth. Without rabies risk, wash bites with warm water and soap.",
+        "ru": "Открытый перелом и открытую рану груди или живота не мойте. Жгут и повязку, которая останавливает кровь, не трогайте. При риске бешенства сразу обратитесь за помощью, даже с маленькой царапиной. Одновременно, когда кровь остановлена, промывайте другие кожные раны, даже глубокие, водой с мылом не менее {wash} минут. Таймер только для этого. Открытый перелом накройте чистой тканью. Без риска бешенства промойте укус тёплой водой с мылом."
       },
       "support": [
         {
@@ -415,8 +462,8 @@
     },
     {
       "text": {
-        "en": "If saliva reaches eyes, nose or mouth flush immediately with plenty of water. Get immediate medical help for possible rabies, even after vaccination. Examples include a mammal biting, scratching or nibbling bare skin, saliva on broken skin, eyes, nose or mouth and direct bat contact. This includes bites, scratches and such licks abroad. Do not wait to travel home. For suspected open fracture cover with a sterile dressing or clean cloth, keep still and have emergency staff clean the wound. For other skin wounds arrange help while completing at least {wash} minutes of washing with soap and plenty of water. Never delay emergency care or disturb bleeding control. After washing a skin wound gently pat dry and cover with a clean dressing.",
-        "ru": "Если слюна попала в глаза, нос или рот, сразу промойте большим количеством воды. При риске бешенства сразу обратитесь за медицинской помощью, даже после вакцинации. Опасны укусы, царапины и покусывание открытой кожи млекопитающими, попадание слюны на повреждённую кожу, в глаза, нос или рот и прямой контакт с летучей мышью. Это касается и укусов, царапин и облизывания этих участков за границей. Не ждите возвращения домой. При подозрении на открытый перелом накройте рану стерильной салфеткой или чистой тканью, обеспечьте неподвижность и оставьте обработку медикам. При других кожных ранах организуйте помощь одновременно с промыванием водой с мылом в большом количестве. Промывайте в общей сложности не менее {wash} минут. Не задерживайте экстренную помощь и не нарушайте остановку кровотечения. Промытую кожную рану осторожно промокните и закройте чистой повязкой."
+        "en": "Get medical help at once, even after vaccination, if a mammal bit or scratched you or nibbled your bare skin, saliva touched broken skin, eyes, nose or mouth, or a bat touched you. Abroad, do not wait to get home. While you arrange help, flush saliva from eyes, nose or mouth with plenty of water. When bleeding stops, wash a skin wound with soap and water for at least {wash} minutes, then cover it. Do not wash an open fracture or an open chest or belly wound, and leave the chest wound uncovered.",
+        "ru": "Сразу обратитесь за помощью, даже после прививки, если млекопитающее укусило или поцарапало вас либо покусывало открытую кожу, слюна попала на повреждённую кожу, в глаза, нос или рот или вас коснулась летучая мышь. За границей не ждите возвращения домой. Одновременно смойте слюну из глаз, носа или рта большим количеством воды. После остановки крови мойте кожную рану водой с мылом не менее {wash} минут, затем накройте. Открытый перелом и открытую рану груди или живота не мойте, рану груди не накрывайте."
       },
       "support": [
         {
@@ -471,8 +518,8 @@
     },
     {
       "text": {
-        "en": "Numbness, trouble moving, serious face or palm cut, large or deep wound, severe bleeding, a stuck object or part torn off? Call an ambulance. For a minor human bite wash with warm water and soap, pat dry and cover with a clean dressing. Get urgent help for any human bite, a bite on a hand, foot, face or head, or suspected teeth, hair or dirt in the wound. Seek urgent advice if no tetanus vaccination within {tetanus} years or unsure. Saliva makes this a dirty wound. In the US even after a full series a booster is due at {dirty} years or more since the last shot. Ask a clinician now if the series is incomplete or uncertain. Also seek urgent advice after a wild or stray bite or for any bite if you have HIV or severe immune deficiency.",
-        "ru": "Онемение, трудность движения, серьёзный порез лица или ладони, большая или глубокая рана, сильное кровотечение, застрявший предмет или отрыв части тела? Вызовите скорую. Небольшую рану от укуса человека промойте тёплой водой с мылом, промокните и закройте чистой повязкой. Срочно обратитесь за помощью при любом укусе человека, укусе кисти, стопы, лица или головы либо подозрении, что в ране остались зубы, волосы или грязь. Если за {tetanus} лет не было прививки от столбняка или вы не уверены, срочно обратитесь к врачу. Слюна загрязняет рану. В США даже после полного курса нужна повторная прививка, если с последней прививки прошло {dirty} лет или больше. При неполном или неизвестном курсе сразу обратитесь к врачу. Также срочно обратитесь к врачу после укуса дикого или бездомного животного либо при любом укусе, если у вас ВИЧ или тяжёлый иммунодефицит."
+        "en": "Deep or large wound, numbness, severe bleeding or a stuck object? Call an ambulance. Wash a minor human bite with warm water and soap, cover it and get urgent help. Also get urgent help after a wild or stray animal bite, or a bite on a hand, foot, face or head. Also if dirt, hair or teeth may be in the wound, the bitten person has HIV or severe immune deficiency, the last tetanus shot was {tetanus} or more years ago (US: {dirty} years), or vaccination is incomplete or unknown.",
+        "ru": "Глубокая или большая рана, онемение, сильное кровотечение или застрявший предмет? Вызовите скорую. Небольшой укус человека промойте тёплой водой с мылом, накройте и срочно обратитесь к врачу. Срочно к врачу и если укусило дикое или бездомное животное, укус на кисти, стопе, лице или голове, в ране могли остаться грязь, волосы или зубы, у пострадавшего ВИЧ или тяжёлый иммунодефицит, прививке от столбняка {tetanus} лет и больше (в США {dirty} лет) либо курс неполный или неизвестен."
       },
       "support": [
         {
@@ -504,7 +551,7 @@
     {
       "text": {
         "en": "At any time, get help urgently if the bite is hot or swollen (pain, redness or darker skin may also occur), smells bad or leaks fluid, or if you have a high temperature or feel hot, cold or shivery.",
-        "ru": "В любое время срочно обращайтесь к врачу, если место укуса горячее или опухло (возможны также боль, покраснение или потемнение кожи), плохо пахнет или сочится, а также если у вас высокая температура, вам жарко, холодно или знобит."
+        "ru": "В любое время срочно обращайтесь к врачу, если место укуса горячее или опухло (возможны также боль, покраснение или потемнение кожи), плохо пахнет или сочится, а также если у вас высокая температура, вам жарко, холодно или вас знобит."
       },
       "support": [
         {
@@ -527,8 +574,8 @@
     },
     {
       "text": {
-        "en": "Only for life-threatening limb bleeding despite pressure. Press around any fracture or object. Never remove it. Use a tourniquet only if trained or under dispatcher direction. Call an ambulance if you have not. Keep up the pressure until a tourniquet is ready. Only if pressure fails to stop life-threatening limb bleeding, put a tourniquet around the limb {above-min}–{above-max} cm above the wound, above any stuck object and off joints. Tighten until bleeding stops. Record the time. Never release it. Without a tourniquet keep pressing until bleeding stops or help takes over. If bleeding continues with one in place a second may be needed above it. Once severe bleeding stops secure a pressure dressing on a simple wound. For an object or fracture secure padding around it without pressing on it. Leave chest openings clear. On limbs without a tourniquet check colour, warmth and feeling beyond the wound before and after securing the dressing and watch for fresh bleeding. If circulation worsens loosen only the ordinary bandage slightly. Never loosen a tourniquet. Recheck circulation beyond an ordinary bandage every {check} minutes. If bleeding resumes remove the outer bandage only. Press on the first dressing, around any object or fracture. Never loosen a tourniquet.",
-        "ru": "Только если давление не останавливает опасное для жизни кровотечение из конечности. Давите вокруг перелома или предмета. Не вынимайте его. Жгут применяйте, только если обучены или по указанию диспетчера. Вызовите скорую, если ещё не вызвали. Продолжайте прижимать, пока жгут не будет готов. Только если давление не останавливает опасное для жизни кровотечение из конечности, наложите жгут вокруг неё на {above-min}–{above-max} см выше раны, выше застрявшего предмета и вне сустава. Затяните до остановки крови. Запишите время. Не ослабляйте жгут. Если жгута нет, продолжайте давить до остановки крови или передачи помощи другому человеку. Если кровь не остановилась, может понадобиться второй жгут выше первого. После остановки сильного кровотечения на простую рану наложите давящую повязку. Вокруг предмета или перелома закрепите салфетки, не давя на него. Оставьте отверстия в груди открытыми. На конечности без жгута до и после закрепления повязки проверьте цвет, тепло и чувствительность в сторону кисти или стопы и следите, не возобновилось ли кровотечение. При ухудшении кровообращения слегка ослабьте только обычную повязку. Жгут не ослабляйте. При обычной повязке проверяйте кровообращение за ней каждые {check} минут. Если кровь снова пошла, снимите только наружный бинт. Давите на первую салфетку, обходя предметы и переломы. Жгут не ослабляйте."
+        "en": "Only if pressure does not stop life-threatening limb bleeding. Call an ambulance. If trained or the dispatcher tells you, put a tourniquet {above-min}–{above-max} cm above the wound, and above any stuck object, not on a joint. Tighten until bleeding stops. Record the time. Never loosen it. If bleeding continues, a second one above the first may be needed. Without a tourniquet, keep pressing.",
+        "ru": "Только если давление не останавливает опасное для жизни кровотечение из конечности. Вызовите скорую. Если вы обучены или так велит диспетчер, наложите жгут на {above-min}–{above-max} см выше раны, а также выше застрявшего предмета, не на сустав. Затяните до остановки крови. Запишите время. Не ослабляйте. Если кровь идёт, может понадобиться второй жгут выше первого. Без жгута продолжайте давить."
       },
       "support": [
         {

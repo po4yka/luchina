@@ -230,12 +230,26 @@ struct GuideSearch: Sendable {
         "დენის დარტყმა", "დენმა დაარტყა",
     ].map(normalize)
 
+    // An explicit rescue or a recent drowning changes the first steps for every age.
+    private static let afterDrowning = [
+        "after drowning", "after a drowning", "после утопления", "извлекли из воды",
+        "nach dem Ertrinken", "nach Ertrinken", "aus dem Wasser gezogen",
+        "après une noyade", "après noyade", "sorti de l’eau", "sortie de l’eau",
+        "tras un ahogamiento", "tras ahogamiento", "sacaron del agua",
+        "dopo un annegamento", "dopo annegamento", "tirato fuori dall’acqua", "tirata fuori dall’acqua",
+        "po podtopieniu", "po utonięciu", "wyciągnięte z wody",
+        "після утоплення", "витягли з води", "წყლიდან ამოიყვანეს", "დახრჩობის შემდეგ",
+    ].map(normalize)
+
     private func priority(_ text: String) -> String? {
         let query = Self.normalize(text)
         guard !query.isEmpty else { return nil }
         let words = " \(query) "
         if Self.absentBreathing.contains(where: { words.contains(" \($0) ") }) {
             if Self.electricShock.contains(where: { words.contains(" \($0) ") }) { return "electric-shock" }
+            if !Self.animalQuery(text), WaterSearch.match(text) == "after-drowning" || Self.afterDrowning.contains(where: { words.contains(" \($0) ") }) {
+                return "after-drowning"
+            }
             if !Self.children.isDisjoint(with: query.split(separator: " ").map(String.init)) { return "cpr-child" }
         }
         if let id = exact[Self.key(text)] { return id }
@@ -334,7 +348,10 @@ struct GuideSearch: Sendable {
         // Without a number to call, only the name of the call finds this entry, and `find` then shows no similar guide.
         let missing = shown.contains(SearchTerms.call) ? [] : [SearchEntry(id: SearchTerms.call, title: callTitle, names: "", terms: "", text: "", urgent: false, general: true)]
         // The first of two equal results wins.
-        let entries = guides.map { guide in
+        // A general seizure must precede the more specific seizure in water on a tie.
+        let specialized = Set(WaterSafetySection.allCases.flatMap(\.ids)).subtracting(["person-in-water", "fell-through-ice", "rip-current", "cold-water", "river-crossing"])
+        let ranked = guides.filter { !specialized.contains($0.id) } + guides.filter { specialized.contains($0.id) }
+        let entries = ranked.map { guide in
             let isCall = guide.id == SearchTerms.call
             let names = SearchTerms.join(guide.id, languages, \.names)
             if Self.phraseSubjects.contains(guide.id) || Self.hasRolePhrase(guide.id) {
@@ -473,6 +490,10 @@ struct GuideSearch: Sendable {
             guard let call = guides[SearchTerms.call] else { return [] }
             return [Near(guide: call, isDanger: true, score: 1)]
         }
+        if let id = WaterSearch.match(text) {
+            guard let guide = exactGuide(id, text: text) else { return [] }
+            return [Near(guide: guide, isDanger: guide.urgency == .immediate, score: 1)]
+        }
         if Self.animalQuery(text) {
             return animalResults(text).map { Near(guide: $0, isDanger: $0.urgency == .immediate, score: 0) }
         }
@@ -492,10 +513,14 @@ struct GuideSearch: Sendable {
         }
     }
 
+    /// A complete phrase or a rule of its own selects the guide.
+    private func hasRule(_ text: String) -> Bool { priority(text) != nil || rolePhrase(text) != nil || WaterSearch.match(text) != nil }
+
     /// The guides for an answer, best first, and how near each one is. Only English and Russian have an index. A text about an animal has its own search.
     func best(_ text: String) -> [Near]? {
-        guard !Self.animalQuery(text), let index = guideIndexes[language] else { return nil }
-        guard priority(text) == nil, rolePhrase(text) == nil else { return near(text).map { Near(guide: $0.guide, isDanger: $0.isDanger, score: $0.score, isAnswer: true) } }
+        if !hasRule(text), Self.animalQuery(text) { return nil }
+        guard let index = guideIndexes[language] else { return nil }
+        guard !hasRule(text) else { return near(text).map { Near(guide: $0.guide, isDanger: $0.isDanger, score: $0.score, isAnswer: true) } }
         return index.find(text: text).compactMap { match in
             guides[hidden.contains(match.id) ? SearchTerms.call : match.id].map { Near(guide: $0, isDanger: match.danger, score: match.score, isAnswer: match.isAnswer) }
         }
@@ -504,7 +529,7 @@ struct GuideSearch: Sendable {
     /// `isNamed` is true if a word of the text is a name of an urgent guide. A complete phrase and a text about an animal have their own rules.
     func isDanger(_ text: String, isNamed: Bool) -> Bool {
         let hasSign = isNamed || isNearDanger(text)
-        guard priority(text) == nil, rolePhrase(text) == nil, !Self.animalQuery(text), let index = guideIndexes[language] else { return hasSign }
+        guard !hasRule(text), !Self.animalQuery(text), let index = guideIndexes[language] else { return hasSign }
         return hasSign && index.isDanger(text: text)
     }
 
@@ -512,6 +537,7 @@ struct GuideSearch: Sendable {
     func isNearDanger(_ text: String) -> Bool {
         if let id = priority(text) { return id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate || injuries[Self.key(text)]?.danger == true }
         if let match = rolePhrase(text) { return hidden.contains(match) || guides[match]?.urgency == .immediate || danger(text) }
+        if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return true }
         if Self.animalQuery(text) { return specificPhrases?.isDanger(text: text, ordinary: animalIndex.search(query: text)) ?? false }
         return scenario(text)?.danger == true || (phrases?.isDanger(text: text, ordinary: matches(text)) ?? false)
     }
@@ -527,6 +553,7 @@ struct GuideSearch: Sendable {
             }
             if let match = guides[id], match.urgency == .immediate { return match }
         }
+        if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return exactGuide(id, text: text) }
         if Self.animalQuery(text) { return animalResults(text).first { $0.urgency == .immediate } }
         if let match = scenario(text), match.danger { return guides[match.id] ?? guides[SearchTerms.call] }
         if let near = best(text)?.first(where: { $0.guide.urgency == .immediate || $0.guide.id == SearchTerms.call }), near.score >= Self.nearUrgent { return near.guide }
@@ -549,6 +576,7 @@ struct GuideSearch: Sendable {
             return []
         }
         if let matches = completeTexts[text] { return matches.compactMap { guides[$0] } }
+        if let id = WaterSearch.match(text) { return [exactGuide(id, text: text)].compactMap(\.self) }
         if let id = scenarioNames[text.foldedForSearch] {
             if let guide = guides[id] { return [guide] }
             return hidden.contains(id) && !id.hasPrefix("pet-") ? [guides[SearchTerms.call]].compactMap { $0 } : []

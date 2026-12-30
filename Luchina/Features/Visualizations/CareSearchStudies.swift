@@ -290,49 +290,33 @@ extension SceneDrawing {
         }
     }
 
-    /// Both poses are independent. A breathing movement and the rails show what stays supported.
-    mutating func snakeSupport(_ t: Float, alternate: Bool) {
+    /// The person lies still. A breathing movement and the rails show what stays supported.
+    mutating func snakeSupport(_ t: Float) {
         floorSlab(width: 3.319, depth: 2.441)
-        let angle: Float = alternate ? .pi / 2 : 0
-        let tilt = simd_quatf(angle: angle, axis: careRight)
-        let pose = tilt * simd_quatf(simd_float3x3(columns: (-careFront, -careRight, careUp)))
-        let hip = V3(0, alternate ? 0.387 : 0.207, alternate ? -0.181 : 0)
-        let head = V3(-0.941, alternate ? 0.218 : 0.204, hip.z)
+        let pose = simd_quatf(simd_float3x3(columns: (-careFront, -careRight, careUp)))
+        let hip = V3(0, 0.207, 0)
+        let head = V3(-0.941, 0.204, 0)
         let right = pose.act(careRight)
         contact([-0.337, 0, hip.z], width: 2.295, depth: 1.12)
         contact([head.x, 0, head.z], width: 0.538, depth: 0.476)
         let breath = phase(t, 0.057, 0.445) - phase(t, 0.477, 0.913)
         recoveryTorso(hip, pose, .teal, breath: 0.571 * breath)
-        face(at: head, look: pose * simd_quatf(angle: alternate ? -0.226 : 0, axis: careRight), tiedHair: false)
+        face(at: head, look: pose, tiedHair: false)
         rod(hip - careRight * 0.686, head, radius: 0.083, .skin)
         for f: Float in [-1, 1] {
             let shoulder = hip - careRight * 0.636 + right * f * AdultFigure.shoulder
-            let wrist: V3
-            let pole: V3
-            let hand: V3
-            if alternate {
-                wrist = f < 0 ? [-1.012, 0.071, 0.234] : [-0.811, 0.201, 0.023]
-                pole = f < 0 ? [1, 0, 0.69] : [0.64, 0.11, 1]
-                hand = f < 0 ? [-1, 0, 0] : [-0.867, 0, -0.498]
-            } else {
-                wrist = shoulder + [0.69, -0.115, f * -0.147]
-                pole = [0, 0, -f]
-                hand = [1, 0, 0]
-            }
-            recoveryArm(shoulder, wrist, pole: pole, .teal)
-            recoveryHands(wrist, simd_normalize(hand), -careUp, f)
+            let wrist = shoulder + [0.69, -0.115, f * -0.147]
+            recoveryArm(shoulder, wrist, pole: [0, 0, -f], .teal)
+            recoveryHands(wrist, careRight, -careUp, f)
             let leg = hip + right * f * 0.146
-            let bend = alternate && f > 0
-            // In side view the upper knee and the outer edge of the shoe touch the mat.
-            // Keep the thigh at its original length as the knee moves forward.
-            let z: Float = bend ? 0.18 : (alternate ? hip.z : -f * 0.196)
-            let knee = recoverySegment(leg, 0.57, bend ? 0.104 : 0.139, z)
-            let ankle = recoverySegment(knee, 0.553, bend ? 0.091 : 0.139, z)
+            let z = -f * 0.196
+            let knee = recoverySegment(leg, 0.57, 0.139, z)
+            let ankle = recoverySegment(knee, 0.553, 0.139, z)
             recoveryLeg(leg, knee, ankle)
-            recoveryShoe(ankle, rotation: tilt)
+            recoveryShoe(ankle, rotation: simd_quatf(angle: 0, axis: careRight))
             contact([knee.x, 0, knee.z], width: 0.464, depth: 0.277)
             if f < 0 {
-                let rail = V3(knee.x - 0.241, 0.021, z + (alternate ? -0.587 : 0.311))
+                let rail = V3(knee.x - 0.241, 0.021, z + 0.311)
                 let end = rail + careRight * (0.052 + phase(t, 0.027, 0.954) * 0.781)
                 rod(rail, end, radius: 0.019, .amber)
                 cylinder(end, radius: 0.049, height: 0.046, .gold)

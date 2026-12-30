@@ -118,7 +118,13 @@ final class AnswerFinder {
         guard !question.isEmpty else { return }
         let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, GuideSearch.Near?, [String]?) in
             let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
-            let near = search.near(question), certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
+            let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
+            // A pet name alone does not indicate an emergency. A question about camp rules
+            // can match the text of a veterinary guide before it matches the book.
+            func relevant(_ guide: Guide) -> Bool {
+                isUrgent || !guide.isAnimal || guide.urgency != .immediate || certain.contains(guide.id)
+            }
+            let near = search.near(question).filter { relevant($0.guide) }
             let urgent = isUrgent ? search.urgent(question, certain: certain) : nil
             // For an urgent question, a guide about another subject is wrong.
             let danger = near.filter { $0.isDanger && $0.guide.id != urgent?.id && $0.guide.id != SearchTerms.call && (!isUrgent || $0.score >= Self.nearGuide || certain.contains($0.guide.id)) }
@@ -134,7 +140,7 @@ final class AnswerFinder {
             // Two guides leave the third place for a book.
             let answers = ranked.map { isUrgent ? [] : $0.filter(\.isAnswer).prefix(2).map(\.guide.id) }
             let guides = Guide.catalog(app, library: library).filter {
-                nearIDs?.contains($0.id) != false && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id) || answers?.contains($0.id) == true)
+                relevant($0) && nearIDs?.contains($0.id) != false && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id) || answers?.contains($0.id) == true)
             }
             return (result, Self.steps(guides, app), certain, best, answers)
         }.value
@@ -161,7 +167,10 @@ final class AnswerFinder {
         let all = found.1 + fromBooks
         next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
         guard number == self.number else { return }
-        if found.4 == nil, case let .step(guide, _) = next.passages.first?.target { next.hasGuide = found.2.contains(guide.id) }
+        if found.4 == nil, let first = next.passages.first, case let .step(guide, _) = first.target {
+            // If the user sees a different step, the nearest example must also confirm the guide.
+            next.hasGuide = first == first.safeEntry ? found.2.contains(guide.id) : found.3?.guide.id == guide.id
+        }
         // A passage about the same words can rank above a complete guide query.
         // Keep explicit destinations first without changing emergency or evidence checks.
         if found.4 == nil, let match = found.3, !next.isEnough || (match.isExact && !next.isUrgent) {
@@ -211,16 +220,17 @@ final class AnswerFinder {
         return guides.flatMap { guide in
             let names = SearchTerms.join(guide.id, languages, \.names)
             // A hotel room or a parked car alone must not supply an answer about fire.
-            let terms = GuideTopics.fireIDs.contains(guide.id) ? names
+            let fire = GuideTopics.fireIDs.contains(guide.id)
+            let terms = fire ? names
                 : guide.keywords + " " + names + " " + SearchTerms.join(guide.id, languages, \.terms)
             // Never present a treatment quantity without the source exclusions or the applicable warning.
-            // Match the whole water guide but open it at the first decision.
-            let startAtBeginning = guide.isWaterGuide || guide.hasChoices || guide.id == "infant-feeding"
-            let hasRoutes = guide.steps.contains { !$0.choices.isEmpty || $0.end }
-            let entries = startAtBeginning || hasRoutes ? guide.steps.prefix(1) : guide.steps[...]
-            let searchTerms = startAtBeginning ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
+            // Match all the steps, but never skip a decision that makes a later instruction safe.
+            let includeScope = guide.readScopeAtEachStep
+            let startAtBeginning = includeScope || guide.hasChoices
+            let entries = startAtBeginning || guide.steps.contains(where: \.end) ? guide.steps.prefix(1) : guide.steps[...]
+            let searchTerms = startAtBeginning && !fire ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
             return entries.enumerated().map { index, step in
-                let text = startAtBeginning ? [guide.scope, step.text].compactMap { $0 }.joined(separator: " ") : step.text
+                let text = includeScope ? [guide.scope, step.text].compactMap { $0 }.joined(separator: " ") : step.text
                 return AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: searchTerms, text: text,
                               date: guide.updated ?? guide.sources.first?.checked, language: app.guides.language.rawValue, isForModel: !guide.medical && guide.urgency != .immediate)
             }

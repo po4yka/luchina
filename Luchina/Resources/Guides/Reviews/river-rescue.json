@@ -1,5 +1,5 @@
 {
-  "content": "8fa4ebe368548e15",
+  "content": "a036373f36a01ca8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -315,6 +315,278 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "8fa4ebe368548e15",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6fac027f8e1b54aa",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 5 | contradiction | high | Для взрослого после утопления исходный шаг предписывает: «Если можете, чередуйте 30 нажатий и 2 вдоха». В cpr-adult на шаге 6 сказано: «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов». Необученный спасатель, способный делать вдохи и уже выполнивший начальные вдохи, может прекратить искусственное дыхание, усугубив нехватку кислорода у пострадавшего.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6fac027f8e1b54aa",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 5 | contradiction | low | Button \"Chest compressions for an adult\". For the same drowned adult, the two cards tell an untrained but able helper different things about rescue breaths. This card, step 5: \"If you can, alternate 30 compressions with 2 breaths.\" / «Если можете, чередуйте 30 нажатий и 2 вдоха.» The target card, step 6, which the reader reaches two screens after the button: \"If you are not trained to give rescue breaths, or you cannot or do not want to give them, continue compressions without pauses for breaths.\" / «Если вы не обучены искусственному дыханию, не можете или не хотите его делать, продолжайте нажатия без пауз для вдохов.» Harm: a helper without training who could give breaths stops giving them, although cardiac arrest after drowning is caused by lack of oxygen. Severity is low because step 4 itself and the compressions are correct and compression-only CPR is still useful help.",
+          "resolution": "No change in this card. Each card follows its own source: the adult basic life support guideline gives compressions only to a helper without training, and the 2025 AHA recommendations on drowning give breaths if the helper can give them. An exception for drowning in the adult CPR card would remove the difference. The owner approves the text of that card, so this is a separate decision."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0b74ed51b7ffa66d",
+      "findings": [
+        {
+          "text": "Step 3, English and Russian: The no-response and abnormal-breathing branch says to start resuscitation without the five initial rescue breaths specified for drowning by the cited Resuscitation Council UK passage.",
+          "resolution": "Step 3 now includes the initial breaths before compressions as in RCUK Drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0b7fe31106d3e585",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0b7fe31106d3e585",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU, text and speech: the CPR instruction ends at 'then compress the chest' / 'затем нажимайте на грудь'. It does not say to continue until the person shows signs of life or help takes over, or to use an AED if one is available. The cited RCUK Drowning passage says to give five rescue breaths, begin standard CPR, use an AED if available, and continue until signs of life or handover. This is the card's last step, and the linked cards appear only if available, so a rescuer may stop too early.",
+          "resolution": "Step 3 now tells rescuers to dry the chest, follow the defibrillator prompts if a device is available, and continue resuscitation until signs of life or handover. The text and speech follow the RCUK drowning guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "052032f069b0f827",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU speech: Omits the instruction to stay on a safe part of the bank. The spoken instruction simply says to stay on the bank, losing the safety qualification in the displayed text.",
+          "resolution": "Step 1 now uses the same safe position on the bank in speech and text."
+        },
+        {
+          "text": "Step 3, EN/RU: 'If already attempted' does not specify where or how many breaths were attempted. RCUK directs rescuers to give five breaths after retrieval if the person remains unresponsive and is not breathing, even though it also describes earlier in-water breaths.",
+          "resolution": "Step 3 counts a full set of initial attempts only after retrieval onto land or a rescue boat. Breaths in the water do not replace that set."
+        },
+        {
+          "text": "Step 3, EN/RU: The instructions give five initial breaths and then describe only compressions. They omit continued ventilation for rescuers able to give breaths. The supplied guidelines specify 30:2 for ordinary bystanders and 15:2 for rescuers specifically trained in paediatric life support.",
+          "resolution": "Step 3 now directs continued breaths with compressions when possible and use of dispatcher guidance. The linked after-drowning pathways lead to cpr-adult and cpr-child. They keep the RCUK ratios with the applicable age and paediatric training conditions. A single fixed ratio would be wrong for some rescuers."
+        },
+        {
+          "text": "Step 3, EN/RU: The breathing assessment does not explain that gasping or slow, laboured breathing is abnormal, or that doubt should prompt CPR. The adult and paediatric guidelines explicitly address this recognition problem.",
+          "resolution": "Step 3 now treats gasps, slow laboured breathing and uncertainty as abnormal breathing. The resuscitation instruction requires both no response and no normal breathing."
+        },
+        {
+          "text": "Step 3, EN/RU: There is no action for an unresponsive person who is breathing normally. RCUK describes maintaining the airway and using the recovery position when appropriate, with a trauma exception. The paediatric guidance also requires repeated breathing checks.",
+          "resolution": "Step 3 now gives the open-airway action, recovery position unless injury is possible, and continuous breathing checks for an unresponsive person breathing normally."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "052032f069b0f827",
+      "findings": [
+        {
+          "text": "Step 3, EN and RU, text and speech: \"If already attempted or impossible, start compressions now\" (\"Если уже пробовали...\") is unsupported for the \"already attempted\" case. RCUK First Aid advises rescue breaths in the water where feasible, and still says to give five rescue breaths immediately once on land if the person is unresponsive and not breathing, with no exception for earlier attempts. The phrase is also ambiguous: it does not say who attempted the breaths, when, or whether they worked. A rescuer could wrongly skip the initial breaths. The supplied PBLS passage supports compression-only CPR when bystanders are unwilling or unable to give breaths, not because breaths were already tried.",
+          "resolution": "The instruction now requires a full set of initial attempts on land or a rescue boat even after in-water breaths. It restates both criteria for compressions and avoids restarting an initial set already attempted after retrieval."
+        },
+        {
+          "text": "Step 3, EN and RU, text and speech: the card says to check response and breathing but gives no action for a person who is unresponsive yet breathing normally. RCUK First Aid says to use the recovery position for reduced responsiveness when CPR criteria are not met, except with agonal breathing or trauma. The after-drowning link may cover this, but the step itself leaves the branch open.",
+          "resolution": "Step 3 now includes the normal breathing path with airway care, the RCUK trauma exception and continuous breathing checks."
+        },
+        {
+          "text": "Step 2, EN speech only: \"Shout, float on your back, feet up and downstream. Do not stand.\" does not mark these words as instructions to shout to the person in the water. Heard aloud, they can sound like commands to the rescuer, who must stay on the bank. The EN text and the RU speech make the addressee clear.",
+          "resolution": "English speech now tells the witness to shout the instructions to the person in the water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b0f0510504aff52b",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU, text and speech): The initial breathing check omits opening the airway and the 10-second assessment limit for children. The paediatric guidelines require both before rescue breaths and specify a neutral head position for infants.",
+          "resolution": "Step 3 now includes airway opening before the breathing assessment, the neutral head position for infants and the RCUK time limit for checking breathing and signs of life in children. The text and speech use the same value."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b0f0510504aff52b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "87744106d7e45b52",
+      "findings": [
+        {
+          "text": "Step 3, EN/RU (text and speech): Suspected neck injury excludes the stated airway-opening manoeuvre without explaining how to open the airway instead. RCUK recommends considering a jaw thrust and explicitly prioritises airway opening over neck immobilisation.",
+          "resolution": "Both languages put airway opening first and explain how to lift the jaw without moving the neck."
+        },
+        {
+          "text": "Step 3, EN/RU (text and speech): The instruction to alternate compressions and breaths gives no ratio. RCUK specifies 30:2 for lay rescuers and 15:2 for rescuers specifically trained in paediatric basic life support when treating children. The supplied material contains no linked CPR instructions that establish these ratios.",
+          "resolution": "The linked after-drowning card gives the adult and child ratios, including the exception for trained rescuers. Retain immediate CPR here."
+        },
+        {
+          "text": "Step 3, EN/RU (text and speech): The card directs rescuers to perform CPR on infants and children without providing age-specific techniques or a verified link to them. The paediatric source specifies breathing into an infant’s mouth and nose, checking for chest rise, two-thumb encircling compressions for infants, and one- or two-hand compressions for older children.",
+          "resolution": "The step links directly to after-drowning. Its child branch provides techniques for babies and children and has verified links to the detailed child CPR guide."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "87744106d7e45b52",
+      "findings": [
+        {
+          "text": "Step 3, English and Russian (text and speech): for an unresponsive person with a suspected neck injury, the card withholds the head tilt but gives no other way to open the airway. The Russian wording makes both the chin lift and the head tilt conditional on no suspected neck injury, so it leaves no technique at all. The English can be read the same way. The Resuscitation Council UK first aid passage says airway opening, if required, always has priority over in-line immobilisation, and it names the jaw thrust with the neck kept neutral. As written, a rescuer may leave the airway closed or stall before the breathing check and rescue breaths. State that opening the airway takes priority and give a usable method for this branch.",
+          "resolution": "Both languages put airway opening first and explain how to lift the jaw without moving the neck."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "80250c96ff41c167",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU, text and speech): If the witness cannot call and nobody responds to shouting, the instructions to keep watching leave no way to summon rescue. London Fire Brigade advises going for help in this situation.",
+          "resolution": "Go for help if no call is possible and nobody responds to the shout."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "80250c96ff41c167",
+      "findings": [
+        {
+          "text": "Step 2, en and ru, text and speech: throwing a float is conditional on the person responding (\"If they respond, throw a lifebuoy\" / «Если он реагирует… бросьте»). The Red Cross passage says a drowning person usually cannot call out or signal, so a bystander who has just shouted instructions may read silence as no response and withhold flotation. The Cambridgeshire and London Fire Brigade passages say to throw a life ring or anything that floats without requiring a response. The RCUK wording 'awake and responsive' does not mean that the person must answer. Remove the condition or state that a silent person may still be able to use a float.",
+          "resolution": "Throw flotation from a safe place even if the swimmer cannot answer."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "591693bff3d35e76",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "591693bff3d35e76",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e5edf653d5e80f26",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU, text and speech): If some initial breaths have already been attempted on land or aboard, the instruction to give five breaths again conflicts with after-drowning steps 5 and 6, which count previous attempts toward five. Repeating the partial set delays compressions.",
+          "resolution": "The step now counts all initial attempts out of water towards the same total in both languages and in speech."
+        },
+        {
+          "text": "Step 3 (EN/RU, text and speech): Despite directing witnesses to check children for signs of life, the compression instruction does not distinguish a child who is coughing or moving but still lacks normal breathing. After-drowning step 6 directs continued rescue breaths in that case.",
+          "resolution": "In both languages the step now continues rescue breaths for a child or baby with clear signs of life and abnormal breathing. It distinguishes gasps from signs of life, in line with NHS guidance and after-drowning step 6."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e5edf653d5e80f26",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1136dadd202ea13d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1136dadd202ea13d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a036373f36a01ca8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a036373f36a01ca8",
       "findings": []
     }
   ],

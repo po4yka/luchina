@@ -1,0 +1,127 @@
+{
+  "format": 2,
+  "id": "drifting-ice",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "snowflake",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "drift": {
+      "title": "Если оторвало лед.",
+      "publisher": "Гдовский инспекторский участок ГИМС, А. В. Дубченко, Псковское агентство информации",
+      "url": "https://narod.informpskov.ru/news/133263.html",
+      "region": "RU",
+      "published": "2013-12-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scot": {
+      "title": "Helping someone in the water",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/outdoors/water-safety/helping-someone-in-the-water/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "floe": {
+      "title": "МЧС спасли 12 рыбаков, которые находились на отколовшейся льдине",
+      "publisher": "ВОСВОД Заречный, МЧС Свердловской области",
+      "url": "https://uralosvod.ru/zarechny",
+      "region": "RU",
+      "published": "2024-04-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gear": {
+      "title": "Ice Safety Gear",
+      "publisher": "Minnesota Department of Natural Resources",
+      "url": "https://www.dnr.state.mn.us/safety/ice/ice-safety-gear.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Stranded on drifting ice",
+    "ru": "Льдину оторвало от берега"
+  },
+  "scope": {
+    "en": "If the ice you are on has broken away from shore.",
+    "ru": "Если лёд под вами откололся и вас уносит от берега."
+  },
+  "terms": {
+    "en": "ice floe drifting ice breaking away offshore wind fishers stranded lake float ice sheet",
+    "ru": "льдина оторвалась откололась уносит от берега дрейфует рыбаков на льду отрыв льда"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay away from the edge. Call rescuers now. Report where you are, how many people are on the ice, which way it is drifting and how fast, if you can tell.",
+        "ru": "Держитесь подальше от края. Сразу вызовите спасателей. Скажите, где вы и сколько человек на льдине. Укажите направление и скорость дрейфа, если можете их оценить."
+      },
+      "speech": {
+        "en": "If the ice has broken away, stay away from the edge. Call rescuers now. Say where you are and how many people are with you. Tell them which way the ice is moving and how fast, if you know.",
+        "ru": "Если льдину оторвало, не подходите к краю. Сразу вызовите спасателей. Скажите, где вы и сколько человек на льдине. Если можете, сообщите, куда и как быстро вас уносит."
+      },
+      "support": [
+        {
+          "source": "drift",
+          "passage": "Держаться дальше от края и позвонить в службу спасения"
+        },
+        {
+          "source": "scot",
+          "passage": "Location of an emergency on the water"
+        }
+      ],
+      "links": [
+        "ice-self-rescue",
+        "cold-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree on what to do together, but keep apart to spread the weight. If the floe starts to crack, lie flat and spread your arms and legs.",
+        "ru": "Договоритесь, как действовать. Рассредоточьтесь, чтобы распределить вес. Если льдина начнёт трещать, лягте и раскиньте руки и ноги."
+      },
+      "support": [
+        {
+          "source": "floe",
+          "passage": "Рассредоточиться, при треске льда лечь звездочкой"
+        },
+        {
+          "source": "drift",
+          "passage": "Договориться о совместных действиях"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Shout or blow a whistle to attract attention without approaching the edge. When help arrives, follow the rescuers’ instructions.",
+        "ru": "Кричите или подавайте сигналы свистком, чтобы привлечь внимание. К краю не подходите. Когда помощь прибудет, выполняйте команды спасателей."
+      },
+      "support": [
+        {
+          "source": "floe",
+          "passage": "Привлечь внимание спасателей и рыбаков"
+        },
+        {
+          "source": "gear",
+          "passage": "Emergency whistle"
+        },
+        {
+          "source": "drift",
+          "passage": "По прибытии помощи"
+        }
+      ],
+      "links": [
+        "ice-self-rescue",
+        "cold-water"
+      ]
+    }
+  ]
+}
