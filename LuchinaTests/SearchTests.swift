@@ -32,6 +32,18 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
 @Suite struct GuideSearchTests {
+    @Test(arguments: [(AppLanguage.english, "electric shock not breathing"), (.russian, "Ребёнка ударило током, не дышит"),
+                      (.german, "Stromschlag, Kind atmet nicht"), (.french, "choc électrique, ne respire plus"),
+                      (.spanish, "descarga eléctrica, no respira"), (.italian, "scossa elettrica non respira"),
+                      (.polish, "porażenie prądem, nie oddycha"), (.ukrainian, "вдарило струмом не дихає"),
+                      (.georgian, "დენმა დაარტყა არ სუნთქავს")])
+    func electricalSafetyPrecedesCPR(_ language: AppLanguage, _ query: String) {
+        let search = GuideSearch(app(language), library: complete)
+        #expect(search.find(query).first?.id == "electric-shock")
+        #expect(search.near(query).first?.guide.id == "electric-shock")
+        #expect(search.urgent(query, certain: [])?.id == "electric-shock")
+    }
+
     @Test func aFerryNeedsASignOfDanger() {
         let locale = app(.russian)
         let check = SubjectCheck(locale)

@@ -164,12 +164,21 @@ struct GuideSearch: Sendable {
         "перестал дышать", "перестала дышать", "ne dyshit", "atmet nicht", "ne respire plus", "ne respire pas",
         "no respira", "non respira", "nie oddycha", "не дихає", "არ სუნთქავს", "ar suntqavs"]
 
+    // When electricity may still be live, the rescuer needs the isolation steps before CPR.
+    private static let electricShock = [
+        "electric shock", "electrocuted", "electrocution", "удар током", "ударило током", "током ударило", "бьёт током",
+        "Stromschlag", "Stromunfall", "choc électrique", "électrisé", "descarga eléctrica", "electrocutado",
+        "folgorazione", "scossa elettrica", "porażenie prądem", "poraził prąd", "удар струмом", "вдарило струмом",
+        "დენის დარტყმა", "დენმა დაარტყა",
+    ].map(normalize)
+
     private func priority(_ text: String) -> String? {
         let query = Self.normalize(text)
         guard !query.isEmpty else { return nil }
-        if !Self.children.isDisjoint(with: query.split(separator: " ").map(String.init)),
-           Self.absentBreathing.contains(where: { " \(query) ".contains(" \($0) ") }) {
-            return "cpr-child"
+        let words = " \(query) "
+        if Self.absentBreathing.contains(where: { words.contains(" \($0) ") }) {
+            if Self.electricShock.contains(where: { words.contains(" \($0) ") }) { return "electric-shock" }
+            if !Self.children.isDisjoint(with: query.split(separator: " ").map(String.init)) { return "cpr-child" }
         }
         if let id = exact[Self.key(text)] { return id }
         guard let id = direct[query], guides[id] != nil || hidden.contains(id) else { return nil }
