@@ -277,7 +277,10 @@ struct KnowledgeView: View {
                 if words.isEmpty, session?.urgent != false, cards.contains(where: { WeatherGuides.ids.contains($0.id) }) {
                     WeatherLink()
                 }
-                if cards.isEmpty {
+                if !words.isEmpty, cache.search(app, revision: revision).isUnavailable(words) {
+                    Label(app.text("This guide is unavailable", table: "GuideBrowser"), systemImage: "info.circle")
+                        .accessibilityIdentifier("guide.unavailable")
+                } else if cards.isEmpty {
                     // One row, because the next sections can have results.
                     DetailLabel(title: app.text("No results"),
                                 detail: Guide.catalog(app).contains(where: \.medical)

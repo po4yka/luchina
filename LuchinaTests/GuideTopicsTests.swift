@@ -122,7 +122,6 @@ import UIKit
     func injuryStepsAndTimers(_ language: AppLanguage) throws {
         let files = GuideLibrary.bundledFiles
         let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
-        let restricted = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
         func guide(_ id: String) throws -> Guide {
             Guide(try #require(library.guides.first { $0.id == id }), language)
         }
@@ -132,7 +131,15 @@ import UIKit
         #expect(bleeding.steps[3].text.contains("5") && bleeding.steps[3].text.contains("7"))
         #expect(!bleeding.steps.contains { $0.timer != nil })
         #expect(bleeding.related(at: 0, in: locale, library: library).contains { $0.id == "tourniquet" })
+        let revoked = Data(#"{"format":1,"withdrawn":[{"id":"severe-bleeding","versions":[\#(bleeding.version)]}]}"#.utf8)
+        let restricted = GuideLibrary(files: files, withdrawals: revoked)
         #expect(bleeding.related(at: 0, in: locale, library: restricted).isEmpty)
+        let tourniquet = try guide("tourniquet")
+        let removed = Data(#"{"format":1,"withdrawn":[{"id":"tourniquet","versions":[\#(tourniquet.version)]}]}"#.utf8)
+        let remaining = GuideLibrary(files: files, withdrawals: removed)
+        let routes = bleeding.related(at: 0, in: locale, library: remaining)
+        #expect(!routes.contains { $0.id == "tourniquet" })
+        #expect(routes.contains { $0.id == "open-chest" })
         let burns = try guide("burns")
         #expect(burns.steps.compactMap(\.timer) == [1200, 3600, 1200])
         #expect(try guide("nosebleed").steps[1].timer == 600)

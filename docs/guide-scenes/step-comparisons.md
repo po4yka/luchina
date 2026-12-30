@@ -2,7 +2,7 @@
 
 ## Injury guides
 
-The injury review covers 13 existing guides, including the related allergy guide. It retains the frostbite text from the weather update. The [study register](../../Luchina/Resources/StudySources.json) maps 50 existing studies to the new steps. Relative to `784545ba`, 20 stay available in Debug and 30 return to the Debug gallery. The public gallery still has six scenes. This comparison checks the source and step mapping only. It does not approve a scene for first aid.
+The injury review covers 13 existing guides, including the related allergy guide. It retains the frostbite text from the weather update. The [study register](../../Luchina/Resources/StudySources.json) maps 50 existing studies to the new steps. The comparison with `42bac4b7` keeps all six public scenes and 416 available studies. Three studies move to new steps. The eye rinse moves to step 2. The floor reach and the return to a seat in the older fall guide move to steps 9 and 8. The comparison checks the mapping only. It does not approve the medical text.
 
 - Check pressure on an unobstructed forearm only. Exclude an eye injury, a fracture, an embedded object and an open chest or abdominal wound. Keep the two tourniquet positions and the time record separate.
 - Check the eye rinse without penetration or glued lids. The loose fabric example applies to a heat burn only. Keep the fallen cable exclusion area separate from the household example.
