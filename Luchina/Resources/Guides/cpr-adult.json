@@ -52,6 +52,42 @@
       "published": "2026-09-18",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eye-injuries": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "fracture": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -147,8 +183,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure that the place is safe for you, the person and people nearby. Gently shake the person’s shoulders and ask loudly: “Are you all right?” If the person does not respond, shout for help.",
-        "ru": "Убедитесь, что вам, человеку и людям рядом ничего не угрожает. Осторожно потрясите человека за плечи и громко спросите: «С вами всё в порядке?» Если он не реагирует, громко позовите на помощь."
+        "en": "Make sure that the place is safe for you, the person and people nearby. Gently shake the person’s shoulders and ask loudly: “Are you all right?” No response? Shout for help and immediately call emergency services on speaker or have someone call. Control life-threatening bleeding immediately.",
+        "ru": "Убедитесь, что вам, человеку и людям рядом ничего не угрожает. Осторожно потрясите человека за плечи и громко спросите: «С вами всё в порядке?» Нет реакции? Громко позовите на помощь и сразу вызовите экстренную службу по громкой связи или поручите вызов помощнику. Сразу останавливайте угрожающее жизни кровотечение."
       },
       "support": [
         {
@@ -162,13 +198,41 @@
         {
           "source": "sja-cpr",
           "passage": "CPR first aid, step 1"
+        },
+        {
+          "source": "sja-survey",
+          "passage": "Response and life-threatening bleeding"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        },
+        {
+          "guide": "severe-bleeding",
+          "version": 3,
+          "step": 1,
+          "label": {
+            "en": "Severe bleeding",
+            "ru": "Сильное кровотечение"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number at once, or ask somebody near to call. Turn on the speaker. If a lot of blood pours or spurts from a wound, press on it firmly or ask somebody near to do this. Without waiting for the operator to answer, gently tilt the head back and lift the chin. Look, listen and feel for normal breathing for no more than {check} seconds. Slow, laboured breathing, occasional gasps and panting are not normal. If you are alone with no phone or signal and you think that nobody will come, go and call as quickly as possible. Then return, check the person again and go to the next step at once.",
-        "ru": "Если человек не реагирует, сразу звоните в экстренную службу или попросите позвонить того, кто рядом. Включите громкую связь. Если из раны льётся или бьёт струёй много крови, крепко прижмите рану или попросите об этом того, кто рядом. Не дожидаясь ответа оператора, осторожно запрокиньте человеку голову и поднимите подбородок. Не дольше {check} секунд смотрите, слушайте и старайтесь почувствовать, нормально ли он дышит. Медленное затруднённое дыхание, редкие судорожные вздохи и частое прерывистое дыхание — это ненормально. Если вы одни, нет телефона или связи и вы думаете, что никто не придёт, как можно быстрее сходите вызвать экстренную службу. Затем вернитесь, снова проверьте человека и сразу переходите к следующему шагу."
+        "en": "If unresponsive, make sure the emergency call is underway. Use the speaker. For life-threatening bleeding, have a helper apply firm pressure or do it yourself. Avoid embedded objects, fractures, injured eyes and open abdominal wounds or exposed organs. Keep chest openings clear. Without waiting for the operator to answer, gently tilt the head back and lift the chin. Look, listen and feel for normal breathing for no more than {check} seconds. Slow, laboured breathing, occasional gasps and panting are not normal. If you are alone with no phone or signal and you think that nobody will come, go and call as quickly as possible. Then return, check the person again and go to the next step at once.",
+        "ru": "Нет реакции? Убедитесь, что уже звонят в экстренную службу. Включите громкую связь. При угрожающем жизни кровотечении попросите помощника сильно прижать источник крови или сделайте это сами. Не давите на предметы в ране, переломы, травмированные глаза, открытые раны живота и выпавшие органы. Открытую рану груди не закрывайте. Не дожидаясь ответа оператора, осторожно запрокиньте человеку голову и поднимите подбородок. Не дольше {check} секунд смотрите, слушайте и старайтесь почувствовать, нормально ли он дышит. Медленное затруднённое дыхание, редкие судорожные вздохи и частое прерывистое дыхание — это ненормально. Если вы одни, нет телефона или связи и вы думаете, что никто не придёт, как можно быстрее сходите вызвать экстренную службу. Затем вернитесь, снова проверьте человека и сразу переходите к следующему шагу."
       },
       "support": [
         {
@@ -194,6 +258,26 @@
         {
           "source": "sja-survey",
           "passage": "Response"
+        },
+        {
+          "source": "eye-injuries",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "abdomen",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "fracture",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "aid",
+          "passage": "Open chest wounds"
         }
       ],
       "links": [
@@ -239,6 +323,17 @@
             "ru": "АНД уже здесь, помощника нет"
           }
         }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Clearly normal breathing",
+            "ru": "Дышит явно нормально"
+          }
+        }
       ]
     },
     {
@@ -259,7 +354,18 @@
           "ru": "Вид спереди. Основание ладони на нижней половине грудины."
         },
         "sha256": "110c2957e5d31997a1049e7710c623de8a8508666ae7555a3669069c55000de2"
-      }
+      },
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 2,
+          "step": 8,
+          "label": {
+            "en": "AED is here",
+            "ru": "Принесли дефибриллятор"
+          }
+        }
+      ]
     },
     {
       "text": {
@@ -416,8 +522,7 @@
           "source": "sja-aed",
           "passage": "What to do, step 4"
         }
-      ],
-      "rhythm": "rhythm"
+      ]
     },
     {
       "text": {
@@ -479,7 +584,18 @@
           "passage": "Recognising cardiac arrest"
         }
       ],
-      "rhythm": "rhythm"
+      "rhythm": "rhythm",
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Clearly normal breathing",
+            "ru": "Дышит явно нормально"
+          }
+        }
+      ]
     }
   ]
 }

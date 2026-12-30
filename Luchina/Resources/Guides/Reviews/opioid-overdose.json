@@ -1,0 +1,135 @@
+{
+  "content": "bfc7dcb0d0e9ee29",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cbb6e65d15916697",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbb6e65d15916697",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ff1e70bb270cff43",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ff1e70bb270cff43",
+      "findings": [
+        {
+          "text": "Step 3: Change both recovery-position link labels to require normal breathing, since RCUK excludes agonal breathing and directs immediate CPR for unresponsive people breathing abnormally.",
+          "resolution": "Specified normal breathing in the link label in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8f2209fe7751004b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8f2209fe7751004b",
+      "findings": [
+        {
+          "text": "Step 3: Include severely drowsy people with reduced responsiveness who breathe normally without suspected injury, as RCUK recommends side positioning before complete unresponsiveness to protect the airway.",
+          "resolution": "Included reduced responsiveness with normal breathing and no suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "36bb9bc0ecc16b70",
+      "findings": [
+        {
+          "text": "Step 3 (EN and RU): side positioning requires normal breathing, so a barely responsive person with slow breathing, a typical opioid sign, gets neither CPR nor positioning and risks airway obstruction or aspiration. Evidence, RCUK Recovery position: \"Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position\" (agonal breathing and trauma excluded).",
+          "resolution": "Keep the airway open, report abnormal breathing to the dispatcher and reassess continuously. Start CPR if response is lost and breathing is abnormal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "36bb9bc0ecc16b70",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b0ee76d7bf900bff",
+      "findings": [
+        {
+          "text": "Steps 2-3 (EN+RU): Slow or irregular breathing is only to be reported to the dispatcher and is never defined as \"not breathing normally\", nor is gasping, so CPR may be delayed in an unresponsive person; evidence: RCUK Adult BLS \"Slow, laboured breathing, as well as other abnormal patterns such as agonal gasping or panting, must be recognised as signs of cardiac arrest\".",
+          "resolution": "Listed abnormal breathing patterns before CPR."
+        },
+        {
+          "text": "Steps 2-3 (EN+RU): Breathing is judged without first opening the airway, and \"Keep the airway open\" gives no method, so an unresponsive person's airway may stay blocked; evidence: SJA \"Open the airway by placing one hand on the forehead to tilt the head back and use two fingers from the other hand to lift the chin\", and for infants RCUK \"Keep the head in the neutral position\".",
+          "resolution": "Added the airway manoeuvre and neutral infant position."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b0ee76d7bf900bff",
+      "findings": [
+        {
+          "text": "Steps 1–2: Open and hold the airway before assessing breathing, as St John specifies, instead of introducing airway maintenance only after naloxone instructions.",
+          "resolution": "Added opening and holding the airway before assessing breathing."
+        },
+        {
+          "text": "Step 2: Explicitly identify gasping and slow, laboured breathing as abnormal and start CPR if unresponsive or in doubt, as RCUK requires, to prevent delayed compressions.",
+          "resolution": "Named gasping and slow laboured breathing and included uncertainty."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bfc7dcb0d0e9ee29",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bfc7dcb0d0e9ee29",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

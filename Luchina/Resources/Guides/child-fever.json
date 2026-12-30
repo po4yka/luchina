@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "thermometer.high",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "febrile": {
       "title": "Febrile seizures",
@@ -60,6 +60,33 @@
       "region": "GB",
       "published": "2025-10-27",
       "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "seizure": {
+      "title": "What to do if someone has a seizure (fit)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/",
+      "region": "GB",
+      "published": "2023-12-19",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -189,6 +216,12 @@
       "unit": "count",
       "source": "para",
       "quote": "born after 37 weeks of pregnancy"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
     }
   },
   "title": {
@@ -206,8 +239,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number now for laboured or very fast breathing, grunting, the tummy pulling in below the ribs, confusion, difficulty waking, unusual responses or no interest in feeding or activities. Under {child} years also call if swelling of the lips, tongue or throat affects swallowing or speech.",
-        "ru": "Сразу вызывайте скорую при затруднённом или очень частом дыхании, кряхтении, втягивании живота под рёбрами, спутанности сознания, если ребёнка трудно разбудить, он необычно реагирует или потерял интерес к кормлению или занятиям. До {child} лет также вызывайте скорую при отёке губ, языка или горла, мешающем глотать или говорить."
+        "en": "No response? Call emergency services on speaker now. During convulsions protect the head. Do not restrain or put anything in the mouth. As soon as convulsions stop, or immediately if none, check breathing as follows. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Check breathing for up to {check} seconds. If abnormal, gasping or uncertain, start child CPR immediately and follow the dispatcher. If unresponsive but breathing normally, keep the airway open and check breathing continuously. Call the emergency number now for laboured or very fast breathing, grunting, the tummy pulling in below the ribs, confusion, difficulty waking, unusual responses or no interest in feeding or activities. Under {child} years also call if swelling of the lips, tongue or throat affects swallowing or speech.",
+        "ru": "Нет реакции? Сразу вызовите скорую по громкой связи. При судорогах защищайте голову. Не удерживайте ребёнка, ничего не кладите в рот. Сразу после судорог, а если их нет, то немедленно проверьте дыхание. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Проверяйте дыхание не дольше {check} секунд. При ненормальном дыхании, редких судорожных вздохах или сомнении сразу начинайте детскую СЛР и слушайте диспетчера. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми и постоянно следите за дыханием. Сразу вызывайте скорую при затруднённом или очень частом дыхании, кряхтении, втягивании живота под рёбрами, спутанности сознания, если ребёнка трудно разбудить, он необычно реагирует или потерял интерес к кормлению или занятиям. До {child} лет также вызывайте скорую при отёке губ, языка или горла, мешающем глотать или говорить."
       },
       "support": [
         {
@@ -217,6 +250,61 @@
         {
           "source": "ill",
           "passage": "Immediate action required"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "febrile",
+          "passage": "What to do if your child is having a febrile seizure"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "No response and no normal breathing",
+            "ru": "Нет реакции и нормального дыхания"
+          }
+        },
+        {
+          "guide": "febrile-seizure",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Febrile seizure",
+            "ru": "Судороги при температуре"
+          }
+        },
+        {
+          "guide": "meningitis",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible meningitis",
+            "ru": "Возможный менингит"
+          }
+        },
+        {
+          "guide": "sepsis",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible sepsis",
+            "ru": "Возможный сепсис"
+          }
+        },
+        {
+          "guide": "child-dehydration",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Diarrhoea and vomiting: young child",
+            "ru": "Понос и рвота у маленького ребёнка"
+          }
         }
       ]
     },
@@ -270,8 +358,8 @@
     },
     {
       "text": {
-        "en": "Time a seizure. Protect the head and clear hazards. Call now for a first seizure, age under {child} years, breathing problems, a seizure over {seizure} minutes, stiffness and jerking on one side or a repeat within {day} hours. Move only for danger.",
-        "ru": "Засеките время судорог. Защитите голову и уберите опасные предметы. Сразу вызывайте скорую при первых судорогах, возрасте до {child} лет, проблемах с дыханием, судорогах дольше {seizure} минут, напряжении и подёргиваниях с одной стороны или повторе за {day} часа. Перемещайте ребёнка только при опасности."
+        "en": "Time a seizure. Protect the head and clear hazards. Call now for a first seizure, age under {child} years, breathing problems, a seizure over {seizure} minutes, stiffness and jerking on one side or a repeat within {day} hours. Move only for danger. Also call now for serious injury or if the seizure lasts longer than usual for this child.",
+        "ru": "Засеките время судорог. Защитите голову и уберите опасные предметы. Сразу вызывайте скорую при первых судорогах, возрасте до {child} лет, проблемах с дыханием, судорогах дольше {seizure} минут, напряжении и подёргиваниях с одной стороны или повторе за {day} часа. Перемещайте ребёнка только при опасности. Также сразу вызывайте скорую при серьёзной травме или если приступ длится дольше обычного для этого ребёнка."
       },
       "support": [
         {
@@ -295,15 +383,15 @@
           "passage": "Immediate action required"
         },
         {
-          "source": "ill",
-          "passage": "Immediate action required"
+          "source": "seizure",
+          "passage": "When to call an ambulance"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not restrain or put anything in the mouth. When jerking stops, check breathing and follow the dispatcher. Unresponsive and not breathing normally? Call and start CPR. Poor or no response but breathing normally? Call, turn onto the side unless injured, keep the airway clear and watch breathing.",
-        "ru": "Не удерживайте ребёнка и ничего не кладите в рот. После судорог проверьте дыхание и слушайте диспетчера. Нет реакции и нормального дыхания — вызовите скорую и начните реанимацию. Слабая реакция или её нет, но дыхание нормальное — вызовите скорую, при отсутствии травмы поверните на бок, следите за проходимостью дыхательных путей и дыханием."
+        "en": "Protect the head. Move the child only out of danger. Do not restrain the child, put anything in the mouth or cool with cold water. After the seizure, call immediately for poor or no response. Follow the dispatcher. If unresponsive tilt the head gently and lift the chin. For an infant keep the head neutral. Always check breathing for up to {check} seconds. If unresponsive and breathing is abnormal or uncertain, start child CPR. If unresponsive but breathing normally, keep the airway open and monitor breathing. If no injury is suspected, turn the child onto their side or cradle an infant with the head supported slightly lower than the body. Give nothing by mouth until fully recovered.",
+        "ru": "Защищайте голову. Перемещайте ребёнка только для спасения от опасности. Не удерживайте его, ничего не кладите в рот и не охлаждайте холодной водой. После судорог при слабой реакции или её отсутствии сразу вызывайте скорую. Слушайте диспетчера. При отсутствии реакции осторожно запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. Всегда проверяйте дыхание не более {check} секунд. Нет реакции, а дыхание ненормальное или под сомнением — начните детскую СЛР. Нет реакции, но дыхание нормальное — держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, уложите ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища. До полного восстановления ничего не давайте через рот."
       },
       "support": [
         {
@@ -315,8 +403,40 @@
           "passage": "Treatment for febrile seizures"
         },
         {
+          "source": "child",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "seizure",
+          "passage": "Keep the person safe"
+        },
+        {
           "source": "rcuk",
-          "passage": "Cardiac arrest and recovery position"
+          "passage": "Recovery position"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        },
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Normal breathing only",
+            "ru": "Только при нормальном дыхании"
+          }
         }
       ]
     },
@@ -358,13 +478,17 @@
     },
     {
       "text": {
-        "en": "Give plenty of fluids, continue to breastfeed, and give food if the child wants it. Check the child regularly, also at night. Get medical advice if you are worried or the medicine does not help.",
-        "ru": "Давайте много пить, продолжайте кормить грудью и давайте еду, если ребёнок хочет. Регулярно проверяйте его, в том числе ночью. Посоветуйтесь с медиком, если тревожитесь или лекарство не помогает."
+        "en": "After a seizure give nothing by mouth until fully recovered. Only if swallowing is safe, give plenty of fluids, continue to breastfeed, and give food if the child wants it. Check the child regularly, also at night. Get medical advice if you are worried or the medicine does not help.",
+        "ru": "После судорог до полного восстановления ничего не давайте через рот. Только если ребёнок может безопасно глотать, давайте много пить, продолжайте кормить грудью и давайте еду, если ребёнок хочет. Регулярно проверяйте его, в том числе ночью. Посоветуйтесь с медиком, если тревожитесь или лекарство не помогает."
       },
       "support": [
         {
           "source": "fever",
           "passage": "What to do if your child has a high temperature: Do"
+        },
+        {
+          "source": "seizure",
+          "passage": "Keep the person safe"
         }
       ]
     },
@@ -398,8 +522,8 @@
     },
     {
       "text": {
-        "en": "No paracetamol below {paracetamol} months. For any infant check with a doctor first. Ask a pharmacist or doctor before using paracetamol for more than {days} days. Follow local age and weight limits. Do not combine or alternate with ibuprofen without medical advice. These medicines do not prevent seizures. UK guidance at {paracetamol} to {baby} months requires weight over {kg} kg and birth after {weeks} weeks of pregnancy.",
-        "ru": "До {paracetamol} месяцев не давайте парацетамол. Для грудного ребёнка сначала посоветуйтесь с врачом. Для приёма парацетамола дольше {days} дней нужен совет врача или фармацевта. Соблюдайте местные ограничения по возрасту и весу. Без совета врача не сочетайте и не чередуйте с ибупрофеном. Эти лекарства не предотвращают судороги. По британским рекомендациям в возрасте от {paracetamol} до {baby} месяцев вес должен быть больше {kg} кг, а срок при рождении — больше {weeks} недель."
+        "en": "No paracetamol below {paracetamol} months. For any infant check with a doctor first. Ask a pharmacist or doctor before using paracetamol for more than {days} days. Follow local age and weight limits. Never give both medicines at the same time. Alternate with ibuprofen only if a health professional tells you to. These medicines do not prevent seizures. UK guidance at {paracetamol} to {baby} months requires weight over {kg} kg and birth after {weeks} weeks of pregnancy.",
+        "ru": "До {paracetamol} месяцев не давайте парацетамол. Для грудного ребёнка сначала посоветуйтесь с врачом. Для приёма парацетамола дольше {days} дней нужен совет врача или фармацевта. Соблюдайте местные ограничения по возрасту и весу. Не давайте парацетамол и ибупрофен одновременно. Чередуйте их только по указанию медицинского работника. Эти лекарства не предотвращают судороги. По британским рекомендациям в возрасте от {paracetamol} до {baby} месяцев вес должен быть больше {kg} кг, а срок при рождении — больше {weeks} недель."
       },
       "support": [
         {
@@ -421,6 +545,10 @@
         {
           "source": "ibu",
           "passage": "Age of child"
+        },
+        {
+          "source": "para",
+          "passage": "Giving paracetamol with ibuprofen"
         }
       ]
     }

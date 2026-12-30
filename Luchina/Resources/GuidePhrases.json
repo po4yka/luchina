@@ -292,7 +292,6 @@
    {"text": "touched the exhaust pipe with my calf", "danger": false},
    {"text": "hot soup poured into my lap", "danger": false},
    {"text": "drain cleaner splashed on her forearm", "danger": true},
-   {"text": "chemical burn", "danger": true},
    {"text": "electrical burn", "danger": true}
   ],
   "bus-emergency": [
@@ -1017,7 +1016,7 @@
    {"text": "the ice breaks each time i try to get out", "danger": false}
   ],
   "ferry-emergency": [
-   {"text": "ferry evacuation alarm", "danger": false},
+   {"text": "the evacuation alarm is sounding on our ferry", "danger": false},
    {"text": "ship is sinking where do we go", "danger": false},
    {"text": "where is the muster station on a ship", "danger": false},
    {"text": "life jackets for children on a ferry", "danger": false},
@@ -1772,6 +1771,7 @@
    {"text": "nuclear detonation while driving", "danger": false}
   ],
   "older-fall": [
+   {"text": "fell", "danger": true},
    {"text": "grandma is on the floor and cant get up", "danger": false},
    {"text": "i slipped in the bathroom and im old, nobody is here", "danger": false},
    {"text": "dad is eighty and tumbled, he says he is fine", "danger": false},
@@ -2703,7 +2703,12 @@
    {"text": "hoarse after the house fire", "danger": false},
    {"text": "coughing after breathing smoke indoors", "danger": false},
    {"text": "smoke inhalation no visible burns", "danger": false},
-   {"text": "my throat hurts after a fire", "danger": false}
+   {"text": "my throat hurts after a fire", "danger": false},
+   {"text": "smoke inhalation", "danger": false},
+   {"text": "inhaled smoke in fire", "danger": false},
+   {"text": "cough after smoke", "danger": false},
+   {"text": "soot in mouth after fire", "danger": false},
+   {"text": "smoke in lungs", "danger": false}
   ],
   "stairwell-smoke": [
    {"text": "smoke in stairwell", "danger": false},
@@ -2739,14 +2744,21 @@
    {"text": "hand torn off", "danger": false},
    {"text": "severed arm", "danger": false},
    {"text": "how to save a severed finger", "danger": false},
-   {"text": "partial amputation", "danger": false}
+   {"text": "partial amputation", "danger": false},
+   {"text": "amputation", "danger": false},
+   {"text": "how to save severed finger", "danger": false},
+   {"text": "lost a toe in accident", "danger": false}
   ],
   "crush-injury": [
    {"text": "crush injury", "danger": false},
    {"text": "leg pinned under car", "danger": false},
    {"text": "arm trapped in machine", "danger": false},
    {"text": "heavy slab on legs", "danger": false},
-   {"text": "released after prolonged crushing", "danger": false}
+   {"text": "released after prolonged crushing", "danger": false},
+   {"text": "leg crushed by car", "danger": false},
+   {"text": "arm trapped under weight", "danger": false},
+   {"text": "person pinned by concrete", "danger": false},
+   {"text": "crushed under machine", "danger": false}
   ],
   "dislocation": [
    {"text": "dislocated shoulder", "danger": false},
@@ -2760,7 +2772,12 @@
    {"text": "knife stuck in leg", "danger": false},
    {"text": "metal sticking out of arm", "danger": false},
    {"text": "rod through leg", "danger": false},
-   {"text": "object in deep wound", "danger": false}
+   {"text": "object in deep wound", "danger": false},
+   {"text": "object stuck in wound", "danger": false},
+   {"text": "glass stuck in cut", "danger": false},
+   {"text": "knife still in leg", "danger": false},
+   {"text": "metal lodged in arm", "danger": false},
+   {"text": "do i pull out the shard", "danger": false}
   ],
   "face-injury": [
    {"text": "broken nose", "danger": false},
@@ -2781,14 +2798,23 @@
    {"text": "wasp stung me", "danger": false},
    {"text": "bee stinger stuck", "danger": false},
    {"text": "swollen insect bite", "danger": false},
-   {"text": "tongue swollen after sting", "danger": true}
+   {"text": "tongue swollen after sting", "danger": true},
+   {"text": "insect sting", "danger": false},
+   {"text": "bee stung me", "danger": false},
+   {"text": "wasp sting", "danger": false},
+   {"text": "remove stinger", "danger": false},
+   {"text": "swollen mosquito bite", "danger": false}
   ],
   "internal-bleeding": [
    {"text": "internal bleeding", "danger": false},
    {"text": "pale and sweaty after accident", "danger": false},
    {"text": "very weak after crash no blood", "danger": false},
    {"text": "cold skin weak pulse after blow", "danger": false},
-   {"text": "faint after losing blood", "danger": false}
+   {"text": "faint after losing blood", "danger": false},
+   {"text": "blood inside after accident", "danger": false},
+   {"text": "shock after a blow", "danger": false},
+   {"text": "belly swelling after crash", "danger": false},
+   {"text": "pale after stomach injury", "danger": false}
   ],
   "marine-sting": [
    {"text": "jellyfish sting", "danger": false},
@@ -2802,14 +2828,22 @@
    {"text": "scraped knee", "danger": false},
    {"text": "how to clean a graze", "danger": false},
    {"text": "shallow knife cut", "danger": false},
-   {"text": "scratched my elbow", "danger": false}
+   {"text": "scratched my elbow", "danger": false},
+   {"text": "scraped my knee", "danger": false},
+   {"text": "clean a graze", "danger": false},
+   {"text": "small scratch on arm", "danger": false},
+   {"text": "shallow cut dressing", "danger": false}
   ],
   "open-chest": [
    {"text": "open chest wound", "danger": false},
    {"text": "stabbed in the chest", "danger": false},
    {"text": "chest wound sucks air", "danger": false},
    {"text": "bullet through chest", "danger": false},
-   {"text": "air bubbles from chest hole", "danger": false}
+   {"text": "air bubbles from chest hole", "danger": false},
+   {"text": "air coming through chest", "danger": false},
+   {"text": "hole in chest", "danger": false},
+   {"text": "chest wound bubbles", "danger": false},
+   {"text": "stabbed through chest", "danger": false}
   ],
   "puncture-wound": [
    {"text": "stepped on a nail", "danger": false},
@@ -2837,7 +2871,11 @@
    {"text": "back hurts after diving", "danger": false},
    {"text": "cannot feel legs after falling", "danger": false},
    {"text": "neck pain after crash", "danger": false},
-   {"text": "paralysed after back injury", "danger": false}
+   {"text": "paralysed after back injury", "danger": false},
+   {"text": "neck injured diving", "danger": false},
+   {"text": "damaged spine after fall", "danger": false},
+   {"text": "hurt back in crash", "danger": false},
+   {"text": "legs numb after diving", "danger": false}
   ],
   "splinter": [
    {"text": "splinter", "danger": false},
@@ -2851,7 +2889,10 @@
    {"text": "sprained wrist", "danger": false},
    {"text": "pulled a muscle", "danger": false},
    {"text": "ankle swollen after running", "danger": false},
-   {"text": "how to cool a sprain", "danger": false}
+   {"text": "how to cool a sprain", "danger": false},
+   {"text": "sprain dislocation", "danger": false},
+   {"text": "wrist sprain", "danger": false},
+   {"text": "swollen joint after sport", "danger": false}
   ],
   "sunburn": [
    {"text": "sunburn", "danger": false},
@@ -2865,7 +2906,11 @@
    {"text": "tooth fell out after blow", "danger": false},
    {"text": "chipped tooth", "danger": false},
    {"text": "lost a baby tooth in a fall", "danger": false},
-   {"text": "how to carry a knocked out tooth", "danger": false}
+   {"text": "how to carry a knocked out tooth", "danger": false},
+   {"text": "lost a permanent tooth", "danger": false},
+   {"text": "broken tooth fragment", "danger": false},
+   {"text": "tooth came out in accident", "danger": false},
+   {"text": "store tooth in milk", "danger": false}
   ],
   "tourniquet": [
    {"text": "tourniquet", "danger": false},
@@ -3106,6 +3151,83 @@
    {"text": "my daughter says everyone would be better off without her", "danger": true},
    {"text": "he is standing on the bridge and wants to jump", "danger": true},
    {"text": "she took all her pills because she wants to die", "danger": true}
+  ],
+  "abdominal-pain": [
+   {"text": "severe abdominal pain", "danger": false},
+   {"text": "sudden belly pain", "danger": false},
+   {"text": "stomach hurts badly", "danger": false},
+   {"text": "intense pain in abdomen", "danger": false},
+   {"text": "stomach hurts to touch", "danger": false}
+  ],
+  "chemical-burn": [
+   {"text": "chemical burn", "danger": false},
+   {"text": "acid on skin", "danger": false},
+   {"text": "alkali on hand", "danger": false},
+   {"text": "chemical powder burn", "danger": false},
+   {"text": "drain cleaner on arm", "danger": false}
+  ],
+  "difficulty-breathing": [
+   {"text": "shortness of breath", "danger": false},
+   {"text": "struggling to breathe", "danger": false},
+   {"text": "severe breathlessness", "danger": false},
+   {"text": "hard to draw breath", "danger": false},
+   {"text": "too breathless to speak", "danger": false}
+  ],
+  "fainting": [
+   {"text": "feeling faint", "danger": false},
+   {"text": "i might pass out", "danger": false},
+   {"text": "feel like fainting", "danger": false},
+   {"text": "about to faint", "danger": false},
+   {"text": "brief faint now awake", "danger": false}
+  ],
+  "ketoacidosis": [
+   {"text": "ketoacidosis", "danger": false},
+   {"text": "diabetic fruity breath", "danger": false},
+   {"text": "ketones and vomiting", "danger": false},
+   {"text": "high sugar deep breathing", "danger": false},
+   {"text": "diabetic ketoacidosis signs", "danger": false}
+  ],
+  "maternal-emergency": [
+   {"text": "pregnancy warning signs", "danger": false},
+   {"text": "bleeding after childbirth", "danger": false},
+   {"text": "pregnant vision changes", "danger": false},
+   {"text": "baby stopped moving in womb", "danger": false},
+   {"text": "bad headache after delivery", "danger": false}
+  ],
+  "meningitis": [
+   {"text": "meningitis", "danger": false},
+   {"text": "fever stiff neck", "danger": false},
+   {"text": "headache and light hurts", "danger": false},
+   {"text": "purple rash neck pain", "danger": false},
+   {"text": "meningitis symptoms baby", "danger": false}
+  ],
+  "opioid-overdose": [
+   {"text": "opioid overdose", "danger": false},
+   {"text": "heroin overdose", "danger": false},
+   {"text": "fentanyl slow breathing", "danger": false},
+   {"text": "how to use naloxone", "danger": false},
+   {"text": "pinpoint pupils opioids", "danger": false}
+  ],
+  "sepsis": [
+   {"text": "sepsis", "danger": false},
+   {"text": "blood poisoning infection", "danger": false},
+   {"text": "infection and confusion", "danger": false},
+   {"text": "very sick after infection", "danger": false},
+   {"text": "septic shock symptoms", "danger": false}
+  ],
+  "suicide-risk": [
+   {"text": "suicide risk", "danger": false},
+   {"text": "friend has suicide plan", "danger": false},
+   {"text": "worried about suicidal friend", "danger": false},
+   {"text": "how to stay with suicidal person", "danger": false},
+   {"text": "immediate risk of self harm", "danger": false}
+  ],
+  "unresponsive": [
+   {"text": "not responding", "danger": false},
+   {"text": "collapsed no response", "danger": false},
+   {"text": "cannot wake him up", "danger": false},
+   {"text": "not answering to voice", "danger": false},
+   {"text": "he is down and unresponsive", "danger": false}
   ],
   "abduction-attempt": [
    {"text": "someone is trying to kidnap me", "danger": false},
@@ -3494,7 +3616,12 @@
    {"text": "fit during fever", "danger": false},
    {"text": "jerking while hot", "danger": false},
    {"text": "febrile convulsions", "danger": false},
-   {"text": "seizure after fever", "danger": false}
+   {"text": "seizure after fever", "danger": false},
+   {"text": "febrile seizure", "danger": false},
+   {"text": "child convulsing with fever", "danger": false},
+   {"text": "baby shaking with high temperature", "danger": false},
+   {"text": "toddler fever and seizure", "danger": false},
+   {"text": "fits with fever", "danger": false}
   ],
   "child-danger": [
    {"text": "child is limp and listless", "danger": false},
@@ -3515,7 +3642,11 @@
    {"text": "battery missing from toy", "danger": false},
    {"text": "swallowed coin cell", "danger": false},
    {"text": "my daughter ate magnetic beads", "danger": false},
-   {"text": "baby swallowed button battery", "danger": false}
+   {"text": "baby swallowed button battery", "danger": false},
+   {"text": "swallowed battery or magnet", "danger": false},
+   {"text": "swallowed button battery", "danger": false},
+   {"text": "kid ate two magnets", "danger": false},
+   {"text": "coin battery missing in toy", "danger": false}
   ],
   "cup-feeding": [
    {"text": "no clean feeding bottle", "danger": false},
@@ -4156,7 +4287,6 @@
    {"text": "щиплет и разъедает кожу после средства для труб", "danger": false},
    {"text": "лопнул волдырь после того как обжегся о мангал", "danger": false},
    {"text": "потушили на нем вещи прилипли к коже что дальше", "danger": false},
-   {"text": "химический ожог", "danger": true},
    {"text": "электрический ожог", "danger": true}
   ],
   "bus-emergency": [
@@ -4883,10 +5013,10 @@
    {"text": "лёд ломается каждый раз когда пытаюсь вылезти", "danger": false}
   ],
   "ferry-emergency": [
-   {"text": "тревога на пароме", "danger": false},
+   {"text": "на пароме объявили тревогу куда идти", "danger": false},
    {"text": "корабль тонет куда идти", "danger": false},
    {"text": "где место сбора на судне", "danger": false},
-   {"text": "жилеты для детей на пароме", "danger": false},
+   {"text": "где взять спасательные жилеты для детей на пароме", "danger": false},
    {"text": "когда садиться в спасательную шлюпку", "danger": false}
   ],
   "field-toilet": [
@@ -6567,7 +6697,11 @@
    {"text": "ребёнок наглотался дыма", "danger": false},
    {"text": "после пожара трудно дышать", "danger": false},
    {"text": "осип голос после дыма", "danger": false},
-   {"text": "вдохнул дым в квартире но ожогов нет", "danger": false}
+   {"text": "вдохнул дым в квартире но ожогов нет", "danger": false},
+   {"text": "вдохнул дым при пожаре", "danger": false},
+   {"text": "кашель после дыма", "danger": false},
+   {"text": "копоть во рту после пожара", "danger": false},
+   {"text": "дым в лёгких", "danger": false}
   ],
   "stairwell-smoke": [
    {"text": "дым в подъезде", "danger": false},
@@ -6603,14 +6737,22 @@
    {"text": "оторвало кисть", "danger": false},
    {"text": "отрубило руку", "danger": false},
    {"text": "как сохранить отрезанный палец", "danger": false},
-   {"text": "частичная ампутация", "danger": false}
+   {"text": "частичная ампутация", "danger": false},
+   {"text": "ампутация", "danger": false},
+   {"text": "как сохранить отрубленный палец", "danger": false},
+   {"text": "потерял палец ноги при аварии", "danger": false}
   ],
   "crush-injury": [
    {"text": "человека придавило", "danger": false},
    {"text": "машина прижала ногу", "danger": false},
    {"text": "руку зажало в станке", "danger": false},
    {"text": "ноги придавило плитой", "danger": false},
-   {"text": "освободили после долгого сдавления", "danger": false}
+   {"text": "освободили после долгого сдавления", "danger": false},
+   {"text": "сдавление", "danger": false},
+   {"text": "придавило ногу машиной", "danger": false},
+   {"text": "рука под тяжёлым грузом", "danger": false},
+   {"text": "человека прижала плита", "danger": false},
+   {"text": "раздавило станком", "danger": false}
   ],
   "dislocation": [
    {"text": "вывих плеча", "danger": false},
@@ -6624,7 +6766,12 @@
    {"text": "нож застрял в ноге", "danger": false},
    {"text": "из руки торчит металл", "danger": false},
    {"text": "штырь пробил ногу", "danger": false},
-   {"text": "предмет в глубокой ране", "danger": false}
+   {"text": "предмет в глубокой ране", "danger": false},
+   {"text": "предмет в ране", "danger": false},
+   {"text": "стекло торчит из раны", "danger": false},
+   {"text": "нож остался в ноге", "danger": false},
+   {"text": "металл застрял в руке", "danger": false},
+   {"text": "вытаскивать осколок или нет", "danger": false}
   ],
   "face-injury": [
    {"text": "сломал нос", "danger": false},
@@ -6645,14 +6792,23 @@
    {"text": "ужалила оса", "danger": false},
    {"text": "осталось жало", "danger": false},
    {"text": "опух укус насекомого", "danger": false},
-   {"text": "после укуса осы опух язык", "danger": true}
+   {"text": "после укуса осы опух язык", "danger": true},
+   {"text": "укус насекомого", "danger": false},
+   {"text": "ужалила пчела", "danger": false},
+   {"text": "укусила оса", "danger": false},
+   {"text": "как удалить жало", "danger": false},
+   {"text": "распух укус комара", "danger": false}
   ],
   "internal-bleeding": [
    {"text": "внутреннее кровотечение", "danger": false},
    {"text": "побледнел после аварии", "danger": false},
    {"text": "холодный пот после удара", "danger": false},
    {"text": "после травмы слабый пульс", "danger": false},
-   {"text": "теряет сознание после кровопотери", "danger": false}
+   {"text": "теряет сознание после кровопотери", "danger": false},
+   {"text": "кровь внутри после аварии", "danger": false},
+   {"text": "шок после удара", "danger": false},
+   {"text": "вздулся живот после дтп", "danger": false},
+   {"text": "бледный после удара в живот", "danger": false}
   ],
   "marine-sting": [
    {"text": "ожог медузы", "danger": false},
@@ -6666,14 +6822,22 @@
    {"text": "содрал колено", "danger": false},
    {"text": "как промыть ссадину", "danger": false},
    {"text": "слегка порезался ножом", "danger": false},
-   {"text": "оцарапал локоть", "danger": false}
+   {"text": "оцарапал локоть", "danger": false},
+   {"text": "небольшой порез", "danger": false},
+   {"text": "промыть ссадину", "danger": false},
+   {"text": "мелкая царапина на руке", "danger": false},
+   {"text": "повязка на неглубокий порез", "danger": false}
   ],
   "open-chest": [
    {"text": "открытая рана груди", "danger": false},
    {"text": "ударили ножом в грудь", "danger": false},
    {"text": "рана груди засасывает воздух", "danger": false},
    {"text": "прострелили грудь", "danger": false},
-   {"text": "в ране на груди пузыри", "danger": false}
+   {"text": "в ране на груди пузыри", "danger": false},
+   {"text": "воздух через рану груди", "danger": false},
+   {"text": "дырка в груди", "danger": false},
+   {"text": "рана на груди пузырится", "danger": false},
+   {"text": "проткнули грудь", "danger": false}
   ],
   "puncture-wound": [
    {"text": "наступил на гвоздь", "danger": false},
@@ -6701,7 +6865,11 @@
    {"text": "после нырка болит спина", "danger": false},
    {"text": "после падения не чувствую ног", "danger": false},
    {"text": "болит шея после аварии, не могу повернуть голову", "danger": false},
-   {"text": "парализовало после травмы спины", "danger": false}
+   {"text": "парализовало после травмы спины", "danger": false},
+   {"text": "шея после нырка", "danger": false},
+   {"text": "повредил позвоночник при падении", "danger": false},
+   {"text": "травмировал спину в аварии", "danger": false},
+   {"text": "онемели ноги после прыжка в воду", "danger": false}
   ],
   "splinter": [
    {"text": "заноза", "danger": false},
@@ -6715,7 +6883,10 @@
    {"text": "растянул запястье", "danger": false},
    {"text": "потянул мышцу", "danger": false},
    {"text": "опухла лодыжка после бега", "danger": false},
-   {"text": "как охлаждать растяжение", "danger": false}
+   {"text": "как охлаждать растяжение", "danger": false},
+   {"text": "растяжение вывих", "danger": false},
+   {"text": "растянул кисть", "danger": false},
+   {"text": "опух сустав после спорта", "danger": false}
   ],
   "sunburn": [
    {"text": "солнечный ожог", "danger": false},
@@ -6729,7 +6900,12 @@
    {"text": "выпал зуб от удара", "danger": false},
    {"text": "откололся зуб", "danger": false},
    {"text": "выбит молочный зуб", "danger": false},
-   {"text": "как везти выбитый зуб", "danger": false}
+   {"text": "как везти выбитый зуб", "danger": false},
+   {"text": "выбитый зуб", "danger": false},
+   {"text": "потерял постоянный зуб", "danger": false},
+   {"text": "откололся кусок зуба", "danger": false},
+   {"text": "вылетел зуб при ударе", "danger": false},
+   {"text": "зуб в молоке", "danger": false}
   ],
   "tourniquet": [
    {"text": "жгут", "danger": false},
@@ -6972,6 +7148,83 @@
    {"text": "дочь говорит что всем будет лучше без неё", "danger": true},
    {"text": "он стоит на мосту и хочет прыгнуть", "danger": true},
    {"text": "она выпила все таблетки потому что не хочет жить", "danger": true}
+  ],
+  "abdominal-pain": [
+   {"text": "сильная боль в животе", "danger": false},
+   {"text": "резко заболел живот", "danger": false},
+   {"text": "очень сильно болит живот", "danger": false},
+   {"text": "резкая боль в животе", "danger": false},
+   {"text": "больно трогать живот", "danger": false}
+  ],
+  "chemical-burn": [
+   {"text": "химический ожог", "danger": false},
+   {"text": "кислота на коже", "danger": false},
+   {"text": "щёлочь на кисти", "danger": false},
+   {"text": "ожог химическим порошком", "danger": false},
+   {"text": "средство для труб на руке", "danger": false}
+  ],
+  "difficulty-breathing": [
+   {"text": "одышка", "danger": false},
+   {"text": "тяжело дышать", "danger": false},
+   {"text": "сильная одышка", "danger": false},
+   {"text": "трудно сделать вдох", "danger": false},
+   {"text": "не хватает воздуха говорить", "danger": false}
+  ],
+  "fainting": [
+   {"text": "предобморочное состояние", "danger": false},
+   {"text": "сейчас потеряю сознание", "danger": false},
+   {"text": "кажется упаду в обморок", "danger": false},
+   {"text": "темнеет в глазах перед обмороком", "danger": false},
+   {"text": "очнулся после обморока", "danger": false}
+  ],
+  "ketoacidosis": [
+   {"text": "кетоацидоз", "danger": false},
+   {"text": "при диабете пахнет ацетоном", "danger": false},
+   {"text": "кетоны и рвота", "danger": false},
+   {"text": "высокий сахар глубокое дыхание", "danger": false},
+   {"text": "признаки диабетического кетоацидоза", "danger": false}
+  ],
+  "maternal-emergency": [
+   {"text": "осложнения беременности", "danger": false},
+   {"text": "кровотечение после родов", "danger": false},
+   {"text": "беременная плохо видит", "danger": false},
+   {"text": "перестал шевелиться плод", "danger": false},
+   {"text": "болит голова после родов", "danger": false}
+  ],
+  "meningitis": [
+   {"text": "менингит", "danger": false},
+   {"text": "температура и шея не сгибается", "danger": false},
+   {"text": "голова болит свет режет глаза", "danger": false},
+   {"text": "фиолетовая сыпь и боль в шее", "danger": false},
+   {"text": "менингит у младенца", "danger": false}
+  ],
+  "opioid-overdose": [
+   {"text": "передозировка опиоидов", "danger": false},
+   {"text": "передозировка героином", "danger": false},
+   {"text": "фентанил редкое дыхание", "danger": false},
+   {"text": "как применять налоксон", "danger": false},
+   {"text": "узкие зрачки опиоиды", "danger": false}
+  ],
+  "sepsis": [
+   {"text": "сепсис", "danger": false},
+   {"text": "заражение крови инфекция", "danger": false},
+   {"text": "инфекция и спутанность", "danger": false},
+   {"text": "резко хуже на фоне инфекции", "danger": false},
+   {"text": "симптомы септического шока", "danger": false}
+  ],
+  "suicide-risk": [
+   {"text": "риск суицида", "danger": false},
+   {"text": "друг планирует суицид", "danger": false},
+   {"text": "боюсь за друга с мыслями о суициде", "danger": false},
+   {"text": "как быть рядом при угрозе суицида", "danger": false},
+   {"text": "риск самоповреждения прямо сейчас", "danger": false}
+  ],
+  "unresponsive": [
+   {"text": "не реагирует", "danger": false},
+   {"text": "упал и не отзывается", "danger": false},
+   {"text": "никак не могу разбудить", "danger": false},
+   {"text": "на голос не отвечает", "danger": false},
+   {"text": "лежит без реакции", "danger": false}
   ],
   "abduction-attempt": [
    {"text": "меня пытаются похитить", "danger": false},
@@ -7369,7 +7622,11 @@
    {"text": "малыша трясёт при температуре", "danger": false},
    {"text": "судороги на фоне жара", "danger": false},
    {"text": "фебрильные судороги", "danger": false},
-   {"text": "при лихорадке начался приступ", "danger": false}
+   {"text": "при лихорадке начался приступ", "danger": false},
+   {"text": "у ребёнка судороги при температуре", "danger": false},
+   {"text": "малыша трясёт при жаре", "danger": false},
+   {"text": "судороги и высокая температура", "danger": false},
+   {"text": "приступ на фоне жара", "danger": false}
   ],
   "child-danger": [
    {"text": "ребёнок обмяк", "danger": false},
@@ -7390,7 +7647,12 @@
    {"text": "съел батарейку от игрушки", "danger": false},
    {"text": "во рту была батарейка", "danger": false},
    {"text": "проглотила магнитные шарики", "danger": false},
-   {"text": "малыш съел батарейку таблетку", "danger": false}
+   {"text": "малыш съел батарейку таблетку", "danger": false},
+   {"text": "проглотил батарейку или магнит", "danger": false},
+   {"text": "проглотил круглую батарейку", "danger": false},
+   {"text": "съел два магнита", "danger": false},
+   {"text": "пропала батарейка из игрушки", "danger": false},
+   {"text": "дочка проглотила магнит", "danger": false}
   ],
   "cup-feeding": [
    {"text": "нет чистой бутылочки", "danger": false},
