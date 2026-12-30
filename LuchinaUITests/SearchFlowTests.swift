@@ -18,6 +18,19 @@ final class SearchFlowTests: XCTestCase {
         element.tap()
     }
 
+    // A full swipe can move a tall row behind the search field on a small screen.
+    private func open(_ id: String, above bottom: CGFloat) {
+        let row = any(id)
+        for _ in 0 ..< 20 {
+            if row.exists && row.isHittable && row.frame.midY < bottom {
+                row.tap()
+                return
+            }
+            app.dragUp()
+        }
+        XCTFail("Could not reach \(id)")
+    }
+
     /// Replaces the text of the field.
     private func search(_ text: String) {
         let field = app.searchFields.firstMatch
@@ -62,7 +75,7 @@ final class SearchFlowTests: XCTestCase {
         for (locale, title) in languages {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
             let health = any("browse.group.health")
             XCTAssertTrue(app.reach(health), locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
@@ -80,7 +93,7 @@ final class SearchFlowTests: XCTestCase {
         for locale in ["ru-GE", "en-001"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
             tap(any("browse.group.injuries"))
             tap(any("guide.severe-bleeding"))
             XCTAssertTrue(any("guide.instruction").appears())
@@ -100,7 +113,12 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertTrue(any("guide.related.tourniquet").appears())
             // A large text size can put the shortcut above the visible rows of the list.
             let jump = any("guide.jump.4")
-            for _ in 0 ..< 6 where !jump.isHittable { app.swipeDown() }
+            for _ in 0 ..< 8 {
+                if jump.exists && jump.isHittable { break }
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).press(
+                    forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65)),
+                    withVelocity: .slow, thenHoldForDuration: 0.1)
+            }
             XCTAssertTrue(jump.exists)
             tap(jump)
             XCTAssertTrue(app.navigationBars[russian ? "Шаг 4 из 8" : "Step 4 of 8"].appears())
@@ -113,7 +131,7 @@ final class SearchFlowTests: XCTestCase {
         for locale in ["en-GE", "ru-GE", "ru-ES", "de-DE", "es-ES", "fr-FR", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
             tap(any("browse.group.digital"))
             XCTAssertTrue(any("search.quickClose").becomesHittable(timeout: 6), locale)
             capture("Digital guides \(locale)")
@@ -128,19 +146,6 @@ final class SearchFlowTests: XCTestCase {
     }
 
     func testCrisisGuideQuickCloseWithLargeText() {
-        // A full swipe can move a tall row behind the search field on a small screen.
-        func open(_ id: String, above bottom: CGFloat) {
-            let row = any(id)
-            for _ in 0 ..< 20 {
-                if row.exists && row.isHittable && row.frame.midY < bottom {
-                    row.tap()
-                    return
-                }
-                app.dragUp()
-            }
-            XCTFail("Could not reach \(id)")
-        }
-
         for locale in ["ru-GE", "ru-001", "en-GE"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
@@ -167,7 +172,7 @@ final class SearchFlowTests: XCTestCase {
     func testBrowseGuidesWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)
-        tap(any("guides.browse"))
+        open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
         capture("Topics")
         tap(any("browse.group.health"))
         tap(any("guide.cpr-adult"))
