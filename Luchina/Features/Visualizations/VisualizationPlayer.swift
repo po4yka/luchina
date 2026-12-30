@@ -9,6 +9,7 @@ struct VisualizationPlayer: View {
     @Environment(\.appLocale) private var app
     @Environment(\.accessibilityReduceMotion) private var reducedMotion
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var playback: ScenePlayback
     @State private var viewpoint: SceneViewpoint?
     @State private var highlight = false
@@ -29,35 +30,19 @@ struct VisualizationPlayer: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            ZStack(alignment: .topLeading) {
-                // Reserve both captions so the model stays in place when the view changes.
-                if scene.hasJointView {
-                    Text(scene.description(language, showsJoints: !showsJoints))
-                        .hidden().accessibilityHidden(true)
-                }
-                Text(scene.description(language, alternate: alternate, showsJoints: showsJoints))
-                    .accessibilityIdentifier("scene.description")
-            }
-            .font(.body).fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if unavailable {
-                ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
-            } else if visible && phase == .active {
-                SceneSurface(scene: scene, progress: playback.position, alternate: alternate, showsJoints: showsJoints,
-                             viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: $highlight,
-                             unavailable: $unavailable)
-                    .frame(height: canvasHeight)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(scene.title(language))
-                    .accessibilityHint(app.text("Rotate the model or choose a viewpoint.", table: "Visualizations"))
-                    .accessibilityAction(named: Text(app.text("Highlight moving parts", table: "Visualizations"))) { highlight.toggle() }
-                    .accessibilityAddTraits(highlight ? .isSelected : [])
-                    .accessibilityIdentifier("scene.surface")
-            } else {
-                Color.clear.frame(height: canvasHeight)
-            }
+            // The model comes first. The description follows the controls.
+            canvas
             if !unavailable {
-                if !reducedMotion, let poses = scene.keyPoses(alternate: alternate) { stepCaption(poses) }
+                if reducedMotion {
+                    stillPositions
+                } else {
+                    let poses = scene.keyPoses(alternate: alternate)
+                    // The caption stays next to the model. At accessibility sizes the controls come first, so that they stay with the model.
+                    if !typeSize.isAccessibilitySize, let poses { stepCaption(poses) }
+                    playbackControls
+                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                    if typeSize.isAccessibilitySize, let poses { stepCaption(poses) }
+                }
                 if scene.hasJointView {
                     Toggle(app.text("Show joint motion", table: "Visualizations"), isOn: $showsJoints)
                         .onChange(of: showsJoints) { playback.stop() }
@@ -71,15 +56,18 @@ struct VisualizationPlayer: View {
                         }
                         .accessibilityIdentifier(scene == .awaitReply ? "scene.reply" : "scene.alternate")
                 }
-                cameraButtons
-                Divider()
-                if reducedMotion {
-                    stillPositions
-                } else {
-                    playbackControls
-                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
-                }
             }
+            ZStack(alignment: .topLeading) {
+                // Reserve both captions so the text below stays in place when the view changes.
+                if scene.hasJointView {
+                    Text(scene.description(language, showsJoints: !showsJoints))
+                        .hidden().accessibilityHidden(true)
+                }
+                Text(scene.description(language, alternate: alternate, showsJoints: showsJoints))
+                    .accessibilityIdentifier("scene.description")
+            }
+            .font(.body).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.borderless)
         .onAppear { visible = true }
@@ -101,30 +89,138 @@ struct VisualizationPlayer: View {
         }
     }
 
-    private var playbackControls: some View {
-        HStack(spacing: 12) {
-            Button {
-                playback.toggle()
-            } label: {
-                Image(systemName: playback.playing ? "pause.fill" : playback.progress == 1 ? "arrow.counterclockwise" : "play.fill")
-                    .frame(minWidth: 32, minHeight: 34)
+    @ViewBuilder private var canvas: some View {
+        if unavailable {
+            ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
+        } else {
+            Group {
+                if visible && phase == .active {
+                    SceneSurface(scene: scene, progress: playback.position, alternate: alternate, showsJoints: showsJoints,
+                                 viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: highlight,
+                                 unavailable: $unavailable)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(scene.title(language))
+                        .accessibilityHint(app.text("Rotate the model or choose a viewpoint.", table: "Visualizations"))
+                        .accessibilityAction(named: Text(app.text("Highlight moving parts", table: "Visualizations"))) { highlight.toggle() }
+                        .accessibilityAddTraits(highlight ? .isSelected : [])
+                        .accessibilitySortPriority(1)
+                        .accessibilityIdentifier("scene.surface")
+                } else {
+                    Color.clear
+                }
             }
-            .buttonStyle(.glassProminent)
-            .accessibilityLabel(playback.playing ? app.text("Pause", table: "Visualizations") :
-                playback.progress == 1 ? app.text("Replay", table: "Visualizations") : app.text("Play", table: "Visualizations"))
-            .accessibilityIdentifier("scene.play")
-            Slider(value: Binding { playback.progress } set: { playback.seek($0) }, in: 0 ... 1) {
+            .frame(height: canvasHeight)
+            // A control that floats over the content is the place for Liquid Glass.
+            .overlay(alignment: .topTrailing) { viewMenu.padding(8) }
+            .accessibilityElement(children: .contain)
+        }
+    }
+
+    /// Each camera action, also the ones that a gesture does, for one tap, VoiceOver and Switch Control.
+    private var viewMenu: some View {
+        Menu {
+            Button(app.text("Overview", table: "Visualizations")) { viewpoint = .overview(scene) }
+            Button(app.text("Front", table: "Visualizations")) { viewpoint = .init(yaw: 0, elevation: 0) }
+            Button(app.text("Side", table: "Visualizations")) { viewpoint = .init(yaw: .pi / 2, elevation: 0) }
+            Button(app.text("Above", table: "Visualizations")) { viewpoint = .init(yaw: 0, elevation: .pi / 2 - 0.001) }
+            Divider()
+            // The menu stays open, so that the reader can zoom in steps.
+            Group {
+                Button(app.text("Zoom in", table: "Visualizations"), systemImage: "plus.magnifyingglass") {
+                    viewpoint = camera.magnified(by: 1.25)
+                }
+                .disabled(camera.zoom >= 3)
+                .accessibilityIdentifier("scene.in")
+                Button(app.text("Zoom out", table: "Visualizations"), systemImage: "minus.magnifyingglass") {
+                    viewpoint = camera.magnified(by: 0.8)
+                }
+                .disabled(camera.zoom <= 0.75)
+                .accessibilityIdentifier("scene.out")
+            }
+            .menuActionDismissBehavior(.disabled)
+            Divider()
+            Toggle(app.text("Highlight moving parts", table: "Visualizations"), systemImage: "scope", isOn: $highlight)
+                .accessibilityIdentifier("scene.highlight")
+            Button(app.text("Reset view", table: "Visualizations"), systemImage: "arrow.uturn.backward") {
+                viewpoint = nil
+                highlight = false
+            }
+            .accessibilityIdentifier("scene.reset")
+        } label: {
+            Label(app.text("Viewpoint", table: "Visualizations"), systemImage: "cube")
+                .labelStyle(.iconOnly).frame(minWidth: 28, minHeight: 28)
+        }
+        .menuOrder(.fixed)
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityShowsLargeContentViewer { Label(app.text("Viewpoint", table: "Visualizations"), systemImage: "cube") }
+        .accessibilityIdentifier("scene.viewpoint")
+    }
+
+    private var playbackControls: some View {
+        let marks = playback.marks((scene.keyPoses() ?? SceneKeyPose.uniform).count)
+        let previous = marks.last { $0 < playback.progress - 0.001 }
+        let next = marks.first { $0 > playback.progress + 0.001 }
+        return VStack(spacing: 4) {
+            Slider(value: Binding { playback.progress } set: { value in
+                // Settle on a still pose nearby.
+                playback.seek(marks.first { abs($0 - value) < 0.01 } ?? value)
+            }, in: 0 ... 1) {
                 Text(app.text("Animation progress", table: "Visualizations"))
             }
-            .accessibilityIdentifier("scene.progress")
-            Toggle(isOn: $playback.slow) {
-                Label(app.text("Slower playback", table: "Visualizations"), systemImage: "tortoise")
-                    .labelStyle(.iconOnly).frame(minWidth: 32, minHeight: 34)
+            .background { SliderMarks(marks: marks) }
+            .accessibilityValue(Text(playback.progress, format: .percent.precision(.fractionLength(0))))
+            // VoiceOver goes from step to step.
+            .accessibilityAdjustableAction { direction in
+                if let mark = direction == .increment ? next : previous { playback.seek(mark) }
             }
-            .toggleStyle(.button)
-            .buttonStyle(.glass)
-            .accessibilityIdentifier("scene.slow")
+            .accessibilityIdentifier("scene.progress")
+            HStack(spacing: 16) {
+                stepButton("Previous step", "backward.end.fill", previous)
+                    .accessibilityIdentifier("scene.previous")
+                Button {
+                    playback.toggle()
+                } label: {
+                    Image(systemName: playback.playing ? "pause.fill" : playback.progress == 1 ? "arrow.counterclockwise" : "play.fill")
+                        .frame(minWidth: 32, minHeight: 32)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityLabel(playLabel)
+                .accessibilityShowsLargeContentViewer { Text(playLabel) }
+                .accessibilityIdentifier("scene.play")
+                stepButton("Next step", "forward.end.fill", next)
+                    .accessibilityIdentifier("scene.next")
+                Spacer(minLength: 0)
+                Toggle(isOn: $playback.slow) {
+                    Label(app.text("Slower playback", table: "Visualizations"), systemImage: "tortoise")
+                        .labelStyle(.iconOnly).frame(minWidth: 24, minHeight: 24)
+                }
+                .toggleStyle(.button)
+                .buttonStyle(.bordered)
+                .accessibilityShowsLargeContentViewer { Label(app.text("Slower playback", table: "Visualizations"), systemImage: "tortoise") }
+                .accessibilityIdentifier("scene.slow")
+            }
+            .buttonBorderShape(.circle)
+            .controlSize(.large)
         }
+    }
+
+    private var playLabel: String {
+        playback.playing ? app.text("Pause", table: "Visualizations") :
+            playback.progress == 1 ? app.text("Replay", table: "Visualizations") : app.text("Play", table: "Visualizations")
+    }
+
+    private func stepButton(_ title: String.LocalizationValue, _ symbol: String, _ mark: Float?) -> some View {
+        Button {
+            if let mark { playback.seek(mark) }
+        } label: {
+            Label(app.text(title, table: "Visualizations"), systemImage: symbol)
+                .labelStyle(.iconOnly).frame(minWidth: 24, minHeight: 24)
+        }
+        .buttonStyle(.bordered)
+        .disabled(mark == nil)
+        .accessibilityShowsLargeContentViewer { Label(app.text(title, table: "Visualizations"), systemImage: symbol) }
     }
 
     private func stepCaption(_ poses: [SceneKeyPose]) -> some View {
@@ -166,46 +262,30 @@ struct VisualizationPlayer: View {
         }
     }
 
-    private var cameraButtons: some View {
-        GlassEffectContainer(spacing: 8) {
-            HStack(spacing: 8) {
-                Menu {
-                    Button(app.text("Overview", table: "Visualizations")) { viewpoint = .overview(scene) }
-                    Button(app.text("Front", table: "Visualizations")) { viewpoint = .init(yaw: 0, elevation: 0) }
-                    Button(app.text("Side", table: "Visualizations")) { viewpoint = .init(yaw: .pi / 2, elevation: 0) }
-                    Button(app.text("Above", table: "Visualizations")) { viewpoint = .init(yaw: 0, elevation: .pi / 2 - 0.001) }
-                } label: {
-                    Label(app.text("Viewpoint", table: "Visualizations"), systemImage: "cube")
-                }
-                .accessibilityIdentifier("scene.viewpoint")
-                Button(app.text("Highlight moving parts", table: "Visualizations"),
-                       systemImage: highlight ? "checkmark.circle.fill" : "scope") {
-                    highlight.toggle()
-                }
-                .accessibilityAddTraits(highlight ? .isSelected : [])
-                .accessibilityIdentifier("scene.highlight")
-                Button(app.text("Zoom out", table: "Visualizations"), systemImage: "minus.magnifyingglass") {
-                    viewpoint = camera.magnified(by: 0.8)
-                }
-                .disabled(camera.zoom <= 0.75)
-                .accessibilityIdentifier("scene.out")
-                Button(app.text("Zoom in", table: "Visualizations"), systemImage: "plus.magnifyingglass") {
-                    viewpoint = camera.magnified(by: 1.25)
-                }
-                .disabled(camera.zoom >= 3)
-                .accessibilityIdentifier("scene.in")
-                Button(app.text("Reset view", table: "Visualizations"), systemImage: "arrow.uturn.backward") {
-                    viewpoint = nil
-                    highlight = false
-                }
-                .accessibilityIdentifier("scene.reset")
+}
+
+/// A dot for each still pose. A system `SliderTick` makes the slider stop only at the ticks, and the reader must also see the motion between them.
+private struct SliderMarks: View {
+    let marks: [Float]
+
+    var body: some View {
+        GeometryReader { proxy in
+            // The center of the thumb stops this far from each end of the track.
+            let inset = 18.0
+            ForEach(marks, id: \.self) { mark in
+                Circle().fill(.secondary).frame(width: 4, height: 4)
+                    .position(x: inset + CGFloat(mark) * (proxy.size.width - 2 * inset), y: proxy.size.height / 2 + 9)
             }
-            .labelStyle(.iconOnly)
-            .controlSize(.large)
-            .buttonBorderShape(.circle)
-            .buttonStyle(.glass)
-            .dynamicTypeSize(...DynamicTypeSize.xLarge)
         }
+        .accessibilityHidden(true)
+    }
+}
+
+extension ScenePlayback {
+    /// The progress at which each of the first `count` still poses is on screen.
+    func marks(_ count: Int) -> [Float] {
+        var copy = self
+        return (0 ..< count).map { copy.seek(step: $0); return copy.progress }
     }
 }
 
@@ -215,9 +295,10 @@ private struct SceneSurface: View {
     let alternate: Bool
     let showsJoints: Bool
     @Binding var viewpoint: SceneViewpoint
-    @Binding var highlight: Bool
+    let highlight: Bool
     @Binding var unavailable: Bool
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
     @GestureState private var zoom: Float = 1
     @State private var renderer: SceneRenderer?
 
@@ -226,32 +307,35 @@ private struct SceneSurface: View {
             let aspect = Float(proxy.size.width / max(1, proxy.size.height))
             let view = viewpoint.magnified(by: zoom)
             RealityView { content in
-                guard let session = try? SceneRenderer(scene) else {
-                    unavailable = true
+                guard let session = try? await SceneRenderer(scene) else {
+                    // A view that went away stops the load. The model itself is not at fault.
+                    unavailable = !Task.isCancelled
                     return
                 }
                 session.install(in: &content)
-                session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
-                                 alternate: alternate, showsJoints: showsJoints)
+                draw(session, view: view, aspect: aspect)
                 renderer = session
             } update: { _ in
-                renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
-                                 alternate: alternate, showsJoints: showsJoints)
+                if let renderer { draw(renderer, view: view, aspect: aspect) }
             } placeholder: {
-                ProgressView()
+                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .contentShape(.rect)
-            .onTapGesture { highlight.toggle() }
             .gesture(SceneRotation(viewpoint: $viewpoint))
             .simultaneousGesture(MagnifyGesture()
                 .updating($zoom) { value, state, _ in state = Float(value.magnification) }
                 .onEnded { value in viewpoint = viewpoint.magnified(by: Float(value.magnification)) })
         }
         .background {
-            RadialGradient(colors: [Color(uiColor: .systemGray5), Color(uiColor: .secondarySystemGroupedBackground)],
+            RadialGradient(colors: [Color(uiColor: contrast == .increased ? .secondarySystemGroupedBackground : .systemGray5), Color(uiColor: .secondarySystemGroupedBackground)],
                            center: .init(x: 0.45, y: 0.41), startRadius: 8, endRadius: 224)
         }
         .clipShape(.rect(cornerRadius: 22))
+    }
+
+    private func draw(_ session: SceneRenderer, view: SceneViewpoint, aspect: Float) {
+        session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, contrast: contrast == .increased, highlight: highlight,
+                       alternate: alternate, showsJoints: showsJoints)
     }
 }
 
