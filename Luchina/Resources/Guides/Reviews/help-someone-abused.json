@@ -1,5 +1,5 @@
 {
-  "content": "69ea9c3d0c0f434e",
+  "content": "0a963dd2aade274f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -328,13 +328,23 @@
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0a963dd2aade274f",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "0a963dd2aade274f",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-29",
-    "version": 1,
-    "content": "69ea9c3d0c0f434e"
-  }
+  "decision": null
 }

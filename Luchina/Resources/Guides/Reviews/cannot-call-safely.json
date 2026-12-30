@@ -1,0 +1,142 @@
+{
+  "content": "e46ccb74be971b0c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4fc1be92e7526a90",
+      "findings": [
+        {
+          "text": "High | Step 1 | The silent-call advice only covers people already on a call. Someone unable to speak and without a trusted person nearby may conclude they cannot call. Explain that, where supported, they can initiate a call, listen and respond nonverbally when safe.",
+          "resolution": "Step 1 explains how to start a call and follow nonverbal prompts where supported. Silence alone is unreliable."
+        },
+        {
+          "text": "High | Step 2 | Both languages instruct users to speak despite the card's unsafe-speaking scope. Explicitly condition spoken answers on safety and allow location and emergency details to be communicated through a safe available channel.",
+          "resolution": "Step 2 permits any safe channel and makes spoken answers conditional on safety."
+        },
+        {
+          "text": "High | Steps 1–3 | The callback and monitoring warnings appear after the instruction to call. A callback or visible call record could expose the user before they reach those screens. Put a brief warning and the readily available safer-device option on step 1 without delaying emergency help.",
+          "resolution": "Step 1 warns about callbacks and call visibility and suggests a safer phone at hand."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4fc1be92e7526a90",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1690324bb8f96cfe",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "171be1cec47139ad",
+      "findings": [
+        {
+          "text": "High — Step 3 (EN/RU): After moving away in step 1, the caller's current location may differ from the emergency location. Ask the trusted person to give responders the emergency address and, if different, the caller's current location.",
+          "resolution": "Steps 2 to 4 distinguish the emergency location from the current location of the caller. Step 3 asks the trusted person to relay both when they differ."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "171be1cec47139ad",
+      "findings": [
+        {
+          "text": "high Step 1. English says 'Calls may be visible and you may get a callback' while Russian says 'Звонок могут заметить, вам могут перезвонить'; both imply call visibility/callback without source support and conflict with the separate 'Calls may stay' UI replacement rule. Replace with 'Calls may stay in the call history of the phone.' in both languages.",
+          "resolution": "No change needed. NNEDV covers monitored call history and Surrey Police confirms callbacks. This step is separate from the interface notice."
+        },
+        {
+          "text": "high Step 1. English says 'Where silent calls are supported, you can call, listen and respond without speaking if safe' and Russian says 'Там, где принимают вызовы без слов, позвоните, слушайте и отвечайте по подсказкам без слов, если безопасно'; no source passage supports performing silent calls or responding by prompts. Remove the silent-call instruction or limit it to checking local rules in step 5 only.",
+          "resolution": "No change needed. GOV.UK describes listening and responding without speech. The instruction is conditional on local support and safety."
+        },
+        {
+          "text": "high Step 1. English says 'Silence alone may not bring help' and Russian says 'Одного молчания может быть мало'; no source passage supports this claim. Remove the claim.",
+          "resolution": "No change needed. Surrey explicitly warns that silence alone may not lead to dispatch."
+        },
+        {
+          "text": "high Step 2. English says 'If a callback is risky, warn them if you can' and Russian says 'Если перезванивать опасно, по возможности предупредите об этом'; no source passage supports warning dispatchers about callbacks. Remove the callback-warning instruction.",
+          "resolution": "Step 2 treats callback risk as part of the danger to explain through a safe channel. Surrey confirms that a callback is possible. There is no promise to prevent one."
+        },
+        {
+          "text": "high Step 3. English says 'If safe to text, send your location to someone you trust and ask them to call for help now' and Russian says 'Если можно безопасно написать, отправьте тому, кому доверяете, своё местоположение и попросите срочно вызвать помощь'; no source passage supports sending location by text to a trusted person. Remove the location-by-text instruction.",
+          "resolution": "Step 3 asks a trusted person to relay the location of the emergency and any different current location only when safe. Queensland supports a text to request a call. CRESA and 911.gov explain the location details needed."
+        },
+        {
+          "text": "high Step 3. English says 'Use a code word if you agreed on it together' and Russian says 'Можно использовать заранее условленное слово'; no source passage supports code words in this card. Remove the code-word instruction.",
+          "resolution": "No change needed. Queensland explicitly recommends a code word by voice or text."
+        },
+        {
+          "text": "high Step 4. English says 'Use an official emergency chat or text service only if it works where you are and you can use it safely now' and Russian says 'Пишите в чат или по СМС экстренной службы, только если там, где вы находитесь, есть такой официальный способ связи и вы можете безопасно им воспользоваться'; no source passage supports using official emergency chat/text generally. Remove or restrict to listed region-specific channels only.",
+          "resolution": "No change needed. The step requires local availability and safe use. The US and Georgian examples confirm these channels in specific places."
+        },
+        {
+          "text": "high Step 4. English says 'If the message fails, ask someone else to call or call yourself when safe' and Russian says 'Если сообщение не дошло, попросите кого-нибудь вызвать помощь или позвоните сами, когда это безопасно'; no source passage supports this fallback. Remove the fallback instruction.",
+          "resolution": "Step 4 now cites CRESA directly for a failed text. Call when safe or ask someone nearby to call."
+        },
+        {
+          "text": "high Step 5. English says 'Some services require advance registration or share your location' and Russian says 'Некоторые службы требуют предварительной регистрации или получают ваши координаты'; no source passage supports these general claims. Remove the unsupported claims.",
+          "resolution": "No change needed. GOV.UK covers registration for emergencySMS. Georgia describes transmission of GPS coordinates."
+        },
+        {
+          "text": "high Step 5. English says 'Agree with a trusted person on a signal that means they should call emergency services for you' and Russian says 'Договоритесь с близким человеком, по какому сигналу он вызовет для вас экстренную помощь'; no source passage supports agreeing on signals. Remove the signal-agreement instruction.",
+          "resolution": "No change needed. Queensland Emergency contacts describes a prearranged code word to request an emergency call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0187b4fbc257adcd",
+      "findings": [
+        {
+          "text": "High — Step 4 (EN/RU): Asking someone nearby to call without checking whether they are safe to approach could expose the request to the abuser. Specify a trusted person and make the safety condition apply to both fallback options.",
+          "resolution": "The fallback requires safe conditions for both choices. Ask a trusted person."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0187b4fbc257adcd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e46ccb74be971b0c",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e46ccb74be971b0c",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
