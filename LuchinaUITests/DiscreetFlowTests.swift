@@ -118,6 +118,21 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["guide.next"].exists)
     }
 
+    func testCloseBeforeOpeningAGuideAndAfterFollowingALink() {
+        launch()
+        openUrgent()
+        search("he choked me")
+        tap(app.buttons["search.quickClose"])
+        checkStart()
+        openUrgent()
+        search("he choked me")
+        tap(app.buttons["guide.after-strangulation"].firstMatch)
+        tap(app.buttons["guide.related.cannot-call-safely"].firstMatch)
+        XCTAssertTrue(app.reach(app.descendants(matching: .any)["guide.textService.GE"].firstMatch))
+        quickClose.tap()
+        checkStart()
+    }
+
     func testQuickCloseLocksThePlan() {
         launch()
         app.tabBars.buttons["Family"].tap()

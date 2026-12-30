@@ -32,17 +32,11 @@ struct GuideBrowser: View {
                     }
                 }
             case let .collection(group):
-                guides(index[group], in: group)
+                guides(index.collection(group), in: group)
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            if page == .collection(.digital), index[.digital].contains(where: \.discreet) {
-                DiscreetCloseButton()
-                    .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
-                        dismissDiscreetScreens()
-                    }
-            }
-        }
+        .discreetExit(page == .collection(.violence), identifier: "browse.quickClose")
+        .discreetExit(page == .collection(.digital) && index.collection(.digital).contains(where: \.discreet), identifier: "search.quickClose")
         .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -92,7 +86,7 @@ struct GuideBrowser: View {
                 if selected == .topic, hasWeather { WeatherLink() }
                 ForEach(index.groups(in: selected)) { group in
                     let label = group.label(app)
-                    let count = index[group].count
+                    let count = index.collection(group).count
                     NavigationLink(value: Page.collection(group)) {
                         LabeledContent {
                             Text(count, format: .number).monospacedDigit()

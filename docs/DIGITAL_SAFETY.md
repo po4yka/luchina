@@ -22,13 +22,13 @@ The interface and search vocabulary support nine languages. Region selection is 
 | Fraud | suspicious-link, bank-fraud, impersonation |
 | Planning | digital-evidence, leaving-safely-online, phone-preparation |
 
-The 23 files contain 189 steps. Each step has a source reference. The files reference 45 distinct source URLs.
+The 23 files contain 189 steps. Each step has a source reference. The files reference 46 distinct source URLs.
 The immediate danger of forced access puts that guide ahead of all five sections.
 Related links use the visible catalog. A related guide opens at the start. A reader can go back to a previous step.
 Quick close does not clear the call log, the browser, the keyboard or monitoring software.
 VoiceOver can read the text without the in-app speech confirmation.
 
-The [search checks](../LuchinaTests/SearchTests.swift) use 131 English and 131 Russian example queries.
+The [search checks](../LuchinaTests/SearchTests.swift) use 133 English and 134 Russian example queries.
 These include the original 48 questions. The two questions about a son now refer to the child guide.
 The [regional checks](../LuchinaTests/GuideTopicsTests.swift) distinguish the emergency call, abuse support and help with fraud.
 At least one digital guide has a support line in 36 of 39 countries.
@@ -37,7 +37,7 @@ See the [regional register](COUNTRY_SUPPORT.md#digital-safety). No test calls a 
 
 ## Repeat audit and publication
 
-The three revised guides have version 2. The 20 new guides have version 1.
+Phone surveillance and hidden trackers have version 2. Image threats have version 3. The 20 new guides have version 1.
 The [review records](../Luchina/Resources/Guides/Reviews) retain earlier checks.
 Read the content code of each check. Only checks for the current text and warnings apply.
 
@@ -48,7 +48,11 @@ The repeat audit changed the order of actions in several guides.
 It puts urgent bank contact before evidence collection and keeps a private recovery method before sign-out.
 It also separates the phone plan from the car service and warns that a screenshot can notify the sender.
 The messenger guide gives separate instructions for WhatsApp, Signal and [Telegram](https://telegram.org/faq). It distinguishes account recovery from reporting a compromised account.
-The text and speech specify the age at the time of recording for image reports.
+The text and speech distinguish current age from age at capture.
+The [StopNCII eligibility questions](https://stopncii.org/) require a person over 18 now and at least 18 at capture.
+The [FAQ](https://stopncii.org/faq/) uses different wording for the age at capture.
+The guides follow the two separate questions on the service entry page.
+Image threats have one main topic, domestic and sexual violence. The digital collection also shows this guide when available.
 
 The [publication check](GUIDES.md#publication-check) runs before merge.
 Each build shows valid bundled guides unless the version is withdrawn.

@@ -1,0 +1,74 @@
+{
+  "content": "1860785180f9ed55",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e2c678a3c5c3652f",
+      "findings": [
+        {
+          "text": "High — Step 1 (EN/RU): Requiring attempted forced entry before neighbours call narrows the source's advice and could delay help if the person uses a retained key. Ask trusted neighbours to call police if they see the person trying to enter the home.",
+          "resolution": "Step 1 now asks trusted neighbours to call police if they see the person trying to enter, even without force."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ce03dc75a014590b",
+      "findings": [
+        {
+          "text": "Medium — Step 9 (RU): The translation omits the requirement that an intermediary be trusted. Specify a trusted intermediary to reduce the risk of exposing the survivor's whereabouts or plans.",
+          "resolution": "Step 9 in Russian now specifies an intermediary the reader trusts."
+        }
+      ]
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ce03dc75a014590b",
+      "findings": [
+        {
+          "text": "Step 1: Unsupported claim - text states 'Abuse can continue or get worse after you leave' but no source passage provides this specific causal claim; sources discuss safety planning after leaving but not that abuse necessarily worsens.",
+          "resolution": "No change needed. Kensington and Chelsea describes escalation and continuing abuse after leaving. Step 1 states a possibility, not an inevitable outcome."
+        },
+        {
+          "text": "Step 4: Unsupported claim - text states 'Consider changing your routes and usual shopping times' but no source passage provides this specific advice; sources mention changing routes generally but not shopping times.",
+          "resolution": "No change needed. Shropshire explicitly suggests shopping at different times and varying the route home under Safety once the relationship has ended. These are options in step 3."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1860785180f9ed55",
+      "findings": []
+    },
+    {
+      "vendor": "NVIDIA",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1860785180f9ed55",
+      "findings": [
+        {
+          "text": "Step 2 English: 'Calls from home or shared phones can leave traces' broadens the source beyond home phone or shared cellphone; qualify to 'home or shared cellphone'.",
+          "resolution": "EN. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        },
+        {
+          "text": "Step 2 Russian: 'Звонки с домашнего или общего телефона могут отследить' broadens the source; qualify to 'домашнего или общего мобильного телефона'.",
+          "resolution": "RU. No change needed. The Office on Women’s Health warns about home phones and shared mobiles. The guide cautions that traces are possible. It does not claim every call is traceable or delay emergency help."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

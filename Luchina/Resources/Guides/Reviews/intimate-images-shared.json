@@ -1,5 +1,5 @@
 {
-  "content": "b3ea2de187f3f132",
+  "content": "dfbb77b75f05b50d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -162,6 +162,56 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "b3ea2de187f3f132",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5ad130c854ef1cb2",
+      "findings": [
+        {
+          "text": "Step 3 — Medium — Contacting the bank or payment service alone omits the time-sensitive recovery request. Report the fraud immediately and ask for a reversal or refund.",
+          "resolution": "Step 3 immediately reports fraud and asks for reversal or refund."
+        },
+        {
+          "text": "Step 3 — Medium — The payment recovery instructions omit gift cards. Contact the gift card issuer immediately, report the fraud and retain the card and receipt.",
+          "resolution": "Step 3 now contacts the issuer and keeps the gift card and receipt."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5ad130c854ef1cb2",
+      "findings": [
+        {
+          "text": "Steps 4-5 (EN/RU), medium: The card warns that a report may remove the post, but only tells the user to write notes first. The cited Police Scotland and eSafety passages say to save or screenshot posts, messages and account details. Notes alone can leave no copy of the evidence after removal. Correction: say that, only if safe and only where no sexual or nude image of anyone under 18 is captured, the user should save or screenshot the post, account and messages before reporting.",
+          "resolution": "Step 4 now saves evidence privately if safe, before reporting or blocking and without intimate or illegal content."
+        },
+        {
+          "text": "Step 8 (EN/RU, text and speech), low: 'can help before publication' / 'может помочь до публикации' suggests the tool does not apply once images are shared, which is the situation this card covers. The StopNCII FAQ says already shared images should first be reported to the platforms and can also be added for future protection. Correction: say that StopNCII.org can also be used after publication to help block further uploads on participating platforms.",
+          "resolution": "Step 8 now explicitly covers use after publication as well as before. Steps 5 and 6 retain direct reports to platforms first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dfbb77b75f05b50d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dfbb77b75f05b50d",
       "findings": []
     }
   ],

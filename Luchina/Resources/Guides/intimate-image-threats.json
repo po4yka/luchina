@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "intimate-image-threats",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
@@ -108,10 +108,19 @@
       "published": "2026-12-27",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eligibility": {
+      "title": "Stop Non-Consensual Intimate Image Abuse",
+      "publisher": "StopNCII.org",
+      "url": "https://stopncii.org/",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
-    "age": {
+    "minor": {
       "amount": 18,
       "unit": "year",
       "source": "takefaq",
@@ -127,14 +136,14 @@
     "ru": "Вам угрожают распространить настоящие или поддельные интимные снимки или видео с вами либо уже сделали это."
   },
   "terms": {
-    "en": "sextortion blackmail leaked nudes deepfake threats money revenge porn images photos",
-    "ru": "шантажируют фотографиями интимное видео шантаж нюдсы требуют деньги за фото дипфейк порноместь слили снимки"
+    "en": "sextortion blackmail leaked nudes deepfake threats money revenge porn images photos intimate video threat",
+    "ru": "шантажируют фотографиями интимное видео шантаж нюдсы требуют деньги за фото дипфейк порноместь слили снимки интимные угрожают выложить голые вымогают"
   },
   "steps": [
     {
       "text": {
-        "en": "You are not to blame. Do not pay, send more photos or videos, or meet other demands. In immediate danger or at risk of self-harm, call emergency services now from any phone. Tell someone you trust. If you are a child, tell a safe adult.",
-        "ru": "Вы не виноваты. Не платите, не отправляйте больше фото или видео и не выполняйте другие требования. При непосредственной опасности или риске навредить себе сейчас же вызовите экстренную помощь с любого телефона. Расскажите тому, кому доверяете. Если вы ребёнок, расскажите взрослому, которому доверяете."
+        "en": "You are not to blame. Do not pay, send more photos or videos, or meet other demands. In immediate danger or at risk of self-harm, call emergency services now from any phone. Tell someone you trust. If you are a child, tell a safe adult. If you feel desperate, seek mental health support now.",
+        "ru": "Вы не виноваты. Не платите, не отправляйте больше фото или видео и не выполняйте другие требования. При непосредственной опасности или риске навредить себе сейчас же вызовите экстренную помощь с любого телефона. Расскажите тому, кому доверяете. Если вы ребёнок, расскажите взрослому, которому доверяете. Если вы в отчаянии, сейчас же обратитесь за психологической помощью."
       },
       "support": [
         {
@@ -165,8 +174,8 @@
     },
     {
       "text": {
-        "en": "Do not negotiate. If the person may retaliate, plan with a violence support service before changing contact, reporting or blocking. Otherwise stop responding. If you paid, report the fraud to your bank or payment service now through an official channel and ask for a reversal or refund. Do not pay again.",
-        "ru": "Не торгуйтесь. Если человек может отомстить, до изменения общения, жалобы или блокировки составьте план со службой помощи при насилии. В остальных случаях перестаньте отвечать. Если заплатили, сразу сообщите о мошенничестве банку или платёжной службе по официальному каналу и запросите отмену или возврат. Больше не платите."
+        "en": "Do not negotiate. Plan with a violence support service if retaliation is possible. Otherwise stop replying. Paid? Report the fraud to your bank or payment provider now through an official channel. Ask for a reversal or refund. For a gift card call the issuer now. Keep the card and receipt. Do not pay again.",
+        "ru": "Не торгуйтесь. При риске мести обсудите план со службой помощи при насилии. Иначе перестаньте отвечать. Заплатили? Сразу сообщите о мошенничестве банку или платёжной службе по официальному каналу. Запросите отмену или возврат. При оплате подарочной картой сразу позвоните эмитенту. Сохраните карту и чек. Больше не платите."
       },
       "support": [
         {
@@ -185,8 +194,8 @@
     },
     {
       "text": {
-        "en": "Do not download, copy, photograph or forward sexual or nude images or videos of anyone under {age} years old at the time of recording. Do not delete existing chats or account and payment details before seeking police advice. Captures can alert the sender. Only if safe, privately note threats, accounts, links, dates and payments.",
-        "ru": "Не скачивайте, не копируйте, не фотографируйте и не пересылайте интимные фото и видео тех, кому на момент съёмки не было {age} лет. До консультации с полицией не удаляйте переписку, данные аккаунтов и платежей. Приложение может уведомить отправителя о снимке экрана. Только если безопасно, запишите угрозы, аккаунты, ссылки, даты и платежи в недоступном другим месте."
+        "en": "Do not download, copy, photograph or forward intimate images or videos of anyone under {minor} years old at capture. Ask police before deleting chats or records. Screenshots may alert the sender. Only if safe, privately save threats, profiles, dates, links and payment records without intimate or illegal content before reporting or blocking.",
+        "ru": "Не скачивайте, не копируйте, не фотографируйте и не пересылайте интимные фото и видео тех, кому на момент съёмки не было {minor} лет. До удаления переписки или записей посоветуйтесь с полицией. Приложение может уведомить о снимке экрана. Только если безопасно, до жалобы или блокировки сохраните угрозы, профили, даты, ссылки и платежи без интимных или незаконных материалов в недоступном другим месте."
       },
       "support": [
         {
@@ -209,8 +218,8 @@
     },
     {
       "text": {
-        "en": "When safe, report the account and any post to the service, ask for removal and block the sender. Tell police the username, what happened, where and when. You can ask for help without evidence.",
-        "ru": "Когда безопасно, пожалуйтесь сервису на аккаунт и публикацию, попросите об удалении и заблокируйте отправителя. Сообщите полиции имя пользователя, что, где и когда произошло. За помощью можно обратиться и без доказательств."
+        "en": "A report may remove the post. When safe, report the account and posts to the platform, ask for removal and block each account the sender uses. Tell police the username, what happened, where and when. You can ask for help without evidence.",
+        "ru": "После жалобы публикация может исчезнуть. Когда безопасно, пожалуйтесь на аккаунт и публикации, запросите удаление и заблокируйте все аккаунты отправителя. Сообщите полиции имя пользователя, что, где и когда произошло. За помощью можно обратиться и без доказательств."
       },
       "support": [
         {
@@ -229,8 +238,8 @@
     },
     {
       "text": {
-        "en": "Under {age} years old at capture, even if older now? Use takeitdown.ncmec.org only on the original capture device and only if safe. Only a fingerprint leaves it. Never download, request, send or repost a copy. Report blackmail at cybertipline.org from a safer device even without the file or after using the tool.",
-        "ru": "Во время съёмки вам не было {age} лет, даже если сейчас вы старше? Используйте takeitdown.ncmec.org только на устройстве съёмки, если это безопасно. Передаётся лишь цифровой отпечаток. Не скачивайте, не просите, не отправляйте и не публикуйте копию. Сообщите о шантаже на cybertipline.org с безопасного устройства даже без файла или после использования сервиса."
+        "en": "Under {minor} years old at capture, even if older now? Use takeitdown.ncmec.org only on the original capture device and only if safe. Only a fingerprint leaves it. Never download, request, send or repost a copy. Report blackmail at cybertipline.org from a safer device even without the file or after using the tool.",
+        "ru": "Во время съёмки вам не было {minor} лет, даже если сейчас вы старше? Используйте takeitdown.ncmec.org только на устройстве съёмки, если это безопасно. Передаётся лишь цифровой отпечаток. Не скачивайте, не просите, не отправляйте и не публикуйте копию. Сообщите о шантаже на cybertipline.org с безопасного устройства даже без файла или после использования сервиса."
       },
       "support": [
         {
@@ -247,14 +256,14 @@
         }
       ],
       "speech": {
-        "en": "Under {age} years old at capture, even if older now? Use take it down dot N C M E C dot org only on the original capture device and only if safe. Only a fingerprint leaves it. Never download, request, send or repost a copy. Report blackmail at cyber tip line dot org from a safer device even without the file or after using the tool.",
-        "ru": "Во время съёмки вам не было {age} лет, даже если сейчас вы старше? Используйте тэйк ит даун точка эн си эм и си точка орг только на устройстве съёмки, если это безопасно. Передаётся лишь цифровой отпечаток. Не скачивайте, не просите, не отправляйте и не публикуйте копию. Сообщите о шантаже на сайбер тип лайн точка орг с безопасного устройства даже без файла или после использования сервиса."
+        "en": "Under {minor} years old at capture, even if older now? Use take it down dot N C M E C dot org only on the original capture device and only if safe. Only a fingerprint leaves it. Never download, request, send or repost a copy. Report blackmail at cyber tip line dot org from a safer device even without the file or after using the tool.",
+        "ru": "Во время съёмки вам не было {minor} лет, даже если сейчас вы старше? Используйте тэйк ит даун точка эн си эм и си точка орг только на устройстве съёмки, если это безопасно. Передаётся лишь цифровой отпечаток. Не скачивайте, не просите, не отправляйте и не публикуйте копию. Сообщите о шантаже на сайбер тип лайн точка орг с безопасного устройства даже без файла или после использования сервиса."
       }
     },
     {
       "text": {
-        "en": "If you were at least {age} years old in the image and already have the file, StopNCII.org can help even before publication, including with intimate fakes of you. Only a digital fingerprint goes to participating services. The image stays on your device. Write down the case number and PIN and keep them private. They cannot be recovered.",
-        "ru": "Если на изображении вам уже исполнилось {age} лет и файл у вас есть, StopNCII.org может помочь ещё до публикации, в том числе с интимной подделкой с вами. Участникам передаётся цифровой отпечаток. Изображение остаётся на устройстве. Запишите номер обращения и ПИН-код и храните их в недоступном другим месте. Восстановить их нельзя."
+        "en": "StopNCII.org can help before or after publication, including with intimate fakes. You must be over {minor} years old now, have the file and appear nude, partly nude or in a sexual act. Everyone shown must have been at least {minor} years old then. Only a fingerprint goes to partners. The image stays on your device. Write down and protect the case number and PIN. Neither can be recovered.",
+        "ru": "StopNCII.org может помочь до и после публикации, в том числе с интимной подделкой. Вам сейчас должно быть больше {minor} лет. Нужен файл, где вы полностью или частично обнажены либо участвуете в сексуальной сцене. Всем на момент съёмки должно быть не менее {minor} лет. Партнёры получают только отпечаток. Изображение остаётся на устройстве. Запишите и защитите номер обращения и ПИН-код. Восстановить их нельзя."
       },
       "support": [
         {
@@ -268,11 +277,15 @@
         {
           "source": "take",
           "passage": "Who can use the service and how it works"
+        },
+        {
+          "source": "eligibility",
+          "passage": "Current age, age at capture, possession and type of image"
         }
       ],
       "speech": {
-        "en": "If you were at least {age} years old in the image and already have the file, Stop N C I I dot org can help even before publication, including with intimate fakes of you. Only a digital fingerprint goes to participating services. The image stays on your device. Write down the case number and PIN and keep them private. They cannot be recovered.",
-        "ru": "Если на изображении вам уже исполнилось {age} лет и файл у вас есть, Стоп эн си ай ай точка орг может помочь ещё до публикации, в том числе с интимной подделкой с вами. Участникам передаётся цифровой отпечаток. Изображение остаётся на устройстве. Запишите номер обращения и ПИН-код и храните их в недоступном другим месте. Восстановить их нельзя."
+        "en": "Stop N C I I dot org can help before or after publication, including with intimate fakes. You must be over {minor} years old now, have the file and appear nude, partly nude or in a sexual act. Everyone shown must have been at least {minor} years old then. Only a fingerprint goes to partners. The image stays on your device. Write down and protect the case number and PIN. Neither can be recovered.",
+        "ru": "Стоп эн си ай ай точка орг может помочь до и после публикации, в том числе с интимной подделкой. Вам сейчас должно быть больше {minor} лет. Нужен файл, где вы полностью или частично обнажены либо участвуете в сексуальной сцене. Всем на момент съёмки должно быть не менее {minor} лет. Партнёры получают только отпечаток. Изображение остаётся на устройстве. Запишите и защитите номер обращения и ПИН-код. Восстановить их нельзя."
       }
     },
     {

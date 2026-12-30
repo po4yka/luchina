@@ -53,12 +53,17 @@ HELPLINES = {
     "UA": {"1547": ["domesticViolence", "trafficking"]},
     "MD": {"0 8008 8008": ["domesticViolence", "women"], "116 111": ["children"], "0 800 77777": ["trafficking"]},
 }
-HELPLINE_GUIDES = {"account-access", "email-access", "messenger-access", "sim-takeover", "suspicious-link", "bank-fraud",
-                   "impersonation", "phone-preparation", "missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
-                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance",
-                   "location-sharing", "known-passcode", "hidden-camera", "car-tracking",
-                   "smart-home-access", "leaving-safely-online", "digital-evidence", "intimate-images-shared",
-                   "doxxing", "forced-unlock", "child-blackmail"}
+HELPLINE_GUIDES = {
+    "abuse-warning-signs", "account-access", "after-leaving-abuse", "after-sexual-assault", "after-strangulation",
+    "after-violence-support", "assault-medical-follow-up", "bank-fraud", "cannot-call-safely", "car-tracking",
+    "caregiver-abuse", "child-blackmail", "child-discloses-abuse", "danger-at-home", "digital-evidence",
+    "doxxing", "email-access", "financial-abuse", "forced-labour", "forced-marriage",
+    "forced-unlock", "help-someone-abused", "hidden-camera", "hidden-tracker", "impersonation",
+    "intimate-image-threats", "intimate-images-shared", "known-passcode", "leaving-safely-online", "location-sharing",
+    "messenger-access", "missing-child", "partner-stalking", "phone-preparation", "phone-surveillance",
+    "reproductive-coercion", "sexual-coercion", "sim-takeover", "smart-home-access", "spiked-drink",
+    "staying-safe-at-home", "suspicious-link", "unsafe-at-home-child", "violence-at-home-now",
+}
 
 
 def require(condition, message):
@@ -84,6 +89,22 @@ def check_regions(catalog):
     date.fromisoformat(catalog["checked"])
     expected = {"001": "world", **dict.fromkeys(EU, "eu"), **{c: c for c in OTHER}}
     require(catalog["countries"] == expected, "Update the reviewed country mapping")
+    channels = catalog["nonVoice"]
+    reviewed_channels = {
+        "GE": ("emergency", "112.gov.ge", {"112"}), "FR": ("emergency", "info.urgence114.fr", {"114"}),
+        "ES": ("support", "violenciagenero.igualdad.gob.es", {"016"}), "IT": ("support", "www.1522.eu", {"1522"}),
+        "DE": ("support", "www.hilfetelefon.de", set()),
+    }
+    require(set(channels) == set(reviewed_channels), "Review the text services for each country")
+    for code, (kind, host, digits) in reviewed_channels.items():
+        service = channels[code]
+        url = urlsplit(service["source"])
+        require(url.scheme == "https" and url.hostname == host and service["kind"] == kind, f"{code} text service changed")
+        instructions = "https://info.urgence114.fr/mode-emploi/" if code == "FR" else None
+        require(service.get("instructions") == instructions, f"{code} text instructions changed")
+        date.fromisoformat(service["checked"])
+        require(set(service["text"]) == GUIDES and all(t.strip() and set(re.findall(r"\d+", t)) == digits
+                for t in service["text"].values()), f"{code} text service needs the reviewed numbers in each language")
     profiles = catalog["profiles"]
     require(set(profiles) == set(expected.values()), "Missing or unused regional profile")
     require(profiles["world"] == {"contacts": []}, "Worldwide must have no call target")

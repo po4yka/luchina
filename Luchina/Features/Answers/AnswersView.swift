@@ -76,12 +76,7 @@ struct AnswersView: View {
                 passages(result)
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            if !question.trimmed.isEmpty { DiscreetCloseButton { clearQuestion() } }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
-            clearQuestion()
-        }
+        .discreetExit(!question.trimmed.isEmpty, identifier: "search.quickClose") { clearQuestion() }
         .navigationTitle(app.text("Answers", table: "Answers"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
