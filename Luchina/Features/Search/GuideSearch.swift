@@ -226,6 +226,12 @@ struct GuideSearch: Sendable {
         let subjects = SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") }.sorted().map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), text: "", urgent: true, general: false)
         }
+        // The name of the call, without the region: "fi" is the start of "fire" and of "Finland".
+        let noRegion = ""
+        let callTitle = languages.map { AppLocale(language: $0, region: app.region) }
+            .map { $0.text("Emergency call · \(noRegion)") + " " + $0.text("Emergency call", table: "Visualizations") }.joined(separator: " ")
+        // Without a number to call, only the name of the call finds this entry, and `find` then shows no similar guide.
+        let missing = shown.contains(SearchTerms.call) ? [] : [SearchEntry(id: SearchTerms.call, title: callTitle, names: "", terms: "", text: "", urgent: false, general: true)]
         // The first of two equal results wins.
         let entries = guides.map { guide in
             let isCall = guide.id == SearchTerms.call
@@ -234,7 +240,7 @@ struct GuideSearch: Sendable {
                 return SearchEntry(id: guide.id, title: "", names: names, terms: "", text: "",
                                    urgent: guide.urgency == .immediate, general: false)
             }
-            return SearchEntry(id: guide.id, title: guide.title,
+            return SearchEntry(id: guide.id, title: isCall ? callTitle : guide.title,
                                names: isCall ? names + " " + guide.keywords : names,
                                terms: isCall ? SearchTerms.urgent.filter { !SearchTerms.specific.contains($0.id) }.map { SearchTerms.join($0.id, languages, \.names) + " " + terms($0) }.joined(separator: " ")
                                    : guide.keywords + " " + SearchTerms.join(guide.id, languages, \.terms),
@@ -255,7 +261,7 @@ struct GuideSearch: Sendable {
             SearchEntry(id: $0.id, title: $0.title, names: $0.names, terms: $0.terms, text: "", urgent: $0.urgent, general: false)
         })
         animalIndex = SearchIndex(entries: entries.filter { $0.id.hasPrefix("pet-") || $0.id == "pets" })
-        let ordinary = subjects + calls + entries.filter { !SearchTerms.specific.contains($0.id) }
+        let ordinary = subjects + calls + missing + entries.filter { !SearchTerms.specific.contains($0.id) }
         index = SearchIndex(entries: ordinary)
         // Preserve prefix and spelling matches in titles and editorial terms.
         topicIndex = SearchIndex(entries: ordinary.map {
