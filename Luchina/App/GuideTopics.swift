@@ -147,10 +147,12 @@ struct GuideTopics {
     /// One topic per guide. Add tags only for situations that the guide covers.
     static let membership: [String: Set<GuideGroup>] = [
         "abdominal-injury": [.injuries],
+        "abduction-attempt": [.safety, .street, .car, .child, .myself],
         "abuse-warning-signs": [.violence, .home, .myself],
         "accessible-alerts": [.family, .older, .disability, .noSignal],
         "acute-distress": [.psychology, .hours, .adult],
         "after-assault": [.safety, .hours, .recovery, .myself],
+        "after-captivity": [.safety, .recovery, .abroad, .myself, .noDocuments],
         "after-disaster-support": [.psychology, .day, .recovery, .adult],
         "after-earthquake": [.disasters, .hours, .day, .recovery, .home, .street, .afterEvacuation],
         "after-flood": [.disasters, .recovery, .home, .noWater, .afterEvacuation],
@@ -201,6 +203,7 @@ struct GuideTopics {
         "chemical-indoors": [.civil, .home, .work, .school, .actNow],
         "chemical-release": [.civil, .home, .street, .work, .shelter, .actNow],
         "chemical-water": [.wash, .hours, .home, .noWater],
+        "child-abducted": [.safety, .child, .street, .abroad],
         "child-coping": [.family, .child, .recovery],
         "child-danger": [.family, .child, .infant],
         "child-dehydration": [.family, .hours, .child, .infant],
@@ -257,6 +260,7 @@ struct GuideTopics {
         "face-injury": [.injuries, .hours],
         "fall-alone": [.family, .older, .home, .myself],
         "fall-prevention": [.family, .older, .home],
+        "family-abduction": [.safety, .child, .home, .school, .abroad],
         "family-drill": [.family, .home, .school, .familyPreparation],
         "family-separated": [.family, .hours, .day, .noSignal, .reunite],
         "family-tracing": [.family, .extended, .recovery, .abroad, .reunite],
@@ -275,8 +279,10 @@ struct GuideTopics {
         "food-after-flood": [.supplies, .recovery, .home],
         "food-after-power-cut": [.supplies, .hours, .day, .home, .noPower],
         "food-supply": [.supplies, .extended, .home],
+        "forced-crime": [.safety, .work, .abroad, .myself, .child, .noDocuments],
         "forced-labour": [.safety, .hours, .work, .abroad, .myself, .noDocuments],
-        "forced-marriage": [.safety, .hours, .abroad, .home, .myself],
+        "forced-marriage": [.safety, .abroad, .home, .transit, .child, .myself, .noDocuments],
+        "forced-travel": [.safety, .abroad, .transit, .myself, .noDocuments],
         "fridge-without-power": [.supplies, .hours, .day, .home, .noPower],
         "frightened-child": [.psychology, .child, .hours, .day],
         "frostbite": [.injuries, .hours, .street, .wilderness, .noCare],
@@ -297,6 +303,8 @@ struct GuideTopics {
         "help-someone-abused": [.violence, .recovery],
         "hidden-tracker": [.digital, .hours, .car, .myself],
         "home-fire": [.utilities, .home],
+        "hostage-rescue": [.safety, .myself],
+        "hostage-witness": [.safety, .street, .work],
         "hot-car": [.family, .child, .infant, .car, .street],
         "hot-weather": [.disasters, .hours, .extended, .home, .street, .child, .older, .pregnancy],
         "household-diarrhoea": [.wash, .hours, .day, .home, .shelter, .child, .adult],
@@ -310,7 +318,8 @@ struct GuideTopics {
         "internal-bleeding": [.injuries],
         "intimate-image-threats": [.violence, .hours, .myself],
         "intruder-at-home": [.safety, .home, .myself],
-        "kidnap-prevention": [.safety, .street, .school, .abroad, .child, .myself],
+        "kidnap-prevention": [.safety, .street, .school, .child],
+        "kidnap-travel": [.safety, .abroad, .transit],
         "kidnapped": [.safety, .abroad, .myself],
         "landslide": [.disasters, .home, .street, .wilderness],
         "leave-now": [.evacuation, .home, .actNow],
@@ -369,6 +378,7 @@ struct GuideTopics {
         "rail-crossing": [.travel, .car, .street],
         "ransom-demand": [.safety],
         "recovery-position": [.health, .adult, .child, .infant],
+        "relative-abducted": [.safety, .abroad],
         "reproductive-coercion": [.violence, .myself, .pregnancy, .hours],
         "return-home": [.evacuation, .recovery, .home, .afterEvacuation],
         "rib-injury": [.injuries, .hours],
@@ -393,8 +403,10 @@ struct GuideTopics {
         "sewage-spill": [.wash, .hours, .recovery, .home],
         "sewer-backup": [.wash, .hours, .home, .noWater],
         "sexual-coercion": [.violence, .myself, .hours, .home],
+        "sexual-exploitation": [.safety, .home, .work, .child, .myself],
         "share-status": [.digital, .hours, .stayInTouch],
         "shelter-hygiene": [.wash, .day, .extended, .shelter, .noWater],
+        "silent-help": [.safety, .myself, .disability],
         "sinking-car": [.disasters, .car, .water, .child, .infant],
         "snake-bite": [.injuries, .wilderness],
         "snow-squall": [.travel, .car],
@@ -427,10 +439,12 @@ struct GuideTopics {
         "tsunami": [.disasters, .street, .water],
         "under-attack": [.safety, .street, .myself],
         "unexploded-device": [.civil, .street, .wilderness],
+        "unlawful-confinement": [.safety, .home, .myself],
         "unsafe-at-home-child": [.violence, .child, .home],
         "unsafe-cans": [.supplies, .hours, .home],
         "vehicle-fire": [.travel, .car, .street],
         "violence-at-home-now": [.home, .myself, .violence],
+        "virtual-kidnapping": [.safety, .abroad, .myself],
         "volcanic-ash": [.disasters, .home, .car, .street, .day],
         "volcanic-eruption": [.disasters, .wilderness, .street, .home],
         "washing-without-shower": [.wash, .day, .extended, .home, .shelter, .noWater],
@@ -481,6 +495,19 @@ enum WaterSection: CaseIterable, Identifiable {
     func guides(in catalog: [Guide]) -> [Guide] {
         ids.compactMap { id in catalog.first { $0.id == id } }
     }
+}
+
+/// The order follows the role of the reader and the stage of danger.
+enum CoercionTopics {
+    static let groups = [
+        ["abduction-attempt", "kidnapped", "hostage-rescue", "silent-help", "unlawful-confinement", "forced-travel"],
+        ["hostage-witness", "child-abducted", "missing-child", "family-abduction", "relative-abducted", "ransom-demand", "virtual-kidnapping"],
+        ["forced-marriage", "forced-labour", "sexual-exploitation", "forced-crime"],
+        ["after-captivity"],
+        ["kidnap-prevention", "kidnap-travel"],
+    ]
+
+    static let ids = Set(groups.joined())
 }
 
 extension GuideTopics {
