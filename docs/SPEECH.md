@@ -1,6 +1,8 @@
 # Speech input
 
-The user can speak in place of typing. The iPhone writes the speech as text with [TinyASR](https://github.com/dkaraush/tinyasr), without internet. The app has no model: the user downloads a package of type `speech`. Without a package for the language, the app does not show the button "Speak", and the keyboard works as before. No package is available now, see [Packages](PACKAGES.md#open-the-downloads).
+The user can speak in place of typing. The iPhone writes the speech as text with [TinyASR](https://github.com/dkaraush/tinyasr), without internet. The app has no model: the user downloads a package of type `speech`. Without a package for the language, the screens in the table show "Download speech recognition" in place of the button "Speak", and the keyboard works as before. The tap gets the list of packages, starts the download and shows its progress. Before the tap, the app sends nothing to the server.
+
+The app has a fixed list of the languages of the published packages, because it must know them without a connection. Change `SpeechModels.languages` when you publish a package with a new language. The app shows no offer for other languages, on the urgent screen, or in the guides while the search field has words.
 
 ## Screens
 

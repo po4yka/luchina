@@ -7,9 +7,26 @@ enum SpeechModels {
     static let model = "model.tzf"
     static let voiceDetector = "vad.onnx"
 
+    /// The languages of the published packages. The app knows them without a connection, so it offers a download only for these.
+    static let languages: Set = ["cs", "de", "en", "es", "fr", "hy", "it", "ka", "pl", "pt", "ru", "sk", "uk"]
+
+    static func recognizes(_ manifest: PackageManifest, _ language: String) -> Bool {
+        manifest.type == .speech && manifest.languages?.contains(language) == true
+    }
+
+    /// The package on the server. It is empty before the check of the list.
+    @MainActor static func offer(for language: String, in store: PackageStore) -> PackageManifest? {
+        store.available.filter { recognizes($0, language) }.min { $0.id < $1.id }
+    }
+
+    /// A screen has rows for speech if the user can speak or can download the package.
+    @MainActor static func hasRows(for language: String, in store: PackageStore) -> Bool {
+        package(for: language, in: store.installed.values) != nil || store.trust.canDownload && languages.contains(language)
+    }
+
     static func package(for language: String, in packages: some Collection<InstalledPackage>) -> InstalledPackage? {
         packages
-            .filter { $0.manifest.type == .speech && $0.manifest.languages?.contains(language) == true }
+            .filter { recognizes($0.manifest, language) }
             .min { $0.id < $1.id }
     }
 
@@ -170,7 +187,7 @@ final class SpeechInput {
     }
 }
 
-/// The rows for speech. The screen owns `input` and needs `speechInput(_:language:)`. The rows are empty without a package for the language, because the keyboard always works.
+/// The rows for speech. The screen owns `input` and needs `speechInput(_:language:)`. Without a package for the language, they offer the download.
 struct SpeechRows: View {
     @Environment(\.appLocale) private var app
     @Environment(\.openURL) private var openURL
@@ -210,6 +227,50 @@ struct SpeechRows: View {
             }
             Text(app.text("The iPhone writes at most one minute of speech, without internet. It does not save the sound. Check the text, especially numbers.", table: "Speech"))
                 .font(.footnote).foregroundStyle(.secondary)
+        } else if SpeechModels.hasRows(for: language, in: store) {
+            SpeechOffer(store: store, language: language).id(language)
+        }
+    }
+}
+
+/// Downloads the package for the language. Nothing goes to the server before the tap.
+private struct SpeechOffer: View {
+    @Environment(\.appLocale) private var app
+    let store: PackageStore
+    let language: String
+    /// Another screen can also check the list. Its result is not an answer to this tap.
+    @State private var asked = false
+
+    var body: some View {
+        if let transfer = store.transfers.values.filter({ SpeechModels.recognizes($0.manifest, language) }).min(by: { $0.manifest.id < $1.manifest.id }) {
+            TransferRows(store: store, transfer: transfer)
+        } else {
+            Button(app.text("Download speech recognition", table: "Speech"), systemImage: "arrow.down.circle", action: download)
+                .disabled(store.check == .running)
+                .accessibilityIdentifier("speech.download")
+            if asked {
+                switch store.check {
+                case .running:
+                    ProgressView(app.text("Checking…"))
+                case let .failed(error):
+                    DetailLabel(title: app.text("The list is not available", table: "Packages"), detail: PackagesView.message(error, app), symbol: "wifi.exclamationmark", color: .orange)
+                        .accessibilityIdentifier("speech.download.failed")
+                case .done where SpeechModels.offer(for: language, in: store) == nil:
+                    Text(app.text("The server has no speech recognition for this language now.", table: "Speech")).foregroundStyle(.secondary)
+                case .none, .done:
+                    EmptyView()
+                }
+            }
+            Text(app.text("After a download of about 40 MB, you can speak and not type. The server can see your IP address and the selected package.", table: "Speech"))
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private func download() {
+        asked = true
+        Task {
+            if SpeechModels.offer(for: language, in: store) == nil { await store.checkForPackages() }
+            if let offer = SpeechModels.offer(for: language, in: store) { store.start(offer.id) }
         }
     }
 }
