@@ -1,5 +1,5 @@
 {
-  "content": "f4ce2ea5ef942114",
+  "content": "1d006a8a1f331278",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1261,6 +1261,122 @@
           "resolution": "This is the immediate response to a threat. The steps for medical and psychological care after release are in after-captivity. The medical flag is required on all safety guides by docs/GUIDES.md."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9c4f0866ca712675",
+      "findings": [
+        {
+          "text": "Step 3. A user with one phone is told to give priority to reaching the police, but no step says whether to end the caller's call to do so. Step 5 then advises gaining time on the call. The cited rcmp source explicitly says to hang up and independently call the loved one or another family member. State when to end the call; otherwise the user may stay on the line and contact nobody. Both languages are affected.",
+          "resolution": "Added verification through a known number with one phone. It must not delay police contact."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9c4f0866ca712675",
+      "findings": [
+        {
+          "text": "Step 3. The single-phone path never tells users how to independently verify a suspected scam. rcmp advises ending a suspicious call and independently calling the loved one or another family member. Steps 4–5 instead encourage continued engagement without distinguishing that scenario.",
+          "resolution": "Added verification through a known number with one phone. It must not delay police contact."
+        },
+        {
+          "text": "Step 7. The supplied apple excerpt contains navigation only and does not substantiate the claim that built-in recording notifies everyone. Obtain the recording passage before relying on this device-specific warning for a safety decision.",
+          "resolution": "Apple confirms that the built-in call recorder announces recording to both participants. The guide does not rely on covert recording."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a1b02ffe7101fd5c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a1b02ffe7101fd5c",
+      "findings": [
+        {
+          "text": "Step 1. fbihelp and rcmp warn against agreeing to pay or delivering ransom in person. The Russian prohibition on transferring money can be read as covering electronic transfers only. Explicitly include handing over cash or other payment in person.",
+          "resolution": "The opening covers both payment methods and ending a suspected scam call when safe. Later call advice only applies during contact."
+        },
+        {
+          "text": "Step 3. fbihelp recommends hanging up in most cases and makes conversation advice conditional on engaging the caller. rcmp recommends hanging up on suspicious calls. Both languages limit the hang-up instruction to the one-phone branch, then present continued engagement in steps 4–5 without that condition.",
+          "resolution": "The opening covers both payment methods and ending a suspected scam call when safe. Later call advice only applies during contact."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "aff5769c2868fd30",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "aff5769c2868fd30",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d0cf50f9344304b3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d0cf50f9344304b3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d0cf50f9344304b3",
+      "findings": [
+        {
+          "text": "Step 1. rcmp specifies emergency services for a crime in progress as well as immediate danger. Both languages omit the first trigger, which could lead someone facing active extortion to use a slower, non-emergency police channel. Include both triggers.",
+          "resolution": "Use emergency services for a crime in progress or immediate danger."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1d006a8a1f331278",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1d006a8a1f331278",
+      "findings": []
     }
   ],
   "decision": null

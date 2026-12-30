@@ -1,5 +1,5 @@
 {
-  "content": "9010994a88b9bece",
+  "content": "ec07c9bbac9af017",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1657,13 +1657,78 @@
           "resolution": "No change. For a page without a printed date, the field contains the date of the check."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dbd4e1fca08c4746",
+      "findings": [
+        {
+          "text": "Step 5. The driving advice departs from both cited sources. protectuk and longbeach direct the driver to the nearest (open) police station, but the card says only \"a busy staffed place\". It also omits protectuk's instructions to keep the vehicle moving, even slowly, and to close all windows. \"Call when safe\" weakens \"contact the police immediately\" (protectuk) and \"dial 9-1-1\" (longbeach). Both languages are affected.",
+          "resolution": "Added the nearest open police station, secured vehicle and continued movement when safe. The populated fallback has separate Queensland police support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dbd4e1fca08c4746",
+      "findings": [
+        {
+          "text": "Step 5. Both languages replace the nearest open police station, when reachable, with any busy staffed place. Restore the police-station destination specified by protectuk and longbeach.",
+          "resolution": "Added the nearest open police station, secured vehicle and continued movement when safe. The populated fallback has separate Queensland police support."
+        },
+        {
+          "text": "Step 5. Both languages omit the protectuk instructions to keep the vehicle moving, even slowly, close all windows and lock the boot. Locking the doors alone leaves out these immediate protective actions.",
+          "resolution": "Added the nearest open police station, secured vehicle and continued movement when safe. The populated fallback has separate Queensland police support."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f0ce9a96c9e76729",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f0ce9a96c9e76729",
+      "findings": [
+        {
+          "text": "Step 1. psni requires an immediate police call when an unknown vehicle follows a pedestrian or a driver threatens them. Both languages give destination instructions first and defer this specific emergency condition to step 4, which could delay the call.",
+          "resolution": "Police contact now comes before the destination in the first step."
+        },
+        {
+          "text": "Step 5. Neither protectuk nor longbeach supports directing a followed driver to a busy staffed place when an open police station is unavailable. Both identify a police station as the destination and prioritise immediate police contact.",
+          "resolution": "Added Queensland police guidance on driving to a populated place to seek help."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ec07c9bbac9af017",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ec07c9bbac9af017",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "9010994a88b9bece"
-  }
+  "decision": null
 }

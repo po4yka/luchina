@@ -1,27 +1,18 @@
 {
   "format": 1,
   "id": "being-followed",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "figure.walk",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
-    "psni": {
-      "title": "Protect yourself outdoors",
-      "publisher": "Police Service of Northern Ireland",
-      "url": "https://www.psni.police.uk/safety-and-support/keeping-safe/protecting-yourself/out-and-about/protect-yourself-outdoors",
-      "region": "GB",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "toronto": {
-      "title": "Street Robbery Safety",
-      "publisher": "Toronto Police Service",
-      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
-      "region": "CA",
+    "longbeach": {
+      "title": "Robbery Safety Tips",
+      "publisher": "Long Beach Police Department",
+      "url": "https://www.longbeach.gov/police/how-do-i/prevent-crime/robbery-safety-tips/",
+      "region": "US",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
@@ -35,14 +26,41 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "longbeach": {
-      "title": "Robbery Safety Tips",
-      "publisher": "Long Beach Police Department",
-      "url": "https://www.longbeach.gov/police/how-do-i/prevent-crime/robbery-safety-tips/",
-      "region": "US",
+    "psni": {
+      "title": "Protect yourself outdoors",
+      "publisher": "Police Service of Northern Ireland",
+      "url": "https://www.psni.police.uk/safety-and-support/keeping-safe/protecting-yourself/out-and-about/protect-yourself-outdoors",
+      "region": "GB",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "security": {
+      "title": "Personal security",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/personal-security",
+      "region": "GB",
+      "published": "2022-03-01",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "safercar": {
+      "title": "Safer Living",
+      "publisher": "Queensland Police Service",
+      "url": "https://www.police.qld.gov.au/sites/default/files/2024-02/QPS-Safer-Living.pdf",
+      "region": "AU",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -51,8 +69,8 @@
     "ru": "Вас преследуют"
   },
   "scope": {
-    "en": "If you think that a person or a vehicle is following you while you walk or drive, or if you feel threatened by a driver.",
-    "ru": "Если вам кажется, что за вами идёт человек или едет машина, мотоцикл или другой транспорт, когда вы идёте пешком или сами за рулём, либо если вы чувствуете угрозу от водителя."
+    "en": "You are on foot and someone follows you on foot or in a vehicle.",
+    "ru": "Вы идёте пешком, за вами идут или едут."
   },
   "terms": {
     "en": "followed following stalker chase street car vehicle",
@@ -61,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you are in a vehicle, go directly to the advice for drivers below, but do not read while you drive: let a passenger read it. If you are on foot, at the first sign go straight to the nearest place with people, if possible a well-lit one, for example a shop. You do not have to be sure. On the way, you can cross the street to see if the person follows you, more than once if necessary, but look at the traffic and do not lose time on this.",
-        "ru": "Если вы в машине, сразу переходите к совету для водителей ниже, но не читайте за рулём: пусть прочитает пассажир. Если вы идёте пешком, при первых признаках сразу идите в ближайшее место, где есть люди, лучше хорошо освещённое, например в магазин. Быть уверенным не обязательно. По пути можно перейти улицу, при необходимости несколько раз, и проверить, преследуют ли вас, но следите за движением и не теряйте на это время."
+        "en": "Call police as soon as safe, especially if a vehicle follows you or a driver threatens you. Go towards people or a busy, well-lit shop. Do not go home or into an isolated entrance. If driving, watch the road. Do not read while moving.",
+        "ru": "Как только безопасно, вызовите полицию, особенно если за вами едет машина или угрожает водитель. Идите к людям или в людный освещённый магазин. Не идите домой или в безлюдный подъезд. За рулём следите за дорогой. Не читайте на ходу."
       },
       "support": [
         {
@@ -72,6 +90,23 @@
         {
           "source": "toronto",
           "passage": "If being followed, cross the street"
+        },
+        {
+          "source": "security",
+          "passage": "Personal security when travelling"
+        }
+      ],
+      "links": [
+        "followed-driving",
+        "confined-space"
+      ],
+      "shortcuts": [
+        {
+          "step": 5,
+          "label": {
+            "en": "Driving",
+            "ru": "За рулём"
+          }
         }
       ]
     },
@@ -121,8 +156,8 @@
     },
     {
       "text": {
-        "en": "If you are driving, try to stay calm and keep your vehicle moving when the traffic lets you, even if only slowly. Close all windows and lock all doors and the trunk (boot). Call the emergency number at once and ask for the police, if you have not reached them yet. If someone is with you, let them call. If you are alone, call with a voice command or hands-free, and do not hold the phone in your hand while you drive. If you cannot call like this, drive to a place with people and call there. If you can, drive to the nearest open police station. Do not drive home.",
-        "ru": "Если вы за рулём, старайтесь сохранять спокойствие и, если позволяет движение вокруг, не останавливайтесь, даже если едете медленно. Закройте все окна, заприте все двери и багажник. Сразу звоните в экстренную службу и просите прислать полицию, если ещё не дозвонились. Если с вами кто-то есть, пусть звонит он. Если вы одни, звоните без помощи рук, например голосовой командой, и не держите телефон в руке за рулём. Если так позвонить нельзя, поезжайте туда, где есть люди, и звоните оттуда. Если можете, поезжайте в ближайшее открытое отделение полиции. Не поезжайте домой."
+        "en": "If driving, keep moving when safe, close windows and lock doors and the boot. Do not drive home. Head to the nearest open police station if possible, otherwise to a busy staffed place. Have a passenger call police now, or call as soon as safe.",
+        "ru": "За рулём продолжайте движение, если безопасно. Закройте окна, заприте двери и багажник. Не езжайте домой. Направляйтесь к ближайшему открытому отделению полиции или, если это невозможно, в людное место с персоналом. Попросите пассажира сразу вызвать полицию или позвоните сами, как только безопасно."
       },
       "support": [
         {
@@ -132,7 +167,14 @@
         {
           "source": "longbeach",
           "passage": "If you are driving and believe you are being followed"
+        },
+        {
+          "source": "safercar",
+          "passage": "Safety in the car, page 23. If you are being followed"
         }
+      ],
+      "links": [
+        "followed-driving"
       ]
     },
     {
@@ -149,7 +191,11 @@
           "source": "longbeach",
           "passage": "Record and report suspicious activity to the police"
         }
+      ],
+      "links": [
+        "stalking"
       ]
     }
-  ]
+  ],
+  "discreet": true
 }

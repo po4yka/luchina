@@ -326,7 +326,7 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the water and ice update, the bundle has **333 guides and 2,170 steps**. The design register has 231 records with 1,567 rows. Of 1,093 steps in 173 current designs, 255 have a model. The 58 older designs account for another 185 steps with a model. The remaining 102 guides need a first design.
+At the water and ice revision `3ac9e533`, the bundle has **333 guides and 2,170 steps**. The design register has 231 records with 1,567 rows. Of 1,093 steps in 173 current designs, 255 have a model. The 58 older designs account for another 185 steps with a model. The remaining 102 guides need a first design.
 
 #### Baseline before the water and ice update
 

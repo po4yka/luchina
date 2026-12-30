@@ -44,6 +44,11 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
 
 @MainActor @Suite struct AnswerFinderTests {
     @Test func anAirportAloneDoesNotIndicateForcedTravel() async throws {
+        let timetable = try await ask("When does the train to the airport leave?", books: [])
+        #expect(!timetable.isEnough && !timetable.isUrgent)
+        let airport = try await ask("I am at the airport being forced to travel!", books: [])
+        #expect(airport.isUrgent && airport.urgent?.id == "forced-travel")
+        #expect(airport.evidence.isEmpty)
         let train = try await ask("Когда поезд в аэропорт?", russian, books: [])
         #expect(!train.isEnough && !train.isUrgent)
         let forced = try await ask("Увозят против воли!", russian, books: [])

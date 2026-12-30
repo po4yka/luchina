@@ -64,7 +64,10 @@
    "terms": "pobili obrażenia zgłoszenie policja"
   },
   "ru": {
-   "names": "избили побои"
+   "names": "избили побои",
+   "exact": [
+    "меня избили"
+   ]
   },
   "uk": {
    "names": "побили побої",
@@ -1328,7 +1331,7 @@
    "names": "car in flood flooded road water"
   },
   "es": {
-   "names": "coche inundación carretera inundada en el agua",
+   "names": "coche inundación inundada",
    "terms": "coche inundación carretera inundada ventanilla atrapado"
   },
   "fr": {
@@ -7449,7 +7452,10 @@
  },
  "stuck-in-lift": {
   "de": {
-   "terms": "Aufzug Fahrstuhl Lift steckengeblieben eingeschlossen Tür"
+   "terms": "Aufzug Fahrstuhl Lift steckengeblieben eingeschlossen Tür",
+   "exact": [
+    "im Aufzug stecken geblieben"
+   ]
   },
   "en": {
    "names": "trapped in lift stuck elevator"
@@ -7949,7 +7955,10 @@
    "terms": "napadnięto pobił bije złapał bójka obrona"
   },
   "ru": {
-   "names": "напали нападающий"
+   "names": "напали нападающий",
+   "exact": [
+    "меня ударили"
+   ]
   },
   "uk": {
    "names": "напали нападник",
@@ -9778,11 +9787,11 @@
  },
  "sexual-coercion": {
   "de": {
-   "names": "sexuelle Nötigung",
+   "names": "sexuelle Nötigung sexueller Zwang",
    "terms": "erzwingt Sex Druck Zustimmung Ehe Nein"
   },
   "en": {
-   "names": "sexual coercion pressure",
+   "names": "sexual coercion coerced",
    "terms": "forced sex partner consent marriage refusal"
   },
   "es": {
@@ -10313,35 +10322,35 @@
    "phrase": "Entführungsversuch"
   },
   "en": {
-   "names": "grab drag snatch",
+   "names": "grab drag snatch abducting abducted",
    "phrase": "abduction attempt"
   },
   "es": {
-   "names": "rapto",
+   "names": "rapto intento de secuestro",
    "phrase": "intento de secuestro"
   },
   "fr": {
-   "names": "enlèvement",
+   "names": "enlèvement tentative",
    "phrase": "tentative d’enlèvement"
   },
   "it": {
-   "names": "rapimento",
+   "names": "rapimento tentato",
    "phrase": "tentato rapimento"
   },
   "ka": {
-   "names": "გატაცება",
+   "names": "გატაცება გატაცების მცდელობა",
    "phrase": "გატაცების მცდელობა"
   },
   "pl": {
-   "names": "porwanie",
+   "names": "porwanie próba porwania",
    "phrase": "próba porwania"
   },
   "ru": {
-   "names": "тащат заталкивают схватили",
+   "names": "тащат заталкивают схватили похищают",
    "phrase": "пытаются похитить"
   },
   "uk": {
-   "names": "викрасти",
+   "names": "викрасти спроба викрадення",
    "phrase": "спроба викрадення"
   }
  },
@@ -10507,7 +10516,10 @@
   },
   "en": {
    "names": "forcedtravel takenabroad",
-   "phrase": "forced travel"
+   "phrase": "forced travel",
+   "exact": [
+    "i am at the airport being forced to travel"
+   ]
   },
   "es": {
    "names": "viajeforzado",
@@ -10619,39 +10631,39 @@
  },
  "kidnap-travel": {
   "de": {
-   "names": "Entführungsrisiko",
+   "names": "Entführungsrisiko Reise",
    "phrase": "Entführungsrisiko im Ausland"
   },
   "en": {
-   "names": "kidnapping abroad",
+   "names": "kidnapping abroad abduction prevention",
    "phrase": "kidnapping risk abroad"
   },
   "es": {
-   "names": "secuestro",
+   "names": "secuestro viaje",
    "phrase": "riesgo de secuestro en viaje"
   },
   "fr": {
-   "names": "enlèvement",
+   "names": "enlèvement voyage",
    "phrase": "risque d’enlèvement à l’étranger"
   },
   "it": {
-   "names": "rapimento",
+   "names": "rapimento viaggio",
    "phrase": "rischio rapimento in viaggio"
   },
   "ka": {
-   "names": "გატაცება",
+   "names": "გატაცება მოგზაურობისას",
    "phrase": "გატაცების რისკი საზღვარგარეთ"
   },
   "pl": {
-   "names": "porwanie",
+   "names": "porwanie w podróży",
    "phrase": "ryzyko porwania za granicą"
   },
   "ru": {
-   "names": "похищение поездка",
+   "names": "похищение поездка за рубежом",
    "phrase": "риск похищения в поездке"
   },
   "uk": {
-   "names": "викрадення",
+   "names": "викрадення в подорожі",
    "phrase": "ризик викрадення за кордоном"
   }
  },
@@ -10733,39 +10745,46 @@
  },
  "silent-help": {
   "de": {
-   "names": "gehörlos",
+   "names": "gehörlos stiller Notruf",
    "phrase": "kann nicht sprechen"
   },
   "en": {
-   "names": "silent deaf",
+   "names": "silent deaf SOS",
    "phrase": "cannot speak"
   },
   "es": {
-   "names": "sordo",
+   "names": "sordo llamar sin hablar",
    "phrase": "no puedo hablar"
   },
   "fr": {
-   "names": "muet",
+   "names": "muet appel silencieux",
    "phrase": "je ne peux pas parler"
   },
   "it": {
-   "names": "sordo",
+   "names": "sordo chiamata silenziosa",
    "phrase": "non posso parlare"
   },
   "ka": {
-   "names": "უხმოდ",
+   "names": "უხმოდ ჩუმი გამოძახება",
    "phrase": "ვერ ვლაპარაკობ"
   },
   "pl": {
-   "names": "niesłyszący",
-   "phrase": "nie mogę mówić"
+   "names": "niesłyszący cichewezwanie",
+   "phrase": "nie mogę mówić",
+   "exact": [
+    "ciche wezwanie pomocy"
+   ],
+   "terms": "ciche wezwanie pomocy"
   },
   "ru": {
-   "names": "молча глухой",
-   "phrase": "не могу говорить"
+   "names": "молча глухой беззвучныйвызов",
+   "phrase": "не могу говорить",
+   "exact": [
+    "беззвучный вызов"
+   ]
   },
   "uk": {
-   "names": "мовчки",
+   "names": "мовчки не можу говорити",
    "phrase": "не можу говорити"
   }
  },
@@ -11355,6 +11374,604 @@
   },
   "uk": {
    "terms": "машина зарядка акумулятор"
+  }
+ },
+ "after-leaving": {
+  "de": {
+   "names": "nach Trennung"
+  },
+  "en": {
+   "names": "separation abuse"
+  },
+  "es": {
+   "names": "tras separación"
+  },
+  "fr": {
+   "names": "après séparation"
+  },
+  "it": {
+   "names": "dopo separazione"
+  },
+  "ka": {
+   "names": "განშორების შემდეგ"
+  },
+  "pl": {
+   "names": "po rozstaniu"
+  },
+  "ru": {
+   "names": "уход от агрессора"
+  },
+  "uk": {
+   "names": "після розставання"
+  }
+ },
+ "after-trauma": {
+  "de": {
+   "names": "Traumafolgen"
+  },
+  "en": {
+   "names": "traumatic stress"
+  },
+  "es": {
+   "names": "estrés postraumático"
+  },
+  "fr": {
+   "names": "stress post-traumatique"
+  },
+  "it": {
+   "names": "stress post-traumatico"
+  },
+  "ka": {
+   "names": "პოსტტრავმული სტრესი"
+  },
+  "pl": {
+   "names": "stres pourazowy"
+  },
+  "ru": {
+   "names": "посттравматический стресс"
+  },
+  "uk": {
+   "names": "посттравматичний стрес"
+  }
+ },
+ "aggressive-person": {
+  "de": {
+   "names": "aggressiv Aggression"
+  },
+  "en": {
+   "names": "aggression aggressive"
+  },
+  "es": {
+   "names": "persona agresiva"
+  },
+  "fr": {
+   "names": "personne agressive"
+  },
+  "it": {
+   "names": "persona aggressiva"
+  },
+  "ka": {
+   "names": "აგრესიული ადამიანი"
+  },
+  "pl": {
+   "names": "agresywna osoba"
+  },
+  "ru": {
+   "names": "буянит агрессия"
+  },
+  "uk": {
+   "names": "агресивна людина"
+  }
+ },
+ "blocked-exit": {
+  "de": {
+   "names": "Ausgang blockiert"
+  },
+  "en": {
+   "names": "cornered surrounded"
+  },
+  "es": {
+   "names": "salida bloqueada"
+  },
+  "fr": {
+   "names": "sortie bloquée"
+  },
+  "it": {
+   "names": "uscita bloccata"
+  },
+  "ka": {
+   "names": "გასასვლელი ჩაკეტილია"
+  },
+  "pl": {
+   "names": "zablokowane wyjście"
+  },
+  "ru": {
+   "names": "окружили заблокировали"
+  },
+  "uk": {
+   "names": "перекрили вихід"
+  }
+ },
+ "child-disclosure": {
+  "de": {
+   "names": "Kind berichtet Missbrauch"
+  },
+  "en": {
+   "names": "child disclosure"
+  },
+  "es": {
+   "names": "menor revela abuso"
+  },
+  "fr": {
+   "names": "enfant révèle violences"
+  },
+  "it": {
+   "names": "bambino racconta abusi"
+  },
+  "ka": {
+   "names": "ბავშვი ძალადობაზე საუბრობს"
+  },
+  "pl": {
+   "names": "dziecko ujawnia przemoc"
+  },
+  "ru": {
+   "names": "насилие над ребёнком"
+  },
+  "uk": {
+   "names": "дитина розповіла про насильство"
+  }
+ },
+ "confined-space": {
+  "de": {
+   "names": "GefahrAufzug",
+   "terms": "Gefahr Aufzug Parkhaus",
+   "exact": [
+    "Gefahr Aufzug"
+   ]
+  },
+  "en": {
+   "names": "elevatorentrapment",
+   "exact": [
+    "elevator entrapment"
+   ]
+  },
+  "es": {
+   "names": "peligroascensor",
+   "terms": "peligro ascensor garaje",
+   "exact": [
+    "peligro ascensor"
+   ]
+  },
+  "fr": {
+   "names": "dangerascenseur",
+   "terms": "danger ascenseur parking",
+   "exact": [
+    "danger ascenseur"
+   ]
+  },
+  "it": {
+   "names": "pericoloascensore",
+   "terms": "pericolo ascensore garage",
+   "exact": [
+    "pericolo ascensore"
+   ]
+  },
+  "ka": {
+   "names": "საფრთხელიფტში",
+   "exact": [
+    "საფრთხე ლიფტში"
+   ],
+   "terms": "საფრთხე ლიფტში"
+  },
+  "pl": {
+   "names": "zagrożeniewwindzie",
+   "exact": [
+    "zagrożenie w windzie"
+   ],
+   "terms": "zagrożenie windzie"
+  },
+  "ru": {
+   "names": "опасностьвлифте",
+   "exact": [
+    "опасность в лифте"
+   ]
+  },
+  "uk": {
+   "names": "небезпекавліфті",
+   "exact": [
+    "небезпека в ліфті"
+   ],
+   "terms": "небезпека ліфті"
+  }
+ },
+ "de-escalation": {
+  "de": {
+   "names": "Streit entschärfen"
+  },
+  "en": {
+   "names": "de-escalation"
+  },
+  "es": {
+   "names": "desescalar conflicto"
+  },
+  "fr": {
+   "names": "désamorcer conflit"
+  },
+  "it": {
+   "names": "evitare lite"
+  },
+  "ka": {
+   "names": "კონფლიქტის განმუხტვა"
+  },
+  "pl": {
+   "names": "załagodzić konflikt"
+  },
+  "ru": {
+   "names": "деэскалация"
+  },
+  "uk": {
+   "names": "залагодити конфлікт"
+  }
+ },
+ "doxing": {
+  "de": {
+   "names": "Adresse veröffentlicht Doxing"
+  },
+  "en": {
+   "names": "doxxing doxing"
+  },
+  "es": {
+   "names": "doxing dirección filtrada"
+  },
+  "fr": {
+   "names": "doxing adresse publiée"
+  },
+  "it": {
+   "names": "doxing indirizzo diffuso"
+  },
+  "ka": {
+   "names": "დოქსინგი"
+  },
+  "pl": {
+   "names": "doksing ujawnienie adresu"
+  },
+  "ru": {
+   "names": "доксинг деанон"
+  },
+  "uk": {
+   "names": "доксинг оприлюднили адресу"
+  }
+ },
+ "followed-driving": {
+  "de": {
+   "names": "Verfolgungsfahrt",
+   "terms": "Verfolgung beim Fahren"
+  },
+  "en": {
+   "names": "tailgating tailing"
+  },
+  "es": {
+   "names": "me siguen conduciendo"
+  },
+  "fr": {
+   "names": "poursuite",
+   "terms": "suivi en voiture"
+  },
+  "it": {
+   "names": "inseguito alla guida"
+  },
+  "ka": {
+   "names": "მანქანით მომდევენ"
+  },
+  "pl": {
+   "names": "pościg",
+   "terms": "jadą za mną"
+  },
+  "ru": {
+   "names": "автопогоня"
+  },
+  "uk": {
+   "names": "автопереслідування",
+   "terms": "переслідують за кермом"
+  }
+ },
+ "forced-unlock": {
+  "de": {
+   "names": "Entsperren erzwungen"
+  },
+  "en": {
+   "names": "forced unlock"
+  },
+  "es": {
+   "names": "desbloqueo forzado"
+  },
+  "fr": {
+   "names": "déverrouillage forcé"
+  },
+  "it": {
+   "names": "sblocco forzato"
+  },
+  "ka": {
+   "names": "იძულებითი განბლოკვა"
+  },
+  "pl": {
+   "names": "wymuszone odblokowanie"
+  },
+  "ru": {
+   "names": "вымогают пароль"
+  },
+  "uk": {
+   "names": "змушують розблокувати"
+  }
+ },
+ "public-harassment": {
+  "de": {
+   "names": "Belästigung"
+  },
+  "en": {
+   "names": "harassment groping"
+  },
+  "es": {
+   "names": "acoso callejero"
+  },
+  "fr": {
+   "names": "harcèlement",
+   "terms": "harcèlement de rue"
+  },
+  "it": {
+   "names": "molestie",
+   "terms": "molestie in strada"
+  },
+  "ka": {
+   "names": "შევიწროება",
+   "terms": "შევიწროება ქუჩაში"
+  },
+  "pl": {
+   "names": "molestowanie",
+   "terms": "molestowanie w autobusie"
+  },
+  "ru": {
+   "names": "домогательства пристают"
+  },
+  "uk": {
+   "names": "домагання",
+   "terms": "домагання у транспорті"
+  }
+ },
+ "safety-tools": {
+  "de": {
+   "names": "Taschenalarm"
+  },
+  "en": {
+   "names": "personal alarm"
+  },
+  "es": {
+   "names": "alarma personal"
+  },
+  "fr": {
+   "names": "alarme personnelle"
+  },
+  "it": {
+   "names": "allarme personale"
+  },
+  "ka": {
+   "names": "პირადი სიგნალიზაცია"
+  },
+  "pl": {
+   "names": "alarm osobisty"
+  },
+  "ru": {
+   "names": "личная сирена"
+  },
+  "uk": {
+   "names": "персональна сирена"
+  }
+ },
+ "stalking": {
+  "de": {
+   "names": "Stalking Nachstellung"
+  },
+  "en": {
+   "names": "stalking stalker"
+  },
+  "es": {
+   "names": "acecho reiterado"
+  },
+  "fr": {
+   "names": "harcèlementrépété",
+   "exact": [
+    "harcèlement répété"
+   ],
+   "terms": "harcèlement"
+  },
+  "it": {
+   "names": "atti persecutori"
+  },
+  "ka": {
+   "names": "ადევნება"
+  },
+  "pl": {
+   "names": "uporczywe nękanie"
+  },
+  "ru": {
+   "names": "сталкинг сталкер"
+  },
+  "uk": {
+   "names": "сталкінг"
+  }
+ },
+ "stolen-phone": {
+  "de": {
+   "names": "Handy gestohlen"
+  },
+  "en": {
+   "names": "stolen phone"
+  },
+  "es": {
+   "names": "móvil robado"
+  },
+  "fr": {
+   "names": "téléphone volé"
+  },
+  "it": {
+   "names": "telefono rubato"
+  },
+  "ka": {
+   "names": "მოპარული ტელეფონი"
+  },
+  "pl": {
+   "names": "skradziony telefon"
+  },
+  "ru": {
+   "names": "кража телефона"
+  },
+  "uk": {
+   "names": "вкрали телефон"
+  }
+ },
+ "threat-now": {
+  "de": {
+   "names": "Bedrohung"
+  },
+  "en": {
+   "names": "threatening threatened"
+  },
+  "es": {
+   "names": "amenaza directa"
+  },
+  "fr": {
+   "names": "menace directe"
+  },
+  "it": {
+   "names": "minaccia diretta"
+  },
+  "ka": {
+   "names": "მემუქრებიან"
+  },
+  "pl": {
+   "names": "grożą mi"
+  },
+  "ru": {
+   "names": "угрожают угроза"
+  },
+  "uk": {
+   "names": "залякування погрози"
+  }
+ },
+ "threats-family": {
+  "de": {
+   "names": "Familie bedroht"
+  },
+  "en": {
+   "names": "blackmail intimidation"
+  },
+  "es": {
+   "names": "amenazan familia"
+  },
+  "fr": {
+   "names": "menaces famille"
+  },
+  "it": {
+   "names": "minacce familiari"
+  },
+  "ka": {
+   "names": "ოჯახს ემუქრებიან"
+  },
+  "pl": {
+   "names": "grożą rodzinie"
+  },
+  "ru": {
+   "names": "шантаж расправа"
+  },
+  "uk": {
+   "names": "погрожують родині"
+  }
+ },
+ "unsafe-ride": {
+  "de": {
+   "names": "Taxifahrer bedroht"
+  },
+  "en": {
+   "names": "rideshare taxi"
+  },
+  "es": {
+   "names": "taxi peligroso"
+  },
+  "fr": {
+   "names": "taxi dangereux"
+  },
+  "it": {
+   "names": "taxi pericoloso"
+  },
+  "ka": {
+   "names": "საფრთხე ტაქსიში"
+  },
+  "pl": {
+   "names": "niebezpieczna taksówka"
+  },
+  "ru": {
+   "names": "опасное такси"
+  },
+  "uk": {
+   "names": "небезпека в таксі"
+  }
+ },
+ "weapon-threat": {
+  "de": {
+   "names": "Waffenbedrohung"
+  },
+  "en": {
+   "names": "weapon gunpoint"
+  },
+  "es": {
+   "names": "amenaza armada"
+  },
+  "fr": {
+   "names": "menace armée"
+  },
+  "it": {
+   "names": "minaccia armata"
+  },
+  "ka": {
+   "names": "იარაღით მუქარა"
+  },
+  "pl": {
+   "names": "groźba bronią"
+  },
+  "ru": {
+   "names": "угрожают оружием"
+  },
+  "uk": {
+   "names": "погроза зброєю"
+  }
+ },
+ "witness-attack": {
+  "de": {
+   "names": "Angriff beobachtet"
+  },
+  "en": {
+   "names": "bystander witness"
+  },
+  "es": {
+   "names": "presencio agresión"
+  },
+  "fr": {
+   "names": "témoin agression"
+  },
+  "it": {
+   "names": "testimone aggressione"
+  },
+  "ka": {
+   "names": "თავდასხმის მოწმე"
+  },
+  "pl": {
+   "names": "świadek napaści"
+  },
+  "ru": {
+   "names": "свидетель очевидец"
+  },
+  "uk": {
+   "names": "свідок нападу"
   }
  },
  "after-drowning": {

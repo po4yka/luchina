@@ -1,18 +1,27 @@
 {
   "format": 1,
   "id": "robbery",
-  "version": 1,
-  "urgency": "soon",
+  "version": 2,
+  "urgency": "immediate",
   "medical": true,
   "symbol": "bag.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
-    "toronto": {
-      "title": "Street Robbery Safety",
-      "publisher": "Toronto Police Service",
-      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
-      "region": "CA",
+    "aid": {
+      "title": "First Aid Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "longbeach": {
+      "title": "Robbery Safety Tips",
+      "publisher": "Long Beach Police Department",
+      "url": "https://www.longbeach.gov/police/how-do-i/prevent-crime/robbery-safety-tips/",
+      "region": "US",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
@@ -26,14 +35,23 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "longbeach": {
-      "title": "Robbery Safety Tips",
-      "publisher": "Long Beach Police Department",
-      "url": "https://www.longbeach.gov/police/how-do-i/prevent-crime/robbery-safety-tips/",
-      "region": "US",
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cuts": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -52,8 +70,8 @@
   "steps": [
     {
       "text": {
-        "en": "Give up the things that the robber takes or demands. Do not argue, do not resist and do not use a weapon, because resistance can increase the violence. Your safety is more important than your things. If you can, remember what the robber looks like.",
-        "ru": "Отдайте вещи, которые отбирают или требуют. Не спорьте, не сопротивляйтесь и не используйте оружие: сопротивление может усилить насилие. Ваша безопасность важнее вещей. Если получится, запомните, как выглядит грабитель."
+        "en": "Give up the belongings the robber demands. Do not argue, resist or use a weapon. If safe, call out to attract help. Try to remember what the robber looks like without putting yourself at risk.",
+        "ru": "Отдайте вещи, которые требует грабитель. Не спорьте, не сопротивляйтесь и не применяйте оружие. Если безопасно, громко позовите на помощь. Постарайтесь запомнить внешность грабителя, не подвергая себя риску."
       },
       "support": [
         {
@@ -67,6 +85,19 @@
         {
           "source": "psni",
           "passage": "How to protect yourself from street robbery"
+        }
+      ],
+      "links": [
+        "weapon-threat",
+        "forced-unlock"
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "After the robbery",
+            "ru": "После ограбления"
+          }
         }
       ]
     },
@@ -84,8 +115,8 @@
     },
     {
       "text": {
-        "en": "If you are not safe, first get to a safe place. Then call the emergency number at once and ask for the police and, if someone is injured, for an ambulance. If your phone was stolen, ask other people to call. Say what happened and who is injured. Wait for help in a safe place.",
-        "ru": "Если вы в опасности, сначала доберитесь до безопасного места. Затем сразу позвоните в экстренную службу и попросите прислать полицию, а если есть пострадавшие, то и скорую помощь. Если телефон отобрали, попросите других людей позвонить. Скажите, что случилось и кто пострадал. Ждите помощь в безопасном месте."
+        "en": "Get to safety and call emergency services immediately. Give the location. Report injuries, heavy bleeding and weapons before describing the robber. Get medical care for injuries.",
+        "ru": "Уйдите в безопасное место и сразу вызовите экстренные службы. Назовите место. Сообщите о травмах, сильном кровотечении и оружии, затем опишите грабителя. При травмах обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -95,19 +126,41 @@
         {
           "source": "toronto",
           "passage": "If You Are a Victim"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
         }
+      ],
+      "links": [
+        "severe-bleeding"
       ]
     },
     {
       "text": {
-        "en": "If you or another person is bleeding severely, use the card “Severe bleeding” at once. Get medical help for any injury. Do not put this off because of the police.",
-        "ru": "Если у вас или у другого человека сильное кровотечение, сразу откройте карточку «Сильное кровотечение» и действуйте по ней. При любой травме обратитесь за медицинской помощью. Не откладывайте это из-за полиции."
+        "en": "Help only when safe. Call an ambulance for an open chest wound or heavy bleeding. Do not cover an open chest wound. Press only on local bleeding there. If an object is stuck, press on either side, never on the object. Leave it in place. For other heavy bleeding, press firmly on the wound. If pressure fails to stop life-threatening bleeding from an arm or leg, use a tourniquet if trained or directed. Only a healthcare professional may release it. Follow the dispatcher.",
+        "ru": "Помогайте, только если это безопасно. При открытой ране груди или сильном кровотечении вызовите скорую. Открытую рану груди не закрывайте. Прижимайте только отдельный кровоточащий участок. Если в ране застрял предмет, давите по обе стороны от него, не на сам предмет. Не извлекайте его. При другом сильном кровотечении крепко прижмите рану. Если давление не останавливает опасное для жизни кровотечение из руки или ноги, используйте жгут, если обучены или по указанию диспетчера. Ослабить его может только медработник. Следуйте указаниям диспетчера."
       },
       "support": [
         {
           "source": "toronto",
           "passage": "If You Are a Victim"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "cuts",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "aid",
+          "passage": "Open chest wounds"
         }
+      ],
+      "links": [
+        "severe-bleeding"
       ]
     },
     {
@@ -136,7 +189,11 @@
           "source": "toronto",
           "passage": "If You Are a Victim"
         }
+      ],
+      "links": [
+        "stolen-phone"
       ]
     }
-  ]
+  ],
+  "discreet": true
 }
