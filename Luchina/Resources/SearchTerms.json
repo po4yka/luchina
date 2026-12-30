@@ -149,7 +149,7 @@
    "terms": "vergewaltigt sexuelle Gewalt Notfallverhütung Pille danach HIV PEP"
   },
   "en": {
-   "names": "rape raped sexual assault"
+   "names": "rape raped sexual assault sexual assault rape without consent"
   },
   "es": {
    "names": "violación sexual",
@@ -157,7 +157,10 @@
   },
   "fr": {
    "names": "viol",
-   "terms": "violée agression sexuelle contraception pilule du lendemain VIH"
+   "terms": "violée agression sexuelle contraception pilule du lendemain VIH",
+   "exact": [
+    "viol"
+   ]
   },
   "it": {
    "names": "stupro violenza sessuale",
@@ -172,7 +175,7 @@
    "terms": "zgwałcona napaść seksualna antykoncepcja tabletka dzień po HIV"
   },
   "ru": {
-   "names": "изнасилование изнасиловали"
+   "names": "изнасилование изнасиловали сексуализированное насилие сексуальное насилие изнасилование секс без согласия"
   },
   "uk": {
    "names": "зґвалтування зґвалтували",
@@ -246,7 +249,7 @@
    "terms": "Hals zugedrückt"
   },
   "en": {
-   "names": "strangled strangulation"
+   "names": "strangled strangulation smothered suffocated neck squeezed"
   },
   "es": {
    "names": "estrangulada estrangulamiento",
@@ -269,7 +272,7 @@
    "terms": "ręce na gardle uduszenie"
   },
   "ru": {
-   "names": "душили удушение сдавили шею"
+   "names": "душили удушение сдавили шею придушили перекрыли дыхание душили подушкой закрыли рот нос"
   },
   "uk": {
    "names": "душили удушення",
@@ -3983,7 +3986,7 @@
    "terms": "Herzinfarkt Herzanfall Brustschmerzen Brust Druck Angina Kiefer Aspirin Thorax"
   },
   "en": {
-   "names": "heart attack chest pain"
+   "names": "heart attack chest pain chestpain"
   },
   "es": {
    "names": "infarto corazón dolor pecho",
@@ -4282,6 +4285,11 @@
   },
   "en": {
    "names": "tracker"
+  },
+  "ru": {
+   "exact": [
+    "трекер"
+   ]
   }
  },
  "home-fire": {
@@ -4632,7 +4640,7 @@
    "terms": "Nacktbilder intime Fotos droht zu veröffentlichen Racheporno Geld"
   },
   "en": {
-   "names": "sextortion blackmail nudes"
+   "names": "sextortion blackmail nudes sextortion nudes blackmail"
   },
   "es": {
    "names": "sextorsión chantaje",
@@ -4655,7 +4663,7 @@
    "terms": "nagie zdjęcia intymne grozi publikacją pieniądze"
   },
   "ru": {
-   "names": "шантаж интимные фото"
+   "names": "шантаж интимные фото шантажируют снимками фото интимными фотографиями нюдсы слить"
   },
   "uk": {
    "names": "шантаж",
@@ -5541,7 +5549,7 @@
    "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen kommt hoch"
   },
   "en": {
-   "names": "fall fell fallen down stairs ladder floor",
+   "names": "fall fell fallen down stairs ladder floor felldown",
    "terms": "grandma grandpa granny fell down"
   },
   "es": {
@@ -5753,7 +5761,10 @@
    "terms": "ჯაშუშური პროგრამა ტელეფონს აკონტროლებს ტელეფონზე წვდომა შეტყობინებები მდებარეობა"
   },
   "pl": {
-   "terms": "program szpiegujący podsłuch telefonu dostęp do telefonu wiadomości konto lokalizacja"
+   "terms": "program szpiegujący podsłuch telefonu dostęp do telefonu wiadomości konto lokalizacja",
+   "exact": [
+    "ktoś czyta moje wiadomości"
+   ]
   },
   "uk": {
    "terms": "шпигунська програма стежать через телефон доступ до телефону повідомлення обліковий запис геолокація"
@@ -7181,7 +7192,7 @@
    "terms": "Getränk gemischt betäubt Bar Club"
   },
   "en": {
-   "names": "spiked drink drugged"
+   "names": "spiked drink drugged spiking drink tampered"
   },
   "es": {
    "names": "sumisión química",
@@ -7204,7 +7215,7 @@
    "terms": "dosypał coś do drinka odurzona bar klub"
   },
   "ru": {
-   "names": "подмешали подсыпали клофелин"
+   "names": "подмешали подсыпали клофелин подмешали подсыпали бокал напиток амнезия"
   },
   "uk": {
    "names": "підмішали підсипали",
@@ -7282,7 +7293,7 @@
    "exact": [
     "face drooping cant talk"
    ],
-   "names": "stroke",
+   "names": "stroke facedrooping",
    "terms": "mouth crooked slurred"
   },
   "es": {
@@ -7969,7 +7980,7 @@
    "terms": "Schläge misshandelt bedroht"
   },
   "en": {
-   "names": "hitting beating domestic violence threatens threatening beats beat",
+   "names": "hitting beating domestic violence threatens threatening beats beat domestic violence hitting me",
    "terms": "hit"
   },
   "es": {
@@ -7993,10 +8004,10 @@
    "terms": "pobicie grozi"
   },
   "ru": {
-   "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют"
+   "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют домашнее насилие муж бьет избивает"
   },
   "uk": {
-   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють",
+   "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють партнерпогрожує погрожуємені",
    "terms": "побиття погрожує"
   }
  },
@@ -8878,6 +8889,543 @@
   },
   "uk": {
    "names": "відрізала шлях оточив вогонь"
+  }
+ },
+ "after-leaving-abuse": {
+  "de": {
+   "names": "Sicherheit nach Trennung",
+   "terms": "Gewalt ausgezogen Adresse schützen Schule"
+  },
+  "en": {
+   "names": "safety after leaving abuse",
+   "terms": "separated moved hiding address school"
+  },
+  "es": {
+   "names": "seguridad tras la separación",
+   "terms": "dejé maltratador dirección escuela refugio"
+  },
+  "fr": {
+   "names": "sécurité après séparation",
+   "terms": "quitté conjoint violent adresse école refuge"
+  },
+  "it": {
+   "names": "sicurezza dopo separazione",
+   "terms": "lasciato partner violento indirizzo scuola rifugio"
+  },
+  "ka": {
+   "names": "დაშორების შემდეგ უსაფრთხოება",
+   "terms": "მოძალადეს დავშორდი მისამართი სკოლა თავშესაფარი"
+  },
+  "pl": {
+   "names": "bezpieczeństwo po rozstaniu",
+   "terms": "odeszłam sprawca przemocy adres szkoła"
+  },
+  "ru": {
+   "names": "безопасность после ухода расставания",
+   "terms": "ушла сбежала от мужа адрес школа убежище"
+  },
+  "uk": {
+   "names": "безпека після розриву",
+   "terms": "пішла втекла від чоловіка адреса школа притулок"
+  }
+ },
+ "after-violence-support": {
+  "de": {
+   "names": "Unterstützung nach Gewalt",
+   "terms": "Scham Schuld Albträume Trauma Beratung"
+  },
+  "en": {
+   "names": "support after violence",
+   "terms": "guilt shame nightmares coping trauma counselling"
+  },
+  "es": {
+   "names": "apoyo tras violencia",
+   "terms": "culpa vergüenza pesadillas trauma ayuda psicológica"
+  },
+  "fr": {
+   "names": "soutien après violences",
+   "terms": "culpabilité honte cauchemars traumatisme psychologue"
+  },
+  "it": {
+   "names": "sostegno dopo violenza",
+   "terms": "colpa vergogna incubi trauma psicologo"
+  },
+  "ka": {
+   "names": "დახმარება ძალადობის შემდეგ",
+   "terms": "დანაშაული სირცხვილი კოშმარები ტრავმა ფსიქოლოგი"
+  },
+  "pl": {
+   "names": "wsparcie po przemocy",
+   "terms": "wina wstyd koszmary trauma psycholog"
+  },
+  "ru": {
+   "names": "психологическая поддержка после насилия",
+   "terms": "вина стыд кошмары пережить травма психолог"
+  },
+  "uk": {
+   "names": "психологічна підтримка після насильства",
+   "terms": "провина сором кошмари пережити травма психолог"
+  }
+ },
+ "assault-medical-follow-up": {
+  "de": {
+   "names": "Nachsorge nach sexueller Gewalt",
+   "terms": "Kontrolltermin Nachuntersuchung Tests Infektionen"
+  },
+  "en": {
+   "names": "sexual assault follow up care",
+   "terms": "repeat tests clinic checkup appointment infections"
+  },
+  "es": {
+   "names": "seguimiento médico tras agresión sexual",
+   "terms": "revisión repetir pruebas infecciones cita"
+  },
+  "fr": {
+   "names": "suivi médical après agression sexuelle",
+   "terms": "contrôle refaire tests infections rendez-vous"
+  },
+  "it": {
+   "names": "controlli dopo violenza sessuale",
+   "terms": "visita ripetere test infezioni appuntamento"
+  },
+  "ka": {
+   "names": "სამედიცინო მეთვალყურეობა სექსუალური ძალადობის შემდეგ",
+   "terms": "განმეორებითი გამოკვლევა ანალიზები ინფექციები ვიზიტი"
+  },
+  "pl": {
+   "names": "kontrola po napaści seksualnej",
+   "terms": "ponowne badania zakażenia wizyta lekarz"
+  },
+  "ru": {
+   "names": "повторный осмотр после изнасилования",
+   "terms": "контрольные анализы инфекции повторно сдать приём врач"
+  },
+  "uk": {
+   "names": "повторний огляд після зґвалтування",
+   "terms": "контрольні аналізи інфекції повторно здати прийом лікар"
+  }
+ },
+ "cannot-call-safely": {
+  "de": {
+   "names": "stillerNotruf",
+   "terms": "unbemerkt Polizei mithören SMS Chat stiller Notruf kann sprechen",
+   "exact": [
+    "stiller Notruf kann nicht sprechen"
+   ]
+  },
+  "en": {
+   "names": "silentcall silentemergencycall",
+   "terms": "overhear quiet text dispatcher police",
+   "exact": [
+    "silent emergency call cannot speak"
+   ]
+  },
+  "es": {
+   "names": "llamadasilenciosa",
+   "terms": "sin voz policía pueden oírme chat llamada silenciosa puedo hablar",
+   "exact": [
+    "llamada silenciosa no puedo hablar"
+   ]
+  },
+  "fr": {
+   "names": "appelsilencieux",
+   "terms": "discrètement police sans parler entendu SMS appel silencieux impossible",
+   "exact": [
+    "appel silencieux impossible de parler"
+   ]
+  },
+  "it": {
+   "names": "chiamatasilenziosa",
+   "terms": "senza voce polizia sente messaggio chat chiamata silenziosa posso parlare",
+   "exact": [
+    "chiamata silenziosa non posso parlare"
+   ]
+  },
+  "ka": {
+   "names": "ჩუმიზარი",
+   "terms": "უხმოდ პოლიცია გაიგონებს შეტყობინება ჩატი ჩუმი ზარი ვერ ვლაპარაკობ",
+   "exact": [
+    "ჩუმი ზარი ვერ ვლაპარაკობ"
+   ]
+  },
+  "pl": {
+   "names": "cichewezwanie",
+   "terms": "policja po cichu usłyszy wiadomość ciche wezwanie mówić",
+   "exact": [
+    "ciche wezwanie nie mogę mówić"
+   ]
+  },
+  "ru": {
+   "names": "молчаливыйвызов",
+   "terms": "тихо бесшумно вызвать полицию услышит смс",
+   "exact": [
+    "молчаливый вызов нельзя говорить"
+   ]
+  },
+  "uk": {
+   "names": "тихийвиклик",
+   "terms": "мовчки викликати поліцію почує смс тихий виклик можу говорити",
+   "exact": [
+    "тихий виклик не можу говорити"
+   ]
+  }
+ },
+ "caregiver-abuse": {
+  "de": {
+   "names": "Gewalt in der Pflege",
+   "terms": "Pflegeperson verweigert Medikamente Essen Rollstuhl"
+  },
+  "en": {
+   "names": "caregiver carer abuse neglect",
+   "terms": "care worker withholds medication food wheelchair"
+  },
+  "es": {
+   "names": "maltrato del cuidador",
+   "terms": "cuida niega medicación comida silla de ruedas"
+  },
+  "fr": {
+   "names": "maltraitance par un aidant",
+   "terms": "soignant prive médicaments repas fauteuil"
+  },
+  "it": {
+   "names": "maltrattamenti da chi presta assistenza",
+   "terms": "badante nega medicine cibo carrozzina"
+  },
+  "ka": {
+   "names": "მომვლელის ძალადობა უგულებელყოფა",
+   "terms": "წამლებს საკვებს ეტლს არ მაძლევს"
+  },
+  "pl": {
+   "names": "przemoc ze strony opiekuna",
+   "terms": "opiekunka odmawia leków jedzenia wózka"
+  },
+  "ru": {
+   "names": "насилие со стороны опекуна сиделки",
+   "terms": "ухаживает не даёт лекарства еду коляску уход"
+  },
+  "uk": {
+   "names": "насильство з боку опікуна доглядальниці",
+   "terms": "не дає ліки їжу крісло колісне догляд"
+  }
+ },
+ "child-discloses-abuse": {
+  "de": {
+   "names": "Kind berichtet Missbrauch",
+   "terms": "Kinderschutz anvertraut erzählt Gewalt melden"
+  },
+  "en": {
+   "names": "child disclosed abuse",
+   "terms": "told me hurt touched neglect child protection"
+  },
+  "es": {
+   "names": "menor revela abuso",
+   "terms": "niña contó maltrato protección infantil denunciar"
+  },
+  "fr": {
+   "names": "enfant révèle violences",
+   "terms": "confié maltraitance signaler protection enfance"
+  },
+  "it": {
+   "names": "minore racconta abusi",
+   "terms": "bambina confidato maltrattamenti segnalazione"
+  },
+  "ka": {
+   "names": "ბავშვმა ძალადობაზე მომიყვა",
+   "terms": "ბავშვის დაცვა მითხრა ძალადობის შეტყობინება"
+  },
+  "pl": {
+   "names": "dziecko powiedziało o przemocy",
+   "terms": "wyznało molestowanie krzywdzenie zgłosić"
+  },
+  "ru": {
+   "names": "ребёнок рассказал о насилии",
+   "terms": "дочь сообщила сын признался трогали куда сообщить"
+  },
+  "uk": {
+   "names": "дитина розповіла про насильство",
+   "terms": "донька зізналася син чіпали повідомити"
+  }
+ },
+ "financial-abuse": {
+  "de": {
+   "names": "finanzielle wirtschaftliche Gewalt",
+   "terms": "Geld kontrolliert Gehalt Konto Schulden"
+  },
+  "en": {
+   "names": "financial economic abuse",
+   "terms": "withholds wages controls spending debts bank"
+  },
+  "es": {
+   "names": "violencia económica financiera",
+   "terms": "controla dinero sueldo cuenta deudas"
+  },
+  "fr": {
+   "names": "violence économique financière",
+   "terms": "contrôle argent salaire compte dettes"
+  },
+  "it": {
+   "names": "violenza economica finanziaria",
+   "terms": "controlla soldi stipendio conto debiti"
+  },
+  "ka": {
+   "names": "ფინანსური ეკონომიკური ძალადობა",
+   "terms": "ფულს მართმევს ხელფასი ანგარიში ვალები"
+  },
+  "pl": {
+   "names": "przemoc ekonomiczna finansowa",
+   "terms": "zabiera pieniądze wypłatę konto długi"
+  },
+  "ru": {
+   "names": "финансовое экономическое насилие",
+   "terms": "забирает зарплату деньги долги кредиты счёт"
+  },
+  "uk": {
+   "names": "фінансове економічне насильство",
+   "terms": "забирає зарплату гроші борги кредити рахунок"
+  }
+ },
+ "partner-stalking": {
+  "de": {
+   "names": "Stalking Nachstellung",
+   "terms": "verfolgt lauert wartet ständig Nachrichten Expartner",
+   "exact": [
+    "Stalking Nachstellung Expartner"
+   ]
+  },
+  "en": {
+   "names": "stalking",
+   "terms": "repeated unwanted contact waiting outside",
+   "exact": [
+    "stalking ex partner following"
+   ]
+  },
+  "es": {
+   "names": "acosodeexpareja",
+   "terms": "sigue vigila espera insiste mensajes acoso expareja",
+   "exact": [
+    "acoso de expareja"
+   ]
+  },
+  "fr": {
+   "names": "partenaireharcèle",
+   "terms": "suit surveille attend messages incessants",
+   "exact": [
+    "harcèlement par ex partenaire"
+   ]
+  },
+  "it": {
+   "names": "stalking",
+   "terms": "perseguita pedina aspetta messaggi continui partner",
+   "exact": [
+    "stalking ex partner"
+   ]
+  },
+  "ka": {
+   "names": "ყოფილიპარტნიორისდევნა",
+   "terms": "მითვალთვალებს დამყვება მელოდება მწერს ყოფილი პარტნიორის დევნა",
+   "exact": [
+    "ყოფილი პარტნიორის დევნა"
+   ]
+  },
+  "pl": {
+   "names": "stalking",
+   "terms": "śledzi czeka nachodzi wydzwania nękanie byłego partnera",
+   "exact": [
+    "nękanie przez byłego partnera stalking"
+   ]
+  },
+  "ru": {
+   "names": "сталкинг сталкер",
+   "terms": "ходит по пятам караулит поджидает названивает",
+   "exact": [
+    "преследование бывшим сталкинг"
+   ]
+  },
+  "uk": {
+   "names": "переслідуванняколишнімсталкінг",
+   "terms": "ходить слідом чатує підстерігає надзвонює переслідування колишнім сталкінг",
+   "exact": [
+    "переслідування колишнім сталкінг"
+   ]
+  }
+ },
+ "reproductive-coercion": {
+  "de": {
+   "names": "reproduktiver Zwang",
+   "terms": "Schwangerschaft erzwingt Verhütung sabotiert Kondom"
+  },
+  "en": {
+   "names": "reproductive coercion contraception sabotage",
+   "terms": "forced pregnancy birth control tampered condom abortion"
+  },
+  "es": {
+   "names": "coerción reproductiva",
+   "terms": "embarazo forzado anticonceptivos sabotea preservativo aborto"
+  },
+  "fr": {
+   "names": "coercition reproductive",
+   "terms": "grossesse forcée contraception sabotage préservatif avortement"
+  },
+  "it": {
+   "names": "coercizione riproduttiva",
+   "terms": "gravidanza forzata contraccezione preservativo aborto"
+  },
+  "ka": {
+   "names": "რეპროდუქციული იძულება",
+   "terms": "ორსულობა კონტრაცეფცია პრეზერვატივი აბორტი მაიძულებს"
+  },
+  "pl": {
+   "names": "przymus reprodukcyjny",
+   "terms": "zmusza ciąża antykoncepcja prezerwatywa aborcja"
+  },
+  "ru": {
+   "names": "репродуктивное принуждение",
+   "terms": "заставляет забеременеть рожать аборт контрацепция проколол презерватив"
+  },
+  "uk": {
+   "names": "репродуктивний примус",
+   "terms": "змушує завагітніти народжувати аборт контрацепція проколов презерватив"
+  }
+ },
+ "sexual-coercion": {
+  "de": {
+   "names": "sexuelle Nötigung",
+   "terms": "erzwingt Sex Druck Zustimmung Ehe Nein"
+  },
+  "en": {
+   "names": "sexual coercion pressure",
+   "terms": "forced sex partner consent marriage refusal"
+  },
+  "es": {
+   "names": "coacción sexual",
+   "terms": "presiona relaciones sexuales consentimiento pareja matrimonio"
+  },
+  "fr": {
+   "names": "contrainte sexuelle",
+   "terms": "force rapports pression consentement couple mariage"
+  },
+  "it": {
+   "names": "coercizione sessuale",
+   "terms": "costringe rapporti pressione consenso partner matrimonio"
+  },
+  "ka": {
+   "names": "სექსუალური იძულება",
+   "terms": "სექსს მაიძულებს თანხმობა ზეწოლა ქორწინება"
+  },
+  "pl": {
+   "names": "przymus seksualny",
+   "terms": "zmusza seks nacisk zgoda małżeństwo odmowa"
+  },
+  "ru": {
+   "names": "сексуальное принуждение",
+   "terms": "принуждает заставляет заниматься сексом согласие отказ брак"
+  },
+  "uk": {
+   "names": "сексуальний примус",
+   "terms": "змушує займатися сексом згода відмова шлюб"
+  }
+ },
+ "staying-safe-at-home": {
+  "de": {
+   "names": "Sicherheitsplan zu Hause bleiben",
+   "terms": "Gewalt noch nicht gehen Schutz Codewort"
+  },
+  "en": {
+   "names": "safety plan while staying",
+   "terms": "cannot leave yet safer rooms code word"
+  },
+  "es": {
+   "names": "plan de seguridad en casa",
+   "terms": "no puedo irme todavía palabra clave"
+  },
+  "fr": {
+   "names": "plan de sécurité à domicile",
+   "terms": "rester partir impossible mot de code"
+  },
+  "it": {
+   "names": "piano di sicurezza a casa",
+   "terms": "restare non posso andarmene parola in codice"
+  },
+  "ka": {
+   "names": "სახლში უსაფრთხოების გეგმა",
+   "terms": "ჯერ ვერ მივდივარ დარჩენა კოდური სიტყვა"
+  },
+  "pl": {
+   "names": "plan bezpieczeństwa w domu",
+   "terms": "zostaję nie mogę odejść hasło"
+  },
+  "ru": {
+   "names": "план безопасности остаюсь дома",
+   "terms": "не могу уйти пока живём вместе кодовое слово"
+  },
+  "uk": {
+   "names": "план безпеки залишаюся вдома",
+   "terms": "не можу піти живемо разом кодове слово"
+  }
+ },
+ "unsafe-at-home-child": {
+  "de": {
+   "names": "Elternschlagensich",
+   "terms": "Papa Mama streiten Kind Jugendliche Angst Hause Eltern schlagen",
+   "exact": [
+    "Angst zu Hause Eltern schlagen"
+   ]
+  },
+  "en": {
+   "names": "parentsfighting scaredathome",
+   "terms": "hits afraid",
+   "exact": [
+    "scared at home parents fighting"
+   ]
+  },
+  "es": {
+   "names": "padrespelean",
+   "terms": "papá mamá pega niño adolescente miedo casa padres pelean",
+   "exact": [
+    "miedo en casa padres pelean"
+   ]
+  },
+  "fr": {
+   "names": "parentssebattent",
+   "terms": "papa frappe maman enfant ado peur maison parents battent",
+   "exact": [
+    "peur à la maison parents se battent"
+   ]
+  },
+  "it": {
+   "names": "genitorilitigano",
+   "terms": "papà picchia mamma bambino adolescente paura casa genitori litigano",
+   "exact": [
+    "paura a casa genitori litigano"
+   ]
+  },
+  "ka": {
+   "names": "მშობლებიჩხუბობენ",
+   "terms": "მამა დედას სცემს ბავშვი მოზარდი სახლში მეშინია მშობლები ჩხუბობენ",
+   "exact": [
+    "სახლში მეშინია მშობლები ჩხუბობენ"
+   ]
+  },
+  "pl": {
+   "names": "rodzicesiębiją",
+   "terms": "tata bije mamę dziecko nastolatek boję domu rodzice biją",
+   "exact": [
+    "boję się w domu rodzice się biją"
+   ]
+  },
+  "ru": {
+   "names": "родителидерутся страшнодома",
+   "terms": "папа бьёт маму боюсь идти домой",
+   "exact": [
+    "мне страшно дома родители дерутся"
+   ]
+  },
+  "uk": {
+   "names": "батькибються",
+   "terms": "тато б'є маму боюся йти додому мені страшно вдома батьки б'ються",
+   "exact": [
+    "мені страшно вдома батьки б'ються"
+   ]
   }
  },
  "acute-distress": {

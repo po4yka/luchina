@@ -31,7 +31,7 @@ Weather steps give the action before the scope. Each related link opens the firs
 
 ### Psychological support and crises
 
-This topic keeps `help-someone-abused` and adds the following guides. Each guide has its own review and withdrawal record.
+The following guides cover psychological support and crises. For help with abuse, see `help-someone-abused` in Domestic and sexual violence. Each guide has its own review and withdrawal record.
 
 | Situation | Guides |
 | --- | --- |
@@ -71,7 +71,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
+| `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides and discreet guides, which show it below. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Format 1 only. Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
 | `links` | Optional list of links to other guides. Use `guide-id` for the first step in either format. Only format 1 accepts `guide-id#anchor` for a named step and requires at least one entry if this field is present. Remove duplicates. Review both languages of each target title. The app shows links only to available guides. |
@@ -156,6 +156,8 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 - Each step warns about call history. The call needs no additional tap. A discreet guide can supply a more specific `callWarning` in all nine interface languages. Cite the source in the first step. The content code includes the warning. If the field is absent, the screen uses the shared warning.
 - A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
 - The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line, except for `suicidal-thoughts`, `suicide-concern` and `self-harm-risk`. These three guides use the same privacy controls and keep the medical notice.
+
+The violence collection and a nonempty search also offer Quick close. A related link uses the visible catalog and keeps the next guide discreet, even for first aid. The warning before online links covers call, message and browser history. The [country register](COUNTRY_SUPPORT.md#help-without-speaking) separates emergency text services from support.
 
 The list and the search show the title of a discreet guide as usual. The mode does not hide the app and does not remove all traces. Do not promise this in a guide. See [the limits](SECURITY.md#another-person-picks-up-the-phone).
 

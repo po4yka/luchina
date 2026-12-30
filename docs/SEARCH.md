@@ -16,6 +16,8 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
+For domestic and sexual violence, the full Russian or English phrase can identify an event that the title omits. Compare complete words after case folding, punctuation removal and the Russian ё to е conversion. A whole example from `GuidePhrases.json` moves its visible guide to the front. An extra symptom prevents this shortcut. The ordinary search then ranks the full query. A hidden exact target gives only the regional emergency call, or no result where the app has no number. The shortcut does not open a guide, make a call or save a query.
+
 The search reads only the guides that the user can open. The title and the text of a withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
 In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong.

@@ -346,7 +346,7 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle contains **247 guides and 1,758 steps**. The design register contains 171 records with 1,289 rows. **101 complete records with 725 steps** match the current guides. Another 70 records with 617 current steps need a new comparison. The other 76 guides with 416 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
+The bundle contains **259 guides and 1,847 steps**. The design register contains 171 records with 1,289 rows. **100 complete records with 718 steps** match the current guides. Another 71 records with 629 current steps need a new comparison. The other 88 guides with 500 steps need a first design. Run `python3 scripts/verify-guide-scenes.py` to list them.
 
 Count each step once across languages. The table counts stored design rows, including old revisions. Do not use it as a measure of current model availability.
 
