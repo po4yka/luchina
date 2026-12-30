@@ -53,6 +53,15 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.passages.count <= AnswerFinder.limit && !result.isUrgent && !result.needsReview)
     }
 
+    @Test func aPoolSafetyStepDoesNotConfirmThatACampHasAPool() async throws {
+        let camp = try await ask("Is there a swimming pool in the camp?", books: [book("en")])
+        #expect(!camp.isEnough && camp.evidence.isEmpty)
+        let safety = try await ask("pool fence for kids", books: [])
+        #expect(safety.isEnough && safety.evidence.isEmpty)
+        guard case let .step(guide, index) = safety.passages.first?.target else { Issue.record("Missing pool safety guide"); return }
+        #expect(guide.id == "children-near-water" && index == 0)
+    }
+
     @Test func anEmptyLibraryGivesNoAnswer() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [])
         #expect(!result.isEnough && result.evidence.isEmpty)

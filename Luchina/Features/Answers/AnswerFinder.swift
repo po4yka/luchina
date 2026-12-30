@@ -145,7 +145,10 @@ final class AnswerFinder {
         let all = found.1 + fromBooks
         next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
         guard number == self.number else { return }
-        if case let .step(guide, _) = next.passages.first?.target { next.hasGuide = found.2.contains(guide.id) }
+        if let first = next.passages.first, case let .step(guide, _) = first.target {
+            // If the user sees a different step, the nearest example must also confirm the guide.
+            next.hasGuide = first == first.safeEntry ? found.2.contains(guide.id) : found.3 == guide.id
+        }
         if !next.isEnough, let best = found.3 {
             let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == best } else { false } }
             if let step = Self.rank(question, steps).first ?? steps.first {

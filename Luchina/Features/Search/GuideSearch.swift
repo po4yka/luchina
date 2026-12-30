@@ -45,6 +45,8 @@ struct GuideSearch: Sendable {
     private let guides: [String: Guide]
     private let index: SearchIndex
     private let exact: [String: String]
+    /// A copied step can belong to several guides. Keep their catalog order.
+    private let completeFields: [String: [String]]
     // Verbs such as "hit" and common nouns such as "current" also describe assault or electrical injury.
     // Index the hazard names and complete phrases for these guides, without isolated words from the steps.
     private static let phraseSubjects: Set<String> = ["lightning-strike", "swept-away"]
@@ -82,6 +84,15 @@ struct GuideSearch: Sendable {
             }
         }
         exact = aliases
+        // Keep complete fields separate from the word index. A copied instruction can
+        // name another hazard, and some guides do not index individual words at all.
+        var fields = [String: [String]]()
+        for guide in guides {
+            for field in [guide.title, guide.keywords] + guide.steps.map(\.text) where !field.isEmpty {
+                if fields[field]?.last != guide.id { fields[field, default: []].append(guide.id) }
+            }
+        }
+        completeFields = fields
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
         phrases = GuidePhrases.indexes[language]
@@ -137,13 +148,9 @@ struct GuideSearch: Sendable {
 
     /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
     func near(_ text: String) -> [Near] {
-        if let id = exact[Self.key(text)] {
+        if let id = exact[Self.key(text)] ?? WaterSearch.match(text) {
             guard let guide = exactGuide(id) else { return [] }
             return [Near(guide: guide, isDanger: guide.urgency == .immediate, score: 1)]
-        }
-        if let id = WaterSearch.match(text) {
-            if let guide = waterTarget(id) { return [Near(guide: guide, isDanger: guide.urgency == .immediate, score: 1)] }
-            if hidden.contains(id) { return [] }
         }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
@@ -164,16 +171,12 @@ struct GuideSearch: Sendable {
         return phrases?.isDanger(text: text, ordinary: index.search(query: text)) ?? false
     }
 
-    private func waterTarget(_ id: String) -> Guide? {
-        guides[hidden.contains(id) ? SearchTerms.call : id]
-    }
-
     /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
         if let id = exact[Self.key(text)] {
             return guides[id]?.urgency == .immediate ? guides[id] : guides[SearchTerms.call]
         }
-        if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return waterTarget(id) }
+        if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return exactGuide(id) }
         let ordinary = index.search(query: text)
         let found = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
         func guide(_ id: String) -> Guide? { guides[id].flatMap { $0.urgency == .immediate ? $0 : nil } }
@@ -185,10 +188,8 @@ struct GuideSearch: Sendable {
 
     func find(_ text: String) -> [Guide] {
         if let id = exact[Self.key(text)] { return [exactGuide(id)].compactMap(\.self) }
-        if let id = WaterSearch.match(text) {
-            if let target = waterTarget(id) { return [target] }
-            if hidden.contains(id) { return [] }
-        }
+        if let ids = completeFields[text] { return ids.compactMap { guides[$0] } }
+        if let id = WaterSearch.match(text) { return [exactGuide(id)].compactMap(\.self) }
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }

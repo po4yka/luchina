@@ -46,17 +46,24 @@ private func recordedContent(_ data: Data) throws -> String {
 func `every guide is in the list and in the search unless its version is withdrawn`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
     let shown = Set(Guide.catalog(app).map(\.id))
-    // One index for all texts. A new index for each text took more than two minutes.
+    // Reuse one index per region. A new index for each text took more than two minutes.
     let search = GuideSearch(app)
+    let worldwide = GuideSearch(AppLocale(language: language, region: AppLocale.worldwide))
     let withdrawn = try GuideWithdrawals.read(GuideLibrary.bundledWithdrawals)
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
         #expect(guide.medical)
         let isCurrent = !withdrawn.contains(id, guide.version)
         #expect(shown.contains(id) == isCurrent, "\(id)")
-        let item = Guide(guide, app.guides.language)
-        for text in [item.title, item.keywords] + item.steps.map(\.text) {
-            #expect(search.find(text).contains { $0.id == id } == isCurrent, "\(id)")
+        let item = Guide(guide, app.guides.language, region: app.region)
+        #expect(search.find(item.title).contains { $0.id == id } == isCurrent, "\(id) title")
+        #expect(search.find(item.keywords).contains { $0.id == id } == isCurrent, "\(id) keywords")
+        for (index, step) in item.steps.enumerated() {
+            #expect(search.find(step.text).contains { $0.id == id } == isCurrent, "\(id) step \(index + 1)")
+            if step.isRegional {
+                let original = Guide(guide, app.guides.language).steps[index]
+                #expect(worldwide.find(original.text).contains { $0.id == id } == isCurrent, "\(id) worldwide step \(index + 1)")
+            }
         }
     }
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
@@ -180,10 +187,10 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24, "sport": 3]),
     ("electric-shock", ["line": 10, "cooling": 20]),
     ("broken-bone", ["cold": 20, "gap-min": 2, "gap-max": 3, "check": 15]),
-    ("eye-injury", ["rinse": 20, "better": 24]),
+    ("eye-injury", ["rinse": 20, "chemical": 1, "better": 24]),
     ("animal-bite", ["wash": 15, "tetanus": 10]),
     ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
-    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2]),
+    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2, "water": 1, "sugar": 6, "salt": 0.5]),
     ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3,
                       "weight": 5, "aspirin": 16, "seizure": 5, "day": 24, "sleepy": 1]),
     ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
@@ -242,7 +249,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
     ("avalanche", ["time": 15, "slope": 30, "strip": 40, "edge": 20]),
     ("camp-site", ["food": 100]),
-    ("campfire", ["flames": 3, "trees": 3, "clear": 1, "size": 0.5]),
+    ("campfire", ["flames": 3, "trees": 15, "clear": 1, "size": 0.5]),
     ("camping-carbon-monoxide", ["tents": 6]),
     ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
     ("lightning", ["wait": 30, "first-breaths": 5, "shore": 100]),
@@ -265,7 +272,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("children-near-water", ["fence": 4]),
     ("after-drowning", ["breaths": 5, "alone": 1]),
     ("river-crossing", ["angle": 45, "pole": 2, "adults": 3, "children": 2, "group": 5]),
-    ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
+    ("tick-bite", ["late": 3, "early": 1, "early-end": 4, "limit": 96]),
     ("unexploded-device", ["phone": 100]),
     ("wildfire-near-home", ["mask": 95, "zone": 10, "exits": 2]),
     ("wood-stove", ["clear": 1]),
@@ -637,7 +644,8 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     func exactQueriesRespectLanguageAndAvailability(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")
         let available = GuideSearch(app, library: library)
-        let limited = GuideSearch(app, library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: noWithdrawals))
+        let otherFiles = GuideLibrary.bundledFiles.filter { !WeatherGuides.ids.contains($0.key) }
+        let limited = GuideSearch(app, library: GuideLibrary(files: otherFiles, withdrawals: GuideLibrary.bundledWithdrawals))
         let noCall = GuideSearch(AppLocale(language: language, region: "001"), library: GuideLibrary(files: [:], withdrawals: noWithdrawals))
         var tested = 0
         for id in WeatherGuides.ids {

@@ -4,7 +4,11 @@ import Testing
 
 @Suite struct WaterGuideTests {
     private static let all = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-    private static let publicOnly = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+    private static func withdrawing(_ ids: Set<String>) throws -> GuideLibrary {
+        let entries = all.guides.filter { ids.contains($0.id) }.map { GuideWithdrawals.Entry(id: $0.id, versions: [$0.version]) }
+        let list = all.withdrawals.adding(GuideWithdrawals(format: 1, withdrawn: entries))
+        return try GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: JSONEncoder().encode(list))
+    }
 
     @Test(arguments: [AppLanguage.russian, .english])
     func spokenInstructionsAndRoutes(_ language: AppLanguage) throws {
@@ -83,6 +87,8 @@ import Testing
         #expect(adult.map(\.step) == [3])
         #expect(child.map(\.guide) == ["cpr-child", "cpr-child"])
         #expect(child.map(\.step).sorted() == [2, 6])
+        let withdrawn = try Self.withdrawing(["cpr-adult", "cpr-child"])
+        #expect(withdrawn.destination("after-drowning") != nil)
         for link in adult + child {
             let target = try #require(Self.all.destination(link.guide, step: link.step, content: link.content))
             var place = OpenGuide(guide: Guide(target, .english), step: link.step, entryStep: link.step)
@@ -95,7 +101,7 @@ import Testing
             #expect(Self.all.destination(link.guide, step: link.step, content: "0000000000000000") == nil)
             #expect(Self.all.destination(link.guide, step: link.step) == nil)
             #expect(Self.all.destination(link.guide, step: Int.max, content: link.content) == nil)
-            #expect(Self.publicOnly.destination(link.guide, step: link.step, content: link.content) == nil)
+            #expect(withdrawn.destination(link.guide, step: link.step, content: link.content) == nil)
         }
     }
 
@@ -103,15 +109,22 @@ import Testing
     func waterSearchRespectsVisibility(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")
         let shown = GuideSearch(app, library: Self.all)
-        let hidden = GuideSearch(app, library: Self.publicOnly)
-        let unknownRegion = GuideSearch(AppLocale(language: language, region: "001"), library: Self.publicOnly)
-        for id in WaterSafetySection.allCases.flatMap(\.ids) where GuideLibrary.urgentOrder.contains(id) {
+        let ids = WaterSafetySection.allCases.flatMap(\.ids)
+        let withdrawn = try Self.withdrawing(Set(ids))
+        #expect(withdrawn.destination("seizure") != nil)
+        let hidden = GuideSearch(app, library: withdrawn)
+        let unknownRegion = GuideSearch(AppLocale(language: language, region: "001"), library: withdrawn)
+        for id in ids {
             let query = try #require(SearchTerms.bundled[id]?[language.rawValue]?.names)
             #expect(shown.find(query).first?.id == id, "\(language) \(query)")
-            #expect(hidden.find(query).map(\.id) == [SearchTerms.call])
+            let expected = GuideLibrary.urgentOrder.contains(id) ? [SearchTerms.call] : []
+            #expect(hidden.find(query).map(\.id) == expected, "\(language) \(query)")
+            #expect(hidden.near(query).map(\.guide.id) == expected)
             #expect(unknownRegion.find(query).isEmpty)
             #expect(unknownRegion.near(query).isEmpty)
-            #expect(hidden.urgent(query, certain: [])?.id == SearchTerms.call)
+            if GuideLibrary.urgentOrder.contains(id) {
+                #expect(hidden.urgent(query, certain: [])?.id == SearchTerms.call)
+            }
         }
     }
 
@@ -127,6 +140,7 @@ import Testing
             "тянет в море": "rip-current", "ребёнок нырнул и не всплывает": "submerged-person",
             "вдохнул воды и кашляет": "drowning-symptoms", "малыша достали из воды не дышит": "after-drowning",
             "судороги в воде": "water-seizure", "тонет машина в реке": "sinking-car",
+            "How to spot drowning?": "spot-drowning", "Как понять, что человек тонет?": "spot-drowning",
             "help I'm drowning": "self-rescue-water", "my child is drowning": "person-in-water",
             "I fell through ice": "ice-self-rescue", "dog fell through ice": "pet-in-water",
             "child pulled from pool not breathing": "after-drowning", "he dived but never resurfaced": "submerged-person",
