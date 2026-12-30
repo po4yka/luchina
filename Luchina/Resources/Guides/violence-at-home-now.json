@@ -1,13 +1,13 @@
 {
   "format": 1,
   "id": "violence-at-home-now",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "door.left.hand.open",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "paovs": {
       "title": "Safety Planning",
@@ -107,9 +107,31 @@
       "published": "2024-11-06",
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ukcall": {
+      "title": "Silent Solution",
+      "publisher": "Independent Office for Police Conduct",
+      "url": "https://www.policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "prompt": {
+      "amount": 55,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "press 55"
+    },
+    "call": {
+      "amount": 999,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "Dial 999"
+    }
+  },
   "title": {
     "en": "Danger at home now",
     "ru": "Опасность дома сейчас"
@@ -153,7 +175,72 @@
           "source": "callback",
           "passage": "The two-digit number everyone needs to know in an emergency"
         }
-      ]
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Cannot leave",
+            "ru": "Не могу уйти"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "Pressure on the neck or blocked breathing",
+            "ru": "Сдавили шею или перекрыли дыхание"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Children at home",
+            "ru": "Дома дети"
+          }
+        }
+      ],
+      "regional": {
+        "GB": {
+          "text": {
+            "en": "If safe, leave with children, without belongings. Tell children not to intervene. In the UK, call {call} as soon as safe. Ask for police if you can speak. If not, listen and, if safe, whisper your location, cough or tap. On a mobile only, press {prompt} if prompted to reach police. If you stay silent and miss this prompt, the call will end. The key presses do not tell police where you are. You may get a call back. Shared phones can leave traces. Do not delay help to find another phone.",
+            "ru": "Если безопасно, уходите с детьми без вещей. Скажите детям не вмешиваться. В Великобритании наберите {call}, как только безопасно. Если можете говорить, попросите полицию. Иначе слушайте оператора и, если безопасно, шёпотом назовите место, кашляните или постучите по телефону. Только с мобильного и только по подсказке нажмите {prompt} для связи с полицией. Если промолчать и не нажать по подсказке, звонок прервётся. Нажатия не передают полиции ваше местоположение. Вам могут перезвонить. На общем телефоне могут остаться следы. Не откладывайте вызов помощи ради поиска другого телефона."
+          },
+          "support": [
+            {
+              "source": "ukcall",
+              "passage": "What to do on a mobile phone"
+            },
+            {
+              "source": "govuk",
+              "passage": "How to call the police when you can’t speak"
+            },
+            {
+              "source": "paovs",
+              "passage": "What is a safety plan?"
+            },
+            {
+              "source": "leaving",
+              "passage": "How can I plan to leave and keep myself safe?"
+            },
+            {
+              "source": "kens",
+              "passage": "Separating and post separation"
+            },
+            {
+              "source": "govuk",
+              "passage": "How to call the police when you can’t speak"
+            },
+            {
+              "source": "kens",
+              "passage": "Domestic Abuse Safety Planning"
+            },
+            {
+              "source": "callback",
+              "passage": "The two-digit number everyone needs to know in an emergency"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
@@ -177,8 +264,8 @@
     },
     {
       "text": {
-        "en": "After pressure on your neck or blocked breathing, get urgent medical help even without marks or symptoms. After neck compression, a stroke can happen later. Call emergency services immediately for trouble breathing, facial droop, arm weakness or trouble speaking or understanding speech.",
-        "ru": "Если вам сдавили шею или не давали дышать, срочно обратитесь к врачу даже без следов и жалоб. После сдавливания шеи инсульт возможен и позже. Если трудно дышать, перекосило лицо, ослабла рука, трудно говорить или понимать речь, сразу звоните в экстренную службу."
+        "en": "After pressure on your neck or blocked breathing, get urgent medical help even without marks or symptoms. After neck compression, a stroke can happen later. Call emergency services immediately for trouble breathing, facial droop, arm weakness or trouble speaking or understanding speech. If symptoms get worse in the first few days, get medical help immediately, even after an examination.",
+        "ru": "Если вам сдавили шею или не давали дышать, срочно обратитесь к врачу даже без следов и жалоб. После сдавливания шеи инсульт возможен и позже. Если трудно дышать, перекосило лицо, ослабла рука, трудно говорить или понимать речь, сразу звоните в экстренную службу. Если в первые дни симптомы усилились, сразу обратитесь за медицинской помощью, даже после осмотра."
       },
       "support": [
         {
@@ -196,6 +283,10 @@
         {
           "source": "ifas",
           "passage": "What physical signs might you notice?"
+        },
+        {
+          "source": "ifas",
+          "passage": "In the first few days"
         }
       ]
     },

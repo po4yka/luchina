@@ -144,7 +144,7 @@ struct GuideDocument: Decodable {
                 reachable.insert(index + 1)
             }
             guard Set(links).count == links.count,
-                  links.isEmpty || discreet != true else { return false }
+                  links.isEmpty || format == 1 || discreet != true else { return false }
         }
         return true
     }
@@ -264,6 +264,9 @@ struct GuideLibrary {
         "missing-child", "lost-child", "missing-vulnerable-adult", "dementia-missing", "child-abducted", "family-abduction", "relative-abducted",
         "ransom-demand", "virtual-kidnapping",
         "forced-travel", "forced-marriage", "sexual-exploitation", "forced-crime", "after-captivity",
+        "weapon-threat", "child-disclosure", "break-free", "blocked-exit", "robbery", "fight-back",
+        "threat-now", "witness-attack", "sexual-coercion", "threats-family", "unsafe-ride", "followed-driving",
+        "confined-space", "forced-unlock", "aggressive-person", "public-harassment",
         // These emergencies need a veterinarian.
         "pet-breathing", "pet-injury", "pet-heat", "pet-poisoning",
     ]

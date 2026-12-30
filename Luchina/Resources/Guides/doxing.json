@@ -1,0 +1,124 @@
+{
+  "format": 1,
+  "id": "doxing",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "symbol": "shield",
+  "title": {
+    "en": "My address or private details are online",
+    "ru": "Мой адрес или личные данные опубликовали"
+  },
+  "scope": {
+    "en": "Someone has posted information that could help others find or harass you.",
+    "ru": "Кто-то выложил сведения, по которым вас могут найти или начать травлю."
+  },
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "values": {},
+  "sources": {
+    "dox": {
+      "title": "Doxing",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/industry/tech-trends-and-challenges/doxing",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "stalk": {
+      "title": "What to do now if you are being stalked or harassed",
+      "publisher": "Police.uk",
+      "url": "https://www.police.uk/advice/advice-and-information/beta-stalking-and-harassment/what-to-do-if-youre-being-stalked-or-harassed/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If there is any immediate risk of harm, get to safety and call emergency services as soon as safe. Warn people at the exposed address if safe.",
+        "ru": "При любой непосредственной угрозе уйдите в безопасное место и вызовите экстренную помощь, как только это безопасно. Если это безопасно, предупредите людей по опубликованному адресу."
+      },
+      "support": [
+        {
+          "source": "dox",
+          "passage": "Risks and responses to doxing"
+        },
+        {
+          "source": "stalk",
+          "passage": "Stay safe and keep a record"
+        }
+      ],
+      "links": [
+        "threats-family",
+        "intruder-at-home"
+      ]
+    },
+    {
+      "text": {
+        "en": "If your device may be monitored, use one the person has never accessed. Only if safe, record the page address, account, time and threats before reporting the post. Keep the record private. Do not repost the details.",
+        "ru": "Если за устройством могут следить, используйте то, к которому у этого человека никогда не было доступа. Только если это безопасно, до жалобы запишите адрес страницы, имя аккаунта, время и угрозы. Храните запись в тайне. Не публикуйте эти данные повторно."
+      },
+      "support": [
+        {
+          "source": "dox",
+          "passage": "Risks and responses to doxing"
+        },
+        {
+          "source": "evidence",
+          "passage": "Screen capture and safe storage"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Use a safer device"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the site to remove the post. Report threats to police. From a safer device, check what strangers can see on your accounts. Ask friends not to tag you.",
+        "ru": "Попросите сайт удалить публикацию. Сообщите об угрозах полиции. С безопасного устройства проверьте, что видят посторонние в вашем профиле. Попросите друзей не отмечать вас."
+      },
+      "support": [
+        {
+          "source": "dox",
+          "passage": "Risks and responses to doxing"
+        },
+        {
+          "source": "evidence",
+          "passage": "Screen capture and safe storage"
+        }
+      ],
+      "links": [
+        "stalking",
+        "intimate-image-threats"
+      ]
+    }
+  ],
+  "terms": {
+    "en": "doxxing doxing leaked address exposed",
+    "ru": "доксинг докс деанон адрес слив"
+  }
+}
