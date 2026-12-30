@@ -207,10 +207,13 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         }
     }
 
-    /// These two questions are not urgent, but the phrases mark them. The app prefers a false mark to a missed emergency.
+    /// Phrase matching can mark a harmless request as urgent. Only an explicit danger stops translation.
     @Test func aFalseMarkDoesNotStopATranslation() {
         let subjects = SubjectCheck(english)
-        for text in ["Two adults and one child, please", "She breathes well"] { #expect(subjects.isUrgent(text) && !subjects.namesDanger(text), "\(text)") }
+        let tickets = "Two adults and one child, please"
+        #expect(!subjects.isUrgent(tickets) && !subjects.namesDanger(tickets))
+        let breathing = "She breathes well"
+        #expect(subjects.isUrgent(breathing) && !subjects.namesDanger(breathing))
         #expect(subjects.namesDanger("My son is drowning"))
         let russian = SubjectCheck(russian)
         for text in ["Дверь ночью запирается, возьмите ключ с собой.", "Можете сделать кофе с собой?"] { #expect(!russian.namesDanger(text), "\(text)") }
