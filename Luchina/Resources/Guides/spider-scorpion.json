@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "spider-scorpion",
-  "version": 1,
-  "urgency": "soon",
+  "version": 2,
+  "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "rcuk": {
       "title": "First Aid Guidelines 2025",
@@ -14,7 +14,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "scorp": {
@@ -23,7 +23,7 @@
       "url": "https://www.poison.org/articles/scorpions",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "venom": {
@@ -32,11 +32,18 @@
       "url": "https://www.cdc.gov/niosh/outdoor-workers/about/venomous-spiders.html",
       "region": "US",
       "published": "2026-09-28",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
-  "values": {},
+  "values": {
+    "repeat": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "rcuk",
+      "quote": "If symptoms persist five minutes after administration"
+    }
+  },
   "title": {
     "en": "Spider bite or scorpion sting",
     "ru": "Укус паука или скорпиона"
@@ -52,8 +59,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call an ambulance for trouble breathing, severe cramps, unusual muscle movements, widespread symptoms or prolonged pain after a scorpion sting. Check safety, major bleeding and response. If unresponsive and not breathing normally, call for help and start CPR.",
-        "ru": "При затруднении дыхания, сильных спазмах, необычных движениях мышц, общих симптомах или длительной боли после ужаления скорпиона вызовите скорую. Проверьте безопасность, сильное кровотечение и реакцию. Если человек не реагирует и не дышит нормально, зовите на помощь и начинайте СЛР."
+        "en": "Move to safety. Call an ambulance for reduced or absent response, throat swelling, breathing or swallowing trouble, severe cramps, unusual movements or widespread symptoms after either injury. After a scorpion sting also call for prolonged pain, abnormal eye movements or slurred speech, especially in children. If unresponsive and not breathing normally start CPR and follow the dispatcher. Sudden breathing trouble, throat swelling, faintness, cold clammy skin, vomiting or abdominal pain may indicate anaphylaxis. For suspected anaphylaxis call an ambulance. Only for suspected anaphylaxis without cardiac arrest the person should use their adrenaline auto-injector on the outer thigh immediately as directed or receive trained or dispatcher-guided help. For suspected anaphylaxis if alert lie down unless breathing is easier sitting with legs extended. Do not stand. For anaphylaxis if symptoms persist {repeat} minutes after the first injection, use a second auto-injector if available. Never pause CPR for this.",
+        "ru": "Отойдите в безопасное место. Вызовите скорую при снижении или отсутствии реакции, отёке горла, проблемах с дыханием или глотанием, сильных спазмах, необычных движениях или общих симптомах как после укуса паука, так и после ужаливания скорпиона. После ужаливания скорпиона вызывайте скорую также при длительной боли, необычных движениях глаз или невнятной речи, особенно у детей. При отсутствии реакции и нормального дыхания начните СЛР и слушайте диспетчера. Внезапная одышка, отёк горла, предобморочное состояние, холодная липкая кожа, рвота или боль в животе возможны при анафилаксии. При подозрении на анафилаксию вызовите скорую. Только при подозрении на анафилаксию без остановки кровообращения пострадавшему следует сразу применить свой автоинъектор адреналина в наружную сторону бедра по инструкции или получить помощь обученного человека либо диспетчера. При подозрении на анафилаксию человеку в ясном сознании следует лечь, если только не легче дышать сидя с вытянутыми ногами. Не вставать. При анафилаксии, если через {repeat} минут после первого укола симптомы остаются, используйте второй автоинъектор при наличии. Не прерывайте ради этого СЛР."
       },
       "support": [
         {
@@ -67,13 +74,24 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
         }
+      ],
+      "links": [
+        "allergic-reaction"
       ]
     },
     {
       "text": {
-        "en": "Get local poison centre advice now after a scorpion sting. Get medical care immediately for a suspected venomous spider bite. Report where it happened.",
-        "ru": "После ужаления скорпиона сразу обратитесь в местный токсикологический центр. При подозрении на укус ядовитого паука немедленно обратитесь за медицинской помощью. Скажите, где это произошло."
+        "en": "After a scorpion sting wash with soap and water. For uncontrolled pain seek emergency care. After a scorpion sting seek local poison centre advice immediately. For any spider bite seek medical care immediately. Tell them where it happened.",
+        "ru": "После ужаливания скорпиона промойте место водой с мылом. При боли, которую не удаётся снять, нужна экстренная помощь. После ужаливания скорпиона сразу обратитесь в местный токсикологический центр. При любом укусе паука немедленно обратитесь за медицинской помощью. Скажите, где это произошло."
       },
       "support": [
         {
@@ -83,13 +101,17 @@
         {
           "source": "venom",
           "passage": "Symptoms and first aid for spider bites"
+        },
+        {
+          "source": "scorp",
+          "passage": "Treatment and emergency symptoms"
         }
       ]
     },
     {
       "text": {
-        "en": "For a spider bite in the US, wash with soap and water, apply a cold damp cloth and raise the area if possible. Follow local instructions elsewhere. For scorpion stings wash with soap and water. Never use a tourniquet.",
-        "ru": "При укусе паука в США промойте место водой с мылом, приложите холодную влажную ткань, по возможности приподнимите конечность. В других странах следуйте местным указаниям. При укусе скорпиона промойте кожу водой с мылом. Не накладывайте жгут."
+        "en": "For a spider bite in the US, wash with soap and water, apply a cold damp cloth and raise the area if possible. Do not try to remove venom. Elsewhere, follow local instructions. For a scorpion sting, wash with soap and water. Never use a tourniquet.",
+        "ru": "При укусе паука в США промойте место водой с мылом, приложите холодную влажную ткань и по возможности приподнимите место укуса. Не пытайтесь удалить яд. В других странах следуйте местным указаниям. При ужалении скорпиона промойте кожу водой с мылом. Никогда не накладывайте жгут."
       },
       "support": [
         {
@@ -104,8 +126,8 @@
     },
     {
       "text": {
-        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
-        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+        "en": "Keep monitoring for deterioration while waiting. Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. If response is reduced or absent but breathing is normal and there is no other injury, place the person on their side. Follow the dispatcher.",
+        "ru": "Следите за состоянием в ожидании помощи. Проверьте реакцию и дыхание. Если реакции нет, а дыхание отсутствует или ненормальное, звоните в экстренную службу и начинайте СЛР. Если реакция снижена или отсутствует, но дыхание нормальное и других травм нет, уложите человека на бок. Слушайте оператора."
       },
       "support": [
         {

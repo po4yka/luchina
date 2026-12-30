@@ -661,8 +661,8 @@
     "content": "74a3711095aa0a1d",
     "steps": [
       ["decision", "Group the emergency signs by airway, breathing, colour and responsiveness. Keep the child example distinct and the allergy card in reach.", "Any one urgent sign must reveal help. No skin colour, rash or set of combined symptoms is required."],
-      ["equipment", "The US and UK example shows fine tips near the skin.", "Check the gap between tips and body. Exclude the Australian live tick case."],
-      ["equipment", "With the tips already near the skin, close them at the attachment point. Lift the tick upwards with the tips. The skin plane and the body width stay fixed.", "Compare front and side projections. Lift must follow contact with no twist, lateral drag or squeezing of the body. The example cannot confirm complete removal."],
+      ["decision", "Choose removal advice by exposure location.", "Text first. Keep Australian advice separate from Moscow and the US or UK route."],
+      ["equipment", "For the US and UK only, close fine tips at skin level before the straight upward lift. Keep the attachment and lift on the same step.", "Compare front and side projections. Lift must follow contact with no twist, lateral drag or squeezing of the body. The example cannot confirm complete removal."],
       ["supplies", "The same skin mark is cleaned with soap and water or antiseptic.", "Show the site after removal. No treatment or test result is implied."],
       ["decision", "Nervous system signs open the emergency call. Fever, aches or a round or oval rash open an urgent visit to a doctor.", "Text first. Hide the bite history. Both levels of urgency must stay available and the model cannot assess a symptom."],
       ["decision", "An observation strip separates early and later rash windows in the guide after a bite. Exposure history appears even when no bite was seen.", "Hide the bite history. Check that the walk in a forest or grass is still reported to the doctor and that the rash can look like a bruise on darker skin."],
@@ -712,15 +712,6 @@
       ["supplies", "Show a cloth layer between skin and cold pack.", "Check the gap in section. The step supplies the time limit."]
     ]
   },
-  "dislocation": {
-    "version": 1,
-    "content": "5cb36e862d4f78fa",
-    "steps": [
-      ["decision", "Call for emergency help.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Support it in the position found.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Report pale, cold or blue skin below the injury immediately.", "Text first. Keep the conditions and exceptions in the reviewed step."]
-    ]
-  },
   "rib-injury": {
     "version": 1,
     "content": "9bfcf3b3848fb0a4",
@@ -728,16 +719,6 @@
       ["decision", "Call an ambulance after a serious accident or for difficulty breathing, increasing chest pain, belly or shoulder pain or coughing up blood.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "For a minor closed injury, breathe normally and cough when needed.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Use a cold pack wrapped in cloth.", "Text first. Keep the conditions and exceptions in the reviewed step."]
-    ]
-  },
-  "insect-sting": {
-    "version": 1,
-    "content": "21aed22f44f5e294",
-    "steps": [
-      ["decision", "Sudden lip, mouth, tongue or throat swelling, throat tightness, rapid or difficult breathing, trouble swallowing, pallor, blue or grey skin, severe dizziness, confusion, drowsiness, collapse or a limp child? For suspected anaphylaxis use their adrenaline auto-injector if available.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Get urgent advice for a sting in the mouth or throat, near an eye, multiple stings, a previous severe reaction or a baby under {infant} year.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For a local reaction, scrape a visible bee stinger sideways with a fingernail or card edge.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For swelling use a cold pack wrapped in cloth.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
   "tooth-injury": {
@@ -776,27 +757,6 @@
       ["decision", "For a hook or shard in the eye seek emergency care now.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Only for a tiny surface splinter you can grasp, away from the eye and not glass or a hook, wash your hands with soap and water.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Wash with soap and water and pat dry.", "Text first. Keep the conditions and exceptions in the reviewed step."]
-    ]
-  },
-  "spider-scorpion": {
-    "version": 1,
-    "content": "cde3fe908a2187f9",
-    "steps": [
-      ["decision", "Call an ambulance for trouble breathing, severe cramps, unusual muscle movements, widespread symptoms or prolonged pain after a scorpion sting.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Get local poison centre advice now after a scorpion sting.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For a spider bite in the US, wash with soap and water, apply a cold damp cloth and raise the area if possible.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
-    ]
-  },
-  "marine-sting": {
-    "version": 1,
-    "content": "8dec17618f8ea1a4",
-    "steps": [
-      ["decision", "Get out of the water safely.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Do not rub the sting or touch spines or tentacles with bare hands.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Show the timer with its indication and the full text.", "Text first. Check the time against the value table and keep the stop condition visible."],
-      ["decision", "In northern Australia treat an unknown jellyfish as a box jellyfish.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
   "finger-injury": {

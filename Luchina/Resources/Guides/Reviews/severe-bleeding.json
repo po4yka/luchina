@@ -1,5 +1,5 @@
 {
-  "content": "a8e333076711e756",
+  "content": "fe8299e3e3888a61",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -129,47 +129,47 @@
       "findings": [
         {
           "text": "Scope — Moderate — Both languages omit the approximate half-can blood-loss threshold and shock as independent emergency signs (Red Cross bleeding, L89–116).",
-          "resolution": null
+          "resolution": "Scope gives the Red Cross approximate blood loss example, lower child threshold and shock as an independent sign. Do not wait to measure."
         },
         {
           "text": "Step 1 — High — Both languages place immediate bleeding control last in a long spoken sequence, delaying pressure during read-aloud (Red Cross bleeding, L91 and RCUK, L76).",
-          "resolution": null
+          "resolution": "Step 1 moves pressure for an ordinary wound directly after safety and calling on speaker, before the longer exceptions and monitoring list."
         },
         {
           "text": "Step 2 — Moderate — Both languages prohibit all pressure around an injured eye, although gentle pressure can control eyelid bleeding without pressing the eyeball (MedlinePlus, L130–132).",
-          "resolution": null
+          "resolution": "Step 2 distinguishes gentle isolated eyelid pressure from pressure on the globe per MedlinePlus."
         },
         {
           "text": "Step 2 — Moderate — Both languages limit moist dressings to exposed organs, leaving other open abdominal wounds without covering instructions (Red Cross abdomen, L142–148).",
-          "resolution": null
+          "resolution": "Step 2 loosely covers an open abdominal wound with moist dressings per Red Cross, even without exposed organs."
         },
         {
           "text": "Step 3 — High — Both languages give dressing and pressure instructions on a separate screen without repeating the eye, abdominal and open-chest exceptions (MedlinePlus, L126 and Red Cross abdomen, L145 and RCUK, L197–198).",
-          "resolution": null
+          "resolution": "Step 3 explicitly excludes the eye, open abdomen, chest, objects and fractures before dressing instructions."
         },
         {
           "text": "Step 3 — Moderate — Both languages request circulation checks without explaining when to loosen an excessively tight ordinary bandage (NHS cuts and grazes, L29).",
-          "resolution": null
+          "resolution": "Step 3 allows loosening only an ordinary bandage for impaired circulation. A tourniquet must never be loosened."
         },
         {
           "text": "Step 3 — Moderate — Both languages omit instructions to retain the original dressing and avoid stacking pads when blood soaks through during ongoing pressure (Red Cross bleeding, L165–167).",
-          "resolution": null
+          "resolution": "Step 3 keeps the original pad under pressure, with at most one replaceable top pad per Red Cross."
         },
         {
           "text": "Steps 3–4 — Moderate — Both languages omit the Red Cross tourniquet training condition, which RCUK does not specify, so the cited protocols differ (Red Cross bleeding, L132 and RCUK, L187–192).",
-          "resolution": null
+          "resolution": "Steps 3 and 4 use the Red Cross training condition and dispatcher guidance for untrained helpers, while retaining RCUK prompt escalation."
         },
         {
           "text": "Step 7 — Moderate — Both languages omit lying flat when appropriate and give only selected injury exclusions for leg elevation despite the broader trauma restriction (Red Cross shock, L132).",
-          "resolution": null
+          "resolution": "Step 7 allows a flat position when safe and comfortable and excludes leg elevation after trauma per Red Cross Shock."
         },
         {
           "text": "Steps 7–8 — High — Both languages omit positioning for reduced responsiveness with normal breathing and the trauma exception to recovery positioning (RCUK, L78–83 and Red Cross shock, L133).",
-          "resolution": null
+          "resolution": "Step 7 separates normal breathing with reduced response from arrest and protects trauma patients from routine turning per RCUK."
         },
         {
           "text": "Steps 1 and 8 — High — Both languages instruct users to start CPR without explaining when to continue or stop, leaving the Next control potentially misleading during resuscitation (RCUK, L69–71).",
-          "resolution": null
+          "resolution": "Steps 1 and 8 give RCUK continuation and stopping conditions and prioritise dispatcher instructions."
         }
       ]
     },
@@ -182,13 +182,165 @@
       "findings": [
         {
           "text": "Steps 4-6, medium, Tourniquet instructions repeat across three consecutive screens without a skip shortcut, delaying shock care in Step 7 for non-tourniquet users in a one-step-per-screen UI (source: aid, rcuk).",
-          "resolution": null
+          "resolution": "The bleeding-stopped shortcut on step 3 goes directly to shock care in step 7. Steps 4 to 6 now cover application, persistent bleeding and handover separately."
         },
         {
           "text": "Step 7, low, Warns not to raise the legs for hip, pelvic or leg injury without first stating when to lay the person flat or raise legs for shock, which is unclear wording (source: shock, fracture).",
-          "resolution": null
+          "resolution": "Step 7 gives a safe flat position. Leg elevation is optional in nontraumatic shock and is omitted because traumatic bleeding is in scope."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5fa84f5afdc347dd",
+      "findings": [
+        {
+          "text": "Step 1 — High — The instruction to press until bleeding stops or help takes over precedes assessment of responsiveness and breathing and gives no immediate escalation for uncontrolled limb bleeding. Following it literally can delay CPR or tourniquet application. Source: RCUK L74–77, L187–192.",
+          "resolution": "Step 1 checks response and breathing before sustained pressure. Immediate CPR and pressure remain in the opening sequence per RCUK."
+        },
+        {
+          "text": "Step 1 — Medium — Gloves are mentioned only after wound contact and CPR instructions. Use available protective equipment before blood contact without delaying lifesaving care. Source: Red Cross bleeding L104, NHS cuts L22–25.",
+          "resolution": "Available gloves precede contact per Red Cross."
+        },
+        {
+          "text": "Step 2 — High — For an embedded eye object, the card omits protective shielding against accidental pressure and loose covering of both eyes to limit movement. Source: MedlinePlus eye emergencies L112–117.",
+          "resolution": "Step 2 adds the MedlinePlus protection for an embedded object."
+        },
+        {
+          "text": "Steps 2–3 — High — Open fractures are excluded from dressing instructions without replacement guidance to cover the wound with a sterile dressing or clean non-fluffy cloth, secure it without pressing on the fracture, and support the injured part against movement. Source: St John Ambulance fractures L159–166.",
+          "resolution": "Step 2 covers open fractures before pressure around them per St John."
+        },
+        {
+          "text": "Step 3 — High — The final instruction to apply a tourniquet if trained follows general rebleeding advice without limiting application to life-threatening limb bleeding uncontrolled by pressure. Source: RCUK L187–192, Red Cross bleeding L150–153.",
+          "resolution": "The last general command is removed. Training and dispatcher direction now apply only to life-threatening limb bleeding despite pressure."
+        },
+        {
+          "text": "Steps 3–4 — High — Wound packing is permitted for unspecified suitable wounds without clearly restricting limb packing to situations where no tourniquet is available. The final packing instruction can also be followed after successful tourniquet application. Source: Red Cross bleeding L131–133.",
+          "resolution": "Step 3 limits limb packing to trained helpers without a tourniquet. Step 4 gives it only in the no-tourniquet branch per Red Cross."
+        },
+        {
+          "text": "Step 3 — Medium — The card instructs users to secure the dressing before telling them to check circulation both before and after securing it. It also omits subsequent circulation checks every 10 minutes. Source: Red Cross bleeding L146–149, NHS cuts L29.",
+          "resolution": "Step 3 now checks circulation before securing the dressing and again after."
+        },
+        {
+          "text": "Step 4 shortcut — Critical — Starting here bypasses the immediate responsiveness and breathing assessment. CPR instructions appear only after several tourniquet and monitoring steps, potentially delaying resuscitation. Source: RCUK L69–76.",
+          "resolution": "Step 4 repeats arrest recognition per RCUK."
+        },
+        {
+          "text": "Step 7 shortcut — Critical — Starting at 'Bleeding has stopped' omits calling an ambulance unless cardiac arrest occurs. Severe blood loss and shock still require immediate emergency treatment after bleeding stops. Source: Red Cross bleeding L112–121, Red Cross shock L107–119.",
+          "resolution": "Step 7 now repeats ambulance contact, circulation, rebleeding and tourniquet handover protections per Red Cross and RCUK."
+        },
+        {
+          "text": "Step 7 shortcut — High — This entry bypasses securing an ordinary wound dressing, checking circulation and the instructions for renewed bleeding. It tells users to watch for recurrence without explaining how to control it. Source: Red Cross bleeding L146–153.",
+          "resolution": "Step 7 now repeats ambulance contact, circulation, rebleeding and tourniquet handover protections per Red Cross and RCUK."
+        },
+        {
+          "text": "Step 7 shortcut — High — A user arriving after a tourniquet has stopped bleeding misses the instructions to record its application time and never loosen or release it. Source: RCUK L190–191.",
+          "resolution": "Step 7 now repeats ambulance contact, circulation, rebleeding and tourniquet handover protections per Red Cross and RCUK."
+        },
+        {
+          "text": "Step 7 — Medium — The general instruction to lie flat omits the abdominal-injury position with knees bent when painless and safe, subject to spinal precautions. Source: Red Cross abdominal injury L134–135.",
+          "resolution": "Step 7 allows painless knee flexion when safe for an abdominal injury per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5fa84f5afdc347dd",
+      "findings": [
+        {
+          "text": "Step 3 | severity: medium | Issue: The closing sentence 'Apply a tourniquet if trained or follow the dispatcher' (RU 'Накладывайте жгут, если обучены, или следуйте указаниям диспетчера') has no condition attached. Read in sequence after 'If bleeding restarts... press again', it tells a trained user to apply a tourniquet for any renewed bleeding, including minor or non-limb bleeding and before renewed pressure has failed. Limit it to life-threatening limb bleeding that direct pressure does not control. | Source: Resuscitation Council UK First Aid Guidelines 2025, Control of life-threatening bleeding, L187; American Red Cross Bleeding (Life-Threatening External), L132 and L150-153.",
+          "resolution": "The last general command is removed. Training and dispatcher direction now apply only to life-threatening limb bleeding despite pressure."
+        },
+        {
+          "text": "Step 7 (target of shortcut 'Bleeding has stopped' / 'Кровь остановилась') | severity: medium | Issue: A user who starts here is told to check for renewed bleeding but not what to do if it restarts (remove the outer bandage, keep the original dressing, press firmly again). The step also never says to call an ambulance if that has not been done, although the other shortcut target, step 4, does. Both EN and RU are affected. | Source: American Red Cross Bleeding (Life-Threatening External), L121 and L150-153; Resuscitation Council UK First Aid Guidelines 2025, L183.",
+          "resolution": "Step 7 now repeats ambulance contact, circulation, rebleeding and tourniquet handover protections per Red Cross and RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9732555db599def4",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages instruct immediate firm pressure before explaining the exceptions. A listener may press on an embedded object, exposed organ or fracture before hearing the warning. Identify these exceptions before directing pressure. Sources: NHS cuts-and-grazes L23–25, Red Cross abdomen L145, St John fracture L160.",
+          "resolution": "Step 1 distinguishes all pressure exceptions before ordinary wound contact per Red Cross."
+        },
+        {
+          "text": "Steps 2–3 — Moderate — Embedded objects are padded but the padding is never secured. Step 3 explicitly excludes these wounds, leaving the object vulnerable to movement. Source: Red Cross bleed L173–176.",
+          "resolution": "Step 2 secures padding around an embedded object on a limb per Red Cross."
+        },
+        {
+          "text": "Steps 3 and 7 — Moderate — Circulation checks are limited to before and after securing the dressing. Continued checks every 10 minutes are omitted, so worsening constriction may go unnoticed. Source: NHS cuts-and-grazes L29.",
+          "resolution": "Steps 3 and 7 add the tested NHS repeat checks for ordinary bandages only."
+        },
+        {
+          "text": "Steps 3 and 7 — Moderate — After rebleeding, removing only the outer bandage can leave the additional soaked pad permitted in step 3. Leave only the original dressing and resume direct manual pressure. Source: Red Cross bleed L150–153.",
+          "resolution": "The renewed bleeding instruction now keeps only the original pad per Red Cross."
+        },
+        {
+          "text": "Step 4 — High — The unconditional ambulance call repeats the call already made in step 1 before urgent tourniquet application, potentially delaying bleeding control or interrupting dispatcher guidance. Make the repeat call conditional on help not already being summoned. Sources: RCUK L183–187, Red Cross bleed L158–162.",
+          "resolution": "Step 4 only calls if needed. Existing dispatcher contact continues."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9732555db599def4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fe79668130cae557",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages delay direct pressure until after the emergency call, breathing assessment, CPR instruction and multiple wound exceptions. Make immediate bleeding control an explicit initial priority alongside assessment and calling for help. Source: American Red Cross Bleeding L91, L131–132, RCUK First Aid Guidelines L74–77, L183–185.",
+          "resolution": "Keep the short safety and arrest check and pressure exclusions before ordinary direct pressure. Red Cross excludes pressure on open abdominal wounds and MedlinePlus excludes eye pressure. Both are in scope and must be heard before contact."
+        },
+        {
+          "text": "Step 7 — High — Both languages restrict movement for suspected spinal injury or fracture but omit suspected head injury from that restriction before advising lying flat. This can prompt unnecessary repositioning after head trauma. Source: American Red Cross Abdominal Injury L134–135.",
+          "resolution": "Step 7 explicitly protects a possible head injury before positioning per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fe79668130cae557",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fe8299e3e3888a61",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fe8299e3e3888a61",
+      "findings": []
     }
   ],
   "decision": null

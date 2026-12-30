@@ -9,19 +9,19 @@
       "findings": [
         {
           "text": "Step 1, High, EN/RU: Include serious facial or palm wounds and difficulty moving before complete movement loss as emergency indications (NHS Cuts and grazes L55–61).",
-          "resolution": null
+          "resolution": "Step 1 adds serious face or palm cuts and difficulty moving as NHS emergency signs."
         },
         {
           "text": "Step 1, High, RU: State the embedded-object exception before instructing users to press the wound, especially for sequential read-aloud use (NHS Cuts and grazes L23–25).",
-          "resolution": null
+          "resolution": "The Russian step now checks for an embedded object before directing pressure, with the NHS exception on both sides."
         },
         {
           "text": "Steps 3–4, Moderate, EN/RU: Add a clean sterile dressing after cleaning and explicitly require urgent assessment if dirt remains (NHS Cuts and grazes L36–39, L46–48).",
-          "resolution": null
+          "resolution": "Steps 3 and 4 cover sterile dressings after cleaning and urgent referral for remaining dirt per NHS."
         },
         {
           "text": "Step 4, Moderate, EN/RU: Replace the categorical claim about antibiotic effectiveness with the CDC recommendation against antibiotic prophylaxis for tetanus (CDC Tetanus L83–85).",
-          "resolution": null
+          "resolution": "Step 4 states the CDC recommendation against antibiotics for tetanus prevention without excluding treatment for infection."
         }
       ]
     },
@@ -32,8 +32,75 @@
       "date": "2026-12-29",
       "content": "bd654b33086b8aa3",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "771c954311cf3970",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 — Moderate: Both languages postpone handwashing until bleeding stops and omit disposable gloves when available. The NHS specifies hand hygiene and available gloves before handling the bleeding wound. Source: NHS Cuts and grazes L21–25, L32–34.",
+          "resolution": "The initial step adds handwashing and disposable gloves per NHS."
+        },
+        {
+          "text": "Step 3 — Moderate: Both languages proceed directly from drying to the final dressing, omitting protection of the wound while cleaning surrounding skin with soap and water, wiping away from the wound with clean material for each stroke. Source: NHS Cuts and grazes L35–38.",
+          "resolution": "Step 3 protects the wound while washing around it per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "771c954311cf3970",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU) | Severity: low | Issue: The bleeding condition is lost for stuck objects. 'If the wound is bleeding and nothing is stuck, press...' is followed by an unconditional 'If an object is stuck, press firmly on both sides of it'. Read literally, a layperson would press firmly around a nail or thorn that is not bleeding. The source gives this pressure only for a wound that is bleeding a lot. Limit it to 'If an object is stuck and the wound is bleeding'. | Source: NHS Cuts and grazes, 'What to do if the wound is bleeding a lot', L21-L25",
+          "resolution": "Pressure on either side of an object now requires bleeding explicitly in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "03b06d68dc596855",
+      "findings": [
+        {
+          "text": "Step 1 — Moderate: Both languages omit the warning against driving yourself to emergency care. The English instruction to get emergency help leaves transport unspecified. Source: NHS Cuts and grazes, lines 55–66.",
+          "resolution": "The NHS emergency action includes the no-driving warning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "03b06d68dc596855",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "155d025f4f547293",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "155d025f4f547293",
+      "findings": []
     }
   ],
-  "content": "bd654b33086b8aa3",
+  "content": "155d025f4f547293",
   "decision": null
 }

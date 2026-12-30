@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "snake-bite",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "staroflife.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "hdsnake": {
       "title": "Snake bites",
@@ -14,7 +14,7 @@
       "url": "https://www.healthdirect.gov.au/accidents-and-injuries/bites-and-stings/snake-bites",
       "region": "AU",
       "published": "2025-01-23",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nhssnake": {
@@ -23,7 +23,7 @@
       "url": "https://www.nhs.uk/conditions/snake-bites/",
       "region": "GB",
       "published": "2026-07-17",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "rcuk": {
@@ -32,11 +32,30 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "width-min": {
+      "amount": 10,
+      "unit": "cm",
+      "source": "hdsnake",
+      "quote": "roller bandage (10cm to 15cm wide)"
+    },
+    "width-max": {
+      "amount": 15,
+      "unit": "cm",
+      "source": "hdsnake",
+      "quote": "roller bandage (10cm to 15cm wide)"
+    },
+    "repeat": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "rcuk",
+      "quote": "If symptoms persist five minutes after administration"
+    }
+  },
   "title": {
     "en": "Snake bite",
     "ru": "Укус змеи"
@@ -52,8 +71,8 @@
   "steps": [
     {
       "text": {
-        "en": "Move only to escape danger. Call an ambulance now even without symptoms. Keep the person and limb still. Do not catch the snake. In the UK do not apply pressure dressings, ice or heat. In Australia do not wash the bite. Use pressure immobilisation now via “Bandages by country”. Elsewhere follow local emergency advice.",
-        "ru": "Отойдите лишь для спасения от опасности. Сразу вызовите скорую даже без симптомов. Человек и укушенная конечность должны оставаться неподвижными. Не ловите змею. В Великобритании не применяйте давящую повязку, лёд или тепло. В Австралии не мойте место укуса. Сразу наложите повязки и обездвижьте конечность по подсказке «Повязки в разных странах». В других странах следуйте указаниям местной экстренной службы."
+        "en": "Move out of danger. Call an ambulance now, even without symptoms. Check response and breathing. If unresponsive and not breathing normally start CPR now. Follow the dispatcher. For sudden breathing trouble or throat swelling act now on the anaphylaxis instructions in the breathing step. Keep still. Immobilise the limb. Remove tight items and jewellery before bandaging. Never approach, catch or kill the snake. In Australia do not wash the bite. Only for a bitten arm or leg in Australia apply a pressure immobilisation bandage now as in the bandage step. Elsewhere follow local emergency instructions. In the UK do not use pressure bandages, ice or heat.",
+        "ru": "Уйдите от опасности. Немедленно вызовите скорую даже без симптомов. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, сразу начните СЛР. Слушайте оператора. При внезапной одышке или отёке горла сразу следуйте указаниям при анафилаксии в шаге о дыхании. Не двигайтесь. Обездвижьте конечность. Перед бинтованием снимите украшения и сдавливающие предметы. Не приближайтесь к змее, не ловите и не убивайте её. В Австралии не мойте место укуса. Только при укусе в руку или ногу в Австралии сразу наложите давящую повязку с обездвиживанием по подсказке «Повязки в разных странах». В других странах следуйте местным экстренным указаниям. В Великобритании не применяйте давящую повязку, лёд или тепло."
       },
       "support": [
         {
@@ -75,6 +94,10 @@
         {
           "source": "rcuk",
           "passage": "Snake bites"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
         }
       ],
       "shortcuts": [
@@ -96,8 +119,8 @@
     },
     {
       "text": {
-        "en": "If you think that a snake bit you or somebody else, call the emergency number at once, even if there are no signs, and do what the emergency service says. Wait for the ambulance. Only if no ambulance can come, somebody else must drive to a hospital emergency department. The bitten person must not drive and must move as little as possible.",
-        "ru": "Если вы думаете, что змея укусила вас или другого человека, сразу звоните в экстренную службу, даже если признаков нет, и делайте, как там скажут. Дождитесь скорой. Только если она не может приехать, пусть в больницу отвезёт кто-то другой: укушенному нельзя вести машину и нужно меньше двигаться."
+        "en": "Wait for the ambulance. In the UK someone else can also take you straight to the emergency department. Do not drive. Keep still. Avoid aspirin and ibuprofen as they may increase bleeding.",
+        "ru": "Дождитесь скорой. В Великобритании другой человек также может сразу отвезти вас в приёмное отделение. Не садитесь за руль. Не двигайтесь. Избегайте аспирина и ибупрофена из-за риска усиления кровотечения."
       },
       "support": [
         {
@@ -107,13 +130,17 @@
         {
           "source": "hdsnake",
           "passage": "All snake bites are a medical emergency — call triple zero (000) and ask for an ambulance"
+        },
+        {
+          "source": "nhssnake",
+          "passage": "Emergency action and things to avoid"
         }
       ]
     },
     {
       "text": {
-        "en": "The bitten person must stay calm and move as little as possible, above all the bitten part of the body. If able, the person lies on one side in the recovery position. Stay with the person until the ambulance arrives. If the person does not respond, check the breathing at once: see the step about breathing.",
-        "ru": "Укушенному нужно успокоиться и как можно меньше двигаться, особенно укушенной частью тела. Если может, пусть ляжет на бок в устойчивое положение. Оставайтесь с ним, пока не приедет скорая. Если он не реагирует, сразу проверьте дыхание: см. шаг о дыхании."
+        "en": "Keep calm and still, especially the bitten limb. Stay with the person. Check response and breathing. If unresponsive and not breathing normally start CPR. If less responsive but breathing normally with no trauma, use the recovery position.",
+        "ru": "Сохраняйте спокойствие и неподвижность, особенно укушенной конечности. Оставайтесь рядом. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, начните СЛР. При снижении реакции, нормальном дыхании и отсутствии травмы уложите на бок."
       },
       "support": [
         {
@@ -131,6 +158,10 @@
         {
           "source": "hdsnake",
           "passage": "First aid for snake bites"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
         }
       ]
     },
@@ -148,8 +179,8 @@
     },
     {
       "text": {
-        "en": "Do not cut or wash the bite and do not suck the venom out: venom left on the skin helps to identify the snake. Do not use a tourniquet. In Australia, for a bite on an arm or leg, put on a pressure immobilisation bandage: a roller bandage over the bite, then another from just above the fingers or toes up the whole limb, so tight that a finger does not easily slide under it. Splint the limb so it cannot move, and note the time. Elsewhere, do not tie anything tightly and put on a bandage only if the emergency service tells you to.",
-        "ru": "Не разрезайте и не промывайте место укуса и не отсасывайте яд: яд на коже помогает определить змею. Не накладывайте жгут. В Австралии при укусе в руку или ногу наложите давящую повязку: бинт поверх укуса, затем второй бинт, начав чуть выше пальцев, вверх по всей конечности, так туго, чтобы палец с трудом проходил под него. Зафиксируйте конечность шиной, чтобы она не двигалась, и запишите время. В других местах ничем туго не перетягивайте, а повязку накладывайте, только если так велит экстренная служба."
+        "en": "Keep clear of the snake. If not already done call an ambulance now. If unresponsive and not breathing normally start CPR. Stay calm and still. Remove constricting items and immobilise the limb. Never cut, suck or apply a tourniquet. UK: no pressure bandage, ice or heat. Australia only: do not wash. Only in Australia for a bitten limb put a pressure bandage {width-min}–{width-max} cm wide over the bite, then another from just above the fingers or toes up the whole limb. A finger should not slide under easily. Splint it. Record both bite and bandage times. Elsewhere follow local advice.",
+        "ru": "Держитесь подальше от змеи. Если скорую ещё не вызвали, вызовите сейчас. При отсутствии реакции и нормального дыхания начните СЛР. Сохраняйте спокойствие и неподвижность. Снимите сдавливающие предметы и обездвижьте конечность. Не разрезайте, не отсасывайте яд и не накладывайте жгут. В Великобритании не применяйте давящую повязку, лёд или тепло. Только в Австралии не промывайте укус, а при укусе конечности наложите на укус давящую повязку шириной {width-min}–{width-max} см, затем вторую от основания пальцев вверх по всей конечности. Палец не должен легко проходить под повязку. Наложите шину. Запишите время укуса и время наложения повязки. В остальных местах следуйте местным указаниям."
       },
       "support": [
         {
@@ -171,13 +202,21 @@
         {
           "source": "hdsnake",
           "passage": "Do not wash the bite area"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Snake bites"
         }
       ]
     },
     {
       "text": {
-        "en": "Tell the dispatcher immediately about breathing problems or collapse. If unresponsive check breathing. If abnormal start CPR now. Use the card “CPR for an adult” or “CPR for a child or an infant”. If breathing normally use the card “Unconscious but breathing”. Avoid aspirin and ibuprofen as they may increase bleeding.",
-        "ru": "Сразу сообщите оператору о нарушениях дыхания или потере сознания. Если человек не реагирует, проверьте дыхание. Если нет нормального дыхания, сразу начните СЛР. Откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте «Без сознания, но дышит». Не принимайте аспирин или ибупрофен из-за риска кровотечения."
+        "en": "Call an ambulance if not already done. If unresponsive and not breathing normally start CPR and follow the dispatcher. For sudden breathing trouble or throat swelling suspect anaphylaxis. If not in cardiac arrest the person should use their adrenaline auto-injector immediately as directed or receive trained or dispatcher-guided help. If alert lie down unless breathing is easier sitting with legs extended. Do not stand. If less responsive but breathing normally without trauma turn onto the side. Keep the limb still. Use pressure immobilisation for limb bites only in Australia. For anaphylaxis if symptoms persist {repeat} minutes after the first injection, use a second auto-injector if available. Never pause CPR for this.",
+        "ru": "Если скорую ещё не вызвали, вызовите сейчас. При отсутствии реакции и нормального дыхания начните СЛР и слушайте диспетчера. При внезапной одышке или отёке горла подозревайте анафилаксию. Если нет остановки кровообращения, пострадавшему следует сразу применить свой автоинъектор адреналина по инструкции или получить помощь обученного человека либо диспетчера. При ясном сознании следует лечь, если только не легче дышать сидя с вытянутыми ногами. Не вставать. При сниженной реакции и нормальном дыхании без травмы поверните на бок. Держите конечность неподвижно. Давящую повязку с обездвиживанием при укусе конечности применяйте только в Австралии. При анафилаксии, если через {repeat} минут после первого укола симптомы остаются, используйте второй автоинъектор при наличии. Не прерывайте ради этого СЛР."
       },
       "support": [
         {
@@ -195,7 +234,26 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Snake bites"
+        },
+        {
+          "source": "hdsnake",
+          "passage": "Pressure immobilisation"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
         }
+      ],
+      "links": [
+        "allergic-reaction"
       ]
     },
     {

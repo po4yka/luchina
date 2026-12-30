@@ -9,23 +9,23 @@
       "findings": [
         {
           "text": "Step 1, High, EN/RU: Include heavy jaw bleeding as an immediate emergency without waiting to establish that it will not stop (MedlinePlus Broken or dislocated jaw L122).",
-          "resolution": null
+          "resolution": "Step 1 leads with immediate ambulance contact for heavy jaw bleeding per MedlinePlus."
         },
         {
           "text": "Step 1, High, EN/RU: Include neck stiffness and arm numbness alongside neck pain and tingling in the emergency criteria (NHS Broken nose L80–82).",
-          "resolution": null
+          "resolution": "Step 1 adds the NHS stiff neck and arm numbness criteria in both languages."
         },
         {
           "text": "Step 2, High, EN/RU: Explicitly require immediate assessment for suspected jaw dislocation, including a locked or protruding jaw (MedlinePlus Broken or dislocated jaw L88–99).",
-          "resolution": null
+          "resolution": "Step 2 treats suspected dislocation as immediate and includes locking and protrusion per MedlinePlus."
         },
         {
           "text": "Step 3, Moderate, EN/RU: Add urgent review for swelling unchanged after 3 days, persistent nasal obstruction, ineffective pain relief, recurrent nosebleeds or infection symptoms (NHS Broken nose L62–71).",
-          "resolution": null
+          "resolution": "NHS Broken nose urgent advice supplies the swelling threshold and remaining review signs on step 3."
         },
         {
           "text": "Step 3, Moderate, EN/RU: Add upright forward-leaning positioning and nasal compression for up to 15 minutes when managing a nosebleed (NHS Broken nose L43).",
-          "resolution": null
+          "resolution": "Step 3 adds NHS upright forward posture, compression and the tested upper limit without postponing emergency help."
         }
       ]
     },
@@ -36,8 +36,126 @@
       "date": "2026-12-29",
       "content": "f249f328225d8741",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "25a6e30efc21fb4c",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages narrow the emergency wound criterion to a deep wound or a large open wound. A large cut or an open facial or nasal wound independently warrants emergency care. Source: NHS Broken nose L74–78.",
+          "resolution": "The NHS open-wound criterion now stands independently of size."
+        },
+        {
+          "text": "Step 2 — High — The jaw warning signs omit difficulty opening the mouth, difficulty chewing, pain aggravated by biting or movement, and facial or lower-lip numbness. A fracture without a changed bite or difficulty closing the mouth can consequently go unrecognized. Source: MedlinePlus Broken or dislocated jaw L76–86, L99.",
+          "resolution": "Step 2 adds MedlinePlus movement, chewing, pain and sensory signs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "25a6e30efc21fb4c",
+      "findings": [
+        {
+          "text": "Steps 2-3 | Severity: low | Issue: Immediate first aid comes too late in the reading and speech order. Step 2 sends a person with a suspected jaw injury to hospital, but supporting the jaw by hand and not realigning it appear only in step 3, although the source gives hand support for the journey. In step 3, control of an active nosebleed comes last, after follow-up advice about swelling at 3 days and later symptoms. EN and RU are both affected. | Source: MedlinePlus Broken or dislocated jaw, 'First Aid' (hold the jaw gently in place on the way to the emergency room) and 'DO NOT'; NHS Broken nose, 'How to treat a broken nose yourself: Do'.",
+          "resolution": "Step 2 puts manual support and no reduction with the first jaw instructions per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f6e0409afe2dc957",
+      "findings": [
+        {
+          "text": "Step 1, moderate: Both languages classify any open facial or nasal wound as an emergency, which includes minor superficial cuts that the NHS explicitly describes as suitable for home treatment. Distinguish minor cuts from large or serious open wounds. Source: NHS, Broken nose L46, L61 and L74–78.",
+          "resolution": "The NHS Broken nose criterion is now restricted to suspected nasal fracture and uses one consistent wound threshold."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f6e0409afe2dc957",
+      "findings": [
+        {
+          "text": "Step 1 | severity: medium | Issue: The step names heavy jaw bleeding, bleeding that will not stop, deep wounds and embedded objects, but the card gives no action while waiting except pinching for a nosebleed in step 3. It does not say to press firmly on a bleeding wound with clean material, or to leave an embedded object in place and press around it. It also has no link to a bleeding card. | Source: NHS Broken nose lists these as emergencies (L77-78) but gives no technique. The technique is in other supplied passages: RCUK First Aid Guidelines 2025, 'Control of life-threatening bleeding' (L184-185), and NHS Cuts and grazes (L24-25).",
+          "resolution": "Step 1 gives pressure for ordinary skin wounds around objects per NHS."
+        },
+        {
+          "text": "Step 3 (order relative to step 1) | severity: medium | Issue: Nosebleed first aid is an immediate need after a blow to the face, but it comes at the very end of the card, after advice about swelling at 3 days, failed pain relief and recurrent bleeding. Step 1 tells the user to call for bleeding that will not stop before explaining how to try to stop it. The card has no shortcut and does not say to get emergency help if the nose is still bleeding after the 15 minutes of pinching. | Source: NHS Broken nose, nosebleed self-care (L43) and 'a nosebleed that will not stop' (L77).",
+          "resolution": "Step 1 now gives nosebleed care before referral follow-up per NHS."
+        },
+        {
+          "text": "Step 1 | severity: low | Issue: Step 1 sends people to emergency care, including those with double or blurred vision, collapse or severe headache, without the 'do not drive' warning. The warning appears only in step 2, among the jaw and purple-swelling advice, so a user who leaves after step 1 does not hear it. | Source: NHS Broken nose, 'Do not drive to A&E' (L87).",
+          "resolution": "The first emergency screen now excludes self-driving per NHS."
+        },
+        {
+          "text": "Step 1 | severity: low | Issue: The threshold for wounds is inconsistent. The first sentence requires emergency care for 'any open wound' / 'любой открытой ране', while the last sentence says 'a large open wound'. The source allows minor cuts to be cleaned and covered at home, so 'any' is not supported and the user cannot tell which rule applies. | Source: NHS Broken nose, minor cuts self-care (L46, L61) and 'a large cut or open wound' (L78).",
+          "resolution": "The NHS Broken nose criterion is now restricted to suspected nasal fracture and uses one consistent wound threshold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6ffe9926c5db34d4",
+      "findings": [
+        {
+          "text": "Step 1, high (EN/RU): Emergency care for serious facial cuts is conditional on a suspected broken nose. A bad facial cut or a very large or deep wound requires emergency care even without suspected nasal fracture. Source: NHS Cuts and grazes L55–62.",
+          "resolution": "Serious facial cuts now qualify independently under NHS Cuts and grazes. The separate NHS Broken nose open-wound criterion still applies."
+        },
+        {
+          "text": "Step 1, high (EN/RU): The bleeding instructions omit the warning to leave embedded objects in place. English also fails to specify direct pressure when no object is present, unlike Russian. Source: NHS Cuts and grazes L23–25, L62.",
+          "resolution": "Step 1 now gives explicit direct pressure or pressure on either side without removing the object per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6ffe9926c5db34d4",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: medium | Issue: In both languages, emergency care for a large cut or open wound on the face applies only 'for a suspected broken nose' ('При подозрении на перелом носа'). Someone with a bad or deep facial cut from the blow but no suspected nose fracture is not told to get emergency care, and may treat it as the 'ordinary' skin wound described later in the step. Remove the broken-nose condition. | Source: NHS Cuts and grazes, Immediate action required, L55-L61 ('you have a bad cut on your face'; 'the wound is very large or deep').",
+          "resolution": "Serious facial cuts now qualify independently under NHS Cuts and grazes. The separate NHS Broken nose open-wound criterion still applies."
+        },
+        {
+          "text": "Step 1 | Severity: low | Issue: The English and Russian differ on wound pressure. English says only 'For an ordinary bleeding skin wound press around any object', so it never says to press on the wound itself when nothing is stuck in it. Russian does say to press the wound ('прижмите её') while avoiding a stuck object. English should say to press directly on the wound, or around an object if one is stuck in it. | Source: NHS Cuts and grazes, What to do if the wound is bleeding a lot, L24-L25.",
+          "resolution": "Step 1 now gives explicit direct pressure or pressure on either side without removing the object per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e95e58606d906609",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e95e58606d906609",
+      "findings": []
     }
   ],
-  "content": "f249f328225d8741",
+  "content": "e95e58606d906609",
   "decision": null
 }
