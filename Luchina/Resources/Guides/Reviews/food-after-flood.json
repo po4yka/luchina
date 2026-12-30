@@ -1,5 +1,5 @@
 {
-  "content": "03040736953037ac",
+  "content": "6692fefcb4d6d6be",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -499,6 +499,77 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "6bce19a1bd9c4560",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "01f291f6091519d9",
+      "findings": [
+        {
+          "text": "Step 6 (CDC, Clean and sanitise after flooding): “wooden boards” / «деревянные доски» can read as planks or floorboards, not cutting boards. Say “wooden cutting boards” / «деревянные разделочные доски».",
+          "resolution": "Specified cutting boards."
+        },
+        {
+          "text": "Step 9, Russian (FDA, drying and labels): «Верните название» and «Открывайте… на чистой посуде» are garbled. Use «Снова напишите содержимое и срок годности… Используйте обеззараженную открывалку и чистую посуду».",
+          "resolution": "Rewrote the Russian label and opener instructions."
+        },
+        {
+          "text": "Step 12, Russian (CDC, infant formula): «по инструкции для младенцев» reads as instructions meant for infants. Use «следуя инструкции по приготовлению детской смеси».",
+          "resolution": "Named the preparation instructions for infant formula."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "01f291f6091519d9",
+      "findings": [
+        {
+          "text": "Step 2 (CDC, Steps to take after a flood): Both languages omit stormwater from the discard instruction despite including it in scope. Explicitly discard food and drinks potentially exposed to either floodwater or stormwater, subject to the stated packaging exceptions.",
+          "resolution": "Named both floodwater and stormwater."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "03040736953037ac",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "03040736953037ac",
+      "findings": [
+        {
+          "text": "Steps 5–10 (FDA, CDC): Check refrigeration safety before salvaging or eating refrigerated canned foods. An intact all-metal can can still require refrigeration. Boiling the exterior cannot make improperly stored contents safe.",
+          "resolution": "Restrict the salvage procedure to shelf-stable factory packs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6692fefcb4d6d6be",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6692fefcb4d6d6be",
       "findings": []
     }
   ],

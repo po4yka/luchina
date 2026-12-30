@@ -1,5 +1,5 @@
 {
-  "content": "f1fcda0ae6293017",
+  "content": "3a97b97181eb5e5e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -57,6 +57,94 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "8a00bb284c058946",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8a00bb284c058946",
+      "findings": [
+        {
+          "text": "Step 2 (FSA fridge storage), EN/RU: “Seal/Герметично упакуйте … below/ниже” omits the storage verb and fridge location. Say: seal separately and store on the bottom fridge shelf, below ready-to-eat food.",
+          "resolution": "Specified the bottom refrigerator shelf."
+        },
+        {
+          "text": "Step 5 (CDC flood guidance), EN/RU: the final sanitising sentence lacks an explicit flood condition. Specify reusable food-contact equipment touched by floodwater.",
+          "resolution": "Limited this instruction to reusable food equipment exposed to floodwater."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b1a20f20c916d801",
+      "findings": [
+        {
+          "text": "Step 4: Cited passages (four, ge) support separation and washing, but not discarding ready-to-eat food touched by raw juices. This is a conservative rule, not a hazard; add supporting source.",
+          "resolution": "Added the Lake County instruction on raw meat juices."
+        },
+        {
+          "text": "Step 5 (EN/RU): “Sanitise reusable food equipment” may include flood-contaminated baby bottle nipples or pacifiers. CDC (cdc) says to discard them, as sanitising is ineffective. State this exception.",
+          "resolution": "Explicitly discard nipples and pacifiers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b1a20f20c916d801",
+      "findings": [
+        {
+          "text": "Step 5 (both languages, CDC cdc): Exclude flood-exposed baby bottle nipples and pacifiers from reusable equipment. CDC requires discarding them because sanitizing cannot reliably remove floodwater contaminants.",
+          "resolution": "Added the two exclusions for infant equipment."
+        },
+        {
+          "text": "Step 5 (both languages, CDC water and bleach): Specify safe water for washing and rinsing food-contact equipment. Hot soapy water alone does not establish that contaminated emergency water is safe to use.",
+          "resolution": "Require safe water for washing and rinsing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f1fcda0ae6293017",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f1fcda0ae6293017",
+      "findings": [
+        {
+          "text": "Step 4 (Lake County, juices): Both languages restrict disposal to ready-to-eat food. The source advises discarding any refrigerated food contaminated by raw meat juices. Extend the instruction to other contaminated foods.",
+          "resolution": "Expanded the discard rule to other foods exposed to raw juices."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3a97b97181eb5e5e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3a97b97181eb5e5e",
       "findings": []
     }
   ],

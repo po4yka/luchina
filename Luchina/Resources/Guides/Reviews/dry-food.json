@@ -1,5 +1,5 @@
 {
-  "content": "101665cca285447f",
+  "content": "28ecf8befa8207f4",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -156,6 +156,216 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "d011e977733d5aa7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d011e977733d5aa7",
+      "findings": [
+        {
+          "text": "Step 2 (pests, prevention): Russian says wash and dry containers; English says only clean them. Add “and dry” to English so damp containers are not refilled.",
+          "resolution": "Require washing and drying before reuse."
+        },
+        {
+          "text": "Step 4 (rodents, discard): omits the source's instruction not to give away or donate exposed food. Add it, since others could eat contaminated items.",
+          "resolution": "Explicitly forbid donation."
+        },
+        {
+          "text": "Step 5 (rodents, cans and jars): “full authority cleaning and sanitising procedure” is not given or linked, so users cannot follow it. Supply the procedure or a direct link; keep “otherwise discard.”",
+          "resolution": "Use the conservative discard option for all exposed food. No salvage procedure is needed."
+        },
+        {
+          "text": "Steps 3 and 6: rodent cleanup lacks a warning not to dry-sweep or vacuum droppings, and to wear gloves. Cited sources don't cover this hazard; add a rodent-cleanup source.",
+          "resolution": "Added the CDC rodent guidance, gloves and the ban on sweeping and vacuuming."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8f5b216c56d7c115",
+      "findings": [
+        {
+          "text": "Steps 3–4 (LA County pests/CDC): “Clean shelves” precedes the rodent warning, and the pests source advises vacuuming. Users could vacuum or sweep droppings first. Put the rodent exception before any cleaning instruction.",
+          "resolution": "Moved rodent precautions ahead of shelf cleaning."
+        },
+        {
+          "text": "Steps 4 and 6 (CDC droppings): safe removal is missing; banning sweeping and vacuuming alone permits dry wiping. Add disinfectant soaking before wiping with disposable towels, verified against the full CDC page.",
+          "resolution": "Use disinfectant for the label contact time before wiping with paper towels."
+        },
+        {
+          "text": "Steps 4 and 6 (CDC droppings): the supplied passage is truncated before any guidance. Gloves, the sweep/vacuum prohibition and glove washing cannot be verified from it. Capture the relevant CDC text.",
+          "resolution": "Retrieved the full CDC guidance including preparation, gloves and cleanup."
+        },
+        {
+          "text": "Step 5 (FDA rodents): it requires the “complete” FDA cleaning and sanitising instructions but gives no method, contact time or direct step link. Add the verified procedure or a clear link to it.",
+          "resolution": "The guide now discards exposed food even in sealed jars and cans."
+        },
+        {
+          "text": "Step 4 (FDA rodents), Russian: “Выбросьте продукты в бумаге и пластике” drops “exposed”, and “Закройте отходы от людей” is unclear. Specify contaminated packs and a securely lidded bin inaccessible to people and animals.",
+          "resolution": "All exposed paper and plastic packs go in a covered bin even without visible signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8f5b216c56d7c115",
+      "findings": [
+        {
+          "text": "Steps 3–4 (CDC, How to Clean Up After Rodents): The general instruction to clean shelves precedes the warning against sweeping or vacuuming rodent contamination. Move the rodent precautions before cleanup to prevent airborne exposure.",
+          "resolution": "Put rodent precautions before cleaning."
+        },
+        {
+          "text": "Steps 4 and 6 (CDC, How to Clean Up After Rodents): The supplied CDC excerpt contains no cleanup instructions. Obtain the relevant passage to verify glove use, sweeping restrictions and handwashing procedures.",
+          "resolution": "Retrieved the CDC text for preparation and removal and verified the order."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d45c77f0d658831c",
+      "findings": [
+        {
+          "text": "Steps 3 and 6: ventilation is missing. CDC droppings guidance says open doors and windows for 30 minutes and leave the area before cleaning. Add this before any rodent cleanup.",
+          "resolution": "Added ventilation and leaving the area for the duration specified by CDC."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d45c77f0d658831c",
+      "findings": [
+        {
+          "text": "Step 3, CDC rodent cleanup, Homes and outbuildings. Add the missing ventilation precaution before cleanup. Open doors and windows for 30 minutes and leave the area during that time.",
+          "resolution": "Added CDC ventilation before cleanup."
+        },
+        {
+          "text": "Steps 4–6, CDC rodent cleanup. Handling contaminated packages before wetting and removing rodent waste can disturb infectious material. Move the disinfection and waste removal instructions before handling affected packages.",
+          "resolution": "Put wet disinfection and waste removal before handling exposed food."
+        },
+        {
+          "text": "Step 4 (RU), FDA exposed food guidance. «Загрязнённые» may suggest only visibly contaminated paper and plastic packs require disposal. Specify that all packs exposed to rodents must be discarded, even without visible contamination.",
+          "resolution": "Reject exposed packs even without visible contamination."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "101665cca285447f",
+      "findings": [
+        {
+          "text": "Step 4 (CDC rodent cleanup): omits dead rodents and nests. Add: wearing gloves, soak with disinfectant, double-bag, seal and bin, so users don't handle them dry or unprotected.",
+          "resolution": "Added wet disinfection and sealed double bags for nests and dead rodents."
+        },
+        {
+          "text": "Step 6 (FDA rodents): refers to FDA salvage instructions the card neither gives nor links. Link them, or simply say to discard rodent-exposed cans and jars.",
+          "resolution": "Discard all exposed food."
+        },
+        {
+          "text": "Steps 7–8 (CDC/FDA rodents): checking and discarding infested food follows disposal, disinfection and glove removal. Move step 8's sorting before final cleanup, or users may re-contaminate hands and surfaces.",
+          "resolution": "Sort before the final cleanup and handwashing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "101665cca285447f",
+      "findings": [
+        {
+          "text": "Steps 3–6 (CDC rodent cleanup): Move potentially contaminated storage boxes outside before unpacking them. Work upwind in a ventilated area to avoid inhaling contaminated dust. The current sequence omits this precaution.",
+          "resolution": "Added outdoor sorting upwind."
+        },
+        {
+          "text": "Step 6 (FDA rodents): Specify intact metal cans and glass jars eligible for FDA treatment. Russian «целых банок» could include plastic containers, which the FDA requires discarding.",
+          "resolution": "Use conservative disposal for all rodent-exposed food including cans and jars."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d2e42c2bf3cb39ee",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d2e42c2bf3cb39ee",
+      "findings": [
+        {
+          "text": "Steps 5–9 postpone glove and hand washing until after inspecting all stored food. Contaminated gloves can spread rodent waste to clean supplies. Wash gloves, remove them and wash hands before handling clean stock, as CDC rodent cleanup guidance directs.",
+          "resolution": "Added glove washing and removal followed by handwashing before clean stock. Require fresh gloves for suspect items."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4ead67366a875333",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4ead67366a875333",
+      "findings": [
+        {
+          "text": "Steps 1–3: Put the rodent warning before package inspection and handling. CDC (droppings) requires ventilation and protective gloves before cleanup. Readers could disturb contaminated supplies before reaching these precautions.",
+          "resolution": "Moved ventilation and protective equipment before inspection."
+        },
+        {
+          "text": "Step 5: Explicitly discard cardboard storage boxes contaminated with urine or droppings. CDC (droppings) distinguishes these from nonporous containers that can be disinfected. Opening boxes outdoors alone does not make them safe to reuse.",
+          "resolution": "Added explicit discard of contaminated cardboard boxes."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "28ecf8befa8207f4",
+      "findings": [
+        {
+          "text": "Sources metadata (`pests`, `rodents`): both give `published` as 2026-12-29, identical to `checked`; the supplied passages show no publication date. Verify the actual dates, or mark them unknown.",
+          "resolution": "Neither cited page gave a stable publication date. Both use the technical date under the project rule. The pull request identifies these pages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "28ecf8befa8207f4",
       "findings": []
     }
   ],

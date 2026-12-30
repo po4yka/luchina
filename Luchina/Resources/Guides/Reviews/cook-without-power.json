@@ -1,5 +1,5 @@
 {
-  "content": "775afdbb144573e3",
+  "content": "8aad9bf5aa1e05c2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -511,6 +511,89 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "956d04d5d99ef2c3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2e6f6c6b77924238",
+      "findings": [
+        {
+          "text": "Steps 2 and 6, Russian (Scot/NHS, camping stoves): bare «горелка» loses “camping” and may be read as a kitchen gas-hob burner, confusing what is banned indoors. Use «туристическая (походная) горелка».",
+          "resolution": "Specified a camping stove in Russian."
+        },
+        {
+          "text": "Step 6, English (FEMA, carbon monoxide): “Stay in open air at least 20 feet…” places the person, not clearly the stove. Say “Set up and use the stove in open air at least 20 feet…”.",
+          "resolution": "Specified the location of the stove itself."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2e6f6c6b77924238",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "775afdbb144573e3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "775afdbb144573e3",
+      "findings": [
+        {
+          "text": "Steps 4–9 (FDA, FoodSafety.gov): Add a holding limit for opened perishables and cooked leftovers. Without safe cooling or hot holding, discard after 2 hours, or 1 hour above 32°C. The refrigerator’s four-hour rule does not apply.",
+          "resolution": "Added the room temperature and heat limits for opened perishables and cooked food."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a7210e43b4b1f559",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a7210e43b4b1f559",
+      "findings": [
+        {
+          "text": "Step 10 restricts discard deadlines to opened perishables and cooked food in both text and speech. Unopened refrigerated perishables left out also become unsafe. Apply both deadlines to all perishables, as FDA (fda) and FoodSafety.gov (four) require.",
+          "resolution": "Both deadlines explicitly apply to all perishables including sealed packages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8aad9bf5aa1e05c2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8aad9bf5aa1e05c2",
       "findings": []
     }
   ],

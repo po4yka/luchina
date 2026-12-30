@@ -117,6 +117,12 @@
       "unit": "hour",
       "source": "baby",
       "quote": "within 24 hours from the time it thaws completely"
+    },
+    "warmed": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "milkstorage",
+      "quote": "brought to room temperature or warmed, use it within 2 hours"
     }
   },
   "title": {
@@ -209,13 +215,17 @@
     },
     {
       "text": {
-        "en": "Transport freshly expressed breast milk in a cooler with frozen packs for up to {milk} hours. On arrival, immediately use, refrigerate or freeze the milk.",
-        "ru": "Свежесцеженное грудное молоко везите в сумке-холодильнике с замороженными аккумуляторами холода до {milk} часов. По прибытии сразу используйте, уберите в холодильник или заморозьте."
+        "en": "Transport freshly expressed breast milk in a cooler with frozen packs for up to {milk} hours. On arrival immediately use, refrigerate or freeze the cold milk. Once warmed or at room temperature, use it within {warmed} hours. Do not reset the deadline by chilling it.",
+        "ru": "Свежесцеженное грудное молоко везите в сумке-холодильнике с замороженными аккумуляторами холода до {milk} часов. По прибытии сразу используйте холодное молоко, охладите или заморозьте. После согревания или достижения комнатной температуры используйте в течение {warmed} часов. Охлаждение не продлевает этот срок."
       },
       "support": [
         {
           "source": "baby",
           "passage": "Transporting breast milk and supplies"
+        },
+        {
+          "source": "milkstorage",
+          "passage": "Milk brought to room temperature or warmed"
         }
       ],
       "links": [
@@ -224,8 +234,8 @@
     },
     {
       "text": {
-        "en": "Check frozen breast milk en route and on arrival. If ice crystals remain, you can refreeze it. After complete thawing, keep cold and use within {thaw} hours from that point. Never refreeze fully thawed breast milk.",
-        "ru": "Проверяйте замороженное грудное молоко в дороге и по прибытии. Если остались кристаллы льда, его можно снова заморозить. После полного оттаивания держите в холоде, используйте в течение {thaw} часов с этого момента и больше не замораживайте."
+        "en": "Transport frozen breast milk in a cooler with frozen packs. Check frozen breast milk en route and on arrival. If ice crystals remain, you can refreeze it. After complete thawing, keep cold and use within {thaw} hours from that point. Never refreeze fully thawed breast milk. Once warmed or at room temperature, use it within {warmed} hours. Follow the earlier deadline.",
+        "ru": "Перевозите замороженное грудное молоко в сумке-холодильнике с замороженными аккумуляторами холода. Проверяйте замороженное грудное молоко в дороге и по прибытии. Если остались кристаллы льда, его можно снова заморозить. После полного оттаивания держите в холоде, используйте в течение {thaw} часов с этого момента и больше не замораживайте. После согревания или достижения комнатной температуры используйте в течение {warmed} часов. Соблюдайте ближайший срок."
       },
       "support": [
         {

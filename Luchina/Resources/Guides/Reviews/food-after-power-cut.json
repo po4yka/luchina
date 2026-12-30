@@ -1,5 +1,5 @@
 {
-  "content": "669790fa408011e6",
+  "content": "c7dcda706dc1efad",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -420,6 +420,110 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "e59a8c6faca4acdb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e59a8c6faca4acdb",
+      "findings": [
+        {
+          "text": "Step 4 (CDC after outage; FDA Once Power is Restored): “Rely on this time” / «ориентируйтесь на срок» is unclear. State explicitly: after shorter outages, keep only if doors stayed shut and temperature is ≤4°C; otherwise discard.",
+          "resolution": "State the conditions for keeping perishables after a short outage and discard otherwise."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "38b7304b4f856640",
+      "findings": [
+        {
+          "text": "Step 7 (EN/RU): Opened fish and oyster sauces lack a discard instruction, while soy sauce is listed as keepable. Name them under fridge discard rules. Source: FoodSafety.gov chart, Sauces, Spreads, Jams.",
+          "resolution": "Included opened fish and oyster sauces."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "38b7304b4f856640",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a5abcc8808911d96",
+      "findings": [
+        {
+          "text": "Step 3, Russian (FDA/CDC): drops “earlier” from “does not prove earlier safe storage”. Say a cold reading now does not prove food was stored safely before.",
+          "resolution": "Specified storage before cooling resumed."
+        },
+        {
+          "text": "Step 4, Russian text and speech (CDC): “Если света не было меньше” is garbled and lacks the comparison. Use “Если света не было менее {fridge} часов”.",
+          "resolution": "Referred directly to a shorter outage."
+        },
+        {
+          "text": "Steps 6–7 (FoodSafety.gov chart, Sauces): opened mayonnaise, tartar sauce and horseradish are omitted, though the chart sets discard conditions for them. Add them, using the chart's limit or a clearly conservative rule.",
+          "resolution": "Applied the conservative discard rule to opened mayonnaise, tartar sauce and horseradish."
+        },
+        {
+          "text": "Step 9, Russian text and speech (FDA): “без охлаждения” replaces “left out”. It can apply the 2-hour limit to a closed unpowered fridge, contradicting step 4. Say “оставалась вне холодильника при комнатной температуре”.",
+          "resolution": "Specified room temperature outside the refrigerator."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a5abcc8808911d96",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "669790fa408011e6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "669790fa408011e6",
+      "findings": [
+        {
+          "text": "Step 7 (FoodSafety.gov refrigerated sauces): Russian «сливочные заправки» suggests dressings made with dairy cream. The source covers all creamy dressings, including mayonnaise-based varieties. Broaden the translation to avoid retaining unsafe dressings.",
+          "resolution": "Use the broader Russian term for creamy dressings."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c7dcda706dc1efad",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c7dcda706dc1efad",
       "findings": []
     }
   ],

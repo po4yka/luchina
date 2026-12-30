@@ -1,5 +1,5 @@
 {
-  "content": "9b3f14183aee8892",
+  "content": "f467c86c78d0d9bf",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -45,6 +45,77 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "1e3fd4274004d8f6",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1e3fd4274004d8f6",
+      "findings": [
+        {
+          "text": "Step 1: “possible poisoning” requires emergency services, yet well people after wild mushrooms or berries are sent to poison centres. Separate symptomatic from symptom-free cases in both languages (NHS Immediate action; HRSA Plants).",
+          "resolution": "Separated emergency cases and immediate poison centre contact."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "29c13aaa638c5168",
+      "findings": [
+        {
+          "text": "Step 1, Russian (HRSA): “Токсикологи/токсикологам” does not identify a callable poison centre. Use “токсикологический центр” consistently, including the unreachable-centre fallback.",
+          "resolution": "Named the poison centre consistently."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "29c13aaa638c5168",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9b3f14183aee8892",
+      "findings": [
+        {
+          "text": "Step 1 (HRSA/NHS): “suspect poisoning” means call emergency services, yet asymptomatic mushroom or berry ingestion means call a poison centre. Clarify which applies; also say to call emergency services if no poison centre exists locally.",
+          "resolution": "Specified symptoms, known poison or no reachable centre as reasons to call emergency services. Other exposures require immediate poison centre contact."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9b3f14183aee8892",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f467c86c78d0d9bf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f467c86c78d0d9bf",
       "findings": []
     }
   ],

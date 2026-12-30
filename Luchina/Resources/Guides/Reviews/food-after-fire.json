@@ -1,5 +1,5 @@
 {
-  "content": "d2ab8ec9a2e96076",
+  "content": "7bfa29e5b37786ac",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -40,6 +40,77 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "0cf6881b0961deb8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0cf6881b0961deb8",
+      "findings": [
+        {
+          "text": "Step 5: “Flood cleaning cannot ensure safety here” is unclear, especially in Russian. State that washing or disinfecting cannot make exposed food safe (County of Ventura, Chemicals in Fire).",
+          "resolution": "Explicitly ruled out washing and disinfection as ways to save this food."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "71f9f7ff8a14d655",
+      "findings": [
+        {
+          "text": "Step 5, Russian (Ventura fire sheet): “Смеси в картоне” omits that this means infant formula. Use “детские смеси в картонных упаковках”.",
+          "resolution": "Named infant formula in cartons in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "71f9f7ff8a14d655",
+      "findings": [
+        {
+          "text": "Step 6 (CDC emergency water): Tell readers to contact their local health department for specific advice if fuel or toxic chemicals may contaminate water. Both languages merely advise following local guidance, omitting this active notification.",
+          "resolution": "Added direct contact with health authorities."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d2ab8ec9a2e96076",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d2ab8ec9a2e96076",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7bfa29e5b37786ac",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7bfa29e5b37786ac",
       "findings": []
     }
   ],

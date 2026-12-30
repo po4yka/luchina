@@ -1,5 +1,5 @@
 {
-  "content": "e9e2e17cbb213af3",
+  "content": "d70aad3cba09b24b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -172,6 +172,182 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "557074487dde297b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "557074487dde297b",
+      "findings": [
+        {
+          "text": "Step 5: the 38.9 °C value cites MedlinePlus text about harmless viral fevers, not a contact threshold. Re-source it to CDC Food Poisoning Symptoms (“fever over 102°F”).",
+          "resolution": "CDC severe symptoms is the source of the decision. The Mayo table gives the corresponding Celsius value for 102 degrees Fahrenheit."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "07abec7b121c6ec9",
+      "findings": [
+        {
+          "text": "Step 5 (MedlinePlus, Mayo): Infant threshold covers only rectal readings. Add that parents without one should not delay; another-route reading suggesting fever, including armpit 37.2 °C, needs immediate medical contact.",
+          "resolution": "Do not delay a call for suspected infant fever to get a rectal reading."
+        },
+        {
+          "text": "Step 6 (MedlinePlus Fever): The cited passage, “equivalent temperature scales”, supports none of the stool, fluid or dehydration advice. Remove it or cite a relevant passage.",
+          "resolution": "Removed the unrelated temperature support."
+        },
+        {
+          "text": "Step 8, Russian: “Учитывайте возраст” drops the instruction to follow age-specific guidance. Use “Следуйте рекомендациям для возраста заболевшего”.",
+          "resolution": "Restored the instruction to follow advice for the age of the patient."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "07abec7b121c6ec9",
+      "findings": [
+        {
+          "text": "Step 1 (NHS and CDC botulism): Add poor feeding and an unusually weak cry as infant warning signs. Caregivers may otherwise miss suspected botulism before the infant becomes limp.",
+          "resolution": "Included weak cry and poor feeding."
+        },
+        {
+          "text": "Step 2 (HRSA Plants): Explicitly direct asymptomatic people who ate wild mushrooms or berries to call a poison centre immediately. Both languages say only to get help, leaving the appropriate contact unclear.",
+          "resolution": "Directed people without symptoms to a poison centre immediately with emergency fallback."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e9e2e17cbb213af3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e9e2e17cbb213af3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ba1e4053cc1cc260",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ba1e4053cc1cc260",
+      "findings": [
+        {
+          "text": "Step 2 directs asymptomatic people who ate wild mushrooms or berries to a poison centre even when the substance is known to be poisonous. NHS (poison) requires immediate emergency care for suspected harmful ingestion. Distinguish known poisoning from uncertain exposure.",
+          "resolution": "Use emergency services for known poison even before symptoms. Only uncertain symptom-free exposures go to the poison centre."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f381b4bed7eada1b",
+      "findings": [
+        {
+          "text": "Step 2 (NHS Poisoning; HRSA Plants): “known poison” / «известном яде» is unclear for mushrooms or berries. Say “or the item is known to be poisonous” / «или известно, что съеденное ядовито».",
+          "resolution": "Named ingestion of something known to be poisonous explicitly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f381b4bed7eada1b",
+      "findings": [
+        {
+          "text": "Steps 2 and 8: Qualify the instruction to give nothing by mouth as applying to suspected toxic exposure. In both languages, the unconditional prohibition could discourage hydration for ordinary foodborne illness, contrary to CDC (sick) and NHS (poison).",
+          "resolution": "Restricted the prohibition to suspected toxic exposure."
+        },
+        {
+          "text": "Step 1, Russian: Replace «плохое кормление и необычно слабый плач» with «трудности с кормлением или необычно слабый плач». CDC (sym) and NHS (nhsbot) identify either sign as possible infant botulism. Both need not occur together.",
+          "resolution": "Used alternative signs and corrected the Russian feeding terminology."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9811423d51fdfc99",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9811423d51fdfc99",
+      "findings": [
+        {
+          "text": "Step 2 (both languages): HRSA Plants recommends immediate poison-centre contact after eating any wild mushroom or berry, even without symptoms. Remove the uncertainty condition, which could delay help when someone mistakenly believes the species is safe.",
+          "resolution": "Removed the uncertainty condition. All remaining exposures require immediate poison centre contact, with fallback to emergency services."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "42a19ce12329527c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "42a19ce12329527c",
+      "findings": [
+        {
+          "text": "Step 2 (both languages): Suspected ingestion of a poisonous plant other than wild berries is not covered unless toxicity is confirmed. NHS Poisoning requires immediate emergency assessment for suspected harmful ingestion. Include suspected plant poisoning explicitly.",
+          "resolution": "Named suspected chemical and plant poisoning explicitly. Retained poison centre contact for other wild mushroom or berry exposures without symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d70aad3cba09b24b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d70aad3cba09b24b",
       "findings": []
     }
   ],

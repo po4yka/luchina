@@ -142,6 +142,15 @@
       "published": "2026-12-30",
       "checked": "2026-12-30",
       "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "heat": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
   "values": {
@@ -168,6 +177,24 @@
       "unit": "metre",
       "source": "ca",
       "quote": "6 meters (20 feet)"
+    },
+    "warm": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "fda",
+      "quote": "at room temperature for 2 hours or more"
+    },
+    "heat": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "fda",
+      "quote": "1 hour if outdoor temperatures are above 90"
+    },
+    "hot": {
+      "amount": 32,
+      "unit": "celsius",
+      "source": "heat",
+      "quote": "above 90° F (32° C)"
     }
   },
   "title": {
@@ -380,6 +407,29 @@
       ],
       "links": [
         "cooking-temperatures"
+      ]
+    },
+    {
+      "text": {
+        "en": "Discard all perishables, sealed or opened, and cooked food left out for {warm} hours or more. If the air is above {hot} °C, discard them after {heat} hour. Discard them if the time is unknown.",
+        "ru": "Выбросьте все скоропортящиеся продукты, даже в закрытой упаковке, и готовые блюда, если они оставались вне холодильника при комнатной температуре {warm} часа или дольше. При температуре воздуха выше {hot} °C предел — {heat} час. Время неизвестно — выбросьте."
+      },
+      "support": [
+        {
+          "source": "fda",
+          "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "heat",
+          "passage": "Check Time and Temperatures"
+        }
+      ],
+      "speech": {
+        "en": "Discard all perishables, sealed or opened, and cooked food left out for {warm} hours or more. If the air is above {hot} degrees Celsius, discard them after {heat} hour. Discard them if the time is unknown.",
+        "ru": "Выбросьте все скоропортящиеся продукты, даже в закрытой упаковке, и готовые блюда, если они оставались вне холодильника при комнатной температуре {warm} часа или дольше. При температуре воздуха выше {hot} градусов Цельсия предел — {heat} час. Время неизвестно — выбросьте."
+      },
+      "links": [
+        "leftovers"
       ]
     }
   ]

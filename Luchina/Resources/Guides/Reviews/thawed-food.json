@@ -1,5 +1,5 @@
 {
-  "content": "52698ae9fbdf7ff2",
+  "content": "1cfc218eedc5e451",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -45,6 +45,125 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "0afa8cfeea45579e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0afa8cfeea45579e",
+      "findings": [
+        {
+          "text": "Step 1 (FDA Once Power is Restored): “warmed and refrozen for an unknown time” / «за неизвестное время» is garbled. Say: discard if it may have thawed and refrozen and you don’t know how warm it got or for how long.",
+          "resolution": "Separate uncertain time and temperature from signs of refreezing."
+        },
+        {
+          "text": "Step 2 (FoodSafety.gov 4 Steps, Separate): Russian «сок сырого мяса» narrows English “raw juices”, omitting poultry and seafood. Use «сок сырого мяса, птицы, рыбы или морепродуктов».",
+          "resolution": "Specified meat, poultry, fish and seafood."
+        },
+        {
+          "text": "Step 4 (FoodSafety.gov chart, Frozen Food): “Cream-filled pastries” misses cheesecake and custard- or cheese-filled cakes and pies, which the chart discards after warming. Name these explicitly in both languages.",
+          "resolution": "Included cheesecake and cakes with cheese, cream or custard."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "50528225c85b7827",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): “Check each pack before it cools again” is unclear once power has returned and cooling has resumed. Say to check every pack immediately when power returns. Source: FDA, Once Power is Restored.",
+          "resolution": "Check packs as soon as power returns."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "50528225c85b7827",
+      "findings": [
+        {
+          "text": "Steps 3–4 (FoodSafety.gov, Frozen Food, Dairy): The general refreezing permission includes eggs in their shells. The chart covers only eggs removed from their shells and egg products. Explicitly exclude shell eggs from this permission in both languages and speech.",
+          "resolution": "Excluded frozen shell eggs and chose conservative disposal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4dbab87003c6ff4f",
+      "findings": [
+        {
+          "text": "Step 3 (FoodSafety.gov chart, Eggs): shell eggs are excluded from refreeze/cook, but no action is given when crystals remain or temperature stayed cold. State explicitly whether to discard them or how to assess them.",
+          "resolution": "Discard shell eggs as a precaution."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4dbab87003c6ff4f",
+      "findings": [
+        {
+          "text": "Steps 1 and 3, both languages and speech. Known unsafe warming followed by refreezing can pass the ice-crystal test. Explicitly reject food that exceeded applicable time-temperature limits, even if crystals have reformed. Source: FoodSafety.gov frozen food chart.",
+          "resolution": "Reject previously warmed and refrozen perishables before checking crystals."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "52698ae9fbdf7ff2",
+      "findings": [
+        {
+          "text": "Step 1 (FoodSafety.gov chart): “safe time or temperature limits” are never defined for meat, dairy or meals. State the chart limit: discard after more than 2 hours at 4 °C or above.",
+          "resolution": "Use a stricter rule for known warming and refreezing of meat or milk above the cold target. The detailed vegetable and fruit exceptions remain separate."
+        },
+        {
+          "text": "Step 4, Russian (FoodSafety.gov chart): “only” is missing from the cheese exception. Use “Из сыров повторно заморозить можно только чистый твёрдый сыр куском.”",
+          "resolution": "Restored the restrictive word in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "52698ae9fbdf7ff2",
+      "findings": [
+        {
+          "text": "Step 4 (FoodSafety.gov frozen dairy): Explicitly include semi-soft cheeses in the discard list in both languages. The chart requires discarding them after unsafe warming, but the card names only soft and shredded cheeses.",
+          "resolution": "Included semi-soft cheese in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1cfc218eedc5e451",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1cfc218eedc5e451",
       "findings": []
     }
   ],

@@ -75,6 +75,60 @@
       "date": "2026-12-29",
       "content": "557b1586bc35c2fe",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "557b1586bc35c2fe",
+      "findings": [
+        {
+          "text": "Step 3, Russian: the breakfast label is lost. «Сухой завтрак» names cereal, not the meal slot, so the menu reads unclearly. Use «на завтрак — хлопья с сухофруктами».",
+          "resolution": "Named breakfast and cereal separately in Russian."
+        },
+        {
+          "text": "Step 5, Russian (cdc, after outage): «Готовка не исправит порчу» covers only spoilage, not unsafe food that seems normal. Use «Не пытайтесь сделать небезопасную еду безопасной приготовлением».",
+          "resolution": "Made clear that cooking cannot rescue food of uncertain safety."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6dba82c7a9b2c7c6",
+      "findings": [
+        {
+          "text": "Step 6 (CDC/FoodSafety.gov), Russian text and speech: “не удерживало 4 °C или ниже” is awkward and lacks an object. Use “не поддерживало температуру продуктов на уровне 4 °C или ниже”.",
+          "resolution": "Named the temperature of the food in the Russian text and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6dba82c7a9b2c7c6",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c213def2b88a518e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c213def2b88a518e",
+      "findings": []
     }
   ],
   "decision": null

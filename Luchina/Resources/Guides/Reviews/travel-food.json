@@ -1,5 +1,5 @@
 {
-  "content": "45baebb9e031f2b1",
+  "content": "c64f30ac0be02677",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -64,6 +64,136 @@
           "resolution": "The title identifies the January 2024 edition. The date field requires a day and uses the documented technical date when the source supplies none."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5c26fbd186973552",
+      "findings": [
+        {
+          "text": "Step 2 (FoodSafety.gov outage chart): says to check cooler temperature but gives no failure action. Add: discard perishables held above 4 °C for over 2 hours; Step 4's “left out” may not convey this.",
+          "resolution": "Linked loss of cooling to the limits below and specified disposal when time is unknown."
+        },
+        {
+          "text": "Step 1, RU: “Учтите диеты” narrows “dietary needs” and may not prompt allergy checks. Use “Учтите аллергии и особенности питания”.",
+          "resolution": "Named allergies and dietary needs in each language."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c488f7b4f231dfbb",
+      "findings": [
+        {
+          "text": "Steps 2, 4–6: General 4 °C/2-hour discard rules don't exempt breast milk, potentially causing needless disposal despite CDC's 24-hour cooler allowance (baby). State that breast milk follows the separate steps 5–6.",
+          "resolution": "Identified the separate rules for breast milk before the cooler limits."
+        },
+        {
+          "text": "Step 5 (EN): “On arrival use, refrigerate or freeze immediately” is garbled and lacks an object. Use: “On arrival, immediately use, refrigerate or freeze the milk” (baby).",
+          "resolution": "Specified what to do with the milk on arrival."
+        },
+        {
+          "text": "Step 6: “Never refreeze fully thawed breast milk” is not stated in the cited CDC passage (baby). It is a conservative rule, not a hazard; cite a source that states it.",
+          "resolution": "Cited CDC Breast Milk Storage and Preparation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c488f7b4f231dfbb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "45baebb9e031f2b1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "45baebb9e031f2b1",
+      "findings": [
+        {
+          "text": "Step 6 (CDC, milkstorage): Add the two-hour use limit once breast milk reaches room temperature or is warmed. Clarify that the 24-hour allowance applies only while thawed milk stays cold.",
+          "resolution": "Added the separate CDC limit for warmed milk and the earlier deadline."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "912d62bea1d1282c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "912d62bea1d1282c",
+      "findings": [
+        {
+          "text": "Step 6 omits transporting frozen breast milk in a cooler with frozen packs or ice. Step 2 explicitly exempts breast milk, and step 5 covers only freshly expressed milk. Specify the transport conditions in CDC’s emergency feeding guidance (baby).",
+          "resolution": "Specified a cooler and frozen packs for frozen breast milk."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "35977e8907ee2398",
+      "findings": [
+        {
+          "text": "Step 5 (frozen milk; CDC milk storage), RU: «используйте за 2 часа» is unclear and can read as “2 hours beforehand”. Use «используйте в течение 2 часов».",
+          "resolution": "Used the full Russian time phrase for each limit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "35977e8907ee2398",
+      "findings": [
+        {
+          "text": "Steps 5–6: Explicitly apply the two-hour limit after warming or reaching room temperature to previously chilled fresh breast milk too. Its placement under frozen milk could imply that fresh milk remains eligible for refrigeration or freezing regardless of warming. CDC (milkstorage).",
+          "resolution": "Applied the warmed milk rule to fresh milk as well as thawed milk."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c64f30ac0be02677",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c64f30ac0be02677",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "34fba2ca735db9e8",
+  "content": "26e779974ee4afdd",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -28,6 +28,39 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "34fba2ca735db9e8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "34fba2ca735db9e8",
+      "findings": [
+        {
+          "text": "Steps 2–4: Gloves, boots and eye protection appear only in step 4, after users have handled and washed flood-contaminated items. Move protective equipment before step 2. Source: CDC bleach, safety instructions.",
+          "resolution": "Moved protective equipment and ventilation ahead of handling."
+        },
+        {
+          "text": "Step 2 (also 7): \"Before opening food\" gives no warning to discard flood-exposed food and non-waterproof packages, or to clean and sanitise intact cans first. Add this or link a food guide. Sources: CDC food safety; FDA, Keep Food Safe.",
+          "resolution": "Linked the flood guide and instructed users to check before opening."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26e779974ee4afdd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26e779974ee4afdd",
       "findings": []
     }
   ],

@@ -94,6 +94,59 @@
       "date": "2026-12-29",
       "content": "ce9c2dad5644e751",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ce9c2dad5644e751",
+      "findings": [
+        {
+          "text": "Step 3 (dates, storage instructions): “shorter limit” has no comparator, in both languages. Say to follow the label's after-opening time limit, without exceeding the use-by date.",
+          "resolution": "Both the limit after opening and the use-by date apply."
+        },
+        {
+          "text": "Step 5 (dates, freezing): omits following label freezing and defrosting instructions. Add this before the 24-hour limit, so users do not assume any thawing method is safe.",
+          "resolution": "Added freezing and thawing instructions from the label."
+        },
+        {
+          "text": "Step 6, Russian (rice): «до горячего пара по всей толщине» is an unclear calque. Use «разогревайте, пока рис не станет горячим насквозь и от него не пойдёт пар».",
+          "resolution": "Replaced the literal translation with a clear check for heat and steam."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "311df50ae68ecb78",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "311df50ae68ecb78",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "add5d494555388f2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "add5d494555388f2",
+      "findings": []
     }
   ],
   "decision": null

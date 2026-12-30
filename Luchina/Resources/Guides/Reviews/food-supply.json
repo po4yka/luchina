@@ -1,5 +1,5 @@
 {
-  "content": "dabc8cef8f689965",
+  "content": "f7f85a80c2c4114b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -345,6 +345,112 @@
           "resolution": "The UK figure is a drinking-water planning example. It does not instruct users to mix powder with the stored water. Ready-to-feed formula is preferred and the separate infant instructions govern preparation. Do not generalise UK bottled-water label rules to other regions."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d0ef1c81cb81e676",
+      "findings": [
+        {
+          "text": "Step 4 (ukwater, preparation): extra-water list omits water-dependent medical devices, which the source names alongside formula and pets. Add them in both languages.",
+          "resolution": "Added a plan with the care team for devices that need water."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ed3e511d744f8e02",
+      "findings": [
+        {
+          "text": "Step 9 (CDC/FoodSafety.gov), Russian text and speech: “не удерживало 4 °C или ниже” is awkward and lacks an object. Use “не поддерживало температуру продуктов на уровне 4 °C или ниже”.",
+          "resolution": "Named the temperature of the food in the Russian text and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ed3e511d744f8e02",
+      "findings": [
+        {
+          "text": "Step 4 (UK Be Ready, water outages): Mentioning extra bottled water for formula without qualification may imply any bottle is suitable. Specify that powdered formula requires freshly boiled water and that bottled water must meet UK mineral limits.",
+          "resolution": "Moved formula preparation out of the bottled water estimate. Linked infant feeding and kept ready-to-feed formula separate."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0a3a9c2cb0e5f81f",
+      "findings": [
+        {
+          "text": "Step 8, Russian: «текущие банки» reads as \"current cans\" rather than leaking ones, obscuring a discard instruction (CDC home-canned: leaking containers). Use «протекающие банки».",
+          "resolution": "Specified leaking cans in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0a3a9c2cb0e5f81f",
+      "findings": [
+        {
+          "text": "Step 5 (RU), CDC infant feeding guidance. «Для разведения смеси» could imply diluting ready-to-feed formula despite the preceding warning. Specify that only powdered or concentrated formula requires added water.",
+          "resolution": "Separated ready-to-feed formula from powder and concentrate."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dabc8cef8f689965",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dabc8cef8f689965",
+      "findings": [
+        {
+          "text": "Step 5 (CDC baby, UK power cuts): “May need added water” makes dilution sound optional. State that powdered and concentrated formula require preparation according to the label. UK guidance also requires freshly boiled water for powdered formula.",
+          "resolution": "Require the preparation instructions for powder and concentrate. Follow the linked infant guide for preparation conditions."
+        },
+        {
+          "text": "Step 9 (CDC power outages): Add keeping the freezer door closed alongside the refrigerator door in both text and speech. Opening the freezer shortens the time frozen food remains safe.",
+          "resolution": "Keep both doors closed and identify the limit for the refrigerator."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f7f85a80c2c4114b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f7f85a80c2c4114b",
+      "findings": []
     }
   ],
   "decision": null
