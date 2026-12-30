@@ -173,14 +173,15 @@ enum CPRPoses {
     }
 
     /// The hands tilt the head: the right one is on the forehead, two fingers of the left one lift the chin.
-    static func holdHead(_ pose: inout BodyPose, _ patient: BodyJoints, _ face: Face = .adult, pinch: Bool) {
+    static func holdHead(_ pose: inout BodyPose, _ patient: BodyJoints, _ face: Face = .adult, pinch: Bool, steep: Bool = false) {
         let along = patient.turn("head").act([0, -1, 0]), out = patient.turn("head").act([0, 0, 1])
         // The fingers go across the forehead. The eyes, the nose and the mouth stay free.
         pose.right = .init(wrist: .zero, fingers: [0, 0, 1], palm: -out, elbow: [-1, 0.5, 0],
                            curl: SIMD8(0, 0.35, 0.35, 0.35, 0.35, 0, 0, 0), thumb: 0.2)
         pose.right.wrist = patient.point("head", face.forehead) - pose.right.fingers * 0.085 + out * 0.026 - along * 0.012
         if pinch { self.pinch(&pose, patient, face.nose) }
-        pose.left = .init(wrist: .zero, fingers: [-0.7, -0.55, 0.2], palm: [-0.6, 0.7, 0], elbow: [1, 0.6, 0],
+        // When the chin is near the chest, the hand comes from above and does not go through the clothes.
+        pose.left = .init(wrist: .zero, fingers: steep ? [-0.3, -0.9, 0.3] : [-0.7, -0.55, 0.2], palm: steep ? [-0.9, 0.3, 0] : [-0.6, 0.7, 0], elbow: [1, 0.6, 0],
                           curl: SIMD8(1.2, 0.25, 0.25, 1.4, 1.4, 0, 0, 0), thumb: -0.4)
         // The tips of the index and the middle finger are on the bone of the chin, on both sides of its middle.
         let joints = BodyJoints(pose, rig: .adult), tips = (tip(joints, "finger2", .left) + tip(joints, "finger3", .left)) / 2

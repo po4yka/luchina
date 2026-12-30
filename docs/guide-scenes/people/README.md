@@ -148,7 +148,7 @@ The card has a change of helpers every one to two minutes in step 5, but the sce
 
 Comparison on 2026-12-30 and 2026-12-31 of 18 scenes with the text of the [card](../../../Luchina/Resources/Guides/cpr-child.json). The region is the UK. The sources of the card are the RCUK guidelines of 2025-10-27 for paediatric life support, adult basic life support and first aid, and the NHS page of 2026-05-21 on the resuscitation of a child. The [review record](../../../Luchina/Resources/Guides/Reviews/cpr-child.json) has the checks of the card with these sources. The scenes add no facts to the card. This is a check by two models. It is not a medical review.
 
-The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read the card, all captions and one picture for each caption. Neither saw the answer of the other. They did three rounds. The third round also covered the translations of all captions, titles and descriptions into the eight other languages.
+The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read the card, all captions and one picture for each caption. Neither saw the answer of the other. They did four rounds. The third and fourth rounds also covered the translations of all captions, titles and descriptions into the eight other languages.
 
 | Step | Finding | Result from the card |
 | --- | --- | --- |
@@ -160,14 +160,41 @@ The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each
 | 6 | The caption had no limit of attempts. | Corrected. The caption says "fewer than 5 attempts". |
 | 7 | The scene of the infant did not show the heel of the hand. The start of compressions had no condition. | Corrected. |
 | 7 to 9, 14, 15 | The hand looked too low on the chest. | Confirmed by a measurement on the model and corrected. The place was 11 mm below the line of the nipples of the child and 22 mm below that of the infant. It is now 12 mm above this line in the child, as in the adult, and 5 mm below it in the infant. |
-| 7, 8 | The fingers of the upper hand look near the ribs. | Not changed. They do not touch the clothes in the model. |
+| 7 to 9, 14, 15 | The fingers of the upper hand look near the ribs. | Corrected. The fingers are straighter and higher than in the adult scenes. |
 | 8 | The chest stayed down during a pause. | Corrected. The pause comes after the release. |
 | 10 | The second helper is in the picture when the caption speaks of a person who is alone. | Corrected. The caption first says who goes for the device. |
 | 11 | "You" changed from one helper to the other. | Corrected. The caption names one person and the other person. |
 | 13 | The hands looked near the child. The device without a button looked like a second shock. | Corrected. The camera shows the space. The device without a button is in the caption before the button. |
 | 14 | The child had open eyes and a raised arm in the caption about the card "Unconscious but breathing". | Corrected. The child lies still with closed eyes and breathes. |
 | 15 | Any movement looked like a sign of life. | Corrected. The caption says "on purpose". |
-| All | Translations were not exact or not natural. For example, the tilt of the head had no direction in four languages. | Corrected, 108 translations. |
+| 1 | The hands of the helper stay on their own thighs in the caption about severe bleeding. | Not changed. The scene shows no wound. The card gives this instruction in text. |
+| 2 | The picture of the speaker was almost the same as the picture of the call. | Corrected. The camera goes closer to the phone. |
+| 3 | The fingertip on the chin of the infant was too small to see. | Corrected. The close view starts when the fingers touch the bone. |
+| 4 | The hands stayed at the head for 6 seconds after the check. | Corrected. The scene ends when the helper lifts the head. |
+| 5 | The advice for a person who cannot give breaths came after all breaths. The face hid the lips. | Corrected. The advice comes before the first breath. The camera shows the contact from the side. |
+| 9 | The two numbers of compressions looked like two stages. | Corrected. One caption gives both. |
+| 11 | A finger on the display looked like the way to select the child mode. | Corrected. The helper does not touch the display. |
+| 13 | The compressions started again 2.4 seconds after the button. | Corrected. The helper starts to move 0.3 seconds after the button. |
+| 14 | Normal breathing looked like the loss of signs of life. | Corrected. The caption says that the child breathes normally but does not respond. |
+| All | Translations were not exact or not natural. For example, the tilt of the head had no direction in four languages. | Corrected, 157 corrections in the two passes of the third round. |
+
+The fourth round checked the scenes after these corrections. The model of OpenAI then checked the changed scenes once more:
+
+| Step | Finding | Result from the card |
+| --- | --- | --- |
+| 3 | The fingers on the chin of the infant went through the clothes. | Corrected. The hand comes from above. |
+| 3 | The two cases, with and without a possible neck injury, looked like one movement. | Corrected. The head goes back to rest before the second case. |
+| 3 | The head of the infant turned too far for "only slightly". | Not changed. The head goes from a bent neck to a line with the body. |
+| 4, 15 | The caption stays for 1.4 seconds after the last movement. | Not changed. The last caption stays on the screen after the end. |
+| 5 | The pause for the reader came after the breath and looked like a long breath. | Corrected. The pause comes before the breath. |
+| 6 | The object is between closed lips. | Not changed. The caption and the card say that you remove only an object that you see. |
+| 7, 8 | The infant was too small to see the place of the heel of the hand and of the thumbs. | Corrected. The close view stays. |
+| 5 | "5 attempts" did not say of what. | Corrected. The caption names the rescue breaths. |
+| 11 | The two modes of the device look the same. | Not changed. The way to select a mode is different for each device. |
+| 5 | The hand and the face of the helper hid the nose and the mouth. | Corrected. The reader sees the pinched nose and the free mouth before the seal. |
+| 7 | The fingers of the single hand lay on the small chest of the infant. | Corrected. Only the heel of the hand touches the chest. |
+| 14 | The helper did not hold the head of the child who breathes. The caption had no condition. | Corrected. |
+| All | The description of the head tilt lost the fingertips in the translations. | Corrected in eight languages. |
 
 Known limits: the children always wear clothes, so the pads are under the shirt and only the cables are visible. The scene of step 12 keeps the training torso. The mouth of the models does not open, so the object in step 6 lies at the lips. A row of compressions in a scene is a part of a series and not a count. The movement does not show the real force. The approval of the owner for this card is open.
 

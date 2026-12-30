@@ -95,8 +95,8 @@ import Testing
 
     @Test func theLipsOfTheHelperMeetTheMouthOfTheChildAndTheMouthAndNoseOfTheInfant() throws {
         let child = ChildPoses.childFace, infant = ChildPoses.infantFace
-        for (scene, step, place) in [(VisualScene.childBreaths, 1, child.mouth), (.childBreaths, 2, child.mouth), (.childObject, 5, child.mouth),
-                                     (.infantBreaths, 1, (infant.mouth + infant.nose) / 2), (.infantBreaths, 2, (infant.mouth + infant.nose) / 2)] {
+        for (scene, step, place) in [(VisualScene.childBreaths, 2, child.mouth), (.childBreaths, 3, child.mouth), (.childObject, 5, child.mouth),
+                                     (.infantBreaths, 2, (infant.mouth + infant.nose) / 2), (.infantBreaths, 3, (infant.mouth + infant.nose) / 2)] {
             let figures = people(scene, try #require(scene.keyPoses())[step].position), patient = figures[0].joints, helper = figures[1].joints
             #expect(simd_distance(patient.point("head", place), helper.point("head", CPRPoses.mouth)) < 0.012, "\(scene) \(step)")
             guard scene != .infantBreaths else { continue }
@@ -149,7 +149,13 @@ import Testing
 
     @Test func theBreathingCheckIsShorterThanTenSeconds() throws {
         let beats = try #require(VisualScene.childCheck.story).beats
-        #expect(beats[1 ... 2].reduce(0) { $0 + $1.travel + $1.hold } < 10)
+        #expect(beats.dropFirst().reduce(0) { $0 + $1.travel + $1.hold } < 10)
+    }
+
+    @Test func theHelperGoesBackToTheChestAtOnceAfterTheShock() throws {
+        let beats = try #require(VisualScene.childClear.story).beats
+        let shock = try #require(beats.firstIndex { $0.caption == "Press the shock button only when the device tells you to." })
+        #expect(beats[shock].hold < 0.5 && beats[shock + 1].travel + beats[shock + 1].hold < 1.5)
     }
 
     @Test(arguments: [(VisualScene.adultCall, Float(1), CPRPoses.mouth), (.childCheck, 0.6, ChildPoses.childFace.mouth)])
