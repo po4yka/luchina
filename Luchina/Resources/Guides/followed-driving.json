@@ -15,7 +15,7 @@
     "ru": "Вы за рулём и подозреваете, что вас преследуют."
   },
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "values": {},
   "sources": {
     "met": {
@@ -53,13 +53,22 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "safercar": {
+      "title": "Safer Living",
+      "publisher": "Queensland Police Service",
+      "url": "https://www.police.qld.gov.au/sites/default/files/2024-02/QPS-Safer-Living.pdf",
+      "region": "AU",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "steps": [
     {
       "text": {
-        "en": "Keep your eyes on the road. Put the phone down or give it to a passenger. Lock the doors. Do not drive home.",
-        "ru": "Следите за дорогой. Отложите телефон или передайте пассажиру. Заприте двери. Не езжайте домой."
+        "en": "Watch the road. Have a passenger call police now. If alone, call as soon as safe. Do not handle your phone while driving. Keep moving if safe, lock the doors and close the windows. Do not go home. Drive towards an open police station or a busy staffed place.",
+        "ru": "Следите за дорогой. Пусть пассажир сразу вызовет полицию. Если вы одни, позвоните, как только безопасно. Не берите телефон в руки за рулём. Если безопасно, продолжайте движение, заприте двери и закройте окна. Не езжайте домой. Направляйтесь к открытому отделению полиции или в людное место с персоналом."
       },
       "support": [
         {
@@ -73,13 +82,17 @@
         {
           "source": "longbeach",
           "passage": "If you are driving and believe you are being followed"
+        },
+        {
+          "source": "safercar",
+          "passage": "Safety in the car, page 23. If you are being followed"
         }
       ]
     },
     {
       "text": {
-        "en": "Drive normally to a busy staffed place or an open police station. Avoid isolated stops. Do not get out to confront the driver.",
-        "ru": "Соблюдайте правила движения. Направляйтесь к людному месту с персоналом или в открытый участок полиции. Избегайте безлюдных остановок. Не выходите выяснять отношения."
+        "en": "Keep the boot locked too. If you cannot reach an open police station, choose a busy place with staff who can help.",
+        "ru": "Багажник тоже держите запертым. Если нельзя доехать до открытого отделения полиции, выберите людное место, где сотрудники смогут помочь."
       },
       "support": [
         {
@@ -93,13 +106,17 @@
         {
           "source": "longbeach",
           "passage": "If you are driving and believe you are being followed"
+        },
+        {
+          "source": "safercar",
+          "passage": "Safety in the car, page 23. If you are being followed"
         }
       ]
     },
     {
       "text": {
-        "en": "Ask a passenger to call the emergency services. If alone, call when safe. Give your location and direction. Do not follow the other car to read its plate.",
-        "ru": "Попросите пассажира вызвать экстренные службы. Если вы одни, звоните, когда безопасно. Назовите место и направление. Не преследуйте другую машину ради номера."
+        "en": "Tell police your location and direction. Do not follow the other car to read its plate.",
+        "ru": "Сообщите полиции, где вы и куда едете. Не преследуйте другую машину, чтобы узнать её номер."
       },
       "support": [
         {

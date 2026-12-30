@@ -15,7 +15,7 @@
     "ru": "При вас нападают на человека или угрожают ему."
   },
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "values": {},
   "sources": {
     "aid": {
@@ -53,13 +53,22 @@
       "published": "2026-05-21",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "cuts": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "steps": [
     {
       "text": {
-        "en": "Get to safety. Do not step between people or approach a weapon. Call the emergency services when safe. Give the exact location first.",
-        "ru": "Отойдите в безопасное место. Не вставайте между людьми и не приближайтесь к оружию. Когда безопасно, вызовите экстренные службы. Сначала назовите точное место."
+        "en": "Get to safety. Do not step between people or approach a weapon. Call emergency services when safe. Give the best location you can, even if you do not know the address.",
+        "ru": "Уйдите в безопасное место. Не вставайте между людьми и не приближайтесь к оружию. Когда безопасно, вызовите экстренные службы. Опишите место как можете, даже если не знаете адреса."
       },
       "support": [
         {
@@ -93,8 +102,8 @@
     },
     {
       "text": {
-        "en": "When it is safe to approach, ask the person what they need. For heavy bleeding, call for an ambulance and follow the dispatcher’s instructions.",
-        "ru": "Когда подходить безопасно, спросите человека, что ему нужно. При сильном кровотечении вызовите скорую и выполняйте указания диспетчера."
+        "en": "Help only when safe. Call an ambulance for an open chest wound or heavy bleeding. Do not cover an open chest wound. Press only on local bleeding there. If an object is stuck, press on either side, never on the object. Leave it in place. For other heavy bleeding, press firmly on the wound. Follow the dispatcher.",
+        "ru": "Помогайте, только если это безопасно. При открытой ране груди или сильном кровотечении вызовите скорую. Открытую рану груди не закрывайте. Прижимайте только отдельный кровоточащий участок. Если в ране застрял предмет, давите по обе стороны от него, не на сам предмет. Не извлекайте его. При другом сильном кровотечении крепко прижмите рану. Следуйте указаниям диспетчера."
       },
       "support": [
         {
@@ -104,6 +113,14 @@
         {
           "source": "aid",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "cuts",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "aid",
+          "passage": "Open chest wounds"
         }
       ],
       "links": [

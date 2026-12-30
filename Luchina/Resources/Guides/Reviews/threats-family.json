@@ -1,5 +1,52 @@
 {
-  "checks": [],
-  "content": "cf5ca5296602cdc6",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cf5ca5296602cdc6",
+      "findings": [
+        {
+          "text": "Step 1. RU 'Назовите имя, вероятное место' does not say whose name and location to give, so it can mean the relative at risk or the person making the threat. EN 'the person's name' is also unclear because the scope introduces both people. Name the endangered relative explicitly in both languages. The cited [fbihelp] text is unavailable to confirm the intended meaning.",
+          "resolution": "Identified the threatened relative and the person making the threats separately in both languages."
+        },
+        {
+          "text": "Step 2. EN 'warn the person' is ambiguous and can be read as contacting the person making the threat, especially as 'the person' means the threatener in step 3. RU says 'предупредите близкого' (warn your relative). Change EN to 'warn your relative'. [stalk] advises keeping contact with a harasser to a minimum.",
+          "resolution": "Identified the threatened relative and the person making the threats separately in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cf5ca5296602cdc6",
+      "findings": [
+        {
+          "text": "Step 3. In English, 'the person' previously referred to the threatened relative and now appears to mean the threatener. Identify the threatener explicitly in the instructions about meeting and approaching, consistent with stalk's advice to minimise contact with the harasser.",
+          "resolution": "Identified the threatened relative and the person making the threats separately in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5921ee1315fe3857",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5921ee1315fe3857",
+      "findings": []
+    }
+  ],
+  "content": "5921ee1315fe3857",
   "decision": null
 }

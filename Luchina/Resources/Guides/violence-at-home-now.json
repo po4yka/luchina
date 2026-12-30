@@ -7,7 +7,7 @@
   "discreet": true,
   "symbol": "door.left.hand.open",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "govuk": {
       "title": "Domestic abuse: how to get help",
@@ -62,9 +62,31 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukcall": {
+      "title": "Silent Solution",
+      "publisher": "Independent Office for Police Conduct",
+      "url": "https://www.policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "prompt": {
+      "amount": 55,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "press 55"
+    },
+    "call": {
+      "amount": 999,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "Dial 999"
+    }
+  },
   "title": {
     "en": "Danger at home now",
     "ru": "Опасность дома сейчас"
@@ -80,8 +102,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you can do it safely, leave now with your children and go to a safe place. Do not collect your things.",
-        "ru": "Если это можно сделать безопасно, уходите сейчас вместе с детьми в безопасное место. Не собирайте вещи."
+        "en": "If you can do it safely, leave now with your children and go to a safe place. Do not collect your things. Call emergency services as soon as it is safe. If you cannot call, use an agreed signal to ask someone to call for you.",
+        "ru": "Если это можно сделать безопасно, уходите сейчас вместе с детьми в безопасное место. Не собирайте вещи. Как только безопасно, вызовите экстренные службы. Если не можете позвонить, подайте условный сигнал тому, кто вызовет помощь."
       },
       "support": [
         {
@@ -91,6 +113,18 @@
         {
           "source": "mnpd",
           "passage": "Step 1: Safety during a violent incident"
+        },
+        {
+          "source": "govuk",
+          "passage": "If you are in immediate danger"
+        },
+        {
+          "source": "ojd",
+          "passage": "Safety During an Incident"
+        },
+        {
+          "source": "paovs",
+          "passage": "What is a safety plan?"
         }
       ],
       "shortcuts": [
@@ -159,7 +193,25 @@
       ],
       "links": [
         "silent-help"
-      ]
+      ],
+      "regional": {
+        "GB": {
+          "text": {
+            "en": "In the UK, if safe, call {call} on a mobile. Ask for police if you can speak. If you cannot speak, listen, cough or tap if safe. Only if prompted, press {prompt} to reach police. Staying silent without pressing it when prompted ends the call. The key presses do not tell police your location.",
+            "ru": "В Великобритании, если безопасно, наберите {call} с мобильного. Если можете говорить, попросите полицию. Если нет, слушайте оператора. По возможности кашляните или постучите по телефону. Только по подсказке нажмите {prompt} для связи с полицией. Если промолчать и не нажать по подсказке, звонок прервётся. Нажатия не передают полиции ваше местоположение."
+          },
+          "support": [
+            {
+              "source": "ukcall",
+              "passage": "What to do on a mobile phone"
+            },
+            {
+              "source": "govuk",
+              "passage": "How to call the police when you can’t speak"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
@@ -195,8 +247,8 @@
     },
     {
       "text": {
-        "en": "If you are injured, go to a hospital or a doctor. You can ask the doctor to write down your injuries. If someone squeezed your neck, get medical help as soon as possible, even if you see no marks.",
-        "ru": "Если вы получили травму, обратитесь в больницу или к врачу. Можно попросить врача записать травмы. Если вам сдавили шею, как можно скорее обратитесь за медицинской помощью, даже если следов не видно."
+        "en": "If you are injured, go to a hospital or a doctor. You can ask the doctor to write down your injuries. If someone squeezed your neck, get medical help as soon as possible, even if you see no marks. If symptoms get worse in the first few days, seek help immediately, even after an examination. Ask a doctor about later symptoms too. For breathing difficulty or signs of stroke, call an ambulance now.",
+        "ru": "Если вы получили травму, обратитесь в больницу или к врачу. Можно попросить врача записать травмы. Если вам сдавили шею, как можно скорее обратитесь за медицинской помощью, даже если следов не видно. Если в первые дни симптомы усилились, срочно обратитесь за помощью даже после осмотра. О поздних симптомах тоже сообщите врачу. При затруднении дыхания или признаках инсульта сразу вызовите скорую."
       },
       "support": [
         {
@@ -206,6 +258,10 @@
         {
           "source": "ifas",
           "passage": "When to seek help?"
+        },
+        {
+          "source": "ifas",
+          "passage": "In the first few days and in the following weeks or months"
         }
       ],
       "links": [

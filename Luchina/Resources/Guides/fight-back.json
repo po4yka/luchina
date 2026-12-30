@@ -15,7 +15,7 @@
     "ru": "Вы не можете сразу уйти от нападающего. Ни один приём не гарантирует безопасности."
   },
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "values": {},
   "sources": {
     "ifas": {
@@ -53,13 +53,31 @@
       "published": "2023-12-04",
       "checked": "2026-12-27",
       "license": "CC BY 4.0. Facts only, in our own words."
+    },
+    "run": {
+      "title": "Run Hide Tell",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "glos": {
+      "title": "Non-fatal strangulation: there is no safe way to strangle",
+      "publisher": "Gloucestershire Hospitals NHS Foundation Trust",
+      "url": "https://www.gloshospitals.nhs.uk/about-us/news-media/press-releases-statements/non-fatal-strangulation-there-is-no-safe-way-to-strangle/",
+      "region": "GB",
+      "published": "2026-09-15",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "steps": [
     {
       "text": {
         "en": "If there is a safe route, leave now. Move towards people or shelter. Do not fight over belongings.",
-        "ru": "Если путь свободен, уходите к людям или в укрытие. Не вступайте в борьбу за вещи."
+        "ru": "Если есть безопасный путь, уходите к людям или в укрытие. Не вступайте в борьбу за вещи."
       },
       "support": [
         {
@@ -87,8 +105,8 @@
     },
     {
       "text": {
-        "en": "If you cannot leave, look for space to move away. Use a barrier if available. Call for help only if this will not expose you to more danger.",
-        "ru": "Если уйти нельзя, ищите возможность отступить. По возможности поставьте между собой и нападающим преграду. Зовите на помощь, только если это не усилит опасность."
+        "en": "If you cannot leave, look for space to move away. Put a barrier between you if possible. Stay quiet if hiding. Otherwise, shout for help if safe.",
+        "ru": "Если уйти нельзя, ищите пространство для отхода. По возможности поставьте между вами преграду. Если прячетесь, соблюдайте тишину. В остальных случаях громко зовите на помощь, если безопасно."
       },
       "support": [
         {
@@ -98,6 +116,10 @@
         {
           "source": "lmpd",
           "passage": "What to do if you are attacked"
+        },
+        {
+          "source": "run",
+          "passage": "Hide"
         }
       ],
       "links": [
@@ -127,8 +149,8 @@
     },
     {
       "text": {
-        "en": "Once safe, call for emergency help. If there was pressure on your neck, seek urgent medical care even without visible marks.",
-        "ru": "Из безопасного места вызовите экстренную помощь. Если вам сдавили шею, срочно обратитесь за медицинской помощью даже без видимых следов."
+        "en": "Call emergency services as soon as it is safe, even during the incident. After pressure on your neck, seek urgent medical care even without visible marks.",
+        "ru": "Вызовите экстренные службы, как только безопасно, даже если нападение продолжается. После сдавления шеи срочно обратитесь за медицинской помощью, даже если видимых следов нет."
       },
       "support": [
         {
@@ -147,8 +169,8 @@
     },
     {
       "text": {
-        "en": "For preparation, rehearse finding an exit and asking for help without physical contact. Do not practise choking or blows on another person.",
-        "ru": "Для подготовки потренируйтесь находить выход и звать на помощь без физического контакта. Не отрабатывайте удушение или удары на другом человеке."
+        "en": "When preparing, identify exits and places to ask for help. Do not try out pressure on anyone’s neck. There is no safe way to strangle someone.",
+        "ru": "При подготовке найдите выходы и места, где можно попросить помощи. Не пробуйте сдавливать кому-либо шею. Безопасного способа удушения нет."
       },
       "support": [
         {
@@ -158,6 +180,14 @@
         {
           "source": "ifas",
           "passage": "When to seek help?"
+        },
+        {
+          "source": "glos",
+          "passage": "There is no safe way to strangle"
+        },
+        {
+          "source": "met",
+          "passage": "Keep your distance and look for a way to leave"
         }
       ],
       "links": [

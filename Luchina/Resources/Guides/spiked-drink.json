@@ -7,7 +7,7 @@
   "discreet": true,
   "symbol": "wineglass.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "hivgov": {
       "title": "Post-Exposure Prophylaxis",
@@ -71,6 +71,15 @@
       "published": "2023-12-21",
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -85,6 +94,12 @@
       "unit": "hour",
       "source": "spiking",
       "quote": "Some drugs leave the body quite quickly – in less than 12 hours."
+    },
+    "hiv": {
+      "amount": 72,
+      "unit": "hour",
+      "source": "hivgov",
+      "quote": "PEP must be started within 72 hours of a possible exposure."
     }
   },
   "title": {
@@ -102,8 +117,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stop drinking it. Get to staff or someone you trust. Call emergency services now for danger, severe sleepiness, abnormal breathing or worsening symptoms. If someone does not respond, call now, check breathing and start CPR if breathing is not normal.",
-        "ru": "Перестаньте пить. Обратитесь к персоналу или тому, кому доверяете. При опасности, сильной сонливости, ненормальном дыхании или ухудшении сразу вызовите экстренную помощь. Если человек не реагирует, вызовите помощь, проверьте дыхание и при ненормальном дыхании начните реанимацию."
+        "en": "Stop drinking it. Tell staff or someone you trust. Call emergency services now for danger, severe drowsiness, abnormal breathing, no response or worsening symptoms. If unresponsive, check breathing. If not breathing normally, start CPR. If less responsive than usual or unconscious but breathing normally, turn them on their side unless you suspect injury. Watch breathing.",
+        "ru": "Больше не пейте. Сообщите персоналу или тому, кому доверяете. При опасности, сильной сонливости, ненормальном дыхании, отсутствии реакции или ухудшении сразу вызовите экстренные службы. Если нет реакции, проверьте дыхание. Если оно ненормальное или его нет, начните реанимацию. Если человек реагирует хуже обычного или без сознания, но дышит нормально и нет подозрения на травму, поверните его на бок. Следите за дыханием."
       },
       "support": [
         {
@@ -121,6 +136,10 @@
         {
           "source": "southwark",
           "passage": "Keep them safe"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service and recognising cardiac arrest"
         }
       ],
       "links": [
@@ -200,8 +219,8 @@
     },
     {
       "text": {
-        "en": "If you help another person, stay with this person and call for medical help. Say that something may have been added to the drink. The person may not be able to make decisions.",
-        "ru": "Если вы помогаете другому, оставайтесь рядом и вызовите медицинскую помощь. Скажите, что в напиток могли что-то подмешать. Человек может быть не в состоянии принимать решения."
+        "en": "Stay with them and get medical help now. Say you suspect spiking. Call an ambulance now for worsening symptoms, severe drowsiness, slow or irregular breathing or no response. Watch breathing. If unresponsive and not breathing normally, start CPR. If less responsive than usual or unconscious but breathing normally, turn them on their side unless you suspect injury.",
+        "ru": "Останьтесь рядом и сразу обратитесь к врачу. Скажите, что человеку могли что-то подмешать. При ухудшении, сильной сонливости, редком или неровном дыхании или отсутствии реакции сразу вызовите скорую. Следите за дыханием. Если нет реакции и нормального дыхания, начните реанимацию. Если человек реагирует хуже обычного или без сознания, но дышит нормально и нет подозрения на травму, поверните его на бок."
       },
       "support": [
         {
@@ -211,6 +230,18 @@
         {
           "source": "spiking",
           "passage": "If you’re with someone who has been spiked"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service and recognising cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
         }
       ]
     },
@@ -232,13 +263,17 @@
     },
     {
       "text": {
-        "en": "Stay with a responsible adult for at least {watch} hours. Do not drink alcohol and do not take drugs that a doctor did not prescribe. Go to a hospital if you feel worse, or if the person with you sees that you are drowsy or behave in an unusual way. Do not go there alone. Call the emergency number if you cannot get there at once, are very sleepy, or breathe slowly or irregularly.",
-        "ru": "Не меньше {watch} часов оставайтесь с ответственным взрослым. Не пейте алкоголь, не принимайте наркотики и лекарства без назначения врача. Обратитесь в больницу, если вам стало хуже или если тот, кто рядом, замечает у вас сонливость или необычное поведение. Не добирайтесь туда в одиночку. Звоните в экстренную службу, если не можете сразу туда попасть, если у вас сильная сонливость или медленное либо неровное дыхание."
+        "en": "Stay with a responsible adult for at least {watch} hours. Avoid alcohol and recreational drugs. If you get worse, become drowsy, breathe abnormally or behave unusually, call emergency services immediately. Do not go to hospital alone.",
+        "ru": "Не меньше {watch} часов оставайтесь с ответственным взрослым. Не пейте алкоголь и не употребляйте наркотики. При ухудшении, сонливости, ненормальном дыхании или необычном поведении сразу вызовите скорую. Не добирайтесь до больницы в одиночку."
       },
       "support": [
         {
           "source": "ouh",
           "passage": "Self-care after a suspected spiking incident"
+        },
+        {
+          "source": "southwark",
+          "passage": "Keep them safe"
         }
       ]
     },
@@ -256,8 +291,8 @@
     },
     {
       "text": {
-        "en": "If you want to report this, do it as soon as possible. Ask the police or a doctor at once about a test. Some drugs leave the body in less than {trace} hours, others stay longer, so ask also later. It is not your fault.",
-        "ru": "Если хотите заявить об этом, сделайте это как можно скорее. Сразу спросите полицию или врача об анализе. Некоторые вещества выходят из организма меньше чем за {trace} часов, другие остаются дольше, поэтому спросите и позже. Это не ваша вина."
+        "en": "For forensic testing, contact police promptly. After possible sexual assault, you can also ask a specialist sexual assault service. Routine hospital tests may not provide forensic evidence. Some drugs leave the body in less than {trace} hours. Others remain longer. Ask even days later. Do not delay care.",
+        "ru": "По поводу экспертизы скорее свяжитесь с полицией. Если возможно сексуальное насилие, можно обратиться и в специализированный центр помощи пострадавшим. Обычные больничные анализы могут не подойти для экспертизы. Некоторые вещества выводятся меньше чем за {trace} часов, другие остаются дольше. Спросите и спустя несколько дней. Не откладывайте лечение."
       },
       "support": [
         {
@@ -275,13 +310,21 @@
         {
           "source": "southwark",
           "passage": "Help collect evidence"
+        },
+        {
+          "source": "ouh",
+          "passage": "Testing for spiking and police evidence"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Where to get help"
         }
       ]
     },
     {
       "text": {
-        "en": "If sexual assault is possible, seek medical care immediately. Tell the clinician about memory gaps or suspected spiking. Some care has time limits. You can still ask for help later.",
-        "ru": "Если возможно сексуальное насилие, немедленно обратитесь за медицинской помощью. Расскажите врачу о провалах в памяти или подозрении на отравление. Для некоторых мер важны сроки. Позже тоже можно обратиться за помощью."
+        "en": "If sexual assault is possible, seek medical care now. Mention memory gaps or suspected spiking. Ask immediately about HIV prevention after possible exposure. If needed, the medicine must start within {hiv} hours. You can still get help later.",
+        "ru": "Если возможно сексуальное насилие, сразу обратитесь за медицинской помощью. Расскажите о провалах в памяти или подозрении, что вам что-то подмешали. При возможном контакте с ВИЧ сразу спросите о профилактике. Если она нужна, приём препаратов надо начать в течение {hiv} часов после контакта. Позже тоже можно получить помощь."
       },
       "support": [
         {
@@ -303,8 +346,8 @@
     },
     {
       "text": {
-        "en": "If you think someone pricked you with a needle, seek urgent medical assessment. Tell staff when and where it happened. Do not wait for symptoms.",
-        "ru": "Если подозреваете укол иглой, срочно обратитесь за медицинской помощью. Скажите, когда и куда вас укололи. Не ждите симптомов."
+        "en": "If you suspect a needle prick, seek urgent medical assessment. Say when it happened and where on your body you felt it. Do not wait for symptoms.",
+        "ru": "Если подозреваете укол иглой, срочно обратитесь за медицинской помощью. Скажите, когда и в каком месте на теле вы почувствовали укол. Не ждите симптомов."
       },
       "support": [
         {
@@ -315,8 +358,8 @@
     },
     {
       "text": {
-        "en": "If you only noticed later, seek care even if you feel better. Tell the clinician when you last felt well and what you remember. Do not delay care to look for evidence.",
-        "ru": "Если вы поняли это позже, обратитесь за помощью даже при улучшении. Скажите врачу, когда вы ещё чувствовали себя хорошо и что помните. Не откладывайте помощь ради поиска доказательств."
+        "en": "Noticed later? Seek medical help if unwell or if assault is possible, even if some symptoms have passed. Tell staff when you last felt well and what you remember. Do not delay care to find evidence. You are not to blame.",
+        "ru": "Заметили позже? При недомогании или возможном насилии обратитесь за медицинской помощью, даже если часть симптомов прошла. Скажите, когда вы в последний раз чувствовали себя хорошо и что помните. Не откладывайте помощь ради поиска доказательств. Вы не виноваты."
       },
       "support": [
         {

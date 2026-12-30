@@ -1,5 +1,5 @@
 {
-  "content": "d3f8ccf14b7de8ab",
+  "content": "f47b60300accb439",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -582,6 +582,168 @@
           "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d3f8ccf14b7de8ab",
+      "findings": [
+        {
+          "text": "Step 1. There is no action for a person who is unresponsive or barely responsive but breathing normally. The cited 'rcuk' recovery position passage says to place people with reduced responsiveness who do not need CPR on their side, except in cases of agonal breathing or trauma. No step says this, although step 3 lists vomiting as a sign.",
+          "resolution": "Both paths include the emergency call, continued breathing checks, CPR criteria and the side position only with normal breathing and no suspected trauma."
+        },
+        {
+          "text": "Step 6. The action for worsening symptoms is inconsistent. Steps 1 and 3 say to call emergency services if symptoms get worse, but step 6 says to go to a hospital if you feel worse and to call only if you cannot get there at once, are very sleepy, or breathe slowly or irregularly.",
+          "resolution": "Worsening symptoms require an emergency call in both the immediate and discharge steps."
+        },
+        {
+          "text": "Step 6. RU forbids 'наркотики и лекарства без назначения врача', which includes all non-prescribed medicines. EN says only 'drugs that a doctor did not prescribe'. 'ouh' separately advises paracetamol for headache, so RU prohibits something the source recommends.",
+          "resolution": "The restriction now covers alcohol and recreational drugs. It does not prohibit all over-the-counter medicines."
+        },
+        {
+          "text": "Step 8. The step presents a doctor as equal to the police for a time-critical drug test. 'ouh' says emergency departments do not routinely test for substances, their tests may not be admissible in court, and testing is generally done on a urine sample collected by the police. The user could lose the short detection window.",
+          "resolution": "Separated forensic testing from routine hospital tests. Prompt medical care remains the priority."
+        },
+        {
+          "text": "Step 8. The only time limit given is less than 12 hours. 'spiking' also says police may still take a sample up to 7 days after the incident. Someone who realises days later may think testing is no longer possible, and step 11 ('I noticed later') does not correct this.",
+          "resolution": "The short detection window is not a deadline. Readers can ask days later. The UK collection period is not a worldwide rule."
+        },
+        {
+          "text": "Step 10. EN and RU ask for different information. EN 'when and where it happened' can mean the venue, while RU 'куда вас укололи' means the place on the body. An EN reader may not tell staff the injection site.",
+          "resolution": "Both versions identify the time and the body site of the possible needle injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d3f8ccf14b7de8ab",
+      "findings": [
+        {
+          "text": "Step 1. Both versions omit the recovery position for someone with reduced responsiveness who is breathing normally and has no trauma. rcuk directs side-lying positioning in this situation and excludes trauma and agonal breathing. Include this branch in the helper instructions.",
+          "resolution": "Both paths include the emergency call, continued breathing checks, CPR criteria and the side position only with normal breathing and no suspected trauma."
+        },
+        {
+          "text": "Step 4. The helper shortcut leads to generic medical help without specifying an immediate ambulance call for unconsciousness or continued monitoring for rapid deterioration. Restore both actions and the breathing assessment from step 1 (southwark, rcuk).",
+          "resolution": "Both paths include the emergency call, continued breathing checks, CPR criteria and the side position only with normal breathing and no suspected trauma."
+        },
+        {
+          "text": "Step 6. Steps 1 and 3 require an emergency call for worsening symptoms, but step 6 permits travel to hospital without calling if immediate transport is available. Distinguish the acute emergency instructions from the post-assessment self-care advice in ouh so the same deterioration does not produce conflicting actions.",
+          "resolution": "Worsening symptoms require an emergency call in both the immediate and discharge steps."
+        },
+        {
+          "text": "Step 8. Both versions present a doctor and police as interchangeable contacts for testing in the evidence section. ouh states that emergency departments do not routinely test and their results may be inadmissible. Direct users seeking forensic testing to police promptly, as described by spiking.",
+          "resolution": "Separated forensic testing from routine hospital tests. Prompt medical care remains the priority."
+        },
+        {
+          "text": "Step 9. The vague statement that some care has time limits omits the specific HIV prevention deadline. For possible HIV exposure, hivgov says PEP must start within 72 hours and preferably sooner. State this conditional deadline so delayed recognition does not obscure the remaining treatment window.",
+          "resolution": "Added the HIV prevention window from the same source and value as the sexual assault guide."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "649b329194123149",
+      "findings": [
+        {
+          "text": "Step 11. Changed condition (EN and RU): 'seek care even if you feel better' is not supported by the available excerpts. spiking ('Get medical help') says to get help if you feel unwell, and nhsassault ('If your drink has been spiked') says to call for advice if you have worrying symptoms when there was no sexual assault. The cited nhsassault passage 'Where to get help' concerns sexual assault, not spiking alone. It also conflicts with step 3, which makes care conditional on feeling unwell. Align the condition or cite a passage that supports it.",
+          "resolution": "Later care is tied to symptoms or possible assault."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "649b329194123149",
+      "findings": [
+        {
+          "text": "Step 1. Russian says only to call for help for danger, severe drowsiness, abnormal breathing or deterioration, after already telling users to alert staff. English explicitly requires emergency services. Specify emergency services in Russian so staff assistance cannot be mistaken for the required call. Sources: spiking, rcuk and southwark.",
+          "resolution": "Both languages now specify emergency services and abnormal breathing. The side position includes reduced responsiveness when breathing is normal and there is no suspected injury."
+        },
+        {
+          "text": "Step 4. The helper shortcut omits slow or irregular breathing as an independent reason to call an ambulance immediately. A person can still respond while breathing abnormally. Restore this trigger in both languages, consistent with rcuk, lines 146–152, and steps 1 and 3.",
+          "resolution": "Both languages now specify emergency services and abnormal breathing. The side position includes reduced responsiveness when breathing is normal and there is no suspected injury."
+        },
+        {
+          "text": "Step 4. Steps 1 and 4 restrict the recovery position to complete unresponsiveness. rcuk, lines 78–83, covers decreased responsiveness when CPR is not indicated and trauma is absent. Both versions exclude a partly responsive person who is breathing normally.",
+          "resolution": "Both languages now specify emergency services and abnormal breathing. The side position includes reduced responsiveness when breathing is normal and there is no suspected injury."
+        },
+        {
+          "text": "Step 6. Both languages raise the post-discharge drowsiness threshold to very sleepy. ouh advises returning to the emergency department when companions notice drowsiness, and needle specifies unusual drowsiness. Do not require severe sleepiness before seeking reassessment.",
+          "resolution": "After discharge, new drowsiness is sufficient to seek immediate help."
+        },
+        {
+          "text": "Step 8. The forensic-testing instruction directs users only to police. For possible sexual assault, nhsassault and ouh explicitly allow specialist forensic evidence collection without a police report. Distinguish this route so reluctance to involve police does not delay evidence collection.",
+          "resolution": "Added specialist services for possible sexual assault alongside the police route."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b54818b729609e14",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b54818b729609e14",
+      "findings": [
+        {
+          "text": "Step 6. Both languages limit the 24-hour supervision advice to people discharged from hospital. Apply it after suspected spiking even without hospital attendance. Otherwise, someone taken home under step 5 may be left alone while symptoms worsen (ouh, needle, southwark).",
+          "resolution": "The Oxford guidance covers care after suspected spiking. Removed the hospital discharge condition from the supervision period."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "91e5492166803792",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "91e5492166803792",
+      "findings": [
+        {
+          "text": "Step 1. rcuk recommends the recovery position for reduced responsiveness with normal breathing unless trauma is suspected. Both languages narrow this to barely responsive or unconscious, which can leave a drowsy person who still responds at risk of aspiration. Correct the same threshold in step 4.",
+          "resolution": "Both the first step and the helper path now cover any reduced responsiveness with normal breathing and no suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f47b60300accb439",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f47b60300accb439",
+      "findings": []
     }
   ],
   "decision": null

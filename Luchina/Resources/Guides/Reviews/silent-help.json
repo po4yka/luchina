@@ -1,5 +1,82 @@
 {
-  "checks": [],
-  "content": "cdb762235871d5a9",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cdb762235871d5a9",
+      "findings": [
+        {
+          "text": "Step 2. GB variant, EN and RU: omits a required action. Source ukcall says to listen to the operator's questions and respond by coughing or tapping the device if you can, before pressing 55 if prompted. The card says only to listen and press 55 if prompted. It also omits that staying silent and not pressing 55 will lead to the call being terminated. Add both.",
+          "resolution": "The GB mobile instructions now start with the call number and require listening and waiting for the prompt before pressing the keys."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cdb762235871d5a9",
+      "findings": [
+        {
+          "text": "Step 1. nnedvplan: The monitored-device precaution appears only after instructions to send a location and request help. Put it before those actions and specify a device the person has never had physical or remote access to and cannot access now.",
+          "resolution": "Moved the monitored-device precaution to the first step. It must not delay emergency help."
+        },
+        {
+          "text": "Step 2. ukcall: The UK variant omits the specific number 999 and the instruction to respond by coughing or tapping if possible. Identify the correct call route and explain that remaining silent without pressing 55 when prompted results in disconnection.",
+          "resolution": "The GB mobile instructions now start with the call number and require listening and waiting for the prompt before pressing the keys."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "df990273b3d8a319",
+      "findings": [
+        {
+          "text": "Step 2. GB variant, EN and RU: 'The key presses do not tell police where you are' and the limit to a mobile phone are not supported by the supplied ukcall excerpt. It says nothing about location and does not limit the 55 procedure to mobiles, and the cited passage 'What to do on a mobile phone' is absent from it. Supply an excerpt that supports both claims or remove them.",
+          "resolution": "Added the UK government passage on mobile calls and the fact that the key presses do not transmit a location."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "df990273b3d8a319",
+      "findings": [
+        {
+          "text": "Step 2. The GB version states categorically that pressing 55 does not transmit location. Source ukcall establishes that 55 connects callers to police and that silence alone cannot be relied on for dispatch, but does not establish how location data is transmitted. Retain the warning against assuming police know the caller's location without asserting an unverified technical limitation.",
+          "resolution": "Added the UK government passage on mobile calls and the fact that the key presses do not transmit a location."
+        },
+        {
+          "text": "Step 3. The shared DiscreetGuides warning states that a call will remain in the phone's call history. Source leaving says an abusive partner may be able to trace numbers on shared phones. It does not establish that every emergency call leaves a visible history entry. Describe this as a possibility to avoid deterring a necessary call.",
+          "resolution": "The shared warning describes a possible trace for privacy. The user should assume the call can be visible. The guide gives no promise of deletion."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9417601f24069796",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9417601f24069796",
+      "findings": []
+    }
+  ],
+  "content": "9417601f24069796",
   "decision": null
 }

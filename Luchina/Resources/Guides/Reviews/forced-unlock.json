@@ -1,5 +1,156 @@
 {
-  "checks": [],
-  "content": "58bd1a24066ec579",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "58bd1a24066ec579",
+      "findings": [
+        {
+          "text": "Step 1. EN and RU say not to fight over the device but never say whether to comply, which is the central decision under threat. The cited source says always give up the item being taken or demanded and do not argue. State that the user should hand over the device or access rather than risk harm. Source: toronto.",
+          "resolution": "Give up the device under threat. Leave only if safe. Call for help as soon as safe regardless of access to a second device."
+        },
+        {
+          "text": "Step 1. RU changes the condition for leaving: EN 'If you can leave safely' becomes 'Если путь свободен' (if the way is clear). A clear path can still be unsafe when the person is threatening you. Use 'Если можете безопасно уйти'. Source: met (personal safety is the most important thing).",
+          "resolution": "Give up the device under threat. Leave only if safe. Call for help as soon as safe regardless of access to a second device."
+        },
+        {
+          "text": "Step 2. EN and RU tie contacting the police to finding another trusted device and name the bank first. This could delay an emergency call when the user still has a working phone. Sources say to call emergency services immediately, or when the crime has only just happened or you are hurt or feel unsafe. Separate the emergency call, from any available phone, from the later bank contact. Sources: toronto, bank.",
+          "resolution": "Give up the device under threat. Leave only if safe. Call for help as soon as safe regardless of access to a second device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "58bd1a24066ec579",
+      "findings": [
+        {
+          "text": "Step 1. met, toronto: Russian makes an unobstructed route sufficient to leave. Require that leaving is safe, as in English. A clear route can still expose the victim to the attacker.",
+          "resolution": "Give up the device under threat. Leave only if safe. Call for help as soon as safe regardless of access to a second device."
+        },
+        {
+          "text": "Step 1. met, toronto, bank: Calling for help is conditional on being able to leave, and police contact is deferred to the bank step. Direct users to contact emergency services as soon as safely possible, including when they cannot leave.",
+          "resolution": "Give up the device under threat. Leave only if safe. Call for help as soon as safe regardless of access to a second device."
+        },
+        {
+          "text": "Step 2. lost: Telling the bank which codes were involved can be understood as disclosing the codes themselves. Specify that users should identify the type of code exposed without sharing passcodes, passwords or verification codes.",
+          "resolution": "After reaching safety, contact the bank without sharing passwords. The stolen phone path covers remote locking and the SIM."
+        },
+        {
+          "text": "Step 2. lost: If the attacker takes the iPhone, neither language directs the victim to activate Lost Mode promptly or ask the carrier to suspend service. Contacting the bank alone leaves device and mobile account access exposed.",
+          "resolution": "After reaching safety, contact the bank without sharing passwords. The stolen phone path covers remote locking and the SIM."
+        },
+        {
+          "text": "Step 3. applecare, nnedvplan: Limiting advance safety planning to someone who can return overlooks remote monitoring. Warn that access changes may be noticed and assess that risk before changing settings, even if the person cannot physically return.",
+          "resolution": "Plan for a possible escalation before changing access, including remote monitoring."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "092a2f376a2d4c90",
+      "findings": [
+        {
+          "text": "Step 1. 'Avoid sudden movements' / 'Избегайте резких движений' is unsupported. Neither cited excerpt (toronto, met) says this. Remove it or cite a source that does.",
+          "resolution": "Removed the unsupported movement instruction and added care for injuries."
+        },
+        {
+          "text": "Step 2. 'Never disclose codes or passwords' / 'Никому не сообщайте коды или пароли' is absolute, on a card about being forced to unlock under threat. Step 1 covers only handing over the device, not a demand for the code, so a threatened reader may take this as an instruction to refuse. That conflicts with toronto: give up the item demanded; 'resistance in any form may escalate the level of violence'. Limit the sentence to later contacts, such as callers or messages after the incident (lost), and make clear that it does not mean resisting the attacker.",
+          "resolution": "The warning about codes now applies to callers. The safety warning precedes locking and SIM changes."
+        },
+        {
+          "text": "Step 3. Both languages say to change exposed passwords but omit the source's condition to do so from a safer device. nnedvplan says to change them 'using a safer device' and not to access the updated accounts from a device you think is monitored. Without this, a reader may enter new passwords on the monitored phone and expose them again. The trusted-device wording in step 2 applies only to contacting the bank.",
+          "resolution": "Change exposed passwords from a safer device and keep the new credentials off a controlled device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "092a2f376a2d4c90",
+      "findings": [
+        {
+          "text": "Step 1. Both languages omit seeking medical attention for injuries after the robbery. Include this before the account-recovery steps (toronto).",
+          "resolution": "Removed the unsupported movement instruction and added care for injuries."
+        },
+        {
+          "text": "Step 2. Both languages advise remote locking and SIM suspension before warning that cutting off access can trigger escalation. Put the safety-planning warning before these actions when the person coercing you may be monitoring you (nnedvplan, applecare).",
+          "resolution": "The warning about codes now applies to callers. The safety warning precedes locking and SIM changes."
+        },
+        {
+          "text": "Step 3. The trusted-device instruction applies only to contacting the bank. Specify that exposed passwords should be changed on a safer device and that the updated accounts should not be accessed from a suspected monitored device (nnedvplan).",
+          "resolution": "Change exposed passwords from a safer device and keep the new credentials off a controlled device."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6f15b9f910699a6c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6f15b9f910699a6c",
+      "findings": [
+        {
+          "text": "Step 3. nnedvplan advises avoiding account access on any device suspected of being monitored. Both languages limit this warning to devices the person controls. Include suspected monitoring, since signing in again could expose the new credentials.",
+          "resolution": "The warning now includes any device suspected of monitoring, even if control is not confirmed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2c94b8fb3a1688d9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2c94b8fb3a1688d9",
+      "findings": [
+        {
+          "text": "Step 3. Both languages prohibit signing in again but leave open using an existing session on a monitored device. nnedvplan advises avoiding all access to the updated accounts from that device, since continued use could expose private activity. State that restriction in both languages.",
+          "resolution": "Avoid all use of the affected accounts on a suspected monitored device, including an existing session."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc7c78e9d0264047",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc7c78e9d0264047",
+      "findings": []
+    }
+  ],
+  "content": "dc7c78e9d0264047",
   "decision": null
 }

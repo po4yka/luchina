@@ -1,5 +1,5 @@
 {
-  "content": "b53598a1bde43d45",
+  "content": "5047764c0339d7af",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -2980,6 +2980,90 @@
           "resolution": "No change. The step says that the law starts from this view. It gives a rule on proof and no permission."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b53598a1bde43d45",
+      "findings": [
+        {
+          "text": "Step 2. DE regional text (EN and RU) omits the limit on force. Source 'de' (Section 32(2)) covers only defence that is required ('erforderlich') to avert the present unlawful attack. The card names only the type of attack, and unlike most other regional variants it does not say that limits apply. State that the force must be necessary to avert the attack.",
+          "resolution": "The German regional text requires a necessary response to the present unlawful attack."
+        },
+        {
+          "text": "Step 2. FR regional text (EN and RU) omits a mandatory condition. Source 'fr' says all five conditions must be met, including that the attack is unjustified, and it lists punching a police officer during an arrest as not self-defence. The card gives only necessary, immediate and proportionate, so a reader could think that force against a justified act qualifies. Add that the attack must be unjustified.",
+          "resolution": "The French text now requires an unjustified attack and distinguishes the stricter property limits."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b53598a1bde43d45",
+      "findings": [
+        {
+          "text": "Step 2. The German regional text identifies a present unlawful attack but does not explicitly require the defensive action to be necessary to avert it. Restore this condition from de Section 32 in both languages.",
+          "resolution": "The German regional text requires a necessary response to the present unlawful attack."
+        },
+        {
+          "text": "Step 2. The French regional text omits the mandatory condition that the attack be unjustified. Restore this condition in both languages. The fr excerpt expressly lists it among the cumulative requirements.",
+          "resolution": "The French text now requires an unjustified attack and distinguishes the stricter property limits."
+        },
+        {
+          "text": "Step 2. The French regional text says only that property has different rules. State the critical limit from fr that defence of property alone can never justify intentional killing and must be strictly proportionate.",
+          "resolution": "The French text now requires an unjustified attack and distinguishes the stricter property limits."
+        },
+        {
+          "text": "Step 2. The UK regional text omits the condition that a crime be taking place inside the home. Restore this condition from gb so that the presence of an intruder alone is not presented as sufficient grounds for force.",
+          "resolution": "The British regional example now includes the crime in the home."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "78c38c32de89d0bf",
+      "findings": [
+        {
+          "text": "Step 2. The GB regional text gives a crime inside your home as the only situation where reasonable force is allowed, so UK readers may conclude there is no right to self-defence elsewhere. Source met says you are entitled to defend yourself using reasonable force in a violent situation, with no home condition; source gb covers only intruders. State the general entitlement, or say explicitly that the home rule is only one case, in both EN and RU.",
+          "resolution": "The UK home situation is explicitly an example. It does not exclude other circumstances."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "78c38c32de89d0bf",
+      "findings": [
+        {
+          "text": "Step 2. The French regional text omits the strict proportionality requirement for defence of property. Both languages mention only the prohibition on intentional killing, which could imply that any lesser force is permissible. Restore the condition from fr.",
+          "resolution": "Added strict proportionality for property in France."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5047764c0339d7af",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5047764c0339d7af",
+      "findings": []
     }
   ],
   "decision": null

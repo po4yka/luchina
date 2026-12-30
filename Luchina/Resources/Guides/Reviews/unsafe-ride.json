@@ -1,5 +1,52 @@
 {
-  "checks": [],
-  "content": "54da2eafa76b4e7c",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54da2eafa76b4e7c",
+      "findings": [
+        {
+          "text": "Step 2. EN and RU: the scope covers a driver who has already ignored a request to stop, but this step only says to ask the driver to stop and gives no action if the driver refuses. Step 1 limits the emergency call to 'immediate danger', while source avon ('Travelling by taxi') says to call 999 if the crime is still happening or somebody is at risk of harm. State that a refusal to stop or let the passenger out is a reason to call the emergency services when it is safe.",
+          "resolution": "The stop request is conditional. A refusal is already an emergency in step one. Wait for a full stop in a busy, well-lit place."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54da2eafa76b4e7c",
+      "findings": [
+        {
+          "text": "Step 1. avon: The taxi guidance calls for an emergency response when a crime is still happening or somebody is at risk of harm. Both versions narrow this to immediate danger, potentially delaying a call during an ongoing crime.",
+          "resolution": "The first step now calls for emergency help during a crime, refusal to stop or immediate risk."
+        },
+        {
+          "text": "Step 2. travel: Both versions omit the requirement to choose a well-lit place as well as a populated one when asking to be let out.",
+          "resolution": "The stop request is conditional. A refusal is already an emergency in step one. Wait for a full stop in a busy, well-lit place."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d7fb9bacb76c2098",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d7fb9bacb76c2098",
+      "findings": []
+    }
+  ],
+  "content": "d7fb9bacb76c2098",
   "decision": null
 }

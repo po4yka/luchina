@@ -1,5 +1,73 @@
 {
-  "checks": [],
-  "content": "5d3ce115f5b14fc8",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5d3ce115f5b14fc8",
+      "findings": [
+        {
+          "text": "Step 2. Unsupported by the cited passages: neither [rainn] nor [nhsassault] 'Where to get help' says that you can change your mind at any time or that freezing or silence is not consent. [rainn] says only that consent must be given freely, without pressure, manipulation or threats. Cite a passage that states these points.",
+          "resolution": "Added the consent source and clarified that silence, freezing and compliance under pressure are not voluntary agreement."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5d3ce115f5b14fc8",
+      "findings": [
+        {
+          "text": "Step 1. The Russian scope omits pressure as an independent sign of coercion. Include pressure without explicit threats, guilt or a prior refusal, as described in rainn.",
+          "resolution": "Both descriptions now include pressure as a separate sign of coercion."
+        },
+        {
+          "text": "Step 3. Both versions omit the time-sensitive forensic precautions in nhsassault. If an assault may have occurred, advise avoiding immediate washing or changing clothes to preserve evidence, and clarify that reporting remains possible after washing.",
+          "resolution": "The instruction now includes time-sensitive medical help and evidence precautions after possible sexual assault."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "329f59a45ea2d97a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "329f59a45ea2d97a",
+      "findings": [
+        {
+          "text": "Step 2. rainn, consent: Both languages omit that saying yes under pressure, manipulation or threats is not consent. This can prevent someone who submitted to coercion from recognizing a possible assault and seeking care.",
+          "resolution": "Compliance under pressure is not consent."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f6d9a002c3106c6c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f6d9a002c3106c6c",
+      "findings": []
+    }
+  ],
+  "content": "f6d9a002c3106c6c",
   "decision": null
 }

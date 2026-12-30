@@ -1,5 +1,5 @@
 {
-  "content": "0fa67d158a8d8264",
+  "content": "1790b9db31291381",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -2549,6 +2549,102 @@
           "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0fa67d158a8d8264",
+      "findings": [
+        {
+          "text": "Step 12. The step warns that some iPhones can be located after shutdown and that changing settings can alert the person, but it does not say what to do with a carried phone when leaving. The cited canhotline source says to turn off location tracking and power off devices as soon as possible when leaving, until they are confirmed not to be tracked. That action is missing, and the warnings may discourage it. The after-shutdown claim cannot be verified from the find excerpt. Both languages are affected.",
+          "resolution": "Apple documents that supported phones can remain findable after shutdown. Added the specific Apple page and a safety plan for the phone."
+        },
+        {
+          "text": "Step 13. The card keeps only half of the cited dhsblue prohibition. The source says not to confront the suspected trafficker \"or alert a victim to your suspicions\", for the safety of both people. The card omits the second part, so a helper may approach the victim and increase the danger. Both languages are affected.",
+          "resolution": "The warning covers any suspected trafficker and includes the limits on direct contact, disclosure and rescue attempts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0fa67d158a8d8264",
+      "findings": [
+        {
+          "text": "Step 4. Russian reduces the privacy condition to being out of earshot, while English requires private contact. Restore the broader condition so visible messages or observed device use are also covered. nihistory and nnedvplan describe monitoring beyond overhearing a call.",
+          "resolution": "Privacy now covers the channel and a device the person cannot monitor, including earlier access."
+        },
+        {
+          "text": "Step 4. Both languages describe a device the employer cannot currently check, omitting past physical or remote access. nnedvplan advises choosing a device the monitoring person has never had access to, since a previously accessed device may remain monitored.",
+          "resolution": "Privacy now covers the channel and a device the person cannot monitor, including earlier access."
+        },
+        {
+          "text": "Step 10. Both languages omit the safety plan for children who are also in the trafficking situation. canhotline and hotlineplan specify teaching them whom to call, how to call, where to hide during violence and rehearsing the departure route with them.",
+          "resolution": "Added children to the departure plan, with a safe place and a way to get help."
+        },
+        {
+          "text": "Step 12. The supplied find excerpt does not establish that some iPhones remain locatable after shutdown. It covers location sharing and notifications. Verify the shutdown claim against the relevant passage before using it to guide departure decisions.",
+          "resolution": "Apple documents that supported phones can remain findable after shutdown. Added the specific Apple page and a safety plan for the phone."
+        },
+        {
+          "text": "Step 13. Both languages limit the confrontation warning to the employer and omit the warning against alerting a potential victim to suspicions. dhsblue prohibits directly confronting any suspected trafficker or alerting the victim, since either action can endanger them.",
+          "resolution": "The warning covers any suspected trafficker and includes the limits on direct contact, disclosure and rescue attempts."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "488b0d92c101963c",
+      "findings": [
+        {
+          "text": "Step 12. EN and RU: the step warns that some iPhones can be located when off and says to consult a support service before changing settings, but never says what to do with the phone at departure. Cited source canhotline (getting ready to leave a trafficker) says that when leaving, turn off location tracking and power off devices as soon as possible until you can make sure they are not being tracked. Without this, a person may leave carrying an active tracked phone. Add the action at the moment of leaving, keeping the warnings that earlier changes may alert the controller and that power-off may not stop location on some iPhones.",
+          "resolution": "Plan what to do with the phone, including leaving it behind. Consultation is optional. Any available phone can be used in an emergency when safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "488b0d92c101963c",
+      "findings": [
+        {
+          "text": "Step 10. canhotline and hotlineplan require a concrete safety plan for children during violence. Both languages reduce this to general planning and omit teaching children how to summon help, where to hide and that they are not responsible for protecting the adult.",
+          "resolution": "Added a safe place and asking for help without intervening to the plan for children."
+        },
+        {
+          "text": "Step 12. Both languages make consultation with a support service a prerequisite to changing settings or leaving a phone behind. nnedvplan calls for safety planning without requiring prior consultation, and canhotline advises prompt action against tracking when leaving. The added prerequisite could delay escape or prolong location exposure.",
+          "resolution": "Plan what to do with the phone, including leaving it behind. Consultation is optional. Any available phone can be used in an emergency when safe."
+        },
+        {
+          "text": "Step 13. dhsblue prohibits directly confronting a suspected trafficker. The Russian wording only prohibits entering into conflict, which could allow a deliberate but calm confrontation. Preserve the prohibition on direct confrontation.",
+          "resolution": "The Russian warning prohibits direct contact with suspected traffickers."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1790b9db31291381",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1790b9db31291381",
+      "findings": []
     }
   ],
   "decision": null

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bag.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "aid": {
       "title": "First Aid Guidelines",
@@ -43,6 +43,15 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cuts": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -61,8 +70,8 @@
   "steps": [
     {
       "text": {
-        "en": "Give up the things that the robber takes or demands. Do not argue, do not resist and do not use a weapon, because resistance can increase the violence. Your safety is more important than your things. If you can, remember what the robber looks like.",
-        "ru": "Отдайте вещи, которые отбирают или требуют. Не спорьте, не сопротивляйтесь и не используйте оружие: сопротивление может усилить насилие. Ваша безопасность важнее вещей. Если получится, запомните, как выглядит грабитель."
+        "en": "Give up the belongings the robber demands. Do not argue, resist or use a weapon. If safe, call out to attract help. Try to remember what the robber looks like without putting yourself at risk.",
+        "ru": "Отдайте вещи, которые требует грабитель. Не спорьте, не сопротивляйтесь и не применяйте оружие. Если безопасно, громко позовите на помощь. Постарайтесь запомнить внешность грабителя, не подвергая себя риску."
       },
       "support": [
         {
@@ -84,7 +93,7 @@
       ],
       "shortcuts": [
         {
-          "step": 5,
+          "step": 2,
           "label": {
             "en": "After the robbery",
             "ru": "После ограбления"
@@ -106,8 +115,8 @@
     },
     {
       "text": {
-        "en": "Get to safety and call the emergency services immediately. Give the location. Tell the operator about injuries, heavy bleeding and weapons before describing the robber.",
-        "ru": "Уйдите в безопасное место и сразу вызовите экстренные службы. Назовите место. Сообщите о травмах, сильном кровотечении и оружии до описания нападавшего."
+        "en": "Get to safety and call emergency services immediately. Give the location. Report injuries, heavy bleeding and weapons before describing the robber. Get medical care for injuries.",
+        "ru": "Уйдите в безопасное место и сразу вызовите экстренные службы. Назовите место. Сообщите о травмах, сильном кровотечении и оружии, затем опишите грабителя. При травмах обратитесь за медицинской помощью."
       },
       "support": [
         {
@@ -129,8 +138,8 @@
     },
     {
       "text": {
-        "en": "For severe external bleeding, get emergency help and apply firm direct pressure to the wound. If an object is embedded, press around it. Follow the dispatcher’s instructions.",
-        "ru": "При сильном наружном кровотечении вызовите экстренную помощь и сильно прижмите рану. Если в ней застрял предмет, давите вокруг него. Выполняйте указания диспетчера."
+        "en": "Help only when safe. Call an ambulance for an open chest wound or heavy bleeding. Do not cover an open chest wound. Press only on local bleeding there. If an object is stuck, press on either side, never on the object. Leave it in place. For other heavy bleeding, press firmly on the wound. If pressure fails to stop life-threatening bleeding from an arm or leg, use a tourniquet if trained or directed. Only a healthcare professional may release it. Follow the dispatcher.",
+        "ru": "Помогайте, только если это безопасно. При открытой ране груди или сильном кровотечении вызовите скорую. Открытую рану груди не закрывайте. Прижимайте только отдельный кровоточащий участок. Если в ране застрял предмет, давите по обе стороны от него, не на сам предмет. Не извлекайте его. При другом сильном кровотечении крепко прижмите рану. Если давление не останавливает опасное для жизни кровотечение из руки или ноги, используйте жгут, если обучены или по указанию диспетчера. Ослабить его может только медработник. Следуйте указаниям диспетчера."
       },
       "support": [
         {
@@ -140,11 +149,18 @@
         {
           "source": "aid",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "cuts",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "aid",
+          "passage": "Open chest wounds"
         }
       ],
       "links": [
-        "severe-bleeding",
-        "after-assault"
+        "severe-bleeding"
       ]
     },
     {

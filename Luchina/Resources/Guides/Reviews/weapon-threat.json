@@ -1,5 +1,68 @@
 {
-  "checks": [],
-  "content": "41fa84280be3aa49",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "41fa84280be3aa49",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "41fa84280be3aa49",
+      "findings": [
+        {
+          "text": "Step 2. run: Both languages omit the instruction to leave belongings behind and avoid stopping to film. Retrieving possessions or recording the attack can delay escape.",
+          "resolution": "The armed attack instructions now cover safe escape, leaving belongings, no filming and solid cover if escape is unsafe."
+        },
+        {
+          "text": "Step 2. run: Hiding and keeping quiet alone omit the distinction between concealment and protective cover. Seek protective cover, lock and barricade doors where possible, and move away from entrances.",
+          "resolution": "The armed attack instructions now cover safe escape, leaving belongings, no filming and solid cover if escape is unsafe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ec3e96daa818ee3d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ec3e96daa818ee3d",
+      "findings": [
+        {
+          "text": "Step 2. The Russian instruction «Если выхода нет» makes hiding conditional on there being no exit. Source run requires hiding whenever escape is unsafe, even if an exit exists. Use the absence of a safe escape route as the condition in both languages.",
+          "resolution": "Both texts require hiding when escape is unsafe, even if an exit exists."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fc2832c2ca8255be",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fc2832c2ca8255be",
+      "findings": []
+    }
+  ],
+  "content": "fc2832c2ca8255be",
   "decision": null
 }

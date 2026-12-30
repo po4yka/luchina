@@ -1,5 +1,5 @@
 {
-  "content": "1c7dfa26849b567d",
+  "content": "e032b5f8c421c540",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -271,6 +271,93 @@
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1c7dfa26849b567d",
+      "findings": [
+        {
+          "text": "Step 1. RU changes the condition for leaving: EN 'If you have a safe route' becomes 'Если путь свободен' (if the way is clear). The source requires a safe route and warns against putting yourself in greater danger by moving. Use 'Если есть безопасный путь'. Source: run.",
+          "resolution": "Both versions now require a safe route before leaving."
+        },
+        {
+          "text": "Step 2. EN and RU make shouting conditional on it being safe. Both cited sources for a direct attack give shouting as the default: shout as loudly as you can, or scream loudly and keep it up. The quiet instruction in run applies to hiding, which the card already covers separately. The added condition may delay a call for help. Sources: avon, lmpd.",
+          "resolution": "Ask for help in a direct attack. Keep quiet when hiding to avoid revealing the hiding place."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1c7dfa26849b567d",
+      "findings": [
+        {
+          "text": "Step 1. run: The special escape-or-hide instruction is limited to shooting or an attack on a crowd. The source also covers weapons attacks against individuals. Apply the instruction to those attacks so users do not default to moving toward other people.",
+          "resolution": "The armed attack instructions now cover safe escape, leaving belongings, no filming and solid cover if escape is unsafe."
+        },
+        {
+          "text": "Step 1. run: Hiding out of sight alone does not provide protection from gunfire or a weapon. Direct users to seek protective cover, avoid becoming trapped, and lock or barricade doors and move away from entrances where possible.",
+          "resolution": "The armed attack instructions now cover safe escape, leaving belongings, no filming and solid cover if escape is unsafe."
+        },
+        {
+          "text": "Step 1. run: Both languages omit the instruction to leave possessions behind and avoid stopping to record the attack. Make clear that retrieving belongings or filming must not delay escape.",
+          "resolution": "The armed attack instructions now cover safe escape, leaving belongings, no filming and solid cover if escape is unsafe."
+        },
+        {
+          "text": "Step 1. run, avon: Russian makes a clear route sufficient for the initial instruction to leave. Require a safe route, as in English, because moving can increase exposure to danger.",
+          "resolution": "The armed attack instructions now cover safe escape, leaving belongings, no filming and solid cover if escape is unsafe."
+        },
+        {
+          "text": "Step 7. nhsassault: The instruction to obtain medical help omits the time-sensitive forensic decision. If the victim may want an investigation, advise prompt forensic examination and avoiding washing or changing clothes immediately, while making clear that washing does not prevent reporting.",
+          "resolution": "The instruction now includes time-sensitive medical help and evidence precautions after possible sexual assault."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d0dd677d469b193b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d0dd677d469b193b",
+      "findings": [
+        {
+          "text": "Step 1. Both languages advise hiding and barricading the door without the accompanying instruction to identify available exits and avoid becoming trapped. Preserve that condition when choosing cover (run).",
+          "resolution": "Added the exit check before locking or barricading."
+        },
+        {
+          "text": "Step 6. The unconditional instruction to call emergency services once safe can imply that reporting a sexual assault is required even after immediate danger has ended. Distinguish emergency assistance from the survivor's choice to report the assault, so reporting does not appear necessary to receive care (nhsassault).",
+          "resolution": "Separated the emergency call for danger or injury from optional reporting and access to care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e032b5f8c421c540",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e032b5f8c421c540",
+      "findings": []
     }
   ],
   "decision": null

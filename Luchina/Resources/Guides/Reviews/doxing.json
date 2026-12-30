@@ -1,5 +1,48 @@
 {
-  "checks": [],
-  "content": "a0551857e7f9de68",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a0551857e7f9de68",
+      "findings": [
+        {
+          "text": "Step 1. EN 'get to safety' and RU 'укройтесь' (take cover) can lead to different actions: a RU reader may shelter at the exposed address while someone is on the way there. [stalk] advises heading for a place of safety if followed. Use 'уйдите в безопасное место', as in the stolen-phone card, or state when to stay inside.",
+          "resolution": "Both languages now identify the same danger and direct the reader to safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a0551857e7f9de68",
+      "findings": [
+        {
+          "text": "Step 1. The Russian emergency trigger describes someone approaching with threats, whereas English covers someone coming to cause harm even without an expressed threat. Align the Russian trigger with the English one. The supplied dox excerpt cannot establish a separate source threshold.",
+          "resolution": "Both languages now identify the same danger and direct the reader to safety."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0ef14729cbcbcefa",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0ef14729cbcbcefa",
+      "findings": []
+    }
+  ],
+  "content": "0ef14729cbcbcefa",
   "decision": null
 }

@@ -1,5 +1,5 @@
 {
-  "content": "8d224b3ed54072b8",
+  "content": "0ae5d6d0526e38ef",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -760,6 +760,114 @@
           "resolution": "No change. For a page without a printed date, the field contains the date of the check."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8d224b3ed54072b8",
+      "findings": [
+        {
+          "text": "Step 1. The shortcut \"After the robbery\" opens step 5 (write down details). It skips step 2 (do not chase), step 3 (get to safety and call immediately) and step 4 (severe bleeding). longbeach says to call the police immediately after a robbery; toronto says to call immediately, find safety and seek medical attention if injured. Point the shortcut to step 2 or 3.",
+          "resolution": "The shortcut now starts just after the demand. It retains the warning against pursuit and the call and care steps."
+        },
+        {
+          "text": "Step 4. \"If an object is embedded, press around it\" is not supported by the cited aid passage, which says only to apply firm direct pressure to any bleeding site. Cite a source that covers embedded objects.",
+          "resolution": "Added NHS guidance on objects in a wound. Leave the object in place and press on either side."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8d224b3ed54072b8",
+      "findings": [
+        {
+          "text": "Step 1. The 'After the robbery' shortcut jumps to note-taking in step 5, bypassing the immediate emergency call and bleeding response in steps 3–4. Route it to step 3 to preserve the priorities in longbeach, toronto and aid.",
+          "resolution": "The shortcut now starts just after the demand. It retains the warning against pursuit and the call and care steps."
+        },
+        {
+          "text": "Step 1. Both languages omit the toronto instruction to make noise or shout to attract witnesses and deter the robber. The card gives no instruction to alert nearby people during the robbery.",
+          "resolution": "The guide now includes attracting attention when safe, without resisting a robbery."
+        },
+        {
+          "text": "Step 3. Both languages omit the toronto instruction to seek medical attention if injured. Reporting injuries to the operator and treating severe bleeding do not cover the decision to obtain care for other injuries.",
+          "resolution": "The step after escape asks for help for injuries and reports heavy bleeding."
+        },
+        {
+          "text": "Step 4. Both languages stop at direct pressure without stating when to escalate. aid requires a tourniquet as soon as possible for life-threatening limb bleeding that direct pressure does not control. State that trigger or explicitly direct users to the linked bleeding instructions if pressure fails.",
+          "resolution": "The robbery step covers persistent life-threatening limb bleeding. The assault guide links to the complete bleeding procedure from step one."
+        },
+        {
+          "text": "Step 4. The instruction to press around an embedded object is not supported by the supplied aid or toronto excerpts. Verify this exception against a passage that specifically addresses embedded objects before presenting it as sourced treatment.",
+          "resolution": "Added NHS guidance on objects in a wound. Leave the object in place and press on either side."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "be3206588aa1dfa4",
+      "findings": [
+        {
+          "text": "Step 4. EN and RU: same error as armed-attack step 8. 'For other heavy bleeding, press firmly' implies no pressure on a bleeding open chest wound, but source aid (Open chest wounds) says to leave it uncovered and, if necessary, control localised bleeding with direct pressure. Remove the implied exclusion.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "be3206588aa1dfa4",
+      "findings": [
+        {
+          "text": "Step 1. toronto explicitly instructs robbery victims to make noise or shout to attract witnesses and deter the robber. Both languages omit this action entirely.",
+          "resolution": "The opening includes attracting help when safe without resisting."
+        },
+        {
+          "text": "Step 4. aid requires emergency assistance for an open chest wound regardless of bleeding severity. Both languages explicitly request an ambulance only for heavy bleeding, despite the general emergency call in step 3.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        },
+        {
+          "text": "Step 4. aid permits direct pressure for localised bleeding from an open chest wound without covering the opening. Both languages restrict pressure to other wounds, potentially leaving serious local bleeding untreated.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        },
+        {
+          "text": "Step 4. cuts requires checking for embedded objects before applying direct pressure. Both languages give the pressure instruction before the exception. Check first and explicitly prohibit pressing on the object.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        },
+        {
+          "text": "Step 4. aid limits equipment use to trained rescuers or those directed by emergency services. Both languages make tourniquet availability alone sufficient once pressure fails. Preserve the training or dispatcher-direction condition.",
+          "resolution": "Use a tourniquet only if trained or directed. Only a healthcare professional may release it."
+        },
+        {
+          "text": "Step 4. aid explicitly prohibits releasing an applied tourniquet except by a healthcare professional. Both languages instruct readers to apply one without this safety-critical restriction.",
+          "resolution": "Use a tourniquet only if trained or directed. Only a healthcare professional may release it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0ae5d6d0526e38ef",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0ae5d6d0526e38ef",
+      "findings": []
     }
   ],
   "decision": null

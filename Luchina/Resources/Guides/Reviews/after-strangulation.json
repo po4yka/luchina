@@ -1,5 +1,5 @@
 {
-  "content": "c401a3ea78881d57",
+  "content": "a1f8c4e4f566b5e2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -1470,6 +1470,93 @@
           "resolution": "No change in this guide. The text belongs to the interface of all guides."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c401a3ea78881d57",
+      "findings": [
+        {
+          "text": "Step 3. The same signs lead to different actions. Step 1 says to call emergency services for loss of consciousness and weakness, but step 3 says to go to a hospital for them. Breathing difficulty (call, steps 1 and 2) also overlaps with 'breathing changed' (go to hospital, step 3). The user cannot tell whether to call or travel.",
+          "resolution": "The emergency and symptom steps now direct the same recent loss of consciousness, breathing, speech and weakness signs to emergency services."
+        },
+        {
+          "text": "Step 9. The step 1 shortcut 'Helping an unresponsive person' leads here, but this step covers only a person who breathes normally. It says to watch breathing but not to start CPR if breathing becomes abnormal or stops, as 'abls' requires for an unresponsive person who is not breathing normally.",
+          "resolution": "The helper path now starts with the call, checks breathing, ties CPR to no response and abnormal breathing, and cites the airway and neck guidance."
+        },
+        {
+          "text": "Step 9. The cited 'aid' passage covers bleeding control and does not support the airway and neck-movement instructions. The visible 'aid' recovery position text says not to move a person into the recovery position in cases of trauma; the step does not state this limit.",
+          "resolution": "The helper path now starts with the call, checks breathing, ties CPR to no response and abnormal breathing, and cites the airway and neck guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c401a3ea78881d57",
+      "findings": [
+        {
+          "text": "Step 1. The final CPR sentence in both languages gives abnormal or absent breathing as the condition without explicitly retaining unresponsiveness. Tie both conditions together and cover uncertainty about cardiac arrest as directed by abls.",
+          "resolution": "The helper path now starts with the call, checks breathing, ties CPR to no response and abnormal breathing, and cites the airway and neck guidance."
+        },
+        {
+          "text": "Step 3. The instruction to go to hospital for weakness overlaps with the emergency-call instructions in steps 1 and 2. Explicitly retain immediate emergency calling for arm weakness or other stroke signs so users do not choose ordinary transport instead (ifas, rcuk).",
+          "resolution": "The emergency and symptom steps now direct the same recent loss of consciousness, breathing, speech and weakness signs to emergency services."
+        },
+        {
+          "text": "Step 9. The shortcut leads directly to instructions that assume a dispatcher is already involved. Explicitly instruct the helper to call emergency services immediately for an unresponsive person, even when breathing is normal, and to start CPR if breathing becomes abnormal (abls).",
+          "resolution": "The helper path now starts with the call, checks breathing, ties CPR to no response and abnormal breathing, and cites the airway and neck guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "872cb148501e7ee0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "872cb148501e7ee0",
+      "findings": [
+        {
+          "text": "Step 3. The scope includes incidents weeks or longer ago, but both languages direct users to call emergency services for any loss of consciousness without distinguishing a remote, resolved episode from an acute event. glos calls for urgent care after any loss of consciousness, while ifas distinguishes emergencies from later concerns. Clarify the timing and emergency threshold.",
+          "resolution": "Separated recent loss of consciousness from a remote history. Pregnancy warrants urgent assessment without specifying a hospital as the only option."
+        },
+        {
+          "text": "Step 3. Both languages require immediate hospital attendance for pregnancy alone. medsac lists a doctor, urgent medical centre, hospital or ambulance as alternatives. Preserve the need for prompt assessment without making hospital attendance mandatory solely because of pregnancy.",
+          "resolution": "Separated recent loss of consciousness from a remote history. Pregnancy warrants urgent assessment without specifying a hospital as the only option."
+        },
+        {
+          "text": "Step 9. The helper shortcut gives hands-on instructions without first checking whether it is safe to approach. abls explicitly requires that check, which matters when the attacker may still be present.",
+          "resolution": "Only approach when safe. The emergency call can start before approaching."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a1f8c4e4f566b5e2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a1f8c4e4f566b5e2",
+      "findings": []
     }
   ],
   "decision": null

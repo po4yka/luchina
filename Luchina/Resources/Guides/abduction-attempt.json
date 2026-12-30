@@ -15,18 +15,9 @@
     "ru": "Вас против воли пытаются куда-то увести или посадить в машину."
   },
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "values": {},
   "sources": {
-    "fcdo": {
-      "title": "Kidnappings or hostages abroad",
-      "publisher": "UK Foreign, Commonwealth & Development Office",
-      "url": "https://www.gov.uk/guidance/kidnappings-or-hostages-abroad",
-      "region": "GB",
-      "published": "2024-05-20",
-      "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "met": {
       "title": "Tips for dealing with a violent situation",
       "publisher": "Metropolitan Police",
@@ -45,15 +36,6 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "osac": {
-      "title": "Security Awareness Overseas: An Overview",
-      "publisher": "US Department of State, Overseas Security Advisory Council",
-      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-S-PURL-LPS35931/pdf/GOVPUB-S-PURL-LPS35931.pdf",
-      "region": "US",
-      "published": "1994-11-01",
-      "checked": "2026-12-27",
-      "license": "US public domain"
-    },
     "run": {
       "title": "Run Hide Tell",
       "publisher": "ProtectUK",
@@ -62,13 +44,31 @@
       "published": "2026-05-21",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "avon": {
+      "title": "Staying safe in public places",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "stanford": {
+      "title": "Hostage Situation",
+      "publisher": "Stanford University",
+      "url": "https://cardinalready.stanford.edu/emergency/hostage-situation",
+      "region": "US",
+      "published": "2026-12-18",
+      "checked": "2026-12-28",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "steps": [
     {
       "text": {
-        "en": "If you can get away safely, go towards people or into an open shop. If safe, shout that you are being taken against your will and ask someone to call the police.",
-        "ru": "Если можете безопасно уйти, двигайтесь к людям или в открытый магазин. Если безопасно, крикните, что вас уводят силой, и попросите вызвать полицию."
+        "en": "If you can get away safely, go towards people or an open shop. If you can, shout loudly that you are being taken by force and ask someone to call the police.",
+        "ru": "Если можете безопасно уйти, двигайтесь к людям или в открытый магазин. Если можете, громко крикните, что вас уводят силой, и попросите вызвать полицию."
       },
       "support": [
         {
@@ -78,6 +78,10 @@
         {
           "source": "ncmec",
           "passage": "KidSmartz safety rules"
+        },
+        {
+          "source": "avon",
+          "passage": "On foot"
         }
       ],
       "links": [
@@ -105,17 +109,13 @@
     },
     {
       "text": {
-        "en": "If you are already held, avoid sudden movements and arguments. Do not risk injury to collect details or use the phone.",
-        "ru": "Если вас уже удерживают, избегайте резких движений и споров. Не рискуйте ради сбора сведений или звонка."
+        "en": "If already held hostage, stay calm, speak politely and avoid arguments and sudden movements. Do not attempt an escape unless you have a clear chance of safety.",
+        "ru": "Если вас уже взяли в заложники, сохраняйте спокойствие, говорите вежливо, не спорьте и не делайте резких движений. Не пытайтесь бежать, если нет явной возможности сделать это безопасно."
       },
       "support": [
         {
-          "source": "fcdo",
-          "passage": "What the FCDO can do"
-        },
-        {
-          "source": "osac",
-          "passage": "Avoidance of Capture or Escape"
+          "source": "stanford",
+          "passage": "If you are taken hostage"
         }
       ],
       "links": [

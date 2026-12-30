@@ -1,5 +1,94 @@
 {
-  "checks": [],
-  "content": "dd4a6612a3c88c69",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dd4a6612a3c88c69",
+      "findings": [
+        {
+          "text": "Step 3. Weakened timing: [child] says concerns must be reported 'immediately', but EN says 'promptly' and the card urgency is 'soon'. RU 'Без промедления' (without delay) is stronger than EN. Use 'immediately' in EN and align the urgency.",
+          "resolution": "The disclosure is now urgent. Report immediately and seek emergency help if the child is in danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dd4a6612a3c88c69",
+      "findings": [
+        {
+          "text": "Step 3. The English instruction to report promptly and the card's 'soon' urgency can imply that reporting may wait. child requires immediate reporting to the designated safeguarding lead in settings with one, with an alternative reporting route if that person is implicated. Preserve this immediate escalation and exception.",
+          "resolution": "The disclosure is now urgent. Report immediately and seek emergency help if the child is in danger."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbe8f67b50a9d797",
+      "findings": [
+        {
+          "text": "Step 3. Language mismatch. If the safeguarding lead is involved, EN says to go to another responsible person or 'the authorities', but RU says another responsible person or only the police ('в полицию'). Source 'child' names another senior manager or children's social services. RU should include child protection services here.",
+          "resolution": "Both versions give the external reporting route. Follow the organisation’s safeguarding procedure and bypass an implicated lead. Do not contact the suspect or investigate."
+        },
+        {
+          "text": "Step 4. Language mismatch. EN says to keep the note private, but RU 'В безопасном месте запишите' only says to be in a safe place when writing it. RU loses the instruction to store the note securely, which source 'child' requires ('stored securely and shared only with those who need to know'). RU should say to keep the note where others cannot access it.",
+          "resolution": "Record the exact words promptly and keep the record private in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbe8f67b50a9d797",
+      "findings": [
+        {
+          "text": "Step 3. child, disclosure: The card's 'soon' urgency conflicts with the requirement to report disclosures immediately. Set the urgency to immediate so the guide does not suggest reporting can wait.",
+          "resolution": "Changed the urgency and urgent index together."
+        },
+        {
+          "text": "Step 3. child, disclosure: Both languages instruct readers to alert the safeguarding lead before stating the exception for an implicated lead. Make the exception explicit before that instruction and direct readers to bypass the implicated person without alerting them.",
+          "resolution": "Both versions give the external reporting route. Follow the organisation’s safeguarding procedure and bypass an implicated lead. Do not contact the suspect or investigate."
+        },
+        {
+          "text": "Step 3. child, disclosure: Avoiding confrontation does not rule out independently investigating the allegation or contacting the suspected abuser to ask questions. Explicitly prohibit investigating and alerting the suspect, as this can endanger children and obstruct safeguarding enquiries.",
+          "resolution": "Both versions give the external reporting route. Follow the organisation’s safeguarding procedure and bypass an implicated lead. Do not contact the suspect or investigate."
+        },
+        {
+          "text": "Step 3. child, disclosure: Both languages require immediate external reporting in addition to notifying the safeguarding lead in every organisational case. The excerpts specify immediate referral to the lead, who handles statutory referral as appropriate, with a separate route if implicated. Distinguish these routes from emergency calls.",
+          "resolution": "Both versions give the external reporting route. Follow the organisation’s safeguarding procedure and bypass an implicated lead. Do not contact the suspect or investigate."
+        },
+        {
+          "text": "Step 4. child, disclosure: Both languages omit the instruction to record the child's exact words as soon as possible while recollection is fresh. The Russian instruction also describes where to write the note without explicitly requiring secure storage.",
+          "resolution": "Record the exact words promptly and keep the record private in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1a51579002571961",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1a51579002571961",
+      "findings": []
+    }
+  ],
+  "content": "1a51579002571961",
   "decision": null
 }

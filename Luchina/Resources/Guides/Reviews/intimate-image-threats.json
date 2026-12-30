@@ -1,5 +1,5 @@
 {
-  "content": "c742bafb3367907c",
+  "content": "7d1229911e851f4b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -449,6 +449,110 @@
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c742bafb3367907c",
+      "findings": [
+        {
+          "text": "Step 1. The EN shortcut labels say only 'at the time', which can be read as the time of the threat. RU says 'На момент съёмки' (when the image was made). An adult whose image was made before age 18 could be sent to step 7 (StopNCII) instead of step 8 (Take It Down). 'stop' and 'take' both use age in the image.",
+          "resolution": "Both age labels refer to when the image was made."
+        },
+        {
+          "text": "Step 4. Both languages omit the instruction in 'nca' to avoid deleting possible evidence: messages, images, offender profile details and bank account details. The card only says to record some details, then to block the person, so a frightened user may delete the chat or account.",
+          "resolution": "Keep existing messages, profile and payment details when safe. The protection against copying images of minors still applies."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c742bafb3367907c",
+      "findings": [
+        {
+          "text": "Step 1. The age shortcuts bypass the immediate-danger and self-harm instructions in step 2. Put emergency escalation before these shortcuts in both languages (nca, scot).",
+          "resolution": "Emergency action now precedes the shortcuts. A safer device is a precaution when available."
+        },
+        {
+          "text": "Step 2. Both versions require finding a safer device before seeking help, which could delay emergency assistance. Prioritize immediate danger and self-harm risk. nnedvplan recommends trying another device, while nca calls for immediate action when harm is imminent.",
+          "resolution": "Emergency action now precedes the shortcuts. A safer device is a precaution when available."
+        },
+        {
+          "text": "Step 4. Both versions omit the instruction to avoid deleting existing evidence, including messages, offender profiles and payment details. Recording selected facts alone can leave evidence unprotected before blocking (nca, scot).",
+          "resolution": "Keep existing messages, profile and payment details when safe. The protection against copying images of minors still applies."
+        },
+        {
+          "text": "Step 7. Both versions and the step 1 shortcut include people exactly 18 at capture. The supplied stop eligibility excerpt says over 18, while take covers under 18. Resolve eligibility at exactly 18 before directing those users to StopNCII.",
+          "resolution": "The age branch does not guarantee eligibility. It directs the reader to check the service conditions."
+        },
+        {
+          "text": "Step 8. Both versions imply that any device already containing the file is suitable. take specifies the original capture device and directs users without access to it to the CyberTipline. Restore that restriction and alternative.",
+          "resolution": "Only use the original device. Added CyberTipline for threats, published images and loss of access to that device."
+        },
+        {
+          "text": "Step 8. Both versions omit the CyberTipline report for threats involving images taken before age 18. take specifically recommends reporting such threats even after submitting a hash.",
+          "resolution": "Only use the original device. Added CyberTipline for threats, published images and loss of access to that device."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "aa506159400eee60",
+      "findings": [
+        {
+          "text": "Step 7. Unsafe sequence via shortcut (EN and RU): the step 1 age shortcut jumps straight here, past evidence saving in step 4, and the step tells the user to ask the site to remove the material. nnedvplan ('Report the incidents') says reporting may remove content completely, so it should be documented first. Make the step or the shortcut require saving links, times and account details before the removal request.",
+          "resolution": "Preserve safe non-image evidence before the age shortcuts. Do not copy images of minors."
+        },
+        {
+          "text": "Step 8. Condition narrowed (EN and RU): the card scope covers images already shown, but the under-18 branch only says to report 'threats'. take says to report an already posted image to CyberTipline for help getting it taken down, and nca ('Under 18 Victims') says to report any images that have been shared. Cover both threats and already shared images.",
+          "resolution": "The younger age branch now includes published images as well as threats."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "aa506159400eee60",
+      "findings": [
+        {
+          "text": "Step 1. Both age shortcuts bypass the evidence-preservation warning and lead directly to reporting or removal. nnedvplan warns that reporting can permanently remove evidence. Preserve safe documentation before platform reports on both routes.",
+          "resolution": "Preserve safe non-image evidence before the age shortcuts. Do not copy images of minors."
+        },
+        {
+          "text": "Step 5. The instruction to block immediately in all other cases excludes remote abusers or stalkers who may escalate when they lose access. nnedvplan makes the risk of retaliation relevant even without physical proximity. Apply the safety-planning exception whenever cutting contact could increase danger.",
+          "resolution": "Plan before blocking when a change could escalate danger, even remotely."
+        },
+        {
+          "text": "Step 8. Both languages direct users to report threats but omit reporting images already posted when there is no ongoing threat. take and nca explicitly recommend reporting shared material. Make that route clear even when the original file is unavailable.",
+          "resolution": "The younger age branch now includes published images as well as threats."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7d1229911e851f4b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7d1229911e851f4b",
+      "findings": []
     }
   ],
   "decision": null

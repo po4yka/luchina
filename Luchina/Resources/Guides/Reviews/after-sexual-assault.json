@@ -1,5 +1,5 @@
 {
-  "content": "42a8eac6b9e57d62",
+  "content": "f017190e140e05a1",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -492,6 +492,106 @@
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "42a8eac6b9e57d62",
+      "findings": [
+        {
+          "text": "Step 1. EN and RU tell a person who is 'still in danger' to call emergency services 'from safety'. This is contradictory and may delay the call if they cannot leave. nzassault makes reaching safety conditional ('If you are able to'), and spiking says to call when in immediate danger. Make moving to safety conditional, not a precondition for calling.",
+          "resolution": "The first step now covers danger even when escape is impossible. Both languages explicitly cover covert administration of alcohol or drugs."
+        },
+        {
+          "text": "Step 1. Language difference: EN says 'suspected spiking', but RU says 'при подозрении на отравление' (suspected poisoning). RU readers may not recognise that this covers a drug or alcohol secretly added to a drink, or an injection (nhsassault, spiking). Name covert drugging explicitly in RU.",
+          "resolution": "The first step now covers danger even when escape is impossible. Both languages explicitly cover covert administration of alcohol or drugs."
+        },
+        {
+          "text": "Step 8. 'More time has passed' (also the step 1 shortcut) gives no threshold, although the card has two: 72 hours for HIV medicine (hivgov) and 120 hours for emergency contraception (whoec). Someone between 72 and 120 hours may jump to step 8, which does not mention contraception, and miss treatment that is still possible. State which limits have passed or refer back to step 3. Applies to EN and RU.",
+          "resolution": "Changed the shortcut to a question about seeking help later. It is not tied to either of the two separate prevention windows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "42a8eac6b9e57d62",
+      "findings": [
+        {
+          "text": "Step 1. The Russian version replaces suspected spiking with suspected poisoning. Explicitly include suspected administration of alcohol or drugs without consent, even if the person does not suspect poisoning (nhsassault, spiking).",
+          "resolution": "The first step now covers danger even when escape is impossible. Both languages explicitly cover covert administration of alcohol or drugs."
+        },
+        {
+          "text": "Step 2. Both versions omit the prescribed PEP schedule. Specify that PEP must be taken every day for 28 days, even if the person feels well (hivgov).",
+          "resolution": "Added the prescribed daily course from HIV.gov as a sourced duration without calculating a dose."
+        },
+        {
+          "text": "Step 3. Both versions omit the instruction to repeat an emergency contraceptive pill dose if vomiting occurs within two hours of taking it (whoec).",
+          "resolution": "The guide now gives the WHO time window and directs the reader to a clinician or pharmacist for advice about a replacement."
+        },
+        {
+          "text": "Step 5. Both versions omit the need to seek immediate medical help again if swallowing or breathing difficulties, weakness or confusion worsen after neck compression, even after an initial medical assessment (ifas).",
+          "resolution": "Added urgent help for deterioration after neck pressure even after medical assessment."
+        },
+        {
+          "text": "Step 6. Both versions omit the particularly short evidence collection window for suspected spiking. Explain that some drugs leave the body in less than 12 hours and that testing should happen as soon as possible if the person wants an investigation (spiking).",
+          "resolution": "Added the short detection window and prompt testing without making it a cutoff for care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "acf8d27a4f0042be",
+      "findings": [
+        {
+          "text": "Step 1. EN and RU: the only action for ongoing danger is to call emergency services 'if safe to call', so a person who cannot safely call has no instruction. The first action in the cited passage is missing: get to a safe place if you are able to (nzassault, 'If it has just happened').",
+          "resolution": "Get to safety if possible. The emergency call does not depend on leaving first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "acf8d27a4f0042be",
+      "findings": [
+        {
+          "text": "Step 1. Both languages omit the first safety action in nzassault. Tell the person to get to a safe place if possible, especially when calling emergency services is unsafe.",
+          "resolution": "Get to safety if possible. The emergency call does not depend on leaving first."
+        },
+        {
+          "text": "Step 3. Both languages replace the explicit 2-hour vomiting threshold in whoec with 'soon'. Retain the 2-hour window so users know when to seek immediate advice about repeating the pill.",
+          "resolution": "The WHO time window is now a tested value. Medication advice goes to a clinician or pharmacist."
+        },
+        {
+          "text": "Step 5. Both languages omit the instruction in ifas not to drive for the first 24 hours after strangulation. This affects how the person should travel to obtain urgent care.",
+          "resolution": "Added the driving restriction with the duration and source from the neck pressure guide."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f017190e140e05a1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f017190e140e05a1",
+      "findings": []
     }
   ],
   "decision": null

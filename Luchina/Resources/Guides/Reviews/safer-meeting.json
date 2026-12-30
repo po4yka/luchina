@@ -1,5 +1,5 @@
 {
-  "content": "41bf6e9fd29bd4be",
+  "content": "9985622ae7fb9cd8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -441,6 +441,82 @@
           "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "41bf6e9fd29bd4be",
+      "findings": [
+        {
+          "text": "Step 5. For feeling unwell after a drink, the card says only to tell staff or a trusted person and open another card. spiking says to get medical help 'as soon as possible by calling 999 or 111', with companions or staff helping with access. The urgency and the direct call to emergency or medical services are missing in EN and RU.",
+          "resolution": "The date step now requests medical care immediately and gives emergency triggers without depending on a link."
+        },
+        {
+          "text": "Step 7. 'Do not send money in response to pressure' weakens the cited eps passage, which says 'Never under any circumstance send money for any reason' to an online contact in its romance scam advice. The step 1 shortcut sends users with a 'money request' here, so the wording implies that sending money is acceptable if they feel no pressure. Separate dating money requests (never send) from payment for a sale. Applies to EN and RU.",
+          "resolution": "The online dating warning now covers any request for money."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "41bf6e9fd29bd4be",
+      "findings": [
+        {
+          "text": "Step 5. Both versions present telling someone and opening another card as the actions for obtaining medical help. Explicitly direct an unwell person to call for medical help as soon as possible or ask someone to make the call for them (spiking).",
+          "resolution": "The date step now requests medical care immediately and gives emergency triggers without depending on a link."
+        },
+        {
+          "text": "Step 7. Both versions restrict the warning against sending money to situations involving pressure. For online romantic contacts, the source says never to send money for any reason, including an apparent emergency. Distinguish this rule from legitimate sale arrangements (eps).",
+          "resolution": "The online dating warning now covers any request for money."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1e605cecbec8d8ea",
+      "findings": [
+        {
+          "text": "Step 5. EN and RU: the possible-spiking advice omits the cited instruction not to leave the venue alone or with someone you do not know or trust (southwark, 'Keep them safe'). Step 6 then says to leave if something feels wrong, so an impaired person could leave alone or with the suspected offender.",
+          "resolution": "If spiking is possible, stay with someone trusted. The next step also warns against leaving alone."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1e605cecbec8d8ea",
+      "findings": [
+        {
+          "text": "Step 6. The unconditional instruction to leave in both languages can lead someone who suspects spiking to leave alone. Southwark (southwark) advises staying with someone trusted and avoiding departure alone or with an unfamiliar or untrusted person because symptoms can worsen quickly.",
+          "resolution": "If spiking is possible, stay with someone trusted. The next step also warns against leaving alone."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9985622ae7fb9cd8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9985622ae7fb9cd8",
+      "findings": []
     }
   ],
   "decision": null

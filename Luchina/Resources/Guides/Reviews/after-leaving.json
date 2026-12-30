@@ -1,5 +1,51 @@
 {
-  "checks": [],
-  "content": "5e14e4781372666f",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5e14e4781372666f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5e14e4781372666f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5e14e4781372666f",
+      "findings": [
+        {
+          "text": "Step 3. nnedvplan: Both languages mention planning but omit documenting evidence before changing the abuser's access to location information. Step 4 only addresses further threats. Make clear that existing evidence should be preserved safely before access changes that could destroy it or trigger escalation.",
+          "resolution": "Preserve evidence before changing access if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bd4e8a7fafdd4f6a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bd4e8a7fafdd4f6a",
+      "findings": []
+    }
+  ],
+  "content": "bd4e8a7fafdd4f6a",
   "decision": null
 }

@@ -7,7 +7,7 @@
   "discreet": true,
   "symbol": "photo.badge.exclamationmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "evidence": {
       "title": "Collecting evidence safely",
@@ -114,8 +114,8 @@
   "steps": [
     {
       "text": {
-        "en": "You are not to blame. Do not pay and do not send more photos or videos. If you pay, the threats can continue and the person will probably ask for more.",
-        "ru": "Вы не виноваты. Не платите и не отправляйте новые фото и видео. Если заплатить, угрозы могут продолжиться, и, скорее всего, у вас потребуют ещё."
+        "en": "In immediate danger or at risk of hurting yourself? Get emergency help now. You are not to blame. Do not pay or send more images. Use a safer device if monitored. Before reporting or blocking, keep messages, links and account details if safe. Never copy intimate images of minors.",
+        "ru": "При опасности или риске навредить себе срочно вызовите помощь. Вы не виноваты. Не платите и не отправляйте новые снимки. Если за устройством следят, используйте безопасное. До жалобы или блокировки по возможности безопасно сохраните сообщения, ссылки и данные профиля. Не копируйте интимные снимки несовершеннолетних."
       },
       "support": [
         {
@@ -125,20 +125,40 @@
         {
           "source": "scot",
           "passage": "What to do if someone tries to extort you"
+        },
+        {
+          "source": "scot",
+          "passage": "How to report sextortion"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
+        },
+        {
+          "source": "minor",
+          "passage": "What to avoid when collecting evidence of sexual images"
+        },
+        {
+          "source": "evidence",
+          "passage": "Collect evidence safely on a device the other person cannot monitor"
+        },
+        {
+          "source": "take",
+          "passage": "Age at capture and images not on your device"
         }
       ],
       "shortcuts": [
         {
           "step": 7,
           "label": {
-            "en": "At least {age} years old at the time",
+            "en": "At least {age} years old when the image was made",
             "ru": "На момент съёмки {age} лет или больше"
           }
         },
         {
           "step": 8,
           "label": {
-            "en": "Under {age} years old at the time",
+            "en": "Under {age} years old when the image was made",
             "ru": "На момент съёмки меньше {age} лет"
           }
         }
@@ -146,8 +166,8 @@
     },
     {
       "text": {
-        "en": "If the person can monitor your device, use a safer one before seeking help or saving anything. Tell someone you trust. If you are in immediate danger or may hurt yourself, seek emergency help now.",
-        "ru": "Если человек может следить за устройством, используйте более безопасное, прежде чем искать помощь или сохранять сведения. Расскажите тому, кому доверяете. При непосредственной опасности или риске навредить себе срочно вызовите помощь."
+        "en": "Tell someone you trust. If a person can monitor your device, use a safer one for support or evidence when possible. Do not delay emergency help.",
+        "ru": "Расскажите тому, кому доверяете. Если за устройством могут следить, по возможности ищите поддержку и сохраняйте сведения с другого, безопасного устройства. Не откладывайте вызов экстренной помощи."
       },
       "support": [
         {
@@ -189,8 +209,8 @@
     },
     {
       "text": {
-        "en": "If safe, record usernames, links, threats and times. Do not download, copy, screenshot or forward intimate images of anyone who may have been under {age} years old when the images were made.",
-        "ru": "Если безопасно, запишите имена аккаунтов, ссылки, угрозы и время. Не скачивайте, не копируйте, не пересылайте и не снимайте с экрана интимные изображения тех, кому на момент съёмки могло быть меньше {age} лет."
+        "en": "If safe, keep existing messages, profile and payment details. Note links and times. Do not download, copy, screenshot or forward intimate images of anyone who may have been under {age} years old when the images were made.",
+        "ru": "Если безопасно, не удаляйте сообщения, данные профиля и сведения о платежах. Запишите ссылки и время. Если на момент съёмки человеку могло быть меньше {age} лет, не скачивайте, не копируйте и не пересылайте интимные материалы, не делайте снимки экрана."
       },
       "support": [
         {
@@ -217,8 +237,8 @@
     },
     {
       "text": {
-        "en": "If this is a partner or a person who can come to you, first ask a helpline for victims of violence how to stop contact safely. In other cases, stop all contact now and block the person in each app. Do not negotiate.",
-        "ru": "Если это партнёр или тот, кто может к вам прийти, сначала спросите на линии помощи пострадавшим от насилия, как безопасно прекратить общение. В остальных случаях сразу прекратите общение и заблокируйте этого человека во всех приложениях. Не вступайте в переговоры."
+        "en": "If ending contact could increase danger, including from a distance, plan how to do it safely with a support service first. When safe, end contact and block the person in each app. Do not negotiate.",
+        "ru": "Если прекращение контакта может увеличить опасность, даже на расстоянии, сначала обсудите безопасный план со службой помощи. Когда безопасно, прекратите общение и заблокируйте человека в каждом приложении. Не вступайте в переговоры."
       },
       "support": [
         {
@@ -232,6 +252,10 @@
         {
           "source": "leaving",
           "passage": "What are some things to consider as I decide whether to leave?"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Technology safety planning"
         }
       ]
     },
@@ -253,8 +277,8 @@
     },
     {
       "text": {
-        "en": "If you were {age} years old or older in the image, ask the site to remove it. If you still have the file, StopNCII can create a digital fingerprint on your device for participating platforms. It cannot remove every copy.",
-        "ru": "Если в момент съёмки вам было {age} лет или больше, попросите сайт удалить материал. Если файл у вас есть, StopNCII может создать его цифровой отпечаток на устройстве для платформ-участниц. Сервис не может удалить все копии."
+        "en": "If you were {age} years old or older when the image was made, ask the site to remove it. If you have the file, check whether you qualify for StopNCII. It can create a digital fingerprint on your device for participating platforms. It cannot remove every copy.",
+        "ru": "Если на момент съёмки вам было {age} лет или больше, попросите сайт удалить материал. Если у вас есть файл, проверьте условия участия в StopNCII. Сервис может создать на устройстве цифровой отпечаток для платформ-участниц. Удалить все копии он не сможет."
       },
       "support": [
         {
@@ -277,8 +301,8 @@
     },
     {
       "text": {
-        "en": "Under {age} years old when it was made, even if you are an adult now? Report it to the site. Take It Down can help if the file is already on your device. Do not request or download it. If you are a child, tell a trusted adult.",
-        "ru": "В момент съёмки вам было меньше {age} лет, даже если сейчас вы взрослый? Сообщите сайту. Если файл уже на устройстве, может помочь Take It Down. Не просите прислать файл и не скачивайте его. Если вы ребёнок, расскажите взрослому, которому доверяете."
+        "en": "Under {age} years old when it was made? Report threats or posted images to CyberTipline and the site even if you are now an adult. If you are a child, tell a trusted adult. Use Take It Down only on the original device if the file is still there. Do not request, download or share it. If you lack the device, ask CyberTipline for help.",
+        "ru": "При съёмке вам было меньше {age} лет? Сообщите об угрозах или опубликованных материалах в CyberTipline и на сайт, даже если уже выросли. Если вы ребёнок, скажите взрослому, которому доверяете. Используйте Take It Down только на устройстве, где сняли материал, если файл ещё там. Не запрашивайте, не скачивайте и не пересылайте его. Нет доступа к устройству — обратитесь в CyberTipline."
       },
       "support": [
         {
@@ -292,6 +316,10 @@
         {
           "source": "take",
           "passage": "Age at capture and images not on your device"
+        },
+        {
+          "source": "take",
+          "passage": "Original device and reporting blackmail to CyberTipline"
         }
       ]
     },

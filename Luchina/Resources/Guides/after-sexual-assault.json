@@ -7,7 +7,7 @@
   "discreet": true,
   "symbol": "clock.badge.checkmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "hivgov": {
       "title": "Post-Exposure Prophylaxis",
@@ -85,6 +85,30 @@
       "unit": "hour",
       "source": "whoec",
       "quote": "as early as possible after unprotected intercourse, within 120 hours"
+    },
+    "course": {
+      "amount": 28,
+      "unit": "day",
+      "source": "hivgov",
+      "quote": "take it every day for 28 days"
+    },
+    "trace": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "spiking",
+      "quote": "Some drugs leave the body quite quickly – in less than 12 hours."
+    },
+    "drive": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "ifas",
+      "quote": "Do not drive for the first 24 hours."
+    },
+    "vomit": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "whoec",
+      "quote": "If vomiting occurs within 2 hours of taking a dose"
     }
   },
   "title": {
@@ -102,8 +126,8 @@
   "steps": [
     {
       "text": {
-        "en": "If still in danger or seriously injured, call emergency services from safety. Seek medical care now, especially after pressure on the neck or suspected spiking. You are not to blame.",
-        "ru": "При продолжающейся опасности или тяжёлой травме вызовите экстренную помощь из безопасного места. Обратитесь за медицинской помощью сейчас, особенно после сдавления шеи или при подозрении на отравление. Вы не виноваты."
+        "en": "Get to safety if possible. If in danger or seriously hurt, call emergency services now if safe to call. Seek medical care immediately, especially after neck pressure or if someone may have given you alcohol or drugs without your knowledge. You are not to blame.",
+        "ru": "По возможности уйдите в безопасное место. При опасности или тяжёлой травме сразу вызовите экстренную помощь, если звонить безопасно. Немедленно обратитесь к врачу, особенно если вам сдавили шею или могли незаметно дать алкоголь или другое вещество. Вы не виноваты."
       },
       "support": [
         {
@@ -149,8 +173,8 @@
         {
           "step": 8,
           "label": {
-            "en": "More time has passed",
-            "ru": "Если прошло больше времени"
+            "en": "Is it too late for care?",
+            "ru": "Не поздно ли обратиться за помощью?"
           }
         },
         {
@@ -164,8 +188,8 @@
     },
     {
       "text": {
-        "en": "Ask at once about medicine that helps to prevent HIV. If no clinic is open, go to a hospital. The medicine must start within {hiv} hours after the assault. The sooner it starts, the better. The doctor helps you to decide if you need it. Take the full course, also if you feel well.",
-        "ru": "Сразу спросите о лекарствах, которые помогают предотвратить ВИЧ. Если поликлиника закрыта, обратитесь в больницу. Приём лекарств нужно начать в течение {hiv} часов после насилия. Чем раньше, тем лучше. Врач поможет решить, нужны ли они вам. Пройдите весь курс, даже если чувствуете себя хорошо."
+        "en": "Ask immediately about medicine to prevent HIV. If no clinic is open, go to hospital. A clinician can assess if you need it. Start within {hiv} hours of exposure, the sooner the better. If prescribed, take it daily for {course} days even if you feel well.",
+        "ru": "Сразу спросите о профилактике ВИЧ. Если поликлиника закрыта, обратитесь в больницу. Врач оценит, нужна ли профилактика. Начать её надо в течение {hiv} часов после контакта, чем раньше, тем лучше. Если препараты назначили, принимайте их ежедневно {course} дней, даже при хорошем самочувствии."
       },
       "support": [
         {
@@ -184,8 +208,8 @@
     },
     {
       "text": {
-        "en": "If pregnancy is possible, ask about emergency contraception. Use it as early as possible, within {contraception} hours after the assault. Ask which method is suitable after an assault.",
-        "ru": "Если возможна беременность, спросите об экстренной контрацепции. Её применяют как можно раньше, в течение {contraception} часов после насилия. Спросите, какой метод подходит после насилия."
+        "en": "If pregnancy is possible, ask about emergency contraception. Use it as early as possible, within {contraception} hours after the assault. Ask which method is suitable after an assault. If you vomit within {vomit} hours of taking a pill, contact a clinician or pharmacist immediately about a replacement dose.",
+        "ru": "Если возможна беременность, спросите об экстренной контрацепции. Её применяют как можно раньше, в течение {contraception} часов после насилия. Спросите, какой метод подходит после насилия. Если в течение {vomit} часов после приёма таблетки вас вырвало, сразу уточните у врача или фармацевта, как повторить приём."
       },
       "support": [
         {
@@ -195,6 +219,10 @@
         {
           "source": "whoec",
           "passage": "Copper-bearing intrauterine devices: Medical eligibility criteria"
+        },
+        {
+          "source": "whoec",
+          "passage": "Side effects of emergency contraceptive pills"
         }
       ]
     },
@@ -220,8 +248,8 @@
     },
     {
       "text": {
-        "en": "Tell the clinician if you may have been given a drug or if someone squeezed your neck. Even without marks you need urgent care after neck pressure.",
-        "ru": "Сообщите врачу, если вам могли дать какое-то вещество или сдавили шею. После сдавления шеи срочная помощь нужна даже без следов."
+        "en": "Tell the clinician about suspected spiking or neck pressure. After neck pressure, seek urgent care even without marks. Do not drive for {drive} hours. Seek help immediately if symptoms appear or get worse, even after an examination. For breathing difficulty or signs of stroke, call an ambulance now.",
+        "ru": "Скажите врачу, если вам могли что-то подмешать или сдавили шею. После сдавления шеи срочно обратитесь к врачу даже без следов. Не садитесь за руль {drive} часа. Если симптомы появились или усилились, сразу обратитесь за помощью, даже после осмотра. При затруднении дыхания или признаках инсульта сразу вызовите скорую."
       },
       "support": [
         {
@@ -231,13 +259,21 @@
         {
           "source": "ifas",
           "passage": "Forensic medical examination"
+        },
+        {
+          "source": "ifas",
+          "passage": "When to seek help?"
+        },
+        {
+          "source": "ifas",
+          "passage": "In the first few days"
         }
       ]
     },
     {
       "text": {
-        "en": "If you may want an investigation, try not to wash or change your clothes. Keep the clothes and do not wash them. Ask for a forensic examination as soon as possible, also if some days have passed or if you have not decided about the police. If you already washed, you can still go to the police.",
-        "ru": "Если вы, возможно, захотите расследования, постарайтесь не мыться и не переодеваться. Одежду сохраните и не стирайте. Как можно скорее попросите о судебно-медицинском осмотре, даже если прошло несколько дней или вы ещё не решили, обращаться ли в полицию. Если вы уже помылись, обратиться в полицию всё равно можно."
+        "en": "If you may want an investigation, try not to wash or change your clothes. Keep the clothes and do not wash them. Ask for a forensic examination as soon as possible, also if some days have passed or if you have not decided about the police. If you already washed, you can still go to the police. If you suspect spiking, ask about forensic testing immediately. Some drugs leave the body in less than {trace} hours.",
+        "ru": "Если вы, возможно, захотите расследования, постарайтесь не мыться и не переодеваться. Одежду сохраните и не стирайте. Как можно скорее попросите о судебно-медицинском осмотре, даже если прошло несколько дней или вы ещё не решили, обращаться ли в полицию. Если вы уже помылись, обратиться в полицию всё равно можно. Если подозреваете, что вам что-то подмешали, сразу спросите об экспертизе. Некоторые вещества выводятся меньше чем за {trace} часов."
       },
       "support": [
         {
@@ -251,6 +287,10 @@
         {
           "source": "nzassault",
           "passage": "If it has just happened"
+        },
+        {
+          "source": "spiking",
+          "passage": "Testing and reporting spiking"
         }
       ]
     },
@@ -276,8 +316,8 @@
     },
     {
       "text": {
-        "en": "See a doctor also if more time has passed. You can still get tests, treatment and support.",
-        "ru": "Обратитесь к врачу, даже если прошло больше времени. Обследование, лечение и поддержка всё ещё возможны."
+        "en": "Ask for care today even if days, months or years have passed. You can still get tests, treatment and support. If you are unsure about time limits, ask immediately.",
+        "ru": "Даже если прошли дни, месяцы или годы, обратитесь за помощью сегодня. Можно пройти обследование, получить лечение и поддержку. Если сомневаетесь в сроках, спросите сразу."
       },
       "support": [
         {

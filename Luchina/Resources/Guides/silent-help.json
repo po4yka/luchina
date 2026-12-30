@@ -15,13 +15,19 @@
     "ru": "Вас могут услышать. Способы вызова помощи без голоса зависят от страны."
   },
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "values": {
     "prompt": {
       "amount": 55,
       "unit": "count",
       "source": "ukcall",
       "quote": "press 55"
+    },
+    "call": {
+      "amount": 999,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "Dial 999"
     }
   },
   "sources": {
@@ -78,13 +84,22 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "govuk": {
+      "title": "Domestic abuse: how to get help",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
+      "region": "GB",
+      "published": "2026-11-25",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "steps": [
     {
       "text": {
-        "en": "Stay out of sight if you are hiding. Silence sounds and vibration. If safe, show or send someone you trust your location and ask them to call the emergency services now.",
-        "ru": "Если прячетесь, оставайтесь вне поля зрения. Отключите звук и вибрацию. Если безопасно, покажите или отправьте надёжному человеку ваше местоположение и просьбу срочно вызвать помощь."
+        "en": "If hiding, stay out of sight. Silence your phone and turn off vibration. If monitored, use a device the person has never had access to and cannot access now, if possible. When safe, show or send your location to someone you trust and ask them to call for emergency help now.",
+        "ru": "Если прячетесь, оставайтесь вне поля зрения. Отключите звук и вибрацию. При слежке по возможности используйте устройство, к которому у этого человека нет и не было доступа. Если безопасно, покажите или отправьте надёжному человеку своё местоположение и попросите срочно вызвать помощь."
       },
       "support": [
         {
@@ -94,6 +109,10 @@
         {
           "source": "leaving",
           "passage": "Plan for your safety before and after leaving"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device"
         }
       ]
     },
@@ -135,8 +154,8 @@
         },
         "GB": {
           "text": {
-            "en": "In the UK, call the emergency services from a mobile if safe. Listen. Only if prompted, press {prompt} to reach police. This does not identify your location. If you can safely call, follow the operator’s instructions. Whisper your location if safe. Do not assume that silence gives your location or brings help.",
-            "ru": "В Великобритании, если безопасно, позвоните в экстренную службу с мобильного. Слушайте. Только по подсказке нажмите {prompt} для соединения с полицией. Это не определит ваше местоположение. Если можете безопасно позвонить, следуйте указаниям оператора. Если безопасно, шёпотом назовите место. Не рассчитывайте, что по молчанию определят ваш адрес или пришлют помощь."
+            "en": "In the UK, if safe, dial {call} on a mobile. Listen to the operator. Whisper your location, cough or tap if you can. Only if prompted, press {prompt} to reach police. If you stay silent and do not press it when prompted, the call will end. The key presses do not tell police where you are.",
+            "ru": "В Великобритании, если безопасно, наберите {call} с мобильного. Слушайте оператора. Если можете, шёпотом назовите место, кашляните или постучите по телефону. Только по подсказке нажмите {prompt} для связи с полицией. Если промолчать и не нажать по подсказке, звонок прервётся. Нажатия не передают полиции ваше местоположение."
           },
           "support": [
             {
@@ -150,6 +169,10 @@
             {
               "source": "leaving",
               "passage": "Plan for your safety before and after leaving"
+            },
+            {
+              "source": "govuk",
+              "passage": "How to call the police when you can’t speak"
             }
           ]
         }

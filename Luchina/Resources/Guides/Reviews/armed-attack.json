@@ -1,5 +1,5 @@
 {
-  "content": "f850a4da711c943b",
+  "content": "202ebd95f456d8b2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -119,6 +119,85 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f850a4da711c943b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f850a4da711c943b",
+      "findings": [
+        {
+          "text": "Step 2. Both languages substitute wall thickness for solidity. protectuk specifies solid or reinforced walls, and staysafe specifies substantial brickwork or heavy reinforced walls. Thickness alone is not the stated criterion for ballistic cover.",
+          "resolution": "Use solid cover. Check exits and barricade only if possible."
+        },
+        {
+          "text": "Step 3. Both languages make locking and barricading the door unconditional. Restore the 'where possible' condition from protectuk so users do not expose themselves to secure a door.",
+          "resolution": "Use solid cover. Check exits and barricade only if possible."
+        },
+        {
+          "text": "Step 8. Both languages direct users to the severe bleeding card, but this step has no link to it and gives no immediate bleeding-control action. Provide direct access and state the initial firm direct pressure required by rcuk.",
+          "resolution": "The first aid step now gives the immediate bleeding action, with separate conditions for open chest wounds and objects in a wound."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1b6b024643118eed",
+      "findings": [
+        {
+          "text": "Step 8. EN and RU: 'Leave an open chest wound uncovered. For other heavy bleeding, press firmly' excludes chest wounds from direct pressure. Source rcuk (Open chest wounds) says not to cover or dress the wound, but also 'If necessary, control localised bleeding with direct pressure'. As written, a rescuer may withhold pressure from a heavily bleeding chest wound. State that localised bleeding there can be pressed without covering or sealing the open wound.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1b6b024643118eed",
+      "findings": [
+        {
+          "text": "Step 8. rcuk requires an emergency call for an open chest wound regardless of bleeding severity. Both languages explicitly request an ambulance only for heavy bleeding.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        },
+        {
+          "text": "Step 8. rcuk permits direct pressure to control localised bleeding from an open chest wound while keeping the opening exposed. Both languages restrict pressure to other wounds, which could leave serious local bleeding untreated.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        },
+        {
+          "text": "Step 8. cuts requires checking for embedded objects before applying direct pressure. Both languages instruct readers to press first and give the exception afterwards. Put the check first and explicitly prohibit pressing on the object.",
+          "resolution": "The call includes open chest wounds. Leave the opening exposed. Local bleeding can receive pressure. Check for a stuck object before direct pressure."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "202ebd95f456d8b2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "202ebd95f456d8b2",
+      "findings": []
     }
   ],
   "decision": null

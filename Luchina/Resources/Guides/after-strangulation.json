@@ -7,7 +7,7 @@
   "discreet": true,
   "symbol": "person.bust.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -96,8 +96,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call emergency services now for breathing difficulty, weakness, speech changes, loss of consciousness or continued danger. Seek urgent medical care even without marks. If someone does not respond, call now and check breathing. If breathing is abnormal or absent, start CPR.",
-        "ru": "Срочно вызовите экстренную помощь при затруднении дыхания, слабости, нарушении речи, потере сознания или продолжающейся угрозе. Даже без следов срочно обратитесь к врачу. Если человек не реагирует, сразу вызовите помощь и проверьте дыхание. При отсутствии или ненормальном дыхании начните реанимацию."
+        "en": "Call emergency services now for breathing difficulty, weakness, speech changes, recent loss of consciousness or continued danger. If someone does not respond, call now and check breathing. If they remain unresponsive and do not breathe normally, start CPR. Seek urgent care even without marks.",
+        "ru": "При затруднении дыхания, слабости, нарушении речи, недавней потере сознания или сохраняющейся опасности срочно вызовите экстренную помощь. Если человек не реагирует, сразу вызовите помощь и проверьте дыхание. Если реакции по-прежнему нет и дыхание отсутствует или ненормальное, начните реанимацию. Даже без следов нужна срочная помощь."
       },
       "support": [
         {
@@ -171,8 +171,8 @@
     },
     {
       "text": {
-        "en": "Go to a hospital at once if it is difficult or very painful to swallow, your voice or breathing changed, your neck or tongue is swollen, you are confused or weak, or a headache or dizziness does not stop. Do this also if you lost consciousness, even for a short time, if you wet or soiled yourself, or if you are pregnant.",
-        "ru": "Сразу обратитесь в больницу, если трудно или очень больно глотать, изменились голос или дыхание, отекла шея или язык, есть спутанность сознания или слабость, не проходит головная боль или головокружение. Сделайте это также, если вы теряли сознание, даже ненадолго, если непроизвольно вышла моча или кал либо если вы беременны."
+        "en": "Call emergency services now for a recent blackout, weakness, changes in breathing or speech, or swelling of the neck or tongue. Go to hospital immediately for difficult or very painful swallowing, a changed voice, confusion, persistent headache or dizziness or loss of bladder or bowel control. If pregnant, seek urgent medical assessment. Tell the clinician about any earlier blackout.",
+        "ru": "При недавней потере сознания, слабости, изменении дыхания или речи, отёке шеи или языка сразу вызовите скорую. При затруднённом или очень болезненном глотании, изменении голоса, спутанности сознания, стойкой головной боли или головокружении, непроизвольном мочеиспускании или дефекации срочно обратитесь в больницу. При беременности нужен срочный осмотр. Расскажите врачу, если раньше теряли сознание."
       },
       "support": [
         {
@@ -303,17 +303,25 @@
     },
     {
       "text": {
-        "en": "If the person is unresponsive but breathing normally, keep their airway open and watch breathing continuously. Avoid moving the neck unless needed to keep the airway open or escape danger. Follow the dispatcher.",
-        "ru": "Если человек не реагирует, но дышит нормально, поддерживайте проходимость дыхательных путей и постоянно следите за дыханием. Не двигайте шею без необходимости для дыхания или спасения от опасности. Слушайте диспетчера."
+        "en": "No response? Call emergency services now. Approach only if safe. Check breathing. If the person is unresponsive and not breathing normally, start CPR. If breathing normally, keep the airway open, minimise neck movement and watch breathing continuously. Start CPR if breathing stops or becomes abnormal and there is still no response. Follow the dispatcher.",
+        "ru": "Нет реакции? Сразу вызовите скорую. Подойдите, только если безопасно. Проверьте дыхание. Если человек не реагирует и не дышит нормально, начните реанимацию. При нормальном дыхании держите дыхательные пути открытыми, как можно меньше двигайте шею и постоянно следите за дыханием. Если оно пропало или стало ненормальным и реакции всё ещё нет, начните реанимацию. Слушайте диспетчера."
       },
       "support": [
         {
           "source": "aid",
-          "passage": "Control of life-threatening bleeding"
+          "passage": "Cervical spinal motion restriction"
         },
         {
           "source": "abls",
           "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
         }
       ]
     }

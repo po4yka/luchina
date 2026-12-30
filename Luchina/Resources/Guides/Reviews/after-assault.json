@@ -1,5 +1,5 @@
 {
-  "content": "30483c05198dffbe",
+  "content": "ed5784d7dee4312b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1187,6 +1187,89 @@
           "resolution": "No change. For a page without a printed date, the field contains the date of the check."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "30483c05198dffbe",
+      "findings": [
+        {
+          "text": "Step 1. The instruction to press 'around an embedded object' is not supported by the cited 'aid' passage on life-threatening bleeding. That passage says only to apply firm, direct pressure to the bleeding site and does not mention embedded objects.",
+          "resolution": "Added NHS guidance on objects in a wound. Leave the object in place and press on either side."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "30483c05198dffbe",
+      "findings": [
+        {
+          "text": "Step 1. Both versions omit an ongoing attack and an immediate need for police attendance as explicit emergency triggers. polisennara also specifies children being present during close-relationship violence as an emergency-call condition, even without the listed injury or recurrence criteria (polisen, polisennara).",
+          "resolution": "The first step now includes danger that continues or could return."
+        },
+        {
+          "text": "Step 1. The blanket instruction to press firmly on a bleeding wound does not distinguish an open chest wound. aid specifically instructs leaving that wound exposed. State the exception before applying the general pressure instruction.",
+          "resolution": "The first aid step now gives the immediate bleeding action, with separate conditions for open chest wounds and objects in a wound."
+        },
+        {
+          "text": "Step 1. Both versions stop at direct pressure without stating what to do if life-threatening limb bleeding continues. aid calls for a tourniquet as soon as possible when direct manual pressure fails. Make that escalation explicit at the bleeding decision point.",
+          "resolution": "The robbery step covers persistent life-threatening limb bleeding. The assault guide links to the complete bleeding procedure from step one."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2a27ae8f2b12b1bd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2a27ae8f2b12b1bd",
+      "findings": [
+        {
+          "text": "Step 1. The shortcuts to evidence, reporting and support bypass the urgent medical assessment for neck compression in step 2. ifas requires medical help as soon as possible even without visible injury. Put that warning before the shortcuts.",
+          "resolution": "Added urgent care after neck pressure before the shortcuts."
+        },
+        {
+          "text": "Step 1. Both languages instruct users to apply an available tourniquet without the training or emergency-service direction condition in aid, lines 57–58. They also omit the instruction never to release it yourself in aid, line 191. Restore both safeguards.",
+          "resolution": "Removed abbreviated tourniquet instructions from this opening. Its direct link to the complete bleeding procedure remains."
+        },
+        {
+          "text": "Step 1. The emergency criteria do not explicitly cover an embedded object or bleeding that cannot be stopped unless the user considers the injury serious or the bleeding heavy. cuts, lines 55–66, requires immediate emergency assessment for either condition. Make that action explicit.",
+          "resolution": "The emergency instruction includes a stuck object, uncontrolled bleeding and danger that could return in both languages."
+        },
+        {
+          "text": "Step 1. The English instruction covers renewed danger only after it returns, while Russian also covers danger that may return. polisennara identifies a high risk of the attacker returning to cause harm as grounds for urgent police action. Include that imminent risk in English.",
+          "resolution": "The emergency instruction includes a stuck object, uncontrolled bleeding and danger that could return in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ed5784d7dee4312b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ed5784d7dee4312b",
+      "findings": []
     }
   ],
   "decision": null

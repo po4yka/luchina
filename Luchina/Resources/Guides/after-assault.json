@@ -7,7 +7,7 @@
   "discreet": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "aid": {
       "title": "First Aid Guidelines",
@@ -71,6 +71,15 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cuts": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -89,8 +98,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get away from danger. If the attack could resume, someone is seriously hurt or bleeding heavily, call emergency services now. For severe external bleeding, press firmly on the wound or around an embedded object.",
-        "ru": "Уйдите от опасности. Если нападение может повториться, есть тяжёлая травма или сильное кровотечение, немедленно вызовите экстренные службы. При сильном наружном кровотечении сильно прижмите рану или давите вокруг застрявшего предмета."
+        "en": "Get to safety. Call emergency services now if danger may continue or return, or for serious injury, a stuck object or uncontrolled bleeding. Leave an open chest wound uncovered. Press only where it bleeds. Press on either side of a stuck object. Do not remove it. For other heavy bleeding press firmly on the wound. Follow the dispatcher. Get urgent care after neck pressure even without marks.",
+        "ru": "Уйдите в безопасное место. Если угроза остаётся или может вернуться, при тяжёлой травме, застрявшем в ране предмете или непрекращающемся кровотечении сразу вызовите экстренную помощь. Открытую рану груди не закрывайте. Давите только на кровоточащий участок. Если в ране предмет, давите по обе стороны, не вынимайте его. При другом сильном кровотечении крепко прижмите рану. Слушайте диспетчера. После сдавления шеи срочно обратитесь к врачу даже без следов."
       },
       "support": [
         {
@@ -112,11 +121,24 @@
         {
           "source": "aid",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "cuts",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "aid",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "ifas",
+          "passage": "When to seek help?"
         }
       ],
       "links": [
         "severe-bleeding",
-        "under-attack"
+        "under-attack",
+        "after-strangulation"
       ],
       "shortcuts": [
         {

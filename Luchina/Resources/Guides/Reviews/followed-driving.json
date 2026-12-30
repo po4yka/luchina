@@ -1,5 +1,81 @@
 {
-  "checks": [],
-  "content": "ca30907551672c38",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ca30907551672c38",
+      "findings": [
+        {
+          "text": "Step 1. Omits two actions that [security] gives for a driver being followed: keep the vehicle moving, even if only slowly, and close all windows. The card only says to lock the doors. Add both in EN and RU.",
+          "resolution": "The opening now calls for police contact at the first safe opportunity. It also covers keeping the vehicle moving and securing windows and doors."
+        },
+        {
+          "text": "Step 3. Changed condition and late sequence: [security] and [psni] say to contact the police immediately, and [longbeach] says to dial 911 when you believe you are being followed. The card puts the call last and tells a lone driver to call only 'when safe', after step 1 says to put the phone down. A lone driver may delay the call. Move the call earlier and say how to call at once without handling the phone.",
+          "resolution": "The opening now calls for police contact at the first safe opportunity. It also covers keeping the vehicle moving and securing windows and doors."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ca30907551672c38",
+      "findings": [
+        {
+          "text": "Step 1. Both versions omit closing all windows and securing the boot when followed. security explicitly requires these measures alongside locking the doors.",
+          "resolution": "The opening now calls for police contact at the first safe opportunity. It also covers keeping the vehicle moving and securing windows and doors."
+        },
+        {
+          "text": "Step 3. Both versions place the emergency call after driving towards a destination. security, psni and longbeach call for immediate police contact. Move the passenger's call to step 1 and tell a lone driver to call at the first safe opportunity without waiting to arrive.",
+          "resolution": "The opening now calls for police contact at the first safe opportunity. It also covers keeping the vehicle moving and securing windows and doors."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "91d810649691b970",
+      "findings": [
+        {
+          "text": "Step 1. Changed condition in EN and RU. Sources 'psni' and 'security' say to contact police immediately, and 'longbeach' says to dial 9-1-1 if you believe you are being followed. The card tells a lone driver to keep moving, not handle the phone and call only 'at the first safe opportunity'. This gives no usable way to call while still being followed and may delay the call. Resolve the contradiction, for example by stating that a hands-free call should be made now. Step 2 repeats the same delay ('call as soon as safe').",
+          "resolution": "The first step gives the police call and a destination together. The second covers the boot and fallback destination. The driver must not handle a phone while moving."
+        },
+        {
+          "text": "Step 2. Sequence problem in EN and RU. Step 2 repeats almost all of step 1 (keep moving, close windows, lock doors and boot, do not drive home, passenger calls police). Its only new critical action is to head for the nearest open police station ('security', 'longbeach') or a busy staffed place. Step 1 therefore says not to drive home without saying where to go. Put the destination in step 1 and remove the duplicated instructions.",
+          "resolution": "The first step gives the police call and a destination together. The second covers the boot and fallback destination. The driver must not handle a phone while moving."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "91d810649691b970",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d6003895ea4cd65a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d6003895ea4cd65a",
+      "findings": []
+    }
+  ],
+  "content": "d6003895ea4cd65a",
   "decision": null
 }

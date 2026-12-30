@@ -1,5 +1,43 @@
 {
-  "checks": [],
-  "content": "d45cce89d52a949f",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d45cce89d52a949f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d45cce89d52a949f",
+      "findings": [
+        {
+          "text": "Step 3. lmpd: The suggestion to speak when there is no safe exit also applies to someone hiding under step 2. Exclude people who are hiding from the instruction to initiate conversation so they do not reveal their position.",
+          "resolution": "The guide distinguishes quiet hiding from talking to gain time in direct contact."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a4b90d6fe8aa5c71",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a4b90d6fe8aa5c71",
+      "findings": []
+    }
+  ],
+  "content": "a4b90d6fe8aa5c71",
   "decision": null
 }
