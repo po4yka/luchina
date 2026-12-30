@@ -1,5 +1,5 @@
 {
-  "content": "6b08e739a8e06b65",
+  "content": "f92442319ab6aa90",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -339,6 +339,39 @@
           "resolution": "Changed. Step 4 requires checking the appliance, hoses and their connections and prohibits use in case of doubt (nidirect)."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6b08e739a8e06b65",
+      "findings": [
+        {
+          "text": "Step 4. The generator instructions omit exhaust direction and protection of nearby or downwind openings. The six-metre distance alone does not address exhaust entering occupied spaces. Health Canada requires directing exhaust away from open windows and doors and closing openings nearest to or downwind from the generator. Step 6 gives only a general warning about fumes.",
+          "resolution": "Changed. The generator step now directs exhaust away from openings and calls for closing nearby and downwind doors and windows. The Health Canada quote was aligned to the current page without changing the distance."
+        },
+        {
+          "text": "Step 5. The warning about residual fumes covers only barbecues, leaving users without the same warning for other recently used fuel-burning camping equipment. Cheshire Fire and Rescue warns that fuel-burning devices, including camping stoves, heaters and lanterns, can release dangerous fumes for hours after use.",
+          "resolution": "Changed. The post-use warning covers stoves, heaters, fuel-burning lamps and barbecues. Cheshire Fire and Rescue describes prolonged fumes from the full group."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26544ba3218f8e1d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26544ba3218f8e1d",
+      "findings": []
     }
   ],
   "decision": null

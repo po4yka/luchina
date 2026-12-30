@@ -1,5 +1,5 @@
 {
-  "content": "992973434a844e0b",
+  "content": "59aada8c043caded",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -225,6 +225,39 @@
           "resolution": "Changed. The alternative from Parks Canada is limited to sites without caches or suitable containers where hanging food is permitted. The height has a separate source value."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "992973434a844e0b",
+      "findings": [
+        {
+          "text": "Step 2. The Russian text presents debris as a reliable marker of previous flood levels, which can give false confidence when selecting a site. NZMSC says debris may indicate where water rises. The English card preserves this uncertainty, but the Russian text says it shows where water reached.",
+          "resolution": "Changed. Russian now treats debris as a possible clue to earlier water levels. Both languages still exclude channels and low sites."
+        },
+        {
+          "text": "Step 8. The separation requirement applies only to backcountry camping, leaving other bear-country camps without a minimum distance for food storage and cooking. NPS specifies 200 feet between cooking and sleeping areas and at least 200 feet between stored food and sleeping areas whenever camping in bear country. Parks Canada supports the stricter 100-metre backcountry distance.",
+          "resolution": "Changed. The National Park Service minimum for cooking and food storage now covers all bear country. The stricter Parks Canada guidance still applies to cooking, eating and storage in the backcountry. Each distance keeps its source unit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "59aada8c043caded",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "59aada8c043caded",
+      "findings": []
     }
   ],
   "decision": null

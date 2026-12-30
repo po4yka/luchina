@@ -1,5 +1,5 @@
 {
-  "content": "d4754aec72ebe16f",
+  "content": "ba4850c9011785e0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -29,6 +29,32 @@
       "date": "2026-12-29",
       "content": "4e0836f731d0ef17",
       "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d4754aec72ebe16f",
+      "findings": [
+        {
+          "text": "Step 2: The warning signs for unsafe water are visual only (strange colour, scum, algae mats, paint-like streaks) in both EN and RU, and bad smell is omitted. A reader with normal-looking but foul-smelling water could go on to steps 3-5 and boil or disinfect it, which does not remove algal toxins or chemicals. Evidence: CDC harmful algal blooms extract, 'If water looks or smells bad, stay out' and blooms 'can make water look or smell bad'; CDC water treatment extract, water containing harmful chemicals or toxins cannot be made safe 'by boiling or disinfecting it'.",
+          "resolution": "The rejection criteria now include a bad smell in both languages. The warning about toxins and chemicals still applies when the water looks clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d4754aec72ebe16f",
+      "findings": [
+        {
+          "text": "Step 2: The rejection criteria omit bad smell. CDC advises staying out of water that looks or smells bad and warns that bloom toxins can be present without visible signs. Boiling and disinfection cannot make toxin-contaminated water safe.",
+          "resolution": "The rejection criteria now include a bad smell in both languages. The warning about toxins and chemicals still applies when the water looks clear."
+        }
+      ]
     }
   ],
   "decision": null

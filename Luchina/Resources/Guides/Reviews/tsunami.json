@@ -1,5 +1,5 @@
 {
-  "content": "72148803d9cca344",
+  "content": "1e1b8ac1540937a7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -388,6 +388,27 @@
           "resolution": "Step 1 now distinguishes people already offshore from those on land. The first group stays at sea under marine warnings. Step 6 keeps the full instructions for boats."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "72148803d9cca344",
+      "findings": [
+        {
+          "text": "Step 6: The Russian US variant replaces the condition 'if safe' with 'по возможности' (if possible) for going ashore. A feasible landing may still be dangerous. Both the English US variant and the general Russian instructions explicitly require safety.",
+          "resolution": "The US Russian text now explicitly conditions disembarkation and the climb on safety, matching the English and general instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "72148803d9cca344",
+      "findings": []
     }
   ],
   "decision": null

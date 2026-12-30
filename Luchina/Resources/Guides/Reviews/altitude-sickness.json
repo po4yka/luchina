@@ -1,5 +1,5 @@
 {
-  "content": "9716c195d860cfac",
+  "content": "a4495e82756c7952",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -253,6 +253,45 @@
         {
           "text": "Step 2: Reporting oxygen availability omits its potentially lifesaving use. CDC recommends supplemental oxygen when available for suspected high-altitude pulmonary or cerebral edema, particularly when descent is impossible. RCUK specifies trained providers.",
           "resolution": "Changed. The step now directs a trained helper to use available oxygen for suspected high-altitude pulmonary or cerebral edema, especially if descent is impossible. It gives no dose."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9716c195d860cfac",
+      "findings": [
+        {
+          "text": "Step 1: For someone difficult to wake, the guide directs immediate descent without first checking breathing or determining whether CPR is needed.",
+          "resolution": "The emergency call now precedes a response and breathing check. If the person is unresponsive and not breathing normally, immediate CPR takes priority over descent. The step links to the adult and paediatric procedures. Mountaineering Scotland and RCUK support this order."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "da4f5a234f777eb5",
+      "findings": [
+        {
+          "text": "Step 1: 'Otherwise descend immediately' applies to anyone who does not need CPR, including people with mild symptoms. This conflicts with step 4 and NHS guidance to rest at the same altitude when there are no emergency signs, with descent if symptoms worsen or fail to improve after one day.",
+          "resolution": "Limited immediate descent on the first screen to an emergency sign when CPR is not needed and descent is safe. The NHS guidance for milder symptoms is rest at the same altitude without further ascent, as in steps 4 and 5."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "da4f5a234f777eb5",
+      "findings": [
+        {
+          "text": "Step 1: A person who is unresponsive or very hard to wake but breathing normally falls under 'Otherwise descend immediately if safe'. Neither step 1 nor step 2 says to protect the airway or use the recovery position while waiting for rescue. Evidence: the RCUK first aid extract says to place adults and children with a decreased level of responsiveness who do not meet the criteria for CPR into a lateral recovery position, except with agonal breathing or trauma.",
+          "resolution": "Airway protection now precedes any descent for decreased responsiveness with normal breathing. The first screen specifies the recovery position only without suspected trauma, continued breathing checks and the link to detailed care."
         }
       ]
     }

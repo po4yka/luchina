@@ -510,7 +510,7 @@
   },
   "distress-signals": {
     "version": 1,
-    "content": "c54631c4cebd2df7",
+    "content": "de57edc1e912a7f9",
     "steps": [
       ["communication", "After leaving immediate danger, a person attempts an emergency call even without service from their own network. A list beside the call shows position, problem, injuries, group size and phone number.", "Remove the usual network. Verify that the call remains available without a connection guarantee. The list must not delay the attempt or use a real position."],
       ["communication", "Emergency text requires a local service that accepts the sender. The Georgia example requires prior registration for deaf or hard-of-hearing users. A draft includes the incident and location.", "Change the region and eligibility separately. A sent message gives no proof of receipt. Other ways to get help stay available."],
@@ -523,7 +523,7 @@
   },
   "emergency-shelter": {
     "version": 1,
-    "content": "40c559a8d5b45248",
+    "content": "f0a3f899aee5d0f0",
     "steps": [
       ["terrain", "Heat leads to shade and the heat card. In cold, rain or wind, a nearby dry sheltered place is the goal before dark. At a safe spot, the person conserves energy, adds layers and insulates the ground.", "Switch between heat and cold. Inspect shade in one case and the layer between the person and the ground in the other. No distant search appears."],
       ["home", "A shelter cutaway excludes fire and fuel-burning equipment even with an open entrance. Exhaust stays away from openings. A cooling barbecue remains outside because gas release can continue for hours.", "Open the entrance fully. Trace the exhaust away from it. Extinguish the visible flame and check that the barbecue still stays outside."],
@@ -936,12 +936,12 @@
   },
   "wilderness-no-signal": {
     "version": 1,
-    "content": "406f8404cad2bb65",
+    "content": "c91c702973113df5",
     "steps": [
       ["communication", "Get away from danger.", "Text first. Try the emergency number even if your own network is unavailable. Where supported, a compatible phone may use another network. An emergency call over a cellular network needs coverage."],
       ["communication", "Two phones in one group have separate reception indicators.", "Switch to the case with no reception. Neither view confirms a call."],
       ["decision", "For danger to life, activate your personal locator beacon as instructed under open sky.", "Text first. Leave it on and stay there until help arrives unless unsafe. Follow instructions for satellite messengers. At a hut, ask staff for help or a radio."],
-      ["communication", "Ask a passing hiker to report your location and injuries.", "Text first. If lost, stay sheltered and warm. Do not wander for reception. Use the card “Signal for help”."]
+      ["communication", "Ask a passing hiker to report your location and injuries.", "Text first. If contact fails and an injured person cannot walk, assess the risks of splitting the group. Only if safe, send a pair for help along a known route and keep someone with the injured person. If lost, stay sheltered and warm. Do not wander for reception. Use the card “Signal for help”."]
     ]
   },
   "await-rescue": {
@@ -967,7 +967,7 @@
   },
   "out-of-water": {
     "version": 1,
-    "content": "6544738ead7849da",
+    "content": "d986cc18800914b9",
     "steps": [
       ["terrain", "The group stops together out of direct sun.", "Compare positions with the shaded area. The pause does not demonstrate recovery."],
       ["communication", "For suspected heatstroke, call immediately.", "Text first. Cool at once with cool wet cloths or wet the skin. Stay with the person. Give nothing to drink, even if they are sweating. Use the card “Heatstroke”."],
@@ -979,7 +979,7 @@
   },
   "exposed-heat": {
     "version": 1,
-    "content": "0058e3d633487444",
+    "content": "e6447bc685df72ca",
     "steps": [
       ["equipment", "An overhead cover gives shade. An extra layer lies separately.", "Look under the cover. Distinguish spare clothing from the shelter. The study does not show treatment for heatstroke."],
       ["communication", "For suspected heatstroke, call immediately.", "Text first. Cool at once with cool wet cloths or wet the skin. Stay with the person. Give nothing to drink, even if they are sweating. Use the card “Heatstroke”."],
@@ -1001,10 +1001,10 @@
   },
   "wild-animals": {
     "version": 1,
-    "content": "e11e86264916fdff",
+    "content": "ac66dead21768199",
     "steps": [
       ["terrain", "The group keeps an exit open for an animal.", "Check the open corridor from above. The people do not block the animal between them."],
-      ["communication", "If a moose notices you, speak softly and move away slowly.", "Text first. Ears pressed back and raised hair on its neck signal danger. If it charges, run for cover behind a tree or vehicle. If knocked down, curl up, shield your head with your arms and stay still until the moose is well away."],
+      ["communication", "If a moose notices you, speak softly and move away slowly.", "Text first. Ears pressed back and raised hair on its neck signal danger. If it looks ready to charge or is already charging, take cover behind a tree or vehicle or run away. If knocked down, curl up, shield your head with your arms and stay still until the moose is well away."],
       ["decision", "If a wild boar blocks the path, keep your dog at your side on a leash.", "Text first. Wait for the boar to leave or take another path. Never offer food."],
       ["decision", "If a wolf comes close, stand tall and shout.", "Text first. Back away slowly, facing the wolf. Do not run or let your dog chase it."],
       ["communication", "Once safe, call the emergency number for serious injuries.", "Text first. Control heavy bleeding first. For a bite or scratch, unless there is heavy bleeding, an open chest wound or a severed part, wash immediately with soap and water for at least 15 minutes. If washing is unsafe, get emergency care immediately and tell the team which wounds still need washing. Seek medical care at once for every bite or scratch. Use the card “Animal or human bite”. Report the incident to local wildlife staff."]

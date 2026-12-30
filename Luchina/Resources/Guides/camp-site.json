@@ -41,7 +41,7 @@
       "url": "https://parks.canada.ca/agence-agency/bib-lib/politiques-policies/science/nature/nature07",
       "region": "CA",
       "published": "2024-05-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "zion": {
@@ -75,6 +75,12 @@
       "unit": "metre",
       "source": "pcback",
       "quote": "hang it between two trees at least 4 metres above the ground"
+    },
+    "bear-separation": {
+      "amount": 200,
+      "unit": "foot",
+      "source": "npscamp",
+      "quote": "Always store food at least 200 feet from your sleeping space."
     }
   },
   "title": {
@@ -113,7 +119,7 @@
     {
       "text": {
         "en": "Do not camp in a riverbed, on a river island, in a gorge, a ravine or a low spot. Debris can show past flood levels. If already in a gorge, identify routes to higher ground. If water rises, leave your gear and go up at once. Do not enter or cross floodwater.",
-        "ru": "Не ставьте палатку в русле реки, на речном острове, в ущелье, овраге или низине. Нанесённые ветки и мусор показывают, куда раньше доходила вода. Если вы уже в ущелье, найдите пути наверх. Если вода прибывает, бросьте вещи и немедленно поднимайтесь выше. Не входите в паводковую воду и не пытайтесь перейти поток."
+        "ru": "Не ставьте палатку в русле реки, на речном острове, в ущелье, овраге или низине. Нанесённые ветки и мусор могут подсказать, куда раньше доходила вода. Если вы уже в ущелье, найдите пути наверх. Если вода прибывает, бросьте вещи и немедленно поднимайтесь выше. Не входите в паводковую воду и не пытайтесь перейти поток."
       },
       "support": [
         {
@@ -131,6 +137,10 @@
         {
           "source": "zion",
           "passage": "During a flash flood, stay out of floodwater and do not try to cross it"
+        },
+        {
+          "source": "msccamp",
+          "passage": "Debris may indicate where water rises"
         }
       ]
     },
@@ -235,8 +245,8 @@
     },
     {
       "text": {
-        "en": "In bear country follow local rules. In the backcountry cook, eat and store food at least {food} metres from the tent. Use the food caches provided. If there are no caches or wildlife-resistant containers and local rules allow it, hang food between two trees at least {hang} metres above the ground. Secure rubbish and toothpaste like food. Keep food, drinks, food smells and cooking clothes out of tents and sleeping bags. Avoid dense bushes, berry patches and running water. Leave if you see fresh tracks, diggings, droppings or a carcass.",
-        "ru": "В местах обитания медведей соблюдайте местные правила. На дикой стоянке готовьте, ешьте и храните еду не ближе {food} метров от палатки. Используйте оборудованные хранилища для еды. Если нет ни хранилища, ни защищённого от животных контейнера и местные правила разрешают, подвесьте еду между двумя деревьями на высоте не менее {hang} метров над землёй. Мусор и зубную пасту храните так же. В палатке и спальнике не должно быть еды, напитков, запаха пищи и одежды, в которой готовили. Держитесь подальше от зарослей, ягодников и проточной воды. Увидев свежие следы, разрытую землю, помёт или тушу животного, уходите."
+        "en": "In bear country, follow local rules. Keep cooking and food storage at least {bear-separation} feet from sleeping areas. In the backcountry cook, eat and store food at least {food} metres from tents. Use designated food caches. If no cache or wildlife-resistant container is available and rules allow it, hang food between trees at least {hang} metres above ground. Secure rubbish and toothpaste like food. Keep food, drinks, food smells and cooking clothes out of tents and sleeping bags. Avoid dense bushes, berry patches and running water. Leave if you see fresh tracks, diggings, droppings or a carcass.",
+        "ru": "В местах обитания медведей соблюдайте местные правила. Готовьте и храните еду не ближе {bear-separation} футов от места сна. На дикой стоянке готовьте, ешьте и храните еду не ближе {food} метров от палатки. Используйте оборудованные хранилища. Если нет ни хранилища, ни защищённого от животных контейнера и правила разрешают, подвесьте еду между деревьями на высоте не менее {hang} метров над землёй. Мусор и зубную пасту храните так же. В палатке и спальнике не должно быть еды, напитков, запаха пищи и одежды, в которой готовили. Избегайте зарослей, ягодников и проточной воды. Увидев свежие следы, разрытую землю, помёт или тушу животного, уходите."
       },
       "support": [
         {
@@ -274,6 +284,10 @@
         {
           "source": "pcback",
           "passage": "Prevent uninvited dinner guests, hanging food between trees where permitted"
+        },
+        {
+          "source": "npscamp",
+          "passage": "When camping in bear country, separation of cooking and food storage from the sleeping space"
         }
       ]
     }

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "lifepreserver",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -88,6 +88,15 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "sjarescue": {
+      "title": "Drowning",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -201,8 +210,8 @@
     },
     {
       "text": {
-        "en": "On land, check for a response. If help is unconfirmed, call emergency services now on speaker. No response? Tilt the head back gently, only slightly for infants. Lift the chin. Check breathing immediately for up to {check} seconds. Gasps are abnormal. If unresponsive and not breathing normally, give {breaths} rescue breaths on land if possible, even after breaths in water. Start chest compressions immediately afterwards or now if breaths are impossible. Dry the chest before defibrillation. If unresponsive but breathing normally, keep the airway open. Do not turn them on their side if injury is possible. Use the card “Unconscious but breathing”. Keep checking breathing and protect against cold.",
-        "ru": "На берегу проверьте реакцию. Если вызов помощи не подтверждён, сразу звоните в экстренную службу по громкой связи. Если реакции нет, осторожно запрокиньте голову, младенцу лишь слегка. Приподнимите подбородок. Не дожидаясь ответа диспетчера, проверяйте дыхание не дольше {check} секунд. Судорожные вздохи не считаются нормальным дыханием. Если реакции и нормального дыхания нет, по возможности сделайте на берегу {breaths} искусственных вдохов, даже если их делали в воде. Сразу после них начинайте нажатия на грудь. Если вдохи невозможны, начинайте нажатия сразу. Перед применением дефибриллятора вытрите грудь насухо. Если реакции нет, но дыхание нормальное, поддерживайте проходимость дыхательных путей. При возможной травме не поворачивайте на бок. Откройте карточку «Без сознания, но дышит». Следите за дыханием и защищайте от холода."
+        "en": "On land, check for a response. If help is unconfirmed, call emergency services now on speaker. No response? Tilt the head back gently, only slightly for infants. Lift the chin. Check breathing immediately for up to {check} seconds. Gasps are abnormal. If unresponsive and not breathing normally, give {breaths} rescue breaths on land if possible, even after breaths in water. Start chest compressions immediately afterwards or now if breaths are impossible. Dry the chest before defibrillation. If unresponsive but breathing normally, keep the airway open. Do not turn them on their side if injury is possible. Use the card “Unconscious but breathing”. Keep checking breathing and protect against cold. After a near-drowning, seek medical advice even if the person seems well.",
+        "ru": "На берегу проверьте реакцию. Если вызов помощи не подтверждён, сразу звоните в экстренную службу по громкой связи. Если реакции нет, осторожно запрокиньте голову, младенцу лишь слегка. Приподнимите подбородок. Не дожидаясь ответа диспетчера, проверяйте дыхание не дольше {check} секунд. Судорожные вздохи не считаются нормальным дыханием. Если реакции и нормального дыхания нет, по возможности сделайте на берегу {breaths} искусственных вдохов, даже если их делали в воде. Сразу после них начинайте нажатия на грудь. Если вдохи невозможны, начинайте нажатия сразу. Перед применением дефибриллятора вытрите грудь насухо. Если реакции нет, но дыхание нормальное, поддерживайте проходимость дыхательных путей. При возможной травме не поворачивайте на бок. Откройте карточку «Без сознания, но дышит». Следите за дыханием и защищайте от холода. Если человек тонул, обратитесь к врачу, даже если он кажется здоровым."
       },
       "support": [
         {
@@ -240,6 +249,10 @@
         {
           "source": "nwscold",
           "passage": "Take Action, monitor breathing and prevent further cooling"
+        },
+        {
+          "source": "sjarescue",
+          "passage": "What to do, medical advice after near-drowning even after apparent recovery"
         }
       ],
       "entries": [

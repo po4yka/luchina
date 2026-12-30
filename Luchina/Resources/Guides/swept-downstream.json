@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "water.waves",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "emergency": {
       "title": "Emergencies and Survival",
@@ -43,6 +43,42 @@
       "published": "2024-01-30",
       "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "strainer": {
+      "title": "Water Rescue and Emergency Response, Student Workbook, March 2017 revision",
+      "publisher": "Pennsylvania Fish and Boat Commission",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/pawr/instructors/wrerstudentmanual.pdf#page=39",
+      "region": "US",
+      "published": "2017-03-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -80,8 +116,8 @@
     },
     {
       "text": {
-        "en": "Look ahead. Avoid trees, tangles of branches and rocks. Move towards a clear, safe exit with your arms and legs as you float downstream.",
-        "ru": "Смотрите вперёд. Держитесь подальше от деревьев, сплетений веток и камней. Пока течение несёт вас, гребите руками и ногами к свободному месту, где можно безопасно выйти."
+        "en": "Look ahead. Avoid trees, tangles of branches and rocks. Move towards a clear, safe exit with your arms and legs as you float downstream. Only if the current forces you into tangled roots or branches and you cannot avoid them, roll onto your stomach, swim hard towards them with feet up and pull yourself up on top to avoid being trapped underneath. In cold water, if no safe exit is within reach, keep floating, avoid obstacles and save energy and body heat while you wait for rescue.",
+        "ru": "Смотрите вперёд. Держитесь подальше от деревьев, сплетений веток и камней. Пока течение несёт вас, гребите руками и ногами к свободному месту, где можно безопасно выйти. Только если течение несёт прямо в сплетение корней или веток и уклониться уже нельзя, перевернитесь на живот, держите ноги у поверхности, энергично гребите к завалу и подтянитесь на него, чтобы вас не затянуло под ветки. Если в холодной воде до безопасного выхода не доплыть, оставайтесь на плаву, обходите препятствия, берегите силы и тепло, пока ждёте помощи."
       },
       "support": [
         {
@@ -91,6 +127,14 @@
         {
           "source": "ozark",
           "passage": "Rootwads and strainers"
+        },
+        {
+          "source": "nwscold",
+          "passage": "Take Action, conserve energy and heat while awaiting rescue if unable to swim to safety"
+        },
+        {
+          "source": "strainer",
+          "passage": "Strainer self-rescue, avoid first, then swimming and pulling up over an unavoidable obstruction"
         }
       ]
     },
@@ -128,8 +172,8 @@
     },
     {
       "text": {
-        "en": "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Use the card “Hypothermia”.",
-        "ru": "Вызывайте спасателей, если вы в опасности или травма средней тяжести либо тяжёлая травма мешает безопасно выбраться. После погружения в холодную воду при необходимости медицинской помощи сразу звоните в экстренную службу. Укройтесь в тёплом сухом месте. Откройте карточку «Переохлаждение»."
+        "en": "Call for rescue if you are in danger or a moderate or severe injury prevents a safe exit. After cold water immersion, call the emergency number if you need care. Get to a warm, dry place. Use the card “Hypothermia”. Helping someone else on shore? Check for a response. If unresponsive and help is unconfirmed, call emergency services immediately on speaker. Check breathing without waiting for an answer. For rescue breaths and CPR, use the card “Someone swept down a river”.",
+        "ru": "Вызывайте спасателей, если вы в опасности или травма средней тяжести либо тяжёлая травма мешает безопасно выбраться. После погружения в холодную воду при необходимости медицинской помощи сразу звоните в экстренную службу. Укройтесь в тёплом сухом месте. Откройте карточку «Переохлаждение». Помогаете другому человеку на берегу? Проверьте реакцию. Если реакции нет и вызов помощи не подтверждён, сразу звоните в экстренную службу по громкой связи. Проверьте дыхание, не дожидаясь ответа. Искусственные вдохи и реанимация описаны в карточке «Человека уносит рекой»."
       },
       "support": [
         {
@@ -139,10 +183,27 @@
         {
           "source": "emergency",
           "passage": "What is an Emergency Situation?"
+        },
+        {
+          "source": "nwscold",
+          "passage": "Take Action, monitoring and resuscitation after cold water submersion"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, assessment on land, rescue breaths and CPR"
+        },
+        {
+          "source": "abls",
+          "passage": "Immediate call for an unresponsive person, breathing check while awaiting connection"
+        },
+        {
+          "source": "pls",
+          "passage": "Immediate call for an unresponsive person, breathing check while awaiting connection"
         }
       ],
       "links": [
-        "hypothermia"
+        "hypothermia",
+        "river-rescue"
       ]
     }
   ]

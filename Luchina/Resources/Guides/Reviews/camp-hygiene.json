@@ -1,5 +1,5 @@
 {
-  "content": "834bc910ecd272f2",
+  "content": "8fd8b2c59a6f8e09",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -52,6 +52,32 @@
         {
           "text": "Step 5: Keeping food outside the tent alone can leave it immediately beside sleeping areas in bear country. NPS Leave No Trace in Alaska specifies approved bear-resistant containers and food storage away from the campsite.",
           "resolution": "Food and waste now stay away from sleeping areas, with protected storage and a link to bear-country rules."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "834bc910ecd272f2",
+      "findings": [
+        {
+          "text": "Step 3 omits critical cooking and storage temperatures. NPS Food Handling & Sanitation specifies 165°F for cooking meat and poultry and reheating perishable leftovers, and 41°F or below for cold storage.",
+          "resolution": "The Canyonlands instructions cover food preparation, holding and reheating on river trips. This general hygiene card covers where to cook and how to dispose of leftovers. It does not give a cooking or reheating procedure. The scope now directs readers to the applicable food safety rules. No local temperature table is presented as a universal rule."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "834bc910ecd272f2",
+      "findings": [
+        {
+          "text": "Step 2 (Russian): The translation changes the infection-control instruction. 'не беритесь за чужую еду и посуду' means 'do not touch other people's food and dishes', so a sick person could still think it is acceptable to cook for the group. The English says 'do not handle food or utensils for others'. Evidence: the npsclean extract says people with diarrhea, communicable diseases, infected wounds or boils 'should not be allowed to prepare food' or 'handle utensils for others'.",
+          "resolution": "Changed. Step 2 now explicitly excludes preparing food for others and handling their utensils during illness or with infected wounds or boils, as specified in the Canyonlands food handler guidance."
         }
       ]
     }

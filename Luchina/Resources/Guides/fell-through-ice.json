@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "snowflake.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "chesice": {
       "title": "Ice safety",
@@ -14,7 +14,7 @@
       "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/",
       "region": "GB",
       "published": "2026-05-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "dnrthin": {
@@ -23,7 +23,7 @@
       "url": "https://files.dnr.state.mn.us/education_safety/safety/ice/dangerthinice.pdf",
       "region": "US",
       "published": "2017-11-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "nwscold": {
@@ -32,7 +32,7 @@
       "url": "https://www.weather.gov/safety/coldwater",
       "region": "US",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "US public domain"
     },
     "rcuk": {
@@ -281,8 +281,8 @@
     },
     {
       "text": {
-        "en": "Roll away from the hole the way you came. Stay flat until you reach a safe bank. There, call the emergency number and get to warm, dry shelter immediately. Start warming up and get an urgent hospital check. The remaining steps are for someone helping another person.",
-        "ru": "Откатитесь от полыньи в ту сторону, откуда пришли. Двигайтесь лёжа до безопасного берега. Там вызовите экстренную службу и сразу укройтесь в тёплом сухом месте. Начните согреваться. Срочно пройдите осмотр в больнице. Дальнейшие действия на берегу предназначены для тех, кто помогает другому человеку."
+        "en": "Roll away from the hole the way you came. Stay flat until you reach a safe bank. There, call the emergency number and get to warm, dry shelter immediately. In shelter, remove wet clothes, dry yourself and warm up slowly with dry clothes or blankets. Get an immediate hospital check. The next steps are for helpers.",
+        "ru": "Откатитесь от полыньи в ту сторону, откуда пришли. Двигайтесь лёжа до безопасного берега. Там вызовите экстренную службу и сразу укройтесь в тёплом сухом месте. В укрытии снимите мокрую одежду, вытритесь и постепенно согревайтесь в сухой одежде или под одеялом. Срочно пройдите осмотр в больнице. Дальнейшие шаги предназначены для тех, кто помогает другому человеку."
       },
       "support": [
         {
@@ -312,19 +312,55 @@
         {
           "source": "chesice",
           "passage": "After rescue, hospital check"
+        },
+        {
+          "source": "nwscold",
+          "passage": "Take Action, remove wet clothing, dry off and warm slowly under blankets or in dry clothing"
         }
       ],
       "next": 10
     },
     {
       "text": {
-        "en": "If you cannot get out, lie back and keep your mouth and nose above the water. Push your stomach up, stretch out your arms and legs and move your hands and feet to float. Keep floating and call for help. Stay on this step while in the water.",
-        "ru": "Если выбраться не получается, откиньтесь на спину, чтобы рот и нос были над водой. Поднимите живот, раскиньте руки и ноги и шевелите кистями и стопами, чтобы держаться на воде. Продолжайте держаться на воде и звать на помощь. Пока вы в воде, оставайтесь на этом шаге."
+        "en": "If you cannot get out, lie back and keep your mouth and nose above the water. Push your stomach up, stretch out your arms and legs and move your hands and feet to float. Keep floating and call for help. Stay on this step while in the water. If you get onto the ice, roll away and stay flat to the bank. Once safe, call emergency services and get to warm, dry shelter immediately. In shelter, remove wet clothes, dry yourself and warm up slowly with dry clothes or blankets. Get an immediate hospital check. The next steps are for helpers.",
+        "ru": "Если выбраться не получается, откиньтесь на спину, чтобы рот и нос были над водой. Поднимите живот, раскиньте руки и ноги и шевелите кистями и стопами, чтобы держаться на воде. Продолжайте держаться на воде и звать на помощь. Пока вы в воде, оставайтесь на этом шаге. Если выбрались на лёд, откатитесь от полыньи и двигайтесь лёжа до берега. В безопасном месте вызовите экстренную службу и сразу укройтесь в тёплом сухом месте. В укрытии снимите мокрую одежду, вытритесь и постепенно согревайтесь в сухой одежде или под одеялом. Срочно пройдите осмотр в больнице. Дальнейшие шаги предназначены для тех, кто помогает другому человеку."
       },
       "support": [
         {
           "source": "chesice",
           "passage": "If you cannot get out, Float to Live."
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Lie flat on the ice once"
+        },
+        {
+          "source": "chesice",
+          "passage": "If you fall through the ice"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Turn toward the direction you came from."
+        },
+        {
+          "source": "nwscold",
+          "passage": "CALL 911 or the local emergency number"
+        },
+        {
+          "source": "chesice",
+          "passage": "Then, lie flat and move towards the nearest bank"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Get to a warm, dry, sheltered area and rewarm immediately"
+        },
+        {
+          "source": "chesice",
+          "passage": "After rescue, hospital check"
+        },
+        {
+          "source": "nwscold",
+          "passage": "Take Action, remove wet clothing, dry off and warm slowly under blankets or in dry clothing"
         }
       ]
     },

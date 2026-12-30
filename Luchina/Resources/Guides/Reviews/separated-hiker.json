@@ -1,5 +1,5 @@
 {
-  "content": "b6e60198157c4e87",
+  "content": "e99a27e95d45f988",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -53,6 +53,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "ec98eba8384a6214",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b6e60198157c4e87",
+      "findings": [
+        {
+          "text": "Step 2. The instruction to stay put after calling comes before essential information about the missing person, which can cause callers to finish the report prematurely. NPS places clothing, equipment, medical conditions and the agreed meeting point in the emergency call itself. The card defers these details to step 3, after the post-call instructions.",
+          "resolution": "Moved the description, health information, route and meeting point into the call before the instruction to wait."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e99a27e95d45f988",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e99a27e95d45f988",
       "findings": []
     }
   ],

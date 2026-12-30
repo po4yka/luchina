@@ -1,5 +1,5 @@
 {
-  "content": "406f8404cad2bb65",
+  "content": "c91c702973113df5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -70,6 +70,35 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "a87c408f90705645",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "406f8404cad2bb65",
+      "findings": [
+        {
+          "text": "Step 4. The guide ends without a way to seek help when no device works, no hiker passes and an injured person cannot walk. It omits consideration of sending capable group members for help when safe. NZMSC advises considering sending two people if possible after assessing the risks of splitting the group. Yosemite recommends sending a group member or passing hiker when an injured person cannot hike. Olympic advises avoiding leaving the injured person alone if possible.",
+          "resolution": "Added a conditional route for the group when a casualty cannot walk. Assess the risk first, keep someone with the casualty and avoid wandering when lost."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c91c702973113df5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c91c702973113df5",
       "findings": []
     }
   ],

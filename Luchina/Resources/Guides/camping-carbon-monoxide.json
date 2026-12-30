@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "tent.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nico": {
       "title": "Carbon monoxide dangers if camping, caravanning or boating",
@@ -41,7 +41,7 @@
       "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
       "region": "CA",
       "published": "2024-11-12",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -56,12 +56,12 @@
       "amount": 6,
       "unit": "metre",
       "source": "cohome",
-      "quote": "Operate it at least 6 meters (20 feet) from any home or building."
+      "quote": "Operate it at least 6 metres (20 feet) from buildings"
     }
   },
   "title": {
-    "en": "Carbon monoxide at camp",
-    "ru": "Угарный газ в лагере"
+    "en": "Carbon monoxide in tents and cabins",
+    "ru": "Угарный газ в палатке или каюте"
   },
   "scope": {
     "en": "For an alarm or possible carbon monoxide poisoning in a tent, awning, caravan or boat cabin.",
@@ -170,8 +170,8 @@
     },
     {
       "text": {
-        "en": "Use portable fuel-burning stoves, heaters, lamps, generators and barbecues outdoors only. Open doors or windows do not make indoor use safe. Run a generator at least {generator} metres from any home or building. Check gas appliances and hoses for damage and secure connections before use. If in doubt, do not use them. In caravans and boats use fixed appliances only as instructed, correctly installed and maintained.",
-        "ru": "Переносные горелки, обогреватели, лампы и генераторы на топливе, а также мангалы используйте только на открытом воздухе. Открытые двери и окна не делают их безопасными внутри. Генератор ставьте не ближе {generator} метров от любого дома или здания. Перед использованием проверьте исправность газовых приборов и шлангов, надёжность соединений. При сомнениях не пользуйтесь ими. В доме на колёсах и на лодке встроенные приборы используйте по инструкции и только при правильной установке и обслуживании."
+        "en": "Use portable fuel-burning stoves, heaters, lamps, generators and barbecues only outside. Open doors or windows do not make indoor use safe. Run generators at least {generator} metres from buildings. Direct exhaust away from openings. Close windows and doors nearest to or downwind of the generator. Check gas appliances and hoses for damage and secure connections before use. If in doubt, do not use them. In caravans and boats use fixed appliances only as instructed, correctly installed and maintained.",
+        "ru": "Переносные горелки, обогреватели, лампы и генераторы на топливе, а также мангалы используйте только на открытом воздухе. Открытые двери и окна не делают их безопасными внутри. Ставьте генератор не ближе {generator} метров от зданий. Направьте выхлоп в сторону от окон и дверей. Закройте окна и двери рядом с генератором и там, куда ветер несёт выхлоп. Проверьте исправность газовых приборов и шлангов и надёжность соединений. При сомнениях не пользуйтесь ими. В доме на колёсах и на лодке встроенные приборы используйте по инструкции и только при правильной установке и обслуживании."
       },
       "support": [
         {
@@ -205,13 +205,17 @@
         {
           "source": "nico",
           "passage": "Gas appliances and hoses, check for damage and secure connections before use"
+        },
+        {
+          "source": "cohome",
+          "passage": "Direct exhaust away from openings and close nearby or downwind windows and doors"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not take a barbecue inside after you have cooked. It gives off the gas for hours while it cools.",
-        "ru": "Не заносите мангал внутрь после готовки. Остывая, он ещё несколько часов выделяет этот газ."
+        "en": "Keep barbecues, camping stoves, heaters and fuel-burning lamps outside after use. They can release dangerous fumes for hours, even as they cool.",
+        "ru": "После использования оставляйте мангалы, походные горелки, обогреватели и лампы на топливе снаружи. Даже остывая, они могут ещё несколько часов выделять опасные газы."
       },
       "support": [
         {
@@ -221,6 +225,10 @@
         {
           "source": "chescamp",
           "passage": "Be carbon monoxide aware"
+        },
+        {
+          "source": "chescamp",
+          "passage": "Be carbon monoxide aware, fumes for hours after use of fuel-burning equipment"
         }
       ]
     },

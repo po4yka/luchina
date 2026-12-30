@@ -1,5 +1,5 @@
 {
-  "content": "c54631c4cebd2df7",
+  "content": "de57edc1e912a7f9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -267,6 +267,48 @@
           "resolution": "Changed. Registration is now explicitly mandatory in England and Wales. The destination is the same UK emergencySMS number used for registration, distinct from the Georgian service. The card does not display the digits because there is no regional phone number value."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c54631c4cebd2df7",
+      "findings": [
+        {
+          "text": "Step 2. The UK emergency SMS instructions omit the destination number and ambiguously refer to the number used for registration. This can delay or misdirect an emergency message. Mountain Rescue England and Wales explicitly instructs registered users to send emergency messages to 999. The emergency call control does not provide an SMS destination.",
+          "resolution": "Changed. For the GB region the step names the SMS destination explicitly for eligible, previously registered users in England and Wales. It is not an emergency call control or a general SMS number for other regions."
+        },
+        {
+          "text": "Step 6. The instruction to stay near a safe spot can permit movement after beacon activation or location reporting, potentially making the person harder to locate. Mountaineering Scotland requires remaining at the activation location. NPS requires staying at the reported position unless there is an immediate threat to life. Step 7 restores this restriction only after the visual signalling instructions.",
+          "resolution": "Changed. Visual signals must be made from the beacon activation or reported location. Only an immediate threat to life justifies moving."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "96208bb0de88112b",
+      "findings": [
+        {
+          "text": "Step 4: Outside England and Wales the step says only 'Use local signals' and gives no usable pattern, so an offline reader elsewhere has no whistle or light signal to send. Evidence: the supplied sources give patterns for other places. AdventureSmart says 'three of anything is the universal distress signal' (3 whistle blasts, 3 mirror flashes). Mountaineering Scotland calls six whistle blasts or six torch flashes repeated every minute 'internationally recognised'. The NPS emergency plan gives the SOS flash pattern (three quick, three slow, three quick).",
+          "resolution": "Added the NPS flashlight SOS pattern as a fallback where the local signal is unknown. The example from England and Wales remains local."
+        },
+        {
+          "text": "Step 2 (GB regional text): The GB variant covers only England and Wales and only people with hearing or speech difficulties, so a reader in Scotland gets no emergency SMS instruction. Evidence: the cited Mountaineering Scotland page says you can contact 999 by text if you have already registered with the emergency SMS service, and its extract states no hearing or speech condition. That condition appears only in the Mountain Rescue England and Wales extract.",
+          "resolution": "The operator BT Relay UK confirms registration and hearing or speech difficulties for UK emergencySMS. The regional step now includes Scotland and Northern Ireland."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "96208bb0de88112b",
+      "findings": []
     }
   ],
   "decision": null

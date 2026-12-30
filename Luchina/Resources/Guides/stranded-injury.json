@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -14,7 +14,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "emergency": {
@@ -50,7 +50,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "rcuk": {
@@ -59,7 +59,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "scothelp": {
@@ -82,7 +82,7 @@
     "ru": "Если после травмы вы или ваш спутник не можете безопасно вернуться."
   },
   "terms": {
-    "en": "injured stranded hiking cannot walk carry casualty remote rescue sprain fall trail immobilised",
+    "en": "injured stranded hiking cannot walk carry casualty rescue sprain fall trail immobilised",
     "ru": "поход травма не может идти упал сломал ногу подвернул ногу застрял тропа горы носилки эвакуация раненый"
   },
   "steps": [
@@ -112,8 +112,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number or ask someone to call. Check for response, normal breathing and heavy bleeding. For heavy bleeding, press firmly on the bleeding site now. Use the card “Severe bleeding”. If the person is unresponsive and not breathing normally, start CPR now. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Вызовите экстренную службу или поручите звонок другому. Проверьте реакцию, дыхание и наличие сильного кровотечения. При сильном кровотечении сразу крепко прижмите место кровотечения. Откройте карточку «Сильное кровотечение». Если человек не реагирует и не дышит нормально, немедленно начинайте СЛР по карточке «СЛР взрослому» или карточке «СЛР ребёнку или младенцу»."
+        "en": "Check response. Call emergency services now on speaker or ask someone to call. Check breathing and severe bleeding while the call connects. If unresponsive and not breathing normally, start CPR now, even if alone. Follow the dispatcher. Have a helper press firmly on severe bleeding immediately. If CPR is not needed, apply pressure yourself. If unresponsive but breathing normally, keep the airway open and keep checking breathing. If injury is suspected, do not turn the person onto their side while the airway stays open.",
+        "ru": "Проверьте реакцию. Сразу вызовите экстренную службу по громкой связи или поручите звонок другому. Пока ждёте ответа, проверьте дыхание и нет ли сильного кровотечения. Если человек не реагирует и не дышит нормально, сразу начинайте СЛР, даже если вы одни. Следуйте указаниям диспетчера. Попросите помощника сразу крепко прижать место сильного кровотечения. Если СЛР не нужна, прижмите его сами. Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и следите за дыханием. При подозрении на травму не поворачивайте человека на бок, пока дыхательные пути открыты."
       },
       "support": [
         {
@@ -135,18 +135,31 @@
         {
           "source": "npsplan",
           "passage": "Control bleeding, direct pressure"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest, immediate CPR and dispatcher instructions"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position, reduced responsiveness with normal breathing and the exclusion for trauma"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, airway priority"
         }
       ],
       "links": [
         "severe-bleeding",
         "cpr-adult",
-        "cpr-child"
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "Report what happened, your position or last known point, terrain, weather, injuries, number of people and a phone number for a return call. If you cannot call, use the card “Signal for help”.",
-        "ru": "Сообщите, что случилось и где вы находитесь. Если сбились с пути, назовите своё последнее точно известное местоположение. Опишите рельеф и погоду, назовите травмы, число людей и номер для обратного звонка. Если не дозвонились, откройте карточку «Как подать сигнал бедствия»."
+        "en": "Report what happened, your position or last known point, terrain, weather, injuries, number of people and a phone number for a return call. If the call fails, use the card “No mobile signal on the trail” for other phones, a beacon or a satellite messenger. Signal for help.",
+        "ru": "Сообщите, что случилось и где вы находитесь. Если сбились с пути, назовите своё последнее точно известное местоположение. Опишите рельеф и погоду, назовите травмы, число людей и номер для обратного звонка. Если не дозвонились, откройте карточку «Нет мобильной связи в походе». В ней описаны другие телефоны, радиомаяк и спутниковая связь. Подайте сигнал бедствия."
       },
       "support": [
         {
@@ -164,16 +177,21 @@
         {
           "source": "npsplan",
           "passage": "Last known location"
+        },
+        {
+          "source": "emergency",
+          "passage": "No Communications? Personal locator beacon and satellite messenger"
         }
       ],
       "links": [
+        "wilderness-no-signal",
         "distress-signals"
       ]
     },
     {
       "text": {
-        "en": "After a fall from height, suspect a neck injury. Keep neck movement to a minimum. If the person is alert, ask them to hold their neck still in a comfortable position. Do not force it. Use the card “Head or neck injury”. Avoid carrying the person if this could cause more harm. Follow the emergency operator’s instructions.",
-        "ru": "После падения с высоты возможна травма шеи. Сведите движения шеи к минимуму. Если человек в ясном сознании, попросите его держать шею неподвижно в удобном положении. Не выпрямляйте её силой. Откройте карточку «Травма головы или шеи». Не переносите человека, если это может усугубить травму. Следуйте указаниям оператора экстренной службы."
+        "en": "After a fall from height, suspect a neck injury. Keep neck movement to a minimum. If the person is alert, ask them to hold their neck still in a comfortable position. Do not force it. Use the card “Head or neck injury”. Avoid carrying the person if this could cause more harm. Follow the emergency operator’s instructions. If unresponsive on their back, support the head and neck without twisting. Keeping the airway open takes priority.",
+        "ru": "После падения с высоты возможна травма шеи. Сведите движения шеи к минимуму. Если человек в ясном сознании, попросите его держать шею неподвижно в удобном положении. Не выпрямляйте её силой. Откройте карточку «Травма головы или шеи». Не переносите человека, если это может усугубить травму. Следуйте указаниям оператора экстренной службы. Если человек лежит на спине и не реагирует, поддерживайте голову и шею, не поворачивая их. Главное — держать дыхательные пути открытыми."
       },
       "support": [
         {
@@ -187,6 +205,10 @@
         {
           "source": "abls",
           "passage": "Call handler support"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, support of the head and neck in an unresponsive person lying on the back"
         }
       ],
       "links": [

@@ -112,8 +112,8 @@
     },
     {
       "text": {
-        "en": "A snow overhang can hide a drop. Keep well away from edges. If you know how, check your last known point, map and compass. A phone position can be inaccurate near cliffs. Do not guess a route downhill.",
-        "ru": "За снежным карнизом может быть обрыв. Держитесь подальше от краёв. Если умеете, сверьте последнее известное место с картой и компасом. У скал телефон может ошибаться в определении места. Не спускайтесь наугад."
+        "en": "Keep well away from the edge. A snow cornice can extend over a drop with no solid ground beneath it. It can break off well back from the visible edge. If you know how, check your last known point, map and compass. A phone position can be inaccurate near cliffs. Do not guess a route downhill.",
+        "ru": "Держитесь подальше от края. Снежный карниз может нависать над обрывом без опоры снизу. Карниз может обрушиться даже там, где до видимого края ещё далеко. Если умеете, сверьте последнее известное место с картой и компасом. У скал телефон может ошибаться в определении места. Не спускайтесь наугад."
       },
       "support": [
         {
@@ -127,13 +127,17 @@
         {
           "source": "threets",
           "passage": "Going downhill often leads"
+        },
+        {
+          "source": "edge",
+          "passage": "What cornices are, unsupported overhanging snow and fracture well back from the visible edge"
         }
       ]
     },
     {
       "text": {
-        "en": "If anyone is missing, lost, hurt, at risk from cold or unable to get out safely, call the emergency number. Report the last known position, weather, number of people and injuries. If a call fails, use the card “Signal for help”. For a missing person, describe them and say when you last saw them and what they were doing.",
-        "ru": "Если кто-то пропал, заблудился, пострадал, рискует переохладиться или не может безопасно выйти, вызовите экстренную службу. Сообщите последнее известное местоположение, погоду, сколько вас и какие есть травмы. Если дозвониться не удаётся, откройте карточку «Как подать сигнал бедствия». Опишите пропавшего, укажите, когда его видели в последний раз и что он делал."
+        "en": "Call emergency services if anyone is missing, lost, at risk of dangerous cooling, seriously injured or unable to get out safely, including because of a moderate injury. Report your last known position, weather, group size and injuries. If a call fails, use the card “Signal for help”. Describe anyone missing and say when and where you last saw them and what they were doing.",
+        "ru": "Вызывайте экстренную службу, если кто-то пропал, заблудился, рискует переохладиться, тяжело ранен или не может безопасно выйти, в том числе из-за травмы средней тяжести. Сообщите последнее известное местоположение, погоду, сколько вас и какие есть травмы. Если дозвониться не удаётся, откройте карточку «Как подать сигнал бедствия». Опишите пропавшего, укажите, где и когда его видели в последний раз и что он делал."
       },
       "support": [
         {
@@ -151,6 +155,10 @@
         {
           "source": "emergency",
           "passage": "Missing or overdue, last sighting, activity and appearance"
+        },
+        {
+          "source": "npsplan",
+          "passage": "Minor and major injuries, emergency call for major injuries"
         }
       ],
       "links": [

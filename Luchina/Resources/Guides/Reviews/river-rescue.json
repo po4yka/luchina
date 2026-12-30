@@ -1,5 +1,5 @@
 {
-  "content": "f972da3f1c4475da",
+  "content": "90cfef162a3b5b7e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -28,6 +28,32 @@
         {
           "text": "Step 5: No care instructions are given for an unresponsive person breathing normally. RCUK recommends the recovery position unless trauma or agonal breathing is present, and identifies hypothermia prevention as part of drowning care.",
           "resolution": "Added the normal breathing branch, the trauma exception, observation and protection against cold."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f972da3f1c4475da",
+      "findings": [
+        {
+          "text": "Step 5 omits medical assessment after apparent recovery from near-drowning. St John Ambulance says to seek medical advice even if the rescued person appears well.",
+          "resolution": "Added the St John Ambulance advice to obtain medical assessment after near-drowning even if the survivor is awake and seems well."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f972da3f1c4475da",
+      "findings": [
+        {
+          "text": "Step 5: Missing condition for a rescued person who is awake. The step covers only an unresponsive person, and the card ends without telling a responsive survivor to seek medical advice. Evidence: the St John Ambulance extract says medical advice should be sought after near-drowning 'even if they appear well in the immediate aftermath'. The card 'person-in-water' step 7 includes this advice, but this card does not.",
+          "resolution": "Added the St John Ambulance advice to obtain medical assessment after near-drowning even if the survivor is awake and seems well."
         }
       ]
     }

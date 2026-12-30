@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "arrow.up.forward.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nhsalt": {
       "title": "Altitude sickness",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/altitude-sickness/",
       "region": "GB",
       "published": "2023-07-31",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "cdchigh": {
@@ -48,6 +48,24 @@
       "title": "First Aid Guidelines 2025",
       "publisher": "Resuscitation Council UK",
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
       "region": "GB",
       "published": "2025-10-27",
       "checked": "2026-12-29",
@@ -131,8 +149,8 @@
   "steps": [
     {
       "text": {
-        "en": "If anyone at altitude feels very ill, is confused, loses balance or coordination, hallucinates, is very sleepy or hard to wake, call for emergency medical help now. Descend immediately if safe. Do the same for breathlessness at rest, a cough, frothy or bloody spit, or blue or grey skin, lips, tongue or nails. On darker skin check palms and soles.",
-        "ru": "Если на высоте человеку очень плохо, он путается, теряет равновесие или координацию, видит или слышит то, чего нет, очень сонный или его трудно разбудить, срочно вызовите медицинскую помощь. Сразу начинайте спуск, если это безопасно. Так же действуйте при одышке в покое, кашле, пенистой или кровянистой мокроте, синюшной или серой коже, губах, языке или ногтях. На тёмной коже смотрите на ладони и ступни."
+        "en": "At altitude call for emergency help now for severe illness, confusion, poor balance or coordination, hallucinations, extreme sleepiness, difficulty waking, breathlessness at rest, cough, frothy or bloody spit, or blue or grey skin, lips, tongue or nails. On darker skin check palms and soles. Check response and breathing. If unresponsive and not breathing normally, start CPR now. Follow the dispatcher. With reduced response but normal breathing, keep the airway open and monitor breathing. Use the recovery position unless injury is suspected. With emergency signs, descend immediately if safe without interrupting care. Without emergency signs, rest at the same altitude.",
+        "ru": "На высоте срочно вызовите медицинскую помощь, если человеку очень плохо, он путается, теряет равновесие или координацию, видит или слышит то, чего нет, очень сонный или его трудно разбудить. Также вызывайте помощь при одышке в покое, кашле, пенистой или кровянистой мокроте, синюшной или серой коже, губах, языке или ногтях. На тёмной коже смотрите на ладони и подошвы. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, сразу начинайте СЛР. Следуйте указаниям диспетчера. Если человек реагирует слабо или не реагирует, но дышит нормально, держите дыхательные пути открытыми и следите за дыханием. Уложите на бок, если нет подозрения на травму. При опасных признаках сразу спускайтесь, если это безопасно и не прервёт помощь. Без опасных признаков отдыхайте на той же высоте."
       },
       "support": [
         {
@@ -146,7 +164,36 @@
         {
           "source": "nhsalt",
           "passage": "Urgent advice, get medical help immediately and go to a lower altitude straight away if possible"
+        },
+        {
+          "source": "scothelp",
+          "passage": "How to deal with an emergency, airway and breathing before assessing descent"
+        },
+        {
+          "source": "abls",
+          "passage": "Call, assess breathing and start CPR for an unresponsive person with abnormal breathing"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA, immediate call, breathing assessment and dispatcher assistance"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "What to do if you get altitude sickness, rest at the same altitude without further ascent"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position, reduced responsiveness with normal breathing and the exclusion for trauma"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, airway priority"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {

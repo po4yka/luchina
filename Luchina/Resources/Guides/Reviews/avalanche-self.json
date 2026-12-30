@@ -1,5 +1,5 @@
 {
-  "content": "6ff378735a372b60",
+  "content": "9fb378e8aaa9c75f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,6 +38,35 @@
           "resolution": "Changed. Step 5 ties the evacuation call to inability to get out safely and includes moderate or severe injury as an example (New Zealand Mountain Safety Council). Suspected burial still requires immediate rescue."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "6ff378735a372b60",
+      "findings": [
+        {
+          "text": "Step 1: The drill teaches immediate airbag activation before escape despite conflicting sequencing in the two cited sources. Avalanche.org recommends immediate activation under most circumstances. Avalanche Canada places activation after attempted escape and equipment release in its skier sequence.",
+          "resolution": "Avalanche Canada puts escape first. Avalanche.org prioritises escape and explains why the handle may quickly become inaccessible. The drill now starts with escape to the side and rehearses immediate activation without delaying escape, in line with the linked live emergency card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9fb378e8aaa9c75f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9fb378e8aaa9c75f",
+      "findings": []
     }
   ],
   "decision": null

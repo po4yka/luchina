@@ -1,5 +1,5 @@
 {
-  "content": "0058e3d633487444",
+  "content": "e6447bc685df72ca",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -40,6 +40,27 @@
         {
           "text": "Step 1: Moving into shade precedes the emergency call even though the scope explicitly includes places without shade. Searching for shade could delay treatment. CDC puts the emergency call first, followed by moving and rapid cooling.",
           "resolution": "Start emergency help and cooling before moving into shade."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0058e3d633487444",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0058e3d633487444",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The heatstroke screen omits very high body temperature and hot skin. A fully alert person with these signs and heavy sweating could receive water under step 3. CDC lists these as possible heatstroke signs, and NWS prohibits fluids for heatstroke.",
+          "resolution": "Added very high body temperature, hot skin and the possibility of sweating to the initial heatstroke warning before any advice to drink."
         }
       ]
     }

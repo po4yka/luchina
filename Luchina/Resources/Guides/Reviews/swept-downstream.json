@@ -1,5 +1,5 @@
 {
-  "content": "2bcc6cc10bb06f91",
+  "content": "37616edf7e3ef29d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -32,6 +32,49 @@
         {
           "text": "Step 5: For cold-water immersion requiring treatment, the card puts seeking warmth before the medical emergency call. NWS specifies calling first, then gently moving to warmth.",
           "resolution": "The call for needed medical care now precedes seeking warmth."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2bcc6cc10bb06f91",
+      "findings": [
+        {
+          "text": "Step 2: The guide gives no fallback when a person in cold water cannot reach a safe exit. Continuing to swim could exhaust them.",
+          "resolution": "The cold-water fallback now conserves energy and heat while awaiting rescue if a safe exit is out of reach. The river-specific advice to float and avoid obstacles remains in force."
+        },
+        {
+          "text": "Step 5: After cold-water immersion, the guide omits breathing and circulation checks and the need for rescue breathing or CPR when indicated.",
+          "resolution": "A person carried downstream cannot perform CPR on themselves. A separate instruction for a helper on shore now calls for an immediate response and breathing check and links to the drowning procedure in river-rescue. That procedure covers rescue breaths and CPR. RCUK uses responsiveness and normal breathing for bystanders, so no pulse check delays action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "268c828820519895",
+      "findings": [
+        {
+          "text": "Step 5 tells helpers to check response and breathing before directing them to the rescue guide. RCUK adult and paediatric basic life support require an immediate emergency call after finding no response, before checking breathing.",
+          "resolution": "The helper now checks response and starts an unconfirmed emergency call before checking breathing. The step says to assess breathing while the call connects, as in RCUK adult and paediatric guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "268c828820519895",
+      "findings": [
+        {
+          "text": "Step 2: Missing action if a tangle of branches cannot be avoided. The step says only to avoid trees and tangles, which leaves no instruction for an imminent collision with a strainer. Evidence: the cited NPS Ozark extract has the heading 'C - Climb That Rootwad' and says rootwads or strainers can be found on any section of the river. The extract is cut off after 'they should be avoided wheneve', so confirm the exact fallback wording in the complete source.",
+          "resolution": "The full Ozark passage discusses a vessel. The Pennsylvania Fish and Boat Commission workbook also covers swimmers. Added the manoeuvre only for an unavoidable collision with tangled roots or branches. Avoidance remains the first choice."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "efa95bc0cff21ea0",
+  "content": "b255b452ef462cb0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -326,6 +326,69 @@
         {
           "text": "Steps 2–3 and 6: If a victim remains missing after a systematic search and no helper is free, the instruction to call only after everyone is recovered can prevent any emergency call. Mountaineering Scotland says to send for help and continue searching until help arrives.",
           "resolution": "Changed. An unsuccessful search now triggers a call even if not everyone has been recovered. The rescuer continues searching until help arrives as Mountaineering Scotland instructs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "efa95bc0cff21ea0",
+      "findings": [
+        {
+          "text": "Step 1: The call sequence conflicts with one supplied authority when every rescuer is needed. Ready.gov directs rescuers to call before searching. Avalanche Canada explicitly supports the card’s search-first sequence when no spare rescuer is available.",
+          "resolution": "Ready.gov gives general call-first advice. The card uses Avalanche Canada for the specific case of a companion rescue without a spare caller. Only that case starts with search. A free helper calls immediately. The first screen now also identifies the first aid and failed-search exceptions."
+        },
+        {
+          "text": "Step 3: The Locate the person shortcut bypasses the explicit phone and audio precautions while Read aloud remains available during transceiver use. Step 2 prohibits phone use and audio during the transceiver search. Step 3 only says to keep electronics away. Avalanche.org warns of electronic interference.",
+          "resolution": "The location shortcut now opens with the interference warning and explicitly tells the reader to stop phone use and audio during a transceiver search. The preceding step explains advance reading and a distant helper."
+        },
+        {
+          "text": "Step 3: The team search instructions omit how to cover debris wider than the team's parallel search strips, potentially leaving areas unsearched. Avalanche.org says each searcher may need to zigzag across a wider strip when the debris field is large.",
+          "resolution": "Added the large-debris case under Avalanche.org Multiple Searchers. Each team member covers a wider strip by zigzagging within it. The existing solo maximum, team spacing and flank distances remain."
+        },
+        {
+          "text": "Step 5: Calling is conditional on everyone being recovered, even when an unresponsive casualty has already been reached. This can delay emergency assistance during a multiple burial. Adult and paediatric BLS direct rescuers to call immediately after identifying unresponsiveness. Avalanche Canada supports delaying the call when all rescuers are needed, creating a conflict the card does not resolve.",
+          "resolution": "Once a rescuer has reached an unresponsive person the RCUK adult and paediatric emergency call rule takes priority. The first and first aid screens state that other people still missing must not delay that call. The caller stays clear of active signal searches."
+        },
+        {
+          "text": "Step 6: The unconditional instruction to call while victims remain missing contradicts the earlier search-first condition and omits caller separation during an ongoing transceiver search. Avalanche Canada says to defer calling until everyone is recovered unless a spare rescuer is available, and to keep the caller at least 10 metres from searchers. Mountaineering Scotland supports calling after an unsuccessful systematic search.",
+          "resolution": "Removed the unconditional call. The step repeats the spare helper rule and separation distance. The triggers without a spare caller are an unresponsive casualty, recovery of everyone or an unsuccessful systematic search. The latter follows Mountaineering Scotland."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "aabe073e16cb982a",
+      "findings": [
+        {
+          "text": "Steps 1 and 6: Searching before calling when all rescuers are needed conflicts with Ready.gov, which says to call first. Avalanche Canada supports searching first but says to wait until all victims are recovered unless a spare rescuer is available. The card also introduces exceptions for an unresponsive victim or a failed search.",
+          "resolution": "Kept the conditional sequence. Ready.gov gives general advice. The companion rescue protocol from Avalanche Canada directly addresses group size and avoids delaying a search with no spare caller. RCUK adult and paediatric BLS apply as soon as someone unresponsive is reached. Mountaineering Scotland directs a call after an unsuccessful systematic search. These triggers prevent waiting indefinitely for recovery of every victim."
+        },
+        {
+          "text": "Step 3: The solo search omits the approximately 20-metre distance from the debris edges. Avalanche.org specifies this for single and multiple searchers. The card gives it only for teams, which could leave the edges unsearched.",
+          "resolution": "The solo and team search paths now each specify the distance to the flanks, as required by both sections of Avalanche.org Signal Search."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "aabe073e16cb982a",
+      "findings": [
+        {
+          "text": "Step 3: The distance of about 20 metres from the debris edges is given only for teams. A lone searcher is told only to keep zigzag gaps within 40 metres, so they could turn too far from an edge and miss a signal. Evidence: the avalanche.org Signal Search page gives a single searcher both limits, 'no more than 40 meters between the widest part of the zig zag and approximately 20 meters from the flanks of the debris'.",
+          "resolution": "Applied the flank distance to solo zigzags and team strips separately. The existing value comes from Avalanche.org Signal Search."
+        },
+        {
+          "text": "Step 5: There is no action for a person who is unresponsive but breathing normally. The step covers CPR and severe bleeding, and step 6 moves on to calling, searching and warmth, with nothing on keeping the airway open. Evidence: avalanche.org Patient Care lists 'clearing and establishing an airway'. The RCUK first aid extract gives separate care for people with reduced responsiveness who do not need CPR, and warns against the recovery position in trauma.",
+          "resolution": "Added the normal-breathing branch, airway protection, repeated breathing checks and the RCUK trauma exception. The link to the unconscious person card includes guidance for suspected neck injury."
         }
       ]
     }

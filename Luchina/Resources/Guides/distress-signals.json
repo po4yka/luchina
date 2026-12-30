@@ -14,7 +14,7 @@
       "url": "https://www.mountain.rescue.org.uk/safety/",
       "region": "GB",
       "published": "2026-05-02",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "scothelp": {
@@ -23,7 +23,7 @@
       "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help",
       "region": "GB",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "threets": {
@@ -79,6 +79,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "relay": {
+      "title": "Contact 999 using Relay UK",
+      "publisher": "BT Relay UK",
+      "url": "https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only. No reuse of the text."
     }
   },
   "values": {
@@ -99,6 +108,18 @@
       "unit": "metre",
       "source": "threets",
       "quote": "“SOS”, at least 3 meters in length"
+    },
+    "uk-sms": {
+      "amount": 999,
+      "unit": "count",
+      "source": "mrew",
+      "quote": "contact the emergencySMS service by texting 999."
+    },
+    "flashes": {
+      "amount": 3,
+      "unit": "count",
+      "source": "plan",
+      "quote": "Three times quickly, three times slowly, three times quickly."
     }
   },
   "title": {
@@ -164,8 +185,8 @@
     },
     {
       "text": {
-        "en": "Emergency SMS needs coverage. In England and Wales you must register with emergencySMS in advance. Use the UK emergencySMS number you registered with. For mountain rescue, include “Police”, the incident and location. Georgia has a separate service for registered deaf or hard-of-hearing users. Sending does not confirm receipt. Keep signalling.",
-        "ru": "Для экстренного СМС нужна сеть. В Англии и Уэльсе обязательна предварительная регистрация в emergencySMS. Пишите на британский номер emergencySMS, который использовали для регистрации. Для вызова горных спасателей укажите «Police», что случилось и где. В Грузии действует отдельная служба для заранее зарегистрированных глухих и слабослышащих людей. Отправка не подтверждает получение. Продолжайте подавать сигналы."
+        "en": "Emergency SMS requires coverage and a local service. Register in advance where required. In Georgia this service is for registered deaf or hard-of-hearing users. Describe the incident and your location. Sending does not confirm receipt. Keep signalling.",
+        "ru": "Для экстренного СМС нужны сеть и поддержка местной службы. Если нужна регистрация, пройдите её заранее. В Грузии услуга доступна глухим и слабослышащим людям после предварительной регистрации. Сообщите, что случилось и где. Отправка не подтверждает получение. Продолжайте подавать сигналы."
       },
       "support": [
         {
@@ -183,16 +204,42 @@
         {
           "source": "plan",
           "passage": "Signal for help"
-        },
-        {
-          "source": "mrew",
-          "passage": "Register your phone"
-        },
-        {
-          "source": "mrew",
-          "passage": "Emergency SMS, Police, incident and location"
         }
-      ]
+      ],
+      "regional": {
+        "GB": {
+          "text": {
+            "en": "In the UK, if you have hearing or speech difficulties and have already registered with emergencySMS, text {uk-sms} for help. For mountain rescue include “Police”, the incident and your location. You need network coverage. Sending does not confirm receipt. Keep signalling.",
+            "ru": "В Великобритании при нарушениях слуха или речи можно отправить экстренное СМС на номер {uk-sms}, только если вы заранее зарегистрировались в emergencySMS. Для вызова горных спасателей укажите «Police», что случилось и где. Нужна сеть. Отправка не подтверждает получение. Продолжайте подавать сигналы."
+          },
+          "support": [
+            {
+              "source": "scothelp",
+              "passage": "Emergency SMS registration"
+            },
+            {
+              "source": "plan",
+              "passage": "Signal for help"
+            },
+            {
+              "source": "mrew",
+              "passage": "Register your phone"
+            },
+            {
+              "source": "mrew",
+              "passage": "Emergency SMS, Police, incident and location"
+            },
+            {
+              "source": "mrew",
+              "passage": "Hearing or speech difficulties, prior registration and emergencySMS destination"
+            },
+            {
+              "source": "relay",
+              "passage": "Texting the emergency services, registration and eligibility in the UK"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
@@ -216,13 +263,17 @@
     },
     {
       "text": {
-        "en": "Use local signals. In England and Wales give {signals} long whistle blasts or flashes in a minute, then pause for {minute} minute. Repeat even after a reply until help reaches you.",
-        "ru": "Учитывайте местные сигналы. В Англии и Уэльсе подайте {signals} длинных свистков или вспышек за минуту, затем сделайте паузу на {minute} минуту. Продолжайте даже после ответа, пока помощь не подойдёт."
+        "en": "Use local signals. If you do not know them, flash SOS with a torch. Give {flashes} short flashes, {flashes} long, then {flashes} short. In England and Wales give {signals} long whistle blasts or flashes in a minute, then pause for {minute} minute. Repeat that signal even after a reply until help reaches you.",
+        "ru": "Используйте местные сигналы. Если вы их не знаете, подайте фонарём SOS. Сделайте {flashes} короткие вспышки, {flashes} длинные и {flashes} короткие. В Англии и Уэльсе подайте {signals} длинных свистков или вспышек за минуту, затем сделайте паузу на {minute} минуту. Повторяйте этот сигнал даже после ответа, пока помощь не подойдёт."
       },
       "support": [
         {
           "source": "mrew",
           "passage": "Both torch and whistle can be used to signal for help:"
+        },
+        {
+          "source": "plan",
+          "passage": "Signal for help, flashlight SOS pattern"
         }
       ]
     },
@@ -244,8 +295,8 @@
     },
     {
       "text": {
-        "en": "Stay near your safe spot. In a visible area, lay out bright items you do not need for warmth. Flash a signal mirror. Make a V or SOS ground signal at least {letters} metres long.",
-        "ru": "Оставайтесь рядом с безопасным местом. На видном месте разложите яркие вещи, которые не нужны для тепла. Пускайте блики сигнальным зеркалом. Выложите на земле знак V или SOS длиной не меньше {letters} метров."
+        "en": "After activating a beacon or reporting your position, stay there unless your life is in immediate danger. Signal from that spot. Display bright items you do not need for warmth. Flash a signal mirror. If safe there, make a V or SOS on the ground at least {letters} metres long.",
+        "ru": "Включив маяк или сообщив своё местоположение, оставайтесь там, если нет непосредственной угрозы жизни. Подавайте сигналы с места. Разложите яркие вещи, которые не нужны для тепла. Пускайте блики сигнальным зеркалом. Если здесь это безопасно, выложите на земле знак V или SOS длиной не меньше {letters} метров."
       },
       "support": [
         {
@@ -259,6 +310,10 @@
         {
           "source": "plan",
           "passage": "Stay put"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Stay at the activation site once the beacon is transmitting"
         }
       ]
     },

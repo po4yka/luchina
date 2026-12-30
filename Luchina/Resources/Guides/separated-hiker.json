@@ -63,30 +63,14 @@
     },
     {
       "text": {
-        "en": "Mark that last known place on the map. Once you have called, stay where you are unless there is immediate danger or rescuers direct you to move. Let them know if you move.",
-        "ru": "Отметьте на карте место, где человека видели в последний раз. После вызова оставайтесь на месте, если нет непосредственной угрозы или указания спасателей идти дальше. Сообщайте им о перемещениях."
+        "en": "Mark the last sighting on the map. During the call, say what the person was doing. Describe their appearance, clothing, equipment and health problems. Report the route, meeting point, local weather and your supplies.",
+        "ru": "Отметьте на карте место, где человека видели в последний раз. Во время звонка сообщите, чем занимался человек. Опишите внешность, одежду, снаряжение и проблемы со здоровьем. Назовите маршрут, место встречи, погоду и какие у вас запасы."
       },
       "support": [
         {
           "source": "plan",
           "passage": "Go to the last known place"
         },
-        {
-          "source": "nz",
-          "passage": "MISSING/ OVERDUE"
-        },
-        {
-          "source": "nz",
-          "passage": "What to Do While You Wait"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Say what the person was doing. Describe their appearance, clothing, equipment and health problems. Report the route, meeting point, local weather and your supplies.",
-        "ru": "Сообщите, чем занимался человек. Опишите внешность, одежду, снаряжение и проблемы со здоровьем. Назовите маршрут, место встречи, погоду и какие у вас запасы."
-      },
-      "support": [
         {
           "source": "plan",
           "passage": "If someone in your group becomes lost, Call"
@@ -98,6 +82,22 @@
       ],
       "links": [
         "report-coordinates"
+      ]
+    },
+    {
+      "text": {
+        "en": "After the call, stay where you are unless there is immediate danger or rescuers direct you to move. Tell them if you move.",
+        "ru": "После вызова оставайтесь на месте, если нет непосредственной угрозы или указания спасателей идти дальше. Сообщайте им о перемещениях."
+      },
+      "support": [
+        {
+          "source": "nz",
+          "passage": "What to Do While You Wait"
+        },
+        {
+          "source": "plan",
+          "passage": "Await rescue"
+        }
       ]
     },
     {
