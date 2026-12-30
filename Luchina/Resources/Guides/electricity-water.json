@@ -52,6 +52,42 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nwslightin": {
+      "title": "Lightning Indoors",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-indoors",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bess": {
+      "title": "Residential Battery Energy Storage Systems",
+      "publisher": "Fire and Rescue NSW",
+      "region": "AU",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/battery-and-charging-safety/residential-battery-energy-storage-systems",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,8 +106,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay out of the water. Do not touch the person, appliance, cable or water. For any suspected shock call emergency services immediately from safety. Solar panels can remain live. Only after safe isolation, check response and breathing. If unresponsive and not breathing normally, start CPR with dispatcher guidance.",
-        "ru": "Не входите в воду. Не касайтесь человека, прибора, провода и воды. При любом подозрении на удар током сразу вызовите экстренную службу из безопасного места. Солнечные панели могут оставаться под напряжением. Только после безопасного обесточивания проверьте реакцию и дыхание. При отсутствии реакции и нормального дыхания начните реанимацию по указаниям диспетчера."
+        "en": "Stay out of water. Never touch a person or appliance in it. For suspected gas leave first and report the leak from outside. For suspected shock call emergency services from safety. Solar and battery power may stay live. Stay away in storms or if there is heat, sparking or buzzing. Otherwise use only a safe dry main switch from dry ground with dry hands. Only when all power is isolated and rescue is safe, remove the person. Check response, open the airway and check breathing. Unresponsive without normal breathing? Start CPR now. If breathing normally but less responsive or unresponsive, turn onto the side unless trauma is possible. Monitor breathing.",
+        "ru": "Не входите в воду. Не трогайте в ней ни человека, ни прибор. При подозрении на газ сначала выйдите и снаружи сообщите об утечке газовой службе. При возможном ударе током из безопасного места вызовите экстренную службу. Панели и батареи могут сохранять напряжение. В грозу, при нагреве, искрах или гудении не подходите. В остальных случаях используйте только безопасный сухой главный выключатель с сухого места сухими руками. Только после полного обесточивания и если безопасно извлеките человека. Проверьте реакцию, откройте дыхательные пути и проверьте дыхание. Нет реакции и нормального дыхания? Сразу начните реанимацию. Реакция снижена или отсутствует, но дыхание нормальное? Поверните на бок, если нет подозрения на травму. Следите за дыханием."
       },
       "support": [
         {
@@ -89,13 +125,34 @@
         {
           "source": "rcuk",
           "passage": "Immediate assessment"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
+        },
+        {
+          "source": "gasleak",
+          "passage": "Gas emergencies"
+        },
+        {
+          "source": "bess",
+          "passage": "Battery flood hazards"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Do not handle electrical equipment in a thunderstorm"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "If an appliance falls in a bath, do not reach in or use an object while power may be present. Call emergency services. Switch off only at a safe dry panel from dry ground with dry hands. Once isolated and safe, check response and breathing. If unresponsive and not breathing normally, start CPR with the dispatcher.",
-        "ru": "При падении прибора в ванну не лезьте в воду и не используйте предметы, пока возможно напряжение. Вызовите экстренную службу. Отключайте ввод только на безопасном сухом щитке с сухого места сухими руками. После обесточивания и устранения опасности проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, начните реанимацию с диспетчером."
+        "en": "Appliance in a bath? Never reach in, even with an object. For suspected gas leave first and report the leak from outside. For suspected shock call emergency services from safety. Solar and battery power may stay live. Stay away in storms or if there is heat, sparking or buzzing. Otherwise use only a safe dry main switch from dry ground with dry hands. Only when all power is isolated and rescue is safe, remove the person. Check response, open the airway and check breathing. Unresponsive without normal breathing? Start CPR now. If breathing normally but less responsive or unresponsive, turn onto the side unless trauma is possible. Monitor breathing.",
+        "ru": "Прибор в ванне? Не лезьте в воду даже с помощью предметов. При подозрении на газ сначала выйдите и снаружи сообщите об утечке газовой службе. При возможном ударе током из безопасного места вызовите экстренную службу. Панели и батареи могут сохранять напряжение. В грозу, при нагреве, искрах или гудении не подходите. В остальных случаях используйте только безопасный сухой главный выключатель с сухого места сухими руками. Только после полного обесточивания и если безопасно извлеките человека. Проверьте реакцию, откройте дыхательные пути и проверьте дыхание. Нет реакции и нормального дыхания? Сразу начните реанимацию. Реакция снижена или отсутствует, но дыхание нормальное? Поверните на бок, если нет подозрения на травму. Следите за дыханием."
       },
       "support": [
         {
@@ -113,16 +170,39 @@
         {
           "source": "wet",
           "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "pv",
+          "passage": "Flood safety for solar panels and batteries"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
+        },
+        {
+          "source": "gasleak",
+          "passage": "Gas emergencies"
+        },
+        {
+          "source": "bess",
+          "passage": "Battery flood hazards"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Do not handle electrical equipment in a thunderstorm"
         }
       ],
       "links": [
-        "electric-shock"
+        "electric-shock",
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "Switch off only at a dry, undamaged main switch from dry ground with dry hands. Never cross water to reach it. If unsure, stay away and call an electrician.",
-        "ru": "Отключайте ввод только сухими руками с сухого места на сухом исправном щитке. Не идите к нему через воду. При сомнениях не подходите и вызовите электрика."
+        "en": "Switch off only at a dry, undamaged main switch from dry ground with dry hands. Never cross water to reach it. If unsure, stay away and call an electrician. Stay away during a storm or for suspected gas, heat, sparking or buzzing.",
+        "ru": "Выключайте главный выключатель только сухими руками с сухого места на сухом исправном щитке. Не идите к нему через воду. При сомнениях не подходите и вызовите электрика. Не подходите в грозу, при подозрении на утечку газа, нагреве, искрении или гудении."
       },
       "support": [
         {
@@ -132,13 +212,25 @@
         {
           "source": "wet",
           "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Stay away from electrical equipment during a thunderstorm"
+        },
+        {
+          "source": "gasleak",
+          "passage": "Do not use phones or switches indoors"
         }
       ]
     },
     {
       "text": {
-        "en": "A power cut does not make solar panels, batteries or fallen lines safe. Keep away. Wait for the electricity company or a qualified specialist to confirm safety.",
-        "ru": "При отключении сети панели, аккумуляторы и упавшие провода могут оставаться под напряжением. Держитесь подальше. Дождитесь подтверждения безопасности сетевой компанией или специалистом."
+        "en": "A power cut does not make solar panels, batteries or fallen lines safe. Keep away. Wait for the electricity company or a qualified specialist to confirm safety. In a home battery emergency leave, call emergency services outside and report the battery.",
+        "ru": "При отключении сети солнечные панели, аккумуляторы и упавшие провода могут оставаться под напряжением. Держитесь подальше. Дождитесь подтверждения безопасности сетевой компанией или специалистом. При аварии домашнего накопителя выйдите, снаружи вызовите экстренную службу и сообщите о батарее."
       },
       "support": [
         {
@@ -148,11 +240,16 @@
         {
           "source": "electric",
           "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "bess",
+          "passage": "Battery emergencies"
         }
       ],
       "links": [
         "power-line-down",
-        "solar-outage"
+        "solar-outage",
+        "storage-fire"
       ]
     },
     {

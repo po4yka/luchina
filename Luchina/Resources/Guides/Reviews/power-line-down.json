@@ -1,5 +1,5 @@
 {
-  "content": "208041c04b9180ae",
+  "content": "5a6418fe44ef3b4f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -274,19 +274,19 @@
       "findings": [
         {
           "text": "Шаг 1, высокий. Указание отойти на 10 метров без предупреждения о способе движения допускает обычную ходьбу, запрещённую Seattle City Light.",
-          "resolution": null
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
         },
         {
           "text": "Шаги 1, 4–5, высокий. BC Hydro требует дистанции 10 метров также от аварийной машины и пострадавшего без видимого контакта с проводом.",
-          "resolution": null
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
         },
         {
           "text": "Шаг 2, средний. «Уже ближе» без точки отсчёта непонятно отдельно. Укажите расстояние до провода и связанных с ним объектов.",
-          "resolution": null
+          "resolution": "BC Hydro treats the vehicle and wire as energized. The guide identifies the reference objects, instructs occupants to wait for utility clearance and specifies a balanced landing only if forced out."
         },
         {
           "text": "Шаг 3, высокий. Пропущено предупреждение BC Hydro считать повреждённый провод действующим даже без искр, дыма или гудения.",
-          "resolution": null
+          "resolution": "BC Hydro treats the vehicle and wire as energized. The guide identifies the reference objects, instructs occupants to wait for utility clearance and specifies a balanced landing only if forced out."
         },
         {
           "text": "Шаг 4, критический. «Как описано ниже» недоступно при отдельном открытии. BC Hydro требует выпрыгнуть, одновременно не касаясь машины и земли.",
@@ -294,15 +294,15 @@
         },
         {
           "text": "Шаг 5, высокий. После подтверждения безопасности отсутствует переход к первой помощи при электротравме, которую прямо предусматривает BC Hydro.",
-          "resolution": null
+          "resolution": "Step 5 now links to Electric shock for first aid after utility clearance. Witnesses must stay away until then."
         },
         {
           "text": "Шаг 6, высокий. Не указано, откуда отсчитывать 10 метров. BC Hydro требует отъехать от источника электричества.",
-          "resolution": null
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
         },
         {
           "text": "Шаг 6, средний. После успешного отъезда отсутствует вызов электросетевой компании, предусмотренный CDC наряду с экстренными службами.",
-          "resolution": null
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
         },
         {
           "text": "Шаги 6–7, критический. Безусловное требование оставаться внутри пропускает исключение BC Hydro для пожара или другой непосредственной угрозы.",
@@ -310,7 +310,7 @@
         },
         {
           "text": "Шаг 7, высокий. Не указан предел ожидания. BC Hydro требует оставаться внутри до прибытия помощи.",
-          "resolution": null
+          "resolution": "BC Hydro treats the vehicle and wire as energized. The guide identifies the reference objects, instructs occupants to wait for utility clearance and specifies a balanced landing only if forced out."
         },
         {
           "text": "Шаг 9, критический. При отдельном открытии команда выпрыгнуть не ограничена непосредственной угрозой, как требует BC Hydro.",
@@ -318,11 +318,11 @@
         },
         {
           "text": "Шаг 9, высокий. Запрет касаться машины только при приземлении уже требования BC Hydro исключить одновременный контакт одежды или тела с землёй.",
-          "resolution": null
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
         },
         {
           "text": "Шаг 9, высокий. Пропущено предупреждение BC Hydro не оступиться при приземлении и сразу продолжать движение сомкнутыми ступнями.",
-          "resolution": null
+          "resolution": "BC Hydro treats the vehicle and wire as energized. The guide identifies the reference objects, instructs occupants to wait for utility clearance and specifies a balanced landing only if forced out."
         }
       ]
     },
@@ -377,15 +377,136 @@
       "findings": [
         {
           "text": "Steps 2 and 10 (line) imply continuous heel-to-toe contact, whereas the source specifies contact when beginning to move the other foot.",
-          "resolution": null
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
         },
         {
           "text": "Step 4 (line) omits warning occupants that clothing must also avoid simultaneous contact with the vehicle and ground during forced exit.",
-          "resolution": null
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
         },
         {
           "text": "Step 7 (electric) warns against touching the vehicle or line but omits preventing bystanders from approaching the energized vehicle.",
-          "resolution": null
+          "resolution": "BC Hydro treats the vehicle and wire as energized. The guide identifies the reference objects, instructs occupants to wait for utility clearance and specifies a balanced landing only if forced out."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "208041c04b9180ae",
+      "findings": [
+        {
+          "text": "Step 6: 'only if already moving' bars driving from standstill; source says drive clear whenever safely possible [line].",
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
+        },
+        {
+          "text": "Step 4 omits avoiding simultaneous vehicle-ground contact; RU 'выпрыгнуть' also loses EN 'clear' [line].",
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
+        },
+        {
+          "text": "Step 2, and RU step 10, omit keeping feet touching throughout the shuffle [line, shuffle].",
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
+        },
+        {
+          "text": "Step 5 ends without first aid after utility clearance, or an electric-shock link [line].",
+          "resolution": "Step 5 now links to Electric shock for first aid after utility clearance. Witnesses must stay away until then."
+        },
+        {
+          "text": "Step 7 has no route to steps 8–10; its exit summary omits loose clothing and 10 metres [line].",
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "208041c04b9180ae",
+      "findings": [
+        {
+          "text": "Steps 2, 10 (line): Heel-to-toe alignment does not ensure continuous foot contact. BC Hydro explicitly requires contact throughout shuffling.",
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
+        },
+        {
+          "text": "Step 6 (line, electric): Restricting safe driving away to already-moving vehicles excludes stationary vehicles that BC Hydro permits driving clear.",
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
+        },
+        {
+          "text": "Step 9 (line): Both languages omit standing at the doorway before jumping, compromising the instructed exit posture.",
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5a6418fe44ef3b4f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5a6418fe44ef3b4f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "12a9296aa7d2d6c7",
+      "findings": [
+        {
+          "text": "Step 4 (EN, RU): relayed emergency exit omits removing loose clothing and the 10-metre shuffle distance; line requires both.",
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "12a9296aa7d2d6c7",
+      "findings": [
+        {
+          "text": "Steps 4, 7 (line): Emergency exit summaries omit continuous foot contact with the ground and each other during shuffling.",
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
+        },
+        {
+          "text": "Step 6 (electric): Leaving ignition on is supported for a line falling across a moving car, not every collision.",
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
+        },
+        {
+          "text": "Step 9 RU (line): «Выпрыгните, не касаясь машины» incorrectly prohibits vehicle contact before landing. Only simultaneous ground contact is forbidden.",
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "22d354f04f771773",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "22d354f04f771773",
+      "findings": [
+        {
+          "text": "Шаг 4 (EN/RU), line: очевидцу предлагают снять одежду и прыгнуть. Эти указания предназначены пассажирам и должны предшествовать прыжку.",
+          "resolution": "The witness now relays the complete forced-exit sequence to occupants. They remove loose clothing before the jump. The bystander stays away."
         }
       ]
     }

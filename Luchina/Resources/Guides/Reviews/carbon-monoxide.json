@@ -1,5 +1,5 @@
 {
-  "content": "31419be697004d34",
+  "content": "7320f84f6e4d3fab",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -243,7 +243,7 @@
       "findings": [
         {
           "text": "Step 1 — High: CPSC requires counting everyone after calling emergency services. Reporting known missing people alone may overlook someone.",
-          "resolution": null
+          "resolution": "The CPSC alarm sequence applies on every activation. Count everyone and wait for clearance each time. Professional checks before reuse are precautionary, with no recurrence threshold to wait for."
         },
         {
           "text": "Step 2 — Critical: Standalone symptom guidance omits immediate evacuation. CPSC requires fresh air even when no alarm sounds.",
@@ -255,7 +255,7 @@
         },
         {
           "text": "Step 2 — Medium: NHS includes vomiting and muscle pain. Both are missing, although vomiting appears in the search terms.",
-          "resolution": null
+          "resolution": "The NHS symptom list is illustrative. Exposure alone warrants help, so additional symptoms are not prerequisites for the call."
         },
         {
           "text": "Steps 2–3 — Critical: Symptom reporting precedes responsiveness and breathing assessment. RCUK prioritizes immediate recognition and treatment of life-threatening conditions.",
@@ -267,27 +267,27 @@
         },
         {
           "text": "Step 3 — High: RCUK excludes trauma from recovery positioning. The referral gives no trauma exception.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Step 3 — Medium: The supplied RCUK excerpt excludes agonal breathing from recovery positioning but does not explicitly define gasping for CPR recognition.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Step 4 — High: NHS requires immediate gas emergency contact for suspected appliance leakage. “Also call” leaves timing unclear.",
-          "resolution": null
+          "resolution": "The gas route prioritizes warning others and leaving, no flames, phones, switches or lifts indoors, calling the gas service outside and no reuse before inspection. Ventilation and servicing belong to prevention."
         },
         {
           "text": "Step 5 — Medium: NHS distinguishes suspected symptoms requiring urgent advice from poisoning requiring hospital assessment. Universal hospital referral exceeds the excerpt.",
-          "resolution": null
+          "resolution": "The NHS distinguishes urgent advice for possible exposure from hospital care for poisoning. The card now does too. The emergency call protects people still at risk from the source."
         },
         {
           "text": "Step 6 — High: Health Canada requires professional correction before re-entry. The guide applies correction only to equipment reuse.",
-          "resolution": null
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
         },
         {
           "text": "Step 6 — High: CPSC requires renewed evacuation, emergency contact and comprehensive equipment inspection if the alarm recurs within 24 hours.",
-          "resolution": null
+          "resolution": "The CPSC calls for professional investigation on recurrence. The precaution here is to check fuel equipment before reuse without waiting for another alarm. The user must not diagnose the source."
         }
       ]
     },
@@ -308,11 +308,11 @@
         },
         {
           "text": "Step 5 (co): The extract requires hospital assessment for poisoning but does not establish mandatory hospital attendance for every suspected exposure.",
-          "resolution": null
+          "resolution": "The NHS distinguishes urgent advice for possible exposure from hospital care for poisoning. The card now does too. The emergency call protects people still at risk from the source."
         },
         {
           "text": "Step 6 (carbon): A repeat alarm within 24 hours requires professional investigation of all fuel-burning equipment, beyond servicing an already suspected appliance.",
-          "resolution": null
+          "resolution": "The CPSC calls for professional investigation on recurrence. The precaution here is to check fuel equipment before reuse without waiting for another alarm. The user must not diagnose the source."
         }
       ]
     },
@@ -325,21 +325,105 @@
       "findings": [
         {
           "text": "Step 2 (rcuk): Limiting the recovery position to unresponsive people excludes those with reduced responsiveness who breathe normally and have no suspected trauma.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Step 5 (co): The extract requires hospital assessment for poisoning but does not establish mandatory hospital assessment for every suspected case.",
-          "resolution": null
+          "resolution": "The NHS distinguishes urgent advice for possible exposure from hospital care for poisoning. The card now does too. The emergency call protects people still at risk from the source."
         },
         {
           "text": "Step 6 (carbon): Omits the additional inspection of all fuel-burning equipment if the alarm reactivates within 24 hours after permitted re-entry.",
-          "resolution": null
+          "resolution": "The CPSC calls for professional investigation on recurrence. The precaution here is to check fuel equipment before reuse without waiting for another alarm. The user must not diagnose the source."
         },
         {
           "text": "Step 6 (cohome): Responder permission alone omits Health Canada's additional condition that a professional has corrected the problem before re-entry.",
-          "resolution": null
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "31419be697004d34",
+      "findings": [
+        {
+          "text": "Step 5 EN/RU: hospital for everyone possibly poisoned exceeds NHS, which reserves A&E for listed symptoms; differs from step 3.",
+          "resolution": "The NHS distinguishes urgent advice for possible exposure from hospital care for poisoning. The card now does too. The emergency call protects people still at risk from the source."
+        },
+        {
+          "text": "Scope translation: English 'fuel fumes' can mean unburnt fuel vapour; Russian says combustion products.",
+          "resolution": "The English scope now says combustion gases, matching the Russian scope and the CPSC carbon monoxide hazard."
+        },
+        {
+          "text": "Missing evidence, step 2: supplied RCUK excerpt lacks 'Expectations of a first aid provider' and explicit CPR-for-gasping instruction.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "31419be697004d34",
+      "findings": [
+        {
+          "text": "Steps 1–3 (co, carbon): Evidence gap. Emergency calls for every suspected exposure exceed NHS criteria outside an alarm event.",
+          "resolution": "The NHS distinguishes urgent advice for possible exposure from hospital care for poisoning. The card now does too. The emergency call protects people still at risk from the source."
+        },
+        {
+          "text": "Step 5 (co): Hospital assessment is presented as mandatory for every possible poisoning. NHS distinguishes suspected symptoms from established poisoning.",
+          "resolution": "The NHS distinguishes urgent advice for possible exposure from hospital care for poisoning. The card now does too. The emergency call protects people still at risk from the source."
+        },
+        {
+          "text": "Step 6 (carbon): Evidence gap. CPSC specifies inspecting all fuel equipment after alarm recurrence within 24 hours, not every incident.",
+          "resolution": "The CPSC calls for professional investigation on recurrence. The precaution here is to check fuel equipment before reuse without waiting for another alarm. The user must not diagnose the source."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "66c5ce0b6e810e57",
+      "findings": [
+        {
+          "text": "Step 1, EN/RU: omits moving to fresh air away from exhaust; carbon and cohome alarm passages specify fresh air.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "66c5ce0b6e810e57",
+      "findings": [
+        {
+          "text": "Шаг 1, EN/RU (carbon, cohome): выход наружу недостаточен при продолжающемся воздействии выхлопа. Необходимо уйти на свежий воздух.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7320f84f6e4d3fab",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7320f84f6e4d3fab",
+      "findings": []
     }
   ],
   "decision": null

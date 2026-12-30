@@ -1,5 +1,5 @@
 {
-  "content": "a82734600a845fcb",
+  "content": "90622596d740a520",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -14,27 +14,27 @@
         },
         {
           "text": "Шаг 1 — высокая. Английская версия не требует наличия питания в месте эвакуации. Русская требует. Канада рекомендует заранее определить подходящие учреждения.",
-          "resolution": null
+          "resolution": "FDA General Safety prioritizes powered medical care. The opening now names a safe destination with power. Plan communication needs separately. Never switch off a necessary device to save energy."
         },
         {
           "text": "Шаг 1 — высокая. Пропущены зависимые от интернета приборы и холодильное хранение лекарств, прямо включённые Канадой в медицинский план.",
-          "resolution": null
+          "resolution": "FDA General Safety prioritizes powered medical care. The opening now names a safe destination with power. Plan communication needs separately. Never switch off a necessary device to save energy."
         },
         {
           "text": "Шаг 2 — средняя. Цитируемые Honda и EcoFlow не подтверждают резерв для звонков и отключение выходов. Канада рекомендует ограничить звонки и включить энергосбережение.",
-          "resolution": null
+          "resolution": "Canada supports limiting calls and using power saving. The optional-load schedule and call reserve are household choices. Honda explains motor startup peaks. Compare actual charge with the linked budget and cut optional use if it falls faster."
         },
         {
           "text": "Шаг 3 — средняя. Не определено, как составить план расхода для сравнения. EcoFlow связывает продолжительность работы с мощностью и одновременной нагрузкой.",
-          "resolution": null
+          "resolution": "Canada supports limiting calls and using power saving. The optional-load schedule and call reserve are household choices. Honda explains motor startup peaks. Compare actual charge with the linked budget and cut optional use if it falls faster."
         },
         {
           "text": "Шаг 3 — средняя. Русское «при быстром разряде» теряет английский критерий превышения запланированного расхода.",
-          "resolution": null
+          "resolution": "Canada supports limiting calls and using power saving. The optional-load schedule and call reserve are household choices. Honda explains motor startup peaks. Compare actual charge with the linked budget and cut optional use if it falls faster."
         },
         {
           "text": "Шаг 3 — низкая. Honda показывает повышенную пусковую мощность, но приведённый отрывок прямо не запрещает одновременный запуск двигателей.",
-          "resolution": null
+          "resolution": "Canada supports limiting calls and using power saving. The optional-load schedule and call reserve are household choices. Honda explains motor startup peaks. Compare actual charge with the linked budget and cut optional use if it falls faster."
         }
       ]
     },
@@ -44,6 +44,72 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "a82734600a845fcb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a82734600a845fcb",
+      "findings": [
+        {
+          "text": "Step 1 English: \"another safe location\" omits that it needs power; Russian says «с питанием».",
+          "resolution": "FDA General Safety prioritizes powered medical care. The opening now names a safe destination with power. Plan communication needs separately. Never switch off a necessary device to save energy."
+        },
+        {
+          "text": "Step 2 omits canada's directly relevant actions: limit phone use and enable power-saving settings on battery devices.",
+          "resolution": "The Canada conservation advice supports limiting phone use and enabling power saving. The plan reserves power for calls and checks the actual charge."
+        },
+        {
+          "text": "Missing evidence, steps 2–3: watts and runtime excerpts do not support call reserves, switching off outputs, or tracking charge.",
+          "resolution": "Canada supports limiting calls and using power saving. The optional-load schedule and call reserve are household choices. Honda explains motor startup peaks. Compare actual charge with the linked budget and cut optional use if it falls faster."
+        },
+        {
+          "text": "Source runtime: published date says 2026-12-29; passage indicates about 2025.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a82734600a845fcb",
+      "findings": [
+        {
+          "text": "Step 1 EN: The alternative location lacks the Russian requirement for available power. Canada recommends facilities providing life-sustaining treatment.",
+          "resolution": "FDA General Safety calls for immediate emergency assistance if a life depends on a device during loss of power. Backup charge and estimates do not justify waiting. The care team plans any transfer."
+        },
+        {
+          "text": "Step 2: Honda and EcoFlow excerpts lack support for reserving phone charge or switching off unused outputs.",
+          "resolution": "Canada supports limiting calls and using power saving. The optional-load schedule and call reserve are household choices. Honda explains motor startup peaks. Compare actual charge with the linked budget and cut optional use if it falls faster."
+        },
+        {
+          "text": "Step 3 RU: «При быстром разряде» loses the English comparison against expected consumption, potentially delaying corrective action.",
+          "resolution": "Canada supports limiting calls and using power saving. The optional-load schedule and call reserve are household choices. Honda explains motor startup peaks. Compare actual charge with the linked budget and cut optional use if it falls faster."
+        },
+        {
+          "text": "Source metadata: EcoFlow FAQ publication date contradicts the supplied publication age.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90622596d740a520",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90622596d740a520",
       "findings": []
     }
   ],

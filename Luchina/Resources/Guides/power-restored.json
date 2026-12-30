@@ -115,8 +115,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke, fire or suspected gas, leave and call outside. Stay out. If trapped by fire, close the door and call now. For sparks or a burning smell without fire or gas, switch off mains only if safe and dry. Stay back in a storm or if the panel is hot, wet, noisy or sparking. Get help.",
-        "ru": "При дыме, пожаре или подозрении на газ выйдите, вызовите помощь снаружи и не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. При искрах или запахе гари без огня и газа отключите ввод, только если безопасно и сухо. При грозе, нагреве, намокании, шуме или искрении щитка отойдите и вызовите помощь."
+        "en": "Smoke, fire or suspected gas? Leave without a lift. Avoid switches and phones inside for gas. Call emergency services outside, report missing people and stay out. Trapped by fire? Close the door and call now. For frayed wires, sparks or burning smells without smoke, fire or gas, switch off mains only if safe and dry. In a storm or at a hot, wet, noisy or sparking panel, stay back. Call emergency services for danger, an electrician for isolation.",
+        "ru": "Дым, огонь или подозрение на утечку газа? Выйдите без лифта. При утечке не трогайте выключатели и не пользуйтесь телефоном внутри. Снаружи вызовите экстренную службу и сообщите, кто остался внутри. Не возвращайтесь. Выход отрезан огнём? Закройте дверь и звоните сразу. При повреждении проводов, искрах или запахе гари без дыма, огня и утечки отключите главный выключатель, только если сухо и безопасно. В грозу, при нагреве, сырости, шуме или искрении щитка отойдите. При опасности вызовите экстренную службу, для отключения — электрика."
       },
       "support": [
         {
@@ -142,7 +142,8 @@
       ],
       "links": [
         "electrical-fire",
-        "electricity-water"
+        "electricity-water",
+        "gas-smell"
       ]
     },
     {
@@ -166,8 +167,8 @@
     },
     {
       "text": {
-        "en": "After flooding, wait for an electrician’s inspection even if everything looks dry. Report flicker and leave appliances off. Once safe, make sure heaters and cookers are off. Reconnect essential appliances gradually. Check medical device settings. Reconnect only after full drying and professional clearance.",
-        "ru": "После затопления дождитесь проверки электрика, даже если всё выглядит сухим. При мерцании оставьте приборы выключенными и сообщите о проблеме. Когда безопасно, убедитесь, что плиты и обогреватели выключены. Подключайте нужные приборы по очереди. Проверьте настройки медтехники. После затопления подключайте только после полной просушки и с разрешения электрика."
+        "en": "When power returns, check for sparks, frayed wires or burning smells. If present without fire, smoke or gas, switch off mains immediately only if safe and dry. Otherwise keep clear and get urgent help. Avoid cords in storms. After wetting, keep power off until dry and inspected by an electrician. Once safe, turn off heaters and cookers, reconnect essentials gradually and check medical settings. If power flickers or cuts out again, leave appliances off and report it to the utility.",
+        "ru": "Когда свет вернётся, проверьте, нет ли искр, повреждённой проводки или запаха гари. Если есть, но нет огня, дыма или утечки газа, сразу выключите главный выключатель, только если сухо и безопасно. При опасности отойдите и срочно вызовите помощь. В грозу не трогайте кабели. После намокания не включайте сеть до высыхания и проверки электрика. Если безопасно, выключите плиты и обогреватели, по очереди подключите нужные приборы и проверьте настройки медтехники. Если свет мигает или снова гаснет, оставьте приборы выключенными и сообщите сетевой компании."
       },
       "support": [
         {
@@ -189,6 +190,10 @@
         {
           "source": "wet",
           "passage": "Switching off the supply, signs of damage and inspection"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Stay away from electrical equipment during a thunderstorm"
         }
       ]
     },

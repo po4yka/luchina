@@ -173,7 +173,7 @@ final class ExperienceFlowTests: XCTestCase {
         tap(app.buttons["Power outage"])
         tap(any("now.guide.power-line-down"))
         tap(any("guide.choice.6"))
-        XCTAssertTrue(any("guide.instruction").label.contains("Drive clear"))
+        XCTAssertTrue(any("guide.instruction").label.contains("safely drive clear"))
         capture("Inside the vehicle")
         tap(any("guide.choice.8"))
         XCTAssertTrue(any("guide.instruction").label.contains("Get out only if"))

@@ -1,5 +1,5 @@
 {
-  "content": "084c84e3ef352dc2",
+  "content": "54f565dc4194a2ae",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,33 +10,91 @@
       "findings": [
         {
           "text": "Step 1 — Medium: Neither cited excerpt explicitly addresses double-plug cables or main-breaker isolation. CPSC directly supports the wall-outlet prohibition.",
-          "resolution": null
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
         },
         {
           "text": "Steps 1–4 — High: Generator-specific evidence is extended to all inverters and battery stations. The EcoFlow excerpt does not establish equivalent wiring requirements.",
-          "resolution": null
+          "resolution": "CPSC generator cord requirements apply specifically to a generator. Step 3 separates appliance outputs from battery charging inputs and requires both combined load limits."
         },
         {
           "text": "Step 2 — Medium: CPSC also warns that backfeeding bypasses household circuit protection. This independent hazard is missing.",
-          "resolution": null
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
         },
         {
           "text": "Step 3 — High: 'Check each load' omits combined load limits. EcoFlow identifies excessive total output as an overload requiring disconnection.",
-          "resolution": null
+          "resolution": "CPSC generator cord requirements apply specifically to a generator. Step 3 separates appliance outputs from battery charging inputs and requires both combined load limits."
         },
         {
           "text": "Step 3 — High: Generic cord checks omit CPSC's outdoor rating, capacity above combined wattage, damage inspection and intact plug requirements.",
-          "resolution": null
+          "resolution": "The CPSC generator sheet requires intact heavy-duty outdoor cords above the total load with all three contacts. Keep connections dry and protect the cord from damage. Household heater advice is separate."
         },
         {
           "text": "Step 4 — High: CDC requires approved automatic interruption. Asking about generic transfer equipment does not specify the necessary isolation function.",
-          "resolution": null
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
         },
         {
           "text": "Step 4 — Medium: Qualified installation is supported by the supplied Canadian passage, but neither cited excerpt explicitly establishes that requirement.",
-          "resolution": null
+          "resolution": "The Canada preparation section and CDC require utility coordination and approved isolation by a qualified electrician. No DIY wiring procedure is included."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "084c84e3ef352dc2",
+      "findings": [
+        {
+          "text": "Step 3 RU: says check combined load, but omits EN's requirement to stay within running and starting limits.",
+          "resolution": "CPSC generator cord requirements apply specifically to a generator. Step 3 separates appliance outputs from battery charging inputs and requires both combined load limits."
+        },
+        {
+          "text": "Step 3: blanket separation from home wiring literally forbids charging battery stations from wall outlets, which station permits.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Citation error: step 4 cites canada's during-outage passage; transfer equipment and electrician requirements appear under preparation.",
+          "resolution": "CDC and CPSC prohibit feeding a wall outlet. Exposed pins remain dangerous even with the main switch off. The backfeed route specifies utility consultation and approved automatic isolation installed by an electrician."
+        },
+        {
+          "text": "Missing evidence: step 1 breaker claim is absent from supplied excerpts; cordwarning text is empty beyond an exposed-prong summary.",
+          "resolution": "The CPSC male-to-male cable warning covers live exposed pins. The separate CPSC generator sheet prohibits feeding a wall outlet. Operating a breaker does not make a double-ended cord safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "084c84e3ef352dc2",
+      "findings": [
+        {
+          "text": "Step 3 (station, watts): Russian says to check combined loads but omits the explicit requirement to stay within output limits.",
+          "resolution": "CPSC generator cord requirements apply specifically to a generator. Step 3 separates appliance outputs from battery charging inputs and requires both combined load limits."
+        },
+        {
+          "text": "Step 3 (cpsc): Both require all existing contacts but omit the generator extension cord’s three-prong requirement.",
+          "resolution": "The CPSC generator sheet requires intact heavy-duty outdoor cords above the total load with all three contacts. Keep connections dry and protect the cord from damage. Household heater advice is separate."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54f565dc4194a2ae",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54f565dc4194a2ae",
+      "findings": []
     }
   ],
   "decision": null

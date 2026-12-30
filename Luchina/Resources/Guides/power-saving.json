@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "battery.50",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "canada": {
       "title": "Power outages",
@@ -61,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Protect essential medical power first. Do not turn off a required device to save power. Arrange another safe location in advance.",
-        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Сначала обеспечьте питание жизненно важных приборов. Не отключайте нужный прибор ради экономии. Заранее выберите безопасное место с питанием."
+        "en": "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Protect essential medical power first. Do not turn off a required device to save power. Arrange another safe location with power in advance.",
+        "ru": "Если от медицинского прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Сначала обеспечьте питание жизненно важных приборов. Не отключайте нужный прибор ради экономии. Заранее выберите безопасное место с питанием."
       },
       "support": [
         {
@@ -80,8 +80,8 @@
     },
     {
       "text": {
-        "en": "List lighting, communication and other loads. Set aside a charge reserve for calls. Turn off optional loads and unused outputs as the manual permits.",
-        "ru": "Запишите освещение, связь и остальные нагрузки. Оставьте резерв на звонки. Отключите необязательные приборы и ненужные выходы, если это допускает инструкция."
+        "en": "List lighting, communication and other loads. Set aside a charge reserve for calls. Turn off optional loads and unused outputs as the manual permits. Limit phone use and turn on power saving.",
+        "ru": "Запишите освещение, связь и остальные нагрузки. Оставьте резерв на звонки. Отключите необязательные приборы и ненужные выходы, если это допускает инструкция. Ограничьте использование телефона и включите энергосбережение."
       },
       "support": [
         {
@@ -91,6 +91,10 @@
         {
           "source": "runtime",
           "passage": "How long the unit can power appliances"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
         }
       ]
     },

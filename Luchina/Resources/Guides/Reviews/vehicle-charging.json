@@ -1,5 +1,5 @@
 {
-  "content": "f5f324ecf2499b06",
+  "content": "e8c5a2cd747e56ff",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,11 +10,11 @@
       "findings": [
         {
           "text": "Шаг 1, высокая. Русское «не запускайте» не запрещает оставить уже работающий двигатель в гараже. Health Canada прямо запрещает холостой ход.",
-          "resolution": null
+          "resolution": "The Russian warning now explicitly excludes both starting and leaving the engine running in an enclosed space, even with open doors."
         },
         {
           "text": "Шаг 1, высокая. Пропущен риск попадания выхлопа через открытые окна и двери при работе автомобиля снаружи, прямо указанный FDA.",
-          "resolution": null
+          "resolution": "Health Canada specifies at least 6 metres from buildings. CDC requires more than 20 feet from openings. Keep the two generator limits separate to avoid rounding down. Cooking clearance follows Ready.gov."
         },
         {
           "text": "Шаг 1, критическая. Срабатывание сигнализатора не названо основанием немедленно выйти. CPSC запрещает искать источник и возвращаться без разрешения спасателей.",
@@ -22,35 +22,35 @@
         },
         {
           "text": "Шаг 1, высокая. CPSC предписывает после вызова пересчитать людей. «Выведите всех» без запрета возвращаться может побудить к опасному поиску.",
-          "resolution": null
+          "resolution": "For a moving vehicle stop safely. The carbon monoxide route requires fresh air, a headcount and no return. The battery route names the device and avoids indoor shelter instructions."
         },
         {
           "text": "Шаг 2, высокая. Проверка номинала не требует явно соблюдать предел розетки. Ford запрещает превышение мощности, его 180 Вт относятся конкретно к Mustang.",
-          "resolution": null
+          "resolution": "The outlet rating is a limit on input to the inverter. No claim is made that Ford tested a specific inverter. CPSC describes the hazard of feeding a socket. The guide applies the same prohibition to any source output."
         },
         {
           "text": "Шаг 2, высокая. Cheshire указывает перегрев устройства, вздутие, запах, шипение и дым. Упоминание только горячей вилки пропускает признаки отказа батареи.",
-          "resolution": null
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
         },
         {
           "text": "Шаг 2, высокая. Cheshire требует отключить зарядку и прекратить использование неисправного устройства. При пожаре выйти, оставаться снаружи и вызвать спасателей.",
-          "resolution": null
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
         },
         {
           "text": "Шаги 2–3, средняя. Не запрещена зарядка без присмотра или ночью. Cheshire и Ford отдельно предупреждают об этих условиях.",
-          "resolution": null
+          "resolution": "The outlet rating is a limit on input to the inverter. No claim is made that Ford tested a specific inverter. CPSC describes the hazard of feeding a socket. The guide applies the same prohibition to any source output."
         },
         {
           "text": "Шаг 3, высокая. «Сохраните запас» не объясняет, когда прекратить зарядку. Ford не устанавливает универсального безопасного остатка заряда.",
-          "resolution": null
+          "resolution": "The outlet rating is a limit on input to the inverter. No claim is made that Ford tested a specific inverter. CPSC describes the hazard of feeding a socket. The guide applies the same prohibition to any source output."
         },
         {
           "text": "Шаг 3, высокая. При отдельном открытии предупреждение о разряде может побудить запустить двигатель в гараже. Health Canada запрещает это даже при открытых воротах.",
-          "resolution": null
+          "resolution": "The Russian warning now explicitly excludes both starting and leaving the engine running in an enclosed space, even with open doors."
         },
         {
           "text": "Шаг 4, средняя. CPSC рассматривает обратную подачу от генератора, Ford — автомобильную розетку. Прямое обоснование правил для инвертора в выдержках отсутствует.",
-          "resolution": null
+          "resolution": "The outlet rating is a limit on input to the inverter. No claim is made that Ford tested a specific inverter. CPSC describes the hazard of feeding a socket. The guide applies the same prohibition to any source output."
         }
       ]
     },
@@ -79,7 +79,7 @@
         },
         {
           "text": "Step 4 (auto, cpsc): Neither extract specifically establishes vehicle inverter socket limits or addresses inverter backfeeding. The latter extract concerns generators.",
-          "resolution": null
+          "resolution": "The outlet rating is a limit on input to the inverter. No claim is made that Ford tested a specific inverter. CPSC describes the hazard of feeding a socket. The guide applies the same prohibition to any source output."
         }
       ]
     },
@@ -92,23 +92,161 @@
       "findings": [
         {
           "text": "Step 1 (devices) Russian prohibits leaving the engine running, potentially implying brief operation inside a garage is acceptable.",
-          "resolution": null
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
         },
         {
           "text": "Step 2 (signs) omits extreme battery heat, leakage, unusual odour, cracking and popping from the emergency response triggers.",
-          "resolution": null
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
         },
         {
           "text": "Step 2 (charging, signs) immediately follows emergency instructions with routine charging advice without excluding the affected device from further use.",
-          "resolution": null
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
         },
         {
           "text": "Step 2 (charging) omits unusually slow or incomplete charging as reasons to disconnect safely and stop using the device.",
-          "resolution": null
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
         },
         {
           "text": "Step 4 (auto, cpsc) lacks direct evidence about vehicle inverter ratings or inverter backfeeding. The extracts address socket capacity and generator backfeeding.",
-          "resolution": null
+          "resolution": "The outlet rating is a limit on input to the inverter. No claim is made that Ford tested a specific inverter. CPSC describes the hazard of feeding a socket. The guide applies the same prohibition to any source output."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f5f324ecf2499b06",
+      "findings": [
+        {
+          "text": "Step 2: no instruction to stop the vehicle safely before getting out if a battery fails while driving.",
+          "resolution": "For a moving vehicle stop safely. The carbon monoxide route requires fresh air, a headcount and no return. The battery route names the device and avoids indoor shelter instructions."
+        },
+        {
+          "text": "Step 2: 'close the door' is building advice from escape; in a vehicle it could keep occupants beside fire.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Step 2, EN/RU: hazards are listed before any battery or device is named; unclear when spoken.",
+          "resolution": "For a moving vehicle stop safely. The carbon monoxide route requires fresh air, a headcount and no return. The battery route names the device and avoids indoor shelter instructions."
+        },
+        {
+          "text": "Step 3: 'stop' is ambiguous; charging says stop using the device, never open it, contact the manufacturer.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Scope RU: 'штатного выхода' loses 'USB'. Step 1 EN: 'openings' omits windows, doors and vents named in Russian.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Steps 2–4, weak support: auto is one 2011 Mustang manual dated 2026; excerpt omits USB, battery failure and inverters.",
+          "resolution": "The outlet rating is a limit on input to the inverter. No claim is made that Ford tested a specific inverter. CPSC describes the hazard of feeding a socket. The guide applies the same prohibition to any source output."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f5f324ecf2499b06",
+      "findings": [
+        {
+          "text": "Step 1 (devices, lines 88–89): The engine prohibition omits enclosed spaces other than garages.",
+          "resolution": "The outdoor-only rule excludes enclosed and partly enclosed sites even with doors open. A balcony cannot provide the specified clearance from the building. The engine warning applies throughout operation."
+        },
+        {
+          "text": "Step 2 (escape): Closing a door when trapped assumes a separate refuge room. No supplied evidence supports this vehicle procedure.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Step 3 (charging): Neither language warns against leaving a charging phone unattended or charging while asleep.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Step 3 (charging): Slow or incomplete charging requires stopping device use and contacting the manufacturer, beyond disconnecting the charger.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Step 3 RU (charging): «Остановитесь» can mean stop the vehicle. It does not clearly instruct users to stop charging.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Step 4 (auto, cpsc): Evidence gap. Neither excerpt directly addresses vehicle inverter ratings or inverter backfeeding.",
+          "resolution": "The outlet rating is a limit on input to the inverter. No claim is made that Ford tested a specific inverter. CPSC describes the hazard of feeding a socket. The guide applies the same prohibition to any source output."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "66ee0472adce98fb",
+      "findings": [
+        {
+          "text": "Omission, step 1: no instruction to clear snow from the tailpipe before idling; supplied passages are silent, not contradictory.",
+          "resolution": "This is a charging guide. It does not instruct occupants to idle the engine or shelter in snow. Never operate it in an enclosed space. Move to fresh air if exposure is suspected."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "66ee0472adce98fb",
+      "findings": [
+        {
+          "text": "Шаг 1 (carbon). При подозрении на отравление во время движения перед немедленным выходом пропущена безопасная остановка автомобиля.",
+          "resolution": "The CPSC alarm procedure requires fresh air away from exhaust, an emergency call outside, accounting for everyone and no return pending clearance. Do not investigate or restart suspect equipment. Symptoms can precede an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e8c5a2cd747e56ff",
+      "findings": [
+        {
+          "text": "Step 1 EN/RU: omits checking tailpipe for snow blockage before idling with occupants; supplied passages (cohome, carbon) are silent.",
+          "resolution": "This is a charging guide. It does not instruct occupants to idle the engine or shelter in snow. Never operate it in an enclosed space. Move to fresh air if exposure is suspected."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e8c5a2cd747e56ff",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f34b3909ebd11b72",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f34b3909ebd11b72",
+      "findings": [
+        {
+          "text": "Шаг 1, RU (cohome, devices L88): запрет запуска не исключает работу уже заведённого двигателя в гараже.",
+          "resolution": "The Russian warning now explicitly excludes both starting and leaving the engine running in an enclosed space, even with open doors."
+        },
+        {
+          "text": "Шаги 2–3, EN/RU (charging, signs): пропущены треск и необычный нагрев батареи до экстремального. Зарядку следует прекратить сразу.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
         }
       ]
     }

@@ -146,8 +146,8 @@
     },
     {
       "text": {
-        "en": "After {fridge} hours without power or extra cooling, discard refrigerated perishables such as meat, fish, eggs, milk, soft cheese, cut produce and leftovers. Check infant feeds separately.",
-        "ru": "Через {fridge} часа без питания и дополнительного охлаждения выбросьте скоропортящееся из холодильника, включая мясо, рыбу, яйца, молоко, мягкий сыр, нарезанные плоды и остатки блюд. Отдельно проверьте питание младенцев."
+        "en": "When power returns check the fridge temperature immediately. Only a closed fridge keeps food cold for up to {fridge} hours. After {fridge} hours without power or extra cooling, discard refrigerated perishables such as meat, fish, eggs, milk, soft cheese, cut produce and leftovers. Check infant feeds separately.",
+        "ru": "Когда свет вернётся, сразу проверьте температуру в холодильнике. До {fridge} часов холод сохраняет закрытый холодильник. Через {fridge} часа без электричества и дополнительного охлаждения выбросьте скоропортящееся из холодильника, включая мясо, рыбу, яйца, молоко, мягкий сыр, нарезанные плоды и остатки блюд. Отдельно проверьте питание младенцев."
       },
       "support": [
         {
@@ -181,8 +181,8 @@
     },
     {
       "text": {
-        "en": "Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it.",
-        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте."
+        "en": "Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.",
+        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте. При комнатной температуре отсчитывайте время с момента, когда еду достали из холода. Не ждите, пока она согреется."
       },
       "support": [
         {
@@ -196,17 +196,21 @@
         {
           "source": "foodchart",
           "passage": "Refrigerated and frozen food tables"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Food left out at room temperature"
         }
       ],
       "speech": {
-        "en": "Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it.",
-        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте."
+        "en": "Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.",
+        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте. При комнатной температуре отсчитывайте время с момента, когда еду достали из холода. Не ждите, пока она согреется."
       }
     },
     {
       "text": {
-        "en": "When power returns, check each package at once. Discard food contaminated by raw meat juices. For frozen food still in the freezer, check for ice crystals or a temperature at or below {cold} °C ({cold-f} °F) before refreezing. Discard ice cream and frozen yoghurt. If unsure, discard the food.",
-        "ru": "При восстановлении питания сразу проверьте каждую упаковку. Выбросьте продукты, на которые попал сок сырого мяса. Перед повторной заморозкой еды из морозильника проверьте, остались ли кристаллы льда или температура не выше {cold} °C ({cold-f} °F). Мороженое и замороженный йогурт выбросьте. Если сомневаетесь, выбросьте еду."
+        "en": "When power returns, check each package at once. Discard food contaminated by juices from raw meat, poultry or fish. For frozen food still in the freezer, check for ice crystals or a temperature at or below {cold} °C ({cold-f} °F) before refreezing. If neither condition holds, discard it. Discard ice cream and frozen yoghurt. If unsure, discard the food.",
+        "ru": "Когда свет вернётся, сразу проверьте каждую упаковку. Выбросьте продукты, на которые попал сок сырого мяса, птицы или рыбы. Перед повторной заморозкой еды из морозильника проверьте, остались ли кристаллы льда или температура не выше {cold} °C ({cold-f} °F). Если нет ни одного из этих признаков, выбросьте продукт. Мороженое и замороженный йогурт выбросьте. Если сомневаетесь, выбросьте еду."
       },
       "support": [
         {
@@ -223,8 +227,8 @@
         }
       ],
       "speech": {
-        "en": "When power returns, check each package at once. Discard food contaminated by raw meat juices. For frozen food still in the freezer, check for ice crystals or a temperature at or below {cold} degrees Celsius ({cold-f} degrees Fahrenheit) before refreezing. Discard ice cream and frozen yoghurt. If unsure, discard the food.",
-        "ru": "При восстановлении питания сразу проверьте каждую упаковку. Выбросьте продукты, на которые попал сок сырого мяса. Перед повторной заморозкой еды из морозильника проверьте, остались ли кристаллы льда или температура не выше {cold} градусов Цельсия ({cold-f} градусов Фаренгейта). Мороженое и замороженный йогурт выбросьте. Если сомневаетесь, выбросьте еду."
+        "en": "When power returns, check each package at once. Discard food contaminated by juices from raw meat, poultry or fish. For frozen food still in the freezer, check for ice crystals or a temperature at or below {cold} degrees Celsius ({cold-f} degrees Fahrenheit) before refreezing. If neither condition holds, discard it. Discard ice cream and frozen yoghurt. If unsure, discard the food.",
+        "ru": "Когда свет вернётся, сразу проверьте каждую упаковку. Выбросьте продукты, на которые попал сок сырого мяса, птицы или рыбы. Перед повторной заморозкой еды из морозильника проверьте, остались ли кристаллы льда или температура не выше {cold} градусов Цельсия ({cold-f} градусов Фаренгейта). Если нет ни одного из этих признаков, выбросьте продукт. Мороженое и замороженный йогурт выбросьте. Если сомневаетесь, выбросьте еду."
       }
     },
     {
@@ -241,8 +245,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number at once for double or blurred vision, drooping eyelids, weak muscles, a part of the body that cannot move, trouble speaking, swallowing or breathing, or suspected botulism. Also call for a baby or child who is floppy, cries weakly, feeds badly or is unusually quiet or sleepy. Do not drive yourself. Use the card “Unsafe canned food and botulism”. A changed cry or reduced activity in an infant also needs emergency help if botulism is suspected.",
-        "ru": "Сразу вызывайте экстренную службу, если двоится или расплывается в глазах, опущены веки, слабы мышцы, не двигается часть тела, трудно говорить, глотать или дышать или вы подозреваете ботулизм. Звоните и тогда, когда младенец или ребёнок обмяк, плачет слабо, плохо ест, необычно тих или сонлив. Не садитесь за руль сами. Действуйте по карточке «Опасные консервы и ботулизм». При подозрении на ботулизм изменение плача или снижение активности младенца тоже требует экстренной помощи."
+        "en": "Call the emergency number at once for double or blurred vision, drooping eyelids, weak muscles, a part of the body that cannot move, trouble speaking, swallowing or breathing, or suspected botulism. Also call immediately for a floppy baby or child. A weak cry, difficulty feeding or unusual sleepiness can indicate botulism. Do not drive yourself. Use the card “Unsafe canned food and botulism”. A changed cry or reduced activity in a baby or young child also needs emergency help if botulism is suspected.",
+        "ru": "Сразу вызывайте экстренную службу, если двоится или расплывается в глазах, опущены веки, слабы мышцы, не двигается часть тела, трудно говорить, глотать или дышать или вы подозреваете ботулизм. Также звоните сразу, если ребёнок обмяк. Слабый плач, затруднения при кормлении или необычная сонливость могут быть признаками ботулизма. Не садитесь за руль сами. Действуйте по карточке «Опасные консервы и ботулизм». При подозрении на ботулизм изменение плача или снижение активности младенца или маленького ребёнка тоже требует экстренной помощи."
       },
       "support": [
         {

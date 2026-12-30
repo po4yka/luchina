@@ -79,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "Watts measure power. Watt-hours measure energy. Multiply watts by hours of use per day. Add the results for the devices you need.",
-        "ru": "Ватты показывают мощность. Ватт-часы показывают запас или расход энергии. Умножьте мощность в ваттах на часы работы в сутки. Сложите результаты для нужных приборов."
+        "en": "If life depends on a medical device and power fails, call emergency services now, even on backup. Watts measure power. Watt-hours measure energy. Use electrical input power, not cooking or motor output. Multiply input watts by hours of use per day. Add the results for the devices you need.",
+        "ru": "Если от медприбора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Ватты показывают мощность. Ватт-часы показывают запас или расход энергии. Умножьте мощность в ваттах на часы работы в сутки. Сложите результаты для нужных приборов. Берите потребляемую электрическую мощность, а не полезную мощность нагрева или двигателя."
       },
       "support": [
         {
@@ -90,6 +90,14 @@
         {
           "source": "runtime",
           "passage": "How long the unit can power appliances"
+        },
+        {
+          "source": "devices",
+          "passage": "General Safety, Power Outage and generator exhaust"
+        },
+        {
+          "source": "watts",
+          "passage": "Microwave oven, input power"
         }
       ]
     },
@@ -111,8 +119,8 @@
     },
     {
       "text": {
-        "en": "Check combined running power and the possible peak at startup separately. A motor can need much more power to start. Check how long the source can supply a peak.",
-        "ru": "Отдельно проверьте суммарную рабочую мощность и возможный пик при запуске. Двигателю при пуске бывает нужно намного больше. Уточните допустимую длительность пика."
+        "en": "Keep total running watts within the continuous rating. Add loads already running to the starting watts of equipment that starts together. Check this peak and its duration against the source limits.",
+        "ru": "Суммарная рабочая мощность должна укладываться в длительный предел источника. К пусковой мощности одновременно включаемых приборов прибавьте мощность уже работающих. Сверьте пик и его длительность с ограничениями источника."
       },
       "support": [
         {
@@ -127,8 +135,8 @@
     },
     {
       "text": {
-        "en": "Allow for current charge, a reserve and conversion losses. Divide usable watt-hours by average watts for an estimate in hours. Actual load, temperature and battery wear change the result.",
-        "ru": "Учтите текущий заряд, резерв и потери преобразования. Разделите доступные ватт-часы на среднюю мощность в ваттах, чтобы оценить время в часах. Оно зависит от нагрузки, температуры и износа."
+        "en": "From current watt-hours subtract the reserve. Apply the efficiency from the manual. Compare usable watt-hours with daily demand. For average watts divide daily watt-hours by hours in a day. Divide usable watt-hours by average watts to estimate the duration of a repeating schedule. Heavy loads early on can drain the battery much sooner. Temperature, load and battery wear can change the result.",
+        "ru": "Из текущего запаса в ватт-часах вычтите резерв. Умножьте остаток на коэффициент полезного действия из инструкции. Сравните доступные ватт-часы с расходом за сутки. Разделите суточный расход на число часов в сутках, чтобы получить среднюю мощность. Разделите доступные ватт-часы на среднюю мощность в ваттах для оценки длительности повторяющегося графика в часах. При большой нагрузке в начале батарея может разрядиться гораздо раньше. Температура, нагрузка и износ могут изменить результат."
       },
       "support": [
         {
@@ -143,7 +151,7 @@
     },
     {
       "text": {
-        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Never use an estimate as a deadline. Check actual charge. Plan a safe transfer with your care team if needed.",
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. The estimate cannot guarantee runtime. Check actual charge. Plan a safe transfer with your care team if needed.",
         "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Не считайте расчёт гарантией времени. Проверяйте заряд. При необходимости согласуйте безопасную перевозку с медработниками."
       },
       "support": [

@@ -1,5 +1,5 @@
 {
-  "content": "090814344ceed962",
+  "content": "5b20144e773950d9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,43 +10,43 @@
       "findings": [
         {
           "text": "High — Step 1: The Russian emergency threshold 'при угрозе жизни' is narrower than the English 'for immediate danger'. A Russian reader could delay calling until the danger is explicitly life-threatening.",
-          "resolution": null
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
         },
         {
           "text": "High — Step 1: The cited passages do not explicitly establish urgent medical help for every pump stoppage or loss of usable insulin. FDA device guidance addresses life dependence, and the supplied insulin passage does not include a pump-failure response protocol.",
-          "resolution": null
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
         },
         {
           "text": "High — Step 1: The categorical prohibition on changing products omits FDA Switching Insulin, line 102, which acknowledges an emergency exception when a doctor cannot be reached. The supplied excerpt cuts off the actual switching instructions and cannot support a substitute regimen.",
-          "resolution": null
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
         },
         {
           "text": "High — Step 2: Checking unopened and in-use limits separately can suggest that opening starts a new storage allowance. HUMULIN N Table 2 specifies combined room-temperature totals of 31 days for vials and 14 days for KwikPens. FDA also specifies a combined 12-week limit for Awiqli.",
-          "resolution": null
+          "resolution": "FDA gives a general allowance for some original vials and cartridges, but DailyMed includes shorter product limits. Follow the exact label. Track total time outside the refrigerator and the separate in-use limit after opening."
         },
         {
           "text": "High — Step 2: The guide omits the distinction between permitted refrigeration and prohibited re-refrigeration. HUMULIN N Table 2 prohibits refrigeration of an in-use KwikPen, while FDA permits refrigeration of an in-use Awiqli pen within its 12-week limit.",
-          "resolution": null
+          "resolution": "FDA and the DailyMed table show product-specific limits. Step 2 counts combined time outside refrigeration and separate in-use time, even in the fridge. A universal 28-day allowance would be unsafe."
         },
         {
           "text": "High — Step 2: No fallback is provided when the exact label is unavailable offline. FDA lines 71–72 give qualified storage conditions for manufacturer-supplied vials and cartridges, including 59–86°F for up to 28 days, while the supplied product labels demonstrate important exceptions.",
-          "resolution": null
+          "resolution": "FDA gives a general allowance for some original vials and cartridges, but DailyMed includes shorter product limits. Follow the exact label. Track total time outside the refrigerator and the separate in-use limit after opening."
         },
         {
           "text": "High — Step 2: Diluted insulin and insulin removed from its original manufacturer vial are omitted. FDA line 72 specifies disposal within two weeks for these preparations.",
-          "resolution": null
+          "resolution": "FDA Insulin for Injection gives a two-week ceiling from dilution or withdrawal from the original vial. Step 2 gives the start event and keeps shorter label limits and pump rules separate."
         },
         {
           "text": "High — Step 3: The guide omits the FDA emergency qualification that insulin stored above 86°F may still be necessary when properly stored insulin is unavailable. Asking a clinician gives no usable fallback if contact fails.",
-          "resolution": null
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
         },
         {
           "text": "High — Step 3: FDA lines 75–77 address both extreme heat and extreme cold, increasing exposure duration, and prompt disposal and replacement of exposed vials once correctly stored insulin becomes available. The guide mentions reduced effectiveness only after overheating and omits the disposal condition.",
-          "resolution": null
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
         },
         {
           "text": "Medium — Step 3: 'Keep insulin away from ... ice' is broader than FDA line 76, which permits using ice while preventing freezing. This could discourage available cooling during an outage.",
-          "resolution": null
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
         },
         {
           "text": "Critical — Steps 3 and 5: Step 3 gives general overheating advice without excluding pump insulin. Opened alone, it can suggest seeking advice before discarding pump insulin exposed above 98.6°F, which FDA line 97 explicitly directs users to discard.",
@@ -54,35 +54,35 @@
         },
         {
           "text": "High — Step 4: The FDA default disposal limit of 48 hours for insulin in the infusion set is missing, including the qualification that device instructions may differ. The guide gives no actionable limit when instructions are unavailable.",
-          "resolution": null
+          "resolution": "FDA Special Storage includes reservoir, tubing and catheter. Step 4 starts the default 48 hours at filling and defers to the product and pump instructions for component exceptions. A stop does not restart it."
         },
         {
           "text": "High — Step 4: Reservoir exceptions and their scope are missing. FDA line 96 gives up to 6–7 days for specified products and 4 days for Fiasp PumpCart in the reservoir. These exceptions cannot automatically be applied to tubing or catheters.",
-          "resolution": null
+          "resolution": "FDA Special Storage includes reservoir, tubing and catheter. Step 4 starts the default 48 hours at filling and defers to the product and pump instructions for component exceptions. A stop does not restart it."
         },
         {
           "text": "High — Step 4: Catheters are omitted, and 'from filling the reservoir or fitting the set' leaves the starting event ambiguous when components were changed at different times. FDA line 96 includes reservoir, tubing and catheters, but the supplied excerpt does not establish the proposed timing rule for each component.",
-          "resolution": null
+          "resolution": "FDA Special Storage includes reservoir, tubing and catheter. Step 4 starts the default 48 hours at filling and defers to the product and pump instructions for component exceptions. A stop does not restart it."
         },
         {
           "text": "High — Step 5, Russian text and speech: 'нагревшийся выше' describes insulin itself reaching the threshold. FDA line 97 and the English wording use exposure to temperatures above the threshold. The Russian wording could lead readers to retain insulin when only ambient exposure is known.",
-          "resolution": null
+          "resolution": "FDA distinguishes loss of potency after extreme temperatures from frozen insulin, which must never be used. Step 3 limits the emergency exception to overheated injectable insulin and calls for replacement as soon as possible."
         },
         {
           "text": "Medium — Step 5, numerical provenance: 37°C and 98.6°F are equivalent, and FDA line 97 supports the strict above-threshold rule. However, the quoted 37°C statement attributed to HUMALOG is absent from the supplied HUMALOG passage, so that attribution cannot be verified.",
-          "resolution": null
+          "resolution": "FDA Special Storage sets the pump discard limit above 98.6 °F. Humalog Storage and Handling gives the same threshold in Celsius. Step 5 and speech use both values and direct urgent replacement help."
         },
         {
           "text": "High — Step 5: The instruction to check glucose more often during any disruption exceeds the supplied evidence. FDA line 102 supports close monitoring during insulin switching. The supplied device excerpt contains only a heading for glucose-meter advice.",
-          "resolution": null
+          "resolution": "FDA distinguishes loss of potency after extreme temperatures from frozen insulin, which must never be used. Step 3 limits the emergency exception to overheated injectable insulin and calls for replacement as soon as possible."
         },
         {
           "text": "High — Step 5: The claim about heat or moisture affecting meters or strips lacks supporting text in the supplied passages. The guide also gives no action if readings are unreliable, despite directing users to monitor more frequently.",
-          "resolution": null
+          "resolution": "FDA distinguishes loss of potency after extreme temperatures from frozen insulin, which must never be used. Step 3 limits the emergency exception to overheated injectable insulin and calls for replacement as soon as possible."
         },
         {
           "text": "Medium — Step 5, Russian text and speech: 'При сбое' does not identify whether the trigger is a power outage, pump malfunction or another disruption. The monitoring instruction is ambiguous when opened alone.",
-          "resolution": null
+          "resolution": "FDA and the DailyMed table show product-specific limits. Step 2 counts combined time outside refrigeration and separate in-use time, even in the fridge. A universal 28-day allowance would be unsafe."
         }
       ]
     },
@@ -99,7 +99,7 @@
         },
         {
           "text": "Step 2 (insulin L72): Omits the two-week discard limit for diluted insulin or insulin removed from its original manufacturer vial.",
-          "resolution": null
+          "resolution": "FDA Insulin for Injection gives a two-week ceiling from dilution or withdrawal from the original vial. Step 2 gives the start event and keeps shorter label limits and pump rules separate."
         },
         {
           "text": "Step 3 (insulin L75–77): Omits replacing and discarding temperature-damaged vials once properly stored insulin becomes available.",
@@ -128,25 +128,247 @@
       "findings": [
         {
           "text": "Step 1 (devices L72): Pump failure directs users to urgent care without explicitly requiring immediate emergency services when life depends on the pump.",
-          "resolution": null
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
         },
         {
           "text": "Step 2 (insulin L72): Both languages omit the two-week discard limit for diluted insulin or insulin removed from its original vial.",
-          "resolution": null
+          "resolution": "FDA Insulin for Injection gives a two-week ceiling from dilution or withdrawal from the original vial. Step 2 gives the start event and keeps shorter label limits and pump rules separate."
         },
         {
           "text": "Step 3 (insulin L76, daily): Both languages prohibit frozen insulin ambiguously. Insulin that previously froze remains unusable after thawing.",
-          "resolution": null
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
         },
         {
           "text": "Step 3 (insulin L75): Neither language explains that heat-exposed injectable insulin may still be necessary during emergencies when properly stored replacement is unavailable.",
-          "resolution": null
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
         },
         {
           "text": "Step 4 (insulin L96): The extract does not establish filling versus fitting as interchangeable starting points for the 48-hour limit.",
-          "resolution": null
+          "resolution": "FDA Special Storage includes reservoir, tubing and catheter. Step 4 starts the default 48 hours at filling and defers to the product and pump instructions for component exceptions. A stop does not restart it."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "910c98a25c99f4e9",
+      "findings": [
+        {
+          "text": "Step 1, dangerous omission: 'Do not change products or doses on your own' is absolute. FDA prefers switching under a doctor's care but gives emergency guidance for when no doctor can be reached, with close blood sugar monitoring. The guide leaves an isolated user with no usable option.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "All steps, omission: the guide never says to monitor blood sugar closely, although FDA warns that heat- or cold-affected insulin makes blood sugar harder to control and requires close monitoring when switching.",
+          "resolution": "FDA distinguishes loss of potency after extreme temperatures from frozen insulin, which must never be used. Step 3 limits the emergency exception to overheated injectable insulin and calls for replacement as soon as possible."
+        },
+        {
+          "text": "Steps 2 and 3, omission: the guide never says that insulin can remain usable without refrigeration. FDA allows manufacturer vials and cartridges, opened or unopened, up to 28 days at 59-86°F (15-30°C). Users without a label may stop or discard usable insulin, or keep it too long.",
+          "resolution": "FDA gives a general allowance for some original vials and cartridges, but DailyMed includes shorter product limits. Follow the exact label. Track total time outside the refrigerator and the separate in-use limit after opening."
+        },
+        {
+          "text": "Step 2, numerical omission: diluted or transferred insulin is only referred to a pharmacist. FDA gives an explicit limit: throw it away within two weeks.",
+          "resolution": "FDA Insulin for Injection gives a two-week ceiling from dilution or withdrawal from the original vial. Step 2 gives the start event and keeps shorter label limits and pump rules separate."
+        },
+        {
+          "text": "Step 3, omission: it does not state that insulin stored above 86°F (30°C) might still need to be used in an emergency (FDA). The reader must infer this from 'discard affected vials once properly stored insulin is available'.",
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
+        },
+        {
+          "text": "Step 3, ambiguity: 'heat' has no threshold for insulin outside a pump, although FDA gives 86°F (30°C). A reader could wrongly apply the 37 °C pump limit from step 5.",
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
+        },
+        {
+          "text": "Step 3, ambiguity: 'affected vials' can include frozen vials, so delaying disposal until a replacement arrives blurs the absolute rule that frozen insulin must not be used (FDA).",
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
+        },
+        {
+          "text": "Step 3, English and Russian differ: with no replacement, English says 'Get urgent advice', while Russian says to seek urgent medical help. The English is weaker for a potentially life-threatening lack of insulin.",
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
+        },
+        {
+          "text": "Step 4, incorrect scope: it applies 48 hours to the 'infusion set', then says reservoir and tubing limits 'can differ'. FDA defines the infusion set as including the reservoir, tubing and catheters, so 48 hours is the default for all of them unless product or pump instructions differ.",
+          "resolution": "FDA Special Storage includes reservoir, tubing and catheter. Step 4 starts the default 48 hours at filling and defers to the product and pump instructions for component exceptions. A stop does not restart it."
+        },
+        {
+          "text": "Step 4, missing evidence: 'Count from filling or fitting, not from the outage' is not in the supplied FDA passage. It also gives two possible start times without saying which applies to which part.",
+          "resolution": "The FDA clock concerns insulin in the set. Count from filling, not from outage or accumulated running hours. The specific insulin and pump instructions override the default."
+        },
+        {
+          "text": "Step 1, support gap: the cited passages cover storage and powered devices, not pump failure or lack of insulin. The rule on changing products comes from FDA 'Switching Insulin', which is not cited and is cut off in the supplied text.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "Step 5, missing evidence: the HUMALOG quote for 37 °C is not in the supplied HUMALOG excerpt, and step 5 does not cite HUMALOG. The value is not wrong: it equals FDA's 98.6°F.",
+          "resolution": "FDA Special Storage sets the pump discard limit above 98.6 °F. Humalog Storage and Handling gives the same threshold in Celsius. Step 5 and speech use both values and direct urgent replacement help."
+        },
+        {
+          "text": "Urgency label, ambiguity: the guide is marked 'soon', but step 1 covers a stopped pump or no usable insulin and says to seek urgent help 'now'.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "090814344ceed962",
+      "findings": [
+        {
+          "text": "Steps 2–3: omit the 30 °C limit and 28-day allowance (insulin); step 5's 37 °C may be misapplied.",
+          "resolution": "FDA gives a general allowance for some original vials and cartridges, but DailyMed includes shorter product limits. Follow the exact label. Track total time outside the refrigerator and the separate in-use limit after opening."
+        },
+        {
+          "text": "Step 4: insulin's 48-hour default includes reservoir and tubing; both languages imply they are excluded.",
+          "resolution": "FDA Special Storage includes reservoir, tubing and catheter. Step 4 starts the default 48 hours at filling and defers to the product and pump instructions for component exceptions. A stop does not restart it."
+        },
+        {
+          "text": "Step 1: no prescribed backup injections or ketoacidosis warning signs after pump failure; supplied sources lack this evidence.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "Step 1: omits FDA fallback when no doctor is reachable: monitor closely, see one soon (insulin, Switching Insulin).",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "Step 2 Russian: «см.» has no speech override and may be spoken as centimetres.",
+          "resolution": "FDA and the DailyMed table show product-specific limits. Step 2 counts combined time outside refrigeration and separate in-use time, even in the fridge. A universal 28-day allowance would be unsafe."
+        },
+        {
+          "text": "Step 2: 'removal'/«извлечения» does not say from the fridge; next sentence uses it for the vial.",
+          "resolution": "FDA Insulin for Injection gives a two-week ceiling from dilution or withdrawal from the original vial. Step 2 gives the start event and keeps shorter label limits and pump rules separate."
+        },
+        {
+          "text": "Step 5: 37 °C quote is absent from supplied humalog excerpt and step support; FDA's 98.6 °F agrees. Missing evidence.",
+          "resolution": "FDA Special Storage sets the pump discard limit above 98.6 °F. Humalog Storage and Handling gives the same threshold in Celsius. Step 5 and speech use both values and direct urgent replacement help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "090814344ceed962",
+      "findings": [
+        {
+          "text": "Шаг 1 (devices, 72). Для жизненно необходимой помпы вызов экстренной помощи ошибочно отложен до её остановки.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "Шаг 2 (daily, таблица 2). Не объяснено, что сроки хранения вне холодильника до и после вскрытия суммируются.",
+          "resolution": "FDA gives a general allowance for some original vials and cartridges, but DailyMed includes shorter product limits. Follow the exact label. Track total time outside the refrigerator and the separate in-use limit after opening."
+        },
+        {
+          "text": "Шаг 2 (insulin, 72). Не указано, от какого события отсчитывать две недели после разведения или извлечения инсулина.",
+          "resolution": "FDA Insulin for Injection gives a two-week ceiling from dilution or withdrawal from the original vial. Step 2 gives the start event and keeps shorter label limits and pump rules separate."
+        },
+        {
+          "text": "Шаг 3 (insulin, 75–77). Пропущены снижение эффективности при экстремальном охлаждении без замерзания и последующая замена такого инсулина.",
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
+        },
+        {
+          "text": "Шаг 4 (insulin, 96). «Часов использования» допускает остановку отсчёта при простое помпы. Источник такого исключения не предусматривает.",
+          "resolution": "FDA Special Storage includes reservoir, tubing and catheter. Step 4 starts the default 48 hours at filling and defers to the product and pump instructions for component exceptions. A stop does not restart it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "981cc31e188e6344",
+      "findings": [
+        {
+          "text": "Step 1: 'power fails' may mean mains; battery pumps keep running, so this can trigger unnecessary emergency calls.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "Step 1 omits insulin L102's fallback switching guidance when no doctor is reachable; supplied excerpt truncates its details.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "Step 1 omits prearranged backup injections and ketoacidosis warning signs after pump failure; supplied excerpts do not cover these.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "Step 2 omits insulin L72: vials and cartridges generally last 28 days at 59–86°F; risks needless discarding.",
+          "resolution": "FDA gives a general allowance for some original vials and cartridges, but DailyMed includes shorter product limits. Follow the exact label. Track total time outside the refrigerator and the separate in-use limit after opening."
+        },
+        {
+          "text": "Step 2 counts only unrefrigerated time; daily Table 2 and insulin L93 limit opened insulin even when refrigerated.",
+          "resolution": "FDA gives a general allowance for some original vials and cartridges, but DailyMed includes shorter product limits. Follow the exact label. Track total time outside the refrigerator and the separate in-use limit after opening."
+        },
+        {
+          "text": "Missing evidence, step 5: humalog excerpt lacks the quoted 37 °C text; insulin L97 independently supports 98.6°F.",
+          "resolution": "FDA Special Storage sets the pump discard limit above 98.6 °F. Humalog Storage and Handling gives the same threshold in Celsius. Step 5 and speech use both values and direct urgent replacement help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "981cc31e188e6344",
+      "findings": [
+        {
+          "text": "Step 2 (daily Table 2, insulin L93): Counting unrefrigerated time alone misses separate after-opening limits that continue during refrigeration.",
+          "resolution": "FDA gives a general allowance for some original vials and cartridges, but DailyMed includes shorter product limits. Follow the exact label. Track total time outside the refrigerator and the separate in-use limit after opening."
+        },
+        {
+          "text": "Step 3 (insulin L75–77): Emergency use guidance covers overheated insulin. Extending it to excessively chilled insulin lacks support.",
+          "resolution": "FDA warns of loss of potency from cold and heat. The emergency exception is for overheated injectable insulin only. Do not use frozen insulin, even after thawing. Replace affected supplies promptly."
+        },
+        {
+          "text": "Steps 1, 4 (devices L76): Missing adequate lighting requirement when refilling pumps or checking glucose meters during outages.",
+          "resolution": "FDA distinguishes loss of potency after extreme temperatures from frozen insulin, which must never be used. Step 3 limits the emergency exception to overheated injectable insulin and calls for replacement as soon as possible."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cb44ff9e67fcb366",
+      "findings": [
+        {
+          "text": "Step 1: pump failure omits prescribed backup injections, risking rapid ketoacidosis. Missing evidence: Humalog pump passage truncated, no contradiction.",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        },
+        {
+          "text": "Step 1: doctor unreachable, card offers only monitoring and later care; FDA insulin L102 gives emergency switching guidance (details truncated).",
+          "resolution": "The FDA emergency guidance requires close monitoring and medical advice. The pump step calls for immediate help and the prescribed backup plan. Do not improvise substitutions or calculate doses from this guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cb44ff9e67fcb366",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5b20144e773950d9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5b20144e773950d9",
+      "findings": []
     }
   ],
   "decision": null

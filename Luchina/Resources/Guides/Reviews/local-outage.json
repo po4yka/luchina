@@ -1,5 +1,5 @@
 {
-  "content": "48cdee2f3dfeffff",
+  "content": "90a81daab0e1f61c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,27 +18,27 @@
         },
         {
           "text": "Шаг 1 — высокая. Пропущен запрет телефонов, выключателей, электрических приборов и лифта в зоне предполагаемой утечки газа, установленный gasleak.",
-          "resolution": null
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
         },
         {
           "text": "Шаг 2 — средняя. Приведённая выдержка powercut не описывает проверку подъезда и соседних домов. Проверку масштаба отключения поддерживает canada.",
-          "resolution": null
+          "resolution": "Canada supports checking the extent of the outage. From safety distinguish a single property or room from a wider outage and contact maintenance or the utility accordingly."
         },
         {
           "text": "Шаг 3 — высокая. Английский текст запрещает многократные попытки, русский запрещает повторное включение. Допустимая первая попытка источниками не определена.",
-          "resolution": null
+          "resolution": "The visual check excludes opening and resetting. The guide cannot establish the cause of a trip or authorize repeated attempts."
         },
         {
           "text": "Шаг 3 — высокая. wet требует профессиональной оценки также при треске, перегреве и следах воды. Обращение к электрику ограничено повторным срабатыванием.",
-          "resolution": null
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
         },
         {
           "text": "Шаг 3 — средняя. Указанные выдержки не устанавливают конкретные правила снятия крышек, замены предохранителей и повторного включения автоматов.",
-          "resolution": null
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
         },
         {
           "text": "Шаг 4 — средняя. Для Грузии не назван экстренный номер 112, прямо указанный gridge. Отдельно открытый шаг оставляет адресата неопределённым.",
-          "resolution": null
+          "resolution": "The selected region supplies the number. The Georgia service handles emergencies, not outage information. Telasi is a local utility, not a national emergency line."
         }
       ]
     },
@@ -72,11 +72,157 @@
       "findings": [
         {
           "text": "Step 1 (escape): Fire evacuation omits immediately notifying firefighters about missing occupants.",
-          "resolution": null
+          "resolution": "FDA asks users to notify the utility and fire department. The planning step uses routine contacts. It is separate from the emergency call."
         },
         {
           "text": "Step 3 (wet): Russian names crackling but omits buzzing as a warning of possible arcing requiring professional attention.",
-          "resolution": null
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "48cdee2f3dfeffff",
+      "findings": [
+        {
+          "text": "S2, S4: check results never direct action; one-room or single-home loss isn't routed to electrician, area loss to operator.",
+          "resolution": "Canada supports checking the extent of the outage. From safety distinguish a single property or room from a wider outage and contact maintenance or the utility accordingly."
+        },
+        {
+          "text": "S3: tripped breakers may sit behind a cover, so outside-only inspection cannot reliably reveal the tripping mentioned.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "S2: 'the device'/«прибора» is never identified as medical equipment; unclear when spoken, and no medical-device link.",
+          "resolution": "Step 2 explicitly names medical equipment and links to the life-support procedure."
+        },
+        {
+          "text": "Evidence, S3: no supplied passage supports banning all opening or resetting; canada advises checking the panel. Conflicts with electrical-fire S4.",
+          "resolution": "FDA Power Outage calls for checking settings after an interruption. The device route requires good light, comparison with the care plan and immediate help for changes or doubts."
+        },
+        {
+          "text": "Evidence, S2: comparing neighbours' power is absent from cited powercut and devices passages; canada partly supports it but isn't cited.",
+          "resolution": "Canada supports checking the extent of the outage. From safety distinguish a single property or room from a wider outage and contact maintenance or the utility accordingly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "48cdee2f3dfeffff",
+      "findings": [
+        {
+          "text": "Steps 1–3: Sparks trigger only avoidance, potentially delaying safe isolation and professional assistance while checking neighbours (electric, wet).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 3: Blanket prohibition on resetting any breaker lacks explicit support in supplied wet and powercut passages.",
+          "resolution": "FDA Power Outage calls for checking settings after an interruption. The device route requires good light, comparison with the care plan and immediate help for changes or doubts."
+        },
+        {
+          "text": "Step 3: Water damage requires professional clearance before restoring power, even after the panel dries (wet, electric).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90a81daab0e1f61c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "90a81daab0e1f61c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bd1154b6aa00c2be",
+      "findings": [
+        {
+          "text": "Step 1 omits main shutoff for sparks when safe, contradicting electric and electrical-fire step 3.",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Step 1: water, sparks and electrician instructions lack an “if present” condition after the fire and gas evacuation text.",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Step 3: users may be unable to identify a tripped breaker without opening the panel, yet tripping decides the action.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Missing evidence, step 3: cited passages do not ban opening panels or resetting breakers; canada advises checking panels.",
+          "resolution": "FDA Power Outage calls for checking settings after an interruption. The device route requires good light, comparison with the care plan and immediate help for changes or doubts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "bd1154b6aa00c2be",
+      "findings": [
+        {
+          "text": "Шаг 1 RU: при утечке газа запрещены только звонки. Источник запрещает любое использование телефона в опасной зоне (gasleak).",
+          "resolution": "Gas safety guidance takes priority over switching. Avoid switches, phones and lifts indoors. Leave first and report from outside. The gas guide gives the full procedure."
+        },
+        {
+          "text": "Шаги 1–3: отсутствует порядок действий при запахе гари без видимого дыма или огня (electric).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Шаги 1–4: пропущено безопасное выключение нагревательных приборов до неожиданного восстановления питания (powercut).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Шаг 3: безусловный запрет повторного включения автомата при любом отключении не подтверждён приведёнными источниками (wet, powercut).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d7ba4bcd44c7d257",
+      "findings": [
+        {
+          "text": "Steps 1, 3: omission: no thunderstorm exclusion before touching mains or appliances; nwslightin says avoid electrical equipment.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d7ba4bcd44c7d257",
+      "findings": [
+        {
+          "text": "Шаги 1, 3. Нет прямого запрета приближаться к искрящему щитку для отключения питания (wet, признаки электрической дуги).",
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
+        },
+        {
+          "text": "Шаги 1, 3. Не исключены переключение щитка и прикосновение к электроприборам во время грозы (nwslightin).",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
         }
       ]
     }

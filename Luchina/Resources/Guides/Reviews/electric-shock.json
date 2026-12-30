@@ -1,5 +1,5 @@
 {
-  "content": "ae3fe4cd17d34336",
+  "content": "9121111985d0a6de",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -430,31 +430,31 @@
       "findings": [
         {
           "text": "Шаг 1, средний. Категорический запрет приближаться при неизвестном напряжении прямо не установлен приведёнными выдержками CDC и Healthdirect.",
-          "resolution": null
+          "resolution": "The household option in Healthdirect is limited to known dry conditions. Unknown voltage, water and downed lines exclude improvised separation. Call from safety and follow the dispatcher."
         },
         {
           "text": "Шаг 2, высокий. Отдельно открытый шаг допускает подход к сухому щитку через воду. CDC прямо запрещает это.",
-          "resolution": null
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
         },
         {
           "text": "Шаг 2, высокий. Не названы признаки опасности щитка. Electrical Safety First требует помощи электрика при искрении, перегреве или воде внутри.",
-          "resolution": null
+          "resolution": "CDC advises prompt mains isolation when safe for sparks, fraying or burning smells. Smoke, fire and gas require escape first. Never approach an unsafe panel. Have the circuit checked before reuse."
         },
         {
           "text": "Шаг 2, высокий. Абсолютный запрет использовать предмет противоречит рекомендациям Healthdirect, BHC и CDC о сухом непроводящем предмете при невозможности отключения.",
-          "resolution": null
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
         },
         {
           "text": "Шаг 2, высокий. При невозможности отключения предлагается ждать без вызова помощи. CDC требует вызвать экстренную службу.",
-          "resolution": null
+          "resolution": "The household option in Healthdirect is limited to known dry conditions. Unknown voltage, water and downed lines exclude improvised separation. Call from safety and follow the dispatcher."
         },
         {
           "text": "Шаг 3, средний. «Не ближе 10 метров» допускает ровно 10. Указанный источник BHC требует большего расстояния, BC Hydro допускает 10.",
-          "resolution": null
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
         },
         {
           "text": "Шаг 3, высокий. Не указано, что при скользящих шагах нельзя отрывать ступни от земли. Это условие BC Hydro.",
-          "resolution": null
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
         },
         {
           "text": "Шаг 4, критический. «Когда безопасно» недостаточно перед касанием плеча. BHC требует убедиться, что питание отключено.",
@@ -462,51 +462,51 @@
         },
         {
           "text": "Шаг 4, высокий. Пропущена проверка проходимости дыхательных путей перед оценкой дыхания, предусмотренная BHC и RCUK.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Шаг 4, высокий. Сильное кровотечение упомянуто после СЛР. RCUK требует выявлять угрожающее жизни кровотечение сразу при первичной оценке.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Шаг 4, высокий. Отсутствует указание следовать инструкциям диспетчера при СЛР, прямо предусмотренное RCUK.",
-          "resolution": null
+          "resolution": "The household option in Healthdirect is limited to known dry conditions. Unknown voltage, water and downed lines exclude improvised separation. Call from safety and follow the dispatcher."
         },
         {
           "text": "Шаг 5, высокий. RCUK рекомендует боковое положение также при сниженной реакции без показаний к СЛР. Текст ограничен полным отсутствием реакции.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Шаг 5, высокий. Не разъяснено, что агональные вдохи исключают восстановительное положение. RCUK прямо предупреждает об этом.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Шаг 7, высокий. При необходимости повернуть лежащего лицом вниз пропущены помощь других людей и сохранение положения шеи согласно RCUK.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Шаг 8, высокий. Отдельный запуск таймера может задержать экстренный вызов. NHS требует немедленной помощи при любом электрическом ожоге.",
-          "resolution": null
+          "resolution": "The NHS burn route and Healthdirect prioritize rescue safety, emergency help, breathing and trauma. Cooling follows only when safe. The linked burns guide gives dressing and follow-up details."
         },
         {
           "text": "Шаг 8, средний. Пропущено указанное NHS трёхчасовое окно начала охлаждения. Продолжительность минимум 20 минут подтверждает Healthdirect.",
-          "resolution": null
+          "resolution": "The NHS burn route and Healthdirect prioritize rescue safety, emergency help, breathing and trauma. Cooling follows only when safe. The linked burns guide gives dressing and follow-up details."
         },
         {
           "text": "Шаг 8, средний. Нет варианта без проточной воды. NHS допускает прохладную бутилированную воду или влажное полотенце.",
-          "resolution": null
+          "resolution": "The NHS burn route and Healthdirect prioritize rescue safety, emergency help, breathing and trauma. Cooling follows only when safe. The linked burns guide gives dressing and follow-up details."
         },
         {
           "text": "Шаг 8, средний. Обязательные условия сохранённой реакции и ровного дыхания для охлаждения прямо не установлены приведёнными выдержками об ожогах.",
-          "resolution": null
+          "resolution": "The NHS burn route and Healthdirect prioritize rescue safety, emergency help, breathing and trauma. Cooling follows only when safe. The linked burns guide gives dressing and follow-up details."
         },
         {
           "text": "Шаг 9, высокий. Общий выбор между врачом и приёмным отделением не исключает опасные симптомы, при которых Healthdirect требует скорую.",
-          "resolution": null
+          "resolution": "Healthdirect recommends prompt assessment even without symptoms. Burns, collapse, a fall and abnormal breathing or heartbeat trigger an ambulance. The routine route does not give permission to drive."
         },
         {
           "text": "Шаг 9, высокий. Для электрического ожога пропущен запрет NHS самостоятельно вести машину в приёмное отделение.",
-          "resolution": null
+          "resolution": "The NHS burn route and Healthdirect prioritize rescue safety, emergency help, breathing and trauma. Cooling follows only when safe. The linked burns guide gives dressing and follow-up details."
         }
       ]
     },
@@ -531,7 +531,7 @@
         },
         {
           "text": "Step 4 (rcuk): Life-threatening bleeding appears after CPR instructions instead of receiving immediate attention alongside safety and responsiveness assessment.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Steps 7–8 (bhc, burns): Running-water cooling could prompt moving someone with suspected spinal injury. Provide the bottled-water alternative without moving them.",
@@ -552,27 +552,195 @@
       "findings": [
         {
           "text": "Step 2 (hd, electric, bhc): For dry household shocks, the guide omits the nonconductive separation option when power cannot be disconnected.",
-          "resolution": null
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
         },
         {
           "text": "Step 4 (bhc, rcuk): Assessment omits opening and checking the airway before evaluating breathing.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Step 4 (rcuk): Life-threatening bleeding appears after breathing assessment and CPR instructions instead of receiving immediate attention alongside responsiveness.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Step 5 (rcuk): The recovery-position branch excludes people with reduced responsiveness who still respond and do not require CPR.",
-          "resolution": null
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
         },
         {
           "text": "Step 8 (electric, burns): Burn care omits leaving adherent clothing in place and avoiding breaking blisters.",
-          "resolution": null
+          "resolution": "BC Hydro restricts the jump to a forced exit. Occupants remove loose clothes and jump from the doorway without simultaneous vehicle and ground contact. The witness relays the instructions. The vehicle choice opens the full route."
         },
         {
           "text": "Step 9 (burns, hd): The supplied extracts support avoiding self-driving for emergency burn care but do not establish a blanket prohibition after every shock.",
-          "resolution": null
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ae3fe4cd17d34336",
+      "findings": [
+        {
+          "text": "Step 2 omits separating the person with a dry non-conductor when switching off is impossible [hd, bhc, electric].",
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
+        },
+        {
+          "text": "Step 4 withholds CPR until isolation, even if the person is already clear of the source [electric].",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Step 2 allows only panel switch-off; omits switching off sockets and unplugging when safe [hd].",
+          "resolution": "Healthdirect lists mains, socket and unplugging options. Step 2 permits safe dry disconnection. A dry non-conductor is limited to known dry household power under dispatcher direction. Step 1 excludes a wet rescue."
+        },
+        {
+          "text": "RU step 2 unclear: 'отключите ввод' is electrician jargon for the main switch; EN plainly says switch off.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ae3fe4cd17d34336",
+      "findings": [
+        {
+          "text": "Step 2 EN (electric, hd): Does not specify the main breaker. Switching off the wrong circuit could leave the person energized.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        },
+        {
+          "text": "Step 4 (rcuk, bhc): Breathing assessment precedes airway opening. An obstructed airway can obscure normal breathing.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Step 4 (rcuk): Only instructs a helper to control severe bleeding. A lone rescuer receives no direct-pressure instruction.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Steps 4, 7 (rcuk): Movement restrictions after falls omit an exception for repositioning necessary to perform CPR.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a461ff926304ef8d",
+      "findings": [
+        {
+          "text": "Step 2: names only the main switch; hd also lists switching off sockets and unplugging. Omission may delay isolation.",
+          "resolution": "Healthdirect lists mains, socket and unplugging options. Step 2 permits safe dry disconnection. A dry non-conductor is limited to known dry household power under dispatcher direction. Step 1 excludes a wet rescue."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a461ff926304ef8d",
+      "findings": [
+        {
+          "text": "Steps 1–2 EN/RU: Restricting mains isolation to dry circuits omits safe disconnection of wet circuits from dry panels (electric, wet).",
+          "resolution": "Healthdirect lists mains, socket and unplugging options. Step 2 permits safe dry disconnection. A dry non-conductor is limited to known dry household power under dispatcher direction. Step 1 excludes a wet rescue."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9121111985d0a6de",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9121111985d0a6de",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "495477cf0bbf0f9c",
+      "findings": [
+        {
+          "text": "Step 2 (EN, RU): omits separating casualty with dry non-conductor when power stays on; hd, bhc, electric advise it.",
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
+        },
+        {
+          "text": "Step 2 (EN, RU): offers only the main switch; hd also lists switching off power points and unplugging cords.",
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
+        },
+        {
+          "text": "Step 8 EN: 'Only after isolation' is unclear aloud as a safety condition; RU plainly says after disconnecting power.",
+          "resolution": "CDC, Electrical Safety First and Canada require safe isolation with dry hands and footing. Keep clear of water, damaged equipment and storms. Leave unsafe work to a qualified electrician. Do not assume a tripped breaker makes the site safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "495477cf0bbf0f9c",
+      "findings": [
+        {
+          "text": "Steps 1–3 (line): Call instructions precede retreat from a fallen line, potentially prolonging exposure within the danger zone.",
+          "resolution": "BC Hydro requires at least 10 metres from wires, vehicles and objects in contact. The pedestrian and exit routes keep both feet touching and on the ground. Call from safety. Only the utility can clear the scene."
+        },
+        {
+          "text": "Step 2 (hd, bhc, electric): Omits dry nonconductive separation when household power cannot be disconnected. Sources describe this alternative.",
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
+        },
+        {
+          "text": "Step 4 (rcuk): Direct pressure for life-threatening bleeding comes after breathing assessment and CPR instructions, delaying immediate bleeding control.",
+          "resolution": "RCUK first aid gives priority to scene safety, response, serious bleeding, airway and breathing. Start CPR for absent or abnormal breathing without waiting for a connection. The recovery position excludes suspected trauma."
+        },
+        {
+          "text": "Step 8 (hd, burns): Neither source establishes responsiveness as a prerequisite for cooling burns when breathing and airway are secured.",
+          "resolution": "The NHS burn route and Healthdirect prioritize rescue safety, emergency help, breathing and trauma. Cooling follows only when safe. The linked burns guide gives dressing and follow-up details."
+        },
+        {
+          "text": "Step 9 (burns, hd): Evidence for prohibiting self-driving after every shock is missing. NHS specifies emergency attendance for burns.",
+          "resolution": "BC Hydro permits driving clear only if safe, then stopping at least 10 metres away. CDC limits the ignition advice to a line falling on a moving car. Stay inside if unable to drive unless immediate danger forces exit."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0490204dd4b992e8",
+      "findings": [
+        {
+          "text": "Omission, step 2 (EN/RU): no dry non-conducting separation when household power cannot be cut; electric, hd, bhc advise it.",
+          "resolution": "Healthdirect allows a dry non-conductor for known dry household electricity. Step 2 of Electric shock limits this to safe dispatcher-directed action. Never apply the method in water, near lines or with unknown voltage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0490204dd4b992e8",
+      "findings": [
+        {
+          "text": "Шаг 2 (EN/RU), hd/bhc/electric: при невозможности отключения сухой бытовой цепи пропущено безопасное отделение источника сухим непроводящим предметом.",
+          "resolution": "Healthdirect lists mains, socket and unplugging options. Step 2 permits safe dry disconnection. A dry non-conductor is limited to known dry household power under dispatcher direction. Step 1 excludes a wet rescue."
         }
       ]
     }

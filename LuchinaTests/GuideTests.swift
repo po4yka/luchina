@@ -195,6 +195,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("power-line-down", ["line": 10, "line-feet": 33]),
     ("storage-fire", ["cooling": 20]),
     ("generator-safety", ["away": 6, "away-feet": 20]),
+    ("generator-fuel", ["away-feet": 20]),
     ("fridge-without-power", ["fridge": 4, "full": 48, "half": 24, "cold": 4, "cold-f": 40, "warm": 2, "heat": 1, "hot-f": 90, "hot": 32]),
     ("food-after-power-cut", ["fridge": 4, "warm": 2, "heat": 1, "cold": 4, "cold-f": 40, "hot-f": 90, "hot": 32]),
     ("food-after-flood", ["boil": 2, "dry": 1]),
@@ -236,7 +237,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("chemical-exposure", ["eye": 20, "mist": 10, "mist-end": 15, "cleanup": 10, "rinse": 1, "wash": 2, "wash-end": 3]),
     ("evacuation-with-infant", ["fresh": 24, "alcohol": 60, "age": 2, "thawed": 24]),
     ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
-    ("light-and-heat-without-power", ["clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
+    ("light-and-heat-without-power", ["candle-gap": 1, "clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
     ("medical-devices-without-power", ["away": 6]),
     ("insulin-outage", ["hot": 37, "hot-f": 98.6, "set": 48, "weeks": 2]),
     ("power-cut", ["away-feet": 20, "away": 6, "line": 10, "fridge": 4]),
@@ -572,8 +573,8 @@ func incidentChoicesFollowOnlyTheSelectedPath(_ language: AppLanguage) throws {
     var steps = try #require(file["steps"] as? [[String: Any]])
     var choices = try #require(steps[0]["choices"] as? [[String: Any]])
     for invalid in [0, 1, 6, steps.count + 1] {
-        // A duplicate of step six leaves the original fire escape path unreachable.
-        choices[0]["step"] = invalid
+        // Only this choice leads to the pedestrian path. Two choices lead to the emergency exit.
+        choices[2]["step"] = invalid
         steps[0]["choices"] = choices
         file["steps"] = steps
         let data = try JSONSerialization.data(withJSONObject: file)

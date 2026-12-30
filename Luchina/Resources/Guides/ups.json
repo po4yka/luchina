@@ -61,13 +61,17 @@
   "steps": [
     {
       "text": {
-        "en": "Follow the manual for placement and ventilation. Identify the outlets that have battery backup. Surge protection alone does not supply power during an outage.",
-        "ru": "Соблюдайте требования инструкции к размещению и вентиляции. Найдите выходы с резервным питанием от батареи. Одна лишь защита от скачков напряжения при отключении сети питания не даст."
+        "en": "If life depends on a medical device and power fails, call emergency services now, even on backup. Follow the manual for placement and ventilation. Identify the outlets that have battery backup. Surge protection alone does not supply power during an outage. Check the battery connection as instructed.",
+        "ru": "Если от медприбора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Соблюдайте требования инструкции к размещению и вентиляции. Найдите выходы с резервным питанием от батареи. Одна лишь защита от скачков напряжения при отключении сети питания не даст. Проверьте подключение батареи по инструкции."
       },
       "support": [
         {
           "source": "ups",
           "passage": "Installation, battery operation and overload troubleshooting"
+        },
+        {
+          "source": "devices",
+          "passage": "General Safety, Power Outage and generator exhaust"
         }
       ]
     },
@@ -89,8 +93,8 @@
     },
     {
       "text": {
-        "en": "If overloaded, disconnect nonessential loads. Check battery condition and the runtime chart for the actual load. Use the built-in test as instructed. An overload may leave you with no backup. For repeated battery test failure after charging, arrange replacement as instructed.",
-        "ru": "При перегрузке отключите необязательные приборы. Проверьте состояние батареи и время работы по таблице для своей нагрузки. Выполните штатную проверку по инструкции. При перегрузке резерв может не сработать. При повторном отказе батареи на тесте после зарядки организуйте замену по инструкции."
+        "en": "If overloaded, disconnect nonessential loads. Check battery condition and the runtime chart for the actual load. Use the built-in test as instructed. An overload may leave you with no backup. For repeated battery test failure after charging, arrange replacement as instructed. After installation or battery replacement, calibrate runtime if the manual requires it.",
+        "ru": "При перегрузке отключите необязательные приборы. Проверьте состояние батареи и время работы по таблице для своей нагрузки. Выполните штатную проверку по инструкции. При перегрузке резерв может не сработать. При повторном отказе батареи на тесте после зарядки организуйте замену по инструкции. После установки или замены батареи выполните калибровку времени работы, если того требует инструкция."
       },
       "support": [
         {
@@ -120,7 +124,7 @@
     },
     {
       "text": {
-        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Do not rely on a computer UPS for life support. Check the approved backup with the medical device supplier.",
+        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Never assume a computer UPS is suitable for life support. Check the approved backup with the medical device supplier.",
         "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Не рассчитывайте на компьютерный бесперебойник для поддержания жизни. Согласуйте резерв с поставщиком медицинского прибора."
       },
       "support": [

@@ -1,5 +1,5 @@
 {
-  "content": "c8e24838ba0457b3",
+  "content": "f902eddee80a63ea",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,43 +10,43 @@
       "findings": [
         {
           "text": "Шаг 1 — высокая. Русское «сильно нагретую» повышает порог прекращения использования относительно английского «unusually hot».",
-          "resolution": null
+          "resolution": "The lithium and NSW emergency routes put escape before a call from safety. Report the battery. Seek care for smoke or chemical exposure. Leave damaged equipment alone and follow the portable station manual for non-emergency shutdown."
         },
         {
           "text": "Шаг 1 — высокая. Пропущены указания NSW сообщить диспетчеру об аккумуляторе и не возвращаться до разрешения экстренных служб.",
-          "resolution": null
+          "resolution": "The lithium and NSW emergency routes put escape before a call from safety. Report the battery. Seek care for smoke or chemical exposure. Leave damaged equipment alone and follow the portable station manual for non-emergency shutdown."
         },
         {
           "text": "Шаг 1 — высокая. NSW рекомендует медицинскую помощь при воздействии дыма или химикатов. Эта рекомендация отсутствует.",
-          "resolution": null
+          "resolution": "The lithium and NSW emergency routes put escape before a call from safety. Report the battery. Seek care for smoke or chemical exposure. Leave damaged equipment alone and follow the portable station manual for non-emergency shutdown."
         },
         {
           "text": "Шаг 1 — высокая. NSW требует безопасного отключения повреждённой системы, если возможно, и обращения к специалисту для осмотра.",
-          "resolution": null
+          "resolution": "The station manual sets operating limits and ventilation. Step 2 keeps escape routes clear, refuses damaged equipment and permits disconnecting the charging input only if safe. Follow the maker for inspection."
         },
         {
           "text": "Шаг 1 — средняя. NSW описывает стационарные системы. Приведённые отрывки не подтверждают шипение и выделение газа как признаки аварии портативной станции.",
-          "resolution": null
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
         },
         {
           "text": "Шаг 2 — средняя. Отрывок EcoFlow не содержит температурных диапазонов и требований к поверхности. Размещение вдали от выходов описывает NSW для стационарных систем.",
-          "resolution": null
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
         },
         {
           "text": "Шаг 3 — высокая. «Остановитесь» не определяет действие. EcoFlow требует отключить часть приборов для снижения нагрузки.",
-          "resolution": null
+          "resolution": "Check both combined ratings and each port. The station procedure stops on overload or a heat warning. Reduce loads only when safe and follow the model’s restart procedure."
         },
         {
           "text": "Шаг 4 — высокая. Пропущено автоматическое отключение неактивных выходов переменного тока. EcoFlow рекомендует отключить тайм-аут для непрерывного питания.",
-          "resolution": null
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
         },
         {
           "text": "Шаг 4 — высокая. Пропущена проверка напряжения солнечной панели. Для RIVER Gen4 допустимы 11–28 В, превышение повреждает станцию.",
-          "resolution": null
+          "resolution": "Energex warns that solar circuits can remain live. Avoid water, bypasses and damaged equipment. Arrange professional isolation. A backup must be installed and its output confirmed. Daylight alone does not ensure usable power."
         },
         {
           "text": "Шаг 4 — средняя. CPSC рассматривает топливные генераторы. Предупреждение о задержке переключения подтверждает другой отрывок EcoFlow, отсутствующий среди источников шага.",
-          "resolution": null
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
         },
         {
           "text": "Шаг 5 — критическая. Экстренный вызов поставлен после консультации с поставщиком. FDA требует немедленной помощи при зависимости жизни от прибора.",
@@ -54,7 +54,7 @@
         },
         {
           "text": "Шаг 5 — высокая. FDA запрещает подключать мокрый прибор или кабель и требует проверить настройки после восстановления питания. Оба действия пропущены.",
-          "resolution": null
+          "resolution": "FDA Power Outage calls for dry intact cords and equipment, compatible power and checking settings when power returns. The connection step now specifies all three."
         }
       ]
     },
@@ -83,11 +83,11 @@
         },
         {
           "text": "Step 3 (station): Stopping after overload protection activates omits disconnecting equipment to reduce the load before resuming.",
-          "resolution": null
+          "resolution": "Check both combined ratings and each port. The station procedure stops on overload or a heat warning. Reduce loads only when safe and follow the model’s restart procedure."
         },
         {
           "text": "Steps 4–5 (station): Omits checking automatic AC shutdown settings for continuous loads. Idle outlets can switch off despite remaining battery charge.",
-          "resolution": null
+          "resolution": "FDA Power Outage calls for dry intact cords and equipment, compatible power and checking settings when power returns. The connection step now specifies all three."
         }
       ]
     },
@@ -100,27 +100,226 @@
       "findings": [
         {
           "text": "Step 1 (signs): Both languages omit swelling, leakage, unusual odors, cracking and popping as warning signs requiring evacuation and an emergency call.",
-          "resolution": null
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
         },
         {
           "text": "Step 1 (bess): Russian limits medical assistance to smoke exposure, omitting chemical exposure. English leaves the exposure type unspecified.",
-          "resolution": null
+          "resolution": "The lithium and NSW emergency routes put escape before a call from safety. Report the battery. Seek care for smoke or chemical exposure. Leave damaged equipment alone and follow the portable station manual for non-emergency shutdown."
         },
         {
           "text": "Step 1 (bess): Both languages omit telling emergency dispatchers that a battery system is involved.",
-          "resolution": null
+          "resolution": "The lithium and NSW emergency routes put escape before a call from safety. Report the battery. Seek care for smoke or chemical exposure. Leave damaged equipment alone and follow the portable station manual for non-emergency shutdown."
         },
         {
           "text": "Step 1 (bess, signs): The damaged-station branch omits safe shutdown of an operating unit when no immediate evacuation hazard exists.",
-          "resolution": null
+          "resolution": "Check both combined ratings and each port. The station procedure stops on overload or a heat warning. Reduce loads only when safe and follow the model’s restart procedure."
         },
         {
           "text": "Step 3 (station): Both languages omit disconnecting loads to reduce total output after an overload warning.",
-          "resolution": null
+          "resolution": "Check both combined ratings and each port. The station procedure stops on overload or a heat warning. Reduce loads only when safe and follow the model’s restart procedure."
         },
         {
           "text": "Steps 4–5 (station): Neither language warns that idle AC outputs can switch off automatically or advises checking timeout settings and battery charge for continuous operation.",
-          "resolution": null
+          "resolution": "FDA Power Outage calls for dry intact cords and equipment, compatible power and checking settings when power returns. The connection step now specifies all three."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c8e24838ba0457b3",
+      "findings": [
+        {
+          "text": "Step 1, bess: \"Report the battery\"/«Сообщите об аккумуляторе» names no recipient; source says tell emergency services during the call.",
+          "resolution": "The lithium and NSW emergency routes put escape before a call from safety. Report the battery. Seek care for smoke or chemical exposure. Leave damaged equipment alone and follow the portable station manual for non-emergency shutdown."
+        },
+        {
+          "text": "Step 2 Russian: «выходов» for exits is ambiguous when spoken; steps 3–4 use «выход» for electrical outputs.",
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
+        },
+        {
+          "text": "Steps 2 and 4 omit lithium's warning against charging while asleep, away from home, or near flammable materials.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Step 4 Russian: «переключение без перерыва» omits the switch to backup, leaving the warning unclear.",
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
+        },
+        {
+          "text": "Step 5, devices: immediate emergency call for life-dependent users comes last, after routine setup checks.",
+          "resolution": "FDA General Safety calls for immediate emergency assistance if a life depends on a device during loss of power. Backup charge and estimates do not justify waiting. The care team plans any transfer."
+        },
+        {
+          "text": "Weak support, step 2: exits, flooding, inspection and disposal come from bess, but only station and signs are cited.",
+          "resolution": "FDA and Electrical Safety First require dry, intact equipment. The medical route rejects wet cords and batteries and calls for professional checks after flooding, even after drying. The call for help comes first."
+        },
+        {
+          "text": "Missing evidence, step 4: cited excerpts do not cover switching interruption; power-budget's runtime source does.",
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c8e24838ba0457b3",
+      "findings": [
+        {
+          "text": "Step 1 RU: «Сильный нагрев» broadens the extreme-heat evacuation threshold. NY signs distinguishes normal operating heat from extreme heat.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Step 2: Missing explicit prohibition against charging a damaged battery. Scottish Fire and Rescue distinguishes charging from use.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Steps 2–4: Missing precautions against charging near combustible materials, while asleep or away from home. Scottish Fire and Rescue.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Step 4: Checking timeouts alone cannot ensure continuous output. EcoFlow requires disabling idle shutdown for continuous AC supply.",
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
+        },
+        {
+          "text": "Step 4: Missing instruction to enable AC output before connecting appliances. EcoFlow Basic Use requires this separate action.",
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
+        },
+        {
+          "text": "Step 4: Switching interruption evidence appears in EcoFlow runtime FAQ, absent from this guide’s cited passages.",
+          "resolution": "The station manual and EPS example distinguish a transfer interval from continuous output. Step 4 covers output selection, timeouts and checking medical settings. The device supplier must confirm compatibility."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f72230a193a2cc7d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f72230a193a2cc7d",
+      "findings": [
+        {
+          "text": "Шаг 2 (lithium). Пропущены признаки повреждения батареи: замедленная или неполная зарядка. При них нельзя продолжать использование и зарядку.",
+          "resolution": "NY battery warning signs require stopping use and leaving for acute signs, including swelling, leaks and unusual sounds. Disconnect only if safe and without delaying escape. Abnormal charging needs a stop and manufacturer advice."
+        },
+        {
+          "text": "Шаг 3 (station, High Temperature). Пропущено требование прекратить использование станции при предупреждении о высокой температуре.",
+          "resolution": "The station step now stops use and charging for unusual heat and charging problems. Stop on a temperature warning. Acute battery signs trigger escape first."
+        },
+        {
+          "text": "Шаг 4 (devices, L83). Перед подключением медицинского прибора отсутствует проверка сухости самого прибора и сетевого шнура.",
+          "resolution": "FDA Power Outage calls for dry intact cords and equipment, compatible power and checking settings when power returns. The connection step now specifies all three."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54269cc278ca3d89",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54269cc278ca3d89",
+      "findings": [
+        {
+          "text": "Steps 1–3, EN/RU: Unusual heating without extreme heat or a warning requires stopping use and charging immediately (charging).",
+          "resolution": "The station step now stops use and charging for unusual heat and charging problems. Stop on a temperature warning. Acute battery signs trigger escape first."
+        },
+        {
+          "text": "Step 4, EN/RU: After interrupted power returns, verify medical device settings. They may reset to defaults (devices L84).",
+          "resolution": "FDA Power Outage calls for dry intact cords and equipment, compatible power and checking settings when power returns. The connection step now specifies all three."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1cf2ce64059e831c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1cf2ce64059e831c",
+      "findings": [
+        {
+          "text": "Шаг 4, RU: разрешённые входы и кабели не гарантируют совместимость зарядного устройства. Требуется одобренное производителем зарядное устройство (lithium, charging).",
+          "resolution": "Step 4 explicitly requires a charger, cable and input approved by the manufacturer for that station."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f902eddee80a63ea",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f902eddee80a63ea",
+      "findings": [
+        {
+          "text": "Step 1 EN/RU omits avoiding lifts during fire and immediately reporting missing occupants to firefighters (escape).",
+          "resolution": "The station procedure warns others and prioritizes exit and a call. The linked fire procedure covers routes and missing occupants. Do not delay escape to account for others inside."
+        },
+        {
+          "text": "Step 2 EN/RU omits disconnecting the charger after charging completes, increasing overcharging risk (lithium, charging).",
+          "resolution": "The device-specific manual controls charging and disconnection. Some stations remain connected in backup mode. A universal requirement to disconnect on full charge would disable that mode. The manual and supervised charging limits remain in force."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3003ec65b06b5d8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3003ec65b06b5d8",
+      "findings": [
+        {
+          "text": "Step 1 (escape, lithium): Calling before evacuation when medical power fails during a battery fire could delay escape.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
+        },
+        {
+          "text": "Step 2 (station, Power on/off): RIVER Gen4 cannot shut down while AC charging. Disconnect AC input first if safe.",
+          "resolution": "The lithium charging guidance requires intact, compatible equipment, clear escape routes, supervision and no charging of damaged devices. The specific manual governs the connector and input rating."
+        },
+        {
+          "text": "Step 2 (lithium, Charging): Keeping away from exits alone leaves escape corridors vulnerable to blockage by battery fire.",
+          "resolution": "USFA escape guidance separates immediate evacuation and the trapped route. Warn others, use safe exits, close doors, call from safety and stay out. Report missing people. The vehicle route excludes building-only actions."
         }
       ]
     }

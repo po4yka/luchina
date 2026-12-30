@@ -79,6 +79,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "foodstock": {
+      "title": "Food",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/food",
+      "region": "US",
+      "published": "2026-03-12",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -184,8 +193,8 @@
     },
     {
       "text": {
-        "en": "Before {fridge} hours pass, move perishables to an ice-filled cooler if the outage may last longer. Add ice as needed. Use separate guidance for infant feeds.",
-        "ru": "Если отключение может затянуться, пока не прошло {fridge} часа переложите скоропортящееся в сумку-холодильник со льдом. Пополняйте лёд. Для питания младенцев действуют отдельные правила."
+        "en": "Before {fridge} hours pass, move refrigerated perishables to an ice-filled cooler if the outage may last longer. Add ice as needed. Use separate guidance for infant feeds.",
+        "ru": "Если отключение может затянуться, пока не прошло {fridge} часа переложите скоропортящиеся продукты из холодильника в сумку-холодильник со льдом. Пополняйте лёд. Для питания младенцев действуют отдельные правила."
       },
       "support": [
         {
@@ -203,8 +212,8 @@
     },
     {
       "text": {
-        "en": "Check the refrigerator or cooler with a thermometer. Keep chilled food at or below {cold} °C ({cold-f} °F). Keep frozen food frozen.",
-        "ru": "Проверяйте холодильник или сумку-холодильник термометром. Держите охлаждённую еду при {cold} °C ({cold-f} °F) или холоднее. Замороженная еда должна оставаться замороженной."
+        "en": "Check the refrigerator or cooler with a thermometer. Keep chilled food at or below {cold} °C ({cold-f} °F). Keep frozen food frozen. Check for ice crystals or a safe temperature before refreezing. Discard if neither condition holds or if unsure.",
+        "ru": "Проверяйте холодильник или сумку-холодильник термометром. Держите охлаждённую еду при {cold} °C ({cold-f} °F) или холоднее. Замороженная еда должна оставаться замороженной. Перед повторной заморозкой проверьте, есть ли кристаллы льда или безопасна ли температура. Если ни одно условие не выполнено или есть сомнения, выбросьте продукт."
       },
       "support": [
         {
@@ -217,9 +226,12 @@
         }
       ],
       "speech": {
-        "en": "Check the refrigerator or cooler with a thermometer. Keep chilled food at or below {cold} degrees Celsius ({cold-f} degrees Fahrenheit). Keep frozen food frozen.",
-        "ru": "Проверяйте холодильник или сумку-холодильник термометром. Держите охлаждённую еду при температуре {cold} градуса Цельсия ({cold-f} градусов Фаренгейта) или холоднее. Замороженная еда должна оставаться замороженной."
-      }
+        "en": "Check the refrigerator or cooler with a thermometer. Keep chilled food at or below {cold} degrees Celsius ({cold-f} degrees Fahrenheit). Keep frozen food frozen. Check for ice crystals or a safe temperature before refreezing. Discard if neither condition holds or if unsure.",
+        "ru": "Проверяйте холодильник или сумку-холодильник термометром. Держите охлаждённую еду при температуре {cold} градуса Цельсия ({cold-f} градусов Фаренгейта) или холоднее. Замороженная еда должна оставаться замороженной. Перед повторной заморозкой проверьте, есть ли кристаллы льда или безопасна ли температура. Если ни одно условие не выполнено или есть сомнения, выбросьте продукт."
+      },
+      "links": [
+        "food-after-power-cut"
+      ]
     },
     {
       "text": {
@@ -243,8 +255,8 @@
     },
     {
       "text": {
-        "en": "Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it.",
-        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте."
+        "en": "Discard perishables above {cold} °C ({cold-f} °F) for {warm} hours or more. For food left out in air hotter than {hot} °C ({hot-f} °F), the limit is {heat} hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.",
+        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} °C ({cold-f} °F) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} °C ({hot-f} °F), предел — {heat} час. Если время неизвестно, выбросьте. При комнатной температуре отсчитывайте время с момента, когда еду достали из холода. Не ждите, пока она согреется."
       },
       "support": [
         {
@@ -258,11 +270,15 @@
         {
           "source": "foodchart",
           "passage": "Refrigerated and frozen food tables"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Food left out at room temperature"
         }
       ],
       "speech": {
-        "en": "Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it.",
-        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте."
+        "en": "Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.",
+        "ru": "Выбросьте скоропортящиеся продукты, если они были теплее {cold} градусов Цельсия ({cold-f} градусов Фаренгейта) {warm} часа или дольше. Если еда лежала без охлаждения на жаре выше {hot} градусов Цельсия ({hot-f} градусов Фаренгейта), предел — {heat} час. Если время неизвестно, выбросьте. При комнатной температуре отсчитывайте время с момента, когда еду достали из холода. Не ждите, пока она согреется."
       }
     },
     {
@@ -300,7 +316,7 @@
     {
       "text": {
         "en": "Use dry ice only with good ventilation. Never seal the container. Use dry insulated gloves or tongs. Do not touch it with bare hands or let it touch food.",
-        "ru": "Используйте сухой лёд только при хорошей вентиляции. Не закрывайте ёмкость герметично. Нужны сухие теплоизолирующие перчатки или щипцы. Не касайтесь льда голыми руками. Не кладите его прямо на продукты."
+        "ru": "Используйте сухой лёд только при хорошей вентиляции. Не закрывайте ёмкость герметично. Нужны сухие теплоизолирующие перчатки или щипцы. Не касайтесь льда голыми руками. Не допускайте контакта сухого льда с продуктами."
       },
       "support": [
         {
@@ -310,6 +326,10 @@
         {
           "source": "foodfsis",
           "passage": "During a power outage"
+        },
+        {
+          "source": "foodstock",
+          "passage": "Dry ice and frozen food"
         }
       ]
     },

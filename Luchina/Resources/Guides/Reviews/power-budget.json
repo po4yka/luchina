@@ -1,5 +1,5 @@
 {
-  "content": "7586e183a58a88d1",
+  "content": "cfc70dad6e4583a5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,27 +10,27 @@
       "findings": [
         {
           "text": "Шаг 2 — средняя. Отрывки DOE и EcoFlow не содержат формулы перевода ампер-часов в ватт-часы и правила выбора номинального напряжения.",
-          "resolution": null
+          "resolution": "The conversion follows the units. Nominal volts times amp-hours gives rated watt-hours for the same battery, not usable AC energy. Use label Wh if voltage is unknown. POWER.md separates the assumptions."
         },
         {
           "text": "Шаг 3 — высокая. Не указано, что при запуске двигателя необходимо учитывать уже работающие приборы. EcoFlow подчёркивает влияние одновременной нагрузки.",
-          "resolution": null
+          "resolution": "Honda distinguishes starting and running watts. Add already running loads, check both source ratings and check permitted peak duration in the source manual. No universal duration is assumed."
         },
         {
           "text": "Шаг 3 — средняя. Допустимая длительность пика в приведённых отрывках Honda и EcoFlow отсутствует.",
-          "resolution": null
+          "resolution": "Honda distinguishes starting and running watts. Add already running loads, check both source ratings and check permitted peak duration in the source manual. No universal duration is assumed."
         },
         {
           "text": "Шаг 4 — высокая. Не объяснён переход от суточных ватт-часов шага 1 к средней суммарной мощности. Возможна ошибочная оценка времени.",
-          "resolution": null
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
         },
         {
           "text": "Шаг 4 — средняя. Отрывки не объясняют расчёт доступной энергии с учётом резерва, потерь преобразования, температуры и износа.",
-          "resolution": null
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
         },
         {
           "text": "Шаг 4 — высокая. При отдельном открытии расчёта отсутствует предупреждение из области применения, что оценка не гарантирует питание медицинского прибора.",
-          "resolution": null
+          "resolution": "The first and last steps require immediate help for power-dependent life support. Arrange transfer with the care team when needed. A battery estimate sets no deadline."
         },
         {
           "text": "Шаг 5 — критическая. При отключении питания жизненно важного прибора FDA требует немедленной экстренной помощи. Вместо этого указана только заблаговременная перевозка.",
@@ -38,11 +38,11 @@
         },
         {
           "text": "Шаг 5 — высокая. Не указано, что место эвакуации должно обеспечивать необходимое питание или лечение. Канада рекомендует заранее определить подходящие учреждения.",
-          "resolution": null
+          "resolution": "The first and last steps require immediate help for power-dependent life support. Arrange transfer with the care team when needed. A battery estimate sets no deadline."
         },
         {
           "text": "Шаг 5 — средняя. Безусловная перевозка всех зависимых от питания людей шире рекомендаций FDA и Канады о планировании и запросе эвакуации.",
-          "resolution": null
+          "resolution": "The first and last steps require immediate help for power-dependent life support. Arrange transfer with the care team when needed. A battery estimate sets no deadline."
         }
       ]
     },
@@ -55,19 +55,152 @@
       "findings": [
         {
           "text": "Step 2 (wh, station): Supplied extracts do not explicitly establish the nominal-voltage conversion from amp-hours to watt-hours.",
-          "resolution": null
+          "resolution": "The conversion follows the units. Nominal volts times amp-hours gives rated watt-hours for the same battery, not usable AC energy. Use label Wh if voltage is unknown. POWER.md separates the assumptions."
         },
         {
           "text": "Step 3 (watts, station): Supplied extracts distinguish starting and running power but do not establish permissible peak duration.",
-          "resolution": null
+          "resolution": "Honda distinguishes starting and running watts. Add already running loads, check both source ratings and check permitted peak duration in the source manual. No universal duration is assumed."
         },
         {
           "text": "Step 4 (runtime, station): Supplied extracts do not establish how conversion losses, temperature and battery wear affect usable energy.",
-          "resolution": null
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
         },
         {
           "text": "Step 5 (devices L72, canada): Advance relocation of everyone requiring power exceeds the supplied guidance on life-dependent evacuation and individual medical planning.",
-          "resolution": null
+          "resolution": "FDA General Safety calls for immediate emergency assistance if a life depends on a device during loss of power. Backup charge and estimates do not justify waiting. The care team plans any transfer."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7586e183a58a88d1",
+      "findings": [
+        {
+          "text": "Step 3, watts: never says running and starting power must stay within the source's continuous and peak ratings.",
+          "resolution": "Honda distinguishes starting and running watts. Add already running loads, check both source ratings and check permitted peak duration in the source manual. No universal duration is assumed."
+        },
+        {
+          "text": "Steps 1 and 4: daily watt-hours are never compared with usable capacity; \"average watts\" for intermittent loads is unexplained.",
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
+        },
+        {
+          "text": "Step 4: tells users to allow for conversion losses without a figure or where to find one.",
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
+        },
+        {
+          "text": "Step 5 English: \"Never use an estimate as a deadline\" is unclear; Russian says the estimate guarantees no runtime.",
+          "resolution": "The first and last steps require immediate help for power-dependent life support. Arrange transfer with the care team when needed. A battery estimate sets no deadline."
+        },
+        {
+          "text": "Step 5, devices: immediate emergency call for life-dependent users comes last, after four calculation steps.",
+          "resolution": "FDA General Safety calls for immediate emergency assistance if a life depends on a device during loss of power. Backup charge and estimates do not justify waiting. The care team plans any transfer."
+        },
+        {
+          "text": "Missing evidence, steps 2–4: excerpts do not show amp-hour conversion, peak duration, conversion losses, temperature or battery wear.",
+          "resolution": "Honda distinguishes starting and running watts. Add already running loads, check both source ratings and check permitted peak duration in the source manual. No universal duration is assumed."
+        },
+        {
+          "text": "Sources wh and runtime: published dates say 2026-12-29; passages indicate about 2007 and 2025.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7586e183a58a88d1",
+      "findings": [
+        {
+          "text": "Steps 1–4: Missing conversion from daily watt-hours to average watts over 24 hours for the planned schedule. DOE energy equation.",
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
+        },
+        {
+          "text": "Step 2: Supplied DOE and EcoFlow passages do not establish nominal battery voltage times amp-hours as rated watt-hours.",
+          "resolution": "The conversion follows the units. Nominal volts times amp-hours gives rated watt-hours for the same battery, not usable AC energy. Use label Wh if voltage is unknown. POWER.md separates the assumptions."
+        },
+        {
+          "text": "Step 3: Missing explicit inclusion of already-running loads when calculating startup peaks. Honda distinguishes starting and running watts.",
+          "resolution": "Honda distinguishes starting and running watts. Add already running loads, check both source ratings and check permitted peak duration in the source manual. No universal duration is assumed."
+        },
+        {
+          "text": "Step 4: Neither language explains how to obtain usable capacity after reserve and losses. EcoFlow FAQ uses nominal capacity.",
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
+        },
+        {
+          "text": "Step 4: Supplied runtime and station passages lack evidence quantifying conversion losses or establishing battery-wear effects.",
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
+        },
+        {
+          "text": "Source metadata: DOE and EcoFlow FAQ publication dates contradict the supplied publication ages.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "21dd202f3002b447",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "21dd202f3002b447",
+      "findings": [
+        {
+          "text": "Шаги 1, 3 (watts, Microwave Oven). Не указано использовать потребляемую мощность. Микроволновка мощностью 650 Вт потребляет 1000 Вт.",
+          "resolution": "Use electrical input watts, as in the Honda microwave example. The heat or mechanical output rating cannot be used as the load."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cfc70dad6e4583a5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cfc70dad6e4583a5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "476e7c355b8154a3",
+      "findings": [
+        {
+          "text": "Step 4, runtime: daily-average watts overstate operating hours for intermittent loads, especially RU «часов работы»; source divides by appliance watts.",
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "476e7c355b8154a3",
+      "findings": [
+        {
+          "text": "Step 4 (runtime, wh): Daily average power can substantially overestimate remaining runtime when high-demand loads run first.",
+          "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
         }
       ]
     }

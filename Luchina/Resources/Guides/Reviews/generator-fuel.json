@@ -1,5 +1,5 @@
 {
-  "content": "2b711d316cba31a7",
+  "content": "3887c1c54aee4ccc",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,39 +10,39 @@
       "findings": [
         {
           "text": "Step 1 — High: 'Outside living areas' can permit storage inside the home. CPSC explicitly prohibits storing generator fuel in the home.",
-          "resolution": null
+          "resolution": "CPSC requires approved labelled non-glass fuel containers outside the home, clear of ignition sources. The rule includes appliances and all building openings. Stop and cool before outdoor refuelling."
         },
         {
           "text": "Step 1 — High: CPSC requires non-glass safety containers and separation from fuel-burning appliances. Neither requirement is explicit.",
-          "resolution": null
+          "resolution": "CPSC requires approved labelled non-glass fuel containers outside the home, clear of ignition sources. The rule includes appliances and all building openings. Stop and cool before outdoor refuelling."
         },
         {
           "text": "Step 1 — Medium: Russian omits approved-container status and narrows building openings to windows and doors, excluding vents.",
-          "resolution": null
+          "resolution": "CPSC requires approved labelled non-glass fuel containers outside the home, clear of ignition sources. The rule includes appliances and all building openings. Stop and cool before outdoor refuelling."
         },
         {
           "text": "Step 2 — High: Ready.gov specifies outdoor fuel use at least 20 feet from windows, doors and attached garages. Clearance is missing.",
-          "resolution": null
+          "resolution": "Ready.gov Generator Safety requires outdoor fuel use at least 20 feet from windows, doors and attached garages. Step 2 now states this value and links to generator placement."
         },
         {
           "text": "Step 2 — Medium: The cited excerpts support stopping and cooling. They do not explicitly address cigarettes or sparks during refuelling.",
-          "resolution": null
+          "resolution": "The CPSC fuel section supports stopping and cooling outdoors and labelled approved non-glass containers outside the home, clear of openings and ignition sources. The fuel card gives spill rules."
         },
         {
           "text": "Step 3 — High: Russian 'исключите источники огня' suggests intervening and omits sparks. English advises avoiding ignition sources.",
-          "resolution": null
+          "resolution": "The Generac fuel procedure requires petrol to evaporate before restarting. Keep people and ignition sources away and do not start until safe. For diesel use the applicable spill instructions, without extrapolating petrol evaporation."
         },
         {
           "text": "Step 3 — High: CPSC describes ignition of spilled gasoline on hot parts. The supplied excerpts lack a complete spill-response or restart procedure.",
-          "resolution": null
+          "resolution": "The Generac fuel procedure requires petrol to evaporate before restarting. Keep people and ignition sources away and do not start until safe. For diesel use the applicable spill instructions, without extrapolating petrol evaporation."
         },
         {
           "text": "Step 4 — Medium: Honda provides electrical wattages, not fuel consumption. Neither cited excerpt establishes fuel calculations or local storage limits.",
-          "resolution": null
+          "resolution": "Honda load guidance is not a fuel consumption table. Step 4 explicitly asks for the selected model’s manual and local storage rules. Do not assume a filling station will work during a cut."
         },
         {
           "text": "Step 4 — Medium: English discourages refuelling during outages. Russian warns about petrol-station availability, consistent with Ready.gov's closure warning.",
-          "resolution": null
+          "resolution": "Honda load guidance is not a fuel consumption table. Step 4 explicitly asks for the selected model’s manual and local storage rules. Do not assume a filling station will work during a cut."
         }
       ]
     },
@@ -63,7 +63,7 @@
         },
         {
           "text": "Step 3 (cpsc, fires): The extracts establish ignition risk but provide no specific spill-response procedure supporting the instructions.",
-          "resolution": null
+          "resolution": "The Generac fuel procedure requires petrol to evaporate before restarting. Keep people and ignition sources away and do not start until safe. For diesel use the applicable spill instructions, without extrapolating petrol evaporation."
         }
       ]
     },
@@ -76,21 +76,116 @@
       "findings": [
         {
           "text": "Step 2 (outage) omits the minimum 20-foot clearance from windows, doors and attached garages when using fuel.",
-          "resolution": null
+          "resolution": "Ready.gov Generator Safety requires outdoor fuel use at least 20 feet from windows, doors and attached garages. Step 2 now states this value and links to generator placement."
         },
         {
           "text": "Step 3 (cpsc, fires) lacks direct evidence for its spill response procedure. The extracts establish ignition risk but provide no spill protocol.",
-          "resolution": null
+          "resolution": "The Generac fuel procedure requires petrol to evaporate before restarting. Keep people and ignition sources away and do not start until safe. For diesel use the applicable spill instructions, without extrapolating petrol evaporation."
         },
         {
           "text": "Step 4 (watts, canada) lacks evidence for estimating generator fuel consumption from load. The supplied wattage tables cover electrical demand.",
-          "resolution": null
+          "resolution": "Honda load guidance is not a fuel consumption table. Step 4 explicitly asks for the selected model’s manual and local storage rules. Do not assume a filling station will work during a cut."
         },
         {
           "text": "Step 4 (canada, outage) English refers ambiguously to refuelling the generator, while Russian specifically warns that filling stations may be unavailable.",
-          "resolution": null
+          "resolution": "Honda load guidance is not a fuel consumption table. Step 4 explicitly asks for the selected model’s manual and local storage rules. Do not assume a filling station will work during a cut."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2b711d316cba31a7",
+      "findings": [
+        {
+          "text": "Step 3 EN/RU: no restart condition; fuelmanual says allow spilled fuel to evaporate before starting the engine.",
+          "resolution": "The Generac fuel procedure requires petrol to evaporate before restarting. Keep people and ignition sources away and do not start until safe. For diesel use the applicable spill instructions, without extrapolating petrol evaporation."
+        },
+        {
+          "text": "Citation gap: step 1 openings and children, step 2 flames, cigarettes and sparks, are absent from cited passages.",
+          "resolution": "CPSC requires approved labelled non-glass fuel containers outside the home, clear of ignition sources. The rule includes appliances and all building openings. Stop and cool before outdoor refuelling."
+        },
+        {
+          "text": "Missing evidence: step 4 fuel consumption, filling-station failure and storage limits are absent from cited watts and canada excerpts.",
+          "resolution": "Honda load guidance is not a fuel consumption table. Step 4 explicitly asks for the selected model’s manual and local storage rules. Do not assume a filling station will work during a cut."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2b711d316cba31a7",
+      "findings": [
+        {
+          "text": "Step 1 (cpsc, cohome): Russian narrows building openings to windows and doors, omitting ventilation openings.",
+          "resolution": "CPSC requires approved labelled non-glass fuel containers outside the home, clear of ignition sources. The rule includes appliances and all building openings. Stop and cool before outdoor refuelling."
+        },
+        {
+          "text": "Step 3 (fuelmanual): Both omit the restart condition requiring spilled fuel to evaporate before starting.",
+          "resolution": "The Generac fuel procedure requires petrol to evaporate before restarting. Keep people and ignition sources away and do not start until safe. For diesel use the applicable spill instructions, without extrapolating petrol evaporation."
+        },
+        {
+          "text": "Step 4 (watts, canada): Cited excerpts establish neither fuel consumption at planned loads nor local fuel storage limits.",
+          "resolution": "Honda load guidance is not a fuel consumption table. Step 4 explicitly asks for the selected model’s manual and local storage rules. Do not assume a filling station will work during a cut."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3887c1c54aee4ccc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3887c1c54aee4ccc",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fd487283f4157a91",
+      "findings": [
+        {
+          "text": "Step 3 EN/RU evidence gap: evaporation restart rule comes from petrol-generator manual; diesel barely evaporates, though in scope (fuelmanual).",
+          "resolution": "The Generac fuel procedure requires petrol to evaporate before restarting. Keep people and ignition sources away and do not start until safe. For diesel use the applicable spill instructions, without extrapolating petrol evaporation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fd487283f4157a91",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8b99b981704c511d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8b99b981704c511d",
+      "findings": []
     }
   ],
   "decision": null

@@ -210,10 +210,19 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(result.isUrgent && result.urgent?.id == "heatstroke", "\(result.urgent?.id ?? "")")
     }
 
-    /// Each result has the best urgent guides, because the check of the words can miss an emergency.
-    @Test func aQuestionWithoutTheUrgentMarkShowsUrgentGuides() async throws {
+    @Test func aSwollenBatteryIsUrgentEvenWithTypos() async throws {
         let result = try await ask("my phone batery is swolen and getting really hot", books: [book("en")], library: everyGuide)
-        #expect(!result.isUrgent && result.danger.contains { ["battery-fire", "battery-warning"].contains($0.id) } && result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
+        #expect(result.isUrgent)
+        #expect(result.urgent?.id == "battery-warning")
+        #expect(result.evidence.isEmpty)
+    }
+
+    /// The shorter question lacks a person or a place. The warning must still be visible.
+    @Test func aQuestionWithoutTheUrgentMarkShowsUrgentGuides() async throws {
+        let result = try await ask("batery is swolen and getting hot", books: [book("en")], library: everyGuide)
+        #expect(!result.isUrgent)
+        #expect(result.danger.contains { $0.id == "battery-warning" })
+        #expect(result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
         let ferry = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
         #expect(!ferry.isUrgent && ferry.danger.count <= 2)
     }

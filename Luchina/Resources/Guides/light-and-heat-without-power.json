@@ -133,6 +133,24 @@
       "published": "2026-08-26",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "gas": {
+      "title": "Domestic gas: frequently asked questions",
+      "publisher": "UK Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "candlegap": {
+      "title": "GSS-003 Candles and Open Flame",
+      "publisher": "Presidio Trust Fire Marshal",
+      "url": "https://wp.presidio.gov/wp-content/uploads/2024/12/GSS-003-Candles-and-Open-Flame-9.11.2023-accessible.pdf",
+      "region": "US",
+      "published": "2023-09-11",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -159,6 +177,12 @@
       "unit": "metre",
       "source": "heaters",
       "quote": "Keep heaters away from curtains and furniture and fixings by 1m (3')"
+    },
+    "candle-gap": {
+      "amount": 1,
+      "unit": "foot",
+      "source": "candlegap",
+      "quote": "Keep candles at least one foot away from anything that can burn"
     }
   },
   "title": {
@@ -176,8 +200,8 @@
   "steps": [
     {
       "text": {
-        "en": "For a carbon monoxide alarm or suspected poisoning, get outside now. Dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search or go back until responders allow it.",
-        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите. Головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей."
+        "en": "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it.",
+        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите на свежий воздух подальше от выхлопа. Головная боль, головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей."
       },
       "support": [
         {
@@ -223,8 +247,8 @@
     },
     {
       "text": {
-        "en": "During an outage leave these off. Once power is safely restored, plug large appliances and portable electric heaters directly into a suitable wall outlet. Do not use an adapter or strip for them.",
-        "ru": "Во время отключения оставьте эти приборы выключенными. После безопасного восстановления питания действуйте так. Крупную бытовую технику и переносные электрообогреватели подключайте прямо к подходящей настенной розетке. Не используйте для них тройник или фильтр."
+        "en": "Keep heaters and large appliances off during an outage. Once safe power returns, use a suitable wall socket directly, without adapters, extensions or power strips.",
+        "ru": "При отключении оставьте обогреватели и крупную технику выключенными. Когда питание безопасно восстановится, подключайте их прямо в подходящую настенную розетку без переходников, удлинителей и сетевых фильтров."
       },
       "support": [
         {
@@ -239,8 +263,8 @@
     },
     {
       "text": {
-        "en": "Use a battery light. Never light a candle near medical oxygen. If unavoidable, use a stable holder on a heat-resistant surface at least {clear-metre} metre from anything that burns. Keep away from bedrooms, bathrooms and sleeping places. Do not carry a lit candle.",
-        "ru": "Используйте фонарь. Рядом с медицинским кислородом свечи запрещены. Если без свечи нельзя, поставьте её в устойчивый подсвечник на жаростойкую поверхность минимум в {clear-metre} метре от горючих вещей. Не ставьте в ванной, спальне и там, где спят. Не переносите зажжённую свечу."
+        "en": "Prefer a battery light. With medical oxygen never use candles. Elsewhere, if a candle is unavoidable, use a stable holder on a heat-resistant surface where it cannot be knocked over. Keep at least {candle-gap} foot from anything that burns. Avoid bedrooms, bathrooms and sleeping places. Never carry a lit candle.",
+        "ru": "Выберите фонарь. При использовании медицинского кислорода свечи запрещены. В других местах, если без свечи нельзя, выберите устойчивый подсвечник на жаростойкой поверхности, где его не опрокинут. До горючих вещей оставьте минимум {candle-gap} фут. Не ставьте в спальне, ванной и там, где спят. Не переносите зажжённую свечу."
       },
       "support": [
         {
@@ -254,6 +278,10 @@
         {
           "source": "devices",
           "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "candlegap",
+          "passage": "Candle clearance"
         }
       ]
     },
@@ -291,8 +319,8 @@
     },
     {
       "text": {
-        "en": "Use working carbon monoxide alarms with battery backup on every level. Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas.",
-        "ru": "На каждом этаже нужны исправные датчики угарного газа с резервным питанием. Прежде чем жечь топливо в доме, убедитесь, что в комнатах, где будет гореть топливо, и у мест сна работают датчики угарного газа на батарейках. Датчик дыма этот газ не обнаружит."
+        "en": "Use working carbon monoxide alarms with battery backup on every level. Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas. Use only indoor-rated heaters and lamps inside. Ventilate as instructed. Check flues for obstructions, especially after snow. Never move them while lit. Use working smoke alarms too. Keep heaters stable, at least {clear-metre} metre and more than {clear} feet from combustibles. Switch off before sleep or leaving the room. No portable gas cylinder heaters in high-rise flats. Keep fuel lamps clear of fabrics. Never cover them. Change gas cylinders outdoors only.",
+        "ru": "На каждом этаже нужны исправные датчики угарного газа с резервным питанием. Прежде чем жечь топливо в доме, убедитесь, что в комнатах, где будет гореть топливо, и у мест сна работают датчики угарного газа на батарейках. Датчик дыма этот газ не обнаружит. В помещении используйте только предназначенные для него обогреватели и лампы. Проветривайте по инструкции. Проверяйте, свободны ли дымоходы, особенно после снегопада. Не переносите горящие приборы. Проверьте и дымовые извещатели. Ставьте обогреватели устойчиво, не менее чем в {clear-metre} метре и более чем в {clear} футах от горючего. Выключайте перед сном и выходом из комнаты. В квартирах высотных домов не используйте переносные обогреватели с газовым баллоном. Уберите топливные лампы подальше от тканей. Не накрывайте их. Газовые баллоны меняйте только на улице."
       },
       "support": [
         {
@@ -314,13 +342,25 @@
         {
           "source": "outage",
           "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "cuts",
+          "passage": "Lighting and heating"
+        },
+        {
+          "source": "heaters",
+          "passage": "Heating safety"
+        },
+        {
+          "source": "fires",
+          "passage": "Portable heating devices"
         }
       ]
     },
     {
       "text": {
-        "en": "Use an indoor electric heater or battery lamp on a stable surface. Allow at least {clear-metre} metre ({clear} feet) from anything that burns. Never cover lamps or heater grilles. Turn the heater off when leaving the room and before sleeping.",
-        "ru": "Используйте комнатный электрообогреватель или фонарь на батарейках. Ставьте устойчиво, минимум в {clear-metre} метре ({clear} футах) от горючих предметов. Не закрывайте лампы и решётки обогревателя. Перед выходом из комнаты и сном выключайте обогреватель."
+        "en": "Once safe power returns, put the indoor electric heater on a stable surface. Keep it at least {clear-metre} metre from combustibles and always more than {clear} feet away. Never cover the grille. Switch off before leaving the room or sleeping.",
+        "ru": "После безопасного восстановления питания устойчиво поставьте комнатный электрообогреватель. До горючих предметов оставьте не менее {clear-metre} метра и обязательно больше {clear} футов. Не закрывайте решётку. Перед выходом из комнаты или сном выключите обогреватель."
       },
       "support": [
         {
@@ -351,8 +391,8 @@
     },
     {
       "text": {
-        "en": "For suspected gas, leave immediately. Do not move equipment or use phones, switches, flames or lifts inside. Call the gas emergency service from outside. Stay out. Never block gas appliance vents.",
-        "ru": "При подозрении на утечку газа сразу выйдите. Внутри не перемещайте приборы, не пользуйтесь телефоном, выключателями, огнём и лифтом. Снаружи вызовите аварийную газовую службу. Не возвращайтесь. Не закрывайте вентиляцию газовых приборов."
+        "en": "For suspected gas, leave immediately. Warn others as you leave. Do not move equipment or use phones, switches, flames or lifts inside. Call the gas emergency service from outside. Stay out. Never block gas appliance vents. Keep people away. Do not use a suspect appliance until professionally checked.",
+        "ru": "При подозрении на утечку газа сразу выйдите. При выходе предупредите других. Внутри не перемещайте приборы, не пользуйтесь телефоном, выключателями, огнём и лифтом. Снаружи вызовите аварийную газовую службу. Не возвращайтесь. Не закрывайте вентиляцию газовых приборов. Никого не подпускайте. Не используйте подозрительный прибор до проверки специалистом."
       },
       "support": [
         {
@@ -370,6 +410,10 @@
         {
           "source": "heaters",
           "passage": "Heating safety"
+        },
+        {
+          "source": "gas",
+          "passage": "Gas safety checks"
         }
       ],
       "links": [
@@ -380,7 +424,7 @@
     {
       "text": {
         "en": "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.",
-        "ru": "Не используйте генератор, мангал или походную горелку в помещении, гараже или на балконе. Не грейтесь плитой или духовкой. Не запускайте двигатель в гараже даже с открытыми воротами."
+        "ru": "Не используйте генератор, мангал или походную горелку в помещении, гараже или на балконе. Не грейтесь плитой или духовкой. Не запускайте и не оставляйте работающим двигатель в гараже даже с открытыми воротами."
       },
       "support": [
         {
@@ -399,8 +443,8 @@
     },
     {
       "text": {
-        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.",
-        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Выбирайте генератор с автоматическим отключением при высоком уровне угарного газа."
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from garages, windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до гаражей, окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Выбирайте генератор с автоматическим отключением при высоком уровне угарного газа."
       },
       "support": [
         {

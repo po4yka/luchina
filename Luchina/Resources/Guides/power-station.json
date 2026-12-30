@@ -79,6 +79,24 @@
       "published": "2026-03-25",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "runtime": {
+      "title": "RIVER 2 portable power station FAQs",
+      "publisher": "EcoFlow",
+      "region": "US",
+      "url": "https://www.ecoflow.com/us/blog/river-2-portable-power-station-faqs",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "region": "GB",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -97,8 +115,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke, flames, extreme heat, swelling, leaks, unusual odour, hissing, cracking or popping, warn others and get out. Call emergency services outside. Stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery. Report the battery. Get medical help for smoke or chemical exposure.",
-        "ru": "При дыме, огне, сильном нагреве, вздутии, течи, необычном запахе, шипении, треске или хлопках предупредите других и выйдите. Снаружи вызовите экстренную службу. Не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. Не приближайтесь к горящей батарее, не переносите и не тушите её. Сообщите об аккумуляторе. После воздействия дыма или химикатов обратитесь за медицинской помощью."
+        "en": "For smoke, flames, extreme heat, swelling, leaks, unusual odour, hissing, cracking or popping, warn others and get out. Call emergency services outside. Stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery. Report the battery. Get medical help for smoke or chemical exposure. If life depends on a medical device and power fails, call emergency services immediately from safety, even on backup.",
+        "ru": "При дыме, огне, чрезмерном нагреве, вздутии, течи, необычном запахе, шипении, треске или хлопках предупредите других и выйдите. Снаружи вызовите экстренную службу. Не возвращайтесь. Если огонь отрезал выход, закройте дверь и звоните сразу. Не приближайтесь к горящей батарее, не переносите и не тушите её. Сообщите об аккумуляторе. После воздействия дыма или химикатов обратитесь за медицинской помощью. Если от медприбора зависит жизнь и питание пропало, из безопасного места сразу вызовите экстренную службу, даже при работающем резерве."
       },
       "support": [
         {
@@ -120,6 +138,10 @@
         {
           "source": "escape",
           "passage": "Leaving a fire, smoke, trapped occupants and missing people"
+        },
+        {
+          "source": "devices",
+          "passage": "General Safety, Power Outage and generator exhaust"
         }
       ],
       "links": [
@@ -128,8 +150,8 @@
     },
     {
       "text": {
-        "en": "Put it on a stable, dry surface away from heat and exits. Leave all vents open. Check the temperature range for charging and use. Do not use damaged or flooded equipment. Switch off only if safe. Ask the manufacturer about inspection and disposal.",
-        "ru": "Поставьте на устойчивую сухую поверхность вдали от тепла и выходов. Не закрывайте вентиляцию. Проверьте допустимые температуры зарядки и работы. Не используйте повреждённую или затопленную станцию. Выключите её, только если безопасно. Уточните у производителя порядок осмотра и утилизации."
+        "en": "Put it on a stable, dry surface away from heat and escape routes. Leave all vents open. Check the temperature range for charging and use. Do not use damaged or flooded equipment. If safe, disconnect the charging input before shutdown as instructed. Ask the manufacturer about inspection and disposal. Never charge a damaged battery. Charge away from combustibles. Stay awake and nearby. For unusual heating, slow or incomplete charging stop use and charging. Contact the maker.",
+        "ru": "Поставьте на устойчивую сухую поверхность вдали от тепла и путей эвакуации. Не закрывайте вентиляцию. Проверьте допустимые температуры зарядки и работы. Не используйте повреждённую или затопленную станцию. Если безопасно, перед выключением отсоедините питание зарядки по инструкции. Уточните у производителя порядок осмотра и утилизации. Не заряжайте повреждённую батарею. Заряжайте вдали от горючего. Будьте рядом и не спите. При необычном нагреве, медленной или неполной зарядке прекратите использование и зарядку. Обратитесь к производителю."
       },
       "support": [
         {
@@ -139,13 +161,25 @@
         {
           "source": "signs",
           "passage": "Warning signs and what to do if a battery fails"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs and fire response"
+        },
+        {
+          "source": "bess",
+          "passage": "Damaged equipment and disposal"
+        },
+        {
+          "source": "charging",
+          "passage": "Warning signs, charging and safe disconnection"
         }
       ]
     },
     {
       "text": {
-        "en": "Check voltage, frequency, output type and limits for each port. Compare the total running and starting power with the ratings. Stop if overload protection trips. If safe, disconnect loads to reduce the total before restarting as instructed.",
-        "ru": "Проверьте напряжение, частоту, тип и пределы каждого выхода. Сверьте суммарную рабочую и пусковую мощность с паспортом. При срабатывании защиты от перегрузки остановитесь. Если безопасно, отсоедините часть нагрузки перед повторным запуском по инструкции."
+        "en": "Check voltage, frequency, output type and limits for each port. Compare the total running and starting power with the ratings. Stop if overload protection trips. If safe, disconnect loads to reduce the total before restarting as instructed. Stop use for a high temperature warning.",
+        "ru": "Проверьте напряжение, частоту, тип и пределы каждого выхода. Сверьте суммарную рабочую и пусковую мощность с паспортом. При срабатывании защиты от перегрузки остановитесь. Если безопасно, отсоедините часть нагрузки перед повторным запуском по инструкции. При предупреждении о высокой температуре прекратите использование."
       },
       "support": [
         {
@@ -163,8 +197,8 @@
     },
     {
       "text": {
-        "en": "Use only approved charging inputs and cables. Never connect an output to a wall socket. Do not assume that the station switches to backup without interruption. Check automatic output timeouts and the charge level.",
-        "ru": "Используйте только разрешённые входы и кабели для зарядки. Не соединяйте выход с розеткой дома. Не рассчитывайте на переключение без перерыва. Проверьте настройки автоматического отключения выходов и уровень заряда."
+        "en": "Use only chargers, inputs and cables approved by the manufacturer for this station. Never feed a wall socket. Switching to backup may interrupt power. Check charge. Enable the required output as instructed before connecting loads. For continuous power, prevent automatic shutdown as the manual directs. Before connecting medical equipment, check compatibility, cords and devices. Never connect wet or damaged parts. Check medical device settings after power returns. They may reset.",
+        "ru": "Используйте только зарядные устройства, входы и кабели, одобренные производителем для этой станции. Не подавайте ток в розетку. При переходе на резерв возможен перерыв в питании. Проверьте заряд. Включите нужный выход по инструкции до подключения нагрузки. Для непрерывной работы настройте защиту от автоотключения по инструкции. До подключения медтехники проверьте совместимость, шнуры и приборы. Не подключайте мокрые и повреждённые части. После восстановления питания сверьте настройки медприбора. Они могут сброситься."
       },
       "support": [
         {
@@ -174,6 +208,22 @@
         {
           "source": "cpsc",
           "passage": "Electrical hazards and fire hazards"
+        },
+        {
+          "source": "runtime",
+          "passage": "EPS transfer time"
+        },
+        {
+          "source": "devices",
+          "passage": "General Safety, Power Outage and generator exhaust"
+        },
+        {
+          "source": "lithium",
+          "passage": "Warning signs and fire response"
+        },
+        {
+          "source": "charging",
+          "passage": "Warning signs, charging and safe disconnection"
         }
       ],
       "links": [

@@ -1,5 +1,5 @@
 {
-  "content": "e21f7127b4f21984",
+  "content": "85c374680c4b4f5d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -125,21 +125,105 @@
       "findings": [
         {
           "text": "Шаг 1, средний. Немедленный вызов экстренной службы при медицинской угрозе до использования кнопки не описан в приведённых выдержках.",
-          "resolution": null
+          "resolution": "Press the call button for every stop. Fire, smoke, water or illness requires immediate emergency contact. Report the hazard and location. Shout if unable to call. Waiting in the ventilated cabin applies to an ordinary stop only."
         },
         {
           "text": "Шаги 1–3, высокий. При невозможности позвонить во время пожара или медицинской угрозы пропущено использование встроенной связи и звонка Technical Safety BC.",
-          "resolution": null
+          "resolution": "Press the call button for every stop. Fire, smoke, water or illness requires immediate emergency contact. Report the hazard and location. Shout if unable to call. Waiting in the ventilated cabin applies to an ordinary stop only."
         },
         {
           "text": "Шаги 2, 5, высокий. Безусловное ожидание внутри при пожаре не подтверждено выдержками. Technical Safety BC рассматривает обычное застревание, Fire Kills предупреждает о дыме.",
-          "resolution": null
+          "resolution": "Press the call button for every stop. Fire, smoke, water or illness requires immediate emergency contact. Report the hazard and location. Shout if unable to call. Waiting in the ventilated cabin applies to an ordinary stop only."
         },
         {
           "text": "Шаг 3, средний. Крик предложен сразу при невозможности позвонить. Technical Safety BC сначала предусматривает встроенную связь и отсутствие помощи.",
-          "resolution": null
+          "resolution": "Press the call button for every stop. Fire, smoke, water or illness requires immediate emergency contact. Report the hazard and location. Shout if unable to call. Waiting in the ventilated cabin applies to an ordinary stop only."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e21f7127b4f21984",
+      "findings": [
+        {
+          "text": "Step 1 places the call button under the emergency question; ordinary stops get no clear instruction to press it [lift].",
+          "resolution": "Press the call button for every stop. Fire, smoke, water or illness requires immediate emergency contact. Report the hazard and location. Shout if unable to call. Waiting in the ventilated cabin applies to an ordinary stop only."
+        },
+        {
+          "text": "Missing evidence: supplied Cambridge passage is empty, so step 1's address and lift-number advice is unverified [cambridge].",
+          "resolution": "The call includes the address, hazard and visible car identifier to locate the caller. The Cambridge extract was incomplete. The number is optional, and finding it must never delay calling."
+        },
+        {
+          "text": "Missing evidence: no supplied source covers rising water in a lift (steps 1, 2, 6).",
+          "resolution": "The US lift and Cambridge guidance supports reporting entrapment and location. Give the lift identifier only if visible. Rising water is an immediate danger, not a reason to force the doors. Report changes to rescue services."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e21f7127b4f21984",
+      "findings": [
+        {
+          "text": "Steps 1–3 (lift): Emergency conditions appear to qualify the entire opening instruction, leaving ordinary entrapment without an unambiguous initial alarm action.",
+          "resolution": "Press the call button for every stop. Fire, smoke, water or illness requires immediate emergency contact. Report the hazard and location. Shout if unable to call. Waiting in the ventilated cabin applies to an ordinary stop only."
+        },
+        {
+          "text": "Steps 1–2 (cambridge, ge): Missing evidence for lift-specific flooding instructions and reporting the lift number. The Cambridge passage is empty.",
+          "resolution": "The call includes the address, hazard and visible car identifier to locate the caller. The Cambridge extract was incomplete. The number is optional, and finding it must never delay calling."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a08edf7820dd46ab",
+      "findings": [
+        {
+          "text": "Steps 1–2: cambridge text is empty; lift-number and rising-water advice has no supplied support. Missing evidence, not an error.",
+          "resolution": "The call includes the address, hazard and visible car identifier to locate the caller. The Cambridge extract was incomplete. The number is optional, and finding it must never delay calling."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a08edf7820dd46ab",
+      "findings": [
+        {
+          "text": "Step 1 (cambridge, ge): Cambridge passage is empty. Remaining sources do not specifically establish the lift-number reporting instruction.",
+          "resolution": "The call includes the address, hazard and visible car identifier to locate the caller. The Cambridge extract was incomplete. The number is optional, and finding it must never delay calling."
+        },
+        {
+          "text": "Steps 1–2 (ge, escape): The call script omits explicitly reporting fire or medical emergencies. Entrapment alone understates rescue urgency.",
+          "resolution": "Press the call button for every stop. Fire, smoke, water or illness requires immediate emergency contact. Report the hazard and location. Shout if unable to call. Waiting in the ventilated cabin applies to an ordinary stop only."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "85c374680c4b4f5d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "85c374680c4b4f5d",
+      "findings": []
     }
   ],
   "decision": null

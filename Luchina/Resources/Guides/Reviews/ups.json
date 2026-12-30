@@ -1,5 +1,5 @@
 {
-  "content": "4755dbd42fde599c",
+  "content": "66600a08168189e1",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -10,35 +10,35 @@
       "findings": [
         {
           "text": "Шаг 1 — высокая. Пропущены условия установки APC: помещение, прочная опора, свободная вентиляция, допустимые температура и влажность.",
-          "resolution": null
+          "resolution": "APC specifications vary by model. Identify backed outlets and the battery connection from the manual. Check all ratings on the label separately. No fixed watt to VA ratio is assumed."
         },
         {
           "text": "Шаг 1 — средняя. Отрывок APC не подтверждает наличие отдельных выходов только с защитой от скачков напряжения.",
-          "resolution": null
+          "resolution": "APC specifications vary by model. Identify backed outlets and the battery connection from the manual. Check all ratings on the label separately. No fixed watt to VA ratio is assumed."
         },
         {
           "text": "Шаг 2 — средняя. Отрывки APC и Honda не подтверждают проверку обоих пределов мощности и запрет обогревателей или двигателей.",
-          "resolution": null
+          "resolution": "APC specifications vary by model. Identify backed outlets and the battery connection from the manual. Check all ratings on the label separately. No fixed watt to VA ratio is assumed."
         },
         {
           "text": "Шаг 3 — высокая. При перегрузке APC требует отключить необязательные приборы. Для указанной модели резервное питание гарантированно недоступно до устранения перегрузки.",
-          "resolution": null
+          "resolution": "APC distinguishes self-test and calibration. Reduce overload, test and recharge as instructed, replace after repeated failure and calibrate when the model requires it."
         },
         {
           "text": "Шаг 3 — высокая. Пропущена реакция на неудачный тест. APC предписывает зарядку 24 часа, повторный тест и замену при повторном отказе.",
-          "resolution": null
+          "resolution": "APC distinguishes self-test and calibration. Reduce overload, test and recharge as instructed, replace after repeated failure and calibrate when the model requires it."
         },
         {
           "text": "Шаг 3 — средняя. APC требует калибровки при первом запуске, изменении батарей или неточной оценке времени. Таблица в отрывке отсутствует.",
-          "resolution": null
+          "resolution": "APC distinguishes self-test and calibration. Reduce overload, test and recharge as instructed, replace after repeated failure and calibrate when the model requires it."
         },
         {
           "text": "Шаг 4 — средняя. FCC также указывает на необходимость питания телефонного аппарата. Его пропуск может лишить пользователя экстренной связи.",
-          "resolution": null
+          "resolution": "The FCC material concerns backup for the customer equipment. The communications link checks the handset and access equipment separately. Local power cannot guarantee provider service."
         },
         {
           "text": "Шаг 4 — низкая. Отрывок FCC не подтверждает утверждение об отказе сети провайдера.",
-          "resolution": null
+          "resolution": "The FCC material concerns backup for the customer equipment. The communications link checks the handset and access equipment separately. Local power cannot guarantee provider service."
         },
         {
           "text": "Шаг 5 — критическая. При отключении питания жизненно важного прибора FDA требует немедленной экстренной помощи. Указана только консультация с поставщиком.",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Шаг 5 — средняя. FDA рекомендует проверять совместимость резервного питания. Конкретный запрет компьютерных ИБП в отрывке отсутствует.",
-          "resolution": null
+          "resolution": "The supplier must confirm medical compatibility. A computer UPS is not presumed to support life-critical equipment. Overload and self-test steps concern normal operation, not a battery fire."
         }
       ]
     },
@@ -59,17 +59,91 @@
       "findings": [
         {
           "text": "Step 2 (ups, watts): Supplied extracts do not establish separate volt-ampere limits or the specific heater and motor restriction.",
-          "resolution": null
+          "resolution": "APC specifications vary by model. Identify backed outlets and the battery connection from the manual. Check all ratings on the label separately. No fixed watt to VA ratio is assumed."
         },
         {
           "text": "Step 3 (ups): Omits replacing a battery that fails the prescribed self-test again after recharging.",
-          "resolution": null
+          "resolution": "APC distinguishes self-test and calibration. Reduce overload, test and recharge as instructed, replace after repeated failure and calibrate when the model requires it."
         },
         {
           "text": "Step 5 (devices L81): Supplier verification is supported, but the supplied extract does not establish a categorical prohibition on computer UPS life-support use.",
-          "resolution": null
+          "resolution": "The supplier must confirm medical compatibility. A computer UPS is not presumed to support life-critical equipment. Overload and self-test steps concern normal operation, not a battery fire."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4755dbd42fde599c",
+      "findings": [
+        {
+          "text": "Step 5, devices: immediate emergency call for life-dependent users comes last, after load checks and computer shutdown.",
+          "resolution": "FDA General Safety calls for immediate emergency assistance if a life depends on a device during loss of power. Backup charge and estimates do not justify waiting. The care team plans any transfer."
+        },
+        {
+          "text": "Steps 1–5: no action or link covers a hot, swollen, leaking or smoking UPS battery.",
+          "resolution": "The UPS setup procedure covers normal operation. Smoke or swelling is a battery emergency. The Immediate danger group includes battery warning and fire routes without requiring a UPS diagnosis."
+        },
+        {
+          "text": "Missing evidence, steps 1–2: ups and watts excerpts do not show surge-only outlets or the watt versus volt-ampere distinction.",
+          "resolution": "APC specifications vary by model. Identify backed outlets and the battery connection from the manual. Check all ratings on the label separately. No fixed watt to VA ratio is assumed."
+        },
+        {
+          "text": "Missing evidence, steps 4–5: telecom excerpt lacks provider-network failure; devices excerpt says nothing about computer UPS use.",
+          "resolution": "The FCC material concerns backup for the customer equipment. The communications link checks the handset and access equipment separately. Local power cannot guarantee provider service."
+        },
+        {
+          "text": "Sources telecom and ups: published dates say 2026-12-29; passages indicate 2015 and about 2024.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4755dbd42fde599c",
+      "findings": [
+        {
+          "text": "Steps 1–3: Neither language checks battery connection before relying on backup. APC troubleshooting identifies disconnected batteries.",
+          "resolution": "APC specifications vary by model. Identify backed outlets and the battery connection from the manual. Check all ratings on the label separately. No fixed watt to VA ratio is assumed."
+        },
+        {
+          "text": "Step 3: Missing model-required runtime calibration after installation or battery replacement. APC p.6 distinguishes calibration from self-testing.",
+          "resolution": "APC distinguishes self-test and calibration. Reduce overload, test and recharge as instructed, replace after repeated failure and calibrate when the model requires it."
+        },
+        {
+          "text": "Step 2: Supplied APC and Honda passages do not establish the watt versus volt-ampere distinction.",
+          "resolution": "APC specifications vary by model. Identify backed outlets and the battery connection from the manual. Check all ratings on the label separately. No fixed watt to VA ratio is assumed."
+        },
+        {
+          "text": "Step 5: FDA supports compatibility checks, but supplied passages lack explicit evidence prohibiting computer UPS use for life support.",
+          "resolution": "FDA Power Outage refers compatibility to the device supplier. Use the agreed backup plan. The equipment and load screens do not certify an alternative supply."
+        },
+        {
+          "text": "Source metadata: APC and FCC publication dates contradict the supplied publication ages.",
+          "resolution": "The source entry records the edition or the technical date listed in POWER.md. A relative age in a search extract does not establish a calendar date. The check date is not a clinical sign-off."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "66600a08168189e1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "66600a08168189e1",
+      "findings": []
     }
   ],
   "decision": null

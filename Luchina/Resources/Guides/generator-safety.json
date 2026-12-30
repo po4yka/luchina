@@ -106,6 +106,15 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "cordwarning": {
+      "title": "CPSC warns consumers to stop using male-to-male extension cords",
+      "publisher": "U.S. Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/Warnings/2022/CPSC-Warns-Consumers-to-Immediately-Stop-Using-Male-to-Male-Extension-Cords-Sold-on-Amazon-com-Due-to-Electrocution-Fire-and-Carbon-Monoxide-Poisoning-Hazards",
+      "published": "2022-09-15",
+      "checked": "2026-12-30",
+      "region": "US",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -137,8 +146,8 @@
   "steps": [
     {
       "text": {
-        "en": "For a carbon monoxide alarm or suspected poisoning, get outside now. Dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search or go back until responders allow it. Do not restart faulty equipment before professional service.",
-        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите. Головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей. Не запускайте неисправное оборудование до обслуживания специалистом."
+        "en": "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it. Do not restart faulty equipment before professional service.",
+        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите на свежий воздух подальше от выхлопа. Головная боль, головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей. Не запускайте неисправное оборудование до обслуживания специалистом."
       },
       "support": [
         {
@@ -184,8 +193,8 @@
     },
     {
       "text": {
-        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.",
-        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Выбирайте генератор с автоматическим отключением при высоком уровне угарного газа."
+        "en": "Outdoors only. Keep a generator at least {away} metres from all buildings and more than {away-feet} feet from garages, windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.",
+        "ru": "Только на открытом воздухе. От генератора до любого здания оставьте не менее {away} м, до гаражей, окон, дверей и вентиляции — больше {away-feet} футов. Направьте выхлоп от зданий. Закройте ближайшие окна и двери и те, куда дует ветер. Не подпускайте людей и животных. Запрещены балкон и подача тока через розетку. Выбирайте генератор с автоматическим отключением при высоком уровне угарного газа."
       },
       "support": [
         {
@@ -199,6 +208,10 @@
         {
           "source": "electric",
           "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "outage",
+          "passage": "Generator Safety, outdoor use of generators and fuel"
         }
       ]
     },
@@ -233,7 +246,7 @@
         },
         {
           "source": "canada",
-          "passage": "How to prepare for a power outage"
+          "passage": "Prepare for an outage, connection to household wiring"
         }
       ],
       "links": [
@@ -242,8 +255,8 @@
     },
     {
       "text": {
-        "en": "Put battery or battery-backup carbon monoxide alarms near where people sleep, on every level and in each room with a fuel appliance. Test them.",
-        "ru": "Поставьте датчики угарного газа с батарейкой у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Проверяйте их."
+        "en": "Put battery or battery-backup carbon monoxide alarms near where people sleep, on every level and in each room with a fuel appliance. Test them. Check batteries regularly. Replace alarms and batteries as the manufacturer directs.",
+        "ru": "Поставьте датчики угарного газа с батарейкой у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Проверяйте их. Регулярно проверяйте батарейки. Заменяйте датчики и батарейки по инструкции."
       },
       "support": [
         {
@@ -270,8 +283,8 @@
     },
     {
       "text": {
-        "en": "Use only outdoors on dry ground where water cannot collect or flow underneath. Use open-sided protection. Never touch the generator with wet hands or from water. Stay away from wet equipment until isolated, fully dry and cleared by a qualified electrician.",
-        "ru": "Используйте только на улице и на сухом месте, где вода не скопится и не потечёт под генератор. Бока укрытия оставьте открытыми. Не касайтесь генератора мокрыми руками или стоя в воде. Не подходите к намокшему оборудованию до обесточивания, полного высыхания и проверки электриком."
+        "en": "Use only outdoors on dry ground where water cannot collect or flow underneath. Use an open-sided canopy to keep rain off. Never touch the generator with wet hands or from water. Stay away from wet equipment until isolated, fully dry and cleared by a qualified electrician.",
+        "ru": "Используйте только на улице и на сухом месте, где вода не скопится и не потечёт под генератор. Защитите генератор от дождя навесом с открытыми боками. Не касайтесь генератора мокрыми руками или стоя в воде. Не подходите к намокшему оборудованию до обесточивания, полного высыхания и проверки электриком."
       },
       "support": [
         {
@@ -293,8 +306,8 @@
     },
     {
       "text": {
-        "en": "Stop the engine and let it cool before refuelling outdoors. Store fuel outside the home in approved, labelled non-glass fuel containers away from ignition sources and building openings.",
-        "ru": "Перед заправкой на улице заглушите двигатель и дайте ему остыть. Храните топливо вне дома в разрешённых подписанных нестеклянных канистрах вдали от источников воспламенения, окон и дверей."
+        "en": "Stop the engine and let it cool before refuelling outdoors. Store fuel outside the home in approved, labelled non-glass fuel containers away from ignition sources and building openings. Use fuel outdoors at least {away-feet} feet from windows, doors and attached garages.",
+        "ru": "Перед заправкой на улице заглушите двигатель и дайте ему остыть. Храните топливо вне дома в разрешённых подписанных нестеклянных канистрах вдали от источников воспламенения, окон и дверей. Работайте с топливом на улице не ближе {away-feet} футов от окон, дверей и пристроенных гаражей."
       },
       "support": [
         {
@@ -304,6 +317,10 @@
         {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "outage",
+          "passage": "Generator fuel storage"
         }
       ],
       "links": [
@@ -312,8 +329,8 @@
     },
     {
       "text": {
-        "en": "Check combined running and starting power. Use intact heavy-duty outdoor cords rated above the total load. On three-prong plugs all pins must be present. Keep connections dry and protect cords from damage.",
-        "ru": "Проверьте суммарную рабочую и пусковую мощность. Используйте целые усиленные уличные удлинители с запасом по общей нагрузке. У трёхконтактной вилки нужны все контакты. Берегите соединения от воды, кабели от повреждений."
+        "en": "Stay within the generator’s running and starting ratings for all loads together. Use intact heavy-duty outdoor cords rated above the total load, with all three plug pins intact. Keep connections dry. Protect cables from damage.",
+        "ru": "Суммарная рабочая и пусковая мощность не должна превышать соответствующие пределы генератора. Нужны целые усиленные уличные удлинители с запасом по нагрузке и всеми тремя исправными контактами вилки. Берегите соединения от воды, кабели от повреждений."
       },
       "support": [
         {
@@ -343,6 +360,10 @@
         {
           "source": "electric",
           "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "cordwarning",
+          "passage": "Exposed live prongs on male-to-male cords"
         }
       ],
       "links": [

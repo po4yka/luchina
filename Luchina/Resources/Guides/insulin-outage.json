@@ -86,8 +86,8 @@
   "steps": [
     {
       "text": {
-        "en": "If life depends on the pump and it stops, call emergency services now. For any pump failure or lack of usable insulin, get urgent medical help. Monitor blood glucose closely. Get medical advice before changing products or doses.",
-        "ru": "Если от помпы зависит жизнь и она остановилась, немедленно вызовите экстренную службу. При любом отказе помпы или отсутствии пригодного инсулина срочно обратитесь за медицинской помощью. Внимательно следите за сахаром крови. Изменение препарата или дозы согласуйте с врачом."
+        "en": "If life depends on the pump and its power fails, even on backup, call emergency services now. For any pump failure or lack of usable insulin, get urgent medical help. Monitor blood glucose closely. Get medical advice before changing products or doses. If you cannot reach your doctor, keep monitoring closely and seek care as soon as possible. Check meters and refill pumps in good light. Use your prescribed backup plan if the pump fails.",
+        "ru": "Если от помпы зависит жизнь и её питание пропало, даже если есть резерв, немедленно вызовите экстренную службу. При любом отказе помпы или отсутствии пригодного инсулина срочно обратитесь за медицинской помощью. Внимательно следите за сахаром крови. Изменение препарата или дозы согласуйте с врачом. Если связаться с врачом не удаётся, продолжайте частый контроль и обратитесь к врачу при первой возможности. Проверяйте глюкометр и заправляйте помпу при хорошем освещении. При отказе помпы следуйте назначенному врачом плану замены."
       },
       "support": [
         {
@@ -97,13 +97,17 @@
         {
           "source": "devices",
           "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "humalog",
+          "passage": "Pump failure and alternate insulin therapy"
         }
       ]
     },
     {
       "text": {
-        "en": "Check each label. Some products tolerate time outside the fridge. Record time since removal and opening. For diluted insulin or insulin removed from its original vial, discard within {weeks} weeks or sooner if required. Follow the specific pump rules below.",
-        "ru": "Сверьтесь с этикеткой. Некоторые препараты можно временно хранить вне холодильника. Запишите время извлечения и вскрытия. Разведённый или извлечённый из исходного флакона инсулин выбросьте не позднее чем через {weeks} недели или раньше, если требует инструкция. Для помпы см. отдельные правила ниже."
+        "en": "Check the label for the time and temperature limits. Count total time outside the fridge before and after opening. Track the limit after opening separately, even in the fridge. For diluted insulin or insulin taken out of the original vial, discard within {weeks} weeks of dilution or withdrawal, sooner if required. Pump limits follow below.",
+        "ru": "Уточните срок и температуру по инструкции. Суммируйте время вне холодильника до и после вскрытия. Отдельно следите за сроком после вскрытия, даже в холодильнике. Разведённый или набранный из исходного флакона инсулин выбросьте в течение {weeks} недель с момента разведения или набора, раньше, если требует инструкция. Для помпы действуют отдельные правила ниже."
       },
       "support": [
         {
@@ -118,8 +122,8 @@
     },
     {
       "text": {
-        "en": "Never use insulin that has frozen, even after thawing. Avoid ice contact, heat and sunlight. Heat can reduce potency. If only heat-exposed injectable insulin is available, get urgent medical advice. In an emergency you may still need it. Replace it as soon as properly stored insulin is available.",
-        "ru": "Никогда не используйте замёрзший инсулин, даже после оттаивания. Берегите от контакта со льдом, жары и солнца. Нагрев снижает эффективность. Если для инъекций остался только перегретый инсулин, срочно обратитесь за медицинской консультацией. В экстренной ситуации он может понадобиться. Замените его при первой возможности."
+        "en": "Never use frozen insulin, even after thawing. Avoid ice contact, heat and sunlight. Extreme cold or heat can reduce potency. Seek urgent medical advice. In an emergency you may still need overheated injectable insulin. Replace insulin exposed to extreme temperatures as soon as properly stored insulin is available.",
+        "ru": "Никогда не используйте замёрзший инсулин, даже после оттаивания. Берегите его от контакта со льдом, жары и солнца. Сильный холод и жара могут снизить эффективность. Срочно проконсультируйтесь с врачом. В экстренной ситуации может понадобиться перегретый инсулин для инъекций. Замените препараты, подвергшиеся сильному холоду или жаре, как только получите правильно хранившийся инсулин."
       },
       "support": [
         {
@@ -130,8 +134,8 @@
     },
     {
       "text": {
-        "en": "Follow the specific insulin and pump instructions. Unless they specify otherwise, discard insulin in the pump infusion set after {set} hours of use. The reservoir and tubing can have different limits. An outage does not restart these limits.",
-        "ru": "Следуйте инструкциям к конкретному инсулину и помпе. Если иного не указано, через {set} часов использования выбросьте инсулин из инфузионного набора. У резервуара и трубки сроки могут отличаться. Отключение света не обнуляет эти сроки."
+        "en": "Follow the specific insulin and pump instructions. Unless they say otherwise, discard insulin in the infusion set, including reservoir, tubing and catheter, {set} hours after filling. Limits can differ by part. An outage does not reset the clock.",
+        "ru": "Следуйте инструкциям к инсулину и помпе. Если не указано иное, через {set} часов после заполнения выбросьте инсулин из инфузионного набора, включая резервуар, трубку и катетер. Для разных частей сроки могут отличаться. Отключение света не обнуляет срок."
       },
       "support": [
         {
@@ -153,6 +157,10 @@
         {
           "source": "devices",
           "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "humalog",
+          "passage": "Storage and handling of insulin used in an external pump"
         }
       ],
       "speech": {

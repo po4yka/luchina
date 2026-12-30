@@ -79,6 +79,24 @@
       "published": "2024-04-16",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "canada": {
+      "title": "Power outages",
+      "publisher": "Public Safety Canada",
+      "region": "CA",
+      "url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/power-outages/how-prepare.html",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "nwslightin": {
+      "title": "Lightning Indoors",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-indoors",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -97,8 +115,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke, fire or suspected gas, leave and stay out. Never use a lift. For gas, avoid switches and phones indoors. Call emergency services outside. If trapped by fire, close the door and call immediately. Stay back from sparks and water. Report anyone missing.",
-        "ru": "При дыме, огне или подозрении на утечку газа выйдите и не возвращайтесь. Не пользуйтесь лифтом. При утечке газа внутри не трогайте выключатели и телефон. Вызовите помощь снаружи. Если пожар отрезал выход, закройте дверь и звоните сразу. Не подходите к искрам и воде. Сообщите, кого не хватает."
+        "en": "For smoke, fire or suspected gas, leave without a lift. Stay out. For gas avoid switches and phones inside. Call emergency services outside. Report anyone missing. If trapped by fire close the door and call now. Stay away from hot or sparking panels. Never touch electrical equipment in a thunderstorm. Without smoke, fire or gas, for sparks or burning smells switch off mains now only if safe and dry. Otherwise keep away and ask an electrician to isolate power urgently.",
+        "ru": "При дыме, огне или подозрении на утечку газа выйдите без лифта. Не возвращайтесь. При утечке не трогайте выключатели и не пользуйтесь телефоном внутри. Снаружи вызовите экстренную службу. Сообщите, кто остался внутри. Если огонь отрезал выход, закройте дверь и звоните сразу. Не подходите к горячему или искрящему щитку. В грозу не трогайте электрооборудование. Если есть искры или запах гари без дыма, огня и утечки, сразу выключите главный выключатель, только если сухо и безопасно. При опасности отойдите и вызовите электрика для срочного отключения."
       },
       "support": [
         {
@@ -116,6 +134,10 @@
         {
           "source": "escape",
           "passage": "Escape plan and what to do if there is a fire"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Do not handle electrical equipment in a thunderstorm"
         }
       ],
       "links": [
@@ -126,8 +148,8 @@
     },
     {
       "text": {
-        "en": "If life depends on the device and power fails, call emergency services immediately, even on backup. Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.",
-        "ru": "Если от прибора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Из безопасного места посмотрите, есть ли свет в подъезде и соседних домах. Спросите соседей. Проверьте сообщения сетевой компании."
+        "en": "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.",
+        "ru": "Если от медприбора зависит жизнь и питание пропало, сразу вызовите экстренную службу, даже при работающем резерве. Из безопасного места посмотрите, есть ли свет в подъезде и соседних домах. Спросите соседей. Проверьте сообщения сетевой компании."
       },
       "support": [
         {
@@ -137,13 +159,20 @@
         {
           "source": "devices",
           "passage": "Power outage and general precautions"
+        },
+        {
+          "source": "canada",
+          "passage": "During a power outage, wet hands, damp floors and generators"
         }
+      ],
+      "links": [
+        "medical-devices-without-power"
       ]
     },
     {
       "text": {
-        "en": "Look only at the outside of a dry intact panel. Do not open it, replace fuses or reset breakers. For tripping, buzzing, crackling, heat or water damage, stay back and call an electrician.",
-        "ru": "Осмотрите сухой исправный щиток только снаружи. Не открывайте его, не меняйте предохранители и не включайте выбитые автоматы. При срабатывании, гудении, треске, нагреве или следах воды отойдите и вызовите электрика."
+        "en": "In a thunderstorm avoid electrical equipment. Look only at the outside of a dry intact panel. Do not open it, replace fuses or reset breakers. For tripping, buzzing, crackling, heat or water damage, stay back and call an electrician. After water damage wait for professional clearance, even if dry. If safe, turn off heaters and cookers before power returns.",
+        "ru": "В грозу не трогайте электрооборудование. Осмотрите сухой исправный щиток только снаружи. Не открывайте его, не меняйте предохранители и не включайте выбитые автоматы. При срабатывании, гудении, треске, нагреве или следах воды отойдите и вызовите электрика. После намокания дождитесь разрешения электрика даже после высыхания. Если безопасно, выключите обогреватели и плиты до возвращения электричества."
       },
       "support": [
         {
@@ -153,13 +182,17 @@
         {
           "source": "powercut",
           "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Do not handle electrical equipment in a thunderstorm"
         }
       ]
     },
     {
       "text": {
-        "en": "Contact building maintenance or the network operator. In Georgia, use the emergency line for immediate danger, not for outage information.",
-        "ru": "Обратитесь в управляющую организацию или сетевую компанию. В Грузии звоните в экстренную службу при непосредственной опасности. Справки об отключении даёт оператор сети."
+        "en": "Only your home or room affected? Contact maintenance or an electrician. Wider outage? Report it to the network operator. In Georgia, use the emergency line for immediate danger, not for outage information.",
+        "ru": "Света нет только в комнате или квартире? Обратитесь в обслуживающую организацию или к электрику. Отключение у соседей тоже? Сообщите сетевой компании. В Грузии звоните в экстренную службу при прямой опасности. Справок об отключениях там не дают."
       },
       "support": [
         {

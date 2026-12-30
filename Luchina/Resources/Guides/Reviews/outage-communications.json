@@ -1,5 +1,5 @@
 {
-  "content": "2b4250e26485f0f9",
+  "content": "ed99f1ea78271985",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Шаг 4, средняя. Поиск помощи поблизости при отсутствии связи прямо не описан в приведённых выдержках powercut и gridge.",
-          "resolution": null
+          "resolution": "Emergency calls take priority. Another network may carry the call but needs coverage. Try a wired phone or nearby help only if safe. The regional emergency number remains independent of language."
         }
       ]
     },
@@ -51,9 +51,75 @@
       "findings": [
         {
           "text": "Step 2 (canada) omits limiting phone use and enabling power-saving settings when recharging is unavailable, despite explicitly covering limited charge.",
-          "resolution": null
+          "resolution": "Canada recommends limiting use and enabling battery saving. Keep a charged phone, backup, paper contacts and a radio for official local updates."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2b4250e26485f0f9",
+      "findings": [
+        {
+          "text": "Step 3, order: texts come only after failed calls; femacall favours texts as lower-bandwidth and more reliable.",
+          "resolution": "FEMA family communications advice favors short texts first for routine updates and confirmation. This is separate from the emergency call, and delivery is not promised."
+        },
+        {
+          "text": "Step 4: omits trying a corded landline, which powercut says may still work.",
+          "resolution": "Emergency calls take priority. Another network may carry the call but needs coverage. Try a wired phone or nearby help only if safe. The regional emergency number remains independent of language."
+        },
+        {
+          "text": "Step 4, missing evidence: roaming claim rests on UK powercut only; gridge says operator coverage is required.",
+          "resolution": "Emergency calls take priority. Another network may carry the call but needs coverage. Try a wired phone or nearby help only if safe. The regional emergency number remains independent of language."
+        },
+        {
+          "text": "Step 3, missing evidence: supplied femacall text comes from other FEMA documents, not the cited page.",
+          "resolution": "FEMA family communications advice favors short texts first for routine updates and confirmation. This is separate from the emergency call, and delivery is not promised."
+        },
+        {
+          "text": "Steps 1–2: telecom is dated 2026-12-29, but the supplied passage is FCC 15-98, about eleven years old.",
+          "resolution": "FCC backup service guidance concerns customer equipment. Step 1 checks provider support, handset, base and network terminal. Backup duration is provider-specific. The FCC order number identifies the edition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2b4250e26485f0f9",
+      "findings": [
+        {
+          "text": "Step 1 (telecom, paragraph 11): Checking the router, modem or terminal omits independently powered telephone equipment required for calls.",
+          "resolution": "FCC backup service guidance concerns customer equipment. Step 1 checks provider support, handset, base and network terminal. Backup duration is provider-specific. The FCC order number identifies the edition."
+        },
+        {
+          "text": "Step 2 (powercut, canada): Keeping a radio omits identifying local stations and monitoring official outage updates.",
+          "resolution": "Canada recommends limiting use and enabling battery saving. Keep a charged phone, backup, paper contacts and a radio for official local updates."
+        },
+        {
+          "text": "Step 3 (femacall): FEMA recommends texting to reduce congestion. Both versions present texts only after attempted family calls fail.",
+          "resolution": "FEMA family communications advice favors short texts first for routine updates and confirmation. This is separate from the emergency call, and delivery is not promised."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ed99f1ea78271985",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ed99f1ea78271985",
+      "findings": []
     }
   ],
   "decision": null

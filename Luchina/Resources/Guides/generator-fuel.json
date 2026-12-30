@@ -61,9 +61,25 @@
       "checked": "2026-12-30",
       "region": "US",
       "license": "Facts only, in our own words."
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "outage",
+      "quote": "at least 20 feet away from windows, doors and attached garages"
+    }
+  },
   "title": {
     "en": "Fuel for a portable generator",
     "ru": "Топливо для переносного генератора"
@@ -80,7 +96,7 @@
     {
       "text": {
         "en": "Keep fuel outside the home in approved, labelled non-glass fuel containers. Keep it away from fuel-burning appliances such as gas water heaters, other ignition sources, openings and children.",
-        "ru": "Храните топливо вне дома в разрешённых подписанных нестеклянных канистрах. Держите вдали от газовых колонок и других приборов на топливе, источников воспламенения, окон и дверей, в недоступном для детей месте."
+        "ru": "Храните топливо вне дома в разрешённых подписанных нестеклянных канистрах. Держите вдали от газовых колонок и других приборов на топливе, источников воспламенения, окон, дверей и вентиляции, в недоступном для детей месте."
       },
       "support": [
         {
@@ -95,8 +111,8 @@
     },
     {
       "text": {
-        "en": "Refuel outdoors only. Stop the engine and let it cool first. Keep flames, cigarettes and sparks away. Keep the generator away from buildings and openings.",
-        "ru": "Заправляйте только на улице. Сначала остановите двигатель и дайте ему остыть. Исключите открытый огонь, курение и искры. Держите генератор вдали от зданий, окон, дверей и вентиляции."
+        "en": "Refuel outdoors only. Stop the engine and let it cool first. Keep flames, cigarettes and sparks away. Keep the generator and fuel at least {away-feet} feet from windows, doors and attached garages. Also follow the generator placement instructions.",
+        "ru": "Заправляйте только на улице. Перед заправкой заглушите двигатель и дайте ему остыть. Исключите пламя, сигареты и искры. Держите генератор и топливо не ближе {away-feet} футов от окон, дверей и пристроенных гаражей. Соблюдайте и правила размещения генератора."
       },
       "support": [
         {
@@ -106,6 +122,10 @@
         {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "outage",
+          "passage": "Generator Safety, outdoor use of generators and fuel"
         }
       ],
       "links": [
@@ -114,8 +134,8 @@
     },
     {
       "text": {
-        "en": "If fuel spills, do not start the engine. Keep everyone away from the spill and any ignition sources. For fire or immediate danger, leave and call emergency services from safety.",
-        "ru": "При проливе топлива не запускайте двигатель. Держитесь подальше от разлива и источников воспламенения. Не подпускайте людей. При пожаре или прямой угрозе отойдите и вызовите экстренную службу из безопасного места."
+        "en": "If fuel spills, do not start the engine. Keep everyone away from the spill and any ignition sources. For fire or immediate danger, leave and call emergency services from safety. Follow the fuel spill procedure in the manual. For petrol wait until it has evaporated. Do not restart until safe.",
+        "ru": "При проливе топлива не запускайте двигатель. Держитесь подальше от разлива и источников воспламенения. Не подпускайте людей. При пожаре или прямой угрозе отойдите и вызовите экстренную службу из безопасного места. Действуйте по инструкции при разливе топлива. Для бензина дождитесь полного испарения. Не запускайте двигатель до устранения опасности."
       },
       "support": [
         {

@@ -52,6 +52,24 @@
       "published": "2025-11-05",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "wet": {
+      "title": "Electrical safety after a flood",
+      "publisher": "Electrical Safety First",
+      "region": "GB",
+      "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/home-and-people/house-maintenance/electrical-safety-after-a-flood",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -70,8 +88,8 @@
   "steps": [
     {
       "text": {
-        "en": "For smoke or fire get out, call from outside and stay out. If trapped close the door and call now. For sparks, burning smells, heat, damage or loose sockets stop use and keep away. Replace damaged cords. Have an electrician repair unsafe sockets.",
-        "ru": "При дыме или огне выйдите, вызовите помощь снаружи и не возвращайтесь. Если выход отрезан, закройте дверь и звоните сразу. При искрах, запахе гари, нагреве, повреждении или люфте розетки прекратите использование и отойдите. Замените повреждённые шнуры. Ремонт розетки поручите электрику."
+        "en": "Smoke or fire? Get out, call emergency services outside and stay out. Trapped? Close the door and call now. Without smoke, fire or gas, for sparks, frayed wires or burning smells switch off mains immediately only if safe and dry. For heat, damage, loose sockets or tripping, stop use. Unplug only if safe. Avoid hot or damaged parts. Call an electrician. Replace damaged cords.",
+        "ru": "Дым или огонь? Выйдите, снаружи вызовите экстренную службу и не возвращайтесь. Выход отрезан? Закройте дверь и сразу звоните. При искрах, повреждении проводов или запахе гари без дыма, огня и утечки газа сразу выключите главный выключатель, только если сухо и безопасно. При нагреве, повреждении, шаткой розетке или срабатывании защиты прекратите использование. Выньте вилку, только если безопасно. Не трогайте горячие и повреждённые части. Вызовите электрика. Замените повреждённые шнуры."
       },
       "support": [
         {
@@ -85,6 +103,14 @@
         {
           "source": "escape",
           "passage": "Leaving a fire, smoke, trapped occupants and missing people"
+        },
+        {
+          "source": "electric",
+          "passage": "Avoid electrical hazards and prevent backfeed"
+        },
+        {
+          "source": "wet",
+          "passage": "Electrical safety after flooding and signs of arcing"
         }
       ],
       "links": [
@@ -94,7 +120,7 @@
     {
       "text": {
         "en": "Use one extension per socket. Never chain them. Add currents in amps and stay within the marked limit. Use power strips with overload protection. Unwind reels fully. Do not use reels without a clear rating or thermal cut-out.",
-        "ru": "На розетку допускается один удлинитель. Не соединяйте их цепочкой. Сложите токи в амперах и не превышайте указанный предел. Нужна защита от перегрузки. Полностью размотайте катушку. Не используйте катушки без маркировки нагрузки или термозащиты."
+        "ru": "На розетку допускается один удлинитель. Не соединяйте их цепочкой. Сложите токи в амперах и не превышайте указанный предел. Для сетевого фильтра нужна защита от перегрузки. Полностью размотайте катушку. Не используйте катушки без маркировки нагрузки или термозащиты."
       },
       "support": [
         {
@@ -109,8 +135,8 @@
     },
     {
       "text": {
-        "en": "Plug large appliances and portable electric heaters directly into suitable wall sockets. Never use extension cords, adapters or power strips for them.",
-        "ru": "Крупную технику и переносные электрообогреватели включайте прямо в подходящие настенные розетки. Не используйте для них удлинители, переходники и разветвители."
+        "en": "For household mains, plug large appliances directly into suitable wall sockets. Avoid extension cords for portable heaters. Choose a suitable wall outlet without adapters or power strips. Never share a heater extension with other appliances.",
+        "ru": "В домашней сети подключайте крупную технику прямо в подходящую настенную розетку. Избегайте удлинителей для переносных обогревателей. Выберите подходящую розетку без переходников, разветвителей и сетевых фильтров. Не подключайте к удлинителю обогревателя другие приборы."
       },
       "support": [
         {
@@ -125,8 +151,8 @@
     },
     {
       "text": {
-        "en": "Outdoors use intact heavy-duty outdoor cords rated above the combined load. Check every plug contact, including the earth pin. Keep connections dry. Protect cables from doors, sharp edges, feet and wheels. Do not cover them with rugs.",
-        "ru": "На улице нужны целые усиленные уличные удлинители с запасом по общей нагрузке. Проверьте все контакты вилки, включая заземление. Берегите соединения от воды. Защитите кабели от дверей, острых кромок, ног и колёс. Не накрывайте коврами."
+        "en": "Outdoors use intact heavy-duty outdoor cords rated above the combined load. Check every plug contact, including the earth pin. Keep connections dry. Protect cables from doors, sharp edges, feet and wheels. Do not cover them with rugs. Insert plugs fully. Never force a grounded plug into a socket without earth. Use residual current protection. If none is installed, use a plug with this protection.",
+        "ru": "На улице нужны целые усиленные уличные удлинители с запасом по общей нагрузке. Проверьте все контакты вилки, включая заземление. Берегите соединения от воды. Защитите кабели от дверей, острых кромок, ног и колёс. Не накрывайте коврами. Вставляйте вилки полностью. Не втискивайте вилку с заземлением в розетку без него. Нужно устройство защитного отключения. Если его нет в щитке, используйте вилку с такой защитой."
       },
       "support": [
         {
@@ -136,6 +162,14 @@
         {
           "source": "reel",
           "passage": "Cable ratings, overheating and daisy chains"
+        },
+        {
+          "source": "socket",
+          "passage": "Plug safety and rugs"
+        },
+        {
+          "source": "wet",
+          "passage": "Protect with an RCD"
         }
       ]
     }
