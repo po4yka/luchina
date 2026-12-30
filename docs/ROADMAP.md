@@ -326,16 +326,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-The bundle at `2de5d890` contains **271 guides and 1,922 steps**. The [design register](guide-scenes/README.md) has 182 records with 1,374 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+The bundle at `ff5882bd` contains **285 guides and 1,995 steps**. The [design register](guide-scenes/README.md) has 182 records with 1,375 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 111 | 797 | 224 | 573 |
-| Compare again | 71 | 622 | 195 | 427 |
-| First design needed | 89 | 503 | 0 | 503 |
-| Total | 271 | 1,922 | 419 | 1,503 |
+| Current | 112 | 809 | 227 | 582 |
+| Compare again | 70 | 609 | 192 | 417 |
+| First design needed | 103 | 577 | 0 | 577 |
+| Total | 285 | 1,995 | 419 | 1,576 |
 
-Of the 573 current steps without a model, 411 use text first. The other **162 proposals** cover 42 decisions, 31 equipment tasks, 31 communication tasks, 29 supply tasks, 19 terrain examples and 10 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 582 current steps without a model, 420 use text first. The other **162 proposals** cover 42 decisions, 31 equipment tasks, 31 communication tasks, 29 supply tasks, 19 terrain examples and 10 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
 #### The next 45 cards
 
