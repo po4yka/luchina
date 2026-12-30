@@ -168,6 +168,30 @@
       ["equipment", "The driver seat stays blocked on the hospital route. Contact lenses remain in their case during recovery.", "Rotate toward the driver seat and verify that the injured person never takes it. Check that the lenses stay in their case."]
     ]
   },
+  "family-separated": {
+    "version": 1,
+    "content": "68a63d655b79aaf3",
+    "steps": [
+      ["decision", "Safety before contact", "Text first. Identify the immediate danger and evacuation instructions before attempts to reunite."],
+      ["decision", "An order to shelter", "Text first. Check that a search does not take anyone out of shelter."],
+      ["communication", "Household members send separate updates to the agreed contact outside the area.", "Distinguish a message sent from a reply received."],
+      ["decision", "Collection from school", "Text first. Find the instructions from staff before selecting a destination."],
+      ["terrain", "Two meeting points serve different situations.", "Check that both routes wait for permission to travel. Use the backup if home is unsafe."],
+      ["decision", "A family member is still missing", "Text first. Find the police report before the next planned contact when safety is in doubt."]
+    ]
+  },
+  "family-tracing": {
+    "version": 1,
+    "content": "1762f2a54f901607",
+    "steps": [
+      ["decision", "Immediate danger or a missing person at risk", "Text first. Find emergency help or police before the tracing service."],
+      ["communication", "A person asks the local Red Cross or Red Crescent office about tracing.", "Check the country and the name of the free service."],
+      ["decision", "Information for a search", "Text first. Identify a safe return contact. Do not display a real identity or number."],
+      ["decision", "Consent to share details", "Text first. Find who will see the information and what could put a person at risk."],
+      ["decision", "Contact with a relative", "Text first. Check that neither a successful search nor a reply is guaranteed."],
+      ["decision", "Closing a tracing request", "Text first. Find the option to stop and the services to notify after the person is found."]
+    ]
+  },
   "flood-warning": {
     "version": 1,
     "content": "dbb5e76cfc74437c",
@@ -328,6 +352,17 @@
       ["equipment", "As power returns, the settings panel moves into focus without assuming the values are unchanged.", "Replay the return of power and inspect the settings before and after. No automatic match should be shown."]
     ]
   },
+  "missed-check-in": {
+    "version": 1,
+    "content": "46d12d59a1dcaa64",
+    "steps": [
+      ["decision", "Concern for a missing person", "Text first. Check that a report about danger or a missing child comes before any routine checks."],
+      ["communication", "Two clocks show the agreed contact time in different zones.", "A missed call alone gives no safety status."],
+      ["communication", "One person tries the agreed channel and contacts the relay.", "Check the escalation if the person cannot be located and there is concern."],
+      ["decision", "Last contact and attempts to reach the person", "Text first. Check what to tell police without delaying the report."],
+      ["decision", "The person is found", "Text first. Find who needs an update and how to protect the location of an adult."]
+    ]
+  },
   "missing-relative": {
     "version": 1,
     "content": "9d561e8c4e89ee2e",
@@ -401,6 +436,18 @@
       ["communication", "A report draft for the electricity company gives way to news on a battery radio.", "Trace the report draft toward the utility and the incoming news from the radio to the listener. Check that no receipt appears."],
       ["terrain", "Blankets and layers appear at home. Extreme temperatures open a route to a public building with power.", "Switch between extreme cold and heat. Follow each route to the powered public building and compare with the layers used at home."],
       ["communication", "Neighbour check-ins move first to older people, families with young children and people who are ill.", "Replay the visit order from above and identify the first stops for older people, illness and families with young children."]
+    ]
+  },
+  "school-reunification": {
+    "version": 1,
+    "content": "762f87e9e3ef7aa9",
+    "steps": [
+      ["decision", "A child may be missing", "Text first. Find the police report before the collection arrangements."],
+      ["terrain", "A route leads to the entrance that school staff selected.", "Check the time and entrance against the latest message. An unsafe route stays closed."],
+      ["decision", "Another adult will collect the child", "Text first. Find the permission check with staff before travel."],
+      ["terrain", "The check-in queue leaves an open route for emergency vehicles.", "Follow the collection point and wait for staff."],
+      ["decision", "The child cannot be located", "Text first. Find immediate contact with police and staff and the description to give."],
+      ["communication", "A parent reports that the child is safe.", "Check the update to police after a report and the separate family message."]
     ]
   },
   "sewage-spill": {

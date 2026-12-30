@@ -355,6 +355,15 @@
       ["decision", "The response and breathing branches lead to different cards. Smoke exposure retains the medical help message.", "Compare the two branches and check the message in both."]
     ]
   },
+  "hot-car": {
+    "version": 1,
+    "content": "b52098e74d1dcf3a",
+    "steps": [
+      ["decision", "Emergency call for a child in a car", "Text first. Give the location and condition immediately. Do not wait for the driver."],
+      ["decision", "The car is locked", "Text first. Find how to get help with entry and report changes. Do not demonstrate a forced entry."],
+      ["decision", "Response and breathing after rescue", "Text first. Check the different actions for normal breathing and no normal breathing before showing any position or cooling method."]
+    ]
+  },
   "hypothermia": {
     "version": 1,
     "content": "d4b78cfeea710722",
@@ -370,6 +379,17 @@
       ["pair", "The helper stays close and talks to the person without implying a response.", "Advance the conversation and check that the helper stays beside the figure between prompts."]
     ]
   },
+  "lost-child": {
+    "version": 1,
+    "content": "72b17625aecc25dd",
+    "steps": [
+      ["terrain", "A child stops near a visible landmark away from danger.", "Check the location a child can describe to a dispatcher."],
+      ["communication", "A child calls to a nearby helper from the safe spot.", "The helper can hear the child without a search through the crowd."],
+      ["communication", "The child shows a request for help with a call.", "Check that the child stays in place and no real phone number appears."],
+      ["communication", "A shop sign helps a child describe the location to family.", "Match the spoken landmark to the sign without sharing a live location."],
+      ["decision", "A car follows the child or someone grabs the child", "Text first. Find the escape and help instructions immediately. Do not ask the child to watch a demonstration."]
+    ]
+  },
   "low-blood-sugar": {
     "version": 1,
     "content": "4bd539e67d3ce4da",
@@ -380,6 +400,18 @@
       ["supplies", "Only an awake person who can swallow sees juice, sugary drinks, sweets or glucose tablets. A sweetener alone stays excluded.", "Compare drink ingredients with and without sugar, then switch off safe swallowing and inspect all options."],
       ["decision", "At the repeat check, no improvement brings back the sugar option if swallowing remains safe. Persistent symptoms reveal the emergency phone.", "Trace the repeat check through continuing symptoms and locate where the emergency option appears."],
       ["supplies", "The improvement branch moves biscuits, a sandwich or the next meal into view.", "Compare the initial sugar choices with the foods that appear only after reported improvement."]
+    ]
+  },
+  "missing-vulnerable-adult": {
+    "version": 1,
+    "content": "0ac58ec43b7448fb",
+    "steps": [
+      ["decision", "Immediate danger or an unsafe search", "Text first. Find the call without requiring a search of the property."],
+      ["decision", "Health risks and identity", "Text first. Check what police need about behaviour and access to medicines. Do not show personal records."],
+      ["supplies", "A recent photo and a prepared information sheet are ready for police.", "Use a blank example and identify the last witness."],
+      ["communication", "A person describes familiar places to police.", "Separate planned destinations from places visited in the past."],
+      ["decision", "Search after reporting", "Text first. Check limits on entry, darkness and recording places already checked."],
+      ["decision", "The missing person is found", "Text first. Find urgent help first and the private update for police. Keep the location out of public appeals."]
     ]
   },
   "newborn-ill": {

@@ -206,7 +206,7 @@ The app has search names in nine languages. It separates veterinary care from fi
 
 We checked the content codes and review records of all 46 guides and the two linked guides `food-supply` and `safer-water`. Each current version has checks from two model vendors. The [records](../Luchina/Resources/Guides/Reviews) list the findings and their resolutions. These checks do not constitute a professional review or an owner decision. The app shows valid guides unless their version is withdrawn.
 
-All 108 steps of the 30 new guides have a design or a reason to keep the text first. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 14 existing studies. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
+The design register covers all 234 steps, including the 108 steps of the 30 new guides. For 128 steps, keep text first. The other entries describe what an illustration must show and how to check it. The [scene comparison](guide-scenes/step-comparisons.md#revised-family-guides) covers 14 existing studies. For new studies, first check the cup at the lower lip, protection of the head during a seizure, an underarm thermometer, access to a fall alarm and safe use of a carrier and lead. Check each movement against its step before release.
 
 ## 0.9 — Maps and travel
 
