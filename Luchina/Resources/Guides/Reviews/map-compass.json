@@ -1,0 +1,59 @@
+{
+  "content": "4be1300faa9cbe84",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "88d1bfb575514190",
+      "findings": [
+        {
+          "text": "Steps 1–2: Explicitly stop this method if the current local declination cannot be determined or set. Step 1 only warns against assuming the two norths coincide, while step 2 assumes successful calibration. USGS requires a separate correction for an uncalibrated compass.",
+          "resolution": "Added an explicit stop condition."
+        },
+        {
+          "text": "Step 1: Explain that the printed map value may be outdated and that the adjustment needs both magnitude and east/west direction. USGS says the map value applies to its center in the year it was made and declination varies with time and location.",
+          "resolution": "Added the direction and the risk of outdated map values."
+        },
+        {
+          "text": "Title: The Russian title promises general map and compass use. The English title and USGS procedure cover only orienting a map. Narrow the Russian title to match.",
+          "resolution": "The Russian title now refers specifically to orienting the map."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6d4799fff8bded0d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4be1300faa9cbe84",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4be1300faa9cbe84",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4be1300faa9cbe84",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,283 @@
+{
+  "format": 1,
+  "id": "bear-encounter",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "pawprint.circle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "pcbear": {
+      "title": "If You Encounter A Bear",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/agence-agency/bib-lib/politiques-policies/science/nature/nature03",
+      "region": "CA",
+      "published": "2024-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bears": {
+      "title": "Staying Safe Around Bears",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/bears/safety.htm",
+      "region": "US",
+      "published": "2025-09-08",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "bearid": {
+      "title": "Bear Identification",
+      "publisher": "US National Park Service",
+      "url": "https://home.nps.gov/articles/bear-identification.htm",
+      "region": "US",
+      "published": "2021-10-26",
+      "checked": "2026-12-30",
+      "license": "US public domain"
+    },
+    "bites": {
+      "title": "Animal and human bites",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/animal-and-human-bites/",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "who": {
+      "title": "Rabies",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+      "region": "001",
+      "published": "2026-09-17",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "npswatch": {
+      "title": "7 Ways to Safely Watch Wildlife",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/watchingwildlife/7ways.htm",
+      "region": "US",
+      "published": "2024-09-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "wash": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "who",
+      "quote": "with water and soap for at least 15 minutes"
+    }
+  },
+  "title": {
+    "en": "Bear encounter",
+    "ru": "Встреча с медведем"
+  },
+  "scope": {
+    "en": "The attack instructions are for US national parks and cover brown bears and American black bears. Follow local ranger guidance. Never identify a bear by colour alone.",
+    "ru": "Действия при нападении приведены для национальных парков США и касаются бурых медведей и барибалов. Следуйте местным указаниям сотрудников парка. Не определяйте вид только по окраске."
+  },
+  "terms": {
+    "en": "bear encounter cubs brown grizzly American black bear charge attack trail stalking tent",
+    "ru": "медведь медведица медвежата бурый гризли барибал чёрный медведь лес встреча нападение преследует палатка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop. Stay together and pick up small children. Do not approach the bear or its cubs. Leave it a way out. Never get between a mother and her cubs.",
+        "ru": "Остановитесь. Держитесь вместе, возьмите маленьких детей на руки. Не приближайтесь к медведю или медвежатам. Оставьте зверю путь к отступлению. Не вставайте между медведицей и детёнышами."
+      },
+      "support": [
+        {
+          "source": "pcbear",
+          "passage": "If You Encounter A Bear, children, group and escape route"
+        },
+        {
+          "source": "bears",
+          "passage": "Bear encounters, approaching bears and cubs"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "Attack in a tent or after stalking",
+            "ru": "Нападение в палатке или после выслеживания"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Other attack by a brown bear",
+            "ru": "Бурый медведь напал в других условиях"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Other attack by an American black bear",
+            "ru": "Барибал напал в других условиях"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the bear notices you, speak calmly. Do not run or climb a tree. If the bear stands still, move away slowly, sideways, keeping it in view. If it follows, stop. Keep your pack on. A brown bear usually has a shoulder hump and a lower rump. An American black bear lacks the hump. Do not approach to check or guess the species.",
+        "ru": "Если медведь вас заметил, говорите спокойно. Не бегите и не лезьте на дерево. Если зверь стоит на месте, медленно отходите боком, не теряя его из виду. Если он идёт за вами, остановитесь. Не снимайте рюкзак. У бурого медведя обычно заметен горб на плечах, круп ниже. У барибала горба нет. Не приближайтесь для проверки и не угадывайте вид."
+      },
+      "support": [
+        {
+          "source": "bears",
+          "passage": "Bear encounters, identify yourself, move away slowly and stop if followed"
+        },
+        {
+          "source": "pcbear",
+          "passage": "Keep your pack and speak calmly"
+        },
+        {
+          "source": "bearid",
+          "passage": "Shoulder hump, rump and colour"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the bear rushes towards you, stay calm and do not run. It may stop short. If you carry bear spray, follow its label to defend yourself against an aggressive, charging or attacking bear. If unsure of the species, do not guess. Use local ranger instructions. Keep your pack on.",
+        "ru": "Если медведь бросился в вашу сторону, сохраняйте спокойствие и не бегите. Зверь может остановиться. Если у вас есть специальный аэрозоль от медведей, применяйте его по инструкции для защиты от агрессивного, бросающегося на вас или нападающего медведя. Если не уверены, что это за вид, не гадайте. Следуйте местным указаниям сотрудников парка. Не снимайте рюкзак."
+      },
+      "support": [
+        {
+          "source": "bears",
+          "passage": "Bluff charges and Bear Pepper Spray"
+        },
+        {
+          "source": "pcbear",
+          "passage": "Bear Spray"
+        },
+        {
+          "source": "bears",
+          "passage": "Local information and pack protection"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "Attack in a tent or after stalking",
+            "ru": "Нападение в палатке или после выслеживания"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Other attack by a brown bear",
+            "ru": "Бурый медведь напал в других условиях"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Other attack by an American black bear",
+            "ru": "Барибал напал в других условиях"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a bear attacks you in your tent or stalks you and then attacks, fight back. Do not play dead. This applies to both species. For other attacks, select the species below if you know it. If unsure, do not guess. Keep your pack on and defend yourself with bear spray as directed on its label if available.",
+        "ru": "Если медведь напал на вас в палатке или сначала выслеживал, а потом напал, отбивайтесь. Не притворяйтесь мёртвым. Это касается обоих видов. В остальных случаях выберите ниже вид медведя, если вы его знаете. Если вид неизвестен, не гадайте. Не снимайте рюкзак. Если есть специальный аэрозоль от медведей, защищайтесь с его помощью по инструкции."
+      },
+      "support": [
+        {
+          "source": "bears",
+          "passage": "Bear Attacks, any bear attacking in a tent or after stalking"
+        },
+        {
+          "source": "bears",
+          "passage": "Bear pepper spray for charging or attacking bears and keeping the pack on"
+        }
+      ],
+      "next": 7,
+      "shortcuts": [
+        {
+          "step": 5,
+          "label": {
+            "en": "Other attack by a brown bear",
+            "ru": "Бурый медведь напал в других условиях"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Other attack by an American black bear",
+            "ru": "Барибал напал в других условиях"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a brown bear or grizzly attacks in your tent or after stalking you, fight back. In other attacks by a brown bear or grizzly, play dead if contact is imminent or has occurred. Lie face down with your pack on. Clasp your hands behind your neck and spread your legs. Stay still until the bear leaves. If the attack persists, fight back hard, aiming at its face.",
+        "ru": "Если бурый медведь, в том числе гризли, напал в палатке или после того, как выслеживал вас, отбивайтесь. В остальных случаях при нападении бурого медведя притворитесь мёртвым, если столкновение уже неизбежно или зверь коснулся вас. Лягте на живот, не снимая рюкзака. Сцепите руки сзади на шее, расставьте ноги. Не двигайтесь, пока зверь не уйдёт. Если нападение продолжается, активно отбивайтесь, цельтесь в морду."
+      },
+      "support": [
+        {
+          "source": "bears",
+          "passage": "Bear Attacks, brown and grizzly bears, attacks in tents or after stalking, persistent attacks"
+        },
+        {
+          "source": "pcbear",
+          "passage": "Defensive attacks, protective position if contact is imminent or has occurred"
+        }
+      ],
+      "next": 7
+    },
+    {
+      "text": {
+        "en": "If an American black bear attacks, do not play dead. Get inside a car or building if you can. Otherwise fight back with whatever you have, aiming at its face and muzzle. Colour alone cannot tell you which species it is.",
+        "ru": "Если напал барибал, не притворяйтесь мёртвым. По возможности укройтесь в машине или здании. Если это невозможно, отбивайтесь подручными предметами, цельтесь в морду. По одному цвету шерсти определить вид нельзя."
+      },
+      "support": [
+        {
+          "source": "bears",
+          "passage": "Bear Attacks, black bears"
+        },
+        {
+          "source": "bearid",
+          "passage": "Distinguishing the species, colour and size can mislead"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, call the emergency number for serious injuries. Control heavy bleeding first. Wash bites and scratches immediately with soap and plenty of water for at least {wash} minutes as soon as it is safe. Do not delay emergency care. If you cannot wash a wound safely, tell the emergency team. Seek medical care at once for every bite or scratch. Use the card “Animal or human bite”. Report the incident to local wildlife staff.",
+        "ru": "В безопасности вызовите экстренную службу при тяжёлой травме. Сначала остановите сильное кровотечение. Как только это безопасно, сразу промывайте укусы и царапины большим количеством воды с мылом не менее {wash} минут. Не откладывайте экстренную помощь. Если промыть рану небезопасно, скажите об этом медикам. Любой укус или царапина требуют срочного обращения за медицинской помощью. Откройте карточку «Укус животного или человека». Сообщите о случившемся местной службе охраны дикой природы."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "Immediate action for large or deep wounds or bleeding that will not stop"
+        },
+        {
+          "source": "who",
+          "passage": "Post-exposure prophylaxis after a bite or scratch"
+        },
+        {
+          "source": "npswatch",
+          "passage": "See something, say something"
+        },
+        {
+          "source": "who",
+          "passage": "Post-exposure prophylaxis, wound washing"
+        }
+      ],
+      "links": [
+        "animal-bite"
+      ]
+    }
+  ]
+}

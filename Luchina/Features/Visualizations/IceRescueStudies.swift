@@ -216,7 +216,12 @@ extension SceneDrawing {
         iceLip(move, alternate: false, floating: alternate, breath: breath)
         group(visible: alternate) { $0.backFloat(move, center: 0.814, yaw: -.pi / 2, scull: false, breath: breath) }
     }
-    mutating func bankVoice(_ t: Float, alternate: Bool) { callToFloat(t, shallow: alternate) }
+
+    mutating func bankVoice(_ t: Float) {
+        bankSection(t, ice: false)
+        callerOnLand(phase(t, 0.04, 0.37), ice: false)
+        backFloat(phase(t, 0.19, 1), center: 0.814, yaw: -.pi / 2, scull: false)
+    }
 
     mutating func iceReach(_ t: Float, alternate: Bool) { poleRescue(t, ice: true, release: alternate) }
     mutating func bankReach(_ t: Float, alternate: Bool) { poleRescue(t, ice: false, release: alternate) }
@@ -313,32 +318,6 @@ private extension SceneDrawing {
         for side: Float in [-1, 1] {
             rescueArm(helper, side, wrist: helper.chest + [0.302, -0.384 + 0.588 * call, -0.21 * side],
                       pole: [0.43, -1, -side], along: [1, 1 - call, 0], palm: [0, 0, side])
-        }
-    }
-
-    mutating func callToFloat(_ t: Float, shallow: Bool) {
-        bankSection(t, ice: false)
-        callerOnLand(phase(t, 0.04, 0.37), ice: false)
-        let pose = phase(t, 0.19, 1)
-        group(visible: !shallow) { $0.backFloat(pose, center: 0.814, yaw: -.pi / 2, scull: false) }
-        // The soles have a support only in the shallow section. As the legs
-        // extend, the chest is derived from the ankle, never the reverse.
-        group(visible: shallow) { d in
-            let floor: Float = -1.39
-            d.box([0.85, floor - 0.077, 0], [3.06, 0.154, 3.16], .sand, radius: 0.068)
-            let shin = 0.573 - 0.51 * pose
-            let thigh = 0.891 - 0.809 * pose
-            let pitch = 0.385 - 0.331 * pose
-            let stance = Mannequin(x: 1, yaw: -.pi / 2, shirt: .teal, shin: shin, thigh: thigh,
-                                   lean: pitch, gaze: -0.36, floorY: floor)
-            let body = RescuePose(stance.chest, frame: stance.torso, look: stance.look, coat: .teal)
-            d.rescueTorso(body)
-            for side: Float in [-1, 1] {
-                d.rescueLeg(body, side, flex: thigh + pitch, bend: thigh + shin, foot: -shin)
-                d.rescueArm(body, side, wrist: body.point(side * 0.697, -0.305, 0.25),
-                            pole: [0.21, -1, side], along: [-1, 0, side], palm: -surfaceUp)
-            }
-            d.rescueRipple(body.chest, pose, radius: 0.601)
         }
     }
 

@@ -26,6 +26,8 @@ struct Guide: Identifiable {
 
         var spoken: String { speech ?? text }
         var hasNext: Bool { !end && choices.isEmpty }
+        var entries: [GuideDocument.Link] = []
+        var next: Int?
     }
 
     struct Source: Identifiable {
@@ -155,7 +157,7 @@ struct Guide: Identifiable {
         // A direct link can open a specific step. Do not add a second link to the start.
         let linked = Set(steps[step].links.map { $0.prefix { $0 != "#" } })
         return ids.compactMap { target in
-            guard !linked.contains(target[...]) else { return nil }
+            guard !linked.contains(target[...]), !steps[step].entries.contains(where: { $0.guide == target }) else { return nil }
             guard let document = library.guides.first(where: { $0.id == target && (!isInjury || $0.discreet != true) }) else { return nil }
             var next = Guide(document, language, region: app.region)
             // Keep a linked first aid screen discreet while a sensitive guide is below it.
@@ -226,7 +228,7 @@ extension Guide {
                         choice: step.choice.map { guide.render($0, language) },
                         choices: (step.choices ?? []).map {
                             Choice(label: guide.render($0.label, language), step: $0.step.map { $0 - 1 }, guide: $0.guide)
-                        }, end: step.end == true)
+                        }, end: step.end == true, entries: step.entries ?? [], next: step.next)
         }
     }
 }
@@ -254,6 +256,18 @@ struct KnowledgeView: View {
     }
 
     private static let start = "knowledge.start"
+
+    @ViewBuilder private func outdoorLink(in catalog: [Guide]) -> some View {
+        if catalog.contains(where: { OutdoorTopic.allIDs.contains($0.id) }) {
+            NavigationLink(value: GuideBrowser.Page.collection(.outdoors)) {
+                let label = GuideGroup.outdoors.label(app)
+                Label(label.title, systemImage: label.symbol)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("guides.outdoors")
+        }
+    }
 
     @ViewBuilder private var list: some View {
         // A signed update can withdraw a guide while this list is open.
@@ -290,6 +304,7 @@ struct KnowledgeView: View {
                         }
                     }
                     .accessibilityIdentifier("guides.browse")
+                    outdoorLink(in: cards)
                 }
             }
             Section {
@@ -299,6 +314,7 @@ struct KnowledgeView: View {
                 if words.isEmpty, session?.urgent != false, cards.contains(where: { WeatherGuides.ids.contains($0.id) }) {
                     WeatherLink()
                 }
+                if words.isEmpty, session?.urgent != false { outdoorLink(in: cards) }
                 if !words.isEmpty, cache.search(app, revision: revision).isUnavailable(words) {
                     Label(app.text("This guide is unavailable", table: "GuideBrowser"), systemImage: "info.circle")
                         .accessibilityIdentifier("guide.unavailable")
@@ -482,7 +498,7 @@ private extension AppLocale {
 }
 
 /// Keeps the call on the screen in all steps. Rows above the instruction push it off a short screen.
-private struct CallItem: View {
+struct CallItem: View {
     @Environment(\.appLocale) private var app
 
     var body: some View {
@@ -514,7 +530,7 @@ struct OpenGuide: Identifiable, Equatable {
         let current = guide.steps[step]
         guard guide.steps.indices.contains(target),
               target == next || (selecting && choices.contains(target)) || current.choices.contains(where: { $0.step == target }) else { return }
-        if guide.actionFirst || target != next { jumps[target] = step }
+        if guide.actionFirst || target != next || target != step + 1 { jumps[target] = step }
         step = target
     }
 
@@ -544,7 +560,7 @@ struct OpenGuide: Identifiable, Equatable {
     }
     var next: Int? {
         guard guide.steps[step].hasNext, step + 1 < guide.steps.count, guide.steps[step + 1].choice == nil else { return nil }
-        return step + 1
+        return guide.steps[step].next.map { $0 - 1 } ?? (step + 1)
     }
 
     var path: Range<Int> {
@@ -564,6 +580,14 @@ struct OpenGuide: Identifiable, Equatable {
 
     static func == (one: Self, other: Self) -> Bool {
         one.id == other.id && one.step == other.step && one.timers == other.timers && one.jumps == other.jumps
+    }
+}
+
+extension GuideDocument.Link {
+    func destination(in library: GuideLibrary, language: AppLanguage, region: String = AppLocale.worldwide) -> OpenGuide? {
+        guard let document = library.guides.first(where: { $0.id == guide }), document.discreet != true,
+              step > 1, step <= document.steps.count, content == document.navigationContent else { return nil }
+        return OpenGuide(guide: Guide(document, language, region: region), step: step - 1)
     }
 }
 
@@ -755,6 +779,12 @@ struct GuideView: View {
                     StepTimer(length: length, message: guide.steps[step].timerEnd,
                               end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
+                ForEach(VisualScene.outdoorStudies(for: guide, step: step, in: .bundled)) { scene in
+                    OutdoorStudyLink(scene: scene, stopReading: stopReading)
+                }
+                if !guide.discreet && !guide.steps[step].entries.isEmpty {
+                    entryLinks
+                }
                 if !guide.discreet && !guide.steps[step].links.isEmpty {
                     RelatedGuides(links: guide.steps[step].links)
                 }
@@ -862,6 +892,23 @@ struct GuideView: View {
         if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
     }
 
+    @ViewBuilder private var entryLinks: some View {
+        let _ = PackageStore.shared.guideRevision
+        let library = GuideLibrary.bundled
+        let language = app.guides.language
+        ForEach(guide.steps[step].entries, id: \.guide) { entry in
+            if let target = entry.destination(in: library, language: language, region: app.region) {
+                NavigationLink {
+                    GuideView(place: target)
+                } label: {
+                    Label(entry.label[language.rawValue] ?? target.guide.title, systemImage: target.guide.icon)
+                        .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("guide.link.\(entry.guide).\(entry.step)")
+            }
+        }
+    }
+
     @ViewBuilder private var shortcuts: some View {
         ForEach(guide.steps[step].shortcuts, id: \.step) { choice in
             Button { place.jump(to: choice.step) } label: {
@@ -909,7 +956,7 @@ struct GuideView: View {
                     Spacer()
                     if guide.steps[step].choices.isEmpty {
                         Button(place.canAdvance ? app.text("Next") : app.text("Done")) {
-                            if place.canAdvance { place.advance(to: step + 1) } else { dismiss() }
+                            if let next = place.next { place.advance(to: next) } else { dismiss() }
                         }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
                     }
                 }

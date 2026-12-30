@@ -231,6 +231,12 @@ import UIKit
                             .trailReply, .trailReturn,
                             .signalReport, .signalDraft, .signalCadence, .signalDirection,
                             .signalClearing, .signalPosition, .beaconSky,
+                            .childLandmark, .lastKnownPoint, .positionAndPin, .compareReception,
+                            .visibleBivouac, .navigationKit, .routeOptions, .orientMap,
+                            .slabEdge, .canyonExit, .feetDownstream, .bankObserver,
+                            .checkApproach, .stonePath, .snowRegroup, .smokeExit,
+                            .dryTerrace, .shadePause, .shadeLayers, .rainBarrier,
+                            .bearDistance, .animalCorridor, .waterChoice, .campWash,
                             .noseTransport, .noseContact, .noseInterval, .noseReview,
                             .snakeDistance, .snakeUrgency, .snakeSupport, .snakeClasp, .snakeRecall,
                             .tickAllergy, .tickTips, .tickClean, .tickHistory, .tickInspection, .tickCuff,
@@ -276,9 +282,9 @@ import UIKit
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
-        #expect(outdoor.count == 88)
+        #expect(outdoor.count == 112)
         #expect(outdoor == VisualScene.outdoorGroups.flatMap(\.scenes))
-        #expect(outdoor.filter { $0.comparison != nil }.count == 52)
+        #expect(outdoor.filter { $0.comparison != nil }.count == 54)
         let protection = all.filter(\.protectionStudy)
         #expect(protection.count == 83)
         #expect(protection == VisualScene.protectionGroups.flatMap(\.scenes))
@@ -339,14 +345,14 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 281)
+        #expect(additional.count == 305)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
         // All steps of after-sexual-assault keep the text first.
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 58)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 82)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
@@ -376,6 +382,19 @@ import UIKit
         #expect(removed.withdrawals.contains(id, source.version))
         #expect(VisualScene.studies(in: removed).isEmpty)
         #expect(VisualScene.studies(in: GuideLibrary(files: selected, withdrawals: Data())).isEmpty)
+    }
+
+    @Test func rockfallCoverDependsOnDistanceFromTheCliff() throws {
+        func jacket(_ t: Float, valley: Bool = false) throws -> V3 {
+            let parts = VisualScene.stonePath.drawing(at: t, alternate: valley).parts
+            return try #require(parts.first { $0.visible && $0.shape == .turned(.jacket) }).center
+        }
+        let near = try jacket(0.5)
+        let valley = try jacket(0.5, valley: true)
+        #expect(try near == jacket(1))
+        #expect(near.y < valley.y)
+        #expect(try valley.z > jacket(0, valley: true).z)
+        #expect(try jacket(1, valley: true).z > valley.z)
     }
 
     @Test(arguments: (VisualScene.homeGroups + VisualScene.outdoorGroups + VisualScene.protectionGroups).flatMap(\.scenes))

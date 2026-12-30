@@ -2,11 +2,11 @@
   "format": 1,
   "id": "altitude-sickness",
   "version": 1,
-  "urgency": "soon",
+  "urgency": "immediate",
   "medical": true,
   "symbol": "arrow.up.forward.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
     "nhsalt": {
       "title": "Altitude sickness",
@@ -14,8 +14,62 @@
       "url": "https://www.nhs.uk/conditions/altitude-sickness/",
       "region": "GB",
       "published": "2023-07-31",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdchigh": {
+      "title": "High-Altitude Travel and Altitude Illness",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+      "region": "US",
+      "published": "2025-04-23",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "emergency": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scothelp": {
+      "title": "Calling for help",
+      "publisher": "Mountaineering Scotland",
+      "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -95,8 +149,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get medical help immediately if a person at high altitude feels very unwell, is confused, loses balance or coordination, sees or hears things that are not real, is short of breath at rest, has a cough or coughs up frothy or bloody spit, is very sleepy or difficult to wake, or has blue or grey skin, lips, tongue or nails. On brown or black skin, look at the palms and the soles of the feet.",
-        "ru": "Немедленно обратитесь за медицинской помощью, если на высоте человеку очень плохо, он теряет равновесие или координацию, плохо понимает, что происходит, видит или слышит то, чего нет, испытывает одышку даже в покое, кашляет, откашливает пенистую или кровавую мокроту, он очень сонный, его трудно разбудить либо у него посинели или посерели кожа, губы, язык или ногти. На смуглой и тёмной коже смотрите на ладони и ступни."
+        "en": "At altitude call for emergency help now for severe illness, confusion, poor balance or coordination, hallucinations, extreme sleepiness, difficulty waking, breathlessness at rest, cough, frothy or bloody spit, or blue or grey skin, lips, tongue or nails. On darker skin check palms and soles. Check response and breathing. If unresponsive and not breathing normally, start CPR now. Follow the dispatcher. With reduced response but normal breathing, keep the airway open and monitor breathing. Use the recovery position unless injury is suspected. With emergency signs, descend immediately if safe without interrupting care. Without emergency signs, rest at the same altitude. If symptoms worsen or do not improve after {wait} day, descend if you can.",
+        "ru": "На высоте срочно вызовите медицинскую помощь, если человеку очень плохо, он путается, теряет равновесие или координацию, видит или слышит то, чего нет, очень сонный или его трудно разбудить. Также вызывайте помощь при одышке в покое, кашле, пенистой или кровянистой мокроте, синюшной или серой коже, губах, языке или ногтях. На тёмной коже смотрите на ладони и подошвы. Проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, сразу начинайте СЛР. Следуйте указаниям диспетчера. Если человек реагирует слабо или не реагирует, но дышит нормально, держите дыхательные пути открытыми и следите за дыханием. Уложите на бок, если нет подозрения на травму. При опасных признаках сразу спускайтесь, если это безопасно и не прервёт помощь. Без опасных признаков отдыхайте на той же высоте. Если становится хуже или через {wait} день не стало лучше, спускайтесь, если можете."
       },
       "support": [
         {
@@ -106,18 +160,79 @@
         {
           "source": "nhsalt",
           "passage": "feel short of breath, even when resting"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "Urgent advice, get medical help immediately and go to a lower altitude straight away if possible"
+        },
+        {
+          "source": "scothelp",
+          "passage": "How to deal with an emergency, airway and breathing before assessing descent"
+        },
+        {
+          "source": "abls",
+          "passage": "Call, assess breathing and start CPR for an unresponsive person with abnormal breathing"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA, immediate call, breathing assessment and dispatcher assistance"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "What to do if you get altitude sickness, rest at the same altitude without further ascent"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position, reduced responsiveness with normal breathing and the exclusion for trauma"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction, airway priority"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "Important, descend if symptoms worsen or do not improve after one day"
         }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
       ]
     },
     {
       "text": {
-        "en": "With any of these signs, go down at once if you can do it safely, about {down} to {down-end} metres lower.",
-        "ru": "При любом из этих признаков сразу спускайтесь примерно на {down}–{down-end} метров ниже, если это можно сделать безопасно."
+        "en": "For severe altitude sickness, descend about {down} to {down-end} metres immediately if safe. Minimise exertion. If the person cannot walk or descent is unsafe, including due to injury, request urgent rescue. For suspected fluid in the lungs or swelling of the brain at altitude, a trained helper should give oxygen if available, especially if you cannot descend.",
+        "ru": "При тяжёлой горной болезни сразу спуститесь примерно на {down}–{down-end} метров, если это безопасно. Сведите нагрузку к минимуму. Если человек не может идти или спуск опасен, в том числе из-за травмы, срочно вызовите спасателей. При подозрении на высотный отёк лёгких или мозга обученный помощник должен дать кислород, если он есть, особенно если спуск невозможен."
       },
       "support": [
         {
           "source": "nhsalt",
           "passage": "Go to a lower altitude straight away"
+        },
+        {
+          "source": "cdchigh",
+          "passage": "High-altitude pulmonary edema, Treatment, urgent descent, minimal effort and oxygen if descent is not possible"
+        },
+        {
+          "source": "emergency",
+          "passage": "Moderate or severe injury and inability to get out safely"
+        },
+        {
+          "source": "scothelp",
+          "passage": "How to deal with an emergency, descent to safety"
+        },
+        {
+          "source": "cdchigh",
+          "passage": "Acute mountain sickness, Treatment, descent with minimal exertion"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Use of oxygen for acute difficulty breathing, trained providers"
+        },
+        {
+          "source": "cdchigh",
+          "passage": "High-altitude cerebral edema and high-altitude pulmonary edema, oxygen with descent and when descent is not feasible"
         }
       ]
     },
@@ -143,8 +258,8 @@
     },
     {
       "text": {
-        "en": "Tell the people with you that you feel ill. If there are no emergency signs, rest at the same altitude. Do not go higher until all signs are gone.",
-        "ru": "Скажите спутникам, что вам плохо. Если опасных признаков нет, отдыхайте на той же высоте. Не поднимайтесь выше, пока не пройдут все признаки."
+        "en": "Tell your companions you feel ill. Without emergency signs, rest at the same altitude. If symptoms worsen or do not improve after {wait} day, descend if you can. Do not climb higher until all symptoms are gone.",
+        "ru": "Скажите спутникам, что вам плохо. Если опасных признаков нет, отдыхайте на той же высоте. Если становится хуже или через {wait} день не стало лучше, спускайтесь, если можете. Не поднимайтесь выше, пока не пройдут все симптомы."
       },
       "support": [
         {
@@ -154,6 +269,10 @@
         {
           "source": "nhsalt",
           "passage": "rest at the same altitude until you feel better"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "Important, descend if symptoms worsen or do not improve after one day"
         }
       ]
     },

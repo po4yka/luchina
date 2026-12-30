@@ -1,5 +1,5 @@
 {
-  "content": "4e9ceaeb0d18ccc1",
+  "content": "be53268dde3535bb",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 4, both, 2 high: Float first until breathing is under control, or swim out first.",
-          "resolution": "No change. The two sources for rip currents, the US National Weather Service and HM Coastguard as recorded in the card, say to swim along the shore if you can and to float if you cannot reach the shore. Step 1 first says to stay calm and not to swim against the current, and step 4 gives floating. Float-first advice for cold water shock is in the card 'You are in cold water'. The HM Coastguard page could not be opened again in this pass (HTTP 403)."
+          "resolution": "Steps 1 and 3 now put floating and control of breathing first for a person in difficulty. RNLI limits attempts to swim to people who are able to do so."
         },
         {
           "text": "Step 4, both, 1 medium: The step does not say how to keep floating.",
@@ -135,6 +135,43 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8714bf3f14bcd078",
+      "findings": [
+        {
+          "text": "Step 1: The instruction to retain a board cannot be verified from the supplied extracts. The cited RNLI rip-current source has no available passage, and the other extracts do not address retaining a board.",
+          "resolution": "Verified the full RNLI rip currents page. Its first action for someone caught in a rip is to stay with the board when available. Kept this action and made the passage reference more specific."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0124cb8eb4857380",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "be53268dde3535bb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "be53268dde3535bb",
+      "findings": []
     }
   ],
   "decision": null

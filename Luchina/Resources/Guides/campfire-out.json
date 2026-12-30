@@ -14,7 +14,7 @@
       "url": "https://smokeybear.com/how-to-build-a-campfire",
       "region": "US",
       "published": "2026-11-13",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "smokeyout": {
@@ -32,7 +32,7 @@
       "url": "https://www.alberta.ca/campfire-safety",
       "region": "CA",
       "published": "2026-12-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "npsfire": {
@@ -41,7 +41,7 @@
       "url": "https://www.nps.gov/articles/campfires.htm",
       "region": "US",
       "published": "2017-04-17",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "npswild": {
@@ -50,8 +50,17 @@
       "url": "https://www.nps.gov/subjects/fire/wildland-fire-safety-for-park-visitors.htm",
       "region": "US",
       "published": "2025-07-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "US public domain"
+    },
+    "scotfire": {
+      "title": "How to report wildfires",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/outdoors/wildfires/how-to-report-wildfires/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -60,8 +69,8 @@
     "ru": "Как потушить костёр"
   },
   "scope": {
-    "en": "For a campfire outdoors that you can control. If the fire has spread to the plants around it, or embers fly out of it, call the emergency number at once.",
-    "ru": "Для костра на открытом воздухе, с которым вы справляетесь. Если огонь перекинулся на растения вокруг или из костра летят горящие угли, сразу звоните в экстренную службу."
+    "en": "Only for a campfire that you can control. If it spreads or throws out burning embers, move away and call the emergency number from safety.",
+    "ru": "Только для костра, с которым вы справляетесь. Если огонь распространяется или из костра летят горящие угли, отойдите и из безопасного места звоните в экстренную службу."
   },
   "terms": {
     "en": "put out extinguish campfire fire embers ashes water shovel leave camp",
@@ -70,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not leave or go to sleep while the fire still burns, smokes or feels hot. Embers can start a wildfire after you go. If possible, first let the wood burn down to ashes.",
-        "ru": "Не уходите и не ложитесь спать, пока костёр горит, дымит или остаётся горячим. После вашего ухода от углей может начаться лесной пожар. Если можно, сначала дайте дровам прогореть до золы."
+        "en": "If the fire spreads, move away and call the emergency number. If the fire is under control, do not leave or sleep while it burns, smokes or feels hot. Let the wood burn down to ash if you can.",
+        "ru": "Если огонь распространяется, отойдите и звоните в экстренную службу. Пока костёр под контролем, не уходите и не ложитесь спать, если он горит, дымит или остаётся горячим. По возможности дайте дровам прогореть до золы."
       },
       "support": [
         {
@@ -85,13 +94,17 @@
         {
           "source": "npsfire",
           "passage": "if your campfire is too hot to touch, don’t leave or go to sleep"
+        },
+        {
+          "source": "scotfire",
+          "passage": "Reporting a wildfire you see outdoors, safety first and alert the fire service"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not bury the fire, and do not use only dirt or sand if you have water: embers can stay hot below the ground and start a wildfire later. If you have no water, spread the coals, stir sand or dirt into them again and again, and do not leave while you feel heat. Do not rely on rain or snow to put it out.",
-        "ru": "Не закапывайте костёр и не засыпайте его только землёй или песком, если есть вода: под землёй угли могут долго тлеть, и позже может начаться лесной пожар. Если воды нет, разгребите угли, снова и снова перемешивайте их с песком или землёй и не уходите, пока чувствуете тепло. Не рассчитывайте, что костёр погасит дождь или снег."
+        "en": "Do not bury the fire or rely on rain or snow. Spread embers with a shovel only inside the pit. If water runs out, ask someone to get water or help. In an emergency, keep mixing loose soil or sand into the embers while it is safe. This is temporary. Do not leave on the strength of dry mixing alone.",
+        "ru": "Не закапывайте костёр и не полагайтесь на дождь или снег. Раздвигайте угли лопатой только внутри кострища. Если вода кончилась, попросите кого-нибудь принести воду или позвать помощь. В крайнем случае, пока это безопасно, непрерывно перемешивайте угли с рыхлой землёй или песком. Это временная мера. Нельзя просто перемешать угли с землёй или песком и уйти."
       },
       "support": [
         {
@@ -108,14 +121,14 @@
         },
         {
           "source": "npsfire",
-          "passage": "If you have no water"
+          "passage": "In a pinch, use sand and dirt. Spread the coals and stir continually."
         }
       ]
     },
     {
       "text": {
-        "en": "Have a lot of water and a shovel ready. Pour water on the fire until it stops hissing. Soak all the embers, not only the red ones.",
-        "ru": "Приготовьте много воды и лопату. Лейте воду на костёр, пока он не перестанет шипеть. Залейте все угли, а не только красные."
+        "en": "Pour plenty of water over all the embers, even the dark ones, until the hissing stops.",
+        "ru": "Обильно залейте водой все угли, даже потемневшие. Лейте воду, пока не прекратится шипение."
       },
       "support": [
         {
@@ -130,8 +143,8 @@
     },
     {
       "text": {
-        "en": "Stir the water into the embers and the soil with a shovel. Scrape the sticks and logs until no embers are left on them.",
-        "ru": "Лопатой перемешайте воду с углями и землёй. Соскребите с палок и поленьев все угли."
+        "en": "Use a shovel to mix the ash, soil and embers. Scrape any embers off sticks and logs.",
+        "ru": "Лопатой перемешайте золу, землю и угли. Соскребите угли с палок и поленьев."
       },
       "support": [
         {
@@ -146,8 +159,8 @@
     },
     {
       "text": {
-        "en": "Add more water and stir again. Repeat until you see no smoke or steam and everything is cool.",
-        "ru": "Снова налейте воды и перемешайте. Повторяйте, пока не исчезнут дым и пар и всё не остынет."
+        "en": "Add more water and keep stirring until there is no smoke or steam and the entire pit is cold.",
+        "ru": "Добавьте ещё воды и перемешивайте, пока не исчезнут дым и пар и всё кострище не остынет."
       },
       "support": [
         {
@@ -157,13 +170,17 @@
         {
           "source": "smokeyout",
           "passage": "Step 07 Drown, Stir, Drown, Feel"
+        },
+        {
+          "source": "npsfire",
+          "passage": "Stir sand or dirt continually if water is unavailable"
         }
       ]
     },
     {
       "text": {
-        "en": "Hold the back of your hand above the ashes, but do not touch them. If you feel heat, pour water and stir again. Leave only when you feel no heat.",
-        "ru": "Подержите тыльную сторону ладони над золой, не прикасаясь к ней. Если чувствуете тепло, снова залейте и перемешайте. Уходите, только когда тепла совсем нет."
+        "en": "Hold the back of your hand above the ashes without touching them. If you feel heat, add water and stir again. Leave only after soaking and stirring the entire pit until cold. If you cannot put it out safely, move away and call for help.",
+        "ru": "Подержите тыльную сторону ладони над золой, не касаясь её. Если чувствуете тепло, снова добавьте воды и перемешайте. Уходите лишь после того, как зальёте и перемешаете всё кострище до полного остывания. Если потушить его безопасно не получается, отойдите и вызовите помощь."
       },
       "support": [
         {
@@ -173,31 +190,42 @@
         {
           "source": "abfire",
           "passage": "Extinguish your campfire"
+        },
+        {
+          "source": "npsfire",
+          "passage": "In a pinch, use sand and dirt"
+        },
+        {
+          "source": "scotfire",
+          "passage": "Reporting a wildfire you see outdoors"
         }
       ]
     },
     {
       "text": {
-        "en": "If the fire spreads or gets out of control, or embers fly out of the fire, get everyone away from it and call the emergency number at once. Do not stay to fight it. If there is no signal, go away from the fire and report it as soon as you can, for example to a park ranger or the campground host.",
-        "ru": "Если огонь распространяется, выходит из-под контроля или из костра летят горящие угли, уведите всех подальше и сразу звоните в экстренную службу. Не оставайтесь, чтобы тушить его. Если связи нет, уходите от огня и сообщите о нём, как только сможете, например смотрителю парка или работнику кемпинга."
+        "en": "If the fire spreads, escapes your control or throws out burning embers, move everyone away from fire, smoke and vegetation. Call the emergency number at once from safety. Leave wildfires to firefighters. If there is no signal, report the fire as soon as you can to a ranger or campsite staff.",
+        "ru": "Если огонь распространяется, выходит из-под контроля или из костра летят горящие угли, уведите всех подальше от огня, дыма и растительности. Из безопасного места сразу звоните в экстренную службу. Тушение природного пожара оставьте пожарным. Если связи нет, при первой возможности сообщите о пожаре сотруднику парка или кемпинга."
       },
       "support": [
         {
           "source": "smokeyout",
-          "passage": "Step 02 What You’ll Need"
+          "passage": "If embers blow out of the fire pit"
         },
         {
           "source": "npsfire",
           "passage": "If your fire gets out of control"
         },
         {
-          "source": "npswild",
-          "passage": "try to put out a fire by yourself"
+          "source": "scotfire",
+          "passage": "Reporting a wildfire you see outdoors, move away and do not fight the fire"
         },
         {
-          "source": "npsfire",
-          "passage": "If there is no cell service, contact the nearest park ranger or campground host to report the fire"
+          "source": "npswild",
+          "passage": "Reporting a fire without cell service"
         }
+      ],
+      "links": [
+        "wildfire-outdoors"
       ]
     }
   ]

@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "id": "separated-hiker",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "person.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nz": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Someone is missing on the trail",
+    "ru": "Участник группы пропал на маршруте"
+  },
+  "scope": {
+    "en": "For the group on the trail. If you are lost, use the card “Lost outdoors”.",
+    "ru": "Для группы на маршруте. Если потерялись вы, откройте карточку «Заблудились на природе»."
+  },
+  "terms": {
+    "en": "missing hiker separated group overdue companion trail walk",
+    "ru": "пропал турист отстал участник группы спутник пропала поход разделились тропа"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop and gather the group. Do not split up or search off the trail. In danger, call for help immediately. Otherwise, if safe, retrace the trail together to where you last saw the person. If they are not there or you cannot return safely, call for help immediately. Do not wait to report them missing. Give your location, phone number and the place and time of the last sighting.",
+        "ru": "Остановитесь и соберите группу. Не разделяйтесь и не сходите с тропы на поиски. При опасности сразу вызывайте помощь. Иначе, если путь безопасен, вернитесь вместе по тропе туда, где в последний раз видели человека. Если человека там нет или возвращаться опасно, сразу вызывайте помощь. Не откладывайте сообщение о пропаже. Назовите своё место, телефон, где и когда в последний раз видели пропавшего."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "If someone in your group becomes lost"
+        },
+        {
+          "source": "nz",
+          "passage": "What You Need to Tell Them"
+        },
+        {
+          "source": "nz",
+          "passage": "What is an Emergency Situation? Missing group member"
+        }
+      ],
+      "links": [
+        "wilderness-no-signal",
+        "lost-outdoors"
+      ]
+    },
+    {
+      "text": {
+        "en": "Mark the last sighting on the map. During the call, say what the person was doing. Describe their appearance, clothing, equipment and health problems. Report the route, meeting point, local weather and your supplies.",
+        "ru": "Отметьте на карте место, где человека видели в последний раз. Во время звонка сообщите, чем занимался человек. Опишите внешность, одежду, снаряжение и проблемы со здоровьем. Назовите маршрут, место встречи, погоду и какие у вас запасы."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Go to the last known place"
+        },
+        {
+          "source": "plan",
+          "passage": "If someone in your group becomes lost, Call"
+        },
+        {
+          "source": "nz",
+          "passage": "What You Need to Tell Them"
+        }
+      ],
+      "links": [
+        "report-coordinates"
+      ]
+    },
+    {
+      "text": {
+        "en": "After the call, stay where you are unless there is immediate danger or rescuers direct you to move. Tell them if you move.",
+        "ru": "После вызова оставайтесь на месте, если нет непосредственной угрозы или указания спасателей идти дальше. Сообщайте им о перемещениях."
+      },
+      "support": [
+        {
+          "source": "nz",
+          "passage": "What to Do While You Wait"
+        },
+        {
+          "source": "plan",
+          "passage": "Await rescue"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot call, use the card “No mobile signal on the trail”. If you have no other way to raise the alarm and know a safe route to a staffed ranger station, go together for help.",
+        "ru": "Если не дозвонились, откройте карточку «Нет мобильной связи в походе». Если иначе вызвать помощь нельзя и вы знаете безопасный путь к посту с сотрудниками парка, идите за помощью вместе."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Go to a Ranger Station"
+        },
+        {
+          "source": "nz",
+          "passage": "No Communications?"
+        }
+      ],
+      "links": [
+        "wilderness-no-signal"
+      ]
+    }
+  ]
+}

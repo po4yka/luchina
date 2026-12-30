@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "id": "exposed-heat",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "sun.max.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "npsheat": {
+      "title": "Beat the Heat: Prevent Heat-Related Illnesses",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/heat-illness.htm",
+      "region": "US",
+      "published": "2023-06-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcheat": {
+      "title": "Heat-related Illnesses",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+      "region": "US",
+      "published": "2026-03-03",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "acs": {
+      "title": "Emergency Shelters",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency-shelters",
+      "region": "NZ",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwsheatill": {
+      "title": "Heat Cramps, Exhaustion, Stroke",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/heat-illness",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "prolonged": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "nwsheatill",
+      "quote": "symptoms worsen or last longer than 1 hour"
+    }
+  },
+  "title": {
+    "en": "Heat in open country",
+    "ru": "Жара на открытой местности"
+  },
+  "scope": {
+    "en": "For walking in the heat where there is little or no shade.",
+    "ru": "Если вы идёте по жаре, а тени мало или совсем нет."
+  },
+  "terms": {
+    "en": "sun heat shade desert hiking hot day overheating heat exhaustion shelter tarp thirsty",
+    "ru": "солнцепёк солнце жара тень степь пустыня поход перегрев тепловое истощение тент жажда"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop. Very high body temperature, hot skin, confusion, slurred speech, a seizure or loss of consciousness in heat can mean heatstroke even if the person is sweating. Call the emergency number immediately, start cooling now and give nothing to drink. Move to shade without delaying help. Remove excess layers. Use a tarp for shade if needed without delaying help.",
+        "ru": "Остановитесь. Очень высокая температура тела, горячая кожа, спутанность сознания, невнятная речь, судорожный приступ или потеря сознания на жаре могут означать тепловой удар, даже если человек потеет. Сразу вызовите экстренную службу, начните охлаждение и не давайте пить. Перейдите в тень, не задерживая помощь. Снимите лишнюю одежду. Если нужно, натяните тент для тени, не задерживая помощь."
+      },
+      "support": [
+        {
+          "source": "npsheat",
+          "passage": "During Your Activity, rest in shade"
+        },
+        {
+          "source": "cdcheat",
+          "passage": "Heat exhaustion, first aid"
+        },
+        {
+          "source": "acs",
+          "passage": "Tarps and flys, sun protection"
+        },
+        {
+          "source": "cdcheat",
+          "passage": "Heat stroke, symptoms and first aid"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat Stroke, first aid and no fluids"
+        }
+      ],
+      "links": [
+        "heatstroke"
+      ]
+    },
+    {
+      "text": {
+        "en": "For suspected heatstroke, call immediately. Cool at once with cool wet cloths or wet the skin. Stay with the person. Give nothing to drink, even if they are sweating. Use the card “Heatstroke”.",
+        "ru": "При подозрении на тепловой удар сразу звоните в экстренную службу. Немедленно приложите прохладную влажную ткань или смочите кожу. Оставайтесь рядом. Не давайте пить, даже если человек потеет. Откройте карточку «Тепловой удар»."
+      },
+      "support": [
+        {
+          "source": "cdcheat",
+          "passage": "Heat stroke, symptoms and first aid"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat Stroke, first aid and no fluids"
+        }
+      ],
+      "links": [
+        "heatstroke"
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if heatstroke is not suspected, for headache, dizziness, weakness, heavy sweating or nausea, stop and cool down. Stay with the person and get medical assessment. Get medical help immediately for vomiting, worsening symptoms or symptoms lasting more than {prolonged} hour. If care is unavailable, call the emergency number. Offer sips of cool water only if fully alert and able to swallow.",
+        "ru": "Только если нет подозрения на тепловой удар, при головной боли, головокружении, слабости, сильном потоотделении или тошноте остановитесь и охладитесь. Оставайтесь рядом. Нужен медицинский осмотр. При рвоте, ухудшении или если симптомы сохраняются дольше {prolonged} часа, помощь нужна немедленно. Если врач недоступен, вызовите экстренную службу. Давайте прохладную воду маленькими глотками только при ясном сознании и способности глотать."
+      },
+      "support": [
+        {
+          "source": "nwsheatill",
+          "passage": "Heat Exhaustion, symptoms and first aid"
+        },
+        {
+          "source": "cdcheat",
+          "passage": "Heat exhaustion, first aid"
+        },
+        {
+          "source": "npsheat",
+          "passage": "What to do when experiencing a Heat-Related Illness"
+        }
+      ],
+      "links": [
+        "heat-exhaustion"
+      ]
+    },
+    {
+      "text": {
+        "en": "If everyone is well, schedule the walk for the cooler hours. Rest often in shade. Wear light, loose clothes, a hat and sunglasses. Use sunscreen.",
+        "ru": "Если все чувствуют себя хорошо, перенесите переход на прохладное время суток. Чаще отдыхайте в тени. Наденьте лёгкую свободную одежду светлого цвета, головной убор и тёмные очки. Нанесите солнцезащитный крем."
+      },
+      "support": [
+        {
+          "source": "npsheat",
+          "passage": "Pack for the Heat and During Your Activity"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For prevention in healthy hikers only. Bring enough water for the route. Drink regularly before you feel thirsty and eat salty snacks. If you run out, use the card “Out of drinking water”.",
+        "ru": "Только для профилактики у здоровых людей. Берите воду на весь маршрут. Регулярно пейте, не дожидаясь жажды. Перекусывайте солёными продуктами. Если запас иссяк, откройте карточку «Закончилась питьевая вода»."
+      },
+      "support": [
+        {
+          "source": "npsheat",
+          "passage": "Plan for your water needs, drink plenty of water and eat salty snacks"
+        }
+      ],
+      "links": [
+        "out-of-water"
+      ]
+    }
+  ]
+}
