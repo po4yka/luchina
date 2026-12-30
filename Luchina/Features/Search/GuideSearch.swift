@@ -54,6 +54,20 @@ struct GuideSearch: Sendable {
             .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
+    /// A complete phrase can describe an assault without any of the words in the title.
+    /// Do not use partial matches here. Additional words can describe a different emergency.
+    private static let violencePhrases: [String: String] = {
+        var result = [String: String]()
+        for language in GuidePhrases.bundled.values {
+            for (id, examples) in language where GuideTopics.membership[id]?.contains(.violence) == true {
+                for example in examples { result[key(example.text)] = id }
+            }
+        }
+        return result
+    }()
+
+    static func violenceGuide(_ text: String) -> String? { violencePhrases[key(text)] }
+
     private func exactGuide(_ id: String) -> Guide? {
         guides[hidden.contains(id) ? SearchTerms.call : id]
     }
@@ -138,7 +152,7 @@ struct GuideSearch: Sendable {
         let calls = SearchTerms.urgent.filter { !shown.contains($0.id) }.map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0.id, languages, \.names), terms: terms($0), text: "", urgent: true, general: false)
         }
-        // A report of imminent suicide or birth still needs the emergency call first.
+        // Childbirth has no guide. Without an entry of its own, a guide with a similar word would be first.
         let subjects = SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") }.sorted().map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), text: "", urgent: true, general: false)
         }
@@ -215,7 +229,12 @@ struct GuideSearch: Sendable {
 
     func find(_ text: String) -> [Guide] {
         if let id = priority(text) { return [exactGuide(id)].compactMap(\.self) }
-        let found = index.search(query: text)
+        var found = index.search(query: text)
+        if let id = Self.violenceGuide(text) {
+            // Never replace a hidden card with an unrelated emergency such as CPR.
+            guard guides[id] != nil else { return [guides[SearchTerms.call]].compactMap { $0 } }
+            found.insert(id, at: 0)
+        }
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
         var shown = Set<String>()

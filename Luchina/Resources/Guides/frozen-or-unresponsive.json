@@ -1,0 +1,204 @@
+{
+  "format": 1,
+  "id": "frozen-or-unresponsive",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "person.crop.circle.badge.exclamationmark",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bls": {
+      "title": "Adult basic life support Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "first": {
+      "title": "First Aid Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "breath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pfa": {
+      "title": "Psychological first aid: Guide for field workers",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/9789241548205",
+      "region": "001",
+      "published": "2011-10-02",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "depth-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "bls",
+      "quote": "at least 5 cm"
+    },
+    "depth-max": {
+      "amount": 6,
+      "unit": "cm",
+      "source": "bls",
+      "quote": "not more than 6 cm"
+    },
+    "rate-min": {
+      "amount": 100,
+      "unit": "per-minute",
+      "source": "bls",
+      "quote": "rate of 100"
+    },
+    "rate-max": {
+      "amount": 120,
+      "unit": "per-minute",
+      "source": "bls",
+      "quote": "120 min-1"
+    }
+  },
+  "title": {
+    "en": "An adult freezes or stops responding",
+    "ru": "Взрослый замер или не реагирует"
+  },
+  "scope": {
+    "en": "For an adult after a frightening event. Do not assume the cause is stress.",
+    "ru": "Для взрослого после страшного события. Не считайте, что причина обязательно в стрессе."
+  },
+  "terms": {
+    "en": "froze frozen after fright blank stare unresponsive shock",
+    "ru": "оцепенел замер ступор не реагирует после испуга"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Approach only if safe. Severe trouble breathing, severe bleeding, little or no response, or sudden confusion? Call the emergency service now on speaker. Alone without a phone or signal? Go to the next step now. Check breathing as you call. If unresponsive and breathing is absent, abnormal or doubtful, start CPR now. Gasping, panting, slow or laboured breathing is abnormal.",
+        "ru": "Подойдите, только если безопасно. Очень трудно дышать, сильное кровотечение, слабая реакция, нет реакции или внезапная спутанность сознания? Сразу звоните в экстренную службу по громкой связи. Одни без телефона или связи? Сразу перейдите к следующему шагу. При вызове проверьте дыхание. Если реакции нет, а дыхание отсутствует, ненормальное или вызывает сомнения, сразу начните реанимацию. Судорожные вдохи, частое поверхностное, медленное или затруднённое дыхание ненормальны."
+      },
+      "support": [
+        {
+          "source": "first",
+          "passage": "Expectations of a first aid provider and initial assessment"
+        },
+        {
+          "source": "bls",
+          "passage": "3 steps to save a life"
+        },
+        {
+          "source": "bls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "bls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required, adults"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only for the emergency signs in the previous step if you cannot call. Shout for help. Ask a bystander to call, leaving to find a phone or signal if needed. Check breathing yourself. Gasping, panting, slow or laboured breathing is abnormal. Only if alone without a phone or signal and nobody is likely to come, go to call quickly, return and check response and breathing again. If you can stay or have returned, start CPR immediately if there is no response and breathing is absent, abnormal or doubtful.",
+        "ru": "Только при опасных признаках из предыдущего шага, если не удаётся позвонить. Зовите на помощь. Попросите кого-нибудь позвонить и при необходимости отойти туда, где есть телефон или связь. Сами проверьте дыхание. Судорожные вдохи, частое поверхностное, медленное или затруднённое дыхание ненормальны. Только если вы одни без телефона или связи и вряд ли кто-то придёт, быстро отойдите для вызова, вернитесь и снова проверьте реакцию и дыхание. Если можете остаться или уже вернулись, а человек не реагирует и нормального дыхания нет или вы в нём сомневаетесь, сразу начните реанимацию."
+      },
+      "support": [
+        {
+          "source": "bls",
+          "passage": "Alerting the ambulance service"
+        },
+        {
+          "source": "bls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "bls",
+          "passage": "Key points, call by a bystander"
+        },
+        {
+          "source": "first",
+          "passage": "Expectations of a first aid provider"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response and breathing absent, abnormal or doubtful? Start CPR now. Press the centre of the chest down {depth-min}–{depth-max} cm at {rate-min}–{rate-max} compressions per minute. Let the chest rise fully each time. Minimise pauses. If not trained in rescue breaths, give continuous compressions. Follow the dispatcher. See the card “CPR for an adult”.",
+        "ru": "Нет реакции, а дыхания нет, оно ненормальное или вызывает сомнения? Сразу начните реанимацию. Нажимайте на центр груди на глубину {depth-min}–{depth-max} см с частотой {rate-min}–{rate-max} нажатий в минуту. Каждый раз давайте груди полностью расправиться. Сведите паузы к минимуму. Если не умеете делать искусственное дыхание, нажимайте непрерывно. Следуйте указаниям диспетчера. См. карточку «СЛР взрослому»."
+      },
+      "support": [
+        {
+          "source": "bls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "bls",
+          "passage": "High-quality chest compressions and Role of ambulance service call handlers"
+        },
+        {
+          "source": "bls",
+          "passage": "Rescue breaths"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During CPR, use an automated defibrillator as soon as one is available. Follow its instructions.",
+        "ru": "При реанимации используйте автоматический дефибриллятор, как только он станет доступен. Следуйте его указаниям."
+      },
+      "support": [
+        {
+          "source": "bls",
+          "passage": "3 steps to save a life"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Little or no response but clearly normal breathing? Place them on their side unless you suspect injury. Keep checking breathing and response. No response and breathing absent, abnormal or doubtful? Start CPR now. Only for normal breathing, see the card “Unconscious but breathing”.",
+        "ru": "Реакция слабая или её нет, но дыхание явно нормальное? Поверните человека на бок, если нет подозрения на травму. Следите за дыханием и реакцией. Нет реакции, а дыхание отсутствует, ненормальное или вызывает сомнения? Сразу начните реанимацию. Только при нормальном дыхании см. карточку «Без сознания, но дышит»."
+      },
+      "support": [
+        {
+          "source": "first",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "bls",
+          "passage": "Recognising cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If they are alert but distressed, speak calmly, stay near and ask what they need. Do not press them to talk.",
+        "ru": "Если человек в ясном сознании и потрясён, говорите спокойно, будьте рядом и спросите, что нужно. Не настаивайте на разговоре."
+      },
+      "support": [
+        {
+          "source": "pfa",
+          "passage": "3.3 Listen"
+        },
+        {
+          "source": "pfa",
+          "passage": "3.1 Good communication"
+        }
+      ]
+    }
+  ]
+}

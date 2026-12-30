@@ -1,0 +1,108 @@
+{
+  "content": "ee72dd7d12b1d978",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "92ab795a8e471359",
+      "findings": [
+        {
+          "text": "Title, the Russian wording limits the guide to a loved one who explicitly says they want to die, whereas the English title and WHO warning signs also cover other people and indirect or nonverbal signs.",
+          "resolution": "Both titles now cover possible suicidal thoughts in any person, including indirect signs."
+        },
+        {
+          "text": "Steps 2–4, both languages postpone choosing a quiet place and listening without judgment until after questioning about suicide and a plan, whereas WHO recommends establishing a suitable setting first and NIMH places listening before asking about the plan.",
+          "resolution": "After immediate safety, the helper finds a quiet place and listens before asking about a plan. See WHO and NIMH."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "383b3134e0e77b9f",
+      "findings": [
+        {
+          "text": "Step 5 in both languages omits dangerous places when advising how to reduce access to means of suicide, although NIMH’s HELP KEEP THEM SAFE explicitly covers both lethal items and places.",
+          "resolution": "Step 5 includes dangerous places and items, as in NIMH Help keep them safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium (High)",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "383b3134e0e77b9f",
+      "findings": [
+        {
+          "text": "Step 6 omits connecting the person with a crisis or suicide helpline alongside a doctor or mental health professional, although both NIMH HELP THEM CONNECT and WHO who list crisis lines as a core support option.",
+          "resolution": "Step 6 includes a crisis line as an option, as in WHO and NIMH."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5031ea13938188ff",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU) advises helping the person avoid dangerous items and places but omits actively reducing access to them, especially at home, as recommended by NIMH HELP KEEP THEM SAFE and WHO What you can do.",
+          "resolution": "Step 5 now explicitly includes reducing access to dangerous items and places, as in NIMH and WHO."
+        },
+        {
+          "text": "Step 6 (EN/RU) does not distinguish an urgent mental health crisis without immediate danger from routine follow-up, although NHS Urgent advice recommends urgent professional assessment in a crisis.",
+          "resolution": "Step 6 now includes urgent assessment by a doctor in a crisis, as in NHS Urgent advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ccc24d0a42077f99",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cce65d09c55b0151",
+      "findings": [
+        {
+          "text": "Steps 1–5 (EN/RU) defer inability to keep the person safe until after several conversation screens, although NHS urgent, “Immediate action required”, identifies it as an independent reason to seek emergency help immediately.",
+          "resolution": "Step 1 now includes inability to keep someone safe independently of immediate harm, as in NHS Immediate action required."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee72dd7d12b1d978",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU) advises only limiting access at home, whereas WHO’s “What you can do” requires ensuring that a person who lives with you has no access to means of self-harm at home.",
+          "resolution": "NIMH Help keep them safe advises reducing access. The stricter WHO advice applies to a person who lives with the reader. This guide also covers helpers outside the household. It retains the NIMH action for all helpers, including at home, and an immediate call if they cannot keep the person safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-haiku-5.5",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ee72dd7d12b1d978",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
