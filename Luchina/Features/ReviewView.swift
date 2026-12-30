@@ -8,7 +8,7 @@ enum InventoryReminders {
     static let refillID = "inventory.refill"
     static let storageID = "inventory.storage"
 
-    @concurrent static func endOutage() async {
+    static func endOutage() {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [storageID])
     }
 
