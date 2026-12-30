@@ -1,0 +1,160 @@
+{
+  "format": 2,
+  "id": "wildfire-preparation",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "tree.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "plan": {
+      "title": "Wildfire Safety",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/wildfire.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cal": {
+      "title": "Go Evacuation Guide",
+      "publisher": "California Department of Forestry and Fire Protection (CAL FIRE)",
+      "url": "https://www.readyforwildfire.org/prepare-for-wildfire/go-evacuation-guide/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "smoke": {
+      "title": "Safety Guidelines: Wildfires and Wildfire Smoke",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "zones": {
+      "title": "FireSmart Residential Development Guide",
+      "publisher": "FireSmart Canada",
+      "url": "https://firesmartcanada.ca/wp-content/uploads/2025/06/Residential-Development-Guide.pdf#page=15",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "lawn": {
+      "title": "FireSmart Begins at Home Guide with Self-Assessment",
+      "publisher": "FireSmart Canada",
+      "url": "https://firesmartcanada.ca/wp-content/uploads/2023/07/Begins-at-Home-Guide-With-Self-Assessment-WEB.pdf",
+      "region": "CA",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "inner": {
+      "amount": 1.5,
+      "unit": "metre",
+      "source": "zones",
+      "quote": "Immediate Zone (0 - 1.5 metres)"
+    },
+    "zone": {
+      "amount": 10,
+      "unit": "metre",
+      "source": "zones",
+      "quote": "Intermediate Zone (1.5 - 10 metres)"
+    },
+    "kit": {
+      "amount": 3,
+      "unit": "day",
+      "source": "plan",
+      "quote": "Go-Kit: 3 days of supplies that you can easily carry with you"
+    },
+    "grass": {
+      "amount": 10,
+      "unit": "cm",
+      "source": "lawn",
+      "quote": "Is the lawn cut to a length of 10 cm or less?"
+    }
+  },
+  "title": {
+    "en": "Prepare your home for wildfire",
+    "ru": "Подготовка дома к природному пожару"
+  },
+  "scope": {
+    "en": "Prepare before fire season. Check local requirements for your property.",
+    "ru": "Для подготовки до пожароопасного сезона. Уточните местные требования для участка."
+  },
+  "terms": {
+    "en": "wildfire plan forest grass fire season prevention yard prepare clear lot vegetation dry leaves firewood hose escape route drill pets",
+    "ru": "подготовка сезон лесных пожаров природный пожар степь профилактика участок дача сухая трава дрова шланг пути эвакуации учения животные"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Before fire season, choose different routes and a meeting place. Practise with your household and pets. Find shelters that take pets. Prepare carriers, pet food and water. Pack food and water for {kit} days, medicines, first aid supplies and important papers. Keep a separate medicine reserve in a childproof container.",
+        "ru": "До пожароопасного сезона выберите разные пути выезда и место встречи. Пройдите или проедьте маршруты с семьёй и животными. Узнайте, куда принимают с животными. Подготовьте переноски, воду и корм. Соберите в дорогу еду и воду на {kit} дня, лекарства, аптечку и важные документы. Отдельный запас лекарств храните в упаковке с защитой от детей."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Be ready to evacuate quickly and Gather Emergency Supplies"
+        },
+        {
+          "source": "cal",
+          "passage": "Evacuation steps, meeting place, emergency kit and pets"
+        },
+        {
+          "source": "smoke",
+          "passage": "Protect pets and other animals and Evacuate safely"
+        }
+      ],
+      "links": [
+        "go-bag",
+        "wildfire-near-home"
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow local rules. In the Canadian FireSmart example, use noncombustible surfaces within {inner} m of the building and all attachments. Keep flammable plants out. From {inner} to {zone} m, space fire-resistant plants apart. Remove wood debris and bark mulch. Water grass and keep it at {grass} cm or less. Keep firewood, propane tanks, sheds and outbuildings at least {zone} m away. Keep building materials, debris, trailers and motorhomes outside this zone. Have a garden hose ready.",
+        "ru": "Следуйте местным правилам. В канадском примере FireSmart в пределах {inner} м от здания и всех пристроек оставляют негорючее покрытие без горючей растительности. От {inner} до {zone} м высаживают малогорючие растения с промежутками. Убирают древесный мусор и мульчу из коры. Траву поливают и стригут до высоты не более {grass} см. Дрова, баллоны с пропаном, сараи и другие хозпостройки размещают не ближе {zone} м от дома. Стройматериалы, мусор, прицепы и автодома оставляют за пределами этой зоны. Подготовьте садовый шланг."
+      },
+      "support": [
+        {
+          "source": "zones",
+          "passage": "Immediate Zone and Intermediate Zone, page 13"
+        },
+        {
+          "source": "cal",
+          "passage": "Outside the house, garden hoses"
+        },
+        {
+          "source": "lawn",
+          "passage": "Intermediate zone, lawn height self-assessment"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Sign up for local emergency alerts. Track the weather and nearby fires. Have a battery radio and a way to charge your phone. Learn where to go if you must evacuate. Plan how to power medical devices during an outage.",
+        "ru": "Подпишитесь на местные экстренные оповещения. Следите за погодой и пожарами поблизости. Подготовьте радиоприёмник на батарейках и способ зарядить телефон. Узнайте, куда ехать при эвакуации. Продумайте, как обеспечить питание медицинских приборов при отключении электричества."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Plan to Stay Connected and Learn Emergency Skills"
+        },
+        {
+          "source": "cal",
+          "passage": "Pre-evacuation steps and What to do if the power goes out"
+        }
+      ],
+      "links": [
+        "medical-devices-without-power"
+      ]
+    }
+  ]
+}

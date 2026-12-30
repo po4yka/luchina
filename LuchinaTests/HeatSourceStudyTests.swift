@@ -272,17 +272,22 @@ import Testing
         }
     }
 
-    @Test func theClothingStaysOnAndResidualDustRemainsAfterWetting() {
+    @Test func theDampClothReachesOnlyAThinLayerOfAshOnTheSurface() throws {
+        var remaining = 24
         for frame in 0 ... 32 {
             let parts = VisualScene.wetRubble.drawing(at: Float(frame) / 32).parts.filter(\.visible)
             #expect(parts.filter { $0.tint == .rubber }.count == 2)
             #expect(parts.filter { $0.tint == .gold }.count == 4)
             #expect(parts.contains { $0.tint == .porcelain && $0.center.y > 1.8 })
-            if frame < 15 { #expect(!parts.contains { $0.tint == .water }) }
-            if frame == 32 {
-                #expect(parts.filter { $0.tint == .water }.count == 8)
-                #expect(parts.contains { $0.tint == .silver && $0.center.x > 0 && $0.size.x > 0.1 })
-            }
+            #expect(parts.contains { $0.tint == .glass && $0.center.y > 2 })
+            #expect(!parts.contains { $0.tint == .water })
+            let cloth = try #require(parts.first { $0.size == [0.319, 0.076, 0.879] })
+            let ash = parts.filter { $0.tint == .grayHair }
+            #expect(ash.count <= remaining)
+            #expect(ash.allSatisfy { $0.center.y == 0.394 && $0.size.y == 0.008 && $0.center.x > cloth.center.x })
+            if frame < 15 { #expect(ash.count == 24) }
+            remaining = ash.count
         }
+        #expect(remaining == 0)
     }
 }
