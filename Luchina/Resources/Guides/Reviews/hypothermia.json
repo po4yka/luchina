@@ -1,5 +1,5 @@
 {
-  "content": "2c0b975f02c8fe93",
+  "content": "f0878d096a55f0ba",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -384,6 +384,166 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "2c0b975f02c8fe93",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2c0b975f02c8fe93",
+      "findings": [
+        {
+          "text": "Step 2 (EN+RU), missing critical instruction: untrained rescuers are told to \"keep compressing\" but get no hand position, depth or rate, so CPR may be ineffective if no dispatcher can be reached; evidence, abls \"High-quality chest compressions\": \"lower half of the sternum\", \"at least 5 cm, but not more than 6 cm\", \"100–120 min -1\".",
+          "resolution": "Added the position, rate, depth and recoil for each age and direct links to the compression steps in both CPR guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "436c85b7020bdb61",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "436c85b7020bdb61",
+      "findings": [
+        {
+          "text": "Step 2: Limit initial paediatric rescue breaths to five attempts even if the chest fails to rise, as NHS step 5c requires, to prevent delayed compressions.",
+          "resolution": "Set a maximum of five attempts and start compressions even if the chest does not rise, unless there are signs of life."
+        },
+        {
+          "text": "Step 2: Specify front-and-back placement of adult AED pads for infants and children under 25 kg to prevent pad contact and electrical arcing, as RCUK PBLS specifies.",
+          "resolution": "Added the child mode threshold and the position of adult pads on a small child."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ec5228c38369b1b4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ec5228c38369b1b4",
+      "findings": [
+        {
+          "text": "Step 2: If a child's chest does not rise, correct the airway between attempts to avoid ineffective ventilation, as RCUK directs: “Reposition the head or adjust the airway opening method.”",
+          "resolution": "Reopen the airway before the next attempt if the chest does not rise. Keep the original limit. Split the breathing, compression and AED instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "75529584c5998b30",
+      "findings": [
+        {
+          "text": "Step 2: Missing critical instruction (EN and RU): neither step 2 nor step 3 says to turn an unresponsive person onto their back before the airway check and CPR, so someone found curled up or face down may get ineffective compressions if the optional links are not installed; evidence: NHS 3b \"Carefully turn the child on their back\", cpr-adult step 4 \"Put the person on their back\".",
+          "resolution": "Added the supine position for airway care and compressions, with an aligned turn for possible spinal injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "75529584c5998b30",
+      "findings": [
+        {
+          "text": "Step 2: Redirect the warming shortcut to step 6, as step 5 only lists infant symptoms and NHS advises shelter as quickly as possible.",
+          "resolution": "The shortcut now opens the shelter step."
+        },
+        {
+          "text": "Step 2: Explain how to give effective rescue breaths, as RCUK specifies blowing into the child's mouth or infant's mouth and nose for about one second until the chest rises.",
+          "resolution": "Added airway, seal and chest rise instructions with the duration of a breath."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dd8a8577ef216f7d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dd8a8577ef216f7d",
+      "findings": [
+        {
+          "text": "Step 2: Check for airflow as well as chest movement to avoid missing airway obstruction, as RCUK states, “If the chest is moving but there is no airflow, the airway is not open.”",
+          "resolution": "Added chest movement and airflow checks."
+        },
+        {
+          "text": "Step 3: Add CPR continuation and stopping criteria here because rescuers without an AED may miss step 4 and stop prematurely, contrary to RCUK cardiac arrest guidance.",
+          "resolution": "Added the stopping conditions on the compression step."
+        },
+        {
+          "text": "Step 4: Tell a second rescuer to continue CPR during pad placement to prevent prolonged interruptions, as RCUK states, “If more than one rescuer is present, continue CPR while the pads are being attached.”",
+          "resolution": "Keep compressing while another person applies pads. Stop for analysis and shock."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0c64f7b2d45391a4",
+      "findings": [
+        {
+          "text": "Step 3 (EN+RU): No hand technique is given for adults or children over 1 year (only the infant two-thumb method), so without the optional linked cards a lay rescuer may press with fingers or thumbs and give ineffective compressions; evidence: RCUK adult BLS \"Place the heel of one hand on the lower half of the sternum… Place the heel of your other hand on top of the first hand\" and RCUK PBLS \"Use the one-hand or two-hand technique in children older than 1 year\".",
+          "resolution": "Added hand placement for adults and children to the compression step."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0c64f7b2d45391a4",
+      "findings": [
+        {
+          "text": "Step 2: Identify slow or laboured breathing independently as abnormal to prevent delayed CPR, as RCUK specifies “slow or laboured breathing”.",
+          "resolution": "The breathing check now identifies each abnormal pattern independently in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f0878d096a55f0ba",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f0878d096a55f0ba",
       "findings": []
     }
   ],

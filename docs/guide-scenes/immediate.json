@@ -163,7 +163,7 @@
   },
   "cpr-adult": {
     "version": 2,
-    "content": "bdb9afeeb4bcf8b1",
+    "content": "fc3afcc6bf15e6dd",
     "steps": [
       ["pair", "The helper kneels beside the adult, touches both shoulders and watches for a reply.", "Pause at the touch and find both hands on the shoulders. The adult does not move by themselves."],
       ["pair", "The helper calls, turns on the speaker, puts the phone down and checks the breathing.", "Find the phone beside the head while both hands of the helper hold the head."],
@@ -374,10 +374,12 @@
   },
   "hypothermia": {
     "version": 1,
-    "content": "d4b78cfeea710722",
+    "content": "f0878d096a55f0ba",
     "steps": [
       ["body", "The cold exposure view isolates the listed signs, including persistent shivering and drowsiness. Any single sign or lack of response reveals the emergency call.", "Compare drowsiness alone with persistent shivering and lack of response. Check that all three examples show the same call option."],
-      ["decision", "In the absence of a response, normal breathing reveals the recovery guide. Abnormal breathing reveals age-specific CPR regardless of appearance. Warmth stays visible until a response or medical help arrives.", "Switch breathing only in the unresponsive view. Trace the CPR path to either endpoint and check that appearance alone never ends it."],
+      ["decision", "Check response and breathing. Keep the airway open. Identify who needs initial breaths.", "Text first. Compare normal breathing, gasps and failed breaths. Find the shortcut for each result."],
+      ["decision", "Chest compressions for each age", "Text first. Follow the two compression links. Do not repeat the initial breaths."],
+      ["decision", "AED use during CPR", "Text first. Check pad separation, the pause and the immediate return to compressions."],
       ["body", "The infant view separates cold skin, limpness, unusual quietness with sleepiness, refusal to feed and bright red cold skin. Each case reveals the emergency call.", "Compare refusal to feed alone with unusual quietness and sleepiness together. Locate the call option in each view."],
       ["pair", "The helper moves the person promptly and gently to a warm room. Only when no warm room is available does the route lead to shelter from wind.", "Remove the warm room from the example and rotate around the alternate shelter. Locate where the assisted path leaves the wind."],
       ["supplies", "Wet clothing moves aside. Blankets, a sleeping bag or dry towels cover the figure and head.", "Compare the blanket and sleeping bag views from above. Check the head after the wet layers leave."],

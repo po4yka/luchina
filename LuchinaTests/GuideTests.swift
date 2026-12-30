@@ -265,7 +265,9 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("volcanic-ash", ["mask": 95]),
     ("heat-exhaustion", ["rest": 30, "prolonged": 1, "cool": 15]),
     ("hot-weather", ["fan": 35, "hot-limit": 40, "us-limit": 90, "low": 2, "high": 3, "rest": 30, "prolonged": 1, "cool": 15]),
-    ("car-in-snow", ["run": 10]), ("hypothermia", ["first-breaths": 5]),
+    ("car-in-snow", ["run": 10]),
+    ("hypothermia", ["first-breaths": 5, "breath": 1, "weight": 25, "check": 10, "rate-min": 100, "rate-max": 120, "depth-min": 5, "depth-max": 6,
+                         "infant-depth": 4, "child-depth": 5, "compressions": 30, "trained-compressions": 15, "breaths": 2]),
     ("extreme-cold", ["infant": 1, "away": 6, "away-feet": 20]),
     ("ice-storm", ["away": 6, "away-feet": 20]), ("after-storm", ["away": 6, "away-feet": 20]), ("heatstroke", ["cool": 15, "rest": 30]), ("frostbite", ["short": 15, "long": 30]),
     ("go-bag", ["days": 3]),
@@ -784,12 +786,14 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     }
 
     @Test func initialBreathsAreNotRepeated() throws {
-        for (id, step) in [("person-in-water", 5), ("seizure", 8)] {
+        for (id, step) in [("person-in-water", 5), ("seizure", 8), ("hypothermia", 2)] {
             let document = try #require(library.guides.first { $0.id == id })
             let place = OpenGuide(guide: Guide(document, .english), step: step)
             let links = place.destinations(in: library, language: .english)
             #expect(links.first { $0.guide.id == "cpr-child" }?.index == 6)
             #expect(links.first { $0.guide.id == "cpr-adult" }?.index == 3)
+            let related = place.guide.related(at: step, in: AppLocale(language: .english, region: "001"), library: library)
+            #expect(!related.contains { $0.id == "cpr-adult" || $0.id == "cpr-child" })
         }
     }
 }

@@ -137,7 +137,9 @@ struct Guide: Identifiable {
         guard steps.indices.contains(step), !discreet || GuideTopics.routes[id] != nil else { return [] }
         if WeatherGuides.ids.contains(id) {
             return WeatherGuides.links(from: self, step: step, in: Guide.catalog(app, library: library))
-                .filter { !steps[step].links.contains($0.id) }
+                .filter { other in
+                    !steps[step].links.contains(other.id) && !steps[step].destinations.contains { $0.id == other.id }
+                }
         }
         let text = (step == 0 ? scope ?? "" : "") + " " + steps[step].text
         // The step numbers below belong to version one. New packages can reorder the steps.

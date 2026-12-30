@@ -169,11 +169,11 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | hygiene-without-water/6 | Trace the adult's gaze to the child's sliding palms. Check both feet on the raised support. | Bottle away from the mouth. No quantity or duration. |
 | extreme-cold/4 | The forearms carry the infant towards the adult. The head and trunk move together. | Last resort in severe cold. The adult remains awake. |
 | infant-feeding/4 | Check the head and trunk on the forearms during a pause. The chair supports the adult. | Between feeds only. No feeding technique. |
-| hypothermia/6 | Inspect the two figures under the cover. A cutaway keeps an inner layer in place. | Delayed help. The separate diagram marks the areas of interest. |
-| hypothermia/9 | The helper turns to speak, pauses and stays near the covered person. | Both seats and all four feet stay fixed. No automatic reply. |
+| hypothermia/8 | Inspect the two figures under the cover. A cutaway keeps an inner layer in place. | Delayed help. The separate diagram marks the areas of interest. |
+| hypothermia/11 | The helper turns to speak, pauses and stays near the covered person. | Both seats and all four feet stay fixed. No automatic reply. |
 | car-in-snow/8 | The wraps rise over the passengers. Both lean towards the centre with pelvis and feet fixed. | Compare the clearance of the shins at the seat edge. |
 | gas-smell/6 | Follow the feet through the doorway. The signal appears only after both people cross the threshold. | Both can walk. No call or delivery. |
-| hypothermia/4 | Track both walkers and the shelter relative to the wind marks. | Switch from an indoor route to a barrier when the room is unavailable. |
+| hypothermia/6 | Track both walkers and the shelter relative to the wind marks. | Switch from an indoor route to a barrier when the room is unavailable. |
 | after-earthquake/5 | The person checks their own body with both feet planted before reaching towards the neighbour. | Switch to a person who cannot help. |
 | evacuation/6 | The person slows and turns towards the neighbour at the door. | Switch to departure with no time to stop. |
 | contact-plan/7 | Each line joins a relative and a contact as the portraits turn on their bases. | A plan, with no call or message. |
@@ -247,7 +247,7 @@ In **Rest with support** and **Water level**, change the switch at a fixed point
 | --- | --- | --- |
 | cpr-child/8 | Two chest profiles | Compare both sections under load in the middle frame. The backs stay on the base. The fronts return to their own reference lines. No scale or tempo. |
 | head-injury/7 | Infant scalp | For an infant under one year, compare the swelling with the scalp outline. No one touches the head. |
-| hypothermia/3 | Infant posture | Follow the forearms towards the support. The head and back stay in place. |
+| hypothermia/5 | Infant posture | Follow the forearms towards the support. The head and back stay in place. |
 | child-dehydration/7 | A child’s eye sockets | Compare both eye contours on the child model. No contact with the face. |
 | child-fever/1 | A child’s breathing | Compare the chest with the fixed back. The movement gives no breathing rate. |
 | child-fever/11 | Clothes stay on | Check the head support and the gap between the clothed child and the supplies on the shelf. |
