@@ -377,16 +377,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the first aid, family, fire, outdoor and water safety updates, the bundle contains **411 guides and 2,455 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,859 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire, outdoor and water safety updates, the bundle contains **422 guides and 2,497 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,861 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 230 | 1,354 | 325 | 1,029 |
-| Compare again | 70 | 533 | 153 | 380 |
-| First design needed | 111 | 568 | 0 | 568 |
-| Total | 411 | 2,455 | 478 | 1,977 |
+| Current | 229 | 1,340 | 318 | 1,022 |
+| Compare again | 71 | 552 | 160 | 392 |
+| First design needed | 122 | 605 | 0 | 605 |
+| Total | 422 | 2,497 | 478 | 2,019 |
 
-Of the 1,029 current steps without a model, 842 use text first. The other **187 proposals** cover 21 decisions, 52 communication tasks, 34 supply tasks, 32 equipment tasks, 27 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 1,022 current steps without a model, 845 use text first. The other **177 proposals** cover 12 decisions, 51 communication tasks, 36 supply tasks, 30 equipment tasks, 27 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
 The 34 water and ice guides have 129 steps. A study illustrates 50 steps. The other 79 use text and speech. The two river guides also appear in the outdoor section.
 

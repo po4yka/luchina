@@ -40,6 +40,14 @@ Select **By topic → Water and ice safety** or open the shortcut in **Urgent**.
 
 Review all 34 guides. Check the first spoken action and the Stop control. For an ice rescue, take both paths after the attempt to climb out. For a child out of the water, compare the paths before and after the initial breaths. Check [the scene review](guide-scenes/README.md) separately. All builds include these guides. Check each destination again after a withdrawal.
 
+### First aid
+
+Open **First aid** from the guide list, also when the plan is locked. The first group contains urgent situations. The other groups include related guides from family, outdoor safety and other topics. The list only shows groups with available guides. Add each first aid ID once to `FirstAidSection` in [GuideBrowser](../Luchina/Features/Search/GuideBrowser.swift). Keep its main topic in `GuideTopics`.
+
+A shortcut opens a step. **Back** returns to the step that had the shortcut. The reader keeps up to 64 previous steps in memory. It does not link to or from discreet guides. A timer belongs to one guide version and step. Select the time that has already passed before starting it. Select the countdown to see active timers and their instructions. Timers have no sound.
+
+The gallery shows a study only for a guide with the same content code and step number. Check the scope, the text and the image together. See [the review records](../Luchina/Resources/Guides/Reviews) for the exact text that each model checked.
+
 ### Maintain the collections
 
 - For each new bundled ID, add one entry to `GuideTopics.membership`. Select one main topic. The shared guide `sinking-car` belongs to both natural disasters and water safety. Both topics open the same instructions. Add places, people and unavailable resources only if the guide applies to them. Check the scope and the steps in both languages.
@@ -54,7 +62,7 @@ The following guides cover psychological support and crises. For help with abuse
 
 | Situation | Guides |
 | --- | --- |
-| Immediate danger | `suicidal-thoughts`, `suicide-concern`, `self-harm-risk`, `frozen-or-unresponsive` |
+| Immediate danger | `suicidal-thoughts`, `suicide-concern`, `suicide-risk` (first aid for a witness), `self-harm-risk`, `frozen-or-unresponsive` |
 | Fear and distress | `panic-attack`, `crisis-anxiety`, `acute-distress` |
 | Children | `frightened-child`, `explain-crisis-to-child` |
 | Recovery and continuing support | `after-disaster-support`, `bereavement`, `living-with-uncertainty`, `caregiver-exhaustion` |
@@ -93,15 +101,16 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `scope` | The people and conditions that the guide applies to. Format 1 shows it above the first action except in weather guides, injury guides, discreet guides and immediate or soon family guides, which show it below. In landscape, the first action comes before the scope in all guides, because a low screen has no space for both. Format 2 puts the action first on every step and reads the scope after the first action. |
 | `terms` | Search words, including common spelling variants |
 | `anchor` | Format 1 only. Optional stable name for a step. Use lowercase ASCII letters and single hyphens between words. Each name must be unique in the guide. |
-| `next` | Optional number of a later step in this branch. The first step is one. Back returns to the step before the jump. |
-| `entries` | To open a numbered step in another guide, give the `guide` ID, one-based `step` above one, exact target `content` code and a `label` in both languages. Check this step again if the code changes. A hidden, withdrawn, discreet or changed target has no button. Prefer named steps when available. |
-| `links` | Optional list of links to other guides. Use `guide-id` for the first step in either format. Only format 1 accepts `guide-id#anchor` for a named step and requires at least one entry if this field is present. Remove duplicates. Review both languages of each target title. The app shows links only to available guides. |
+| `next` | Format 1 only. Optional number of a later step in this branch. The first step is one. Back returns to the step before the jump. |
+| `entries` | Format 1 only. To open a numbered step in another guide, give the `guide` ID, one-based `step` above one, exact target `content` code and a `label` in both languages. Check this step again if the code changes. A hidden, withdrawn, discreet or changed target has no button. Prefer named steps when available. |
+| `links` | Use one link format per step. Use `guide-id` for the first step in either format. Only format 1 accepts `guide-id#anchor` for a named step and requires at least one entry if this field is present. Remove duplicates. Review both languages of each target title. The app shows links only to available guides. For a link to a specific version, use labelled shortcuts. Each has a bilingual `label`, a target `guide`, its exact `version` and a one-based `step`. Include essential instructions in the step itself. A shortcut cannot make a withdrawn guide available. |
 | `choice` | Format 1 only. Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `choices` | Format 2 only. Optional list of labelled destinations in place of Next. |
 | `end` | Format 2 only. Set to `true` to finish a path. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in seconds, minutes or hours. The step shows a countdown. The timer does not detect when care starts or ends. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
+| `timerAction` | Optional reminder in English and Russian. Include the event that starts the interval and the action at the end. The content code also covers the elapsed time control. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `shortcuts` | Format 1 only. Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
 | `regional` | Both formats. Optional map from the current two-letter country code to bilingual `text` and its own `support`. Use the default text elsewhere. A regional instruction keeps the step destinations. Do not use the default speech, image or study for it. |

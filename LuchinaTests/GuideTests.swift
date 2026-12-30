@@ -168,11 +168,20 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
 
 /// These numbers come from the sources. Keep them separate from the guide files.
 @Test(arguments: [
+    ("maternal-emergency", ["period": 1, "fever": 38, "drink": 8, "food": 24]),
+    ("ketoacidosis", ["blood": 3, "urine": 2, "risk": 1.6, "min": 0.6, "max": 1.5, "again": 2]),
+    ("sepsis", ["age": 5, "young": 3, "older": 6, "fever": 38, "high": 39, "low": 36, "dry": 12, "hours": 18]),
+    ("meningitis", ["age": 5, "young": 3, "older": 6, "fever": 38, "high": 39, "low": 36]),
+    ("unresponsive", ["check": 10, "alone": 1, "first-breaths": 5, "compressions": 30, "trained-compressions": 15, "breaths": 2]),
+    ("difficulty-breathing", ["compressions": 30, "trained-compressions": 15, "breaths": 2, "infant": 1, "check": 10, "second": 5, "first-breaths": 5, "blows": 5, "thrusts": 5]),
+    ("chemical-burn", ["rinse": 1, "eye": 20]),
+    ("fainting", ["child": 5, "check": 10]),
+    ("opioid-overdose", ["check": 10]),
     ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "attempts": 2,
                     "check": 10, "breath": 1, "swap-min": 1, "swap-max": 2]),
     ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100,
                     "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "trained-compressions": 15, "weight": 25, "age": 8, "infant-depth": 4, "child-depth": 5]),
-    ("severe-bleeding", ["above-min": 5, "above-max": 7, "check": 10]),
+    ("severe-bleeding", ["breathing": 10, "above-min": 5, "above-max": 7, "check": 10]),
     ("tourniquet", ["above-min": 5, "above-max": 7]),
     ("amputation", ["above-min": 5, "above-max": 7]),
     ("crush-injury", ["above-min": 5, "above-max": 7]),
@@ -189,16 +198,16 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("marine-sting", ["soak": 30, "warm": 45, "blue": 20]),
     ("insect-sting", ["infant": 1, "second": 5, "cold": 20]),
     ("choking", ["infant": 1, "blows": 5, "thrusts": 5]),
-    ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5]),
+    ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5, "breaths": 2, "compressions": 30, "trained-compressions": 15, "breath": 1, "rate-min": 100, "rate-max": 120, "alone": 1, "infant-depth": 4, "depth-max": 6]),
     ("burns", ["line": 10, "cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38, "healing": 2]),
     ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1981, "altitude-feet": 6500, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
                      "drops": 2, "stand": 30, "stand-again": 15, "epa-low": 6, "epa-high": 8.25]),
-    ("recovery-position", ["infant": 1, "turn": 30]),
+    ("recovery-position", ["infant": 1, "turn": 30, "breaths": 5, "check": 10, "alone": 1]),
     ("stroke", ["window": 24]),
     ("allergic-reaction", ["second": 5]),
     ("asthma-attack", ["again": 10, "doctor": 2]),
-    ("seizure", ["limit": 5, "breaths": 5]),
-    ("low-blood-sugar", ["low": 4, "lowmg": 70, "again": 15, "glucagon": 10, "recheck": 10, "drive": 45, "tablets": 5]),
+    ("seizure", ["limit": 5, "breaths": 5, "child": 5, "check": 10]),
+    ("low-blood-sugar", ["low": 4, "lowmg": 70, "again": 15, "glucagon": 10, "recheck": 10, "drive": 45]),
     ("poisoning", ["rinse": 1, "eye": 20]),
     ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24, "sport": 3, "review": 2]),
     ("electric-shock", ["line": 10, "cooling": 20]),
@@ -207,7 +216,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("animal-bite", ["wash": 15, "above-min": 5, "above-max": 7, "tetanus": 10, "dirty": 5, "check": 10]),
     ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
     ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 24, "dry": 12, "stay": 2, "awake": 8]),
-    ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "aspirin": 16, "paracetamol": 2, "ibuprofen": 3, "weight": 5, "seizure": 5, "day": 24, "sleepy": 1, "child": 5, "dry": 12, "us": 6, "days": 3, "baby": 3, "kg": 4, "weeks": 37]),
+    ("child-fever", ["check": 10, "fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "aspirin": 16, "paracetamol": 2, "ibuprofen": 3, "weight": 5, "seizure": 5, "day": 24, "sleepy": 1, "child": 5, "dry": 12, "us": 6, "days": 3, "baby": 3, "kg": 4, "weeks": 37]),
     ("hot-car", ["check": 10]),
     ("infant-feeding", ["hands": 20, "sanitize": 5, "wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
                          "altitude": 1981, "altitude-feet": 6500, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40, "warm": 2]),
@@ -219,7 +228,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("older-weather", ["age": 65]),
     ("pet-breathing", ["assess": 15, "compressions": 30, "breaths": 2, "slow": 100, "fast": 120, "check": 2, "rescue": 10, "initial": 5, "duration": 1, "thrusts": 5, "blows": 5]),
     ("older-fall", ["move": 30, "window": 24]),
-    ("febrile-seizure", ["seizure": 5, "day": 24, "sleepy": 1, "child": 5]),
+    ("febrile-seizure", ["check": 10, "seizure": 5, "day": 24, "sleepy": 1, "child": 5]),
     ("child-danger", ["child": 5, "cold": 36, "dry": 12, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "times": 2, "minutes": 10, "awake": 8, "vomiting": 24, "long": 5]),
     ("newborn-ill", ["cold": 36, "dry": 12, "fever": 38, "times": 2, "minutes": 10]),
     ("cup-feeding", ["alcohol": 60]),
@@ -227,7 +236,8 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("fall-alone", ["move": 30]),
     ("home-fire", ["escape": 2]),
     ("wildfire-smoke", ["mask": 95, "child": 2, "merv": 13, "fan": 2012]),
-    ("smoke-inhalation", ["check": 10, "breaths": 5, "standard": 30, "trained": 15, "pair": 2, "early": 24, "late": 36]),
+    ("smoke-inhalation", ["weight": 25, "breath": 1, "rate-min": 100, "rate-max": 120, "depth-min": 5, "depth-max": 6,
+                          "check": 10, "breaths": 5, "standard": 30, "trained": 15, "pair": 2, "early": 24, "late": 36]),
     ("battery-warning", ["cooling": 20]),
     ("battery-fire", ["cooling": 20]),
     ("wildfire-trapped", ["metres": 30, "distance": 100, "exits": 2]),
@@ -268,7 +278,9 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("volcanic-ash", ["mask": 95]),
     ("heat-exhaustion", ["rest": 30, "prolonged": 1, "cool": 15]),
     ("hot-weather", ["fan": 35, "hot-limit": 40, "us-limit": 90, "low": 2, "high": 3, "rest": 30, "prolonged": 1, "cool": 15]),
-    ("car-in-snow", ["run": 10]), ("hypothermia", ["first-breaths": 5]),
+    ("car-in-snow", ["run": 10]),
+    ("hypothermia", ["first-breaths": 5, "breath": 1, "weight": 25, "check": 10, "rate-min": 100, "rate-max": 120, "depth-min": 5, "depth-max": 6,
+                         "infant-depth": 4, "child-depth": 5, "compressions": 30, "trained-compressions": 15, "breaths": 2]),
     ("extreme-cold", ["infant": 1, "away": 6, "away-feet": 20]),
     ("ice-storm", ["away": 6, "away-feet": 20]), ("after-storm", ["away": 6, "away-feet": 20]), ("heatstroke", ["cool": 15, "rest": 30]), ("frostbite", ["short": 15, "long": 30]),
     ("go-bag", ["days": 3]),
@@ -738,6 +750,127 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
             }
             let timers = guide.steps.compactMap(\.timer)
             #expect(timers == (id == "heat-exhaustion" ? [1800] : []))
+        }
+    }
+}
+
+@Suite struct FirstAidTests {
+    private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+
+    @Test func jumpsRespectAgeVersionAndBackHistory() throws {
+        let guide = try #require(library.guides.first { $0.id == "recovery-position" })
+        var reader = OpenGuide(guide: Guide(guide, .russian), step: 2)
+        let injury = try #require(reader.destinations(in: library, language: .russian).first)
+        #expect(injury.index == 7)
+        reader.follow(injury.guide, step: injury.index)
+        #expect(reader.step == 7)
+        reader.back()
+        #expect(reader.step == 2)
+        reader.step = 1
+        let child = try #require(reader.destinations(in: library, language: .russian).first { $0.guide.id == "cpr-child" })
+        reader.jumps[1] = 0
+        reader.follow(child.guide, step: child.index)
+        #expect(reader.jumps.isEmpty)
+        #expect(reader.step == 4)
+        reader.advance(to: 5)
+        #expect(reader.step == 5)
+        reader.back()
+        #expect(reader.id == "cpr-child" && reader.step == 4)
+        #expect(reader.spoken == reader.guide.steps[4].spoken)
+        let start = OpenGuide(guide: child.guide, step: 0)
+        let scope = try #require(start.guide.scope)
+        #expect(start.spoken.hasPrefix(scope))
+        reader.back()
+        #expect(reader.id == "recovery-position" && reader.step == 1)
+        #expect(reader.jumps == [1: 0])
+        let unavailable = GuideLibrary(files: [:], withdrawals: noWithdrawals)
+        #expect(reader.destinations(in: unavailable, language: .russian).isEmpty)
+        reader.step = 2
+        let stale = GuideLibrary(files: ["recovery-position": try JSONSerialization.data(withJSONObject:
+            object("recovery-position").merging(["version": 3]) { _, new in new })], withdrawals: noWithdrawals)
+        #expect(reader.destinations(in: stale, language: .russian).isEmpty)
+    }
+
+    @Test func firstAidLinksOpenTheCurrentSafetyInstructions() throws {
+        let routes = [
+            ("smoke-inhalation", 0, "carbon-monoxide", 0),
+            ("recovery-position", 1, "cpr-child", 4),
+            ("recovery-position", 1, "cpr-child", 14),
+            ("recovery-position", 3, "cpr-child", 14),
+            ("recovery-position", 9, "cpr-child", 14),
+            ("recovery-position", 3, "cpr-child", 4),
+            ("recovery-position", 3, "cpr-child", 6),
+            ("recovery-position", 1, "cpr-adult", 3),
+            ("recovery-position", 9, "cpr-adult", 3),
+            ("recovery-position", 1, "cpr-child", 6),
+            ("recovery-position", 9, "cpr-child", 6),
+            ("cpr-child", 6, "cpr-child", 14),
+            ("sudden-confusion", 0, "carbon-monoxide", 0),
+            ("child-fever", 0, "cpr-child", 0),
+            ("child-fever", 5, "recovery-position", 0),
+            ("febrile-seizure", 2, "cpr-child", 0),
+            ("febrile-seizure", 3, "recovery-position", 0),
+            ("swallowed-battery-magnet", 0, "choking-infant", 0),
+            ("swallowed-battery-magnet", 0, "choking", 0),
+            ("seizure", 2, "seizure", 7),
+            ("seizure", 5, "recovery-position", 0),
+        ]
+        for language in AppLanguage.guideLanguages {
+            for (source, step, target, index) in routes {
+                let document = try #require(library.guides.first { $0.id == source })
+                let reader = OpenGuide(guide: Guide(document, language), step: step)
+                let links = reader.destinations(in: library, language: language)
+                #expect(links.contains { $0.guide.id == target && $0.index == index && !$0.label.isEmpty })
+            }
+        }
+    }
+
+    @Test func rhythmStopsDuringAEDAnalysisAndBreathsAlone() throws {
+        for (id, steps) in [("cpr-adult", [10]), ("cpr-child", [13, 15])] {
+            let document = try #require(library.guides.first { $0.id == id })
+            for step in steps { #expect(document.steps[step - 1].rhythm == nil) }
+        }
+    }
+
+    @Test func initialBreathsAreNotRepeated() throws {
+        let care = try #require(library.destination("after-drowning"))
+        for (id, step) in [("person-in-water", 5), ("river-rescue", 2), ("fell-through-ice", 5)] {
+            let document = try #require(library.destination(id))
+            let source = Guide(document, .english)
+            let action = try #require(source.steps.dropFirst(step).first)
+            #expect(action.links.contains(care.id))
+            #expect(!action.links.contains { $0.hasPrefix("cpr-") })
+            #expect(!source.related(at: step, in: AppLocale(language: .english, region: "001"), library: library)
+                .contains { $0.id.hasPrefix("cpr-") })
+        }
+        for (id, index, branch) in [("cpr-child", 6, 5), ("cpr-adult", 3, 4)] {
+            var place = OpenGuide(guide: Guide(care, .english))
+            place.advance(to: branch)
+            #expect(place.step == branch)
+            let links = try #require(care.steps[branch].continuations)
+            let targets = links.compactMap { $0.destination(in: library, language: .english) }
+            #expect(targets.map(\.id) == [id] && targets.map(\.step) == [index])
+            var current = try #require(targets.first)
+            #expect(!current.canGoBack)
+            if id == "cpr-child" {
+                let jump = try #require(current.destinations(in: library, language: .english).first)
+                current.follow(jump.guide, step: jump.index)
+                #expect(current.canGoBack)
+                current.back()
+                #expect(current.id == id && current.step == index && !current.canGoBack)
+            }
+        }
+        for (id, step) in [("seizure", 8), ("hypothermia", 2)] {
+            let document = try #require(library.guides.first { $0.id == id })
+            let place = OpenGuide(guide: Guide(document, .english), step: step)
+            let links = place.destinations(in: library, language: .english).map { OpenGuide(guide: $0.guide, step: $0.index) }
+            let entries = place.guide.steps[step].entries.compactMap { $0.destination(in: library, language: .english) }
+            for (id, index) in [("cpr-child", 6), ("cpr-adult", 3)] {
+                let targets = (links + entries).filter { $0.guide.id == id }
+                #expect(targets.map(\.step) == [index])
+            }
+            let related = place.guide.related(at: step, in: AppLocale(language: .english, region: "001"), library: library)
+            #expect(!related.contains { $0.id == "cpr-adult" || $0.id == "cpr-child" })
         }
     }
 }

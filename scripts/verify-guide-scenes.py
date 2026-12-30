@@ -161,7 +161,7 @@ def compare_with_commit(ref):
     sha = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options", ref + "^{commit}"],
                                   cwd=root, text=True).strip()
     files = ["Guides", "Guides.xcstrings", "DiscreetGuides.xcstrings", "GuideWithdrawals.json",
-             "StudySources.json", "GuideScenes.json"]
+             "StudySources.json", "GuideScenes.json", "GuideBrowser.xcstrings"]
     archive = subprocess.check_output(["git", "archive", sha, "--", *files], cwd=RESOURCES)
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["tar", "-x", "-C", tmp], input=archive, check=True)

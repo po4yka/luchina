@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.2.and.child.holdinghands",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "battery": {
       "title": "Button batteries campaign: how to stay safe",
@@ -25,6 +25,24 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -43,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get emergency medical care immediately. Go straight to an emergency department or call an ambulance. Do not wait for symptoms.",
-        "ru": "Немедленно везите ребёнка в приёмное отделение или вызывайте скорую. Не ждите появления симптомов."
+        "en": "Cannot cry aloud, speak or breathe? Call an ambulance on speaker and start choking first aid immediately. In all cases get emergency medical care immediately. Go straight to an emergency department or call an ambulance. Do not wait for symptoms.",
+        "ru": "Ребёнок не может громко плакать, говорить или дышать? Вызовите скорую по громкой связи и сразу оказывайте помощь, как при попадании предмета в дыхательные пути. В любом случае немедленно везите ребёнка в приёмное отделение или вызывайте скорую. Не ждите появления симптомов."
       },
       "support": [
         {
@@ -54,18 +72,46 @@
         {
           "source": "magnet",
           "passage": "Magnet ingestion"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ],
+      "links": [
+        {
+          "guide": "choking-infant",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Choking: infant",
+            "ru": "Подавился младенец"
+          }
+        },
+        {
+          "guide": "choking",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Choking: adult or child",
+            "ru": "Подавился взрослый или ребёнок"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Suspect a button battery? Tell the hospital now. Even a used one can burn the oesophagus. Do not induce vomiting or give food or drink.",
-        "ru": "Подозреваете, что это батарейка-таблетка? Сразу скажите врачам. Даже разряженная батарейка может обжечь пищевод. Не вызывайте рвоту, не давайте еду или питьё."
+        "en": "Suspect a button battery? Tell the hospital now. Even a used one can burn the oesophagus. Do not induce vomiting or give food or drink. If available, take the packaging or device without delaying care.",
+        "ru": "Подозреваете, что это батарейка-таблетка? Сразу скажите врачам. Даже разряженная батарейка может обжечь пищевод. Не вызывайте рвоту, не давайте еду или питьё. Возьмите упаковку или устройство, если они под рукой. Не задерживайте поездку."
       },
       "support": [
         {
           "source": "battery",
           "passage": "If a child swallows a button battery"
+        },
+        {
+          "source": "poison",
+          "passage": "What to take to hospital"
         }
       ]
     },

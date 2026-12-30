@@ -153,7 +153,7 @@
   },
   "cpr-adult": {
     "version": 2,
-    "content": "541371e7e8d9a996",
+    "content": "fc3afcc6bf15e6dd",
     "steps": [
       ["pair", "The helper kneels beside the adult, touches both shoulders and watches for a reply.", "Pause at the touch and find both hands on the shoulders. The adult does not move by themselves."],
       ["pair", "The helper calls, turns on the speaker, puts the phone down and checks the breathing.", "Find the phone beside the head while both hands of the helper hold the head."],
@@ -242,7 +242,7 @@
   },
   "febrile-seizure": {
     "version": 1,
-    "content": "2b104f481f90b205",
+    "content": "d5614060ee50fd43",
     "steps": [
       ["decision", "First seizure or breathing problem", "Text first. Find immediate help without waiting for the duration limit."],
       ["home", "Hard objects move away and a soft layer protects the head.", "Check that the helper does not restrain the child or put anything in the mouth."],
@@ -360,10 +360,12 @@
   },
   "hypothermia": {
     "version": 1,
-    "content": "d4b78cfeea710722",
+    "content": "f0878d096a55f0ba",
     "steps": [
       ["body", "The cold exposure view isolates the listed signs, including persistent shivering and drowsiness. Any single sign or lack of response reveals the emergency call.", "Compare drowsiness alone with persistent shivering and lack of response. Check that all three examples show the same call option."],
-      ["decision", "In the absence of a response, normal breathing reveals the recovery guide. Abnormal breathing reveals age-specific CPR regardless of appearance. Warmth stays visible until a response or medical help arrives.", "Switch breathing only in the unresponsive view. Trace the CPR path to either endpoint and check that appearance alone never ends it."],
+      ["decision", "Check response and breathing. Keep the airway open. Identify who needs initial breaths.", "Text first. Compare normal breathing, gasps and failed breaths. Find the shortcut for each result."],
+      ["decision", "Chest compressions for each age", "Text first. Follow the two compression links. Do not repeat the initial breaths."],
+      ["decision", "AED use during CPR", "Text first. Check pad separation, the pause and the immediate return to compressions."],
       ["body", "The infant view separates cold skin, limpness, unusual quietness with sleepiness, refusal to feed and bright red cold skin. Each case reveals the emergency call.", "Compare refusal to feed alone with unusual quietness and sleepiness together. Locate the call option in each view."],
       ["pair", "The helper moves the person promptly and gently to a warm room. Only when no warm room is available does the route lead to shelter from wind.", "Remove the warm room from the example and rotate around the alternate shelter. Locate where the assisted path leaves the wind."],
       ["supplies", "Wet clothing moves aside. Blankets, a sleeping bag or dry towels cover the figure and head.", "Compare the blanket and sleeping bag views from above. Check the head after the wet layers leave."],
@@ -542,7 +544,7 @@
   },
   "sudden-confusion": {
     "version": 1,
-    "content": "7881d761f104ec58",
+    "content": "85f6a5d15c8a5318",
     "steps": [
       ["decision", "Possible carbon monoxide", "Text first. Place the call outdoors when exposure is possible."],
       ["decision", "Reduced response", "Text first. Distinguish trauma and abnormal breathing before side positioning."],
@@ -554,7 +556,7 @@
   },
   "swallowed-battery-magnet": {
     "version": 1,
-    "content": "4aeaa9a1c91816f6",
+    "content": "2cb276253101e194",
     "steps": [
       ["decision", "A suspected swallowed battery or magnet", "Text first. Find immediate hospital care even without symptoms."],
       ["decision", "A possible button battery", "Text first. Identify what the hospital must learn immediately."],
@@ -934,7 +936,7 @@
   },
   "smoke-inhalation": {
     "version": 1,
-    "content": "e5aa5b1e303694fd",
+    "content": "8f96954c2e469a77",
     "steps": [
       ["decision", "A person has breathed fire smoke.", "Text first. Locate safe fresh air and the criteria for an immediate call. Do not send a rescuer into smoke."],
       ["decision", "A person does not respond.", "Text first. Find the call and breathing check. No diagram can confirm normal breathing."],
@@ -1345,7 +1347,7 @@
   },
   "after-drowning": {
     "version": 1,
-    "content": "d1547352b6ceed17",
+    "content": "ff29c85a3177d843",
     "steps": [
       ["decision", "Response and breathing determine the immediate action.", "Text first. Check what to do if normal breathing is absent or uncertain."],
       ["pair", "After rescue, a responsive person with normal breathing receives dry cover while a helper watches the chest.", "Follow the dry layer over the trunk. Confirm that it leaves the face visible and that observation continues."],
@@ -1438,7 +1440,7 @@
   },
   "marine-injury": {
     "version": 1,
-    "content": "65d0796348b7ef29",
+    "content": "09debdef7ba41c61",
     "steps": [
       ["decision", "Get out of the water safely and identify urgent symptoms.", "Text first. Check the signs that require an ambulance."],
       ["decision", "The animal and location affect the choice of treatment.", "Text first. Keep the restriction on vinegar with the local advice."],

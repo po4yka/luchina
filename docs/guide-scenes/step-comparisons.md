@@ -139,10 +139,10 @@ The following comparison uses the [source steps](../../Luchina/Resources/Guides)
 | `extreme-cold/7` | `winterLayers` | Layers protect against cold. |
 | `extreme-cold/8` | `coldDoorway` | The person still shivers on entry. Getting indoors does not establish recovery. |
 | `hypothermia/1` | `seatedShiver` | Shivering is one possible sign. |
-| `hypothermia/3` | `infantTone` | The baby has low muscle tone. |
-| `hypothermia/4` | `shelteredRoute` | The helper moves the person gently to shelter. |
-| `hypothermia/6` | `sharedWarmth` | A helper shares warmth under dry covers when help is far away. |
-| `hypothermia/9` | `warmConversation` | The helper stays and talks to the person. |
+| `hypothermia/5` | `infantTone` | The baby has low muscle tone. |
+| `hypothermia/6` | `shelteredRoute` | The helper moves the person gently to shelter. |
+| `hypothermia/8` | `sharedWarmth` | A helper shares warmth under dry covers when help is far away. |
+| `hypothermia/11` | `warmConversation` | The helper stays and talks to the person. |
 | `frostbite/6` | `underArms` | Body warmth applies only after the risk of refreezing has passed. |
 | `frostbite/8` | `dressedHand` | A loose dry dressing protects the raised hand. |
 | `car-in-snow/8` | `sharedSeat` | Occupants stay close for warmth while the car is safe. |

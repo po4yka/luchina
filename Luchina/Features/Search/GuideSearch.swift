@@ -186,6 +186,63 @@ struct GuideSearch: Sendable {
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
+    private let direct: [String: String]
+
+    private static func normalize(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+    }
+
+    // A hidden choking guide can otherwise displace the available child CPR guide.
+    // Require an explicit age AND absence of breathing. Breathlessness alone is different.
+    private static let children = Set(normalize("""
+        child kid baby infant newborn toddler daughter son ребёнок младенец малыш грудничок новорождённый дочка дочь
+        malysh rebenok kind säugling baby neugeborenes enfant bébé nourrisson niño niña bebé hijo hija
+        bambino bambina neonato dziecko niemowlę noworodek дитина дитинка немовля малюк ბავშვი ბავშვმა ჩვილი bavshvi
+        """).split(separator: " ").map(String.init))
+    private static let absentBreathing = ["not breathing", "stopped breathing", "no breathing", "не дышит", "нет дыхания",
+        "перестал дышать", "перестала дышать", "ne dyshit", "atmet nicht", "ne respire plus", "ne respire pas",
+        "no respira", "non respira", "nie oddycha", "не дихає", "არ სუნთქავს", "ar suntqavs"]
+
+    // When electricity may still be live, the rescuer needs the isolation steps before CPR.
+    private static let electricShock = [
+        "electric shock", "electrocuted", "electrocution", "удар током", "ударило током", "током ударило", "бьёт током",
+        "Stromschlag", "Stromunfall", "choc électrique", "électrisé", "descarga eléctrica", "electrocutado",
+        "folgorazione", "scossa elettrica", "porażenie prądem", "poraził prąd", "удар струмом", "вдарило струмом",
+        "დენის დარტყმა", "დენმა დაარტყა",
+    ].map(normalize)
+
+    // An explicit rescue or a recent drowning changes the first steps for every age.
+    private static let afterDrowning = [
+        "after drowning", "after a drowning", "после утопления", "извлекли из воды",
+        "nach dem Ertrinken", "nach Ertrinken", "aus dem Wasser gezogen",
+        "après une noyade", "après noyade", "sorti de l’eau", "sortie de l’eau",
+        "tras un ahogamiento", "tras ahogamiento", "sacaron del agua",
+        "dopo un annegamento", "dopo annegamento", "tirato fuori dall’acqua", "tirata fuori dall’acqua",
+        "po podtopieniu", "po utonięciu", "wyciągnięte z wody",
+        "після утоплення", "витягли з води", "წყლიდან ამოიყვანეს", "დახრჩობის შემდეგ",
+    ].map(normalize)
+
+    private func priority(_ text: String) -> String? {
+        let query = Self.normalize(text)
+        guard !query.isEmpty else { return nil }
+        let words = " \(query) "
+        if Self.absentBreathing.contains(where: { words.contains(" \($0) ") }) {
+            if Self.electricShock.contains(where: { words.contains(" \($0) ") }) { return "electric-shock" }
+            if !Self.animalQuery(text), WaterSearch.match(text) == "after-drowning" || Self.afterDrowning.contains(where: { words.contains(" \($0) ") }) {
+                return "after-drowning"
+            }
+            if !Self.children.isDisjoint(with: query.split(separator: " ").map(String.init)) { return "cpr-child" }
+        }
+        if let id = exact[Self.key(text)] { return id }
+        guard let id = direct[query], guides[id] != nil || hidden.contains(id) else { return nil }
+        return id
+    }
+
+    func isUnavailableEmergency(_ text: String) -> Bool {
+        if let id = priority(text) { return hidden.contains(id) }
+        return index.search(query: text).first == SearchTerms.call && guides[SearchTerms.call] == nil
+    }
 
     // Role phrases can contain common words such as "husband" or "cannot speak".
     // Only their specific names can compete with a medical or violence query.
@@ -222,6 +279,15 @@ struct GuideSearch: Sendable {
         let injuryTerms = Self.injuryAliases(languages).filter { aliases[$0.key] == nil || aliases[$0.key] == $0.value.id }
         injuries = injuryTerms
         exact = aliases.merging(injuryTerms.mapValues { $0.id }) { original, _ in original }
+        var matches: [String: Set<String>] = [:]
+        for id in FirstAidSection.identifiers {
+            for language in languages {
+                if let name = SearchTerms.bundled[id]?[language.rawValue]?.names {
+                    matches[Self.normalize(name), default: []].insert(id)
+                }
+            }
+        }
+        direct = matches.compactMapValues { $0.count == 1 ? $0.first : nil }
         // Keep a complete visible instruction searchable even when its individual words are too broad
         // for the emergency index. The same instruction can occur in several guides.
         var texts: [String: [String]] = [:]
@@ -375,7 +441,7 @@ struct GuideSearch: Sendable {
 
     /// The subjects of a complete text. The emergency call is not a subject.
     func subjects(_ text: String) -> [(guide: Guide, subject: TextSubject)] {
-        if let id = exact[Self.key(text)] ?? rolePhrase(text) {
+        if let id = priority(text) ?? rolePhrase(text) {
             guard id != SearchTerms.call, let guide = guides[id] else { return [] }
             return [(guide, TextSubject(id: id, isCertain: true))]
         }
@@ -392,7 +458,7 @@ struct GuideSearch: Sendable {
 
     /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
     func near(_ text: String) -> [Near] {
-        if let id = exact[Self.key(text)] {
+        if let id = priority(text) {
             guard let guide = exactGuide(id, text: text) else { return [] }
             return [Near(guide: guide, isDanger: guide.urgency == .immediate || injuries[Self.key(text)]?.danger == true, score: 1, isExact: true)]
         }
@@ -429,7 +495,7 @@ struct GuideSearch: Sendable {
 
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
     func isNearDanger(_ text: String) -> Bool {
-        if let id = exact[Self.key(text)] { return id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate || injuries[Self.key(text)]?.danger == true }
+        if let id = priority(text) { return id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate || injuries[Self.key(text)]?.danger == true }
         if let match = rolePhrase(text) { return hidden.contains(match) || guides[match]?.urgency == .immediate || danger(text) }
         if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return true }
         if Self.animalQuery(text) { return specificPhrases?.isDanger(text: text, ordinary: animalIndex.search(query: text)) ?? false }
@@ -438,7 +504,7 @@ struct GuideSearch: Sendable {
 
     /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
-        if let id = exact[Self.key(text)] {
+        if let id = priority(text) {
             return guides[id]?.urgency == .immediate ? guides[id] : guides[SearchTerms.call]
         }
         if let id = rolePhrase(text) {
@@ -462,7 +528,7 @@ struct GuideSearch: Sendable {
     func find(_ text: String) -> [Guide] {
         // A violence guide starts with the emergency action. Keep its exact route in ordinary search.
         // The urgent and answer paths still use the danger flag.
-        if Self.violenceGuide(text) == nil, let id = exact[Self.key(text)] { return [exactGuide(id, text: text)].compactMap(\.self) }
+        if Self.violenceGuide(text) == nil, let id = priority(text) { return [exactGuide(id, text: text)].compactMap(\.self) }
         if let id = rolePhrase(text) {
             if let guide = guides[id] { return [guide] }
             if hidden.contains(id) || danger(text) { return [guides[SearchTerms.call]].compactMap { $0 } }
