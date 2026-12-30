@@ -48,7 +48,13 @@ final class SearchFlowTests: XCTestCase {
                 row.tap()
                 return
             }
-            app.dragUp()
+            // At maximum text size the quick-close button can cover the usual drag start.
+            let top = app.coordinate(withNormalizedOffset: .zero)
+            let height = app.frame.height
+            let start = min(height * 0.7, bottom - 24)
+            top.withOffset(CGVector(dx: app.frame.midX, dy: start)).press(
+                forDuration: 0.05, thenDragTo: top.withOffset(CGVector(dx: app.frame.midX, dy: start - height * 0.3)),
+                withVelocity: .slow, thenHoldForDuration: 0.1)
         }
         XCTFail("Could not reach \(id)")
     }
