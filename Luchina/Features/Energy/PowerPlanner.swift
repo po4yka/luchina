@@ -26,7 +26,7 @@ private struct PowerPlanner: View {
                 PowerSheet(plan: StoredPowerPlan(), session: nil)
             }
         }
-        .navigationTitle(app.text("Household power budget", table: "Outage"))
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 }
@@ -50,9 +50,19 @@ private struct PowerSheet: View {
         Form {
             Section {
                 Text(label("Estimates only. Never rely on this time for life support."))
-                if session == nil { Text(label("Temporary calculation. Unlock the plan to save equipment and contacts.")) }
+                if session == nil {
+                    Text(label("Temporary calculation. Unlock the plan to save equipment and contacts."))
+                        .accessibilityIdentifier("outage.temporary")
+                }
                 Toggle(label("Essential loads only"), isOn: $essentialsOnly)
                 estimate
+            } header: {
+                Text(label("Household power budget"))
+                    .font(.title2.bold())
+                    .foregroundStyle(.primary)
+                    .textCase(nil)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
             }
             Section(label("Battery source")) {
                 field("Capacity (Wh)", $plan.capacity)
@@ -109,10 +119,14 @@ private struct PowerSheet: View {
     private func field(_ title: String.LocalizationValue, _ text: Binding<String>) -> some View {
         let name = label(title)
         return LabeledContent {
-            TextField(name, text: text)
-                .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+            TextField("", text: text, prompt: Text("—"))
+                .keyboardType(.decimalPad)
+                .multilineTextAlignment(.trailing)
+                .frame(minWidth: 64)
                 .accessibilityLabel(name)
-        } label: { Text(name) }
+        } label: {
+            Text(name).fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     @ViewBuilder private var estimate: some View {
