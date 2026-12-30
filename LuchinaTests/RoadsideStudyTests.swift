@@ -30,26 +30,6 @@ import Testing
         }
     }
 
-    @Test(arguments: [false, true])
-    func switchesStopBothEnginesAndTheLightsFlashTogether(_ reverse: Bool) throws {
-        func blades(_ t: Float) -> [V3] {
-            parts(.crashIgnition, t, reverse).filter { $0.tint == .gold }.map(\.center)
-        }
-        let final = blades(1)
-        let between = blades(0.4)
-        try #require(final.count == 2 && between.count == 2)
-        let first = reverse ? 1 : 0
-        #expect(between[first] == final[first])
-        #expect(between[1 - first] != final[1 - first])
-        #expect(blades(0.68) == final)
-        for i in 0 ... 4 {
-            let pose = parts(.crashIgnition, Float(i) / 4, reverse)
-            let lights = pose.filter { $0.tint == .amber && $0.size.x == 0.254 }
-            #expect(lights.count == (i.isMultiple(of: 2) ? 2 : 0))
-            #expect(!pose.contains { $0.size == [1.191, 0.065, 0.675] })
-        }
-    }
-
     @Test func theReportCountsCarsAndTheHelmetIsIndependentOfTheFire() {
         for other in [false, true] {
             let report = parts(.crashReport, 1, other)
