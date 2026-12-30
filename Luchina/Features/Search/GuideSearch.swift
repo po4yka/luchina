@@ -312,7 +312,9 @@ struct GuideSearch: Sendable {
     private static let bites = ["bite", "bit", "scratch", "укус", "куса", "царап", "biss", "gebissen", "mord", "mors", "gryz", "ugry", "pogry", "вкус", "უკბ"]
     static func animalQuery(_ text: String) -> Bool {
         let words = text.foldedForSearch.split { !$0.isLetter }
-        guard !animals.isDisjoint(with: words) else { return false }
+        // A pet can be the reason someone wants to go back into a burning home.
+        // Keep the full fire phrase ahead of a match on the animal alone.
+        guard !animals.isDisjoint(with: words), GuidePhrases.fireGuide(for: text) == nil else { return false }
         let people = ["child", "baby", "man", "woman", "person", "ребен", "младен", "человек", "женщин", "мужчин"]
         return !words.contains { word in
             bites.contains { word.hasPrefix($0) } || people.contains { word.hasPrefix($0) }

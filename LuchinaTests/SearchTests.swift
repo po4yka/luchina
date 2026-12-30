@@ -250,6 +250,21 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test(arguments: AppLanguage.guideLanguages)
+    func returningForAPetIsAHouseFireQuestion(_ language: AppLanguage) {
+        let text = language == .russian
+            ? "Кот остался внутри, а квартира полыхает. Бежать за ним?"
+            : "We got out, is it OK to go back for the cat?"
+        let search = GuideSearch(app(language), library: complete)
+        #expect(!GuideSearch.animalQuery(text))
+        #expect(search.find(text).first?.id == "home-fire")
+        #expect(search.near(text).first?.guide.id == "home-fire")
+        #expect(search.urgent(text, certain: ["home-fire"])?.id == "home-fire")
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        #expect(hidden.find(text).first?.id == SearchTerms.call)
+        #expect(hidden.near(text).first?.guide.id == SearchTerms.call)
+    }
+
     /// These are words in the interface language. The card itself can be in English.
     @Test(arguments: [
         (AppLanguage.english, "microwave", "swollen battery", "smoke in stairwell"),
