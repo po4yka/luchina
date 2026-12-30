@@ -43,6 +43,17 @@ private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_, hit, _) = passage.target { hit.path } else { nil } }
 
 @MainActor @Suite struct AnswerFinderTests {
+    @Test func anAirportAloneDoesNotIndicateForcedTravel() async throws {
+        let train = try await ask("Когда поезд в аэропорт?", russian, books: [])
+        #expect(!train.isEnough && !train.isUrgent)
+        let forced = try await ask("Увозят против воли!", russian, books: [])
+        #expect(forced.isUrgent && forced.urgent?.id == "forced-travel")
+        #expect(forced.evidence.isEmpty)
+        let marriage = try await ask("куда обратиться если семья принуждает к браку", russian, books: [])
+        #expect(marriage.needsReview && marriage.evidence.isEmpty)
+        #expect(marriage.urgent?.id == "forced-marriage")
+    }
+
     @Test func aPassageNamesItsSourceAndItsPlace() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let first = try #require(result.passages.first)
