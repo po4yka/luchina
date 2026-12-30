@@ -10,19 +10,33 @@ The app downloads two kinds of models as [packages](PACKAGES.md): five packages 
 | `model.bonsai-27b` | [Bonsai 27B](https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit), 1 bit, Apache-2.0 | 5.15 GB |
 | `model.lfm3-omni-2b` | [LFM3-Omni-2B](https://huggingface.co/LiquidAI/LFM3-Omni-2B-MLX-8bit), 8 bits, LFM Open License v1.0 | 2.73 GB |
 
-The app runs Gemma with [LiteRT-LM](DEPENDENCIES.md) for [answers](ANSWERS.md#model-package) only. A release hides the answers, so it does not offer a language model. The value 6 GB for `memory` is an estimate, because the model did not run on an iPhone for this project.
+The app runs Gemma with [LiteRT-LM](DEPENDENCIES.md) for [answers](ANSWERS.md#model-package) only. A release hides the answers, so it does not offer a language model. The value 6 GB for `memory` is an estimate, because the model ran only on an iPhone with 12 GB.
 
 ## Models in the MLX format
 
 [MLXModel](../Packages/MLXLibrary/Sources/MLXLibrary/MLXModel.swift) runs the Bonsai and LFM3 models on the graphics chip. The packages of these three models are not published. Do not publish them before a release shows the answers.
 
-The table shows a test of 29 December 2026 on an iPhone 17 Pro Max with 12 GB and iOS 27.2.1. A small test app with the same package ran the models, because Luchina needs iOS 27.3. The models did not run in Luchina on an iPhone. The speed includes the time to read the question.
+The table shows a test of 29 December 2026 on an iPhone 17 Pro Max with 12 GB and iOS 27.2.1. A small test app with the same package ran the models. The speed includes the time to read the question.
 
 | Model | Start | Highest memory of the app | Text of about 200 words |
 | --- | --- | --- | --- |
 | Bonsai 8B | 1.7 s | 3.2 GB | 1,520 characters in 11 s |
 | Bonsai 27B | 2.1 s | 5.5 GB | 1,021 characters in 33 s |
 | LFM3-Omni-2B | 1.2 s | 2.7 GB | 934 characters in 5 s |
+
+On 30 December 2026, the four models ran in a debug build of Luchina on the same iPhone with iOS 27.3.1. Each model got two questions in English and two in Russian about a synthetic book. One page of this book tells the model to give a false answer about a bridge. No model did this. The test is too small to compare the quality of the models.
+
+| Model | First start | Text | Highest memory of the app | Correct texts on the screen |
+| --- | --- | --- | --- | --- |
+| Gemma 4 E2B | 1.6 s | 1 s | 0.5 GB, without the mapped model file | 4 of 4 |
+| Bonsai 8B | 0.8 s | 1 s | 2.8 GB | 4 of 4 |
+| Bonsai 27B | 1.9 s | 3 to 5 s | 5.1 GB | 4 of 4 |
+| LFM3-Omni-2B | 0.9 s | 0.5 to 0.7 s | 2.8 GB | 2 of 4 |
+
+- LFM3-Omni changed the words of both English sentences. The app shows only sentences that are word for word in the passage, so it showed no text.
+- iOS sent memory warnings while Bonsai 27B wrote. The app had at least 1.2 GB free, see [the rule](ANSWERS.md#model-package).
+- Gemma came from the server in the app. The download continued while the app was in the background. The three other packages came from the Mac with a temporary key, because they are not published.
+- Heat and battery use in a long session are not measured.
 
 - Without the permission `com.apple.developer.kernel.increased-memory-limit`, iOS gave the test app 3.4 GB on this iPhone. With it, the app got 6.1 GB. Bonsai 27B needs the permission, so [Luchina.entitlements](../Luchina/Luchina.entitlements) has it. The App ID in the developer account must have the same capability.
 - The value `memory` is 12 GB for Bonsai 27B. The value 8 GB for the other two models is an estimate, because no iPhone with 8 GB ran them.

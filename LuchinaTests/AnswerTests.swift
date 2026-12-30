@@ -555,14 +555,15 @@ private final class SlowModel: AnswerModel {
     func close() {}
 }
 
-@MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false }
+@MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false, freeMemory = 1 << 30 }
 
 @MainActor @Suite struct AnswerModelHostTests {
     private let phone = Phone()
 
     private func host(_ open: @escaping @Sendable (InstalledPackage) async throws -> any AnswerModel = AnswerModels.open) -> AnswerModelHost {
         let phone = phone
-        return AnswerModelHost(conditions: .init(isLowPower: { phone.isLowPower }, heat: { phone.heat }, isInBackground: { phone.isInBackground }), open: open)
+        return AnswerModelHost(conditions: .init(isLowPower: { phone.isLowPower }, heat: { phone.heat }, isInBackground: { phone.isInBackground },
+                                                  freeMemory: { phone.freeMemory }), open: open)
     }
 
     private let prompt = AnswerPrompt(question: "How much is a ferry ticket?", passages: ["A ferry ticket costs 4 coins. Children travel free of charge."])
@@ -616,6 +617,37 @@ private final class SlowModel: AnswerModel {
         #expect(host.isLoaded)
         NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
         #expect(!host.isLoaded && host.pause == nil)
+    }
+
+    /// iOS also warns when only the other apps need memory, so a large model can finish its text.
+    @Test func aMemoryWarningStopsTheWorkOnlyWithoutFreeMemory() async throws {
+        final class Waiting: AnswerModel {
+            let started: AsyncStream<Void>.Continuation, end: AsyncStream<Void>
+            init(_ started: AsyncStream<Void>.Continuation, _ end: AsyncStream<Void>) { (self.started, self.end) = (started, end) }
+            func write(_: AnswerPrompt) async throws -> String {
+                started.yield()
+                for await _ in end { break }
+                return "text"
+            }
+            func close() {}
+        }
+        for freeMemory in [1 << 30, 100 << 20] {
+            phone.freeMemory = freeMemory
+            let (starts, started) = AsyncStream.makeStream(of: Void.self), (ends, end) = AsyncStream.makeStream(of: Void.self)
+            let host = host { _ in Waiting(started, ends) }
+            let package = try model()
+            let work = Task { try await host.write(prompt, with: package) }
+            for await _ in starts { break }
+            NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+            if freeMemory == 1 << 30 {
+                #expect(host.isLoaded)
+                end.yield()
+                #expect(try await work.value == "text")
+            } else {
+                await #expect(throws: CancellationError.self) { try await work.value }
+            }
+            #expect(!host.isLoaded)
+        }
     }
 
     /// Each screen has its own host, but only one model fits in the memory.
