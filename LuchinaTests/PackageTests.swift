@@ -197,6 +197,22 @@ private let part = "tiles/a.bin"
         #expect(test.store.check == .failed(.invalid))
     }
 
+    @Test func `a screen offers the speech package of its language`() async throws {
+        let test = try Fixture()
+        let files = [SpeechModels.model: bytes(10), SpeechModels.voiceDetector: bytes(10)]
+        test.server.publish(TestPackage(id: "speech.ka-hy", type: "speech", files: files, changes: ["languages": ["ka", "hy"]]))
+        test.server.publish(TestPackage(id: "speech.pl", type: "speech", files: files, changes: ["languages": ["pl"]]))
+        #expect(SpeechModels.hasRows(for: "ka", in: test.store) && !SpeechModels.hasRows(for: "ar", in: test.store))
+        #expect(AppLanguage.allCases.allSatisfy { SpeechModels.languages.contains($0.rawValue) })
+        #expect(SpeechModels.offer(for: "ka", in: test.store) == nil && test.server.requests.isEmpty)
+        await test.store.checkForPackages()
+        let offer = try #require(SpeechModels.offer(for: "ka", in: test.store))
+        #expect(offer.id == "speech.ka-hy" && SpeechModels.offer(for: "ru", in: test.store) == nil)
+        try await test.install(TestPackage(id: "speech.ka-hy", type: "speech", files: files, changes: ["languages": ["ka", "hy"]]))
+        #expect(SpeechModels.package(for: "ka", in: test.store.installed.values)?.id == offer.id)
+        #expect(SpeechModels.offer(for: "ka", in: test.store) == nil)
+    }
+
     @Test func `a damaged file keeps the installed version and only this file loads again`() async throws {
         let test = try Fixture()
         try await test.install(TestPackage(files: [part: bytes(1000), "b.bin": bytes(1000, 5)]))

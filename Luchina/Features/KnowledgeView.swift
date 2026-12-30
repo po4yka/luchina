@@ -270,7 +270,8 @@ struct KnowledgeView: View {
                 }
             }
             // The urgent screen shows only what helps at once.
-            if session?.urgent == false, SpeechModels.package(for: app.language.rawValue, in: store.installed.values) != nil {
+            // The offer of the download must not push the results down.
+            if session?.urgent == false, words.isEmpty ? SpeechModels.hasRows(for: app.language.rawValue, in: store) : SpeechModels.package(for: app.language.rawValue, in: store.installed.values) != nil {
                 Section { SpeechRows(store: store, input: speech, language: app.language.rawValue) { query = $0 } }
             }
             let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
