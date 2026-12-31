@@ -119,24 +119,27 @@ final class HomePlanFlowTests: XCTestCase {
         tap(app.buttons["home.paper"])
         tap(app.buttons["paper.preview"])
         XCTAssertTrue(app.buttons["paper.print"].appears())
-        XCUIDevice.shared.press(.home)
+        app.sendToBackground()
         app.activate()
         XCTAssertTrue(app.buttons["paper.print"].disappears())
         XCTAssertFalse(app.buttons["home.paper"].exists)
     }
 
     /// A lock keeps Settings and the urgent guides above it. A private screen must not open there.
-    func testUrgentGuideAboveSettingsHasNoLinkToThePlan() {
+    func testUrgentGuideAboveSettingsHasNoLinkToThePlan() throws {
         open(home: false)
         app.navigationBars.buttons["Settings"].tap()
-        tap(app.navigationBars["Settings"].buttons["public.urgent"])
+        tap(app.buttons["settings.packages"])
+        XCTAssertTrue(app.navigationBars["Settings"].disappears())
+        let urgent = app.navigationBars.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.last { $0.isHittable }
+        try XCTUnwrap(urgent).tap()
         let search = app.searchFields.firstMatch
         tap(search)
         search.typeText("escape plan")
         tap(app.buttons.containing(NSPredicate(format: "label CONTAINS 'Home fire safety and escape plan'")).firstMatch)
         XCTAssertTrue(app.buttons["guide.read"].firstMatch.appears())
         XCTAssertFalse(app.buttons["guide.homePlan"].exists)
-        XCUIDevice.shared.press(.home)
+        app.sendToBackground()
         app.activate()
         XCTAssertFalse(app.buttons["guide.homePlan"].waitForExistence(timeout: 3))
     }
@@ -152,9 +155,12 @@ final class HomePlanFlowTests: XCTestCase {
         save()
         let room = app.buttons["home.room"].firstMatch
         XCTAssertTrue(app.reach(room))
+        // A row with large text is higher than the visible part, and its middle can be below the tab bar.
+        if size != nil { app.dragUp() }
         capture("rooms-\(locale)")
-        room.tap()
-        XCTAssertTrue(app.reach(app.switches["room.way"].firstMatch))
+        room.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()
+        XCTAssertTrue(app.buttons["editor.save"].appears())
+        XCTAssertTrue(app.reach(app.switches["room.way"].firstMatch, shortDrags: true))
         capture("room-\(locale)")
     }
 

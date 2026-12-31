@@ -2,6 +2,7 @@ import Foundation
 @testable import Luchina
 import PDFKit
 import Testing
+import UIKit
 
 private let english = AppLocale(language: .english, region: "001")
 
@@ -190,6 +191,25 @@ private func rectangle(_ width: Double, _ length: Double, _ name: String = "") t
         let short = try text(small.pdf())
         #expect(short.contains("Synthetic bedroom") && !short.contains("Behind the panel") && !short.contains("Gate") && !short.contains("Front"))
         #expect(small.blocks[0].lines.allSatisfy { !$0.contains(" — ") })
+    }
+
+    @Test func `each mark has its own symbol on paper`() throws {
+        // The tests draw each page, because an empty symbol gives no error.
+        let pages = try HomePlan.Mark.Kind.allCases.map { kind -> Data in
+            var plan = Household()
+            let room = try rectangle(4, 3)
+            plan.saveRoom(room)
+            plan.updateHome { $0.marks = [HomePlan.Mark(kind: kind, room: room.id, spot: FloorPoint(x: 1, y: 1))] }
+            let drawing = HomeDrawing(plan, colors: .print)
+            let size = CGSize(width: 300, height: 300)
+            let pdf = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: size)).pdfData { context in
+                context.beginPage()
+                drawing.draw(in: CGRect(origin: .zero, size: size), context.cgContext)
+            }
+            let page = try #require(PDFDocument(data: pdf)?.page(at: 0))
+            return try #require(page.thumbnail(of: CGSize(width: 900, height: 900), for: .mediaBox).pngData())
+        }
+        #expect(Set(pages).count == HomePlan.Mark.Kind.allCases.count)
     }
 
     @Test func `a long plan continues on the next page`() throws {
