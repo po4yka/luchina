@@ -1,6 +1,6 @@
 import Foundation
 
-/// The search words for the guides and the kinds of places in all interface languages. The guides themselves have them only in English and Russian.
+/// The search words for the guides and the kinds of places in all interface languages. The guide files have them only in English and Russian.
 /// `docs/SEARCH.md` describes the file.
 struct SearchTerms {
     struct Words: Decodable {
@@ -43,6 +43,20 @@ struct GuidePhrases: Decodable {
 
     static let bundled: [String: [String: [GuidePhrases]]] = Bundle.main.url(forResource: "GuidePhrases", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: [GuidePhrases]]].self, from: Data(contentsOf: $0)) } ?? [:]
+
+    /// The phrases of the other languages. They have no index with tested limits, so only a complete phrase selects a guide.
+    fileprivate static func translated(_ language: String) -> [String: String] {
+        var matches = [String: Set<String>]()
+        for (id, translation) in GuideTranslation.all(language) {
+            let english = bundled["en"]?[id] ?? []
+            guard english.count == translation.phrases.count else { continue }
+            for (text, phrase) in zip(translation.phrases, english) {
+                let isCall = id.hasPrefix("call.") || phrase.danger && !GuideLibrary.urgentOrder.contains(id)
+                matches[key(text), default: []].insert(isCall ? SearchTerms.call : id)
+            }
+        }
+        return matches.compactMapValues { $0.count == 1 ? $0.first : nil }
+    }
 
     // Match whole phrases before the word index drops details such as who was taken.
     // Do not match a fragment of a longer sentence. It can change the meaning.
@@ -97,7 +111,7 @@ struct GuidePhrases: Decodable {
 }
 
 /// The texts of the guides for people that a model of meaning compares with a question: the title with the scope, and each phrase.
-struct GuideText: Sendable {
+struct GuideMeaningText: Sendable {
     let id: String
     let danger: Bool
     let text: String
@@ -323,6 +337,7 @@ struct GuideSearch: Sendable {
         let injuryTerms = Self.injuryAliases(languages).filter { aliases[$0.key] == nil || aliases[$0.key] == $0.value.id }
         injuries = injuryTerms
         exact = aliases.merging(injuryTerms.mapValues { $0.id }) { original, _ in original }
+            .merging(languages.reduce(into: [:]) { $0.merge(GuidePhrases.translated($1.rawValue)) { first, _ in first } }) { original, _ in original }
         var matches: [String: Set<String>] = [:]
         for id in FirstAidSection.identifiers {
             for language in languages {

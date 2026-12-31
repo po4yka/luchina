@@ -116,7 +116,7 @@ private struct MedicineDetail: View {
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $editing) { MedicineEditor(existing: item) }
-            .sheet(item: $photo) { MedicinePhotoViewer(photo: $0) }
+            .sheet(item: $photo) { PhotoViewer(jpeg: $0.jpeg, label: app.text("Label photos")) }
             .confirmationDialog(app.text("Remove medicine and photos?"), isPresented: $removing, titleVisibility: .visible) {
                 Button(app.text("Remove"), role: .destructive) {
                     if session.update({ $0.medicines.removeAll { $0.id == id } }) { dismiss() }

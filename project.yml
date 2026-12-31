@@ -38,9 +38,12 @@ targets:
     platform: iOS
     sources:
       - path: Luchina
-        excludes: [Resources/Guides, Resources/Phrasebook, Resources/TimeZones]
+        excludes: [Resources/Guides, Resources/GuideTranslations, Resources/Phrasebook, Resources/TimeZones]
       # A folder reference: a new guide file needs no project change.
       - path: Luchina/Resources/Guides
+        type: folder
+        buildPhase: resources
+      - path: Luchina/Resources/GuideTranslations
         type: folder
         buildPhase: resources
       - path: Luchina/Resources/Phrasebook
@@ -75,7 +78,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Luchina
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Exchange statuses, messages and the plan with trusted iPhones nearby.
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find iPhones nearby to exchange statuses, messages, the plan, files and books without internet.
-        INFOPLIST_KEY_NSCameraUsageDescription: Photograph a package to read its label, photograph rooms and belongings for your record, scan a document, measure a room for your home plan, scan a code from the iPhone of a family member, or measure a water container.
+        INFOPLIST_KEY_NSCameraUsageDescription: Photograph a package to read its label, read a notice, photograph rooms and belongings for your record, scan a document, measure a room for your home plan, scan a code from the iPhone of a family member, or measure a water container.
         INFOPLIST_KEY_NSFaceIDUsageDescription: Unlock your family plan, meeting points and supplies.
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Show your position on the map, your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it.
         INFOPLIST_KEY_NSMicrophoneUsageDescription: Write down your speech as text on this iPhone when you tap Speak.
