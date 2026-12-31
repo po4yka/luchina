@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "id": "paper-message",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "doc.text",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "msg": {
+      "title": "General Message (ICS 213)",
+      "publisher": "FEMA",
+      "url": "https://training.fema.gov/emiweb/is/icsresource/assets/ics%20forms/ics%20form%20213%2C%20general%20message%20%28v3%29.pdf",
+      "region": "US",
+      "published": "2019-06-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "share": {
+      "title": "Think before you share online - GOV.UK",
+      "publisher": "UK Government",
+      "url": "https://www.gov.uk/guidance/think-before-you-share",
+      "region": "GB",
+      "published": "2013-10-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Leave a written message",
+    "ru": "Как оставить записку"
+  },
+  "scope": {
+    "en": "For a family that has agreed where to leave messages.",
+    "ru": "Если семья заранее выбрала место для записок."
+  },
+  "terms": {
+    "en": "paper note written message drop off noticeboard",
+    "ru": "записка бумажное сообщение доска объявлений"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Agree in advance on a safe place and a trusted person who can hold notes. Do not delay evacuation, leave shelter or go back into danger to leave or collect a message.",
+        "ru": "Заранее выберите безопасное место и договоритесь с человеком, которому можно доверить записки. Не откладывайте эвакуацию, не выходите из укрытия и не возвращайтесь в опасное место ради записки."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write who it is for, who wrote it, the date, time, time zone and when the information stops being useful. Use a name the recipient knows. Keep the message short.",
+        "ru": "Укажите адресата, автора, дату, время, часовой пояс и до какого момента сведения актуальны. Подпишитесь так, чтобы адресат вас узнал. Пишите коротко."
+      },
+      "support": [
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Assume others can read the note. Do not reveal an empty home, a child’s route, a private address or a phone number. If even a brief note could put someone at risk, do not leave it.",
+        "ru": "Считайте, что записку могут прочитать посторонние. Не сообщайте, что дом пуст, не указывайте маршрут ребёнка, частный адрес или телефон. Если даже краткая записка может навредить, не оставляйте её."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        },
+        {
+          "source": "share",
+          "passage": "Pictures, video, location services and geotagging"
+        }
+      ],
+      "links": [
+        "public-posts"
+      ]
+    },
+    {
+      "text": {
+        "en": "Example after the date and time — “Max, this is Anna. I am safe. I will try again at our evening check-in. After that, ignore this note.” Arrange a reply. Remove old notes when safe. A missing note does not prove receipt.",
+        "ru": "Пример после даты и времени — «Максим, это Анна. Я в безопасности. Выйду на связь в условленное время вечером. Потом эта записка устареет». Договоритесь об ответе. Уберите старые записки, когда это безопасно. Исчезновение записки не доказывает, что адресат её прочитал."
+      },
+      "support": [
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        }
+      ],
+      "links": [
+        "message-relay"
+      ]
+    }
+  ]
+}

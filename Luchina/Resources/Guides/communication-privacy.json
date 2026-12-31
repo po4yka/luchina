@@ -1,0 +1,267 @@
+{
+  "format": 1,
+  "id": "communication-privacy",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "ear",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpjsat": {
+      "title": "Caveat utilitor: Satellite phones can always be tracked",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2012/02/caveat-utilitor-satellite-phones-can-always-be-tra/",
+      "region": "001",
+      "published": "2012-04-19",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eff": {
+      "title": "A Hacker's Guide to Circumventing Internet Shutdowns",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://www.eff.org/deeplinks/2026/05/hackers-guide-circumventing-internet-shutdowns",
+      "region": "001",
+      "published": "2026-05-12",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    },
+    "bitchat": {
+      "title": "bitchat README",
+      "publisher": "Permissionless Tech",
+      "url": "https://raw.githubusercontent.com/permissionlesstech/bitchat/main/README.md",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "meshtips": {
+      "title": "Configuration Tips",
+      "publisher": "Meshtastic",
+      "url": "https://meshtastic.org/docs/configuration/tips/",
+      "region": "001",
+      "published": "2026-12-28",
+      "checked": "2026-12-31",
+      "license": "Meshtastic documentation licence. Facts only, in our own words."
+    },
+    "meshenc": {
+      "title": "Encryption",
+      "publisher": "Meshtastic",
+      "url": "https://meshtastic.org/docs/overview/encryption/",
+      "region": "001",
+      "published": "2026-12-28",
+      "checked": "2026-12-31",
+      "license": "Meshtastic documentation licence. Facts only, in our own words."
+    },
+    "pmr": {
+      "title": "ECC Decision (15)05 on PMR446",
+      "publisher": "CEPT",
+      "url": "https://docdb.cept.org/download/1491",
+      "region": "001",
+      "published": "2018-03-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "effprotest": {
+      "title": "Attending a Protest",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://ssd.eff.org/module/attending-protest",
+      "region": "001",
+      "published": "2026-08-31",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    },
+    "signal": {
+      "title": "How to: Use Signal",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://ssd.eff.org/module/how-to-use-signal",
+      "region": "001",
+      "published": "2026-11-12",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Who can hear or locate you",
+    "ru": "Кто может услышать или найти вас по связи"
+  },
+  "scope": {
+    "en": "Privacy risks of calls, radios, mesh networks and satellite devices.",
+    "ru": "Риски звонков, раций, mesh-сетей и спутниковых устройств."
+  },
+  "terms": {
+    "en": "privacy encryption eavesdropping tracking direction finding metadata radio surveillance",
+    "ru": "приватность шифрование прослушка слежка пеленгация метаданные перехват безопасность связи"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Decide what could harm you: someone hearing the words, learning who you talk to or finding where you are. Encryption hides the words. It does not hide that a device is transmitting.",
+        "ru": "Решите, что для вас опасно: если услышат слова, узнают, с кем вы говорите, или найдут, где вы. Шифрование скрывает слова, но не то, что устройство работает на передачу."
+      },
+      "support": [
+        {
+          "source": "meshenc",
+          "passage": "The packet header is never encrypted"
+        },
+        {
+          "source": "cpjsat",
+          "passage": "Satellite phones can be tracked by radio emissions and GPS"
+        },
+        {
+          "source": "bitchat",
+          "passage": "Privacy First: persistent per-device identifier"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Treat calls, texts and ordinary walkie-talkies as open. The phone company or authorities may read texts and hear calls. Anyone nearby may hear a radio. Do not give addresses, passwords, plans or other people’s names without need. In a call for help, always say where the emergency is and what happened.",
+        "ru": "Считайте звонки, SMS и обычные рации открытыми. Оператор или власти могут прочитать SMS и услышать звонок. Рацию может услышать любой поблизости. Без необходимости не называйте адреса, пароли, планы и имена других людей. Когда вызываете спасателей, обязательно скажите, где и что случилось."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: insecure communications methods"
+        },
+        {
+          "source": "pmr",
+          "passage": "Collective frequencies shared by many users"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For private messages, use an app with end-to-end encryption. Compare its safety code in person. Set a long passcode on the phone. If someone unlocks the phone, encryption in transit will not protect saved messages. Signal and similar apps need the internet, so prepare another method too.",
+        "ru": "Для личной переписки используйте приложение со сквозным шифрованием. Сверьте код безопасности при встрече. Поставьте на телефон длинный пароль. Если кто-то разблокирует телефон, такое шифрование не защитит сохранённые сообщения. Signal и похожим приложениям нужен интернет, поэтому подготовьте и другой способ."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "Plan ahead: end-to-end encrypted messaging apps"
+        },
+        {
+          "source": "signal",
+          "passage": "Verify safety numbers"
+        },
+        {
+          "source": "effprotest",
+          "passage": "Use a strong passcode"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "On a mesh network, use your own channel key and turn off location sharing on every channel. The amateur radio mode of Meshtastic does not encrypt messages. Do not use a real name as the device name. Anyone in range can still see that devices exchange data.",
+        "ru": "В mesh-сети используйте свой ключ канала и отключите передачу местоположения во всех каналах. Радиолюбительский режим Meshtastic не шифрует сообщения. Не называйте устройство своим именем. Те, кто в зоне приёма, всё равно увидят, что устройства обмениваются данными."
+      },
+      "support": [
+        {
+          "source": "meshenc",
+          "passage": "The default primary channel key is published"
+        },
+        {
+          "source": "meshenc",
+          "passage": "The packet header is never encrypted"
+        },
+        {
+          "source": "meshtips",
+          "passage": "(Not) Sharing Your Location"
+        }
+      ],
+      "links": [
+        "radio-mesh"
+      ]
+    },
+    {
+      "text": {
+        "en": "Any transmitter can be found by its signal. Satellite phones may also send their location. If someone may use the signal to find and attack you, it can be safer only to receive, with a separate broadcast radio. A phone that is on also contacts cell towers, and mesh devices transmit by themselves, even when you send nothing.",
+        "ru": "Любой передатчик можно найти по сигналу. Спутниковый телефон может ещё и передавать свои координаты. Если вас могут выследить по сигналу и напасть, бывает безопаснее только слушать отдельный радиоприёмник. Включённый телефон сам связывается с вышками, а устройства mesh-сети сами выходят в эфир, даже если вы ничего не отправляете."
+      },
+      "support": [
+        {
+          "source": "cpjsat",
+          "passage": "Satellite phones can be tracked by radio emissions and GPS"
+        },
+        {
+          "source": "effprotest",
+          "passage": "Location can be determined by the cell towers"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Keep a wind-up or battery FM radio"
+        }
+      ],
+      "links": [
+        "radio-news",
+        "satellite-communication"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you need rescue, call for help even if you cannot move, repeat the call if nobody answers and follow the instructions. The advice below is for other messages. If someone may be searching for you by the signal, plan the message first and keep it very short. If you can choose, do not transmit from a place you cannot leave, and move away afterward if the way is safe. Do not transmit from the same spot twice or gather several transmitters in one place. This lowers the risk but does not remove it.",
+        "ru": "Если нужны спасатели, зовите на помощь, даже если не можете уйти. Нет ответа — повторите вызов, затем выполняйте указания. Остальные советы — для прочих сообщений. Если вас могут искать по сигналу, заранее продумайте сообщение и передайте его как можно короче. Если есть выбор, не выходите в эфир там, откуда нельзя уйти. После передачи смените место, если путь безопасен. Не выходите в эфир дважды из одной точки и не собирайте несколько передатчиков вместе. Риск станет меньше, но не исчезнет."
+      },
+      "support": [
+        {
+          "source": "cpjsat",
+          "passage": "Recommendations for satellite phone use"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A device can be taken from you together with its messages, contacts and keys. Carry only what you need. If a phone, radio or drive is lost, warn the group by another method and change shared keys and passwords. New keys do not protect old messages.",
+        "ru": "Устройство могут забрать вместе с перепиской, контактами и ключами. Берите с собой только нужное. Если телефон, рация или накопитель пропали, предупредите группу другим способом и смените общие ключи и пароли. Старую переписку новые ключи не защитят."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "Review your devices and remove content"
+        },
+        {
+          "source": "meshenc",
+          "passage": "Channel keys: anyone with the key"
+        }
+      ],
+      "links": [
+        "phone-unavailable"
+      ]
+    },
+    {
+      "text": {
+        "en": "Learn the local law. Encryption, radios or satellite devices may be restricted, and the penalty can be a greater risk than losing contact. If someone may hurt you for being found with the device, leave it out of your plan.",
+        "ru": "Узнайте местные законы. Шифрование, рации и спутниковые устройства могут быть ограничены, а наказание — опаснее, чем остаться без связи. Если за такое устройство вам могут причинить вред, не включайте его в план."
+      },
+      "support": [
+        {
+          "source": "eff",
+          "passage": "Before you download or use any of the tools"
+        },
+        {
+          "source": "cpj",
+          "passage": "Satellite phone: check whether legal"
+        }
+      ]
+    }
+  ]
+}

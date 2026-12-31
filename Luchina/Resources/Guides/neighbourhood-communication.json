@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "id": "neighbourhood-communication",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "building.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Organise contact with neighbours",
+    "ru": "Связь между соседями"
+  },
+  "scope": {
+    "en": "For residents of a building or street who want to help each other.",
+    "ru": "Для жителей дома или улицы, которые хотят помогать друг другу."
+  },
+  "terms": {
+    "en": "neighbours neighbors apartment block floor building contact tree",
+    "ru": "соседи подъезд этаж дом старший по подъезду"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Ask who wants to take part. Agree who will contact each floor or group of homes and who can take over. Ask people who live alone or need assistance how they want to be contacted.",
+        "ru": "Спросите, кто хочет участвовать. Договоритесь, кто свяжется с жителями каждого этажа или группы домов и кто сможет подменить этого человека. Уточните у тех, кто живёт один или нуждается в помощи, как с ними лучше связаться."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        }
+      ],
+      "links": [
+        "accessible-alerts"
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose a safe place to exchange notices and a backup if access is blocked. Agree on times and a way to contact people who cannot come. Do not put names, flat numbers or support needs on a public list.",
+        "ru": "Выберите безопасное место для объявлений и запасное на случай, если проход закроют. Согласуйте время и способ связи с теми, кто не сможет прийти. Не вывешивайте имена, номера квартир и сведения о том, кому нужна помощь."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ],
+      "links": [
+        "paper-message",
+        "communication-schedule"
+      ]
+    },
+    {
+      "text": {
+        "en": "Pass on official instructions with the source, area and time. Offer a written or spoken version as needed. Ask the listener to say what they must do. Keep unverified reports off the noticeboard.",
+        "ru": "Передавайте указания служб вместе с источником, районом и временем. По необходимости запишите или прочитайте их вслух. Попросите повторить, что нужно сделать. Не вывешивайте непроверенные сообщения."
+      },
+      "support": [
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        },
+        {
+          "source": "utah",
+          "passage": "Emergency information sources"
+        }
+      ],
+      "links": [
+        "verify-alert"
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is immediate danger, contact emergency services from safety. If the call fails, try a landline instead of a mobile or the other way round. If you still cannot get through and the route is safe, go to emergency crews, a police or fire station or a hospital. Do not enter a dangerous building to check on anyone or leave shelter against instructions. Tell responders who may need help and where.",
+        "ru": "При непосредственной опасности из безопасного места вызовите экстренную помощь. Если не дозвонились с мобильного, попробуйте стационарный телефон, и наоборот. Если связь не установлена и путь безопасен, обратитесь к спасателям, в полицию, пожарную часть или больницу. Не входите в опасное здание для проверки и не покидайте укрытие вопреки указаниям. Сообщите спасателям, кому и где может требоваться помощь."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ],
+      "links": [
+        "message-relay"
+      ]
+    }
+  ]
+}

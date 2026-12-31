@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "id": "communication-log",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "list.clipboard",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "radio": {
+      "title": "Neighborhood Radio Communications Response Guide, August 2021",
+      "publisher": "City of Eugene",
+      "url": "https://www.eugene-or.gov/DocumentCenter/View/63375/Neighborhood-Radio-Communications-Response-Guide---2021",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "msg": {
+      "title": "General Message (ICS 213)",
+      "publisher": "FEMA",
+      "url": "https://training.fema.gov/emiweb/is/icsresource/assets/ics%20forms/ics%20form%20213%2C%20general%20message%20%28v3%29.pdf",
+      "region": "US",
+      "published": "2019-06-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Keep a paper communication log",
+    "ru": "Бумажный журнал связи"
+  },
+  "scope": {
+    "en": "For a family or a small group during an outage.",
+    "ru": "Для семьи или небольшой группы во время перебоев."
+  },
+  "terms": {
+    "en": "message log record contacts outgoing incoming acknowledgements",
+    "ru": "журнал связи запись попыток время отправки подтверждение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep the log where only the people who need it can read it. Use familiar initials if that is enough. Leave out passwords, access codes and details that could put someone at risk.",
+        "ru": "Храните журнал там, где его прочтут только те, кому он нужен. Если достаточно знакомых инициалов, используйте их. Не записывайте пароли, коды доступа и сведения, которые могут кому-то навредить."
+      },
+      "support": [
+        {
+          "source": "radio",
+          "passage": "Documenting communications, section 4.5 and Communications Log"
+        },
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Draw these columns on paper.\n\nDate and time sent with zone / Time received with date and zone / From / To / Channel / Message / Status / Reply and time / Next action. Leave unknown fields blank.\n\nStart a new line for each attempt. For a delayed message, record both the original time and the time it arrived.",
+        "ru": "Начертите на бумаге графы.\n\nДата, время и пояс отправки / Дата, время и пояс получения / От кого / Кому / Канал / Текст / Состояние / Ответ и время / Что дальше. Оставляйте пустыми графы, для которых нет сведений.\n\nДля каждой попытки начинайте новую строку. Если весть задержалась, отметьте и время отправки, и время получения."
+      },
+      "support": [
+        {
+          "source": "radio",
+          "passage": "Documenting communications, section 4.5 and Communications Log"
+        },
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Example after the date and time — “Anna / Max / Radio / Need water / Sent / No reply / Try the backup channel at the agreed time.” Keep “sent”, “passed on” and “recipient replied” separate.",
+        "ru": "Пример после даты и времени — «Анна / Максим / Рация / Нужна вода / Отправлено / Ответа нет / В условленное время перейти на запасной канал». Различайте «отправили», «передали через посредника» и «ответил адресат»."
+      },
+      "support": [
+        {
+          "source": "radio",
+          "passage": "Documenting communications, section 4.5 and Communications Log"
+        },
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Mark an old request as replaced only when a new message replaces it. Link the entries by time. When another person takes over, review outstanding requests and the next check-in together.",
+        "ru": "Пометьте старую просьбу как заменённую, только если новое сообщение заменяет её. Свяжите записи по времени. При смене ответственного вместе проверьте, что ещё нужно сделать и когда следующий сеанс."
+      },
+      "support": [
+        {
+          "source": "radio",
+          "passage": "Documenting communications, section 4.5 and Communications Log"
+        },
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        }
+      ],
+      "links": [
+        "communication-schedule",
+        "message-relay"
+      ]
+    }
+  ]
+}

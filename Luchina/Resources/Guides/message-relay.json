@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "message-relay",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "person.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "msg": {
+      "title": "General Message (ICS 213)",
+      "publisher": "FEMA",
+      "url": "https://training.fema.gov/emiweb/is/icsresource/assets/ics%20forms/ics%20form%20213%2C%20general%20message%20%28v3%29.pdf",
+      "region": "US",
+      "published": "2019-06-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "radio": {
+      "title": "Neighborhood Radio Communications Response Guide, August 2021",
+      "publisher": "City of Eugene",
+      "url": "https://www.eugene-or.gov/DocumentCenter/View/63375/Neighborhood-Radio-Communications-Response-Guide---2021",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Pass a message through someone you trust",
+    "ru": "Как передать весть через посредника"
+  },
+  "scope": {
+    "en": "When you cannot reach a relative directly.",
+    "ru": "Если не удаётся связаться с близким напрямую."
+  },
+  "terms": {
+    "en": "relay messenger trusted contact pass on reply",
+    "ru": "посредник передать весточку через знакомого получить ответ"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For urgent help, call emergency services if you can or ask someone nearby to call. If the call fails, try a landline instead of a mobile or the other way round. If you still cannot get through and the route is safe, go to emergency crews, a police or fire station or a hospital. For a family update, ask a trusted adult who is already in contact with the recipient. Do not send anyone into danger or leave shelter to carry a note.",
+        "ru": "Для срочной помощи вызовите экстренную службу, если можете, или попросите кого-то рядом сделать это. Если не дозвонились с мобильного, попробуйте стационарный телефон, и наоборот. Если связь не установлена и путь безопасен, обратитесь к спасателям, в полицию, пожарную часть или больницу. Весть близким попросите передать взрослого, которому доверяете и который уже на связи с адресатом. Не отправляйте никого в опасное место и не покидайте укрытие ради записки."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree what the messenger may share and with whom. Write the sender, recipient, original time with date and time zone, and the exact message. Omit private details and any location that could put someone at risk.",
+        "ru": "Договоритесь, что и кому можно сообщить. Запишите отправителя, адресата, исходное время с датой и часовым поясом и точный текст. Исключите личные сведения и место, если оно может подвергнуть кого-то опасности."
+      },
+      "support": [
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ],
+      "links": [
+        "paper-message",
+        "public-posts"
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the messenger to read the message back. Correct any mistakes yourself. Ask them to pass it on unchanged. If it is old, they should give the original time and say whether they have newer information.",
+        "ru": "Попросите посредника повторить текст и исправьте ошибки. Попросите передать его без изменений. Если весть старая, пусть посредник назовёт исходное время и скажет, есть ли у него более свежие сведения."
+      },
+      "support": [
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree how to get a reply. Record separately when the messenger took the message and when the recipient replied. Ask the messenger to tell you if nobody confirms receipt.",
+        "ru": "Договоритесь, как получить ответ. Отдельно отметьте, когда посредник принял весть и когда ответил адресат. Попросите посредника сообщить вам, если никто не подтвердит получение."
+      },
+      "support": [
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "radio",
+          "passage": "Documenting communications, section 4.5 and Communications Log"
+        }
+      ],
+      "links": [
+        "communication-log",
+        "communication-schedule"
+      ]
+    }
+  ]
+}

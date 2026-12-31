@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "id": "radio-procedure",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "radio",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "t82": {
+      "title": "Talkabout T82 Owner’s Manual",
+      "publisher": "Motorola Solutions",
+      "url": "https://docs-be.motorolasolutions.com/bundle/18784/raw/resource/enus/MN003923A01-AF_enus_T82_Owners_Manual.pdf?save_local=true",
+      "region": "001",
+      "published": "2020-11-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "radio": {
+      "title": "Neighborhood Radio Communications Response Guide, August 2021",
+      "publisher": "City of Eugene",
+      "url": "https://www.eugene-or.gov/DocumentCenter/View/63375/Neighborhood-Radio-Communications-Response-Guide---2021",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "msg": {
+      "title": "General Message (ICS 213)",
+      "publisher": "FEMA",
+      "url": "https://training.fema.gov/emiweb/is/icsresource/assets/ics%20forms/ics%20form%20213%2C%20general%20message%20%28v3%29.pdf",
+      "region": "US",
+      "published": "2019-06-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Speak clearly on a walkie-talkie",
+    "ru": "Как говорить по рации"
+  },
+  "scope": {
+    "en": "For routine voice messages on a permitted channel.",
+    "ru": "Для обычных сообщений на разрешённом канале."
+  },
+  "terms": {
+    "en": "radio voice procedure phonetic alphabet spell read back",
+    "ru": "радиообмен фонетический алфавит по буквам приём"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Check local rules before use. Treat the channel as public. Leave out private details. Choose the same channel on both radios. A sub-code can hide other users. Follow the manual to switch off the sub-code on both radios. Listen before speaking. Wait for a free channel and give urgent calls priority.",
+        "ru": "До использования проверьте местные правила. Считайте канал открытым. Не передавайте личные сведения. Выберите одинаковый канал на обеих рациях. Субкод может скрыть других участников. По инструкции отключите субкод на обеих рациях. Сначала послушайте, потом говорите. Дождитесь свободного канала и уступайте канал экстренным сообщениям."
+      },
+      "support": [
+        {
+          "source": "t82",
+          "passage": "Talking and Listening, Selecting the Sub-Code, Advanced Scan"
+        },
+        {
+          "source": "radio",
+          "passage": "Communication basics, sections 7.1, 7.2 and 7.5"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ],
+      "links": [
+        "walkie-talkies"
+      ]
+    },
+    {
+      "text": {
+        "en": "Hold the talk button while speaking. Name the person you want, then yourself. Speak slowly in short phrases. Say when you want an answer and release the button to listen.",
+        "ru": "Удерживайте кнопку передачи, пока говорите. Сначала назовите того, кого вызываете, затем себя. Говорите медленно, короткими фразами. Скажите, когда ждёте ответ, и отпустите кнопку, чтобы слушать."
+      },
+      "support": [
+        {
+          "source": "t82",
+          "passage": "Talking and Listening, Selecting the Sub-Code, Advanced Scan"
+        },
+        {
+          "source": "radio",
+          "passage": "Communication basics, sections 7.1, 7.2 and 7.5"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Say each digit separately. For an unclear name, say you will spell it. Use a familiar word for each letter. For example, for M say “M as in Mike”. Agree on the words before use.",
+        "ru": "Произносите каждую цифру отдельно. Если имя плохо слышно, предупредите, что передадите его по буквам. Для каждой буквы назовите знакомое слово. Например, для М — «М как Михаил». О словах договоритесь заранее."
+      },
+      "support": [
+        {
+          "source": "radio",
+          "passage": "Communication basics, sections 7.1, 7.2 and 7.5"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the other person to repeat the important part. Correct a mistake and listen to the repeat again. If you get no answer, use the backup in your plan. Do not assume that anyone heard you.",
+        "ru": "Попросите собеседника повторить главное. Исправьте ошибку и снова выслушайте повтор. Если ответа нет, действуйте по запасному плану. Не считайте, что вас услышали."
+      },
+      "support": [
+        {
+          "source": "radio",
+          "passage": "Communication basics, sections 7.1, 7.2 and 7.5"
+        },
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        }
+      ],
+      "links": [
+        "short-message",
+        "communication-log"
+      ]
+    }
+  ]
+}

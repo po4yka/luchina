@@ -181,6 +181,115 @@ import UIKit
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func offlineCommunicationGuidesAreConnected(_ language: AppLanguage) throws {
+        let ids = ["offline-communication", "backup-communication", "walkie-talkies", "nearby-messengers", "radio-mesh", "satellite-communication",
+                   "local-network", "radio-news", "amateur-radio", "offline-file-transfer", "communication-privacy", "communication-drill"]
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let catalog = Guide.catalog(app, library: library)
+        let index = GuideTopics(catalog)
+        for group in [GuideGroup.digital, .noSignal] {
+            #expect(Set(index[group].map(\.id)).isSuperset(of: ids))
+        }
+        #expect(Mode.offline.availableGuides(in: catalog).contains { $0.id == "offline-communication" })
+        let outage = try #require(catalog.first { $0.id == "no-communication" })
+        #expect(outage.related(at: 0, in: app, library: library).first?.id == "offline-communication")
+        // A complete local name must select the guide even when the steps use another language.
+        let name = try #require(SearchTerms.bundled["offline-communication"]?[language.rawValue]?.exact?.first)
+        let search = GuideSearch(app, library: library)
+        #expect(search.find(name).first?.id == "offline-communication", "\(language) \(name)")
+        for (query, id) in [("Meshtastic", "radio-mesh"), ("Briar", "nearby-messengers"), ("Starlink", "satellite-communication"), ("AirDrop", "offline-file-transfer")] {
+            #expect(search.find(query).first?.id == id, "\(language) \(query)")
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func offlineCommunicationChoicesAndRegionalSteps(_ language: AppLanguage) throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let start = try #require(library.destination("offline-communication"))
+        var place = OpenGuide(guide: Guide(start, language))
+        let choices = place.guide.steps[0].choices
+        let links = ["overloaded-networks", "local-network", "communication-privacy", "walkie-talkies", "satellite-communication"]
+        #expect(choices.compactMap(\.step) == [1, 2, 3, 4, 5])
+        for (choice, target) in zip(choices, links) {
+            let step = try #require(choice.step)
+            place.advance(to: step)
+            #expect(place.step == step && !place.canAdvance)
+            #expect(place.guide.steps[place.step].links.contains(target))
+            #expect(library.destination(target) != nil)
+            place.back()
+            #expect(place.step == 0 && !place.canGoBack)
+        }
+
+        let localSteps = ["amateur-radio": [1], "backup-communication": [2], "radio-mesh": [1],
+                          "satellite-communication": [1, 5], "walkie-talkies": [0]]
+        for (id, steps) in localSteps {
+            let document = try #require(library.destination(id))
+            let local = Guide(document, language, region: "GE")
+            let world = Guide(document, language, region: "001")
+            #expect(local.steps.indices.filter { local.steps[$0].isRegional } == steps, "\(id)")
+            #expect(!world.steps.contains { $0.isRegional })
+            for step in steps {
+                #expect(local.spokenStep(step) != world.spokenStep(step))
+            }
+        }
+    }
+
+    private static let coordination: Set<String> = [
+        "short-message", "communication-schedule", "message-relay", "communication-log", "radio-procedure",
+        "neighbourhood-communication", "paper-message", "verify-alert", "conflicting-reports", "verify-contact",
+        "disaster-scams", "public-posts", "alert-updates", "borrowed-phone", "offline-phone", "account-backup",
+        "spare-phone", "communication-kit", "offline-library", "communication-power",
+    ]
+
+    @Test(arguments: AppLanguage.allCases)
+    func coordinationGuidesHaveLocalSearchPhrases(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let search = GuideSearch(app, library: library)
+        for id in Self.coordination {
+            let phrases = try #require(SearchTerms.bundled[id]?[language.rawValue]?.exact)
+            #expect(!phrases.isEmpty)
+            for phrase in phrases {
+                #expect(search.find(phrase).first?.id == id, "\(language) \(phrase)")
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func coordinationRoutesReachAllGuides(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "001")
+        let files = GuideLibrary.bundledFiles
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+        let catalog = Guide.catalog(app, library: library)
+        let index = GuideTopics(catalog)
+        for group in [GuideGroup.digital, .noSignal] {
+            #expect(Set(index[group].map(\.id)).isSuperset(of: Self.coordination))
+        }
+
+        let start = try #require(catalog.first { $0.id == "offline-communication" })
+        let roots = start.related(at: 0, in: app, library: library).map(\.id).filter(Self.coordination.contains)
+        #expect(roots == ["short-message", "verify-alert", "offline-phone"])
+        #expect(Set(Mode.offline.availableGuides(in: catalog).map(\.id)).isSuperset(of: roots))
+        var pending = roots
+        var seen = Set<String>()
+        while let id = pending.popLast() {
+            guard seen.insert(id).inserted else { continue }
+            let guide = try #require(catalog.first { $0.id == id })
+            for step in guide.steps.indices {
+                #expect(!guide.spokenStep(step).isEmpty && !guide.spokenStep(step).contains("{"))
+                pending += guide.steps[step].links.filter(Self.coordination.contains)
+            }
+        }
+        #expect(seen == Self.coordination)
+
+        let limited = GuideLibrary(files: files.filter { $0.key != "verify-alert" }, withdrawals: GuideLibrary.bundledWithdrawals)
+        let links = start.related(at: 0, in: app, library: limited).map(\.id)
+        #expect(!links.contains("verify-alert") && links.contains("short-message"))
+        #expect(!Mode.offline.availableGuides(in: Guide.catalog(app, library: limited)).contains { $0.id == "verify-alert" })
+    }
+
     @Test func correctedChildSearchKeepsTheCallAvailable() throws {
         let app = AppLocale(language: .russian, region: "GE")
         let list = GuideLibrary.bundledWithdrawals

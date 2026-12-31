@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "id": "borrowed-phone",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "phone",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "msg": {
+      "title": "General Message (ICS 213)",
+      "publisher": "FEMA",
+      "url": "https://training.fema.gov/emiweb/is/icsresource/assets/ics%20forms/ics%20form%20213%2C%20general%20message%20%28v3%29.pdf",
+      "region": "US",
+      "published": "2019-06-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "guest": {
+      "title": "Sign in on a device that's not yours - Computer - Google Account Help",
+      "publisher": "Google",
+      "url": "https://support.google.com/accounts/answer/2917834?hl=en",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "private": {
+      "title": "Browse in Incognito mode - Computer - Google Chrome Help",
+      "publisher": "Google",
+      "url": "https://support.google.com/chrome/answer/9845881?hl=en",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Use a borrowed or shared phone",
+    "ru": "Как воспользоваться чужим телефоном"
+  },
+  "scope": {
+    "en": "For a brief call or message when your phone is unavailable.",
+    "ru": "Для короткого звонка или сообщения, когда своего телефона нет."
+  },
+  "terms": {
+    "en": "shared device borrowed phone public computer private browsing guest session",
+    "ru": "чужой телефон общий смартфон чужое устройство приватный браузер"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For immediate danger, ask someone nearby to call emergency services if you cannot. If the call fails, try a landline instead of a mobile or the other way round. If you still cannot get through and the route is safe, go to emergency crews, a police or fire station or a hospital. For a routine message, ask permission to use a trusted person’s phone. A short call may be enough without opening your accounts.",
+        "ru": "При непосредственной опасности попросите кого-то рядом вызвать экстренную помощь, если не можете сами. Если не дозвонились с мобильного, попробуйте стационарный телефон, и наоборот. Если связь не установлена и путь безопасен, обратитесь к спасателям, в полицию, пожарную часть или больницу. Для обычной связи попросите разрешения воспользоваться телефоном того, кому доверяете. Может хватить короткого звонка без входа в свои аккаунты."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a number from your own paper list. Give your name and say you are using a borrowed phone. Say whether they can call back. Assume the owner may see the number, message and replies. Avoid sensitive details.",
+        "ru": "Возьмите номер из своего бумажного списка. Представьтесь. Скажите, что телефон чужой и можно ли перезвонить. Исходите из того, что владелец может увидеть номер, сообщение и ответы. Избегайте конфиденциальных сведений."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        },
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        }
+      ],
+      "links": [
+        "short-message"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not sign in on a device you distrust. If a web sign-in is essential on a trusted shared device, start a private session only if no other private session is open and you can close it completely. Do not save passwords or download files. The site and the network operator may still see your activity.",
+        "ru": "Не входите в аккаунт на устройстве, которому не доверяете. Если на общем доверенном устройстве необходим вход через сайт, начните приватный сеанс, только если нет других приватных сеансов и вы сможете полностью закрыть свой. Не сохраняйте пароли и не скачивайте файлы. Сайт и оператор сети по-прежнему могут видеть ваши действия."
+      },
+      "support": [
+        {
+          "source": "guest",
+          "passage": "Browse in private and sign out"
+        },
+        {
+          "source": "private",
+          "passage": "What Incognito mode does and does not do"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you started that session, sign out of your account and close all its private tabs and windows. In Chrome, downloaded files and saved bookmarks can remain. Leave the owner’s accounts and data alone. Return the phone and use your agreed channel for further contact.",
+        "ru": "Если вы начали такой сеанс, выйдите из своей учётной записи и закройте все приватные вкладки и окна этого сеанса. В Chrome скачанные файлы и сохранённые закладки могут остаться. Не трогайте данные и учётные записи владельца. Верните телефон и для дальнейшей связи используйте согласованный канал."
+      },
+      "support": [
+        {
+          "source": "guest",
+          "passage": "Browse in private and sign out"
+        },
+        {
+          "source": "private",
+          "passage": "What Incognito mode does and does not do"
+        }
+      ],
+      "links": [
+        "verify-contact",
+        "account-backup"
+      ]
+    }
+  ]
+}

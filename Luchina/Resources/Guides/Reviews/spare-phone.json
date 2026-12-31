@@ -1,0 +1,178 @@
+{
+  "content": "5948f7e739c22264",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8bbae3b6f652b796",
+      "findings": [
+        {
+          "text": "Step 3: The Russian warning prohibits test calls to emergency services but omits test messages, which the English warning also prohibits.",
+          "resolution": "Do not test calls or messages with emergency services."
+        },
+        {
+          "text": "Step 4: Apple recommends approximately 50% charge for long-term storage and recharging to 50% every six months if stored longer. 'Partially charged' loses the recommended target.",
+          "resolution": "Use the Apple charge target and interval in the value table."
+        },
+        {
+          "text": "Step 4: Check for battery damage before charging. The warning currently follows the charging instruction.",
+          "resolution": "Check for damage before charging."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8bbae3b6f652b796",
+      "findings": [
+        {
+          "text": "Step 4: 'partially charged' / 'частично заряженный' weakens the limit in the cited Apple page, which says around 50%, not fully charged or discharged, and a recharge to 50% every six months for storage beyond six months. A phone stored at 10-20% fits the card wording but risks deep discharge.",
+          "resolution": "Use the Apple charge target and storage interval."
+        },
+        {
+          "text": "Step 4, source gap: 'cool, dry place' is attributed to Apple, but the supplied extract gives only a storage range of -20 to 45 °C and does not mention dryness. Confirm the wording on the full page.",
+          "resolution": "Apple specifies a cool place free of moisture under long-term storage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2db7e5e114d22c5e",
+      "findings": [
+        {
+          "text": "Step 4: Both languages omit Apple's explicit long-term storage temperature limit of below 32°C (90°F).",
+          "resolution": "Use the upper storage temperature from Apple."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2db7e5e114d22c5e",
+      "findings": [
+        {
+          "text": "Step 3 (RU, minor translation difference): EN says 'an ordinary call and text', meaning an SMS over the active plan. RU says 'обычный звонок и сообщение', where 'обычный' agrees only with 'звонок' and 'сообщение' can mean a messenger message. A messenger test over Wi-Fi would not show that SMS works on the spare SIM. Use 'обычный звонок и СМС'.",
+          "resolution": "Specify an ordinary call and an SMS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "11263d0f3dde5ec0",
+      "findings": [
+        {
+          "text": "Step 4: Both languages omit Apple's long-term storage temperature limit of below 32°C (90°F).",
+          "resolution": "Use the storage temperature from Apple in the value table."
+        },
+        {
+          "text": "Step 4: Both languages omit charging precautions against charging unattended, while asleep or near escape routes.",
+          "resolution": "Charge only when awake and present, away from exits and escape routes."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "11263d0f3dde5ec0",
+      "findings": [
+        {
+          "text": "Step 4 (EN and RU): the guide covers any spare handset, but the recharge sentence (stored longer than 6 months, recharge to 50% every 6 months) is not limited to iPhone. That interval comes only from Apple's advice for its own devices. Be Ready Utah, also cited in this guide, says to charge devices with built-in rechargeable batteries every 3 to 4 months. An owner of a non-Apple phone could wait too long and find the battery fully discharged. Limit the 6-month interval to iPhone in both languages, and for other phones point to the manufacturer's advice or the 3 to 4 month interval.",
+          "resolution": "Limit the charge target and interval to iPhone. Other manufacturers supply their own instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c279423aab7b74c4",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU): Missing two charging precautions from the fire service: let the battery cool after use and ensure a nearby smoke alarm works.",
+          "resolution": "Let the battery cool and check that a nearby smoke alarm works."
+        },
+        {
+          "text": "Step 4 (EN/RU): The guide prohibits charging damaged batteries but omits warning signs such as swelling, unusual heat, smells or hissing and the instruction to stop using the phone immediately.",
+          "resolution": "The next step now covers signs of failure and tells the reader when to stop use."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c279423aab7b74c4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "3b919be8fc31189b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "3b919be8fc31189b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1ddc0bd99da28701",
+      "findings": [
+        {
+          "text": "Steps 3–4: Both languages instruct users to operate and test the spare before warning them never to use a damaged battery. Check the battery before first use.",
+          "resolution": "Inspect the spare before switching it on."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1ddc0bd99da28701",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "5948f7e739c22264",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "5948f7e739c22264",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
