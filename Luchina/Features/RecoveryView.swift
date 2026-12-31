@@ -45,7 +45,11 @@ struct RecoveryView: View {
                     if creating { ProgressView() }
                 }
             } footer: {
-                Text(app.text("The file includes the entire private plan. Keep its unique key separately. Anyone with both can read it. A lost key cannot be recovered."))
+                Text(app.text("The file includes your private plan. Keep its unique key separately. Anyone with both can read it. A lost key cannot be recovered."))
+                if session.household?.privateBook != nil {
+                    Text(app.text("Communication tools", table: "Communication")).bold()
+                    Text(app.text("Only on this iPhone. These tools are excluded from backups and family copies. Restoring a plan clears their data.", table: "Communication"))
+                }
             }
             Section {
                 SecureField(app.text("Recovery key"), text: $code)

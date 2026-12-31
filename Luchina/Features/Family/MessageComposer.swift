@@ -5,7 +5,8 @@ struct MessageComposer: UIViewControllerRepresentable {
     @Environment(\.dismiss) private var dismiss
     let text: String
     var recipients: [String] = []
-    func makeCoordinator() -> Coordinator { Coordinator(dismiss: dismiss) }
+    var completion: (@MainActor (MessageComposeResult) -> Void)?
+    func makeCoordinator() -> Coordinator { Coordinator(dismiss: dismiss, completion: completion) }
     func makeUIViewController(context: Context) -> MFMessageComposeViewController {
         let controller = MFMessageComposeViewController()
         controller.messageComposeDelegate = context.coordinator
@@ -16,11 +17,21 @@ struct MessageComposer: UIViewControllerRepresentable {
 
     func updateUIViewController(_: MFMessageComposeViewController, context _: Context) {}
 
-    final class Coordinator: NSObject, MFMessageComposeViewControllerDelegate {
+    @MainActor final class Coordinator: NSObject, MFMessageComposeViewControllerDelegate {
         let dismiss: DismissAction
-        init(dismiss: DismissAction) { self.dismiss = dismiss }
-        func messageComposeViewController(_: MFMessageComposeViewController, didFinishWith _: MessageComposeResult) {
-            Task { @MainActor [dismiss] in dismiss() }
+        private var completion: (@MainActor (MessageComposeResult) -> Void)?
+        init(dismiss: DismissAction, completion: (@MainActor (MessageComposeResult) -> Void)?) {
+            self.dismiss = dismiss
+            self.completion = completion
+        }
+
+        nonisolated func messageComposeViewController(_: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) {
+            Task { @MainActor in
+                let callback = completion
+                completion = nil
+                callback?(result)
+                dismiss()
+            }
         }
     }
 }

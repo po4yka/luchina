@@ -179,6 +179,7 @@ struct Guide: Identifiable {
         case ("evacuation-plan", 0): ["assisted-evacuation", "pets", "family-drill"]
         case ("family-separated", 0): ["missing-child", "school-reunification", "family-tracing"]
         case ("overloaded-networks", 2): ["share-status", "safe-location-sharing", "short-message"]
+        case ("offline-library", 0), ("local-network", 0): ["shared-offline-library"]
         case ("offline-communication", 0): ["short-message", "verify-alert", "offline-phone"]
         case ("backup-communication", 0): ["communication-kit", "communication-schedule"]
         case ("walkie-talkies", 0): ["radio-procedure"]
