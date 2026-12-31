@@ -566,14 +566,14 @@
       },
       "note": {
         "text": {
-          "en": "If an alarm sounds and you are not testing it, leave now by a safe way out and call emergency services from outside. If fire blocks each way out, shelter in a room with a window, shut the door, block the gaps and call at once.\nHeadache, dizziness, weakness or nausea can be signs of carbon monoxide even without an alarm: go into fresh air away from exhaust at once and call from there. Stay out until responders allow you to return.",
-          "ru": "Если датчик сработал, а вы его не проверяете, сразу выходите безопасным путём и вызывайте экстренную службу снаружи. Если пожар перекрыл все выходы, укройтесь в комнате с окном, закройте дверь, заделайте щели и сразу звоните.\nГоловная боль, головокружение, слабость или тошнота могут быть признаками отравления угарным газом и без сигнала: сразу выйдите на свежий воздух подальше от выхлопа и звоните оттуда. Не возвращайтесь, пока не разрешат спасатели."
+          "en": "Smoke or carbon monoxide alarm outside a test, possible carbon monoxide exposure or anyone ill near a fuel appliance? Get outside now by a safe route into fresh air away from exhaust. Call emergency services from there. Check that everyone got out. Report anyone missing or possibly still inside. Stay out. For carbon monoxide, do not return until a professional fixes the cause and responders allow entry.\nNo safe exit because of fire or smoke? Shelter in a room with a window, shut the door, call immediately and block the gaps.\nHeadache, dizziness, weakness or nausea can be signs of carbon monoxide poisoning even without an alarm. Get urgent medical advice after possible exposure.",
+          "ru": "Сработал датчик дыма или угарного газа не во время проверки, возможно воздействие угарного газа или кому-то плохо рядом с топливным прибором? Сразу выходите безопасным путём на свежий воздух подальше от выхлопа. Оттуда вызовите экстренную службу. Проверьте, все ли вышли. Сообщите, кого не хватает и кто мог остаться внутри. Не возвращайтесь внутрь. В случае угарного газа дождитесь, пока специалист устранит причину и спасатели разрешат войти.\nИз-за огня или дыма нет безопасного выхода? Укройтесь в комнате с окном, закройте дверь, сразу вызовите экстренную службу и заделайте щели.\nГоловная боль, головокружение, слабость или тошнота возможны при отравлении угарным газом даже без сигнала датчика. При возможном воздействии угарного газа срочно обратитесь за медицинской помощью."
         },
         "basis": [
           {
             "guide": "carbon-monoxide-prevention",
             "step": 1,
-            "code": "0332e5b9ef2eacf6"
+            "code": "0d38cffd98038f6b"
           },
           {
             "guide": "carbon-monoxide-prevention",
@@ -637,35 +637,35 @@
                 {
                   "guide": "carbon-monoxide-prevention",
                   "step": 2,
-                  "code": "0f0620fe21797d2f"
+                  "code": "c821c98ac62d7386"
                 }
               ]
             },
             {
-              "id": "co-places",
+              "id": "co-alarm-locations",
               "text": {
-                "en": "Carbon monoxide alarms with a battery or battery backup are near where people sleep, on every level and in each room with a fuel appliance",
-                "ru": "Датчики угарного газа с питанием или резервом от батареек есть рядом со спальными местами, на каждом этаже и в каждой комнате, где прибор работает на топливе"
+                "en": "Audible carbon monoxide alarms with batteries or battery backup are on every level and outside sleeping areas. In rooms with fuel appliances, placement follows local rules and the alarm instructions. No alarm is directly above a fuel appliance",
+                "ru": "Звуковые датчики угарного газа с питанием или резервным питанием от батарей есть на каждом этаже и снаружи у входа в спальни. В помещениях с топливными приборами они установлены по местным правилам и инструкции к датчику. Ни один датчик не стоит прямо над топливным прибором"
               },
               "basis": [
                 {
                   "guide": "carbon-monoxide-prevention",
                   "step": 2,
-                  "code": "0f0620fe21797d2f"
+                  "code": "c821c98ac62d7386"
                 }
               ]
             },
             {
-              "id": "co-alarms",
+              "id": "co-alarm-tests",
               "text": {
-                "en": "Each carbon monoxide alarm works in a test. A smoke alarm does not detect this gas",
-                "ru": "Каждый датчик угарного газа сработал при проверке. Датчик дыма этот газ не обнаружит"
+                "en": "Each carbon monoxide alarm passed the test in its instructions. A smoke-only alarm does not detect carbon monoxide",
+                "ru": "Каждый датчик угарного газа прошёл проверку по инструкции. Датчик, рассчитанный только на дым, не обнаружит угарный газ"
               },
               "basis": [
                 {
                   "guide": "carbon-monoxide-prevention",
                   "step": 2,
-                  "code": "0f0620fe21797d2f"
+                  "code": "c821c98ac62d7386"
                 }
               ]
             },
