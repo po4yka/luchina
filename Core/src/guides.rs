@@ -20,6 +20,12 @@ const DANGER_PART: f32 = 0.3;
 /// Without a sign of danger, the first guide must also be an answer about danger, and this part of the values must be about danger.
 const CERTAIN_DANGER_PART: f32 = 0.6;
 const LIMIT: usize = 5;
+/// The part of the model beside the letters. The similarity of a model is almost never near zero, so the start and the scale give a common value the same limits as a value of the letters.
+const MEANING: f32 = 5.;
+const MEANING_START: f32 = 3.5;
+const MEANING_SCALE: f32 = 0.45;
+/// A guide with this value is an answer without common words.
+const MEANING_ANSWER: f32 = 0.5;
 
 /// The names and the terms of a guide.
 #[derive(Clone, uniffi::Record)]
@@ -36,6 +42,16 @@ pub struct GuideMatch {
     pub danger: bool,
     /// The guide is so near that it can be an answer.
     pub is_answer: bool,
+}
+
+/// How near a guide is to a question for a model of meaning.
+#[derive(Clone, uniffi::Record)]
+pub struct GuideMeaning {
+    pub id: String,
+    /// The similarity of the nearest text, from -1 to 1.
+    pub score: f32,
+    /// The nearest text describes danger to life now.
+    pub danger: bool,
 }
 
 /// Texts as weights of their groups of letters. Each text has the length 1.
@@ -169,8 +185,8 @@ impl GuideIndex {
         }
     }
 
-    /// At most five guides, best first. Almost each text has some common letters with a guide.
-    pub fn find(&self, text: &str) -> Vec<GuideMatch> {
+    /// At most five guides, best first. Almost each text has some common letters with a guide. `meaning` has the values of a model for all guides, or nothing without a model.
+    pub fn find(&self, text: &str, meaning: &[GuideMeaning]) -> Vec<GuideMatch> {
         let text = self.written(text);
         let mut best = vec![(0f32, false); self.ids.len()];
         for ((owner, danger), score) in self.owners.iter().zip(self.phrases.compare(&text)) {
@@ -178,12 +194,31 @@ impl GuideIndex {
                 best[*owner] = (score, *danger);
             }
         }
+        let near: HashMap<&str, &GuideMeaning> = meaning
+            .iter()
+            .filter(|item| item.score.is_finite())
+            .map(|item| (item.id.as_str(), item))
+            .collect();
         let mut found: Vec<(usize, f32)> = self
             .profiles
             .compare(&text)
             .into_iter()
             .enumerate()
-            .map(|(guide, profile)| (guide, PHRASE * best[guide].0 + profile))
+            .map(|(guide, profile)| {
+                let letters = PHRASE * best[guide].0 + profile;
+                if near.is_empty() {
+                    return (guide, letters);
+                }
+                // Without a value, nothing is known about the meaning of the guide.
+                let Some(item) = near.get(self.ids[guide].as_str()) else {
+                    return (guide, letters);
+                };
+                if item.score > 0. {
+                    best[guide].1 = item.danger;
+                }
+                let score = letters + MEANING * item.score - MEANING_START;
+                (guide, score * MEANING_SCALE)
+            })
             .filter(|item| item.1 > 0.)
             .collect();
         found.sort_by(|a, b| b.1.total_cmp(&a.1));
@@ -194,14 +229,15 @@ impl GuideIndex {
                 id: self.ids[guide].clone(),
                 score,
                 danger: best[guide].1,
-                is_answer: score >= ANSWER && self.coverage(&text, guide) >= COVERAGE,
+                is_answer: score >= ANSWER && self.coverage(&text, guide) >= COVERAGE
+                    || !near.is_empty() && score >= MEANING_ANSWER,
             })
             .collect()
     }
 
     /// Tells if the text is about danger to life. `has_sign` is true if the words of the text have a sign of danger. Then a guide about danger must only be near: the word "Australia" looked like a word of the guide about spiders.
-    pub fn is_danger(&self, text: &str, has_sign: bool) -> bool {
-        let found = self.find(text);
+    pub fn is_danger(&self, text: &str, has_sign: bool, meaning: &[GuideMeaning]) -> bool {
+        let found = self.find(text, meaning);
         let sum = |only_danger: bool| -> f32 {
             found
                 .iter()
@@ -394,44 +430,44 @@ mod tests {
         ] {
             assert_eq!(cyrillic(word), expected);
         }
-        assert_eq!(index().find("GORIT SKOVORODKA")[0].id, "cooking-fire");
+        assert_eq!(index().find("GORIT SKOVORODKA", &[])[0].id, "cooking-fire");
         assert_eq!(index().written("wifi не pashet"), "wifi не пашет");
     }
 
     #[test]
     fn the_names_of_a_guide_without_a_phrase_find_it() {
-        assert_eq!(index().find("где поставить палатку")[0].id, "tent");
+        assert_eq!(index().find("где поставить палатку", &[])[0].id, "tent");
     }
 
     #[test]
     fn unknown_words_make_the_score_lower() {
-        let score = |text: &str| index().find(text)[0].score;
+        let score = |text: &str| index().find(text, &[])[0].score;
         assert!(score("запас воды") > score("запас воды для марсохода"));
         assert!(score("сколько воды держать дома") > 0.9);
         for text in ["", " ?! ", "ჩვილი", "\u{0}\u{200B}"] {
-            assert!(index().find(text).is_empty(), "{text}");
+            assert!(index().find(text, &[]).is_empty(), "{text}");
         }
-        assert!(GuideIndex::new(vec![], vec![]).find("вода").is_empty());
+        assert!(GuideIndex::new(vec![], vec![]).find("вода", &[]).is_empty());
     }
 
     #[test]
     fn a_sign_of_danger_needs_a_near_guide_about_danger() {
-        assert!(index().is_danger("горит сковородка", true));
+        assert!(index().is_danger("горит сковородка", true, &[]));
         for text in ["сколько воды держать", "рецепт торта", ""] {
-            assert!(!index().is_danger(text, true), "{text}");
+            assert!(!index().is_danger(text, true, &[]), "{text}");
         }
     }
 
     #[test]
     fn without_a_sign_the_first_guide_must_be_an_answer_about_danger() {
-        assert!(index().is_danger("горит сковородка", false));
-        assert!(!index().is_danger("сколько воды держать", false));
-        assert!(!index().is_danger("сковородка для торта", false));
+        assert!(index().is_danger("горит сковородка", false, &[]));
+        assert!(!index().is_danger("сколько воды держать", false, &[]));
+        assert!(!index().is_danger("сковородка для торта", false, &[]));
     }
 
     #[test]
     fn an_answer_has_most_words_of_the_question() {
-        let is_answer = |text: &str| index().find(text)[0].is_answer;
+        let is_answer = |text: &str| index().find(text, &[])[0].is_answer;
         assert!(is_answer("какой запас воды нужен"));
         assert!(!is_answer("запас хомяков Австралии"));
     }
@@ -440,5 +476,52 @@ mod tests {
     fn other_forms_of_a_word_are_equal() {
         assert!(is_form("палатку", "палатка") && is_form("watter", "water"));
         assert!(!is_form("мэр", "море") && !is_form("film", "fire"));
+    }
+
+    fn near(values: &[(&str, f32, bool)]) -> Vec<GuideMeaning> {
+        let item = |&(id, score, danger): &(&str, f32, bool)| GuideMeaning {
+            id: id.into(),
+            score,
+            danger,
+        };
+        values.iter().map(item).collect()
+    }
+
+    #[test]
+    fn a_model_finds_a_guide_without_a_common_word() {
+        let text = "кухня в огне";
+        let near = near(&[("cooking-fire", 0.95, true), ("tent", 0.6, false)]);
+        let first = &index().find(text, &near)[0];
+        assert_eq!(
+            (first.id.as_str(), first.is_answer, first.danger),
+            ("cooking-fire", true, true)
+        );
+        assert!(index().is_danger(text, false, &near));
+    }
+
+    #[test]
+    fn a_guide_that_is_far_for_the_model_is_no_answer() {
+        let near = near(&[("cooking-fire", 0.55, true), ("tent", 0.6, false)]);
+        assert!(
+            index()
+                .find("рецепт торта", &near)
+                .iter()
+                .all(|item| !item.is_answer)
+        );
+        assert!(!index().is_danger("рецепт торта", true, &near));
+    }
+
+    #[test]
+    fn a_value_that_is_not_a_number_does_not_count() {
+        let near = near(&[("tent", f32::NAN, false)]);
+        let text = "где поставить палатку";
+        assert_eq!(index().find(text, &near), index().find(text, &[]));
+    }
+
+    #[test]
+    fn a_guide_without_a_value_keeps_its_letters() {
+        let text = "где поставить палатку";
+        let found = index().find(text, &near(&[("water", 0.6, false)]));
+        assert_eq!(found[0], index().find(text, &[])[0]);
     }
 }

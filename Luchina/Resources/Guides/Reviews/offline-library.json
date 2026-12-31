@@ -1,0 +1,64 @@
+{
+  "content": "04f536754ab80447",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "966cf244085ad2ab",
+      "findings": [
+        {
+          "text": "Steps 2–3: Check available storage and edition contents before downloading the potentially large ZIM file.",
+          "resolution": "Check storage and contents before downloading."
+        },
+        {
+          "text": "Step 4: The offline test requires a full article and a diagram even though mini lacks full articles and nopic lacks images. Test content appropriate to the selected edition.",
+          "resolution": "Test the text and any diagrams that the reader needs."
+        },
+        {
+          "text": "Step 4: The offline test excludes devices needed for calls or alarms but omits connected medical monitoring equipment and essential alerts.",
+          "resolution": "Do not disconnect essential devices."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "966cf244085ad2ab",
+      "findings": [
+        {
+          "text": "Step 4: the test device is limited to one nobody needs for 'calls or alarms'. This omits medical devices and alerts, which the offline-phone guide includes for the same kind of test. The cited UK page specifically warns about health monitoring equipment such as diabetes sensors that rely on a connection.",
+          "resolution": "Exclude devices required for alerts and medical equipment."
+        },
+        {
+          "text": "Step 3, minor: names the 'mini' and 'nopic' editions but not 'maxi', the source's name for the full version. A reader told to choose the 'full edition' may not recognise it, especially as the source describes nopic as 'full articles, but no images'.",
+          "resolution": "Name the full maxi edition."
+        },
+        {
+          "text": "Step 5, minor translation difference: EN says 'current official information', RU says 'свежие сведения служб' (fresh information from services), which drops the word 'official'.",
+          "resolution": "Specify current official information in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "04f536754ab80447",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "04f536754ab80447",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
