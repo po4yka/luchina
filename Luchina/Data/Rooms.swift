@@ -378,6 +378,7 @@ extension Household {
     mutating func removeRoom(_ id: UUID) {
         rooms?.removeAll { $0.id == id }
         if rooms?.isEmpty == true { rooms = nil }
+        for index in belongings?.rooms.indices ?? 0 ..< 0 where belongings?.rooms[index].plan == id { belongings?.rooms[index].plan = nil }
         if home != nil { updateHome { _ in } }
     }
 }
