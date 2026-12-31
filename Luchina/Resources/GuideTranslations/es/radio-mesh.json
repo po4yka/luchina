@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Monta una red de radio LoRa",
+    "/scope": "Radios pequeñas que transmiten textos cortos sin internet ni red móvil.",
+    "/terms": "Meshtastic LoRa nodo malla sin red radio de texto repetidor canal clave largo alcance",
+    "/steps/0/text": "Para este sistema, cada persona necesita una radio LoRa pequeña que funcione con Meshtastic y tenga Bluetooth. El móvil se conecta a ella por Bluetooth. Las radios se pasan unas a otras los textos cortos sin red móvil. No transmiten llamadas, fotos ni páginas web. Una sola radio no te comunica con nadie.",
+    "/steps/1/text": "Comprueba la frecuencia, la potencia y el tiempo de emisión permitidos antes de comprar o encender una radio. Un dispositivo para otra región puede usar una banda ilegal donde vives. No envíes nada hasta que hayas configurado tu región en la aplicación. El paso siguiente indica el orden. No uses el modo de radioaficionado para una red privada: envía los mensajes sin cifrar y necesita licencia.",
+    "/steps/1/regional/GE/text": "En Georgia, antes de comprar o encender una radio, consulta en el plan nacional de frecuencias la banda, la potencia y el tiempo de emisión permitidos. Meshtastic tiene varios ajustes europeos. Comprueba estos límites para tu modelo y para los ajustes exactos que piensas usar. Si tienes dudas, pregunta a la Comisión de Comunicaciones antes de transmitir. Sigue el paso siguiente para configurar la región. No uses el modo de radioaficionado para una red privada. Necesita licencia y envía los mensajes sin cifrar.",
+    "/steps/2/text": "Conecta la antena antes de encender la radio. Sin ella, la radio se puede dañar. Algunos dispositivos se vendieron con claves repetidas. En un dispositivo nuevo, instala el firmware actual desde el sitio oficial, haz un restablecimiento completo (borra los ajustes y las claves), desactiva la ubicación compartida en todos los canales y, solo entonces, configura la región permitida y crea claves nuevas.",
+    "/steps/3/text": "Crea tu propio canal con una clave nueva y compártela en persona. Cualquiera puede leer el canal predeterminado. Usa el mismo ajuste predefinido de radio y la misma ranura de frecuencia en todos los dispositivos. Si la ranura es automática, usa también el mismo nombre de canal principal. Desactiva la ubicación compartida en todos los canales; si no, quienes estén dentro del alcance pueden ver dónde estás. No envíes tu canal a internet por MQTT. Vuelve a comprobar la región después de elegir el ajuste predefinido. Puede cambiar automáticamente.",
+    "/steps/4/text": "Mantén la función habitual del dispositivo, llamada CLIENT. Coloca una radio más arriba, por ejemplo en una ventana de un piso alto, y prueba el enlace entre las direcciones del grupo. Las paredes, las colinas y la distancia influyen más de lo que dice la caja. No trabajes en un tejado ni cerca de líneas eléctricas.",
+    "/steps/5/text": "Envía mensajes cortos. Una retransmisión solo te dice que una radio cercana oyó el mensaje. Un indicador de entrega puede engañar y nunca te dice que la persona lo haya leído. Pide a la persona que responda a los mensajes importantes. Un nombre en un mensaje del canal no demuestra quién lo envió. Acuerda las horas para dar señales.",
+    "/steps/6/text": "Incluso con una clave privada, otros pueden ver que tu radio transmite y qué radios intercambian paquetes. Si se pierde o roban una radio, cambia la clave del canal en todas las demás. No uses una red de malla para esconderte de alguien que puede buscar la señal."
+  },
+  "phrases": [
+    "cómo configurar meshtastic para la familia",
+    "qué región de lora tengo que elegir",
+    "me han robado el nodo de meshtastic qué cambio",
+    "cómo creo un canal privado en meshtastic",
+    "funciona la malla lora sin red móvil",
+    "dónde colocar un nodo lora"
+  ]
+}
