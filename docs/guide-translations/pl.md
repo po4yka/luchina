@@ -113,3 +113,7 @@ button in `nearby-messengers`, come from the model. They were not compared with 
 On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
 
 The text now distinguishes poor feeding in an infant from food quality. It specifies driving. Search phrases now refer to home preserves and poisonous mushrooms.
+
+## Exchange between iPhones
+
+On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the plural after “około”, the two connections of the carrier, the uncertain delivery and one search phrase. The button names come from the interface strings.

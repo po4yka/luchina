@@ -61,6 +61,8 @@ struct SearchCover: View {
                     }
                 }
         }
+        // The Family tab is below this cover.
+        .environment(\.openFunction, nil)
         .overlay { if session.hidden || phase != .active { PrivacyCover() } }
         // A screen above the record, such as a PDF, keeps its data after a lock.
         .onChange(of: session.household == nil) { _, locked in if locked, case .record = target { dismiss() } }

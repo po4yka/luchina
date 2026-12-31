@@ -765,3 +765,7 @@ These defects were found in the comparison with the English text. All are correc
 On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
 
 Neither check found an urgent translation error. The value check caught an incomplete vegetable rule in thawed-food. The text and speech now give both limits and the conditions for refreezing.
+
+## Exchange between iPhones
+
+On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the range, the uncertain delivery and the name of the team. The button names come from the interface strings.

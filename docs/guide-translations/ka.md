@@ -404,3 +404,7 @@ The column “Result” compares the first wording and the proposed wording with
 On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
 
 The text now repeats the prohibition for both food and drink. The driving warning uses the same idiom in both guides.
+
+## Exchange between iPhones
+
+On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the scope, the waiting message, the limit for the plan and the sentence about closing the app. The button names come from the interface strings.

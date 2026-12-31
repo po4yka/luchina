@@ -589,6 +589,7 @@ struct GuideTopics {
         "trapped-under-rubble": [.civil, .myself, .noSignal],
         "travel-food": [.supplies, .car, .transit, .shelter],
         "trip-plan": [.outdoors, .wilderness, .myself],
+        "trusted-iphones": [.digital, .home, .noSignal, .stayInTouch, .familyPreparation],
         "tsunami": [.disasters, .street, .water],
         "under-attack": [.safety, .street, .myself],
         "unexploded-device": [.civil, .street, .wilderness],
