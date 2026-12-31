@@ -13,7 +13,7 @@ native speaker read these translations.
 | --- | --- |
 | Date of the translation and of all checks | 31 December 2026 |
 | Source | English text. The Russian text was used only when the English text was ambiguous |
-| Files | 425 of 425 |
+| Files | 457 of 457: 425 in the first set and 32 communication guides in batch 14 |
 | Translation and decisions on findings | Claude Opus 5.6 (Anthropic) |
 | Check by a second vendor | gpt-6.3-astra (OpenAI), high reasoning effort, `codex-cli 0.180.0` in read-only mode |
 | Format check | `python3 scripts/guide-translations.py check uk` gives `uk: correct` |
@@ -34,8 +34,14 @@ It read:
 3. **Third pass.** It read 158 lines: lines with findings from batch 12, from the last 6 guides of
    batch 01 and from the second pass, and other lines that changed after the second pass. It gave 21 findings.
 
+4. **Batch 14, first pass.** The second model read the 32 communication guides. None of them is
+   `immediate`. It gave 29 findings. 28 were accepted.
+5. **Batch 14, second pass.** It read again the 28 lines that had findings. It gave 4 findings.
+   2 were accepted.
+
 The first model compared each finding with the English text before it made a decision.
-The second model did not read the 14 lines that changed after the third pass.
+The second model did not read the 14 lines that changed after the third pass, and the 2 lines
+that changed after the second pass of batch 14.
 
 ### Findings of the first pass
 
@@ -56,6 +62,7 @@ The second model did not read the 14 lines that changed after the third pass.
 | 12 | All | 44 |
 | 13 | Immediate guides and `app.regions` | 17 |
 | 13 | Other guides | 23 |
+| 14 | All | 29 |
 
 ## Main corrections
 
@@ -72,6 +79,9 @@ The second model did not read the 14 lines that changed after the third pass.
 | "Swelling" of a battery was «здувається», which can mean that it becomes smaller | «Роздувається» |
 | "Pull over" was only "stop" in `vehicle-charging` | «З’їдьте на узбіччя й зупиніться» |
 | "Never run an engine in a garage" was only "do not start" | The text also forbids an engine that continues to run |
+| A warning about damaged batteries in `communication-kit` and `communication-power` named only rechargeable batteries | The warning names both types of battery |
+| `radio-news` told the reader to leave by vehicle | The text tells the reader to leave the area |
+| `offline-phone` told the reader to download only a section of the route | The text names the area along the full route |
 | Some titles were narrower or wider than the English titles | The titles and all references to them are corrected |
 
 ## Rejected findings
@@ -79,6 +89,7 @@ The second model did not read the 14 lines that changed after the third pass.
 | Guide and line | Finding | Reason |
 | --- | --- | --- |
 | `ice-storm` 7, `generator-safety` 8, `extreme-cold` 14, `after-storm` 7, `light-and-heat-without-power` 9 | Use «сигналізатор» for an alarm | One term, «датчик чадного газу», is used in all guides. Some lines now also say that the alarm gives a sound |
+| `communication-power` 7, `spare-phone` 6 | Use «сигналізатор» for a smoke alarm | One term, «датчик диму», is used in all guides |
 | `fell-through-ice` 7 | Use the first person | The button has the same words as the title of the card |
 | `sudden-confusion` 10 | Name one card for heatstroke and heat exhaustion | The card does not exist. The text names the two real cards |
 | `accessible-alerts` 3 | Make "a backup" a second helper | The English word is ambiguous. The text uses a neutral word |
@@ -92,6 +103,10 @@ The owner can change these terms. They are correct in format, but another term i
 - Tsunami advisory: «нижчий рівень небезпеки цунамі (tsunami advisory)».
 - Avalanche transceiver: «лавинний датчик», as in the interface.
 - Evacuation shelter: «пункт тимчасового розміщення».
+- Walkie-talkie: «рація». Mesh network: «mesh-мережа». Check-in: «вихід на зв’язок» or «сеанс зв’язку».
+- `offline-phone` 5 describes the command "Keep Downloaded" and keeps its English name, because the Ukrainian name
+  was not found in the Apple documentation. `nearby-messengers` 5 keeps the English name of a Briar command.
+- `radio-procedure` 5 uses a Ukrainian example, «М — Микола», for "M as in Mike".
 - The names of Apple apps and features, «Локатор» and «Знайти iPhone», were not compared with an iPhone in Ukrainian.
 
 ## Problems in the English source
@@ -111,6 +126,7 @@ of rejected findings gives a reason.
 - `light-and-heat-without-power` 9 and 10 give two limits for one distance.
 - `sewer-backup` 7, `local-outage` 6 and `tick-bite` 7–9 give local rules of one place in the general text.
 - Some guides use units and standards of the United States only, such as feet, MERV and UL.
+- `communication-kit` 8 gives a charge interval from one organization in the United States, Be Ready Utah.
 - `sewage-spill` 17 repeats an instruction.
 - `recovery-position` 22 has an age limit in Russian that the English button does not have.
 - `spiked-drink` 14 addresses the reader and a helper in the same text.
