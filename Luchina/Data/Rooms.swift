@@ -98,6 +98,8 @@ struct ScannedRoom: Identifiable, Codable, Equatable, Sendable {
     /// Rooms from the same walk through a home have the same space, and `origin` gives the position of each room in it.
     private(set) var space: UUID?
     private(set) var origin = FloorPoint(x: 0, y: 0)
+    /// The earthquake checklist. No value before the first change.
+    var quake: QuakeCheck?
 
     var walls: [Surface] { surfaces.filter { $0.kind == .wall } }
     /// Doors, windows and openings.

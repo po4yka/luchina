@@ -839,6 +839,7 @@ struct GuideView: View {
     @State private var rhythm = Rhythm()
     @State private var asksToRead = false
     @State private var showsHomePlan = false
+    @State private var showsQuakeCheck = false
     @Environment(\.inUrgentGuides) private var inUrgentGuides
     @AccessibilityFocusState private var reading: Bool
     @AccessibilityFocusState private var focusedChoice: Int?
@@ -926,6 +927,7 @@ struct GuideView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn || place.selecting ? guide.title : app.text("Step \(position) of \(count)"))
         .fullScreenCover(isPresented: $showsHomePlan) { SearchCover(target: .record(.home)) }
+        .fullScreenCover(isPresented: $showsQuakeCheck) { SearchCover(target: .record(.quake)) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { if guide.showsEmergencyCall(at: step) { CallItem() } } }
         .onChange(of: place.position) {
@@ -1096,6 +1098,14 @@ struct GuideView: View {
                             .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("guide.homePlan")
+                }
+                // These steps are about the furniture. The check follows the same rules as the home plan.
+                if guide.id == "earthquake-prepare", (3 ... 5).contains(step), !inUrgentGuides, let session, !session.urgent, !session.hidden {
+                    Button { showsQuakeCheck = true } label: {
+                        Label(app.text("Check my rooms", table: "Quake"), systemImage: "checklist")
+                            .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("guide.quakeCheck")
                 }
                 if step == 0, session?.urgent != true, NoticeView.guides.contains(guide.id) {
                     NavigationLink { NoticeView() } label: {
