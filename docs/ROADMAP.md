@@ -341,7 +341,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Current gallery and earlier comparisons
 
-Readers can open **490 studies on 484 steps in 169 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **496 models on 490 distinct steps in 171 guides** for the base instructions. The count includes the original 417 studies, 11 [water and ice studies](guide-scenes/README.md#water-and-ice-safety), eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift), 24 [backcountry studies](../Luchina/Features/Visualizations/BackcountryStudies.swift), 12 [heating studies](../Luchina/Features/Visualizations/HeatSourceStudies.swift) and nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift). The three tools and six examples of objects and people are separate.
+Readers can open **502 studies on 492 steps in 169 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **508 models on 498 distinct steps in 171 guides** for the base instructions. The count includes the original 417 studies, 11 [water and ice studies](guide-scenes/README.md#water-and-ice-safety), eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift), 24 [backcountry studies](../Luchina/Features/Visualizations/BackcountryStudies.swift), 12 [heating studies](../Luchina/Features/Visualizations/HeatSourceStudies.swift), nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift) and 12 more scenes of [child and infant CPR](../Luchina/Features/Visualizations/ChildCPRStories.swift). The three tools and six examples of objects and people are separate.
 
 The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, call, timer, rhythm and navigation in the guide. Choose a model by name. The outdoor collection opens a sheet. The other routes show the player in the step. Each model has one button and starts paused. Changing the model or step ends playback. The [source check](../Luchina/Features/Visualizations/VisualScene.swift) compares the open guide with the current library. A replacement, withdrawal, missing step or changed content hides the model. A regional instruction replaces only the affected step. That step keeps its text without the base model.
 
@@ -381,10 +381,10 @@ With the first aid, family, fire, outdoor, heating and water safety updates, the
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 268 | 1,554 | 375 | 1,179 |
-| Compare again | 40 | 364 | 115 | 249 |
+| Current | 269 | 1,569 | 390 | 1,179 |
+| Compare again | 39 | 349 | 108 | 241 |
 | First design needed | 122 | 605 | 0 | 605 |
-| Total | 430 | 2,523 | 490 | 2,033 |
+| Total | 430 | 2,523 | 498 | 2,025 |
 
 Of the 1,179 current steps without a model, 966 use text first. The other **213 proposals** cover 26 decisions, 55 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
@@ -392,7 +392,7 @@ The 34 water and ice guides have 129 steps. A study illustrates 50 steps. The ot
 
 #### Earlier gallery groups
 
-Before the power, backcountry, fire and water updates, these 289 studies referred to 68 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the original 145 studies and nine more adult CPR studies. A guide can also have models in that earlier set.
+Before the power, backcountry, fire and water updates, these 289 studies referred to 68 guides. The table groups the 15 studies in **Safety examples** with the corresponding subjects. It excludes the original 145 studies, nine more adult CPR studies and 12 more child CPR studies. A guide can also have models in that earlier set.
 
 | Group | Guides with studies | Linked models | Available in the gallery | Of these, in Safety examples |
 | --- | ---: | ---: | ---: | ---: |
@@ -422,7 +422,7 @@ The entries marked **Text first** need information that a model cannot establish
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
 2. **Objects and places.** Reuse equipment, supplies, home and terrain models. Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
 3. **Communication and decisions.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
-4. **People.** The [200 movement storyboards](guide-scenes/people/README.md) cover 85 guides. All 202 linked models have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Check each study in the gallery before the merge.
+4. **People.** The [208 movement storyboards](guide-scenes/people/README.md) cover 85 guides. All 214 linked models have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Check each study in the gallery before the merge.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 

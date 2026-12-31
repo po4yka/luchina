@@ -66,6 +66,22 @@ class SceneCoverageTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaisesRegex(SystemExit, "Lost 1"):
                 self.report(after, invalid)
 
+    def test_a_detailed_scene_replaces_a_schematic_one_only_with_a_record_at_the_same_step(self):
+        old = ("Study", "cpr-child", "breathingSeal")
+        child, infant = ("Study", "cpr-child", "childBreaths"), ("Study", "cpr-child", "infantBreaths")
+        before = {old: (5, "available")}
+        after = {child: (5, "available"), infant: (5, "available")}
+        report = self.report(after, before)
+        self.assertIn("Replaced (1)", report)
+        self.assertIn("`cpr-child/5` · `breathingSeal` → `childBreaths`, `infantBreaths`", report)
+        for invalid in [{}, {child: (5, "available")}, after | {infant: (6, "available")}, after | {infant: (5, "source changed")},
+                        {child: (5, "available"), ("Study", "cpr-child", "infantDepth"): (5, "available")}]:
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(SystemExit, "Lost 1"):
+                self.report(invalid, before)
+        for invalid in [{old: (6, "available")}, before | {child: (5, "available")}]:
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(SystemExit, "Lost 1"):
+                self.report(after, invalid)
+
     def test_incorrect_step_version_and_content_are_hidden(self):
         for change in [{"step": 0}, {"step": 999}, {"version": -1}, {"content": "old"}]:
             with self.subTest(change=change):

@@ -20,7 +20,15 @@ struct SceneExpression: Equatable {
 
 /// A person with a skinned body. The renderer sets the joints, the clothes and the shape of the chest.
 struct ScenePerson {
-    enum Look { case patient, helper, second }
+    /// Each look has a model with its own face, hair and clothes. A patient lies on the back and gets help.
+    enum Look: String {
+        case patient, child, infant, helper, second
+
+        var isPatient: Bool { self != .helper && self != .second }
+        var file: String { self == .patient ? "adult" : rawValue }
+        /// The helpers have the skeleton of the adult.
+        var rig: BodyRig { self == .child ? .child : self == .infant ? .infant : .adult }
+    }
 
     let look: Look
     var pose: BodyPose
@@ -32,6 +40,8 @@ struct ScenePerson {
     var eyesClosed: Float = 0
     var expression = SceneExpression.calm
     var bareChest = false
+
+    var joints: BodyJoints { BodyJoints(pose, rig: look.rig) }
 }
 
 extension SceneDrawing {
@@ -47,12 +57,13 @@ extension SceneDrawing {
 
         init(_ person: ScenePerson) {
             self.person = person
-            joints = BodyJoints(person.pose, rig: .adult)
+            joints = person.joints
         }
 
         var boxes: [(center: V3, half: Float)] {
-            Self.extent.map { name in
-                (joints.position(name), name == "head" ? 0.17 : name == "spine01" || name == "root" ? 0.15 : 0.05)
+            let scale = person.look.rig.scale
+            return Self.extent.map { name in
+                (joints.position(name), scale * (name == "head" ? 0.17 : name == "spine01" || name == "root" ? 0.15 : 0.05))
             }
         }
     }
@@ -61,7 +72,7 @@ extension SceneDrawing {
         focus = stage.focus
         box(stage.ground.center - [0, 0.012, 0], [stage.ground.width, 0.024, stage.ground.depth], .mat, radius: 0.010)
         for person in stage.people { self.person(person) }
-        for figure in people { shade(figure.joints, floor: stage.ground.center.y) }
+        for figure in people { shade(figure.joints, scale: figure.person.look.rig.scale, floor: stage.ground.center.y) }
         for prop in stage.props {
             let place = prop.transform(people.map(\.joints))
             placed(place.turn, at: place.center) { $0.prop(prop) }
@@ -91,13 +102,14 @@ extension SceneDrawing {
     }
 
     /// Soft footprints under the trunk and the legs. They fade when a part of the body leaves the floor.
-    private mutating func shade(_ joints: BodyJoints, floor: Float) {
+    private mutating func shade(_ joints: BodyJoints, scale: Float, floor: Float) {
         var spans: [(from: String, to: String, depth: Float)] = [("root", "neck01", 0.46)]
         for side in BodyPose.Side.allCases {
             spans.append(("upperleg01" + side.suffix, "lowerleg01" + side.suffix, 0.26))
             spans.append(("lowerleg01" + side.suffix, "foot" + side.suffix, 0.20))
         }
-        for (from, to, depth) in spans {
+        for (from, to, size) in spans {
+            let depth = size * scale
             let a = joints.position(from), b = joints.position(to), way = b - a
             contact([(a.x + b.x) / 2, floor + 0.0008, (a.z + b.z) / 2], width: simd_length(V3(way.x, 0, way.z)) + depth * 0.7, depth: depth,
                     strength: 0.35 * min(1, max(0, (0.26 - max(a.y, b.y) + floor) / 0.12)), yaw: atan2(-way.z, way.x))
@@ -109,6 +121,8 @@ extension SceneDrawing {
         case .phone: phoneProp(lit: prop.open)
         case .defibrillator: defibrillatorProp(open: prop.open)
         case .pad: padProp(bend: prop.bend)
+        // A small part of a toy.
+        case .bead: ball(.zero, V3(repeating: 0.015), .amber)
         }
     }
 
@@ -168,7 +182,7 @@ extension SceneDrawing {
 
 /// An object that lies in the scene or moves with a hand.
 struct SceneProp {
-    enum Kind { case phone, defibrillator, pad }
+    enum Kind { case phone, defibrillator, pad, bead }
     enum Place {
         case scene(V3, simd_quatf)
         /// The offset and the turn from the wrist of a person, in the axes of the hand at rest.
@@ -260,7 +274,7 @@ struct SceneStage {
                 let turn = from.turn == to.turn ? to.turn : simd_slerp(from.turn, to.turn, t)
                 stage.props[index].place = .scene(simd_mix(from.center, to.center, V3(repeating: t)), turn)
             case (.hand, .scene):
-                let hand = stage.props[index].transform(stage.people.map { BodyJoints($0.pose, rig: .adult) }), floor = b.props[index].transform([])
+                let hand = stage.props[index].transform(stage.people.map(\.joints)), floor = b.props[index].transform([])
                 let leaves = simd_smoothstep(0.6, 1, t)
                 stage.props[index].place = .scene(simd_mix(hand.center, floor.center, V3(repeating: leaves)),
                                                   simd_slerp(hand.turn, floor.turn, simd_smoothstep(0.1, 0.8, t)))
@@ -401,7 +415,7 @@ struct SceneStory {
         // The camera takes the whole time.
         let view = place(run.clock(time, after: 0, early: 0), in: run)
         stage.focus = .mix(beats[view.index - 1].stage.focus, beats[view.index].stage.focus, view.part)
-        for person in stage.people.indices where stage.people[person].look != .patient {
+        for person in stage.people.indices where !stage.people[person].look.isPatient {
             func ends(_ place: (index: Int, part: Float)) -> (from: BodyPose, to: BodyPose) {
                 (beats[place.index - 1].stage.people[person].pose, beats[place.index].stage.people[person].pose)
             }
@@ -442,7 +456,7 @@ struct SceneStory {
     /// The people whose wrist is at an object that goes to another place.
     private static func carriers(_ from: SceneStage, _ to: SceneStage) -> Set<Int> {
         guard !to.props.isEmpty else { return [] }
-        let joints = [from, to].map { $0.people.map { BodyJoints($0.pose, rig: .adult) } }
+        let joints = [from, to].map { $0.people.map(\.joints) }
         var found = Set<Int>()
         for prop in to.props.indices {
             let a = from.props[prop].transform(joints[0]).center, b = to.props[prop].transform(joints[1]).center
@@ -460,7 +474,7 @@ extension SceneStage {
     /// Small movements of a waiting helper: breath, a shift of weight, the head and a rare blink.
     /// The patient does not get them. A patient without breath stays completely still.
     mutating func live(_ clock: Float) {
-        for index in people.indices where people[index].look != .patient {
+        for index in people.indices where !people[index].look.isPatient {
             let own = Float(index) * 2.3
             func wave(_ period: Float) -> Float { sin(2 * .pi * clock / period + own) }
             var pose = people[index].pose

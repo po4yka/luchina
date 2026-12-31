@@ -550,4 +550,42 @@ import XCTest
             app.terminate()
         }
     }
+
+    func testModelReturnsAfterAStepAndAScroll() throws {
+        launch("ru-GE")
+        tap("public.urgent")
+        tap("guide.cpr-child")
+        let next = app.buttons["guide.next"]
+        XCTAssertTrue(next.appears(timeout: 8))
+        next.tap(); next.tap()
+        tap("scene.disclosure.childAirway")
+        let step = app.buttons["scene.next"], view = app.buttons["scene.viewpoint"].firstMatch
+        // A tap on the status bar goes to the start of the list, so the model goes off screen.
+        let top = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.midX, dy: 8))
+        // The first time, the model still loads.
+        for load in [true, false] {
+            if !load { step.tap(); step.tap() }
+            top.tap()
+            sleep(1)
+            XCTAssertFalse(view.isHittable)
+            XCTAssertTrue(app.reach(step))
+            XCTAssertTrue(try showsModel(), "\(load)")
+        }
+        capture("model-returns")
+    }
+
+    /// The background is a pale gradient. People and the mat are much darker.
+    private func showsModel() throws -> Bool {
+        let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
+        let end = Date(timeIntervalSinceNow: 4)
+        repeat {
+            let image = try XCTUnwrap(surface.screenshot().image.cgImage)
+            var pixels = [UInt8](repeating: 0, count: 256)
+            let context = try XCTUnwrap(CGContext(data: &pixels, width: 16, height: 16, bitsPerComponent: 8, bytesPerRow: 16,
+                                                  space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
+            context.draw(image, in: CGRect(x: 0, y: 0, width: 16, height: 16))
+            if pixels.count(where: { $0 < 150 }) > 16 { return true }
+        } while Date() < end
+        return false
+    }
 }

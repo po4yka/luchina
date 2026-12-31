@@ -192,11 +192,14 @@ import UIKit
                             .adultResponse, .adultCall, .adultStart, .adultHeel, .adultRecoil, .adultBreaths, .adultBlocked,
                             .adultDefibrillator, .adultPads, .adultClear, .adultResume, .adultUntil,
                             .recoveryArm, .recoveryCheek, .recoveryRoll,
-                            .childResponse, .childAirway, .childPalm, .childPads,
+                            .childResponse, .childCall, .childAirway, .infantAirway, .childCheck,
+                            .childBreaths, .infantBreaths, .childObject, .childPalm, .infantThumbs,
+                            .childDepth, .infantDepth, .childCycle, .childDefibrillator, .childMode,
+                            .childPads, .childClear, .childUntil, .childGasps,
                             .infantSupport, .infantBack, .infantTurn, .infantHold,
                             .bleedContact, .clothContact, .clearWrist, .legSupport,
                             .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
-                            .breathingSeal, .alignedRoll, .clearHazards,
+                            .alignedRoll, .clearHazards,
                             .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
                             .uprightSeat, .responseWatch, .conversationCheck, .introduction,
                             .coolingWatch, .rinseAndCall, .handSupervision,
@@ -212,7 +215,7 @@ import UIKit
                             .mealAtRest, .lipContour, .irritationSites, .armDrift,
                             .oneBodySide, .mouthCorner, .droopingLids, .chestPaths,
                             .chestToBack, .neckReference, .wakefulness, .earLandmarks,
-                            .biteLocations, .ribReturn, .infantScalp, .infantTone,
+                            .biteLocations, .infantScalp, .infantTone,
                             .childEyeContour, .childBreathing, .feverLayers, .spongeWash,
                             .eyewearAside, .eyeFlow, .openEye, .dustRinse,
                             .coolPatch, .looseCuff, .heatSkin, .coolCloth,
@@ -221,7 +224,7 @@ import UIKit
                             .keyPass, .doorBackCheck, .linerChange, .floodTin,
                             .tinBeforeHeat, .storedWater, .wristDrops, .stingClear,
                             .bitePressure, .biteWash, .biteDressing, .filmEdges,
-                            .waterproofPatch, .powderAway, .chemicalCall, .visibleAtLip,
+                            .waterproofPatch, .powderAway, .chemicalCall,
                             .protectEye, .freeFinger, .waterCheck, .careWash,
                             .soapBetweenFingers, .gelCoverage, .soapInstead, .tapDecision,
                             .wipeAndGel, .floodSkin, .cleanupHands, .separateBedding,
@@ -314,16 +317,16 @@ import UIKit
                             .listeningPause, .offerChoices, .supportRemains,
                             .imageFingerprint, .otherDevice,
                             .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal]
-        #expect(all.filter(\.firstAidStudy).count == 158)
-        #expect(all.filter(\.interactionStudy).count == 31)
+        #expect(all.filter(\.firstAidStudy).count == 170)
+        #expect(all.filter(\.interactionStudy).count == 30)
         let body = all.filter(\.bodyStudy)
-        #expect(body.count == 55)
+        #expect(body.count == 54)
         #expect(body == VisualScene.bodyGroups.flatMap(\.scenes))
         #expect(body.filter { $0.comparison != nil } == [.supportedRest, .mealAtRest])
         let hands = all.filter(\.handStudy)
-        #expect(hands.count == 29)
+        #expect(hands.count == 28)
         #expect(hands == VisualScene.handGroups.flatMap(\.scenes))
-        #expect(hands.filter { $0.comparison != nil }.count == 16)
+        #expect(hands.filter { $0.comparison != nil }.count == 15)
         let hazards = all.filter(\.hazardStudy)
         #expect(hazards.count == 15)
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
@@ -377,8 +380,10 @@ import UIKit
             ("cpr-adult", [(.adultResponse, 1), (.adultCall, 2), (.adultStart, 3), (.adultHeel, 4), (.adultRecoil, 5),
                            (.adultBreaths, 6), (.adultBlocked, 7), (.adultDefibrillator, 8), (.adultPads, 9),
                            (.adultClear, 10), (.adultResume, 11), (.adultUntil, 12)]),
-            ("cpr-child", [(.childResponse, 1), (.childAirway, 3), (.breathingSeal, 5), (.visibleAtLip, 6),
-                           (.childPalm, 7), (.ribReturn, 8), (.childPads, 12)]),
+            ("cpr-child", [(.childResponse, 1), (.childCall, 2), (.childAirway, 3), (.infantAirway, 3), (.childCheck, 4),
+                           (.childBreaths, 5), (.infantBreaths, 5), (.childObject, 6), (.childPalm, 7), (.infantThumbs, 7),
+                           (.childDepth, 8), (.infantDepth, 8), (.childCycle, 9), (.childDefibrillator, 10), (.childMode, 11),
+                           (.childPads, 12), (.childClear, 13), (.childUntil, 14), (.childGasps, 15)]),
             ("recovery-position", [(.infantHold, 4), (.recoveryArm, 5), (.recoveryCheek, 6),
                                    (.recoveryRoll, 7), (.alignedRoll, 9)]),
             ("severe-bleeding", [(.bleedContact, 1)]),
