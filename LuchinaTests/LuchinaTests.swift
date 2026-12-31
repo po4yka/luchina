@@ -27,8 +27,9 @@ import Testing
     let app = AppLocale(language: .russian, region: "GE")
     #expect(Guide.matching("ПОЖАР!", in: app).first?.id == "home-fire")
     #expect(Guide.matching("семья связь", in: app).first?.id == "contact-plan")
-    // Only the dose of the bleach for water. No guide gives the dose of a medicine for this word.
-    #expect(Guide.matching("дозировка", in: app).map(\.id) == ["safer-water"])
+    // The word alone can be about a medicine, and no guide gives the dose of a medicine. The only dose is that of the bleach for water.
+    #expect(Guide.matching("дозировка", in: app).isEmpty)
+    #expect(Guide.matching("дозировка хлора для воды", in: app).prefix(2).map(\.id) == ["emergency-call", "safer-water"])
     #expect(Guide.matching("", in: app).count == Guide.catalog(app).count)
 }
 
