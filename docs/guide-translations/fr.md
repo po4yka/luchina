@@ -1,0 +1,88 @@
+# French guide translations: check record
+
+This file records how the French guide text was made and checked. It is a record of model checks. It is not a professional review and not a human review. No doctor, rescuer, lawyer or native speaker read this text.
+
+## Scope
+
+- The folder [fr](../../Luchina/Resources/GuideTranslations/fr/) has one file for each of the 425 IDs. The IDs include `app.regions`, `app.shelter` and `call.birth`.
+- The translation is from English. The Russian text was used to resolve ambiguous English.
+- `call.birth` has only search phrases. It has no instructions to check.
+
+## Models
+
+| Work | Model | Vendor | Date |
+| --- | --- | --- | --- |
+| Translation and first comparison with English | Claude Opus 5.6 and its subagents | Anthropic | 2026-12-31 |
+| Second-vendor check | `gpt-6.3-astra` through `codex-cli` 0.180.0, read-only sandbox | OpenAI | 2026-12-31 |
+
+The second model received the English and French lines side by side. It did not see the Russian text, the explanations of the translator or the app. It did not receive the search phrases or the lines where the speech is the same as the text.
+
+## Coverage and findings
+
+| Pass | Cards | High | Medium | Low |
+| --- | --- | --- | --- | --- |
+| First pass, `immediate` guides, `app.regions` and `app.shelter` | 209 | 96 | 240 | 37 |
+| First pass, all other cards with text | 215 | 57 | 251 | 58 |
+| Second pass, only the lines that changed after the first pass | 300 | 22 | 111 | 15 |
+| Third pass, only the changed lines of `immediate` guides, `app.regions` and `app.shelter` | 69 | 18 | 31 | 1 |
+
+The first pass covered all 207 `immediate` guides, `app.regions` and `app.shelter`. The severity is the opinion of the checking model. One defect in a sentence that several cards use is counted for each card.
+
+Each finding was compared with the English line before a change. Most findings were accepted, often with different French words. The third pass still found defects, also in lines that were changed after the second pass. The changes after the third pass, and the changes in other cards after the second pass, were compared with English by the translating model only.
+
+## Main types of defects and their resolution
+
+| Type | Example card | Resolution |
+| --- | --- | --- |
+| The words for gasps were not clear or named another sound | `after-drowning`, `cpr-adult` | «inspirations brusques et irrégulières (gasps)» |
+| “Get someone to call” could mean “have a person called” | `cpr-child`, `unresponsive` | «demandez à quelqu’un d’appeler» |
+| “Or” became “and” or “neither … nor” | `unresponsive`, `tsunami` | «sans téléphone ou sans réseau», «ou dans une zone de tsunami» |
+| A condition was lost or too narrow | `strong-wind`, `wildfire-near-home`, `power-line-down` | The full condition was put back |
+| A rule for adult defibrillator pads applied only if there were no other pads | `cpr-child`, `lightning-strike`, `hypothermia` | «et que vous utilisez des électrodes pour adulte» |
+| “Otherwise” before the ratio of compressions and breaths could apply to an untrained reader | `clothes-on-fire`, `smoke-inhalation` | «Si vous faites des insufflations, alternez …» |
+| “Cover the mouth” did not say with what | `after-drowning`, `marine-injury` | «avec votre bouche», «avec la vôtre» |
+| “Otherwise” pointed to the wrong condition for a neck injury | `marine-injury` | «Si vous ne soupçonnez pas de blessure au cou» |
+| “Alert” became only “conscious” | `snake-bite`, `abdominal-injury` | «bien éveillée» |
+| “Crawl low” lost the word “low” | `stairwell-smoke`, `home-fire` | «à quatre pattes, près du sol, sous la fumée» |
+| A sealed bag inside a second sealed bag was not clear | `chemical-decontamination`, `chemical-indoors` | Two separate sentences |
+| “Plugs” became sockets | `medical-devices-without-power` | «fiches électriques» |
+| “Wildfire” became only a forest fire | `campfire`, `campfire-out` | «feu de forêt ou de végétation» |
+| Grammar and spacing errors | `face-injury`, `water-restored`, `cpr-child` | Corrected |
+
+Some card titles changed after findings, for example `crash-occupant`, `hot-car` and `help-someone-abused`. All references to these titles were changed at the same time.
+
+## Findings that were not adopted
+
+| Card | Finding | Reason |
+| --- | --- | --- |
+| `sudden-confusion`, `older-weather` | One reference to “Heatstroke and heat exhaustion” became two references | No card has that title. The French text names the two real cards. |
+| `low-blood-sugar` | Change «et si du glucagon est disponible» to «ou» | The reader must tell the dispatcher both facts: alcohol and available glucagon. |
+| `no-running-water` | Use «lait infantile» | «préparation pour nourrisson» is correct and is used in all cards. |
+| `child-danger`, `child-fever`, `sepsis` | Add «à l’expiration» to the grunting sign | The English text does not have this limit. |
+| `child-dehydration` | Add «à la pression» to the rash sign | The English text does not have these words in this line. |
+| `heat-exhaustion` | Address the ill person and not the helper | The other steps of the card speak to a helper. |
+| `separated-hiker` | Remove «du groupe» from the title | The card is for a group that lost one person. |
+| `whiteout` | Use a plural verb after «ou» | The singular verb is correct French. |
+
+In some lines, two passes asked for opposite changes, for example in `difficulty-breathing` and `drowning-symptoms`. The English line decided the final text.
+
+## Open points in the French text
+
+- `safer-water` gives drops for bleach of the strength in the English text. Household bleach in France is often weaker. The card tells the reader to use only the stated strength.
+- `after-sexual-assault` and `assault-medical-follow-up` add the French abbreviation TPE to the name of the treatment after HIV exposure.
+- `hidden-tracker` and `stolen-phone` name iPhone settings from memory. Compare them with an iPhone in French.
+- `snake-bite` quotes the name of the bandage section. The interface has no French string for this name. Compare it with the screen.
+- `dehydration`, `evacuation-plan` and `wildfire-preparation` have decimal values. The app must show a decimal comma in French.
+- The text addresses the reader with «vous» and uses the masculine form where French needs a gender.
+
+## Points in the English source
+
+These points were not changed. The source text is not in the scope of a translation.
+
+- `clothes-on-fire`: the instruction about rescue breaths is ambiguous in lines 12 to 14.
+- `sudden-confusion` and `older-weather`: the card “Heatstroke and heat exhaustion” does not exist.
+- `after-flood`, `flood-mould`, `field-toilet`, `generator-fuel`, `light-and-heat-without-power` and `power-cut` give some distances only in feet. `lightning` gives one distance only in yards. `camp-site` mixes feet and metres.
+- `after-earthquake`, `after-assault`, `animal-bite` and `food-supply` contain rules for one country.
+- `chemical-release` lists signs and then says not to wait for symptoms.
+- `sewage-spill` repeats an instruction in line 17.
+- The meaning is not clear in `avalanche` line 8, `after-drowning` line 10 and `outage-plan` line 5.
