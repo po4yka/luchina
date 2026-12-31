@@ -14,7 +14,7 @@ final class ContainerFlowTests: XCTestCase {
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(app.reach(element, shortDrags: true), "\(element)", file: file, line: line)
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
     }
 
@@ -54,7 +54,7 @@ final class ContainerFlowTests: XCTestCase {
         XCTAssertFalse(any("container.result").exists)
         select("container.fill", "Partly filled")
         enter("20", in: "container.water")
-        XCTAssertTrue(app.reach(any("container.range"), shortDrags: true))
+        XCTAssertTrue(app.reach(any("container.range")))
         XCTAssertTrue(any("container.range").label.contains("21–27 L") || any("container.range").value as? String == "21–27 L", any("container.range").debugDescription)
         attach("Container-result")
 
@@ -71,7 +71,7 @@ final class ContainerFlowTests: XCTestCase {
         XCTAssertTrue(save.isEnabled)
         save.tap()
         XCTAssertTrue(save.disappears())
-        XCTAssertTrue(app.reach(any("container.saved"), shortDrags: true))
+        XCTAssertTrue(app.reach(any("container.saved")))
 
         app.tabBars.buttons["Supplies"].tap()
         let water = app.buttons["inventory.category.water"]
@@ -130,14 +130,14 @@ final class ContainerFlowTests: XCTestCase {
             app.buttons["container.camera.use"].tap()
         }
         XCTAssertTrue(any("container.height").appears())
-        XCTAssertTrue(app.reach(any("container.height"), shortDrags: true))
+        XCTAssertTrue(app.reach(any("container.height")))
         XCTAssertEqual(any("container.height").value as? String, "30")
 
         // The iPhone locks while the user measures.
-        XCUIDevice.shared.press(.home)
+        app.sendToBackground()
         app.activate()
         openTool()
-        XCTAssertTrue(app.reach(any("container.length"), shortDrags: true))
+        XCTAssertTrue(app.reach(any("container.length")))
         XCTAssertEqual(any("container.length").value as? String, "30")
         tap(app.buttons["container.clear"])
         XCTAssertTrue(app.buttons["container.clear"].disappears())
@@ -146,26 +146,29 @@ final class ContainerFlowTests: XCTestCase {
     /// Pictures for the check of the text. Each step must stay reachable with large text.
     func testLanguagesWithLargeText() {
         let large = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL", "-simulateSensors", "on"]
-        for locale in ["ru-GE", "de-DE", "ka-GE"] {
+        for (locale, full) in [("ru-GE", "Полная до верха"), ("de-DE", "Bis oben voll"), ("fr-FR", "Rempli jusqu’en haut"), ("ka-GE", "ბოლომდე სავსე")] {
             launch(locale, arguments: large)
             openTool()
             attach("Container-top-\(locale)")
-            enter("40", in: "container.length")
-            attach("Container-sizes-\(locale)")
             tap(app.buttons["container.camera"])
-            let place = app.buttons["container.camera.place"]
-            XCTAssertTrue(place.appears() && place.isHittable)
-            attach("Container-camera-\(locale)")
-            place.tap()
-            place.tap()
-            XCTAssertTrue(app.buttons["container.camera.use"].isHittable)
-            attach("Container-camera-2-\(locale)")
-            app.navigationBars.buttons.element(boundBy: 0).tap()
-            tap(app.buttons["container.printed"])
+            for size in 0 ..< 3 {
+                let place = app.buttons["container.camera.place"]
+                XCTAssertTrue(place.appears() && place.isHittable, locale)
+                if size == 0 { attach("Container-camera-\(locale)") }
+                place.tap()
+                place.tap()
+                XCTAssertTrue(app.buttons["container.camera.use"].isHittable, locale)
+                app.buttons["container.camera.use"].tap()
+            }
+            select("container.fill", full)
+            attach("Container-level-\(locale)")
+            XCTAssertTrue(app.reach(any("container.range")), locale)
+            attach("Container-result-\(locale)")
+            tap(app.buttons["container.save"])
             tap(app.buttons["private.unlock"])
             XCTAssertTrue(any("container.quantity").appears())
             attach("Container-save-\(locale)")
-            XCTAssertTrue(app.reach(any("container.use.other"), shortDrags: true))
+            XCTAssertTrue(app.reach(any("container.use.other")), locale)
             attach("Container-use-\(locale)")
             app.terminate()
         }
