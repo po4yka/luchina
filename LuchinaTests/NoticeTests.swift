@@ -147,6 +147,21 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
         #expect(text.blocks == [NoticeBlock(lines: ["Water"], isUncertain: true)] && text.unreadParts == 0)
     }
 
+    @Test func weakLinesCanCoverAllTheTextAreas() {
+        let weak = [line("gronswwensecar@nuwuhg", 0.8, confidence: 0.45),
+                    line("cus tccot nososewyw rocgpu lys uwurhg", 0.5, confidence: 0.34),
+                    line("rąCwuqowy&r₴", 0.2, confidence: 0.32)]
+        let regions = weak.map(\.box)
+        #expect(NoticeRecognition.result(paragraphs: [weak], regions: regions) == .unknownScript)
+        let readable = [line("Water supply notice", 0.8, confidence: 0.45),
+                        line("There is no water at the station today.", 0.5, confidence: 0.34)]
+        guard case let .text(notice) = NoticeRecognition.result(paragraphs: [readable], regions: regions) else { Issue.record(); return }
+        #expect(notice.blocks == [NoticeBlock(lines: readable.map(\.text), isUncertain: true)] && notice.unreadParts == 1)
+        let mixed = [line("Water supply notice", 0.8), weak[1]]
+        guard case let .text(partial) = NoticeRecognition.result(paragraphs: [mixed], regions: regions) else { Issue.record(); return }
+        #expect(partial.blocks.first?.isUncertain == true && partial.unreadParts == 1)
+    }
+
     @Test func tellsAboutTheTextThatItLeftOut() {
         let regions = [0.1, 0.5].map { CGRect(x: 0, y: $0, width: 0.3, height: 0.05) }
         guard case let .text(text) = NoticeRecognition.result(paragraphs: [[line("No water", 0.5)]], regions: regions) else { Issue.record(); return }

@@ -90,6 +90,14 @@ enum NoticeRecognition {
         // Vision reads a few Georgian letters as Latin ones. Such a text has no meaning, so the app does not show it.
         let average = lines.map(\.confidence).reduce(0, +) / Float(lines.count)
         if average < clear, unread >= lines.count { return .unknownScript }
+        // Vision can fill every area with unrelated letters. One line can give a
+        // false language for the whole page. Check the weak lines separately.
+        if lines.count > 1, lines.allSatisfy({ $0.confidence < certain }) {
+            let samples = lines.filter { $0.text.filter(\.isLetter).count >= 3 }
+            if samples.count > 1, samples.lazy.compactMap({ NoticeText.language(of: $0.text) }).prefix(2).count < 2 {
+                return .unknownScript
+            }
+        }
         var blocks: [NoticeBlock] = []
         var used = Set<Int>()
         for paragraph in paragraphs {
