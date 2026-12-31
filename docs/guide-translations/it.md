@@ -15,7 +15,7 @@ All checks in this file are model checks. No professional, native speaker or oth
 | Work | Model | Method |
 | --- | --- | --- |
 | Translation | `claude-opus-5-6` | The model read the English text and wrote the Italian text. No machine-translation service was used. |
-| Reread against English | `claude-opus-5-6` | The translator compared each batch with the source. For all cards that are not urgent, and for the urgent cards of batches 10 to 13, a separate run that did not write the text compared it again. |
+| Reread against English | `claude-opus-5-6` | The translator compared each batch with the source. A separate run that did not write the text compared all guides that are not urgent, and some of the urgent guides, again. |
 | Second-vendor check | `gpt-6.3-astra` (OpenAI) | `codex` CLI 0.180.0, read-only sandbox, high reasoning effort. |
 
 The saved logs show the second-vendor model name for 28 of the 36 runs of round 1 and for all runs of round 2.
@@ -36,7 +36,7 @@ It reported 401 findings. For 63 files it reported no defect.
 | English source | 21 |
 
 Round 2 covered only the 337 items, in 149 of these files, that changed after round 1. It reported 86 findings.
-The items that changed after round 2 did not get a third second-vendor check. They were compared with the English text again.
+The corrections after round 2 were written from the English text. No model checked these corrections again.
 
 ## Main corrections
 
