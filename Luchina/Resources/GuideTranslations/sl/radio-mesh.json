@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Vzpostavite radijsko mrežo LoRa",
+    "/scope": "Majhni radii, ki prenašajo kratka besedilna sporočila brez interneta ali mobilnega omrežja.",
+    "/terms": "meshtastic lora vozlišče brez omrežja besedilo radio repetitor kanal ključ velik doseg",
+    "/steps/0/text": "Za to postavitev vsak potrebuje majhen radio LoRa, ki deluje z Meshtasticom in ima Bluetooth. Telefon se z njim poveže prek Bluetootha. Radii drug drugemu prenašajo kratka besedilna sporočila brez mobilnega omrežja. Ne prenašajo klicev, fotografij ali spletnih strani. En sam radio vas ne poveže z nikomer.",
+    "/steps/1/text": "Preden radio kupite ali vklopite, preverite dovoljeno frekvenco, moč in čas oddajanja. Naprava za drugo regijo lahko uporablja pas, ki je pri vas prepovedan. Ne pošiljajte ničesar, dokler v aplikaciji ne nastavite svoje regije. Vrstni red je v naslednjem koraku. Za zasebno omrežje ne uporabljajte radioamaterskega načina: sporočila pošilja nešifrirana in zahteva dovoljenje.",
+    "/steps/1/regional/GE/text": "V Gruziji pred nakupom ali vklopom radia v nacionalnem načrtu frekvenc preverite dovoljeni pas, moč in čas oddajanja. Meshtastic ima več evropskih nastavitev. Te omejitve preverite za svoj model in natančne nastavitve, ki jih nameravate uporabiti. Če niste prepričani, pred oddajanjem vprašajte Komisijo za komunikacije. Regijo nastavite po naslednjem koraku. Za zasebno omrežje ne uporabljajte radioamaterskega načina. Zahteva dovoljenje in sporočila pošilja nešifrirana.",
+    "/steps/2/text": "Pred vklopom radia priključite anteno. Brez nje se lahko radio poškoduje. Nekatere naprave so prodajali s ponavljajočimi se ključi. Na novo napravo z uradne strani namestite najnovejšo vdelano programsko opremo, nato napravo popolnoma ponastavite (to izbriše nastavitve in ključe), na vseh kanalih izklopite deljenje lokacije in šele nato nastavite dovoljeno regijo ter ustvarite nove ključe.",
+    "/steps/3/text": "Ustvarite svoj kanal z novim ključem in ga izročite osebno. Privzeti kanal lahko bere vsak. Na vseh napravah uporabite isto prednastavitev radia in isto frekvenčno režo. Če je reža samodejna, uporabite tudi isto ime primarnega kanala. Na vseh kanalih izklopite deljenje lokacije, sicer lahko drugi v dosegu vidijo, kje ste. Svojega kanala ne pošiljajte na internet prek MQTT. Ko izberete prednastavitev, znova preverite regijo. Lahko se samodejno spremeni.",
+    "/steps/4/text": "Obdržite običajno vlogo naprave, ki se imenuje CLIENT. En radio postavite višje, na primer k zgornjemu oknu, in preizkusite zvezo med svojimi naslovi. Zidovi, hribi in razdalja pomenijo več, kot piše na škatli. Ne delajte na strehi ali blizu električnih vodov.",
+    "/steps/5/text": "Pošiljajte kratka sporočila. Prenos naprej pove samo, da je sporočilo slišal radio v bližini. Znak o dostavi lahko zavaja in nikoli ne pove, da je človek sporočilo prebral. Na pomembna sporočila prosite za odgovor. Ime pri sporočilu na kanalu ne dokazuje, kdo ga je poslal. Dogovorite se za čas javljanja.",
+    "/steps/6/text": "Tudi pri zasebnem ključu lahko drugi vidijo, da vaš radio oddaja in kateri radii si izmenjujejo pakete. Če se radio izgubi ali ga ukradejo, na vseh drugih spremenite ključ kanala. Radijske mreže ne uporabljajte, da bi se skrili pred nekom, ki bi lahko iskal signal."
+  },
+  "phrases": [
+    "kako za družino nastavim meshtastic",
+    "katero lora regijo naj izberem",
+    "ukradli so mi meshtastic, kaj naj spremenim",
+    "kako naredim zaseben kanal v meshtasticu",
+    "a lora mreza dela brez mobilnega signala",
+    "kam naj postavim lora vozlisce"
+  ]
+}
