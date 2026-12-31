@@ -1,3 +1,4 @@
+import CoreLocation
 import CryptoKit
 import Foundation
 @testable import Luchina
@@ -101,6 +102,25 @@ private func manifest(files: [String]) throws -> PackageManifest {
     map.opening = .route(Destination(name: "Sample", coordinate: .init(latitude: 42.5, longitude: 1.5), isPrivate: true))
     map.forgetPrivateRoute()
     #expect(map.opening == nil)
+}
+
+@MainActor @Test func `a lock forgets the position of a map with meeting points`() {
+    let map = MapModel(), point = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
+    func look() { (map.center, map.zoom, map.origin) = (point, 17, .point(point)) }
+    look()
+    map.forgetPrivateRoute()
+    #expect(map.center != nil && map.zoom == 17 && map.origin == .point(point))
+    map.showPrivatePins()
+    map.forgetPrivateRoute()
+    #expect(map.center == nil && map.zoom == nil && map.origin == .center && map.command != nil)
+    // The route to a public place continues from its start.
+    look()
+    map.go(to: Destination(name: "Hospital", coordinate: .init(latitude: 42.6, longitude: 1.6)))
+    map.showPrivatePins()
+    map.forgetPrivateRoute()
+    #expect(map.center == nil && map.origin == .point(point) && map.destination != nil)
+    map.removeRoute()
+    #expect(map.origin == .center)
 }
 
 @MainActor @Test func `storage compares the selected size with the free space`() {

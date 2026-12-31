@@ -100,19 +100,17 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertTrue(any("answers.urgent").appears())
         XCTAssertFalse(any("answers.write").exists)
         XCTAssertTrue(any("answers.urgent.guide").appears())
+        let notice = any("answers.review")
+        XCTAssertTrue(notice.appears())
         XCTAssertLessThan(any("answers.urgent").frame.minY, any("answers.urgent.guide").frame.minY)
+        XCTAssertLessThan(any("answers.urgent.guide").frame.minY, notice.frame.minY)
         capture("urgent")
-        // Extra guide matches can put the warning below the screen. Compare the order
-        // on either side of the same row while the list still has both elements.
+        // Related guides can fill the rest of the screen. The notice must precede them.
         let allGuides = any("answers.danger.all")
         XCTAssertTrue(app.reach(allGuides, shortDrags: true))
-        XCTAssertTrue(any("answers.urgent.guide").exists)
-        XCTAssertLessThan(any("answers.urgent.guide").frame.minY, allGuides.frame.minY)
-        let review = any("answers.review")
-        for _ in 0 ..< 4 where !review.appears(timeout: 1) { app.dragUp() }
-        XCTAssertTrue(review.appears(), app.debugDescription)
-        XCTAssertTrue(allGuides.exists)
-        XCTAssertLessThan(allGuides.frame.minY, review.frame.minY)
+        let related = any("answers.danger")
+        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "answers.review").count, 1)
+        XCTAssertLessThan(notice.frame.minY, (related.exists ? related : allGuides).frame.minY)
         XCTAssertFalse(any("answers.write").exists)
         // After a signed withdrawal, the app asks the same question again and the guide is not a source.
         ask("Add a primary point, an alternate point and an out-of-town point")

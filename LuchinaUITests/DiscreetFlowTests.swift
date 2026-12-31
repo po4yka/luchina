@@ -8,6 +8,21 @@ final class DiscreetFlowTests: XCTestCase {
     private var start: XCUIElement { app.buttons["now.mode"] }
     private var quickClose: XCUIElement { app.buttons["guide.quickClose"] }
 
+    func testQuickCloseFromDigitalSearchAndRelatedGuide() {
+        launch()
+        openUrgent()
+        search("AirTag")
+        tap(app.buttons["search.quickClose"].firstMatch)
+        checkStart()
+        openUrgent()
+        search("AirTag")
+        tap(app.buttons["guide.hidden-tracker"].firstMatch)
+        tap(app.buttons["related.phone-surveillance"].firstMatch)
+        XCTAssertTrue(app.staticTexts["guide.instruction"].appears())
+        tap(quickClose)
+        checkStart()
+    }
+
     private func launch(_ locale: String = "en-GE", language: String = "en", large: Bool = false, setup: Bool = false, arguments: [String] = []) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", setup ? "" : locale, "-AppleLanguages", "(\(language))", "-isolatedInventoryTests", "-discreetGuide", "burns"] + arguments

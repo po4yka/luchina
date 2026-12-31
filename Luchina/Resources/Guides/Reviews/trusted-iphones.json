@@ -1,0 +1,130 @@
+{
+  "content": "15cbc539e4e2f9bc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "63128355d09af97c",
+      "findings": [
+        {
+          "text": "A shared Wi-Fi network is not necessary, because iPhones can connect directly.",
+          "resolution": "Corrected in steps 1 and 3."
+        },
+        {
+          "text": "An iPhone without a selected user refuses data.",
+          "resolution": "Added to step 2."
+        },
+        {
+          "text": "Step 2 omitted the last tap on Trust this iPhone.",
+          "resolution": "Added to step 2."
+        },
+        {
+          "text": "A saved status is not sent without Send the status.",
+          "resolution": "Added to step 4."
+        },
+        {
+          "text": "Step 6 omitted the choice of the carrier and the live connections.",
+          "resolution": "Added to step 6."
+        },
+        {
+          "text": "The time limit applies to the carried copy, not to the message.",
+          "resolution": "Corrected in step 6."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "63128355d09af97c",
+      "findings": [
+        {
+          "text": "Step 6 said that the app deletes messages that are not delivered, and omitted the choice of the carrier.",
+          "resolution": "Corrected in step 6."
+        },
+        {
+          "text": "Step 2 omitted the last confirmation.",
+          "resolution": "Added to step 2."
+        },
+        {
+          "text": "The file dialog does not show the photo library.",
+          "resolution": "Step 7 tells the user to save a photo to Files first."
+        },
+        {
+          "text": "Step 5 did not say where Show codes is.",
+          "resolution": "Added to step 5."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "42dbe5a49339f0d1",
+      "findings": [
+        {
+          "text": "The titles had different meanings.",
+          "resolution": "The Russian title now also names family messages."
+        },
+        {
+          "text": "The answer code can also contain data that waits for the first iPhone.",
+          "resolution": "No change: the data is for the person who scans the code."
+        },
+        {
+          "text": "Step 6 omitted the second connection that brings the receipt.",
+          "resolution": "Added to step 6."
+        },
+        {
+          "text": "The time of the copy starts when it is created.",
+          "resolution": "Corrected in step 6."
+        },
+        {
+          "text": "Large files need Wi-Fi.",
+          "resolution": "Added to step 7."
+        },
+        {
+          "text": "A person who carries messages must also remove a lost iPhone.",
+          "resolution": "Added to step 8."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "42dbe5a49339f0d1",
+      "findings": [
+        {
+          "text": "A new plan usually does not ask who uses the iPhone.",
+          "resolution": "Step 2 gives a condition."
+        },
+        {
+          "text": "Send the status is in Family, not in Trusted iPhones.",
+          "resolution": "Corrected in step 4."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "15cbc539e4e2f9bc",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "15cbc539e4e2f9bc",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -18,11 +18,12 @@ An injury guide puts the first action before the scope on screen and in speech. 
 
 Select **Evacuation, family and communication** in the menu to find guides by task. You can act now, find each other, contact your family, leave the danger area, check what to do after evacuation or prepare as a family. A task can include guides from different topics. The **Evacuation** and **No internet** modes on **Now** also show relevant guides with the plan locked.
 
-**Communicate without the internet** (`offline-communication`) is the start of a group of twelve guides. Its choices tell what still works: calls, Wi-Fi, some sites or nothing. The other guides cover preparation, walkie-talkies, messengers for phones nearby, LoRa radio, satellite devices, a local network, radio news, amateur radio, file transfer, privacy and practice. Keep these rules when you change the group:
+**Communicate without the internet** (`offline-communication`) is the start of a group of thirteen guides. Its choices tell what still works: calls, Wi-Fi, some sites or nothing. The other guides cover preparation, walkie-talkies, messengers for phones nearby, LoRa radio, satellite devices, a local network, radio news, amateur radio, file transfer, privacy, practice and the exchange between iPhones with Luchina. Keep these rules when you change the group:
 
 - Do not tell the user why a network does not work. Do not give a method to bypass a block.
 - Do not promise a range, delivery or privacy. A test between the user's own addresses is the only useful measure of range.
 - Tell the user to check the local law before the user buys or turns on a transmitter. Use `regional` for a country only when the source is about that country.
+- `trusted-iphones` explains the exchange of the app. When you change the family exchange, the relay or large files, compare the guide with [ARCHITECTURE.md](ARCHITECTURE.md#family-exchange) and [SHARING.md](SHARING.md).
 - Apple changes the country lists for satellite functions. Check them again when you update `satellite-communication`.
 
 The offline mode also has three starting points for the twenty guides about coordination. The first step of `offline-communication` links to all three. Keep the existing choice of a communication method available.
@@ -34,6 +35,8 @@ The offline mode also has three starting points for the twenty guides about coor
 The log and the note are examples to copy on paper. These guides do not save contacts, send messages or check alerts online. The separate tools are in Family → Communication tools.
 
 The first steps of `offline-library` and `local-network` link to [Share an offline library](../Luchina/Resources/Guides/shared-offline-library.json). The instructions use a separate Kiwix Hotspot. Luchina does not start a file server. The group can use local reference books, maps and notices. Check the source and date before sharing. Keep the iPhone for emergency calls available.
+
+Some steps open a function of the app, for example Trusted iPhones. [GuideFunctions.swift](../Luchina/Features/GuideFunctions.swift) has the guide IDs and steps. If you add, remove or move a step in one of these guides, change this table. A function with private data opens in the Family tab, because Knowledge has no privacy cover. The links are not in urgent access or above the search results.
 
 A step can link to a guide by its exact title in the language of the steps. Some steps also offer related actions by ID for that version of the guide. [GuideView](../Luchina/Features/KnowledgeView.swift) resolves each link in the current library. It omits a hidden or withdrawn target. Back returns to the previous step. Keep the first action in the text even if a link is available. A link must never be necessary to start an emergency action.
 
@@ -50,6 +53,14 @@ A step can offer a choice such as self-rescue or help from the bank. **Previous 
 [WeatherGuides](../Luchina/Features/WeatherGuides.swift) groups 27 guides under storms, heat, cold, floods, visibility and preparation or recovery. The situation menu filters these groups for home, street, car, nature or a person who needs help. Other topic lists still include the same guides. Browse by topic, Urgent and setup show the shortcut only if the current catalog has a weather guide. No plan data, location or connection is necessary.
 
 Weather steps give the action before the scope. Each related link opens the first step. The current step keeps its position and timer when the reader goes back. A title in quotation marks in the instruction has priority over other related guides. The list excludes unavailable and discreet targets. Check both guide languages, the restricted catalog and all interface languages with `WeatherGuideTests`. Use `AccessTests/testWeatherFromLockedScreen` for the route through Urgent.
+
+### Digital safety
+
+The communication topic has five groups for digital safety and one group for the other communication guides.
+An optional `digitalSection` value selects `tracking`, `accounts`, `threats`, `fraud` or `protection`.
+These guides require `discreet: true`. See [review notes](DIGITAL_SAFETY.md).
+The review code also covers the [digital warnings](../Luchina/Resources/DigitalSafety.xcstrings).
+Use the `version` unit for an iOS release such as 17.5. Keep the dot in all languages. It is a version identifier.
 
 The water and food collection has five [food sections](FOOD.md). It uses the interface language for the section names. It omits empty sections and keeps the other guides in urgency order.
 
@@ -96,7 +107,10 @@ The quality check is before the merge. `python3 scripts/verify-guides.py` runs i
 
 - The review record is missing or its `content` is not the code of the current text.
 - A finding has no resolution, also a finding on an earlier text.
+- Models from fewer than two vendors checked the current text, and [guide-review-gaps.json](../scripts/guide-review-gaps.json) does not name this text. The same rule applies to the shelter card.
 - A card names a withdrawn card.
+
+The gap list contains the texts that did not have checks by two vendors when this rule started on 31 December 2026. Each entry has the SHA-256 code of its guide file, so a change of the guide ends the gap. Do not add an entry for a new or changed guide. Remove an entry when the two checks are complete. If a change of Guides.xcstrings makes the checks of many guides old, the owner decides between new checks and new entries.
 
 The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. For a discreet guide, the code also covers the text of [DiscreetGuides.xcstrings](../Luchina/Resources/DiscreetGuides.xcstrings), which only these guides show. A change of that catalog does not affect the codes of the other guides. The app uses the same code to match a 3D study to its guide. After any change of the covered content, a model must check it again before its entry counts for the new text. Put interface text that is not on a card in another catalog.
 
@@ -217,6 +231,7 @@ Use `discreet` if the reader can be in danger because another person sees the gu
 - Each step shows Quick close. One tap stops speech, closes all screens, locks the plan and shows the start screen without the search text. Unsaved text in an open editor or in Settings is lost. The question before reading also has this button.
 - The app asks before it reads a step aloud.
 - Each step warns about call history. The call needs no additional tap. A discreet guide can supply a more specific `callWarning` in all nine interface languages. Cite the source in the first step. The content code includes the warning. If the field is absent, the screen uses the shared warning.
+- The search of the iPhone, Siri and the Shortcuts app do not show the guide and cannot open it.
 - A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
 - The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line, except for `suicidal-thoughts`, `suicide-concern` and `self-harm-risk`. These three guides use the same privacy controls and keep the medical notice.
 

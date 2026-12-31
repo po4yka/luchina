@@ -69,7 +69,7 @@ The [general page](https://support.apple.com/en-us/105097) of 2026-09-29 gives t
 
 ## Helplines
 
-A guide shows the helplines of the selected region that name this guide. The lines come after the emergency numbers in a separate section. They are never emergency contacts, and the emergency call menu does not contain them. If other regions have a line for the guide and the selected region has none, the app says so. It shows the hours and the languages only if a source gives them. A line that is not open 24 hours must have hours. Sources checked on 2026-12-27.
+A guide shows the helplines of the selected region that name this guide. The lines come after the emergency numbers in a separate section. They are never emergency contacts, and the emergency call menu does not contain them. If other regions have a line for the guide and the selected region has none, the app says so. It shows the hours and the languages only if a source gives them. A line that is not open 24 hours must have hours. Sources checked on 2026-12-27 unless the row gives another date.
 
 | Code | Number | Who it helps | Source and limits |
 | --- | --- | --- | --- |
@@ -132,6 +132,18 @@ Belarus, Tajikistan and Turkmenistan have no line. Do not add these numbers with
 - **Azerbaijan, 860** — it needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022.
 
 For violence guides, show the documented audience with each line. A domestic violence service applies when the event involves violence at home or in a relationship. A support line cannot replace medical care after neck pressure, blocked breathing, suspected spiking or sexual assault. The child guides use lines for children, families, domestic violence or violence in general. Never substitute a missing-child line. A country without an applicable line shows the absence of a verified service.
+
+### Digital safety
+
+The selected country determines the lines, independent of the interface language.
+For tracking or threats, use a violence support line only if its stated audience fits the situation.
+A child support line can also help with image threats. The Armenian shelter line applies only to the departure plan among these guides.
+These services do not provide bank or account recovery.
+
+| Country | Number | Scope and local hours | Evidence checked on 2026-12-29 |
+| --- | --- | --- | --- |
+| ES | 017 | Free cybersecurity support for individuals and families, daily 08:00–23:00. Keep the leading zero. | [Spanish government, INCIBE](https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transformacion-digital-y-funcion-publica/paginas/2026/140726-telefono-017-ayuda-ciberseguridad.aspx?mode=Dark) and [hours](https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transformacion-digital-y-funcion-publica/paginas/2026/110526-lopez-seguridad-digital.aspx) |
+| FR | 3018 | Online abuse affecting young people up to age 25. Includes families and helpers. Free, daily 09:00–23:00. | [e-Enfance, service operator](https://e-enfance.org/numero-3018/besoin-daide/) |
 
 To add a line, record it here and in `HELPLINES` in `scripts/verify-regions.py`.
 

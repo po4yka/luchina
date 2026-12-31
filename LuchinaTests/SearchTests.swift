@@ -38,6 +38,109 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         return try #require(texts)
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func digitalExamplesOpenOnlyTheIntendedVisibleGuide(_ language: AppLanguage) throws {
+        let entries: [String: [String]]
+        if AppLanguage.sourceLanguages.contains(language) {
+            entries = try #require(GuidePhrases.bundled[language.rawValue]).mapValues { $0.map(\.text) }
+        } else {
+            entries = GuideTranslation.all(language.rawValue).mapValues(\.phrases)
+        }
+        let search = GuideSearch(app(language), library: complete)
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        // The personal safety guide must keep its own theft query in every translation.
+        let theft = try #require(entries["stolen-phone"]?.first)
+        #expect(search.find(theft).first?.id == "stolen-phone")
+        #expect(search.near(theft).first?.guide.id == "stolen-phone")
+        var count = 0
+        for id in DigitalSection.sections.keys {
+            let phrases = try #require(entries[id])
+            #expect(!phrases.isEmpty)
+            count += phrases.count
+            for phrase in phrases {
+                let query = phrase + "?"
+                #expect(search.find(query).first?.id == id, "\(query) → \(search.find(query).prefix(3).map(\.id))")
+                #expect(search.near(query).first?.guide.id == id)
+                #expect(!hidden.find(query).contains { $0.id == id })
+                #expect(!hidden.near(query).contains { $0.guide.id == id })
+            }
+        }
+        #expect(count >= 138)
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func digitalSearchAcrossLanguages(_ language: AppLanguage) throws {
+        let search = GuideSearch(app(language), library: complete)
+        for id in DigitalSection.sections.keys {
+            let guide = try #require(complete.guides.first { $0.id == id })
+            let words = SearchTerms.bundled[id]?[language.rawValue]
+            let title = Guide(guide, app(language).guides.language).title
+            #expect(!title.isEmpty)
+            #expect(search.find(title).first?.id == id)
+            let text = words?.names ?? words?.terms ?? title
+            let results = search.find(text).prefix(3).map(\.id)
+            #expect(results.contains(id), "\(text) → \(results)")
+        }
+    }
+
+    @Test func theftAndLossKeepSeparateDestinations() {
+        let search = GuideSearch(app(.russian), library: complete)
+        for (query, id) in [("украли айфон", "stolen-phone"), ("потерял айфон как заблокировать", "lost-phone")] {
+            #expect(search.find(query).first?.id == id)
+            #expect(search.near(query).first?.guide.id == id)
+        }
+    }
+
+    @Test func forcedAccessUsesOnlyAvailableEmergencyHelpWhileHidden() {
+        let query = "заставляют разблокировать телефон"
+        #expect(GuideSearch(app(.russian), library: withdrawn).find(query).map(\.id) == [SearchTerms.call])
+        #expect(GuideSearch(app(.russian, "001"), library: withdrawn).find(query).isEmpty)
+        #expect(GuideSearch(app(.russian), library: complete).find(query).first?.id == "forced-unlock")
+    }
+
+    @Test func aCampfireIsNotAWildfireOnTheTrail() {
+        let search = GuideSearch(app(.french), library: complete)
+        for (query, id) in [("Feu de camp ?", "campfire"), ("Éteindre le feu de camp", "campfire-out"),
+                            ("Feu de forêt en randonnée", "wildfire-outdoors")] {
+            #expect(search.find(query).first?.id == id)
+            #expect(search.near(query).first?.guide.id == id)
+        }
+        let hidden = GuideSearch(app(.french), library: withdrawn)
+        #expect(hidden.find("Feu de camp").isEmpty)
+        #expect(hidden.find("Feu de forêt en randonnée").first?.id == SearchTerms.call)
+    }
+
+    @Test func italianChatAndFrenchCatKeepDifferentDestinations() {
+        let italian = GuideSearch(app(.italian), library: complete)
+        #expect(italian.find("Chat violata!").first?.id == "messenger-access")
+        #expect(italian.near("Chat violate").first?.guide.id == "messenger-access")
+        #expect(GuideSearch(app(.italian), library: withdrawn).find("Chat violata").isEmpty)
+        #expect(GuideSearch.animalQuery("mon chat ne respire plus"))
+    }
+
+    @Test func digitalAliasesDoNotOverrideEmergencyQueries() {
+        let search = GuideSearch(app(.russian), library: complete)
+        #expect(search.find("ЭЙРТАГ!").first?.id == "hidden-tracker")
+        #expect(search.find("шантажируют фотографиями").first?.id == "intimate-image-threats")
+        #expect(search.find("за мной следят через телефон").first?.id == "phone-surveillance")
+        #expect(search.find("меня преследуют").first?.id == "being-followed")
+        #expect(search.find("хочу покончить с собой").first?.id == "suicidal-thoughts")
+        #expect(GuideSearch(app(.russian), library: withdrawn).find("хочу покончить с собой").first?.id == SearchTerms.call)
+    }
+
+    @Test func anOfflineLibraryNeedsMoreThanTheNameOfAPlace() {
+        for (language, place, collection) in [(AppLanguage.english, "library", "offline library"),
+                                               (.french, "bibliothèque", "bibliothèque hors ligne"),
+                                               (.russian, "библиотека", "офлайн библиотека")] {
+            let search = GuideSearch(app(language), library: complete)
+            #expect(!search.find(place).contains { $0.id == "offline-library" })
+            #expect(search.find(collection).first?.id == "offline-library")
+        }
+        let search = GuideSearch(app(.english), library: complete)
+        #expect(search.best("Where is the closest library?")?.first?.guide.id != "offline-library")
+        #expect(search.best("How do I open a ZIM archive without internet?")?.first?.guide.id == "offline-library")
+    }
+
     @Test func radioNamesDoNotReplaceWindWarnings() {
         let search = GuideSearch(app(.english), library: complete)
         for query in ["wind", "high wind", "high winds"] {

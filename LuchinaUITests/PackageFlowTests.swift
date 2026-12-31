@@ -170,6 +170,10 @@ final class PackageFlowTests: XCTestCase {
         download("guides")
         XCTAssertTrue(app.buttons["transfer.pause"].waitForExistence(timeout: 8))
         tap(app.buttons["public.urgent"].firstMatch)
+        // Find the guide while the withdrawal waits. Its position in the full list changes with each release.
+        let field = app.searchFields.firstMatch
+        tap(field)
+        field.typeText("Agree on a meeting point\n")
         tap(app.buttons["guide.meeting-point"])
         XCTAssertTrue(app.buttons["guide.next"].waitForExistence(timeout: 8))
         tap(app.buttons["scene.disclosure"])

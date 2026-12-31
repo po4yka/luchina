@@ -1,0 +1,219 @@
+{
+  "content": "dfbb77b75f05b50d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "307cab171d333f4b",
+      "findings": [
+        {
+          "text": "Steps 3–7. Reports could expose the user. Capture alerts, the original device and service limits were missing.",
+          "resolution": "Use eSafety and NCMEC for safe reporting of messages and posts without copying sensitive media. Explain capture-device requirements, case credentials and the limits on matching earlier posts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61d56e9b82f02405",
+      "findings": [
+        {
+          "text": "Steps 3–4 — High. The instructions address threats and payments without warning against paying an extortionist. If money is demanded, do not pay. If already paid, contact the bank or payment provider immediately.",
+          "resolution": "Police and FTC guidance supports refusing payment and contacting the provider immediately after a payment. Added both actions."
+        },
+        {
+          "text": "Step 5, display and speech — High. CyberTipline reporting is presented only as a fallback for a missing device or file. For blackmail involving images taken before age 18, report to CyberTipline even after using Take It Down.",
+          "resolution": "NCMEC accepts reports even after submission. Added the reporting route with or without the file."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4f10b47c03e49c6b",
+      "findings": [
+        {
+          "text": "Step 4 — High — Saving threats can notify the abuser and trigger retaliation. Warn that saving messages can send alerts before advising users to preserve them.",
+          "resolution": "The eSafety warning about saving messages now comes before preserving threats."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1636ee0d39d702f8",
+      "findings": [
+        {
+          "text": "Steps 4–5 — Medium. Evidence collection focuses on threats and omits documenting the published post itself. Reporting can remove the post and destroy evidence even when no threats were made. When safe, record the post URL, account, publication time and context before reporting, without copying sexual images of minors.",
+          "resolution": "eSafety notes that reports can remove evidence. Record post details before reporting, including when the post contains no threat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9e727149870a77f7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9e727149870a77f7",
+      "findings": [
+        {
+          "text": "Step 3 | medium | For money demands it says only not to pay. It omits the advice in the card's own NCA source to stop all communication and not meet the offender's other demands, so a victim may keep negotiating or send more images. | Correction (EN and RU): add 'Do not send more images or meet other demands. When safe, save the threats, then stop replying and block.'",
+          "resolution": "The NCA steps now include refusing further demands and stopping replies safely."
+        },
+        {
+          "text": "Step 4 | medium | 'Never save' sexual images of minors, with no instruction against deleting what already exists, can lead a victim to erase the chat or original file. NCA says to avoid deleting messages, images and offender details, and the tools in steps 7 and 8 need the file on the device. | Correction (EN and RU): add 'Do not delete existing messages, files or account details before getting police advice. Do not make new copies of images of minors.'",
+          "resolution": "The evidence step now separates existing records from new copies. The NCA warns that deletion can destroy evidence."
+        },
+        {
+          "text": "Step 7, text and speech | medium | Limits CyberTipline to blackmail. A person whose under-18 image was published without blackmail, and who lacks the original capture device, is left without the route given in takefaq, which directs anyone without that device to CyberTipline and also accepts reports of images found online. | Correction (EN and RU, text and speech): 'If you do not have the original device, or if the image is already online or someone is blackmailing you, report at cybertipline.org from a safer device.'",
+          "resolution": "Both text and speech now give the NCMEC reporting route for publication, blackmail or loss of the original device."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "16fa79bc04194c01",
+      "findings": [
+        {
+          "text": "Steps 3–4 | High | Evidence collection precedes the warning that screenshots can alert the sender. Move the warning and the prohibition on copying minors’ sexual images before the first collection instruction.",
+          "resolution": "Step 3 now directs the reader to the warnings in step 4 before saving evidence, reporting or blocking."
+        },
+        {
+          "text": "Step 4, Russian | High | The wording suggests someone might notice a screenshot, omitting automatic sender notifications. Explicitly warn that some apps notify the sender.",
+          "resolution": "The Russian text now explicitly warns that the app can notify the sender of a screenshot."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "16fa79bc04194c01",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e8273471cd57a0cd",
+      "findings": [
+        {
+          "text": "Steps 3–6 — Medium — Step 3 anticipates blocking, but no subsequent step instructs users to block the offender. After preserving evidence and reporting, block the sender on all affected accounts when safe.",
+          "resolution": "Step 6 now blocks the sender after evidence and reporting and only when safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e8273471cd57a0cd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc360a0cf5ce41f2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc360a0cf5ce41f2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3ea2de187f3f132",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b3ea2de187f3f132",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5ad130c854ef1cb2",
+      "findings": [
+        {
+          "text": "Step 3 — Medium — Contacting the bank or payment service alone omits the time-sensitive recovery request. Report the fraud immediately and ask for a reversal or refund.",
+          "resolution": "Step 3 immediately reports fraud and asks for reversal or refund."
+        },
+        {
+          "text": "Step 3 — Medium — The payment recovery instructions omit gift cards. Contact the gift card issuer immediately, report the fraud and retain the card and receipt.",
+          "resolution": "Step 3 now contacts the issuer and keeps the gift card and receipt."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5ad130c854ef1cb2",
+      "findings": [
+        {
+          "text": "Steps 4-5 (EN/RU), medium: The card warns that a report may remove the post, but only tells the user to write notes first. The cited Police Scotland and eSafety passages say to save or screenshot posts, messages and account details. Notes alone can leave no copy of the evidence after removal. Correction: say that, only if safe and only where no sexual or nude image of anyone under 18 is captured, the user should save or screenshot the post, account and messages before reporting.",
+          "resolution": "Step 4 now saves evidence privately if safe, before reporting or blocking and without intimate or illegal content."
+        },
+        {
+          "text": "Step 8 (EN/RU, text and speech), low: 'can help before publication' / 'может помочь до публикации' suggests the tool does not apply once images are shared, which is the situation this card covers. The StopNCII FAQ says already shared images should first be reported to the platforms and can also be added for future protection. Correction: say that StopNCII.org can also be used after publication to help block further uploads on participating platforms.",
+          "resolution": "Step 8 now explicitly covers use after publication as well as before. Steps 5 and 6 retain direct reports to platforms first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dfbb77b75f05b50d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dfbb77b75f05b50d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

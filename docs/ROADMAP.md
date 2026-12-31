@@ -293,7 +293,9 @@ P0. Allow 2–3 weeks. Complete the five mode workflows in the [specification](S
 
 Test widgets, Shortcuts, App Intents, the Action button, timers, notifications and Live Activities without private lock screen data. Confirm the user can always decline suggested modes.
 
-Status on 27 December 2026: the modes, the optional setup, the readiness check, the simple view, one widget, one control and one App Intent are implemented and pass the simulator checks. The widget, the control and the intent open only public functions. Open: the lock screen, the Action button and Siri phrases on a physical iPhone, and signing of the widget extension. No Live Activity exists. See [Preparedness experience](EXPERIENCE.md).
+Status on 27 December 2026: the modes, the optional setup, the readiness check, the simple view, one widget, one control and one App Intent are implemented and pass the simulator checks. The widget, the control and the intent open only public functions. A second App Intent opens the guides from the search of the iPhone and from Siri. Open: the search of the iPhone on a physical iPhone, the lock screen, the Action button and Siri phrases on a physical iPhone, and signing of the widget extension. See [Preparedness experience](EXPERIENCE.md).
+
+Status on 31 December 2026: the fridge and the departure tools can show a [timer on the lock screen](EXPERIENCE.md#timers-notifications-and-live-activities). The check on a physical iPhone is open.
 
 ## 1.0 — Release decision
 
@@ -381,16 +383,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the first aid, family, fire, outdoor, heating, water safety, food and offline communication updates, the bundle contains **477 guides and 2,799 steps**. The [design register](guide-scenes/README.md) has 308 records with 1,888 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire, outdoor, heating, water safety, food and offline communication updates, the bundle contains **497 guides and 2,963 steps**. The [design register](guide-scenes/README.md) has 308 records with 1,887 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 269 | 1,574 | 397 | 1,177 |
-| Compare again | 39 | 347 | 104 | 243 |
-| First design needed | 169 | 878 | 0 | 878 |
-| Total | 477 | 2,799 | 501 | 2,298 |
+| Current | 270 | 1,582 | 399 | 1,183 |
+| Compare again | 38 | 338 | 102 | 236 |
+| First design needed | 189 | 1,043 | 0 | 1,043 |
+| Total | 497 | 2,963 | 501 | 2,462 |
 
-Of the 1,177 current steps without a model, 962 use text first. The other **215 proposals** cover 27 decisions, 56 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 1,183 current steps without a model, 968 use text first. The other **215 proposals** cover 27 decisions, 56 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
 The 34 water and ice guides have 129 steps. A study illustrates 50 steps. The other 79 use text and speech. The two river guides also appear in the outdoor section.
 

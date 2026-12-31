@@ -252,6 +252,24 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    func testDigitalBrowserWithLargeText() {
+        for locale in ["en-GE", "ru-GE", "ru-ES", "de-DE", "es-ES", "fr-FR", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
+            tap(any("browse.group.digital"))
+            XCTAssertTrue(any("search.quickClose").becomesHittable(timeout: 6), locale)
+            capture("Digital guides \(locale)")
+            tap(any("guide.hidden-tracker"))
+            XCTAssertTrue(any("guide.quickClose").becomesHittable(timeout: 6), locale)
+            XCTAssertTrue(any("guide.callNote").isHittable, locale)
+            capture("Digital warning \(locale)")
+            tap(any("guide.quickClose"))
+            XCTAssertTrue(any("now.mode").appears(), locale)
+            app.terminate()
+        }
+    }
+
     /// On the smallest phone, a full swipe can move an entire row behind the navigation bar.
     private func openGuideMenu(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let link = any(id)

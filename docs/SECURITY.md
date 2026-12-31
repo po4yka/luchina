@@ -12,6 +12,7 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
 | Shelter timer | The time since the explosion, clock readings and the reminder choice are in the app preferences under `shelterTimer`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Stop the timer. |
 | Fridge without power | The start and end of the power cut, clock readings and the answers about the doors and the freezer are in the app preferences under `powerCut`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Clear the entry. |
+| Timers on the lock screen | The user starts a timer in the fridge or the departure tool. iOS keeps its times and texts and shows them on the locked iPhone. They contain no data of the plan |
 | Communication tools | The encrypted plan on this iPhone holds the drafts, logs, radio schedule and equipment worksheet. The devices do not exchange this data. Backups and family copies exclude it. Restoring a plan removes it. |
 | Contact alarms | iOS keeps up to 20 alarm times and a generic text outside the plan. A person who sees an alarm learns the contact time, but no name, method or group. The switch is in the app preferences under `contactAlarms`. The alarms are off until the user turns them on. |
 | Battery and service reports | Charge history, external batteries and reports about calls, SMS and cards are in protected files outside the plan and backups. They are available before authentication. See [storage](CONNECTIVITY.md#storage). |
@@ -87,10 +88,12 @@ An aggressor can take the phone while the reader has a guide about violence open
 
 | Threat | Protection | What remains |
 | --- | --- | --- |
+| Someone sees a search, including an empty result | Quick close is available with a query and in the digital collection with discreet guides. The app clears the query on background entry. | The keyboard, operating system and monitoring software are outside this protection. |
 | The person opens the app after the reader left it | The app closes a discreet guide in the background and does not keep its place. It shows the start screen. The app switcher shows the privacy cover. | The app itself, its name and the list of guides stay visible. The person can find the same guide in the list. |
 | The person comes near while the guide is open | A nonempty search, the violence collection and each discreet guide have Quick close. It needs one tap and no confirmation. It removes the guide, the search text and the open plan from the screen. | The person can see the screen before the tap. A screenshot or a screen recording keeps the text. |
 | People nearby hear the guide | The app asks before it reads a step aloud. Quick close stops speech. | VoiceOver reads the screen without this question. |
-| The person looks for calls | Each discreet step warns that the phone can keep a call record. | The app cannot remove a call from the history. Other devices with the same Apple Account and the bill of the operator can also show it. |
+| The person looks for calls | Each discreet step warns about call history. Digital guides also warn about browser history and microphones. | The app cannot remove a call from the history. Other devices with the same Apple Account and the bill of the operator can also show it. |
+| The person looks in the search of the iPhone, Siri or Shortcuts | The app does not give the names of discreet guides to the system. See [the rules](EXPERIENCE.md#guides-in-the-search-of-the-iphone-and-in-siri). | The other guides show that the app is on the iPhone. The iPhone can keep the text that the reader typed in its search. |
 | The person looks at the browser | None. A source link opens only after a tap. | The browser can keep the page in its history. |
 
 This mode does not hide the app and does not remove all traces. It gives no protection against a person who watches the phone with other software or who can unlock it and read other apps.

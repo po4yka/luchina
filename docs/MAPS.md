@@ -186,7 +186,7 @@ Distances are in a straight line. They start from the center of the visible map,
 
 The app never says that a place is open or that water is safe. Each list shows the data date. A list of hospitals tells the user that a small clinic can be marked as a hospital. The app also says that a nearer place can be outside the map. Each water point has a warning, and a mark in the data that the water is not for drinking has its own warning.
 
-The meeting points are on the map only while the plan is unlocked. After a lock, the app removes them from the map. If the map showed a route to a meeting point, it goes back to the complete saved area, because its position tells where the point is.
+The meeting points are on the map only while the plan is unlocked. After a lock, the app removes them from the map. If the map showed meeting points or a route to one, it goes back to the complete saved area, because its position can tell where a point is. A route to a public place stays, with its start.
 
 ## Routes
 

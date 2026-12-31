@@ -10,14 +10,21 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
-| `fast` | All unit tests and five interface tests: urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each pull request that is not a draft |
-| `access` | `AccessTests` | A push to `main`, or a pull request with the label `full-ui` |
-| `maps` | `MapFlowTests`, `ConnectivityFlowTests`, `PackageFlowTests` and `DiscreetFlowTests` | The same |
-| `plan` | The interface tests of supplies, family, exchange and recovery | The same |
+| `fast` | All unit tests and five interface tests: urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
+| `unit` | All unit tests | A push to `main`, or a pull request with the label `full-ui` |
+| `urgent` | Weather, disaster shortcuts, urgent guides, startup and landscape instructions | The same |
+| `access` | All other `AccessTests` | The same |
+| `topics` | Topic names, outdoor guides and water safety in each interface language | The same |
+| `safety` | Digital safety, first aid and personal safety in each interface language | The same |
+| `search` | All other `SearchFlowTests` | The same |
+| `maps` | `MapFlowTests`, `ConnectivityFlowTests` and `DiscreetFlowTests` | The same |
+| `plan` | Inventory, exchange and recovery | The same |
+| `home` | Family, home plan, checklists and belongings | The same |
+| `tools` | Water, water collection, containers, supply tools, notices, earthquakes and departure | The same |
 | `scenes` | `VisualizationFlowTests` and `ExperienceFlowTests` | The same |
-| `flows` | All other tests | The same |
+| `flows` | All other interface test classes, including `PackageFlowTests` | The same |
 
-Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because `fast` does not cover it. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
+Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because `fast` does not cover it. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
 ### 3D guide coverage
 
@@ -86,6 +93,8 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Family UI tests](../LuchinaUITests/FamilyFlowTests.swift) | Members, a report with its origin, contact times, plan confirmation, PDF preview, lock, the CPR rhythm over a private screen, and large text in three languages |
 | [Shelter tests](../LuchinaTests/ShelterTests.swift) | Elapsed time after a relaunch, restart, clock change and time zone change, a future explosion time, period limits, generic reminders, a source for each step and a current review record |
 | [Fridge tests](../LuchinaTests/FridgeTests.swift) | Time limits, doubtful answers, relaunch, restart, clock change, time zone change, the end of the power cut and agreement with the food guides |
+| [System guide tests](../LuchinaTests/SystemGuideTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The guides that the search of the iPhone and Siri can open, no discreet guide and no instruction in the index, withdrawal, the second language and the screen that opens |
+| [Timer tests](../LuchinaTests/LiveTimerTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The limits of the timers on the lock screen, doubtful times, the size of the data in each language, relaunch, a changed answer and the screen that opens |
 | [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools, light controls and shelter timer, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 
 The live rhythm test needs two minutes and an audio output. Run it on request with `TEST_RUNNER_MEASURE_RHYTHM=1` before the `xcodebuild` test command.
@@ -225,6 +234,7 @@ Other core tests check invalid coordinates and dates, the poles, ±180° and cal
 - In airplane mode with the plan locked, open Now → Tools → Flashlight. Check the steady light and time several SOS cycles of 7.5 seconds. Leave the iPhone untouched for longer than its Auto-Lock time. The signal must continue. Stop it, then repeat and go back, open another app and press the side button. The light must turn off each time. Check that no camera permission appears. Turn off the steady light in Control Center and check that its control turns off. Start the light while another app uses the camera and check the message.
 - Open Now → Tools → Shelter timer in airplane mode with the plan locked and start it. Lock the iPhone for one hour, change the clock by several hours, then change the time zone. The elapsed time must stay correct. Set the clock back to automatic and restart the iPhone. The timer must continue and ask you to check the explosion time. Refuse notifications and check the explanation. With an explosion time 23 hours and 58 minutes ago, allow notifications and check the message on the lock screen. It must not contain household data or say that it is safe to go outside.
 - Open Now → Tools → Fridge without power in airplane mode with the plan locked and start it. Restart the iPhone. The tool must keep the start time and show no time left until you confirm it. Change the clock by several hours and check the same.
+- In the same tool, set the fridge door to closed and show the timer on the lock screen. Lock the iPhone. Compare the time with the tool and tap the timer. Set the start to 3 hours and 58 minutes ago, close the app and wait. After the limit, the lock screen must show that the limit passed. Change the clock of the iPhone, then open the tool. Its timer must go away. Repeat the first steps with the departure tool, the largest text and VoiceOver.
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.

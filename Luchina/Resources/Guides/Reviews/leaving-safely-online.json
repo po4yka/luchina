@@ -1,0 +1,169 @@
+{
+  "content": "99f6d01e65473f66",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9071d59c25f40fb8",
+      "findings": [
+        {
+          "text": "Steps 2–8. A previously accessible phone, shared location, an old backup or a linked account could reveal the destination.",
+          "resolution": "Safety Net recommends a device without prior access, a separate account and a plan before changes. Include transport, family sharing, old backups, active sessions and email forwarding."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1410125feba2e2d4",
+      "findings": [
+        {
+          "text": "Step 6 — High: The restriction on linking old accounts and numbers is limited to those the abuser controls. Undetected access could expose the new device or destination. Keep new accounts separate from all old accounts and numbers.",
+          "resolution": "Safety Net advises using separate accounts. Keep all old numbers and accounts separate from the new setup."
+        },
+        {
+          "text": "Step 6 — High: Avoiding backup restoration alone overlooks direct transfers that can reinstall stalkerware. If surveillance is suspected, do not transfer apps or files from the compromised device.",
+          "resolution": "Safety Net and Apple caution against restoring compromised data. Exclude direct app and file transfers too."
+        },
+        {
+          "text": "Steps 7–8 — High: Recovery contacts are checked after account changes that may notify the abuser. Review linked email addresses and phone numbers and plan for notifications before changing credentials or signing out sessions.",
+          "resolution": "Safety Net recommends planning ahead for alerts. Check linked contacts before changing access."
+        },
+        {
+          "text": "Steps 7–9 — Medium: Revoking access and deleting forwarding rules can destroy evidence. If safe, document suspicious devices, access records and forwarding rules before changing or removing them.",
+          "resolution": "Safety Net recommends safe records before removal. Include devices, activity and mail rules."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a9dafcbdd347a163",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a9dafcbdd347a163",
+      "findings": [
+        {
+          "text": "Step 3 (medium, Russian): 'Если это усилит опасность' means 'if this will increase danger', while the English says to plan first if increased danger is merely possible. The Russian sets a higher threshold and may lead users to skip safety planning. Correction: 'Если это может усилить опасность, сначала обсудите...'.",
+          "resolution": "NNEDV warns that changing access may increase the risk. Both languages now call for safety planning on a safer device if that risk is possible."
+        },
+        {
+          "text": "Step 5 (low, Russian): 'Избегайте поездки в убежище с возможным трекером' can be read as advice not to travel to the shelter, while the English says not to take the tracker there. This could discourage escape. Correction: 'Не берите в убежище вещи, в которых может быть трекер', keeping the advice to plan this with a support service.",
+          "resolution": "The Russian instruction now applies to the objects that could reveal a location. It does not advise delaying departure."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "102f0ee933a07a6b",
+      "findings": [
+        {
+          "text": "Step 5 — High — The Russian text limits the shelter warning to belongings that may contain a tracker, excluding suspected tracking devices themselves. Warn against bringing any suspected tracker to a shelter, including a tracked phone or watch.",
+          "resolution": "The Russian shelter warning now includes phones, watches and any items that may reveal the location."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "102f0ee933a07a6b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "27f4e6202ed8709a",
+      "findings": [
+        {
+          "text": "Step 5 — High. Reviewing account settings will not reveal hidden physical trackers that could expose a shelter location. If safe, check belongings and vehicles for hidden trackers before travel or arrange a professional check.",
+          "resolution": "Step 6 adds a safe pre-travel check of belongings and vehicles without delaying escape."
+        },
+        {
+          "text": "Step 5 — Medium. The evidence instructions in step 7 cover account activity but omit physical trackers and location-sharing records. If safe, document tracking evidence before removing a tracker or changing location access.",
+          "resolution": "Step 6 now documents tracking before changing location access or moving a tracker if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "27f4e6202ed8709a",
+      "findings": [
+        {
+          "text": "Step 5, medium: The two languages set different limits. Russian says to avoid taking to a shelter any devices or items that could be used to track you, explicitly including the phone and watch. English says only 'any suspected tracker', which readers may take to mean a hidden tag or GPS unit, so they may bring a monitored phone or watch. Correction (EN): 'If possible, do not take to a shelter any device or item that could be used to track you, including your phone and watch.'",
+          "resolution": "Both texts now include phones and watches in the shelter warning."
+        },
+        {
+          "text": "Step 5, low: The step says not to take a suspected tracker to a shelter but never says to document it first. The cited NNEDV plan and location passages say to document evidence before removing a device or changing location access. Step 7 covers only account devices, activity and mail rules, and it comes later. Correction: add 'If safe, photograph the suspected tracker and note where and when you found it before you leave it behind' in both languages.",
+          "resolution": "Step 6 records location access and where and when a tracker was found, only when safe and before changes."
+        },
+        {
+          "text": "Step 8, low: The English 'Change the affected account password and any copies elsewhere' is unclear. 'Copies' can be read as saved copies of the password or account, so reused passwords on other accounts may stay exposed. The Russian is clear. Correction (EN): 'Change the password of the affected account and of every other account that uses the same password.'",
+          "resolution": "The English text now refers to all accounts that use that password."
+        },
+        {
+          "text": "Step 9, low: The Russian 'Уточните у провайдеров' is commonly understood as internet service providers. The Apple passage means the email provider and the mobile carrier, which can check for SMS forwarding. Readers may contact the wrong company and miss forwarded codes. Correction (RU): 'Уточните у почтового сервиса и оператора мобильной связи, что адреса и номера под вашим контролем.'",
+          "resolution": "The Russian step now specifies the mail service and mobile carrier."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ded1ebd80a73bb1a",
+      "findings": [
+        {
+          "text": "Step 10 — High: Removing only unknown devices can leave a recognized device controlled by the abuser with trusted access. When safe, revoke access for all devices the abuser controls, including familiar ones.",
+          "resolution": "Step 10 now covers devices the person controls even if the reader knows them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ded1ebd80a73bb1a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "99f6d01e65473f66",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "99f6d01e65473f66",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

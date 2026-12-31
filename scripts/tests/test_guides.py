@@ -57,6 +57,19 @@ class GuideTests(unittest.TestCase):
         for change in ({"by": "model"}, {"result": "rejected"}):
             self.reject_review("invalid decision", lambda review: review.update(decision=decision | change))
 
+    def test_a_text_needs_current_checks_by_two_vendors(self):
+        def check(checks, gaps, code="file"):
+            verifier["check_vendors"]("burns", checks, "code", gaps, code)
+
+        both = self.review["checks"]
+        old = [both[0], {**both[1], "content": "old"}]
+        check(both, {})
+        check(old, {"burns": "file"})
+        for message, checks, gaps in (("It has no vendor", [], {}), ("It has Anthropic", old, {}), ("It has OpenAI", [both[1], both[1]], {}),
+                                      ("its gap is not valid", old, {"burns": "earlier file"}), ("Remove it", both, {"burns": "file"})):
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                check(checks, gaps)
+
     def test_content_code_covers_the_guide_and_the_interface(self):
         around = verifier["interface"]()
         for warning in ("Not reviewed by a medical professional.", "Не проверено медицинским специалистом."):
@@ -71,6 +84,23 @@ class GuideTests(unittest.TestCase):
             self.assertEqual(verifier["content"](data), verifier["digest"](data, around))
         data = b'{"discreet": true}'
         self.assertEqual(verifier["content"](data), verifier["digest"](data, around + discreet))
+
+    def test_digital_guides_use_both_warning_catalogs(self):
+        data = b'{"discreet":true,"digitalSection":"tracking"}'
+        around = b"".join(verifier["interface"](table=table) for table in ("Guides", "DiscreetGuides", "DigitalSafety"))
+        self.assertEqual(verifier["content"](data), verifier["digest"](data, around))
+        self.reject("discreet digital guide", lambda guide: guide.update(discreet=False, digitalSection="tracking"))
+        self.reject("known section", lambda guide: guide.update(discreet=True, digitalSection="unknown"))
+
+    def test_digital_review_needs_a_specific_resolution(self):
+        guide = self.guide | {"digitalSection": "accounts", "discreet": True}
+        finding = self.review["checks"][0]["findings"][0]
+        finding["resolution"] = "Corrected in the text from the cited passage."
+        with self.assertRaisesRegex(ValueError, "specific resolution"):
+            verifier["check_review"](self.review, guide, "code")
+        finding["resolution"] = None
+        with self.assertRaisesRegex(ValueError, "open finding"):
+            verifier["check_review"](self.review, guide, "code")
 
     def test_hypoglycaemia_speech_keeps_the_swallowing_conditions(self):
         guide = verifier["load"](GUIDES / "low-blood-sugar.json")
@@ -444,7 +474,9 @@ class GuideTests(unittest.TestCase):
                 for language, words in (text or {}).items():
                     for match in re.finditer(r"\{([a-z0-9-]+)\}", words):
                         unit = guide["values"][match[1]]["unit"]
-                        if unit != "count":
+                        if unit == "version":
+                            self.assertTrue(words[:match.start()].endswith("iOS "), f"{path.stem}: version without iOS")
+                        elif unit != "count":
                             expected = units[unit]
                             if spoken and unit == "celsius":
                                 expected = "degrees? Celsius" if language == "en" else "градус(?:ов|а|ах)? Цельсия"

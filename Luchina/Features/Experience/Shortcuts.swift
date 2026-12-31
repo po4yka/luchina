@@ -2,14 +2,16 @@ import SwiftUI
 
 /// A public function that opens directly from Now, also with a locked plan.
 enum Shortcut: String, CaseIterable, Identifiable {
-    case light, compass, water, hospital, phrases
+    case light, compass, water, hospital, phrases, fridge, departure
+    /// The timers on the lock screen also open the last two. They have no button on Now.
+    static let onNow: [Self] = [.light, .compass, .water, .hospital, .phrases]
     var id: Self { self }
 
     var place: PlaceKind? {
         switch self {
         case .water: .water
         case .hospital: .hospital
-        case .light, .compass, .phrases: nil
+        case .light, .compass, .phrases, .fridge, .departure: nil
         }
     }
 
@@ -18,6 +20,8 @@ enum Shortcut: String, CaseIterable, Identifiable {
         case .light: .light
         case .compass: .compass
         case .phrases: .phrasebook
+        case .fridge: .fridge
+        case .departure: .departure
         case .water, .hospital: nil
         }
     }
@@ -29,6 +33,8 @@ enum Shortcut: String, CaseIterable, Identifiable {
         case .water: "drop.fill"
         case .hospital: "cross.fill"
         case .phrases: "character.bubble"
+        case .fridge: "refrigerator.fill"
+        case .departure: "figure.walk.departure"
         }
     }
 
@@ -39,6 +45,8 @@ enum Shortcut: String, CaseIterable, Identifiable {
         case .water: app.text("Water")
         case .hospital: app.text("Hospital", table: "Experience")
         case .phrases: app.text("Phrases", table: "Experience")
+        case .fridge: app.text("Fridge without power", table: "Fridge")
+        case .departure: app.text("Departure time for a walk", table: "Departure")
         }
     }
 
@@ -66,7 +74,7 @@ struct ShortcutSection: View {
     var body: some View {
         // A map that did not open has no places to show.
         let package = if case .failed = map.state { nil as InstalledPackage? } else { map.selected(in: PackageStore.shared.savedMaps) }
-        let available = Shortcut.allCases.filter { $0.isAvailable(package: package, area: map.area) }
+        let available = Shortcut.onNow.filter { $0.isAvailable(package: package, area: map.area) }
         Section(app.text("Quick access", table: "Experience")) {
             if !available.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: width), spacing: 10)], spacing: 10) {

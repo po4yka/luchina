@@ -1,5 +1,5 @@
 {
-  "content": "2c1c193a90dec1ca",
+  "content": "704ab372d7957364",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -253,6 +253,60 @@
       "version": 1,
       "date": "2026-12-31",
       "content": "2c1c193a90dec1ca",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "a2bacfb5b0ddff74",
+      "findings": [
+        {
+          "text": "Step 1: Russian says that a person cannot speak, English says that a person cannot use a voice call.",
+          "resolution": "Corrected the Russian text."
+        },
+        {
+          "text": "Step 4: The Russian word for personal information is narrower than sensitive information.",
+          "resolution": "Corrected the Russian text."
+        },
+        {
+          "text": "Step 6: Some inReach models can keep SOS with a suspended plan.",
+          "resolution": "Kept. The support page did not open for this check, and the Garmin page that the guide cites states that SOS needs an active subscription."
+        },
+        {
+          "text": "Step 6: Practice must not send a real SOS.",
+          "resolution": "Added the warning in all languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "704ab372d7957364",
+      "findings": [
+        {
+          "text": "One compatible app or relay is enough, so the guide need not ask for the same app.",
+          "resolution": "Kept. The same app for the whole group is the simple choice that a reader can test. The guide does not list compatible pairs of apps, because their support changes."
+        },
+        {
+          "text": "Step 1: The Russian text does not say explicitly to go in person.",
+          "resolution": "Kept. The sentence starts after all calls fail and names the crews, the police, a fire station and a hospital."
+        },
+        {
+          "text": "Step 4: The Russian text for a reader who is not sure can permit sensitive details.",
+          "resolution": "Kept. The sentence before it names confidential information and the encryption check."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "704ab372d7957364",
       "findings": []
     }
   ],

@@ -7,7 +7,8 @@ import Vision
 enum LabelRecognition {
     static let maxPixels = 1800
 
-    static func validImage(_ data: Data) -> Bool {
+    /// The full check decodes all pixels. The photos of a saved plan passed it before, so `isStored` checks only their header.
+    static func validImage(_ data: Data, isStored: Bool = false) -> Bool {
         guard !data.isEmpty, data.count <= LabelPhoto.limit,
               let source = CGImageSourceCreateWithData(data as CFData, nil),
               CGImageSourceGetType(source) == UTType.jpeg.identifier as CFString,
@@ -17,8 +18,21 @@ enum LabelRecognition {
               let height = properties[kCGImagePropertyPixelHeight] as? Int,
               (1 ... maxPixels).contains(width), (1 ... maxPixels).contains(height),
               properties[kCGImagePropertyGPSDictionary] == nil else { return false }
+        if isStored { return true }
         let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
         return CGImageSourceCreateImageAtIndex(source, 0, options) != nil && CGImageSourceGetStatusAtIndex(source, 0) == .statusComplete
+    }
+
+    /// A decoded photo for the screen. `size` is the longest side in pixels.
+    @concurrent static func image(_ jpeg: Data, size: Int = maxPixels) async -> CGImage? {
+        guard let source = CGImageSourceCreateWithData(jpeg as CFData, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: size,
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 
     @concurrent static func prepare(_ data: Data) async throws -> LabelPhoto {

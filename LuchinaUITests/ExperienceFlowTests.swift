@@ -55,6 +55,59 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No saved map"].appears(timeout: 12))
     }
 
+    /// The answers about the door decide if the fridge has a time to show.
+    func testTheFridgeTimerFollowsTheDoor() {
+        launch("en-GE")
+        request("fridge")
+        let start = app.buttons["fridge.start"]
+        let clear = app.buttons["fridge.clear"]
+        XCTAssertTrue(app.descendants(matching: .any)["fridge.warning"].firstMatch.appears(timeout: 12))
+        // An earlier failed run can leave an entry.
+        if !start.exists { clearFridge() }
+        XCTAssertTrue(app.reach(start))
+        start.tap()
+        XCTAssertFalse(app.buttons["timer.show"].exists)
+        select("Stayed closed")
+        XCTAssertTrue(app.reach(app.buttons["timer.show"]))
+        app.buttons["timer.show"].tap()
+        let shown = app.descendants(matching: .any)["timer.shown"].firstMatch
+        XCTAssertTrue(shown.appears())
+
+        // The timer belongs to iOS, so it stays after the app stops.
+        app.terminate()
+        launch("en-GE")
+        request("fridge")
+        XCTAssertTrue(app.descendants(matching: .any)["fridge.warning"].firstMatch.appears(timeout: 12))
+        XCTAssertTrue(app.reach(shown))
+        app.swipeDown()
+        app.swipeDown()
+        select("Was opened")
+        XCTAssertTrue(shown.disappears())
+        XCTAssertFalse(app.buttons["timer.show"].exists)
+        XCTAssertTrue(app.reach(clear))
+        clearFridge()
+        app.buttons["function.close"].tap()
+
+        // The other timer opens its tool too.
+        request("departure")
+        XCTAssertTrue(app.descendants(matching: .any)["departure.warning"].firstMatch.appears(timeout: 12))
+    }
+
+    private func select(_ answer: String) {
+        XCTAssertTrue(app.reach(app.buttons["fridge.door"].firstMatch))
+        app.buttons["fridge.door"].firstMatch.tap()
+        XCTAssertTrue(app.buttons[answer].firstMatch.appears())
+        app.buttons[answer].firstMatch.tap()
+    }
+
+    private func clearFridge() {
+        XCTAssertTrue(app.reach(app.buttons["fridge.clear"]))
+        app.buttons["fridge.clear"].tap()
+        XCTAssertTrue(app.buttons["fridge.clear.confirm"].firstMatch.appears())
+        app.buttons["fridge.clear.confirm"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["fridge.start"].appears())
+    }
+
     /// The urgent widget on the lock screen brings the app back. The background already closed the plan, so there is no question.
     func testUrgentRequestAfterTheBackgroundHasNoQuestion() {
         launch("en-GE")
@@ -108,6 +161,35 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertFalse(any("search.plan").exists)
         capture("Search after the request")
     }
+
+    /// The search of the iPhone and Siri can ask for a guide while another guide or the plan is open.
+    func testASystemRequestOpensAGuide() {
+        launch("en-GE")
+        requestGuide("cpr-adult")
+        for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { tap(app.buttons["guide.next"]) }
+        tap(app.buttons["guide.rhythm"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
+        // The same guide is open, so its rhythm must continue.
+        requestGuide("cpr-adult")
+        XCTAssertFalse(app.alerts.firstMatch.appears(timeout: 2))
+        XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
+        // The question names the other guide.
+        requestGuide("burns")
+        XCTAssertTrue(app.alerts["Burns and scalds"].appears(timeout: 12))
+        capture("Question before another guide")
+        app.alerts.buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
+        requestGuide("burns")
+        tap(app.alerts.buttons["Close and open"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].disappears())
+        XCTAssertTrue(app.buttons["guide.next"].appears(timeout: 12))
+        capture("Guide from a system request")
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["public.close"].disappears())
+        XCTAssertTrue(app.tabBars.buttons["Now"].isHittable)
+    }
+
+    private func requestGuide(_ id: String) { notify_post("luchina.guide." + id) }
 
     private func launch(_ locale: String, large: Bool = false, arguments: [String] = []) {
         continueAfterFailure = false

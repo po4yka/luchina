@@ -20,6 +20,57 @@ import UIKit
 
     private static let appGuideFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
 
+    @Test func trackingAlertRequirementsKeepTheVersionSeparator() throws {
+        let data = try #require(GuideLibrary.bundledFiles["hidden-tracker"])
+        let document = try GuideDocument.load(data, id: "hidden-tracker", bundled: true)
+        for language in AppLanguage.allCases {
+            let guide = Guide(document, language)
+            #expect(guide.steps.contains { $0.text.contains("iOS 14.5") && $0.text.contains("iOS 17.5") })
+        }
+    }
+
+    @Test func digitalSectionsUseOnlyTheSuppliedCatalog() throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let catalog = Guide.catalog(AppLocale(language: .english, region: "GE"), library: library)
+        let ids = Set(DigitalSection.sections.keys)
+        #expect(ids.count == 23)
+        #expect(ids.isSubset(of: Set(GuideTopics(catalog).collection(.digital).map(\.id))))
+        for card in catalog where ids.contains(card.id) {
+            #expect(card.discreet && card.medical)
+            #expect(UIImage(systemName: card.icon) != nil, "\(card.icon)")
+            let related = DigitalSection.related(to: card.id, in: catalog)
+            #expect(!related.isEmpty && !related.contains { $0.id == card.id })
+            #expect(DigitalSection.related(to: card.id, in: [card]).isEmpty)
+        }
+        let shared = GuideTopics(catalog.filter { $0.id == "forced-unlock" })
+        #expect(shared.count(in: .digital) == 1)
+        #expect(shared.count(in: .safety) == 1)
+        #expect(shared.groups(in: .topic).contains(.digital))
+        #expect(shared.safetyGuides(in: .tracking).map(\.id) == ["forced-unlock"])
+        let limited = catalog.filter { $0.id != "child-blackmail" }
+        #expect(!DigitalSection.related(to: "intimate-image-threats", in: limited).contains { $0.id == "child-blackmail" })
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func supportDependsOnTheRegionAndSituation(_ language: AppLanguage) {
+        let georgia = AppLocale(language: language, region: "GE").resources
+        let worldwide = AppLocale(language: language, region: "001").resources
+        for id in ["phone-surveillance", "hidden-tracker", "intimate-image-threats", "leaving-safely-online", "child-blackmail"] {
+            #expect(georgia.helplines(for: id).map(\.digits) == ["116006"])
+            #expect(worldwide.helplines(for: id).isEmpty)
+        }
+        #expect(georgia.helplines(for: "bank-fraud").isEmpty)
+        let spain = AppLocale(language: language, region: "ES").resources
+        #expect(spain.helplines(for: "bank-fraud").map(\.digits) == ["017"])
+        #expect(spain.helplines(for: "bank-fraud").first?.spoken == "0 1 7")
+        let france = AppLocale(language: language, region: "FR").resources
+        #expect(france.helplines(for: "child-blackmail").contains { $0.digits == "3018" && $0.hours == "09:00–23:00" })
+        #expect(france.helplines(for: "bank-fraud").isEmpty)
+        let moldova = AppLocale(language: language, region: "MD").resources
+        #expect(moldova.helplines(for: "child-blackmail").contains { $0.digits == "116111" })
+        #expect(!moldova.helplines(for: "car-tracking").contains { $0.digits == "116111" })
+    }
+
     @Test func firstAidIncludesEveryHealthGuideAndOnlyVisibleLinks() throws {
         let app = AppLocale(language: .russian, region: "001")
         let full = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)

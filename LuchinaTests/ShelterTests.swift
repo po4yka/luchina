@@ -99,13 +99,18 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
     }
 }
 
-@Test func `each shelter instruction has a source and a guide language`() {
+@Test func `each shelter instruction has a source and a guide language`() throws {
     let guides = ShelterGuide.steps + ShelterPeriod.allCases.map(ShelterGuide.period)
-    let georgian = AppLocale(language: .georgian, region: "GE")
+    let translated = AppLanguage.allCases.filter { !AppLanguage.sourceLanguages.contains($0) }
+    #expect(translated.count == 7)
     let russian = AppLocale(language: .russian, region: "GE")
     for guide in guides {
         #expect(!guide.sources.isEmpty)
-        #expect(guide.text(georgian) == guide.english)
+        let place = try #require(ShelterGuide.all.firstIndex { $0.english == guide.english })
+        for language in translated {
+            let text = try #require(GuideTranslation.all(language.rawValue)[GuideTranslation.shelter]?.text["/\(place)"], "\(language) \(place)")
+            #expect(guide.text(AppLocale(language: language, region: "GE")) == text && text != guide.english, "\(language) \(place)")
+        }
         #expect(guide.text(russian) == guide.russian)
         let digits = { (text: String) in text.split { !$0.isNumber }.map(String.init) }
         #expect(digits(guide.english) == digits(guide.russian))

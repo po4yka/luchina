@@ -114,6 +114,36 @@ On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in th
 
 The text now distinguishes poor feeding in an infant from food quality. It specifies driving. Search phrases now refer to home preserves and poisonous mushrooms.
 
+## Digital safety and communication
+
+On 2026-12-31, OpenAI GPT-6 and Anthropic Claude Opus 5.6 compared the translation
+of `forced-unlock` and the new search phrase for `battery-warning` with the English
+source. This was a model check, not a professional review.
+
+Step 2 now separates the safe device from the warning about microphones. Step 4 distinguishes a remote phone lock from a SIM suspension. A search phrase now refers to a partner without specifying gender.
+The battery phrase retains both swelling and strong heating. It needed no change.
+
+### Digital safety follow-up
+
+On 2026-12-31, OpenAI gpt-6.3-astra and Anthropic Claude Sonnet 5.6 checked
+the updated `forced-unlock` instructions and queries against English and Russian.
+These were model checks.
+
+The text now distinguishes recovery contacts from other account details. The banking PIN query has the correct case. The previous passcode action uses the [Apple label](https://support.apple.com/pl-pl/127950).
+The English query about showing chats has two readings. The translation keeps
+the Russian meaning. Someone uses threats to make the reader show their chats.
+
+## Targeted check of the digital safety guides
+
+On 2026-12-31, OpenAI `gpt-6.3-astra` compared these guides with the defects that it had found in
+another draft. Anthropic Claude Opus 5.6 examined each finding and changed `hidden-tracker`, `location-sharing`, `phone-surveillance`.
+The names of Airplane Mode and of the Location switch in Photos agree with the iOS files.
+This was a model check of known defects, not a full or professional review.
+
+## Exchange between iPhones
+
+On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the plural after “około”, the two connections of the carrier, the uncertain delivery and one search phrase. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.
+
 ## Gas, carbon monoxide and stove heating
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.

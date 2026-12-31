@@ -101,29 +101,56 @@ Each screen that opens from Now has Urgent. The rhythm for CPR hides the plan. T
 
 ## System functions
 
-One widget, one control and one action open six public functions: the urgent guides, the light, the compass, water, hospital and phrases. The user selects the function. The widget has a small size and two sizes for the lock screen. The control is available in Control Center, on the lock screen and for the Action button. Siri, Spotlight and the Shortcuts app show the action "Open a function".
+One widget, one control and one action open eight public functions: the urgent guides, the light, the compass, water, hospital, phrases, the fridge without power and the departure time for a walk. The user selects the function. The widget has a small size and two sizes for the lock screen. The control is available in Control Center, on the lock screen and for the Action button. Siri, Spotlight and the Shortcuts app show the action "Open a function".
 
 An action only opens a screen. It turns nothing on, saves nothing and sends nothing. It works with a locked plan and does not ask for the plan. It opens the app, so the user must first unlock the iPhone. The function replaces the open screens and locks the plan. If the plan, a guide or a sheet is open at that time, the app asks first, because unsaved text and a running rhythm would be lost. This occurs if the app stayed in the foreground, for example with Control Center. It can also occur after a return from the background, if Settings, the tour or a guide is open again. If the urgent guides are already open, a request for them changes nothing.
 
 A request for the urgent guides that starts the app or brings it back shows no question, because the background already closed the plan and stopped each rhythm. An unsaved choice in Settings is lost. If a guide returned after a call, the urgent guides replace it, and its step opens again when the user closes them. This rule applies until five seconds after the app becomes active, because the system can send the request before or after that moment.
 
-A request does not stay when the app goes to the background.
+A request waits until the app is active. It expires after 30 seconds, so the app does not open an old request.
 
-The app registers no URL scheme, so only its own widgets can send a link. It accepts only the six exact links.
+The app registers no URL scheme, so only its own widgets can send a link. It accepts only the eight exact links.
 
 Before the first setup, the urgent guides, the light, the compass and the phrases open above the setup. A request for water or a hospital then shows that there is no saved map.
 
-No widget, control, action or notification contains data of the plan. The extension has no app group and no access to the Keychain, so it cannot read the plan. The widget shows only the name and the symbol of the function that the user selected.
+No widget, control, action or notification contains data of the plan. The extension has no app group and no access to the Keychain, so it cannot read the plan. The widget shows only the name and the symbol of the function that the user selected. The two timers below show times of a public tool.
 
 The system uses the language of the iPhone for these names. The language that the user selected in the app applies only in the app.
 
-The values `urgent`, `light`, `compass`, `water`, `hospital` and `phrases`, the name `OpenFunctionIntent` and the kinds `function` and `function.control` are in the saved shortcuts and widgets of the user. Do not change them.
+The values `urgent`, `light`, `compass`, `water`, `hospital`, `phrases`, `fridge` and `departure`, the name `OpenFunctionIntent` and the kinds `function` and `function.control` are in the saved shortcuts and widgets of the user. Do not change them.
+
+### Guides in the search of the iPhone and in Siri
+
+The search of the iPhone, Siri and the Shortcuts app can open a guide. The action is "Open a guide". The app gives the system the titles and the search words of the guides, not the instructions. An instruction without its conditions can cause harm, and a withdrawal must remove it at once. The index stays on the iPhone. It does not show which guides the user opened.
+
+The [discreet guides](GUIDES.md#discreet-guides) are not in the index, in the suggestions or in the search of the action. The search history of the iPhone could show them to another person. If a discreet guide is the best result for a text in the action, the action finds nothing. The collections about violence, personal safety and digital safety tell the user about this limit.
+
+The titles use the guide language. If the iPhone uses another supported language, a guide also has its title and words in that language, because Siri listens in the language of the iPhone. Siri learns the 50 most urgent titles for its phrases. The search of the iPhone and the action find the other guides.
+
+The app replaces the whole index when the titles, the words or the language change, for example after a guide update or a withdrawal. The app must start for this. A request for a guide that is withdrawn opens no guide.
+
+A request for a guide obeys the rules for the urgent guides: it shows no question if it starts the app or brings it back and no rhythm runs. If a guide returned after a call, the requested guide replaces it, and the first guide opens again at its step after the user closes the requested guide. If the request is for the same guide, the guide keeps its step. If the guide is already on the screen, a request for it changes nothing.
+
+The names `OpenGuideIntent` and `GuideEntity` and the IDs of the guides are in the saved shortcuts of the user. Do not change them.
 
 ### Timers, notifications and Live Activities
 
 The app keeps its two local notification groups: the supply review and the shelter timer. Their text contains no names and no quantities. Optional [contact alarms](ARCHITECTURE.md) use AlarmKit and not notifications, because an alarm also sounds in silent mode and with a Focus.
 
-There is no Live Activity. The only timer of the app that continues in the background is the shelter timer, and its shortest period is 24 hours. [iOS ends a Live Activity after a maximum of eight hours](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities). A shelter countdown that disappears before the period ends can look like a permission to go outside.
+Two tools can show a timer on the lock screen and in the Dynamic Island as a Live Activity. The user starts each timer in the tool and can remove it there.
+
+| Timer | Shown | Not shown |
+| --- | --- | --- |
+| Fridge without power | The time to the 4-hour limit and the clock time of the limit | If the door was opened or its state is unknown, if the start is doubtful, or after the power is back |
+| Departure time for a walk | The time to the latest departure, its clock time and the latest time to turn back | If it is too late, or if the last time is more than 8 hours away |
+
+[iOS ends a Live Activity after a maximum of eight hours](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities). Thus a longer limit has no timer. This applies to the freezer, with 24 or 48 hours, and to the shelter timer, with at least 24 hours. A shelter countdown that disappears before the period ends can look like a permission to go outside.
+
+After the end, the timer shows that the limit passed. The clock time of the limit stays visible at all times. The fridge tool corrects or removes its timer when the user changes an answer or the start, or clears the entry. The departure tool does not save its entries. Thus it offers an update if the result is different from the timer. If the new result has no possible timer, the tool tells the user to remove the old one. An update does not extend the eight hours, so the app replaces a timer that would end too early.
+
+iOS counts with the clock of the iPhone. The app corrects the fridge timer after a clock change only when the user opens the tool. iOS can remove a timer at any time. The tool tells the user about these limits. A timer holds no data of the plan, but each person who sees the iPhone can see it.
+
+The app writes the texts of a timer in the language that the user selected. After a change of the language, the fridge timer keeps the old language until its tool opens. The departure timer keeps it until the user replaces it.
 
 ### Signing
 

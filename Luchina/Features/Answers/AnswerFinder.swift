@@ -125,17 +125,22 @@ final class AnswerFinder {
             let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             // A pet name alone does not indicate an emergency. A question about camp rules
             // can match the text of a veterinary guide before it matches the book.
+            let isBuilding = LibraryTopics.isBuilding(question)
             func relevant(_ guide: Guide) -> Bool {
-                isUrgent || !guide.isAnimal || guide.urgency != .immediate || certain.contains(guide.id)
+                if isBuilding, LibraryTopics.ids.contains(guide.id) { return false }
+                return isUrgent || !guide.isAnimal || guide.urgency != .immediate || certain.contains(guide.id)
             }
             let near = search.near(question).filter { relevant($0.guide) }
             let urgent = isUrgent ? search.urgent(question, certain: certain) : nil
             // For an urgent question, a guide about another subject is wrong.
             let danger = near.filter { $0.isDanger && $0.guide.id != urgent?.id && $0.guide.id != SearchTerms.call && (!isUrgent || $0.score >= Self.nearGuide || certain.contains($0.guide.id)) }
                 .prefix(2).map(\.guide)
+            // Shared words such as “phone number” can select a digital subject without a matching situation.
+            // Keep emergency results above independent of this check.
+            let candidates = near.filter { $0.guide.digitalSection == nil || $0.score >= GuideSearch.digitalSimilarity }
             let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
-                                guides: Array(near.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
-            let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0 : nil }
+                                guides: Array(candidates.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
+            let best = candidates.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0 : nil }
             // A place and a means of transport can match several steps without indicating coercion.
             // Keep emergency routing independent of this filter for ordinary answers.
             // The steps of all guides have almost each word, so only the guides near the question can give a passage. The index has no guide that only a package has.
@@ -145,8 +150,10 @@ final class AnswerFinder {
             // If the nearest guide is not an answer, a guide after it is about a part of the question only.
             // Two guides leave the third place for a book.
             let answers = ranked.map { isUrgent || $0.first?.isAnswer != true ? [] : $0.filter { $0.isAnswer && $0.guide.urgency != .immediate }.prefix(2).map(\.guide.id) }
-            let guides = Guide.catalog(app, library: library).filter {
-                relevant($0) && (nearIDs?.contains($0.id) != false || !GuideSearch.bundled.contains($0.id)) && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id) || answers?.contains($0.id) == true)
+            let guides = Guide.catalog(app, library: library).filter { guide in
+                relevant(guide) && (guide.digitalSection == nil || guide.id == best?.guide.id)
+                    && (nearIDs?.contains(guide.id) != false || !GuideSearch.bundled.contains(guide.id))
+                    && (isUrgent || !CoercionTopics.ids.contains(guide.id) || certain.contains(guide.id) || answers?.contains(guide.id) == true)
             }
             return (result, Self.steps(guides, app), certain, best, answers)
         }.value
@@ -232,7 +239,7 @@ final class AnswerFinder {
             // Never present a treatment quantity without the source exclusions or the applicable warning.
             // Match all the steps, but never skip a decision that makes a later instruction safe.
             let includeScope = guide.readScopeAtEachStep
-            let startAtBeginning = includeScope || guide.hasChoices
+            let startAtBeginning = guide.digitalSection != nil || includeScope || guide.hasChoices
             let entries = startAtBeginning || guide.steps.contains(where: \.end) ? guide.steps.prefix(1) : guide.steps[...]
             let searchTerms = startAtBeginning && !fire ? ([terms] + guide.steps.map(\.text)).joined(separator: " ") : terms
             return entries.enumerated().map { index, step in
@@ -264,7 +271,10 @@ final class AnswerFinder {
         for hit in pages.prefix(pageLimit) {
             guard !Task.isCancelled else { return [] }
             guard let page = await reader.page(hit.path), page.type.hasPrefix("text/html") else { continue }
-            found += pagePassages(html: page.data).prefix(passageLimit - found.count).map { part in
+            let parts = pagePassages(html: page.data)
+            // A general book also has medical articles. The first passage tells the subject, and a later one can have no word about health.
+            let isForModel = isForModel && !isAboutHealth(text: hit.title + ". " + (parts.first?.text ?? ""))
+            found += parts.prefix(passageLimit - found.count).map { part in
                 AnswerPassage(target: .passage(book, hit, start(part.text)), title: hit.title, section: part.section == hit.title ? "" : part.section, text: part.text,
                               date: book.manifest.published, language: language, isForModel: isForModel)
             }

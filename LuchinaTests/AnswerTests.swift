@@ -52,6 +52,24 @@ private func near(_ id: String, danger: Bool = false) -> @Sendable (String) asyn
 private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].map { URL(filePath: $0, relativeTo: .documentsDirectory).absoluteURL }
 
 @MainActor @Suite struct AnswerFinderTests {
+    @Test func digitalQuestionsKeepTheFirstWarningAndExcludeUnrelatedPhoneQuestions() async throws {
+        let question = "I think there is spyware on my phone?"
+        let result = try await ask(question, books: [])
+        #expect(result.needsReview && result.evidence.isEmpty)
+        #expect(result.guides.first?.id == "phone-surveillance")
+        let first = try #require(result.passages.first)
+        guard case let .step(guide, index) = first.target else { Issue.record("Missing guide step"); return }
+        #expect(guide.id == "phone-surveillance" && index == 0 && !first.isForModel)
+
+        let hidden = try await ask(question, books: [], library: appGuides)
+        #expect(hidden.guides.isEmpty && hidden.passages.isEmpty)
+        let unrelated = try await ask("What is the phone number of the baker?", books: [])
+        #expect(!unrelated.guides.contains { $0.digitalSection != nil })
+        for passage in unrelated.passages {
+            if case let .step(card, _) = passage.target { #expect(card.digitalSection == nil) }
+        }
+    }
+
     @Test func aModelOfMeaningFindsAGuideWithoutCommonWords() async throws {
         let question = "zzzz qqqq"
         #expect(try await !ask(question, books: []).isEnough)
@@ -419,6 +437,15 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         let matches = GuideSearch(app, library: everyGuide).near(question)
         #expect(matches.first?.guide.id == id, "\(question) -> \(matches.map(\.guide.id))")
     }
+    /// The name of a building is also the name of two guides about saved files.
+    @Test(arguments: [("en", "When was the library built?", false), ("en", "What is the wifi password of the library?", false), ("en", "Build an offline library", true),
+                      ("ru", "До скольки открыта библиотека?", false), ("ru", "Какой номер телефона библиотеки?", false), ("ru", "Как собрать офлайн-библиотеку", true)])
+    func aQuestionAboutABuildingDoesNotFindSavedFiles(_ language: String, _ question: String, _ isAnswer: Bool) async throws {
+        let result = try await ask(question, language == "en" ? english : russian, books: [])
+        let guides = result.passages.compactMap { passage in if case let .step(guide, _) = passage.target { guide.id } else { nil } }
+        #expect(result.isEnough == isAnswer && LibraryTopics.ids.isDisjoint(with: guides) == !isAnswer, "\(guides)")
+    }
+
     @Test func eachGuideHasItsOwnPhrases() {
         let guides = Set(GuideLibrary.bundledFiles.keys).union(SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") })
         #expect(Set(GuidePhrases.bundled.keys) == ["en", "ru"])
@@ -742,6 +769,19 @@ private final class SlowModel: AnswerModel {
                                             with: model("The bridge is open for trucks at night. [1]\nThe user must take 10 tablets. [1]"))
         let answer = GeneratedAnswer(output, question: result.question, evidence: result.evidence)
         #expect(answer.statements.isEmpty && answer.removed == 2)
+    }
+
+    /// MLX keeps all weights in memory.
+    @Test func aModelThatDoesNotFitInTheMemoryDoesNotOpen() async throws {
+        let large = try package("model.large", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 1])
+        let opened = Mutex(0)
+        let host = host { _ in opened.withLock { $0 += 1 }; throw AnswerModelError.unknownFormat }
+        phone.freeMemory = 100 << 20
+        await #expect(throws: AnswerModelError.noMemory) { try await host.write(prompt, with: large) }
+        #expect(opened.withLock { $0 } == 0)
+        phone.freeMemory = 1 << 30
+        await #expect(throws: AnswerModelError.unknownFormat) { try await host.write(prompt, with: large) }
+        #expect(opened.withLock { $0 } == 1)
     }
 
     @Test func lowPowerHeatAndBackgroundStopTheModel() async throws {

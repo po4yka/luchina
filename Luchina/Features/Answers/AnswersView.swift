@@ -71,6 +71,7 @@ struct AnswersView: View {
             }
             if let result = finder.result {
                 if result.isUrgent, result.urgent != nil || !GuideSearch.animalQuery(result.question) { urgent(result.urgent) }
+                if result.isUrgent && result.needsReview { Section { reviewNotice } }
                 danger(result.danger, isUrgent: result.isUrgent)
             }
             if finder.isSearching {
@@ -80,6 +81,7 @@ struct AnswersView: View {
                 passages(result)
             }
         }
+        .discreetExit(!question.trimmed.isEmpty, identifier: "search.quickClose") { clearQuestion() }
         .navigationTitle(app.text("Answers", table: "Answers"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -104,6 +106,13 @@ struct AnswersView: View {
         // A signed update can withdraw a guide or remove a book of the result.
         .onChange(of: store.guideRevision) { askAgain() }
         .onChange(of: store.installed) { prepare(); askAgain() }
+    }
+
+    private func clearQuestion() {
+        speech.cancel()
+        stopWriting()
+        clear()
+        question = ""
     }
 
     private func clear() {
@@ -174,6 +183,13 @@ struct AnswersView: View {
         }
     }
 
+    private var reviewNotice: some View {
+        DetailLabel(title: model == nil ? app.text("Read the complete source", table: "Answers") : app.text("The app does not write its own text about this", table: "Answers"),
+                    detail: app.text("The question can be about health or safety. Read the complete source. The app never calculates a dose.", table: "Answers"),
+                    symbol: "hand.raised", color: .orange)
+            .accessibilityIdentifier("answers.review")
+    }
+
     // MARK: Passages
 
     @ViewBuilder private func passages(_ result: AnswerFinder.Result) -> some View {
@@ -195,12 +211,7 @@ struct AnswersView: View {
             }
         }
         Section {
-            if result.needsReview {
-                DetailLabel(title: model == nil ? app.text("Read the complete source", table: "Answers") : app.text("The app does not write its own text about this", table: "Answers"),
-                            detail: app.text("The question can be about health or safety. Read the complete source. The app never calculates a dose.", table: "Answers"),
-                            symbol: "hand.raised", color: .orange)
-                    .accessibilityIdentifier("answers.review")
-            }
+            if !result.isUrgent && result.needsReview { reviewNotice }
             if result.passages.contains(where: { !$0.isGuide }) {
                 Label(app.text("Luchina did not review the books. Do not use them as instructions in an emergency.", table: "Search"), systemImage: "exclamationmark.triangle.fill")
                     .font(.subheadline).accessibilityIdentifier("answers.books.note")
@@ -324,7 +335,12 @@ private struct PassageRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             // A step of a guide must not lose its condition.
-            Text(passage.spoken).lineLimit(passage.isGuide || typeSize.isAccessibilitySize ? nil : 8)
+            if case let .step(guide, _) = passage.target, guide.digitalSection != nil {
+                // A later action can be dangerous without the safety plan in the first steps.
+                Text(guide.title)
+            } else {
+                Text(passage.spoken).lineLimit(passage.isGuide || typeSize.isAccessibilitySize ? nil : 8)
+            }
             Label(passage.origin(app), systemImage: passage.isGuide ? "list.number" : "book.closed").font(.footnote).foregroundStyle(.secondary)
             if passage.isOld() {
                 Label(app.text("This source is more than two years old. Its facts can be out of date.", table: "Answers"), systemImage: "clock.badge.exclamationmark").font(.footnote)

@@ -4,6 +4,8 @@ struct FamilyView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let plan: Household
+    /// A guide asked for this function.
+    @Binding var function: GuideFunction?
     @State private var edit = false
     @State private var checkIn: StatusKind?
     @State private var sending: CheckIn?
@@ -120,6 +122,7 @@ struct FamilyView: View {
                 Button(app.text("Edit plan"), systemImage: "pencil") { edit = true }
             }
         }
+        .navigationDestination(item: $function) { $0.screen(app) }
         .sheet(isPresented: $edit) { PlanEditor(city: plan.city, note: plan.windowNote) }
         .sheet(item: $checkIn) { CheckInEditor(kind: $0) }
         .sheet(item: $sending) { SendReportView(id: $0.id) }

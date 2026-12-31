@@ -17,7 +17,7 @@ struct SystemFunctionTests {
     }
 
     @Test func `saved shortcuts keep their function`() {
-        #expect(PublicFunction.allCases.map(\.rawValue) == ["urgent", "light", "compass", "water", "hospital", "phrases"])
+        #expect(PublicFunction.allCases.map(\.rawValue) == ["urgent", "light", "compass", "water", "hospital", "phrases", "fridge", "departure"])
         #expect(OpenFunctionIntent.persistentIdentifier == "OpenFunctionIntent")
     }
 
@@ -28,10 +28,28 @@ struct SystemFunctionTests {
         }
     }
 
+    @Test func `an urgent request waits for the foreground and opens only once`() {
+        let requests = FunctionRequests()
+        requests.next = .function(.urgent)
+        #expect(requests.takeIfActive(false) == nil)
+        #expect(requests.takeIfActive(true) == .function(.urgent))
+        #expect(requests.takeIfActive(true) == nil)
+    }
+
+    @Test func `only the latest shortcut can open and it expires`() {
+        let requests = FunctionRequests()
+        requests.next = .function(.compass)
+        requests.next = .function(.urgent)
+        #expect(requests.takeIfActive(true) == .function(.urgent))
+        requests.next = .function(.light)
+        #expect(requests.takeIfActive(true, now: .now.advanced(by: .seconds(30))) == nil)
+        #expect(requests.next == nil)
+    }
+
     @Test func `an intent only asks for the screen`() async throws {
         defer { FunctionRequests.shared.next = nil }
         _ = try await OpenFunctionIntent(.compass).perform()
-        #expect(FunctionRequests.shared.next == .compass)
+        #expect(FunctionRequests.shared.next == .function(.compass))
     }
 
     @Test func `the widget extension has the version and the identifier of the app`() throws {
