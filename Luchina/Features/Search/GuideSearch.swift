@@ -540,6 +540,7 @@ struct GuideSearch: Sendable {
 
     /// Ranked candidates before the list removes conflicting instructions.
     func matches(_ text: String) -> [String] {
+        if let ids = completeTexts[text] { return ids }
         if let id = GuidePhrases.fireGuide(for: text) {
             if guides[id] != nil { return [id] }
             return hidden.contains(id) ? [SearchTerms.call] : []
