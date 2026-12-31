@@ -3,10 +3,16 @@ import SwiftUI
 
 /// Plays one click for each beat. The audio hardware clock keeps the rate.
 @SoundActor final class RhythmSound {
-    let engine = AVAudioEngine()
-    private let player = AVAudioPlayerNode()
+    private(set) var engine = AVAudioEngine()
+    private var player = AVAudioPlayerNode()
 
     nonisolated init() { engine.attach(player) }
+
+    /// After a reset of the audio services, iOS cannot use the earlier objects again.
+    func reset() {
+        (engine, player) = (AVAudioEngine(), AVAudioPlayerNode())
+        engine.attach(player)
+    }
 
     /// One beat: a short tone, then silence. The player repeats this buffer.
     nonisolated static func beat(rate: Double, format: AVAudioFormat) -> AVAudioPCMBuffer? {
@@ -63,15 +69,18 @@ import SwiftUI
     @ObservationIgnored private var attempt: Task<Void, Error>?
     @ObservationIgnored private let play: @SoundActor (Double, TimeInterval) throws -> Void
     @ObservationIgnored private let silence: @SoundActor () -> Void
+    @ObservationIgnored private let reset: @SoundActor () -> Void
 
-    init(play: @escaping @SoundActor (Double, TimeInterval) throws -> Void, silence: @escaping @SoundActor () -> Void) {
+    init(play: @escaping @SoundActor (Double, TimeInterval) throws -> Void, silence: @escaping @SoundActor () -> Void,
+         reset: @escaping @SoundActor () -> Void = {}) {
         self.play = play
         self.silence = silence
+        self.reset = reset
     }
 
     convenience init() {
         let sound = RhythmSound()
-        self.init(play: { try sound.play(rate: $0, start: $1) }, silence: { sound.stop() })
+        self.init(play: { try sound.play(rate: $0, start: $1) }, silence: { sound.stop() }, reset: { sound.reset() })
     }
 
     func start(rate: Double) {
@@ -112,6 +121,12 @@ import SwiftUI
             guard self.attempt == attempt else { return }
             if case .success = result { isSilent = false } else { isSilent = true }
         }
+    }
+
+    /// The audio services of iOS started again. The next start also needs new audio objects, so this runs without a rhythm too.
+    func renewSound() {
+        Task { @SoundActor [reset] in reset() }
+        resumeSound()
     }
 
     /// The system stopped the sound, for example for a call.

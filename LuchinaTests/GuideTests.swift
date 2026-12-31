@@ -680,6 +680,17 @@ private final class ClickRecorder: @unchecked Sendable {
     #expect(sound.engine !== old)
 }
 
+@Test @MainActor func `new audio services get new audio objects before the sound returns`() async throws {
+    let events = Mutex<[String]>([])
+    let rhythm = Rhythm(play: { _, _ in events.withLock { $0.append("play") } }, silence: {}, reset: { events.withLock { $0.append("reset") } })
+    rhythm.start(rate: 110)
+    try await wait { events.withLock { $0 } == ["play"] }
+    rhythm.renewSound()
+    try await wait { events.withLock { $0.count } == 3 }
+    #expect(events.withLock { $0 } == ["play", "reset", "play"] && rhythm.started != nil)
+    rhythm.stop()
+}
+
 @Test @MainActor func `an audio interruption keeps the visible beat and the sound returns`() async throws {
     let speaker = RhythmSpeaker()
     let rhythm = Rhythm(play: speaker.play, silence: speaker.stop)
