@@ -58,7 +58,7 @@ import Testing
         places += (0 ... 100).map { next.stage(at: Float($0) / 100).people[0].joints }
         for patient in places {
             let palm = BodyRig.adult.palm(.right), turn = patient.turn("wrist_R")
-            let back = patient.position("wrist_R") + turn.act(palm.fingers) * 0.085 - turn.act(palm.normal) * 0.020
+            let back = patient.position("wrist_R") + turn.act(palm.fingers) * RecoveryPoses.knuckles - turn.act(palm.normal) * 0.020
             #expect(simd_distance(back, patient.point("head", RecoveryPoses.cheek)) < 0.02)
             // The palm looks away from the face.
             #expect(simd_dot(turn.act(palm.normal), patient.turn("head").act([1, 0, 0])) > 0.9)

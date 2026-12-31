@@ -94,8 +94,8 @@ enum RecoveryPoses {
         private func far(_ pose: inout BodyPose) {
             guard cheek > 0 else { return }
             let start = pose.right, joints = BodyJoints(pose, rig: .adult), head = joints.turn("head")
-            let fingers = head.act(simd_normalize([0.05, 0.90, -0.42])), palm = head.act([1, 0, 0.12])
-            let end = BodyPose.Hand(wrist: joints.point("head", RecoveryPoses.cheek) - fingers * 0.110 + palm * 0.020, fingers: fingers, palm: palm,
+            let fingers = head.act(simd_normalize([0.05, 0.94, -0.28])), palm = head.act([1, 0, 0.12])
+            let end = BodyPose.Hand(wrist: joints.point("head", RecoveryPoses.cheek) - fingers * RecoveryPoses.knuckles + palm * 0.020, fingers: fingers, palm: palm,
                                     elbow: pose.chest.act([-0.35, -0.75, 0.55]), curl: SIMD8(0.1, 0.12, 0.12, 0.12, 0.12, 0, 0, 0))
             pose.right = .mix(start, end, cheek)
             pose.right.wrist.y += 0.24 * sin(.pi * cheek)
@@ -103,7 +103,9 @@ enum RecoveryPoses {
     }
 
     /// A point on the skin of the left cheek in the rest pose of the model.
-    static let cheek = V3(0.071, 1.550, 0.008)
+    static let cheek = V3(0.072, 1.550, -0.004)
+    /// The distance from the wrist to the part of the hand that touches the cheek. The mouth stays free, because the wrist is below the jaw.
+    static let knuckles: Float = 0.110
 
     /// A hand with the middle of its palm on a point.
     static func palm(_ point: V3, _ fingers: V3, _ palm: V3, elbow: V3, curl: Float = 0.3, thumb: Float = 0.2) -> BodyPose.Hand {
@@ -477,11 +479,16 @@ enum RecoveryStories {
         move(&story, 1.6, hold: 0.1, nil, first, arm, steps: 8, by: [near]) { $0.point = arm.joints.position("lowerarm01_L") }
         story.go(1.4, lift: 0.16) { $0.people[2].pose = far.body(arm) }
         move(&story, 1.6, hold: 0.1, nil, arm, cheek, steps: 8, by: [far]) { $0.point = cheek.joints.point("head", R.cheek) }
-        story.go(1.2, lift: 0.10) { $0.people[2].pose = lift.body(cheek) }
-        move(&story, 1.4, hold: 0.3, "The other one prepares the arms and the far leg as in the steps above.", cheek, ready, steps: 4, by: [lift]) { $0.point = ready.joints.position("lowerleg01_R") }
-        story.go(1.2, hold: 0.1) { $0.people[2].pose = pull.body(ready) }
+        story.go(1.2, lift: 0.10) {
+            $0.people[2].pose = lift.body(cheek)
+            $0.point = ready.joints.position("lowerleg01_R")
+        }
+        move(&story, 1.4, hold: 0.3, "The other one prepares the arms and the far leg as in the steps above.", cheek, ready, steps: 4, by: [lift])
+        story.go(1.2, hold: 0.1) {
+            $0.people[2].pose = pull.body(ready)
+            $0.point = turned.joints.position("spine03") + [0, 0.1, 0]
+        }
         move(&story, 4.6, hold: 2.4, "Turn the whole body in one piece. The head turns together with the body.", ready, turned, steps: 6, by: [head, pull]) {
-            $0.point = turned.joints.position("spine01") + [0, 0.1, 0]
             $0.focus = shot(scene, [0.14, 0.28, -0.28], 0.94, yaw: 0.05, up: 0.95)
         }
         walk(&story, 2, hold: 0.1, 2, to: bend(2).body(turned))
@@ -508,7 +515,7 @@ enum RecoveryStories {
             $0.people[1].pose = ChildPoses.hold(P.resting, .adult, knees: knees)
             $0.focus = shot(scene, mouth + [0.13, 0.13, -0.10], 0.46, yaw: 0.62, up: 0.36)
         }
-        story.go(1.8, hold: 2.6, "Lift the chin and gently tilt the head only as needed.") {
+        story.go(1.8, hold: 4.2, "Lift the chin and gently tilt the head only as needed. Keep the head of an infant neutral.") {
             $0.people[0].pose = person(0.42)
             $0.people[1].pose = ChildPoses.hold(P.tilted, .adult, knees: knees)
             $0.point = mouth
@@ -527,8 +534,8 @@ enum RecoveryStories {
             $0.people[0].pose = person(0.42)
             $0.people[1].pose = ChildPoses.hold(P.tilted, .adult, knees: knees)
         }
-        story.go(3.6, hold: 0.2, "If the breathing is normal, go to the next steps.", cycle: breaths(1))
-        story.go(6.6, "Breathing not normal, or unsure? Do not turn onto the side. Follow the operator and start CPR.")
+        story.go(6.4, hold: 0.2, "If the breathing is normal, check for a possible injury before you turn the person.", cycle: breaths(2))
+        story.go(7, "Breathing not normal, or unsure? Do not turn onto the side. Follow the operator. No response: start CPR.")
         story.helpersMovePatient = true
         story.mirror = true
         return story
@@ -557,12 +564,8 @@ enum RecoveryStories {
             $0.people[1].expression = .speech
             $0.point = joints.point("head", P.mouth)
         }
-        story.go(0.6, hold: 5, "No response and no normal breathing? Turn the person onto the back and start CPR.") { $0.people[1].expression = .attention }
-        story.go(1.6) {
-            $0.people[1].pose = rest
-            $0.point = joints.position("spine01") + [0, 0.12, 0]
-        }
-        story.go(6.4, "Keep checking the breathing and the response until help arrives.", cycle: breaths(2))
+        story.go(0.4) { $0.people[1].expression = .attention }
+        story.go(6, "No response and no normal breathing? Turn the person onto the back and start CPR.")
         story.mirror = true
         return story
     }()
@@ -603,8 +606,8 @@ enum RecoveryStories {
             ($0.people[0].pose, $0.people[1].pose) = (baby(1), hold(1))
             $0.focus = shot(scene, [0, 0.68, -0.18], 0.44, yaw: 0.3, up: 0.42)
         }
-        story.go(0.6, hold: 5.4, "No response and the breathing is absent, not normal or uncertain: place on the back and start CPR.")
-        story.go(6, "Keep checking the breathing and the response until help arrives.", cycle: breaths(3))
+        story.go(6, hold: 0.4, "Keep checking the breathing and the response until help arrives.", cycle: breaths(3))
+        story.go(6.4, "No response and the breathing is absent, not normal or uncertain: place on the back and start CPR.")
         return story
     }()
 }
