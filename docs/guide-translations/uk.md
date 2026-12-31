@@ -1,0 +1,116 @@
+# Ukrainian guide translation checks
+
+This file records how the Ukrainian guide content was translated and checked.
+The files are in `Luchina/Resources/GuideTranslations/uk/`. The rules are in
+[Guide translations](../GUIDE_TRANSLATIONS.md).
+
+A model check is not a professional or human review. No doctor, rescuer, lawyer or
+native speaker read these translations.
+
+## Scope and models
+
+| Item | Value |
+| --- | --- |
+| Date of the translation and of all checks | 31 December 2026 |
+| Source | English text. The Russian text was used only when the English text was ambiguous |
+| Files | 425 of 425 |
+| Translation and decisions on findings | Claude Opus 5.6 (Anthropic) |
+| Check by a second vendor | gpt-6.3-astra (OpenAI), high reasoning effort, `codex-cli 0.180.0` in read-only mode |
+| Format check | `python3 scripts/guide-translations.py check uk` gives `uk: correct` |
+
+The second model compared the Ukrainian text with the English text, line by line.
+It read:
+
+- all 207 guides with `"urgency": "immediate"`
+- `app.regions` and `app.shelter`
+- all the other guides with text.
+
+`call.birth` has only search phrases. The second model did not read it.
+
+## Passes
+
+1. **First pass.** The second model read all the guides and gave 663 findings.
+2. **Second pass.** It read again 535 lines that had findings in the first pass. It gave 63 findings.
+3. **Third pass.** It read 158 lines: lines with findings from batch 12, from the last 6 guides of
+   batch 01 and from the second pass, and other lines that changed after the second pass. It gave 21 findings.
+
+The first model compared each finding with the English text before it made a decision.
+The second model did not read the 14 lines that changed after the third pass.
+
+### Findings of the first pass
+
+| Batch | Guides that the second model read | Findings |
+| --- | --- | --- |
+| 01 | Immediate guides | 44 |
+| 01 | Other guides | 12 |
+| 02 | All | 48 |
+| 03 | All | 38 |
+| 04 | All | 57 |
+| 05 | All | 30 |
+| 06 | All | 65 |
+| 07 | All | 56 |
+| 08 | All | 50 |
+| 09 | All | 75 |
+| 10 | All | 55 |
+| 11 | All | 49 |
+| 12 | All | 44 |
+| 13 | Immediate guides and `app.regions` | 17 |
+| 13 | Other guides | 23 |
+
+## Main corrections
+
+| Problem | Resolution |
+| --- | --- |
+| Some conditions let a doubt about breathing start CPR without a check of the response | Each condition now requires no response and also absent, abnormal or doubtful breathing |
+| "Hip" was «стегно» (thigh) in `broken-bone` and `older-fall` | «Кульшовий суглоб» |
+| A "fallen" power line was «обірвана» (broken). A line that fell but did not break was not included | «Лінія, що впала», also in the title of `power-line-down` |
+| "Land feet together" was «на обидві стопи разом» (on both feet at the same time) | «Тримаючи стопи впритул одна до одної» |
+| `tourniquet` had an exception for a fracture that the English text does not have | The exception is removed |
+| `finger-injury` used «посинів» (became blue) for a bruise | «Має синець» |
+| `poisoning` let "if possible" apply to the removal of clothing | "If possible" applies only to gloves |
+| `chemical-release` did not tell the reader to move away from the release | The instruction is added |
+| "Swelling" of a battery was «здувається», which can mean that it becomes smaller | «Роздувається» |
+| "Pull over" was only "stop" in `vehicle-charging` | «З’їдьте на узбіччя й зупиніться» |
+| "Never run an engine in a garage" was only "do not start" | The text also forbids an engine that continues to run |
+| Some titles were narrower or wider than the English titles | The titles and all references to them are corrected |
+
+## Rejected findings
+
+| Guide and line | Finding | Reason |
+| --- | --- | --- |
+| `ice-storm` 7, `generator-safety` 8, `extreme-cold` 14, `after-storm` 7, `light-and-heat-without-power` 9 | Use «сигналізатор» for an alarm | One term, «датчик чадного газу», is used in all guides. Some lines now also say that the alarm gives a sound |
+| `fell-through-ice` 7 | Use the first person | The button has the same words as the title of the card |
+| `sudden-confusion` 10 | Name one card for heatstroke and heat exhaustion | The card does not exist. The text names the two real cards |
+| `accessible-alerts` 3 | Make "a backup" a second helper | The English word is ambiguous. The text uses a neutral word |
+
+## Terms to confirm
+
+The owner can change these terms. They are correct in format, but another term is possible.
+
+- Rip current: «розривна течія».
+- Carbon monoxide alarm: «датчик чадного газу».
+- Tsunami advisory: «нижчий рівень небезпеки цунамі (tsunami advisory)».
+- Avalanche transceiver: «лавинний датчик», as in the interface.
+- Evacuation shelter: «пункт тимчасового розміщення».
+- The names of Apple apps and features, «Локатор» and «Знайти iPhone», were not compared with an iPhone in Ukrainian.
+
+## Problems in the English source
+
+The translation does not correct these problems. It follows the English text, except where the table
+of rejected findings gives a reason.
+
+- `older-weather` and `sudden-confusion` name a card, "Heatstroke and heat exhaustion", that does not exist.
+- `tourniquet` 6 permits wound packing without the exception for a fracture or a stuck object that `severe-bleeding` 8 has.
+- `febrile-seizure` 3 says "more than" the limit, but the timer says to call when the limit is reached.
+- `car-in-flood` 4 and 5 give different conditions for when to unbuckle.
+- `distress-signals` 7, 10 and 11 give different conditions for when to leave the place.
+- `eye-injury` 3 tells the reader to rinse for a different time than other guides do.
+- The distance from a power line is "more than" the value in `electric-shock`, but "at least" the value in
+  `power-line-down`, `strong-wind` and `power-cut`.
+- `lightning-strike` 4 has no exception for a danger that continues.
+- `light-and-heat-without-power` 9 and 10 give two limits for one distance.
+- `sewer-backup` 7, `local-outage` 6 and `tick-bite` 7–9 give local rules of one place in the general text.
+- Some guides use units and standards of the United States only, such as feet, MERV and UL.
+- `sewage-spill` 17 repeats an instruction.
+- `recovery-position` 22 has an age limit in Russian that the English button does not have.
+- `spiked-drink` 14 addresses the reader and a helper in the same text.
