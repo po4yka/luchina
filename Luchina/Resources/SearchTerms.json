@@ -7550,6 +7550,9 @@
   },
   "en": {
    "exact": [
+    "wind",
+    "high wind",
+    "high winds",
     "strong wind",
     "severe storm",
     "hurricane",
@@ -15964,31 +15967,49 @@
  },
  "offline-communication": {
   "de": {
-   "names": "Kommunikation ohne Internet"
+   "exact": ["Kommunikation ohne Internet"],
+   "names": "Offlinekommunikation",
+   "terms": "Kommunikation ohne Internet"
   },
   "en": {
-   "names": "communicate offline"
+   "exact": ["communicate offline", "communicate without the internet", "communication without internet", "offline communication"],
+   "names": "offline",
+   "terms": "communicate offline"
   },
   "es": {
-   "names": "comunicación sin internet"
+   "exact": ["comunicación sin internet"],
+   "names": "comunicación",
+   "terms": "comunicación sin internet"
   },
   "fr": {
-   "names": "communiquer sans internet"
+   "exact": ["communiquer sans internet"],
+   "names": "communiquer",
+   "terms": "communiquer sans internet"
   },
   "it": {
-   "names": "comunicare senza internet"
+   "exact": ["comunicare senza internet"],
+   "names": "comunicare",
+   "terms": "comunicare senza internet"
   },
   "ka": {
-   "names": "კომუნიკაცია ინტერნეტის გარეშე"
+   "exact": ["კომუნიკაცია ინტერნეტის გარეშე"],
+   "names": "კომუნიკაცია",
+   "terms": "კომუნიკაცია ინტერნეტის გარეშე"
   },
   "pl": {
-   "names": "komunikacja bez internetu"
+   "exact": ["komunikacja bez internetu"],
+   "names": "komunikacja",
+   "terms": "komunikacja bez internetu"
   },
   "ru": {
-   "names": "связь без интернета офлайн"
+   "exact": ["связь без интернета", "связь без интернета: что выбрать"],
+   "names": "офлайн",
+   "terms": "связь без интернета"
   },
   "uk": {
-   "names": "зв’язок без інтернету офлайн"
+   "exact": ["зв’язок без інтернету"],
+   "names": "офлайн",
+   "terms": "зв’язок без інтернету"
   }
  },
  "backup-communication": {
@@ -16025,7 +16046,8 @@
    "names": "Funkgerät Walkie-Talkie PMR"
   },
   "en": {
-   "names": "walkie-talkie two-way radio PMR"
+   "exact": ["two-way radio", "two-way radios"],
+   "names": "walkie-talkie PMR"
   },
   "es": {
    "names": "walkie-talkie radioteléfono PMR"
@@ -16112,7 +16134,8 @@
    "names": "Satellitentelefon Starlink inReach"
   },
   "en": {
-   "names": "satellite phone Starlink inReach"
+   "exact": ["satellite phone"],
+   "names": "satellite Starlink inReach"
   },
   "es": {
    "names": "teléfono satelital Starlink inReach"
@@ -16170,7 +16193,8 @@
    "names": "Batterieradio Kurbelradio UKW"
   },
   "en": {
-   "names": "battery radio wind-up FM"
+   "exact": ["battery radio", "wind-up radio", "hand crank radio"],
+   "names": "radio FM"
   },
   "es": {
    "names": "radio a pilas FM"
@@ -16188,7 +16212,8 @@
    "names": "radio na baterie FM"
   },
   "ru": {
-   "names": "радиоприёмник на батарейках FM"
+   "exact": ["радиоприёмник на батарейках"],
+   "names": "радиоприёмник FM"
   },
   "uk": {
    "names": "радіоприймач на батарейках FM"
@@ -16199,7 +16224,8 @@
    "names": "Amateurfunk Rufzeichen"
   },
   "en": {
-   "names": "amateur radio ham"
+   "exact": ["amateur radio", "ham radio"],
+   "names": "radioamateur ham"
   },
   "es": {
    "names": "radioafición indicativo"
@@ -16257,7 +16283,8 @@
    "names": "Abhören Funkortung Verschlüsselung"
   },
   "en": {
-   "names": "eavesdropping radio privacy encryption"
+   "exact": ["radio privacy"],
+   "names": "eavesdropping privacy encryption"
   },
   "es": {
    "names": "escuchas cifrado privacidad"
@@ -16286,7 +16313,9 @@
    "names": "Kommunikationsübung Funkprobe"
   },
   "en": {
-   "names": "communication drill radio check"
+   "exact": ["communication drill", "radio check"],
+   "names": "communicationdrill",
+   "terms": "communication drill radio check"
   },
   "es": {
    "names": "simulacro de comunicación"
@@ -16304,7 +16333,9 @@
    "names": "ćwiczenie łączności"
   },
   "ru": {
-   "names": "проверка связи тренировка"
+   "exact": ["проверка связи", "тренировка связи"],
+   "names": "радиопроверка",
+   "terms": "проверка связи тренировка"
   },
   "uk": {
    "names": "тренування зв’язку"

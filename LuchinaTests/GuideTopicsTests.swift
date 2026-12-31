@@ -195,10 +195,44 @@ import UIKit
         #expect(Mode.offline.availableGuides(in: catalog).contains { $0.id == "offline-communication" })
         let outage = try #require(catalog.first { $0.id == "no-communication" })
         #expect(outage.related(at: 0, in: app, library: library).first?.id == "offline-communication")
-        // Brand names are the same in every interface language.
+        // A complete local name must select the guide even when the steps use another language.
+        let name = try #require(SearchTerms.bundled["offline-communication"]?[language.rawValue]?.exact?.first)
         let search = GuideSearch(app, library: library)
+        #expect(search.find(name).first?.id == "offline-communication", "\(language) \(name)")
         for (query, id) in [("Meshtastic", "radio-mesh"), ("Briar", "nearby-messengers"), ("Starlink", "satellite-communication"), ("AirDrop", "offline-file-transfer")] {
             #expect(search.find(query).first?.id == id, "\(language) \(query)")
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func offlineCommunicationChoicesAndRegionalSteps(_ language: AppLanguage) throws {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let start = try #require(library.destination("offline-communication"))
+        var place = OpenGuide(guide: Guide(start, language))
+        let choices = place.guide.steps[0].choices
+        let links = ["overloaded-networks", "local-network", "communication-privacy", "walkie-talkies", "satellite-communication"]
+        #expect(choices.compactMap(\.step) == [1, 2, 3, 4, 5])
+        for (choice, target) in zip(choices, links) {
+            let step = try #require(choice.step)
+            place.advance(to: step)
+            #expect(place.step == step && !place.canAdvance)
+            #expect(place.guide.steps[place.step].links.contains(target))
+            #expect(library.destination(target) != nil)
+            place.back()
+            #expect(place.step == 0 && !place.canGoBack)
+        }
+
+        let localSteps = ["amateur-radio": [1], "backup-communication": [2], "radio-mesh": [1],
+                          "satellite-communication": [1, 5], "walkie-talkies": [0]]
+        for (id, steps) in localSteps {
+            let document = try #require(library.destination(id))
+            let local = Guide(document, language, region: "GE")
+            let world = Guide(document, language, region: "001")
+            #expect(local.steps.indices.filter { local.steps[$0].isRegional } == steps, "\(id)")
+            #expect(!world.steps.contains { $0.isRegional })
+            for step in steps {
+                #expect(local.spokenStep(step) != world.spokenStep(step))
+            }
         }
     }
 
