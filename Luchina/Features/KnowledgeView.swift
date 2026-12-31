@@ -1164,10 +1164,14 @@ struct GuideView: View {
     @ViewBuilder private var references: some View {
         ForEach(guide.sources) { source in
             if source.publisher.isEmpty {
-                Link(app.text("Source · \(app.regionName(source.region)) (online)"), destination: source.url).frame(minHeight: 44)
+                Link(destination: source.url) {
+                    Text(app.text("Source · \(app.regionName(source.region)) (online)")).multilineTextAlignment(.leading)
+                }.frame(minHeight: 44)
                 Text(app.text("Checked on \(source.checked). Luchina summary · GPL-3.0-or-later."))
             } else {
-                Link("\(source.publisher) · \(source.title)", destination: source.url).frame(minHeight: 44)
+                Link(destination: source.url) {
+                    Text("\(source.publisher) · \(source.title)").multilineTextAlignment(.leading)
+                }.frame(minHeight: 44)
                 Text(app.text("\(app.regionName(source.region)) · Checked on \(source.checked)", table: "Guides"))
             }
         }
