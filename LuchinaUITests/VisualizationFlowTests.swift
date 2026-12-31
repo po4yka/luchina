@@ -115,10 +115,15 @@ import XCTest
             joints.flip()
             XCTAssertTrue(joints.shows("0"))
             XCTAssertEqual(play.label, "Replay")
+            // On a busy simulator the switch gesture can outlast the clip at normal speed.
+            let slow = app.descendants(matching: .any)["scene.slow"].firstMatch
+            XCTAssertTrue(slow.isHittable)
+            slow.tap()
             play.tap()
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
             joints.flip()
-            XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
+            XCTAssertTrue(joints.shows("1"), name)
+            XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3), "\(name): \(play.label)")
             app.navigationBars.buttons.element(boundBy: 0).tap()
         }
     }
