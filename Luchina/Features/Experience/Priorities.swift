@@ -93,7 +93,7 @@ extension Mode {
         switch self {
         case .blackout: OutageGroup.allCases.flatMap(\.ids)
         case .evacuating: ["evacuate-or-shelter", "leave-now", "cannot-evacuate", "evacuation", "family-separated", "meeting-point", "share-status"]
-        case .offline: ["no-communication", "overloaded-networks", "missed-check-in", "meeting-point", "share-status"]
+        case .offline: ["no-communication", "offline-communication", "overloaded-networks", "missed-check-in", "meeting-point", "share-status"]
         case .normal, .preparing: []
         }
     }

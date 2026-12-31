@@ -55,6 +55,18 @@ When the selected region is `GE`, the first step of `no-running-water`, `tap-wat
 
 Sources checked on 2026-12-29. The [national numbering plan](https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000500006PDFE.pdf#page=1) gives country code 995 and Tbilisi area code 32. Omit the [domestic prefix 0](https://comcom.ge/en/regulation/sixshiruli-da-numeraciis-resursi/numbering-resources/satelefono-kodebi) after +995. The area code identifies the phone line. It does not establish which company serves a home. This list covers only two suppliers. The register still lists Mtskhetis Tskali separately. The [GNERC annual report, page 70](https://gnerc.org/files/Annual%20Reports/Reports%20English/2020%20En.pdf#page=70) records its merger with Georgian Water and Power, so the app omits that entry.
 
+## Satellite functions
+
+[Satellite.json](../Luchina/Resources/Satellite.json) contains the countries in which Apple offers each function. Sources checked on 2026-12-31. `scripts/verify-regions.py` keeps a second copy of the lists, so a change needs a new review of the source.
+
+| Function | Countries and territories | Source and limits |
+| --- | --- | --- |
+| Emergency SOS | AD, AT, AU, BE, CA, CH, DE, ES, FR, GB, IE, IS, IT, JP, LU, MX, NL, NO, NZ, PT, US, and the territories BL, GP, IM, MF, MQ, PM, PR and VI | [Apple, 2026-10-05](https://support.apple.com/en-us/101573). Visitors can use it. |
+| Messages | CA, JP, MX, US | [Apple, 2026-05-15](https://support.apple.com/en-us/120930). The page does not name territories or visitors. |
+| Roadside assistance | AU, GB, PR, US | [Apple, 2025-11-04](https://support.apple.com/en-us/105098). Visitors can use it. The provider sets the price and the area. |
+
+The [general page](https://support.apple.com/en-us/105097) of 2026-09-29 gives the model limit, the countries of purchase without the functions, the free period of two years, the view of the sky, the limit of 62° latitude and the demo. The Messages page does not name Kyrgyzstan as a country of purchase without the functions. The other three pages name it, so the app does too.
+
 ## Helplines
 
 A guide shows the helplines of the selected region that name this guide. The lines come after the emergency numbers in a separate section. They are never emergency contacts, and the emergency call menu does not contain them. If other regions have a line for the guide and the selected region has none, the app says so. It shows the hours and the languages only if a source gives them. A line that is not open 24 hours must have hours. Sources checked on 2026-12-27.

@@ -59,6 +59,32 @@ final class SearchFlowTests: XCTestCase {
         XCTFail("Could not reach \(id)")
     }
 
+    func testOfflineCommunicationFromUrgentAccess() {
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            search("offline communication")
+            tap(any("guide.offline-communication"))
+            XCTAssertTrue(any("guide.instruction").appears(), locale)
+            tap(any("guide.choices"))
+            XCTAssertTrue(app.reach(any("guide.choice.2")), locale)
+            capture("Communication choices " + locale)
+            if locale == "ru-GE" || locale == "en-001" {
+                tap(any("guide.choice.5"))
+                tap(any("guide.link.walkie-talkies"))
+                let instruction = any("guide.instruction")
+                XCTAssertTrue(instruction.appears(), locale)
+                XCTAssertTrue(instruction.label.contains("446"), instruction.label)
+                XCTAssertEqual(instruction.label.contains("В Грузии"), locale == "ru-GE")
+                capture("Walkie-talkies " + locale)
+                app.navigationBars.buttons.firstMatch.tap()
+                tap(any("guide.previous"))
+                XCTAssertTrue(any("guide.choices").appears(), locale)
+            }
+            app.terminate()
+        }
+    }
+
     func testWaterTopicInAllInterfaceLanguages() {
         let languages = [
             ("en-US", "Water and ice safety"),

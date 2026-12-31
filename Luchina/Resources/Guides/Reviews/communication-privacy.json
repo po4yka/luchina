@@ -1,0 +1,102 @@
+{
+  "content": "42c1538d9fccc051",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "eb7a971bb7393434",
+      "findings": [
+        {
+          "text": "The ban on addresses and on transmission from a place could stop a call for rescue.",
+          "resolution": "Steps 2 and 6 put the call for rescue first."
+        },
+        {
+          "text": "Phones and mesh devices transmit without an action by the user.",
+          "resolution": "Added to step 5."
+        },
+        {
+          "text": "The amateur mode does not encrypt, and location can stay on in another channel.",
+          "resolution": "Both added to step 4."
+        },
+        {
+          "text": "Signal needs the internet.",
+          "resolution": "Added to step 3."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "eb7a971bb7393434",
+      "findings": [
+        {
+          "text": "The advice could stop a call for rescue.",
+          "resolution": "Corrected in steps 2 and 6."
+        },
+        {
+          "text": "A phone that is on contacts cell towers.",
+          "resolution": "Added to step 5."
+        },
+        {
+          "text": "New keys do not protect old messages.",
+          "resolution": "Added to step 7."
+        },
+        {
+          "text": "Repeated transmission from one place was missing.",
+          "resolution": "Added to step 6 for messages that are not a call for rescue."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "dc35f0bdb1437f63",
+      "findings": [
+        {
+          "text": "The caller and the emergency can be in different places.",
+          "resolution": "Step 2 asks where the emergency is."
+        },
+        {
+          "text": "The limits on transmission could stop a repeated call for rescue.",
+          "resolution": "Step 6 separates a call for rescue from other messages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "dc35f0bdb1437f63",
+      "findings": [
+        {
+          "text": "After a call for rescue, the reader moved without telling the rescuers.",
+          "resolution": "Step 6 now excludes a call for rescue from this advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "42c1538d9fccc051",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "42c1538d9fccc051",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

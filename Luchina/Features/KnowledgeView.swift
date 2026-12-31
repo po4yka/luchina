@@ -194,7 +194,7 @@ struct Guide: Identifiable {
         case ("chemical-indoors", 0): ["chemical-exposure", "gas-smell"]
         case ("missing-relative", 0): ["missing-child", "missing-vulnerable-adult"]
         case ("missed-check-in", 0): ["missing-child", "missing-vulnerable-adult", "missing-relative"]
-        case ("no-communication", 0): ["overloaded-networks", "phone-unavailable", "meeting-point"]
+        case ("no-communication", 0): ["offline-communication", "overloaded-networks", "phone-unavailable", "meeting-point"]
         case ("leave-now", 0): ["cannot-evacuate", "evacuation-no-car", "evacuation-by-car"]
         default: []
         }
