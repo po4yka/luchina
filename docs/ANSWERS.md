@@ -6,8 +6,8 @@ A question gives the best passages of the visible guides and the installed books
 
 The screen "Ask a question" is in the tab Guides. It shows the parts in this order:
 
-1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. Below them are up to two other guides for danger and a button to all urgent guides. In a region without a verified number, the app says so. This part appears before the search in the books starts. The app writes no text here.
-2. If the text is not urgent, the line "In danger now?" with up to two guides for danger and a button to all urgent guides. The app can miss an emergency, so each question shows this line. It also appears before the search in the books starts.
+1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. The safety notice follows the call and the guide. It appears once, before the other urgent guides and the button to all urgent guides. In a region without a verified number, the app says so. This part appears before the search in the books starts. The app writes no text here.
+2. If the text is not urgent, the line "In danger now?" with up to two guides for danger and a button to all urgent guides. The app can miss an emergency, so each question shows this line. It also appears before the search in the books starts. For a health or safety question that is not urgent, the safety notice stays with the passages.
 3. If a passage has sufficient evidence, or the first passage is from a guide about the subject of the question, the best passages. A guide is before a book.
 4. If no passage has sufficient evidence, the text "No answer found", up to three links to near guides, and the nearest passages. The heading of the links says only that these guides may be near the question. A link is not an answer.
 
