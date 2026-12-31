@@ -89,6 +89,9 @@ struct MapScreen: View {
             .onChange(of: isOpen, initial: true) {
                 if !isOpen { model.forgetPrivateRoute() }
             }
+            .onChange(of: MapPin.visible(in: session).isEmpty, initial: true) { _, isEmpty in
+                if !isEmpty { model.showPrivatePins() }
+            }
             .onChange(of: model.opening, initial: true) { _, opening in
                 switch opening {
                 case nil: return

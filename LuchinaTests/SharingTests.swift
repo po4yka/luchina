@@ -2,6 +2,7 @@ import CryptoKit
 import Foundation
 @testable import Luchina
 import Network
+import Synchronization
 import Testing
 
 private func bytes(_ count: Int, _ seed: UInt8 = 1) -> Data { Data((0 ..< count).map { UInt8(truncatingIfNeeded: $0 &* 31 &+ $0 >> 8) &+ seed }) }
@@ -273,6 +274,27 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         }
         #expect(list == ["x"])
         readers.forEach { $0.close() }
+        await server.stop()
+    }
+
+    @Test func `silent connections do not keep a reader out`() async throws {
+        let counts = Mutex<[Int]>([])
+        let server = ShareServer(source: try ShareSource(list: ["x"], files: [:]), access: .everyone) { event in
+            if case let .connections(count) = event { counts.withLock { $0.append(count) } }
+        }
+        await server.start([.books], name: UUID().uuidString)
+        let end = ContinuousClock.now + .seconds(10)
+        while await server.port?.rawValue ?? 0 == 0, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(20)) }
+        let port = try #require(await server.port)
+        var silent: [ShareClient] = []
+        for _ in 0 ..< ShareServer.silentLimit + 2 { silent.append(try await client(port)) }
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(counts.withLock { $0.isEmpty })
+        let reader = try await client(port)
+        #expect(try await reader.list([String].self) == ["x"])
+        #expect(counts.withLock { $0 } == [1])
+        silent.forEach { $0.close() }
+        reader.close()
         await server.stop()
     }
 

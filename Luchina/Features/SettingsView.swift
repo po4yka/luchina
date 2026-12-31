@@ -243,7 +243,11 @@ private struct LicensesView: View {
     @State private var blocks: [String] = []
 
     var body: some View {
-        List(blocks.indices, id: \.self) { Text(verbatim: blocks[$0]).font(.footnote).textSelection(.enabled) }
+        List {
+            // The license of the app is the first block. It gives each user the right to the source code.
+            if let source = URL(string: "https://github.com/po4yka/luchina") { Link(destination: source) { Text(verbatim: "github.com/po4yka/luchina") }.frame(minHeight: 44) }
+            ForEach(blocks.indices, id: \.self) { Text(verbatim: blocks[$0]).font(.footnote).textSelection(.enabled) }
+        }
             .navigationBarTitleDisplayMode(.inline)
             .task {
                 // `collect-licenses.py` writes the first file. A Swift library has its own file.

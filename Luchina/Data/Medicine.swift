@@ -69,7 +69,7 @@ struct LabelPhoto: Identifiable, Codable, Hashable {
         let fields = try decoder.container(keyedBy: CodingKeys.self)
         id = try fields.decode(UUID.self, forKey: .id)
         jpeg = try fields.decode(Data.self, forKey: .jpeg)
-        guard LabelRecognition.validImage(jpeg) else { throw VaultError.corrupted }
+        guard LabelRecognition.validImage(jpeg, isStored: true) else { throw VaultError.corrupted }
     }
 
     var valid: Bool { !jpeg.isEmpty && jpeg.count <= Self.limit }

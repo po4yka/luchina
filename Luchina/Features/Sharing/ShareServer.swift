@@ -16,6 +16,8 @@ actor ShareServer {
 
     /// Four public readers are enough for a home. More connections cannot slow down this iPhone.
     static let connectionLimit = 4
+    /// A stranger can open connections and say nothing. The oldest one closes, so that they do not keep a trusted iPhone out.
+    static let silentLimit = 8
 
     private let source: ShareSource
     private let access: ShareAccess
@@ -23,6 +25,8 @@ actor ShareServer {
     private let report: @Sendable (Event) -> Void
     private var listeners: [NWListener] = []
     private var channels: [ObjectIdentifier: (channel: ShareChannel, task: Task<Void, Never>)] = [:]
+    /// The connections without a readable request, oldest first. A copied first message of the encryption proves nothing.
+    private var silent: [ObjectIdentifier] = []
     private var running = true
     private var problems: [Bool] = []
 
@@ -73,37 +77,57 @@ actor ShareServer {
             item.task.cancel()
         }
         channels = [:]
+        silent = []
     }
 
     private func accept(_ connection: NWConnection) {
-        guard running, channels.count < Self.connectionLimit else { return connection.cancel() }
+        guard running else { return connection.cancel() }
+        if silent.count >= Self.silentLimit, let oldest = channels.removeValue(forKey: silent.removeFirst()) {
+            oldest.channel.close()
+            oldest.task.cancel()
+        }
         let channel = ShareChannel(connection)
         let id = ObjectIdentifier(channel)
         let task = Task { [source, access, idle, report] in
-            try? await Self.serve(channel, source, access, idle, report)
+            try? await Self.serve(channel, source, access, idle, report) { await self.admit(id) }
             channel.close()
             self.close(id)
         }
         channels[id] = (channel, task)
-        report(.connections(channels.count))
+        silent.append(id)
+    }
+
+    private var readers: Int { channels.count - silent.count }
+
+    /// The first request of a connection takes one of the places.
+    private func admit(_ id: ObjectIdentifier) -> Bool {
+        guard let index = silent.firstIndex(of: id), readers < Self.connectionLimit else { return false }
+        silent.remove(at: index)
+        report(.connections(readers))
+        return true
     }
 
     private func close(_ id: ObjectIdentifier) {
         guard channels.removeValue(forKey: id) != nil else { return }
-        report(.connections(channels.count))
+        if let index = silent.firstIndex(of: id) { silent.remove(at: index) } else { report(.connections(readers)) }
     }
 
     @concurrent private static func serve(_ channel: ShareChannel, _ source: ShareSource, _ access: ShareAccess, _ idle: Duration,
-                                          _ report: @Sendable (Event) -> Void) async throws {
+                                          _ report: @Sendable (Event) -> Void, _ admit: @Sendable () async -> Bool) async throws {
         try await channel.open()
         guard channel.isLocal else { return }
         let pipe = try await channel.limited(.seconds(15)) { try await SharePipe.answer(channel, access) }
         var open: (url: URL, handle: FileHandle)?
         defer { try? open?.handle.close() }
+        var isAdmitted = false
         while !Task.isCancelled {
-            let bytes = try await channel.limited(idle) { try await pipe.receive(limit: ShareRequest.sizeLimit) }
+            let bytes = try await channel.limited(isAdmitted ? idle : min(idle, .seconds(15))) { try await pipe.receive(limit: ShareRequest.sizeLimit) }
             // An unknown request ends the connection.
             guard bytes.count <= ShareRequest.sizeLimit, let request = try? JSONDecoder().decode(ShareRequest.self, from: bytes) else { return try await refuse(pipe) }
+            if !isAdmitted {
+                guard await admit() else { return }
+                isAdmitted = true
+            }
             switch request {
             case .list:
                 try await channel.limited(idle) { try await pipe.send(Data([ShareReply.list]) + source.list) }

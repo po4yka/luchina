@@ -185,7 +185,8 @@ extension Household {
             groups = other.groups
             windows = other.windows.map { window in
                 var window = window
-                window.agreed = known[window.id]?.agreed ?? date
+                // A new schedule starts now, as in the editor. Its earlier times are not missed contacts.
+                window.agreed = known[window.id].flatMap { window.hasSameSchedule(as: $0) ? $0.agreed : nil } ?? date
                 window.joined = known[window.id]?.joined ?? [:]
                 window.missed = known[window.id]?.missed ?? [:]
                 return window
