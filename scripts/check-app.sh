@@ -29,7 +29,10 @@ if [[ "$phase" != build ]]; then
     safety=(SearchFlowTests/testDigitalBrowserWithLargeText SearchFlowTests/testFirstAidInAllLanguages
         SearchFlowTests/testPersonalSafetyRoutes)
     maps=(MapFlowTests ConnectivityFlowTests DiscreetFlowTests)
-    plan=(InventoryFlowTests FamilyFlowTests ExchangeFlowTests RecoveryFlowTests)
+    plan=(InventoryFlowTests ExchangeFlowTests RecoveryFlowTests)
+    home=(FamilyFlowTests HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
+    tools=(WaterFlowTests WaterCollectionFlowTests ContainerFlowTests SupplyFlowTests
+        NoticeFlowTests QuakeFlowTests DepartureFlowTests)
     scenes=(VisualizationFlowTests ExperienceFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
@@ -43,10 +46,13 @@ if [[ "$phase" != build ]]; then
             "${topics[@]/#/-skip-testing:LuchinaUITests/}" "${safety[@]/#/-skip-testing:LuchinaUITests/}") ;;
         maps) tests=("${maps[@]/#/-only-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
+        home) tests=("${home[@]/#/-only-testing:LuchinaUITests/}") ;;
+        tools) tests=("${tools[@]/#/-only-testing:LuchinaUITests/}") ;;
         scenes) tests=("${scenes[@]/#/-only-testing:LuchinaUITests/}") ;;
         flows) tests=(-only-testing:LuchinaUITests
             -skip-testing:LuchinaUITests/AccessTests -skip-testing:LuchinaUITests/SearchFlowTests
             "${maps[@]/#/-skip-testing:LuchinaUITests/}"
+            "${home[@]/#/-skip-testing:LuchinaUITests/}" "${tools[@]/#/-skip-testing:LuchinaUITests/}"
             "${plan[@]/#/-skip-testing:LuchinaUITests/}" "${scenes[@]/#/-skip-testing:LuchinaUITests/}") ;;
         *) echo "Unknown TEST_PART: $TEST_PART" >&2; exit 64 ;;
     esac

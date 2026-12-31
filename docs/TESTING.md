@@ -18,7 +18,9 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `safety` | Digital safety, first aid and personal safety in each interface language | The same |
 | `search` | All other `SearchFlowTests` | The same |
 | `maps` | `MapFlowTests`, `ConnectivityFlowTests` and `DiscreetFlowTests` | The same |
-| `plan` | The interface tests of supplies, family, exchange and recovery | The same |
+| `plan` | Inventory, exchange and recovery | The same |
+| `home` | Family, home plan, checklists and belongings | The same |
+| `tools` | Water, water collection, containers, supply tools, notices, earthquakes and departure | The same |
 | `scenes` | `VisualizationFlowTests` and `ExperienceFlowTests` | The same |
 | `flows` | All other interface test classes, including `PackageFlowTests` | The same |
 
