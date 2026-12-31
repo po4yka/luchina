@@ -103,7 +103,7 @@ struct PaperView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $preview) {
-            PaperPreview(data: PaperPlan(plan: plan, selection: selection, format: format, app: app).pdf())
+            PaperPreview(data: PaperPlan(plan: plan, selection: selection, format: format, app: app).pdf(), title: app.text("Family plan"))
         }
     }
 
@@ -117,9 +117,11 @@ struct PaperView: View {
     }
 }
 
-private struct PaperPreview: View {
+struct PaperPreview: View {
     @Environment(\.appLocale) private var app
     @State var data: Data
+    /// The name in the share sheet.
+    let title: String
     @State private var failed = false
 
     var body: some View {
@@ -133,7 +135,7 @@ private struct PaperPreview: View {
                     Button(app.text("Print", table: "Family"), systemImage: "printer") { printPaper() }
                         .accessibilityIdentifier("paper.print")
                     Spacer()
-                    ShareLink(item: PaperFile(data: data), preview: SharePreview(app.text("Family plan"))) {
+                    ShareLink(item: PaperFile(data: data), preview: SharePreview(title)) {
                         Label(app.text("Share", table: "Family"), systemImage: "square.and.arrow.up")
                     }.accessibilityIdentifier("paper.share")
                 }

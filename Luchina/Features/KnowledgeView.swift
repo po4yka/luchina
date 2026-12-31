@@ -826,6 +826,9 @@ struct GuideView: View {
     @State private var reader = GuideReader()
     @State private var rhythm = Rhythm()
     @State private var asksToRead = false
+    @State private var showsHomePlan = false
+    @State private var showsQuakeCheck = false
+    @Environment(\.inUrgentGuides) private var inUrgentGuides
     @AccessibilityFocusState private var reading: Bool
     @AccessibilityFocusState private var focusedChoice: Int?
     private var guide: Guide { place.guide }
@@ -911,6 +914,8 @@ struct GuideView: View {
         .id(place.position)
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn || place.selecting ? guide.title : app.text("Step \(position) of \(count)"))
+        .fullScreenCover(isPresented: $showsHomePlan) { SearchCover(target: .record(.home)) }
+        .fullScreenCover(isPresented: $showsQuakeCheck) { SearchCover(target: .record(.quake)) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { if guide.showsEmergencyCall(at: step) { CallItem() } } }
         .onChange(of: place.position) {
@@ -1073,10 +1078,20 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.waterStocks")
                 }
-                // These steps are about the furniture. The urgent guides must not open the plan.
-                if guide.id == "earthquake-prepare", (3 ... 5).contains(step), let session, !session.urgent, !session.hidden {
-                    NavigationLink { QuakeRoomsView() } label: {
-                        Label(app.text("Check my rooms", table: "Quake"), systemImage: "checklist").fixedSize(horizontal: false, vertical: true)
+                // The link asks for the identity if the plan is locked. The urgent guides must not open the plan.
+                if guide.id == "home-fire-plan", step == 0, !inUrgentGuides, let session, !session.urgent, !session.hidden {
+                    // The public tab has no cover, so private screens must not open in its stack.
+                    Button { showsHomePlan = true } label: {
+                        Label(app.text("Home plan", table: "Home"), systemImage: "square.split.bottomrightquarter")
+                            .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("guide.homePlan")
+                }
+                // These steps are about the furniture. The check follows the same rules as the home plan.
+                if guide.id == "earthquake-prepare", (3 ... 5).contains(step), !inUrgentGuides, let session, !session.urgent, !session.hidden {
+                    Button { showsQuakeCheck = true } label: {
+                        Label(app.text("Check my rooms", table: "Quake"), systemImage: "checklist")
+                            .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("guide.quakeCheck")
                 }

@@ -125,6 +125,20 @@ final class QuakeFlowTests: XCTestCase {
         }
     }
 
+    func testTheRoomOpensItsCheck() {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", "en-GE", "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-sampleRooms"]
+        app.launch()
+        app.openTab(1)
+        tap(app.buttons["private.unlock"])
+        tap(app.buttons["family.home"])
+        tap(app.buttons["home.room"].firstMatch)
+        tap(app.buttons["room.quake"])
+        XCTAssertTrue(any("quake.limit").appears(timeout: 8))
+        XCTAssertTrue(any("quake.item.tall").exists)
+        capture("Quake from the room")
+    }
+
     func testTheGuideOpensTheCheck() {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", "en-GE", "-AppleLanguages", "(en)", "-isolatedInventoryTests"]

@@ -112,7 +112,7 @@ struct QuakeRoomsView: View {
                         row(room.id, room.name, room.check, nil)
                             .swipeRemoval { failed = !session.update { $0.quakeRooms?.removeAll { $0.id == room.id } } }
                     }
-                    if RoomScanner.isSupported {
+                    if RoomScanner.isSupported, (plan.rooms ?? []).count < ScannedRoom.countLimit {
                         Button(app.text("Scan a room", table: "Quake"), systemImage: "camera.viewfinder") { scanning = true }
                             .accessibilityIdentifier("quake.scan")
                     }
@@ -130,11 +130,15 @@ struct QuakeRoomsView: View {
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .sheet(isPresented: $adding) { QuakeRoomEditor() }
             .fullScreenCover(isPresented: $scanning) {
-                RoomScanner { rooms in session.update { plan in rooms.forEach { plan.saveRoom($0) } } }
+                RoomScanner(limit: ScannedRoom.countLimit - (plan.rooms ?? []).count) { rooms in
+                    session.update { plan in
+                        for room in rooms { plan.saveRoom(room) }
+                        plan.updateHome { _ in }
+                    }
+                }
             }
             .saveFailureAlert($failed)
         }
-        // The guides tab has no cover, and the guide opens this screen.
         .overlay { if session.hidden { PrivacyCover() } }
     }
 

@@ -124,6 +124,20 @@ struct QuakePlanTests {
         #expect(try JSONDecoder().decode(PlanSnapshot.self, from: Data(text.utf8)).plan == plan)
     }
 
+    @Test @MainActor func `an open room editor does not erase the marks`() throws {
+        var plan = Household()
+        let room = try #require(ScannedRoom.samples.first)
+        plan.saveRoom(room)
+        var draft = RoomEditor.Draft(room, in: plan)
+        draft.room.name = "Den"
+        var check = QuakeCheck()
+        check.set(.done, for: QuakeTopic.walls.rawValue, room: room)
+        plan.rooms?[0].quake = check
+        draft.save(in: &plan)
+        #expect(plan.room(room.id)?.name == "Den")
+        #expect(plan.room(room.id)?.quake == check)
+    }
+
     @Test func `the plan refuses a damaged check`() {
         var plan = Household()
         plan.quakeRooms = [QuakeRoom(name: " ")]

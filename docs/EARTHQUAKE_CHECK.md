@@ -2,7 +2,7 @@
 
 The check gives a list of things to look at and fix in one room before an earthquake. It is a list for inspection. It gives no score and no result for the room. The screen says that the list does not show that a room, a place in it or the building is safe.
 
-Open it from "Get ready", from the steps about furniture in the guide "Prepare for an earthquake", or from a room in the home plan. The guide itself stays public. The rooms are in the encrypted plan, so the check asks the user to unlock it. The urgent guides do not have the link.
+Open it from "Get ready", from the steps about furniture in the guide "Prepare for an earthquake", or from the editor of a saved room in the home plan. The guide itself stays public. The rooms are in the encrypted plan, so the check asks the user to unlock it. The urgent guides do not have the link.
 
 ## Two ways to fill the list
 
