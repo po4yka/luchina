@@ -16,11 +16,12 @@ final class LiveTimer {
 
     init(_ kind: LiveTimerAttributes.Kind) { self.kind = kind }
 
-    private var activities: [Activity<LiveTimerAttributes>] {
+    // `Activity` is not `Sendable`. A value from a `nonisolated` property can go to its asynchronous functions.
+    private nonisolated var activities: [Activity<LiveTimerAttributes>] {
         Activity<LiveTimerAttributes>.activities.filter { $0.attributes.kind == kind }
     }
 
-    private var running: Activity<LiveTimerAttributes>? {
+    private nonisolated var running: Activity<LiveTimerAttributes>? {
         activities.first { [.active, .stale, .pending].contains($0.activityState) }
     }
 
@@ -70,7 +71,7 @@ final class LiveTimer {
         }
     }
 
-    private func endAll() async {
+    private nonisolated func endAll() async {
         for activity in activities { await activity.end(nil, dismissalPolicy: .immediate) }
     }
 
