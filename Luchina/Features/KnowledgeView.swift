@@ -787,6 +787,8 @@ extension GuideDocument.Link {
 extension Notification.Name {
     /// Closes each screen above the start screen. A discreet guide can be open in the tabs, in a sheet, in a tool or in the setup.
     static let quickClose = Notification.Name("luchina.quickClose")
+    /// Closes only the urgent guides, for example before a function that the system asked for.
+    static let closeUrgentGuides = Notification.Name("luchina.closeUrgentGuides")
 
     static func closeDiscreetScreens() {
         // An animation would show the guide for a moment longer.

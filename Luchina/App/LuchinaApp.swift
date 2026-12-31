@@ -100,8 +100,8 @@ struct RootView: View {
                 identifier = $0.identifier
             }
             .modifier(SystemRequests(prepare: { _ in
-                // The urgent guides of the setup can be open.
-                NotificationCenter.default.post(name: .quickClose, object: nil)
+                // The urgent guides of the setup can be open. A quick close would also cancel this request.
+                NotificationCenter.default.post(name: .closeUrgentGuides, object: nil)
                 return nil
             }))
             // The setup can show a discreet guide.
