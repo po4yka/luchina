@@ -101,6 +101,7 @@ final class AnswerFinder {
     private nonisolated static let bookLimit = 3
     /// For one book. It limits the work for a hostile page, because nothing can stop the ranking.
     private nonisolated static let passageLimit = 2000
+    private nonisolated static let meaningTime: Duration = .seconds(1)
 
     private(set) var result: Result?
     private(set) var isSearching = false
@@ -110,14 +111,17 @@ final class AnswerFinder {
     init(timeout: Duration = .seconds(10)) { self.timeout = timeout }
 
     /// A new question replaces an earlier one.
-    func ask(_ text: String, app: AppLocale, library: GuideLibrary = .bundled, packages: [InstalledPackage]) async {
+    func ask(_ text: String, app: AppLocale, library: GuideLibrary = .bundled, packages: [InstalledPackage], meaning: (@Sendable (String) async -> [GuideMeaning])? = nil) async {
         let question = String(text.trimmed.prefix(BookReader.queryLimit))
         number += 1
         let number = number
         (result, isSearching) = (nil, !question.isEmpty)
         guard !question.isEmpty else { return }
+        // The model is an addition. A slow start of the model must not delay the call and the urgent guides.
+        let values = if let meaning { await Self.limited(Self.meaningTime) { await meaning(question) }.value ?? [] } else { [GuideMeaning]() }
+        guard number == self.number else { return }
         let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, GuideSearch.Near?, [String]?) in
-            let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
+            let search = GuideSearch(app, library: library, meaning: values), subjects = SubjectCheck(app, meaning: values)
             let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             // A pet name alone does not indicate an emergency. A question about camp rules
             // can match the text of a veterinary guide before it matches the book.
