@@ -119,9 +119,11 @@ final class Translator {
         let number = number
         output = .working
         // The words for urgent subjects exist only in the languages of the interface.
-        let languages = [AppLanguage(rawValue: source), app.language].compactMap(\.self)
         let isUrgent = await Task.detached(priority: .userInitiated) {
-            languages.contains { SubjectCheck(AppLocale(language: $0, region: app.region)).namesDanger(full) }
+            // Build the guide index only once when the two languages are the same.
+            if let language = AppLanguage(rawValue: source), language != app.language,
+               SubjectCheck(AppLocale(language: language, region: app.region)).namesDanger(full) { return true }
+            return SubjectCheck(app).namesDanger(full)
         }.value
         guard number == self.number else { return }
         guard !isUrgent else { output = .urgent; return }
