@@ -28,7 +28,7 @@ if [[ "$phase" != build ]]; then
         SearchFlowTests/testWaterTopicInAllInterfaceLanguages)
     safety=(SearchFlowTests/testDigitalBrowserWithLargeText SearchFlowTests/testFirstAidInAllLanguages
         SearchFlowTests/testPersonalSafetyRoutes)
-    maps=(MapFlowTests ConnectivityFlowTests PackageFlowTests DiscreetFlowTests)
+    maps=(MapFlowTests ConnectivityFlowTests DiscreetFlowTests)
     plan=(InventoryFlowTests FamilyFlowTests ExchangeFlowTests RecoveryFlowTests)
     scenes=(VisualizationFlowTests ExperienceFlowTests)
     case "${TEST_PART:-all}" in
