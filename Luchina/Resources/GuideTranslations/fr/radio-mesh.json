@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Installer un réseau radio maillé LoRa",
+    "/scope": "De petites radios qui transmettent de courts textes sans Internet ni réseau mobile.",
+    "/terms": "Meshtastic LoRa nœud réseau maillé radio texte hors réseau relais clé de canal longue portée",
+    "/steps/0/text": "Pour cette installation, chaque personne a besoin d’une petite radio LoRa compatible avec Meshtastic et équipée du Bluetooth. Un téléphone s’y connecte par Bluetooth. Les radios relaient les courts textes les unes des autres sans réseau mobile. Elles ne transmettent ni appels, ni photos, ni pages web. Une seule radio ne vous relie à personne.",
+    "/steps/1/text": "Vérifiez la fréquence, la puissance et le temps d’émission autorisés avant d’acheter ou d’allumer une radio. Un appareil prévu pour une autre région peut utiliser une bande interdite là où vous vivez. N’envoyez rien avant d’avoir défini votre région dans l’application. L’étape suivante donne l’ordre à suivre. N’utilisez pas le mode radioamateur pour un réseau privé : il envoie les messages sans chiffrement et exige une licence.",
+    "/steps/1/regional/GE/text": "En Géorgie, avant d’acheter ou d’allumer une radio, vérifiez dans le plan national des fréquences la bande, la puissance et le temps d’émission autorisés. Meshtastic a plusieurs réglages européens. Vérifiez ces limites pour votre modèle et les réglages exacts que vous comptez utiliser. En cas de doute, interrogez la Commission des communications avant d’émettre. Suivez l’étape suivante pour définir la région. N’utilisez pas le mode radioamateur pour un réseau privé. Il exige une licence et envoie les messages sans chiffrement.",
+    "/steps/2/text": "Fixez l’antenne avant d’allumer la radio. Sans elle, la radio peut être endommagée. Certains appareils ont été vendus avec des clés identiques. Pour un appareil neuf, installez le micrologiciel actuel depuis le site officiel, faites une réinitialisation complète (elle efface les réglages et les clés), désactivez le partage de position sur chaque canal, et seulement ensuite définissez la région autorisée et créez de nouvelles clés.",
+    "/steps/3/text": "Créez votre propre canal avec une nouvelle clé et partagez-la en personne. Tout le monde peut lire le canal par défaut. Utilisez le même préréglage radio et le même emplacement de fréquence sur chaque appareil. Si l’emplacement est automatique, utilisez aussi le même nom de canal principal. Désactivez le partage de position sur chaque canal, sinon d’autres personnes à portée peuvent voir où vous êtes. N’envoyez pas votre canal sur Internet par MQTT. Vérifiez de nouveau la région après avoir choisi le préréglage. Elle peut changer automatiquement.",
+    "/steps/4/text": "Gardez le rôle habituel de l’appareil, appelé CLIENT. Placez une radio plus haut, par exemple à une fenêtre d’un étage élevé, et testez la liaison entre vos propres adresses. Les murs, les collines et la distance comptent plus que ce qui est écrit sur la boîte. Ne travaillez pas sur un toit ni près de lignes électriques.",
+    "/steps/5/text": "Envoyez des messages courts. Un relais vous dit seulement qu’une radio proche a entendu le message. Un indicateur de remise peut être trompeur et ne vous dit jamais que la personne l’a lu. Demandez à la personne de répondre aux messages importants. Un nom dans un message de canal ne prouve pas qui l’a envoyé. Convenez d’heures de contact.",
+    "/steps/6/text": "Même avec une clé privée, d’autres personnes peuvent voir que votre radio émet et quelles radios échangent des paquets. Si une radio est perdue ou volée, changez la clé du canal sur toutes les autres. N’utilisez pas un réseau maillé pour vous cacher d’une personne qui pourrait chercher le signal."
+  },
+  "phrases": [
+    "comment installer meshtastic pour la famille",
+    "quelle région lora je dois choisir",
+    "on m’a volé mon nœud meshtastic qu’est-ce que je dois changer",
+    "comment faire un canal meshtastic privé",
+    "est-ce que le réseau lora marche sans réseau mobile",
+    "où placer un nœud lora"
+  ]
+}

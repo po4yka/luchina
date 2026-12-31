@@ -1,0 +1,37 @@
+# Guide translations
+
+The guide files hold the English and Russian text. The text of the other seven interface languages is in `Luchina/Resources/GuideTranslations/<language>/`. One folder holds one language, so a translation does not change a guide file, its content code or its review.
+
+The [translation tool](../scripts/guide-translations.py) shows the text to translate and checks the result:
+
+- `python3 scripts/guide-translations.py list` shows the IDs.
+- `python3 scripts/guide-translations.py source burns` shows the English text, the Russian text, the search phrases and the source code of a guide.
+- `python3 scripts/guide-translations.py check de burns` checks one file. Without an ID, it also finds missing files.
+
+## File format
+
+The file `<id>.json` has three fields:
+
+| Field | Content |
+| --- | --- |
+| `source` | The source code from the tool. It changes when the English text changes. Then translate the text again. |
+| `text` | One translation for each path from the tool. |
+| `phrases` | Search phrases in the order of the English phrases. Write what a person in that situation would type. |
+
+`app.regions` holds the emergency instructions from [Regions.json](../Luchina/Resources/Regions.json). `app.shelter` holds the cards from [ShelterGuide.swift](../Luchina/Features/Tools/ShelterGuide.swift).
+
+## Rules
+
+1. Translate from English. Use the Russian text to resolve an ambiguity. Keep the order of actions, limits, negations and conditions. Do not add or remove advice.
+2. Keep each value name, such as `{cooling}`, without changes. Do not write a digit in a guide. Text and speech must have the same values in the same order.
+3. To name a card, use its exact translated title in the quotation marks of the language: „ “ for German and Georgian, „ ” for Polish and « » without inner spaces for the other languages.
+4. Use the words that emergency services in countries with that language use. Address the reader in the same form as the interface.
+5. Check every translation of an `immediate` guide, `app.regions` and `app.shelter` with models from two vendors. Record the models, the dates, the findings and the resolutions in `docs/guide-translations/<language>.md`. A model check is not a professional or human review.
+
+## In the app
+
+[GuideTranslations.swift](../Luchina/App/GuideTranslations.swift) reads one language when a screen needs it. A translation applies only to a bundled guide. An update package can bring a different edition, so the app shows and reads that guide in English.
+
+Search uses the translated titles, terms and steps. A complete search phrase selects its guide. The [index for answers](ANSWERS.md) and its danger limits stay in English and Russian, because no test set confirms the limits for the other languages.
+
+If you change a guide, translate its changed text in all seven languages in the same pull request. The script test in CI fails until the source codes agree.

@@ -60,21 +60,25 @@ enum ShelterSource: CaseIterable {
     }
 }
 
-/// Guide text exists only in the guide languages. Complete the content review in docs/SPECIFICATION.md before you change it.
+/// The translations are in the file `GuideTranslation.shelter`, in the order of `all`. Complete the content review in docs/SPECIFICATION.md before you change it.
 struct ShelterGuide {
     let english: String
     let russian: String
     let sources: [ShelterSource]
 
     func text(_ app: AppLocale) -> String {
-        app.guides.language == .russian ? russian : english
+        let language = app.guides.language
+        if language == .russian { return russian }
+        guard let index = Self.all.firstIndex(where: { $0.english == english }) else { return english }
+        return GuideTranslation.all(language.rawValue)[GuideTranslation.shelter]?.text["/\(index)"] ?? english
     }
+
+    static let all = ShelterPeriod.allCases.map(period) + steps
 
     /// Identifies the card, its sources, the period limits and the interface text in each language.
     /// A review applies only to this content.
     static let digest: String = {
-        let guides = ShelterPeriod.allCases.map(period) + steps
-        let text = guides.flatMap { [$0.english, $0.russian] + $0.sources.map(\.name) } +
+        let text = all.flatMap { [$0.english, $0.russian] + $0.sources.map(\.name) } +
             ShelterSource.allCases.flatMap { [$0.name, $0.country, $0.date ?? "", $0.url?.absoluteString ?? ""] } +
             ShelterPeriod.allCases.map { String($0.end ?? 0) } +
             AppLanguage.allCases.flatMap(interface)

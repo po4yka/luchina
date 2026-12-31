@@ -32,7 +32,7 @@ struct GuideDocument: Decodable {
         let guide: String
         let step: Int
         let content: String
-        let label: [String: String]
+        let label: GuideText
     }
 
     struct Step: Decodable {
@@ -45,11 +45,11 @@ struct GuideDocument: Decodable {
 
         struct Illustration: Decodable {
             let name: String
-            let label: [String: String]
+            let label: GuideText
         }
 
         struct Choice: Decodable {
-            let label: [String: String]
+            let label: GuideText
             let step: Int?
             let guide: String?
         }
@@ -60,25 +60,25 @@ struct GuideDocument: Decodable {
 
         struct Shortcut: Decodable {
             let step: Int
-            let label: [String: String]
+            let label: GuideText
         }
 
         struct Regional: Decodable {
-            let text: [String: String]
+            let text: GuideText
             let support: [Support]
         }
 
         let shortcuts: [Shortcut]?
         let regional: [String: Regional]?
-        let text: [String: String]
-        let speech: [String: String]?
+        let text: GuideText
+        let speech: GuideText?
         let support: [Support]?
         let illustration: Illustration?
         struct StepLink: Decodable {
             let guide: String
             let version: Int
             let step: Int
-            let label: [String: String]
+            let label: GuideText
         }
 
         /// A step uses either named entry points or versioned, labelled destinations.
@@ -99,14 +99,14 @@ struct GuideDocument: Decodable {
         }
 
         let links: Links?
-        let timerAction: [String: String]?
+        let timerAction: GuideText?
         let timer: String?
-        let timerEnd: [String: String]?
+        let timerEnd: GuideText?
         let rhythm: String?
         /// A named entry point remains valid when a new version moves the step.
         let anchor: String?
         /// A choice starts an alternative path. It ends before the next choice.
-        let choice: [String: String]?
+        let choice: GuideText?
     }
 
     let format: Int
@@ -117,22 +117,25 @@ struct GuideDocument: Decodable {
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
     /// Discreet warnings use the interface language. Format 2 warnings use the guide language.
-    let callWarning: [String: String]?
+    let callWarning: GuideText?
     let symbol: String
     let license: String
     let updated: String
     let sources: [String: Source]
     let values: [String: Value]
-    let title: [String: String]
-    let scope: [String: String]?
-    let terms: [String: String]
+    let title: GuideText
+    let scope: GuideText?
+    let terms: GuideText
     let steps: [Step]
     fileprivate(set) var bundledContent: String?
 
     private(set) var navigationContent: String?
 
-    static func load(_ data: Data, id: String) throws -> Self {
-        var guide = try JSONDecoder().decode(Self.self, from: data)
+    /// Only a bundled guide has translations. A package can bring another edition of the text.
+    static func load(_ data: Data, id: String, bundled: Bool = false) throws -> Self {
+        let decoder = JSONDecoder()
+        if bundled { decoder.userInfo[GuideText.guide] = id }
+        var guide = try decoder.decode(Self.self, from: data)
         // Only the library may associate a file with an example in this build.
         guide.bundledContent = nil
         guide.navigationContent = GuideReview.content(data)
@@ -181,7 +184,7 @@ struct GuideDocument: Decodable {
                         links.append(key)
                     }
                 }
-                for language in AppLanguage.guideLanguages {
+                for language in AppLanguage.sourceLanguages {
                     let labels = choices.compactMap { $0.label[language.rawValue]?.trimmed }
                     guard Set(labels).count == choices.count else { return false }
                 }
@@ -243,16 +246,21 @@ struct GuideDocument: Decodable {
         return true
     }
 
-    /// Every guide language needs text. A number outside the value table makes the guide invalid.
-    private func readable(_ text: [String: String]) -> Bool {
-        AppLanguage.guideLanguages.allSatisfy { language in
+    /// Both languages of a guide file need text. A number outside the value table makes the guide invalid.
+    private func readable(_ text: GuideText) -> Bool {
+        AppLanguage.sourceLanguages.allSatisfy { language in
             guard let value = text[language.rawValue], !value.isEmpty else { return false }
             return value.replacing(/\{([a-z-]+)\}/) { values[String($0.output.1)] == nil ? "{" : "" }
                 .allSatisfy { !$0.isNumber && $0 != "{" && $0 != "}" }
         }
     }
 
-    func render(_ text: [String: String], _ language: AppLanguage) -> String {
+    /// A guide without a translation is completely in English.
+    func language(_ requested: AppLanguage) -> AppLanguage {
+        title[requested.rawValue] == nil ? .english : requested
+    }
+
+    func render(_ text: GuideText, _ language: AppLanguage) -> String {
         let style = FloatingPointFormatStyle<Double>.number.grouping(.never).locale(Locale(identifier: language.rawValue))
         return (text[language.rawValue] ?? "").replacing(/\{([a-z-]+)\}/) {
             values[String($0.output.1)]?.amount.formatted(style) ?? ""
@@ -412,7 +420,7 @@ struct GuideLibrary {
         }
 
         func visible(_ id: String, _ data: Data, bundled: Bool) -> GuideDocument? {
-            guard var guide = try? GuideDocument.load(data, id: id), let code = guide.navigationContent,
+            guard var guide = try? GuideDocument.load(data, id: id, bundled: bundled), let code = guide.navigationContent,
                   !list.contains(id, guide.version) else { return nil }
             if bundled { guide.bundledContent = code }
             return guide
