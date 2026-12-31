@@ -1,5 +1,5 @@
 {
-  "content": "97a34c8812a2688a",
+  "content": "2c1c193a90dec1ca",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -96,6 +96,163 @@
       "version": 1,
       "date": "2026-12-31",
       "content": "5dc62593e424d40e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ee7edbecb34249ad",
+      "findings": [
+        {
+          "text": "Step 1: Missing guidance to use established accessible emergency contact services where available, including emergency text and video services in Georgia.",
+          "resolution": "Step 1 includes accessible emergency services where available. It does not assume that a local service is available everywhere."
+        },
+        {
+          "text": "Step 5: Omits the source's warning that nearby wireless file transfers can be insecure and that unused transfer features should be disabled afterward.",
+          "resolution": "Step 5 warns against sensitive transfers and tells the reader to turn off sharing."
+        },
+        {
+          "text": "Step 6: Ordinary satellite messaging is presented as potentially unreliable for emergencies. Apple explicitly says not to use it for emergencies.",
+          "resolution": "The text separates ordinary messages from emergency SOS."
+        },
+        {
+          "text": "Step 6: Subscription requirements are associated only with ordinary satellite texts, although Garmin inReach also requires an active subscription for SOS.",
+          "resolution": "Added the subscription requirement for inReach SOS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ee7edbecb34249ad",
+      "findings": [
+        {
+          "text": "Step 1 (EN+RU): the urgent-help path gives no option for people who cannot make a voice call (deaf, hard of hearing or unable to speak). The ukphone source directs them to accessibility services such as Emergency SMS, and ge lists 112 text and video services. Add the local emergency text, video or relay service where available.",
+          "resolution": "The first step now names accessible alternatives where available."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "9052350b6df69e90",
+      "findings": [
+        {
+          "text": "Step 6: The long-distance branch presents Meshtastic without explaining that it needs a reachable recipient or a chain of reachable relay radios. Two distant radios alone may have no connection.",
+          "resolution": "Step 6 now requires a radio path, either direct or through relays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "9052350b6df69e90",
+      "findings": [
+        {
+          "text": "Step 6 (EN and RU): for satellite devices the card says only to check that the device and service 'work where you are'. It does not say they may be restricted or illegal, although Garmin's text states that some jurisdictions regulate or prohibit them. Only amateur radio carries a licence note, which can suggest that satellite and LoRa devices need no legal check.",
+          "resolution": "The last branch now explicitly requires a legal check for transmitters and warns of satellite restrictions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7e0f5fde196a76f8",
+      "findings": [
+        {
+          "text": "Step 1: The emergency fallback omits Wi-Fi calling when mobile service fails but internet access remains. Step 3 mentions it only after directing emergency users elsewhere.",
+          "resolution": "Added Wi-Fi calling as an option with internet access and support from the phone and carrier."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7e0f5fde196a76f8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7570046f10700f72",
+      "findings": [
+        {
+          "text": "Step 6: The warning against all ordinary satellite texts in emergencies generalizes Apple's product-specific guidance to every satellite messaging service.",
+          "resolution": "The warning now refers to Apple Messages and directs the reader to the SOS function."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7570046f10700f72",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "4b7e2ba8676a17d0",
+      "findings": [
+        {
+          "text": "Step 6: English incorrectly tells users to avoid the Messages app. Apple supports initiating Emergency SOS via satellite from Messages. The warning applies to ordinary satellite messaging, as the Russian text indicates.",
+          "resolution": "The warning now refers only to ordinary messages to friends."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "4b7e2ba8676a17d0",
+      "findings": [
+        {
+          "text": "Step 6 (EN): \"use Emergency SOS instead of the Messages app\" contradicts the applesos source, which says you can text emergency services via satellite from a new message by typing \"emergency\", \"SOS\" or \"help\" in the address field. The applemsg source only warns against using ordinary Messages via satellite in emergencies. The wording could steer someone away from a valid way to reach help. RU correctly limits this to ordinary chats (\"вместо обычной переписки в «Сообщениях»\"), so the translations also differ. Fix EN: \"instead of an ordinary conversation in Messages\".",
+          "resolution": "English and Russian now distinguish ordinary messages to friends from Emergency SOS. Both allow starting SOS in Messages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2c1c193a90dec1ca",
+      "findings": [
+        {
+          "text": "Steps 2 and 4: The excerpts describe SMS and landline calls as insecure but do not establish that carriers and authorities can read SMS and listen to calls generally.",
+          "resolution": "CPJ, During a shutdown, explicitly warns that governments can access SMS and calls through providers. The card describes a possibility."
+        },
+        {
+          "text": "Step 6: Both languages omit the iPhone 14 or later requirement for Emergency SOS via satellite and the iOS 16.4 minimum for certain emergency numbers.",
+          "resolution": "The route says to use SOS only if available. The linked satellite guide gives the model and country checks. Luchina requires iOS 27.3, above the cited minimum."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2c1c193a90dec1ca",
       "findings": []
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "content": "00af3a6294bb4b6e",
+  "content": "93e956a33e496131",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -75,6 +75,86 @@
       "version": 1,
       "date": "2026-12-31",
       "content": "5cda791121fc271c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "15387b2e68543876",
+      "findings": [
+        {
+          "text": "Step 2 (GE): Both languages omit the required 4L prefix for visiting CEPT operators. Russian also describes three months of use rather than eligibility based on total stay.",
+          "resolution": "Both texts give the prefix from the Georgian rule and apply the limit to the length of the visit."
+        },
+        {
+          "text": "Step 5: The cited US rule does not establish that encoding restrictions apply generally across countries. The unconditional listening claim also conflicts with step 3's legal qualification.",
+          "resolution": "The restriction is now a US example. The text warns that others may hear the operator."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "15387b2e68543876",
+      "findings": [
+        {
+          "text": "Step 2 (GE, EN+RU): tells CEPT visitors to use 'the prefix for Georgia' but never says it is 4L, although both geham and gehamrule specify it. The visitor cannot form the required call sign from the card.",
+          "resolution": "The Georgian text now specifies the prefix in both languages."
+        },
+        {
+          "text": "Step 6 (EN+RU): tells users to practise with their own antenna but has no warning to keep antennas and supports well away from power lines. This is an electrocution risk. The ukpower source warns that high voltage can jump gaps, and the radio-mesh card already carries a similar warning.",
+          "resolution": "The step now keeps antennas and supports away from power lines."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "74565d152c2eb68f",
+      "findings": [
+        {
+          "text": "Step 2 (GE): Distinguish temporary permission to use a foreign call sign after three months from a Georgian national call sign. The qualification test applies to the latter.",
+          "resolution": "The text now distinguishes a national call sign from temporary permission to use the existing sign."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "74565d152c2eb68f",
+      "findings": [
+        {
+          "text": "Step 2 (GE, EN and RU): the regional text drops the default instruction to get a licence before transmitting. It says a Georgian call sign needs a test and is assigned by the Commission, but never tells a resident not to transmit until they have it. The only 'before you transmit' warning is for visitors from outside CEPT. The cited law restricts spectrum use without authorisation, licence, permit or assignment.",
+          "resolution": "The regional instruction now starts with the need for a valid call sign and permission to use it."
+        },
+        {
+          "text": "Step 6: translation difference. EN 'Do not go to an affected area on your own' can be read as 'do not go alone', which implies that going with others is fine. RU 'по своей инициативе' means 'on your own initiative', so do not self-deploy at all. EN should say 'unless you are asked to'.",
+          "resolution": "English now requires a request from the response team."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "93e956a33e496131",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "93e956a33e496131",
       "findings": []
     }
   ],

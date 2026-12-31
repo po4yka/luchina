@@ -88,6 +88,15 @@
       "published": "2022-08-10",
       "checked": "2026-12-31",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -102,6 +111,12 @@
       "unit": "metre",
       "source": "briar",
       "quote": "range of Bluetooth and Wi-Fi is around 10 metres"
+    },
+    "password": {
+      "amount": 8,
+      "unit": "count",
+      "source": "briarman",
+      "quote": "The password should be at least 8 characters long"
     }
   },
   "title": {
@@ -143,8 +158,8 @@
     },
     {
       "text": {
-        "en": "Install the app while the internet works and only from the official store or the developer’s site. Fake copies can steal your messages. The whole group needs the same app.",
-        "ru": "Установите приложение, пока есть интернет, и только из официального магазина или с сайта разработчика. Поддельная копия может украсть переписку. Одно и то же приложение нужно всей группе."
+        "en": "Check local rules before you download or use an app. Install it while the internet works and only from the official store or the developer’s site. Fake copies can steal your messages. The whole group needs the same app.",
+        "ru": "До скачивания и использования приложения проверьте местные правила. Установите его, пока есть интернет, и только из официального магазина или с сайта разработчика. Поддельная копия может украсть переписку. Одно и то же приложение нужно всей группе."
       },
       "support": [
         {
@@ -158,13 +173,17 @@
         {
           "source": "eff",
           "passage": "If a mesh chat app isn’t already widely installed"
+        },
+        {
+          "source": "eff",
+          "passage": "Before you download or use any of the tools"
         }
       ]
     },
     {
       "text": {
-        "en": "If everyone has Android, consider Briar. It works over Bluetooth, Wi-Fi or a memory card and encrypts messages end to end. Add contacts in person by scanning each other’s codes. A private message needs a direct link between the two phones. For a group, create a forum in advance. Everyone must add everyone else as a contact, invite them to the forum and accept their invitations. There is no iPhone version.\n\nRemember the password. If you forget it or delete the app, the account cannot be restored.",
-        "ru": "Если у всех Android, подойдёт Briar. Он работает по Bluetooth, Wi-Fi и через карту памяти и использует сквозное шифрование. Добавьте контакты при встрече: отсканируйте коды друг друга. Для личного сообщения два телефона должны связаться напрямую. Для группы заранее создайте форум. Каждый должен добавить всех остальных в контакты, пригласить их на форум и принять их приглашения. Версии для iPhone нет.\n\nЗапомните пароль. Если забыть его или удалить приложение, аккаунт не восстановить."
+        "en": "If everyone has Android, consider Briar. There is no iPhone version. It encrypts messages end to end and can sync over Bluetooth, Wi-Fi or a memory card. Create your account. Choose a password of at least {password} characters that is hard to guess. Remember it. If you forget it or uninstall Briar, you cannot recover the account.\n\nAdd each other in person by scanning each other’s codes. Open the conversation and select “Connect via Bluetooth” while you are together. Other contacts do not relay private messages.\n\nCreate a forum for your group in advance. To sync posts between every pair, each member should add all the others as contacts, invite them to the forum and accept their invitations even after joining.",
+        "ru": "Если у всех Android, подойдёт Briar. Версии для iPhone нет. Briar использует сквозное шифрование и может синхронизировать сообщения по Bluetooth, Wi-Fi или через карту памяти. Создайте аккаунт. Придумайте пароль длиной не менее {password} символов, который трудно угадать. Запомните его. Если забыть пароль или удалить Briar, аккаунт не восстановить.\n\nПри встрече отсканируйте коды друг друга, чтобы добавить контакты. Пока вы рядом, откройте чат и выберите подключение по Bluetooth. Другие контакты не пересылают личные сообщения автоматически.\n\nДля группы заранее создайте форум. Чтобы сообщения могли синхронизироваться между любыми двумя участниками, каждому стоит добавить всех остальных в контакты, пригласить их на форум и принять все приглашения группы, даже после вступления на форум."
       },
       "support": [
         {
@@ -182,6 +201,18 @@
         {
           "source": "briarman",
           "passage": "Install Briar on Android; removable media"
+        },
+        {
+          "source": "briar",
+          "passage": "Use a forum for offline communication and synchronise messages via removable media"
+        },
+        {
+          "source": "briar",
+          "passage": "Connect to your contacts offline"
+        },
+        {
+          "source": "briarman",
+          "passage": "Creating an account: password length"
         }
       ]
     },
@@ -207,8 +238,8 @@
     },
     {
       "text": {
-        "en": "Do not trust Bridgefy with private information. Researchers showed that its messages could be read and its users impersonated, even after a security update.",
-        "ru": "Не доверяйте Bridgefy личную информацию. Исследователи показали, что его сообщения можно прочитать, а себя выдать за другого пользователя, даже после обновления защиты."
+        "en": "Do not rely on Bridgefy for private information. In the version they tested after a security update, researchers could read private messages and impersonate other users in the broadcast channel.",
+        "ru": "Не доверяйте Bridgefy личную информацию. В версии, которую исследователи проверили после обновления защиты, им удалось прочитать личные сообщения и выдать себя за других пользователей в общем канале."
       },
       "support": [
         {
@@ -219,8 +250,8 @@
     },
     {
       "text": {
-        "en": "Practice before you need it. On both phones, turn on airplane mode and then Bluetooth. If you also test Wi-Fi, use a network with no internet. Check that both phones are offline, or the test proves nothing. Send a message from the next room, another floor and across the street. Ask for a reply each time. Write down where it stops working and restore the usual settings.",
-        "ru": "Потренируйтесь заранее. На обоих телефонах включите авиарежим, затем Bluetooth. Для проверки Wi-Fi возьмите сеть без интернета. Убедитесь, что оба телефона не в интернете, иначе проверка ничего не покажет. Отправьте сообщение из соседней комнаты, с другого этажа и через улицу. Каждый раз просите ответить. Запишите, где связь пропадает, и верните обычные настройки."
+        "en": "Keep a phone connected for emergencies. Do not use phones that a medical device or alarm needs for this test. Turn off mobile data on both test phones. Test each method separately.\n\nFor Bluetooth, turn off Wi-Fi and turn on Bluetooth on both phones. For an app that also works over Wi-Fi, repeat the test with Bluetooth off and both phones on the same Wi-Fi network without internet access.\n\nFor each test, check that neither phone has internet access. Send a message from the next room, another floor and across the street. Ask for a reply each time. Note where it stops working. Restore the original settings and check the connection.",
+        "ru": "Оставьте на связи телефон для экстренных вызовов. Для проверки не берите телефоны, от которых зависят медицинские приборы, сигнализация или тревожная кнопка. Отключите мобильные данные на обоих тестовых телефонах. Проверьте каждый способ отдельно.\n\nДля проверки Bluetooth на обоих телефонах отключите Wi-Fi и включите Bluetooth. Если приложение работает и по Wi-Fi, повторите проверку с выключенным Bluetooth, подключив оба телефона к одной сети Wi-Fi без интернета.\n\nПри каждой проверке убедитесь, что у обоих телефонов нет доступа в интернет. Отправьте сообщение из соседней комнаты, с другого этажа и через улицу. Каждый раз просите ответить. Запишите, где связь пропадает. Верните прежние настройки и проверьте связь."
       },
       "support": [
         {
@@ -230,13 +261,21 @@
         {
           "source": "kasp",
           "passage": "Range is limited by Bluetooth and Wi-Fi power"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Medical or personal alarm devices"
+        },
+        {
+          "source": "briar",
+          "passage": "Connect to your contacts offline: Bluetooth or a Wi-Fi hotspot"
         }
       ]
     },
     {
       "text": {
-        "en": "During an outage, move closer, open the app on both phones and wait. Constant Bluetooth and Wi-Fi use drains the battery faster, so keep a power bank ready. When you finish, close the app. Turn off Bluetooth if neither you nor a medical device needs it.",
-        "ru": "При отключении подойдите ближе, откройте приложение на обоих телефонах и подождите. Постоянная работа Bluetooth и Wi-Fi быстрее сажает батарею, поэтому держите рядом пауэрбанк. Закончив, закройте приложение. Отключите Bluetooth, если он не нужен ни вам, ни медицинскому прибору."
+        "en": "During an outage, move closer, open the app on both phones and wait. Constant Bluetooth and Wi-Fi use drains the battery faster, so keep a power bank ready. When you finish, close the app. Leave Bluetooth on if you, a medical device or an alarm need it. Otherwise turn it off.",
+        "ru": "При отключении подойдите ближе, откройте приложение на обоих телефонах и подождите. Постоянная работа Bluetooth и Wi-Fi быстрее сажает батарею, поэтому держите рядом пауэрбанк. Закончив, закройте приложение. Оставьте Bluetooth включённым, если он нужен вам, медицинскому прибору, сигнализации или тревожной кнопке. В остальных случаях отключите его."
       },
       "support": [
         {
@@ -246,6 +285,10 @@
         {
           "source": "cpj",
           "passage": "During a shutdown: turn off immediately after use"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Medical or personal alarm devices"
         }
       ],
       "links": [

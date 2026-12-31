@@ -106,6 +106,15 @@
       "published": "2026-07-30",
       "checked": "2026-12-31",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "meshuser": {
+      "title": "Settings — Radio & User",
+      "publisher": "Meshtastic",
+      "url": "https://meshtastic.org/docs/software/android/user/settings-radio-user/",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -140,8 +149,8 @@
     },
     {
       "text": {
-        "en": "Check the permitted frequency and power before you buy. A device for another region may use a band that is illegal where you live. Do not send anything until you have set your region in the app. The next step gives the order. Do not use the amateur radio mode for a private network: it sends messages without encryption and needs a licence.",
-        "ru": "До покупки узнайте разрешённые частоту и мощность. Устройство для другого региона может работать в диапазоне, запрещённом там, где вы живёте. Ничего не отправляйте, пока не зададите в приложении свой регион. Порядок — в следующем шаге. Не используйте для закрытой сети радиолюбительский режим: сообщения в нём не шифруются, и нужна лицензия."
+        "en": "Check the permitted frequency, power and time on air before you buy or turn on a radio. A device for another region may use a band that is illegal where you live. Do not send anything until you have set your region in the app. The next step gives the order. Do not use the amateur radio mode for a private network: it sends messages without encryption and needs a licence.",
+        "ru": "До покупки или включения устройства проверьте допустимые частоты, мощность и время передачи. Устройство для другого региона может работать в диапазоне, запрещённом там, где вы живёте. Ничего не отправляйте, пока не зададите в приложении свой регион. Порядок — в следующем шаге. Не используйте для закрытой сети радиолюбительский режим: сообщения в нём не шифруются, и нужна лицензия."
       },
       "support": [
         {
@@ -151,13 +160,17 @@
         {
           "source": "srd",
           "passage": "Annex 1: non-specific short range devices"
+        },
+        {
+          "source": "meshuser",
+          "passage": "Licensed amateur radio (Ham)"
         }
       ],
       "regional": {
         "GE": {
           "text": {
-            "en": "In Georgia, the national frequency plan lists the European LoRa band for use under a general permission, with limits on power and on how long a device may transmit. Before you buy, check that the model supports the European band. If you are not sure, ask the Communications Commission. Do not send anything until you have set the European region in the app. The next step gives the order. Do not use the amateur radio mode for a private network: it sends messages without encryption and needs a licence.",
-            "ru": "В Грузии национальный частотный план допускает европейский диапазон LoRa по общему разрешению, с ограничениями мощности и времени передачи. До покупки проверьте, что модель поддерживает европейский диапазон. Если не уверены, спросите Комиссию по коммуникациям. Ничего не отправляйте, пока не зададите в приложении европейский регион. Порядок — в следующем шаге. Не используйте для закрытой сети радиолюбительский режим: сообщения в нём не шифруются, и нужна лицензия."
+            "en": "In Georgia, before you buy or turn on a radio, check the national frequency plan for the permitted band, power and time on air. Meshtastic has several European settings. Check these limits for your model and the exact settings you intend to use. If unsure, ask the Communications Commission before you transmit. Follow the next step to set the region. Do not use amateur radio mode for a private network. It requires a licence and sends messages without encryption.",
+            "ru": "В Грузии до покупки или включения устройства сверьте допустимые частоты, мощность и время передачи с национальным частотным планом. В Meshtastic есть несколько европейских профилей. Проверьте ограничения для своей модели и конкретных настроек. Если не уверены, до выхода в эфир спросите Комиссию по коммуникациям. В следующем шаге указан порядок выбора региона. Не используйте радиолюбительский режим для закрытой сети. Для него нужна лицензия, а сообщения в нём не шифруются."
           },
           "support": [
             {
@@ -167,6 +180,10 @@
             {
               "source": "meshconf",
               "passage": "Set Regional Settings"
+            },
+            {
+              "source": "meshuser",
+              "passage": "Licensed amateur radio (Ham)"
             }
           ]
         }
@@ -174,8 +191,8 @@
     },
     {
       "text": {
-        "en": "Attach the antenna before you turn on the radio. Without it, the radio can be damaged. Some devices were sold with repeated keys. So install the current firmware from the official site, do a full reset, turn off location sharing on every channel, and only then set the permitted region and create new keys.",
-        "ru": "Подключите антенну до включения. Без неё устройство может выйти из строя. Некоторые устройства продавались с одинаковыми ключами. Поэтому установите актуальную прошивку с официального сайта, выполните полный сброс, отключите передачу местоположения во всех каналах и только потом задайте разрешённый регион и создайте новые ключи."
+        "en": "Attach the antenna before you turn on the radio. Without it, the radio can be damaged. Some devices were sold with repeated keys. For a new device, install the current firmware from the official site, do a full reset (this erases settings and keys), turn off location sharing on every channel, and only then set the permitted region and create new keys.",
+        "ru": "Подключите антенну до включения. Без неё устройство может выйти из строя. Некоторые устройства продавались с одинаковыми ключами. На новом устройстве установите актуальную прошивку с официального сайта, выполните полный сброс (он удалит настройки и ключи), отключите передачу местоположения во всех каналах и только потом задайте разрешённый регион и создайте новые ключи."
       },
       "support": [
         {
@@ -194,8 +211,8 @@
     },
     {
       "text": {
-        "en": "Create your own channel with a new key and share it in person. Anyone can read the default channel. Use the same radio preset and frequency slot on every device, or they will not hear each other. Turn off location sharing on every channel, or others in range may see where you are. Do not send your channel to the internet through MQTT.",
-        "ru": "Создайте свой канал с новым ключом и передайте его при встрече. Канал по умолчанию может прочитать любой. На всех устройствах выберите одинаковые режим радио и частотный слот, иначе они не услышат друг друга. Отключите передачу местоположения во всех каналах, иначе другие в зоне приёма смогут увидеть, где вы. Не передавайте свой канал в интернет через MQTT."
+        "en": "Create your own channel with a new key and share it in person. Anyone can read the default channel. Use the same radio preset and frequency slot on every device. If the slot is automatic, use the same primary channel name too. Turn off location sharing on every channel, or others in range may see where you are. Do not send your channel to the internet through MQTT. Check the region again after choosing the preset. It can change automatically.",
+        "ru": "Создайте свой канал с новым ключом и передайте его при встрече. Канал по умолчанию может прочитать любой. На всех устройствах выберите один и тот же режим радио и частотный слот. Если слот выбирается автоматически, задайте и одинаковое имя основного канала. Отключите передачу местоположения во всех каналах, иначе другие в зоне приёма смогут увидеть, где вы. Не передавайте свой канал в интернет через MQTT. После выбора режима ещё раз проверьте регион. Он может измениться автоматически."
       },
       "support": [
         {
@@ -209,6 +226,14 @@
         {
           "source": "meshtips",
           "passage": "MQTT"
+        },
+        {
+          "source": "meshconf",
+          "passage": "Region Codes and Continue Configuration: modem preset"
+        },
+        {
+          "source": "meshtips",
+          "passage": "Chat Channels and LoRa Frequency Slots"
         }
       ]
     },
@@ -234,8 +259,8 @@
     },
     {
       "text": {
-        "en": "Send short messages. A confirmation from the recipient’s radio shows that a direct message reached the device, not that the person read it. If another radio passed it on, it may still not arrive. For anything important, ask the person to reply. Agree on times to check in.",
-        "ru": "Пишите коротко. Подтверждение от устройства получателя означает, что личное сообщение дошло до устройства. Прочитал ли его человек, неизвестно. Если сообщение передал другой узел, оно может и не дойти. В важных случаях просите человека ответить. Договоритесь о времени связи."
+        "en": "Send short messages. A relay only tells you that a nearby radio heard the message. A delivery indicator can be misleading and never tells you that the person read it. Ask the person to reply to important messages. A name on a channel message does not prove who sent it. Agree on times to check in.",
+        "ru": "Пишите коротко. Если сообщение передал промежуточный узел, это означает лишь, что его приняло устройство поблизости. Отметка о доставке может быть ошибочной и не означает, что человек прочитал сообщение. В важных случаях просите ответить. Имя в сообщении на канале не подтверждает личность отправителя. Договоритесь о времени связи."
       },
       "support": [
         {
@@ -245,6 +270,14 @@
         {
           "source": "cpj",
           "passage": "Plan ahead: Create a plan"
+        },
+        {
+          "source": "meshenc",
+          "passage": "Direct messages: delivery proof in acknowledgments"
+        },
+        {
+          "source": "meshenc",
+          "passage": "Signed broadcasts"
         }
       ]
     },

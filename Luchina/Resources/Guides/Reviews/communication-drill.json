@@ -1,5 +1,5 @@
 {
-  "content": "790b2882b00a8609",
+  "content": "47b749c5e97652d2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -85,6 +85,52 @@
           "resolution": "Alarm systems added."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "5625253e297878d5",
+      "findings": [
+        {
+          "text": "Step 4: Generator precautions omit keeping generators away from buildings and directing exhaust away from windows and doors.",
+          "resolution": "The exercise uses a battery. It prohibits starting a fuel generator for the test."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "5625253e297878d5",
+      "findings": [
+        {
+          "text": "Step 4 (EN+RU): the generator warning covers only indoors, garage and balcony. It omits keeping the generator outdoors away from buildings, open windows, doors and vents, as cohome says and the local-network card partly does. A reader could run it outside beside an open window and let carbon monoxide in.",
+          "resolution": "The exercise now prohibits starting a fuel generator."
+        },
+        {
+          "text": "Step 4 (EN+RU): says to run the router from a battery or power bank without checking that voltage, connector and power rating match. Many routers need 12 V while basic USB power banks supply 5 V, and a wrong voltage can damage equipment. The local-network card at least says 'suitable'.",
+          "resolution": "The step requires a compatible voltage, connector and power rating."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "47b749c5e97652d2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "47b749c5e97652d2",
+      "findings": []
     }
   ],
   "decision": null

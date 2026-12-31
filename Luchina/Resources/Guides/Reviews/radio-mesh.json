@@ -1,5 +1,5 @@
 {
-  "content": "c2a39243971f72a1",
+  "content": "088094cfa804d49e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -95,6 +95,76 @@
       "version": 1,
       "date": "2026-12-31",
       "content": "aa3fefe6f79c5710",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f33143085a18c919",
+      "findings": [
+        {
+          "text": "Step 2 (default): Omits checking applicable transmission duty-cycle limits alongside frequency and power.",
+          "resolution": "The default step now includes time on air."
+        },
+        {
+          "text": "Step 4: Selecting a modem preset can automatically change the region. Recheck the permitted region after selecting the preset.",
+          "resolution": "Step 4 now calls for another region check after preset selection."
+        },
+        {
+          "text": "Step 6: Acknowledgments can be forged by channel-key holders when authenticated delivery proof is unavailable. The delivery assurance needs this qualification.",
+          "resolution": "Step 6 no longer treats a delivery indicator as proof. It asks for a reply."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f33143085a18c919",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "4c2a38e6317fa18e",
+      "findings": [
+        {
+          "text": "Step 4: Matching frequency-slot values of 0 does not guarantee matching frequencies. Automatic selection usually depends on the primary channel name.",
+          "resolution": "The step specifies the same primary channel name for automatic slot selection."
+        },
+        {
+          "text": "Step 6: Asking for a reply does not establish sender identity. By default, nodes accept unsigned broadcasts that any channel-key holder can send under another node's identity.",
+          "resolution": "The text now warns that a channel name for the sender is not proof of identity."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "4c2a38e6317fa18e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "088094cfa804d49e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "088094cfa804d49e",
       "findings": []
     }
   ],

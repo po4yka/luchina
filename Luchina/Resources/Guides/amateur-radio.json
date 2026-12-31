@@ -61,6 +61,15 @@
       "published": "2023-07-20",
       "checked": "2026-12-31",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -69,6 +78,12 @@
       "unit": "month",
       "source": "gehamrule",
       "quote": "თუ მისი ყოფნის ხანგრძლივობა არ აღემატება 3 თვეს"
+    },
+    "prefix": {
+      "amount": 4,
+      "unit": "count",
+      "source": "gehamrule",
+      "quote": "სახმობი ნიშანი 4L"
     }
   },
   "title": {
@@ -77,7 +92,7 @@
   },
   "scope": {
     "en": "Licensed two-way radio that can reach farther than a walkie-talkie.",
-    "ru": "Радиосвязь по лицензии, которая работает дальше обычной рации."
+    "ru": "Радиосвязь по лицензии, которая может работать на большем расстоянии, чем обычная рация."
   },
   "terms": {
     "en": "ham radio licence call sign repeater VHF UHF HF exam emergency operator",
@@ -118,8 +133,8 @@
       "regional": {
         "GE": {
           "text": {
-            "en": "A Georgian call sign requires a qualification test. The Communications Commission assigns it. A licensed amateur from a country in CEPT, the European communications conference, may use the home call sign with the prefix for Georgia for a stay of up to {visit} months. For a longer stay, or if your country is not in CEPT, get permission from the Commission before you transmit.",
-            "ru": "Для грузинского позывного нужно пройти квалификационный тест. Позывной выдаёт Комиссия по коммуникациям. Радиолюбитель с лицензией страны, входящей в CEPT — европейскую конференцию по связи, может до {visit} месяцев использовать свой позывной с префиксом Грузии. При более долгом пребывании или если ваша страна не входит в CEPT, до выхода в эфир получите разрешение Комиссии."
+            "en": "Transmit only with a valid call sign and permission to use it in Georgia. A national Georgian call sign requires a qualification test. The Communications Commission assigns it. A licensed amateur from a country in CEPT, the European communications conference, may use the home call sign with the Georgian prefix {prefix}L if the stay is no longer than {visit} months. For a longer stay, apply to the Commission for temporary permission to use your call sign with that prefix. If your country is outside CEPT, check with the Commission before you transmit.",
+            "ru": "Выходите в эфир только с действующим позывным, который вам разрешено использовать в Грузии. Для национального позывного Грузии нужно пройти квалификационный тест. Позывной выдаёт Комиссия по коммуникациям. Если у вас лицензия страны, входящей в европейскую конференцию по связи (CEPT), и срок пребывания в Грузии не превышает {visit} месяцев, используйте свой позывной с грузинским префиксом {prefix}L. При более долгом пребывании запросите у Комиссии временное разрешение на свой позывной с этим префиксом. Если ваша страна не входит в CEPT, до выхода в эфир уточните условия в Комиссии."
           },
           "support": [
             {
@@ -129,6 +144,10 @@
             {
               "source": "gehamrule",
               "passage": "Articles 513 and 518: qualification test and visitors from CEPT countries"
+            },
+            {
+              "source": "geham",
+              "passage": "Georgia: temporary call sign permission and national qualification tests"
             }
           ]
         }
@@ -168,8 +187,8 @@
     },
     {
       "text": {
-        "en": "Everyone can listen to amateur radio. Your call sign can reveal who you are, and the rules commonly forbid hiding the meaning of a message with a code. Do not send private information.",
-        "ru": "Любительский эфир может слушать каждый. Позывной может раскрыть, кто вы, а правила обычно запрещают шифровать смысл сообщения. Не передавайте личные сведения."
+        "en": "Other people may hear you. Your call sign can identify you. Check local rules. In the United States, for example, amateur operators generally cannot use codes to hide what a message means. Do not send private information.",
+        "ru": "Вас могут услышать другие. По позывному можно узнать, кто вы. Проверьте местные правила. Например, в США радиолюбителям обычно запрещено кодировать сообщения, чтобы скрыть их смысл. Не передавайте личные сведения."
       },
       "support": [
         {
@@ -183,8 +202,8 @@
     },
     {
       "text": {
-        "en": "Practice on ordinary days with your own antenna and battery. Join club exercises and learn to pass a message word for word. In a disaster, listen first and follow the operator who leads the channel. Do not go to an affected area on your own.",
-        "ru": "Тренируйтесь в обычные дни со своей антенной и аккумулятором. Участвуйте в учениях клуба и научитесь передавать сообщение слово в слово. При бедствии сначала слушайте и выполняйте указания оператора, который ведёт канал. Не поезжайте в пострадавший район по своей инициативе."
+        "en": "Keep the antenna and its supports well away from power lines. Practice on ordinary days with your own antenna and battery. Join club exercises and learn to pass a message word for word. In a disaster, listen first and follow the operator who leads the channel. Do not go to an affected area unless the response team asks you to.",
+        "ru": "Держите антенну и её опоры подальше от линий электропередачи. Тренируйтесь в обычные дни со своей антенной и аккумулятором. Участвуйте в учениях клуба и научитесь передавать сообщение слово в слово. При бедствии сначала слушайте и выполняйте указания оператора, который ведёт канал. Не поезжайте в пострадавший район по своей инициативе."
       },
       "support": [
         {
@@ -194,6 +213,10 @@
         {
           "source": "eff",
           "passage": "Set up networks before disaster strikes"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Keep away from hazards such as power lines"
         }
       ],
       "links": [

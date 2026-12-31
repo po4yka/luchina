@@ -79,6 +79,15 @@
       "published": "2026-07-30",
       "checked": "2026-12-31",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "t82": {
+      "title": "Talkabout T82 Owner’s Manual",
+      "publisher": "Motorola Solutions",
+      "url": "https://docs-be.motorolasolutions.com/bundle/18784/raw/resource/enus/MN003923A01-AF_enus_T82_Owners_Manual.pdf?save_local=true",
+      "region": "001",
+      "published": "2020-11-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -110,8 +119,8 @@
   "steps": [
     {
       "text": {
-        "en": "Buy radios made for the country where you will use them. In many European countries this is a licence-free PMR {band} radio with a radiated power of up to {pmr} milliwatts and a fixed antenna. The United States has a different service, FRS. Its radios use other frequencies and may be illegal elsewhere. Do not change the antenna or raise the power.",
-        "ru": "Покупайте рации, предназначенные для страны, где будете ими пользоваться. Во многих странах Европы это безлицензионные рации PMR {band} с излучаемой мощностью до {pmr} мВт и несъёмной антенной. В США действует другая служба, FRS. Её рации работают на других частотах и в другой стране могут быть запрещены. Не меняйте антенну и не повышайте мощность."
+        "en": "Before you buy or turn on a radio, check the rules in the country where you will use it. In many European countries this is a licence-free PMR {band} radio with a radiated power of up to {pmr} milliwatts and a fixed antenna. The United States has a different service, FRS. Its radios use other frequencies and may be illegal elsewhere. Do not change the antenna or raise the power.",
+        "ru": "До покупки или включения рации проверьте правила страны, где будете ею пользоваться. Во многих странах Европы это безлицензионные рации PMR {band} с излучаемой мощностью до {pmr} мВт и несъёмной антенной. В США действует другая служба, FRS. Её рации работают на других частотах и в другой стране могут быть запрещены. Не меняйте антенну и не повышайте мощность."
       },
       "support": [
         {
@@ -126,8 +135,8 @@
       "regional": {
         "GE": {
           "text": {
-            "en": "In Georgia, the national frequency plan lists handheld PMR {band} radios with a built-in antenna and up to {pmr} milliwatts of radiated power for use under a general permission. Check that the box says PMR {band} and that the model meets these limits. Do not use US FRS radios: they use other frequencies. Do not change the antenna or raise the power. If you are not sure, ask the Communications Commission.",
-            "ru": "В Грузии национальный частотный план допускает по общему разрешению портативные рации PMR {band} со встроенной антенной и излучаемой мощностью до {pmr} мВт. Проверьте, что на упаковке указано PMR {band} и модель укладывается в эти пределы. Не используйте американские рации FRS: они работают на других частотах. Не меняйте антенну и не повышайте мощность. Если не уверены, спросите Комиссию по коммуникациям."
+            "en": "In Georgia, check the national frequency plan before you buy or turn on a radio. For a handheld PMR {band} radio, check for a built-in antenna and an effective radiated power of no more than {pmr} milliwatts. Confirm that the model meets the local rules. Do not substitute a US FRS radio. It uses other frequencies. Do not change the antenna or raise the power. If in doubt, ask the Communications Commission before use.",
+            "ru": "В Грузии до покупки или включения рации сверьтесь с национальным частотным планом. У портативной рации PMR {band} должна быть встроенная антенна, а эффективная излучаемая мощность — не более {pmr} мВт. Проверьте, соответствует ли модель местным правилам. Не заменяйте её американской рацией FRS. Она работает на других частотах. Не меняйте антенну и не повышайте мощность. Если не уверены, до использования спросите Комиссию по коммуникациям."
           },
           "support": [
             {
@@ -179,6 +188,10 @@
         {
           "source": "pmr",
           "passage": "Collective frequencies shared by many users"
+        },
+        {
+          "source": "t82",
+          "passage": "Talking and Listening, Selecting the Sub-Code"
         }
       ]
     },
@@ -200,8 +213,8 @@
     },
     {
       "text": {
-        "en": "Listen first so you do not interrupt. If sub-codes are on, use the monitor button, or you may not hear other people. Hold down the talk button while you speak and release it to hear the reply. Say who you call, who you are and one short message. Ask the other person to repeat what matters. Then listen again. No reply means the message may not have arrived.",
-        "ru": "Сначала послушайте, свободен ли канал. Если включены субкоды, нажмите кнопку мониторинга, иначе можете не услышать других. Говорите, удерживая кнопку передачи, и отпустите её, чтобы услышать ответ. Назовите, кого вызываете, кто вы, и передайте одно короткое сообщение. Попросите повторить важное. Затем снова слушайте. Если ответа нет, сообщение могло не дойти."
+        "en": "Listen first so you do not interrupt. Sub-codes can hide other users. Check your manual for how to listen without the filter. Hold down the talk button while you speak and release it to hear the reply. Say who you call, who you are and one short message. Ask the other person to repeat what matters. Then listen again. No reply means the message may not have arrived.",
+        "ru": "Сначала послушайте, свободен ли канал. Из-за субкодов можно не услышать других. Посмотрите в инструкции к рации, как послушать канал без фильтра. Говорите, удерживая кнопку передачи, и отпустите её, чтобы услышать ответ. Назовите, кого вызываете, кто вы, и передайте одно короткое сообщение. Попросите повторить важное. Затем снова слушайте. Если ответа нет, сообщение могло не дойти."
       },
       "support": [
         {
@@ -211,6 +224,10 @@
         {
           "source": "utah",
           "passage": "Family communication plans"
+        },
+        {
+          "source": "t82",
+          "passage": "Talking and Listening, Monitor Button and Advanced Scan"
         }
       ]
     },

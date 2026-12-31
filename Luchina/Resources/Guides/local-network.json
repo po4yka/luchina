@@ -106,8 +106,8 @@
   "steps": [
     {
       "text": {
-        "en": "Know what still works. A router can link phones and computers near it even without the internet. Ordinary messengers, cloud files and most smart home apps may still need the internet. Before a test, make sure that no alarm or medical device depends on this connection. Then unplug the internet cable, leave the router on and turn off mobile data on the phones.",
-        "ru": "Узнайте, что останется доступно. Роутер связывает телефоны и компьютеры рядом даже без интернета. Обычным мессенджерам, облачным файлам и многим приложениям умного дома интернет может быть нужен. Перед проверкой убедитесь, что от этой связи не зависит ни сигнализация, ни тревожная кнопка, ни медицинский прибор. Затем отключите кабель интернета, оставьте роутер включённым и выключите мобильные данные на телефонах."
+        "en": "A router can link devices even without the internet. Ordinary messaging apps, cloud files and many smart home apps may still need the internet. For a test, use a separate Wi-Fi network without internet access. Keep a phone available for emergencies. Leave phones and routers that medical devices or alarms need connected. Turn off mobile data only on the test phones. Try sharing a file. Restore the original settings and check the connection.",
+        "ru": "Роутер может связать устройства даже без интернета. Обычным мессенджерам, облачным файлам и многим приложениям умного дома интернет может быть нужен. Для проверки возьмите отдельную сеть Wi-Fi без интернета. Оставьте на связи телефон для экстренных вызовов. Не отключайте телефоны и роутеры, от которых зависят медицинские приборы, сигнализация или тревожная кнопка. Отключите мобильные данные только на телефонах для проверки. Попробуйте передать файл. Верните прежние настройки и проверьте связь."
       },
       "support": [
         {
@@ -126,8 +126,8 @@
     },
     {
       "text": {
-        "en": "Prepare power. The router stops when the electricity fails. Connect it to a suitable UPS or backup battery and check how long it lasts. Do not run a generator indoors, in a garage or near windows, doors or vents.",
-        "ru": "Подготовьте питание. Без электричества роутер выключится. Подключите его к подходящему ИБП или резервному аккумулятору и проверьте, на сколько хватает заряда. Не запускайте генератор в помещении, гараже, рядом с окнами, дверями и вентиляцией."
+        "en": "For this test use only a compatible backup battery or uninterruptible power supply. Do not start a fuel generator. Keep medical devices, alarms and the routers they need on normal power. Check how long the test router works on backup power. Then restore normal power, check the connection and recharge the battery.",
+        "ru": "Для проверки возьмите только совместимый аккумулятор или источник бесперебойного питания. Не запускайте топливный генератор. Не меняйте питание медицинских приборов, сигнализации, тревожных кнопок и нужных им роутеров. Проверьте, на сколько хватит резервного питания тестового роутера. Верните обычное питание, проверьте связь и зарядите аккумулятор."
       },
       "support": [
         {
@@ -137,6 +137,10 @@
         {
           "source": "cohome",
           "passage": "Never use a generator indoors"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Personal alarms and connected health monitoring equipment"
         }
       ],
       "links": [
@@ -145,8 +149,8 @@
     },
     {
       "text": {
-        "en": "For shared files, use a wireless drive, or a router that can share a USB drive. Connect the drive, turn on sharing and set a password. Put maps, contact sheets, manuals and household instructions there. Learn to open the drive from each phone. This may need a file manager app that you install earlier.",
-        "ru": "Для общих файлов подойдёт беспроводной накопитель или роутер, который умеет открывать доступ к USB-накопителю. Подключите накопитель, включите общий доступ и задайте пароль. Положите туда карты, списки контактов, инструкции и семейные памятки. Научитесь открывать накопитель с каждого телефона. Для этого может понадобиться файловый менеджер — установите его заранее."
+        "en": "For shared files, use a wireless drive, or a router that can share a USB drive. Set a password before you share any files. Check that the drive refuses access without it. Share only files that everyone with access may see, such as maps and manuals. Learn to open the drive from each phone. This may need a file manager app that you install earlier.",
+        "ru": "Для общих файлов подойдёт беспроводной накопитель или роутер, который умеет открывать доступ к USB-накопителю. До открытия общего доступа задайте пароль. Проверьте, что без него файлы не открываются. Положите туда только то, что можно показать всем, у кого есть доступ, например карты и инструкции. Научитесь открывать накопитель с каждого телефона. Для этого может понадобиться файловый менеджер — установите его заранее."
       },
       "support": [
         {
@@ -176,8 +180,8 @@
     },
     {
       "text": {
-        "en": "A group with technical skills can run its own message server on a small computer in the local network. Set it up, add users and test it with the internet cable unplugged. Choose one person to update it and a second person who can restart it. If nobody can maintain it, use a simpler method.",
-        "ru": "Если в группе есть технически подготовленный человек, можно запустить свой сервер сообщений на небольшом компьютере в локальной сети. Настройте его, добавьте пользователей и проверьте с отключённым кабелем интернета. Выберите, кто будет его обновлять, и второго человека, который сможет его перезапустить. Если поддерживать сервер некому, возьмите способ проще."
+        "en": "A group with technical skills can run its own message server on a small computer in the local network. Set it up, add users and test it on a separate network without internet access. Choose one person to update it and a second person who can restart it. If nobody can maintain it, use a simpler method.",
+        "ru": "Если в группе есть технически подготовленный человек, можно запустить свой сервер сообщений на небольшом компьютере в локальной сети. Настройте его, добавьте пользователей и проверьте в отдельной сети без доступа в интернет. Выберите, кто будет его обновлять, и второго человека, который сможет его перезапустить. Если поддерживать сервер некому, возьмите способ проще."
       },
       "support": [
         {
