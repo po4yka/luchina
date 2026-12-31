@@ -55,6 +55,59 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No saved map"].appears(timeout: 12))
     }
 
+    /// The answers about the door decide if the fridge has a time to show.
+    func testTheFridgeTimerFollowsTheDoor() {
+        launch("en-GE")
+        request("fridge")
+        let start = app.buttons["fridge.start"]
+        let clear = app.buttons["fridge.clear"]
+        XCTAssertTrue(app.descendants(matching: .any)["fridge.warning"].firstMatch.appears(timeout: 12))
+        // An earlier failed run can leave an entry.
+        if !start.exists { clearFridge() }
+        XCTAssertTrue(app.reach(start))
+        start.tap()
+        XCTAssertFalse(app.buttons["timer.show"].exists)
+        select("Stayed closed")
+        XCTAssertTrue(app.reach(app.buttons["timer.show"]))
+        app.buttons["timer.show"].tap()
+        let shown = app.descendants(matching: .any)["timer.shown"].firstMatch
+        XCTAssertTrue(shown.appears())
+
+        // The timer belongs to iOS, so it stays after the app stops.
+        app.terminate()
+        launch("en-GE")
+        request("fridge")
+        XCTAssertTrue(app.descendants(matching: .any)["fridge.warning"].firstMatch.appears(timeout: 12))
+        XCTAssertTrue(app.reach(shown))
+        app.swipeDown()
+        app.swipeDown()
+        select("Was opened")
+        XCTAssertTrue(shown.disappears())
+        XCTAssertFalse(app.buttons["timer.show"].exists)
+        XCTAssertTrue(app.reach(clear))
+        clearFridge()
+        app.buttons["function.close"].tap()
+
+        // The other timer opens its tool too.
+        request("departure")
+        XCTAssertTrue(app.descendants(matching: .any)["departure.warning"].firstMatch.appears(timeout: 12))
+    }
+
+    private func select(_ answer: String) {
+        XCTAssertTrue(app.reach(app.buttons["fridge.door"].firstMatch))
+        app.buttons["fridge.door"].firstMatch.tap()
+        XCTAssertTrue(app.buttons[answer].firstMatch.appears())
+        app.buttons[answer].firstMatch.tap()
+    }
+
+    private func clearFridge() {
+        XCTAssertTrue(app.reach(app.buttons["fridge.clear"]))
+        app.buttons["fridge.clear"].tap()
+        XCTAssertTrue(app.buttons["fridge.clear.confirm"].firstMatch.appears())
+        app.buttons["fridge.clear.confirm"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["fridge.start"].appears())
+    }
+
     /// The urgent widget on the lock screen brings the app back. The background already closed the plan, so there is no question.
     func testUrgentRequestAfterTheBackgroundHasNoQuestion() {
         launch("en-GE")

@@ -287,7 +287,7 @@ private struct MainTabs: View {
         // Settings and the tour contain no data of the plan. Settings keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
         if !showSettings, !tour { closePaperPanels() }
         removeSharedFiles()
-        nearby.stop()
+        nearby.stop(forLock: true)
         session.lock()
         generation += 1
         now.destination = nil

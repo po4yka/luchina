@@ -957,6 +957,10 @@ struct GuideView: View {
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
+        // The reset can come in a step without a rhythm.
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification).receive(on: RunLoop.main)) { _ in
+            rhythm.renewSound()
+        }
         .onAppear { session?.guide = sensitive ? nil : place }
         .onChange(of: place) { session?.guide = sensitive ? nil : place }
         .onDisappear {

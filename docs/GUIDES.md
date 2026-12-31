@@ -104,7 +104,10 @@ The quality check is before the merge. `python3 scripts/verify-guides.py` runs i
 
 - The review record is missing or its `content` is not the code of the current text.
 - A finding has no resolution, also a finding on an earlier text.
+- Models from fewer than two vendors checked the current text, and [guide-review-gaps.json](../scripts/guide-review-gaps.json) does not name this text. The same rule applies to the shelter card.
 - A card names a withdrawn card.
+
+The gap list contains the texts that did not have checks by two vendors when this rule started on 31 December 2026. Each entry has the SHA-256 code of its guide file, so a change of the guide ends the gap. Do not add an entry for a new or changed guide. Remove an entry when the two checks are complete. If a change of Guides.xcstrings makes the checks of many guides old, the owner decides between new checks and new entries.
 
 The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. For a discreet guide, the code also covers the text of [DiscreetGuides.xcstrings](../Luchina/Resources/DiscreetGuides.xcstrings), which only these guides show. A change of that catalog does not affect the codes of the other guides. The app uses the same code to match a 3D study to its guide. After any change of the covered content, a model must check it again before its entry counts for the new text. Put interface text that is not on a card in another catalog.
 

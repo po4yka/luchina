@@ -41,6 +41,7 @@ public actor MLXModel {
             let input = try await container.prepare(input: UserInput(
                 chat: [.system(instructions), .user(text)], additionalContext: ["enable_thinking": false]
             ))
+            try Task.checkCancellation()
             let rest = Self.tokens - input.text.tokens.size
             guard rest > 0 else { throw Failure.incomplete }
             var output = "", isComplete = false

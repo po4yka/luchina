@@ -235,12 +235,25 @@ private struct LabelReview: View {
 
 struct MedicineImage: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.displayScale) private var scale
     let photo: LabelPhoto
+    @State private var image: CGImage?
+    private static let height = 160.0
 
     var body: some View {
-        if let image = UIImage(data: photo.jpeg) {
-            Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 160)
-                .accessibilityLabel(app.text("Label photos")).privacySensitive()
+        // The place stays the same while the photo opens. Each letter in the editor draws this view again, so the photo opens one time.
+        Group {
+            if let image { Image(decorative: image, scale: 1).resizable().scaledToFit() } else { Color.clear }
+        }
+        .frame(maxHeight: Self.height)
+        .frame(minHeight: image == nil ? Self.height : nil)
+        .accessibilityElement()
+        .accessibilityAddTraits(.isImage)
+        .accessibilityLabel(app.text("Label photos")).privacySensitive()
+        // A narrow photo can be three times as high as wide.
+        .task(id: photo.id) {
+            let opened = await LabelRecognition.image(photo.jpeg, size: Int(Self.height * scale * 3))
+            if !Task.isCancelled { image = opened }
         }
     }
 }
@@ -252,28 +265,36 @@ struct PhotoViewer: View {
     let jpeg: Data
     let label: String
     @State private var zoom = 1.0
+    @State private var image: CGImage?
 
     var body: some View {
         NavigationStack {
-            if let image = UIImage(data: jpeg) {
-                GeometryReader { bounds in
-                    ScrollView([.horizontal, .vertical]) {
-                        Image(uiImage: image).resizable().scaledToFit()
+            GeometryReader { bounds in
+                ScrollView([.horizontal, .vertical]) {
+                    if let image {
+                        Image(decorative: image, scale: 1).resizable().scaledToFit()
                             .frame(width: bounds.size.width * zoom)
+                            .accessibilityElement()
+                            .accessibilityAddTraits(.isImage)
                             .accessibilityLabel(label).privacySensitive()
                     }
                 }
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(app.text("Close"), systemImage: "xmark") { dismiss() }
-                    }
-                    ToolbarItem(placement: .bottomBar) {
-                        Slider(value: $zoom, in: 1 ... 4) { Text(app.text("Zoom")) }
-                            .frame(minWidth: 180)
-                    }
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(app.text("Close"), systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .bottomBar) {
+                    Slider(value: $zoom, in: 1 ... 4) { Text(app.text("Zoom")) }
+                        .frame(minWidth: 180)
                 }
             }
-        }.overlay { if phase != .active { PrivacyCover() } }
+        }
+        .task(id: jpeg) {
+            let opened = await LabelRecognition.image(jpeg)
+            if !Task.isCancelled { image = opened }
+        }
+        .overlay { if phase != .active { PrivacyCover() } }
     }
 }
 
