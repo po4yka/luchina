@@ -1,0 +1,159 @@
+{
+  "content": "e193035fe398e82a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f0f41bdb82735ab1",
+      "findings": [
+        {
+          "text": "Step 1: Both languages restrict the prohibition on sharing sign-in codes to unexpected callers. The FTC says never share verification codes with anyone, regardless of channel or claimed identity.",
+          "resolution": "The rule applies to every channel and sender."
+        },
+        {
+          "text": "Step 3: Both languages reduce the FTC's prohibition to a warning about pressure. Do not donate if the only accepted methods are cash, gift cards, wire transfers or cryptocurrency, even without pressure.",
+          "resolution": "List all four restricted payment methods and state when to refuse."
+        },
+        {
+          "text": "Step 4: Both languages omit changing reused passwords on other accounts and enabling two-factor authentication after account credentials are exposed.",
+          "resolution": "Change reused passwords and enable two-factor authentication."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f0f41bdb82735ab1",
+      "findings": [
+        {
+          "text": "Step 1 (limit narrower than sources, EN and RU): the ban on giving passwords, codes or bank details applies only to \"an unexpected caller\", and RU \"неожиданно позвонившему человеку\" means only someone who phones. The FEMA source says impersonators also show up in person and text, and the FTC says never to give a verification code to anyone. Extend it to visitors and messages, and make the code rule unconditional.",
+          "resolution": "Cover callers, visitors and messages. Never share a verification code."
+        },
+        {
+          "text": "Step 3 (weaker and incomplete against source, EN and RU): the FTC says not to donate to anyone who says you can only pay by cash, gift card, wire transfer or cryptocurrency. The card calls only gift cards and cryptocurrency a warning sign and omits cash and wire transfers. The FEMA source says impersonators usually want cash up front.",
+          "resolution": "State when to refuse and list the payment methods."
+        },
+        {
+          "text": "Step 4 (ambiguous wording, EN and RU): \"bank code\" and especially \"код банка\" can mean a bank identifier (sort code, БИК) instead of a one-time confirmation code. Use \"sign-in or verification code\" and \"код входа или код подтверждения из СМС\", consistent with step 1.",
+          "resolution": "Specify a bank verification code."
+        },
+        {
+          "text": "Sources (metadata, not a safety issue): \"published\" is 2026-12-31 for FTC pages whose supplied data shows other dates: \"aid\" URL 2025/07, \"code\" URL 2024/03, \"donate\" URL 2026/08, and \"fake\" marked September 2023.",
+          "resolution": "Use the FTC archive dates for the three alerts. The general page shows a month only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ba8a9b4802dd9384",
+      "findings": [
+        {
+          "text": "Step 3: Russian translates wire transfers as «денежные переводы», broadening the FTC warning to money transfers generally.",
+          "resolution": "Specify money transfer services."
+        },
+        {
+          "text": "Step 4: Both languages omit requesting a reversal or refund for completed payments and retaining the gift card and receipt after a gift card scam.",
+          "resolution": "Ask for a reversal and keep the gift card and receipt."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ba8a9b4802dd9384",
+      "findings": [
+        {
+          "text": "Step 3 (ru): «денежные переводы» is broader than the English 'wire transfers' and the FTC sources, which mean wiring money through companies like Western Union or MoneyGram. It can be read as including ordinary bank transfers, so readers may reject a legitimate charity that takes donations by bank details, which the same step tells them to compare. Specify transfers through money transfer services.",
+          "resolution": "Specify money transfer services in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c82719f65b1dfc1c",
+      "findings": [
+        {
+          "text": "Step 4: For cash sent by mail or courier, the FTC advises contacting the delivery service immediately to try to intercept it. Contacting a bank cannot stop that delivery.",
+          "resolution": "Contact the delivery service immediately to ask if it can stop delivery."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c82719f65b1dfc1c",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU difference, minor): EN \"wire transfers\" can be read as ordinary bank transfers, which many legitimate charities outside the US use. RU limits this to money transfer services (\"переводы через службы денежных переводов\"), which matches the FTC's \"wiring money\" through companies like Western Union or MoneyGram. Suggest EN \"money transfer services such as Western Union\".",
+          "resolution": "Both texts specify money transfer services."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c79e122853d3f4c3",
+      "findings": [
+        {
+          "text": "Step 4: Both languages omit the specific recovery action for cryptocurrency payments, despite identifying cryptocurrency in step 3. The FTC advises immediately contacting the exchange or crypto ATM operator and requesting reversal and a refund.",
+          "resolution": "Report fraud to the exchange or crypto ATM operator immediately and ask for a reversal and refund."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c79e122853d3f4c3",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): 'pause the transaction' / 'приостановите расчёт' is weaker than the cited FTC source, which says FEMA never charges for disaster assistance and that anyone claiming to be FEMA who asks for money is a scammer. 'Pause' implies that the payment may be resumed later. Say clearly not to pay a fee to receive aid, and to check directly with the agency.",
+          "resolution": "Do not pay the person. Check with the agency directly."
+        },
+        {
+          "text": "Step 4 (EN and RU): there is no explicit recovery action for cryptocurrency, although step 3 names it as a scam payment method. The ftchelp source says to contact the cryptocurrency exchange or ATM operator immediately, report the fraud and ask for a reversal. 'Financial service' or 'payment provider' may not be understood to cover this.",
+          "resolution": "Name the exchange or ATM operator and ask for a reversal and refund."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "e193035fe398e82a",
+      "findings": [
+        {
+          "text": "Step 5: Both languages omit the FTC's instruction to report cryptocurrency fraud to federal authorities after contacting the exchange or ATM operator.",
+          "resolution": "The reporting agencies in the source serve the US. The worldwide text covers the immediate request for reversal and refund."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "e193035fe398e82a",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

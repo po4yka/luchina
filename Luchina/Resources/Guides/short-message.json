@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "id": "short-message",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "message",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "msg": {
+      "title": "General Message (ICS 213)",
+      "publisher": "FEMA",
+      "url": "https://training.fema.gov/emiweb/is/icsresource/assets/ics%20forms/ics%20form%20213%2C%20general%20message%20%28v3%29.pdf",
+      "region": "US",
+      "published": "2019-06-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "radio": {
+      "title": "Neighborhood Radio Communications Response Guide, August 2021",
+      "publisher": "City of Eugene",
+      "url": "https://www.eugene-or.gov/DocumentCenter/View/63375/Neighborhood-Radio-Communications-Response-Guide---2021",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Send a short update",
+    "ru": "Как передать короткую весть"
+  },
+  "scope": {
+    "en": "For family updates by text, radio, a trusted person or a note.",
+    "ru": "Для связи с близкими по СМС, по рации, через доверенного человека или запиской."
+  },
+  "terms": {
+    "en": "brief status check in reply text family SMS",
+    "ru": "короткое сообщение статус ответ близким СМС"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "In immediate danger, get to safety and call the local emergency number as soon as you can. If the call fails, try a landline instead of a mobile or the other way round. If you still cannot get through and the route is safe, go to emergency crews, a police or fire station or a hospital. Do not wait for a family reply. For a routine update, try a short text to your agreed contact.",
+        "ru": "При непосредственной опасности уйдите в безопасное место и при первой возможности вызовите экстренную помощь. Если не дозвонились с мобильного, попробуйте стационарный телефон, и наоборот. Если связь не установлена и путь безопасен, обратитесь к спасателям, в полицию, пожарную часть или больницу. Не ждите ответа семьи. Чтобы передать обычную весть, попробуйте отправить короткое сообщение тому, с кем договорились."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        }
+      ],
+      "links": [
+        "offline-communication"
+      ]
+    },
+    {
+      "text": {
+        "en": "On a permitted radio channel, listen first and give priority to emergency traffic. Say each digit separately. Say who the message is for and who originally sent it. Give the date, time and time zone. Say how you are, what you need and when you will try again. Include a location only if needed and safe to share. Keep sensitive details out of texts, calls and open radio channels.",
+        "ru": "На разрешённом радиоканале сначала послушайте и уступите канал экстренным сообщениям. Произносите каждую цифру отдельно. Назовите адресата и первоначального отправителя. Укажите дату, время и часовой пояс. Сообщите, как вы, что нужно и когда снова попробуете связаться. Укажите место, только если это нужно и безопасно. Не передавайте конфиденциальные данные в СМС, по телефону или по открытому радиоканалу."
+      },
+      "support": [
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        },
+        {
+          "source": "radio",
+          "passage": "Communication basics, sections 7.1, 7.2 and 7.5"
+        }
+      ],
+      "links": [
+        "communication-privacy"
+      ]
+    },
+    {
+      "text": {
+        "en": "Example after the date and time — “For Max, from Anna. We are safe. We need drinking water at the agreed meeting point. I will try again at our evening check-in. Please reply.” Change the example to match your situation.",
+        "ru": "Пример после даты и времени — «Максиму от Анны. Мы в безопасности. Нужна питьевая вода в условленном месте встречи. Попробую связаться в условленное время вечером. Ответь, пожалуйста». Замените пример своими сведениями."
+      },
+      "support": [
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the recipient to repeat the request. Record the reply separately. If there is no answer, delivery is uncertain. Use the backup method in your plan. A reply does not mean that help is on the way.",
+        "ru": "Попросите адресата повторить просьбу. Отдельно запишите ответ. Без ответа неизвестно, дошла ли весть. Перейдите к запасному способу по плану. Даже если вам ответили, это ещё не значит, что помощь в пути."
+      },
+      "support": [
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ],
+      "links": [
+        "communication-schedule",
+        "message-relay",
+        "communication-log",
+        "share-status"
+      ]
+    }
+  ]
+}

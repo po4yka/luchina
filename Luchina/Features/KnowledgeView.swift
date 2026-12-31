@@ -175,7 +175,13 @@ struct Guide: Identifiable {
         case ("evacuation-by-car", 0), ("evacuation-no-car", 0): ["evacuation-route-blocked"]
         case ("evacuation-plan", 0): ["assisted-evacuation", "pets", "family-drill"]
         case ("family-separated", 0): ["missing-child", "school-reunification", "family-tracing"]
-        case ("overloaded-networks", 2): ["share-status", "safe-location-sharing"]
+        case ("overloaded-networks", 2): ["share-status", "safe-location-sharing", "short-message"]
+        case ("offline-communication", 0): ["short-message", "verify-alert", "offline-phone"]
+        case ("backup-communication", 0): ["communication-kit", "communication-schedule"]
+        case ("walkie-talkies", 0): ["radio-procedure"]
+        case ("radio-news", 0): ["verify-alert", "alert-updates"]
+        case ("phone-unavailable", 0): ["borrowed-phone", "spare-phone"]
+        case ("contact-plan", 0): ["communication-schedule", "neighbourhood-communication"]
         case ("chemical-release", 0): ["chemical-indoors", "chemical-exposure", "chemical-decontamination", "industrial-incident"]
         case ("chemical-indoors", 0): ["chemical-exposure", "gas-smell"]
         case ("missing-relative", 0): ["missing-child", "missing-vulnerable-adult"]
@@ -1170,10 +1176,14 @@ struct GuideView: View {
     @ViewBuilder private var references: some View {
         ForEach(guide.sources) { source in
             if source.publisher.isEmpty {
-                Link(app.text("Source · \(app.regionName(source.region)) (online)"), destination: source.url).frame(minHeight: 44)
+                Link(destination: source.url) {
+                    Text(app.text("Source · \(app.regionName(source.region)) (online)")).multilineTextAlignment(.leading)
+                }.frame(minHeight: 44)
                 Text(app.text("Checked on \(source.checked). Luchina summary · GPL-3.0-or-later."))
             } else {
-                Link("\(source.publisher) · \(source.title)", destination: source.url).frame(minHeight: 44)
+                Link(destination: source.url) {
+                    Text("\(source.publisher) · \(source.title)").multilineTextAlignment(.leading)
+                }.frame(minHeight: 44)
                 Text(app.text("\(app.regionName(source.region)) · Checked on \(source.checked)", table: "Guides"))
             }
         }
