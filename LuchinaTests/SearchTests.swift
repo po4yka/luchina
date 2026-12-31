@@ -91,6 +91,14 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test func aLostPhoneIsNotAStolenPhoneInGeorgian() {
+        let search = GuideSearch(app(.georgian), library: complete)
+        for (query, id) in [("ტელეფონი დავკარგე", "lost-phone"), ("ტელეფონი მომპარეს", "stolen-phone")] {
+            #expect(search.find(query).first?.id == id)
+            #expect(search.near(query).first?.guide.id == id)
+        }
+    }
+
     @Test func forcedAccessUsesOnlyAvailableEmergencyHelpWhileHidden() {
         let query = "заставляют разблокировать телефон"
         #expect(GuideSearch(app(.russian), library: withdrawn).find(query).map(\.id) == [SearchTerms.call])
@@ -139,6 +147,16 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let search = GuideSearch(app(.english), library: complete)
         #expect(search.best("Where is the closest library?")?.first?.guide.id != "offline-library")
         #expect(search.best("How do I open a ZIM archive without internet?")?.first?.guide.id == "offline-library")
+    }
+
+    @Test func aBuildingAloneDoesNotIdentifyAnEmergencyOrAnOfflineArchive() {
+        for (language, hotel, library) in [(AppLanguage.french, "hôtel", "bibliothèque"), (.italian, "albergo", "biblioteca"),
+                                           (.polish, "hotel", "biblioteka"), (.spanish, "hotel", "biblioteca")] {
+            let search = GuideSearch(app(language), library: complete)
+            #expect(search.find(hotel.uppercased() + "?").isEmpty)
+            #expect(search.find(library).isEmpty)
+            #expect(search.find("fire at our hotel").first?.id == "public-building-fire")
+        }
     }
 
     @Test func radioNamesDoNotReplaceWindWarnings() {
