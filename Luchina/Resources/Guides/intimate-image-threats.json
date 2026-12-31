@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "intimate-image-threats",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
@@ -80,6 +80,15 @@
       "published": "2024-10-31",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "take": {
+      "title": "Take It Down – Frequently Asked Questions",
+      "publisher": "National Center for Missing & Exploited Children",
+      "url": "https://takeitdown.ncmec.org/faq/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -116,6 +125,22 @@
         {
           "source": "plan",
           "passage": "Prioritize Safety"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "Preserve evidence safely before reporting",
+            "ru": "Безопасно сохранить сведения до жалобы"
+          }
+        },
+        {
+          "step": 9,
+          "label": {
+            "en": "My phone may be monitored",
+            "ru": "За телефоном могут следить"
+          }
         }
       ]
     },
@@ -253,8 +278,8 @@
     },
     {
       "text": {
-        "en": "If a photo or video shows you nude, partly nude or in a sexually explicit situation when you were under {minor} years old, Take It Down can help even now as an adult. It can identify exact copies on participating public or unencrypted platforms. Use only a file already on your device. Do not download, send or share it to use this service.",
-        "ru": "Если на фото или видео вы полностью или частично обнажены или сняты в откровенной сексуальной сцене до {minor} лет, Take It Down может помочь и после совершеннолетия. Сервис помогает выявить точные копии на участвующих открытых площадках или площадках без шифрования. Используйте только файл, который уже есть на устройстве. Для обращения в сервис не скачивайте файл, не отправляйте его и не делитесь им другими способами."
+        "en": "If a photo or video shows you nude, partly nude or in a sexually explicit situation when you were under {minor} years old, Take It Down can help even now as an adult. It can identify exact copies on participating public or unencrypted platforms. Use only the original device if the file is still there. Do not download, send or share it. Report threats or posted images to CyberTipline. Ask them for help if you lack the device.",
+        "ru": "Если на интимном фото или видео вам было меньше {minor} лет, Take It Down может помочь и сейчас, даже если вы уже взрослый. Сервис ищет точные копии у партнёров в открытых или незашифрованных разделах. Используйте только устройство, где сняли материал, если файл ещё там. Не скачивайте и не пересылайте его. Об угрозах и публикации сообщите в CyberTipline. Если нет доступа к устройству, попросите там помощи."
       },
       "support": [
         {
@@ -268,6 +293,10 @@
         {
           "source": "faq",
           "passage": "Who are victims of intimate image abuse?"
+        },
+        {
+          "source": "take",
+          "passage": "Original device and reporting threats to CyberTipline"
         }
       ]
     },

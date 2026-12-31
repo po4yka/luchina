@@ -129,7 +129,7 @@ import Testing
     }
 
     @Test(arguments: [VisualScene.eyeFlow, .openEye, .dustRinse])
-    func theStreamRunsAtEveryPositionAndTheDustHandKeepsClear(_ scene: VisualScene) throws {
+    func theStreamRunsAtEveryPositionAndTheFingersHoldOnlyTheLids(_ scene: VisualScene) throws {
         for i in 0 ... 40 {
             let parts = scene.drawing(at: Float(i) / 40).parts
             let iris = try #require(parts.first { $0.size == [0.024, 0.028, 0.008] })
@@ -139,9 +139,6 @@ import Testing
             if scene == .eyeFlow {
                 let tile = try #require(parts.first { $0.size == [0.149, 0.181, 0.025] })
                 #expect(tile.visible == (i >= 13))
-            } else if scene == .dustRinse {
-                let fingers = parts.filter { $0.shape == .turned(.knuckle) && $0.tint == .skin }
-                #expect(fingers.count >= 14 && fingers.allSatisfy { simd_distance($0.center, end) > 0.12 })
             } else {
                 let tips = parts.filter { $0.size == V3(repeating: 0.025) }
                 #expect(tips.count == 2 && tips.allSatisfy { simd_distance($0.center, end) > 0.02 })

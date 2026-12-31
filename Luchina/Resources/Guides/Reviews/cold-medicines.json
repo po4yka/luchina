@@ -1,0 +1,229 @@
+{
+  "content": "7155820191803e0a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "777a1ab36e1044fb",
+      "findings": [
+        {
+          "text": "Critical — Steps 1 and 4: The guide omits Ready.gov's explicit default instruction to discard medicines requiring refrigeration after an outage lasting more than one day unless the drug label says otherwise, and to consult a doctor or pharmacist immediately for replacement.",
+          "resolution": "Added the Ready.gov default after more than a day, the label exception and urgent replacement in step four."
+        },
+        {
+          "text": "High — Step 1: Seeking help before skipping or discarding a life-critical medicine is not an explicit instruction in the cited passages. Ready.gov calls for product-specific guidance and immediate replacement consultation, while the FDA device passage concerns equipment. The guide gives no fallback if advice is unavailable before the next dose.",
+          "resolution": "Added the Ready.gov default after more than a day, the label exception and urgent replacement in step four."
+        },
+        {
+          "text": "Medium — Step 2: 'Keep the refrigerator closed' omits Canada's exception for absolutely necessary access. Opened alone, the instruction could discourage retrieving a needed medicine.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "Medium — Step 2: Recording outage time, temperature and time outside refrigeration is not explicitly supported as a medication procedure by the cited excerpts. Ready.gov's thermometer and numerical temperature guidance appears under food storage.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "High — Step 3: The standalone insulin precaution addresses contact with ice but omits the explicit FDA prohibition on using insulin that has frozen. A link to another guide does not provide that warning when this step is read alone.",
+          "resolution": "FDA insulin storage advice applies to insulin only. The card separates the absolute frozen-insulin prohibition from other medicines, whose own labels determine storage."
+        },
+        {
+          "text": "Medium — Step 3: The Russian wording prohibits applying food storage periods only, while the English prohibits applying food storage rules generally. Ready.gov also gives food-specific temperature and disposal criteria that should not be mistaken for medicine limits.",
+          "resolution": "Ready.gov gives the day without power and label exception. The card asks for urgent clinical advice before losing critical treatment, immediate replacement and a pharmacist check of alternative storage. It does not authorize continued use."
+        },
+        {
+          "text": "Medium — Step 3: Ready.gov identifies a medical provider, doctor or pharmacist. The supplied passages do not establish the manufacturer as a general source of replacement and cooling advice for every refrigerated medicine.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "High — Step 4: 'If storage limits may have been exceeded' depends on users already knowing those limits and does not address unknown exposure or unavailable labeling. Ready.gov provides a specific outage-duration fallback and requires immediate consultation.",
+          "resolution": "Ready.gov Returning After a Power Outage sets the one-day refrigerator rule with label exceptions and immediate replacement. The card seeks urgent clinical advice first for critical medicines and calls emergency services for immediate danger. It gives no permission to use a compromised product."
+        },
+        {
+          "text": "High — Step 4: A standalone reader receives no warning about the urgency of an unavailable life-critical medicine. Arranging replacement and asking before the next dose may delay the immediate help described in step 1.",
+          "resolution": "Added the Ready.gov default after more than a day, the label exception and urgent replacement in step four."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c03d2b703acbd443",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c03d2b703acbd443",
+      "findings": [
+        {
+          "text": "Step 4, unsafe order: 'discard' comes first and the life-threatening exception comes last. A reader acting in sequence may throw away a critical medicine before reaching 'get emergency help before discarding it'.",
+          "resolution": "Ready.gov gives the day without power and label exception. The card asks for urgent clinical advice before losing critical treatment, immediate replacement and a pharmacist check of alternative storage. It does not authorize continued use."
+        },
+        {
+          "text": "Step 4, ambiguity: the one-day discard rule has no insulin exception or link. FDA says manufacturer vials and cartridges can stay unrefrigerated at 59-86°F (15-30°C) for up to 28 days, so insulin users could discard usable insulin if they miss the label condition.",
+          "resolution": "Ready.gov gives the day without power and label exception. The card asks for urgent clinical advice before losing critical treatment, immediate replacement and a pharmacist check of alternative storage. It does not authorize continued use."
+        },
+        {
+          "text": "Step 1, ambiguity: 'before skipping it or throwing it away' does not say whether to take a possibly spoiled dose while waiting for help. The supplied passages do not resolve this.",
+          "resolution": "Ready.gov Returning After a Power Outage sets the one-day refrigerator rule with label exceptions and immediate replacement. The card seeks urgent clinical advice first for critical medicines and calls emergency services for immediate danger. It gives no permission to use a compromised product."
+        },
+        {
+          "text": "Step 1, support gap: the cited Ready.gov 'During a power outage' text and the FDA device passage do not support advice on missed or discarded critical medicines. The closest support is Ready.gov on guidance for medicines critical for life and on immediate consultation for a new supply.",
+          "resolution": "Ready.gov gives the day without power and label exception. The card asks for urgent clinical advice before losing critical treatment, immediate replacement and a pharmacist check of alternative storage. It does not authorize continued use."
+        },
+        {
+          "text": "Step 2, conflicting actions: it says to keep the refrigerator closed but also to check each product's label, without saying to use a carton or leaflet kept outside, or to open the door once and briefly.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "Step 2, support gap: recording the outage time, temperature and time out of refrigeration is not in the cited passages. Ready.gov mentions monitoring temperature only for food.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "Step 3, omission: it warns only about direct ice contact. FDA's actual limits are to avoid freezing insulin and not to use insulin that has been frozen, and neither appears in this step.",
+          "resolution": "FDA insulin storage advice applies to insulin only. The card separates the absolute frozen-insulin prohibition from other medicines, whose own labels determine storage."
+        },
+        {
+          "text": "Step 3, support gap: Ready.gov's advice on how long medicines can be stored at higher temperatures is under 'Know Your Medical Needs', not the cited 'During a power outage'. 'Do not apply food storage rules to medicine' is a sensible inference but is not stated in the passages.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "All steps, omission: there is no advance-planning step. Ready.gov and Public Safety Canada both say to plan with a medical provider for refrigerated medicines, and Ready.gov says to have alternate refrigeration and get storage limits for critical medicines beforehand.",
+          "resolution": "Ready.gov Returning After a Power Outage sets the one-day refrigerator rule with label exceptions and immediate replacement. The card seeks urgent clinical advice first for critical medicines and calls emergency services for immediate danger. It gives no permission to use a compromised product."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b60c9ad9ef64b048",
+      "findings": [
+        {
+          "text": "Step 3: ice and freezing warnings cover only insulin; other refrigerated medicines may also be ruined. Missing evidence.",
+          "resolution": "FDA insulin storage advice applies to insulin only. The card separates the absolute frozen-insulin prohibition from other medicines, whose own labels determine storage."
+        },
+        {
+          "text": "Steps 2–3: no alternative cooling action once the closed fridge warms; outage advises alternate refrigeration plans.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "Step 4: 'or effective cooling' is not in outage's one-day rule; wording is unclear for medicines kept cold elsewhere.",
+          "resolution": "Ready.gov gives the day without power and label exception. The card asks for urgent clinical advice before losing critical treatment, immediate replacement and a pharmacist check of alternative storage. It does not authorize continued use."
+        },
+        {
+          "text": "Steps 1, 4: escalation conflicts: urgent help versus emergency help; Russian step 4 specifically says call emergency services.",
+          "resolution": "Ready.gov Returning After a Power Outage sets the one-day refrigerator rule with label exceptions and immediate replacement. The card seeks urgent clinical advice first for critical medicines and calls emergency services for immediate danger. It gives no permission to use a compromised product."
+        },
+        {
+          "text": "Step 1: cited passages do not cover skipping critical medicines; devices concerns equipment. Missing evidence, not an error.",
+          "resolution": "Ready.gov Returning After a Power Outage sets the one-day refrigerator rule with label exceptions and immediate replacement. The card seeks urgent clinical advice first for critical medicines and calls emergency services for immediate danger. It gives no permission to use a compromised product."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b60c9ad9ef64b048",
+      "findings": [
+        {
+          "text": "Шаги 2–3 (outage, Power Outage Tips). Пропущена подготовка альтернативного охлаждения лекарств на случай длительного отключения.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "Шаг 4 (outage, Returning After A Power Outage). EN использует «или», RU — «и». Условия выбрасывания при резервном охлаждении различаются.",
+          "resolution": "Ready.gov gives the day without power and label exception. The card asks for urgent clinical advice before losing critical treatment, immediate replacement and a pharmacist check of alternative storage. It does not authorize continued use."
+        },
+        {
+          "text": "Шаг 4 (outage, Returning After A Power Outage). Исключение для надёжного охлаждения в RU предоставленным отрывком не подтверждено.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7ff88e5180845a01",
+      "findings": [
+        {
+          "text": "Steps 2–3 never say when to move medicines to backup cooling; outage says refrigerators stay cold about four hours.",
+          "resolution": "Ready.gov advises planning refrigeration and checking each label. Steps 2–4 require alternative cooling before warming, a temperature history and pharmacist review for storage elsewhere. The food clock does not apply."
+        },
+        {
+          "text": "Step 4 exempts life-critical medicines from discarding but never says whether they may be used while awaiting replacement.",
+          "resolution": "Ready.gov gives the day without power and label exception. The card asks for urgent clinical advice before losing critical treatment, immediate replacement and a pharmacist check of alternative storage. It does not authorize continued use."
+        },
+        {
+          "text": "Missing evidence, step 4: the supplied outage text exempts only label exceptions, not medicines a life depends on.",
+          "resolution": "Ready.gov Returning After a Power Outage sets the one-day refrigerator rule with label exceptions and immediate replacement. The card seeks urgent clinical advice first for critical medicines and calls emergency services for immediate danger. It gives no permission to use a compromised product."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7ff88e5180845a01",
+      "findings": [
+        {
+          "text": "Step 4 (outage, Returning After): The source permits label exceptions only. Exempting all life-sustaining medicines could imply continued usability.",
+          "resolution": "Ready.gov Returning After a Power Outage sets the one-day refrigerator rule with label exceptions and immediate replacement. The card seeks urgent clinical advice first for critical medicines and calls emergency services for immediate danger. It gives no permission to use a compromised product."
+        },
+        {
+          "text": "Steps 2, 4 (outage): Unconditional disposal after a day overlooks medicines kept within required temperatures using alternative refrigeration.",
+          "resolution": "Ready.gov gives the day without power and label exception. The card asks for urgent clinical advice before losing critical treatment, immediate replacement and a pharmacist check of alternative storage. It does not authorize continued use."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a61ed811f181ed28",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a61ed811f181ed28",
+      "findings": [
+        {
+          "text": "Шаг 4, оба языка. Пропущено требование немедленно обратиться за заменой выброшенных лекарств (outage, Returning After A Power Outage).",
+          "resolution": "Ready.gov Returning After a Power Outage sets the one-day refrigerator rule with label exceptions and immediate replacement. The card seeks urgent clinical advice first for critical medicines and calls emergency services for immediate danger. It gives no permission to use a compromised product."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7155820191803e0a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7155820191803e0a",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

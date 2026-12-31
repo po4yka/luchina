@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "severe-bleeding",
-  "version": 2,
+  "version": 4,
   "urgency": "immediate",
   "medical": true,
   "symbol": "drop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abdomen": {
       "title": "Abdominal Injury",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "aid": {
@@ -23,7 +23,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "bleed": {
@@ -32,7 +32,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "cuts-and-grazes": {
@@ -41,7 +41,7 @@
       "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "eye-injuries": {
@@ -50,7 +50,7 @@
       "url": "https://www.nhs.uk/conditions/eye-injuries/",
       "region": "GB",
       "published": "2026-03-12",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "eyepro": {
@@ -59,7 +59,7 @@
       "url": "https://medlineplus.gov/ency/article/000054.htm",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "fracture": {
@@ -68,16 +68,7 @@
       "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
       "region": "GB",
       "published": "2025-04-28",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "rcuk": {
-      "title": "First Aid Guidelines 2025",
-      "publisher": "Resuscitation Council UK",
-      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
-      "region": "GB",
-      "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -86,8 +77,35 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "recovery": {
+      "title": "How to put someone in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "assessment": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -102,6 +120,18 @@
       "unit": "cm",
       "source": "aid",
       "quote": "5-7cm above the injury"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "cuts-and-grazes",
+      "quote": "Check your circulation every 10 minutes"
+    },
+    "breathing": {
+      "amount": 10,
+      "unit": "second",
+      "source": "assessment",
+      "quote": "Do this for 10 seconds."
     }
   },
   "title": {
@@ -109,8 +139,8 @@
     "ru": "Сильное кровотечение"
   },
   "scope": {
-    "en": "Blood spurts, flows continuously or pools. Smaller losses can endanger babies and young children.",
-    "ru": "Кровь бьёт струёй, непрерывно течёт или собирается в лужу. У младенцев и маленьких детей опасна и меньшая потеря крови."
+    "en": "Spurting or continuous blood flow, a pool about half a drink can or signs of shock. Less blood can endanger a small child or baby. Do not wait to measure.",
+    "ru": "Кровь бьёт струёй, течёт непрерывно, объём потери примерно с половину жестяной банки газировки или есть признаки шока. Для маленького ребёнка или младенца опасна и меньшая потеря. Не тратьте время на измерение."
   },
   "terms": {
     "en": "blood wound tourniquet bandage dressing pressure injury limb arm leg bleed",
@@ -119,8 +149,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety, response and breathing. Call an ambulance now. If unresponsive and not breathing normally, start CPR. Follow the dispatcher. For severe bleeding never press on an injured eye or open abdomen. Keep chest wounds open. Elsewhere press around fractures or stuck objects. Otherwise press firmly on the bleeding point until bleeding stops.",
-        "ru": "Проверьте безопасность, реакцию и дыхание. Сразу вызовите скорую. Если нет реакции и нормального дыхания, начните СЛР. Слушайте оператора. При сильном кровотечении не давите на повреждённый глаз или открытую рану живота. Рану груди не закрывайте. В других местах давите вокруг перелома или застрявшего предмета. В остальных случаях сильно прижимайте место кровотечения до остановки крови."
+        "en": "Check that you are safe. Wear gloves if they are at hand. Do not press on an eye or an open belly wound, and do not cover a chest opening. Press around a broken bone or stuck object, and do not remove the object. Press firmly on any other wound now and do not stop. Call an ambulance on speaker. No response? Open the airway and check breathing for no more than {breathing} seconds. If it is not normal or you are unsure, start CPR. Gasps are not normal breathing. If possible, a helper keeps pressing.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Наденьте перчатки, если они под рукой. Не давите на глаз и открытую рану живота, не закрывайте отверстие в груди. При переломе или застрявшем предмете давите вокруг, предмет не вынимайте. Любую другую рану сразу сильно прижмите и не отпускайте. Вызовите скорую по громкой связи. Нет реакции? Откройте дыхательные пути и проверяйте дыхание не дольше {breathing} секунд. Если оно ненормальное или вы сомневаетесь, начните СЛР. Редкие судорожные вдохи — не нормальное дыхание. По возможности рану прижимает помощник."
       },
       "support": [
         {
@@ -140,7 +170,7 @@
           "passage": "Giving care for protruding abdominal organs"
         },
         {
-          "source": "rcuk",
+          "source": "aid",
           "passage": "Open chest wounds"
         },
         {
@@ -148,7 +178,7 @@
           "passage": "Immediate action and what not to do"
         },
         {
-          "source": "rcuk",
+          "source": "aid",
           "passage": "Control of life-threatening bleeding"
         },
         {
@@ -156,12 +186,28 @@
           "passage": "First aid for eye injuries"
         },
         {
-          "source": "rcuk",
+          "source": "aid",
           "passage": "Structured first aid assessment and cardiac arrest"
         },
         {
           "source": "bleed",
           "passage": "Signs in a small child or infant"
+        },
+        {
+          "source": "aid",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "assessment",
+          "passage": "Response and life-threatening bleeding before airway"
+        },
+        {
+          "source": "assessment",
+          "passage": "Open airway and breathing check"
+        },
+        {
+          "source": "abls",
+          "passage": "Use of an automated external defibrillator"
         }
       ],
       "shortcuts": [
@@ -176,8 +222,8 @@
     },
     {
       "text": {
-        "en": "Leave stuck objects in place. Never press on or around an injured eye. Never press on an open abdomen or push organs back. Loosely cover exposed organs with clean moist dressings. Keep chest wounds open, pressing only on bleeding points. Elsewhere press around a fracture or object. Pad around the object to keep it still.",
-        "ru": "Не вытаскивайте предметы. Не давите на повреждённый глаз или вокруг него. Не давите на открытую рану живота и не вправляйте органы. Свободно накройте выпавшие органы чистой влажной тканью. Рану груди оставьте открытой, прижимайте только места кровотечения. В других местах давите вокруг перелома или предмета. Обложите предмет тканью, чтобы он не двигался."
+        "en": "Do not press on an eye. If a cut eyelid bleeds, press it gently with clean cloth, not the eyeball. Object in the eye: cover both eyes loosely; tape a paper cup over a large object without touching it. Open abdomen: cover loosely with a dressing moistened with clean warm water or saline; do not push organs back. Chest: press only where blood escapes, leaving the opening clear. Elsewhere, press around a fracture or object and put padding around the object.",
+        "ru": "Не давите на глаз. Если порез века кровит, мягко прижмите его чистой тканью, не давя на глазное яблоко. Предмет в глазу: свободно прикройте оба глаза, над крупным закрепите бумажный стаканчик, не касаясь предмета. Открытую рану живота свободно прикройте салфеткой, смоченной чистой тёплой водой или физраствором, органы не вправляйте. На груди давите только на кровоточащее место, отверстие не закрывайте. В других местах давите вокруг перелома или предмета, вокруг предмета положите ткань."
       },
       "support": [
         {
@@ -189,7 +235,7 @@
           "passage": "What to do for an open fracture"
         },
         {
-          "source": "rcuk",
+          "source": "aid",
           "passage": "Open chest wounds"
         },
         {
@@ -205,19 +251,27 @@
           "passage": "Emergency Steps and How to Stop Bleeding"
         },
         {
-          "source": "abdomen",
-          "passage": "Giving care for protruding abdominal organs"
+          "source": "eyepro",
+          "passage": "Embedded object"
+        },
+        {
+          "source": "fracture",
+          "passage": "Open fracture"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded objects"
         }
       ]
     },
     {
       "text": {
-        "en": "Where safe, press through a dressing until bleeding stops. For life-threatening limb bleeding despite pressure use a tourniquet now. For a simple limb wound after bleeding stops, check colour, warmth and feeling in the hand or foot, secure the dressing with a bandage and check again. If bleeding restarts remove the outer bandage, leave the original dressing and press again. Only if trained, pack suitable life-threatening wounds such as a groin wound, or a limb wound if no tourniquet is available.",
-        "ru": "Где это безопасно, прижимайте рану через салфетку до остановки крови. При опасном для жизни кровотечении из конечности, если давление не помогает, сразу наложите жгут. Для простой раны конечности после остановки крови проверьте цвет, тепло и чувствительность кисти или стопы, закрепите салфетку бинтом и проверьте снова. Если кровь пошла вновь, снимите бинт, оставьте первую салфетку и снова прижмите. Только если вы обучены тампонаде ран, применяйте её при угрожающем жизни кровотечении из подходящей раны, например в паху или на конечности при отсутствии жгута."
+        "en": "For an ordinary wound, press through a clean dressing. If it becomes soaked, leave it and add one pad. Replace only the top pad. Pack a groin wound only if you are trained. When bleeding stops, check warmth, colour and feeling beyond the wound. Bandage and check again. If they get worse, loosen the bandage.",
+        "ru": "Обычную рану прижимайте через чистую ткань. Если ткань промокла, не убирайте её: добавьте сверху одну салфетку и меняйте только верхнюю. Рану в паху тампонируйте, только если обучены. Когда кровь остановится, проверьте тепло, цвет и чувствительность ниже раны. Забинтуйте и проверьте снова. Если они ухудшились, ослабьте бинт."
       },
       "support": [
         {
-          "source": "rcuk",
+          "source": "aid",
           "passage": "Control of life-threatening bleeding"
         },
         {
@@ -225,7 +279,7 @@
           "passage": "Emergency Steps and How to Stop Bleeding"
         },
         {
-          "source": "rcuk",
+          "source": "aid",
           "passage": "Open chest wounds"
         },
         {
@@ -242,18 +296,31 @@
         },
         {
           "source": "bleed",
-          "passage": "Emergency Steps and How to Stop Bleeding"
+          "passage": "Training for tourniquet application"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Circulation check"
         },
         {
           "source": "bleed",
-          "passage": "Emergency Steps and How to Stop Bleeding"
+          "passage": "Rebleeding"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 7,
+          "label": {
+            "en": "Bleeding has stopped",
+            "ru": "Кровь остановилась"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "For life-threatening limb bleeding despite firm pressure use a tourniquet now. Without one keep pressing, around any fracture or stuck object. Place the tourniquet {above-min}–{above-max} cm above the wound, above any stuck object and off joints. Tighten until bleeding stops. Note the time. Never loosen it. If bleeding continues a second tourniquet may be needed above the first.",
-        "ru": "При опасном для жизни кровотечении из конечности, если давление не помогает, сразу наложите жгут. Без жгута продолжайте давить, при переломе или застрявшем предмете — вокруг них. Наложите жгут на {above-min}–{above-max} см выше раны, выше застрявшего предмета и вне сустава. Затяните до остановки крови. Запишите время. Не ослабляйте. Если кровь идёт, может понадобиться второй жгут выше первого."
+        "en": "For life-threatening arm or leg bleeding that pressure does not stop, apply a tourniquet now if trained or if the dispatcher tells you. Keep pressing while you apply it. Place it {above-min}–{above-max} cm above the wound, toward the body, above any object, not on a joint. Tighten until bleeding stops. Note the time. Never loosen it. Without a tourniquet, keep pressing. If trained, pack only a wound without a fracture or stuck object. No response? Check breathing as in step one.",
+        "ru": "Прижатие не останавливает опасное для жизни кровотечение из руки или ноги? Сразу наложите жгут, если обучены или так велит диспетчер. Пока накладываете, давите. Наложите его на {above-min}–{above-max} см выше раны, ближе к туловищу, выше предмета, не на сустав. Затяните до остановки крови. Запишите время. Не ослабляйте. Без жгута продолжайте давить. Тампонируйте, только если обучены и в ране нет перелома или предмета. Нет реакции? Проверьте дыхание, как в первом шаге."
       },
       "support": [
         {
@@ -269,31 +336,55 @@
           "passage": "Open fracture"
         },
         {
-          "source": "rcuk",
-          "passage": "Control of life-threatening bleeding"
+          "source": "bleed",
+          "passage": "Tourniquet training and continued pressure, lines 132 and 158–161"
+        },
+        {
+          "source": "bleed",
+          "passage": "Wound packing when a tourniquet is unavailable, line 133"
+        },
+        {
+          "source": "aid",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "assessment",
+          "passage": "Response and life-threatening bleeding before airway"
+        },
+        {
+          "source": "assessment",
+          "passage": "Open airway and breathing check"
+        },
+        {
+          "source": "abls",
+          "passage": "Use of an automated external defibrillator"
         }
-      ]
+      ],
+      "illustration": {
+        "name": "FirstAidTourniquet",
+        "label": {
+          "en": "The tourniquet goes between the wound and the torso, clear of the elbow.",
+          "ru": "Жгут между раной и туловищем, вне локтевого сустава."
+        },
+        "sha256": "2450f2d653378ea67b6a02b1b645caae33bcd34ceff0b8b403b66f63f32f7d17"
+      }
     },
     {
       "text": {
-        "en": "Only if using a tourniquet for life-threatening limb bleeding that pressure did not stop, check that bleeding has stopped. Never loosen it. If bleeding continues a second tourniquet may be needed above the first.",
-        "ru": "Только если при опасном для жизни кровотечении из конечности не помогло давление и вы применили жгут, проверьте, остановилась ли кровь. Не ослабляйте жгут. Если кровь продолжает идти, может понадобиться второй жгут выше первого."
+        "en": "If you applied a tourniquet, check that the bleeding has stopped. Never loosen it. If blood still flows and you have a second tourniquet, apply it above the first.",
+        "ru": "Если вы наложили жгут, проверьте, остановилась ли кровь. Не ослабляйте жгут. Если кровь всё ещё идёт и есть второй жгут, наложите его выше первого."
       },
       "support": [
         {
           "source": "aid",
           "passage": "Control of life-threatening bleeding"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Control of life-threatening bleeding"
         }
       ]
     },
     {
       "text": {
-        "en": "For each applied tourniquet record the application time. It can hurt. Only a healthcare professional may release it.",
-        "ru": "Для каждого наложенного жгута запишите время наложения. Возможна боль. Ослабить жгут может только медработник."
+        "en": "For each applied tourniquet record the application time. A tight tourniquet can hurt. Only a healthcare professional may release it.",
+        "ru": "Для каждого наложенного жгута запишите время наложения. Тугой жгут может причинять боль. Ослабить жгут может только медработник."
       },
       "support": [
         {
@@ -308,8 +399,8 @@
     },
     {
       "text": {
-        "en": "Stay and monitor response and breathing. Pale clammy skin, fast breathing or confusion can mean shock. Protect from cold and heat. No food or drink. Avoid moving anyone with possible head, neck, back or bone injury unless safety, control of life-threatening bleeding, the airway or CPR requires it. Do not raise the legs with a possible hip, pelvic or leg injury.",
-        "ru": "Оставайтесь рядом, следите за реакцией и дыханием. Бледная липкая кожа, частое дыхание или спутанность сознания могут указывать на шок. Защитите от жары и холода. Не давайте есть и пить. При возможной травме головы, шеи, спины или костей двигайте человека только ради безопасности, остановки опасного для жизни кровотечения, проходимости дыхательных путей или СЛР. При возможной травме бедра, таза или ноги не поднимайте ноги."
+        "en": "If an ordinary wound bleeds again, remove the outer bandage and press on the first pad. For other types of wound, repeat step two. Pale clammy skin, fast breathing or confusion can mean shock. With a possible head, spine or bone injury, move them only if you must. Otherwise, lay them flat if safe and comfortable. Do not raise the legs after injury. Keep them warm, not hot. Give no food or drink. Check circulation beyond the bandage every {check} minutes.",
+        "ru": "Если обычная рана снова кровит, снимите наружный бинт и давите на первую салфетку. При других видах ран повторите второй шаг. Бледная липкая кожа, частое дыхание или спутанное сознание могут означать шок. При возможной травме головы, спины или кости перемещайте только по необходимости. Иначе уложите на спину, если безопасно и удобно. После травмы не поднимайте ноги. Берегите от холода и жары. Не давайте есть и пить. Каждые {check} минут проверяйте кровообращение ниже бинта."
       },
       "support": [
         {
@@ -325,11 +416,7 @@
           "passage": "Shock"
         },
         {
-          "source": "shock",
-          "passage": "Emergency Steps and Giving First Aid Care"
-        },
-        {
-          "source": "rcuk",
+          "source": "aid",
           "passage": "Structured first aid assessment and cardiac arrest"
         },
         {
@@ -339,18 +426,58 @@
         {
           "source": "abdomen",
           "passage": "Emergency steps and moving a person"
+        },
+        {
+          "source": "recovery",
+          "passage": "Suspected spinal injury when the airway cannot stay open, lines 172–179"
+        },
+        {
+          "source": "bleed",
+          "passage": "Check for renewed bleeding during care"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Rebleeding and circulation"
+        },
+        {
+          "source": "abdomen",
+          "passage": "General care"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Circulation check"
+        },
+        {
+          "source": "bleed",
+          "passage": "Rebleeding"
+        },
+        {
+          "source": "aid",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
     {
       "text": {
-        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
-        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+        "en": "Watch response and breathing. If the person breathes normally but does not respond, is drowsy or vomits: with no injury, turn them onto the side; after injury, turn them only if you cannot otherwise keep the airway open. Keep head and spine in line. If they do not respond and breathing is not normal or you are unsure, start CPR, follow the dispatcher and use an AED as soon as it is there. During analysis and shock nobody touches the person, even to press on a wound. Then go on with CPR at once.",
+        "ru": "Следите за реакцией и дыханием. Если человек дышит нормально, но не реагирует, вялый или его рвёт: без травмы поверните на бок, а после травмы поворачивайте, только если иначе дыхательные пути не удержать открытыми. Голову и спину держите на одной линии. Если он не реагирует, а дыхание ненормальное или вы сомневаетесь, начните СЛР, слушайте диспетчера и сразу используйте дефибриллятор, когда его принесут. Во время анализа и разряда человека не трогают, даже чтобы прижать рану. Затем сразу продолжайте СЛР."
       },
       "support": [
         {
-          "source": "rcuk",
+          "source": "aid",
           "passage": "Cardiac arrest and recovery position"
+        },
+        {
+          "source": "assessment",
+          "passage": "Open airway and breathing check"
+        },
+        {
+          "source": "abls",
+          "passage": "Use of an automated external defibrillator"
         }
       ]
     }

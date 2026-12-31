@@ -9,19 +9,19 @@
       "findings": [
         {
           "text": "Step 1, High, EN/RU: Explicitly check airway and breathing and control severe bleeding before joint care (MedlinePlus Dislocation L79–80 and RCUK L74–77).",
-          "resolution": null
+          "resolution": "Step 1 checks airway and breathing and controls severe bleeding before joint care per MedlinePlus and RCUK."
         },
         {
           "text": "Step 2, High, EN/RU: Add sterile coverage of broken skin before immobilization and prohibit probing the wound (MedlinePlus Dislocation L82–83).",
-          "resolution": null
+          "resolution": "Step 2 prohibits probing and covers broken skin with a sterile dressing before support per MedlinePlus."
         },
         {
           "text": "Step 2, High, EN/RU: Avoid moving anyone before immobilization and extend the movement precaution to suspected lower-leg injuries (MedlinePlus Dislocation L81, L89–90).",
-          "resolution": null
+          "resolution": "Step 2 now covers movement before support and includes the lower leg. Safety, airway and CPR retain priority."
         },
         {
           "text": "Step 3, High, EN/RU: Include a circulation check on intact skin and immediate reporting of clammy skin below the injury (MedlinePlus Dislocation L84, L96–100).",
-          "resolution": null
+          "resolution": "Step 3 limits the colour check to intact skin and reports delayed return or clammy skin immediately per MedlinePlus."
         }
       ]
     },
@@ -32,8 +32,248 @@
       "date": "2026-12-29",
       "content": "5cb36e862d4f78fa",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "46405d57ce5c9c81",
+      "findings": [
+        {
+          "text": "Urgency / Step 1 — High: The 'soon' urgency conflicts with the instruction to call immediately for any suspected dislocation. Source: MedlinePlus Dislocation L52, L79, L96–100.",
+          "resolution": "Immediate priority matches the MedlinePlus emergency instruction."
+        },
+        {
+          "text": "Step 1 — High: Severe limb bleeding has no escalation if pressure fails. Direct users to immediate tourniquet guidance for uncontrolled life-threatening bleeding. Source: RCUK L183–192.",
+          "resolution": "Step 1 links directly to the RCUK tourniquet route if pressure fails."
+        },
+        {
+          "text": "Step 2 — Moderate: Omits prompt removal of rings, watches and other constricting items from the injured limb before swelling progresses. Source: St John Ambulance L159.",
+          "resolution": "Step 2 includes early removal of constricting items without moving the joint per St John."
+        },
+        {
+          "text": "Step 2 — High: The English instruction permits movement once the joint is supported, without requiring complete immobilisation first. Specify securing the injury in its existing position before movement except when urgently necessary. Source: MedlinePlus Dislocation L83, L89–90; St John Ambulance L183.",
+          "resolution": "Step 2 now requires full immobilisation per MedlinePlus."
+        },
+        {
+          "text": "Step 3 — Moderate: The circulation test lacks the observable endpoint and time limit. Press until the skin turns white and check that colour returns within about two seconds. Skip this test if the injury has broken the skin, even if nearby skin is intact. Source: MedlinePlus Dislocation L84.",
+          "resolution": "Step 3 uses blanching and colour return per MedlinePlus with the equivalent explicit NHS circulation threshold."
+        },
+        {
+          "text": "Step 3 — Moderate: Omits checking for altered sensation, numbness or tingling, which can indicate injury beyond what the colour check detects. Source: MedlinePlus Dislocation L60, L70; St John Ambulance L169–179.",
+          "resolution": "Step 3 reports altered sensation below the injury per St John."
+        },
+        {
+          "text": "Step 3 — High: Omits shock prevention and continued monitoring while awaiting help. Keep the person warm and monitor their condition, with positioning appropriate to associated injuries. Source: MedlinePlus Dislocation L86; St John Ambulance L133, L186.",
+          "resolution": "Step 3 keeps the person warm and monitors response and breathing per St John and MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "46405d57ce5c9c81",
+      "findings": [
+        {
+          "text": "Step 2 | moderate | Omits removing rings, watches or anything else that wraps around the injured limb as soon as possible, before swelling cuts off circulation. EN and RU. | Source: St John Ambulance, Broken bones and fractures, What to do, step 1 (L159)",
+          "resolution": "Step 2 includes early removal of constricting items without moving the joint per St John."
+        },
+        {
+          "text": "Step 2 | moderate | The list of injuries that restrict movement names head, back, hip, pelvis and leg, but not neck. A user could move someone with a suspected neck injury once the joint is supported. EN and RU. | Source: RCUK, Cervical spinal motion restriction (L174-175); St John Ambulance (L156)",
+          "resolution": "Step 2 now protects the neck explicitly."
+        },
+        {
+          "text": "Step 3 | moderate | Gives no shock care or monitoring while waiting for help. Sources direct steps against shock, including covering the person, and monitoring until help arrives, without raising the legs if a leg, hip or pelvis injury is suspected. EN and RU. | Source: MedlinePlus Dislocation, First Aid (L86); St John Ambulance, step 5 (L186)",
+          "resolution": "Step 3 keeps the person warm and monitors response and breathing per St John and MedlinePlus."
+        },
+        {
+          "text": "Step 3 | low | EN says 'Report immediately' if colour does not return, without saying to whom. RU says to tell the dispatcher. The EN instruction is incomplete and the two languages differ. | Source: EN/RU comparison; MedlinePlus Dislocation, First Aid, circulation check (L84)",
+          "resolution": "Both languages now tell the dispatcher about poor circulation."
+        },
+        {
+          "text": "Card urgency field | low | Urgency is 'soon', but the source calls a suspected dislocation an emergency and says to call right away, as step 1 of the card also does. If this field is shown to users or used for ranking, it understates the urgency. | Source: MedlinePlus Dislocation (L52, L96-99)",
+          "resolution": "Immediate priority matches the MedlinePlus emergency instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "61e090721840dad2",
+      "findings": [
+        {
+          "text": "Step 2 — Moderate: Both languages omit gently rinsing visible dirt from broken skin with clean water before sterile covering and immobilisation. Source: MedlinePlus Dislocation, L82.",
+          "resolution": "Step 2 now gives gentle cleaning before sterile coverage per MedlinePlus."
+        },
+        {
+          "text": "Step 3 — Moderate: Both languages permit pressing intact skin near an injury even when the skin at the injury is broken. The source says to skip this circulation test if the skin is broken because of infection risk. Source: MedlinePlus Dislocation, L84.",
+          "resolution": "Step 3 now excludes the circulation pressure test if skin at the injury is broken per MedlinePlus."
+        },
+        {
+          "text": "Step 3 — Low: English instructs the user to wrap a cold pack but never to apply it. Russian includes application. Source: MedlinePlus Dislocation, L85.",
+          "resolution": "Both languages direct application of a wrapped pack per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "61e090721840dad2",
+      "findings": [
+        {
+          "text": "Step 2 | Severity: low-medium | EN/RU mismatch: EN says to remove rings, watches and constricting items \"early\", but RU says \"До появления отёка\" (before swelling appears). A Russian reader who already sees swelling may think it is too late and leave a constricting item on. RU should say as soon as possible, without moving the joint. | Source: St John Ambulance, Broken bones and fractures, L159 (\"as soon as possible\")",
+          "resolution": "Both languages now specify before swelling per St John."
+        },
+        {
+          "text": "Step 3 | Severity: low | Incomplete EN instruction and EN/RU mismatch: EN says only \"Wrap a cold pack in cloth\" and never says to apply it or where. RU says to apply cold through cloth, but also gives no location. Both should say to hold the wrapped cold pack on the injured area. | Source: MedlinePlus, Dislocation, First Aid, L85",
+          "resolution": "Both languages direct application of a wrapped pack per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "af1bc853a5e36675",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "af1bc853a5e36675",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4361626caaee0de9",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | The call comes after two sentences. MedlinePlus Dislocation, First Aid, explicitly says to call the emergency number before beginning treatment. Put the existing call first and combine the next two sentences.",
+          "resolution": "Step 1 now starts with the call, as MedlinePlus gives the order."
+        },
+        {
+          "text": "Step 1 | harm | medium | The pressure instruction no longer covers an embedded object. A helper pressing around a suspected fracture could press directly on an object and worsen bleeding. Red Cross, What do I do if the wound is from an embedded object, says to leave it in place and press around it. No later step gives this exception. Replace the heavy bleeding sentence.",
+          "resolution": "Step 1 now says to press around a possible break or a stuck object."
+        },
+        {
+          "text": "Step 1 | language | low | English specifies firm pressure. Russian «давите вокруг» omits the force of pressure. RCUK, Control of life-threatening bleeding, specifies firm manual pressure.",
+          "resolution": "The Russian text of step 1 now says to press firmly."
+        },
+        {
+          "text": "Step 2 | error | medium | The spoken sequence immobilises the areas above and below the joint before treating broken skin. MedlinePlus Dislocation, First Aid, explicitly says to cover broken skin with sterile dressings before immobilising the joint. Reorder the existing sentences. Remove 'in the position in which you found it' in favour of 'as found'.",
+          "resolution": "Step 2 now covers broken skin before it supports the joint."
+        },
+        {
+          "text": "Step 2 | harm | medium | The movement restriction applies only to the listed injuries. A helper could move someone with a dislocated shoulder or elbow before securing the joint, increasing pain and the risk of further injury. MedlinePlus Dislocation, DO NOT, says not to move the person until the injury is completely immobilised. Replace the last sentence, shortening the earlier support instruction to make room.",
+          "resolution": "Step 2 now says not to move any person before the joint is supported, with the exceptions for danger, the airway and CPR."
+        },
+        {
+          "text": "Step 2 | language | high | English permits movement to help breathing. Russian «он не может дышать» suggests waiting until breathing is impossible. RCUK, Cervical spinal motion restriction, says that opening the airway when required takes priority. A threatened airway can require action before breathing stops.",
+          "resolution": "The Russian text of step 2 now says help with breathing or CPR, not that the person cannot breathe."
+        },
+        {
+          "text": "Step 3 | error | medium | The source prohibits giving anything by mouth. 'Give no food or drink' leaves oral medicines outside the prohibition. MedlinePlus Dislocation, DO NOT, says 'Do not give the person anything by mouth.'",
+          "resolution": "Step 3 now says to give nothing by mouth. The Russian text names food, water and medicine."
+        },
+        {
+          "text": "Step 3 | wording | low | Russian «кожа ниже» does not say below what. MedlinePlus Dislocation, When to Contact a Medical Professional, identifies the area below the injured joint. The circulation test should also clearly apply only when the skin at the injury is intact.",
+          "resolution": "Step 3 now says the skin below the joint, and the test applies only if the skin at the injury is not broken."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4361626caaee0de9",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | EN 'press firmly around the possible break'; RU 'давите вокруг возможного перелома' has no 'сильно'.",
+          "resolution": "The Russian text of step 1 now says to press firmly."
+        },
+        {
+          "text": "Step 2 | language | medium | EN 'or to help breathing'; RU 'или он не может дышать' waits until the person cannot breathe. A person with vomit or a partly blocked airway would not be moved in time.",
+          "resolution": "The Russian text of step 2 now says help with breathing or CPR."
+        },
+        {
+          "text": "Step 2 | harm | low | The movement limit is given only for some injuries, so a reader can think that a person with a shoulder or elbow dislocation may move before the joint is supported. MedlinePlus: 'Do not move the person unless the injury has been completely immobilized'. To make room, remove 'Gently'.",
+          "resolution": "Step 2 now gives the rule for every dislocation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "53a940e4d1b6ec86",
+      "findings": [
+        {
+          "text": "Step 2 | error | high | The restriction on moving someone with a possible head, neck, back, hip, pelvis or leg injury appears to end once the joint is supported. MedlinePlus 000014, First Aid and DO NOT, separately prohibits moving someone with a suspected head, back or leg injury and permits movement with hip, pelvic or upper-leg injury only when absolutely necessary. Supporting the joint does not remove that restriction. Replace the last two sentences.",
+          "resolution": "Step 2 now says not to move a person with a possible injury of the head, neck, back, hip, pelvis or leg at all, with the three exceptions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "53a940e4d1b6ec86",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3c4b95e173fe6cdf",
+      "findings": [
+        {
+          "text": "Step 2 | language | medium | The Russian exception 'помощь дыханию' is broader than the English 'to open the airway'. It could be understood as permission to reposition someone with a spinal injury simply because breathing is difficult. RCUK, Cervical spinal motion restriction, specifically gives priority to opening the airway. Replace the final two Russian sentences.",
+          "resolution": "The Russian text of step 2 now says to open the airway."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3c4b95e173fe6cdf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3e57e8c975b39e6a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3e57e8c975b39e6a",
+      "findings": []
     }
   ],
-  "content": "5cb36e862d4f78fa",
+  "content": "3e57e8c975b39e6a",
   "decision": null
 }

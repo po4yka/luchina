@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "marine-sting",
-  "version": 1,
-  "urgency": "soon",
+  "version": 3,
+  "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "jellyfish-and-other-sea-creature-stings": {
       "title": "Jellyfish and other sea creature stings",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/",
       "region": "GB",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -23,7 +23,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "sea": {
@@ -32,7 +32,16 @@
       "url": "https://www.healthdirect.gov.au/jellyfish-stings",
       "region": "AU",
       "published": "2024-10-01",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
@@ -42,6 +51,18 @@
       "unit": "minute",
       "source": "jellyfish-and-other-sea-creature-stings",
       "quote": "at least 30 minutes"
+    },
+    "warm": {
+      "amount": 45,
+      "unit": "celsius",
+      "source": "sea",
+      "quote": "hot water (45ºC) for 20 minutes"
+    },
+    "blue": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "sea",
+      "quote": "hot water (45ºC) for 20 minutes"
     }
   },
   "title": {
@@ -59,8 +80,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get out of the water safely. Alert a lifeguard. Call an ambulance for breathing problems, chest pain, collapse, dizziness, seizures, vomiting, severe swelling or bleeding. In tropical Australia call for every jellyfish sting. If unresponsive and not breathing normally start CPR now. Care depends on species and location.",
-        "ru": "Безопасно выйдите из воды. Позовите спасателя. При нарушении дыхания, боли в груди, обмороке, головокружении, судорогах, рвоте, сильном отёке или кровотечении вызовите скорую. В тропиках Австралии вызывайте скорую при любом ожоге медузы. Если человек не реагирует и не дышит нормально, сразу начните СЛР. Помощь зависит от вида и места."
+        "en": "Get out of the water and alert a lifeguard. Call an ambulance for breathing trouble, chest pain, collapse, dizziness, seizures, vomiting, severe swelling or severe bleeding, and for any jellyfish sting in tropical Australia. Do not touch spines or tentacles with bare hands. For heavy bleeding, press hard on the wound; if a spine is stuck, press around it. If they do not respond and do not breathe normally, start CPR.",
+        "ru": "Выйдите из воды и позовите спасателя. Вызовите скорую при нарушении дыхания, боли в груди, обмороке, головокружении, судорогах, рвоте, сильном отёке или сильном кровотечении, а в тропиках Австралии — при любом ожоге медузой. Не трогайте шипы и щупальца голыми руками. Сильно кровоточащую рану крепко прижмите; если застрял шип, давите вокруг него. Если нет реакции и нормального дыхания, начните СЛР."
       },
       "support": [
         {
@@ -82,34 +103,65 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "jellyfish-and-other-sea-creature-stings",
+          "passage": "Stings abroad"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Monitor breathing and responsiveness"
         }
       ],
       "shortcuts": [
         {
           "step": 5,
           "label": {
-            "en": "Jellyfish in Australia",
-            "ru": "Медуза в Австралии"
+            "en": "Jellyfish in Australia without severe bleeding",
+            "ru": "Медуза в Австралии без сильного кровотечения"
           }
         }
       ]
     },
     {
       "text": {
-        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
-        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+        "en": "Check response and breathing. If they do not respond and do not breathe normally, start CPR. If they respond poorly or not at all, but breathe normally and have no other injury, turn them onto the side. Keep pressing on heavy bleeding; do not stop to treat the sting. If pressure cannot control life-threatening bleeding from a limb, use the tourniquet guide, if trained or told by the dispatcher.",
+        "ru": "Проверяйте реакцию и дыхание. Если человек не реагирует и не дышит нормально, начните СЛР. Если реагирует слабо или совсем не реагирует, но дышит нормально и других травм нет, поверните на бок. При сильном кровотечении продолжайте прижимать рану, не отвлекаясь на сам ожог или укол. Если опасное для жизни кровотечение из руки или ноги не останавливается, действуйте по карточке о жгуте, если обучены или так велит диспетчер."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Cardiac arrest and recovery position"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded objects"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
         }
+      ],
+      "links": [
+        "tourniquet"
       ]
     },
     {
       "text": {
-        "en": "Do not rub the sting or touch spines or tentacles with bare hands. Get medical help for persistent severe pain or stings near the eyes, mouth or throat. Also get medical care for a stingray injury.",
-        "ru": "Не трите кожу, не беритесь за иглы или щупальца голыми руками. При сохраняющейся сильной боли, поражении около глаз, во рту или горле обратитесь за медицинской помощью. Обратитесь к врачу и при травме от ската."
+        "en": "Get medical help for severe pain that does not stop, or a sting near an eye or on the mouth or throat. Also for any stingray injury, and any sea creature sting in a tropical country. After travel, see a doctor for fever or a wound that does not heal. Coast care here covers only the UK and Australia; elsewhere, ask local medics at once.",
+        "ru": "Обратитесь к врачу, если сильная боль не проходит или ужалило рядом с глазом, в рот или горло. А также при любой травме от ската, а в тропических странах — при любом ужаливании морским животным. После поездки идите к врачу при высокой температуре или незаживающей ране. Уход на побережье описан только для Великобритании и Австралии; в других странах сразу спросите местных медиков."
       },
       "support": [
         {
@@ -119,26 +171,38 @@
         {
           "source": "jellyfish-and-other-sea-creature-stings",
           "passage": "Urgent advice"
+        },
+        {
+          "source": "jellyfish-and-other-sea-creature-stings",
+          "passage": "When to get help"
         }
       ]
     },
     {
       "text": {
-        "en": "UK coasts only. On UK coasts, rinse with seawater, not fresh water. Use very warm water that will not burn for at least {soak} minutes. Do not use urine.",
-        "ru": "Только для побережья Великобритании. На побережье Великобритании промойте морской водой, не пресной. Держите поражённое место в очень тёплой воде без риска ожога не менее {soak} минут. Не используйте мочу."
+        "en": "UK coasts only. Rinse with seawater, not fresh water. Leave deep spines and get emergency help. Remove shallow ones with tweezers or a card edge. Then soak the area for at least {soak} minutes in very warm water that will not burn. No urine, ice or cold packs. Do not cover or close the wound.",
+        "ru": "Только побережье Великобритании. Промойте морской водой, не пресной. Глубокие шипы не вынимайте, вызовите экстренную помощь. Поверхностные уберите пинцетом или краем банковской карты. Затем держите место в очень тёплой, но не обжигающей воде не менее {soak} минут. Не используйте мочу, не прикладывайте лёд или холодный компресс. Не закрывайте и не стягивайте рану."
       },
       "support": [
         {
           "source": "jellyfish-and-other-sea-creature-stings",
           "passage": "What to do and when to get medical help"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded objects"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
         }
       ],
       "timer": "soak"
     },
     {
       "text": {
-        "en": "In northern Australia treat an unknown jellyfish as a box jellyfish. For a major box jellyfish wash tentacles off with seawater, then apply vinegar and go to hospital. Never use vinegar for a bluebottle. Follow local rescue advice.",
-        "ru": "На севере Австралии при неизвестном виде действуйте как при ожоге кубомедузы. При поражении большой кубомедузой смойте щупальца морской водой, затем полейте уксусом и отправляйтесь в больницу. При контакте с физалией уксус нельзя. Следуйте указаниям местных спасателей."
+        "en": "Australia only. Tropical box jellyfish, or unknown jellyfish north of Bundaberg, Queensland, or of Geraldton, Western Australia: call an ambulance, rinse tentacles off with seawater, pour on vinegar. Major box jellyfish (Chironex fleckeri) or unknown there: then apply ice packs. Except for these two kinds, tropical box and unknown northern jellyfish, no vinegar: rinse with seawater, not fresh. Bluebottle, or unknown further south: {warm} °C water, {blue} minutes, no burning. Later severe back, belly or muscle pain, racing heart, agitation or nausea: call an ambulance.",
+        "ru": "Только Австралия. Тропическая кубомедуза или неизвестная севернее Бандаберга в Квинсленде и Джералдтона в Западной Австралии: вызовите скорую, смойте щупальца морской водой, полейте уксусом. Кубомедуза Chironex fleckeri или неизвестная там же: затем приложите пакет со льдом. Кроме этих двух видов, тропических кубомедуз и неизвестных на севере, уксус нельзя: промойте морской водой, не пресной. Физалия или неизвестная южнее: вода {warm} °C, {blue} минут, без ожога. Позже сильная боль в спине, животе или мышцах, частое сердцебиение, возбуждение, тошнота — вызовите скорую."
       },
       "support": [
         {
@@ -148,6 +212,18 @@
         {
           "source": "sea",
           "passage": "Major box jellyfish and bluebottles"
+        },
+        {
+          "source": "sea",
+          "passage": "Bluebottle, other jellyfish, major box jellyfish and Irukandji syndrome"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
         }
       ]
     }

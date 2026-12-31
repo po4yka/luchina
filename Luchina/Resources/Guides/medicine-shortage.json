@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "id": "medicine-shortage",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "person.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "drugs": {
+      "title": "Safe Drug Use After a Natural Disaster",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/drugs/emergency-preparedness-drugs/safe-drug-use-after-natural-disaster",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Essential medicine is running out",
+    "ru": "Заканчивается жизненно важное лекарство"
+  },
+  "scope": {
+    "en": "When access to a usual supply is interrupted.",
+    "ru": "Если обычный запас недоступен."
+  },
+  "terms": {
+    "en": "prescription missing refill pharmacy essential medicine lost",
+    "ru": "лекарство заканчивается рецепт аптека потерял запас замена"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If missed treatment puts life in immediate danger, call the emergency number now. Contact your pharmacist or prescriber before you run out.",
+        "ru": "Если перерыв в лечении прямо сейчас угрожает жизни, вызывайте скорую. Пока лекарство ещё есть, свяжитесь с врачом или фармацевтом."
+      },
+      "support": [
+        {
+          "source": "drugs",
+          "passage": "Before a natural disaster and exceptions for lifesaving drugs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Show your prescription, label or medicine list. Give the name, strength, usual schedule, remaining supply and medical needs. Ask how to obtain an emergency refill locally. Mention allergies and medical conditions.",
+        "ru": "Покажите рецепт, этикетку или список лекарств. Укажите название, концентрацию или дозировку на упаковке, обычный график, остаток и особенности лечения. Уточните, где срочно пополнить запас на месте. Сообщите об аллергиях и заболеваниях."
+      },
+      "support": [
+        {
+          "source": "drugs",
+          "passage": "Before a natural disaster"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never use wet or altered medicine. Excess heat can reduce effectiveness even without visible changes. Before discarding supplies after fire or unsafe water, check the lifesaving exception on the next screen.",
+        "ru": "Никогда не используйте промокшие или изменившиеся лекарства. Перегрев может снизить действие и без видимых изменений. Прежде чем выбрасывать запас после пожара или контакта с небезопасной водой, проверьте исключение для жизненно важных лекарств на следующем экране."
+      },
+      "support": [
+        {
+          "source": "drugs",
+          "passage": "Drugs that need refrigeration and exceptions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After fire or unsafe water, FDA allows temporary use only if the medicine is dry and unchanged, treats a life-threatening condition and no replacement is readily available. Replace promptly. Otherwise discard medicine exposed to unsafe water even in a closed container. Discuss replacement after excessive heat.",
+        "ru": "После пожара или контакта с небезопасной водой FDA допускает временное применение сухого неизменившегося лекарства для лечения опасного для жизни состояния, если замену нельзя быстро получить. Как можно скорее замените его. Иначе выбросьте лекарства после контакта с небезопасной водой даже в закрытой таре. После перегрева обсудите замену."
+      },
+      "support": [
+        {
+          "source": "drugs",
+          "passage": "Drugs exposed to excessive heat or unsafe water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Refrigeration lost? Check the label and ask a pharmacist, prescriber or manufacturer. If cooling failed in a power outage and no replacement is readily available, FDA allows life-sustaining medicine until you can get a new supply. Replace it as soon as possible. The medicine may work less well. Watch its effect and seek medical advice promptly.",
+        "ru": "Нарушено охлаждение? Проверьте условия хранения и уточните у фармацевта, врача или производителя. Если охлаждение нарушилось при отключении света и замену нельзя быстро получить, FDA допускает применение жизненно важного лекарства до получения нового запаса. Замените как можно скорее. Лекарство может действовать слабее. Следите за действием и как можно скорее обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "drugs",
+          "passage": "Refrigerated medicines"
+        }
+      ]
+    }
+  ]
+}

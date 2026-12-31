@@ -18,8 +18,8 @@
     ]
   },
   "animal-bite": {
-    "version": 2,
-    "content": "5bf3ad6105c2d8de",
+    "version": 4,
+    "content": "1c677f69db5a6ae2",
     "steps": [
       ["hand", "A clean cloth covers the wound under steady hand pressure on the heavy bleeding branch. The bleeding guide stays visible.", "Pause at first contact and verify that the cloth lies between the hand and wound before the linked sequence."],
       ["decision", "Get emergency care now for a deep or large wound, continuing bleeding or loss of a body part.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -35,13 +35,13 @@
     ]
   },
   "broken-bone": {
-    "version": 2,
-    "content": "f3e0e58296723139",
+    "version": 4,
+    "content": "552bac5ff463a72a",
     "steps": [
       ["decision", "The listed signs reveal emergency care options. A serious accident or possible head, neck or back injury brings up the emergency call. The figure stays still unless danger appears.", "Compare the emergency care choices with the serious accident view. Check that a call appears without moving the figure unless danger is shown."],
       ["decision", "Call an ambulance for severe pain, deformity, colour change, numbness, tingling or a serious cut.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Call for an ambulance if a bone comes through the skin, or after a fall or injury the hip hurts severely or the person cannot walk or put weight on the leg.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["body", "The fall view separates hip or groin pain and inability to bear weight from the skin and breathing warnings. All show the emergency call.", "Trace the emergency call from the breathing branch with the leg view closed. Check that no walking test appears."],
+      ["decision", "Call an ambulance for signs of shock: cold sweaty skin, a change of skin or lip colour, a fast or weak pulse, or difficult or fast shallow breathing. Keep the person warm.", "Text first. Keep the conditions and exceptions in the reviewed step. Do not raise the legs if a leg, the hip or the pelvis may be injured."],
+      ["body", "The fall view marks pain in the hip, groin or upper leg, numbness or tingling, and inability to walk or bear weight. Each sign alone shows the emergency call. The legs stay down.", "Select one sign at a time, including mild hip pain. Check that help appears each time, that the legs are not raised and that no walking test appears."],
       ["decision", "The injured person must keep as still as possible and must not eat or drink: surgery may be needed.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["hand", "The cloth lies across the supported injury.", "Pressure stays around the wound. No force is applied over bone."],
       ["hand", "Jewellery and a watch slide clear of the injured arm before a towel sling supports it.", "Pause before the sling takes the weight and check the fingers and wrist for remaining jewellery."],
@@ -50,8 +50,8 @@
     ]
   },
   "burns": {
-    "version": 2,
-    "content": "4e537f36586e22f8",
+    "version": 4,
+    "content": "5e42992f13ea940f",
     "steps": [
       ["decision", "Show the timer with its indication and the full text.", "Text first. Check the time against the value table and keep the stop condition visible."],
       ["body", "A loose cuff moves away as water continues to flow.", "Keep any adhered material in place."],
@@ -83,31 +83,40 @@
   },
   "child-dehydration": {
     "version": 1,
-    "content": "d103f71734b7e151",
+    "content": "7b7b9c4ba2853883",
     "steps": [
-      ["decision", "A child model groups warning signs by responsiveness, breathing, skin and the other listed symptoms. A separate suspected poisoning path reaches the same emergency call.", "Compare a breathing warning with suspected poisoning. Verify that neither path requires another sign to appear first."],
-      ["body", "A child model shows eyes and the soft spot from different angles. Nappy, alertness, tear and feeding changes have separate urgent care paths.", "Move above the head to locate the soft spot and compare that branch with feeding difficulty alone."],
-      ["decision", "The worried caregiver branch pairs infant age with urgent care. Blood in diarrhoea and the two illness durations have independent paths.", "Compare the diarrhoea and vomiting timelines. Verify that the blood branch does not wait for either time limit."],
-      ["supplies", "Small feeds repeat on a timeline while the formula proportions stay fixed.", "Compare consecutive small feeds. Check that changing the interval leaves the powder and water proportions fixed."],
-      ["decision", "Water appears between formula or solid feeds. The younger infant branch shows boiling and cooling first.", "Switch the age band and trace the safe water path between formula or solid feeds. Locate cooling before the younger infant branch rejoins."],
-      ["supplies", "The suitable packet turns to its directions before the sip sequence. The missing packet branch retains feeds and water beside urgent care.", "Compare the age-appropriate packet and no-packet paths. Identify what continues when mixing is unavailable."],
-      ["decision", "Juice and fizzy drinks move aside. Each medicine stays behind its own age restriction.", "Move between the age bands and compare each medicine restriction. Check that the juice and fizzy drink paths stay closed."],
-      ["hand", "Soapy hands turn under running water as soiled clothes and bedding move into a separate wash.", "Trace the soiled fabric to its own wash and verify it never joins the clean laundry during handwashing."]
+      ["decision", "Breathing and urine output", "Text first. Distinguish no urine from reduced output."],
+      ["decision", "Other emergency signs", "Text first. Find the infant fever reference before home care."],
+      ["decision", "Vomit and poisoning", "Text first. Stop all oral intake on the poisoning path."],
+      ["decision", "Severe dehydration", "Text first. Check breathing and ability to drink independently."],
+      ["decision", "Possible cholera", "Text first. Find the emergency signs in the outbreak branch."],
+      ["decision", "Cholera and oral fluids", "Text first. Check safe swallowing and exclude poisoning before offering fluids."],
+      ["body", "Eyes and soft spot", "Compare the contour from the front and above. No pressing on the head."],
+      ["decision", "Urgent assessment", "Text first. Check feeding refusal and duration separately."],
+      ["decision", "Feeding after vomiting", "Text first. Keep the poisoning exception visible with feeding advice."],
+      ["decision", "Water between feeds", "Text first. Identify when the water must have cooled."],
+      ["decision", "Oral rehydration", "Text first. Find the packet instruction and the fallback without changing the proportions."],
+      ["decision", "What to avoid", "Text first. Keep the medicine age limits separate."],
+      ["hand", "Laundry and hygiene", "Separate soiled bedding and clothing. Follow the handwashing motion."]
     ]
   },
   "child-fever": {
     "version": 1,
-    "content": "633413495a1a6912",
+    "content": "02b7db353a46b9ef",
     "steps": [
-      ["decision", "The view compares response and activity changes, neck and light sensitivity and a rash that remains visible under a clear glass. Each branch reveals the emergency call.", "Rotate the glass view to check that the rash stays visible during contact. Compare this with the response branch."],
-      ["body", "The child model shows breathing, lip and skin changes and cold hands and feet. Persistent crying has its own emergency call path.", "Compare the chest and extremity views and verify that the crying branch does not depend on a visible colour change."],
-      ["decision", "The seizure guide opens with the emergency marker for a first event. Clothing stays in place and water stays away.", "Switch between first and previous events. Locate the first-event call while the seizure guide stays available in both views."],
-      ["equipment", "A thermometer aligns with each infant age band. Suspected high temperature without a thermometer retains the urgent care path.", "Move between infant age bands and compare the temperature boundaries. Remove the thermometer and check the suspected fever path."],
-      ["decision", "Rash, refusal of food, the fever timeline and dehydration signs each draw attention to urgent care.", "Compare refusal of food with the duration branch. Verify that the separate warning signs can lead to care before the duration limit."],
-      ["supplies", "Fluids and feeds return on a day and night check cycle. Food appears only on the appetite branch.", "Move the clock into the night and locate the next check. Change appetite and verify that only the food choice changes."],
-      ["body", "A clothed figure stays still while a wet sponge and excess layers stop short.", "Inspect the figure from the side. Confirm that normal clothing remains as both the wet sponge and excess covers stop."],
-      ["decision", "For distress, each age-specific option opens its own leaflet. Switching requires advice and aspirin keeps its age restriction.", "Compare both medicine leaflets and locate the advice boundary before any switch. Check the aspirin restriction independently."],
-      ["decision", "Separate age and weight limits unfold beside the medicine packs. Illness restrictions and the asthma consultation remain distinct.", "Switch the age, weight and illness conditions one at a time and identify which pack stays blocked or requires a consultation."]
+      ["body", "Breathing effort", "Look for the moving chest marker. Keep the emergency action available without waiting for a count."],
+      ["decision", "Infant fever thresholds", "Text first. Compare the age bands and the upper boundary. Suspected fever still needs advice."],
+      ["decision", "Neck stiffness and rash", "Text first. Read the individual call criteria without waiting for a rash."],
+      ["decision", "Changes in colour or urine output", "Text first. Check that skin tone cannot rule out an emergency."],
+      ["decision", "Start of a seizure", "Text first. Locate the hazard and the head protection before looking for a timer."],
+      ["decision", "Response and breathing", "Text first. Separate abnormal breathing from reduced response with normal breathing."],
+      ["decision", "After a seizure", "Text first. Find the hospital check for a first seizure."],
+      ["decision", "Persistent fever", "Text first. Identify earlier reasons to seek help without waiting for the duration limit."],
+      ["equipment", "Digital thermometer", "Place the sensor high in the armpit and keep the arm close to the body."],
+      ["decision", "Ordinary care", "Text first. Find the overnight check and the drinking advice."],
+      ["body", "Clothing and covers", "Leave normal clothing on the child. Keep the wet sponge and excessive covers away."],
+      ["decision", "Ibuprofen restrictions", "Text first. Compare the UK and US rules. Do not infer a dose."],
+      ["decision", "Paracetamol restrictions", "Text first. Check weight and birth history as well as age. No dosing calculator appears."]
     ]
   },
   "dehydration": {
@@ -157,16 +166,40 @@
     ]
   },
   "eye-injury": {
-    "version": 2,
-    "content": "1e543dc6baeadb3c",
+    "version": 4,
+    "content": "d9987a42ae208489",
     "steps": [
       ["body", "The chemical branch starts with a gentle flow of clean water over an open eye. Hot water stays blocked and the guide interval remains visible.", "Turn to the side to see the open eyelids and continuous stream. Compare the water source options without shortening the interval."],
       ["pair", "For chemicals that can burn, the emergency call appears after rinsing starts. A helper calls if present. Rinsing continues until medical handover and the container stays in view.", "Compare the solo and helper views. Identify who places the call while the rinse and the handover sequence remain visible."],
       ["hand", "A hand stops short of the eye. The sharp object stays fixed as emergency options appear.", "Rotate around the affected side and check that the object stays fixed as the hand stops before contact."],
       ["decision", "A high-speed impact marker and the listed eye and head symptoms converge on emergency help.", "Compare the impact branch with a change in vision alone. Both reveal emergency help without requiring a visible object."],
-      ["body", "The dust or shampoo branch shows clean water without rubbing. Persistent discomfort reveals medical help at the guide interval.", "Compare the dust and chemical branches. Locate the follow-up interval only in the dust or shampoo view and check that the hand stays away."],
+      ["body", "The dust or shampoo branch shows washed fingers holding the lids open under a gentle flow of clean water. After the rinse, a red and painful eye reveals emergency help. One of these signs alone reveals a doctor. Warning signs reveal emergency help at once.", "Compare the dust and chemical branches. Check that the fingers hold only the lids and never rub the eye, and that the warning signs do not wait for the end of the rinse."],
       ["decision", "Get medical advice urgently if an eye injury is not better after {better} hours or worries you, especially in a child.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Until the eye is better, do not touch or rub it and do not wear contact lenses or eye make-up.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "family-separated": {
+    "version": 1,
+    "content": "68a63d655b79aaf3",
+    "steps": [
+      ["decision", "Safety before contact", "Text first. Identify the immediate danger and evacuation instructions before attempts to reunite."],
+      ["decision", "An order to shelter", "Text first. Check that a search does not take anyone out of shelter."],
+      ["communication", "Household members send separate updates to the agreed contact outside the area.", "Distinguish a message sent from a reply received."],
+      ["decision", "Collection from school", "Text first. Find the instructions from staff before selecting a destination."],
+      ["terrain", "Two meeting points serve different situations.", "Check that both routes wait for permission to travel. Use the backup if home is unsafe."],
+      ["decision", "A family member is still missing", "Text first. Find the police report before the next planned contact when safety is in doubt."]
+    ]
+  },
+  "family-tracing": {
+    "version": 1,
+    "content": "1762f2a54f901607",
+    "steps": [
+      ["decision", "Immediate danger or a missing person at risk", "Text first. Find emergency help or police before the tracing service."],
+      ["communication", "A person asks the local Red Cross or Red Crescent office about tracing.", "Check the country and the name of the free service."],
+      ["decision", "Information for a search", "Text first. Identify a safe return contact. Do not display a real identity or number."],
+      ["decision", "Consent to share details", "Text first. Find who will see the information and what could put a person at risk."],
+      ["decision", "Contact with a relative", "Text first. Check that neither a successful search nor a reply is guaranteed."],
+      ["decision", "Closing a tracing request", "Text first. Find the option to stop and the services to notify after the person is found."]
     ]
   },
   "flood-warning": {
@@ -199,35 +232,40 @@
     ]
   },
   "food-after-power-cut": {
-    "version": 1,
-    "content": "2cba2134d6725dde",
+    "version": 2,
+    "content": "e7714543aa2d6804",
     "steps": [
-      ["supplies", "A tasting spoon stops before contact. Doubt or unusual appearance or smell sends food to disposal.", "Switch from an unusual package to a normal-looking but doubtful one. Confirm that neither reaches the tasting spoon."],
-      ["home", "When the fridge has neither power nor ice, the listed foods move to disposal as the outage clock reaches the guide limit.", "Stop the clock just before and exactly at the limit. Check when the listed foods leave the unpowered fridge without ice."],
-      ["equipment", "Above the guide temperature, each storage view shows disposal when the clock reaches the stated time limit or the shorter limit in great heat. Cooking stays blocked.", "Compare storage types at the same temperature above the limit. Switch to high heat and identify the earlier disposal time."],
-      ["supplies", "Hard cheese, butter, bread, whole produce, jam and mustard move onto a separate shelf.", "Move the fridge contents apart and contrast whole produce with the cut produce in the previous disposal view."],
-      ["decision", "Ice crystals or the temperature condition reveal refreezing and cooking paths. Ice cream and frozen yoghurt take the disposal path.", "Toggle ice crystals and temperature independently. Check that ice cream and frozen yoghurt stay on the disposal path."],
-      ["supplies", "An open formula package moves from the fridge to disposal.", "Rotate the formula pack to expose its broken seal and follow it from the fridge to disposal."],
-      ["decision", "After a meal, stomach symptoms open the dehydration guide. The listed vision, muscle, speech, swallowing and breathing signs reveal an emergency call.", "Compare the stomach symptom path with a separate swallowing or vision warning. Identify which leads directly to an emergency call."]
+      ["decision", "Never taste food to check it: unsafe food can look and smell normal. Throw away food that looks, smells or feels unusual, is past its use-by date or is in a bulging or damaged can or jar. If you are not sure, throw it away.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "When power returns check the fridge temperature immediately. Only a closed fridge keeps food cold for up to 4 hours. After 4 hours without power or extra cooling, discard refrigerated perishables such as meat, fish, eggs, milk, soft cheese, cut produce and leftovers. Check infant feeds separately.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "In a cooler or refrigerator with added ice, discard perishables warmer than 4 °C (40 °F) or frozen food that has thawed. Do not use cooking to rescue unsafe food.", "Text first. Compare spoken units and limits with the displayed quantities."],
+      ["decision", "Discard perishables above 4 °C (40 °F) for 2 hours or more. For food left out in air hotter than 32 °C (90 °F), the limit is 1 hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.", "Text first. Compare spoken units and limits with the displayed quantities."],
+      ["decision", "When power returns, check each package at once. Discard food contaminated by juices from raw meat, poultry or fish. For frozen food still in the freezer, check for ice crystals or a temperature at or below 4 °C (40 °F) before refreezing. If neither condition holds, discard it. Discard ice cream and frozen yoghurt. If unsure, discard the food.", "Text first. Compare spoken units and limits with the displayed quantities."],
+      ["decision", "You can keep hard cheese in a block (not low-fat), butter, bread, whole fresh fruit and vegetables, jam and mustard, if they look and smell normal.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Call the emergency number at once for double or blurred vision, drooping eyelids, weak muscles, a part of the body that cannot move, trouble speaking, swallowing or breathing, or suspected botulism. Also call immediately for a floppy baby or child. A weak cry, difficulty feeding or unusual sleepiness can indicate botulism. Do not drive yourself. Use the card “Unsafe canned food and botulism”. A changed cry or reduced activity in a baby or young child also needs emergency help if botulism is suspected.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If food may have caused vomiting, diarrhoea, stomach pain, fever, headache or body aches, get medical advice at once, even days or weeks after the meal. For vomiting or diarrhoea, use the card “Diarrhoea, vomiting and dehydration”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "fridge-without-power": {
-    "version": 1,
-    "content": "265d5a55bc25e224",
+    "version": 2,
+    "content": "3936e5545723e4bd",
     "steps": [
-      ["home", "The power indicator goes dark and the outage time moves onto a note. Both doors remain closed.", "Inspect both door seals while the outage time moves to the note. Neither door should open to reveal the contents."],
-      ["equipment", "A cutaway compares the closed fridge and freezer fill levels as their estimated time bands advance.", "Slide the freezer fill level between the two cases and compare the estimated intervals without opening either door."],
-      ["supplies", "For a likely long outage, perishables move to a cool box with ice or frozen packs before the fridge interval ends.", "Scrub from the long outage forecast to the fridge limit and locate the transfer to ice or frozen packs before that limit."],
-      ["equipment", "A thermometer comes into view beside the food and the guide temperature limit.", "Turn the thermometer toward the food and compare readings on either side of the guide boundary, including the boundary itself."],
-      ["home", "Food stays inside. In freezing weather, water containers go outside and return as ice for the fridge.", "Follow the containers into the snow and back. Verify that water leaves the home while the food stays inside."],
-      ["supplies", "A medicine pack on the fridge shelf brings up the power outage guide for medicines and devices.", "Trace the cold medicine pack to its own outage guide and check that it never joins the food sorting path."]
+      ["equipment", "Keep the door closed to retain cold air.", "Rotate to the hinge side and check the door seals against the cabinet without passing through it."],
+      ["decision", "A closed fridge keeps food cold for up to 4 hours. A closed freezer keeps it cold for about 48 hours if full and 24 hours if half full. A freezer compartment in a fridge may warm sooner. Use thermometers in both.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Before 4 hours pass, move refrigerated perishables to an ice-filled cooler if the outage may last longer. Add ice as needed. Use separate guidance for infant feeds.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Check the refrigerator or cooler with a thermometer. Keep chilled food at or below 4 °C (40 °F). Keep frozen food frozen. Check for ice crystals or a safe temperature before refreezing. Discard if neither condition holds or if unsure.", "Text first. Compare spoken units and limits with the displayed quantities."],
+      ["decision", "After 4 hours without power or extra cooling, discard refrigerated perishables. In an ice-filled cooler or fridge with added ice, discard thawed frozen food and perishables above 4 °C (40 °F).", "Text first. Compare spoken units and limits with the displayed quantities."],
+      ["decision", "Discard perishables above 4 °C (40 °F) for 2 hours or more. For food left out in air hotter than 32 °C (90 °F), the limit is 1 hour. If the time is unknown, discard it. At room temperature count time from removal from refrigeration. Do not wait for the food to warm up.", "Text first. Compare spoken units and limits with the displayed quantities."],
+      ["decision", "Also throw away food that juice of raw meat, poultry or fish dripped onto, food with an unusual look, smell or texture, and food that you are not sure about. Never taste it to check.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Do not put food out in the snow. In frost, freeze water outside in containers and use this ice.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Use dry ice only with good ventilation. Never seal the container. Use dry insulated gloves or tongs. Do not touch it with bare hands or let it touch food.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check refrigerated medicines separately.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "frostbite": {
-    "version": 1,
-    "content": "04a2857f04290752",
+    "version": 3,
+    "content": "6674cef2489387c9",
     "steps": [
-      ["decision", "Severe shivering, confusion or difficulty staying awake brings the hypothermia guide to the front.", "Compare a local skin change with a whole-body warning and check which condition puts the hypothermia guide first."],
+      ["decision", "Shivering, confusion, slurred speech, drowsiness or slow breathing brings the hypothermia guide to the front. A separate baby view shows a cold, floppy, quiet or sleepy baby.", "Compare a local skin change with each whole-body warning. Shivering of any severity must bring the hypothermia guide first."],
       ["decision", "Hard frozen skin, swelling with numbness or blisters each reveal emergency and hospital options. Other frostbite still leads to a doctor.", "Compare the paired skin signs and the blister example with the other frostbite branch. Locate the doctor option on the latter."],
       ["terrain", "A figure moves into a building or behind a wind barrier as the airflow stays outside.", "Rotate the wind view behind the barrier and compare the figure's shelter there with the indoor route."],
       ["decision", "A route that returns to freezing conditions blocks warming. The alternative route ends in a warm place where the person can stay.", "Compare a temporary stop with a lasting warm shelter. Check which route keeps warming blocked because the affected part could freeze again."],
@@ -278,50 +316,54 @@
   },
   "infant-feeding": {
     "version": 1,
-    "content": "d55a1726e321025e",
+    "content": "8f58350b4c89a6fa",
     "steps": [
-      ["pair", "A caregiver and infant stay together as the existing breastfeeding routine repeats.", "Move along the feeding timeline and check that the infant stays with the caregiver between feeds."],
-      ["decision", "Do not use water with possible chemicals, toxins or radioactive material, even for washing. Boiling, disinfecting and filtering cannot make it safe. Also reject dark water, unusual smells or floating debris. Use bottled water or ready-to-feed formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Clean and sanitize the work surface. Before preparation and feeding, wash hands with soap and safe water. Only if these are unavailable, use hand sanitizer with at least 60% alcohol. It does not kill Cryptosporidium.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Before each use wash bottles, teats and pump parts with soap and safe water, then sanitize. If you cannot, let the baby lap from a clean disposable cup. Discard it after use. Discard teats, dummies, hard-to-clean items and food if flood or storm water may have touched them.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "If you use formula, ready-to-feed liquid is safest. Never add water. Follow the storage label after opening. Keep opened powder tightly closed in a cool, dry place outside the refrigerator. Mark the opening date and check how soon to use it. Never use expired formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Check local warnings first. Under a “do not drink” or “do not use” notice, never use tap water for formula, even boiled. For germs only, let cloudy water settle and pour off the clear layer. Keep a rolling boil for 1 minute, or 3 minutes above 1981 metres (6500 feet). Read both steps below. Only higher-risk babies need hot water. For others, cool to room temperature before mixing. After treatment measure water, then powder, exactly as labelled.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Under 2 months, born before 37 full weeks of pregnancy or weak immune system? Boil even safe water. Boiling only kills germs. Use the times above. Start this timer after boiling ends. Wait about 5 minutes. Mix while the water is about 70 °C. Cool the formula before feeding. Cannot boil? Use ready-to-feed formula.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "For other infants use bottled or officially safe tap water, or cool boiled water to room temperature. If you cannot boil water to kill germs for these infants, see “Make water safer”.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["hand", "Drops land on the wrist before feeding. The hot branch blocks the bottle.", "Change the temperature branch at the wrist check and verify that a hot result prevents the feeding motion."],
-      ["decision", "Use prepared formula within 2 hours, and within 1 hour after the feed begins, and throw away the rest as soon as the feed ends. Only a bottle that the child has not drunk from, put at once into a working refrigerator keeps for 24 hours.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Keep the refrigerator and freezer closed. Discard opened or prepared refrigerated formula if power is off for 4 hours or more, or the refrigerator is warmer than 4 °C (40 °F). Discard opened formula even at that exact temperature after more than 2 hours.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."],
-      ["decision", "Check frozen breast milk for ice crystals. If any remain, you may refreeze it. If fully thawed but still cold, keep it cold and use within 24 hours from complete thawing. Do not refreeze it. If in doubt, discard it.", "Text first. Identify the type of feed, infant risk group and water condition before continuing."]
+      ["decision", "Radiation exposure", "Text first. Find shelter and distinguish exposure outdoors from staying inside."],
+      ["decision", "Unsafe water", "Text first. Identify contamination for which boiling cannot help."],
+      ["decision", "Clean hands", "Text first. Find the fallback for hands only."],
+      ["pair", "Breastfeeding during an outage", "Keep the caregiver and baby together. Identify the hand-expression alternative."],
+      ["decision", "Flood exposure", "Text first. Separate affected supplies from cleanable items."],
+      ["decision", "Cleaning equipment", "Text first. Distinguish washing from extra sanitizing under a boil notice."],
+      ["equipment", "Feeding equipment", "Locate the head support and the warning against pouring."],
+      ["decision", "Refrigerator outage", "Text first. Check the time and temperature independently before using stored formula."],
+      ["decision", "Ready-to-feed formula", "Text first. Keep water out and check refrigeration after opening."],
+      ["decision", "Formula types", "Text first. Distinguish concentrate from ready-to-feed liquid."],
+      ["decision", "Check the risk group", "Text first. Identify when to use the timer and exclude special products."],
+      ["decision", "Safe water", "Text first. Check the local restriction and altitude before boiling."],
+      ["decision", "Powder for high-risk babies", "Text first. Start the wait after boiling. It must not time the boil."],
+      ["decision", "Other babies", "Text first. Keep the ordinary cooling path separate from high-risk preparation."],
+      ["decision", "Measure and mix", "Text first. Follow water before powder and use the label quantities."],
+      ["hand", "Temperature check", "Inspect drops on the wrist. Heating and a microwave are unnecessary."],
+      ["decision", "Storage and leftovers", "Text first. Identify the earlier deadline and discard leftovers after a feed."]
     ]
   },
   "light-and-heat-without-power": {
-    "version": 1,
-    "content": "b10af0d19b78626a",
+    "version": 2,
+    "content": "2c6d17497c16f67e",
     "steps": [
-      ["equipment", "A battery torch and lamp light the room while a candle stays unlit.", "Turn off the room supply and trace the light back to batteries in the lamp and torch while the candle remains unlit."],
-      ["home", "The candle exception shows a fixed holder on a surface that cannot burn, clear of flammable objects. Medical oxygen blocks all flames.", "Circle the holder to inspect nearby materials and verify that the candle does not travel with the figure. Switch to the oxygen view."],
-      ["home", "The candle goes out before departure or sleep. No child stays alone with a flame.", "Pause as the adult reaches the door and compare with bedtime. The flame should be out before either departure."],
-      ["home", "Layers and blankets settle as curtains and doors to unused rooms close.", "Cut away the roof and compare occupied and unused rooms as doors and curtains close and warm layers appear."],
-      ["home", "Air moves through a room with a stationary indoor appliance clear of clothes, furniture and curtains. A high-rise view excludes gas cylinder heaters.", "Rotate around the indoor appliance to check ventilation and clearance. Change to a high-rise flat and find the excluded heater."],
-      ["equipment", "The heater turns off before the occupant leaves or goes to bed.", "Rewind from the empty room and locate heater shutdown before the person crosses the door or goes to bed."],
-      ["equipment", "The cooking appliances and generator rotate past a blocked home heating path.", "Inspect the view from each appliance toward the room and verify that none connects to the home heating path."],
-      ["home", "A fuel appliance brings the carbon monoxide alarm into view. Its warning or the listed symptoms move everyone outdoors and open the guide.", "Compare the alarm and symptom triggers independently. Trace all occupants through the exit to the linked guide."],
-      ["terrain", "A cold home shifts focus to a heated public building and the people most at risk.", "Trace the route from the unheated room to a heated public building and find the people who remain in focus throughout."]
+      ["decision", "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Use battery or wind-up lights, not candles. Where medical oxygen is in use, only battery lights: no flame.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Keep heaters and large appliances off during an outage. Once safe power returns, use a suitable wall socket directly, without adapters, extensions or power strips.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Prefer a battery light. With medical oxygen never use candles. Elsewhere, if a candle is unavoidable, use a stable holder on a heat-resistant surface where it cannot be knocked over. Keep at least 1 foot from anything that burns. Avoid bedrooms, bathrooms and sleeping places. Never carry a lit candle.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Put out candles when you leave the room and before you sleep. Never leave a candle without an adult, or a child alone near a flame, heater or stove. Keep matches and lighters away from children.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Wear layers, use blankets, close curtains and unused rooms.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Use working carbon monoxide alarms with battery backup on every level. Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas. Use only indoor-rated heaters and lamps inside. Ventilate as instructed. Check flues for obstructions, especially after snow. Never move them while lit. Use working smoke alarms too. Keep heaters stable, at least 1 metre and more than 3 feet from combustibles. Switch off before sleep or leaving the room. No portable gas cylinder heaters in high-rise flats. Keep fuel lamps clear of fabrics. Never cover them. Change gas cylinders outdoors only.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Once safe power returns, put the indoor electric heater on a stable surface. Keep it at least 1 metre from combustibles and always more than 3 feet away. Never cover the grille. Switch off before leaving the room or sleeping.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "For suspected gas, leave immediately. Warn others as you leave. Do not move equipment or use phones, switches, flames or lifts inside. Call the gas emergency service from outside. Stay out. Never block gas appliance vents. Keep people away. Do not use a suspect appliance until professionally checked.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Outdoors only. Keep a generator at least 6 metres from all buildings and more than 20 feet from garages, windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "If you cannot get warm or it is very cold, go to an open heated public place. Babies, young children, older people and people with long-term illness are most likely to become ill from cold.", "Text first. Keep the action and its conditions together when this step opens on its own."]
     ]
   },
-  "medical-devices-without-power": {
+  "missed-check-in": {
     "version": 1,
-    "content": "e5e623405e6d8d19",
+    "content": "46d12d59a1dcaa64",
     "steps": [
-      ["equipment", "A life-support device keeps its battery indicator active while the emergency call control moves to the front.", "Change the battery from depleted to charged in the life-support view and verify that the emergency call stays available immediately."],
-      ["equipment", "Device instructions and the supplier contact appear before backup power options. The generator stays outdoors beside its guide.", "Compare battery and generator options against the device instructions. Orbit the building to verify that the generator remains outdoors."],
-      ["communication", "A home device marker branches to the electricity company and fire service contacts.", "Trace both branches from the same home device and identify the separate electricity company and fire service destinations."],
-      ["equipment", "Battery light reaches the oxygen equipment while all flames stay blocked.", "Look around the oxygen equipment and follow the light to the battery rather than a flame."],
-      ["equipment", "A wet device or cord stops the plug before it reaches the outlet.", "Toggle moisture on the cord and device separately. Pause at the outlet and check that either condition prevents contact."],
-      ["supplies", "The fridge stays shut as each medicine links to a separate storage question for a pharmacist or doctor.", "Open the cutaway without opening the fridge door. Compare the separate storage questions for different medicine packs."],
-      ["decision", "Insulin moves to the next step. The outage limit reveals replacement contacts for other cold medicines. Warm use requires explicit clearance.", "Compare insulin and another cold medicine at the outage limit and just after it. Find the leaflet or doctor condition before warm use."],
-      ["decision", "The view separates cool shaded insulin from blocked frozen stock. If only warm stock remains, it stays beside urgent medical advice and a replacement marker. For pump insulin above body temperature, disposal leads to the pump instructions.", "Compare the last warm stock with frozen stock and the overheated pump. Trace only the pump branch from disposal to device instructions."],
-      ["equipment", "As power returns, the settings panel moves into focus without assuming the values are unchanged.", "Replay the return of power and inspect the settings before and after. No automatic match should be shown."]
+      ["decision", "Concern for a missing person", "Text first. Check that a report about danger or a missing child comes before any routine checks."],
+      ["communication", "Two clocks show the agreed contact time in different zones.", "A missed call alone gives no safety status."],
+      ["communication", "One person tries the agreed channel and contacts the relay.", "Check the escalation if the person cannot be located and there is concern."],
+      ["decision", "Last contact and attempts to reach the person", "Text first. Check what to tell police without delaying the report."],
+      ["decision", "The person is found", "Text first. Find who needs an update and how to protect the location of an adult."]
     ]
   },
   "missing-relative": {
@@ -356,20 +398,20 @@
     ]
   },
   "older-fall": {
-    "version": 2,
-    "content": "3986ef5625438b5b",
+    "version": 5,
+    "content": "90d89b3c8591129f",
     "steps": [
-      ["decision", "No response reveals the emergency call and separate breathing branches. Possible head, back, neck or hip injury or inability to rise also highlights the call.", "Compare the breathing branches after the call and verify that inability to rise also reveals the call without an unresponsive figure."],
-      ["decision", "For heavy bleeding call an ambulance.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Call the emergency number if the head, back, neck or hip may be injured, the person cannot get up, it was a major accident or a fall from a height, the pain is severe, an arm or leg has an unusual colour or shape, or a bone has broken the skin.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "If the neck or back may be injured, do not move the person unless they are in danger.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["body", "A figure stays on the floor while the view moves over possible pain and injury sites.", "Replay the pause on the floor and identify where the injury check occurs before any attempt to rise."],
-      ["pair", "A helper brings a warm cover without lifting. Assistance appears only if the person can rise.", "Turn to the helper's side and check that placing the cover does not lift the person. Change the ability to rise independently."],
-      ["body", "Only an uninjured figure able to rise rolls sideways, pushes onto hands and knees and crawls to grip fixed furniture.", "Pause at each support change from side to hands and knees to furniture. Verify that suspected injury prevents this sequence."],
-      ["body", "The same figure plants a foot, rises slowly with the grip intact and then sits to rest.", "Use floor level to see full foot contact. Track the grip from the slow rise to the seated rest."],
-      ["body", "From the floor, the reach arc finds a phone, alarm or cover. If devices are out of reach, voice and tapping signals appear.", "Move the phone and alarm beyond the reach arc and locate the sound options and cover still accessible from the floor."],
-      ["decision", "The waiting timeline shows gentle movement and position changes. Possible neck, back, hip or leg injury keeps the figure still.", "Toggle the listed injury concerns before the first position change. Check that movement stays blocked for each of them."],
-      ["communication", "Every fall links to a doctor. Pain or feeling unwell moves urgent advice to the front.", "Compare the follow-up paths with and without pain. Both reach a doctor and the pain branch shows urgency."]
+      ["decision", "Response and breathing", "Text first. Distinguish gasping from normal breathing and locate the emergency action."],
+      ["decision", "Severe bleeding", "Text first. Check the exception for a fracture before applying pressure."],
+      ["body", "Possible injury", "Move the inspection markers while the fallen person remains supported. The model cannot rule out injury."],
+      ["decision", "Neck or back injury", "Text first. Do not use the later rising sequence after possible injury."],
+      ["decision", "Possible stroke", "Text first. Check recent symptoms even if the signs have stopped."],
+      ["body", "Personal alarm", "Track the supported arm to the alarm. The button does not confirm that a call went through."],
+      ["pair", "Warm cover", "Watch the helper place the cover without lifting the person."],
+      ["body", "Approach to stable furniture", "Inspect the roll, hand support and knee contact. Show only the unaided, well and uninjured case."],
+      ["body", "Return to a seat", "Keep the foot flat and the furniture steady. End seated without a walking sequence."],
+      ["decision", "Waiting for help", "Text first. Read the restrictions before using the movement reminder."],
+      ["decision", "Follow-up", "Text first. Separate urgent assessment from routine review after any fall."]
     ]
   },
   "overloaded-networks": {
@@ -385,18 +427,34 @@
     ]
   },
   "power-cut": {
-    "version": 1,
-    "content": "e75339ce2cfc5e62",
+    "version": 2,
+    "content": "a42b03fc5a104a41",
     "steps": [
-      ["equipment", "A powered medical device in the dark room brings its outage guide to the front.", "Switch between an ordinary appliance and a required powered medical device. Identify when the device guide takes priority."],
-      ["equipment", "A separate torch lights the room while the phone light and candles remain off.", "Trace the light beam back to the standalone torch. The phone flash and candle should still be off."],
-      ["home", "Heat appliances switch off before the television and computer plugs slide out.", "Rotate behind the appliances and distinguish heat controls turned off from television and computer plugs removed."],
-      ["home", "The camera stops at the closed fridge and freezer as their outage guide appears.", "Use the cutaway to see both cold compartments and check that their doors stay closed when the linked guide opens."],
-      ["home", "Indoor grill, camp stove and generator paths stay blocked. Gas cooking equipment stays separate from home heating. Symptoms near a flame or engine reveal the carbon monoxide guide.", "Compare the appliance locations with the heating restriction and identify the symptom trigger beside both a flame and an engine."],
-      ["terrain", "The route stays clear of overhead wires. A fallen wire brings the fallen line guide into view.", "Change the wire from overhead to fallen and trace the route around it. Locate the extra guide in the fallen branch."],
-      ["communication", "A report draft for the electricity company gives way to news on a battery radio.", "Trace the report draft toward the utility and the incoming news from the radio to the listener. Check that no receipt appears."],
-      ["terrain", "Blankets and layers appear at home. Extreme temperatures open a route to a public building with power.", "Switch between extreme cold and heat. Follow each route to the powered public building and compare with the layers used at home."],
-      ["communication", "Neighbour check-ins move first to older people, families with young children and people who are ill.", "Replay the visit order from above and identify the first stops for older people, illness and families with young children."]
+      ["decision", "Fire, smoke, suspected gas or carbon monoxide, a carbon monoxide alarm or sudden dizziness near a fuel appliance? Get out without a lift. Stay out. For gas avoid switches and phones inside. Call emergency services outside. Report missing people. If trapped by fire close the door and call now. If life depends on power call immediately from safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Stay at least 10 metres from fallen wires and anything touching them. On foot nearby, shuffle away with feet together on the ground. Never drive through water with fallen wires. In a car, drive clear if safe, otherwise stay inside. Only if forced out by danger, jump clear, never touching car and ground together. Land feet together and shuffle away. Warn others. Call emergency services and the utility.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "No fuel generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors. Keep outdoor cooking at least 20 feet from windows and well away from doors and air intakes.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Outdoors only. Keep a fuel generator at least 6 metres from all buildings and more than 20 feet from garages, windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Use working carbon monoxide alarms with battery backup. Keep fuel generators dry. Stop and cool before refuelling. Use intact, grounded outdoor cords rated above the total load. Never pinch cords in windows or doors.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Use a battery torch (flashlight), not candles. Save the phone battery: if you have a torch, do not use the phone as one.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Stay clear of wet equipment. If equipment is in or near water, isolate power only with dry hands at a dry intact panel from dry ground. Never cross water. Stay away in a storm or if gas, heat, sparks, noise or panel damage are present. Ask an electrician to disconnect if unsafe or unsure.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Do not touch switches or plugs in a thunderstorm, near a gas leak or if wet. Only when safe, turn off heaters, irons and cookers and unplug sensitive electronics. For medical equipment follow the emergency plan.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Record when power failed. Keep the fridge and freezer closed. If the outage may last longer than 4 hours, transfer refrigerated perishables to a cooler with ice before then. Check medicine storage separately.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Check if neighbours have power. Report the outage to the network operator. Use a battery radio for news. Do not call emergency services for outage information.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If water stops or is unsafe, use the card “No running water” or “Warning about tap water”.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "In the cold, wear layers. In great cold or heat, go to a public building that is open and has power.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check on neighbours, especially older people, babies, young children and people with long-term illness.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "When power returns, check for sparks, frayed wires or burning smells. If present without fire, smoke or gas, switch off mains immediately only if safe and dry. Otherwise keep clear and get urgent help. Avoid cords in storms. After wetting, keep power off until dry and inspected by an electrician. After sparks, damaged wiring or burning smells, wait for an electrician’s clearance before restoring power. Once safe, turn off heaters and cookers, reconnect essentials gradually and check medical settings.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "school-reunification": {
+    "version": 1,
+    "content": "762f87e9e3ef7aa9",
+    "steps": [
+      ["decision", "A child may be missing", "Text first. Find the police report before the collection arrangements."],
+      ["terrain", "A route leads to the entrance that school staff selected.", "Check the time and entrance against the latest message. An unsafe route stays closed."],
+      ["decision", "Another adult will collect the child", "Text first. Find the permission check with staff before travel."],
+      ["terrain", "The check-in queue leaves an open route for emergency vehicles.", "Follow the collection point and wait for staff."],
+      ["decision", "The child cannot be located", "Text first. Find immediate contact with police and staff and the description to give."],
+      ["communication", "A parent reports that the child is safe.", "Check the update to police after a report and the separate family message."]
     ]
   },
   "sewage-spill": {
@@ -421,15 +479,16 @@
     ]
   },
   "stuck-in-lift": {
-    "version": 1,
-    "content": "e03bab799cb4328f",
+    "version": 2,
+    "content": "85c374680c4b4f5d",
     "steps": [
       ["hand", "A fingertip presses the alarm or call button. A waiting indicator appears without an automatic answer.", "Pause after button contact. Distinguish the waiting state from an actual answer and check that the figure stays inside."],
-      ["communication", "An unanswered lift call brings the emergency call control into focus.", "Compare a response with silence from the lift control and identify which path reveals the emergency call."],
-      ["communication", "Without a phone or signal, voice waves travel outside the cabin. Hands stay clear of the doors.", "Remove the signal and then the phone. Trace sound from the occupant into the building without any door contact."],
-      ["equipment", "The camera circles closed doors and the ceiling hatch while the occupant remains inside.", "Orbit above the cabin and inspect both the hatch and the gap between the doors. Neither becomes an escape path."],
+      ["decision", "Report smoke or water entering the lift immediately. Keep low in smoke. Follow the dispatcher and rescuers. Do not climb out between floors.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "If nobody answers, call the emergency number.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "If you cannot call, shout. Do not bang or kick the doors.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Do not try to get out on your own: do not force the doors or climb out through the ceiling hatch. The lift can move at any time: you can be badly injured or die.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["body", "An occupant takes slow, deep breaths inside the cabin as the camera shows the ventilation openings.", "Look above the occupant for the ventilation openings and observe the breathing cycle with the cabin doors closed."],
-      ["home", "In a separate fire scenario, the lift path closes and the route follows the stairs.", "Switch to the separate fire scenario and trace the stairs from the landing. No exit through the stuck cabin should appear."]
+      ["decision", "If you are not in a lift during a fire, do not get into one. Take the stairs.", "Text first. Keep the action and its conditions together when this step opens on its own."]
     ]
   },
   "tap-water-notice": {
@@ -478,19 +537,14 @@
   },
   "wildfire-smoke": {
     "version": 1,
-    "content": "07938ffc19aa0e49",
+    "content": "266ac45b0439ec37",
     "steps": [
-      ["terrain", "An order to leave starts immediate departure. A second example shows a very near fire before an order.", "Compare the two starting conditions. Check that the first route does not wait for the flames to approach."],
-      ["communication", "When the exit is blocked, the view stays at the house. The emergency call, location and lights appear in order.", "Trace the location from the house to the call. Check that the lights identify the same house and no rescue is shown."],
-      ["body", "One example of pain spreading from the chest follows a line around the ribs to the back. The torso stays still.", "Turn the view to follow the line to the back. Check the other warning signs in the step. The line alone cannot establish a diagnosis."],
-      ["decision", "Keep the immediate call instruction beside the full list of warning signs in a child.", "Text first. A single breathing pattern, skin colour or response could suggest that the other signs do not count."],
-      ["decision", "Separate the signs that need urgent medical advice from the instruction to see a doctor for new or worse symptoms.", "Compare a listed urgent sign with another new symptom. Check that neither path depends on membership of a risk group."],
-      ["home", "With no order to leave and a safe place to stay, the doors and windows close. Heat or smoke can change the destination.", "Change heat and smoke separately. Check that either can end the stay and that an order to leave takes priority."],
-      ["home", "A cutaway shows a closed room with an optional ozone-free air cleaner. A separate view shows a person beside a box fan filter.", "Trace the room boundary. Check that the home-made filter never runs without someone there."],
-      ["equipment", "A damper closes the outdoor intake as air circulates indoors. A window unit with a fixed open intake stays off.", "Compare the two intakes. Follow outdoor smoke into the separate examples of a single-hose unit and an evaporative cooler."],
-      ["home", "The room view passes inactive sources of smoke and dust, including a stove, a spray can and a vacuum cleaner.", "Move from room to room. Locate the inactive sources and check the separate warning about heavy exercise in the step."],
-      ["equipment", "The outside view compares a close-fitting respirator and the mask option. The age limit blocks both for younger children.", "Change the age across the limit in the guide. For an eligible child, inspect the nose, the lower edge under the chin and the clear line of sight."],
-      ["home", "A brief improvement in outdoor air opens the windows. They close when smoke returns. A separate example keeps former occupants outside until official clearance.", "Move through both changes in air quality. Check that cleaner air alone does not permit a return home."]
+      ["decision", "Indoor shelter depends on immediate safety.", "Text first. Check that a fire threat or an order to leave takes priority over staying indoors."],
+      ["home", "A purifier runs in a closed room. An evacuation order changes the route immediately.", "Switch the order at the same time position. The exit stays clear of the purifier and outdoor smoke."],
+      ["body", "One example shows pain spreading from the chest to the back.", "Turn from the chest to the back. The marker does not diagnose the cause or replace the other signs in the guide."],
+      ["equipment", "An intake damper closes. Air then circulates inside the room.", "Check the fixed axle and confirm that the indoor path does not cross the outside intake."],
+      ["decision", "Particle protection has limits in outdoor smoke.", "Text first. Check the fit requirement, child restrictions and the difference between particles and gases."],
+      ["decision", "Indoor activity and changing outdoor air.", "Text first. Check pollution sources and when windows can open or must close again."]
     ]
   },
   "after-assault": {
@@ -521,54 +575,28 @@
       ["pair", "Show a helper listening without touch, then waiting for the other person's choice. Keep belief and freedom from questioning explicit.", "Text first. An optional neutral view ends before any contact. A posture cannot establish permission or justify asking for details."]
     ]
   },
-  "altitude-sickness": {
-    "version": 1,
-    "content": "9b957638e9a7f97d",
-    "steps": [
-      ["decision", "The urgent help panel stays in view beside the complete list of warning signs. A small diagram locates palms and soles on darker skin.", "Text first. Find the resting and alertness signs without a colour test or a trial walk. One sign can be enough for urgent help."],
-      ["terrain", "A vertical bracket connects the current altitude to the lower band in the guide. A descent trace begins at once if the descent is safe.", "Compare elevation loss with path length. Select an impossible descent and check that the urgent help panel remains."],
-      ["decision", "An elevation profile marks the approximate risk height. A separate band starts at arrival and shows the usual onset interval beside possible symptoms.", "Move the arrival point. Check where elapsed time begins and why neither band excludes illness outside it."],
-      ["communication", "Without an emergency sign, a message to the companions appears beside a tent on a contour. The rest marker stays there and the higher path stays closed while any sign remains.", "Clear some signs. Check that the uphill segment stays blocked and the original report stays visible."],
-      ["terrain", "Two events lead to the same conditional descent band. Worsening takes effect immediately. No improvement takes effect after the stated day.", "Move the day marker back. Compare the two events and verify that the model cannot provide a route if descent is impossible."],
-      ["terrain", "Overnight tents form a stepped profile after several days below the guide height. Flat pairs mark rest days. Water stays available and alcohol is excluded.", "Compare consecutive sleeping heights above the second threshold, ignoring daytime peaks. Find each rest interval and the initial low stay."]
-    ]
-  },
-  "camping-carbon-monoxide": {
-    "version": 1,
-    "content": "1951ab49cb7a924c",
-    "steps": [
-      ["home", "An alarm or an illness cue after present or recent combustion, a generator included, sends all occupants into fresh air. Nobody goes back in, even to turn the appliance off.", "Switch between a tent, awning, caravan and cabin. Keep the appliance off from the start and check nobody waits inside."],
-      ["communication", "Outside, the emergency call comes first. The carbon monoxide card and, without a signal, the card for distress signals follow.", "Text first. Remove the signal. Both cards must stay available and nobody goes back in to find a signal."],
-      ["communication", "Each urgent sign from the guide opens an emergency call example. Travel choices show another driver or an ambulance, followed by the carbon monoxide card.", "Choose weakness alone. Locate the emergency call and verify the affected person never takes the wheel."],
-      ["home", "Portable stoves, heaters, gas lamps and barbecues remain outside each enclosed space. An open flap, door or window changes the opening only.", "Open the largest flap and inspect the boundary. No portable appliance crosses it, even for brief heating."],
-      ["equipment", "A barbecue remains outdoors after cooking. A timeline continues past the last flame to show that gas release can persist for hours during cooling.", "Scrub beyond the meal. Check that neither an empty grill nor elapsed time produces an indoor storage cue."],
-      ["terrain", "The cook site stays level and clear of the tent entrance. A separate span shows the minimum gap between tents and caravans. The lit barbecue remains attended.", "Trace the illustrated exhaust away from the tent. Identify the endpoints of the spacing line and locate the awake observer."],
-      ["equipment", "Candles stay away and smoking is excluded inside. Cylinders and fuel remain outdoors. A closed gas supply precedes the outdoor cylinder change.", "Check the location and supply state before the change. No connector sequence is implied for a specific appliance."],
-      ["equipment", "Inside a caravan or boat, the alarm test has a separate audible response indicator. A missing response leaves the result unresolved.", "Switch the setting and remove the response. Distinguish a mounted alarm from one whose sound has been checked."]
-    ]
-  },
   "distress-signals": {
     "version": 1,
-    "content": "3d0bf96437f3d6e6",
+    "content": "80abd5d5f0d2d116",
     "steps": [
-      ["communication", "An offline list collects location, incident, injuries, group size and a return number before the call symbol appears, even if the person's own network is not available. A battery icon stays separate.", "Inspect the prepared entries before the simulated call. Find the injury details and confirm that no real location or energy estimate is used."],
-      ["communication", "An unsuccessful call exposes an emergency text draft with incident and location. A regional note shows where advance registration can be required.", "Switch registration conditions. Distinguish a draft from a sent message, receipt or a general promise of SMS service."],
-      ["equipment", "The example permits beacon activation only in danger to life. The sky above the antenna is open. A person marker stays beside the active unit until rescuers arrive.", "Remove the emergency condition or add an obstruction. Check the separate reasons for activation and placement and the absence of a delivery indicator."],
-      ["equipment", "A whistle and a torch share a strip of long signal marks, a blank interval and a repeated set. The guide supplies both counts and durations.", "Count each group and locate the full pause. Compare whistle and light without sounding an alarm, flashing the screen or changing the real torch."],
+      ["communication", "After leaving immediate danger, a person attempts an emergency call even without service from their own network. A list beside the call shows position, problem, injuries, group size and phone number.", "Remove the usual network. Verify that the call remains available without a connection guarantee. The list must not delay the attempt or use a real position."],
+      ["communication", "Emergency text requires a local service that accepts the sender. The Georgia example requires prior registration for deaf or hard-of-hearing users. A draft includes the incident and location.", "Change the region and eligibility separately. A sent message gives no proof of receipt. Other ways to get help stay available."],
+      ["equipment", "In a life-threatening emergency the person follows the beacon instructions under open sky. The beacon stays on until rescue. The person stays beside it unless danger requires a move.", "Remove the emergency condition or obstruct the sky. Check placement and activation separately. Try immediate danger without showing a delivery confirmation."],
+      ["equipment", "The local example for England and Wales shows long whistle blasts or torch flashes over a minute, a pause and a repeated set. The card gives the count and pause length.", "Count both groups and the full pause. Check the regional scope. The example must not sound an alarm, flash the screen or operate the real torch."],
       ["communication", "Signals repeat at a fixed point. A separate reply mark appears at a distance. A search marker can follow the direction toward the source.", "Stop on the reply and advance. Check that signals continue until someone reaches the source and that arrival has no predicted time."],
-      ["terrain", "A clearing seen from the air contains bright cloth that nobody needs for warmth and a mirror. Separate layouts form SOS or V from sticks or stones. A scale spans one letter at a time.", "Change the symbol and rotate overhead. Check each letter against the guide minimum, keeping the scale off the full word and the mirror free of glare."],
-      ["terrain", "A position pin and its copy in a sample rescue report coincide. A possible route stays hidden until direct contact from searchers.", "Advance through silence and an unrelated message. Check that the reported point and the person remain together."]
+      ["terrain", "A bright marker stays near a safe position. An overhead view shows the complete ground signal.", "Check the full length of V or SOS against the guide. Do not assign the minimum to each letter."],
+      ["terrain", "A person stays at the reported point unless immediate danger forces a move. After a necessary move, a new report shows the changed location as soon as possible.", "Compare silence and immediate danger. Only danger moves the marker. Restore communications and check the new position without a delivery claim."]
     ]
   },
   "emergency-shelter": {
     "version": 1,
-    "content": "341575929b144547",
+    "content": "f0a3f899aee5d0f0",
     "steps": [
-      ["terrain", "Daylight, wind marks and a dry patch identify a possible shelter. If its location is uncertain, the marker stays put while extra clothing and a ground layer appear.", "Hide the dry patch. Check that the search stops before energy runs down and the layer separates the person from the ground."],
-      ["home", "A cutaway shows the occupied volume and the open entrance. Stoves, barbecues and other flames stay outside the shelter outline and unlit.", "Open the entrance fully. Verify that it never enables indoor combustion or gives a carbon monoxide clearance."],
-      ["terrain", "Wind passes over a rock and away from its sheltered side. The cave and tree options require an animal check. A storm excludes every natural shelter.", "Change wind direction, then add thunder. Inspect which choices disappear. The separate built shelter gives no assurance of skill or protection."],
-      ["equipment", "The sheet of a tarpaulin or emergency cover extends above a dry space. Rain on the outer face moves toward the edges.", "Inspect the underside from both ends. Find the protected area without assuming that any particular fastening or pitch works in all weather."],
-      ["terrain", "A snow section reveals a trench around a medium tree with low branches. A second section opens a body-sized space under a buried branch that remains the roof. Both spaces keep an opening for air.", "Change cases at equal depth. Identify the standing trunk and the buried roof separately. No cut should remove the supporting branch."],
+      ["terrain", "Heat leads to shade and the heat card. In cold, rain or wind, a nearby dry sheltered place is the goal before dark. At a safe spot, the person conserves energy, adds layers and insulates the ground.", "Switch between heat and cold. Inspect shade in one case and the layer between the person and the ground in the other. No distant search appears."],
+      ["home", "A shelter cutaway excludes fire and fuel-burning equipment even with an open entrance. Exhaust stays away from openings. A cooling barbecue remains outside because gas release can continue for hours.", "Open the entrance fully. Trace the exhaust away from it. Extinguish the visible flame and check that the barbecue still stays outside."],
+      ["terrain", "Thunder excludes a tree, cave entrance and rock overhang and points to the lightning card. In other weather the site check covers animals, falling rock, dead branches and trees, flood channels, islands, gorges and avalanche terrain.", "Try each hazard alone. Inspect the area below a loaded snow slope even without a visible slide. Add thunder and verify that natural cover gives no lightning protection."],
+      ["equipment", "A tarp or emergency cover sheds rain toward its edges. A suitable tarp also shades the space below in full sun.", "Change from rain to sun and inspect the dry area and shadow separately. No single pitch is presented as suitable in all weather."],
+      ["terrain", "Only a practised user considers a snow shelter. A section shows an open trench at a medium tree with low branches. Another shows a body-sized space beneath a snow-covered branch.", "Remove prior practice and check that the option stays closed. Inspect the open air path and the supporting branch in both cases."],
       ["supplies", "A section separates a closed and tucked garment from cold ground or snow with evergreen branches or leaves. The snow wall remains to the side.", "Switch the bedding material. Inspect the gap below the garment and beside the wall. No colour or layer count indicates adequate warmth."],
       ["terrain", "The roof hides the occupant from a distant view. A contrasting sign remains outside the shelter and above the surrounding snow.", "Lower the search viewpoint and remove the sign. Compare how much remains visible without promising that searchers will see or hear it."],
       ["pair", "Two sheltered people observe each other. Separate examples show shivering, low energy, awkward hand motion and poor decisions beside the hypothermia reference.", "Inspect a case without shivering. Check that the other signs remain and no observer asks the person to perform a test."]
@@ -591,15 +619,15 @@
   },
   "lost-outdoors": {
     "version": 1,
-    "content": "10edc03497485302",
+    "content": "3c35cfcdf441f1ac",
     "steps": [
-      ["terrain", "The position stops away from the trail. A separate hypothetical path increases the distance to both the trail and the searchers.", "Compare the two distances from above. The hypothetical path must never become a route suggestion."],
-      ["communication", "With a signal, the emergency call presents name and phone number first. Location or last known place follows, then companions, ages and injuries. The position stays fixed until contact.", "Interrupt the call after the first information group. Verify that the map does not invent a position or show a successful connection."],
+      ["terrain", "The group stops, clears immediate danger, stays together and surveys the surroundings before moving. The view gives no indication that a search has started.", "Compare a safe stop with an exposed position. Check that the group moves together only as needed for safety and that no imaginary search team appears."],
+      ["communication", "The emergency call remains available without the person's own network. The dispatcher can request name, number, current or last known position, group size, ages and injuries. The group stays unless in immediate danger.", "Remove the current position. Check the last known location without a guessed fix. Force a move for safety and check the updated report when contact is possible."],
       ["terrain", "A compass and visible landmarks orient a map at the stopped position. A missing match leaves the trail unresolved.", "Remove a landmark and hide the trail. Check that rotation of the map never moves the person or draws a speculative route."],
       ["terrain", "A view down the slope and along a stream reveals dense brush, a cliff and a waterfall beyond the nearest bend.", "Inspect behind the bend. Neither the slope nor the river should acquire an exit arrow or a moving person."],
-      ["supplies", "A dry, warm layer appears under the tent. Removing the tent reveals the shelter card and leaves the person at the same location.", "Switch off the tent. Verify that the reference remains visible without assuming that a cover or clothing guarantees warmth."],
-      ["equipment", "Bright cloth that nobody needs for warmth is spread on an open patch. A whistle and voice have different illustrative sound ranges. A searcher call receives a reply beside the signal card.", "Compare visibility and sound separately. Check the reply after a call. No distance or guarantee of detection is shown."],
-      ["decision", "A daylight cycle continues while the person rests and phone use stays low. Search time, strength and battery are independent.", "Text first. Extend the example through another night. It must give no rescue time, numerical battery forecast or fixed contact schedule."],
+      ["supplies", "A warm dry layer and shade protect the group from exposure. Without a tent the shelter card remains available at the same location.", "Switch between strong sun and cold, then remove the tent. Check that the shelter reference stays visible and no recovery is guaranteed."],
+      ["equipment", "A bright marker stays in a safe visible spot nearby. A whistle and a reply help searchers.", "Check that warmth and the reported position are preserved. No distance or response is guaranteed."],
+      ["decision", "The group checks water, food and spare clothing, saves strength and limits phone use. Hours or days can pass. Without contact, signals continue.", "Text first. Extend the example through another night without contact. Check the supplies and repeated signals. Give no rescue time, battery forecast or fixed call schedule."],
       ["communication", "Before departure, a route and planned return time go to a trusted contact. A missed return prompts the contact to make the emergency call.", "Move the clock across the planned return and compare an on-time return. The example never sends a message or calls automatically."]
     ]
   },
@@ -619,8 +647,8 @@
     ]
   },
   "nosebleed": {
-    "version": 2,
-    "content": "6fa3dc28782a58dd",
+    "version": 4,
+    "content": "b65a90f3e8a8dcd0",
     "steps": [
       ["body", "A seated figure bends forwards from the hips. The head follows with a small additional forward tilt. The mouth opens while both feet stay planted.", "Check the profile from the side. The chin moves forwards and down, the pelvis stays on the seat and the head never tips back."],
       ["hand", "Show two finger pads meeting the soft part just above the nostrils while the mouth stays open. Leave the hold interval to the guide.", "Check the side and front views. Distinguish the contact from the hard bridge. No release is triggered by the end of a short loop."],
@@ -671,12 +699,12 @@
     ]
   },
   "tick-bite": {
-    "version": 2,
-    "content": "74a3711095aa0a1d",
+    "version": 4,
+    "content": "18ce779e40653006",
     "steps": [
-      ["decision", "Group the emergency signs by airway, breathing, colour and responsiveness. Keep the child example distinct and the allergy card in reach.", "Any one urgent sign must reveal help. No skin colour, rash or set of combined symptoms is required."],
-      ["equipment", "The US and UK example shows fine tips near the skin.", "Check the gap between tips and body. Exclude the Australian live tick case."],
-      ["equipment", "With the tips already near the skin, close them at the attachment point. Lift the tick upwards with the tips. The skin plane and the body width stay fixed.", "Compare front and side projections. Lift must follow contact with no twist, lateral drag or squeezing of the body. The example cannot confirm complete removal."],
+      ["decision", "Group the emergency signs by breathing, swelling, colour and responsiveness. Keep the auto-injector, the call and the allergy card in reach.", "Any one urgent sign must reveal help. No skin colour, rash or set of combined symptoms is required."],
+      ["decision", "Choose removal advice by exposure location.", "Text first. Keep Australian advice separate from Moscow and the US or UK route."],
+      ["equipment", "For the US and UK only, close fine tips at skin level before the straight upward lift. Keep the attachment and lift on the same step.", "Compare front and side projections. Lift must follow contact with no twist, lateral drag or squeezing of the body. The example cannot confirm complete removal."],
       ["supplies", "The same skin mark is cleaned with soap and water or antiseptic.", "Show the site after removal. No treatment or test result is implied."],
       ["decision", "Nervous system signs open the emergency call. Fever, aches or a round or oval rash open an urgent visit to a doctor.", "Text first. Hide the bite history. Both levels of urgency must stay available and the model cannot assess a symptom."],
       ["decision", "An observation strip separates early and later rash windows in the guide after a bite. Exposure history appears even when no bite was seen.", "Hide the bite history. Check that the walk in a forest or grass is still reported to the doctor and that the rash can look like a bruise on darker skin."],
@@ -685,8 +713,8 @@
     ]
   },
   "minor-wound": {
-    "version": 1,
-    "content": "8483eeeb50011c12",
+    "version": 3,
+    "content": "ed3463046490a507",
     "steps": [
       ["decision", "If nothing is stuck in the cut, press a clean cloth on it to stop the bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get emergency help for uncontrolled bleeding, a deep or very large cut, loss of feeling or movement, or a stuck object.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -696,8 +724,8 @@
     ]
   },
   "puncture-wound": {
-    "version": 1,
-    "content": "bd654b33086b8aa3",
+    "version": 3,
+    "content": "19a90b01b725eb6b",
     "steps": [
       ["decision", "Get emergency help for uncontrolled bleeding, a deep or very large cut, loss of feeling or movement, or a stuck object.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Seek prompt medical assessment for a puncture or contamination with soil or saliva.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -707,8 +735,8 @@
     ]
   },
   "wound-infection": {
-    "version": 1,
-    "content": "2e69db5c7666f514",
+    "version": 3,
+    "content": "88c0f2cedd8e8913",
     "steps": [
       ["decision", "Call an ambulance for possible shock.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get urgent medical advice for increasing pain, redness, swelling, pus, fever or feeling ill.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -717,8 +745,8 @@
     ]
   },
   "sprain": {
-    "version": 1,
-    "content": "f21bc7a00eab76d4",
+    "version": 3,
+    "content": "def21291dabd3e89",
     "steps": [
       ["decision", "Get emergency care for a crack at injury, an odd angle, numbness, tingling, blue or grey skin or a cold limb.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Seek urgent advice for severe or increasing pain, swelling or bruising, stiffness, trouble walking or bearing weight on the injured part, very high temperature or chills.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -726,47 +754,28 @@
       ["supplies", "Show a cloth layer between skin and cold pack.", "Check the gap in section. The step supplies the time limit."]
     ]
   },
-  "dislocation": {
-    "version": 1,
-    "content": "5cb36e862d4f78fa",
-    "steps": [
-      ["decision", "Call for emergency help.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Support it in the position found.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Report pale, cold or blue skin below the injury immediately.", "Text first. Keep the conditions and exceptions in the reviewed step."]
-    ]
-  },
   "rib-injury": {
-    "version": 1,
-    "content": "9bfcf3b3848fb0a4",
+    "version": 3,
+    "content": "b4b2785795aa719c",
     "steps": [
       ["decision", "Call an ambulance after a serious accident or for difficulty breathing, increasing chest pain, belly or shoulder pain or coughing up blood.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For a minor closed injury, breathe normally and cough when needed.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "Watch response and breathing. Turn onto the side only if breathing is normal and the airway needs it, with head, neck and body aligned.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Use a cold pack wrapped in cloth.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
-  "insect-sting": {
-    "version": 1,
-    "content": "21aed22f44f5e294",
-    "steps": [
-      ["decision", "Sudden lip, mouth, tongue or throat swelling, throat tightness, rapid or difficult breathing, trouble swallowing, pallor, blue or grey skin, severe dizziness, confusion, drowsiness, collapse or a limp child? For suspected anaphylaxis use their adrenaline auto-injector if available.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Get urgent advice for a sting in the mouth or throat, near an eye, multiple stings, a previous severe reaction or a baby under {infant} year.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For a local reaction, scrape a visible bee stinger sideways with a fingernail or card edge.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For swelling use a cold pack wrapped in cloth.", "Text first. Keep the conditions and exceptions in the reviewed step."]
-    ]
-  },
   "tooth-injury": {
-    "version": 1,
-    "content": "3654bfd0a0ad5e24",
+    "version": 3,
+    "content": "f39480fcda16a9ea",
     "steps": [
       ["decision", "Hold a knocked-out tooth only by the white crown.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Separate the crown and root on a permanent tooth.", "The contact marker must stay on the crown."],
-      ["decision", "For your own permanent tooth, if it fits easily, put it back and bite gently on clean cloth.", "Text first. Keep the conditions and exceptions in the reviewed step."],
+      ["decision", "A permanent tooth that is already back stays in place with a gentle bite on a clean cloth. A tooth that is not back stays in a container with milk or saliva.", "Text first. No view forces a tooth in or puts back a baby tooth."],
       ["decision", "If only a piece broke off, keep the piece in milk or saliva and take it to a dentist.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
   "face-injury": {
-    "version": 1,
-    "content": "f249f328225d8741",
+    "version": 3,
+    "content": "cfd32caafdffc87b",
     "steps": [
       ["decision", "Call emergency services for breathing difficulty, bleeding that will not stop, a deep wound, clear nasal fluid, collapse, vomiting, double vision or neck pain with tingling arms.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get immediate hospital care for purple swelling inside the nose or a suspected jaw fracture.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -774,8 +783,8 @@
     ]
   },
   "sunburn": {
-    "version": 1,
-    "content": "292c309ee08d7609",
+    "version": 3,
+    "content": "adb3543b6a0abd47",
     "steps": [
       ["decision", "Get out of the sun.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get urgent advice for a baby or young child, blisters, swelling, high temperature, chills, dizziness, nausea, severe tiredness, headache or cramps.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -784,42 +793,31 @@
     ]
   },
   "splinter": {
-    "version": 1,
-    "content": "42d7fec6e38b1d2c",
+    "version": 3,
+    "content": "aae8a8ef783676aa",
     "steps": [
       ["decision", "For a hook or shard in the eye seek emergency care now.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Only for a tiny surface splinter you can grasp, away from the eye and not glass or a hook, wash your hands with soap and water.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Wash with soap and water and pat dry.", "Text first. Keep the conditions and exceptions in the reviewed step."]
     ]
   },
-  "spider-scorpion": {
-    "version": 1,
-    "content": "cde3fe908a2187f9",
-    "steps": [
-      ["decision", "Call an ambulance for trouble breathing, severe cramps, unusual muscle movements, widespread symptoms or prolonged pain after a scorpion sting.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Get local poison centre advice now after a scorpion sting.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "For a spider bite in the US, wash with soap and water, apply a cold damp cloth and raise the area if possible.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."]
-    ]
-  },
-  "marine-sting": {
-    "version": 1,
-    "content": "8dec17618f8ea1a4",
-    "steps": [
-      ["decision", "Get out of the water safely.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Check response and breathing.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Do not rub the sting or touch spines or tentacles with bare hands.", "Text first. Keep the conditions and exceptions in the reviewed step."],
-      ["decision", "Show the timer with its indication and the full text.", "Text first. Check the time against the value table and keep the stop condition visible."],
-      ["decision", "In northern Australia treat an unknown jellyfish as a box jellyfish.", "Text first. Keep the conditions and exceptions in the reviewed step."]
-    ]
-  },
   "finger-injury": {
-    "version": 1,
-    "content": "56af3651c70e002f",
+    "version": 3,
+    "content": "aa3d820b47d21d23",
     "steps": [
       ["decision", "Get emergency help for a severed tip, heavy bleeding, a crooked, blue or numb finger, or visible bone.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Show the ring clearing the supported finger before swelling.", "Keep the finger still. Do not show forced removal."],
       ["decision", "An injured nail can hide damage to the fingertip.", "Text first. Keep the conditions and exceptions in the reviewed step."]
+    ]
+  },
+  "after-fire": {
+    "version": 1,
+    "content": "e520447e8110b96c",
+    "steps": [
+      ["terrain", "A cutaway below the return barrier shows pockets of heat.", "Remove the barrier and wait until the visible smoke clears. Check for heat below ground."],
+      ["decision", "Gas odour on return and disconnected utilities.", "Text first. Check that leaving takes priority over reopening an account or restoring service."],
+      ["equipment", "The protective equipment turns before a damp cloth wipes a light layer of cold ash from a flat surface.", "Trace the cloth. The ash remains on the surface ahead of the cloth. There is no spray or dry sweeping."],
+      ["decision", "Ash contacts skin or clothing.", "Text first. Check the rinsing and clothing instructions before entering a clean area."]
     ]
   },
   "algae-water": {
@@ -986,7 +984,7 @@
   },
   "safer-water": {
     "version": 1,
-    "content": "21c50373ce94091a",
+    "content": "2108ca112066dc3a",
     "steps": [
       ["decision", "Stop if you suspect fuel, toxic chemicals, radioactive material or an algal bloom. Do not use that water. Boiling, disinfection and ordinary filters cannot make it safe. Ask health officials for another source.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
       ["decision", "Follow local warnings. Prefer bottled or known safe water. Never use heating system water. In a flood area, have private well water tested before use. If the well flooded, have it disinfected first. Wait for results that confirm safety.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
@@ -1101,6 +1099,92 @@
       ["decision", "Keep open wounds away from floodwater, salt water and brackish water. Wash them with soap and clean, safe water. Cover clean wounds with a waterproof dressing. Seek immediate medical care for redness, swelling or discharge.", "Text first. Identify which use of water is permitted before continuing."]
     ]
   },
+  "report-coordinates": {
+    "version": 1,
+    "content": "a6c93ca9fba60fd7",
+    "steps": [
+      ["communication", "A position marker and a separate destination pin share a map.", "Rotate the map and compare the two locations. The marker cannot establish the accuracy of a fix."],
+      ["decision", "Read the coordinates exactly as shown, including the direction letters or signs.", "Text first. Say whose position this is. If it is an earlier fix, give the time and say where you went next."],
+      ["communication", "If Compass has no location, check Location Services and Compass permission when safe.", "Text first. Report any doubt. Describe the trail, starting point, last known place and landmarks."],
+      ["communication", "Explain what happened and describe injuries.", "Text first. Stay at your current location unless there is immediate danger. Tell rescuers if you have to move."]
+    ]
+  },
+  "wilderness-no-signal": {
+    "version": 1,
+    "content": "a2ae7dd52f023525",
+    "steps": [
+      ["communication", "Get away from danger.", "Text first. Give first aid if needed. Ask someone else to call while you help. Try the emergency number even if your own network is unavailable. Where supported, a compatible phone may use another network. An emergency call over a cellular network needs coverage."],
+      ["communication", "Two phones in one group have separate reception indicators.", "Switch to the case with no reception. Neither view confirms a call."],
+      ["decision", "For danger to life, activate your personal locator beacon as instructed under open sky.", "Text first. Leave it on and stay there until help arrives unless your life is in immediate danger there. Follow instructions for satellite messengers. At a hut, ask staff for help or a radio."],
+      ["communication", "Ask a passing hiker to report your location and injuries.", "Text first. If lost or if rescuers have your location, stay put unless your life is in immediate danger. Keep warm and signal. Otherwise consider a safe nearby place to call from. If no call or signal gets through and an injured person cannot walk, continue first aid. Assess the risks. Only use a known safe route to help. Send a pair if possible and keep someone with the injured person. Never leave someone with suspected hypothermia alone. Use “Hypothermia”. Only if you are their sole companion and they can safely wait alone, stabilise them, protect them from the cold and go for help as a last resort. Use the card “Signal for help”."]
+    ]
+  },
+  "await-rescue": {
+    "version": 1,
+    "content": "9652feabede27dd9",
+    "steps": [
+      ["communication", "Check for immediate danger first.", "Text first. Stay where you are if safe. If you have to move to safety, report the new location as soon as possible. Check for injuries and give first aid."],
+      ["terrain", "A bright marker stays close to a shelter.", "Compare its position with the shelter from the ground and from above. Do not infer that searchers saw it."],
+      ["communication", "Check your group and supplies.", "Text first. Keep yourself fed and hydrated. Save energy and phone power for further calls."],
+      ["decision", "When you hear searchers, whistle or shout back.", "Text first. Keep signalling until they reach you. Do not use your torch continuously if you need to save its battery."]
+    ]
+  },
+  "forest-night": {
+    "version": 1,
+    "content": "9cac8c132877325b",
+    "steps": [
+      ["terrain", "A dry terrace stands above a drainage channel.", "Check the slope from the side and the distance from the low ground. The scene cannot certify a campsite."],
+      ["decision", "Keep the group together.", "Text first. If you hear thunder, get into a safe building or enclosed hard-top vehicle if you can reach one safely. Stay inside for at least 30 minutes after the last thunder. If you cannot reach shelter, no place outdoors is safe. Avoid open fields, hilltops and ridges. Spread out, stay near a group of lower trees and away from tall isolated trees and water. A tent offers no protection. Use “Lightning”. If lost, use “Lost outdoors”. Make your shelter easy to see."],
+      ["decision", "Use a tent, tarp or bivvy bag to keep rain and wind off.", "Text first. Put spare clothing on and insulate yourself from the ground with your pack or a bed of dry leaves. See the card “Shelter without a tent”."],
+      ["decision", "Do not light a fire or use a fuel-burning stove, lamp or heater inside.", "Text first. Keep recently used barbecues outside. They can still give off carbon monoxide. Keep barbecues, stoves and heaters away from entrances and vents so fumes cannot get inside. In a thunderstorm a tent gives no protection. Use the card “Lightning”."],
+      ["communication", "Check on each other.", "Text first. Shivering, tiredness, drowsiness, confusion or slurred speech can mean hypothermia. If you suspect it, call the emergency number immediately. Use the card “Hypothermia”."]
+    ]
+  },
+  "out-of-water": {
+    "version": 1,
+    "content": "102abce763b01100",
+    "steps": [
+      ["terrain", "The group stops together out of direct sun.", "Compare positions with the shaded area. The pause does not demonstrate recovery."],
+      ["communication", "For suspected heatstroke, call immediately.", "Text first. Cool at once with cool wet cloths or wet the skin. Stay with the person. Give nothing to drink, even if they are sweating. Use the card “Heatstroke”."],
+      ["communication", "If the heat or someone’s condition makes it dangerous to reach water or return, call the emergency number now.", "Text first. Give your location, symptoms and group size. Say you have no water. If there is no signal, use the card “Signal for help”. For headache, nausea, dizziness, weakness or heavy sweating in heat, cool down and get medical assessment. Get medical help immediately for vomiting, worsening symptoms or symptoms lasting more than 1 hour. If care is unavailable, call the emergency number."],
+      ["communication", "Once you have called for help, stay where you are unless you are in immediate danger or rescuers direct you to move.", "Text first. Keep cool and make yourself visible."],
+      ["communication", "Only if you are not waiting for rescuers, everyone is well and you can travel safely, check the map for a known drinking water point or return along the trail.", "Text first. Do not leave the trail to search at random."],
+      ["decision", "Reject water with an unusual colour, a bad smell or scum.", "Text first. If you suspect toxic algae or chemicals, find another source. Boiling cannot make that water safe. Even clear water can carry germs. Treat it before drinking. Use the card “Find water on a hike”."]
+    ]
+  },
+  "exposed-heat": {
+    "version": 1,
+    "content": "c64433d2a64677d7",
+    "steps": [
+      ["equipment", "An overhead cover gives shade. An extra layer lies separately.", "Look under the cover. Distinguish spare clothing from the shelter. The study does not show treatment for heatstroke."],
+      ["communication", "For suspected heatstroke, call immediately.", "Text first. Cool at once with cool wet cloths or wet the skin. Stay with the person. Give nothing to drink, even if they are sweating. Use the card “Heatstroke”."],
+      ["communication", "Only if heatstroke is not suspected, for headache, dizziness, weakness, heavy sweating or nausea, stop and cool down.", "Text first. Stay with the person and get medical assessment. Get medical help immediately for vomiting, worsening symptoms or symptoms lasting more than 1 hour. If care is unavailable, call the emergency number. Offer sips of cool water only if fully alert and able to swallow."],
+      ["decision", "If everyone is well, schedule the walk for the cooler hours.", "Text first. Rest often in shade. Wear light, loose clothes, a hat and sunglasses. Use sunscreen."],
+      ["decision", "For prevention in healthy hikers only.", "Text first. Bring enough water for the route. Drink regularly before you feel thirsty and eat salty snacks. If you run out, use the card “Out of drinking water”."]
+    ]
+  },
+  "wet-clothes": {
+    "version": 1,
+    "content": "5542fb2e392db8f3",
+    "steps": [
+      ["equipment", "A cover and a pack separate the hiker from rain and cold ground.", "Check the order of protection and the space between the ground and the hiker. The diagram does not show removal of clothing."],
+      ["communication", "Shivering, clumsiness, slurred speech, confusion or drowsiness can mean hypothermia.", "Text first. Call the emergency number immediately if you suspect it. If a cold person stops shivering and becomes drowsy, this is an emergency. Use “Hypothermia”."],
+      ["decision", "In shelter, gently remove wet clothing and put on warm dry layers.", "Text first. If you have no spare clothing, remove wet clothes and wrap up immediately in a dry towel, blanket or sleeping bag. Cover the head and keep the face clear."],
+      ["decision", "Stay with the person.", "Text first. Talk to them to keep them awake until help arrives. Do not rub their arms, legs, hands or feet. Do not use a hot bath, hot water bottle or heat lamp. Do not give alcohol."],
+      ["decision", "To keep dry, wear a layer that moves sweat away from the skin, a warm middle layer and a waterproof, windproof outer layer.", "Text first. Carry spare warm clothes."]
+    ]
+  },
+  "wild-animals": {
+    "version": 1,
+    "content": "6054d68a72b7264a",
+    "steps": [
+      ["terrain", "The group keeps an exit open for an animal.", "Check the open corridor from above. The people do not block the animal between them."],
+      ["communication", "If a moose notices you, speak softly and move away slowly.", "Text first. Ears pressed back and raised hair on its neck signal danger. If it looks ready to charge or is already charging, take cover behind a tree or vehicle or run away. If knocked down, curl up, shield your head with your arms and stay still until the moose is well away."],
+      ["decision", "If a wild boar blocks the path, keep your dog at your side on a leash.", "Text first. Wait for the boar to leave or take another path. Never offer food."],
+      ["decision", "If a wolf comes close, stand tall and shout.", "Text first. Back away slowly, facing the wolf. Do not run or let your dog chase it."],
+      ["communication", "Once safe, call the emergency number for serious injuries.", "Text first. Control heavy bleeding first. Wash bites and scratches immediately with soap and plenty of water for at least 15 minutes as soon as it is safe. Do not delay emergency care. If you cannot wash a wound safely, tell the emergency team. Seek medical care at once for every bite or scratch. Use the card “Animal or human bite”. Report the incident to local wildlife staff."]
+    ]
+  },
   "panic-attack": {
     "version": 1,
     "content": "326a428d00e23487",
@@ -1167,6 +1251,152 @@
       ["communication", "The person controls how much to tell.", "Text first. Avoid a replay of the disaster."],
       ["communication", "Support can include family, local services or a doctor.", "Text first. Do not assume the local service is open."],
       ["communication", "The helper also needs rest and support.", "Text first. Do not imply constant availability."]
+    ]
+  },
+  "local-outage": {
+    "version": 1,
+    "content": "90a81daab0e1f61c",
+    "steps": [
+      ["decision", "For smoke, fire or suspected gas, leave without a lift. Stay out. For gas avoid switches and phones inside. Call emergency services outside. Report anyone missing. If trapped by fire close the door and call now. Stay away from hot or sparking panels. Never touch electrical equipment in a thunderstorm. Without smoke, fire or gas, for sparks or burning smells switch off mains now only if safe and dry. Otherwise keep away and ask an electrician to isolate power urgently.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "In a thunderstorm avoid electrical equipment. Look only at the outside of a dry intact panel. Do not open it, replace fuses or reset breakers. For tripping, buzzing, crackling, heat or water damage, stay back and call an electrician. After water damage wait for professional clearance, even if dry. If safe, turn off heaters and cookers before power returns.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Only your home or room affected? Contact maintenance or an electrician. Wider outage? Report it to the network operator. In Georgia, use the emergency line for immediate danger, not for outage information.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "power-restored": {
+    "version": 1,
+    "content": "c554c50789599efc",
+    "steps": [
+      ["decision", "Smoke, fire or suspected gas? Leave without a lift. Avoid switches and phones inside for gas. Call emergency services outside, report missing people and stay out. Trapped by fire? Close the door and call now. For frayed wires, sparks or burning smells without smoke, fire or gas, switch off mains only if safe and dry. In a storm or at a hot, wet, noisy or sparking panel, stay back. Call emergency services for danger, an electrician for isolation.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If life support is at risk, call emergency services immediately, even on backup. Never connect a wet or damaged device, battery or cord. After flooding wait for professional clearance before reconnecting. Check medical device settings when safe.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "When power returns, check for sparks, frayed wires or burning smells. If present without fire, smoke or gas, switch off mains immediately only if safe and dry. Otherwise keep clear and get urgent help. Avoid cords in storms. After wetting, keep power off until dry and inspected by an electrician. Once safe, turn off heaters and cookers, reconnect essentials gradually and check medical settings. If power flickers or cuts out again, leave appliances off and report it to the utility.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check food temperatures and medicine storage. Recharge undamaged backup batteries as instructed. Record what ran out. Discard uncertain food. Never taste to check.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "cold-medicines": {
+    "version": 1,
+    "content": "7155820191803e0a",
+    "steps": [
+      ["decision", "If missing a medicine could put a life at risk, seek urgent medical help before skipping it or throwing it away. Call emergency services for immediate danger.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Keep the fridge closed. Record the outage time and temperature if known. Before an outage, ask a pharmacist how long each product can stay warm and how to replace it. Keep a copy of each label handy. Arrange alternative refrigeration before the product gets too warm. Protect medicines from freezing as the label requires.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check the label and ask a pharmacist about cooling and replacement. Food rules do not apply. Keep insulin away from direct heat, sunlight and ice. Never use insulin that has frozen, even after thawing.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If a life depends on the medicine, get urgent medical advice about its use and replacement before discarding it. Call emergency services for immediate danger. After more than a day without power to the refrigerator, discard medicines that require refrigeration unless the label says otherwise. For alternative storage check the temperature history with a pharmacist. Arrange replacement immediately.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "insulin-outage": {
+    "version": 1,
+    "content": "5b20144e773950d9",
+    "steps": [
+      ["decision", "If life depends on the pump and its power fails, even on backup, call emergency services now. For any pump failure or lack of usable insulin, get urgent medical help. Monitor blood glucose closely. Get medical advice before changing products or doses. If you cannot reach your doctor, keep monitoring closely and seek care as soon as possible. Check meters and refill pumps in good light. Use your prescribed backup plan if the pump fails.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check the label for the time and temperature limits. Count total time outside the fridge before and after opening. Track the limit after opening separately, even in the fridge. For diluted insulin or insulin taken out of the original vial, discard within 2 weeks of dilution or withdrawal, sooner if required. Pump limits follow below.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Never use frozen insulin, even after thawing. Avoid ice contact, heat and sunlight. Extreme cold or heat can reduce potency. Seek urgent medical advice. In an emergency you may still need overheated injectable insulin. Replace insulin exposed to extreme temperatures as soon as properly stored insulin is available.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Follow the specific insulin and pump instructions. Unless they say otherwise, discard insulin in the infusion set, including reservoir, tubing and catheter, 48 hours after filling. Limits can differ by part. An outage does not reset the clock.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Discard pump insulin exposed to temperatures above 37 °C (98.6 °F). Seek urgent medical help if you have no replacement.", "Text first. Compare spoken units and limits with the displayed quantities."]
+    ]
+  },
+  "care-interrupted": {
+    "version": 1,
+    "content": "2fb4ee8a38193af5",
+    "steps": [
+      ["decision", "Loss of essential care", "Text first. Find emergency help before looking for a replacement carer."],
+      ["supplies", "The person and a helper check the essentials at the bedside.", "Compare what the person can reach alone and with help."],
+      ["decision", "Consent to share care instructions", "Text first. Identify the minimum information to give the new helper."]
+    ]
+  },
+  "child-separated": {
+    "version": 1,
+    "content": "cd737e595a46edee",
+    "steps": [
+      ["home", "The child stays in the safe building by a fixed landmark.", "Compare the safe waiting point with the exit."],
+      ["communication", "A worker with a name badge stays in public view.", "Identify the badge without following the person outside."],
+      ["decision", "Contact information for a helper", "Text first. Check which details let the helper contact the family."]
+    ]
+  },
+  "cup-feeding": {
+    "version": 1,
+    "content": "c49d44ee3feb0630",
+    "steps": [
+      ["decision", "Hand hygiene before feeding", "Text first. Identify the safe water requirement and the warning against pouring."],
+      ["supplies", "Milk stops below the fill limit of a disposable cup.", "Turn the cup in profile and locate the free space."],
+      ["decision", "Supported upright infant", "Text first. Find support for the head and neck before the cup moves."],
+      ["decision", "Milk touches the lower lip", "Text first. Check that the baby controls intake. A future study must show no pouring."],
+      ["supplies", "The used cup and remaining milk go to waste.", "Check that leftover milk never returns to the supply."]
+    ]
+  },
+  "dementia-evacuation": {
+    "version": 1,
+    "content": "457bd516766d37e4",
+    "steps": [
+      ["decision", "Sudden change in behaviour", "Text first. Find the emergency call before travel planning."],
+      ["terrain", "The person and helper take the early exit together.", "Follow both figures through the transfer point."],
+      ["communication", "The helper reintroduces themself at a quieter place.", "Compare one short direction with many simultaneous signals."]
+    ]
+  },
+  "expressed-milk": {
+    "version": 1,
+    "content": "e2738f9c8eddf417",
+    "steps": [
+      ["home", "The refrigerator and freezer stay closed when power stops.", "Watch the door seals through the outage."],
+      ["supplies", "Clean hands and clean containers stay apart from used items.", "Trace the path from washing to storage."],
+      ["equipment", "An insulated cooler surrounds the milk with frozen packs.", "Remove the lid in section and inspect pack coverage."],
+      ["decision", "Milk after an outage or transport", "Text first. Separate ice crystals from fully thawed milk before selecting storage."]
+    ]
+  },
+  "medicine-shortage": {
+    "version": 1,
+    "content": "a8d30c97687e48a6",
+    "steps": [
+      ["decision", "Life at risk after interrupted treatment", "Text first. Find the emergency route before a refill request."],
+      ["communication", "A label and prescription go to the pharmacist.", "Identify the product without an on-screen dose calculation."],
+      ["decision", "Water and heat damage", "Text first. Distinguish damaged medicine from possible heat exposure."],
+      ["decision", "FDA exception after fire or unsafe water", "Text first. Check each condition for temporary use and replacement."],
+      ["decision", "Loss of refrigeration", "Text first. Find product advice and the limits of the outage exception."]
+    ]
+  },
+  "pet-evacuate": {
+    "version": 1,
+    "content": "4214686bfb0c4cf0",
+    "steps": [
+      ["decision", "Fire in a building", "Text first. Find the instruction to stay out and tell responders."],
+      ["equipment", "An animal moves to a carrier or a lead before departure.", "Check the fastening before the door opens."],
+      ["equipment", "The carrier stays secured in the vehicle.", "Follow the restraint to its attachment point."],
+      ["communication", "The helper checks pet admission before travel.", "Switch to an alternative when the shelter cannot take pets."]
+    ]
+  },
+  "pet-lost": {
+    "version": 1,
+    "content": "c6bb9e9515514e9d",
+    "steps": [
+      ["decision", "Unsafe return to the last location", "Text first. Find the ban on re-entry during a fire."],
+      ["communication", "A recent photograph accompanies a report to local animal services.", "Find each place to report a loss."],
+      ["communication", "The keeper checks contact details in the microchip record.", "Verify that the registry receives a loss report, not a location signal."]
+    ]
+  },
+  "pet-return": {
+    "version": 1,
+    "content": "1d635e676fd4b629",
+    "steps": [
+      ["equipment", "The animal stays secured as the surroundings change.", "Check the lead or carrier before opening the door."],
+      ["terrain", "The route stops before a fallen line and debris.", "Inspect for hazards from the safe side."],
+      ["decision", "Frightened or ill animal", "Text first. Find the veterinary route and avoid a bite."]
+    ]
+  },
+  "pet-shelter": {
+    "version": 1,
+    "content": "140fefc102734ac0",
+    "steps": [
+      ["home", "An interior room closes around a secure pet area.", "Check doors, windows and escape gaps."],
+      ["communication", "Staff identify a permitted area and an alternative.", "Compare the two routes before moving the animal."],
+      ["supplies", "Handwashing supplies stay separate from contaminated water.", "Trace the clean route after animal care."]
+    ]
+  },
+  "pet-supplies": {
+    "version": 1,
+    "content": "44e71f8a0747c3ee",
+    "steps": [
+      ["decision", "Essential medicine or a special diet", "Text first. Find veterinary advice before a substitution."],
+      ["supplies", "A clean water bowl stays out of the flooded area.", "Trace the water back to its safe source."],
+      ["communication", "Shelter staff identify a supply point.", "Find another source through local animal services."]
     ]
   }
 }

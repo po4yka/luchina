@@ -1,5 +1,5 @@
 {
-  "content": "2373c6e3d0d40b07",
+  "content": "e3b4d16d9a1b5f6f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1001,13 +1001,90 @@
           "resolution": "No change in this guide. The text belongs to the interface of all guides."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5362db17ca3419a3",
+      "findings": [
+        {
+          "text": "Step 3. The hiding instruction says only to silence the phone (Russian: turn off the sound). The cited run source also says to switch off vibrate mode. A vibrating phone can reveal the hiding place. Both languages are affected.",
+          "resolution": "Both versions now silence sound and vibration when hiding."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5362db17ca3419a3",
+      "findings": [
+        {
+          "text": "Step 1. Russian uses an unobstructed route as the condition for leaving, including in the shortcut, while English requires a safe route. Restore the safety condition in Russian. An open route can still expose the occupant to the intruder, as the movement guidance in run makes clear.",
+          "resolution": "Both versions now require a safe route before leaving."
+        },
+        {
+          "text": "Step 3. The Russian instruction disables phone sound only, and the English instruction does not explicitly disable vibration. run requires both sound and vibration to be switched off while hiding.",
+          "resolution": "Both versions now silence sound and vibration when hiding."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ebe9a1cea9110a93",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ebe9a1cea9110a93",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1a717ce6368c5a16",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1a717ce6368c5a16",
+      "findings": [
+        {
+          "text": "Step 3. Both languages allow occupants to leave shelter when they judge it safe. Indiana (indiana, PERSONAL TRAINING) says to remain sheltered until police arrive. Restore that condition to prevent premature exposure to an intruder who may still be inside.",
+          "resolution": "Stay in a safe room until the police arrive and follow their instructions. This does not require staying in a room that becomes unsafe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e3b4d16d9a1b5f6f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e3b4d16d9a1b5f6f",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "2373c6e3d0d40b07"
-  }
+  "decision": null
 }

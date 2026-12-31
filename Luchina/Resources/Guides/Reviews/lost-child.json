@@ -1,5 +1,5 @@
 {
-  "content": "f5649f93aa7054fe",
+  "content": "72b17625aecc25dd",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -78,6 +78,39 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "f5649f93aa7054fe",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f5649f93aa7054fe",
+      "findings": [
+        {
+          "text": "Title (RU): 'Я потерял родителей' commonly means the parents have died, and is masculine only. Correction: 'Я потерялся / потерялась' or 'Не могу найти родителей'.",
+          "resolution": "The Russian title specifies inability to find the parents and applies to any child."
+        },
+        {
+          "text": "Steps 2–3 (EN/RU): the child is told to approach adults and ask for help, but not to avoid leaving with them. The only warning concerns cars. Correction: stay where you are while the helper calls; do not walk off with someone to look for your family.",
+          "resolution": "Step 3 keeps the child at the safe location during the call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "72b17625aecc25dd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "72b17625aecc25dd",
       "findings": []
     }
   ],

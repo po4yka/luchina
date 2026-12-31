@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "wound-infection",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "animal-and-human-bites": {
       "title": "Animal and human bites",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/animal-and-human-bites/",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "cuts-and-grazes": {
@@ -23,7 +23,7 @@
       "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "shock": {
@@ -32,11 +32,48 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "who": {
+      "title": "Rabies",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+      "region": "001",
+      "published": "2026-09-17",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "tetanus": {
+      "amount": 10,
+      "unit": "year",
+      "source": "animal-and-human-bites",
+      "quote": "not had a tetanus vaccine in the last 10 years"
+    },
+    "length": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "cuts-and-grazes",
+      "quote": "a cut is larger than around 5cm"
+    },
+    "wash": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "who",
+      "quote": "with water and soap for at least 15 minutes"
+    }
+  },
   "title": {
     "en": "Possible wound infection",
     "ru": "Рана воспалилась"
@@ -52,8 +89,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call an ambulance for possible shock. Watch for loss of response, confusion, rapid breathing, a rapid weak pulse or cold, damp, pale or grey skin. Monitor breathing. Prevent chilling or overheating. Do not give food or drink.",
-        "ru": "При подозрении на шок вызовите скорую. Признаки — отсутствие реакции, спутанность сознания, частое дыхание, частый слабый пульс, холодная влажная, бледная или серая кожа. Следите за дыханием. Берегите от холода и перегрева. Не давайте еду или питьё."
+        "en": "If nothing is stuck, press firmly on a bleeding wound with a clean cloth. If an object is stuck, do not remove it: press on both sides. Get emergency help for spurting or uncontrolled blood, a stuck object, a deep or very large wound, a large bite, a bad face or palm cut, numbness, trouble moving the injured part, or shock signs: no response, confusion, fast breathing, cold clammy skin. If the person does not respond and does not breathe normally, start CPR.",
+        "ru": "Если рана кровоточит и в ней ничего не застряло, сильно прижмите её чистой тканью. Застрявший предмет не вынимайте, давите по обе стороны. Вызовите скорую, если кровь бьёт или не останавливается, застрял предмет, рана глубокая или очень большая, укус большой, сильно порезаны лицо или ладонь, есть онемение, трудно двигать этим местом или есть признаки шока: нет реакции, спутанность, частое дыхание, холодная липкая кожа. Если человек не реагирует и не дышит нормально, начните СЛР."
       },
       "support": [
         {
@@ -63,25 +100,41 @@
         {
           "source": "shock",
           "passage": "Emergency Steps and Giving First Aid Care"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position, lines 69–83"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Control bleeding and immediate action required"
+        },
+        {
+          "source": "animal-and-human-bites",
+          "passage": "Immediate action required"
         }
       ]
     },
     {
       "text": {
-        "en": "Get urgent medical advice for increasing pain, redness, swelling, pus, fever or feeling ill.",
-        "ru": "Срочно обратитесь к врачу, если боль усиливается, появилась краснота, отёк, гной, жар или ухудшилось самочувствие."
+        "en": "Get urgent medical advice for increasing pain, redness, swelling, hot or darker skin, pus, fluid from a bite, a bad smell, fever, chills or feeling ill. Also get it if a cut is longer than about {length} cm, soil or body fluids got into the wound or dirt stays after washing. After a bite, get it also if there was no tetanus shot for {tetanus} years or you are unsure.",
+        "ru": "Срочно обратитесь к врачу, если боль усиливается, появились краснота, отёк, горячая или потемневшая кожа, гной, выделения из укуса, дурной запах, жар, озноб или стало плохо. То же самое, если порез длиннее примерно {length} см, в рану попали земля или биологические жидкости или после промывания осталась грязь. После укуса — и если от столбняка не прививали {tetanus} лет или вы не помните."
       },
       "support": [
         {
           "source": "cuts-and-grazes",
           "passage": "Urgent advice and immediate action required"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice"
         }
       ]
     },
     {
       "text": {
-        "en": "After a bite, also get urgent help for heat, darker skin, leakage or a bad smell. Tell the clinician how the wound happened and whether dirt or a foreign body may remain. Deep wounds, stuck objects or bleeding that will not stop require emergency care.",
-        "ru": "После укуса срочно обратитесь за помощью и при горячей или потемневшей коже, выделениях или неприятном запахе. Сообщите врачу, как получена рана и могли ли остаться грязь или инородное тело. При глубокой ране, застрявшем предмете или непрекращающемся кровотечении нужна экстренная помощь."
+        "en": "Get help at once if rabies is possible: a mammal bite or even a small scratch, a nibble on bare skin, saliva on broken skin or in eyes, nose or mouth, or contact with a bat. Flush saliva from eyes, nose or mouth with water. When bleeding stops, wash a skin wound with soap and water for at least {wash} minutes. Get urgent advice after a human, wild or stray animal bite, or a bite on a hand, foot, face or head.",
+        "ru": "При риске бешенства сразу обратитесь за помощью: это укус или даже царапина млекопитающего, покусывание открытой кожи, слюна на повреждённой коже, в глазах, носу, рту, контакт с летучей мышью. Слюну из глаз, носа или рта смойте водой. Когда кровь остановится, мойте кожную рану водой с мылом не менее {wash} минут. Срочно к врачу, если укусил человек, дикое или бездомное животное или укус на кисти, стопе, лице или голове."
       },
       "support": [
         {
@@ -95,18 +148,34 @@
         {
           "source": "cuts-and-grazes",
           "passage": "Immediate action"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "who",
+          "passage": "Potential rabies exposure"
+        },
+        {
+          "source": "who",
+          "passage": "Post-exposure prophylaxis"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep the dressing over a small cut clean and dry while you arrange care. Replace it if wet or dirty.",
-        "ru": "Пока ждёте помощи, держите повязку на небольшом порезе чистой и сухой. Замените её, если она промокла или испачкалась."
+        "en": "If the wound is small and bleeding has stopped, wash and dry your hands. Rinse the wound with clean water and pat dry. Cover with sterile gauze. Wash around it with soap and water, wiping outwards with a fresh clean swab each time. Replace gauze with a sterile dressing. Keep the dressing clean and dry. Change if wet or dirty.",
+        "ru": "Если рана небольшая и кровь остановилась, вымойте и высушите руки. Промойте рану чистой водой и промокните. Прикройте стерильной салфеткой. Вымойте кожу вокруг водой с мылом. Протирайте от раны наружу, каждый раз новой чистой салфеткой. Смените салфетку на стерильную повязку. Сохраняйте повязку чистой и сухой. Меняйте, если намокла или загрязнилась."
       },
       "support": [
         {
           "source": "cuts-and-grazes",
           "passage": "How to clean and dress a cut or graze"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Clean and dress a wound"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "aabac06601624ac7",
+  "content": "bf7880ad5c2dcc90",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -477,39 +477,39 @@
       "findings": [
         {
           "text": "Step 1 — High — Both languages request a severe bleeding check without directing immediate bleeding control when found (RCUK L76, L183–186).",
-          "resolution": null
+          "resolution": "Step 1 now orders immediate control of severe bleeding per RCUK and links the procedure."
         },
         {
           "text": "Step 1 — High — Russian omits explicit refusal to breastfeed and describes unequal pupils without specifying unequal size (CDC L82, L90–91).",
-          "resolution": null
+          "resolution": "Step 1 identifies unequal pupil size and refusal of feeds including breastfeeding in Russian per CDC."
         },
         {
           "text": "Steps 1–2 — High — Both languages should direct rescuers to follow emergency dispatcher CPR instructions instead of relying on navigation to another guide (RCUK L68–71).",
-          "resolution": null
+          "resolution": "Steps 1 and 2 now use the dispatcher immediately for CPR per RCUK."
         },
         {
           "text": "Step 3 — High — Both languages redirect an unresponsive person with an unmaintainable airway to another guide without stating the immediate side-position action or explaining the conflicting trauma guidance (St John Ambulance L172–179, RCUK L82–83, L177).",
-          "resolution": null
+          "resolution": "Steps 3 and 4 avoid routine turning after trauma per RCUK. If airway protection fails, St John side positioning takes priority with spinal alignment."
         },
         {
           "text": "Step 5 — Moderate — Both languages should tell alert people to maintain their own neck in a comfortable stable position (RCUK L175–176).",
-          "resolution": null
+          "resolution": "Step 5 asks alert people to hold their neck comfortably and steadily per RCUK."
         },
         {
           "text": "Steps 6–7 — High — Both languages leave the emergency call destination implicit on standalone screens, particularly when entering through the infant shortcut (NHS Head injury L19–34).",
-          "resolution": null
+          "resolution": "Steps 6 and 7 specify emergency services on entry, including the infant shortcut, per NHS."
         },
         {
           "text": "Step 8 — Moderate — Both languages omit that alcohol or drug use must relate to the time of injury for this urgent assessment criterion (NHS Head injury L43).",
-          "resolution": null
+          "resolution": "The NHS urgent alcohol or drug criterion now applies at the time of injury."
         },
         {
           "text": "Step 10 — High — Both languages allow home observation and sleep based on perceived minor severity without first excluding injuries requiring hospital assessment (NHS Head injury L52–65).",
-          "resolution": null
+          "resolution": "Step 10 permits home observation only after excluding urgent and emergency assessment criteria per NHS."
         },
         {
           "text": "Step 11 — Moderate — Both languages omit medical review for symptoms lasting over two weeks or uncertainty about returning to driving, work, school or sport (NHS Head injury L79–82).",
-          "resolution": null
+          "resolution": "Step 11 includes the NHS two-week follow-up threshold and uncertainty about return to activities."
         }
       ]
     },
@@ -519,6 +519,278 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "aabac06601624ac7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "599e1c2dc5c3deea",
+      "findings": [
+        {
+          "text": "Steps 1–2 — High — The No response shortcut skips the immediate safety and life-threatening bleeding checks. It also directs the rescuer to assess breathing and start CPR before explaining how to open the airway or turn a face-down casualty safely. Sources: rcuk L34, L74–77, L177–178.",
+          "resolution": "The no-response route now includes safety, bleeding and a face-down airway check per RCUK."
+        },
+        {
+          "text": "Steps 1 and 5 — High — Emergency signs omit decreased coordination beyond walking or balance problems and marked drowsiness before the person repeatedly falls asleep or cannot keep their eyes open. Both warrant immediate emergency care. Source: cdctbi L77–84.",
+          "resolution": "Steps 1 and 5 include CDC coordination and alertness warnings and repeat important danger signs at the shortcut."
+        },
+        {
+          "text": "Steps 5–7 — High — The Other emergency signs shortcut bypasses the initial warnings about worsening persistent headache, unequal pupils and inconsolable crying or refusal to feed. It provides no instruction to check those earlier signs before proceeding to home care. Source: cdctbi L77–91.",
+          "resolution": "Steps 1 and 5 include CDC coordination and alertness warnings and repeat important danger signs at the shortcut."
+        },
+        {
+          "text": "Step 8 — High — The Awake after passing out shortcut permits private transport before checking for suspected neck injury or other ambulance-only signs. It also bypasses the earlier emergency checklist. Require those checks before offering transport. Sources: head L19–35, rcuk L174–178, cdctbi L77–84.",
+          "resolution": "Step 8 screens for neck injury before any assisted transport per RCUK."
+        },
+        {
+          "text": "Step 11 — Moderate — Recovery restrictions omit avoiding recreational drugs, staying away from work or school until feeling better, and keeping children away from rough play for several days. The contact-sport restriction and advice to consult a doctor when uncertain do not cover these precautions. Source: head L66–78.",
+          "resolution": "Step 11 includes NHS drug, work, school and rough play restrictions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "599e1c2dc5c3deea",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "05769347c1a4f77c",
+      "findings": [
+        {
+          "text": "Step 1 shortcut to step 8 — High. Someone who regained consciousness can bypass emergency signs in steps 5–7 and be taken by private transport despite a seizure, skull fracture signs or another indication for an ambulance. Require checking those signs before allowing private transport. Source: NHS Head injury and concussion, lines 19–35.",
+          "resolution": "Step 8 checks emergency signs before assisted transport per NHS."
+        },
+        {
+          "text": "Step 3 — High. Both languages give the instruction to turn the person immediately, then refer to another card before explaining spinal alignment. Give the alignment and helper instructions before the turn to minimise neck movement during it. Source: St John Ambulance, lines 172–179; RCUK, lines 175–178.",
+          "resolution": "Step 3 states alignment before any turn per St John."
+        },
+        {
+          "text": "Step 5 — Moderate. Russian uses 'в сознании' for 'alert', which includes conscious but confused or drowsy people. Encourage independent neck stabilisation only when the person is awake and alert. Source: RCUK, lines 175–176.",
+          "resolution": "Russian now explicitly requires full alertness per RCUK."
+        },
+        {
+          "text": "Step 11 — Moderate. Russian limits the restriction on rough play to noisy games involving pushing and wrestling. This can exclude other rough physical play. Advise avoiding all rough play for a few days. Source: NHS Head injury and concussion, line 72.",
+          "resolution": "The Russian restriction now covers all rough play per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "05769347c1a4f77c",
+      "findings": [
+        {
+          "text": "Steps 1-4 | Severity: moderate | Issue: The card repeatedly says to keep the airway open, and in step 3 to turn the person if it 'does not stay open'. It never says how a layperson recognises an airway that is not open, and it does not name vomit as a reason to turn the person. The only opening technique is a jaw thrust limited to trained people (step 4). Step 3 does not say to keep the airway open once the person is on their side. The choice between 'turn now' (step 3) and 'do not turn' (step 4) depends on this unexplained judgement. EN and RU share this gap. | Source: St John Ambulance recovery position L133 (airway kept open, vomit can drain), L164 (tilt head and lift chin so the airway stays open), L172-L179 (spinal recovery position while maintaining an open airway); RCUK L177 (airway opening has priority).",
+          "resolution": "Step 3 identifies vomit as an example airway threat and calls for dispatcher guidance per Red Cross and RCUK."
+        },
+        {
+          "text": "Steps 6 and 7 | Severity: low | Issue: Both steps open with 'For these signs call emergency services immediately' / 'При этих признаках...' before naming any sign. In step 6 it is unclear whether this means the signs in step 5 or those that follow. In step 7, reached directly through the 'Infant' shortcut from step 1, the phrase has nothing clear to refer to when read or heard. Name the signs first or drop the sentence. | Source: internal wording and shortcut order; the signs are listed in NHS Head injury L19-L35.",
+          "resolution": "Steps 6 and 7 now connect the emergency call to the signs that follow."
+        },
+        {
+          "text": "Steps 1 and 5 | Severity: low | Issue: EN 'refuses feeds' / 'refusing feeds' reads as applying only to babies, so a carer may miss the danger sign in an older child who will not eat. RU step 1 correctly says refusal of the breast or food ('отказе от груди или еды'), so the languages differ. RU step 5 'отказе ребёнка от кормления' is also narrower than RU step 1. | Source: CDC Symptoms of Mild TBI and Concussion L87-L91 (danger signs in children: 'Will not nurse or eat').",
+          "resolution": "Both languages now include refusal of food or feeds per CDC."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c65ba243a4ecc787",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c65ba243a4ecc787",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "884f443c3b276539",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | An alert person with severe bleeding is told to stop it, but the card never explicitly says to call an ambulance for severe bleeding alone. The other emergency lists do not cover every severely bleeding scalp wound. This could delay treatment for major blood loss. RCUK, Control of life-threatening bleeding, starts with calling 999. Replace the existing bleeding sentence.",
+          "resolution": "Step 1 now says to call an ambulance for severe bleeding (RCUK)."
+        },
+        {
+          "text": "Step 1 | language | high | English says a child refuses food or feeds. Russian «отказе от груди и еды» uses a conjunction that can require both and fails to clearly include bottle feeding. A caregiver could miss an emergency in a formula-fed infant. The supplied long steps 1 and 5 use alternative criteria and refer to feeding. The cited CDC danger-sign page is missing, so its exact wording is uncertain. Replace the child sentence.",
+          "resolution": "Russian step 1 now says a child refuses food or feeding, as two separate signs."
+        },
+        {
+          "text": "Step 1 | wording | medium | «Разных зрачках» does not tell the listener that the difference is in pupil size. «Даже позднее» can sound like permission to call later rather than an instruction to call immediately if signs develop later. «Берегите шею от движения» is unnatural. The long step specifies unequal pupil sizes and minimising neck movement. RCUK, Cervical spinal motion restriction, says to minimise neck movement. The additional CDC criteria are uncertain because the page is missing. Replace those phrases and shorten «нарастающей непрекращающейся» to «постоянной и усиливающейся».",
+          "resolution": "Russian step 1 now says pupils of different size, that a later sign also needs a call, and to move the neck less."
+        },
+        {
+          "text": "Step 2 | wording | medium | The instruction to open the airway comes before explaining how to handle a face-down casualty. «Держа шею на одной линии» does not say what to align it with. RCUK, Cervical spinal motion restriction, says to check the airway while supporting the neck, roll onto the back if needed, and keep the neck aligned with the body. Reorder the existing instructions and remove the repeated call wording if necessary.",
+          "resolution": "Step 2 now supports the neck and checks the airway before the face-down roll, and aligns the neck with the body."
+        },
+        {
+          "text": "Step 3 | wording | medium | «Если дышать мешает, например, рвота» is awkward. The instruction to follow the dispatcher precedes the instruction to turn immediately and can sound as though permission is required. SJA, Spinal recovery position, says to turn someone who cannot maintain an open airway, including when the helper is alone. Replace both sentences with a single action-first instruction.",
+          "resolution": "Step 3 now puts the side turn before the dispatcher sentence and keeps the vomit example."
+        },
+        {
+          "text": "Step 4 | wording | medium | The jaw-thrust instruction follows the CPR instruction and is not restricted to a person lying on their back who needs airway opening. A listener could interpret it as the next action after starting CPR or manipulate an already open airway. RCUK, Cervical spinal motion restriction, describes considering a jaw thrust for an unresponsive person on their back when airway opening is needed. Move this sentence before the monitoring and CPR instructions.",
+          "resolution": "Step 4 now limits the jaw thrust to a person on their back who needs the airway opened, before monitoring and CPR."
+        },
+        {
+          "text": "Step 5 | wording | medium | The ambulance instruction is grammatically attached to symptoms after a blow. The following mechanisms lead only to «suspect a neck injury». Step 8 contains the ambulance instruction for a possible neck injury, but the wording here can sound as if keeping still is sufficient. RCUK, Cervical spinal motion restriction, lists these mechanisms. The supplied long step 5 explicitly calls for an ambulance. Add the action to the existing mechanism sentence and shorten «cannot keep the eyes open» in Russian to «глаза закрываются».",
+          "resolution": "Step 5 now says to call an ambulance after the neck injury mechanisms."
+        },
+        {
+          "text": "Step 6 | wording | medium | The qualification «without a blow to the eye» can be heard as applying to bruises behind the ears as well as a black eye, especially in Russian. NHS, Call 999 if, lists bruising behind the ears independently. It also treats falls and high-speed impacts as separate emergency triggers. Separate these conditions and replace the last Russian «и после» with «или после».",
+          "resolution": "Step 6 now separates the black eye without an eye blow from bruises behind the ears."
+        },
+        {
+          "text": "Step 7 | language | low | English and NHS, Call 999 if, specify a large cut. Russian «большая рана» is broader and does not identify the cut. The age threshold is correct.",
+          "resolution": "Russian step 7 now says a large cut, as in the English and NHS text."
+        },
+        {
+          "text": "Step 8 | language | high | English says a possible neck injury is enough to call and avoid transporting the person. Russian says «при травме шеи», which can imply a confirmed injury. The later instruction to take someone who regained consciousness to hospital does not repeat the exception. A helper could transport a person with an unrecognised spinal injury. RCUK, Cervical spinal motion restriction, says to suspect injury from the mechanism and minimise neck movement. Remove the redundant «Без сознания — тоже» by combining it with the first sentence.",
+          "resolution": "Step 8 now says a neck injury may be present and excludes transport by the helper first."
+        },
+        {
+          "text": "Step 8 | language | high | Russian omits the explicit medication and medical-condition triggers and replaces them with «кровь плохо свёртывается». Someone taking blood thinners may not know that their clotting is affected and may miss urgent assessment. It also omits the timing of alcohol or drug use. NHS, Get help from NHS 111 if, explicitly lists a condition or medicine that thins blood and alcohol or drugs at the time of injury. Remove «Без сознания — тоже» and shorten «из прошлых шагов» to «выше».",
+          "resolution": "Step 8 now names blood-thinning medicine or a bleeding disorder and alcohol or drugs at the time of injury (NHS)."
+        },
+        {
+          "text": "Step 8 | wording | medium | «Call or go» and «сразу звоните» do not identify whom to call. The supplied long step uses the same wording. The urgency of recovered loss of consciousness is uncertain from the available primary sources because the NHS emergency list explicitly describes failure to wake up and the CDC file is missing. Retain the existing urgency while identifying the destination.",
+          "resolution": "Step 8 now says to call an ambulance or go to emergency care, after the neck injury condition."
+        },
+        {
+          "text": "Step 9 | wording | low | «Трудно думать или помнить», «эмоции необычны» and «прекратите спорт и нагрузки» are unnatural Russian. RCUK, Concussion, describes difficulty thinking or remembering, emotional changes and removal from physical activities.",
+          "resolution": "Russian step 9 was rewritten with natural wording."
+        },
+        {
+          "text": "Step 10 | wording | low | «Помогает холод через ткань, ненадолго» is ambiguous about whether the relief is brief or the application must be brief. NHS, How to care for a minor head injury, says to apply a wrapped ice pack for short periods. Replace the final sentence.",
+          "resolution": "Russian step 10 now says to apply cold in cloth for short periods."
+        },
+        {
+          "text": "Step 11 | wording | low | «Нельзя алкоголь, наркотики и руль», «Контактный спорт нельзя» and «нельзя грубые игры» are unnatural Russian. «К делам» also loses the explicit work and school references in the final sentence. NHS, How to care for a minor head injury and See a GP if, names driving, work, school and sport. Replace the step with direct verbs, retaining the time limits.",
+          "resolution": "Russian step 11 now uses direct verbs with the same time limits."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "884f443c3b276539",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | 'Разных зрачках' is not complete: the pupils differ in size. English 'unequal pupils'.",
+          "resolution": "Russian step 1 now says pupils of different size."
+        },
+        {
+          "text": "Step 1 | language | low | English 'refuses food or feeds'; Russian 'отказе от груди и еды' can mean both together.",
+          "resolution": "Russian step 1 now lists refusing food or feeding as an alternative."
+        },
+        {
+          "text": "Step 8 | language | medium | English 'may have a neck injury'; Russian 'при ... травме шеи' means a known injury. RCUK: 'Suspect a cervical spine injury ...'. A family can drive a person whose neck may be injured.",
+          "resolution": "Russian step 8 now says the neck may be injured."
+        },
+        {
+          "text": "Step 8 | language | medium | Russian 'кровь плохо свёртывается' names a disease and drops the medicine. NHS: 'have a condition that thins your blood or take medicine that thins your blood'. An older person who takes an anticoagulant will not recognise himself and can miss a bleed. English 'thinned blood from a condition or medicine' is also not natural. To make room, remove 'Без сознания — тоже.' and put 'без сознания' into the first sentence.",
+          "resolution": "Russian step 8 now names the blood-thinning medicine as well as poor clotting (NHS)."
+        },
+        {
+          "text": "Step 8 | wording | low | 'Без сознания — тоже.' is too short: 'also' what? English: 'Do not drive an unconscious person'.",
+          "resolution": "Russian step 8 now puts 'unconscious' into the first sentence with the no-driving rule."
+        },
+        {
+          "text": "Step 11 | wording | low | 'Нельзя алкоголь, наркотики и руль' is not good Russian.",
+          "resolution": "Russian step 11 now says not to drink alcohol, take drugs or drive."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "94faeb6720e22dd7",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | “Берегите шею, меньше ею двигайте” sounds like an instruction for the listener to limit movement of their own neck. RCUK, Cervical spinal motion restriction, directs the rescuer to minimise movement of the injured person’s neck. The replacement is the same length.",
+          "resolution": "The Russian text of step 1 now names the neck of the injured person."
+        },
+        {
+          "text": "Step 5 | language | medium | Russian “засыпает, у него закрываются глаза” can describe ordinary falling asleep. English specifies repeatedly falling asleep or being unable to keep the eyes open. NHS, Head injury and concussion, says “cannot stay awake or keep their eyes open” and separately permits sleep after a minor injury. Replace those two Russian clauses and remove “после удара” if space is needed.",
+          "resolution": "The Russian text of step 5 now says that the person falls asleep all the time or cannot keep the eyes open."
+        },
+        {
+          "text": "Step 5 | wording | low | “Шею силой не удерживайте, попросите не двигать” leaves the second verb without a clear object and is unnatural Russian. RCUK, Cervical spinal motion restriction, asks the alert person to maintain their own neck position without force.",
+          "resolution": "The Russian text of step 5 now has a clear object for the verb."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "94faeb6720e22dd7",
+      "findings": [
+        {
+          "text": "Step 5 | language | low | Uncertain. English 'keeps falling asleep' is an abnormal sign. Russian 'засыпает' means simply 'is falling asleep', and step 10 says that sleep is allowed ('спать можно'), so a listener cannot tell the danger sign from normal sleep. Source head: 'cannot stay awake or keep their eyes open'.",
+          "resolution": "The Russian text of step 5 now says that the person falls asleep all the time."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "6d21ffed59a6d27e",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | The English trigger is a child who cannot be comforted. Russian specifies inconsolable crying, which can exclude a distressed child who cannot be calmed but is not crying. The clinical significance is uncertain because the cited CDC Danger signs page is unavailable. The English passage in long/head-injury.md also says “cannot be comforted”. Replace the final Russian sentence.",
+          "resolution": "The Russian text of step 1 now says a child who cannot be calmed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "6d21ffed59a6d27e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "bf7880ad5c2dcc90",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "bf7880ad5c2dcc90",
       "findings": []
     }
   ],

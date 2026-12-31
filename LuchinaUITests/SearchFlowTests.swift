@@ -40,13 +40,99 @@ final class SearchFlowTests: XCTestCase {
         try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
     }
 
+    // A full swipe can move a tall row behind the search field on a small screen.
+    private func open(_ id: String, above bottom: CGFloat) {
+        let row = any(id)
+        for _ in 0 ..< 20 {
+            if row.exists && row.isHittable && row.frame.midY < bottom {
+                row.tap()
+                return
+            }
+            // At maximum text size the quick-close button can cover the usual drag start.
+            let top = app.coordinate(withNormalizedOffset: .zero)
+            let height = app.frame.height
+            let start = min(height * 0.7, bottom - 24)
+            top.withOffset(CGVector(dx: app.frame.midX, dy: start)).press(
+                forDuration: 0.05, thenDragTo: top.withOffset(CGVector(dx: app.frame.midX, dy: start - height * 0.3)),
+                withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
+        XCTFail("Could not reach \(id)")
+    }
+
+    func testWaterTopicInAllInterfaceLanguages() {
+        let languages = [
+            ("en-US", "Water and ice safety"),
+            ("ru-KZ", "Безопасность на воде и льду"),
+            ("de-DE", "Sicherheit am Wasser und auf Eis"),
+            ("fr-FR", "Sécurité dans l’eau et sur la glace"),
+            ("es-ES", "Seguridad en el agua y el hielo"),
+            ("it-IT", "Sicurezza in acqua e sul ghiaccio"),
+            ("uk-UA", "Безпека на воді та льоду"),
+            ("pl-PL", "Bezpieczeństwo nad wodą i na lodzie"),
+            ("ka-GE", "უსაფრთხოება წყალსა და ყინულზე"),
+        ]
+        for (locale, title) in languages {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            let water = any("guides.waterSafety")
+            XCTAssertTrue(app.reach(water), locale)
+            XCTAssertTrue(water.label.contains(title), "\(locale) \(water.label)")
+            tap(water)
+            XCTAssertTrue(app.reach(any("guide.self-rescue-water")), locale)
+            capture("Water " + locale)
+            app.terminate()
+        }
+    }
+
+    func testWaterChoiceAndBackWithLockedPlan() {
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        tap(any("public.urgent"))
+        tap(any("guides.waterSafety"))
+        capture("Water groups")
+        tap(any("guide.ice-self-rescue"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.ice-self-rescue").disappears(timeout: 4))
+        let call = any("guide.call")
+        XCTAssertTrue(call.isHittable && call.label.contains("112"))
+        capture("Ice first action")
+        tap(any("guide.read"))
+        tap(any("guide.stopReading"))
+        XCTAssertTrue(any("guide.read").appears())
+        tap(any("guide.next"))
+        let options = any("guide.choices")
+        XCTAssertTrue(options.appears() && !options.label.isEmpty)
+        XCTAssertLessThan(options.frame.height, app.frame.height / 5)
+        capture("Ice exit controls")
+        tap(options)
+        tap(any("guide.choice.4"))
+        XCTAssertFalse(any("guide.choice.3").exists)
+        tap(any("guide.previous"))
+        XCTAssertTrue(any("guide.instruction").label.contains("Шаг 2 из 4"))
+        tap(any("guide.choices"))
+        XCTAssertTrue(app.reach(any("guide.choice.3")))
+        XCTAssertFalse(any("inventory.add").exists)
+    }
+
+    func testWaterSearchOpensCompressionsAfterBreaths() {
+        launch("en-001")
+        app.openTab(4)
+        search("pulled from water not breathing")
+        tap(any("guide.after-drowning"))
+        tap(any("guide.choice.6"))
+        tap(any("guide.link.cpr-child.7"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        XCTAssertFalse(any("guide.call").exists)
+        capture("Child compressions")
+    }
+
     func testTopicLabelsInAllInterfaceLanguages() {
         let languages = [
-            ("en-GE", "Health and first aid"), ("ru-KZ", "Здоровье и первая помощь"),
-            ("de-DE", "Gesundheit und Erste Hilfe"), ("fr-FR", "Santé et premiers secours"),
-            ("es-ES", "Salud y primeros auxilios"), ("it-IT", "Salute e primo soccorso"),
-            ("pl-PL", "Zdrowie i pierwsza pomoc"), ("uk-UA", "Здоров’я та перша допомога"),
-            ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება"),
+            ("en-GE", "Health and first aid", "Children, older adults and pets"), ("ru-KZ", "Здоровье и первая помощь", "Дети, пожилые и домашние животные"),
+            ("de-DE", "Gesundheit und Erste Hilfe", "Kinder, ältere Menschen und Haustiere"), ("fr-FR", "Santé et premiers secours", "Enfants, personnes âgées et animaux de compagnie"),
+            ("es-ES", "Salud y primeros auxilios", "Niños, personas mayores y mascotas"), ("it-IT", "Salute e primo soccorso", "Bambini, anziani e animali domestici"),
+            ("pl-PL", "Zdrowie i pierwsza pomoc", "Dzieci, osoby starsze i zwierzęta domowe"), ("uk-UA", "Здоров’я та перша допомога", "Діти, літні люди та домашні тварини"),
+            ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება", "ბავშვები, ხანდაზმულები და შინაური ცხოველები"),
         ]
         let injuryTitles = [
             "en": "Injuries, wounds and bites",
@@ -59,16 +145,19 @@ final class SearchFlowTests: XCTestCase {
             "uk": "Травми, поранення й укуси",
             "ka": "ტრავმები, ჭრილობები და ნაკბენები",
         ]
-        for (locale, title) in languages {
+        for (locale, title, familyTitle) in languages {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            openGuideMenu("guides.browse")
             let health = any("browse.group.health")
             XCTAssertTrue(app.reach(health), locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
             let injuries = any("browse.group.injuries")
             XCTAssertTrue(app.reach(injuries), locale)
             XCTAssertEqual(injuryTitles[String(locale.prefix(2))].map { injuries.label.contains($0) }, true, locale)
+            let family = any("browse.group.family")
+            XCTAssertTrue(app.reach(family), locale)
+            XCTAssertTrue(family.label.contains(familyTitle), "\(locale) \(family.label)")
             capture("Topics \(locale)")
             XCTAssertTrue(app.reach(any("browse.group.psychology")), locale)
             capture("Psychological support \(locale)")
@@ -80,7 +169,7 @@ final class SearchFlowTests: XCTestCase {
         for locale in ["ru-GE", "en-001"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
             tap(any("browse.group.injuries"))
             tap(any("guide.severe-bleeding"))
             XCTAssertTrue(any("guide.instruction").appears())
@@ -98,25 +187,102 @@ final class SearchFlowTests: XCTestCase {
             // Back restores the scroll position at the link, below the step shortcuts.
             XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 8" : "Step 1 of 8"].appears())
             XCTAssertTrue(any("guide.related.tourniquet").appears())
-            XCTAssertTrue(any("guide.jump.4").exists)
+            // A large text size can put the shortcut above the visible rows of the list.
+            let jump = any("guide.jump.4")
+            // A partly visible shortcut can be hittable while its centre is under the bar.
+            let top = app.navigationBars.firstMatch.frame.maxY
+            for _ in 0 ..< 8 {
+                if jump.exists && jump.isHittable && jump.frame.midY > top { break }
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).press(
+                    forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65)),
+                    withVelocity: .slow, thenHoldForDuration: 0.1)
+            }
+            XCTAssertTrue(jump.exists && jump.isHittable, locale)
+            XCTAssertGreaterThan(jump.frame.midY, top, locale)
+            jump.tap()
+            XCTAssertTrue(app.navigationBars[russian ? "Шаг 4 из 8" : "Step 4 of 8"].appears())
+            XCTAssertTrue(action.appears() && action.label.contains("5") && action.label.contains("7"))
             app.terminate()
         }
     }
 
-    func testCrisisGuideQuickCloseWithLargeText() {
-        // A full swipe can move a tall row behind the search field on a small screen.
-        func open(_ id: String, above bottom: CGFloat) {
-            let row = any(id)
-            for _ in 0 ..< 20 {
-                if row.exists && row.isHittable && row.frame.midY < bottom {
-                    row.tap()
-                    return
-                }
-                app.dragUp()
+    /// On the smallest phone, a full swipe can move an entire row behind the navigation bar.
+    private func openGuideMenu(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let link = any(id)
+        for _ in 0 ..< 10 {
+            if link.exists && link.isHittable && link.frame.midY < app.tabBars.firstMatch.frame.minY {
+                link.tap()
+                return
             }
-            XCTFail("Could not reach \(id)")
+            app.dragUp()
         }
+        capture("Guide menu \(id)")
+        XCTFail("Cannot reach \(id)", file: file, line: line)
+    }
 
+    /// A full swipe can skip a short row between the instruction and the sources.
+    private func followStepLink(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let link = any(id)
+        let next = any("guide.next")
+        for _ in 0 ..< 12 {
+            if link.exists && link.isHittable && (!next.exists || link.frame.midY < next.frame.minY) {
+                link.tap()
+                return
+            }
+            app.dragUp()
+        }
+        capture("Missing step link \(id)")
+        XCTFail("Cannot reach \(id)", file: file, line: line)
+    }
+
+    func testFirstAidBranches() {
+        launch("ru-GE")
+        app.openTab(4)
+        openGuideMenu("guides.firstAid")
+        capture("First aid")
+        tap(any("guide.recovery-position"))
+        tap(any("guide.next"))
+        tap(any("guide.next"))
+        followStepLink("guide.jump.recovery-position.8")
+        XCTAssertTrue(any("guide.instruction").label.contains("8"))
+        tap(any("guide.previous"))
+        XCTAssertTrue(any("guide.instruction").label.contains("3"))
+        tap(any("guide.previous"))
+        followStepLink("guide.jump.cpr-child.5")
+        XCTAssertTrue(any("guide.instruction").label.contains("5"))
+        XCTAssertTrue(any("guide.instruction").label.localizedCaseInsensitiveContains("младен"))
+        capture("Child CPR")
+    }
+
+    func testFirstAidInAllLanguages() {
+        for locale in ["en-001", "ru-GE", "ru-KZ", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            openGuideMenu("guides.firstAid")
+            XCTAssertTrue(app.reach(any("guide.cpr-adult")), locale)
+            capture("First aid \(locale)")
+            tap(any("guide.cpr-adult"))
+            XCTAssertTrue(any("guide.next").appears(), locale)
+            capture("CPR \(locale)")
+            app.terminate()
+        }
+    }
+
+    func testPublicGuidesWithLockedPlan() {
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("guide.emergency-call"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // Back restores the emergency row below the menu. Start the menu search from the top.
+        for _ in 0 ..< 3 where !any("guides.browse").isHittable { app.swipeDown() }
+        openGuideMenu("guides.browse")
+        tap(any("browse.group.evacuation"))
+        tap(any("guide.meeting-point"))
+        XCTAssertTrue(any("guide.next").appears())
+    }
+
+    func testCrisisGuideQuickCloseWithLargeText() {
         for locale in ["ru-GE", "ru-001", "en-GE"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
@@ -140,10 +306,70 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    // A full swipe can take the row from behind the tab bar to above the visible list.
+    // Start the drag above the fixed guide controls, also on a small phone.
+    private func tapSafetyRow(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let element = any(id)
+        let bar = app.tabBars.firstMatch
+        let close = any("guide.quickClose")
+        for _ in 0 ..< 16 {
+            let bottom = close.exists ? close.frame.minY : bar.frame.minY
+            if element.exists, element.isHittable, element.frame.midY < bottom {
+                element.tap()
+                return
+            }
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.56))
+            start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.30)),
+                        withVelocity: .slow, thenHoldForDuration: 0.1)
+        }
+        XCTFail("Cannot reach \(id)", file: file, line: line)
+    }
+
+    func testQuickCloseSurvivesAFirstAidLink() {
+        launch("en-GB")
+        app.openTab(4)
+        search("After an attack")
+        tap(any("guide.after-assault"))
+        tapSafetyRow("guide.link.severe-bleeding")
+        XCTAssertTrue(app.navigationBars["Step 1 of 8"].appears())
+        let close = any("guide.quickClose")
+        XCTAssertTrue(close.becomesHittable(timeout: 6))
+        close.tap()
+        XCTAssertTrue(any("guide.instruction").disappears())
+        XCTAssertFalse(any("guide.return").exists)
+    }
+
+    func testPersonalSafetyRoutes() {
+        for locale in ["en-GB", "ru-GE", "de-DE", "es-ES", "fr-FR", "it-IT", "ka-GE", "pl-PL", "uk-UA"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
+            app.openTab(4)
+            tapSafetyRow("guides.browse")
+            tapSafetyRow("browse.group.safety")
+            XCTAssertTrue(any("browse.quickClose").appears())
+            tapSafetyRow("guide.intruder-at-home")
+            XCTAssertTrue(any("guide.quickClose").appears())
+            tapSafetyRow("guide.jump.3")
+            let back = any("guide.previous")
+            XCTAssertTrue(back.appears(timeout: 8))
+            back.tap()
+            XCTAssertTrue(back.disappears(timeout: 8))
+            tapSafetyRow("guide.link.silent-help")
+            XCTAssertTrue(any("guide.quickClose").appears())
+            capture("Safety \(locale)")
+            tapSafetyRow("guide.return")
+            tapSafetyRow("guide.jump.3")
+            XCTAssertTrue(back.appears(timeout: 8))
+            XCTAssertTrue(any("guide.quickClose").appears())
+            tap(any("guide.quickClose"))
+            XCTAssertFalse(any("guide.instruction").exists)
+            app.terminate()
+        }
+    }
+
     func testBrowseGuidesWithLockedPlan() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)
-        tap(any("guides.browse"))
+        open("guides.browse", above: app.tabBars.firstMatch.frame.minY)
         capture("Topics")
         tap(any("browse.group.health"))
         tap(any("guide.cpr-adult"))
@@ -165,7 +391,7 @@ final class SearchFlowTests: XCTestCase {
         for locale in ["ru-GE", "en-001"] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
-            tap(any("guides.browse"))
+            openGuideMenu("guides.browse")
             tap(any("browse.grouping"))
             tap(any("browse.by.evacuationFamily"))
             capture("Family tasks " + locale)
@@ -184,7 +410,7 @@ final class SearchFlowTests: XCTestCase {
     func testBoilWaterNoticeReturnsFromRelatedGuideAndEndsBeforeNextNotice() {
         launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.openTab(4)
-        tap(any("guides.browse"))
+        openGuideMenu("guides.browse")
 
         // A full swipe can move a short row past the screen. Keep its centre above the fixed step controls.
         func openRow(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -233,7 +459,7 @@ final class SearchFlowTests: XCTestCase {
     func testBrowseGroupsAndReturnToGlobalSearch() {
         launch("en-001")
         app.openTab(4)
-        tap(any("guides.browse"))
+        openGuideMenu("guides.browse")
         for (choice, group) in [("place", "home"), ("stage", "prepare"), ("resources", "noPower")] {
             tap(any("browse.grouping"))
             any("browse.by." + choice).tap()
@@ -257,8 +483,12 @@ final class SearchFlowTests: XCTestCase {
         tap(field)
         field.typeText("fire")
         XCTAssertTrue(best.appears())
+        // On a small screen, the button above the keyboard is in the middle of the screen, and a drag from it does not move the list.
+        let close = any("search.quickClose"), top = app.coordinate(withNormalizedOffset: .zero)
+        XCTAssertTrue(close.appears() && app.keyboards.firstMatch.appears())
         for _ in 0 ..< 4 {
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)))
+            let start = min(app.frame.height * 0.55, close.frame.minY - 24)
+            top.withOffset(CGVector(dx: app.frame.midX, dy: start)).press(forDuration: 0.05, thenDragTo: top.withOffset(CGVector(dx: app.frame.midX, dy: app.frame.height * 0.15)))
         }
         XCTAssertFalse(best.exists && best.isHittable)
         // The field keeps the cursor, and the query is never empty.
@@ -295,9 +525,15 @@ final class SearchFlowTests: XCTestCase {
             app.openTab(4)
             search(query)
             tap(any("guide.home-fire"))
-            let instruction = app.staticTexts["guide.instruction"].firstMatch, next = app.buttons["guide.next"]
-            XCTAssertTrue(instruction.appears() && next.appears())
-            XCTAssertLessThan(instruction.frame.minY + 60, next.frame.minY, locale)
+            let instruction = app.staticTexts["guide.instruction"].firstMatch
+            XCTAssertTrue(instruction.appears())
+            XCTAssertFalse(app.buttons["guide.next"].exists, locale)
+            // The first step has choices. Measure the visible text between the bars before any scroll.
+            let top = app.navigationBars.firstMatch.frame.maxY
+            let tabs = app.tabBars.firstMatch
+            let bottom = tabs.exists ? tabs.frame.minY : app.frame.maxY
+            let visible = min(instruction.frame.maxY, bottom) - max(instruction.frame.minY, top)
+            XCTAssertGreaterThan(visible, 60, locale)
             capture("largest text \(locale)")
         }
     }
@@ -365,5 +601,52 @@ final class SearchFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(any("search.locked")))
         XCTAssertFalse(any("search.plan").exists)
         capture("locked")
+    }
+}
+
+extension SearchFlowTests {
+    func testOutdoorTopicsFromUrgentAccess() {
+        continueAfterFailure = false
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 15), locale)
+            urgent.tap()
+            tap(any("guides.outdoors"))
+            let actions = any("outdoors.urgent")
+            XCTAssertTrue(actions.appears(), locale)
+            XCTAssertFalse(actions.label.isEmpty, locale)
+            capture("Outdoor topics " + locale)
+            tap(actions)
+            tap(any("guide.cpr-adult"))
+            XCTAssertTrue(any("guide.instruction").appears(), locale)
+            app.terminate()
+        }
+    }
+
+    func testOutdoorRescueRoutes() {
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("guides.outdoors"))
+        tap(any("outdoors.water"))
+        tap(any("guide.fell-through-ice"))
+        tap(any("guide.choices"))
+        tap(any("guide.choice.2"))
+        XCTAssertTrue(any("guide.previous").appears())
+        tap(any("guide.previous"))
+        tap(any("guide.choices"))
+        tap(any("guide.choice.6"))
+        capture("Care on land controls")
+        tap(any("guide.links"))
+        tap(any("guide.link.after-drowning"))
+        tap(any("guide.choices"))
+        tap(any("guide.choice.6"))
+        tap(any("guide.links"))
+        tap(any("guide.link.cpr-child.7"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        capture("Child compressions after rescue")
     }
 }

@@ -18,7 +18,8 @@ pub struct SearchEntry {
     pub terms: String,
     pub text: String,
     pub urgent: bool,
-    /// The card for each emergency. It comes after the urgent cards with an exact subject and before all others.
+    /// The card for each emergency. It comes after the urgent cards with an exact subject and before all others. If the query is its title, it is first.
+    /// If it is not urgent, only its title finds it.
     pub general: bool,
 }
 
@@ -1355,18 +1356,30 @@ impl SearchIndex {
             .filter(|&index| !self.cards[index].general)
             .map(|index| subject[index])
             .fold(0., f32::max);
+        // The query asks for the general card itself, and not for an emergency in the title of another card.
+        let is_title = |general: bool| {
+            (0..self.cards.len()).any(|index| {
+                self.cards[index].general == general && known > 0 && in_title[index] == known
+            })
+        };
+        let asks_general = is_title(true) && !is_title(false);
         let mut hits: Vec<(u8, f32, usize)> = (0..self.cards.len())
-            .filter(|&index| score[index] > 0.)
+            .filter(|&index| {
+                let card = &self.cards[index];
+                score[index] > 0. && (!card.general || card.urgent || asks_general)
+            })
             .filter_map(|index| {
                 let card = &self.cards[index];
                 // The word "child" alone does not tell which urgent guide is the right one.
                 let is_urgent =
                     card.general && score[index] > 0. || card.urgent && has_topic[index];
                 // An entry with the name of the subject comes before an urgent entry with only a term.
-                let level = if is_urgent && subject[index] >= best * 0.85 {
-                    u8::from(card.general)
+                let level = if card.general && asks_general {
+                    0
+                } else if is_urgent && subject[index] >= best * 0.85 {
+                    1 + u8::from(card.general)
                 } else {
-                    2
+                    3
                 };
                 // Another entry must have more than half of the known words. If only the text of its steps has them, it must have more than half of all words.
                 let is_near =
@@ -1669,6 +1682,35 @@ mod tests {
         assert_eq!(index().search("огонь"), ["fire", "burns"]);
         // Only this title has the word, so an urgent card with a weaker match is not first.
         assert_eq!(index().search("воду")[0], "water");
+    }
+
+    #[test]
+    fn the_name_of_the_general_card_finds_it_first() {
+        for (urgent, terms) in [(true, "пожар помощь"), (false, "")] {
+            let index = SearchIndex::new(vec![
+                entry("aircraft", "Экстренная посадка", "самолет вызов", true),
+                entry("fire", "Пожар дома", "огонь", true),
+                entry("phone", "Телефон", "телефон вызов", false),
+                SearchEntry {
+                    general: true,
+                    ..entry("call", "Экстренный вызов", terms, urgent)
+                },
+            ]);
+            for query in ["экстренный вызов", "вызов экстренный", "экстренный выз"]
+            {
+                assert_eq!(index.search(query)[0], "call", "{query}");
+            }
+            assert_eq!(index.search("пожар")[0], "fire");
+            // Not urgent: only its complete name finds it.
+            let found = index.search("вызов телефон");
+            assert_eq!(found.contains(&"call".into()), urgent);
+            assert!(
+                index
+                    .subjects("экстренный вызов", "ru")
+                    .iter()
+                    .all(|s| s.id != "call")
+            );
+        }
     }
 
     #[test]

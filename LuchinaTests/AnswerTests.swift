@@ -43,6 +43,22 @@ private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_, hit, _) = passage.target { hit.path } else { nil } }
 
 @MainActor @Suite struct AnswerFinderTests {
+    @Test func anAirportAloneDoesNotIndicateForcedTravel() async throws {
+        let timetable = try await ask("When does the train to the airport leave?", books: [])
+        #expect(!timetable.isEnough && !timetable.isUrgent)
+        let airport = try await ask("I am at the airport being forced to travel!", books: [])
+        #expect(airport.isUrgent && airport.urgent?.id == "forced-travel")
+        #expect(airport.evidence.isEmpty)
+        let train = try await ask("Когда поезд в аэропорт?", russian, books: [])
+        #expect(!train.isEnough && !train.isUrgent)
+        let forced = try await ask("Увозят против воли!", russian, books: [])
+        #expect(forced.isUrgent && forced.urgent?.id == "forced-travel")
+        #expect(forced.evidence.isEmpty)
+        let marriage = try await ask("куда обратиться если семья принуждает к браку", russian, books: [])
+        #expect(marriage.needsReview && marriage.evidence.isEmpty)
+        #expect(marriage.urgent?.id == "forced-marriage")
+    }
+
     @Test func aPassageNamesItsSourceAndItsPlace() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let first = try #require(result.passages.first)
@@ -51,6 +67,23 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         guard case let .passage(source, hit, start) = first.target else { Issue.record("The passage has no place"); return }
         #expect(source.id == "book.valley" && hit.path == "ferry" && first.text.hasPrefix(start))
         #expect(result.passages.count <= AnswerFinder.limit && !result.isUrgent && !result.needsReview)
+    }
+
+    @Test func petRulesAndWaterRescueHaveDifferentSources() async throws {
+        let camp = try await ask("dogs in camp allowed?", books: [book("en")])
+        #expect(!camp.isUrgent && camp.isEnough && camp.danger.isEmpty)
+        #expect(camp.passages.first.flatMap(page) == "camp")
+        let rescue = try await ask("dog fell through ice", books: [book("en")])
+        #expect(rescue.isUrgent && rescue.urgent?.id == "pet-in-water" && rescue.evidence.isEmpty)
+    }
+
+    @Test func aPoolSafetyStepDoesNotConfirmThatACampHasAPool() async throws {
+        let camp = try await ask("Is there a swimming pool in the camp?", books: [book("en")])
+        #expect(!camp.isUrgent && !camp.isEnough && camp.evidence.isEmpty)
+        let safety = try await ask("pool fence for kids", books: [])
+        #expect(safety.isEnough && safety.evidence.isEmpty)
+        guard case let .step(guide, index) = safety.passages.first?.target else { Issue.record("Missing pool safety guide"); return }
+        #expect(guide.id == "children-near-water" && index == 0)
     }
 
     @Test func anEmptyLibraryGivesNoAnswer() async throws {
@@ -212,19 +245,59 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
+    @Test func aMeetingPointIsDifferentFromASeparatedFamily() async throws {
+        for (app, query) in [(english, "Where should we meet without phone service?"), (russian, "Где встречаемся без связи?")] {
+            let plan = try await ask(query, app, books: [])
+            #expect(plan.isEnough && !plan.isUrgent)
+            guard case let .step(guide, _) = plan.passages.first?.target else {
+                Issue.record("The family meeting guide is missing")
+                continue
+            }
+            #expect(guide.id == "meeting-point", "\(query) → \(guide.id)")
+        }
+        let search = GuideSearch(english, library: everyGuide)
+        #expect(search.near("Our family got split up during the evacuation").first?.guide.id == "family-separated")
+    }
+
+    @Test func aLostChildAndAPlannedMeetingHaveDifferentRoutes() async throws {
+        let lost = "I got separated from the adults!"
+        let question = try await ask(lost, books: [])
+        #expect(question.isUrgent && question.urgent?.id == "lost-child-outdoors")
+        let hidden = try await ask(lost, AppLocale(language: .english, region: "GE"), books: [], library: appGuides)
+        #expect(hidden.isUrgent && hidden.urgent?.id == SearchTerms.call)
+        for (app, query) in [(english, "Where should we meet without phone service?"), (russian, "Где встречаемся без связи?")] {
+            let plan = try await ask(query, app, books: [])
+            #expect(plan.isEnough && !plan.isUrgent)
+            guard case let .step(guide, _) = plan.passages.first?.target else {
+                Issue.record("The family meeting guide is missing")
+                continue
+            }
+            #expect(guide.id == "meeting-point")
+        }
+    }
+
     /// The name of the guide is in the question, so the nearest phrase, which is about a stroke, is not first.
     @Test func aNamedEmergencyIsFirst() async throws {
         let result = try await ask("What helps against heatstroke symptoms on a hike?", books: [book("en")], library: everyGuide)
         #expect(result.isUrgent && result.urgent?.id == "heatstroke", "\(result.urgent?.id ?? "")")
     }
 
-    /// Each result has the best urgent guides, because the check of the words can miss an emergency.
-    @Test func aQuestionWithoutTheUrgentMarkShowsUrgentGuides() async throws {
-        let result = try await ask("my phone batery is swolen and getting really hot", books: [book("en")], library: everyGuide)
-        #expect(!result.isUrgent && result.danger.contains { $0.id == "battery-fire" } && result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
-        let ferry = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
-        #expect(!ferry.isUrgent && ferry.danger.count <= 2)
+    @Test(arguments: ["my phone batery is swolen and getting really hot", "batery is swolen and getting hot"])
+    func aSwollenBatteryIsUrgentEvenWithTypos(_ question: String) async throws {
+        let result = try await ask(question, books: [book("en")], library: everyGuide)
+        #expect(result.isUrgent)
+        #expect(result.urgent?.id == "battery-warning")
+        #expect(result.evidence.isEmpty)
     }
+
+    /// The price question is ordinary. Keep the emergency guide nearby in case the search missed a danger.
+    @Test func aQuestionWithoutTheUrgentMarkShowsUrgentGuides() async throws {
+        let result = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
+        #expect(!result.isUrgent)
+        #expect(result.danger.contains { $0.id == "ferry-emergency" })
+        #expect(result.danger.count <= 2 && result.danger.allSatisfy { $0.urgency == .immediate })
+    }
+
     /// The links below "No answer found" are only for near guides. They do not make an answer, and they are not in the danger section too.
     @Test func onlyNearGuidesAreLinks() async throws {
         let near = try await ask("how do we keep the baby fed when we had to leave home", books: [], library: everyGuide)
@@ -263,6 +336,11 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let app = language == "en" ? english : russian
         let result = try await ask(question, app, books: [], library: everyGuide)
         #expect(result.isUrgent || result.danger.contains { $0.id == id }, "\(result.danger.map(\.id))")
+        if id == "medical-devices-without-power" {
+            let match = GuideSearch(app, library: everyGuide).near(question).first
+            #expect(match?.guide.id == id && match?.isDanger == true)
+            return
+        }
         // A phrase of the same guide without the mark.
         let plain = try #require(GuidePhrases.bundled[language]?[id]?.first { !$0.danger })
         let other = GuideSearch(app, library: everyGuide).near(plain.text).first
@@ -508,14 +586,15 @@ private final class SlowModel: AnswerModel {
     func close() {}
 }
 
-@MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false }
+@MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false, freeMemory = 1 << 30 }
 
 @MainActor @Suite struct AnswerModelHostTests {
     private let phone = Phone()
 
     private func host(_ open: @escaping @Sendable (InstalledPackage) async throws -> any AnswerModel = AnswerModels.open) -> AnswerModelHost {
         let phone = phone
-        return AnswerModelHost(conditions: .init(isLowPower: { phone.isLowPower }, heat: { phone.heat }, isInBackground: { phone.isInBackground }), open: open)
+        return AnswerModelHost(conditions: .init(isLowPower: { phone.isLowPower }, heat: { phone.heat }, isInBackground: { phone.isInBackground },
+                                                  freeMemory: { phone.freeMemory }), open: open)
     }
 
     private let prompt = AnswerPrompt(question: "How much is a ferry ticket?", passages: ["A ferry ticket costs 4 coins. Children travel free of charge."])
@@ -569,6 +648,37 @@ private final class SlowModel: AnswerModel {
         #expect(host.isLoaded)
         NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
         #expect(!host.isLoaded && host.pause == nil)
+    }
+
+    /// iOS also warns when only the other apps need memory, so a large model can finish its text.
+    @Test func aMemoryWarningStopsTheWorkOnlyWithoutFreeMemory() async throws {
+        final class Waiting: AnswerModel {
+            let started: AsyncStream<Void>.Continuation, end: AsyncStream<Void>
+            init(_ started: AsyncStream<Void>.Continuation, _ end: AsyncStream<Void>) { (self.started, self.end) = (started, end) }
+            func write(_: AnswerPrompt) async throws -> String {
+                started.yield()
+                for await _ in end { break }
+                return "text"
+            }
+            func close() {}
+        }
+        for freeMemory in [1 << 30, 100 << 20] {
+            phone.freeMemory = freeMemory
+            let (starts, started) = AsyncStream.makeStream(of: Void.self), (ends, end) = AsyncStream.makeStream(of: Void.self)
+            let host = host { _ in Waiting(started, ends) }
+            let package = try model()
+            let work = Task { try await host.write(prompt, with: package) }
+            for await _ in starts { break }
+            NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+            if freeMemory == 1 << 30 {
+                #expect(host.isLoaded)
+                end.yield()
+                #expect(try await work.value == "text")
+            } else {
+                await #expect(throws: CancellationError.self) { try await work.value }
+            }
+            #expect(!host.isLoaded)
+        }
     }
 
     /// Each screen has its own host, but only one model fits in the memory.

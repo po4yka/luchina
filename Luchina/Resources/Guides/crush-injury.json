@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "crush-injury",
-  "version": 1,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "bleed": {
       "title": "Bleeding (Life-Threatening External)",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "crush": {
@@ -23,7 +23,7 @@
       "url": "https://www.anzcor.org/home/first-aid/guideline-9-1-7-first-aid-management-of-crush-injury",
       "region": "AU",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -32,7 +32,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -41,8 +41,17 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "sjabone": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -74,8 +83,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay clear of hazards. Call rescuers and an ambulance even after release. If safe, check response and breathing. If unresponsive and not breathing normally begin CPR now. Prepare for severe limb bleeding. Release promptly if safe and possible regardless of duration. Emergency hospital assessment is essential even without pain or visible injury.",
-        "ru": "Избегайте опасности. Вызовите спасателей и скорую даже после освобождения. Если безопасно, проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, начните СЛР. Будьте готовы к сильному кровотечению из конечности. Если безопасно и вам по силам, освободите сразу независимо от длительности сдавления. Нужна экстренная помощь в больнице даже без боли или видимой травмы."
+        "en": "Stay clear of hazards. Call rescuers and an ambulance, even after release. For life-threatening limb bleeding, actual or expected, open that step now, but do not delay release. As soon as safe and possible, remove the pressure, however long the person was trapped. Try not to move their neck. As soon as you can do it safely, if the person does not respond and does not breathe normally, start CPR, even before release. Hospital care is essential even without symptoms.",
+        "ru": "Не подвергайте себя опасности. Вызовите спасателей и скорую, даже если человека уже освободили. При опасном кровотечении из конечности или его угрозе сразу откройте нужный шаг, но освобождение не задерживайте. Как только это безопасно и возможно, устраните сдавление, как бы долго человек ни был придавлен. Старайтесь не двигать его шею. Если человек не реагирует и не дышит нормально, начните СЛР, как только это безопасно и возможно, даже до освобождения. Осмотр в больнице нужен даже без жалоб."
       },
       "support": [
         {
@@ -93,6 +102,14 @@
         {
           "source": "crush",
           "passage": "Recognition"
+        },
+        {
+          "source": "crush",
+          "passage": "Use of tourniquets, lines 93–96"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ],
       "shortcuts": [
@@ -107,8 +124,8 @@
     },
     {
       "text": {
-        "en": "Only for actual or expected life-threatening limb bleeding, apply a tourniquet before or immediately after release. Do not delay safe release. Control bleeding. Apply firm pressure to bleeding wounds unless a tourniquet has stopped the bleeding.",
-        "ru": "Только при явном или ожидаемом опасном для жизни кровотечении из конечности наложите жгут до освобождения или сразу после. Не задерживайте безопасное освобождение. Остановите кровотечение. Прижимайте кровоточащие раны, если кровь не остановлена жгутом."
+        "en": "Use a tourniquet only for actual or expected life-threatening limb bleeding, before or immediately after release, if trained or as the dispatcher directs. Do not delay safe release. For severe bleeding, press until it stops: around any fracture or embedded object, otherwise directly on the wound. Never remove embedded objects.",
+        "ru": "Жгут — только при опасном для жизни кровотечении из конечности или его угрозе: до освобождения или сразу после, если вы обучены или так велит диспетчер. Освобождение не задерживайте. При сильном кровотечении давите, пока кровь не остановится: если есть перелом или предмет — вокруг них, иначе прямо на рану. Застрявший предмет не вынимайте."
       },
       "support": [
         {
@@ -118,13 +135,29 @@
         {
           "source": "rcuk",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded objects, lines 171–174"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fracture"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "crush",
+          "passage": "Hospital assessment after crush injury"
         }
       ]
     },
     {
       "text": {
-        "en": "For anticipated bleeding follow emergency instructions. For active life-threatening limb bleeding place the tourniquet around the limb {above-min}–{above-max} cm above the injury, off joints and above any stuck object. Tighten until bleeding stops. Record time. Do not loosen. Never delay safe release.",
-        "ru": "При угрозе кровотечения следуйте указаниям спасателей. При опасном для жизни кровотечении из конечности наложите жгут вокруг неё на {above-min}–{above-max} см выше травмы, вне сустава и выше застрявшего предмета. Затяните до остановки крови. Запишите время. Не ослабляйте. Не задерживайте безопасное освобождение."
+        "en": "Only for life-threatening limb bleeding. If it is only expected, place and tighten a tourniquet as the dispatcher directs. If it has started, place it {above-min}–{above-max} cm above the injury, off joints and above any stuck object, and tighten until bleeding stops. Record the time. Do not loosen. If bleeding continues, a second one above the first may be needed.",
+        "ru": "Жгут — только при опасном для жизни кровотечении из конечности. Если оно лишь ожидается, накладывайте и затягивайте жгут по указанию диспетчера. Если уже идёт, наложите на {above-min}–{above-max} см выше травмы, вне сустава и выше застрявшего предмета, затяните до остановки крови. Запишите время. Не ослабляйте. Если кровь идёт дальше, может понадобиться второй жгут выше первого."
       },
       "support": [
         {
@@ -147,37 +180,61 @@
     },
     {
       "text": {
-        "en": "Only if safe and physically possible, remove the pressure as soon as possible, regardless of how long the person was trapped. Otherwise wait for rescuers.",
-        "ru": "Только если это безопасно и вам по силам, устраните сдавление как можно скорее независимо от его длительности. Иначе дождитесь спасателей."
+        "en": "Only if safe and physically possible, remove the pressure as soon as possible, however long it lasted. Otherwise wait for rescuers. After release, stop the bleeding at once. Before and after you secure the dressing, check colour, warmth and feeling in the hand or foot beyond the injury. If bleeding returns, remove only the outer bandage and press on the dressing. Never loosen a tourniquet.",
+        "ru": "Только если это безопасно и вам по силам, устраните сдавление как можно скорее, сколько бы оно ни длилось. Иначе дождитесь спасателей. После освобождения сразу остановите кровотечение. Перед тем как закрепить повязку, и после этого проверьте цвет, тепло и чувствительность кисти или стопы ниже травмы. Кровь пошла снова — снимите только наружный бинт и давите на салфетку. Жгут не ослабляйте."
       },
       "support": [
         {
           "source": "crush",
           "passage": "Management and use of tourniquets"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Monitor for rebleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Circulation and rebleeding"
         }
       ]
     },
     {
       "text": {
-        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
-        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+        "en": "After release check response and breathing. If unresponsive and not breathing normally call emergency services and start CPR. Follow the dispatcher. Treat this as trauma. Do not routinely turn them. If breathing normally but the airway cannot stay open, turn onto the side keeping head, neck and body aligned.",
+        "ru": "После освобождения проверьте реакцию и дыхание. Если нет реакции и нормального дыхания, вызовите экстренную помощь и начните СЛР. Слушайте диспетчера. Считайте это травмой. Без необходимости не поворачивайте. Если дыхание нормальное, но не удаётся сохранить проходимость дыхательных путей, поверните на бок, удерживая голову, шею и тело на одной линии."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Cardiac arrest and recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "shock",
+          "passage": "Protect the airway"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
-        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+        "en": "Stay with the person. Move the neck as little as possible. If they are pale or confused, or their skin is cold or clammy, let them lie flat on their back, but only if the airway stays open and no other position is easier for breathing or more comfortable. Do not raise the legs. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
+        "ru": "Оставайтесь рядом. Как можно меньше двигайте шею человека. Если он бледный, сознание спутано или кожа холодная либо влажная, пусть лежит на спине, но только если дыхательные пути остаются открытыми и в другой позе ему не удобнее и не легче дышать. Ноги не поднимайте. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
       },
       "support": [
         {
           "source": "shock",
           "passage": "Giving First Aid Care"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Suspected cervical spine injury after crushing, lines 174–176"
         }
       ]
     }

@@ -36,9 +36,13 @@ struct SceneViewpoint: Equatable {
         case .quietCorner: (0.31, 0.42)
         case .petExit: (0.41, 0.35)
         case .waterOffer: (0.15, 0.27)
-        case .adultResponse: (0.24, 0.39)
-        case .adultHeel: (0.77, 0.62)
-        case .adultRecoil: (0.44, 0.29)
+        case .adultResponse: (-0.24, 0.39)
+        case .adultCall: (0.42, 0.44)
+        case .adultStart: (-0.55, 0.42)
+        case .adultHeel, .adultRecoil: (-0.55, 0.42)
+        case .adultBreaths, .adultBlocked: (0.42, 0.40)
+        case .adultDefibrillator, .adultPads, .adultClear, .adultResume: (0.95, 0.60)
+        case .adultUntil: (-1.7, 0.66)
         case .recoveryArm: (-0.15, 1.06)
         case .recoveryCheek: (-0.35, 0.92)
         case .recoveryRoll: (-0.58, 0.88)
@@ -230,6 +234,14 @@ struct SceneViewpoint: Equatable {
         case .wildfireDrill: (-0.1, 0.9)
         case .buriedHeat: (-0.24, 0.29)
         case .wetRubble: (0.24, 0.35)
+        case .stopDropRoll: (0.78, 0.56)
+        case .sealDoor: (0.27, 0.37)
+        case .windowSignal: (-0.12, 0.17)
+        case .panExit: (0.25, 0.45)
+        case .ovenClosed: (0.25, 0.45)
+        case .packExit: (0.25, 0.45)
+        case .vehicleExit: (0.25, 0.85)
+        case .recirculation: (-0.16, 1.10)
         case .spillExit: (-0.31, 0.72)
         case .spreadBlocks: (0.2, 0.62)
         case .shardWrap: (0.27, 0.48)
@@ -337,6 +349,17 @@ struct SceneViewpoint: Equatable {
         case .ripSignal: (0.18, 0.38)
         case .ripWitness: (-0.3, 0.65)
         case .ripBreakers: (0.26, 0.9)
+        case .floatFirst: (0.31, 0.42)
+        case .lowHead: (0.32, 0.11)
+        case .lastSight: (0.25, 0.91)
+        case .overboardPoint: (0.21, 0.62)
+        case .invertedHull: (0.64, 0.6)
+        case .jacketFit: (0.77, 0.22)
+        case .sideWindow: (0.16, 0.17)
+        case .unevenIce: (0.13, 0.08)
+        case .floeSignal: (0.22, 0.52)
+        case .petFromShore: (0.33, 0.43)
+        case .tideGap: (0.42, 0.56)
         case .coastWarning: (0.24, 0.71)
         case .coastShaking: (-0.61, 0.29)
         case .coastAscent: (-0.29, 0.47)
@@ -358,6 +381,30 @@ struct SceneViewpoint: Equatable {
         case .signalClearing: (0, 1.24)
         case .signalPosition: (0.12, 0.79)
         case .beaconSky: (0.36, 0.54)
+        case .childLandmark: (0.23, 0.57)
+        case .lastKnownPoint: (-0.09, 1.02)
+        case .positionAndPin: (0.12, 0.97)
+        case .compareReception: (0.07, 1.1)
+        case .visibleBivouac: (0.24, 0.52)
+        case .navigationKit: (-0.22, 0.91)
+        case .routeOptions: (0.09, 1.14)
+        case .orientMap: (0, 1.24)
+        case .slabEdge: (0.15, 0.44)
+        case .canyonExit: (0.28, 0.51)
+        case .feetDownstream: (-0.14, 0.92)
+        case .bankObserver: (0.26, 0.43)
+        case .checkApproach: (0.15, 0.47)
+        case .stonePath: (-0.08, 0.37)
+        case .snowRegroup: (0.18, 0.43)
+        case .smokeExit: (-0.14, 0.43)
+        case .dryTerrace: (0.34, 0.51)
+        case .shadePause: (0.08, 0.24)
+        case .shadeLayers: (-0.22, 0.31)
+        case .rainBarrier: (0.24, 0.31)
+        case .bearDistance: (0.06, 0.47)
+        case .animalCorridor: (-0.18, 0.7)
+        case .waterChoice: (0.27, 0.65)
+        case .campWash: (0.14, 0.7)
         case .noseTransport: (-0.28, 0.62)
         case .noseContact: (0.62, -0.1)
         case .noseInterval: (-0.07, 1.06)
@@ -441,6 +488,9 @@ struct SceneViewpoint: Equatable {
         case .supportRemains: (-0.23, 0.59)
         case .imageFingerprint: (0.16, 0.9)
         case .otherDevice: (-0.24, 0.68)
+        case .groundGradient, .swollenCell, .daylightArray: (-0.27, 0.85)
+        case .cableHeating: (-0.82, 0.44)
+        case .reverseSupply, .wetPanel, .exhaustPath, .usableCharge, .coolerSeal: (0.32, 0.33)
         }
         return Self(yaw: angles.0, elevation: angles.1)
     }
@@ -461,6 +511,10 @@ struct SceneLayout {
     private(set) var bounds = BoundingBox()
     private(set) var moving = Set<Int>()
     private(set) var movingJoints = Set<Int>()
+    private(set) var movingPeople = Set<Int>()
+    /// The people that the highlight marks. A helper tilts the head of the patient by 5 cm at most.
+    /// Such a patient stays neutral, so the hands of the helper stay clear on the skin.
+    private(set) var actingPeople = Set<Int>()
     /// The largest size of each part during the motion. It selects the detail of the mesh.
     private(set) var reach: [V3] = []
     private(set) var jointReach: [V3] = []
@@ -474,14 +528,16 @@ struct SceneLayout {
     }
 
     private mutating func include(_ scene: VisualScene, joints: Bool) {
-        let start = scene.drawing(at: 0, showsJoints: joints).parts
+        let first = scene.drawing(at: 0, showsJoints: joints), start = first.parts
+        var bodies = first.people.map { Array(repeating: BoundingBox(), count: $0.boxes.count) }
         var boxes = Array(repeating: BoundingBox(), count: start.count)
         var largest = start.map(\.size)
         // Both paths must use the same framing, including parts visible only in the second path.
         for alternate in scene.comparison != nil ? [false, true] : [false] {
             for frame in 0 ... 16 {
-                let parts = frame == 0 && !alternate ? start :
-                    scene.drawing(at: Float(frame) / 16, alternate: alternate, showsJoints: joints).parts
+                let drawing = frame == 0 && !alternate ? first :
+                    scene.drawing(at: Float(frame) / 16, alternate: alternate, showsJoints: joints)
+                let parts = drawing.parts
                 for (index, part) in parts.enumerated() {
                     let initial = start[index]
                     if initial.center != part.center || initial.size != part.size ||
@@ -497,9 +553,18 @@ struct SceneLayout {
                     boxes[index].formUnion(part.center - half)
                     boxes[index].formUnion(part.center + half)
                 }
+                for (person, figure) in drawing.people.enumerated() {
+                    let far = zip(first.people[person].joints.positions, figure.joints.positions).map { simd_distance($0, $1) }.max() ?? 0
+                    if far > 0.002 { movingPeople.insert(person) }
+                    if far > (figure.person.look == .patient ? 0.1 : 0.002) { actingPeople.insert(person) }
+                    for (joint, box) in figure.boxes.enumerated() {
+                        bodies[person][joint].formUnion(box.center - box.half)
+                        bodies[person][joint].formUnion(box.center + box.half)
+                    }
+                }
             }
         }
-        travel.append(contentsOf: boxes.filter { !$0.isEmpty })
+        travel.append(contentsOf: (boxes + bodies.flatMap(\.self)).filter { !$0.isEmpty })
         if joints { jointReach = largest } else { reach = largest }
     }
 
@@ -555,6 +620,134 @@ extension VisualScene {
     }
 }
 
+/// A skinned person. The mesh stays in memory. Each frame sets the joints and the shapes.
+@MainActor struct SceneBody {
+    let root: Entity
+    private let model: ModelEntity
+    /// The joint of the skeleton for each joint of the mesh.
+    private let order: [Int]
+    private let parts: [any RealityKit.Material]
+
+    enum Failure: Error { case noSkeleton, unknownJoint }
+
+    /// The color of open skin in the picture. The nails are paler than it. `OPEN` in scripts/body_textures.py has the same values.
+    private static let openSkin: [CGFloat] = [0.97, 0.90, 0.86]
+
+    /// Each person has a model with its own face, hair and clothes on the same skeleton. Load each file once.
+    /// People with the same look get clones, which share the mesh.
+    static func load(_ look: ScenePerson.Look = .patient) async throws -> Entity {
+        let name = switch look {
+        case .patient: "adult"
+        case .helper: "helper"
+        case .second: "second"
+        }
+        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
+        return try await Entity(contentsOf: url)
+    }
+
+    init(_ source: Entity, mesh: MeshResource) throws {
+        root = source.clone(recursive: true)
+        guard let model = Self.skinned(root) else { throw Failure.noSkeleton }
+        self.model = model
+        model.model?.mesh = mesh
+        model.components.set(BlendShapeWeightsComponent(weightsMapping: BlendShapeWeightsMapping(meshResource: mesh)))
+        parts = model.model?.materials ?? []
+        order = try model.jointNames.map { path in
+            guard let joint = BodyRig.bundled?.find(path.split(separator: "/").last.map(String.init) ?? path) else { throw Failure.unknownJoint }
+            return joint
+        }
+    }
+
+    var materials: [any RealityKit.Material] { model.model?.materials ?? [] }
+    var partNames: Set<String> { Set(parts.compactMap(\.name)) }
+    var shapeNames: Set<String> {
+        Set(model.components[BlendShapeWeightsComponent.self]?.weightSet.flatMap(\.weightNames) ?? [])
+    }
+
+    /// The mesh without the shirt, or without the skin that the shirt covers. A transparent part still has a shadow.
+    static func mesh(_ source: Entity, bareChest: Bool) throws -> MeshResource {
+        guard let model = skinned(source)?.model else { throw Failure.noSkeleton }
+        let hidden = model.materials.firstIndex { $0.name == (bareChest ? "Shirt" : "SkinUnderShirt") }
+        guard let hidden else { return model.mesh }
+        var contents = model.mesh.contents
+        contents.models = MeshModelCollection(contents.models.map { model in
+            var model = model
+            model.parts = MeshPartCollection(model.parts.filter { $0.materialIndex != hidden })
+            return model
+        })
+        return try MeshResource.generate(from: contents)
+    }
+
+    private static func skinned(_ entity: Entity) -> ModelEntity? {
+        if let model = entity as? ModelEntity, !model.jointNames.isEmpty { return model }
+        return entity.children.lazy.compactMap { skinned($0) }.first
+    }
+
+    func pose(_ figure: SceneDrawing.Figure) {
+        let local = figure.joints.local
+        model.jointTransforms = order.map { Transform(scale: .one, rotation: local[$0].rotation, translation: local[$0].translation) }
+        guard var shapes = model.components[BlendShapeWeightsComponent.self] else { return }
+        // The upper lids go down with the eyes. Without this, a person who looks down shows only the white of the eyes.
+        let down = max(0, -figure.joints.turn("head").inverse.act(figure.joints.turn("eye_L").act([0, 0, 1])).y)
+        for set in shapes.weightSet.indices {
+            for (index, name) in shapes.weightSet[set].weightNames.enumerated() {
+                shapes.weightSet[set].weights[index] = switch name {
+                case "ChestPress": figure.person.press
+                case "ChestRise": figure.person.breath
+                case "EyesClosed": max(figure.person.eyesClosed, 1.3 * down)
+                default: figure.person.expression[name] ?? BodyRig.adult.shapes[name].map { $0.weight(local[$0.joint].rotation) } ?? 0
+                }
+            }
+        }
+        model.components.set(shapes)
+    }
+
+    /// The parts of the model have names and pictures of the details. The eyes keep the colors of the file.
+    /// A mark colors the skin. The hair and the clothes become dark, so the hands stay clear against them.
+    func paint(_ person: ScenePerson, mark: SceneTint?, _ material: (SceneTint) -> PhysicallyBasedMaterial) {
+        let look = person.look
+        model.model?.materials = parts.map { part in
+            let picture = part as? PhysicallyBasedMaterial
+            func surface(_ tint: SceneTint, roughness: Float) -> PhysicallyBasedMaterial {
+                var surface = material(tint)
+                surface.metallic = 0.0
+                surface.clearcoat = 0.0
+                surface.roughness = .init(floatLiteral: roughness)
+                surface.baseColor.texture = picture?.baseColor.texture
+                if let bumps = picture?.normal { surface.normal = bumps }
+                return surface
+            }
+            func cloth(_ tint: SceneTint) -> PhysicallyBasedMaterial {
+                var cloth = surface(mark == nil ? tint : .ink, roughness: 0.92)
+                // The edge of matte cloth catches the light.
+                cloth.sheen = .init(tint: UIColor(white: 0.32, alpha: 1))
+                return cloth
+            }
+            switch part.name {
+            case "Skin", "SkinUnderShirt":
+                var skin = surface(mark ?? (look == .patient ? .skin : .helperSkin), roughness: 0.62)
+                skin.specular = 0.32
+                if let space = CGColorSpace(name: CGColorSpace.sRGB), let tone = skin.baseColor.tint.cgColor
+                    .converted(to: space, intent: .defaultIntent, options: nil)?.components {
+                    let open = zip(tone, Self.openSkin).map { $0 / $1 }
+                    // A mark can be paler than open skin. Make it darker as a whole to keep its hue.
+                    let top = max(1, open.max() ?? 1)
+                    skin.baseColor.tint = UIColor(red: open[0] / top, green: open[1] / top, blue: open[2] / top, alpha: 1)
+                }
+                return skin
+            case "Hair":
+                let hair: SceneTint = look == .patient ? .grayHair : look == .helper ? .chestnut : .darkHair
+                return surface(mark == nil ? hair : .graphite, roughness: 0.55)
+            case "Shirt": return cloth(look == .patient ? .sage : look == .helper ? .blue : .teal)
+            case "Trousers": return cloth(look == .patient ? .slate : .graphite)
+            case "Shoes": return cloth(look == .helper ? .slate : .graphite)
+            case "Soles": return surface(.porcelain, roughness: 0.8)
+            default: return part
+            }
+        }
+    }
+}
+
 /// One renderer per visible example. The mesh library is needed only during construction.
 @MainActor final class SceneRenderer {
     private let camera = Entity()
@@ -563,10 +756,18 @@ extension VisualScene {
     private let layout: SceneLayout
     private let surface: SceneLayer
     private let joints: SceneLayer?
+    private var bodies: [SceneBody] = []
+    /// The time of the living details, and the updates that move it while the example is on screen.
+    private var clock: Float = 0
+    /// The current frame already has its pose, so playback does not solve each body two times.
+    private var posed = false
+    private var life: EventSubscription?
     private var shadows: [ModelEntity] = []
+    private var floor: ModelEntity?
     private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
     private var colors: [SceneTint?] = []
     private var darkMode: Bool?
+    private var contrast = false
     private var view: SceneViewpoint?
     private var ratio: Float = 0
     private var pose: SceneDrawing
@@ -574,8 +775,11 @@ extension VisualScene {
     private var alternate = false
     private var highlight: Bool?
 
-    init(_ scene: VisualScene) throws {
+    init(_ scene: VisualScene) async throws {
         self.scene = scene
+        let studio = try await SceneStudio.light()
+        model.components.set(ImageBasedLightComponent(source: .single(studio)))
+        model.components.set(ImageBasedLightReceiverComponent(imageBasedLight: model))
         layout = SceneLayout(scene)
         pose = scene.drawing(at: 0)
         var meshes = SceneMeshes()
@@ -589,6 +793,28 @@ extension VisualScene {
         if let joints {
             joints.root.isEnabled = false
             model.addChild(joints.root)
+        }
+        if !pose.people.isEmpty {
+            var sources: [ScenePerson.Look: Entity] = [:]
+            var meshes: [ScenePerson.Look: [Bool: MeshResource]] = [:]
+            for figure in pose.people {
+                let look = figure.person.look, bare = figure.person.bareChest
+                if sources[look] == nil { sources[look] = try await SceneBody.load(look) }
+                guard let source = sources[look] else { continue }
+                let mesh = try meshes[look]?[bare] ?? SceneBody.mesh(source, bareChest: bare)
+                meshes[look, default: [:]][bare] = mesh
+                bodies.append(try SceneBody(source, mesh: mesh))
+            }
+            for body in bodies { model.addChild(body.root) }
+        }
+        if let material = SceneStudio.floor() {
+            let box = layout.bounds
+            let node = ModelEntity(mesh: .generatePlane(width: 1, depth: 1), materials: [material])
+            node.components.set(DynamicLightShadowComponent(castsShadow: false))
+            node.scale = [box.extents.x * 1.4, 1, box.extents.z * 1.4]
+            node.position = [box.center.x, box.min.y - 0.004, box.center.z]
+            model.addChild(node)
+            floor = node
         }
         colors = Array(repeating: nil, count: max(surface.nodes.count, joints?.nodes.count ?? 0))
         if !pose.contacts.isEmpty, let material = SceneDrawing.Contact.material() {
@@ -604,35 +830,64 @@ extension VisualScene {
 
     func install(in content: inout RealityViewCameraContent) {
         content.camera = .virtual
-        let target = layout.bounds.center
+        for light in Self.lights(at: layout.bounds.center, size: simd_length(layout.bounds.extents),
+                                 side: scene.story?.mirror == true ? -1 : 1) { content.add(light) }
+        content.add(camera)
+        content.add(model)
+        guard scene.story != nil else { return }
+        life = content.subscribe(to: SceneEvents.Update.self) { [weak self] event in
+            MainActor.assumeIsolated { self?.live(Float(event.deltaTime)) }
+        }
+    }
+
+    /// The people move a little also in a pause. With Reduce Motion, each step is a still picture.
+    private func live(_ elapsed: Float) {
+        guard let story = scene.story, let progress else { return }
+        let still = UIAccessibility.isReduceMotionEnabled
+        guard !still || clock != 0 else { return }
+        clock = still ? 0 : clock + min(elapsed, 0.1)
+        defer { posed = false }
+        guard still || !posed else { return }
+        for (body, person) in zip(bodies, story.stage(at: progress, clock: still ? nil : clock).people) {
+            body.pose(SceneDrawing.Figure(person))
+        }
+    }
+
+    /// The side is -1 when a story shows the mirror image of the people. The light then stays on the same side of them.
+    static func lights(at target: V3, size: Float, side: Float) -> [Entity] {
         let key = DirectionalLight()
-        key.light.intensity = 2050
+        key.light.intensity = 1450
         key.light.color = UIColor(red: 1, green: 0.96, blue: 0.91, alpha: 1)
-        key.look(at: target, from: target + [-3.4, 6.2, 3.2], relativeTo: nil)
+        key.look(at: target, from: target + [-3.4 * side, 6.2, 3.2], relativeTo: nil)
         // One shadow map covers the whole motion, even when the camera moves.
-        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: simd_length(layout.bounds.extents)),
+        // A map wider than the scene has larger texels, so the edge of each shadow is soft.
+        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: size * 2.5),
                            depthBias: 1.5)
-        content.add(key)
         let rim = PointLight()
-        rim.position = target + [2.4, 2.1, -2.7]
+        rim.position = target + [2.4 * side, 2.1, -2.7]
         rim.light.color = UIColor(red: 0.76, green: 0.88, blue: 1, alpha: 1)
         rim.light.intensity = 1500
         rim.light.attenuationRadius = 9
-        content.add(rim)
-        content.add(camera)
-        content.add(model)
+        // The fill light makes each shadow weak. A hand in a shadow stays readable.
+        let fill = DirectionalLight()
+        fill.light.intensity = 900
+        fill.look(at: target, from: target + [2.2 * side, 3.4, 3], relativeTo: nil)
+        return [key, rim, fill]
     }
 
-    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool,
-                alternate: Bool, showsJoints: Bool) {
+    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, contrast: Bool, highlight: Bool,
+                alternate: Bool, showsJoints: Bool, clock: Float? = nil) {
         let diagram = showsJoints && joints != nil
         let switched = pose.showsJoints != diagram
-        let changed = darkMode != dark
+        let changed = darkMode != dark || self.contrast != contrast
         let moved = switched || progress != time || self.alternate != alternate
         let repaint = changed || self.highlight != highlight
         if changed {
             darkMode = dark
+            self.contrast = contrast
             materials.removeAll(keepingCapacity: true)
+            // The floor patch only adds depth, so Increase Contrast removes it.
+            floor?.components.set(OpacityComponent(opacity: contrast ? 0 : dark ? 0.45 : 0.13))
         }
         if moved || repaint {
             if moved {
@@ -652,12 +907,29 @@ extension VisualScene {
                     node.transform = Transform(scale: (part.size + 2 * layer.lifts[index]) / layer.baseSizes[index],
                                                rotation: part.rotation, translation: part.center)
                 }
-                let tint: SceneTint = highlight ? (moving ? .amber : dark ? .ink : .silver) : part.tint
+                let tint: SceneTint = highlight ? (moving ? .amber : .still) : part.tint
                 if switched || changed || colors[index] != tint {
-                    let surface = materials[tint] ?? tint.material(dark: dark)
+                    let surface = materials[tint] ?? tint.material(dark: dark, contrast: contrast)
                     materials[tint] = surface
                     node.model?.materials = [surface]
                     colors[index] = tint
+                }
+            }
+            // The same time of life in the new position, so that a pose does not jump back for one frame.
+            if let clock { self.clock = clock }
+            let alive = self.clock == 0 ? nil : scene.story?.stage(at: time, clock: self.clock).people.map { SceneDrawing.Figure($0) }
+            for (index, (body, figure)) in zip(bodies, pose.people).enumerated() {
+                if moved || progress == nil {
+                    body.pose(alive?[index] ?? figure)
+                    posed = true
+                }
+                if repaint {
+                    let mark: SceneTint? = highlight ? (layout.actingPeople.contains(index) ? .amber : .porcelain) : nil
+                    body.paint(figure.person, mark: mark) { tint in
+                        let surface = materials[tint] ?? tint.material(dark: dark, contrast: contrast)
+                        materials[tint] = surface
+                        return surface
+                    }
                 }
             }
             if switched {
@@ -667,7 +939,7 @@ extension VisualScene {
             self.highlight = highlight
             progress = time
         }
-        if self.view != view || ratio != aspect {
+        if self.view != view || ratio != aspect || (moved && pose.focus != nil) {
             self.view = view
             ratio = aspect
             frame(view, aspect: aspect)
@@ -687,7 +959,11 @@ extension VisualScene {
     }
 
     private func frame(_ view: SceneViewpoint, aspect: Float) {
-        let (target, halfSpan) = layout.framing(view, aspect: aspect)
+        let (target, halfSpan) = pose.focus.map { ($0.center, $0.half / min(1, max(0.1, aspect)) / view.zoom) }
+            ?? layout.framing(view, aspect: aspect)
+        var view = view
+        view.yaw += pose.focus?.turn ?? 0
+        view.elevation += pose.focus?.tilt ?? 0
         var lens = OrthographicCameraComponent()
         lens.scaleDirection = .vertical
         // RealityKit specifies the distance from the axis to the edge of the view.

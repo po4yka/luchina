@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "inhaler.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "asthma": {
       "title": "Asthma",
@@ -65,20 +65,24 @@
   "steps": [
     {
       "text": {
-        "en": "Help the person sit up straight and stay calm.",
-        "ru": "Помогите человеку сесть прямо и успокоиться."
+        "en": "Help the person sit up straight and stay calm. Call an ambulance now for severe breathlessness, difficulty speaking, blue, grey or very pale skin, worsening symptoms or no reliever inhaler. If unsure how to use the inhaler, ask the dispatcher now. Also call for sudden confusion or a child grunting or sucking in below the ribs. Call immediately for any child struggling to breathe, going floppy or responding poorly.",
+        "ru": "Помогите человеку сесть прямо и успокоиться. При удушье, затруднении речи, синей, серой или очень бледной коже, ухудшении или отсутствии ингалятора для снятия приступа сразу вызывайте скорую. Если не знаете, как использовать ингалятор, сразу спросите оператора. Также звоните при внезапной спутанности сознания или если ребёнок стонет при дыхании либо втягивает живот под рёбрами. Если ребёнок с трудом дышит, обмяк или слабо реагирует, сразу вызывайте скорую."
       },
       "support": [
         {
           "source": "asthma",
           "passage": "How to treat an asthma attack"
+        },
+        {
+          "source": "breath",
+          "passage": "Immediate action required"
         }
       ]
     },
     {
       "text": {
-        "en": "Help them use their own reliever inhaler (for some people, it is also their everyday inhaler), with a spacer if there is one. An inhaler that is only for prevention is not for an attack. Shake a blue inhaler between puffs.",
-        "ru": "Помогите воспользоваться его ингалятором для снятия приступа (у некоторых он же и ежедневный), со спейсером, если есть. Ингалятор только для профилактики для этого не подходит. Синий ингалятор встряхивайте между впрысками."
+        "en": "Follow the personal plan. If no plan or unsure of the limit, call emergency services now for instructions. Help them use their own reliever inhaler (for some people, it is also their everyday inhaler), with a spacer if there is one. An inhaler that is only for prevention is not for an attack. Shake a blue inhaler between puffs.",
+        "ru": "Следуйте личному плану. Если плана нет или неизвестен предел, сразу звоните в экстренную службу за указаниями. Помогите воспользоваться его ингалятором для снятия приступа (у некоторых он же и ежедневный), со спейсером, если есть. Ингалятор только для профилактики для этого не подходит. Синий ингалятор встряхивайте между впрысками."
       },
       "support": [
         {
@@ -129,12 +133,28 @@
           "source": "asthma",
           "passage": "Call 999 if: Information"
         }
+      ],
+      "timer": "again",
+      "timerAction": {
+        "en": "After initial inhaler treatment and calling. If no better and still waiting, follow the plan or dispatcher. The timer alone is not a reason to repeat.",
+        "ru": "После первого применения ингалятора по плану и вызова. Если не лучше и помощь в пути, следуйте плану или указаниям оператора. Сам таймер не повод повторять."
+      },
+      "links": [
+        {
+          "guide": "asthma-attack",
+          "version": 1,
+          "step": 6,
+          "label": {
+            "en": "Still waiting after {again} minutes",
+            "ru": "Помощи нет через {again} минут"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "If at any time the person does not respond and does not breathe normally, call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they do not respond but breathe normally, use the card “Unconscious but breathing”.",
-        "ru": "Если в любой момент человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит»."
+        "en": "No response? Call now and immediately check breathing. If uncertain, treat breathing as abnormal. Follow the dispatcher. If at any time the person does not respond and does not breathe normally, call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they do not respond but breathe normally, use the card “Unconscious but breathing”.",
+        "ru": "Нет реакции? Сразу звоните и немедленно проверьте дыхание. Если сомневаетесь, считайте дыхание ненормальным. Слушайте оператора. Если в любой момент человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -149,16 +169,15 @@
     },
     {
       "text": {
-        "en": "If the person is no better {again} minutes after the call and there is no ambulance yet, help them use the inhaler again in the same way, up to the same maximum dose.",
-        "ru": "Если через {again} минут после звонка не стало лучше, а скорой ещё нет, помогите снова использовать ингалятор так же, не больше той же наибольшей дозы."
+        "en": "After {again} minutes, if no better and the ambulance has not arrived, help repeat the reliever only as the plan or dispatcher directs. Do not exceed the same maximum. If unsure about timing, ask the dispatcher now.",
+        "ru": "Через {again} минут, если не лучше и скорая не приехала, помогите снова применить ингалятор только по плану или указанию оператора. Не превышайте прежний предел. Если время неясно, сразу спросите оператора."
       },
       "support": [
         {
           "source": "asthma",
           "passage": "Call 999 if"
         }
-      ],
-      "timer": "again"
+      ]
     },
     {
       "text": {

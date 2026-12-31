@@ -1,21 +1,21 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "rip-current",
   "version": 1,
   "urgency": "immediate",
   "medical": true,
   "symbol": "beach.umbrella.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "nwsripmain": {
-      "title": "Before You Go in the Water",
-      "publisher": "US National Weather Service",
-      "url": "https://www.weather.gov/safety/ripcurrent-surviving",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "US public domain"
+    "cheswater": {
+      "title": "What to do in a water emergency",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "coastbeach": {
       "title": "Beach safety",
@@ -23,8 +23,17 @@
       "url": "https://hmcoastguard.uk/on-the-beach",
       "region": "GB",
       "published": "2026-12-24",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwsripmain": {
+      "title": "Before You Go in the Water",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/ripcurrent-surviving",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -33,124 +42,206 @@
     "ru": "Отбойное течение"
   },
   "scope": {
-    "en": "For a strong current that carries you away from a beach on the sea or a large lake.",
-    "ru": "Для сильного течения, которое уносит от берега на море или большом озере."
+    "en": "For a current pulling you away from a sea or large lake beach.",
+    "ru": "Если течение уносит вас от пляжа на море или большом озере."
   },
   "terms": {
-    "en": "rip current sea ocean beach waves carried away from shore swimmer",
-    "ru": "отбойное обратное течение тягун море пляж волны уносит от берега уносит в море не могу доплыть"
+    "en": "rip current beach riptide surf waves pulled away from shore sea ocean",
+    "ru": "отбойное обратное разрывное течение тягун море пляж уносит от берега тянет в море волны"
   },
   "steps": [
     {
       "text": {
-        "en": "Stay calm. The current carries you away from the shore, but it does not pull you under. Do not swim against it: you will soon be exhausted.",
-        "ru": "Сохраняйте спокойствие. Течение уносит от берега, но не затягивает под воду. Не плывите против него: вы быстро выбьетесь из сил."
+        "en": "Do not swim against the current or straight back to the beach. If you cannot stand firmly and cannot swim clear, feel tired or are short of breath, float on your back. Control your breathing and shout for help.",
+        "ru": "Не плывите против течения или прямо к пляжу. Нет твёрдой опоры под ногами и не можете выплыть, устали или задыхаетесь — держитесь на спине. Выровняйте дыхание и зовите на помощь."
+      },
+      "speech": {
+        "en": "Do not swim against the current or straight back to the beach. If you cannot stand firmly and cannot swim clear, feel tired or are short of breath, float on your back. Control your breathing and shout for help.",
+        "ru": "Не плывите против течения или прямо к пляжу. Нет твёрдой опоры под ногами и не можете выплыть, устали или задыхаетесь — держитесь на спине. Выровняйте дыхание и зовите на помощь."
       },
       "support": [
         {
           "source": "nwsripmain",
-          "passage": "How to Survive a Rip Current:"
+          "passage": "How to Survive a Rip Current"
         },
         {
           "source": "coastbeach",
-          "passage": "Do not try to swim against a rip current"
+          "passage": "Rip currents"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Float to Live"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I can stand firmly",
+            "ru": "Твёрдо стою на дне"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "I cannot stand firmly but can breathe calmly and swim",
+            "ru": "Нет твёрдой опоры, дышу ровно и могу плыть"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "I cannot swim clear, feel tired or am short of breath",
+            "ru": "Не могу выплыть, устал или задыхаюсь"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Someone else is caught",
+            "ru": "Уносит другого человека"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "I am still on shore",
+            "ru": "Я ещё на берегу"
+          },
+          "step": 6
         }
       ]
     },
     {
       "text": {
-        "en": "If you can stand, wade to a safe place. Do not swim.",
-        "ru": "Если можете встать на дно, идите вброд в безопасное место. Не плывите."
+        "en": "If you can stand firmly, walk through the water to safety. Do not swim. If you lose your footing and cannot swim clear, float and call for help.",
+        "ru": "Если можете твёрдо стоять на дне, идите вброд в безопасное место. Не плывите. Если потеряли опору и не можете выплыть из течения, держитесь на воде и зовите на помощь."
+      },
+      "speech": {
+        "en": "If you can stand firmly, wade to safety. Do not swim. If you lose footing and cannot swim clear, float and shout.",
+        "ru": "Твёрдо стоите на дне — выходите вброд. Не плывите. Если потеряли опору и не можете выплыть, держитесь на воде и кричите."
       },
       "support": [
         {
           "source": "coastbeach",
-          "passage": "Stand up if you can, wade to safety"
+          "passage": "Rip currents"
+        },
+        {
+          "source": "nwsripmain",
+          "passage": "How to Survive a Rip Current"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Float to Live"
         }
-      ]
+      ],
+      "end": true
     },
     {
       "text": {
-        "en": "If you cannot stand, swim along the shore if you can, until the current does not pull you any more. Then swim to the shore at an angle away from the current.",
-        "ru": "Если встать не получается, по возможности плывите вдоль берега, пока течение не перестанет тянуть. Потом плывите к берегу наискосок, в сторону от течения."
+        "en": "If you cannot stand but can breathe calmly and swim, swim parallel to the shore until the pull stops. Then swim diagonally towards shore, away from the current. If you tire, stop trying to swim, float and signal for help.",
+        "ru": "Если встать нельзя, но дыхание ровное и есть силы, плывите вдоль берега, пока течение не перестанет тянуть. Потом плывите к берегу наискосок, в сторону от течения. Если устали, перестаньте плыть, держитесь на воде и зовите на помощь."
+      },
+      "speech": {
+        "en": "If you can swim and breathe calmly in deep water, swim along the shore until free. Then swim diagonally to shore, away from the current. If tired, float and signal.",
+        "ru": "Без твёрдой опоры при ровном дыхании и если есть силы плывите вдоль берега до выхода из течения. Затем к берегу наискосок, в сторону от течения. Устали — держитесь на воде и зовите на помощь."
       },
       "support": [
         {
           "source": "nwsripmain",
-          "passage": "How to Survive a Rip Current:"
+          "passage": "How to Survive a Rip Current"
         },
         {
           "source": "coastbeach",
-          "passage": "If possible, swim parallel to the shore"
+          "passage": "Rip currents"
         },
         {
           "source": "coastbeach",
-          "passage": "Stand up if you can, wade to safety - do not swim"
+          "passage": "Float to Live"
         }
-      ]
+      ],
+      "end": true
     },
     {
       "text": {
-        "en": "If you cannot reach the shore, relax and float with your head back and your ears in the water. Stretch out your arms and legs. Turn your face to the shore, raise a hand and shout for help.",
-        "ru": "Если доплыть до берега не можете, расслабьтесь и держитесь на воде, откинув голову так, чтобы уши были в воде. Раскиньте руки и ноги. Повернитесь лицом к берегу, поднимите руку и зовите на помощь."
+        "en": "If you cannot swim clear, float on your back. Tilt your head back, ears in the water. Spread your arms and legs. Move them gently as needed. When your breathing settles, face shore, shout and raise a hand if you can stay afloat.",
+        "ru": "Если не удаётся выплыть из течения, держитесь на спине. Откиньте голову, уши в воду. Раскиньте руки и ноги, при необходимости слегка двигайте ими. Когда дыхание успокоится, повернитесь лицом к берегу и зовите на помощь. Поднимите руку, если удерживаетесь на воде."
+      },
+      "speech": {
+        "en": "Float on your back. Ears in the water, arms and legs apart. Move gently. Control your breathing. Face shore and shout. Wave if you can stay afloat.",
+        "ru": "Держитесь на спине. Уши в воду, руки и ноги в стороны. Двигайтесь плавно. Выровняйте дыхание. Повернитесь к берегу и кричите. Помашите, если держитесь на воде."
       },
       "support": [
         {
           "source": "nwsripmain",
-          "passage": "How to Survive a Rip Current:"
+          "passage": "How to Survive a Rip Current"
         },
         {
           "source": "coastbeach",
-          "passage": "relax and float with your head back"
+          "passage": "Rip currents"
         },
         {
           "source": "coastbeach",
-          "passage": "Raise your hand and shout for help."
-        },
-        {
-          "source": "coastbeach",
-          "passage": "Extend your arms and legs, gently move them if needed"
+          "passage": "Float to Live"
         }
-      ]
+      ],
+      "end": true
     },
     {
       "text": {
-        "en": "If you see somebody in the current, tell the lifeguards or call the emergency number. Do not go in after the person. Use the card “Somebody is in trouble in water”.",
-        "ru": "Если течение уносит другого человека, позовите спасателей на пляже или звоните в экстренную службу. Не входите в воду за ним. Откройте карточку «Человек тонет»."
+        "en": "Stay out of the water. Alert lifeguards or call emergency services now. If within throwing range, throw a life ring, a ball or anything that floats. Shout to the person to float and not fight the current.",
+        "ru": "Оставайтесь на берегу. Сразу позовите спасателей или вызовите экстренную помощь. Если можете добросить, бросьте круг, мяч или другой плавучий предмет. Крикните человеку, чтобы он держался на воде и не боролся с течением."
+      },
+      "speech": {
+        "en": "Stay out of the water. Alert lifeguards or call emergency services now. If within throwing range, throw a life ring, a ball or anything that floats. Shout to the person to float and not fight the current.",
+        "ru": "Оставайтесь на берегу. Сразу позовите спасателей или вызовите экстренную помощь. Если можете добросить, бросьте круг, мяч или другой плавучий предмет. Крикните человеку, чтобы он держался на воде и не боролся с течением."
       },
       "support": [
         {
           "source": "coastbeach",
-          "passage": "If you see someone caught in a rip current"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Before you swim, look for a strip of flat, darker water with rough water around it. That can be a rip current. Where waves break, do not go out of your depth. Stay away from piers, breakwaters and rocks. Obey the signs and flags on the beach. Swim where there are lifeguards, and never swim alone.",
-        "ru": "Прежде чем зайти в воду, посмотрите, нет ли среди бурлящей воды ровной тёмной полосы. Это может быть отбойное течение. Где разбиваются волны, не заходите глубже, чем можете стоять. Держитесь подальше от пирсов, волнорезов и скал. Соблюдайте знаки и флаги на пляже. Купайтесь там, где есть спасатели, и никогда в одиночку."
-      },
-      "support": [
-        {
-          "source": "coastbeach",
-          "passage": "Rip currents are difficult to spot"
+          "passage": "Rip currents"
         },
         {
-          "source": "coastbeach",
-          "passage": "Keep away from rocks, piers and groynes."
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
         },
         {
           "source": "nwsripmain",
-          "passage": "If at all possible, only swim at beaches with lifeguards."
-        },
-        {
-          "source": "coastbeach",
-          "passage": "they can look like a channel of flat darker water surrounded by choppy, churning water"
-        },
-        {
-          "source": "coastbeach",
-          "passage": "Stay within your depth where waves are breaking"
+          "passage": "How to Survive a Rip Current"
         }
+      ],
+      "end": true,
+      "links": [
+        "person-in-water",
+        "submerged-person",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Rips are hard to see. A darker, smooth channel between breaking waves can be a rip. You can miss one even in calm-looking water. Swim with others at a lifeguarded beach. Follow local flags and signs. Avoid piers, rocks and breakwaters.",
+        "ru": "Течение сложно заметить. Тёмная гладкая полоса между разбивающимися волнами может указывать на него. Даже если вода кажется спокойной, течение можно пропустить. Купайтесь с другими людьми на пляже со спасателями. Соблюдайте местные знаки и флаги. Держитесь подальше от пирсов, скал и волнорезов."
+      },
+      "speech": {
+        "en": "A rip may look like a dark smooth strip among waves or be hard to see. Swim with others near lifeguards. Follow signs and flags. Avoid piers, rocks and breakwaters.",
+        "ru": "Течение может выглядеть как тёмная гладкая полоса среди волн. Его легко не заметить. Купайтесь с другими рядом со спасателями. Соблюдайте знаки и флаги. Избегайте пирсов, скал и волнорезов."
+      },
+      "support": [
+        {
+          "source": "coastbeach",
+          "passage": "Rip currents"
+        },
+        {
+          "source": "nwsripmain",
+          "passage": "How to Survive a Rip Current"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Beach flags"
+        }
+      ],
+      "end": true,
+      "links": [
+        "safe-swimming"
       ]
     }
   ]

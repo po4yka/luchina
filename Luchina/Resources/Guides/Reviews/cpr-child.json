@@ -1,5 +1,5 @@
 {
-  "content": "442d438b56597008",
+  "content": "a814fa43e639e259",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -794,13 +794,314 @@
           "resolution": "No change, the card already covers this. The step before names the signs and says that gasps are not normal breathing."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "20599fa63fcb5291",
+      "findings": [
+        {
+          "text": "Step 15: The 110 bpm compression rhythm remains available during rescue breathing alone. Remove it from this branch to prevent confusion with the breathing rate. RCUK specifies 100–120/min for compressions.",
+          "resolution": "Removed the rhythm from the breaths-only step."
+        },
+        {
+          "text": "Step 15: After returning from seeking help, the instruction to resume CPR for absent response and abnormal breathing overlooks persistent definite signs of life. Preserve the NHS rescue-breathing-only branch while those signs remain.",
+          "resolution": "Preserved breaths alone for clear signs of life on reassessment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "ea1b6f55c5235323",
+      "findings": [
+        {
+          "text": "Step 12: Warn that AED pads must not touch, as RCUK states contact can cause charge arcing.",
+          "resolution": "Added the pad separation rule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "106d01265f10a01c",
+      "findings": [
+        {
+          "text": "Step 2: Limit staying with the child to a working phone connection, since the conflicting no-signal instructions could prevent summoning help after one minute of CPR (RCUK PBLS).",
+          "resolution": "Specified a working connection when staying with the child."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f47b4e53bb3ad983",
+      "findings": [
+        {
+          "text": "Step 1: Move the emergency call before bleeding control to avoid delaying help, as RCUK requires calling immediately when the child does not respond.",
+          "resolution": "Added the immediate call at the response check."
+        },
+        {
+          "text": "Step 14: Require clear signs of life before stopping compressions, as RCUK specifies purposeful movement rather than any movement.",
+          "resolution": "Specified intentional movement or other clear signs of life."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "a3ee1c46ee3b9cdc",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a3ee1c46ee3b9cdc",
+      "findings": [
+        {
+          "text": "Step 4 (RU): panting is rendered as «прерывистое» (broken) breathing, so fast panting may be taken as normal and CPR delayed, although RCUK adult BLS says \"agonal gasping or panting, must be recognised as signs of cardiac arrest\".",
+          "resolution": "The Russian step now includes fast panting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "524d6e99d083a7de",
+      "findings": [
+        {
+          "text": "Step 3: Do not require full head extension in adolescents with suspected neck injury, as NHS says to tilt gradually only “until the airway is open”.",
+          "resolution": "The suspected injury branch now stops at the minimum tilt needed to open the airway."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "45e0415328642e3d",
+      "findings": [
+        {
+          "text": "Step 3: Avoid automatically turning a child with suspected spinal injury onto their back because RCUK requires checking the airway first and rolling only if needed to open it.",
+          "resolution": "Check the airway before rolling a child with possible spine injury. Roll only for airway care or CPR."
+        },
+        {
+          "text": "Step 4: Include instructions to maintain the airway and monitor normal breathing when the recovery card is unavailable, as RCUK requires continuous checks or checks at least every minute.",
+          "resolution": "Added airway and breathing monitoring to the normal breathing branch."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "45e0415328642e3d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a3f6aa92d1e48d52",
+      "findings": [
+        {
+          "text": "Step 4: Tell a lone rescuer without a connection to seek help for an unresponsive child breathing normally, as NHS says 'Send or go for help'.",
+          "resolution": "Added a route to summon help if the child breathes normally and there is no connection."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a3f6aa92d1e48d52",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0a4905c672fa271b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0a4905c672fa271b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "251a88579a157f21",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "251a88579a157f21",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b88fce3b1a50ac13",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b88fce3b1a50ac13",
+      "findings": [
+        {
+          "text": "Step 11: Tell rescuers to dry a wet chest before applying AED pads, as RCUK Drowning specifies “dry the chest quickly”.",
+          "resolution": "Dry the chest quickly before pad placement."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7bef60eafddcc477",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7bef60eafddcc477",
+      "findings": [
+        {
+          "text": "Step 4: Require unresponsiveness before starting CPR, as NHS step 3a directs rescuers to leave a responding child in place.",
+          "resolution": "Require both no response and abnormal, absent or uncertain breathing."
+        },
+        {
+          "text": "Step 7: Explicitly exclude gasps and irregular breaths from signs of life to prevent withholding compressions, as NHS step 6 specifies.",
+          "resolution": "Excluded gasps and irregular breathing alone from signs of life in both the compression and breath-only steps."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "39ed01a31846b42a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "39ed01a31846b42a",
+      "findings": [
+        {
+          "text": "Step 7: A separate signs-of-life check after the initial breaths can delay compressions, whereas RCUK PBLS says “Immediately proceed with chest compressions.”",
+          "resolution": "The step now explicitly rules out any pause to look for signs of life. Start compressions immediately unless clear signs are already apparent."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "66a4a5acf3eeb057",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "66a4a5acf3eeb057",
+      "findings": [
+        {
+          "text": "Step 3: Restrict turning and airway manoeuvres to unresponsive children, as NHS directs rescuers to leave responsive children in the position found unless in danger.",
+          "resolution": "Step 3 now explicitly applies only to an unresponsive child. Leave a responsive child in place if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3716555b258b2c4a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3716555b258b2c4a",
+      "findings": [
+        {
+          "text": "Step 7: Qualify the instruction to start compressions after five attempts with absence of clear signs of life, since NHS says “Continue rescue breathing until your child begins to breathe normally for themselves.”",
+          "resolution": "The compression paragraph starts with the no-clear-signs condition in both languages. The preceding paragraph and the direct link to step 15 give breaths alone while definite signs persist. Keep the immediate start without a second pause, per RCUK PBLS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a814fa43e639e259",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a814fa43e639e259",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "442d438b56597008"
-  }
+  "decision": null
 }

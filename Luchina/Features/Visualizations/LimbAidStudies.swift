@@ -130,13 +130,15 @@ private extension SceneDrawing {
                 box(cloth + [0.075 * side, 0, 0], [0.01, 0.036, 0.174], .sky, radius: 0.004)
             }
         }
-        let palm = center + V3(0.115 * (1 - press), (dressing ? 0.0735 : 0.0385) + 0.217 * (1 - press), 0)
+        // With a dressing, the palm rests on the skin beside the cloth and never on the wound.
+        let target = dressing ? V3(-0.069, 0.2615, 0) : center + [0, 0.0385, 0]
+        let palm = target + V3(0.115, 0.217, 0) * (1 - press)
         let wrist = palm + V3(0, 0, -0.049)
         let elbow = wrist + V3(0, 0.185, -0.321)
         fingers(wrist: wrist, forward: [0, 0, 1], palm: [0, -1, 0], side: 1, flex: 0.062)
         ball(wrist, [0.097, 0.081, 0.093], .skin)
         limb(elbow, wrist, width: 0.14, overlap: 0.039, profile: .forearm, tint: .skin)
         rod(elbow - [0, -0.045, 0.078], elbow, radius: 0.077, .teal)
-        contact([center.x, center.y, 0], width: 0.19, depth: 0.237, strength: press * 0.4)
+        contact([target.x, target.y - 0.0385, 0], width: 0.19, depth: 0.237, strength: press * 0.4)
     }
 }

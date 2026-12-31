@@ -1,0 +1,43 @@
+{
+  "content": "44e71f8a0747c3ee",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e2dfeb52b040db3b",
+      "findings": [
+        {
+          "text": "Step 1: The medicine-shortage pathway omits what to do if treatment is interrupted. Ask the veterinarian about missed medication and storage requirements, especially when refrigeration fails.",
+          "resolution": "Steps 1 and 3 request veterinary instructions immediately for interrupted treatment and prohibit sharing medication."
+        },
+        {
+          "text": "Step 2: The guide warns against contaminated water without identifying a safe replacement. Direct users to safe bottled water and applicable local water advisories.",
+          "resolution": "Step 2 identifies bottled drinking water as a replacement for unsafe water."
+        },
+        {
+          "text": "Step 3: Make the medication substitution restriction explicit. Do not share another animal's medicine or change treatment without veterinary direction.",
+          "resolution": "Steps 1 and 3 request veterinary instructions immediately for interrupted treatment and prohibit sharing medication."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "44e71f8a0747c3ee",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "44e71f8a0747c3ee",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

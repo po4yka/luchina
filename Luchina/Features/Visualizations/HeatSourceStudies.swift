@@ -6,8 +6,8 @@ private let heatFront = V3(0, 0, 1)
 private let heatRight = V3(1, 0, 0)
 private let heatAxle = simd_quatf(angle: .pi / 2, axis: heatFront)
 
-private extension SceneDrawing {
-    func heatMix(_ a: V3, _ b: V3, _ u: Float) -> V3 {
+extension SceneDrawing {
+    private func heatMix(_ a: V3, _ b: V3, _ u: Float) -> V3 {
         a + (b - a) * u
     }
 
@@ -24,7 +24,7 @@ private extension SceneDrawing {
         contact(p, width: 0.39, depth: 0.39)
     }
 
-    mutating func heatCall(_ p: V3, _ amount: Float) {
+    private mutating func heatCall(_ p: V3, _ amount: Float) {
         box(p + [0, 0.049, 0], [0.555, 0.098, 0.882], .ink, radius: 0.048)
         box(p + [0, 0.102, 0], [0.487, 0.023, 0.753], .sky, radius: 0.011)
         for i in 0 ..< 3 {
@@ -678,7 +678,7 @@ extension SceneDrawing {
             ball([x, y, -1.107], [0.455, 0.267, 0.382], .grayHair)
         }
         group(visible: !alternate) { d in
-            d.heatHall([1.356, 0, 0.135], scale: 1.098)
+            d.airCleaner([1.213, 0, 0.135], flow: phase(t, 0.51, 0.97))
         }
     }
 
@@ -716,7 +716,15 @@ extension SceneDrawing {
         let wall = 0.7445 * scale
         let front = 0.479 * scale
         let zone: Float = 0.964
-        box([0, 0.007, 0], [2 * (wall + zone), 0.014, 2 * (front + zone)], .sand, radius: 0.006)
+        // The nearest strip is noncombustible. Low plants remain farther out after the dead leaves go.
+        let border = zone * 0.15
+        box([0, 0.004, 0], [2 * (wall + zone), 0.008, 2 * (front + zone)], .sand)
+        box([0, 0.011, 0], [2 * (wall + border), 0.006, 2 * (front + border)], .silver)
+        for x: Float in [-1.126, -0.484, 0.38, 1.082] {
+            for offset: Float in [-0.076, 0, 0.076] {
+                ball([x + offset, 0.062, -0.852 + offset], [0.164, 0.142, 0.194], .sage)
+            }
+        }
         heatHouse([0, 0.014, 0], scale: scale)
         // One mark per metre from the exterior wall. The tap stays fixed above the clear area.
         for i in 0 ... 10 {
@@ -873,27 +881,27 @@ extension SceneDrawing {
             box(at(0.174 * s, 0.183, 0.069), [0.306, 0.252, 0.472], .leather, radius: 0.087, rotation: turn)
             box(at(0.174 * s, 0.046, 0.069), [0.322, 0.092, 0.503], .rubber, radius: 0.034, rotation: turn)
         }
-        let nozzle = V3(1.547, 1.383, -0.312)
-        rod([1.824, 1.564, -0.41], nozzle, radius: 0.081, .brass)
-        rod([1.824, 0.017, -0.412], [1.824, 1.564, -0.41], radius: 0.068, .blue)
-        for i in 0 ..< 8 {
-            let x = 0.121 + Float(i % 4) * 0.396
-            let z: Float = i < 4 ? -0.168 : 0.261
-            let h = 0.185 + Float(i % 3) * 0.093
-            box([x, h / 2, z], [0.359, h, 0.401], .grayHair, radius: 0.044)
-            let target = V3(x, h, z)
-            let wet = phase(t, 0.473 + Float(i) * 0.041, 0.64 + Float(i) * 0.041)
-            group(visible: wet > 0 && wet < 1) { d in
-                d.ball(d.heatMix(nozzle, target, wet) + heatUp * (0.323 * sin(.pi * wet)), V3(repeating: 0.11), .water)
+        box(at(0, 2.083, 0.184), [0.442, 0.134, 0.112], .glass, radius: 0.043, rotation: turn)
+        box(at(0, 2.148, 0.183), [0.468, 0.035, 0.13], .slate, radius: 0.016, rotation: turn)
+
+        // A damp cloth crosses a thin deposit on an intact surface. No spray, rubble or airborne ash.
+        box([0.867, 0.195, 0], [2.026, 0.39, 1.18], .porcelain, radius: 0.044)
+        let wipe = phase(t, 0.44, 0.965)
+        let edge = 0.052 + 1.627 * wipe
+        let cloth = V3(edge, 0.436, 0)
+        box(cloth, [0.319, 0.076, 0.879], .blue, radius: 0.033)
+        box(cloth + [0, 0.041, 0], [0.303, 0.039, 0.818], .sky, radius: 0.019)
+        for side: Float in [-1, 1] {
+            box(cloth + [0, 0.062, side * 0.35], [0.256, 0.011, 0.038], .teal)
+        }
+        for column in 0 ..< 8 {
+            for row in -1 ... 1 {
+                let x = 0.27 + Float(column) * 0.182 + 0.028 * Float(row)
+                let z = 0.242 * Float(row) + (column.isMultiple(of: 2) ? 0.038 : -0.039)
+                group(visible: x > edge) { d in
+                    d.ball([x, 0.394, z], [0.159, 0.008, 0.211], .grayHair)
+                }
             }
-            group(visible: wet == 1) { d in
-                d.ball(target, [0.346, 0.043, 0.314], .water)
-            }
-            let disperse = phase(t, 0.64 + Float(i) * 0.041, 0.71 + Float(i) * 0.041)
-            let remaining: Float = i.isMultiple(of: 3) ? 0.36 : 0.02
-            let extent = 1 - (1 - remaining) * disperse
-            ball(target + V3(-0.042, 0.314 + Float(i % 3) * 0.164 + 0.136 * disperse, 0.046),
-                 V3(0.35, 0.281, 0.329) * extent, .silver)
         }
     }
 }

@@ -4,7 +4,7 @@ import simd
 private let surfaceUp = V3(0, 1, 0)
 private let acrossStream = V3(0, 0, 1)
 
-private extension SceneDrawing {
+extension SceneDrawing {
     /// In the river sections the bed is at zero, the banks run along X,
     /// and the current travels towards positive X. A clear section exposes the feet.
     mutating func channel(_ t: Float, level: Float = 0.56, width: Float = 3.7, depth: Float = 2.75,
@@ -40,7 +40,9 @@ private extension SceneDrawing {
             }
         }
     }
+}
 
+private extension SceneDrawing {
     mutating func currentStick(_ p: V3, _ angle: Float) {
         let q = simd_quatf(angle: angle, axis: surfaceUp)
         let tip = p + q.act([0.232, 0.009, 0])
@@ -199,7 +201,10 @@ extension SceneDrawing {
         riverTorso(model, gaze: 0.248)
         let lift = 0.168 * (1 - plant) + 0.145 * sin(.pi * move)
         let tip = V3(-1.228, lift, 0.326 + 0.255 * plant + 0.221 * move)
-        let axis = simd_normalize(V3(0.838, 1, -0.151))
+        // The tip is ahead (+Z) and upstream (−X). Equal vertical and
+        // horizontal spans give a 45° incline without overstretching the arms.
+        let upstream = simd_normalize(V3(-1, 0, 0.285))
+        let axis = simd_normalize(surfaceUp - upstream)
         rod(tip, tip + axis * 2.689, radius: 0.024, .wood)
         rod(tip, tip + axis * 0.133, radius: 0.027, .rubber)
         contact([tip.x, 0, tip.z], width: 0.16, depth: 0.197, strength: max(0.02, 0.62 - lift * 5))
@@ -251,7 +256,7 @@ extension SceneDrawing {
         riverTorso(body, gaze: 0.094)
         for side: Float in [-1, 1] {
             let beat = sin(t * 4.2 * .pi) * side
-            riverKick(body, side, beat: alternate ? 0.32 * beat * side : beat * side)
+            riverKick(body, side, beat: alternate ? 0.32 * beat * side : beat * side, feetUp: true)
             let stroke = body.at(side * (0.753 + 0.121 * beat), 0.266 + 0.257 * beat, -0.065)
             let buckle = body.at(side * (0.17 + 0.13 * release), 0.105 - 0.126 * release, 0.301)
             let hand = stroke + (buckle - stroke) * (alternate ? phase(t, 0.158, 0.262) : 0)
@@ -463,6 +468,15 @@ extension SceneDrawing {
 
     mutating func ripBreakers(_ t: Float, alternate: Bool) {
         breakerField(t, dark: !alternate)
+        // A gap in the breakers is a possible clue. Offshore drift continues
+        // even where white water hides the strip.
+        for row in 0 ... 3 {
+            let z = -1.901 + Float(row) * 0.683 + t * 0.574
+            group(visible: alternate) { d in
+                d.ball([0, 0.008, z], [0.94, 0.115, 0.162], .sky)
+                d.ball([0, 0.035, z + 0.044], [0.851, 0.094, 0.097], .porcelain)
+            }
+        }
         watchStand()
         shorePier(1.471)
         for n in 0 ... 5 {

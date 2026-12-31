@@ -1,5 +1,5 @@
 {
-  "content": "da7311e230cce281",
+  "content": "ff3426fb5c808879",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,7 +18,7 @@
         },
         {
           "text": "Step 1, both, 1 medium: The card gives no duration for the first shock.",
-          "resolution": "No change. Step 1 gives no duration on purpose. The Met Office says about 90 seconds and the US National Weather Service says 2 to 3 minutes or more. A number can make a person swim while still gasping; step 4 ties swimming to calm breathing instead."
+          "resolution": "Use return of breathing control as the decision point, as RNLI advises. This avoids a fixed countdown that could encourage swimming before the person is ready."
         },
         {
           "text": "Step 1, both, 1 medium, 1 low: Disorientation and heart effects are not listed.",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 5, both, 1 high, 1 medium: The sources do not show that the knees-to-chest position is only for a life jacket, or give the alternative without one.",
-          "resolution": "Corrected. Step 5 now gives the knees-to-chin position only with a life jacket and gives the alternative without one: float on the back or hold something that floats. The National Weather Service page does not state the life jacket condition; it is our cautious limit, because curling up without buoyancy can put the head under water."
+          "resolution": "The US Coast Guard describes the heat-saving position with a life jacket. The guide now requires the head to stay above water and gives the RNLI and London Fire Brigade flotation options otherwise."
         },
         {
           "text": "Step 5, en, 1 medium: The English does not say to press the arms to the body, the Russian does.",
@@ -66,7 +66,7 @@
         },
         {
           "text": "Step 6, both, 1 low: Hot drink and brisk walk are omitted.",
-          "resolution": "No change. A brisk walk is left out on purpose: step 6 says to warm up slowly and that the body can continue to cool, and exertion works against this. The warm drink is in the card 'Hypothermia' that step 6 names, with the condition that the person is fully awake and can swallow safely."
+          "resolution": "NWS care after cold immersion prioritises the emergency call, shelter and gradual warming. It does not require exercise or a drink. The hypothermia guide restricts drinks to fully alert people."
         },
         {
           "text": "Step 7, both, 8 medium, 4 low: Many preparation measures are missing.",
@@ -208,6 +208,109 @@
           "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "33c91e3593cb7471",
+      "findings": [
+        {
+          "text": "Step 6: The supplied NWS extract supports rapid shelter and continued cooling after removal, but does not establish the universal emergency-call instruction, the specified rewarming sequence or the prohibition on entering warm water. These treatment instructions remain unverified.",
+          "resolution": "Checked NWS Take Action, numbered treatment instructions 1 to 7. They cover the call, shelter, drying, gradual warming and avoiding warm water. The call now applies when treatment is needed after immersion."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0f6edbf7bd9f4a00",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ac1aa15ca6be461f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ac1aa15ca6be461f",
+      "findings": [
+        {
+          "text": "Step 2, source metadata: The publication date of source 'armycold' conflicts with the supplied evidence. The card gives 2011-07-22. Evidence: the US Army extract shows 'By US Army Corps of Engineers February 3, 2011'.",
+          "resolution": "Corrected the publication date to 3 February 2011, the date in the US Army article byline."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6508899a70c9d6f7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "6508899a70c9d6f7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7ca847d83655717",
+      "findings": [
+        {
+          "text": "Step 2, EN/RU text and speech: The supplied Coastguard and Cheshire passages do not contain the detailed Float to Live technique cited here. The Met Office supports extending the limbs, but the supplied passages do not establish immersing the ears or gently moving the hands and feet.",
+          "resolution": "HM Coastguard, Float to Live, explicitly includes ears under water and gentle movements of extended limbs. Cheshire, Float to Live, specifies hand and foot movements."
+        },
+        {
+          "text": "Step 6, EN/RU text and speech: The claim that body cooling can continue after leaving the water is not present in the supplied NWS or RCUK passages. The cited NWS section on understanding cold-water danger is absent from the supplied extract.",
+          "resolution": "Step 6 now focuses on actions after leaving the water. NWS, Take Action, covers slow warming and insulation. Removed the additional explanation about cooling."
+        },
+        {
+          "text": "Step 7, EN/RU text and speech: The preparation branch omits checking the weather and water temperature before departure and considering staying out if the water is too cold. Both NWS and the Met Office identify checking conditions as a pre-trip safety decision.",
+          "resolution": "Step 7 now includes the weather, water temperature and option to postpone per NWS, Know Before You Go."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f7ca847d83655717",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ff3426fb5c808879",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ff3426fb5c808879",
+      "findings": []
     }
   ],
   "decision": null

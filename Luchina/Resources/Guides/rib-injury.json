@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "rib-injury",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "broken-or-bruised-ribs": {
       "title": "Broken or bruised ribs",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/broken-or-bruised-ribs/",
       "region": "GB",
       "published": "2024-01-10",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "chest": {
@@ -23,7 +23,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -32,8 +32,17 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shock": {
+      "title": "Shock",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
   "values": {},
@@ -52,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call an ambulance after a serious accident or for difficulty breathing, increasing chest pain, belly or shoulder pain or coughing up blood. Also call for an open or sucking wound, severe pain, chest deformity, uneven chest movement, racing heart or pale, blue or grey skin. Leave an open wound uncovered.",
-        "ru": "При серьёзной аварии, затруднении дыхания, усилении боли в груди, боли в животе или плече или кашле с кровью сразу вызывайте скорую. Также вызывайте скорую при открытой ране или всасывании воздуха, сильной боли, деформации, неравномерном движении груди, частом сердцебиении, бледной, синей или серой коже. Открытую рану груди не закрывайте."
+        "en": "Make sure it is safe. No response and no normal breathing? Call an ambulance and start CPR. Also call for trouble breathing, coughing blood, chest pain that gets worse, any belly or shoulder pain, an open or sucking wound, severe pain, large bruises, a misshapen or unevenly moving chest, a racing heart, flushed, pale, blue or grey skin, no response or a weak one, shock, a serious accident or injury. Leave chest openings uncovered; press only on bleeding points.",
+        "ru": "Убедитесь в безопасности. Нет реакции и нормального дыхания — вызовите скорую и начните СЛР. Скорая нужна и если трудно дышать, кашель с кровью, боль в груди усиливается, болит живот или плечо, рана открыта или всасывает воздух, боль сильная или синяки большие, грудь деформирована или движется неравномерно, сердце частит, кожа красная, бледная, синяя или серая, реакции нет или она слабая. При шоке, тяжёлой аварии или серьёзной травме — тоже. Раны груди не закрывайте, давите только на кровоточащие места."
       },
       "support": [
         {
@@ -71,25 +80,45 @@
         {
           "source": "chest",
           "passage": "Emergency signs"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "shock",
+          "passage": "Giving care"
         }
       ]
     },
     {
       "text": {
-        "en": "For a minor closed injury, breathe normally and cough when needed. Hold a pillow against the ribs when coughing. Take slow deep breaths regularly.",
-        "ru": "При лёгкой закрытой травме дышите как обычно и кашляйте, когда нужно. При кашле прижимайте подушку к рёбрам. Регулярно делайте медленные глубокие вдохи."
+        "en": "Watch response and breathing. Only if breathing is normal, turn onto the side when needed to keep the airway open, head, neck and body aligned. If the head, neck or back may be hurt, move only for danger, airway, CPR or bleeding. If not, an alert person in shock lies on their back, or as is more comfortable or easier to breathe. Protect from heat and cold. If shock is possible, give nothing by mouth.",
+        "ru": "Следите за реакцией и дыханием. При нормальном дыхании поверните на бок, если иначе дыхательные пути не останутся открытыми; голова, шея и тело на одной линии. Если возможна травма головы, шеи или спины, перемещайте только ради безопасности, дыхательных путей, СЛР или остановки крови. Без такой травмы при шоке уложите человека в ясном сознании на спину или так, как ему удобнее или легче дышать. Берегите от жары и холода. При возможном шоке не поите и не кормите."
       },
       "support": [
         {
           "source": "broken-or-bruised-ribs",
           "passage": "How to treat broken or bruised ribs yourself"
+        },
+        {
+          "source": "chest",
+          "passage": "General care"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "shock",
+          "passage": "Protect the airway"
         }
       ]
     },
     {
       "text": {
-        "en": "Use a cold pack wrapped in cloth. Avoid heavy lifting and prolonged bed rest. Seek urgent advice for fever, chills, yellow or green mucus or pain that does not improve.",
-        "ru": "Прикладывайте холод через ткань. Не поднимайте тяжести и не лежите подолгу без движения. При жаре, ознобе, жёлтой или зелёной мокроте или сохраняющейся боли срочно обратитесь к врачу."
+        "en": "For a minor closed rib injury only: breathe normally, cough when needed and hold a pillow to the ribs. Take slow deep breaths regularly. Use cold wrapped in cloth. Avoid heavy lifting and long bed rest. Seek urgent advice for a very high temperature, feeling hot, cold or shivery, yellow or green mucus, or pain not better within a few weeks.",
+        "ru": "Только при лёгкой закрытой травме. Дышите обычно, кашляйте, когда нужно, прижимая к рёбрам подушку. Регулярно делайте медленные глубокие вдохи. Прикладывайте холод через ткань. Не поднимайте тяжести и не лежите подолгу. Срочно к врачу, если температура очень высокая, бросает в жар или в холод, знобит, мокрота жёлтая или зелёная или боль не стихает за несколько недель."
       },
       "support": [
         {

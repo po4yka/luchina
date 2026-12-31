@@ -128,6 +128,7 @@ struct Household: Codable, Equatable {
     var otherCash: [String: Stock]?
     var medicines: [Medicine] = []
     var inventory = Inventory()
+    var outagePlan: StoredPowerPlan?
 
     var devices: [Device]
     var thisDevice: UUID
@@ -180,7 +181,7 @@ struct Household: Codable, Equatable {
     var valid: Bool {
         guard (1 ... 99).contains(people), pets.count <= 99, familyValid,
               medicines.allSatisfy(\.valid), Set(medicines.map(\.id)).count == medicines.count,
-              inventory.valid, documentsValid, recoveryValid, exchange?.relay?.valid != false,
+              outagePlan?.valid != false, inventory.valid, documentsValid, recoveryValid, exchange?.relay?.valid != false,
               Set(points.map(\.id)).count == points.count, Set(history.map(\.id)).count == history.count,
               points.allSatisfy({ (-90 ... 90).contains($0.latitude ?? 0) && (-180 ... 180).contains($0.longitude ?? 0) }),
               inventory.individual.keys.allSatisfy({ stocks[$0] != nil }) else { return false }

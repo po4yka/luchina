@@ -81,6 +81,9 @@ final class Translator {
         if !Task.isCancelled, check == checks { pair = found }
     }
 
+    /// Does not change the screen. A conversation also needs the direction back.
+    func isReady(_ source: String, _ target: String) async -> Bool { await system.status(source, target) == .ready }
+
     func clear() {
         number += 1
         output = .none
@@ -109,7 +112,8 @@ final class Translator {
     }
 
     func translate(_ text: String, from source: String, to target: String, app: AppLocale) async {
-        let text = String(text.trimmed.prefix(Self.limit))
+        let full = text.trimmed
+        let text = String(full.prefix(Self.limit))
         clear()
         guard !text.isEmpty, pair == .ready else { return }
         let number = number
@@ -117,7 +121,7 @@ final class Translator {
         // The words for urgent subjects exist only in the languages of the interface.
         let languages = [AppLanguage(rawValue: source), app.language].compactMap(\.self)
         let isUrgent = await Task.detached(priority: .userInitiated) {
-            languages.contains { SubjectCheck(AppLocale(language: $0, region: app.region)).namesDanger(text) }
+            languages.contains { SubjectCheck(AppLocale(language: $0, region: app.region)).namesDanger(full) }
         }.value
         guard number == self.number else { return }
         guard !isUrgent else { output = .urgent; return }
@@ -137,6 +141,7 @@ struct TranslationView: View {
     @State private var speaker = PhraseSpeaker()
     @State private var languages: [String] = []
     @State private var text = ""
+    @State private var canAnswer = false
     @State private var work: Task<Void, Never>?
     @FocusState private var isEditing: Bool
 
@@ -162,7 +167,17 @@ struct TranslationView: View {
             .pickerStyle(.navigationLink)
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
-            case .ready: field
+            case .ready:
+                field
+                if canAnswer, SpeechModels.hasRows(for: source, in: .shared), SpeechModels.hasRows(for: target, in: .shared) {
+                    Section {
+                        NavigationLink { ConversationView(mine: source, theirs: target) } label: {
+                            DetailLabel(title: app.text("Talk with another person", table: "Translation"),
+                                        detail: app.text("Each person speaks. The iPhone translates and reads aloud.", table: "Translation"), symbol: "person.2.wave.2")
+                        }
+                        .accessibilityIdentifier("translation.conversation")
+                    }
+                }
             case .needsDownload: languageDownload
             case .unsupported: unsupported
             }
@@ -182,7 +197,12 @@ struct TranslationView: View {
             languages = Set(system + Phrasebook.bundled.available + AppLanguage.allCases.map(\.rawValue)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
         }
         .speechInput(speech, language: source)
-        .task(id: source + " " + target) { await translator.check(source, target) }
+        .task(id: source + " " + target) {
+            canAnswer = false
+            await translator.check(source, target)
+            let isReady = await translator.isReady(target, source)
+            if !Task.isCancelled { canAnswer = isReady }
+        }
         .onChange(of: text) { translator.clear() }
         // The urgent guides cover this screen.
         .onChange(of: session?.urgent) { if $1 == true { translator.stop() } }
@@ -256,12 +276,7 @@ struct TranslationView: View {
         case .none: EmptyView()
         case .working: ProgressView().frame(maxWidth: .infinity)
         case .urgent:
-            Section {
-                DetailLabel(title: app.text("The app does not translate urgent texts", table: "Translation"),
-                            detail: app.text("An error can be dangerous. Call for help.", table: "Translation"), symbol: "exclamationmark.octagon.fill", color: .red)
-                    .accessibilityIdentifier("translation.urgent")
-                EmergencyCall()
-            }
+            Section { UrgentTextRows() }
         case let .done(result): TranslatedText(speaker: speaker, isRecording: speech.state != .idle, text: result, language: target)
         case .failed:
             Text(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation")).accessibilityIdentifier("translation.failed")
@@ -278,8 +293,19 @@ struct TranslationView: View {
     }
 }
 
+struct UrgentTextRows: View {
+    @Environment(\.appLocale) private var app
+
+    var body: some View {
+        DetailLabel(title: app.text("The app does not translate urgent texts", table: "Translation"),
+                    detail: app.text("An error can be dangerous. Call for help.", table: "Translation"), symbol: "exclamationmark.octagon.fill", color: .red)
+            .accessibilityIdentifier("translation.urgent")
+        EmergencyCall()
+    }
+}
+
 /// Another person reads this text, so it is large.
-private struct TranslatedText: View {
+struct TranslatedText: View {
     @Environment(\.appLocale) private var app
     @ScaledMetric(relativeTo: .largeTitle) private var size = 40.0
     @State private var voice: AVSpeechSynthesisVoice?

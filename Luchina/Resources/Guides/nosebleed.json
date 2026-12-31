@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "nosebleed",
-  "version": 2,
+  "version": 4,
   "urgency": "soon",
   "medical": true,
   "symbol": "nose.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nhsnose": {
       "title": "Nosebleed",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/nosebleed/",
       "region": "GB",
       "published": "2023-12-05",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
@@ -59,8 +59,8 @@
   "steps": [
     {
       "text": {
-        "en": "Sit down and lean forward. Hold your head forward, not back, and keep your mouth open. Seek emergency care now after a head injury or for heavy bleeding, weakness, dizziness, trouble breathing or vomiting from swallowed blood.",
-        "ru": "Сядьте и наклонитесь вперёд. Голову держите наклонённой вперёд, не запрокидывайте. Рот держите открытым. После удара головой, при обильной крови, слабости, головокружении, затруднённом дыхании или рвоте из-за проглоченной крови срочно обратитесь за экстренной помощью."
+        "en": "Sit down and lean forward. Hold your head forward, not back, and keep your mouth open. Seek emergency care now after a head injury or for heavy bleeding, weakness, dizziness, trouble breathing or vomiting from swallowed blood. Do not drive yourself.",
+        "ru": "Сядьте и наклонитесь вперёд. Голову держите наклонённой вперёд, не запрокидывайте. Рот держите открытым. После травмы головы, при сильном кровотечении, слабости, головокружении, затруднённом дыхании или рвоте из-за проглоченной крови срочно обратитесь за экстренной помощью. Не садитесь за руль."
       },
       "support": [
         {
@@ -75,8 +75,8 @@
     },
     {
       "text": {
-        "en": "Pinch the soft part just above the nostrils continuously for {hold} to {hold-end} minutes. Breathe through your mouth. The timer marks the lower limit. If still bleeding beyond this interval, seek emergency care. Do not drive yourself.",
-        "ru": "Непрерывно сжимайте мягкую часть носа чуть выше ноздрей {hold}–{hold-end} минут. Дышите ртом. Таймер отсчитывает минимальное время. Если после этого кровь всё ещё идёт, срочно обратитесь за экстренной помощью. Не садитесь за руль."
+        "en": "Pinch the soft part of the nose just above the nostrils for {hold} to {hold-end} minutes without a break. Breathe through your mouth. Count from the time when the bleeding began. If blood still comes {hold} to {hold-end} minutes after that, get emergency care. If the bleeding began earlier, do not wait for the silent timer. Do not drive.",
+        "ru": "Зажмите мягкую часть носа сразу над ноздрями на {hold}–{hold-end} минут и не отпускайте. Дышите ртом. Считайте время с начала кровотечения. Если через {hold}–{hold-end} минут от начала кровь всё ещё идёт, обратитесь за экстренной помощью. Если кровь пошла раньше, не ждите беззвучного таймера. Не садитесь за руль."
       },
       "support": [
         {
@@ -88,12 +88,16 @@
           "passage": "Immediate action"
         }
       ],
-      "timer": "hold"
+      "timer": "hold",
+      "timerEnd": {
+        "en": "Still bleeding? Seek emergency care. Count from onset.",
+        "ru": "Кровь всё ещё идёт? Обратитесь за экстренной помощью. Считайте время с начала кровотечения."
+      }
     },
     {
       "text": {
-        "en": "Go to a hospital emergency department if there seems to be too much blood, the person feels weak or dizzy or finds it hard to breathe, swallows so much blood that it causes vomiting, or if the bleeding started after a blow to the head. Do the same if the bleeding lasts longer than {hold} to {hold-end} minutes. The person must not drive: somebody else can drive, or call an ambulance. Take the person's medicines with you.",
-        "ru": "Отправляйтесь в приёмное отделение больницы, если кажется, что крови слишком много, человек чувствует слабость, у него кружится голова или ему трудно дышать, он глотает столько крови, что его рвёт, или кровь пошла после удара по голове. Сделайте то же, если кровь идёт дольше {hold}–{hold-end} минут. Самому пострадавшему нельзя садиться за руль: пусть его отвезут, или вызовите скорую. Возьмите с собой его лекарства."
+        "en": "Go to an emergency department if there is a lot of blood, the person feels weak or dizzy or has trouble breathing, vomits because of swallowed blood, or the bleeding started after a blow to the head. Go also if it lasts longer than {hold} to {hold-end} minutes. The person must not drive: somebody else can drive, or call an ambulance. Take the person's medicines with you.",
+        "ru": "Поезжайте в приёмное отделение, если крови много, человек чувствует слабость, у него кружится голова, ему трудно дышать, его рвёт из-за проглоченной крови или кровь пошла после удара по голове. Сделайте то же, если кровь идёт дольше {hold}–{hold-end} минут. Пострадавшему нельзя садиться за руль: пусть его отвезут, или вызовите скорую. Возьмите с собой его лекарства."
       },
       "support": [
         {
@@ -109,7 +113,7 @@
     {
       "text": {
         "en": "For {care} hours after the blood stops, do not blow or pick your nose and do not remove the scabs. Do not drink alcohol or hot drinks. Do not lift heavy things or do hard exercise. Do not lie flat. Then the bleeding is less likely to start again.",
-        "ru": "Когда кровь остановится, {care} часа не сморкайтесь, не ковыряйте в носу и не сдирайте корочки. Не пейте алкоголь и горячие напитки. Не поднимайте тяжёлое, избегайте больших нагрузок и не ложитесь плашмя. Так меньше риск, что кровь пойдёт снова."
+        "ru": "Когда кровь остановится, {care} часа не сморкайтесь, не ковыряйте в носу и не сдирайте корочки. Не пейте алкоголь и горячие напитки. Не поднимайте тяжёлое и избегайте больших нагрузок. Если ложитесь, приподнимите голову подушками. Так меньше риск, что кровь пойдёт снова."
       },
       "support": [
         {
@@ -120,8 +124,8 @@
     },
     {
       "text": {
-        "en": "See a doctor if the child is under {child} years, if nosebleeds come often, if the person takes medicine against blood clots or has a clotting disorder, or if there are signs such as a fast heartbeat, short breath or unusually pale skin.",
-        "ru": "Обратитесь к врачу в любом из этих случаев: ребёнку меньше {child} лет; кровь из носа идёт часто; человек принимает лекарства против тромбов; у него нарушена свёртываемость крови; у него есть такие признаки, как учащённое сердцебиение, одышка или необычно бледная кожа."
+        "en": "When there is no bleeding, see a doctor if the child is under {child} years, nosebleeds come often, or the person takes medicine against blood clots or has a clotting disorder. Do the same for signs of anaemia: a fast heartbeat, shortness of breath or unusually pale skin. If breathing is difficult during a nosebleed, get emergency care now.",
+        "ru": "Когда кровь не идёт, обратитесь к врачу, если ребёнку меньше {child} лет, кровь из носа идёт часто, человек принимает лекарства против тромбов или у него нарушена свёртываемость крови. Сделайте то же при признаках анемии: сердце бьётся часто, появилась одышка или кожа необычно бледная. Если трудно дышать во время кровотечения, нужна экстренная помощь."
       },
       "support": [
         {

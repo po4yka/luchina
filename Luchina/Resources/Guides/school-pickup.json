@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "id": "school-pickup",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "reunite": {
+      "title": "Reunification with Children After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/reunification.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "school": {
+      "title": "Before, During, and After an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/index.html",
+      "region": "US",
+      "published": "2025-12-24",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Plan who can collect a child",
+    "ru": "Кто сможет забрать ребёнка из школы"
+  },
+  "scope": {
+    "en": "Plan ahead with school or day care. During an emergency see “Collect a child from school or day care”.",
+    "ru": "План для школы или детского сада. Во время ЧС см. «Ребёнок в школе или детском саду»."
+  },
+  "terms": {
+    "en": "school evacuation pickup reunification teacher daycare",
+    "ru": "школа садик эвакуация забрать ребёнка учитель встреча"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Ask how staff will tell you when and where to collect your child. Wait until the emergency ends or staff say pickup is safe. Follow school instructions and take only a safe route. Children may have moved.",
+        "ru": "Узнайте, как сотрудники сообщат, когда и где забрать ребёнка. Дождитесь окончания ЧС или подтверждения, что забирать детей безопасно. Следуйте указаниям школы и выбирайте безопасный путь. Детей могут перевезти в другое место."
+      },
+      "support": [
+        {
+          "source": "school",
+          "passage": "If your children are at school"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Confirm the pickup location and procedure with staff. Use the school’s designated meeting place and follow its instructions.",
+        "ru": "Уточните у сотрудников, где и как забрать ребёнка. Идите в назначенное школой место встречи и следуйте её указаниям."
+      },
+      "support": [
+        {
+          "source": "school",
+          "passage": "Contact your child’s school"
+        },
+        {
+          "source": "reunite",
+          "passage": "Reunification plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree in advance who can collect the child if you cannot. Keep authorized contacts current. Write down the backup location and numbers in case phones fail. Confirm with staff that your backup adult can collect the child. Check that staff have your emergency contacts. Report changes of phone number or address promptly.",
+        "ru": "Заранее договоритесь, кто может забрать ребёнка вместо вас. Обновляйте список доверенных лиц. Запишите запасное место встречи и номера на бумаге на случай отказа связи. Подтвердите у сотрудников, что доверенному взрослому разрешат забрать ребёнка. Проверьте, есть ли у сотрудников ваши контакты для экстренной связи. Сразу сообщайте об изменении номера телефона или адреса."
+      },
+      "support": [
+        {
+          "source": "school",
+          "passage": "Emergency contacts"
+        },
+        {
+          "source": "reunite",
+          "passage": "Reunification plan"
+        }
+      ]
+    }
+  ]
+}

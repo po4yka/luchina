@@ -1,5 +1,5 @@
 {
-  "content": "c52d0bb80e825898",
+  "content": "dc191edea47e680e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -647,6 +647,155 @@
           "resolution": "The NHS requires active agreement and lists silence and feeling forced to agree among the examples. Silence cannot establish consent."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a30dbd0f6a62797f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a30dbd0f6a62797f",
+      "findings": [
+        {
+          "text": "Step 1. The Children at home shortcut jumps directly to step 5, bypassing the emergency call and alternative signalling instructions in steps 3 and 4. Preserve the immediate call instruction on this route, as required by govuk and paovs.",
+          "resolution": "The shared step now covers calling or using an agreed signal before the jump to the children’s instructions."
+        },
+        {
+          "text": "Step 4. For UK mobile callers who cannot speak, govuk specifies pressing 55 during a 999 call to obtain a police transfer. Both languages omit this action and give coughing or tapping as examples instead. Include the UK-specific procedure with its mobile-call condition.",
+          "resolution": "Added the UK mobile procedure only for the GB region and only after the operator prompt."
+        },
+        {
+          "text": "Step 7. Both languages omit the ifas instruction to seek immediate medical help for worsening symptoms in the first few days after strangulation, even after medical assessment. Include difficulty breathing or swallowing, weakness and confusion as warning signs requiring reassessment.",
+          "resolution": "Added urgent help for deterioration after neck pressure even after medical assessment."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b85d623ff4d62027",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b85d623ff4d62027",
+      "findings": [
+        {
+          "text": "Step 4. The GB regional text omits the condition that the caller cannot speak. Explicitly distinguish asking for police when able to speak from using the Silent Solution when unable to speak, as specified by govuk and ukcall.",
+          "resolution": "The UK mobile step now distinguishes speaking to request police from the silent procedure."
+        },
+        {
+          "text": "Step 7. Both languages instruct users to seek immediate medical help for any new or worsening symptom without a time limit. ifas distinguishes urgent deterioration in the first few days from ongoing symptoms weeks or months later. Preserve that distinction while retaining emergency escalation for breathing difficulty and stroke signs.",
+          "resolution": "Separated worsening symptoms in the first few days from later follow-up."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fd6d1826ce9616d4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fd6d1826ce9616d4",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b89d039c20df9370",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b89d039c20df9370",
+      "findings": [
+        {
+          "text": "Step 3. Both languages omit immediate reassessment for worsening symptoms after strangulation, even after an initial medical examination. Worsening swallowing difficulty or confusion can require immediate help before the listed breathing or stroke signs appear (ifas, When to seek help?).",
+          "resolution": "Added urgent reassessment if symptoms get worse in the first few days, even after an examination."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77a7db41c2385575",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77a7db41c2385575",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77a7db41c2385575",
+      "findings": [
+        {
+          "text": "Step 1. GB variant, English and Russian: 'call 999 on a mobile' / 'наберите 999 с мобильного' attaches the mobile condition to the 999 call itself. The govuk excerpt says to call 999 in immediate danger with no phone restriction, and limits only the 55 step to mobiles. Someone who can reach only a landline could think it will not work and lose time looking for a mobile, and the later line about not delaying help to find another phone only partly offsets this. Remove the mobile condition from the 999 instruction and attach it to the 55 step. Sources: govuk, ukcall.",
+          "resolution": "Allow the emergency call from any phone. Restrict the key sequence to a mobile prompt and make any sound conditional on safety in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77a7db41c2385575",
+      "findings": [
+        {
+          "text": "Step 1. In the GB variant, Russian «По возможности кашляните или постучите по телефону» conditions making noise on ability, whereas English explicitly requires safety. An audible response could alert a nearby abuser. Use «Если это безопасно, кашляните или постучите по телефону» for the optional response described in ukcall.",
+          "resolution": "Allow the emergency call from any phone. Restrict the key sequence to a mobile prompt and make any sound conditional on safety in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dc191edea47e680e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "dc191edea47e680e",
+      "findings": []
     }
   ],
   "decision": null

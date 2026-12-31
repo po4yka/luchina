@@ -1,0 +1,108 @@
+{
+  "format": 2,
+  "id": "boating-safety",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "sailboat.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "rnliboat": {
+      "title": "Boating skills",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/yacht-sailing-and-motorboating/enjoy-the-sea-trouble-free",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pa": {
+      "title": "Paddlesports Safety",
+      "publisher": "Pennsylvania Fish and Boat Commission",
+      "url": "https://www.pa.gov/agencies/fishandboat/boating/paddlesports/safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "tx": {
+      "title": "Boating Safety Manual",
+      "publisher": "Texas Parks and Wildlife Department",
+      "url": "https://tpwd.texas.gov/education/boater-education/tpwd-boating-safety-manual-2026-v1-2-3.pdf#page=86",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Before a boat trip",
+    "ru": "Перед выходом на лодке"
+  },
+  "scope": {
+    "en": "For the crew and passengers of a small boat.",
+    "ru": "Для экипажа и пассажиров небольшой лодки."
+  },
+  "terms": {
+    "en": "boat trip planning equipment kayak paddle board canoe sail yacht weather motor crew radio",
+    "ru": "лодка прогулка катер яхта каяк сап байдарка экипаж мотор снаряжение спасжилет связь маршрут"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Plan your route and check the weather. Leave your route, boat description, equipment, names of the people aboard and expected departure and return times with someone on shore.",
+        "ru": "Продумайте маршрут и проверьте прогноз погоды. Оставьте человеку на берегу маршрут, описание лодки, перечень снаряжения, имена людей на борту и время выхода и возвращения."
+      },
+      "speech": {
+        "en": "Before the boat trip, check the weather. Tell someone on shore your route, which boat, equipment and people are going, when you will leave and when you expect to return.",
+        "ru": "Перед выходом на лодке проверьте погоду. Сообщите человеку на берегу маршрут, описание лодки, снаряжение, кто с вами, когда выходите и когда вернётесь."
+      },
+      "support": [
+        {
+          "source": "rnliboat",
+          "passage": "Check your boat and Crew briefing card"
+        },
+        {
+          "source": "pa",
+          "passage": "Make a Float Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the hull, engine, steering and safety equipment. Do not overload the boat. Spread the load evenly. Put on life jackets. Have a marine radio or a phone in a waterproof pouch within reach.",
+        "ru": "Проверьте корпус, двигатель, рулевое управление и спасательное снаряжение. Не перегружайте лодку. Распределите груз равномерно. Наденьте спасательные жилеты. Держите под рукой морскую рацию или телефон в водонепроницаемом чехле."
+      },
+      "support": [
+        {
+          "source": "rnliboat",
+          "passage": "Boat and equipment checks, lifejackets and calling for help"
+        },
+        {
+          "source": "tx",
+          "passage": "Why capsizing happens"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Show everyone how to call for help and what to do if a person falls overboard. Choose someone who can take over the controls and call for help if the skipper cannot.",
+        "ru": "Покажите всем, как вызвать помощь и что делать, если человек упадёт за борт. Назначьте того, кто сможет взять управление на себя и вызвать помощь, если рулевой не сможет."
+      },
+      "support": [
+        {
+          "source": "rnliboat",
+          "passage": "Crew briefing card and Man overboard"
+        }
+      ],
+      "links": [
+        "life-jacket",
+        "man-overboard",
+        "capsized-boat",
+        "storm-on-water"
+      ]
+    }
+  ]
+}

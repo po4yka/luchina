@@ -1,7 +1,7 @@
 {
   "assisted-evacuation": {
-    "version": 1,
-    "content": "a937a5379818c3bd",
+    "version": 2,
+    "content": "526413a0d7e1552e",
     "steps": [
       ["pair", "Several agreed helpers meet the person at home and rehearse the route through the exit together.", "Trace the route from above and check that the person and helpers pass through the exit together."],
       ["hand", "A trusted helper takes the key, locates supplies and watches the owner demonstrate the device controls.", "Switch to the helper's view and locate the key, supplies and device controls in the order shown."],
@@ -16,18 +16,20 @@
     ]
   },
   "carbon-monoxide-prevention": {
-    "version": 1,
-    "content": "c3c57608c4804087",
+    "version": 2,
+    "content": "630367855b188c31",
     "steps": [
-      ["home", "The roof lifts to reveal carbon monoxide alarms near each sleeping area and in each room with a fuel appliance. A smoke alarm cannot replace them.", "Remove the roof and check every sleeping area and room with a fuel appliance. Distinguish the smoke alarm from the gas alarms."],
-      ["equipment", "The view separates routine tests from battery and alarm replacement on the manufacturer’s calendar.", "Advance the calendar and compare recurring tests with the separate manufacturer dates for the battery and the alarm."],
-      ["home", "An annual visit follows a qualified specialist inspecting the boiler, stove and heaters. A chimney section shows cleaning.", "Trace the yearly visit through each appliance and identify where the view changes from inspection to cleaning."],
-      ["equipment", "The chimney damper opens before ignition. Closure stays blocked until the fire is out and the embers are cold.", "Pause after the flame disappears and check why the damper cannot close while the embers remain hot."],
-      ["home", "The home, garage, vehicle and tent views block the grill, camp stove and generator even with windows open. The generator links to its own guide.", "Open the windows in each enclosure and check that none of the three devices becomes available indoors."],
-      ["home", "The scene switches between the gas oven and the gas hob. Room heating stays blocked for both.", "Compare the oven and hob views and check that neither offers a room heating mode."],
-      ["home", "The garage door rises from closed to fully open while the engine stays off.", "Raise the garage door fully and check that the engine remains off."],
-      ["equipment", "Separate views of an unusual flame, soot or brown stains, repeated pilot light failure and excess condensation each lead to stopping use and contacting a specialist.", "Select a single warning sign and check that it leads to stopping use and contacting a specialist without other signs."],
-      ["home", "A cutaway compares clear vents, flues and chimneys with openings blocked by snow or ice after heavy snow.", "Rotate from the outer wall to the roof and locate snow or ice at each opening in section."]
+      ["decision", "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Carbon monoxide has no smell and can kill. Put battery or battery-backup alarms for it near where people sleep, on every level and in each room with a fuel appliance. Test them and replace them on time. A smoke alarm does not detect it. Check batteries regularly. Replace alarms and batteries as the manufacturer directs.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Use qualified specialists for installation and annual servicing of fuel appliances. Arrange an annual chimney inspection and cleaning.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Before lighting the stove or fireplace, open the damper. Keep it open until the fire is out and all embers are cold.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Outdoors only. Keep a generator at least 6 metres from all buildings and more than 20 feet from garages, windows, doors and vents. Point exhaust away from buildings. Close nearby and downwind windows and doors. Keep people and pets away. Never use a balcony or feed a wall outlet. Choose a generator with automatic shutdown for high carbon monoxide.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Do not heat with a gas cooker or oven, or use a stove or fireplace without a chimney or vent. Indoors, do not use flameless chemical heaters. Do not use kerosene, propane or oil heaters or lamps that are not made for indoor use. Never burn charcoal indoors.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Do not run a vehicle or fuel engine in a garage or other closed space, even with the door open.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Suspect a gas leak? Leave at once without using switches, appliances, flames, lifts or phones inside. Warn others as you leave. Call the gas emergency service from outside. Stay out. Have soot, stains, an unusual flame or repeated pilot failure checked by a qualified technician. Keep people away. Do not use a suspect appliance until professionally checked.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "If you suspect carbon monoxide from a gas appliance, get outside at once. Call emergency services and the gas emergency service from outside. Stay out.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If the alarm sounds leave now, call from outside and stay out. For routine prevention only, ventilate rooms and keep vents, chimneys and outlets free of dirt, snow and ice. Check after snowstorms. Check vents during and after snowstorms if safe.", "Text first. Keep the action and its conditions together when this step opens on its own."]
     ]
   },
   "contact-plan": {
@@ -45,16 +47,20 @@
     ]
   },
   "cook-without-power": {
-    "version": 1,
-    "content": "0e6f6e213291ce2c",
+    "version": 3,
+    "content": "283b1e1da48e5137",
     "steps": [
-      ["supplies", "The tray compares a meal that needs no cooking with factory canned food served cold. The cooker remains off.", "Compare the two meals and identify which items can stay on the tray without a heat source."],
-      ["terrain", "A plan view compares outdoor grill and camp stove positions against the minimum window clearance on the card. Homes, vehicles, garages, sheds and tents stay blocked.", "View the distance from above and check that moving an appliance inside a shed still blocks use."],
-      ["equipment", "The view circles an outdoor cartridge change and shows the separation from flames and sparks.", "Rotate around the exchange area and locate both ignition hazards outside it."],
-      ["pair", "An adult stays beside the flame with a lid near the pan. Children remain away. A pan fire brings up the kitchen fire guide.", "Pause at the pan and check the adult's position, lid location and separation from the children before switching to the fire branch."],
-      ["hand", "The label lifts from a can before the wash, disinfection and opening stages reveal the heat control.", "Scrub back from heating and verify that the lid is already open and the label, wash and disinfection stages came first."],
-      ["decision", "Only meat, fish and eggs kept within the cold storage limit on the card move to full cooking. Uncertain storage opens the power cut card.", "Compare a complete cold storage record with a gap. Check that only the verified branch reaches the cooking view."],
-      ["terrain", "Headache, dizziness or nausea near a flame each trigger the same route outdoors to fresh air and the carbon monoxide guide.", "Select a symptom near the flame and trace the person outdoors before the carbon monoxide guide appears."]
+      ["decision", "A carbon monoxide alarm sounds or there are signs of poisoning.", "Text first. Check the exit to fresh air, outside call and missing-person report. No search for the source is necessary."],
+      ["decision", "The household needs food during a power outage.", "Text first. Check the gas warning before touching a switch. Identify unsafe food without tasting it."],
+      ["decision", "Someone plans to cook outdoors.", "Text first. Check that a barbecue is excluded and the camping stove stays outside, away from openings."],
+      ["decision", "A cartridge needs replacement or a gas leak is suspected.", "Text first. Check the outdoor location for cartridge changes and the exit and call from safety for suspected leaks."],
+      ["pair", "An adult watches a pan with the child outside the cooking area.", "Check the child’s distance in both views. With smoke selected, the burner turns off."],
+      ["decision", "A pan catches fire during a power outage.", "Text first. Check that the exit takes priority. The pan stays in place and no water is used."],
+      ["hand", "The label comes off an intact can before cleaning and opening.", "Check the order for the in-can option only. The heat stays off. Read the guide for quantities and the separate pan option."],
+      ["decision", "The cook checks storage, cooking temperature and leftovers.", "Text first. Check when to discard food or select food that needs no cooking."],
+      ["decision", "The alarm sounds or someone has symptoms of carbon monoxide poisoning.", "Text first. Check the exit and emergency call without requiring an alarm and symptoms together."],
+      ["decision", "A person is in fresh air after possible carbon monoxide exposure.", "Text first. Check for a response and normal breathing in safety."],
+      ["decision", "A gas leak or fire has stopped the cooking.", "Text first. Call for help from safety and stay away. No route leads back to the stove."]
     ]
   },
   "earthquake-prepare": {
@@ -89,31 +95,46 @@
       ["terrain", "Each part of the written plan opens onto the corresponding stretch of the route the family practises together.", "Step through the written plan and locate each corresponding stop in the family practice route."]
     ]
   },
+  "family-drill": {
+    "version": 1,
+    "content": "f8676215ea666df7",
+    "steps": [
+      ["communication", "The family announces a drill and assigns a helper to each person who needs one.", "Ask each participant to show their first action."],
+      ["decision", "Emergency call practice", "Text first. Check that the exercise never starts a call. Find what to say after an accidental call."],
+      ["communication", "A contact outside the region agrees to a practice message.", "Put the phone away and find the number on paper. Do not imply delivery."],
+      ["terrain", "A route leads to the backup meeting point outside the area.", "Distinguish the backup from the nearby meeting point."],
+      ["home", "The household stays indoors with two sources of official alerts.", "Remove one source and locate the other. Wait for official clearance."],
+      ["communication", "The family compares the revised plan with the copies held by caregivers.", "Identify which copy still has an old contact."]
+    ]
+  },
   "food-supply": {
     "version": 1,
-    "content": "de77abf620d16367",
+    "content": "a34f46e077760712",
     "steps": [
-      ["supplies", "Day rows compare the minimum supply period on the card with foods that need neither refrigeration nor cooking.", "Compare the day rows with the minimum period on the card. Check which foods remain usable with the fridge and cooker unavailable."],
-      ["supplies", "Example families choose foods they eat from canned meat, fruit and vegetables, dried fruit, dry cereal, bars and peanut butter. Unselected foods stay on the tray.", "Compare two example family selections and identify which foods move to each shelf and which remain on the tray."],
-      ["hand", "A hand turns a manual opener before storing it with the canned food.", "Turn the opener to see the hand mechanism, then locate it beside the cans on the shelf."],
-      ["supplies", "Bottled water forms a row for each person and day. The rows follow the daily and duration minimums on the card.", "Change the example household size and count the daily bottle groups per person across the minimum period."],
-      ["supplies", "Separate shelf sections open for special diets, ready-made infant formula and pet food. The last two show the matching guides.", "Open each shelf section and match the infant and pet supplies to their own guides."],
-      ["home", "Cans move to cool, dry storage. In the flood risk view all food moves to high shelves.", "Switch on the flood risk view and check that the whole food supply moves up, including food outside cans."],
-      ["supplies", "Date checks separate old food for replacement. Swollen, dented or rusty cans stay out of the food supply and reveal the warning guide.", "Rotate each can to inspect its ends and sides. Distinguish damage from the separate date check."]
+      ["decision", "Food reserve", "Text first. Check the UK power-cut planning scope."],
+      ["decision", "Familiar food", "Text first. Confirm that the chosen supplies can be eaten without cooking."],
+      ["hand", "Manual opener", "Trace the handle and pivot beside the stored tins."],
+      ["decision", "Drinking water", "Text first. Read the per-person amount separately from duration."],
+      ["decision", "Infant and pet supplies", "Text first. Locate the cup fallback if safe washing is impossible."],
+      ["decision", "Storage", "Text first. Keep supplies above flood level."],
+      ["decision", "Rotation", "Text first. Find the expiry and replacement check."],
+      ["decision", "Damaged containers", "Text first. Reject suspect containers without tasting."]
     ]
   },
   "generator-safety": {
-    "version": 1,
-    "content": "76a5f56f6458d016",
+    "version": 2,
+    "content": "76c1a5990a9e3b0e",
     "steps": [
-      ["home", "Open doors and windows leave generator use blocked in the home, cellar, garage and shed. A separate view shows the generator outdoors.", "Open doors and windows on each cutaway and verify that the generator remains excluded from every enclosed space."],
-      ["terrain", "A scale shows the minimum building clearance on the card. Exhaust points away from windows and doors. The nearest and downwind openings close as wind direction changes.", "Rotate overhead, trace the exhaust away from openings and compare which doors and windows close when the wind changes."],
-      ["equipment", "The roof lifts and a cutaway reveals the battery inside the carbon monoxide alarm in the home.", "Open the alarm cutaway and locate the battery inside its housing."],
-      ["equipment", "The dry setup switches to a wet generator example. A cable cutaway links it to the connected appliance and blocks contact at both ends.", "Follow a cable from the wet generator to the appliance and verify that neither point allows hand contact."],
-      ["equipment", "In the outdoor view, the fuel container stays closed through the hot stage. The refuelling view appears only after cooling.", "Pause while the generator is hot and check that the outdoor fuel container remains closed until the cooling stage ends."],
-      ["equipment", "A heavy-duty extension cord unrolls between the appliance and generator.", "Trace the heavy-duty cord from the appliance to the generator and identify both endpoints."],
-      ["equipment", "A diagram blocks direct connection to home wiring and contrasts it with approved separation from the grid. No wiring procedure appears.", "Compare the blocked direct path with the isolation diagram. Locate where the approved device would separate the grid from home wiring."],
-      ["terrain", "The view circles the generator with people and animals kept away. Its own manufacturer instructions open beside the example.", "Rotate behind the generator and check that people and animals remain outside its area while the manual opens."]
+      ["decision", "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it. Do not restart faulty equipment before professional service.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Use a generator only outdoors. Never in a home, cellar, garage, shed, vehicle, camper or tent, even with doors and windows open. The carbon monoxide in its exhaust has no smell and can kill.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["home", "Dots indicate direction only. Carbon monoxide is invisible.", "Trace the markers away from the windows. Check the clearance in the text. The view has no scale."],
+      ["decision", "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Check compatibility with the supplier. Never connect wet or damaged devices. Notify the utility and fire service about powered medical equipment.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Backfeed can kill line workers. Never connect to building wiring yourself. Consult the utility. A qualified electrician must install approved equipment that automatically isolates the building from the grid before backup power can feed it.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Put battery or battery-backup carbon monoxide alarms near where people sleep, on every level and in each room with a fuel appliance. Test them. Check batteries regularly. Replace alarms and batteries as the manufacturer directs.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Use only outdoors on dry ground where water cannot collect or flow underneath. Use an open-sided canopy to keep rain off. Never touch the generator with wet hands or from water. Stay away from wet equipment until isolated, fully dry and cleared by a qualified electrician.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Stop the engine and let it cool before refuelling outdoors. Store fuel outside the home in approved, labelled non-glass fuel containers away from ignition sources and building openings. Use fuel outdoors at least 20 feet from windows, doors and attached garages.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Stay within the generator’s running and starting ratings for all loads together. Use intact heavy-duty outdoor cords rated above the total load, with all three plug pins intact. Keep connections dry. Protect cables from damage.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Never feed a home through a wall outlet. Never use a cable with a plug at both ends. Turning off the main breaker does not make this safe.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
     ]
   },
   "go-bag": {
@@ -144,7 +165,7 @@
   },
   "pets": {
     "version": 1,
-    "content": "59a15e1731713d00",
+    "content": "3a221573ef19c3e3",
     "steps": [
       ["decision", "In a fire, the person leaves immediately and alerts firefighters to anyone still inside.", "No search or return for a pet can delay the exit."],
       ["pair", "In a planned evacuation the person and pets cross the doorway together.", "Follow the dog and the cat. This example is for a safe departure without a fire."],
@@ -212,44 +233,44 @@
   },
   "camp-site": {
     "version": 1,
-    "content": "22bcb298bef229cd",
+    "content": "59aada8c043caded",
     "steps": [
       ["terrain", "For a permitted campsite, daylight reveals the ground under a movable tent outline. The inspection and setup both precede dusk.", "Slide the day marker to dusk. Find the last ground check before the tent stands."],
-      ["terrain", "Water rises past debris on the bank into a channel, river island, ravine and low hollow. A separate unavoidable gorge example shows possible exits.", "Compare debris height with the bed, island and hollow. Identify more than one exit in the gorge without treating the debris line as a maximum."],
+      ["terrain", "Water rises past debris into a riverbed, island, gorge, ravine and low hollow. The campsite stays clear of all five. A person already in a gorge identifies high exits and leaves gear behind when water rises.", "Trace the climb as soon as water rises. Check the abandoned gear and verify that the debris line does not set a maximum flood level."],
       ["terrain", "An upward view traces a dead limb and a standing dead tree to the ground below. Both areas exclude the tent.", "Switch from canopy to ground. Identify the exposure under a dead limb on an otherwise live tree."],
       ["terrain", "Profiles of a cliff and a snowy slope project rockfall and avalanche paths over prospective pitches below them.", "Trace each path from its source. Check the area below heavy snow even without a visible slide."],
-      ["terrain", "A ridge section exposes the summit, ledge and cliff edge to wind and lightning. A storm view also excludes the ground by a tall tree that stands alone.", "Follow the bolt to the lone tree. Check that neither the ridge nor the ground by the tree has a tent, and that a tent gives no protection from lightning."],
+      ["terrain", "The summit, ledge and cliff edge are exposed to wind and lightning. A lone tall tree also excludes a pitch. Thunderstorms lead to the lightning card.", "Check the four excluded positions. No tent provides lightning protection, even on a permitted pitch."],
       ["terrain", "A ground section compares a hollow with a sheltered level patch above flood marks. Sticks and stones clear, the door turns away from the wind and a separate slope view places the head uphill.", "Follow runoff past the level patch. Reverse the wind and inspect the entrance, then locate the head end on the incline."],
-      ["terrain", "The plot separates sleeping fabric from both the fire and the cooking area. A spark path explains the separation. Food sits beyond the reach of animals.", "Locate both heat sources relative to the tent and inspect the food store separately. The sketch cannot set a local minimum distance."],
-      ["terrain", "In bear country, two distance lines start at the tent and extend to the cook site and food store. Cooking clothes remain outside the sleeping kit.", "Compare both lines with the one guide minimum. Check that both start at the tent and find the separate clothes."]
+      ["terrain", "The tent stays well clear of the fire and cook site. Spark paths show the risk. Local rules govern food storage, with animal-resistant storage where available.", "Locate both heat sources. Inspect the food container separately. The scene gives no general distance or guarantee against animals."],
+      ["terrain", "In bear country, local instructions apply. Backcountry distance lines run from the tent to cooking, eating and storage areas. Rubbish and toothpaste go with food. Drinks and cooking clothes stay outside the tent.", "Check all three distances against the guide. Exclude dense bushes, berry patches and running water. Fresh tracks, digging, droppings or a carcass prompt departure."]
     ]
   },
   "campfire": {
     "version": 1,
-    "content": "6824629ea240624e",
+    "content": "66f74843113bda52",
     "steps": [
-      ["decision", "A local restriction blocks both the pit and ignition. A separate weather panel blocks lighting in dry, windy or other dangerous conditions and when wind is forecast.", "Compare permission with dangerous weather and a ban with calm weather. Neither case shows a flame."],
-      ["home", "A tent and an enclosed shelter both exclude the fire. A cutaway leaves the air clear while the text explains the invisible, odourless hazard.", "Inspect both interiors. Check that no smoke or smell is required for the warning."],
-      ["terrain", "A level, sheltered site under open sky has a horizontal clearance to trees, bushes, tents and buildings and a vertical clearance above the flames. An exposed field stays excluded.", "Change the flame height. Compare the vertical multiple with the fixed horizontal minimum in the guide."],
-      ["terrain", "An existing ring stays in place. Only the permitted new pit shows a depth section and a stone or metal rim. Both views clear fuel from a strip that starts at the edge of the pit.", "Check that the strip is measured from the edge of the pit and not from its centre. Switch off digging permission and verify that no new pit appears."],
-      ["supplies", "Water and a shovel reach the pit before ignition. An adult stays beside it while young children and pets remain away.", "Pause before the flame appears. Find both tools and track the adult through the last frame."],
-      ["supplies", "Dry fallen wood separates by size. The centre receives fine tinder, thin sticks and then larger dry pieces. A match or lighter reaches the centre. No live branch or liquid fuel enters.", "Lift each layer to find the ignition point and trace the wood back to the ground."],
-      ["equipment", "Two limit lines constrain flame height and width. The fire goes out if the wind rises. Rubbish, pressurised containers, batteries, glass and aluminium remain in a separate excluded group.", "Compare both axes with the guide maximum. Inspect the fuel area for any discarded object."],
-      ["communication", "The view splits between fire reaching vegetation and embers leaving the ring. In both cases everyone moves away first and then the emergency call example appears.", "Follow a single ember past the rim while nearby plants remain unlit. The people must still leave and the call option must still appear."],
-      ["decision", "The departure path remains closed while the pit burns or retains heat. The extinguishing card replaces the travel sequence.", "Compare visible fire with hot ash. Confirm the same handoff and no automatic release after a delay."]
+      ["decision", "A restriction, a missing required permit or an unmet local rule blocks ignition. Dry, windy or other dangerous weather and forecast wind each block it too.", "Compare a permitted site with forecast wind and a calm site without a required permit. Neither shows a flame."],
+      ["home", "A tent and any other enclosed shelter exclude the fire. An open flap, door or window cannot prevent the carbon monoxide hazard.", "Open each type of entrance. Check that no smoke or smell is required for the warning."],
+      ["terrain", "A sheltered level site under open sky has horizontal clearance to all combustible objects and vertical clearance above the flames. Open fields and peat stay excluded.", "Vary flame height. Compare the vertical multiple with the fixed horizontal minimum. Check the ground beneath the pit for peat."],
+      ["terrain", "An existing ring takes priority. A new pit requires permission and mineral soil. The bare strip around it is clear of fuel.", "Inspect the exposed soil and clear strip. No permission and no ring means no fire."],
+      ["supplies", "A shovel and enough water to put the fire out arrive before ignition. An adult stays beside the fire. Children and pets stay away.", "Remove the water or shovel separately. Verify that the fire stays unlit. Track the adult through the entire burn."],
+      ["supplies", "The limit applies before ignition. Fine tinder and thin dry sticks come first. Larger dry fuel goes on gradually.", "Check the order of the layers. No flammable liquid or cut branch appears."],
+      ["equipment", "Two limits constrain fire height and width. Stricter local limits take priority. Rising wind prompts extinguishing. Rubbish, spray cans, pressurised containers, batteries, glass and aluminium stay out.", "Compare both axes with the guide, then lower the local limits. Inspect the fuel and check what happens when the wind rises."],
+      ["communication", "Spread, loss of control or escaping embers send everyone away from flames, smoke and vegetation before an immediate emergency call. Without a signal the report goes to a ranger or campsite staff as soon as possible.", "Try a single ember and no signal. Check that everyone leaves, the report remains due and nobody attempts to fight a wildfire."],
+      ["decision", "A controlled fire needs full extinguishing before departure. An escaped fire requires immediate withdrawal.", "Check the two different reasons to leave. A fixed time never releases a hot pit."]
     ]
   },
   "campfire-out": {
     "version": 1,
-    "content": "e55384ed7829b964",
+    "content": "b45702099ffdeaec",
     "steps": [
-      ["decision", "In a controlled pit the wood can burn down to ash when conditions permit. Separate flame, smoke and residual heat cues each block departure.", "Remove the visible flame and smoke. Check that the heat cue alone still blocks departure."],
-      ["terrain", "A soil section reveals heat under a layer of earth or sand. Rain and snow examples leave the heat below the surface unresolved.", "Hide the top layer. Find the ember beneath it even after the surface looks wet."],
+      ["decision", "When conditions permit, wood burns down to ash under supervision. Flame, smoke or heat each prevent departure and sleep. Remaining embers can start a wildfire.", "Remove visible flame and smoke. Verify that heat alone still blocks both departure and sleep."],
+      ["terrain", "Embers stay in the pit. Dry material cannot confirm that the fire is out. A layer can conceal hot coals.", "Trace the shovel inside the pit. Keep the need for water or help clear."],
       ["equipment", "With a shovel beside the controlled pit, water sweeps across bright and dark coals. Wet surfaces track the stream. The guide gives the sound cue for continued pouring.", "Follow the stream from the lip to both colours of coal. Check the far edge and the stationary shovel. The end frame cannot confirm silence or cooling."],
       ["equipment", "The shovel folds wet soil and embers together. A close view follows the scraping edge along each stick and log to dislodge remaining embers.", "Look below the wet surface, then inspect the underside of the wood for missed embers."],
-      ["decision", "Another pour precedes another turn of the soil. Smoke, steam or heat keeps the repeat path open.", "Compare a clear but hot pit with a cool one free of smoke and steam. No fixed number of passes ends the loop."],
-      ["hand", "The back of the hand hovers over ash. A heat report withdraws it and returns the sequence to water and stirring. Departure requires no felt heat.", "Check the air gap from the side. Change the heat report without moving the hand down."],
-      ["communication", "Fire crossing the rim or a flying ember interrupts the pit sequence. Everyone moves away and then the emergency call appears.", "Try each trigger alone. Verify that the people leave before the call example appears, that nobody goes back to stir the pit and that the example never dials."]
+      ["decision", "With water available, another pour precedes another turn of the soil. Mixing continues until there is no smoke or steam and the whole pit is cold.", "Remove the water. Check that stirring continues while the fire is controlled and any heat remains. No fixed pass count ends the sequence."],
+      ["hand", "The back of the hand stays above the ash without contact. Heat sends the helper back to stirring and more water if available. A hot pit needs supervision. Loss of control prompts retreat and a call for help.", "Check the air gap from the side. Remove water with heat still present. Change to loss of control and check that everyone leaves before calling."],
+      ["communication", "Spread, loss of control or a flying ember interrupts the pit sequence. Everyone clears flames, smoke and vegetation before the emergency call. Without a signal, the report goes to a ranger or campsite staff when possible.", "Try each trigger independently. Check that nobody returns to stir or fight the fire. Remove reception and verify the alternative report without a real call."]
     ]
   },
   "danger-at-home": {
@@ -281,16 +302,16 @@
   },
   "river-crossing": {
     "version": 1,
-    "content": "9dcd8ccae54c2c0c",
+    "content": "5ff3533e26c313a7",
     "steps": [
       ["terrain", "Separate examples interrupt a crossing for speed, discoloured water, debris, flood, roaring or moving stones. Entry and exit each require a usable bank.", "Try a clear river with only a sound cue, then a blocked exit. Verify that either condition alone stops the crossing."],
-      ["decision", "An unsafe crossing leaves three choices visible from dry ground. Wait for lower water, turn back or take another route. A delay notice goes to the contact.", "Text first. Change the choice while the river is still high. No path enters it, and the notice has no delivery claim."],
+      ["decision", "Skills, confidence and support for every child affect the group decision. Alternatives include a bridge, return and shelter.", "Text first. Check that a lower river still requires a fresh decision and that the contact knows about a change of plan."],
       ["terrain", "An overhead survey shows banks, bed, rapids, trees and confluences. A section compares depth to the shortest person's thighs. A stick in the fastest flow is compared with walking along the bank.", "Make the stick outpace the walker, then block the far exit or raise depth. Each change must rule out the candidate even with an even bed."],
       ["equipment", "A pack detail separates the open chest strap from the fastened waist belt. The beacon or phone stays on clothing. The contents of the pack are in a waterproof bag. Shoes stay on and loose garments come off.", "Turn the wearer around. Check both buckle states and verify that removing the pack would leave the device on the person."],
       ["pair", "A group practises on land, agrees on a turn signal and forms a close line. The strongest person is upstream. Children remain between adults: two children need three adults, and the line has no more than five people. Adjacent hands grip clothes or hip belts.", "Reverse flow direction. Check who takes the upstream position, where children stand and whether every grip reaches the correct neighbour."],
       ["body", "Alone, both hands load a strong pole planted ahead and upstream. Its length comes from the card. If unsure or without a pole the person waits for company or changes route.", "Inspect the order of support. Only a stable stance permits movement of the pole."],
       ["body", "A wide stance stays sideways to the flow. Small low steps follow a downstream diagonal. Danger changes the direction back toward the starting bank. A person who cannot turn in the current backs out.", "Compare foot clearance and downstream drift with the fixed bed. Check the return case before reaching the far bank."],
-      ["body", "When swept away the person leans back on the pack with feet ahead downstream and uses the limbs toward the bank. A snag changes the sequence to belt release and raised arms.", "Compare drift with and without a snag. The pack separates only in the snag case after the belt opens."],
+      ["body", "The pack supports the person on the back, feet up and downstream. A trapped pack stays in place while the person releases the waist belt, raises both arms and slips free.", "Follow the soles above the bed. Check the belt before the shoulders move past the straps."],
       ["supplies", "On the far bank the wet outer layer gives way to a dry layer and warm cover immediately after the crossing.", "Trace the change from the water to dry ground. No drying step begins midstream or promises a time to recover."]
     ]
   },
@@ -322,6 +343,26 @@
       ["equipment", "A regular ash removal sequence transfers ash into a metal container. Its lid seats on the rim and the closed container rests outdoors, away from the building, on a noncombustible base.", "Inspect the lid contact from the side, then locate the container relative to the wall and the supporting surface."]
     ]
   },
+  "home-fire-plan": {
+    "version": 1,
+    "content": "4554cff12c1d2a4d",
+    "steps": [
+      ["decision", "A household maps its exits before a fire.", "Text first. Check the alternatives against the building plan. A diagram cannot certify a local route."],
+      ["decision", "Alarm placement in sleeping areas and on each level.", "Text first. Check all locations and how linked alarms work together."],
+      ["decision", "Alarm test and accessible warnings.", "Text first. Check the interval and whether everyone can detect the signal."],
+      ["decision", "Personal evacuation support.", "Text first. Find the arrangement for each person who needs help."],
+      ["decision", "A household practises meeting outside.", "Text first. Check that the drill includes the signal, nighttime practice and the meeting place."]
+    ]
+  },
+  "wildfire-preparation": {
+    "version": 1,
+    "content": "f9b7836ae1c69503",
+    "steps": [
+      ["terrain", "The household and pet practise two routes to their meeting point.", "Compare the paths on both sides of the trees. Check that the destination is the same."],
+      ["terrain", "A scale starts at the wall. A noncombustible strip surrounds the house and plants remain farther out.", "Compare the first strip and the outer zone with the Canadian example. Trace the hose from the tap."],
+      ["decision", "Emergency alerts and backup power.", "Text first. Check the arrangements for the phone, radio and essential medical equipment."]
+    ]
+  },
   "field-toilet": {
     "version": 1,
     "content": "c7cd144fbbd06304",
@@ -342,6 +383,82 @@
       ["decision", "Before extreme heat or frost, move the supply indoors if the car or garage cannot stay cool and above freezing. Water expands as it freezes and can damage containers.", "Text first. Identify the storage hazard and the condition of the container before continuing."],
       ["decision", "Keep a usable supply of liquid water. If you use melted ice, use only ice made from safe water and protected from contamination.", "Text first. Identify the storage hazard and the condition of the container before continuing."],
       ["decision", "Check the container and seal. Discard water from a cracked, leaking or contaminated container. If bottled water has an unusual smell, discard it even if the seal was intact. Replace it with safe water.", "Text first. Identify the storage hazard and the condition of the container before continuing."]
+    ]
+  },
+  "avalanche-self": {
+    "version": 1,
+    "content": "9fb378e8aaa9c75f",
+    "steps": [
+      ["terrain", "A hiker tries to reach the side of the moving slab.", "Compare the two directions from above. The snow continues downhill. The scene cannot predict escape or show airbag use."],
+      ["decision", "If the snow carries you away, try to release skis or board and poles.", "Text first. Fight to stay on the surface. Push off blocks of snow and make swimming movements with your feet downhill."],
+      ["decision", "As the slide slows, clear space for air in front of your mouth with one hand.", "Text first. Reach for the surface with the other. Do this before the snow stops."],
+      ["decision", "Once the snow stops, stay calm and keep the air space in front of your face clear.", "Text first. If you cannot free yourself, stop struggling and conserve energy."],
+      ["communication", "Once free, check for further avalanche danger and account for everyone.", "Text first. If someone may be buried, start the rescue in the card “Avalanche rescue and preparation” as soon as it is safe, even if you did not see where they disappeared. If everyone is accounted for, call the emergency number if you cannot get out safely, including because of a moderate or severe injury."]
+    ]
+  },
+  "trail-wildfire": {
+    "version": 1,
+    "content": "53fc3a0271ca9b3f",
+    "steps": [
+      ["terrain", "The group leaves the vegetation and the smoke along a clear exit.", "Rotate along the smoke path and check that the hikers do not approach the fire to put it out."],
+      ["communication", "If fire cuts off your escape, look for open ground without vegetation.", "Text first. If possible, use a hollow on level ground clear of fuel. Lie face down and cover your body. Call the emergency number and report your location and say you are trapped."],
+      ["communication", "As soon as you are safe, call the emergency number and ask for firefighters.", "Text first. Give your location, landmarks and what you can see of the fire and its direction. Do not move closer to check."],
+      ["communication", "If you cannot call, report the fire to a ranger or campsite staff as soon as you can do so safely.", "Text first. Keep away even if the flames disappear. Fire can still spread underground."],
+      ["decision", "Before a hike, check for fires and closures.", "Text first. Avoid routes near fires. Check the ways out and give someone your route and expected return time."]
+    ]
+  },
+  "find-water": {
+    "version": 1,
+    "content": "ba4850c9011785e0",
+    "steps": [
+      ["supplies", "A supply of drinking water stays separate from surface water.", "Identify the known supply. Clear water alone does not indicate safe drinking water."],
+      ["decision", "Avoid water with a bad smell, a strange colour, surface scum, algae mats or streaks like paint.", "Text first. If chemicals, fuel, toxins or radioactive material may be present, use a different source. Boiling and disinfection cannot make that water safe."],
+      ["decision", "If you must collect water, find a safe spot on the bank, away from camps and grazing animals.", "Text first. Prefer flowing water near the source. Avoid stagnant pools. Stay out of dangerous currents."],
+      ["decision", "Wash your hands or use hand sanitiser first.", "Text first. Use a clean container, preferably one you have disinfected. Fill it just below the surface. Treat water even if it looks clear."],
+      ["decision", "Remove large particles by filtering first.", "Text first. Boiling is the best way to kill germs. If you cannot boil the water, filter it and then disinfect it. Most portable filters do not remove viruses. Follow the card “Make water safer”."]
+    ]
+  },
+  "hiking-kit": {
+    "version": 1,
+    "content": "3c46b6dc9d3d3a8e",
+    "steps": [
+      ["supplies", "A trail kit includes a map, compass, light and spare power.", "Rotate the kit. Identify the tools that still work without phone service."],
+      ["decision", "Pack layers for the worst possible weather on your route, rain protection and an emergency shelter.", "Text first. Take a hat, sunglasses and sunscreen."],
+      ["decision", "Take drinking water, a way to treat more water and an extra day’s food that needs no cooking.", "Text first. Check where you can refill along the route."],
+      ["decision", "Check expiry dates and pack your first aid kit and regular medicines.", "Text first. Pack repair tools, fire starters and waterproof matches or a lighter. Check local fire restrictions."],
+      ["communication", "Take a whistle.", "Text first. Plan how to call for help beyond mobile coverage. Leave the route and return time with someone who can raise the alarm."]
+    ]
+  },
+  "trip-plan": {
+    "version": 1,
+    "content": "726efb3f90e69997",
+    "steps": [
+      ["terrain", "Two routes share a paper map.", "Follow the alternative from its junction and compare it with the planned route. Neither path is a real route."],
+      ["communication", "List the group, phone numbers, equipment, emergency communication devices and health needs.", "Text first. Include transport, vehicle make, colour, registration and parking place."],
+      ["decision", "Give the plan to someone you trust who is not coming.", "Text first. Check that they have it. Agree on the return time and how to raise the alarm."],
+      ["communication", "Report changes and your safe return.", "Text first. If there is no news by the current return time, the contact should immediately try you, then others in the group. If contact fails, alert rescuers and share the plan and last contact. In danger, call at once."]
+    ]
+  },
+  "map-compass": {
+    "version": 1,
+    "content": "4be1300faa9cbe84",
+    "steps": [
+      ["decision", "Move away from metal.", "Text first. A map can show an old declination. Check the current local value and direction, east or west. Set it as the compass instructions specify. Stop if you cannot check or set it."],
+      ["equipment", "A map turns with the compass housing while the magnetic needle keeps its heading.", "Distinguish the needle from the orienting mark. The local correction in the example must not be copied."],
+      ["communication", "Compare the trail, junctions and landmarks with the map.", "Text first. Check your position again at each junction. A direction alone cannot tell you where you are."],
+      ["decision", "If the landmarks do not match, stop.", "Text first. Do not follow a guess into unknown terrain. Use the card “Lost outdoors”."]
+    ]
+  },
+  "camp-hygiene": {
+    "version": 1,
+    "content": "c116b4ac82dc8006",
+    "steps": [
+      ["supplies", "Hands move through lather and rinse while the food stays covered.", "Check that the soap precedes the rinse and the food stays separate. The scene cannot show water quality."],
+      ["decision", "Separate raw meat from ready-to-eat food.", "Text first. Wash and sanitise utensils, cutting boards and food surfaces before reuse. Wash produce in drinking water. If you have diarrhoea, a contagious illness, infected wounds or boils, do not prepare food for others or handle their utensils. Use the card “Make water safer” for untreated water."],
+      ["decision", "Cook outside, well away from the tent.", "Text first. Never use a stove in the tent or bring a cooling barbecue inside. Use the card “Carbon monoxide in tents and cabins”. Use a food thermometer. Cook meat and poultry and reheat leftovers to 74 °C (165 °F) inside. Keep all perishables at 4 °C (40 °F) or below. Refrigerate perishable leftovers immediately or discard them safely."],
+      ["decision", "Collect food scraps, wash dishes away from the sleeping area and water sources with a little biodegradable soap and rinse them well.", "Text first. Pack out scraps and rubbish. Do not burn or bury them."],
+      ["decision", "Keep food and rubbish away from sleeping areas.", "Text first. Use the local animal-resistant lockers or containers where available or required. Close them securely. In bear country, use the card “Choose a place for a tent”."],
+      ["decision", "Use a toilet where available.", "Text first. If there is none, follow local rules. Near water or on busy routes, use a portable toilet bag and carry it out for disposal. Pack out toilet paper and hygiene products in a sealed bag."]
     ]
   },
   "living-with-uncertainty": {
@@ -376,6 +493,295 @@
       ["communication", "The adult checks distress before ending the conversation.", "Text first. Allow more comfort now and questions later."],
       ["decision", "Persistent reactions after a disaster have a specific referral interval.", "Text first. Separate the time range from worsening and prolonged functional difficulties."],
       ["decision", "The adult discusses news with older children.", "Text first. Do not show frightening footage."]
+    ]
+  },
+  "backfeed": {
+    "version": 1,
+    "content": "54f565dc4194a2ae",
+    "steps": [
+      ["decision", "Never supply home wiring through a wall socket. Never use a cord with a plug at each end. Exposed pins can become live. Switching off a breaker does not make such a cord safe.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["home", "The markers move from the home to the power line.", "Follow the markers from the building to the pole. No connector or wiring procedure appears."],
+      ["decision", "Keep backup outputs separate from home wiring. Use approved appliance outlets only. Keep combined running and starting loads within their limits. For generators use intact heavy-duty outdoor cords rated above the load with all three plug pins intact.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Backfeed can kill line workers. Never connect to building wiring yourself. Consult the utility. A qualified electrician must install approved equipment that automatically isolates the building from the grid before backup power can feed it.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "outage-plan": {
+    "version": 1,
+    "content": "1482ac7352fa8891",
+    "steps": [
+      ["decision", "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Plan with the care team for medical equipment, refrigerated medicines and accessible transport. Agree on a route that needs no lift. Notify the utility and fire service of powered medical equipment. Ask a pharmacist about time limits without cooling.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Keep battery lights, spare batteries, a battery radio, charged power banks, water and shelf-stable food that needs no cooking. Make them easy to find in the dark.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Check whether heating, water or a drain pump needs power. Arrange alternatives and a warm or cool place to stay. Test smoke and carbon monoxide alarms and their battery backup. Use carbon monoxide alarms with battery backup on every level. Never heat with a gas stove or oven.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Write down utility and supplier contacts. Ask providers whether emergency calls and personal alarms will work without mains power. Agree on check-in times. Practise finding the lights and using backup equipment as instructed.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "power-saving": {
+    "version": 1,
+    "content": "90622596d740a520",
+    "steps": [
+      ["decision", "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Protect essential medical power first. Do not turn off a required device to save power. Arrange another safe location with power in advance.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "List lighting, communication and other loads. Set aside a charge reserve for calls. Turn off optional loads and unused outputs as the manual permits. Limit phone use and turn on power saving.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Avoid simultaneous motor starts. Compare the remaining charge with the plan after each use. Shorten optional use if charge falls faster than expected.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "power-bank": {
+    "version": 1,
+    "content": "88b76f76d06388f4",
+    "steps": [
+      ["decision", "For battery smoke, flames, extreme heat, swelling, leaks, unusual smell, hissing, cracking or popping, stop use. Warn others. Get out now. Close doors as you leave. Call emergency services outside and stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Use an undamaged cable and an intact charger approved by the maker for this device. Do not cover them or the battery. Charge on a hard surface away from exits, bedding, water, heat and combustibles. Stay awake and nearby. Unplug the charger from the outlet when finished.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "For damage, unusual heat, slow or incomplete charging stop use. Switch off and unplug only if safe, without approaching danger or delaying escape. Never open, repair, reuse or charge a suspect battery. Contact the manufacturer from safety.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Charge the power bank in advance. Check its charge and test how much it adds to your phone. Choose which phone must stay available for emergency calls.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "power-station": {
+    "version": 1,
+    "content": "f902eddee80a63ea",
+    "steps": [
+      ["decision", "For smoke, flames, extreme heat, swelling, leaks, unusual odour, hissing, cracking or popping, warn others and get out. Call emergency services outside. Stay out. If trapped by fire close the door and call now. Do not approach, carry or fight a burning battery. Report the battery. Get medical help for smoke or chemical exposure. If life depends on a medical device and power fails, call emergency services immediately from safety, even on backup.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Put it on a stable, dry surface away from heat and escape routes. Leave all vents open. Check the temperature range for charging and use. Do not use damaged or flooded equipment. If safe, disconnect the charging input before shutdown as instructed. Ask the manufacturer about inspection and disposal. Never charge a damaged battery. Charge away from combustibles. Stay awake and nearby. For unusual heating, slow or incomplete charging stop use and charging. Contact the maker.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check voltage, frequency, output type and limits for each port. Compare the total running and starting power with the ratings. Stop if overload protection trips. If safe, disconnect loads to reduce the total before restarting as instructed. Stop use for a high temperature warning.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Use only chargers, inputs and cables approved by the manufacturer for this station. Never feed a wall socket. Switching to backup may interrupt power. Check charge. Enable the required output as instructed before connecting loads. For continuous power, prevent automatic shutdown as the manual directs. Before connecting medical equipment, check compatibility, cords and devices. Never connect wet or damaged parts. Check medical device settings after power returns. They may reset.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Check compatibility with the supplier before use. Never depend on an estimated runtime.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "ups": {
+    "version": 1,
+    "content": "66600a08168189e1",
+    "steps": [
+      ["decision", "If life depends on a medical device and power fails, call emergency services now, even on backup. Follow the manual for placement and ventilation. Identify the outlets that have battery backup. Surge protection alone does not supply power during an outage. Check the battery connection as instructed.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check the total load against every limit on the UPS label. Watts and volt-amperes are different ratings. Use only equipment the UPS manual permits.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "If overloaded, disconnect nonessential loads. Check battery condition and the runtime chart for the actual load. Use the built-in test as instructed. An overload may leave you with no backup. For repeated battery test failure after charging, arrange replacement as instructed. After installation or battery replacement, calibrate runtime if the manual requires it.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Save work and shut down the computer before the battery runs out. A router may need a powered modem or optical terminal. The provider network can still fail.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. Never assume a computer UPS is suitable for life support. Check the approved backup with the medical device supplier.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "extension-cords": {
+    "version": 1,
+    "content": "a05d97f467d94087",
+    "steps": [
+      ["decision", "Smoke or fire? Get out, call emergency services outside and stay out. Trapped? Close the door and call now. Without smoke, fire or gas, for sparks, frayed wires or burning smells switch off mains immediately only if safe and dry. For heat, damage, loose sockets or tripping, stop use. Unplug only if safe. Avoid hot or damaged parts. Call an electrician. Replace damaged cords.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["equipment", "Heat builds up in the wound cable.", "Watch the markers grow above the windings. The display gives no thermal limit."],
+      ["decision", "For household mains, plug large appliances directly into suitable wall sockets. Avoid extension cords for portable heaters. Choose a suitable wall outlet without adapters or power strips. Never share a heater extension with other appliances.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Outdoors use intact heavy-duty outdoor cords rated above the combined load. Check every plug contact, including the earth pin. Keep connections dry. Protect cables from doors, sharp edges, feet and wheels. Do not cover them with rugs. Insert plugs fully. Never force a grounded plug into a socket without earth. Use residual current protection. If none is installed, use a plug with this protection.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "power-budget": {
+    "version": 1,
+    "content": "cfc70dad6e4583a5",
+    "steps": [
+      ["decision", "If life depends on a medical device and power fails, call emergency services now, even on backup. Watts measure power. Watt-hours measure energy. Use electrical input power, not cooking or motor output. Multiply input watts by hours of use per day. Add the results for the devices you need.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "For amp-hours use the nominal voltage of the same battery. Multiply amp-hours by volts to get watt-hours. If the voltage is unknown, look for watt-hours on the label.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Keep total running watts within the continuous rating. Add loads already running to the starting watts of equipment that starts together. Check this peak and its duration against the source limits.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["equipment", "With a larger load the charge reaches the reserve sooner.", "Follow both columns to the same point in time. The reserve stays fixed and the heavier load leaves less charge."],
+      ["decision", "If life depends on the device and power fails, call emergency services immediately, even on backup. The estimate cannot guarantee runtime. Check actual charge. Plan a safe transfer with your care team if needed.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "solar-outage": {
+    "version": 1,
+    "content": "f3c156c2bb15866c",
+    "steps": [
+      ["equipment", "Sunlight can energize panels during a power cut.", "Follow the light across the array. No part of the animation indicates a safe touch point."],
+      ["decision", "Many grid-connected systems stop supplying the home during an outage. Check with the installer whether your system has a backup mode and which circuits it supplies.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Never start damaged or flooded equipment. Use only the installed backup function as instructed. Do not bypass protection, open enclosures or change the wiring. If water threatens solar cables or an inverter, stay away and arrange professional shutdown.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Plan for less output in poor light and none from panels at night. Check actual battery charge before relying on it. Have damaged equipment inspected before use.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "vehicle-charging": {
+    "version": 1,
+    "content": "e8c5a2cd747e56ff",
+    "steps": [
+      ["decision", "For a carbon monoxide alarm or suspected poisoning, pull over safely if driving. Get everyone into fresh air away from exhaust now. Call emergency services outside, count everyone and stay out. Never run an engine in a garage or other enclosed space, even briefly or with doors open. Keep exhaust clear of windows, doors and vents.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If a battery smokes, burns, swells, leaks, smells unusual, hisses, cracks, pops or gets extremely hot, pull over safely if driving. Warn everyone and get out immediately. Move away. Call emergency services from safety. Stay away. Do not carry the battery or fight the fire.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Charge intact devices only. Stay awake and present. Use an approved adapter within the socket rating. For unusual heating, a hot plug or slow or incomplete charging, stop using the device. Unplug only if safe. Do not open it. Contact the manufacturer. Unplug accessories after use. They can drain the starter battery with the engine off.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "An inverter does not increase the socket rating. Never connect its output to home wiring through a socket.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."]
+    ]
+  },
+  "generator-fuel": {
+    "version": 1,
+    "content": "3887c1c54aee4ccc",
+    "steps": [
+      ["decision", "Keep fuel outside the home in approved, labelled non-glass fuel containers. Keep it away from fuel-burning appliances such as gas water heaters, other ignition sources, openings and children.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Refuel outdoors only. Stop the engine and let it cool first. Keep flames, cigarettes and sparks away. Keep the generator and fuel at least 20 feet from windows, doors and attached garages. Also follow the generator placement instructions.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "If fuel spills, do not start the engine. Keep everyone away from the spill and any ignition sources. For fire or immediate danger, leave and call emergency services from safety. Follow the fuel spill procedure in the manual. For petrol wait until it has evaporated. Do not restart until safe.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Check your manual for fuel use at the planned load. Do not assume filling stations will work during an outage. Check local storage limits before buying fuel.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "outage-communications": {
+    "version": 1,
+    "content": "ed99f1ea78271985",
+    "steps": [
+      ["decision", "Ask providers how long home phone backup lasts and whether emergency calls, personal alarms and medical monitors will work. Check power for the router, modem or optical terminal. Check power to the telephone and its base, too.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "Even with home backup, the provider or a mobile tower can lose power. Keep a charged phone, a power bank, a battery radio and important numbers on paper. Limit phone use and turn on power saving. Find local stations and listen for official updates.", "Text first. Keep the action and its conditions together when this step opens on its own."],
+      ["decision", "Agree when to check in with family and who will relay news. For family updates, try short texts first. Ask for a reply.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
+      ["decision", "In danger, call the local emergency number immediately, even if your provider has no signal. Another network may carry the call. If it fails, seek help nearby if safe. Try a wired landline if available.", "Text first. Keep the action and its conditions together when this step opens on its own."]
+    ]
+  },
+  "accessible-alerts": {
+    "version": 1,
+    "content": "fd74dac25a9ce90f",
+    "steps": [
+      ["communication", "The listener selects a warning format and a helper.", "Switch from speech to text and check that the helper follows the selected channel."],
+      ["equipment", "A text alert and a flashing light work without sound.", "Mute the device and find the backup batteries."],
+      ["equipment", "A warning plays beside a route with spoken directions.", "Hide the screen and follow the direction changes by sound."]
+    ]
+  },
+  "child-coping": {
+    "version": 1,
+    "content": "eeb106d9c3469a69",
+    "steps": [
+      ["decision", "Listening without pressure", "Text first. Find the invitation to talk and the option to stay silent."],
+      ["home", "The news screen switches off as a family returns to its routine.", "Identify an ordinary activity away from the news."],
+      ["decision", "Worsening distress", "Text first. Check that worsening symptoms need help before the time limit."]
+    ]
+  },
+  "child-support": {
+    "version": 1,
+    "content": "35a2249b7b6240af",
+    "steps": [
+      ["decision", "Planning with the child and the care team", "Text first. Identify who knows how to meet the support need."],
+      ["supplies", "Communication aids and essential medical equipment go into the travel kit.", "Disconnect mains power and identify the backup."],
+      ["communication", "A helper gives a short explanation and waits for a gesture.", "Find the pause for the child to respond."]
+    ]
+  },
+  "fall-prevention": {
+    "version": 1,
+    "content": "b36a8ec55cbc4737",
+    "steps": [
+      ["decision", "Review after a fall", "Text first. Identify the check even when there is no visible injury."],
+      ["home", "Loose cables and rugs move out of a lit path.", "Follow the full path from the bed to the door."],
+      ["equipment", "A shoe rests flat with the tread visible.", "Compare the fit and grip before the person moves."]
+    ]
+  },
+  "infant-sleep": {
+    "version": 1,
+    "content": "092cce3432893a0e",
+    "steps": [
+      ["home", "A baby lies on the back on a flat sleep surface.", "Inspect the head and the surface from the side."],
+      ["home", "The cot stands beside the adult bed.", "Check that the two sleep surfaces stay separate."],
+      ["home", "Toys and loose bedding move out of the cot.", "Check the full perimeter for remaining soft objects."]
+    ]
+  },
+  "older-weather": {
+    "version": 1,
+    "content": "8de9e403bf392939",
+    "steps": [
+      ["decision", "Sudden confusion or exposure to heat or cold", "Text first. Find the emergency action and initial protection from cold."],
+      ["decision", "Heat symptoms in an older adult", "Text first. Check the action for mild symptoms and the emergency route."],
+      ["communication", "A helper and a backup arrange visits on a heat warning day.", "Find the second visit and the backup contact."],
+      ["decision", "Water during heat", "Text first. Identify both reasons to ask a doctor about fluid intake."],
+      ["home", "A helper checks heating, warm clothes and the route outside.", "Separate prevention from first aid for suspected hypothermia."]
+    ]
+  },
+  "pet-livestock": {
+    "version": 1,
+    "content": "229d19600a6add4c",
+    "steps": [
+      ["supplies", "Identification and health records go into a travel folder.", "Match each record to its animal without real personal data."],
+      ["terrain", "A trailer moves along a primary and a backup route.", "Block the first route and locate a trained helper."],
+      ["supplies", "Feed and drinking water stay separate by species.", "Find the supply for each group."],
+      ["decision", "Evacuation is impossible", "Text first. Find the local hazard plan before selecting shelter."]
+    ]
+  },
+  "pet-small": {
+    "version": 1,
+    "content": "6a090483eeb8e719",
+    "steps": [
+      ["equipment", "A bird travel cage closes before transport.", "Inspect the door and the housing at the destination."],
+      ["equipment", "A reptile enclosure fits in a secure travel space.", "Compare transport and longer stays."],
+      ["equipment", "A small mammal carrier closes with ventilation clear.", "Inspect the gaps and fastening from both sides."]
+    ]
+  },
+  "school-pickup": {
+    "version": 1,
+    "content": "75aa4d78b268e65b",
+    "steps": [
+      ["decision", "An emergency at school", "Text first. Find the instruction to wait for school directions."],
+      ["communication", "Staff confirm the collection point before departure.", "Compare the school address and the designated pickup site."],
+      ["communication", "The family names a backup adult for pickup.", "Check that the school knows who can collect the child."]
+    ]
+  },
+  "life-jacket": {
+    "version": 1,
+    "content": "ecded98b2a269122",
+    "steps": [
+      ["decision", "The label gives the approved use and the size range.", "Text first. Check the fit for the person now and the warning about pool toys."],
+      ["pair", "The wearer raises and lowers both arms. The helper then lifts the jacket gently at the shoulders.", "Inspect the buckle and the gap below the chin. Read what to do if the jacket rides up."],
+      ["decision", "Condition and continued use affect protection.", "Text first. Check the signs for replacement and the need for supervision."]
+    ]
+  },
+  "ice-safety": {
+    "version": 1,
+    "content": "0f3e6baa6abfbd97",
+    "steps": [
+      ["terrain", "A section cuts through a level cover of snow. Ice above a current is thinner than the adjacent ice.", "Compare the lower surface of the ice at the centre and edges. The drawing gives no safe thickness."],
+      ["decision", "Snow can conceal thin ice and a thaw can weaken it.", "Text first. Locate the warning about testing with a foot."],
+      ["decision", "Keep children and pets close to shore.", "Text first. Check how to call for rescue without entering the ice."]
+    ]
+  },
+  "bath-safety": {
+    "version": 1,
+    "content": "92426fa7e4624f64",
+    "steps": [
+      ["decision", "Prepare supplies within reach before bathing the child.", "Text first. Check the distance between the adult and the child."],
+      ["decision", "The adult must stay with the child even during a brief interruption.", "Text first. Check the response to a phone call or a need to leave."],
+      ["decision", "Empty the bath and containers after use.", "Text first. Include buckets and small pools in the check."]
+    ]
+  },
+  "children-near-water": {
+    "version": 1,
+    "content": "a228e52119965d35",
+    "steps": [
+      ["decision", "An adult takes direct responsibility for each child near water.", "Text first. Check the reach and attention needed for each child."],
+      ["decision", "Distractions can hide a silent emergency.", "Text first. Check the transfer of responsibility before a break."],
+      ["decision", "A suitable life jacket is part of protection near open water.", "Text first. Check the need for adult supervision while wearing a jacket."],
+      ["decision", "A barrier separates the pool from the home.", "Text first. Check every side and the gate."]
+    ]
+  },
+  "boating-safety": {
+    "version": 1,
+    "content": "7a64cc7a8c98afd9",
+    "steps": [
+      ["decision", "A trip plan gives a contact the route and expected return.", "Text first. Check the weather and the information left on shore."],
+      ["decision", "Inspect the boat and equipment before departure.", "Text first. Locate the limits for load and the personal safety equipment."],
+      ["decision", "Brief the group before leaving.", "Text first. Check that everyone knows how to call for help and respond to a fall overboard."]
+    ]
+  },
+  "safe-swimming": {
+    "version": 1,
+    "content": "31d1bb63f9608b91",
+    "steps": [
+      ["decision", "Lifeguards and local information guide site selection.", "Text first. Check weather and signs before entering."],
+      ["decision", "Arrange a companion and a contact on shore.", "Text first. Locate the information needed for a late return."],
+      ["decision", "Enter gradually at a place where conditions permit swimming.", "Text first. Check the restrictions on jumping and diving."],
+      ["decision", "Leave unsafe water or float and signal if in trouble.", "Text first. Check which action is possible if the swimmer cannot get out."]
+    ]
+  },
+  "quarry-swimming": {
+    "version": 1,
+    "content": "08f37f3fd03fb4aa",
+    "steps": [
+      ["decision", "Avoid flooded quarries and unguarded reservoirs.", "Text first. Find the safer alternative for swimming."],
+      ["decision", "Hidden ledges and abrupt changes of depth can make a jump dangerous.", "Text first. Check the warning before any entry or dive."],
+      ["decision", "Intakes can create an unseen current and banks may prevent exit.", "Text first. Do not infer safety from a calm surface."]
+    ]
+  },
+  "dam-danger": {
+    "version": 1,
+    "content": "cc9bc09bc19f9cea",
+    "steps": [
+      ["decision", "The route can pass a low dam with dangerous flow on both sides.", "Text first. Identify the two areas to avoid."],
+      ["decision", "A land route can bypass the dam well away from the water.", "Text first. Check where the boat must leave the water."],
+      ["decision", "A trapped person needs urgent rescue.", "Text first. Check the location report and the need to stay out of the flow."]
+    ]
+  },
+  "ice-fishing": {
+    "version": 1,
+    "content": "c4557df8b5006904",
+    "steps": [
+      ["decision", "Closures, fresh cracks and strong winds can prevent a trip.", "Text first. Check the partner and return plan before departure."],
+      ["decision", "Keep ice picks and flotation equipment accessible.", "Text first. Check which items must be within reach during a fall."],
+      ["decision", "Thickness and strength can change along the route.", "Text first. Check the spacing around holes and the need to return if ice weakens."]
     ]
   }
 }

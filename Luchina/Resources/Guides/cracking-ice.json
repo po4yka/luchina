@@ -1,0 +1,134 @@
+{
+  "format": 2,
+  "id": "cracking-ice",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "snowflake",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "icecrack": {
+      "title": "Внимание – опасный лед!",
+      "publisher": "EMERCOM of Russia, Moscow Region",
+      "url": "https://50.mchs.gov.ru/deyatelnost/deyatelnost/vnimanie-opasnyy-led",
+      "region": "RU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "icepath": {
+      "title": "Основные правила выхода на лед",
+      "publisher": "EMERCOM of Russia, Saint Petersburg",
+      "url": "https://78.mchs.gov.ru/deyatelnost/propaganda/propaganda-sredi-naseleniya/polezno-znat/osnovnye-pravila-vyhoda-na-led",
+      "region": "RU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "thin": {
+      "title": "Операция Тонкий лед",
+      "publisher": "EMERCOM of Russia",
+      "url": "https://mchs.gov.ru/deyatelnost/press-centr/novosti/1430487",
+      "region": "RU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "drift": {
+      "title": "Если оторвало лед.",
+      "publisher": "Гдовский инспекторский участок ГИМС, А. В. Дубченко, Псковское агентство информации",
+      "url": "https://narod.informpskov.ru/news/133263.html",
+      "region": "RU",
+      "published": "2013-12-23",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "floe": {
+      "title": "МЧС спасли 12 рыбаков, которые находились на отколовшейся льдине",
+      "publisher": "ВОСВОД Заречный, МЧС Свердловской области",
+      "url": "https://uralosvod.ru/zarechny",
+      "region": "RU",
+      "published": "2024-04-03",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Ice is cracking under you",
+    "ru": "Лёд трещит под ногами"
+  },
+  "scope": {
+    "en": "If ice cracks or sags but still supports you and your way back is intact.",
+    "ru": "Если лёд трещит или прогибается, но пока держит вас и обратный путь цел."
+  },
+  "terms": {
+    "en": "ice cracking creaking sagging feet thin pond frozen lake return steps shuffle",
+    "ru": "трещит лёд под ногами хруст трещина тонкий прогибается просел идти назад следы"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop moving forward. Go back immediately along your own tracks. Slide your feet over the ice without lifting them.",
+        "ru": "Не идите дальше. Сразу возвращайтесь по своим следам. Скользите ступнями по льду, не отрывая ног от поверхности."
+      },
+      "speech": {
+        "en": "If ice cracks or sags under you, stop going forward. Go back along your own tracks now. Keep your feet on the ice and slide them.",
+        "ru": "Если под ногами трещит или проседает лёд, не идите дальше. Сразу возвращайтесь по своим следам. Скользите ступнями, не отрывая ног ото льда."
+      },
+      "support": [
+        {
+          "source": "icecrack",
+          "passage": "При характерном треске или проседании льда"
+        },
+        {
+          "source": "icepath",
+          "passage": "Возвращение по своим следам"
+        }
+      ],
+      "links": [
+        "ice-self-rescue",
+        "drifting-ice",
+        "fell-through-ice"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are in a group, keep apart and follow one another. Do not gather in one spot or kick the ice to test it.",
+        "ru": "Если вы в группе, держитесь на расстоянии и идите друг за другом. Не собирайтесь в одном месте и не проверяйте лёд ударом ноги."
+      },
+      "support": [
+        {
+          "source": "icepath",
+          "passage": "Переход группой с интервалом"
+        },
+        {
+          "source": "thin",
+          "passage": "Прочность льда и расстояние между людьми"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the ice breaks away and cuts you off, stay away from the edge and call for rescue. If the drifting ice cracks, lie flat with arms and legs spread.",
+        "ru": "Если льдину оторвало и пути назад нет, держитесь подальше от края и вызовите спасателей. Если дрейфующая льдина трещит, лягте, раскинув руки и ноги."
+      },
+      "support": [
+        {
+          "source": "drift",
+          "passage": "Действия на оторванной льдине"
+        },
+        {
+          "source": "floe",
+          "passage": "Если лёд на льдине начинает трещать"
+        }
+      ],
+      "links": [
+        "ice-self-rescue",
+        "drifting-ice",
+        "fell-through-ice"
+      ]
+    }
+  ]
+}

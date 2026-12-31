@@ -1,0 +1,139 @@
+{
+  "format": 2,
+  "id": "children-near-water",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "figure.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cdc": {
+      "title": "Preventing Drowning",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/drowning/prevention/index.html",
+      "region": "US",
+      "published": "2025-09-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "toddler": {
+      "title": "Safety for Your Child: 1 to 2 Years",
+      "publisher": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Safety-for-Your-Child-1-to-2-Years.aspx?form=HealthyChildren",
+      "region": "US",
+      "published": "2022-02-25",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "signs": {
+      "title": "Facts About Drowning",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/local/pennsylvania/southeastern-pennsylvania/about-us/news-and-events/news/facts-about-drowning.html",
+      "region": "US",
+      "published": "2026-08-13",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "usfit": {
+      "title": "Life Jacket Wear / Wearing your Life Jacket",
+      "publisher": "US Coast Guard",
+      "url": "https://uscgboating.org/recreational-boaters/life-jacket-wear-wearing-your-life-jacket.php",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "fence": {
+      "amount": 4,
+      "unit": "foot",
+      "source": "cdc",
+      "quote": "at least four feet in height"
+    }
+  },
+  "title": {
+    "en": "Children near water and pools",
+    "ru": "Дети у воды и в бассейне"
+  },
+  "scope": {
+    "en": "For adults looking after children in or near water.",
+    "ru": "Для взрослых, которые присматривают за детьми в воде или рядом с ней."
+  },
+  "terms": {
+    "en": "child toddler supervision pool fence lifeguard water wings armbands drowning prevention swimming",
+    "ru": "ребёнок малыш присмотр бассейн пруд ограждение калитка нарукавники круг плавание дети у воды"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Choose an adult to watch each child closely at all times. Stay within arm’s reach of a toddler. Keep watch even if the child can swim or a lifeguard is on duty.",
+        "ru": "Договоритесь, кто из взрослых постоянно следит за каждым ребёнком. Будьте от малыша на расстоянии вытянутой руки. Следите за ребёнком, даже если он умеет плавать или рядом дежурит спасатель."
+      },
+      "speech": {
+        "en": "Agree who will watch each child. Watch constantly, even with a lifeguard or if the child can swim. Keep toddlers within arm’s reach.",
+        "ru": "Договоритесь, кто следит за каждым ребёнком. Следите непрерывно, даже при спасателе и если ребёнок умеет плавать. Держитесь от малыша на расстоянии вытянутой руки."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Supervise closely and Learn basic swimming and water safety skills"
+        },
+        {
+          "source": "toddler",
+          "passage": "Drowning"
+        },
+        {
+          "source": "signs",
+          "passage": "Water watcher and arm’s reach"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Drowning can be quick and silent. Put away your phone and reading material. Stay sober. If you have to leave, make sure another adult has taken over before you go.",
+        "ru": "Человек может утонуть быстро и тихо. Отложите телефон и книгу. Оставайтесь трезвыми. Прежде чем отойти, убедитесь, что за ребёнком уже следит другой взрослый."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Supervise closely"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a life jacket that fits the child in and around lakes, rivers and the sea. An adult jacket can be too big. Inflatable toys and foam floats do not protect a child from drowning.",
+        "ru": "На озере, реке или море надевайте на ребёнка у воды и в воде жилет по размеру. Взрослый жилет может быть велик. Надувные игрушки и поплавки из пенопласта не защищают ребёнка от утопления."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Wear a life jacket"
+        },
+        {
+          "source": "usfit",
+          "passage": "Child size lifejackets"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Separate a pool from the house with a fence all the way around the pool. The US CDC recommends a fence at least {fence} feet high. Use a gate that closes and latches by itself. After swimming, lock access doors and remove toys that could draw a child back.",
+        "ru": "Огородите бассейн со всех сторон, отделив его от дома. По рекомендации Центров по контролю и профилактике заболеваний США высота ограждения должна быть не менее {fence} футов. Калитка должна сама закрываться и защёлкиваться. После купания заприте двери, через которые можно выйти к воде, и уберите игрушки, за которыми ребёнок может вернуться."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Build fences that fully enclose pools and Supervise closely"
+        }
+      ],
+      "links": [
+        "spot-drowning",
+        "bath-safety",
+        "life-jacket"
+      ]
+    }
+  ]
+}

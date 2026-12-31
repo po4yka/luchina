@@ -9,19 +9,19 @@
       "findings": [
         {
           "text": "Step 1, High, EN/RU: Include serious facial or palm wounds and difficulty moving before complete movement loss as emergency indications (NHS Cuts and grazes L55–61).",
-          "resolution": null
+          "resolution": "Step 1 adds serious face or palm cuts and difficulty moving as NHS emergency signs."
         },
         {
           "text": "Step 1, High, RU: State the embedded-object exception before instructing users to press the wound, especially for sequential read-aloud use (NHS Cuts and grazes L23–25).",
-          "resolution": null
+          "resolution": "The Russian step now checks for an embedded object before directing pressure, with the NHS exception on both sides."
         },
         {
           "text": "Steps 3–4, Moderate, EN/RU: Add a clean sterile dressing after cleaning and explicitly require urgent assessment if dirt remains (NHS Cuts and grazes L36–39, L46–48).",
-          "resolution": null
+          "resolution": "Steps 3 and 4 cover sterile dressings after cleaning and urgent referral for remaining dirt per NHS."
         },
         {
           "text": "Step 4, Moderate, EN/RU: Replace the categorical claim about antibiotic effectiveness with the CDC recommendation against antibiotic prophylaxis for tetanus (CDC Tetanus L83–85).",
-          "resolution": null
+          "resolution": "Step 4 states the CDC recommendation against antibiotics for tetanus prevention without excluding treatment for infection."
         }
       ]
     },
@@ -32,8 +32,194 @@
       "date": "2026-12-29",
       "content": "bd654b33086b8aa3",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "771c954311cf3970",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 — Moderate: Both languages postpone handwashing until bleeding stops and omit disposable gloves when available. The NHS specifies hand hygiene and available gloves before handling the bleeding wound. Source: NHS Cuts and grazes L21–25, L32–34.",
+          "resolution": "The initial step adds handwashing and disposable gloves per NHS."
+        },
+        {
+          "text": "Step 3 — Moderate: Both languages proceed directly from drying to the final dressing, omitting protection of the wound while cleaning surrounding skin with soap and water, wiping away from the wound with clean material for each stroke. Source: NHS Cuts and grazes L35–38.",
+          "resolution": "Step 3 protects the wound while washing around it per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "771c954311cf3970",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU) | Severity: low | Issue: The bleeding condition is lost for stuck objects. 'If the wound is bleeding and nothing is stuck, press...' is followed by an unconditional 'If an object is stuck, press firmly on both sides of it'. Read literally, a layperson would press firmly around a nail or thorn that is not bleeding. The source gives this pressure only for a wound that is bleeding a lot. Limit it to 'If an object is stuck and the wound is bleeding'. | Source: NHS Cuts and grazes, 'What to do if the wound is bleeding a lot', L21-L25",
+          "resolution": "Pressure on either side of an object now requires bleeding explicitly in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "03b06d68dc596855",
+      "findings": [
+        {
+          "text": "Step 1 — Moderate: Both languages omit the warning against driving yourself to emergency care. The English instruction to get emergency help leaves transport unspecified. Source: NHS Cuts and grazes, lines 55–66.",
+          "resolution": "The NHS emergency action includes the no-driving warning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "03b06d68dc596855",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "155d025f4f547293",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "155d025f4f547293",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1a7e359df8bdf828",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | The card instructs pressure even when a puncture is no longer bleeding, and places gloves after contact with blood. NHS Cuts and grazes, lines 10–14, gives these pressure instructions for bleeding and places hand hygiene and gloves first. Step 3 is too late for initial protection. Move the final sentence to the beginning, replace the opening and shorten the soaked-cloth sentence.",
+          "resolution": "Step 1 now presses only if the wound bleeds and puts gloves in the first sentence."
+        },
+        {
+          "text": "Step 1 | language | medium | The English prohibition on pressing on a stuck object is absent in Russian. NHS Cuts and grazes, line 14, explicitly prohibits this. An embedded nail or thorn could be pushed farther in. Replace the Russian object sentence.",
+          "resolution": "Step 1: the Russian now forbids pressure on the stuck object."
+        },
+        {
+          "text": "Step 1 | language | medium | Russian omits the severity qualifier for face and palm cuts and does not specify emergency help. 'Трудно двигаться' can mean difficulty walking. NHS Cuts and grazes, lines 39–48, specifies a bad cut and difficulty moving the injured area. Replace the emergency sentence. Shorten 'Если есть перчатки, наденьте' by incorporating gloves into the opening.",
+          "resolution": "Step 1 now says \"скорую\", a bad cut and difficulty moving the injured part."
+        },
+        {
+          "text": "Step 2 | harm | high | The stated scope includes saliva contamination. For saliva from a potentially rabid mammal on broken skin, the card offers prompt assessment and an ordinary rinse in step 3. No step gives immediate rabies assessment or the 15-minute wash. WHO, lines 137, 177 and 185, identifies this as severe exposure and requires prompt prophylaxis. A user relying on this card could delay treatment for a potentially fatal infection. Add this sentence. There is sufficient space without removing text.",
+          "resolution": "Step 2 now sends a bite, scratch or lick to the card \"Animal or human bite\", which has the rabies wash and urgency."
+        },
+        {
+          "text": "Step 3 | wording | low | The opening condition is difficult to parse aloud. Russian 'Для небольшой раны после остановки крови' is unnatural. 'Протирая от раны' does not clearly describe the direction of cleaning. NHS Cuts and grazes, lines 20–25, specifies stopped bleeding and outward strokes. Replace the first sentence and the surrounding-skin instruction.",
+          "resolution": "Step 3: the opening and the wiping direction were rewritten."
+        },
+        {
+          "text": "Step 4 | error | low | Verification is uncertain. The cited CDC tetanus source is absent. The previous step also says antibiotics are not recommended to prevent tetanus. NHS Cuts and grazes, line 54, discusses antibiotics for possible wound infection and does not verify the specific tetanus-prevention statement. This is a source gap, not a confirmed contradiction.",
+          "resolution": "No change. The CDC tetanus page, fetched again, says antibiotics should not be used to prevent tetanus; only the wording of step 4 changed for the other check."
+        },
+        {
+          "text": "Step 5 | wording | low | Russian 'появилась краснота, отёк, гной, жар' is awkward when spoken, and 'жар' could mean local warmth or fever. NHS Cuts and grazes, lines 35–37, distinguishes wound changes from a high body temperature. Replace the sentence.",
+          "resolution": "Step 5: the Russian sentence was rewritten."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1a7e359df8bdf828",
+      "findings": [
+        {
+          "text": "Step 2 | harm | medium | The scope includes contact with saliva, but no step mentions rabies. A person whose wound an animal licked gets only 'prompt medical assessment' and a short rinse in step 3. WHO lists 'contamination of mucous membrane or broken skin with saliva from animal licks' as severe exposure and asks for a wash with soap and water for at least 15 minutes and immediate vaccination; NHS rabies: 'Get medical help immediately'. Uncertain whether the app routes these people to the animal-bite card. To make room, remove 'even if dates are uncertain'.",
+          "resolution": "Step 2 now opens the card \"Animal or human bite\" after a bite, scratch or lick."
+        },
+        {
+          "text": "Step 1 | language | low | English 'a bad face or palm cut', Russian 'порезаны лицо или ладонь' without 'сильно'. Source cuts-and-grazes: 'a bad cut on your face or the palm of your hand'.",
+          "resolution": "Step 1: \"сильно порезаны\" was added."
+        },
+        {
+          "text": "Step 4 | wording | low | 'Antibiotics are not recommended for tetanus prevention' is no action for the listener and can be heard as 'do not take antibiotics', although cuts-and-grazes (Treatments) says a clinician may give antibiotics if the cut could be infected. The tetanus source page is not in the pack, so the statement itself was not checked. Delete it or make it an action.",
+          "resolution": "Step 4 now says not to take antibiotics on your own to prevent tetanus."
+        },
+        {
+          "text": "Step 3 | wording | low | 'протирая от раны' is not clear Russian for 'wiping outwards'; the direction is lost.",
+          "resolution": "Step 3: the Russian now says to wipe from the wound outwards."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "026e66b7ff0f4db0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "026e66b7ff0f4db0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "026e66b7ff0f4db0",
+      "findings": [
+        {
+          "text": "Step 2 | wording | medium | Both languages can be heard as asking whether an animal bit or scratched an existing wound. A person whose puncture was caused by the bite itself may miss the immediate rabies instructions. NHS, Rabies, lines 17–18 and 23–28, distinguishes bites and scratches from licking an existing wound. Replace the opening sentence.",
+          "resolution": "Step 2 now separates a bite or scratch from licking of a wound."
+        },
+        {
+          "text": "Step 4 | error | low | uncertain — The previous text says antibiotics are not recommended for tetanus prevention. The short text limits that advice to taking them on your own, which can suggest that prescribed antibiotics prevent tetanus. The cited CDC page is unavailable, so the original recommendation cannot be independently checked. Restore the previous sentence.",
+          "resolution": "Step 4 now says that antibiotics are not recommended to prevent tetanus."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "026e66b7ff0f4db0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "19a90b01b725eb6b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "19a90b01b725eb6b",
+      "findings": []
     }
   ],
-  "content": "bd654b33086b8aa3",
+  "content": "19a90b01b725eb6b",
   "decision": null
 }

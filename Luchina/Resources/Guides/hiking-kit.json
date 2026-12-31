@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "id": "hiking-kit",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "backpack",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "kit": {
+      "title": "Ten Essentials",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/10essentials.htm",
+      "region": "US",
+      "published": "2026-05-28",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nz": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "What to pack for a hike",
+    "ru": "Что взять в поход"
+  },
+  "scope": {
+    "en": "For a day hike or a longer trip. Adapt the kit to the weather, route and group.",
+    "ru": "Для однодневного выхода и долгого похода. Учитывайте погоду, маршрут и состав группы."
+  },
+  "terms": {
+    "en": "hiking equipment ten essentials backpack day hike checklist supplies",
+    "ru": "поход снаряжение рюкзак турист комплект вещи список что взять"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Pack a paper map, compass, headlamp and spare batteries. Learn to use them. Save an offline map and charge your phone and backup battery.",
+        "ru": "Возьмите бумажную карту, компас, налобный фонарь и запасные батарейки. Научитесь ими пользоваться. Сохраните карту офлайн, зарядите телефон и внешний аккумулятор."
+      },
+      "support": [
+        {
+          "source": "kit",
+          "passage": "Navigation, Illumination"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack layers for the worst possible weather on your route, rain protection and an emergency shelter. Take a hat, sunglasses and sunscreen.",
+        "ru": "Возьмите одежду для самой плохой погоды на маршруте, защиту от дождя и аварийное укрытие. Добавьте головной убор, солнцезащитные очки и крем от солнца."
+      },
+      "support": [
+        {
+          "source": "kit",
+          "passage": "Sun protection, Extra clothing, Emergency shelter"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take drinking water, a way to treat more water and an extra day’s food that needs no cooking. Check where you can refill along the route.",
+        "ru": "Возьмите питьевую воду, средство для обработки воды и запас готовой еды ещё на сутки. Проверьте, где на маршруте можно пополнить запас воды."
+      },
+      "support": [
+        {
+          "source": "kit",
+          "passage": "Nutrition, Hydration"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check expiry dates and pack your first aid kit and regular medicines. Pack repair tools, fire starters and waterproof matches or a lighter. Check local fire restrictions.",
+        "ru": "Проверьте сроки годности и возьмите аптечку и свои обычные лекарства. Добавьте ремнабор, растопку и непромокаемые спички или зажигалку. Проверьте местные запреты на огонь."
+      },
+      "support": [
+        {
+          "source": "kit",
+          "passage": "First-aid supplies, Repair kit and tools, Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take a whistle. Plan how to call for help beyond mobile coverage. Leave the route and return time with someone who can raise the alarm.",
+        "ru": "Возьмите свисток. Решите, как вызвать помощь вне зоны сотовой связи. Оставьте маршрут и время возвращения человеку, который сможет поднять тревогу."
+      },
+      "support": [
+        {
+          "source": "nz",
+          "passage": "Emergency communication"
+        },
+        {
+          "source": "plan",
+          "passage": "Signal for help"
+        },
+        {
+          "source": "kit",
+          "passage": "Tell someone where you are going"
+        }
+      ],
+      "links": [
+        "trip-plan"
+      ]
+    }
+  ]
+}

@@ -24,7 +24,7 @@ import Testing
     }
 
     @Test func faceStaysAboveWaterAsHipsRiseAndLimbsOpen() throws {
-        for scene in [VisualScene.coldRecline, .iceScull, .iceVoice, .bankVoice] {
+        for scene in [VisualScene.coldGasp, .coldRecline, .floatFirst, .iceScull, .iceVoice, .bankVoice] {
             let start = pose(scene, 0, alternate: scene == .iceVoice)
             let finish = pose(scene, 1, alternate: scene == .iceVoice)
             let firstHip = try #require(start.last { $0.tint == .graphite && $0.size.x == 0.515 })
@@ -60,19 +60,78 @@ import Testing
         }
     }
 
-    @Test func onlyTheShallowSectionHasFootSupport() throws {
-        let deep = pose(.bankVoice, 1)
-        #expect(!deep.contains { $0.tint == .sand && $0.center.y < -1 })
-        for i in 0 ... 24 {
-            let shallow = pose(.bankVoice, Float(i) / 24, alternate: true)
-            let bottom = try #require(shallow.first { $0.tint == .sand && $0.center.y < -1 })
-            let feet = shallow.filter { $0.shape == .turned(.outsole) && $0.center.y < 0 }
-            try #require(feet.count == 2)
-            for sole in feet {
-                let gap = sole.center.y - sole.size.z / 2 - bottom.center.y - bottom.size.y / 2
-                #expect(abs(gap) < 0.0001)
+    @Test func theBankCallerNeverSuggestsStandingOnAnUnknownBottom() throws {
+        for other in [false, true] {
+            for i in 0 ... 24 {
+                let parts = pose(.bankVoice, Float(i) / 24, alternate: other)
+                #expect(!parts.contains { $0.tint == .sand && $0.center.y < -1 })
+                let shoes = parts.filter { $0.shape == .turned(.outsole) }
+                try #require(shoes.count == 4)
+                #expect(shoes.prefix(2).allSatisfy { $0.center.x + $0.size.y / 2 < -0.7 })
+                #expect(shoes.suffix(2).allSatisfy { $0.center.y < 0.22 })
+                let hip = try #require(parts.last { $0.tint == .graphite && $0.size.x == 0.515 })
+                #expect(hip.center.x > 0.5)
+                let helper = try #require(parts.first { $0.shape == .turned(.jacket) && $0.tint == .blue })
+                #expect(helper.center.x < -0.7)
             }
         }
+        let clear = try jacket(pose(.iceVoice, 1))
+        let broken = try jacket(pose(.iceVoice, 1, alternate: true))
+        #expect(clear.center.x < -1.6 && broken.center.x > -0.3)
+    }
+
+    @Test func theMouthIsLowWithoutAWaveOrForwardProgress() throws {
+        for i in 0 ... 24 {
+            let parts = pose(.lowHead, Float(i) / 24)
+            let face = try #require(parts.first { $0.shape == .turned(.face) })
+            let mouth = face.center + face.rotation.act([0, -0.077, 0.152])
+            #expect(mouth.y > 0 && mouth.y < 0.044)
+            let palms = parts.filter { $0.shape == .turned(.palm) }
+            #expect(palms.count == 2 && palms.allSatisfy { $0.center.y < 0 })
+            #expect(abs(face.center.z) < 0.02)
+        }
+    }
+
+    @Test func theRiverCarriesTheFeetFirstAboveTheBed() throws {
+        for scene in [VisualScene.feetDownstream, .riverDrift] {
+            var previous: Float = -2
+            for i in 0 ... 24 {
+                let parts = pose(scene, Float(i) / 24)
+                let head = try #require(parts.first { $0.shape == .turned(.face) })
+                let shoes = parts.filter { $0.shape == .turned(.outsole) }
+                #expect(head.center.x > previous)
+                #expect(shoes.count == 2 && shoes.allSatisfy {
+                    $0.center.x > head.center.x + 1.72 && $0.center.y > 0.98
+                })
+                previous = head.center.x
+            }
+        }
+    }
+
+    @Test func theFloeMovesWithBothFeetNearItsCentre() throws {
+        for i in 0 ... 18 {
+            let parts = pose(.floeSignal, Float(i) / 18)
+            let cover = try #require(parts.first { $0.size.x == 2.421 })
+            let shoes = parts.filter { $0.tint == .rubber }
+            #expect(shoes.count == 2 && shoes.allSatisfy {
+                abs($0.center.x - cover.center.x) < 0.16 && abs($0.center.z) < 0.18 &&
+                abs($0.center.y - $0.size.y / 2 - cover.center.y - cover.size.y / 2) < 0.0001
+            })
+        }
+    }
+
+    @Test func theBeltReleasesBeforeTheSideWindowDrops() throws {
+        let start = pose(.sideWindow, 0)
+        let open = pose(.sideWindow, 0.31)
+        let end = pose(.sideWindow, 1)
+        let clasp = try #require(start.first { $0.tint == .aluminum })
+        let released = try #require(open.first { $0.tint == .aluminum })
+        let pane = try #require(start.first { $0.tint == .glass })
+        let still = try #require(open.first { $0.tint == .glass })
+        let lowered = try #require(end.first { $0.tint == .glass })
+        #expect(released.center.y > clasp.center.y + 0.271)
+        #expect(still.center == pane.center)
+        #expect(lowered.center.y + lowered.size.y / 2 < 0)
     }
 
     @Test func supportSettlesOnlyAfterTheHandsReachIt() throws {
@@ -157,7 +216,13 @@ import Testing
     @Test func waitingStopsBeforeALiftAndDryCoverDependsOnBreathing() throws {
         for scene in [VisualScene.bankWait, .iceWait] {
             for i in 0 ... 20 {
-                let body = try jacket(pose(scene, Float(i) / 20))
+                let parts = pose(scene, Float(i) / 20)
+                let body = try jacket(parts)
+                let float = try #require(parts.first { $0.tint == .amber && $0.size.z == 1.236 })
+                let head = try #require(parts.first { $0.shape == .turned(.face) })
+                let mouth = head.center + head.rotation.act([0, -0.077, 0.152])
+                #expect(mouth.y > 0.1 && float.center.y < body.center.y)
+                #expect(abs(float.center.x - body.center.x) < 0.25)
                 #expect(body.center.x > -0.32 && body.center.y < 0.08)
             }
         }
