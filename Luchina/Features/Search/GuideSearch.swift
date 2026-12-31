@@ -114,6 +114,8 @@ private let guideIndexes: [String: GuideIndex] = {
 
 /// Searches the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index.
 struct GuideSearch: Sendable {
+    /// The guides of the app. `bundledFiles` reads all files at each use.
+    static let bundled = Set(GuideLibrary.bundledFiles.keys)
     private static let hiddenFire = "call.fire"
     /// A lower value of `best` does not select the first guide for an urgent text.
     private static let nearUrgent: Float = 0.3
@@ -702,7 +704,7 @@ struct SubjectCheck: Sendable {
 
     /// A subject that needs a review of its medical and safety content.
     /// A generated text needs the wide check, because the index can reject a sign of danger.
-    func needsReview(_ text: String) -> Bool { isAboutHealth(text: text) || isUrgent(text) || namesDanger(text) || parts(text).contains(where: search.isNearDanger) || parts(text).contains { search.subjects($0).contains { $0.guide.medical && $0.subject.isCertain } } }
+    func needsReview(_ text: String) -> Bool { isAboutHealth(text: text) || namesDanger(text) || parts(text).contains(where: search.isNearDanger) || isUrgent(text) || parts(text).contains { search.subjects($0).contains { $0.guide.medical && $0.subject.isCertain } } }
 }
 
 /// Finds the kinds of places for a text, also with another word form or writing system.
