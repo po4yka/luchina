@@ -193,7 +193,8 @@ private struct MainTabs: View {
                 return
             }
             do {
-                try await InventoryReminders.refresh(plan, app: app, enabled: reminders, outage: mode == .blackout)
+                try await InventoryReminders.refresh(plan, app: app, enabled: reminders, outage: mode == .blackout,
+                                                     lists: ChecklistCatalog.current())
                 session.reminderFailed = false
             } catch is CancellationError {
                 return

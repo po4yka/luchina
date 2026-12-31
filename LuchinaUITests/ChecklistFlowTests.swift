@@ -52,6 +52,27 @@ final class ChecklistFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["checklist.family-communication"].label.contains("Items left — 10"))
     }
 
+    func testPreparationOpensTheThreatListsAndShopping() {
+        launch("en-GE")
+        tap(app.buttons["now.mode"])
+        app.buttons["Preparation"].tap()
+        tap(app.buttons["now.checklist.power-cut"])
+        XCTAssertTrue(app.reach(app.buttons["checklist.urgentGuide"]))
+        capture("Power cut, locked")
+        tap(app.buttons["checklist.unlock"])
+        XCTAssertTrue(app.staticTexts["Items left — 15"].appears())
+        tap(app.buttons["checklist.shop"])
+        XCTAssertTrue(app.buttons["Add to the shopping list — 0"].appears())
+        capture("Power cut, shopping and next check")
+        tap(app.buttons["checklist.shopping"])
+        XCTAssertTrue(app.reach(app.buttons["purchase.saved"].firstMatch))
+        capture("Shopping list from a checklist")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["checklist.interval"])
+        app.buttons["90 d"].tap()
+        capture("Power cut, own interval")
+    }
+
     func testListsInRussianWithLargeText() {
         launch("ru-GE", large: true)
         tap(app.buttons["now.checklists"])
@@ -62,6 +83,10 @@ final class ChecklistFlowTests: XCTestCase {
         tap(app.buttons["checklist.item.people"])
         XCTAssertTrue(app.buttons["checklist.item.people"].shows("Готово"))
         capture("Leaving home, large Russian items")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["checklist.storm"])
+        XCTAssertTrue(app.descendants(matching: .any)["checklist.note"].firstMatch.appears())
+        capture("Storm, large Russian text")
     }
 
     private func launch(_ locale: String, large: Bool = false) {

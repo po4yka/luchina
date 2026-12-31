@@ -93,7 +93,7 @@ Use the five native tabs in [DESIGN.md](../DESIGN.md). The user selects a mode. 
 | Mode | Priority on Now |
 | --- | --- |
 | Normal | Preparation gaps, expiring items and updates |
-| Preparation | Next 24 hours, charging, downloads, cash and plan review |
+| Preparation | [Checklists](CHECKLISTS.md) for a power cut and a storm, next 24 hours, charging, downloads, cash and plan review |
 | No internet | Available channels, communication guides, family updates, contacts and meeting points |
 | Power outage | Battery budget, water, food, medicine storage and applicable safety guides |
 | Evacuation | Evacuation and family guides, gathering point, expected people, route, documents and the [checklist](CHECKLISTS.md) of things to take |

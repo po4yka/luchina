@@ -3,7 +3,7 @@ import MessageUI
 import SwiftUI
 
 struct ReadinessLine: Identifiable, Equatable {
-    enum Kind: CaseIterable { case supplies, guideVoice, phraseVoices, maps, storage, backup, exchange, rehearsal, satellite, unavailable }
+    enum Kind: CaseIterable { case supplies, checklists, guideVoice, phraseVoices, maps, storage, backup, exchange, rehearsal, satellite, unavailable }
 
     /// `info` is a fact that needs no action, or that the user cannot change in this build.
     enum State { case good, attention, unknown, info }
@@ -60,6 +60,7 @@ struct ReadinessLine: Identifiable, Equatable {
         ReadinessLine.Kind.allCases.map { kind in
             let (detail, state) = switch kind {
             case .supplies: supplies(app, date)
+            case .checklists: checklists(app, date)
             case .guideVoice: guideVoice(app)
             case .phraseVoices: phraseVoices(app)
             case .maps: maps(app)
@@ -92,6 +93,18 @@ struct ReadinessLine: Identifiable, Equatable {
             + (oldest.map { " · " + app.text("Updated \($0.formatted(.dateTime.day().month().year().locale(app.locale)))") } ?? "")
         if old > 0 { return (detail + " · " + app.text("Needs attention") + " · " + String(old), .attention) }
         return (detail, known == Category.allCases.count ? .good : .attention)
+    }
+
+    /// The user saves the date of a check. A mark is not evidence, so this line does not count the marks.
+    private func checklists(_ app: AppLocale, _ date: Date) -> Value {
+        guard let plan else { return locked(app) }
+        let lists = ChecklistCatalog.current()
+        let due = plan.dueChecks(lists, at: date).count
+        if due > 0 { return (app.text("Time to check again — \(due)", table: "Checklists"), .attention) }
+        guard let next = lists.filter({ !$0.isPublic }).compactMap({ plan.nextCheck($0.id) }).min() else {
+            return (app.text("No saved date of a check", table: "Checklists"), .info)
+        }
+        return (app.nextCheck(next), .good)
     }
 
     private func guideVoice(_ app: AppLocale) -> Value {
@@ -164,6 +177,7 @@ extension ReadinessLine.Kind {
     func title(_ app: AppLocale) -> String {
         switch self {
         case .supplies: app.text("Supplies")
+        case .checklists: app.text("Checklists", table: "Checklists")
         case .guideVoice: app.text("Voice for guides", table: "Experience")
         case .phraseVoices: app.text("Voices for phrases", table: "Experience")
         case .maps: app.text("Saved maps", table: "Experience")
@@ -242,6 +256,7 @@ struct ReadinessView: View {
         Group {
             switch line.id {
             case .supplies: NavigationLink { PlanGate { _ in ReviewView() } } label: { label }
+            case .checklists: NavigationLink { ChecklistsView() } label: { label }
             case .phraseVoices where !Phrasebook.bundled.available.isEmpty: NavigationLink { PhrasebookView() } label: { label }
             case .maps, .storage: NavigationLink { PackagesView() } label: { label }
             case .backup: NavigationLink { PlanGate { _ in RecoveryView() } } label: { label }

@@ -3,7 +3,7 @@ import SwiftUI
 /// One line of a mode on Now. `docs/SPECIFICATION.md` has the table of the modes.
 enum Priority: CaseIterable {
     case readiness, expiring, updates
-    case nextDay, battery, downloads, cash, confirmation
+    case nextDay, battery, downloads, cash, confirmation, threats
     case channels, exchange, family, contacts, points
     case water, food, medicines, guides
     case gathering, people, route, documents, things
@@ -11,7 +11,7 @@ enum Priority: CaseIterable {
     /// A private line is visible only with an unlocked plan.
     var isPrivate: Bool {
         switch self {
-        case .readiness, .updates, .battery, .downloads, .channels, .guides, .things: false
+        case .readiness, .updates, .battery, .downloads, .channels, .guides, .things, .threats: false
         default: true
         }
     }
@@ -40,6 +40,7 @@ enum Priority: CaseIterable {
         case .route: app.text("Route", table: "Experience")
         case .documents: app.text("Documents", table: "Documents")
         case .things: app.text("Things to take", table: "Experience")
+        case .threats: app.text("Prepare for a threat", table: "Checklists")
         }
     }
 }
@@ -81,7 +82,7 @@ extension Mode {
     var priorities: [Priority] {
         switch self {
         case .normal: [.readiness, .expiring, .updates]
-        case .preparing: [.nextDay, .battery, .downloads, .cash, .confirmation]
+        case .preparing: [.threats, .nextDay, .battery, .downloads, .cash, .confirmation]
         case .offline: [.channels, .guides, .exchange, .family, .contacts, .points]
         case .blackout: [.battery, .water, .food, .medicines, .guides]
         case .evacuating: [.guides, .gathering, .people, .route, .documents, .things]
@@ -217,6 +218,7 @@ struct ModeSection: View {
                 ForEach(mode.availableGuides(in: catalog)) { card in guideRow(card) }
             }
         case .things: ChecklistLink(id: ChecklistCatalog.leavingHome, identifier: "now.things")
+        case .threats: ForEach(ChecklistCatalog.threats, id: \.self) { ChecklistLink(id: $0, identifier: "now.checklist.\($0)") }
         default: EmptyView()
         }
     }
@@ -231,7 +233,7 @@ struct ModeSection: View {
     @ViewBuilder private func privateRow(_ item: Priority, _ plan: Household) -> some View {
         switch item {
         case .expiring:
-            let count = plan.attentionCount(at: date, app: app)
+            let count = plan.attentionCount(at: date, app: app) + plan.dueChecks(ChecklistCatalog.current(), at: date).count
             link(item, count == 0 ? app.text("No items") : app.text("Needs attention") + " · " + String(count), count == 0 ? "checkmark.circle" : "exclamationmark.triangle") {
                 PlanGate { _ in ReviewView() }
             }
@@ -278,7 +280,7 @@ struct ModeSection: View {
         case .route: route(item, plan)
         case .documents:
             link(item, app.text("Saved — \((plan.documents ?? []).count)", table: "Experience"), "doc.on.doc") { PlanGate { _ in DocumentsView() } }
-        case .readiness, .battery, .downloads, .channels, .guides, .things: EmptyView()
+        case .readiness, .battery, .downloads, .channels, .guides, .things, .threats: EmptyView()
         }
     }
 
