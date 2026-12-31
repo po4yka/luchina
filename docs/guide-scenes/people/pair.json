@@ -336,45 +336,69 @@
     "check": "Locate the recovery guide for no response with normal breathing. Abnormal breathing leads to CPR without waiting for the next speech cue.",
     "scene": "conversationCheck"
   },
-  "recovery-position/9": {
-    "content": "101afcf0362886aa",
-    "view": "Long-axis view through head, neck and back with a second view of airway status.",
-    "start": "In this injury example the airway cannot stay open. A helper supports the head and neck.",
-    "motion": "Turn the body onto its side. Keep the head in line with the trunk without a separate backward tilt.",
-    "check": "Check the fixed alignment through the turn. Contrast with step 3, where the airway stays open.",
-    "scene": "alignedRoll"
+  "recovery-position/1": {
+    "content": "d1208d4fb3ae0031",
+    "view": "Near view of the head and chest from the free side.",
+    "start": "The person lies on the back. The helper kneels at the shoulder.",
+    "motion": "The hands open the airway. The helper goes down with the ear at the mouth and the eyes on the chest. The chest rises two times. Then the head sinks a little and the hands open the airway again.",
+    "check": "The hands keep the airway open during the full check. The chest movement is visible past the head of the helper.",
+    "scene": "recoveryBreathing"
   },
   "recovery-position/4": {
-    "content": "101afcf0362886aa",
-    "view": "Side profile of the supported infant in the adult’s arms.",
-    "start": "Use the infant model selected by guide age. Frame the supporting arms, head and chest together.",
-    "motion": "Keep the head angled downwards in the supported hold while the adult’s gaze returns to the breathing check.",
-    "check": "The infant remains in the arms. Only the adult and older child branches continue to the floor sequence.",
+    "content": "d1208d4fb3ae0031",
+    "view": "Near view of the adult and the infant from the front.",
+    "start": "The infant lies level in the arms. One palm is under the head and the other one is under the back.",
+    "motion": "The arms lower the head a little. The infant stays still during the text about CPR. Then the chest rises three times while the adult looks at the face and the chest.",
+    "check": "The infant stays in the arms. The head is lower than the hips, but the neck stays in line with the body.",
     "scene": "infantHold"
   },
   "recovery-position/5": {
-    "content": "101afcf0362886aa",
-    "view": "Overhead view with a fixed marker beside the kneeling helper.",
-    "start": "Show the person on the floor, both legs visible, with glasses and pocket objects in a separate detail view.",
-    "motion": "Straighten the legs and move the glasses and bulky objects clear. Move the near arm out at a right angle to the trunk, bend the elbow and turn the palm up.",
-    "check": "Rotate to the helper’s side. Check the near shoulder, bent elbow and visible palm before the far arm moves.",
+    "content": "d1208d4fb3ae0031",
+    "view": "View from the free side. The camera follows the hands from the feet to the head.",
+    "start": "One knee of the person lies to the side. The person has glasses and an object in the pocket.",
+    "motion": "The helper straightens the leg, takes off the glasses, removes the object from the pocket and moves the near arm along the floor.",
+    "check": "The upper arm has a right angle to the body, the elbow is bent and the palm is up. The loose items are on the floor away from the person.",
     "scene": "recoveryArm"
   },
   "recovery-position/6": {
-    "content": "101afcf0362886aa",
-    "view": "Oblique view from the near cheek to the opposite foot.",
-    "start": "The helper remains on the same side. Keep the prepared near arm on the floor.",
-    "motion": "Bring the far arm across the chest and hold the back of that hand at the near cheek. The helper’s free hand raises the far knee until the foot lies flat.",
-    "check": "Pause when the sole meets the floor. Check the back of the hand at the cheek and the two different roles of the helper’s hands.",
+    "content": "d1208d4fb3ae0031",
+    "view": "Oblique view from above the head to the far foot.",
+    "start": "The near arm is ready on the floor.",
+    "motion": "One hand brings the far arm across the chest and stays with it at the cheek. The other hand pulls up the far knee.",
+    "check": "The back of the far hand is on the near cheek. The sole of the far foot is flat on the floor.",
     "scene": "recoveryCheek"
   },
   "recovery-position/7": {
-    "content": "101afcf0362886aa",
-    "view": "End-on view along the trunk with a close view of cheek contact.",
-    "start": "Begin with the far foot planted and the back of the hand held at the cheek. Mark the helper’s side.",
-    "motion": "Track the far leg and pelvis as the body rolls towards the helper. Keep cheek contact, bend the upper leg to a right angle, then show the head tilt and chin lift.",
-    "check": "Reverse the roll to inspect continuous cheek contact. In the final side view check the upper leg and the order of head and chin movement.",
+    "content": "d1208d4fb3ae0031",
+    "view": "View from the head end that goes up during the turn. At the end it goes to the front of the face.",
+    "start": "One hand of the helper is at the cheek and the other one is on the far knee.",
+    "motion": "The pull on the leg turns the pelvis first and the chest after it. Then both hands bend the upper leg. At the end, one hand tilts the head and two fingers lift the chin.",
+    "check": "The helper stays on the side of the turn. The hip and the knee of the upper leg have right angles. The near arm stays on the floor in front of the body.",
     "scene": "recoveryRoll"
+  },
+  "recovery-position/8": {
+    "content": "d1208d4fb3ae0031",
+    "view": "Near view from the head end.",
+    "start": "The helper kneels behind the head of an injured person with the hands on the thighs.",
+    "motion": "The hands go to both sides of the head, with the fingers along the neck, and stay there. The chest rises two times.",
+    "check": "The head does not turn or tilt when the hands touch it or later.",
+    "scene": "recoveryNeck"
+  },
+  "recovery-position/9": {
+    "content": "d1208d4fb3ae0031",
+    "view": "View from the free side with both helpers in the frame. At the end it goes to the front of the face.",
+    "start": "One helper kneels behind the head and the other one kneels at the side of an injured person.",
+    "motion": "The first helper holds the head and neck. The second helper prepares the arms and the far leg and turns the body. The first helper turns the head at the same rate and continues to hold it while the chest rises two times.",
+    "check": "The head stays in line with the trunk in each frame. There is no chin lift at the end.",
+    "scene": "alignedRoll"
+  },
+  "recovery-position/10": {
+    "content": "d1208d4fb3ae0031",
+    "view": "Oblique view from the head end, past the helper, with the face of the person in the frame.",
+    "start": "The person is on the side with the airway open. The helper kneels in front of the face.",
+    "motion": "The chest rises several times while the helper watches. The helper puts a hand on the shoulder and speaks. The hand stays during the text about CPR. Then the helper watches the breathing again.",
+    "check": "The face and the chest stay visible. The person does not respond to the hand.",
+    "scene": "recoveryWatch"
   },
   "seizure/1": {
     "content": "daa52b8e817f3aeb",

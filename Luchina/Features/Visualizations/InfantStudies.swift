@@ -50,37 +50,6 @@ extension SceneDrawing {
         lapStudy(raised: 0, clearance: 0.142 * (1 - cradle), cradle: cradle,
                  roll: phase(t, 0.2, 0.61), transfer: phase(t, 0.615, 0.956))
     }
-
-    /// A separate recovery study. The infant stays in the adult's arms.
-    mutating func infantHold(_ t: Float) {
-        let watch = phase(t, 0.04, 0.85)
-        let nod = simd_quatf(angle: 0.68 + 0.345 * watch, axis: [1, 0, 0])
-        let gaze = simd_quatf(angle: -0.47 + 0.39 * watch, axis: [0, 1, 0])
-        let neck = V3(0, 1.055, -0.256)
-        let head = neck + (gaze * nod).act([0, 0.192, 0.037])
-        contact([0, 0, -0.248], width: 1.113, depth: 0.645)
-        turned([0, 0.493, -0.265], [0.841, 0.985, 0.519], .jacket, .blue)
-        turned([0, 0.949, -0.265], [0.397, 0.08, 0.341], .knuckle, .fabric)
-        rod([0, 0.839, -0.265], neck, radius: 0.11, .skin)
-        rod(neck, head, radius: 0.096, .skin)
-        face(at: head, look: gaze * nod, tiedHair: true)
-
-        let tilt = simd_quatf(angle: 0.196, axis: [0, 0, 1])
-        let baby = InfantPose(origin: [0, 0.58, 0.255], frame: tilt * simd_quatf(angle: -1.4, axis: [1, 0, 0]))
-        clothedInfant(baby, resting: true, breath: sin(.pi * t) * 0.008)
-        for side: Float in [-1, 1] {
-            let shoulder = V3(0.373 * side, 0.811, -0.221)
-            let elbow = baby.origin + tilt.act([side * 0.505, -0.218, -0.099])
-            let wrist = baby.origin + tilt.act([side * 0.105, -0.164, 0.012])
-            ball(shoulder, V3(repeating: 0.22), .blue)
-            limb(shoulder, elbow, width: 0.222, overlap: 0.146, profile: .sleeve, tint: .blue)
-            ball(elbow, V3(repeating: 0.189), .skin)
-            limb(elbow, wrist, width: 0.186, overlap: 0.085, profile: .forearm, tint: .skin)
-            let along = tilt.act([-side, 0, 0])
-            let palm = tilt.act([0, 1, 0])
-            fingers(wrist: wrist, forward: along, palm: palm, side: side, flex: 0.12)
-        }
-    }
 }
 
 extension SceneDrawing {

@@ -10,7 +10,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case exitRehearsal, quietCorner, petExit, waterOffer
     case adultResponse, adultCall, adultStart, adultHeel, adultRecoil, adultBreaths, adultBlocked
     case adultDefibrillator, adultPads, adultClear, adultResume, adultUntil
-    case recoveryArm, recoveryCheek, recoveryRoll
+    case recoveryBreathing, recoveryArm, recoveryCheek, recoveryRoll, recoveryNeck, recoveryWatch
     case childResponse, childCall, childAirway, infantAirway, childCheck, childBreaths, infantBreaths, childObject
     case childPalm, infantThumbs, childDepth, infantDepth, childCycle, childDefibrillator, childMode, childPads, childClear
     case childUntil, childGasps
@@ -663,7 +663,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         switch self {
         case .adultResponse, .adultCall, .adultStart, .adultHeel, .adultRecoil, .adultBreaths, .adultBlocked,
              .adultDefibrillator, .adultPads, .adultClear, .adultResume, .adultUntil,
-             .recoveryArm, .recoveryCheek, .recoveryRoll,
+             .recoveryBreathing, .recoveryArm, .recoveryCheek, .recoveryRoll, .recoveryNeck, .recoveryWatch,
              .childResponse, .childCall, .childAirway, .infantAirway, .childCheck, .childBreaths, .infantBreaths, .childObject,
              .childPalm, .infantThumbs, .childDepth, .infantDepth, .childCycle, .childDefibrillator, .childMode, .childPads, .childClear,
              .childUntil, .childGasps,
@@ -779,7 +779,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .adultUntil: "figure.wave"
         case .adultBlocked: "exclamationmark.triangle"
         case .adultRecoil: "arrow.up.and.down"
+        case .recoveryBreathing: "wind"
         case .recoveryArm: "figure.arms.open"
+        case .recoveryNeck: "hands.and.sparkles"
+        case .recoveryWatch: "eye"
         case .recoveryCheek: "hand.raised"
         case .recoveryRoll: "arrow.turn.down.right"
         case .childResponse: "person.wave.2"
@@ -1268,7 +1271,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .adultResume: app.text("Resume compressions at once", table: "Visualizations")
         case .adultUntil: app.text("When to stop CPR", table: "Visualizations")
         case .adultRecoil: app.text("Chest recoil", table: "Visualizations")
+        case .recoveryBreathing: app.text("Airway and breathing", table: "Visualizations")
         case .recoveryArm: app.text("Near arm", table: "Visualizations")
+        case .recoveryNeck: app.text("Still head and neck", table: "Visualizations")
+        case .recoveryWatch: app.text("Watching the person", table: "Visualizations")
         case .recoveryCheek: app.text("Cheek and knee", table: "Visualizations")
         case .recoveryRoll: app.text("Side turn", table: "Visualizations")
         case .childResponse: app.text("Child response", table: "Visualizations")
@@ -1790,15 +1796,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .adultUntil: app.text("The helper continues CPR until professionals take over, or the person responds or breathes normally.", table: "Visualizations")
         case .adultHeel: app.text("The heels of the hands meet on the lower half of the breastbone. The fingers interlock.", table: "Visualizations")
         case .adultRecoil: app.text("The chest rises completely after each compression. The hands do not lean on it.", table: "Visualizations")
+        case .recoveryBreathing: app.text("The helper opens the airway, watches the chest, listens and feels for the breath.", table: "Visualizations")
         case .recoveryArm:
             app.text("Adult with no response, normal breathing and no injury.", table: "Visualizations")
-                + " " + app.text("The near arm moves out. The elbow bends and the palm turns up.", table: "Visualizations")
+                + " " + app.text("The helper straightens the legs, puts the glasses and an object from the pocket aside and moves the near arm.", table: "Visualizations")
         case .recoveryCheek:
             app.text("Adult with no response, normal breathing and no injury.", table: "Visualizations")
                 + " " + app.text("The back of the hand stays at the cheek while the far knee rises.", table: "Visualizations")
         case .recoveryRoll:
             app.text("Adult with no response, normal breathing and no injury.", table: "Visualizations")
                 + " " + app.text("The adult rolls towards the helper. The hand stays at the cheek.", table: "Visualizations")
+        case .recoveryNeck: app.text("The helper kneels behind the head of an injured person and holds the head and neck.", table: "Visualizations")
+        case .recoveryWatch: app.text("The person lies on the side. The helper watches the chest and checks the response.", table: "Visualizations")
         case .childResponse: app.text("In a safe place, the helper speaks to the child, touches the child gently and watches for a response.", table: "Visualizations")
         case .childCall: app.text("The helper calls the emergency number, turns on the speaker and stays with the child.", table: "Visualizations")
         case .childAirway: app.text("The helper tilts the head of a child and lifts the chin with the fingertips on the bone.", table: "Visualizations")
@@ -2304,16 +2313,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .waterOffer: drawing.waterOffer(t)
         case .adultResponse, .adultCall, .adultStart, .adultHeel, .adultRecoil, .adultBreaths, .adultBlocked,
              .adultDefibrillator, .adultPads, .adultClear, .adultResume, .adultUntil: break
-        case .recoveryArm: drawing.recoveryArm(t)
-        case .recoveryCheek: drawing.recoveryCheek(t)
-        case .recoveryRoll: drawing.recoveryRoll(t)
+        case .recoveryBreathing, .recoveryArm, .recoveryCheek, .recoveryRoll, .recoveryNeck, .recoveryWatch, .infantHold, .alignedRoll: break
         case .childResponse, .childCall, .childAirway, .infantAirway, .childCheck, .childBreaths, .infantBreaths, .childObject, .childPalm,
              .infantThumbs, .childDepth, .infantDepth, .childCycle, .childDefibrillator, .childMode, .childClear, .childUntil, .childGasps: break
         case .childPads: drawing.childPads(t)
         case .infantSupport: drawing.infantSupport(t)
         case .infantBack: drawing.infantBack(t)
         case .infantTurn: drawing.infantTurn(t)
-        case .infantHold: drawing.infantHold(t)
         case .bleedContact: drawing.bleedContact(t)
         case .clothContact: drawing.clothContact(t)
         case .clearWrist: drawing.clearWrist(t)
@@ -2322,7 +2328,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .backSupport: drawing.backSupport(t)
         case .abdominalGrip: drawing.abdominalGrip(t)
         case .chestGrip: drawing.chestGrip(t)
-        case .alignedRoll: drawing.alignedRoll(t)
         case .clearHazards: drawing.clearHazards(t)
         case .freeSpace: drawing.freeSpace(t)
         case .wakingCheck: drawing.wakingCheck(t)
