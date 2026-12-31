@@ -6,8 +6,8 @@ All checks in this file are model checks. No professional, native speaker or oth
 ## Scope
 
 - Language: Italian (`it`).
-- Files: 425 of 425 in `Luchina/Resources/GuideTranslations/it/`. This includes the search phrases, `app.regions` and `app.shelter`.
-- Source: the English text on the branch `feat/guide-translations` at `aadd57c8`. The Russian text was used only when the English text was not clear.
+- Files: 457 of 457 in `Luchina/Resources/GuideTranslations/it/`. This includes the search phrases, `app.regions` and `app.shelter`.
+- Source: the English text on the branch `feat/guide-translations` at `aadd57c8` for the first 425 files, and at `7ed72e90` for the 32 communication guides added later. The Russian text was used only when the English text was not clear.
 - Date of the translation and of all checks: 2026-12-31.
 
 ## Models
@@ -37,6 +37,21 @@ It reported 401 findings. For 63 files it reported no defect.
 
 Round 2 covered only the 337 items, in 149 of these files, that changed after round 1. It reported 86 findings.
 The corrections after round 2 were written from the English text. No model checked these corrections again.
+
+## Communication guides added later
+
+The 32 guides about communication came after the two rounds above. They are the guides from `account-backup` to `walkie-talkies` in the commit that added them.
+None of them has `"urgency": "immediate"`: 8 are `soon` and 24 are `plan`. Thus, no second-vendor check was necessary, and none was done.
+
+Two separate runs of `claude-opus-5-6` that did not write the text compared all 32 guides with the English text. They reported 20 defects, and all were corrected.
+They found no lost negation and no changed order of actions. No model checked the corrections again. The main corrections:
+
+- `communication-drill`: the old sentence could mean that the medical equipment was in the refrigerator. The instruction not to turn it off is now separate.
+- `walkie-talkies`: "if the battery is low" is now «quasi scarica». The word «scarica» means that the battery is empty.
+- `verify-contact`: "a familiar account" is now «un account che conosci». The word «familiare» could mean "of the family".
+- `communication-log`: "passed on" is now «inoltrato». The word «trasmesso» could mean "sent by radio".
+
+The Italian labels for "Keep Downloaded" and "Only Use Offline Maps" come from the system files of macOS 27.3. The label for "Connect via Bluetooth" comes from the Italian text file of Briar.
 
 ## Main corrections
 
@@ -93,5 +108,6 @@ The Italian text follows the English text in these places.
 ## Known limits
 
 - The label for the iPhone power-off option and the name of the Find My functions were not compared with an iPhone in Italian.
+- The labels «Conserva scaricato» and «Usa solo mappe offline» were not compared with an iPhone in Italian.
 - Some search phrases use a masculine or feminine speaker, as a user can type them.
 - `rip-current` uses «corrente di risacca» in the title and «corrente di ritorno» in the text. Both terms are in use.
