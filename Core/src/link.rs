@@ -11,6 +11,9 @@ const MAX_PACKET: usize = 65535;
 const TAG: usize = 16;
 /// One event with its signature fits.
 const MAX_MESSAGE: usize = 192 * 1024;
+/// Each part has its length and its tag.
+const MAX_ENCRYPTED: usize =
+    MAX_MESSAGE + MAX_MESSAGE.div_ceil(MAX_PACKET - TAG) * (size_of::<u16>() + TAG);
 
 enum State {
     Handshake(Box<HandshakeState>),
@@ -127,7 +130,7 @@ impl SecureLink {
     }
 
     pub fn decrypt(&self, mut bytes: &[u8]) -> Option<Vec<u8>> {
-        if bytes.is_empty() || bytes.len() > MAX_MESSAGE + 64 {
+        if bytes.is_empty() || bytes.len() > MAX_ENCRYPTED {
             return None;
         }
         self.run(|state| {
@@ -181,6 +184,18 @@ mod tests {
             assert_eq!(caller.decrypt(&bytes).unwrap(), message);
         }
         assert_eq!(caller.encrypt(&vec![0; MAX_MESSAGE + 1]), None);
+    }
+
+    #[test]
+    fn the_largest_message_arrives_and_the_connection_stays_open() {
+        let (caller, answer) = connected();
+        for size in [MAX_MESSAGE - 8, MAX_MESSAGE - 7, MAX_MESSAGE, 1] {
+            let message = vec![7; size];
+            let bytes = caller.encrypt(&message).unwrap();
+            assert!(bytes.len() <= MAX_ENCRYPTED);
+            assert_eq!(answer.decrypt(&bytes), Some(message), "{size}");
+        }
+        assert_eq!(answer.decrypt(&vec![0; MAX_ENCRYPTED + 1]), None);
     }
 
     #[test]
