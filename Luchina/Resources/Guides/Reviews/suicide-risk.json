@@ -1,0 +1,97 @@
+{
+  "content": "dc9c4eebaf643f41",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4ce539faf3d39498",
+      "findings": [
+        {
+          "text": "Steps 1–3: Put the CPR and airway actions immediately after the initial breathing check, before the conversation instructions. RCUK requires immediate CPR for unresponsiveness with abnormal breathing.",
+          "resolution": "Moved breathing and airway actions ahead of conversation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5a88af5efe8adacb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5a88af5efe8adacb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "039725df9f285ad0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "039725df9f285ad0",
+      "findings": [
+        {
+          "text": "Step 2 (RU): «безопасное положение» (\"safe position\") does not tell the rescuer to turn the person on their side, unlike EN \"recovery position\", so an unresponsive breathing person may be left on their back with an unprotected airway; evidence: First Aid, Recovery position: \"lateral (side-lying) recovery position\".",
+          "resolution": "Specified the side position in both languages and kept the trauma exception."
+        },
+        {
+          "text": "Step 3 (EN/RU): after asking about a plan, the only action given is to contact a trusted person or health service, with no prompt to return to the step 1 emergency call if a plan is disclosed, so that call may be delayed; evidence: First Aid, Suicidal thoughts: \"If the person has made concrete threats or plans for suicide, tell them you are going to ask for help, and call 999\", with other support only \"If these warning signs are not present\".",
+          "resolution": "Added the emergency call where a person discloses a threat or plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54d2ec8051e30535",
+      "findings": [
+        {
+          "text": "Step 2: Specify that gasping is abnormal and start CPR if breathing is uncertain, as RCUK states, “If there is any doubt, assume cardiac arrest and start CPR.”",
+          "resolution": "Added gasping and uncertain breathing as reasons to start CPR in an unresponsive person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "54d2ec8051e30535",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc9c4eebaf643f41",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "dc9c4eebaf643f41",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,5 +1,5 @@
 {
-  "content": "04a2857f04290752",
+  "content": "6674cef2489387c9",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -733,7 +733,7 @@
         },
         {
           "text": "Step 9 · Moderate · Both languages omit the explicit warning against hot baths, and Russian narrows the blister warning to puncturing alone (nhsfrost L72–78, nlmfrost L95–96).",
-          "resolution": null
+          "resolution": "NHS Frostbite and MedlinePlus Frostbite. Step 9 excludes hot baths and damage to blisters in both languages. The Russian text now includes damage other than puncture."
         }
       ]
     },
@@ -767,9 +767,231 @@
       "findings": [
         {
           "text": "Step 4 (low): Russian lists hair dryer, fire, and heater as examples of direct heat while English omits them; align both languages with nlmfrost DO NOT.",
-          "resolution": null
+          "resolution": "MedlinePlus Frostbite, direct heat precautions. Step 4 now gives the same examples of direct heat in both languages."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9572ec383758f0c3",
+      "findings": [
+        {
+          "text": "Step 1 — High — The hypothermia check omits infant-specific signs, including cold skin, floppiness, unusually low energy and refusal to feed. These can require emergency care even without shivering. Sources: nhshypo L26–33, cdcfrost L86–90.",
+          "resolution": "Step 1 uses NHS infant hypothermia signs."
+        },
+        {
+          "text": "Step 1 — Moderate — When wrapping someone with suspected hypothermia, the instructions omit covering the head. Source: nhshypo L48–50.",
+          "resolution": "Step 1 covers the head per NHS."
+        },
+        {
+          "text": "Step 6 — Moderate — Armpit warming is instructed before water warming regardless of access to medical care or warm water. The more cautious guidance reserves body heat for when immediate care and warm water are unavailable, and recommends protective dressings and transport when care is nearby. Sources: cdcfrost L121–126, nlmfrost L83–84.",
+          "resolution": "Step 6 reserves armpit warming for lack of warm water and safe delayed care per CDC."
+        },
+        {
+          "text": "Steps 9–11 — Moderate — The warnings omit avoiding smoking during recovery. Smoking can impair circulation in frostbitten tissue. Source: nlmfrost L95–97.",
+          "resolution": "Step 9 includes the MedlinePlus smoking precaution."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9572ec383758f0c3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e0650b45886b3c49",
+      "findings": [
+        {
+          "text": "Step 7 — High. Both languages instruct immersion before checking the water with unaffected skin. Check that the water feels comfortably warm before immersion to prevent burns to numb tissue. Source: CDC Preventing Frostbite, lines 125–127.",
+          "resolution": "Step 7 now tests the water before immersion per CDC."
+        },
+        {
+          "text": "Steps 9–11 — Moderate. The card specifies a non-alcoholic drink but omits the prohibition on drinking alcohol throughout recovery. Alcohol can impair circulation. Source: MedlinePlus Frostbite, line 97; NHS Frostbite, line 78.",
+          "resolution": "Step 9 excludes alcohol through recovery per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e0650b45886b3c49",
+      "findings": [
+        {
+          "text": "Step 6 (with step 7) | Severity: moderate | Issue: When care is far away and warm water is unavailable, the only fallback is warming the hands in the armpits. The card's scope also covers toes, cheeks, chin, nose and ears. The cloth method in step 7 needs warm water too, so these parts have no rewarming option. The source allows body heat for any affected area and gives fingers in the armpit only as an example. EN and RU share this gap. | Source: CDC Preventing Frostbite L126 ('warm the affected area using body heat. For example...'); NHS Frostbite L62 (warm the affected part gently with your hands).",
+          "resolution": "Step 6 extends body warmth to other areas under the same CDC restrictions."
+        },
+        {
+          "text": "Steps 9 and 11 | Severity: low | Issue: No step says not to drink alcohol. Step 9 carries over the source's smoking warning but drops alcohol from the same sentence. Step 11 only describes the drink to offer as non-alcoholic, which does not tell the person to avoid alcohol while waiting or during recovery. EN and RU share this gap. | Source: NHS Frostbite L78 ('do not drink alcohol'); MedlinePlus L97 (do not smoke or drink alcoholic beverages during recovery); NHS Hypothermia L65.",
+          "resolution": "Step 9 excludes alcohol through recovery per MedlinePlus."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f128d2ad579f8d04",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f128d2ad579f8d04",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9fc72c939cba3cff",
+      "findings": [
+        {
+          "text": "Step 1 | error | high | English 'If possible, call emergency services' makes the call conditional on feasibility and fails to identify suspected hypothermia as the trigger. Russian 'Если оно возможно' refers vaguely to hypothermia. NHS Hypothermia, lines 18–19, requires emergency care when hypothermia is suspected. MedlinePlus Frostbite, lines 69–71, requires treating it first. Replace the call sentence. Shorten 'First check for hypothermia' to 'Check for hypothermia'.",
+          "resolution": "Step 1 now calls at once if hypothermia is suspected (NHS)."
+        },
+        {
+          "text": "Step 1 | language | medium | English says a baby may be 'quiet', which is normal for many babies. Russian correctly says 'unusually quiet'. Both omit the particular warning about unusual sleepiness in babies, although general drowsiness appears in the preceding list. NHS Hypothermia, lines 14–17, says 'unusually quiet and sleepy'. Replace the baby sentence.",
+          "resolution": "Step 1 now says unusually quiet or sleepy."
+        },
+        {
+          "text": "Step 1 | wording | low | Russian 'Укройтесь от ветра' switches from helping another person to instructing the rescuer to shelter themselves. 'Чтобы не заснул' also omits the subject in a sentence addressed to the rescuer. NHS Hypothermia, lines 27–31, instructs sheltering the affected person and keeping them awake. Replace the two sentences.",
+          "resolution": "Step 1: the Russian now shelters the affected person."
+        },
+        {
+          "text": "Step 2 | wording | medium | 'Swelling with numbness or blisters' can be heard as requiring swelling together with either numbness or blisters. NHS Frostbite, lines 24–26, lists blisters independently. Make the alternatives explicit. There is sufficient room without removing text.",
+          "resolution": "Step 2 now lists blisters as a separate reason."
+        },
+        {
+          "text": "Step 3 | wording | medium | The instruction to go indoors precedes the warning against walking on frostbitten feet by seven steps. Step 10 does contain the warning, so this is an ordering concern rather than a missing instruction. MedlinePlus Frostbite, line 75, advises minimal movement of thawed areas. The specific CDC walking passage is unavailable, so its independent verification is uncertain. Add the existing step 10 restriction here.",
+          "resolution": "Step 3 now warns against walking on frostbitten feet before the person moves indoors."
+        },
+        {
+          "text": "Step 6 | wording | medium | The opening condition combines distance, two exclusions and lack of water before naming the action. The Russian sequence 'нет переохлаждения и риска повторного замерзания и нет тёплой воды' is especially difficult to retain by ear. MedlinePlus Frostbite, lines 69–76, requires attention to hypothermia, access to care and refreezing. NHS Frostbite, lines 35–36, supports body warmth. The specific CDC restriction concerning unavailable water is uncertain because that file is missing. Replace the last two sentences.",
+          "resolution": "Step 6 now asks the conditions as one question before the action."
+        },
+        {
+          "text": "Step 7 | error | high | The soaking instruction now precedes the water test. Although the second sentence says 'first', a listener can immerse numb skin before hearing it and suffer a burn. The previous step placed testing first. MedlinePlus Frostbite, line 73, requires warm, never hot water. The precise unaffected-skin testing instruction is uncertain because the cited CDC page is missing. Move the test before immersion and specify what to immerse. Replace the first two sentences.",
+          "resolution": "Step 7 now tests the water before soaking and names the frozen part."
+        },
+        {
+          "text": "Step 7 | language | medium | English directs repeated application of warm cloths. Russian merely says to apply a warm damp cloth and can imply leaving the same cooling cloth in place. MedlinePlus Frostbite, line 73, explicitly says to apply a warm cloth repeatedly. Replace this sentence and remove the redundant Russian 'потом' from the water instruction.",
+          "resolution": "Step 7: the Russian now says to apply the cloth again and again."
+        },
+        {
+          "text": "Step 7 | language | low | Russian says to obtain urgent help if recovery is slow. English only says to get medical help. Both use an ambiguous plural pronoun that could suggest waiting until both colour and feeling fail to return. MedlinePlus Frostbite, lines 85–88, identifies failure of normal feeling and colour to return promptly after home treatment. The previous bilingual step explicitly named either sign. Replace the last sentence.",
+          "resolution": "Step 7 now says colour or feeling, and at once, in both languages."
+        },
+        {
+          "text": "Step 8 | wording | low | Russian 'Проложите повязку между пострадавшими пальцами' can suggest threading one continuous bandage through the fingers. MedlinePlus Frostbite, lines 72 and 74, specifies separating affected fingers or toes with dressing material. Replace this sentence.",
+          "resolution": "Step 8 now puts separate dressings between the fingers or toes."
+        },
+        {
+          "text": "Step 9 | error | low | English 'Do not break blisters' is narrower than the source instruction. MedlinePlus Frostbite, line 83, says not to disturb blisters. Russian 'Не повреждайте' is also less explicit about leaving them alone. Replace the blister sentence.",
+          "resolution": "Step 9 now says not to touch or burst blisters (MedlinePlus)."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "9fc72c939cba3cff",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | English 'If possible, call emergency services' is heard as 'if you are able to'. The intended condition is 'if hypothermia is possible' (Russian 'Если оно возможно'). The call becomes optional. Source nhshypo: 'Go to A&E or call 999 if: you think you or your child have hypothermia'.",
+          "resolution": "Step 1 now calls if you suspect hypothermia."
+        },
+        {
+          "text": "Step 1 | wording | low | Russian 'Если оно возможно' stands after the sentence about the baby, so 'оно' is far from 'переохлаждение' and the condition is weak when heard once.",
+          "resolution": "Step 1: the Russian now names hypothermia in the condition."
+        },
+        {
+          "text": "Step 7 | wording | low | The object is missing: 'soak in warm, never hot water' and 'держите в тёплой, не горячей воде' do not say what to soak. It can be heard as putting the whole person into warm water, and a hot bath is forbidden only in step 9. Source nlmfrost: 'Soak the affected areas in warm (never hot) water'.",
+          "resolution": "Step 7 now says it is the frozen part that goes into water."
+        },
+        {
+          "text": "Step 7 | language | low | English says to use warm damp cloths 'again and again' (nlmfrost: 'apply a warm cloth repeatedly'); Russian has no word for repeating or changing the cloth. Russian also adds 'срочно' at the end where English says only 'get medical help'.",
+          "resolution": "Step 7: the Russian now says to apply the cloth again and again."
+        },
+        {
+          "text": "Step 6 | error | low | Uncertain: the card allows warming (hands in armpits, and warm water in step 7) only if help is far away. nhsfrost lists armpits, warming with the hands and warm water under 'What to do while waiting for help', with no distance condition, and says 'The skin needs to be warmed as soon as possible'. nlmfrost supports the limit ('If medical help is not nearby'). The sources conflict and the card takes the stricter one; the CDC page is not in the pack. The owner should confirm this choice.",
+          "resolution": "No change. The CDC page, fetched again, gives warming only when immediate care is not available and there is no hypothermia, so the stricter rule is kept."
+        },
+        {
+          "text": "Step 6 | wording | low | The second sentence puts four conditions before the action, and the third says 'Under the same conditions' / 'При тех же условиях'. This cannot be kept in mind when heard once. Join the last two sentences and split the conditions.",
+          "resolution": "Step 6: the conditions are now one question before the action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "de76a9342941f28e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "de76a9342941f28e",
+      "findings": [
+        {
+          "text": "Step 7 | wording | low | The Russian says 'согревайте обмороженное место водой' and then 'Держите 15–30 минут' with no object and no place. It never says that the part is put into the water, so a listener can understand pouring water or not know what to hold. The English says 'warm the frozen part in water' and 'Soak'. MedlinePlus, First Aid: 'Soak the affected areas in warm (never hot) water -- for 15 to 30 minutes'.",
+          "resolution": "The Russian text of step 7 now says to keep the part in the water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6674cef2489387c9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6674cef2489387c9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6674cef2489387c9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6674cef2489387c9",
+      "findings": []
     }
   ],
   "decision": null

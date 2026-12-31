@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "id": "sepsis",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "sepsis": {
+      "title": "Sepsis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/sepsis/",
+      "region": "GB",
+      "published": "2026-05-14",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    }
+  },
+  "values": {
+    "age": {
+      "amount": 5,
+      "unit": "year",
+      "source": "sepsis",
+      "quote": "under 5 years"
+    },
+    "young": {
+      "amount": 3,
+      "unit": "month",
+      "source": "sepsis",
+      "quote": "under 3 months"
+    },
+    "older": {
+      "amount": 6,
+      "unit": "month",
+      "source": "sepsis",
+      "quote": "3 to 6 months"
+    },
+    "fever": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "sepsis",
+      "quote": "38C or more"
+    },
+    "high": {
+      "amount": 39,
+      "unit": "celsius",
+      "source": "sepsis",
+      "quote": "39C or more"
+    },
+    "low": {
+      "amount": 36,
+      "unit": "celsius",
+      "source": "sepsis",
+      "quote": "less than 36C"
+    },
+    "dry": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "sepsis",
+      "quote": "last 12 hours"
+    },
+    "hours": {
+      "amount": 18,
+      "unit": "hour",
+      "source": "sepsis",
+      "quote": "past 18 hours"
+    }
+  },
+  "title": {
+    "en": "Possible sepsis",
+    "ru": "Возможный сепсис"
+  },
+  "scope": {
+    "en": "A severe reaction to infection. A rash or fever may be absent.",
+    "ru": "Опасная реакция на инфекцию. Сыпи или жара может не быть."
+  },
+  "terms": {
+    "en": "sepsis infection very ill mottled skin fast breathing",
+    "ru": "сепсис заражение крови инфекция пятнистая кожа частое дыхание"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Suspect sepsis at any age? Call an ambulance now. Do not drive. Call an ambulance now for confusion, slurred speech, breathing difficulty, very fast breathing, blue, grey, pale or blotchy skin, lips or tongue, or a rash that does not fade under pressure. Say you suspect sepsis.",
+        "ru": "Подозрение на сепсис в любом возрасте? Немедленно вызывайте скорую. Не садитесь за руль. Сразу вызывайте скорую при спутанности сознания, невнятной речи, затруднённом или очень частом дыхании, синей, серой, бледной или пятнистой коже, таком же изменении цвета губ или языка либо сыпи, которая не бледнеет при надавливании. Скажите, что возможен сепсис."
+      },
+      "support": [
+        {
+          "source": "sepsis",
+          "passage": "Immediate action for adults and children"
+        }
+      ],
+      "links": [
+        {
+          "guide": "meningitis",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible meningitis",
+            "ru": "Возможный менингит"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Under {age} years, call now for grunting or pulling in under the ribs, a weak, high or constant cry, poor response, difficulty waking or increased sleepiness, not feeding, no urine in {dry} hours, shivering or feeling cold. Call for temperature below {low} °C, or from {fever} °C under {young} months, from {high} °C at {young} to {older} months.",
+        "ru": "До {age} лет вызывайте скорую при стонущем дыхании или втяжении под рёбрами, слабом, пронзительном или непрерывном плаче, слабой реакции, трудностях с пробуждением или необычной сонливости, отказе от еды, отсутствии мочи {dry} часов, ознобе или холодной коже. Звоните при температуре ниже {low} °C, а также от {fever} °C до {young} месяцев, от {high} °C в возрасте от {young} до {older} месяцев."
+      },
+      "support": [
+        {
+          "source": "sepsis",
+          "passage": "Sepsis in babies and young children"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From age {age} years also call an ambulance for very high or low temperature, feeling hot or cold or shivering. No urine all day or, in adults, very little in {hours} hours is a warning sign. Check lips and tongue. On dark skin check palms and soles. Do not wait for all signs.",
+        "ru": "В возрасте от {age} лет также вызывайте скорую при очень высокой или низкой температуре, жаре, холодной коже или ознобе. Опасно, если мочи нет весь день или у взрослого её очень мало за {hours} часов. Проверьте губы и язык, на тёмной коже — ладони и подошвы. Не ждите всех признаков."
+      },
+      "support": [
+        {
+          "source": "sepsis",
+          "passage": "Urgent advice"
+        }
+      ]
+    }
+  ]
+}

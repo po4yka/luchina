@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "allergic-reaction",
-  "version": 2,
+  "version": 4,
   "urgency": "immediate",
   "medical": true,
   "symbol": "allergens.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "anaph": {
       "title": "Anaphylaxis",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/anaphylaxis/",
       "region": "GB",
       "published": "2023-06-21",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "rcuk": {
@@ -23,7 +23,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -50,8 +50,8 @@
   "steps": [
     {
       "text": {
-        "en": "Suspect anaphylaxis for sudden swelling of lips, mouth, tongue or throat, tight throat, rapid, noisy or difficult breathing, trouble swallowing, blue, grey or pale lips or skin, sudden severe dizziness, confusion or drowsiness, collapse or a limp or poorly responsive child. Use their adrenaline auto-injector now if available. Call an ambulance. If unresponsive and not breathing normally start CPR.",
-        "ru": "Подозревайте анафилаксию при внезапном отёке губ, рта, языка или горла, сдавлении горла, частом, шумном или трудном дыхании, нарушении глотания, синих, серых или бледных губах или коже, внезапном сильном головокружении, спутанности, сонливости, обмороке, резкой вялости или слабой реакции ребёнка. Сразу примените автоинъектор адреналина пострадавшего, если есть. Вызовите скорую. Нет реакции и нормального дыхания — начните СЛР."
+        "en": "If there is no response and no normal breathing, call an ambulance and start CPR. Otherwise, for suspected anaphylaxis, use the adrenaline auto-injector in the outer thigh now; the person or a trained helper gives it. Call an ambulance, even without an injector. Do not let them stand. Sudden signs: swollen lips, mouth, tongue or throat, tight throat, hard or very fast breathing, trouble swallowing, pale, blue or grey skin, dizziness, confusion, drowsiness, limpness or collapse.",
+        "ru": "Если человек не реагирует и не дышит нормально, вызовите скорую и начните СЛР. Иначе при подозрении на анафилаксию сразу введите адреналин автоинъектором в наружную сторону бедра: укол делает сам человек или обученный помощник. Вызовите скорую, даже без инъектора. Не давайте вставать. Внезапные признаки: отёк губ, рта, языка или горла, сдавило горло, трудно или очень часто дышит, трудно глотать, кожа бледная, синяя или серая, головокружение, спутанность сознания, сонливость, вялость или обморок."
       },
       "support": [
         {
@@ -77,6 +77,14 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Use of medication and emergency service direction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ],
       "shortcuts": [
@@ -105,8 +113,8 @@
     },
     {
       "text": {
-        "en": "If not already given, use the adrenaline auto-injector immediately for suspected anaphylaxis. Follow its instructions for the outer thigh. Call an ambulance immediately. Time from the first injection. Do not wait for the timer before calling. If signs persist {second} minutes after the injection, use a second injector if available. Do not delay if the timer started late. Do not let the person stand or walk even after improvement.",
-        "ru": "При подозрении на анафилаксию, если ещё не сделали инъекцию, немедленно используйте автоинъектор адреналина по его инструкции в наружную сторону бедра. Сразу вызовите скорую. Отсчитывайте время от первой инъекции. Не откладывайте звонок до конца отсчёта. Если через {second} минут после инъекции признаки сохраняются, используйте второй автоинъектор при наличии. Не ждите, если таймер запустили поздно. Не давайте человеку вставать или ходить даже после улучшения."
+        "en": "If CPR is not needed and nobody has given an injection yet, inject now as the device says. Count {second} minutes from the first injection; the timer is silent. If signs remain then, use a second injector, if there is one. If you started the timer late, go by the time of the injection.",
+        "ru": "Если укол ещё никто не сделал и СЛР не нужна, сделайте его сейчас по инструкции на инъекторе. Отсчитайте {second} минут от первого укола: таймер без звука. Если тогда признаки остались, используйте второй инъектор, если он есть. Если таймер запустили позже, ориентируйтесь на время укола."
       },
       "support": [
         {
@@ -136,6 +144,14 @@
         {
           "source": "anaph",
           "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Use of medication and emergency service direction"
         }
       ],
       "timer": "second"
@@ -143,7 +159,7 @@
     {
       "text": {
         "en": "If you have not called yet, call the emergency number at once, even if there is no injector. Say that it is anaphylaxis. Turn on the speaker. There can also be a cough, cold skin, a rash, belly pain, vomiting or diarrhoea. On dark skin, look for blue, grey or pale colour on the palms.",
-        "ru": "Если ещё не звонили, сразу звоните в экстренную службу, даже без автоинъектора. Скажите, что это анафилаксия. Включите громкую связь. Ещё могут быть кашель, холодная кожа, сыпь, боль в животе, рвота и понос. На тёмной коже синий, серый или бледный цвет ищите на ладонях."
+        "ru": "Если ещё не звонили, сразу звоните в экстренную службу, даже без автоинъектора. Скажите, что это анафилаксия. Включите громкую связь. Ещё могут быть кашель, холодная кожа, сыпь, боль в животе, рвота и понос. Если кожа тёмная, посмотрите на ладони: не стали ли они бледными, синеватыми или серыми."
       },
       "support": [
         {
@@ -170,8 +186,8 @@
     },
     {
       "text": {
-        "en": "Lay the person down; the legs may be raised. If breathing is hard, raise the shoulders or slowly sit the person up with legs stretched out. A pregnant person lies on the left side.",
-        "ru": "Уложите человека, ноги можно приподнять. Если ему трудно дышать, приподнимите плечи или медленно посадите его с вытянутыми ногами. Беременную положите на левый бок."
+        "en": "If they respond poorly or not at all, but breathe normally and have no injury, turn them onto the side. If they are alert, lay them down; the legs may be raised. If breathing is hard, raise the shoulders or slowly sit them up with legs stretched out. A pregnant person lies on the left side. Do not let them stand or walk, even if they feel better.",
+        "ru": "Если человек реагирует слабо или совсем не реагирует, но дышит нормально и травм нет, поверните на бок. Если он в ясном сознании, уложите, ноги можно приподнять. Если трудно дышать, приподнимите плечи или медленно посадите с вытянутыми ногами. Беременную кладите на левый бок. Не давайте вставать и ходить, даже если стало лучше."
       },
       "support": [
         {
@@ -181,6 +197,14 @@
         {
           "source": "rcuk",
           "passage": "Anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis and training"
         }
       ]
     },
@@ -202,8 +226,8 @@
     },
     {
       "text": {
-        "en": "If at any time the person does not respond and does not breathe normally, call if you have not, start CPR and follow the operator. Gasping is not breathing.",
-        "ru": "Если в любой момент человек не реагирует и не дышит нормально, позвоните, если ещё не звонили, начинайте СЛР и слушайте оператора. Судорожные вдохи — это не дыхание."
+        "en": "If nobody has called an ambulance, call now. If the person does not respond and does not breathe normally, start CPR and follow the dispatcher. Gasps are not normal breathing.",
+        "ru": "Если скорую ещё не вызвали, вызовите сейчас. Если человек не реагирует и не дышит нормально, начните СЛР и слушайте диспетчера. Редкие судорожные вдохи — это не нормальное дыхание."
       },
       "support": [
         {
@@ -213,13 +237,21 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis and training"
         }
       ]
     },
     {
       "text": {
-        "en": "For CPR, use the card “CPR for an adult” or “CPR for a child or an infant”. If the person does not respond but breathes normally, use the card “Unconscious but breathing”, then come back to the next step.",
-        "ru": "Для СЛР откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если человек не реагирует, но дышит нормально, откройте карточку «Без сознания, но дышит», затем вернитесь к следующему шагу."
+        "en": "If they respond poorly or not at all, but breathe normally and have no injury, turn them onto the side and watch their breathing. If they do not respond and do not breathe normally, continue CPR as the dispatcher directs.",
+        "ru": "Если человек реагирует слабо или совсем не реагирует, но дышит нормально и травм нет, поверните на бок и следите за дыханием. Если не реагирует и не дышит нормально, продолжайте СЛР по указаниям диспетчера."
       },
       "support": [
         {
@@ -229,13 +261,17 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
     {
       "text": {
-        "en": "If the signs are still there {second} minutes after the first injection, give a second dose with another auto-injector, if there is one, ideally in the other thigh.",
-        "ru": "Если через {second} минут после первого укола признаки не прошли, сделайте второй укол другим автоинъектором, если он есть, лучше в другое бедро."
+        "en": "If exactly one dose has been given, check the time since it. If signs are still there after {second} minutes, use another auto-injector, if there is one, ideally in the other thigh. Do not stop CPR for an injection.",
+        "ru": "Если сделан только один укол, проверьте, сколько прошло после него. Если через {second} минут признаки остались, сделайте укол другим автоинъектором, если он есть, лучше в другое бедро. Не прерывайте СЛР ради укола."
       },
       "support": [
         {
@@ -245,13 +281,25 @@
         {
           "source": "rcuk",
           "passage": "Anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Use of medication and emergency service direction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis and training"
         }
       ]
     },
     {
       "text": {
         "en": "The person needs hospital treatment at once, even if they feel better. Do not let them stand or walk.",
-        "ru": "Человеку срочно нужна больница, даже если ему стало лучше. Вставать и ходить ему нельзя."
+        "ru": "Даже если человеку стало лучше, ему срочно нужно лечение в больнице. Вставать и ходить ему нельзя."
       },
       "support": [
         {

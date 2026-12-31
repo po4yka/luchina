@@ -34,16 +34,73 @@ private let everyGuide = GuideLibrary(files: GuideLibrary.bundledFiles, withdraw
 /// A library where all other guides are withdrawn.
 private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
-@MainActor private func ask(_ question: String, _ app: AppLocale = english, books: [InstalledPackage], library: GuideLibrary = everyGuide) async throws -> AnswerFinder.Result {
+@MainActor private func ask(_ question: String, _ app: AppLocale = english, books: [InstalledPackage], library: GuideLibrary = everyGuide,
+                            meaning: (@Sendable (String) async -> [GuideMeaning])? = nil) async throws -> AnswerFinder.Result {
     let finder = AnswerFinder()
-    await finder.ask(question, app: app, library: library, packages: books)
+    await finder.ask(question, app: app, library: library, packages: books, meaning: meaning)
     return try #require(finder.result)
 }
 
 private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_, hit, _) = passage.target { hit.path } else { nil } }
 
+/// The values that a model gives when one guide is near and all others are far.
+private func near(_ id: String, danger: Bool = false) -> @Sendable (String) async -> [GuideMeaning] {
+    { _ in Set(GuideMeaningText.bundled.map(\.id)).map { GuideMeaning(id: $0, score: $0 == id ? 0.95 : 0.55, danger: $0 == id && danger) } }
+}
+
+/// Set TEST_RUNNER_SEARCH_MODEL to a folder with `model.litertlm` and `vectors.bin` for the checks with the real model. On an iPhone, the path starts in the documents of the app.
+private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].map { URL(filePath: $0, relativeTo: .documentsDirectory).absoluteURL }
+
 @MainActor @Suite struct AnswerFinderTests {
+    @Test func aModelOfMeaningFindsAGuideWithoutCommonWords() async throws {
+        let question = "zzzz qqqq"
+        #expect(try await !ask(question, books: []).isEnough)
+        let found = try await ask(question, books: [], meaning: near("water-supply"))
+        guard case let .step(guide, _) = found.passages.first?.target else { Issue.record("No guide"); return }
+        #expect(found.isEnough && !found.isUrgent && guide.id == "water-supply")
+    }
+
+    @Test func aModelOfMeaningMarksDanger() async throws {
+        let id = try #require(GuideMeaningText.bundled.first { $0.danger && $0.id != SearchTerms.call }).id
+        let found = try await ask("zzzz qqqq", books: [], meaning: near(id, danger: true))
+        #expect(found.isUrgent && found.evidence.isEmpty)
+    }
+
+    @Test func aModelOfMeaningNeverRemovesADangerThatTheWordsShow() async throws {
+        for (question, app) in [("skovorodka gorit na plite", russian), ("горит сковородка", russian), ("There is smoke in my kitchen", english), ("The house is filling with smoke", english)] {
+            let words = try await ask(question, app, books: [])
+            #expect(words.isUrgent, "\(question)")
+            #expect(try await ask(question, app, books: [], meaning: near("water-supply")).isUrgent, "\(question)")
+        }
+    }
+
+    @Test func aModelOfMeaningDoesNotReplaceAWithdrawnGuide() async throws {
+        let found = try await ask("zzzz qqqq", books: [], library: appGuides, meaning: near("water-supply"))
+        #expect(!GuideLibrary.appGuides.contains("water-supply") && !found.isEnough && found.passages.isEmpty)
+    }
+
+    @Test func aModelWithoutValuesOrWithoutAnAnswerKeepsTheWordSearch() async throws {
+        for question in ["How much water do I need?", "She is not breathing", "Who won the match?"] {
+            let words = try await ask(question, books: [])
+            for isSlow in [false, true] {
+                let clock = ContinuousClock(), start = clock.now
+                let found = try await ask(question, books: [], meaning: { _ in
+                    if isSlow { try? await Task.sleep(for: .seconds(60)) }
+                    return []
+                })
+                #expect(clock.now - start < .seconds(10))
+                #expect(found.isUrgent == words.isUrgent && found.urgent?.id == words.urgent?.id && found.isEnough == words.isEnough)
+                #expect(found.passages.map(\.text) == words.passages.map(\.text))
+            }
+        }
+    }
+
     @Test func anAirportAloneDoesNotIndicateForcedTravel() async throws {
+        let timetable = try await ask("When does the train to the airport leave?", books: [])
+        #expect(!timetable.isEnough && !timetable.isUrgent)
+        let airport = try await ask("I am at the airport being forced to travel!", books: [])
+        #expect(airport.isUrgent && airport.urgent?.id == "forced-travel")
+        #expect(airport.evidence.isEmpty)
         let train = try await ask("Когда поезд в аэропорт?", russian, books: [])
         #expect(!train.isEnough && !train.isUrgent)
         let forced = try await ask("Увозят против воли!", russian, books: [])
@@ -54,6 +111,55 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(marriage.urgent?.id == "forced-marriage")
     }
 
+    /// One word with the letters of a guide is not a subject.
+    @Test(arguments: ["What is the capital of Australia?", "Какая столица Австралии?"])
+    func aQuestionAboutNoGuideHasNoAnswer(_ question: String) async throws {
+        let result = try await ask(question, question.first == "W" ? english : russian, books: [], library: everyGuide)
+        #expect(!result.isUrgent && !result.isEnough && result.evidence.isEmpty)
+    }
+
+    /// The Russian question in Latin letters finds the same guide.
+    @Test(arguments: ["горит сковородка", "gorit skovorodka", "GORIT SKOVORODKA"])
+    func aQuestionInLatinLettersFindsItsGuide(_ question: String) async throws {
+        let result = try await ask(question, russian, books: [], library: everyGuide)
+        #expect(result.isUrgent && result.urgent?.id == "cooking-fire", "\(result.urgent?.id ?? "")")
+    }
+
+    /// The rule for the first guide must not select the method for a baby.
+    @Test func aGuideForABabyIsNotFirstForAnotherPerson() async throws {
+        let person = try await ask("a person is choking", books: [], library: everyGuide)
+        #expect(person.urgent?.id == "choking")
+        let baby = try await ask("my baby is choking", books: [], library: everyGuide)
+        #expect(baby.urgent?.id == "choking-infant")
+    }
+
+    /// The call or nothing takes the place of a withdrawn guide. The method for another person can be wrong.
+    @Test(arguments: [("GE", SearchTerms.call), ("US", nil)])
+    func aSimilarGuideDoesNotReplaceAWithdrawnGuide(_ region: String, _ expected: String?) async throws {
+        let version = try #require(everyGuide.guides.first { $0.id == "choking-infant" }).version
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"choking-infant","versions":[\#(version)]}]}"#.utf8)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list)
+        for question in ["my baby is choking on a grape", "my infant is turning blue with a piece of food stuck"] {
+            let result = try await ask(question, AppLocale(language: .english, region: region), books: [], library: library)
+            #expect(result.isUrgent && result.urgent?.id == expected, "\(question): \(result.urgent?.id ?? "")")
+        }
+    }
+
+    /// Whether a question is urgent does not depend on a number for the region.
+    @Test(arguments: ["GE", "US"])
+    func aBirthInLatinLettersIsUrgent(_ region: String) async throws {
+        let result = try await ask("otoshli vody i skhvatki kazhdye tri minuty", AppLocale(language: .russian, region: region), books: [], library: everyGuide)
+        #expect(result.isUrgent && result.evidence.isEmpty)
+    }
+
+    /// The search also accepts English words in the Russian interface.
+    @Test func anEnglishEmergencyIsUrgentInTheRussianInterface() async throws {
+        for (question, id) in [("a snake bit my leg", "snake-bite"), ("I smell gas in the kitchen", "gas-smell")] {
+            let result = try await ask(question, russian, books: [book("ru")], library: everyGuide)
+            #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty, "\(question): \(result.urgent?.id ?? "")")
+        }
+    }
+
     @Test func aPassageNamesItsSourceAndItsPlace() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let first = try #require(result.passages.first)
@@ -62,6 +168,23 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         guard case let .passage(source, hit, start) = first.target else { Issue.record("The passage has no place"); return }
         #expect(source.id == "book.valley" && hit.path == "ferry" && first.text.hasPrefix(start))
         #expect(result.passages.count <= AnswerFinder.limit && !result.isUrgent && !result.needsReview)
+    }
+
+    @Test func petRulesAndWaterRescueHaveDifferentSources() async throws {
+        let camp = try await ask("dogs in camp allowed?", books: [book("en")])
+        #expect(!camp.isUrgent && camp.isEnough && camp.danger.isEmpty)
+        #expect(camp.passages.first.flatMap(page) == "camp")
+        let rescue = try await ask("dog fell through ice", books: [book("en")])
+        #expect(rescue.isUrgent && rescue.urgent?.id == "pet-in-water" && rescue.evidence.isEmpty)
+    }
+
+    @Test func aPoolSafetyStepDoesNotConfirmThatACampHasAPool() async throws {
+        let camp = try await ask("Is there a swimming pool in the camp?", books: [book("en")])
+        #expect(!camp.isUrgent && !camp.isEnough && camp.evidence.isEmpty)
+        let safety = try await ask("pool fence for kids", books: [])
+        #expect(safety.isEnough && safety.evidence.isEmpty)
+        guard case let .step(guide, index) = safety.passages.first?.target else { Issue.record("Missing pool safety guide"); return }
+        #expect(guide.id == "children-near-water" && index == 0)
     }
 
     @Test func anEmptyLibraryGivesNoAnswer() async throws {
@@ -223,6 +346,37 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         for text in ["Он хочет покончить с собой", "Боюсь, что он может сделать что-то плохое с собой"] { #expect(russian.namesDanger(text), "\(text)") }
     }
 
+    @Test func aMeetingPointIsDifferentFromASeparatedFamily() async throws {
+        for (app, query) in [(english, "Where should we meet without phone service?"), (russian, "Где встречаемся без связи?")] {
+            let plan = try await ask(query, app, books: [])
+            #expect(plan.isEnough && !plan.isUrgent)
+            guard case let .step(guide, _) = plan.passages.first?.target else {
+                Issue.record("The family meeting guide is missing")
+                continue
+            }
+            #expect(guide.id == "meeting-point", "\(query) → \(guide.id)")
+        }
+        let search = GuideSearch(english, library: everyGuide)
+        #expect(search.near("Our family got split up during the evacuation").first?.guide.id == "family-separated")
+    }
+
+    @Test func aLostChildAndAPlannedMeetingHaveDifferentRoutes() async throws {
+        let lost = "I got separated from the adults!"
+        let question = try await ask(lost, books: [])
+        #expect(question.isUrgent && question.urgent?.id == "lost-child-outdoors")
+        let hidden = try await ask(lost, AppLocale(language: .english, region: "GE"), books: [], library: appGuides)
+        #expect(hidden.isUrgent && hidden.urgent?.id == SearchTerms.call)
+        for (app, query) in [(english, "Where should we meet without phone service?"), (russian, "Где встречаемся без связи?")] {
+            let plan = try await ask(query, app, books: [])
+            #expect(plan.isEnough && !plan.isUrgent)
+            guard case let .step(guide, _) = plan.passages.first?.target else {
+                Issue.record("The family meeting guide is missing")
+                continue
+            }
+            #expect(guide.id == "meeting-point")
+        }
+    }
+
     /// The name of the guide is in the question, so the nearest phrase, which is about a stroke, is not first.
     @Test func aNamedEmergencyIsFirst() async throws {
         let result = try await ask("What helps against heatstroke symptoms on a hike?", books: [book("en")], library: everyGuide)
@@ -365,7 +519,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
             if kind == "useful" {
                 // The measured rate is in `docs/ANSWERS.md`. This test fails when the rate reaches the target, so that nobody forgets the note.
                 // A little below the measured rate, so that a change cannot make the answers worse without a sign.
-                #expect(rate >= 0.45, "\(rate): \(errors)")
+                #expect(rate >= 0.55, "\(rate): \(errors)")
                 withKnownIssue("LUC-076 is partial: the rate of useful answers is below the target") { #expect(rate >= target, "\(rate): \(errors)") }
             } else {
                 #expect(rate >= target, "\(kind) \(rate): \(errors)")
@@ -386,12 +540,15 @@ func independentQuestions(_ language: String) async throws {
     let app = language == "en" ? english : russian, books = try [book(language)]
     let all = everyGuide
     let subjects = GuideSearch(app, library: all)
+    let model = if let searchModel { try await openSearchModel(searchModel) } else { MeaningModel?.none }
     let urgentGuides = Set(Guide.catalog(app, library: all).filter { $0.urgency == .immediate }.map { "guide:" + $0.id })
     for (name, library) in [("all guides", all)] {
         let known = Set(Guide.catalog(app, library: library).map { "guide:" + $0.id })
         var counts: [String: Int] = [:]
         for item in items {
-            let result = try await ask(item.q, app, books: books, library: library)
+            // All values come before the search, so the time limit of the app does not change the numbers.
+            let values = try await model?.near(item.q) ?? []
+            let result = try await ask(item.q, app, books: books, library: library, meaning: { _ in values })
             var found = result.passages.map { passage in
                 if case let .step(guide, _) = passage.target { "guide:" + guide.id } else { page(passage) ?? "" }
             }
@@ -466,6 +623,26 @@ func independentQuestions(_ language: String) async throws {
     }
 }
 
+private func openSearchModel(_ folder: URL) async throws -> MeaningModel {
+    try await MeaningModel(folder.appending(path: MeaningModel.file), vectors: folder.appending(path: MeaningModel.vectorFile), cache: .cachesDirectory.appending(path: "SearchModel"))
+}
+
+/// Measures the search model on this device. The first start makes the cache of the library and the missing values.
+@Test(.enabled(if: searchModel != nil)) func searchModelTimes() async throws {
+    let folder = try #require(searchModel), clock = ContinuousClock()
+    for start in ["first", "second"] {
+        var model: MeaningModel?
+        print("SEARCH \(start) start", try await clock.measure { model = try await openSearchModel(folder) })
+        for question in ["He fell and does not answer", "Сколько воды нужно на неделю?", "Who wrote this song?"] {
+            var found: [GuideMeaning] = []
+            let time = try await clock.measure { found = try await model!.near(question) }
+            #expect(found.count > 100 && found.allSatisfy { $0.score.isFinite })
+            print("SEARCH \(question) \(time)", found.max { $0.score < $1.score }?.id ?? "")
+        }
+        await model?.close()
+    }
+}
+
 @MainActor @Test func anUrgentAnswerScrollsToTheFirstHelp() throws {
     let guide = try #require(Guide.catalog(english, library: everyGuide).first)
     let numbers = AppLocale(language: .russian, region: "KZ").resources.contacts
@@ -533,14 +710,15 @@ private final class SlowModel: AnswerModel {
     func close() {}
 }
 
-@MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false }
+@MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false, freeMemory = 1 << 30 }
 
 @MainActor @Suite struct AnswerModelHostTests {
     private let phone = Phone()
 
     private func host(_ open: @escaping @Sendable (InstalledPackage) async throws -> any AnswerModel = AnswerModels.open) -> AnswerModelHost {
         let phone = phone
-        return AnswerModelHost(conditions: .init(isLowPower: { phone.isLowPower }, heat: { phone.heat }, isInBackground: { phone.isInBackground }), open: open)
+        return AnswerModelHost(conditions: .init(isLowPower: { phone.isLowPower }, heat: { phone.heat }, isInBackground: { phone.isInBackground },
+                                                  freeMemory: { phone.freeMemory }), open: open)
     }
 
     private let prompt = AnswerPrompt(question: "How much is a ferry ticket?", passages: ["A ferry ticket costs 4 coins. Children travel free of charge."])
@@ -594,6 +772,37 @@ private final class SlowModel: AnswerModel {
         #expect(host.isLoaded)
         NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
         #expect(!host.isLoaded && host.pause == nil)
+    }
+
+    /// iOS also warns when only the other apps need memory, so a large model can finish its text.
+    @Test func aMemoryWarningStopsTheWorkOnlyWithoutFreeMemory() async throws {
+        final class Waiting: AnswerModel {
+            let started: AsyncStream<Void>.Continuation, end: AsyncStream<Void>
+            init(_ started: AsyncStream<Void>.Continuation, _ end: AsyncStream<Void>) { (self.started, self.end) = (started, end) }
+            func write(_: AnswerPrompt) async throws -> String {
+                started.yield()
+                for await _ in end { break }
+                return "text"
+            }
+            func close() {}
+        }
+        for freeMemory in [1 << 30, 100 << 20] {
+            phone.freeMemory = freeMemory
+            let (starts, started) = AsyncStream.makeStream(of: Void.self), (ends, end) = AsyncStream.makeStream(of: Void.self)
+            let host = host { _ in Waiting(started, ends) }
+            let package = try model()
+            let work = Task { try await host.write(prompt, with: package) }
+            for await _ in starts { break }
+            NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+            if freeMemory == 1 << 30 {
+                #expect(host.isLoaded)
+                end.yield()
+                #expect(try await work.value == "text")
+            } else {
+                await #expect(throws: CancellationError.self) { try await work.value }
+            }
+            #expect(!host.isLoaded)
+        }
     }
 
     /// Each screen has its own host, but only one model fits in the memory.

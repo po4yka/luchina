@@ -1,5 +1,5 @@
 {
-  "content": "4e537f36586e22f8",
+  "content": "5e42992f13ea940f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -673,7 +673,7 @@
         },
         {
           "text": "Steps 1 and 5 | High | Both languages omit medical assessment after an electrical shock without visible burns and emergency escalation for transient unconsciousness, abnormal heartbeat or a fall (Healthdirect 80–88).",
-          "resolution": null
+          "resolution": "The electrical shortcut now lists transient unconsciousness, heart rhythm changes, falls and medical assessment after every shock per Healthdirect."
         },
         {
           "text": "Step 3 | High | Both languages defer eye irrigation instructions to another card without specifying immediate water irrigation on this screen, and its one-hour timer is labelled only by duration (NHS Chemical Burns 31–42).",
@@ -685,7 +685,7 @@
         },
         {
           "text": "Step 9 | Moderate | The supplied nidirect excerpt ends before establishing a non-healing wound threshold, so the additional advice in both languages lacks supporting evidence here (nidirect 210–216).",
-          "resolution": null
+          "resolution": "NI Direct Burns and scalds, complications, line 217 explicitly sets two weeks. Step 9 uses the new tested healing value."
         }
       ]
     },
@@ -706,47 +706,47 @@
       "findings": [
         {
           "text": "Step 1 — High — Both languages omit the immediate responsiveness and breathing check and reserve CPR instructions for electrical injuries (RCUK L66–77).",
-          "resolution": null
+          "resolution": "Step 1 checks response and breathing for every cause when safe and gives immediate RCUK CPR action."
         },
         {
           "text": "Step 1 — High — Both languages place emergency calls after lengthy cooling and hazard instructions, delaying urgent advice during read-aloud (NHS L29–40, NHS Chemical L31–38).",
-          "resolution": null
+          "resolution": "Step 1 moves emergency contact ahead of cooling and the timer. Electrical scene safety must come first per Better Health Channel."
         },
         {
           "text": "Steps 1–2 — High — Both languages put clothing and jewellery removal on the next screen without prompting users to advance while the 20-minute timer runs (SJA L150–156).",
-          "resolution": null
+          "resolution": "Step 1 directs the reader to continue during cooling. Step 2 covers prompt removal, excluding stuck material, per St John."
         },
         {
           "text": "Step 1 — Moderate — Both languages omit alternative cooling with bottled water or a wet towel when running water is unavailable (NHS L26).",
-          "resolution": null
+          "resolution": "Step 1 includes the NHS bottled water and wet towel alternatives."
         },
         {
           "text": "Step 1 — Moderate — The 20-minute timer follows NHS guidance, but both languages leave the conflicting 30-minute recommendation unresolved (NHS L26, nidirect L159).",
-          "resolution": null
+          "resolution": "Use the NHS and St John minimum of twenty minutes for heat. It supports immediate action and limits chilling. NI Direct advises longer cooling. The timer marks a minimum, with warmth protected in step 2."
         },
         {
           "text": "Step 3 — High — Both languages give no eye-rinsing duration or instruction to continue rinsing while opening the other guide, whose contents cannot be verified here (NHS Chemical L18, L33–42).",
-          "resolution": null
+          "resolution": "Step 3 keeps eye irrigation going during navigation and uses the NHS chemical duration unless professionals take over. The skin timer does not control eye care."
         },
         {
           "text": "Steps 1 and 4 — Moderate — Both languages give inconsistent transport instructions for serious thermal burns, initially requiring an ambulance and later allowing assisted travel to hospital (NHS L29–40).",
-          "resolution": null
+          "resolution": "Steps 1 and 4 now both select an ambulance for serious burns, one of the NHS emergency transport options."
         },
         {
           "text": "Step 5 — High — Both languages omit the recovery position for an unresponsive person breathing normally when trauma is absent (RCUK L78–83).",
-          "resolution": null
+          "resolution": "Step 5 gives the RCUK recovery position only with normal breathing and no suspected trauma."
         },
         {
           "text": "Step 5 — High — Both languages omit the need for medical assessment as soon as possible after even a mild shock (Healthdirect L86–88, L147).",
-          "resolution": null
+          "resolution": "Step 5 requires assessment after every shock, including mild shocks per Healthdirect."
         },
         {
           "text": "Steps 5–6 — Moderate — Both languages omit covering a cooled electrical burn with a non-stick dressing because the covering step applies only to heat burns (BHC L198–201, Healthdirect L103–104).",
-          "resolution": null
+          "resolution": "The electrical shortcut now includes loose non-stick coverage after cooling per Better Health Channel and Healthdirect."
         },
         {
           "text": "Step 9 — Moderate — Both languages give no threshold for delayed healing, and the supplied nidirect excerpt does not establish this referral criterion (nidirect L210–216, NHS L50).",
-          "resolution": null
+          "resolution": "NI Direct line 217 supports the two-week referral point in step 9. This is a referral threshold, not an expected healing time."
         }
       ]
     },
@@ -756,6 +756,511 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "4e537f36586e22f8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cf75be18f04227c9",
+      "findings": [
+        {
+          "text": "Step 1 — Critical: Neither language explicitly instructs immediately removing the person from the heat source to stop ongoing burning before cooling. Source: nidirect line 158.",
+          "resolution": "Step 1 stops exposure to heat before cooling per St John."
+        },
+        {
+          "text": "Steps 1 and 4 — High: The initial emergency list omits blistering burns on the hands, arms, feet or legs and inhalation of fumes. The reader is directed only to step 2 during cooling, potentially delaying escalation until after cooling. Source: nidirect lines 190–194 and the card's cited medical-attention passage.",
+          "resolution": "Step 1 includes limb blisters and inhaled fumes in the NI Direct emergency criteria."
+        },
+        {
+          "text": "Steps 1 and 5 — High: Household power isolation is deferred to step 5 without an immediate electrical shortcut instruction in the spoken sequence. Explicitly disconnect power safely before approaching or assessing the person, particularly around water. Source: Better Health Channel lines 190–194, Healthdirect Electric shocks lines 93–101.",
+          "resolution": "Step 1 now directs safe household isolation and the electrical step per Healthdirect."
+        },
+        {
+          "text": "Step 4, When to call for help shortcut — High: This entry provides escalation criteria but no direction to begin immediate thermal cooling or chemical irrigation, or to return to the relevant first-aid step. Source: NHS Burns and scalds lines 25–27, NHS Acid and chemical burns lines 36–42.",
+          "resolution": "Both assessment shortcuts now route to immediate cooling or the relevant hazard pathway before secondary advice."
+        },
+        {
+          "text": "Step 5, Electrical burn shortcut — High: The unconditional instruction not to touch the person lacks a clear endpoint before the instructions to assess them and perform CPR. Specify that contact is safe only after power isolation is confirmed. Source: Better Health Channel lines 191–194, nidirect line 169.",
+          "resolution": "The electrical step permits care only once power is off and the scene safe per Healthdirect."
+        },
+        {
+          "text": "Step 5 — High: The electrical pathway omits removal of nearby jewellery and loose clothing before swelling, while step 2 explicitly limits this action to heat burns. Source: Healthdirect Electric shocks line 103, NHS Burns and scalds lines 25–27.",
+          "resolution": "Step 5 now covers loose clothing and jewellery and leaves stuck material in place per NHS."
+        },
+        {
+          "text": "Step 8, Children and people at risk shortcut — High: Starting here bypasses immediate cooling, chemical or electrical safety measures and emergency referral criteria, with no direction back to initial treatment. Source: NHS Burns and scalds lines 25–35, NHS Acid and chemical burns lines 31–42, nidirect lines 167–185.",
+          "resolution": "Both assessment shortcuts now route to immediate cooling or the relevant hazard pathway before secondary advice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cf75be18f04227c9",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: high | Issue: No step says to get the person away from the heat source at once to stop the burning, which is the first action for a heat burn. 'Stay safe' and the electrical warnings do not convey it. EN and RU are both affected. | Source: nidirect Burns and scalds L157-158; SJA Burns and scalds L133",
+          "resolution": "Step 1 stops exposure to heat before cooling per St John."
+        },
+        {
+          "text": "Steps 4 and 8 (shortcuts 'When to call for help' and 'Children and people at risk') | Severity: high | Issue: A user starting at either step is never told to cool a heat burn immediately under cool running water for at least 20 minutes. Later steps only refer to a burn that 'has cooled', and the cooling in step 5 is for electrical injury only. For example, a parent of a scalded child who opens step 8 gets no cooling instruction. EN and RU are both affected. | Source: NHS Burns and scalds L25-26; SJA Burns and scalds L148-150",
+          "resolution": "Both assessment shortcuts now route to immediate cooling or the relevant hazard pathway before secondary advice."
+        },
+        {
+          "text": "Steps 2 and 5 | Severity: moderate | Issue: Step 2 limits removal of nearby clothing and jewellery, and the warning to leave stuck items, to heat burns only. Step 5 does not repeat either for electrical burns, so rings or tight items may stay on as the area swells. The source says to treat an electrical burn like any other burn. EN and RU are both affected. | Source: Healthdirect Electric shocks and burns L103; NHS Burns and scalds L27; SJA Burns and scalds L156",
+          "resolution": "Step 5 now covers loose clothing and jewellery and leaves stuck material in place per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2852e901524aaae3",
+      "findings": [
+        {
+          "text": "Step 1 — High: Household power isolation comes after the emergency call, response check and CPR instructions. Although the card warns against touching someone under current, it should direct safe power isolation before approaching or assessing them. Source: Healthdirect, Electric shocks and burns, L93–101, and Better Health Channel, L190–195.",
+          "resolution": "The opening screen gives household isolation before assessment. Contact with electricity now uses plain English per Healthdirect."
+        },
+        {
+          "text": "Steps 1, 4 and 8 — High: The heat-burn shortcuts bypass Step 2 entirely. Users following them miss early removal of loose clothing, jewellery and nappies, the warning to leave stuck material alone and protection against chilling during cooling. Source: NHS, Burns and scalds, L26–27, and nidirect, L159–161.",
+          "resolution": "Steps 4 and 8 repeat heat clothing and warmth precautions during cooling per St John."
+        },
+        {
+          "text": "Step 5 — Moderate: Both languages postpone removal of loose clothing and jewellery until after at least 20 minutes of cooling and application of the dressing. Remove them during cooling before swelling develops, leaving stuck items in place. Source: Healthdirect, Electric shocks and burns, L103–104, and St John Ambulance, Burns and scalds, L150–160.",
+          "resolution": "Step 5 removes all nearby clothing and jewellery except stuck material during cooling, before coverage per NHS."
+        },
+        {
+          "text": "Step 5 — High: Recovery positioning is limited to completely unresponsive people. A person with reduced responsiveness who is breathing normally and has no suspected trauma also needs airway protection. Source: RCUK, L80–83.",
+          "resolution": "Reduced response and normal breathing without trauma now lead to side positioning before cooling per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2852e901524aaae3",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: high | Issue: The time-critical action comes too late in the speech order. For a heat burn, 'cool now' follows the electrical hazards, a long emergency-call list, the CPR check and the electrical and chemical routing. For a chemical burn, step 1 never says to rinse; it only refers to another step, and the shortcut appears only after the whole step text. A listener with a simple scald or a chemical splash is delayed. Put 'heat: cool under running water now' and 'chemical: rinse with plenty of water now' directly after the safety instruction. | Source: SJA burns L128, L133, L150 (cool as quickly as possible); NHS burns L25-L26; NHS chemical burns L36-L42.",
+          "resolution": "The heat path begins cooling immediately after leaving the heat source per NHS."
+        },
+        {
+          "text": "Steps 1 and 4 | Severity: low | Issue: Any blister on an arm, hand, leg or foot triggers a call to emergency services or an ambulance, with no option to go to an emergency department. The cited source says to go to an emergency department for these blisters. In step 1 this also puts a call before cooling for a small blistered scald. | Source: nidirect L190-L194.",
+          "resolution": "The opening screen permits emergency department care for limb blisters per NI Direct. An ambulance remains an emergency transport option."
+        },
+        {
+          "text": "Step 5 | Severity: moderate | Issue: The sequence is wrong in both languages. 'Remove loose clothing and jewellery near the burn' comes after cooling, after covering the burn and after the advice on medical assessment. Followed in order, rings and clothing stay on while swelling develops and the dressing must be disturbed. Removal belongs during cooling and before covering. | Source: NHS burns L26-L28 (cool, remove, then cover); SJA burns L156-L160 (remove before the area begins to swell).",
+          "resolution": "Step 5 removes all nearby clothing and jewellery except stuck material during cooling, before coverage per NHS."
+        },
+        {
+          "text": "Step 5 | Severity: moderate | Issue: The instruction for a person who is unresponsive but breathing normally (recovery position, monitor breathing) comes after burn cooling, dressing and medical follow-up. This airway care should directly follow the response, breathing and CPR instruction, before any burn care. | Source: RCUK L76-L77, L82-L83 (life-threatening conditions first; recovery position for decreased responsiveness); Better Health Channel L194-L198 (treat burns once the person is breathing steadily and responsive).",
+          "resolution": "Reduced response and normal breathing without trauma now lead to side positioning before cooling per RCUK."
+        },
+        {
+          "text": "Step 5 | Severity: low | Issue: 'Loose clothing' / 'свободную одежду' reads as loose-fitting clothing, so tight clothing near the burn, which matters most when swelling starts, may be left on. The sources say to remove any clothing near the burn unless it is stuck. | Source: NHS burns L27; SJA burns L156; nidirect L160.",
+          "resolution": "Step 5 removes all nearby clothing and jewellery except stuck material during cooling, before coverage per NHS."
+        },
+        {
+          "text": "Steps 1 and 5 (English) | Severity: low | Issue: 'Anyone still under current' is a literal rendering that is unclear in English, and 'isolate power' is technical wording. Russian uses plain terms ('под током', 'отключите ток'). Use 'anyone still in contact with electricity' and 'switch off the power'. | Source: Healthdirect electric shocks L94-L95; Better Health Channel L191.",
+          "resolution": "The opening screen gives household isolation before assessment. Contact with electricity now uses plain English per Healthdirect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3021660f3fba4b75",
+      "findings": [
+        {
+          "text": "Step 4 — Moderate — Both languages instruct callers to summon an ambulance for any blistering burn on a limb, whereas step 1 correctly specifies immediate emergency department care. The cited guidance requires emergency department assessment but does not establish an ambulance requirement for isolated limb blistering. Source: nidirect L190–194, NHS burns L29–40.",
+          "resolution": "Steps 1 and 4 now agree on emergency department assessment for limb blisters per NI Direct."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3021660f3fba4b75",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c9eae07024311e66",
+      "findings": [
+        {
+          "text": "Step 1 (high, EN/RU): The instruction to start cooling heat burns precedes checking responsiveness and breathing. For an unresponsive casualty this can delay recognition of cardiac arrest and CPR. Put the immediate assessment before burn cooling. Source: RCUK L68–76.",
+          "resolution": "The first step now prioritises arrest recognition and restricts immediate self-cooling to an alert person per RCUK."
+        },
+        {
+          "text": "Steps 1 and 5 (moderate, EN/RU): The high-voltage instructions omit telling emergency services that a high-voltage source is involved. This information is essential for a safe rescue. Source: nidirect Burns and scalds L172–174.",
+          "resolution": "Both electrical paths now explicitly report hazards per Better Health Channel."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "c9eae07024311e66",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b3d7e0d17f259a17",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages introduce breathing assessment and CPR before explaining electrical isolation and the danger of approaching live equipment. The general safety qualification does not identify the electrical hazard before the rescuer may attempt contact. Give the electrical safety warning before hands-on assessment. Source: Better Health Channel, bhc L190–194; Healthdirect, hd L93–101.",
+          "resolution": "The warning to stay clear and isolate electricity now precedes any approach or assessment per Healthdirect."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "b3d7e0d17f259a17",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: medium | Issue: In both languages, the instructions to check breathing and start CPR come before 'Do not touch anyone in contact with electricity' and the instruction to switch off the power. The card covers electrical burns, but the only hazard named before the CPR instruction is heat. 'Once safe' / 'Когда безопасно' only partly mitigates this, because a layperson following the speech in order may not realise that the casualty could still be live. Move the electrical no-touch and power-off warning before the first response, breathing and CPR instruction. The later repeat of the check in this step is already in the correct order. | Source: Better Health Channel L190-L194 (check danger, switch off power and do not touch until it is off, then check response, airway and breathing and start CPR if needed); Healthdirect Electric shocks L94-L95 and L101 (look first, don't touch; switch off electricity before approaching; check consciousness and breathing when safe).",
+          "resolution": "The warning to stay clear and isolate electricity now precedes any approach or assessment per Healthdirect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "af6a6e9a80f387c8",
+      "findings": [
+        {
+          "text": "Steps 1 and 3 (high) — The chemical shortcut becomes available only after the entire first step. Both languages defer immediate eye irrigation and skin decontamination until after unrelated thermal-burn instructions. Give the initial chemical decontamination instructions before that delay. NHS Acid and chemical burns L34–42.",
+          "resolution": "Step 1 now includes initial chemical eye and skin actions before the shortcut per NHS."
+        },
+        {
+          "text": "Steps 1 and 4 (high) — The instruction to sit upright for facial or eye burns lacks a responsiveness condition. It can be applied to an unresponsive person breathing normally, whose airway requires protection. nidirect Burns and scalds L164 and RCUK L76–83.",
+          "resolution": "The upright position in step 4 is now only for an alert person. Step 1 prioritises assessment and CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "af6a6e9a80f387c8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "40166e3306c48cbd",
+      "findings": [
+        {
+          "text": "Steps 1 and 3, high, EN/RU: Step 1 instructs rescuers to remove contaminated clothing and brush off chemicals before the instruction to wear protective gloves appears in step 3. This exposes rescuers to secondary chemical injury. NHS chemical burns L38–42, nidirect L178–182.",
+          "resolution": "Step 1 now includes gloves if available before any decontamination per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "40166e3306c48cbd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "eece8b444d98a745",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "eece8b444d98a745",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "88f093623dd038bb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "88f093623dd038bb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "0eadef50b95f0de9",
+      "findings": [
+        {
+          "text": "Step 1 | first | high | The opening assumes a heat burn, although the card also covers electricity and chemicals. The electrical warning comes after the water instructions. A listener could approach a live casualty or start using water before hearing the warning. Better Health Channel, First aid for electric shock, says to check for danger and disconnect power before touching the person. NHS, Acid and chemical burns, says to protect yourself and brush off dry chemicals before rinsing. Move the existing electrical warning and chemical routing to the beginning. Remove the separate timer explanation to make room.",
+          "resolution": "Step 1 now says not to touch a live person and sends chemical and electrical cases to their step before the water instruction; this matches Better Health and the long text. The timer sentence was removed."
+        },
+        {
+          "text": "Step 1 | harm | high | The card gives an unconditional 20-minute cooling instruction before mentioning CPR. It never explicitly tells the user to call an ambulance for an unresponsive heat-burn casualty without another listed emergency sign. This can delay resuscitation or leave an unconscious person without emergency help. RCUK, Structured first aid assessment, prioritises responsiveness, and Cardiac arrest says to call 999. Move the existing CPR sentence before cooling and replace it with the following. Remove the separate timer explanation.",
+          "resolution": "The CPR sentence in step 1 now comes before cooling and says to call an ambulance (RCUK). A separate response check sentence was not added."
+        },
+        {
+          "text": "Step 1 | wording | medium | The instruction can sound as if the user should finish the 20-minute timer before opening the next step. Step 2 correctly says to remove nearby items during cooling, but the listener may reach it too late to remove jewellery before swelling. SJA, What to do, step 2, says to remove jewellery or clothing before swelling. Replace the timer explanation.",
+          "resolution": "Step 1 now ends with 'Continue to the next step while cooling', so jewellery removal in step 2 is reached early (SJA step 2)."
+        },
+        {
+          "text": "Step 1 | wording | low | The bottled-water alternative loses the temperature qualifier. NHS, What to do if you have a burn or scald, specifies cool bottled water. The Russian phrase «Нет крана» also describes the absence of a tap rather than the absence of running water.",
+          "resolution": "Step 1 now says cool bottled water and no running water (NHS)."
+        },
+        {
+          "text": "Step 1 | error | low | uncertain: the supplied sources disagree on cooling duration. NHS specifies 20 minutes within 3 hours, SJA says at least 20 minutes or until pain improves, and nidirect, Treating burns and scalds, specifies 30 minutes. The card follows NHS and SJA. There is no demonstrated numerical error against those sources, but the nidirect citation does not support the same duration.",
+          "resolution": "No change. The card follows NHS and SJA for the cooling time, as the finding itself confirms; a placeholder value is not changed here."
+        },
+        {
+          "text": "Step 3 | harm | high | The eye instruction says to rinse while opening another card, then assigns the only stated duration to skin. A listener can stop rinsing the eye as soon as the other card opens. Continued chemical exposure can damage the eye. MedlinePlus, Chemical in the eye, says to flush immediately and continue for at least 15 minutes. NHS, Acid and chemical burns, gives about an hour for the affected area without distinguishing eyes. The exact preferred eye duration is uncertain because the other card is unavailable. State at least the explicit eye-specific minimum. Remove «For chemical burns only» and shorten the card title reference.",
+          "resolution": "Step 3 now applies the rinsing time to eye and skin, as long step 3 does, and keeps rinsing while the eye card opens. The new shorter minimum from MedlinePlus is not added, because the longer time is more cautious."
+        },
+        {
+          "text": "Step 3 | language | medium | English specifies cool or lukewarm running water for skin. Russian says only «прохладной водой», omitting both the flow and the lukewarm alternative. NHS, First aid for an acid or chemical burn, specifies cool or lukewarm running water or pouring large amounts of water. A small amount of still water may leave chemical on the skin. Remove the awkward «С кожи» before the clothing instruction.",
+          "resolution": "Russian step 3 now says cool or lukewarm running water and the unnatural clothing phrase was rewritten."
+        },
+        {
+          "text": "Step 3 | wording | low | «Берегитесь вещества» does not clearly tell the helper what to avoid. «До передачи медикам» leaves the object of the handover unclear, and «Нужна больница» is unnatural. NHS, First aid and Treatment for an acid or chemical burn, requires protection from the chemical and hospital assessment.",
+          "resolution": "Russian step 3 now says not to touch the substance, to rinse until medics arrive, and that a hospital is needed."
+        },
+        {
+          "text": "Step 4 | language | high | The English sitting instruction is restricted to an alert person with a heat burn. Russian omits the heat restriction and uses «в сознании», which includes people who are not fully alert. The same step covers electrical burns and possible falls. Sitting up someone with a suspected spinal injury can worsen it. nidirect places this advice under heat burns, and Better Health Channel, Treating burns, warns against moving someone who fell from a height. Shorten «Не садитесь за руль сами» to «Не садитесь за руль».",
+          "resolution": "The sitting sentence in step 4 now puts the heat burn condition first in both languages and requires full alertness."
+        },
+        {
+          "text": "Step 4 | wording | low | «Вызовите и при ожоге больше кисти пострадавшего, глубоком, белом, обугленном» is awkward aloud. The separate criteria can sound cumulative. nidirect, When to get medical attention, lists large or deep burns and white or charred skin of any size as independent indications.",
+          "resolution": "The Russian call criteria in step 4 were split so they read as independent reasons to call (nidirect)."
+        },
+        {
+          "text": "Step 5 | harm | high | The electrical branch goes from calling for help to cooling an alert person. It never tells the user to check responsiveness and breathing once power is isolated, or how to protect an unresponsive, normally breathing casualty after a possible fall. Step 1 mentions CPR but does not direct an assessment. An electrical arrest or obstructed airway could be missed, and moving a fallen casualty could worsen spinal injury. Healthdirect, First aid for an electric shock or burn, requires checking consciousness and breathing when safe. Better Health Channel, Treating burns, warns about falls. Replace the final two sentences with the assessment and fall instruction, and shorten the opening label and cooling sentence.",
+          "resolution": "Step 5 now says to start CPR when safe if there is no response and no normal breathing. Fall movement rules stay with the spine card; step 5 asks to report the fall."
+        },
+        {
+          "text": "Step 5 | language | medium | English says to report fainting, heartbeat or breathing changes, or a fall. Russian says «Скажите ему», referring to the doctor mentioned immediately before it. This can postpone reporting emergency signs until a later medical visit. «Сбои сердца, дыхания» is also unclear. Healthdirect, When should I call an ambulance, identifies even brief loss of consciousness, abnormal breathing or heartbeat and a fall as ambulance indications. Combine this with the existing emergency call sentence.",
+          "resolution": "Step 5 now puts the fainting, heartbeat, breathing and fall report into the emergency call sentence (Healthdirect)."
+        },
+        {
+          "text": "Step 5 | wording | low | «Не подходите к высокому напряжению» is an unnatural instruction about an abstract quantity. The electrical hazard is the live source or line. nidirect, Electrical burns, says never to approach a person connected to a high-voltage source. Better Health Channel, Fallen powerlines, also includes objects touching a line.",
+          "resolution": "Russian step 5 now names high-voltage equipment and fallen wires as the hazards."
+        },
+        {
+          "text": "Step 6 | wording | medium | In English, «except on the face» is buried between the cooling condition and the action. Russian gives the facial exception only after telling the listener to cover the burn. Someone acting immediately could put film over the face. The exception is explicit in the supplied long step 6, although its exact source basis is uncertain because the supplied NHS and SJA covering passages do not mention it. Put the existing exception first.",
+          "resolution": "Step 6 now puts the face exception first in both languages."
+        },
+        {
+          "text": "Step 7 | wording | low | «Растительное, сливочное или любое другое масло и жир» is grammatically awkward and difficult to parse aloud. NHS, Things you can do while burns heal, excludes creams, oils and butter. SJA also excludes gels.",
+          "resolution": "Step 7 now has a simple list of creams, gels, oils and other fats in both languages."
+        },
+        {
+          "text": "Step 8 | wording | low | «Ожог требует медицинской помощи у ребёнка» is unnatural Russian. «Это, например, болезни» has an unclear antecedent. nidirect, People at greater risk, lists the age groups, pregnancy, medical conditions and immune-system problems separately. Retain the exact age limits.",
+          "resolution": "Russian step 8 was rewritten as a natural list with the same age limits and conditions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "0eadef50b95f0de9",
+      "findings": [
+        {
+          "text": "Step 1 | harm | medium | Uncertain. The warning 'Do not touch anyone in contact with electricity' is the seventh sentence, after the instruction to cool the burn with water. Better Health: 'Do not touch the person until you are sure power is turned off', 'water conducts electricity'. The scope includes electrical burns, so a helper who acts sentence by sentence can touch or wet a person who is still live. Fix: move this sentence to the second place; no extra words.",
+          "resolution": "The warning about a live person is now the second sentence of step 1 (Better Health)."
+        },
+        {
+          "text": "Step 1 | wording | low | 'При химикате или электричестве откройте нужный шаг' is not natural Russian.",
+          "resolution": "Step 1 now says in Russian: if the burn is chemical or electrical, open the needed step."
+        },
+        {
+          "text": "Step 3 | language | low | Russian 'Глаз сразу промывайте' has no condition; English says 'a splashed eye'.",
+          "resolution": "Russian step 3 now has the condition: if the substance got into an eye."
+        },
+        {
+          "text": "Step 3 | language | low | English 'cool or lukewarm running water'; Russian only 'прохладной водой'. NHS chemical burns: 'cool or lukewarm running water'. One hour of cold water can chill a person, above all a child. 'Running' is also missing.",
+          "resolution": "Russian step 3 now says cool or lukewarm running water (NHS chemical burns)."
+        },
+        {
+          "text": "Step 5 | language | low | English says 'When safe' before cooling; Russian does not. The earlier sentence 'Не трогайте человека, пока ток не отключён' limits the risk.",
+          "resolution": "Russian step 5 now says 'when safe' before the check and cooling."
+        },
+        {
+          "text": "Step 5 | wording | low | 'Скажите ему про обморок, сбои сердца, дыхания, падение' is a broken list, and 'ему' can be heard as the injured person.",
+          "resolution": "The broken Russian list in step 5 is now a report to the emergency service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "a1df5e9d280b37a4",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | Both languages tell the listener to move away, which can leave the injured person exposed to heat. NI Direct, Treating burns and scalds, says to “immediately get the person away from the heat source to stop the burning”.",
+          "resolution": "Step 1 now says to get the person away from the heat if it is safe."
+        },
+        {
+          "text": "Step 1 | harm | high | The CPR instruction comes before the electrical safety step. A rescuer may approach a fallen line or start CPR before power is disconnected. Better Health Channel, First aid for electric shock, says “Do not touch the person until you are sure power is turned off”. Its Fallen powerlines section also warns against standing near them. Move the electrical instruction before CPR and replace the existing combined chemical and electrical instruction.",
+          "resolution": "Step 1 now gives the electrical rule before CPR and says not to go near."
+        },
+        {
+          "text": "Step 1 | error | medium | The three-hour window is retained but the instruction to start immediately is lost. A listener could wait. NHS, Burns and scalds, says “Do this as soon as possible, within 3 hours of it happening”. St John Ambulance also says to start cooling as quickly as possible. Remove “Continue to the next step while cooling” if space is needed for this and the safety correction.",
+          "resolution": "Step 1 now says to start cooling at once."
+        },
+        {
+          "text": "Step 3 | language | medium | Russian says to rinse both the eye and skin and permits stopping when medical staff arrive. English specifies the affected site and when medical staff take over. Arrival alone does not mean treatment has started. NHS, Acid and chemical burns, says to rinse “the affected area” for “about 1 hour”. The previous text also specified transfer of care. Replace the current duration sentence and shorten “Только при химическом ожоге” to “Химический ожог”.",
+          "resolution": "The Russian text of step 3 now says the eye or the skin, until the medical staff take over."
+        },
+        {
+          "text": "Step 3 | wording | low | “С кожи снимите загрязнённую одежду” is unnatural Russian and obscures the sequence for skin exposure. NHS, Acid and chemical burns, specifies removing contaminated clothing and then brushing dry chemicals off the skin.",
+          "resolution": "The Russian text of step 3 now says if the chemical is on the skin."
+        },
+        {
+          "text": "Step 5 | language | high | Russian drops the household-power restriction and replaces the explicit requirement to wait until power is off with “не трогайте человека под током”. NI Direct, Electrical burns, limits switching off the supply to low voltage and says “Never approach a person connected to a high-voltage source”. Replace the opening two sentences.",
+          "resolution": "The Russian text of step 5 now says to wait until the power is off and to switch off only household power."
+        },
+        {
+          "text": "Step 5 | language | medium | Russian specifies only water, whereas English requires cool running water. Better Health Channel, Treating burns, says “Cool the burn area with cool running water for 20 minutes”. The Russian heat-burn instruction in step 1 does not cover electrical burns. Shorten “Человеку в сознании с нормальным дыханием” to “При ясном сознании и нормальном дыхании”.",
+          "resolution": "The Russian text of step 5 now says cool running water and an alert person."
+        },
+        {
+          "text": "Step 5 | language | medium | “Перебоях сердца или дыхания” suggests interruptions or irregularity and can exclude a sustained fast or slow rate. English asks for any change. Healthdirect, When should I call an ambulance, includes very fast or slow breathing and heartbeat. Replace the existing reporting sentence.",
+          "resolution": "The Russian text of step 5 now says changes of heartbeat or breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "a1df5e9d280b37a4",
+      "findings": [
+        {
+          "text": "Step 5 | language | low | English says to cool the electrical burn under 'cool running water'. Russian says only 'охлаждайте ожог водой' (with water), so a listener who jumped here from step 1 does not hear that the water must be cool and running. Source nhs: 'Hold the burn or scald under cool running water for 20 minutes'; bhc: 'Cool the burn area with cool running water for 20 minutes'. The Russian fix adds two words; remove 'даже' and 'затем' from the same step.",
+          "resolution": "The Russian text of step 5 now says cool running water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "0e37f96f69ff4b5b",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The only instruction to call for an unresponsive person requires abnormal breathing too. With a small heat burn and unconsciousness despite normal breathing, a helper could continue cooling without calling. No other step covers this case. SJA, Recovery position, lines 14 and 30, requires emergency help for an unresponsive person who is breathing. Replace the existing CPR sentence.",
+          "resolution": "Step 1 now says to call for a person who does not respond, also if the breathing is normal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "0e37f96f69ff4b5b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "3c2e1ba99cb05462",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "3c2e1ba99cb05462",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "674be18618ab38ed",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | The timer instruction to stop cooling immediately if a child shivers introduces an exception to the stated minimum cooling time. NHS says to cool for 20 minutes, and nidirect says to keep the person warm. Neither gives shivering as a stopping condition. It is uncertain whether this exception is medically justified from the supplied sources.",
+          "resolution": "No source of the card supports the instruction to stop cooling when a child shivers. The timer text now only says to count from the start of cooling and to keep the rest of the body warm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "674be18618ab38ed",
+      "findings": [
+        {
+          "text": "Step 1 | error | low | Uncertain. Timer action of step 1: 'If a child shivers, stop cooling immediately' / 'Если ребёнок дрожит, сразу прекратите охлаждение'. None of the supplied burn sources (nhs, sja, nidirect, hd, bhc) has this stop rule: a search for 'shiver' finds nothing in them. They say to cool for 20 minutes (nhs: 'Hold the burn or scald under cool running water for 20 minutes'; sja: 'at least 20 minutes or until the pain feels better') and to keep the person warm (nidirect). The precaution against chilling a child is plausible, and English and Russian agree, so this is a missing source and not a proven error. Add a source for the rule, or remove the sentence.",
+          "resolution": "The timer text no longer has this instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "5e42992f13ea940f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "5e42992f13ea940f",
       "findings": []
     }
   ],

@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "open-chest",
-  "version": 1,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "chest": {
       "title": "Chest Injury",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "cuts-and-grazes": {
@@ -23,7 +23,7 @@
       "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -32,7 +32,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -41,7 +41,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
@@ -61,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Leave the opening uncovered so air can pass. Do not seal it with plastic or a dressing. Do not pull out a stuck object.",
-        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Оставьте отверстие открытым для прохода воздуха. Не закрывайте его плёнкой или повязкой. Не вынимайте застрявший предмет."
+        "en": "Check that you are safe and call an ambulance now. Leave the chest wound open and do not cover it with anything: air must pass. Do not pull out a stuck object. If the person does not respond and does not breathe normally, start CPR.",
+        "ru": "Убедитесь, что вам ничего не угрожает, и сразу вызовите скорую. Оставьте рану на груди открытой, ничем её не закрывайте: воздух должен свободно проходить. Застрявший предмет не вынимайте. Если человек не реагирует и не дышит нормально, начните СЛР."
       },
       "support": [
         {
@@ -85,7 +85,7 @@
     },
     {
       "text": {
-        "en": "Control local bleeding if needed. Press only where blood escapes. Do not block the opening, remove or press on any stuck object.",
+        "en": "Control local bleeding if needed. Press only where blood escapes. Do not block the opening. Do not remove a stuck object or press on it.",
         "ru": "При необходимости прижмите только кровоточащий участок. Не закрывайте отверстие. Не вытаскивайте застрявший предмет и не давите на него."
       },
       "support": [
@@ -101,13 +101,25 @@
     },
     {
       "text": {
-        "en": "Report sucking sounds, worse breathing, uneven chest movement, blue or grey skin or coughing blood. If head, neck or back injury is possible, move only for safety, CPR or bleeding control.",
-        "ru": "Сообщите оператору о звуке всасывания воздуха, ухудшении дыхания, неравномерном движении груди, синюшности, серой коже или крови при кашле. При возможной травме головы, шеи или спины перемещайте только ради безопасности, СЛР или остановки крови."
+        "en": "Tell the dispatcher about hard breathing, a sucking sound from the wound, one side of the chest moving differently, blue or grey skin or coughed blood. With a possible head, neck or back injury, move them only if you must. Otherwise, in shock, lay an alert person on the back, unless another position is easier. Turn onto the side only if breathing is normal and the airway cannot otherwise stay open.",
+        "ru": "Скажите диспетчеру, если трудно дышать, рана при дыхании всасывает воздух со звуком, стороны груди движутся по-разному, кожа синяя или серая, есть кровь при кашле. При возможной травме головы, шеи или спины перемещайте только по необходимости. Иначе при шоке уложите человека в ясном сознании на спину, если ему не легче в другой позе. На бок поверните, только если он дышит нормально и без этого дыхательные пути не удержать открытыми."
       },
       "support": [
         {
           "source": "chest",
           "passage": "Emergency Steps and General Care"
+        },
+        {
+          "source": "chest",
+          "passage": "Breathing and positioning, lines 111–121 and 138–139"
+        },
+        {
+          "source": "shock",
+          "passage": "Position of comfort, line 132"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
@@ -125,13 +137,17 @@
     },
     {
       "text": {
-        "en": "Check response and breathing. If there is no response and breathing is absent or abnormal, call emergency services and start CPR. Follow the dispatcher.",
-        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте оператора."
+        "en": "Check response and breathing. If the person does not respond and does not breathe normally, call emergency services and start CPR. Follow the dispatcher.",
+        "ru": "Проверьте реакцию и дыхание. Если человек не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР. Слушайте диспетчера."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Cardiac arrest and recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     }

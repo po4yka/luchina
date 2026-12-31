@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "dislocation",
-  "version": 1,
-  "urgency": "soon",
+  "version": 3,
+  "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "disloc": {
       "title": "Dislocation",
@@ -14,7 +14,7 @@
       "url": "https://medlineplus.gov/ency/article/000014.htm",
       "region": "US",
       "published": "2026-06-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -23,11 +23,45 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjabone": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
-  "values": {},
+  "values": {
+    "return": {
+      "amount": 2,
+      "unit": "second",
+      "source": "cuts-and-grazes",
+      "quote": "colour comes back within 2 seconds"
+    }
+  },
   "title": {
     "en": "Possible dislocation",
     "ru": "Подозрение на вывих"
@@ -43,8 +77,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call for emergency help. Do not try to put the joint back, straighten it or test movement. A fracture can look similar. Check safety, major bleeding and response. If unresponsive and not breathing normally, call for help and start CPR.",
-        "ru": "Вызовите экстренную помощь. Не вправляйте сустав, не выпрямляйте и не проверяйте его подвижность. Так может выглядеть и перелом. Проверьте безопасность, сильное кровотечение и реакцию. Если человек не реагирует и не дышит нормально, зовите на помощь и начинайте СЛР."
+        "en": "Call emergency services. Do not try to straighten the joint or put it back: a bone may be broken. If there is heavy bleeding, press firmly around the possible break or a stuck object. If it does not stop on an arm or leg, open the tourniquet guide now. If the person does not respond and does not breathe normally, start CPR.",
+        "ru": "Вызовите экстренную помощь. Не выпрямляйте сустав и не вправляйте его: может быть сломана кость. Если сильно идёт кровь, крепко давите вокруг возможного перелома или застрявшего предмета. Если кровь из руки или ноги не останавливается, сразу откройте карточку о жгуте. Если человек не реагирует и не дышит нормально, начните СЛР."
       },
       "support": [
         {
@@ -54,13 +88,28 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment and cardiac arrest"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fracture"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded object"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
         }
+      ],
+      "links": [
+        "tourniquet"
       ]
     },
     {
       "text": {
-        "en": "Support it in the position found. Keep the areas above and below it still. Do not move a person with a possible hip or pelvic injury unless absolutely necessary. Do not move someone with suspected head, spine, pelvis or upper leg injury unless safety requires it.",
-        "ru": "Поддерживайте сустав в исходном положении. Обеспечьте неподвижность выше и ниже него. При возможной травме таза или тазобедренного сустава не перемещайте человека без крайней необходимости. При возможной травме головы, позвоночника, таза или бедра перемещайте человека лишь ради безопасности."
+        "en": "Take off rings and watches before the swelling, without moving the joint. If the skin is broken, gently rinse off dirt and cover it with a sterile dressing. Then support the joint as you found it and keep the parts above and below it still. Do not move the person before that. If the head, neck, back, hip, pelvis or leg may be injured, do not move them at all, except because of danger, to open the airway or for CPR.",
+        "ru": "Снимите кольца и часы до отёка, не шевеля сустав. Если кожа повреждена, осторожно смойте грязь и закройте рану стерильной салфеткой. Затем закрепите сустав в том положении, в каком он есть, вместе с участками выше и ниже. До этого не перемещайте человека. Если могли пострадать голова, шея, спина, бедро, таз или нога, не перемещайте его совсем. Исключения: опасность, СЛР или если надо открыть дыхательные пути."
       },
       "support": [
         {
@@ -70,13 +119,25 @@
         {
           "source": "disloc",
           "passage": "First Aid"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "disloc",
+          "passage": "First Aid, broken skin before immobilisation"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Items around the injured limb"
         }
       ]
     },
     {
       "text": {
-        "en": "Report pale, cold or blue skin below the injury immediately. Wrap any cold pack in cloth. Do not give food or drink.",
-        "ru": "Если кожа ниже травмы бледная, холодная или синяя, сразу сообщите оператору. Холод прикладывайте через ткань. Не давайте есть или пить."
+        "en": "If the skin at the injury is not broken, press near it until the skin turns pale, then release. Tell the dispatcher at once if the colour does not return in {return} seconds, the skin below the joint is pale, blue, cold or clammy, or there is numbness or tingling. Hold something cold wrapped in cloth on the joint. Give nothing by mouth. Keep the person warm and watch the breathing.",
+        "ru": "Если кожа в месте травмы цела, нажмите рядом, пока она не побледнеет, и отпустите. Сразу скажите диспетчеру, если цвет не вернулся за {return} секунды, кожа ниже сустава бледная, синяя, холодная или липкая, есть онемение или покалывание. Приложите холод через ткань. Не давайте ничего через рот: ни еды, ни воды, ни лекарств. Укройте человека и следите за его дыханием."
       },
       "support": [
         {
@@ -86,6 +147,18 @@
         {
           "source": "disloc",
           "passage": "When to Contact a Medical Professional"
+        },
+        {
+          "source": "disloc",
+          "passage": "First Aid, circulation"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Circulation check"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Monitor for shock and circulation"
         }
       ]
     }

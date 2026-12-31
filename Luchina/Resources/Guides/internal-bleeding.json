@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "internal-bleeding",
-  "version": 1,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "abdomen": {
       "title": "Abdominal Injury",
@@ -14,7 +14,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "chest": {
@@ -23,7 +23,7 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/chest-injury",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rcuk": {
@@ -32,7 +32,7 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "recovery": {
@@ -41,7 +41,7 @@
       "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
       "region": "GB",
       "published": "2025-04-28",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "shock": {
@@ -50,7 +50,34 @@
       "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/shock",
       "region": "US",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "bleed": {
+      "title": "Bleeding (Life-Threatening External)",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "fracture": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eyepro": {
+      "title": "Eye emergencies",
+      "publisher": "MedlinePlus",
+      "url": "https://medlineplus.gov/ency/article/000054.htm",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
@@ -70,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check safety, response, breathing and severe bleeding. Call an ambulance now. If unresponsive and not breathing normally start CPR. Follow the dispatcher. Signs include cold damp skin, rapid breathing, a fast weak pulse, confusion or faintness. Control severe external bleeding now.",
-        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Вызовите скорую. Если человек не реагирует и не дышит нормально, начните СЛР. Слушайте оператора. Признаки — холодная влажная кожа, частое дыхание, слабый частый пульс, спутанность сознания или предобморочное состояние. Сразу остановите сильное наружное кровотечение."
+        "en": "Call an ambulance. Do not press on an eye or open abdomen, and do not cover a chest wound: press only where blood escapes beside it. For other severe external bleeding, press on the wound now with cloth or your hand, around a fracture or object. Do not remove objects. If pressure does not stop life-threatening arm or leg bleeding, open “Bleeding control with a tourniquet”. If the person does not respond and does not breathe normally, start CPR.",
+        "ru": "Вызовите скорую. Не давите на глаз или открытую рану живота, не закрывайте рану груди: прижимайте только кровоточащие места рядом. Если сильно кровит другая рана, сразу прижмите её тканью или рукой, а при переломе или предмете давите вокруг. Предмет не вынимайте. Если прижатие не останавливает опасное для жизни кровотечение из руки или ноги, откройте «Как наложить жгут». Если человек не реагирует и не дышит нормально, начните СЛР."
       },
       "support": [
         {
@@ -89,13 +116,44 @@
         {
           "source": "rcuk",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Life-threatening bleeding, lines 183–187"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
+        },
+        {
+          "source": "eyepro",
+          "passage": "Eye trauma, avoid pressure"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wound"
+        },
+        {
+          "source": "bleed",
+          "passage": "Embedded object and direct pressure"
+        },
+        {
+          "source": "fracture",
+          "passage": "Pressure around the break"
+        },
+        {
+          "source": "bleed",
+          "passage": "How long should I apply direct pressure?"
         }
+      ],
+      "links": [
+        "tourniquet"
       ]
     },
     {
       "text": {
-        "en": "Look for severe chest or belly pain, bruising, a swollen belly or blood when coughing or vomiting. Control any heavy external bleeding now.",
-        "ru": "Обратите внимание на сильную боль в груди или животе, синяки, вздутие живота, кровь при кашле или рвоте. Сразу остановите сильное наружное кровотечение."
+        "en": "Tell the dispatcher about cold damp skin, fast or hard breathing, a fast weak pulse or confusion. Also report strong chest or belly pain, bruises, a swollen belly, one chest side moving differently, a sucking chest wound, or blood in cough or vomit. Cover an open abdomen loosely with a dressing moistened with clean warm water or saline. Do not push organs back.",
+        "ru": "Скажите диспетчеру, если кожа холодная и влажная, дыхание частое или трудное, пульс частый и слабый, сознание спутано. Сообщите о сильной боли в груди или животе, синяках, вздутом животе, неодинаковом движении сторон груди, всасывании воздуха через рану груди, крови при кашле или рвоте. Открытую рану живота свободно прикройте салфеткой, смоченной чистой тёплой водой или физраствором. Органы не вправляйте."
       },
       "support": [
         {
@@ -109,13 +167,29 @@
         {
           "source": "shock",
           "passage": "Emergency Steps and Giving First Aid Care"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open wound, line 145"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds, lines 196–198"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
         }
       ]
     },
     {
       "text": {
-        "en": "If alert, help them lie flat if comfortable. With possible head, neck or spine trauma move only for safety, airway, CPR or bleeding control. If unresponsive but breathing normally, turn onto the side. After trauma do this only if the airway cannot stay open. Keep head and spine aligned.",
-        "ru": "Если человек в сознании, помогите ему лечь, если удобно. При возможной травме головы, шеи или спины перемещайте только ради безопасности, проходимости дыхательных путей, СЛР или остановки крови. Если человек не реагирует, но дышит нормально, поверните на бок. После травмы делайте это, только если иначе дыхательные пути не сохранить открытыми. Держите голову и спину на одной линии."
+        "en": "After a crash or with a possible head, neck or back injury, move them only if you must. Otherwise, help an alert person lie on the back, or as breathing is easiest. If they lie on the back with a belly injury and unhurt legs and pelvis, bend the knees if painless. After injury, do not raise the legs. If the person breathes normally but does not respond, is drowsy or vomits: after injury, turn them onto the side only if the airway cannot otherwise stay open; without injury, turn them now.",
+        "ru": "После аварии или при возможной травме головы, шеи или спины перемещайте только по необходимости. Иначе пусть человек в ясном сознании лежит на спине или как легче дышать. Если он лежит на спине с травмой живота, а ноги и таз целы, согните ему колени, если не больно. После травмы ноги не поднимайте. Если дышит нормально, но не реагирует, вялый или его рвёт: после травмы поворачивайте на бок, только если иначе дыхательные пути не удержать открытыми, а без травмы — сразу."
       },
       "support": [
         {
@@ -137,18 +211,42 @@
         {
           "source": "shock",
           "passage": "Emergency Steps and Giving First Aid Care"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Position, lines 134–135"
+        },
+        {
+          "source": "shock",
+          "passage": "Airway risks and positioning, lines 132–133"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "fracture",
+          "passage": "Avoid movement"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch for changes in breathing and response.",
-        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией."
+        "en": "Stay with the person. Prevent chilling or overheating. Give no food or drink. Watch breathing and response. When limb bleeding stops, check colour, warmth and feeling of the hand or foot. Secure the dressing and check again. If bleeding returns, remove the outer bandage and press on the first dressing, or around a fracture or object.",
+        "ru": "Оставайтесь рядом. Берегите от холода и перегрева. Не давайте есть и пить. Следите за дыханием и реакцией. Когда кровь из руки или ноги остановится, проверьте цвет, тепло и чувствительность кисти или стопы. Закрепите повязку и проверьте снова. Если кровь пошла снова, снимите наружный бинт и давите на первую салфетку, а при переломе или предмете — вокруг."
       },
       "support": [
         {
           "source": "shock",
           "passage": "Giving First Aid Care"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "bleed",
+          "passage": "Monitor for rebleeding"
         }
       ]
     },

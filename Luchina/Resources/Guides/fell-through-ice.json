@@ -1,20 +1,29 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "fell-through-ice",
-  "version": 1,
+  "version": 4,
   "urgency": "immediate",
   "medical": true,
   "symbol": "snowflake.circle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-31",
   "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "chesice": {
       "title": "Ice safety",
       "publisher": "Cheshire Fire and Rescue Service",
       "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/",
       "region": "GB",
       "published": "2026-05-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "dnrthin": {
@@ -23,17 +32,35 @@
       "url": "https://files.dnr.state.mn.us/education_safety/safety/ice/dangerthinice.pdf",
       "region": "US",
       "published": "2017-11-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "nwscold": {
-      "title": "Cold Water Hazards and Safety",
-      "publisher": "US National Weather Service",
-      "url": "https://www.weather.gov/safety/coldwater",
-      "region": "US",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "US public domain"
+    "lfb": {
+      "title": "Water safety",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/media/4897/f5341-lfb-water-safety-booklet-june-2019.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mrew": {
+      "title": "Safety",
+      "publisher": "Mountain Rescue England and Wales",
+      "url": "https://www.mountain.rescue.org.uk/safety/",
+      "region": "GB",
+      "published": "2026-05-02",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     },
     "rcuk": {
       "title": "First Aid Guidelines 2025",
@@ -41,8 +68,44 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "icecrack": {
+      "title": "Внимание – опасный лед!",
+      "publisher": "EMERCOM of Russia, Moscow Region",
+      "url": "https://50.mchs.gov.ru/deyatelnost/deyatelnost/vnimanie-opasnyy-led",
+      "region": "RU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjahelp": {
+      "title": "Drowning",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/drowning/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhschild": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "brc-drowning": {
+      "title": "Drowning first aid: what to do in an emergency",
+      "publisher": "British Red Cross",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -51,6 +114,18 @@
       "unit": "count",
       "source": "rcuk",
       "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "look for signs of life for no longer than 10 s"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "pls",
+      "quote": "CPR for 1 min"
     }
   },
   "title": {
@@ -58,18 +133,18 @@
     "ru": "Человек провалился под лёд"
   },
   "scope": {
-    "en": "For a rescue from the bank. If you fell through the ice yourself, go to the step “If you fell in”.",
-    "ru": "Для помощи с берега. Если под лёд провалились вы сами, откройте шаг «Если провалились вы»."
+    "en": "For a witness on the bank.",
+    "ru": "Для очевидца на берегу."
   },
   "terms": {
-    "en": "ice broke through frozen lake river pond fishing",
-    "ru": "лёд лед провалился провалилась под лёд полынья озеро река пруд рыбалка зима"
+    "en": "ice broke through frozen lake river fishing rescue fell in ice hole",
+    "ru": "лёд лед провалился провалилась под лёд пролом полынья озеро река пруд рыбалка зима спасение"
   },
   "steps": [
     {
       "text": {
-        "en": "Do not go onto the ice or into the water, not even to save a pet. Call the emergency number at once and say exactly where you are. If there is no signal, shout for help and go to the next step.",
-        "ru": "Не выходите на лёд и не входите в воду, даже чтобы спасти животное. Сразу звоните в экстренную службу и точно скажите, где вы. Если связи нет, зовите на помощь и переходите к следующему шагу."
+        "en": "Stay off the ice and out of the water, even for a pet. Call emergency services now. Use speakerphone if possible. Give the location and number in the water. Keep watching. Shout to them. No response? Tell the operator at once. Stay on land, keep watching and follow their instructions. If they disappear, watch and point to the last place you saw them. If you cannot call, shout and send someone for help. If nobody answers and the person is still in the water, go for help.",
+        "ru": "Не выходите на лёд и не входите в воду даже за животным. Сразу вызовите экстренную помощь. По возможности включите громкую связь. Назовите место и число людей в воде. Следите за ними. Окликните человека. Нет реакции — сразу сообщите оператору. Оставайтесь на берегу, следите за человеком и выполняйте указания оператора. Если человек скрылся, смотрите и указывайте туда, где видели его в последний раз. Нет связи — кричите и пошлите кого-нибудь за помощью. Если никто не откликается, а человек ещё в воде, сходите за помощью."
       },
       "support": [
         {
@@ -79,81 +154,59 @@
         {
           "source": "chesice",
           "passage": "Shout, Reach, Throw, Don’t Go"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Shout to the person: stay calm, first get control of your breathing, hold the edge of the ice, kick with your legs and slide out flat to the side from which you came. If this does not work, lie on your back and float.",
-        "ru": "Кричите человеку: успокойтесь, сначала выровняйте дыхание, держитесь за край льда, работайте ногами и выползайте лёжа туда, откуда пришли. Если не получается, лягте на спину и держитесь на воде."
-      },
-      "support": [
-        {
-          "source": "chesice",
-          "passage": "Shout, Reach, Throw, Don’t Go"
         },
         {
-          "source": "chesice",
-          "passage": "If you fall through the ice"
+          "source": "lfb",
+          "passage": "Another person or pet needs rescuing from the water"
         },
         {
-          "source": "dnrthin",
-          "passage": "Turn toward the direction you came from."
+          "source": "abls",
+          "passage": "Alerting the emergency services"
         },
         {
-          "source": "dnrthin",
-          "passage": "Get your breathing"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Reach: lie down or crouch on firm ground. Hold out a pole, a branch or another long object that you can let go, and pull the person towards you. If you feel that you are being pulled in, let go.",
-        "ru": "Дотянитесь: лягте или присядьте на твёрдом берегу. Протяните шест, ветку или другой длинный предмет, который можно отпустить, и подтяните человека к себе. Если вас самих тянет в воду, отпустите предмет."
-      },
-      "support": [
-        {
-          "source": "chesice",
-          "passage": "Shout, Reach, Throw, Don’t Go"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Throw something that floats: a ball, a large empty bottle with its cap on, a life ring. Or hold one end of a rope and throw the other end past the person. Shout to the person to hold the rope across the chest and lie on the back. Stay low and pull the person to a safe place.",
-        "ru": "Бросьте то, что плавает: мяч, большую пустую закрытую бутылку, спасательный круг. Или держите один конец верёвки, а другой бросьте так, чтобы он упал за человеком. Крикните, чтобы он прижал верёвку поперёк груди и лёг на спину. Пригнитесь и тяните его в безопасное место."
-      },
-      "support": [
-        {
-          "source": "chesice",
-          "passage": "Shout, Reach, Throw, Don’t Go"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If the person responds and help is near, wait for help before you lift the person out of the water. If the person does not respond, or help is not near, get the person out at once if you can do this from firm ground. When the person is out, go to the step “After the rescue”.",
-        "ru": "Если человек реагирует и помощь рядом, дождитесь её, прежде чем поднимать его из воды. Если он не реагирует или помощь далеко, сразу вытаскивайте его, если это можно сделать с твёрдого берега. Когда достанете человека, откройте шаг «После спасения»."
-      },
-      "support": [
-        {
-          "source": "chesice",
-          "passage": "Shout, Reach, Throw, Don’t Go"
+          "source": "mrew",
+          "passage": "In case of emergency"
         },
         {
           "source": "rcuk",
-          "passage": "remove the person from the water, and provide immediate care"
+          "passage": "Drowning, responsive person"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I see them in the water or on the ice",
+            "ru": "Вижу человека в воде или на льду"
+          },
+          "step": 2
         },
         {
-          "source": "rcuk",
-          "passage": "Once on land or a rescue boat, check if the person is unresponsive and not breathing"
+          "label": {
+            "en": "I lost sight of them",
+            "ru": "Больше не вижу человека"
+          },
+          "guide": "submerged-person"
+        },
+        {
+          "label": {
+            "en": "They are on shore",
+            "ru": "Человек на берегу"
+          },
+          "step": 6
+        },
+        {
+          "label": {
+            "en": "I fell through the ice",
+            "ru": "Я провалился под лёд"
+          },
+          "guide": "ice-self-rescue"
         }
       ]
     },
     {
       "text": {
-        "en": "If you fell in: do not panic. The cold makes you gasp, so first get control of your breathing. Shout for help. Do not take off your winter clothes: the air in them helps you to float.",
-        "ru": "Если провалились вы: не паникуйте. От холода перехватывает дыхание, поэтому сначала выровняйте его. Зовите на помощь. Не снимайте зимнюю одежду: воздух в ней помогает держаться на воде."
+        "en": "Already on the ice? Tell them to stay flat and move away from the hole towards shore along their tracks if safe. In the water? Shout, “Steady your breathing. Keep clothes on. In a strong current, climb out upstream or to the side, away from where water flows under the ice. Otherwise face the way you came. Put both arms on unbroken ice. Use ice picks if available. Kick and slide out flat. Roll away from the hole. Stay flat. Follow your tracks back to shore if safe.” If ice breaks, tell them to push pieces aside and move slowly to shore. If afloat but unable to climb out, tell them to float on their back, face clear, belly up, arms and legs apart. Move hands and feet gently.",
+        "ru": "Человек уже на льду? Крикните, чтобы он не вставал и полз от полыньи к берегу по своим следам, если это безопасно. В воде? Крикните «Выровняйте дыхание. Одежду не снимайте. При сильном течении выбирайтесь против течения или сбоку, подальше от края, под который уходит вода. Иначе повернитесь туда, откуда пришли. Положите обе руки на целый лёд. Есть ледовые шилья — зацепитесь ими. Работайте ногами, выползайте лёжа. Откатитесь от полыньи. Ползите к берегу по своим следам, если это безопасно». Если лёд ломается, пусть человек отодвигает обломки и медленно движется к берегу. Если он на поверхности и выбраться не может, крикните «Лягте на спину. Лицо над водой, живот вверх. Раскиньте руки и ноги. Слегка двигайте кистями и стопами»."
       },
       "support": [
         {
@@ -162,100 +215,195 @@
         },
         {
           "source": "dnrthin",
-          "passage": "breathing"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Turn to the side from which you came: the ice there is probably the strongest. Put your arms on the unbroken ice, kick with your legs and slide onto it. If the ice breaks, push the pieces aside and move slowly to the shore.",
-        "ru": "Повернитесь туда, откуда пришли: там лёд, скорее всего, прочнее. Положите руки на целый лёд, работайте ногами и выползайте на него. Если лёд ломается, отодвигайте куски и медленно двигайтесь к берегу."
-      },
-      "support": [
-        {
-          "source": "dnrthin",
-          "passage": "Turn toward the direction you came from."
-        },
-        {
-          "source": "chesice",
-          "passage": "If you fall through the ice"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When you are out, do not stand up until you reach the shore. Stay flat, so that your weight is spread out, and roll away from the hole, back the way you came. On the shore, call the emergency number.",
-        "ru": "Когда выбрались, не вставайте, пока не доберётесь до берега. Лежите плашмя, чтобы вес распределился по льду, и откатывайтесь от пролома туда, откуда пришли. На берегу позвоните в экстренную службу."
-      },
-      "support": [
-        {
-          "source": "dnrthin",
-          "passage": "Lie flat on the ice once"
-        },
-        {
-          "source": "chesice",
           "passage": "If you fall through the ice"
         },
         {
-          "source": "dnrthin",
-          "passage": "Turn toward the direction you came from."
-        },
-        {
-          "source": "nwscold",
-          "passage": "CALL 911 or the local emergency number"
-        },
-        {
-          "source": "chesice",
-          "passage": "Then, lie flat and move towards the nearest bank"
+          "source": "icecrack",
+          "passage": "В реках с сильным течением"
         }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "They can grip a pole",
+            "ru": "Человек может ухватиться за шест"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "Out of reach or cannot grip",
+            "ru": "Не дотянуться или не удержать шест"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "They reached the bank",
+            "ru": "Человек добрался до берега"
+          },
+          "step": 6
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "after-drowning"
       ]
     },
     {
       "text": {
-        "en": "If you cannot get out, lie back and keep your mouth and nose above the water. Push your stomach up, stretch out your arms and legs and move your hands and feet to float.",
-        "ru": "Если выбраться не получается, откиньтесь на спину, чтобы рот и нос были над водой. Поднимите живот, раскиньте руки и ноги и шевелите кистями и стопами, чтобы держаться на воде."
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Extend a pole or branch. Pull only when they grip it. Let go as soon as you feel a pull towards the water. Wait for help before lifting them out.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Протяните шест или ветку. Тяните, только если человек ухватился. Сразу отпустите, как только вас потянет к воде. Для подъёма из воды дождитесь помощи."
+      },
+      "speech": {
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Extend a pole or branch. Pull only when they grip it. Let go as soon as you feel a pull towards the water. Wait for help before lifting them out.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Протяните шест или ветку. Тяните, только если человек ухватился. Сразу отпустите, как только вас потянет к воде. Для подъёма из воды дождитесь помощи."
       },
       "support": [
         {
           "source": "chesice",
-          "passage": "If you cannot get out, Float to Live."
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Preach, reach, throw, row, don’t go — Reach"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
         }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "They are on shore",
+            "ru": "Человек на берегу"
+          },
+          "step": 6
+        },
+        {
+          "label": {
+            "en": "A pole did not work or is unsafe",
+            "ru": "Шест не помог или это опасно"
+          },
+          "step": 4
+        }
+      ],
+      "links": [
+        "submerged-person"
       ]
     },
     {
       "text": {
-        "en": "After the rescue, check the breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "После спасения проверьте дыхание. Если человек не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "Throw a life ring, ball or other float. With a throw bag, pull out an arm’s length of rope. Hold the end. Show the bag and throw it beyond the person. Shout, “Grab the rope, not the bag. Hold it across your chest and lie back.”",
+        "ru": "Бросьте круг, мяч или другой плавучий предмет. Из спасательного мешка вытяните верёвку на длину руки. Держите конец. Покажите мешок и бросьте его за человека. Крикните, чтобы он ухватился за верёвку, а не за мешок, прижал её поперёк груди и лёг на спину."
+      },
+      "support": [
+        {
+          "source": "chesice",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Pull the rope only when both grips are firm. Let go as soon as you feel a pull towards the water. Help them float. Wait for help before lifting. Report any loss of response to the operator immediately.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Тяните, только если и вы, и человек в воде крепко держитесь за верёвку. Сразу отпустите, как только вас потянет к воде. Подайте плавучий предмет. Для подъёма дождитесь помощи. Если человек перестал реагировать, сразу сообщите оператору."
+      },
+      "speech": {
+        "en": "Lie down or crouch on solid ground away from slippery or unstable edges. Pull the rope only when both grips are firm. Let go as soon as you feel a pull towards the water. Help them float. Wait for help before lifting. Report any loss of response to the operator immediately.",
+        "ru": "Лягте или присядьте на твёрдой земле вдали от скользкого или осыпающегося края. Тяните, только если и вы, и человек в воде крепко держитесь за верёвку. Сразу отпустите, как только вас потянет к воде. Подайте плавучий предмет. Для подъёма дождитесь помощи. Если человек перестал реагировать, сразу сообщите оператору."
+      },
+      "support": [
+        {
+          "source": "chesice",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Preach, reach, throw, row, don’t go — Reach"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognition of cardiac arrest"
+        }
+      ],
+      "links": [
+        "submerged-person",
+        "after-drowning"
+      ]
+    },
+    {
+      "text": {
+        "en": "On land, check for a response. No response? Open the airway. Look, listen and feel for normal breathing for up to {check} seconds. Gasps or doubt count as abnormal. Alone, unable to call and no one coming? If CPR is needed, give it for {alone} minute, then go for help. Start with the initial breaths if possible. If breaths are impossible, start compressions immediately. If CPR is not needed, go for help immediately. Return and recheck. No response and no normal breathing? If possible, attempt a total of {breaths} initial breaths on land or in a rescue boat, counting earlier attempts there. Watch for chest rise. During CPR, if a child or baby remains unresponsive with abnormal breathing but is clearly coughing or moving, continue rescue breaths without compressions. Gasps alone do not count. Otherwise, if still unresponsive without normal breathing, start chest compressions immediately, even if breaths are impossible. Continue CPR with breaths if possible until signs of life or help takes over. Once help is on the way, stay and follow the operator. Send someone for a defibrillator. Dry the chest and follow its prompts. If they vomit, turn to the side, clear the airway, recheck breathing and resume CPR if needed. With normal breathing, keep the airway open and monitor. Only if breathing normally, not fully alert and no injury suspected, turn onto the side. Shelter from wind, gently replace wet clothes if possible and insulate above and below. Get an immediate hospital check.",
+        "ru": "На суше проверьте реакцию. Нет реакции — откройте дыхательные пути. До {check} секунд смотрите на грудь, слушайте и ощущайте дыхание. Судорожные вздохи или сомнения — дыхание не в норме. Вы одни, связи нет и никто не идёт? Если нужна реанимация, проводите её {alone} минуту, затем идите за помощью. По возможности начните с начальных вдохов. Если вдохи невозможны, сразу начинайте нажатия. Если реанимация не нужна, идите за помощью сразу. Вернитесь и проверьте снова. Нет реакции и нормального дыхания? По возможности сделайте в общей сложности {breaths} начальных вдохов на суше или в спасательной лодке. Учитывайте уже сделанные там попытки. Следите за подъёмом груди. Если во время реанимации ребёнок или младенец по-прежнему не реагирует и дыхание не в норме, но он явно кашляет или двигается, продолжайте искусственные вдохи без нажатий. Одни судорожные вздохи не считаются признаками жизни. В остальных случаях, если по-прежнему нет реакции и нормального дыхания, сразу нажимайте на грудь, даже если вдохи невозможны. Продолжайте реанимацию, по возможности со вдохами, до признаков жизни или смены спасателями. После вызова оставайтесь рядом и слушайте оператора. Пошлите кого-нибудь за дефибриллятором. Вытрите грудь и следуйте его подсказкам. При рвоте поверните на бок, очистите дыхательные пути, проверьте дыхание и при необходимости возобновите реанимацию. Дыхание нормальное — следите за ним и держите дыхательные пути открытыми. Если сознание нарушено, поверните на бок только при нормальном дыхании и без подозрения на травму. Защитите от ветра, по возможности осторожно смените мокрую одежду, утеплите сверху и снизу. Немедленно нужен осмотр в больнице."
       },
       "support": [
         {
           "source": "rcuk",
-          "passage": "immediately give five rescue breaths, then begin standard CPR"
+          "passage": "Drowning"
         },
         {
-          "source": "rcuk",
-          "passage": "If the person is unresponsive and not breathing normally, start CPR"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If the person breathes normally but does not respond, use the card “Unconscious but breathing” first, then the card “Hypothermia”. If the person responds, use the card “Hypothermia”. Everyone who was in the water must go to hospital immediately, also you if you got out alone.",
-        "ru": "Если человек дышит нормально, но не реагирует, сначала действуйте по карточке «Без сознания, но дышит», затем по карточке «Переохлаждение». Если реагирует, откройте карточку «Переохлаждение». Всем, кто был в воде, немедленно нужно в больницу, даже если выбрались сами."
-      },
-      "support": [
+          "source": "abls",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
         {
           "source": "chesice",
-          "passage": "Once safe, go to hospital immediately"
-        },
-        {
-          "source": "nwscold",
-          "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
+          "passage": "If you fall through the ice"
         },
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Prevention of hypothermia"
+        },
+        {
+          "source": "abls",
+          "passage": "Role of ambulance service 999 call handlers"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the emergency services when alone without a phone"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, single rescuer without a mobile phone"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Assess the circulation (signs of life)"
+        },
+        {
+          "source": "brc-drowning",
+          "passage": "Isolated rescuer. CPR before leaving to call"
         }
+      ],
+      "links": [
+        "after-drowning",
+        "hypothermia",
+        "recovery-position"
       ]
     }
   ]

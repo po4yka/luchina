@@ -16,9 +16,21 @@ After the download, the translation works without internet. The result is in lar
 
 The user can also [speak](SPEECH.md) the text. The iPhone writes it into the field, and the user checks it before the translation.
 
+## Conversation
+
+"Talk with another person" is on the screen if iOS translates the pair in both directions and TinyASR knows both languages. It opens a screen for two people:
+
+1. Each person has a button "Speak" for their language. The button of the other person is in their language, if the app has it. Without a [speech package](SPEECH.md#package), the button offers the download.
+2. The iPhone writes the speech, translates it and reads the translation aloud. If it has no voice for the language, or VoiceOver is on, the app does not read it. VoiceOver then reads it.
+3. The screen shows the text of the speaker above the translation, the newest sentence first. The speaker compares it with their words and speaks again if it is wrong. Unlike the screen with the field, the translation starts without this check.
+
+The label about the machine translation is in both languages, if the app has them. It is above the sentences. With large text, the list moves to the newest translation, and the label is below it. VoiceOver reads one message with the label, the text and the translation. An urgent text is not translated: the screen shows the text and the emergency call, also after the call. The microphone stops the voice, and only one person can record at a time. The conversation is only in memory, and the app deletes it when the user leaves the screen or selects another tab. Urgent and the background stop the recording and the voice.
+
+There is no conversation with Georgian, because iOS does not translate it. A real conversation on a physical iPhone is not tested.
+
 ## Limits
 
-An error in an urgent text is dangerous. If the text matches an urgent subject, the app does not translate it. It shows the emergency call and the phrasebook. This check uses the words of [Search](SEARCH.md) in the language of the text, in the language of the interface and in English. The words exist only for the nine languages of the interface. A text in another language, or with words that the search does not know, can pass. Thus the screen always says that it is not for urgent help. No guide and no urgent screen has a link to this tool. It does not use the example phrases of [Answers](ANSWERS.md), because they also mark some ordinary texts, and a mark stops the translation completely.
+An error in an urgent text is dangerous. If the text matches an urgent subject, the app does not translate it. It shows the emergency call and the phrasebook. This check uses the words of [Search](SEARCH.md) in the language of the text, in the language of the interface and in English. The words exist only for the nine languages of the interface. A text in another language, or with words that the search does not know, can pass. Thus the screen always says that it is not for urgent help. No guide and no urgent screen has a link to this tool. [Notices](NOTICES.md#translation) use the same check for each paragraph. It does not use the example phrases of [Answers](ANSWERS.md), because they also mark some ordinary texts, and a mark stops the translation completely.
 
 ## Georgian
 
@@ -39,4 +51,4 @@ A physical iPhone, the download of a language, and the translation in airplane m
 
 ## Checks
 
-[TranslationTests](../LuchinaTests/TranslationTests.swift) covers the states, the urgent texts and the errors with a replacement for iOS. One test asks iOS about Georgian. The simulator supports no pair, so the test does not run there. [AnswerFlowTests](../LuchinaUITests/AnswerFlowTests.swift) opens the screen for an unsupported pair and in Russian. A stand-in in debug builds shows the screen of a result with its label, and an urgent text on this screen.
+[TranslationTests](../LuchinaTests/TranslationTests.swift) covers the states, the urgent texts and the errors with a replacement for iOS. One test asks iOS about Georgian. The simulator supports no pair, so the test does not run there. [AnswerFlowTests](../LuchinaUITests/AnswerFlowTests.swift) opens the screen for an unsupported pair and in Russian. A stand-in in debug builds shows the screen of a result with its label, and an urgent text on this screen. The test of the conversation uses the same stand-in and a second one for the speech.

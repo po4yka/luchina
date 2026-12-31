@@ -1,0 +1,509 @@
+{
+  "content": "2ec54ceaf14552b1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e3426ac6f3c780b1",
+      "findings": [
+        {
+          "text": "Step 3: The backpack escape sequence is unsupported by the supplied NZMSC extract, which does not contain the cited snagging passage. It also assumes that releasing the hip belt frees the pack, although this standalone guide does not establish that the chest strap is already open.",
+          "resolution": "NZMSC specifies an open chest strap in preparation and release of the waist belt followed by raised arms if the pack catches. The standalone step now explicitly releases a chest strap that is still closed."
+        },
+        {
+          "text": "Step 5: Calling for rescue for any injury exceeds the supplied NZMSC criteria, which specify moderate or severe injury preventing safe evacuation. The supplied NWS extract also does not establish an emergency call after every cold-water immersion.",
+          "resolution": "Narrowed the rescue conditions to danger or moderate or severe injury preventing safe exit. The NWS treatment sequence after cold immersion now applies when care is needed."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f72c2b0a6fe8d725",
+      "findings": [
+        {
+          "text": "Step 4: Russian omits the firm-ground condition and permits lowering the feet when the bottom merely touches the riverbed. Ozark specifies solid ground or calm water.",
+          "resolution": "The Russian condition now includes firm ground."
+        },
+        {
+          "text": "Step 5: For cold-water immersion requiring treatment, the card puts seeking warmth before the medical emergency call. NWS specifies calling first, then gently moving to warmth.",
+          "resolution": "The call for needed medical care now precedes seeking warmth."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2bcc6cc10bb06f91",
+      "findings": [
+        {
+          "text": "Step 2: The guide gives no fallback when a person in cold water cannot reach a safe exit. Continuing to swim could exhaust them.",
+          "resolution": "The cold-water fallback now conserves energy and heat while awaiting rescue if a safe exit is out of reach. The river-specific advice to float and avoid obstacles remains in force."
+        },
+        {
+          "text": "Step 5: After cold-water immersion, the guide omits breathing and circulation checks and the need for rescue breathing or CPR when indicated.",
+          "resolution": "A person carried downstream cannot perform CPR on themselves. A separate instruction for a helper on shore now calls for an immediate response and breathing check and links to the drowning procedure in river-rescue. That procedure covers rescue breaths and CPR. RCUK uses responsiveness and normal breathing for bystanders, so no pulse check delays action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "268c828820519895",
+      "findings": [
+        {
+          "text": "Step 5 tells helpers to check response and breathing before directing them to the rescue guide. RCUK adult and paediatric basic life support require an immediate emergency call after finding no response, before checking breathing.",
+          "resolution": "The helper now checks response and starts an unconfirmed emergency call before checking breathing. The step says to assess breathing while the call connects, as in RCUK adult and paediatric guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "268c828820519895",
+      "findings": [
+        {
+          "text": "Step 2: Missing action if a tangle of branches cannot be avoided. The step says only to avoid trees and tangles, which leaves no instruction for an imminent collision with a strainer. Evidence: the cited NPS Ozark extract has the heading 'C - Climb That Rootwad' and says rootwads or strainers can be found on any section of the river. The extract is cut off after 'they should be avoided wheneve', so confirm the exact fallback wording in the complete source.",
+          "resolution": "The full Ozark passage discusses a vessel. The Pennsylvania Fish and Boat Commission workbook also covers swimmers. Added the manoeuvre only for an unavoidable collision with tangled roots or branches. Avoidance remains the first choice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "37616edf7e3ef29d",
+      "findings": [
+        {
+          "text": "Step 2: The instruction to propel yourself toward an exit lacks a cold-shock condition. The Met Office advises swimming to safety only after breathing is controlled and the initial shock has passed.",
+          "resolution": "Added the Met Office condition to allow the initial cold shock to pass and regain breathing control before swimming to an exit. The exception for an unavoidable obstacle remains separate."
+        },
+        {
+          "text": "Step 5: The CPR link opens river-rescue at step 1, which addresses a person still in the river. Rescue breaths are at step 5. This can delay the immediate five breaths and CPR required by RCUK after retrieval.",
+          "resolution": "Replaced the general link with a direct entry to river-rescue step 5. The entry opens the onshore procedure with initial rescue breaths and immediate compressions, with no intervening steps for a witness on the bank."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "37616edf7e3ef29d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e5a06e74e23e218b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e5a06e74e23e218b",
+      "findings": [
+        {
+          "text": "Step 2: Rolling onto the stomach and swimming hard toward an unavoidable strainer is a safety-critical maneuver unsupported by the available extracts. Ozark advises grabbing the rootwad and climbing upward, but does not establish this swimming technique. The Met Office cautions against swimming hard during initial cold shock.",
+          "resolution": "Checked the Pennsylvania manual, page 36, Strainer Self-Rescue. Avoid the obstruction first. Only if there is no escape, swim to a low point with feet up and pull up quickly. Removed the instruction to swim hard."
+        },
+        {
+          "text": "Step 2: The cold-water instructions tell people unable to reach safety to await rescue without first telling them to call for help. The Met Office advises calling for help or finding something to hold onto once breathing is controlled. The guide postpones the rescue call until step 5, after instructions to exit.",
+          "resolution": "Added a call for help as soon as breathing is under control, before the exit and waiting instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e630fa8d3acdb0d4",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU): the last-resort strainer manoeuvre omits the change to a headfirst position. Step 1 has the person floating feet downstream, and step 2 only says to roll onto the stomach, keep the feet up and swim towards a low point. Read literally, the person could meet the branches feet first and be swept underneath. Evidence: the supplied Pennsylvania manual specifies \"keeping feet up, rolling onto the stomach and swimming (crawl stroke) headfirst downstream at the target\".",
+          "resolution": "The last-resort manoeuvre now specifies headfirst downstream after changing position. Avoidance remains the first choice."
+        },
+        {
+          "text": "Step 5 (EN and RU): the helper is told to check response and breathing, but gets an action only for abnormal breathing. There is no instruction or link for a person who is unresponsive but breathing normally, so airway protection is missing. Evidence: the only links are Hypothermia and the CPR entry. The Resuscitation Council UK extract says to place people with decreased responsiveness who do not need CPR in the recovery position, except in cases of agonal breathing or trauma. Step 11 of fell-through-ice covers this case.",
+          "resolution": "Added the normal breathing branch, airway priority, trauma exception, repeat checks and the recovery position link."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e630fa8d3acdb0d4",
+      "findings": [
+        {
+          "text": "Step 2 omits the change from feet-first to headfirst swimming when a strainer is unavoidable. Step 1 directs feet downstream, but the Pennsylvania rescue manual explicitly requires swimming headfirst downstream toward the low point.",
+          "resolution": "The last-resort manoeuvre now specifies headfirst downstream after changing position. Avoidance remains the first choice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "24f09998f7b7d9b4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "24f09998f7b7d9b4",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "18c9d1fed50fbab5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "18c9d1fed50fbab5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fab28869190a30b5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fab28869190a30b5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b3e539152b6e4916",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "b3e539152b6e4916",
+      "findings": [
+        {
+          "text": "Step 5: Open the airway before assessing breathing and limit the check to 10 seconds, as RCUK PBLS requires, to avoid misclassifying breathing or delaying CPR.",
+          "resolution": "Open the airway and check breathing for a limited time before choosing the next route."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "246e7addd7509560",
+      "findings": [
+        {
+          "text": "Step 5: For no response with abnormal breathing, the only action is to open another card, so if that target is not installed the rescuer is never told to start CPR; RCUK First Aid, Drowning: \"immediately give five rescue breaths, then begin standard CPR\".",
+          "resolution": "Added the drowning sequence in both languages without requiring the link."
+        },
+        {
+          "text": "Step 5: Uncertain breathing is not covered, only \"not normal\" or \"breathing normally\", so a doubtful rescuer may delay CPR; RCUK Adult BLS: \"If there is any doubt, assume cardiac arrest and start CPR\".",
+          "resolution": "Uncertain breathing with no response now triggers the same sequence."
+        },
+        {
+          "text": "Step 5: \"Turn only if needed\" is not limited to suspected injury, so an uninjured, unresponsive, normally breathing person may be left on their back at risk of aspiration; RCUK First Aid, Recovery position: place those who do \"NOT meet the criteria for CPR into a lateral (side-lying) recovery position\", except in trauma or agonal breathing.",
+          "resolution": "Give the side position for normal breathing without injury. Restrict the airway exception to suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "246e7addd7509560",
+      "findings": [
+        {
+          "text": "Step 5: Give immediate drowning CPR instructions inline because the optional shore card may be unavailable (RCUK: “immediately give five rescue breaths, then begin standard CPR”).",
+          "resolution": "Added the drowning sequence in both languages without requiring the link."
+        },
+        {
+          "text": "Step 5: Include uncertain breathing as a CPR trigger to prevent delay (RCUK: “If there is any doubt, assume cardiac arrest and start CPR”).",
+          "resolution": "Uncertain breathing with no response now triggers the same sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "391d6945f1c2f104",
+      "findings": [
+        {
+          "text": "Step 5 (missing instruction, EN/RU): the card says to call after immersion only \"if you need care\" and never advises medical assessment after near-drowning, so later deterioration may be missed; evidence, SJA: \"Medical advice should be sought, even if they appear well in the immediate aftermath.\"",
+          "resolution": "Seek medical advice even if apparently well."
+        },
+        {
+          "text": "Step 5 (missing instruction, EN/RU): the CPR text gives no action if vomit or visible debris blocks the airway, so breaths may force it deeper; evidence, SJA: \"many casualties that drown may bring up stomach contents, so be prepared to roll them onto their side to clear their airway\"; RCUK Paediatric: \"Remove any visible obstruction in the mouth if it is easy to do so. Do not perform a blind finger sweep.\"",
+          "resolution": "Added instructions to clear vomit and easily accessible visible obstructions, then resume care."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "391d6945f1c2f104",
+      "findings": [
+        {
+          "text": "Step 5: If a child shows signs of life but still lacks normal breathing, continue rescue breaths and resume compressions if signs cease (cpr-child, step 15).",
+          "resolution": "If a child shows definite signs of life without normal breathing, continue breaths. Restart compressions if signs stop."
+        },
+        {
+          "text": "Step 5: Add medical assessment after near-drowning even after apparent recovery, as St John Ambulance states, “Medical advice should be sought, even if they appear well in the immediate aftermath.”",
+          "resolution": "Seek medical advice even if apparently well."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8da37747ae707ca8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8da37747ae707ca8",
+      "findings": [
+        {
+          "text": "Step 5: Limit the one-minute CPR instruction to casualties needing CPR, as RCUK excludes those breathing normally.",
+          "resolution": "The isolated rescuer instruction is now explicitly limited to a person who still needs CPR."
+        },
+        {
+          "text": "Step 5: Check for airflow as well as chest movement, because RCUK warns that chest movement without airflow means the airway is closed.",
+          "resolution": "Look for chest movement, listen and feel for airflow. Reopen the airway if needed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fd515e34569326f7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fd515e34569326f7",
+      "findings": [
+        {
+          "text": "Step 5: If a child's chest does not rise, also remove any visible, easily removable obstruction before retrying, as RCUK PBLS specifies.",
+          "resolution": "Check for a visible obstruction before the next attempt. Remove it only if easy to reach."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ce349d09eaa8884d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ce349d09eaa8884d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "65bc4808fdcb8c19",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "65bc4808fdcb8c19",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e8e139a7a46a1c1f",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): The self-rescue part never tells the swept person to remove wet clothes, dry off and warm slowly (this appears only in the helper section), risking worsening hypothermia; evidence: NWS \"If you need to treat yourself or someone else… Remove any wet clothing and dry the person. Warm the person slowly\".",
+          "resolution": "Added self-care with dry insulation and gradual warming before the witness route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e8e139a7a46a1c1f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "37092a7825b76039",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "37092a7825b76039",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "614993b8d590507c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "614993b8d590507c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e97e545567773ebb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e97e545567773ebb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d1a1f0a0adeafe7a",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d1a1f0a0adeafe7a",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the code of the target card in a button changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The button opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b4373646bf9b0531",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b4373646bf9b0531",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2ec54ceaf14552b1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "2ec54ceaf14552b1",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

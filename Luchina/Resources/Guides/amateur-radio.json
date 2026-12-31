@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "amateur-radio",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "waveform",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "eff": {
+      "title": "A Hacker's Guide to Circumventing Internet Shutdowns",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://www.eff.org/deeplinks/2026/05/hackers-guide-circumventing-internet-shutdowns",
+      "region": "001",
+      "published": "2026-05-12",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    },
+    "fcc": {
+      "title": "Prohibited transmissions, 47 CFR 97.113",
+      "publisher": "US Electronic Code of Federal Regulations",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "US public domain"
+    },
+    "gelaw": {
+      "title": "Law of Georgia on Electronic Communications",
+      "publisher": "Legislative Herald of Georgia",
+      "url": "https://matsne.gov.ge/en/document/download/29620/26/en/pdf",
+      "region": "GE",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "geham": {
+      "title": "T/R 61-01 implementation: Georgia",
+      "publisher": "CEPT",
+      "url": "https://docdb.cept.org/implementation/overview/60",
+      "region": "GE",
+      "published": "2024-10-18",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "necp": {
+      "title": "National Emergency Communications Plan",
+      "publisher": "US CISA",
+      "url": "https://www.cisa.gov/sites/default/files/publications/19_0924_CISA_ECD-NECP-2019_1.pdf",
+      "region": "US",
+      "published": "2019-09-24",
+      "checked": "2026-12-31",
+      "license": "US public domain"
+    },
+    "gehamrule": {
+      "title": "Resolution No 4 of 2023, rules for amateur radio stations",
+      "publisher": "Communications Commission of Georgia",
+      "url": "https://www.matsne.gov.ge/ka/document/download/5872720/0/ge/pdf",
+      "region": "GE",
+      "published": "2023-07-20",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "visit": {
+      "amount": 3,
+      "unit": "month",
+      "source": "gehamrule",
+      "quote": "თუ მისი ყოფნის ხანგრძლივობა არ აღემატება 3 თვეს"
+    },
+    "prefix": {
+      "amount": 4,
+      "unit": "count",
+      "source": "gehamrule",
+      "quote": "სახმობი ნიშანი 4L"
+    }
+  },
+  "title": {
+    "en": "Start with amateur radio",
+    "ru": "Любительская радиосвязь"
+  },
+  "scope": {
+    "en": "Licensed two-way radio that can reach farther than a walkie-talkie.",
+    "ru": "Радиосвязь по лицензии, которая может работать на большем расстоянии, чем обычная рация."
+  },
+  "terms": {
+    "en": "ham radio licence call sign repeater VHF UHF HF exam emergency operator",
+    "ru": "радиолюбитель позывной лицензия экзамен репитер ретранслятор КВ УКВ портативка Баофенг"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Amateur radio takes study. It can link a district through a repeater, or distant cities on short waves without any network. In past disasters it carried messages when other systems failed. Buying a radio alone does not give you this.",
+        "ru": "Любительская радиосвязь требует подготовки. Она может связать район через ретранслятор, а на коротких волнах — далёкие города без какой-либо сети. Во время катастроф она уже передавала сообщения, когда другие системы отказали. Одной покупки рации для этого мало."
+      },
+      "support": [
+        {
+          "source": "eff",
+          "passage": "Amateur radio"
+        },
+        {
+          "source": "necp",
+          "passage": "Amateur Radio Service"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get a licence before you transmit. Find your communications regulator and a local radio club. Ask about the exam, the call sign and the permitted bands. Permission from one country may not be valid in another.",
+        "ru": "Получите лицензию до выхода в эфир. Найдите регулятора связи своей страны и местный радиоклуб. Узнайте об экзамене, позывном и разрешённых диапазонах. Разрешение одной страны может не действовать в другой."
+      },
+      "support": [
+        {
+          "source": "eff",
+          "passage": "Ham radio requires a license"
+        },
+        {
+          "source": "geham",
+          "passage": "National conditions for visiting radio amateurs"
+        }
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "Transmit only with a valid call sign and permission to use it in Georgia. A national Georgian call sign requires a qualification test. The Communications Commission assigns it. A licensed amateur from a country in CEPT, the European communications conference, may use the home call sign with the Georgian prefix {prefix}L if the stay is no longer than {visit} months. For a longer stay, apply to the Commission for temporary permission to use your call sign with that prefix. If your country is outside CEPT, check with the Commission before you transmit.",
+            "ru": "Выходите в эфир только с действующим позывным, который вам разрешено использовать в Грузии. Для национального позывного Грузии нужно пройти квалификационный тест. Позывной выдаёт Комиссия по коммуникациям. Если у вас лицензия страны, входящей в европейскую конференцию по связи (CEPT), и срок пребывания в Грузии не превышает {visit} месяцев, используйте свой позывной с грузинским префиксом {prefix}L. При более долгом пребывании запросите у Комиссии временное разрешение на свой позывной с этим префиксом. Если ваша страна не входит в CEPT, до выхода в эфир уточните условия в Комиссии."
+          },
+          "support": [
+            {
+              "source": "gelaw",
+              "passage": "Article 471: Assignment of call signs"
+            },
+            {
+              "source": "gehamrule",
+              "passage": "Articles 513 and 518: qualification test and visitors from CEPT countries"
+            },
+            {
+              "source": "geham",
+              "passage": "Georgia: temporary call sign permission and national qualification tests"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": {
+        "en": "You can start by listening where the law allows it. Learn how local operators call each other and which repeater covers your area. Write down its settings and a direct channel in case the repeater fails.",
+        "ru": "Начать можно с прослушивания, если закон это разрешает. Узнайте, как местные операторы вызывают друг друга и какой ретранслятор работает в вашем районе. Запишите его настройки и прямой канал на случай, если ретранслятор откажет."
+      },
+      "support": [
+        {
+          "source": "necp",
+          "passage": "Amateur Radio Service"
+        },
+        {
+          "source": "eff",
+          "passage": "Amateur radio: using repeaters"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the club to help you choose a radio. Some programmable radios can transmit outside the bands you may use. This can break the law and disturb other services. Check the model and allow it to transmit only on permitted frequencies.",
+        "ru": "Попросите радиоклуб помочь с выбором. Некоторые программируемые рации могут передавать за пределами разрешённых вам диапазонов. Это может нарушить закон и помешать другим службам. Проверьте модель и разрешите передачу только на допустимых частотах."
+      },
+      "support": [
+        {
+          "source": "gelaw",
+          "passage": "Use of radio frequency spectrum without authorisation, licence, permit or assignment"
+        },
+        {
+          "source": "fcc",
+          "passage": "Prohibited transmissions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Other people may hear you. Your call sign can identify you. Check local rules. In the United States, for example, amateur operators generally cannot use codes to hide what a message means. Do not send private information.",
+        "ru": "Вас могут услышать другие. По позывному можно узнать, кто вы. Проверьте местные правила. Например, в США радиолюбителям обычно запрещено кодировать сообщения, чтобы скрыть их смысл. Не передавайте личные сведения."
+      },
+      "support": [
+        {
+          "source": "fcc",
+          "passage": "Messages encoded for the purpose of obscuring their meaning"
+        }
+      ],
+      "links": [
+        "communication-privacy"
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the antenna and its supports well away from power lines. Practice on ordinary days with your own antenna and battery. Join club exercises and learn to pass a message word for word. In a disaster, listen first and follow the operator who leads the channel. Do not go to an affected area unless the response team asks you to.",
+        "ru": "Держите антенну и её опоры подальше от линий электропередачи. Тренируйтесь в обычные дни со своей антенной и аккумулятором. Участвуйте в учениях клуба и научитесь передавать сообщение слово в слово. При бедствии сначала слушайте и выполняйте указания оператора, который ведёт канал. Не поезжайте в пострадавший район по своей инициативе."
+      },
+      "support": [
+        {
+          "source": "necp",
+          "passage": "Amateur radio auxiliary communication operators"
+        },
+        {
+          "source": "eff",
+          "passage": "Set up networks before disaster strikes"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Keep away from hazards such as power lines"
+        }
+      ],
+      "links": [
+        "communication-drill"
+      ]
+    }
+  ]
+}

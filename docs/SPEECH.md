@@ -11,8 +11,9 @@ The app has a fixed list of the languages of the published packages, because it 
 | Ask a question | Interface | The question. The user starts the search. |
 | Guides | Interface | The search words. An urgent word shows the same first card as a typed word. |
 | Translation | The language "From" | The text to translate. The user starts the translation. |
+| Conversation | The language of each person | The translation starts at once, and the app reads it aloud. |
 
-For a talk with another person, use "Swap the languages" between the sentences. The translation uses the framework of iOS, see [Translation](TRANSLATION.md). For Georgian, only the [phrasebook](TRANSLATION.md#georgian) is available.
+For a talk with another person, use the [conversation](TRANSLATION.md#conversation). The translation uses the framework of iOS, see [Translation](TRANSLATION.md). For Georgian, only the [phrasebook](TRANSLATION.md#georgian) is available.
 
 The urgent screen, the emergency cards and the fields for medicines have no speech input. The app never listens without a tap.
 
@@ -20,7 +21,7 @@ The urgent screen, the emergency cards and the fields for medicines have no spee
 
 1. The user taps "Speak". The first time, iOS asks for access to the microphone.
 2. The app records until the user taps "Stop and write the text", but at most one minute. The sound is only in memory.
-3. The core opens the model, writes the text and frees the memory of the model. The text goes into the field, and the app does not send it or start an action.
+3. The core opens the model, writes the text and frees the memory of the model. The text goes into the field, and the app does not send it or start an action. Only the conversation translates it at once.
 
 The app deletes the recording if the user leaves the screen or the app, opens Urgent, selects another language or removes the package. If a call takes the microphone or a headset connects or disconnects, the app deletes the recording and shows a message. If the core already writes the text, it finishes this work and frees the sound, and the app ignores the text.
 

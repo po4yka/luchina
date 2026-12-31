@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "tick-bite",
-  "version": 2,
+  "version": 4,
   "urgency": "soon",
   "medical": true,
   "symbol": "ant.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "autick": {
       "title": "Tick bites",
@@ -14,7 +14,7 @@
       "url": "https://www.healthdirect.gov.au/accidents-and-injuries/bites-and-stings/tick-bites",
       "region": "AU",
       "published": "2026-12-29",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "cdctbe": {
@@ -23,7 +23,7 @@
       "url": "https://www.cdc.gov/tick-borne-encephalitis/signs-symptoms/index.html",
       "region": "US",
       "published": "2026-06-23",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "US public domain"
     },
     "nhsinsect": {
@@ -32,7 +32,7 @@
       "url": "https://www.nhs.uk/conditions/insect-bites-and-stings/",
       "region": "GB",
       "published": "2026-10-01",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "nhslyme": {
@@ -41,7 +41,7 @@
       "url": "https://www.nhs.uk/conditions/lyme-disease/",
       "region": "GB",
       "published": "2025-06-03",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "nhstbe": {
@@ -50,7 +50,7 @@
       "url": "https://www.nhs.uk/conditions/tick-borne-encephalitis/",
       "region": "GB",
       "published": "2024-07-19",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "tick": {
@@ -59,7 +59,7 @@
       "url": "https://www.cdc.gov/ticks/after-a-tick-bite/index.html",
       "region": "US",
       "published": "2026-06-09",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "rptick": {
@@ -68,7 +68,16 @@
       "url": "https://77.rospotrebnadzor.ru/index.php/press-centr/186-press-centr/11889-o-rekomendatsiyakh-chto-delat-v-sluchae-prisasyvaniya-kleshchej-23-06-2023",
       "region": "RU",
       "published": "2023-06-23",
-      "checked": "2026-12-27",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -96,6 +105,18 @@
       "unit": "hour",
       "source": "rptick",
       "quote": "не позднее 96 часов с момента присасывания клеща"
+    },
+    "wait": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "autick",
+      "quote": "cause it to drop off within 5 minutes"
+    },
+    "repeat": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "rcuk",
+      "quote": "If symptoms persist five minutes after administration"
     }
   },
   "title": {
@@ -113,8 +134,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number if the lips, mouth, throat or tongue suddenly swell, the person breathes very fast or struggles to breathe or swallow, the skin, lips or tongue turn blue, grey or pale, the person is very confused, sleepy or dizzy, faints and does not wake up, or a child is limp or does not respond as usual. Use the card “Severe allergic reaction”. Call immediately for collapse. For suspected anaphylaxis use an available adrenaline auto-injector now.",
-        "ru": "Звоните в экстренную службу, если внезапно отекли губы, рот, горло или язык, человек очень часто дышит, ему трудно дышать или глотать, кожа, губы или язык посинели, посерели или побледнели, он плохо понимает, что происходит, очень сонный или у него сильно кружится голова, он потерял сознание и не приходит в себя либо ребёнок обмяк или реагирует не как обычно. Действуйте по карточке «Тяжёлая аллергическая реакция». При потере сознания сразу вызовите скорую. При подозрении на анафилаксию немедленно примените имеющийся автоинъектор адреналина."
+        "en": "If there is no response and no normal breathing, call an ambulance and start CPR. Otherwise, for suspected anaphylaxis, even during tick removal, call an ambulance and inject adrenaline with an auto-injector into the outer thigh now. Sudden signs: hard or very fast breathing, swollen lips, mouth, tongue or throat, trouble swallowing, pale, blue or grey skin, confusion, drowsiness, collapse. Do not let them stand. If signs remain {repeat} minutes after the injection, use a second injector, if any. More signs and actions: card “Severe allergic reaction”. Without these signs, go to the next step.",
+        "ru": "Если человек не реагирует и не дышит нормально, вызовите скорую и начните СЛР. Иначе при подозрении на анафилаксию, даже во время удаления клеща, вызовите скорую и сразу введите адреналин автоинъектором в бедро снаружи. Внезапные признаки: одышка или очень частое дыхание, отёк губ, рта, языка или горла, трудно глотать, бледная, синяя или серая кожа, спутанность, сонливость, обморок. Не давайте вставать. Если через {repeat} минут после укола признаки остались, используйте второй инъектор. Другие признаки и действия — в карточке «Тяжёлая аллергическая реакция». Если таких признаков нет, переходите к следующему шагу."
       },
       "support": [
         {
@@ -124,6 +145,26 @@
         {
           "source": "autick",
           "passage": "Tick anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recognition of cardiac arrest, recovery position and cervical spinal injury"
+        },
+        {
+          "source": "nhsinsect",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        },
+        {
+          "source": "autick",
+          "passage": "Symptoms of anaphylaxis"
+        },
+        {
+          "source": "nhstbe",
+          "passage": "Symptoms"
         }
       ],
       "shortcuts": [
@@ -148,12 +189,15 @@
             "ru": "Опасные признаки"
           }
         }
+      ],
+      "links": [
+        "allergic-reaction"
       ]
     },
     {
       "text": {
-        "en": "In Australia do not pull out a live tick. For tick or mammalian meat allergy seek urgent medical help without trying removal. Otherwise follow local advice to freeze with ether spray and wait for detachment. Elsewhere follow local guidance. In the US and UK promptly grasp the tick with clean fine-tipped tweezers close to the skin.",
-        "ru": "В Австралии не вытаскивайте живого клеща. При аллергии на клещей или мясо млекопитающих срочно обратитесь к врачу, не удаляйте сами. Иначе по местным указаниям заморозьте клеща эфирным спреем и дождитесь, пока он отпадёт. В других странах следуйте местным рекомендациям. В США и Великобритании сразу захватите клеща чистым тонким пинцетом у самой кожи."
+        "en": "US and UK: remove it now, see the next step. Moscow: better let a medic remove it. Australia: if allergic to ticks or mammalian meat, leave it and get urgent help. Otherwise do not pull or squeeze; freeze it with pharmacy ether spray; for an embedded tick, permethrin cream on medical advice. In Australia, no heat, petroleum jelly, oils or alcohol. If you cannot freeze it, or it stays {wait} minutes after freezing, leave it and get urgent help. Elsewhere, ask locally.",
+        "ru": "США и Великобритания: удаляйте сразу, как в следующем шаге. Москва: лучше пусть снимет медик. Австралия: при аллергии на клещей или мясо млекопитающих не трогайте его и срочно обратитесь за помощью. Без аллергии не тяните и не сжимайте, а заморозьте аптечным спреем с эфиром; если клещ погрузился в кожу, по совету врача нанесите крем с перметрином. Без тепла, вазелина, масел и спирта. Если не удалось заморозить или не отпал за {wait} минут, оставьте и срочно обратитесь за помощью. Другие страны: уточните на месте."
       },
       "support": [
         {
@@ -167,25 +211,49 @@
         {
           "source": "nhslyme",
           "passage": "Tick removal"
+        },
+        {
+          "source": "rptick",
+          "passage": "Removal by a health worker"
+        },
+        {
+          "source": "rptick",
+          "passage": "Как снять клеща"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
         }
       ]
     },
     {
       "text": {
-        "en": "For the tweezers method only, pull straight up steadily. Do not twist, jerk or squeeze. Leave mouthparts that do not come out easily. Do not rely on a tick test to decide on treatment.",
-        "ru": "Только при удалении пинцетом плавно тяните вверх. Не крутите, не дёргайте и не сдавливайте. Если части ротового аппарата не выходят легко, оставьте их. Не принимайте решение о лечении по анализу клеща."
+        "en": "US and UK: grip the tick close to the skin with clean fine tweezers, not squeezing its body; pull slowly straight up, no twisting or jerking. US only: without fine tweezers, use regular ones or fingers; leave mouthparts that do not come out easily; no heat, petroleum jelly or other substances; seal the tick in a container; do not crush it. Moscow uses another method. Removing it yourself there, grip near its mouth with tweezers, hold at a right angle to the skin, rotate and take it out.",
+        "ru": "США и Великобритания: тонким чистым пинцетом захватите клеща у кожи, не сдавливая тело, и медленно тяните вверх, без кручения и рывков. Только США: без тонкого пинцета — обычным или пальцами; части ротового аппарата, которые не выходят легко, оставьте; не грейте, не наносите вазелин и другие средства; закройте клеща в ёмкости, не давите. Москва, способ другой: если снимаете сами, захватите пинцетом у ротового аппарата, держите перпендикулярно коже, поверните вокруг оси и извлеките."
       },
       "support": [
         {
           "source": "tick",
           "passage": "Removal and tick testing"
+        },
+        {
+          "source": "nhslyme",
+          "passage": "Safe removal with fine-tipped tweezers"
+        },
+        {
+          "source": "rptick",
+          "passage": "Как снять клеща"
+        },
+        {
+          "source": "tick",
+          "passage": "How to remove a tick"
         }
       ]
     },
     {
       "text": {
-        "en": "Clean the bite with an antiseptic or with soap and water. If ticks can carry encephalitis where the bite happened, contact a doctor as soon as possible. Do not wait for signs: in Russia, the protection after a bite is given only in the first {limit} hours. Save the tick, if possible alive, in a closed container with a piece of damp cotton wool: a laboratory can test it. Do not delay the doctor for this.",
-        "ru": "Обработайте место укуса антисептиком или промойте водой с мылом. Если там, где укусил клещ, клещи могут переносить энцефалит, обратитесь к врачу как можно скорее. Не ждите признаков: в России средство для защиты от болезни вводят только в первые {limit} часов. Сохраните клеща, по возможности живым, в закрытой ёмкости с кусочком влажной ваты: его могут проверить в лаборатории. Не откладывайте из-за этого визит к врачу."
+        "en": "Wash your hands and the bite with soap and water. Check for more ticks. Moscow: disinfect the bite, leave any black dot in it, and quickly take the tick, in a closed container with damp cotton, for testing. If positive, see an infection specialist at once; if it carries encephalitis virus, immunoglobulin is given within {limit} hours of attachment. US: a tick test does not decide treatment. UK: without symptoms, usually nothing more. Elsewhere, follow local advice.",
+        "ru": "Вымойте руки и место укуса с мылом, поищите других клещей. Москва: обработайте укус антисептиком, чёрную точку в ранке не выковыривайте, клеща в закрытой ёмкости с влажной ватой скорее сдайте на анализ. При положительном — сразу к инфекционисту; если в клеще вирус энцефалита, иммуноглобулин вводят в первые {limit} часов после присасывания. США: по анализу клеща лечение не выбирают. Великобритания: без симптомов обычно ничего не нужно. Другие страны: местные правила."
       },
       "support": [
         {
@@ -207,13 +275,41 @@
         {
           "source": "rptick",
           "passage": "извлеченного клеща необходимо сохранить"
+        },
+        {
+          "source": "nhstbe",
+          "passage": "Medical advice after possible exposure to tick-borne encephalitis"
+        },
+        {
+          "source": "tick",
+          "passage": "Cleaning the skin after removal"
+        },
+        {
+          "source": "tick",
+          "passage": "After removing the tick and tick testing"
+        },
+        {
+          "source": "nhslyme",
+          "passage": "After removing a tick"
+        },
+        {
+          "source": "rptick",
+          "passage": "Исследование и экстренная профилактика"
+        },
+        {
+          "source": "rptick",
+          "passage": "После удаления и положительный результат"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number for a severe headache with a stiff neck, pain from bright light, a seizure, confusion, slurred speech, a change in behaviour, loss of coordination, weakness or loss of movement in part of the body, or drooping of one side of the face. See a doctor urgently if you feel hot, cold or shivery, have a headache or aching muscles, or get a round or oval rash, also if you did not notice a bite.",
-        "ru": "Звоните в экстренную службу, если появились сильная головная боль и скованность шеи, боль от яркого света, судорожный припадок, спутанное сознание, невнятная речь, изменения в поведении, нарушение координации, слабость или неподвижность части тела, перекос половины лица. Срочно обратитесь к врачу, если вас бросает в жар или в холод, знобит, болит голова или мышцы либо появилась круглая или овальная сыпь, даже если вы не заметили укуса."
+        "en": "Call an ambulance for severe headache with stiff neck, pain from bright light, a seizure, confusion, slurred speech, changed behaviour, poor coordination, a part of the body that gets weak or stops moving, or a drooping face. See a doctor urgently for fever, chills, nausea, headache, aches, tiredness, general weakness, joint pain, belly pain with vomiting, blurred vision, any rash, such as round or oval, or getting worse. Say where you may have met ticks, even without a seen bite.",
+        "ru": "Вызовите скорую при сильной головной боли со скованной шеей, боли от яркого света, судорогах, спутанности, невнятной речи, изменении поведения, плохой координации, если ослабла или не двигается часть тела или перекосило лицо. Срочно к врачу при жаре, ознобе, тошноте, головной боли, ломоте, усталости, общей слабости, боли в суставах, боли в животе с рвотой, нечётком зрении, любой сыпи, например круглой или овальной, или ухудшении. Скажите, где могли встретить клещей, даже без заметного укуса."
       },
       "support": [
         {
@@ -235,13 +331,41 @@
         {
           "source": "nhsinsect",
           "passage": "Immediate action required: Call 999"
+        },
+        {
+          "source": "nhstbe",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "nhslyme",
+          "passage": "When to seek advice"
+        },
+        {
+          "source": "cdctbe",
+          "passage": "Signs and symptoms"
+        },
+        {
+          "source": "autick",
+          "passage": "Tick paralysis"
+        },
+        {
+          "source": "tick",
+          "passage": "When to seek care"
+        },
+        {
+          "source": "nhsinsect",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
         }
       ]
     },
     {
       "text": {
-        "en": "These signs can be Lyme disease: tell the doctor about the bite, or that you were recently in a forest or grass. The rash usually appears {early} to {early-end} weeks after the bite, but it can appear up to {late} months after it. On brown or black skin it can look like a bruise.",
-        "ru": "Это может быть болезнь Лайма: скажите врачу об укусе или о том, что недавно были в лесу или в траве. Сыпь обычно появляется через {early}–{early-end} недели после укуса, но может появиться и позже: до {late} месяцев после укуса. На тёмной коже она может быть похожа на синяк."
+        "en": "Where Lyme disease occurs, as in the UK, its signs may be a round or oval rash or a flu-like illness: tell the doctor about a bite or a walk in woods or grass. The rash usually comes {early} to {early-end} weeks after the bite, sometimes up to {late} months. On dark skin it may look like a bruise. In Australia, mention travel to places with Lyme disease.",
+        "ru": "Где есть болезнь Лайма, например в Великобритании, её признаком бывает круглая или овальная сыпь или состояние как при гриппе: скажите врачу об укусе или прогулке в лесу или траве. Сыпь обычно появляется через {early}–{early-end} недели, иногда до {late} месяцев после укуса. На тёмной коже может напоминать синяк. В Австралии расскажите о поездках туда, где есть эта болезнь."
       },
       "support": [
         {
@@ -255,6 +379,10 @@
         {
           "source": "nhslyme",
           "passage": "3 months"
+        },
+        {
+          "source": "autick",
+          "passage": "Lyme disease in Australia"
         }
       ]
     },
@@ -272,7 +400,7 @@
     },
     {
       "text": {
-        "en": "Cover exposed skin. Tuck trousers into socks. Wear light clothes to see ticks. Use tick repellent according to its label and stay on clear paths.",
+        "en": "Cover exposed skin. Tuck trousers into socks. Wear light-coloured clothes to see ticks. Use tick repellent according to its label and stay on clear paths.",
         "ru": "Закрывайте кожу. Заправляйте брюки в носки. На светлой одежде легче увидеть клеща. Используйте средство от клещей по инструкции и держитесь расчищенных дорожек."
       },
       "support": [

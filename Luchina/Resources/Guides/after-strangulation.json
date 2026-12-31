@@ -1,13 +1,13 @@
 {
   "format": 1,
   "id": "after-strangulation",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "person.bust.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "ifas": {
       "title": "Information for Victims of Strangulation",
@@ -96,8 +96,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call emergency services now for danger, no response, trouble breathing, swelling of the throat, neck or tongue, new or worsening confusion, facial droop, arm weakness or trouble speaking or understanding speech. Check breathing as you call. No response and no normal breathing? Start CPR now. Gasps, panting and slow, laboured breaths are abnormal. Follow the operator.",
-        "ru": "Сразу вызовите экстренную помощь при угрозе, отсутствии реакции, затруднённом дыхании, отёке горла, шеи или языка, впервые возникшей или усиливающейся спутанности сознания, перекосе лица, слабости руки или если трудно говорить или понимать речь. При вызове проверьте дыхание. Человек не реагирует и не дышит нормально? Сразу начните СЛР. Судорожные вздохи, частое поверхностное или медленное затруднённое дыхание не норма. Слушайте оператора."
+        "en": "Call emergency services now for danger, no response, trouble breathing, swelling of the throat, neck or tongue, new or worsening confusion, facial droop, arm weakness or trouble speaking or understanding speech. Approach only if safe. Check breathing as you call. No response and no normal breathing? Start CPR now. Gasps, panting and slow, laboured breaths are abnormal. Follow the operator.",
+        "ru": "Сразу вызовите экстренную помощь при угрозе, отсутствии реакции, затруднённом дыхании, отёке горла, шеи или языка, впервые возникшей или усиливающейся спутанности сознания, перекосе лица, слабости руки или если трудно говорить или понимать речь. Подходите, только если безопасно. При вызове проверьте дыхание. Человек не реагирует и не дышит нормально? Сразу начните СЛР. Судорожные вздохи, частое поверхностное или медленное затруднённое дыхание не норма. Слушайте оператора."
       },
       "support": [
         {
@@ -131,13 +131,33 @@
         {
           "source": "racgp",
           "passage": "Monitoring"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Safety of the scene"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Helping someone who is unresponsive",
+            "ru": "Помогаю человеку без сознания"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Symptoms that appear later",
+            "ru": "Поздние симптомы"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If the person responds poorly or not at all but breathes normally, turn them on their side unless you suspect trauma. Keep checking breathing. After trauma, avoid turning them or moving the neck unless needed to open the airway. For CPR, see the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Если человек реагирует слабо или не реагирует, но дышит нормально, поверните его на бок, если не подозреваете травму. Продолжайте проверять дыхание. При травме не поворачивайте человека и не двигайте шею, кроме случаев, когда нужно открыть дыхательные пути. Для СЛР откройте карточку «СЛР взрослому» или карточку «СЛР ребёнку или младенцу»."
+        "en": "Approach only if safe. If there is no response, call emergency services now. Start CPR if the person is unresponsive and not breathing normally. If the person responds poorly or not at all but breathes normally, turn them on their side unless you suspect trauma. Keep checking breathing. After trauma, avoid turning them or moving the neck unless needed to open the airway. For CPR, see the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Подходите, только если безопасно. Если человек не реагирует, сразу вызовите скорую. Если нет реакции и нормального дыхания, начните реанимацию. Если человек реагирует слабо или не реагирует, но дышит нормально, поверните его на бок, если не подозреваете травму. Продолжайте проверять дыхание. При травме не поворачивайте человека и не двигайте шею, кроме случаев, когда нужно открыть дыхательные пути. Для СЛР откройте карточку «СЛР взрослому» или карточку «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -155,6 +175,10 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest and alerting the ambulance service"
         }
       ]
     },

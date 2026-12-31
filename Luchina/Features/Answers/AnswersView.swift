@@ -3,12 +3,16 @@ import SwiftUI
 /// Answers a question with passages of guides and books. A generated text is an addition on request. `docs/ANSWERS.md` describes the limits.
 struct AnswersView: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var scenePhase
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
     var store = PackageStore.shared
     @State var question = ""
     @State private var finder = AnswerFinder()
     @State private var host = AnswerModelHost()
+    @State private var meaning = MeaningHost()
+    /// A guide of the result covers this screen, and then the model must be closed.
+    @State private var isVisible = false
     @State private var speech = SpeechInput()
     @State private var writing: Writing?
     @State private var asking: Task<Void, Never>?
@@ -66,7 +70,7 @@ struct AnswersView: View {
                 Text(app.text("The app searches the visible guides and your books on this iPhone. It does not use your plan and does not save the question.", table: "Answers"))
             }
             if let result = finder.result {
-                if result.isUrgent { urgent(result.urgent) }
+                if result.isUrgent, result.urgent != nil || !GuideSearch.animalQuery(result.question) { urgent(result.urgent) }
                 danger(result.danger, isUrgent: result.isUrgent)
             }
             if finder.isSearching {
@@ -82,18 +86,24 @@ struct AnswersView: View {
         .speechInput(speech, language: app.language.rawValue)
         .onChange(of: showsUrgent) { if $1 { speech.cancel(); stopWriting() } }
         .onChange(of: session?.urgent) { if $1 == true { stopWriting() } }
-        .task { if finder.result == nil, !question.trimmed.isEmpty { ask() } }
+        .onChange(of: scenePhase) { prepare() }
+        .task {
+            isVisible = true
+            prepare()
+            if finder.result == nil, !question.trimmed.isEmpty { ask() } }
         // The books can need some seconds, so the urgent part has its own announcement for each question.
         .onChange(of: finder.result?.isUrgent == true ? number : 0) { if $1 > 0 { announce(app.text("Do this first", table: "Answers")) } }
         .urgentGuides(isPresented: $showsUrgent)
         .onDisappear {
             stopWriting()
+            isVisible = false
+            meaning.release()
             // The task of the screen asks again when the user returns.
             if finder.isSearching { clear() }
         }
         // A signed update can withdraw a guide or remove a book of the result.
         .onChange(of: store.guideRevision) { askAgain() }
-        .onChange(of: store.installed) { askAgain() }
+        .onChange(of: store.installed) { prepare(); askAgain() }
     }
 
     private func clear() {
@@ -112,14 +122,22 @@ struct AnswersView: View {
         isEditing = wasEditing
     }
 
+    /// The model opens before the first question, so that the question does not wait for it.
+    private func prepare() {
+        let isUseful = isVisible && scenePhase != .background && GuidePhrases.bundled[app.language.rawValue] != nil
+        meaning.prepare(isUseful ? packages.first { $0.manifest.type == .search } : nil)
+    }
+
     private func ask() {
         guard !question.trimmed.isEmpty else { return }
         number += 1
         isEditing = false
         clear()
         asked = question.trimmed
+        prepare()
+        let meaning = meaning
         asking = Task {
-            await finder.ask(question, app: app, packages: packages)
+            await finder.ask(question, app: app, packages: packages, meaning: { await meaning.values($0) })
             guard let result = finder.result, !Task.isCancelled else { return }
             if !result.isUrgent { announce(headline(result)) }
         }
@@ -133,7 +151,7 @@ struct AnswersView: View {
 
     private func urgent(_ guide: Guide?) -> some View {
         Section(app.text("Do this first", table: "Answers")) {
-            EmergencyCall().accessibilityIdentifier("answers.urgent")
+            if guide?.isAnimal != true { EmergencyCall().accessibilityIdentifier("answers.urgent") }
             if let guide {
                 NavigationLink(value: SearchTarget.guide(guide)) {
                     DetailLabel(title: guide.title, detail: guide.stepSummary(app), symbol: guide.icon, color: .red)
@@ -277,6 +295,8 @@ struct AnswersView: View {
 
     private func write(_ result: AnswerFinder.Result, _ model: InstalledPackage) {
         writing = .running
+        // The search is complete, and a language model needs the memory.
+        meaning.release()
         asking = Task {
             let evidence = result.evidence
             do {

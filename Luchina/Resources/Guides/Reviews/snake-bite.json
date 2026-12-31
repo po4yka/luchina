@@ -1,5 +1,5 @@
 {
-  "content": "1b92978b6dca4cfe",
+  "content": "00c1b0d5024b6564",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -254,27 +254,27 @@
       "findings": [
         {
           "text": "High — Steps 1 and 5, EN/RU: Explicitly restrict the entire pressure-bandaging procedure to Australia because the country qualifier currently attaches directly to washing and subsequent commands can sound universal (RCUK L260–262, Healthdirect L146–157).",
-          "resolution": null
+          "resolution": "Steps 1 and 5 explicitly restrict pressure immobilisation to Australian limb bites. RCUK advises against it for UK bites."
         },
         {
           "text": "High — Step 1, RU: Specify pressure immobilisation in the Australian instruction because the Russian wording only requests bandages and immobilisation (Healthdirect L141 and L153–156).",
-          "resolution": null
+          "resolution": "The Russian first step now names pressure immobilisation per Healthdirect."
         },
         {
           "text": "High — Steps 1 and 5, EN/RU: Add an immediate response and breathing check before the bandaging shortcut, which bypasses the CPR assessment in step 3 (RCUK L66–76, Healthdirect L142).",
-          "resolution": null
+          "resolution": "Step 5 and the opening screen check response and breathing before bandaging and start CPR when indicated."
         },
         {
           "text": "Moderate — Step 2, EN/RU: The restriction permitting assisted hospital transport only when an ambulance cannot come lacks support in the UK excerpt, which permits either route immediately (NHS Snake bites L20–27).",
-          "resolution": null
+          "resolution": "Step 2 allows immediate UK transport by another driver as NHS permits. Do not self-drive."
         },
         {
           "text": "Moderate — Step 5, EN/RU: Specify that the second bandage covers the bitten arm or leg and include the supplied tightness check to make Australian pressure immobilisation actionable (Healthdirect L154–156).",
-          "resolution": null
+          "resolution": "Step 5 specifies the whole bitten limb and Healthdirect finger tightness check."
         },
         {
           "text": "High — Step 6, EN/RU: Explicitly require unresponsiveness before directing a normally breathing person to the unconscious-person guide (RCUK L80–83).",
-          "resolution": null
+          "resolution": "Step 6 limits the unconscious-person route to unresponsive people breathing normally."
         }
       ]
     },
@@ -295,39 +295,39 @@
       "findings": [
         {
           "text": "Steps 1 and 6 | Critical | EN/RU defer breathing assessment and CPR instructions to a later screen while directing Australian users straight to bandaging (RCUK L68–77, Healthdirect AU L142).",
-          "resolution": null
+          "resolution": "Step 1 places response, breathing and indicated CPR before the Australian bandaging shortcut."
         },
         {
           "text": "Step 1 | High | EN/RU place the immediate bandaging command in a separate sentence without explicitly limiting it to Australia, and RU omits the pressure requirement (RCUK L261, Healthdirect AU L151–156).",
-          "resolution": null
+          "resolution": "Both languages tie the pressure bandage itself to Australian limb bites per Healthdirect."
         },
         {
           "text": "Step 1 | High | EN/RU omit the explicit warning against approaching or killing the snake (NHS Snake L49, Healthdirect AU L150).",
-          "resolution": null
+          "resolution": "Step 1 forbids approaching, catching or killing the snake per NHS and Healthdirect."
         },
         {
           "text": "Step 2 | High | EN/RU restrict assisted hospital transport to ambulance unavailability despite NHS guidance allowing immediate assisted transport, and RU omits the emergency department destination (NHS Snake L20–27).",
-          "resolution": null
+          "resolution": "Both languages now allow assisted UK transport to an emergency department per NHS."
         },
         {
           "text": "Step 3 | High | EN/RU recommend the recovery position before assessing an unresponsive person's breathing and omit the exclusion for agonal breathing or trauma (RCUK L74–83, NHS Snake L40).",
-          "resolution": null
+          "resolution": "Step 3 checks breathing first. Only normal breathing without trauma permits routine recovery positioning per RCUK."
         },
         {
           "text": "Step 5 | Medium | EN/RU request one unspecified time instead of recording both the bite time and bandage application time (Healthdirect AU L157).",
-          "resolution": null
+          "resolution": "Step 5 records both bite time and bandage time per Healthdirect."
         },
         {
           "text": "Step 5 | Medium | EN/RU extend the Australian no-washing instruction and venom-identification rationale worldwide without supporting evidence from the supplied UK excerpts (Healthdirect AU L146, NHS Snake L47–55, RCUK L260–262).",
-          "resolution": null
+          "resolution": "The Australian no-wash advice and identification reason are geographically limited. Follow local guidance elsewhere."
         },
         {
           "text": "Step 6 | High | EN/RU leave the CPR trigger ambiguous for responsive people with abnormal breathing, and the supplied Healthdirect and RCUK excerpts differ on CPR for unresponsive people breathing normally (Healthdirect AU L142, RCUK L69–83).",
-          "resolution": null
+          "resolution": "Use specific RCUK arrest criteria on step 6. Report breathing trouble immediately but start CPR only for unresponsiveness with absent or abnormal breathing. This protects someone breathing normally."
         },
         {
           "text": "Step 6 | Medium | EN/RU place the aspirin and ibuprofen warning on the breathing-emergency screen, where users with stable breathing can miss it (NHS Snake L55).",
-          "resolution": null
+          "resolution": "Step 2 now includes the NHS aspirin and ibuprofen warning before the emergency breathing screen."
         }
       ]
     },
@@ -337,6 +337,287 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "1b92978b6dca4cfe",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "69c9fcefb6d0a9a0",
+      "findings": [
+        {
+          "text": "Steps 1, 5 and 6 — Critical — The card omits recognition and immediate treatment of snake-bite anaphylaxis. Breathing difficulty, throat or tongue swelling and collapse can require prompt adrenaline autoinjector use and a second dose after five minutes if symptoms persist. Source: Healthdirect L87–100, RCUK L94–104.",
+          "resolution": "The breathing emergency route now recognises anaphylaxis and includes adrenaline action with the full guide per Healthdirect and RCUK."
+        },
+        {
+          "text": "Steps 1 and 5 — High — The UK instructions say to keep still but omit immobilising the affected limb. Explicit splinting appears only in the Australian branch, although UK guidance also requires limb immobilisation without pressure. Source: RCUK L257–261.",
+          "resolution": "Steps 1 and 5 explicitly immobilise the bitten limb in all regions per RCUK."
+        },
+        {
+          "text": "Steps 1, 4 and 5 — High — The Australian instruction to bandage immediately can precede removal of constricting jewellery and clothing. Following the bandage shortcut skips removal entirely, potentially trapping constricting items under the wrap as swelling develops. Source: NHS snake bites L46, RCUK L259, Healthdirect L154–156.",
+          "resolution": "The bandage step starts with scene safety and removes tight items before the bandage per RCUK."
+        },
+        {
+          "text": "Step 5 shortcut — High — Direct entry omits getting away from the snake, keeping the person calm and still, and avoiding approach or capture. The subsequent photography instruction does not restore these immediate precautions. Source: Healthdirect L138–143, L150, NHS snake bites L38–49.",
+          "resolution": "The bandage step starts with scene safety and removes tight items before the bandage per RCUK."
+        },
+        {
+          "text": "Step 5 shortcut — High — The non-Australian warning against tying tightly does not convey the UK prohibition on pressure dressings, ice and heat. Users starting here miss the explicit UK restrictions in step 1. Source: RCUK L260–262.",
+          "resolution": "Step 5 explicitly excludes pressure bandages, ice and heat in the UK per RCUK."
+        },
+        {
+          "text": "Step 5 — Medium — The Australian pressure immobilisation instructions omit the specified 10–15 cm width of the first roller bandage, allowing a narrow bandage to be used for a tight wrap. Source: Healthdirect L153–155.",
+          "resolution": "The Australian roller bandage uses tested Healthdirect lower and upper width values."
+        },
+        {
+          "text": "Step 6 shortcut — High — Users starting with changed responsiveness receive recovery-position guidance only for complete unresponsiveness. Reduced responsiveness with normal breathing and no trauma also requires side positioning. Source: RCUK L80–83.",
+          "resolution": "Step 6 covers reduced response and normal breathing without trauma per RCUK."
+        },
+        {
+          "text": "Step 6 shortcut — High — After addressing breathing or response changes, the shortcut proceeds directly to snake identification without restoring stillness, limb immobilisation or Australian pressure immobilisation for a person who does not require CPR. Source: Healthdirect L140–143, RCUK L257–258.",
+          "resolution": "Step 6 returns to limb immobilisation and the Australian step when appropriate."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "69c9fcefb6d0a9a0",
+      "findings": [
+        {
+          "text": "Step 6 (target of shortcut 'Breathing or response changes' / 'Изменение дыхания или реакции') | severity: medium | Issue: The step covers breathing problems and collapse but omits possible anaphylaxis and the immediate action the card's own source gives for it: use an adrenaline autoinjector if one is available, as well as calling an ambulance. The step cites 'difficult or noisy breathing', which the source lists as an anaphylaxis symptom. Both EN and RU are affected. | Source: Healthdirect Australia Snake bites, Severe allergic reaction (anaphylaxis), L89-100.",
+          "resolution": "The breathing emergency route now recognises anaphylaxis and includes adrenaline action with the full guide per Healthdirect and RCUK."
+        },
+        {
+          "text": "Step 5 (target of shortcut 'Bandages by country' / 'Повязки в разных странах') | severity: low | Issue: A UK user who starts here reads the Australian pressure bandage technique, then only 'Elsewhere do not tie tightly'. The explicit UK rule against any pressure dressing, ice or heat appears only in step 1, so the weaker wording could be read as allowing a looser pressure bandage. Repeat the UK prohibition in this step in EN and RU. | Source: Resuscitation Council UK First Aid Guidelines 2025, Snake bite, L260-261; NHS Snake bites, L53.",
+          "resolution": "Step 5 explicitly excludes pressure bandages, ice and heat in the UK per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d755b7b519de367e",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 — High — Suspected anaphylaxis is addressed only after immobilisation and bandaging instructions, even on the breathing-change shortcut. This can delay adrenaline when breathing difficulty or collapse is already present. Prioritise anaphylaxis treatment before bandaging when indicated. Sources: Healthdirect L87–100, RCUK L95–103.",
+          "resolution": "Step 1 points to emergency allergy action before immobilisation. Step 6 now puts allergy care before bandaging."
+        },
+        {
+          "text": "Steps 5–6 — Moderate — Both steps unconditionally repeat the emergency call already made in step 1. This can interrupt dispatcher guidance and delay pressure immobilisation or CPR. Make repeat calls conditional on help not already being summoned or a change requiring notification. Sources: Healthdirect L138–143, RCUK L69.",
+          "resolution": "Steps 5 and 6 no longer request a second call while connected."
+        },
+        {
+          "text": "Step 6 — High — Both languages make immediate adrenaline use appear dependent on trained or dispatcher assistance, potentially delaying self-administration. English also fails to specify an autoinjector. Explicitly permit immediate self-administration with the available prescribed autoinjector. Sources: Healthdirect L89, RCUK L103.",
+          "resolution": "The affected person may use their own injector immediately per RCUK. Trained or guided help is an alternative."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d755b7b519de367e",
+      "findings": [
+        {
+          "text": "Step 5 | Severity: high | Issue: The English text does not clearly limit the pressure bandage to Australia. 'Australia only: do not wash.' ends with a full stop, and 'For a bitten limb put a pressure bandage...' then starts a new sentence that reads or sounds like a general instruction. Someone outside Australia could apply the bandage before hearing 'Elsewhere follow local advice', and it also appears to contradict the UK ban just before it. The Russian joins both actions under 'Только в Австралии', so the languages differ. The condition needs to be in the bandage sentence itself, e.g. 'In Australia only, for a bitten arm or leg, put...'. | Source: Healthdirect Australia, Pressure immobilisation bandage (L151-157); RCUK Snake bite, do not apply a pressure dressing (L260-261).",
+          "resolution": "The Australian condition is repeated directly on the pressure-bandage command in English and Russian."
+        },
+        {
+          "text": "Step 6 | Severity: low | Issue: 'use prescribed adrenaline immediately as directed, with trained or dispatcher help' (RU 'с помощью обученного человека или диспетчера') can be read as requiring a helper. This could delay a person who is able to use their own auto-injector. The sources allow self-administration as soon as possible, so help should be worded as support if needed, not as a condition. | Source: RCUK Anaphylaxis (L103), self-administered or given by trained individuals as soon as possible; Healthdirect Australia, Severe allergic reaction (L89), use the auto-injector if you have access to one.",
+          "resolution": "The affected person may use their own injector immediately per RCUK. Trained or guided help is an alternative."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8099d8815e69b002",
+      "findings": [
+        {
+          "text": "Step 6 — High — Both languages omit the second adrenaline dose if anaphylaxis symptoms persist five minutes after the first dose. RCUK First Aid Guidelines, Anaphylaxis, L103–104.",
+          "resolution": "Step 6 now includes the RCUK repeat interval and protects ongoing CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8099d8815e69b002",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "44c1e978f83eb124",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "44c1e978f83eb124",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "55c601be1ed8f84a",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The Australian instruction says to bandage now and links directly to step 5. Jewellery removal appears only in step 4, which this route bypasses. RCUK, Snake bite, directs removal of tight clothes, rings and watches. NHS Snake bites explains the swelling risk. Jewellery trapped under a pressure bandage can constrict a swelling limb. Replace the Australian clause and shorten the reference to the button.",
+          "resolution": "Step 5 now starts with removing rings, watches and tight items, before the bandage that the button leads to."
+        },
+        {
+          "text": "Step 1 | harm | high | The CPR instruction follows country-specific bandaging, including an invitation to leave this screen. A rescuer could start applying two bandages before recognising cardiac arrest. RCUK, Structured assessment, requires immediate attention to responsiveness. The previous step 1 checked breathing before regional treatment. Move the existing CPR sentence directly after the emergency call.",
+          "resolution": "The CPR sentence in step 1 now follows the ambulance call, before any country method."
+        },
+        {
+          "text": "Step 1 | wording | medium | «Keep still, above all the bitten limb» and «не двигайтесь, особенно укушенной конечностью» are awkward and do not clearly instruct the helper to immobilise the limb. RCUK, Snake bite, specifies immobilisation. Replace the stillness sentence.",
+          "resolution": "Step 1 now says to keep the person still, especially the bitten limb, in a natural sentence."
+        },
+        {
+          "text": "Step 1 | error | low | uncertain — Healthdirect Snake bites, First aid, literally says to start CPR if the person is unresponsive or not breathing normally. The card uses both conditions together, consistent with the supplied RCUK recovery-position guidance and the previous text. The sources conflict. Retain the two-condition wording and do not change it to the Australian page's isolated «or».",
+          "resolution": "No change. The two-condition CPR wording follows RCUK; the single \"or\" on the Australian page is less specific."
+        },
+        {
+          "text": "Step 3 | wording | low | «Keep the bitten person calm and still, above all the bitten limb» is grammatically awkward. Russian «успокойте укушенного» is less natural than addressing the person directly. NHS Snake bites and RCUK Snake bite distinguish calming the person from keeping the affected body part still.",
+          "resolution": "Step 3 is rewritten in natural English and Russian."
+        },
+        {
+          "text": "Step 5 | language | high | English specifies a pressure bandage. Russian merely says «бинт ... на укус» and does not clearly instruct the user to apply pressure over the bite. Healthdirect, Pressure immobilisation bandage, specifies the pressure-immobilisation technique and a 10–15 cm roller bandage. Replace the first clause.",
+          "resolution": "Russian step 5 now says to apply a pressure bandage over the bite."
+        },
+        {
+          "text": "Step 5 | wording | medium | Russian «палец не должен легко проходить под него» has an unclear antecedent when spoken. «Запишите время укуса и повязки» does not explicitly identify the time of application. Healthdirect, Pressure immobilisation bandage, specifies the space between bandage and skin and both times. Replace these fragments and omit the repeated Australian washing warning here if space is needed.",
+          "resolution": "Russian step 5 now says that a finger must not pass easily under the bandage."
+        },
+        {
+          "text": "Step 5 | wording | medium | «Never cut, suck» and Russian «не разрезайте» omit the object of the prohibition. After instructions about bandages, a listener could understand «cut» as referring to the bandage. NHS Snake bites and RCUK Snake bite specify the wound and venom.",
+          "resolution": "Step 5 now names the wound and the venom in the prohibition, marked as valid in any country."
+        },
+        {
+          "text": "Step 6 | language | high | English directs the helper to use the person's injector. Russian «пусть сразу введёт» requires the patient to do it. A person with severe symptoms may be unable to self-inject. RCUK, Anaphylaxis, allows self-administration or trained assistance. Healthdirect, Severe allergic reaction, says to use an available auto-injector. Replace the injection clause.",
+          "resolution": "Step 6 now says to use their auto-injector, so a helper can give it."
+        },
+        {
+          "text": "Step 6 | language | high | English requires no improvement, while Russian requires symptoms to remain. With partial improvement these instructions give different decisions. RCUK, Anaphylaxis, specifies persistent symptoms five minutes after administration. Neither version anchors the interval clearly to the first dose. Replace the final injection sentence.",
+          "resolution": "Step 6 now counts from the injection in both languages."
+        },
+        {
+          "text": "Step 6 | language | medium | Russian ends with an explicit instruction to keep the limb still. English omits it on this screen. RCUK, Snake bite, specifies immobilisation. Earlier steps contain it, so this is a translation difference rather than a card-wide omission. Shorten the positioning instruction to make room.",
+          "resolution": "The extra Russian sentence about the limb is removed from step 6; steps 1 and 3 say it."
+        },
+        {
+          "text": "Step 6 | harm | high | The anaphylaxis positioning and injection instructions are not restricted to a person who does not need CPR. They can override the immediately preceding CPR or recovery-position instructions, including sitting up a poorly responsive person. RCUK, Cardiac arrest, Recovery position and Anaphylaxis, separates these conditions. Replace the positioning clause and remove the repeated dispatcher wording if space is needed.",
+          "resolution": "Step 6 now puts the CPR condition first, forbids stopping CPR for an injection and positions only an alert person."
+        },
+        {
+          "text": "Step 6 | harm | medium | The only anaphylaxis triggers given are sudden breathing trouble and throat swelling. Healthdirect, Severe allergic reaction, separately lists a swollen tongue, throat tightness, wheezing, persistent cough, hoarseness and collapse. A person with tongue swelling or throat tightness alone could miss prompt adrenaline treatment despite the ambulance call. Replace the existing trigger phrase.",
+          "resolution": "Step 6 now names wheeze, hoarseness and tongue or throat swelling or tightness."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "55c601be1ed8f84a",
+      "findings": [
+        {
+          "text": "Step 5 | harm | medium | The button in step 1 leads directly here, past step 4 (jewellery). The step says to bandage the whole limb but not to take off rings and watches first. RCUK Snake bite: 'Remove tight clothes, rings or watches from the affected limb'. A ring under a tight bandage on a swelling hand can cut off the blood. To make room, remove 'In Australia do not wash', which step 1 already says.",
+          "resolution": "Step 5 now starts with removing rings, watches and tight clothes."
+        },
+        {
+          "text": "Step 5 | language | medium | Russian 'бинт шириной 10–15 см на укус' has no 'pressure' and no verb; English has 'put a pressure bandage'. Russian also does not say 'up'. Healthdirect: 'move up the body. The bandage should be tight'.",
+          "resolution": "Russian step 5 now has the verb, the pressure bandage and the upward direction."
+        },
+        {
+          "text": "Step 6 | language | low | Russian ends with 'Конечность держите неподвижно'; English does not have this sentence. RCUK: 'Keep the bitten body part still'.",
+          "resolution": "The sentence about the limb is removed from Russian step 6, so both languages match."
+        },
+        {
+          "text": "Step 6 | wording | low | 'After 5 minutes without improvement' does not say after the injection. In a snake bite it can be heard as 5 minutes after the bite.",
+          "resolution": "Step 6 now says after the injection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "59771ab8bd0d6d36",
+      "findings": [
+        {
+          "text": "Step 5 | wording | medium | The Russian clause 'вторым бинтом — всю конечность от пальцев вверх' lacks a suitable verb and leaves the starting point unclear. Healthdirect, Pressure immobilisation bandage, lines 87–88, says to start just above the fingers or toes. English preserves that limit. Replace the two bandaging clauses together.",
+          "resolution": "The Russian text of step 5 now has the verb and the starting point just above the fingers."
+        },
+        {
+          "text": "Step 6 | error | medium | Both versions cover a poor response but leave out an absent response with normal breathing. No other step gives positioning instructions for this case. RCUK, Recovery position, lines 63–64, includes decreased responsiveness without CPR criteria or trauma. Russian 'в сознании' also overlaps with poor responsiveness. Replace both positioning clauses and shorten 'Если через 5 минут после укола признаки остались' to 'Признаки остались через 5 минут после укола'.",
+          "resolution": "Step 6 now covers a person with no response who breathes normally, and an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "59771ab8bd0d6d36",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "aaf8ee7964a82c69",
+      "findings": [
+        {
+          "text": "Step 6 | error | low | Both languages extend tightness to the tongue. Healthdirect Snake bites, lines 43–44, lists a swollen tongue and swelling or tightness in the throat. The source does not list tongue tightness as a separate indication for adrenaline. Replace the combined phrase.",
+          "resolution": "Step 6 now says a swollen tongue, or a swollen or tight throat."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "aaf8ee7964a82c69",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "00c1b0d5024b6564",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "00c1b0d5024b6564",
       "findings": []
     }
   ],

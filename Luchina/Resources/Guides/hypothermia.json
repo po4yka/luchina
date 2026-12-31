@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "thermometer.snowflake",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nhshypo": {
       "title": "Hypothermia",
@@ -70,6 +70,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhs": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -78,6 +87,78 @@
       "unit": "count",
       "source": "rcuk",
       "quote": "immediately give five rescue breaths"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "rate-min": {
+      "amount": 100,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "rate of 100"
+    },
+    "rate-max": {
+      "amount": 120,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "120 min-1"
+    },
+    "depth-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "abls",
+      "quote": "at least 5 cm"
+    },
+    "depth-max": {
+      "amount": 6,
+      "unit": "cm",
+      "source": "abls",
+      "quote": "not more than 6 cm"
+    },
+    "infant-depth": {
+      "amount": 4,
+      "unit": "cm",
+      "source": "nhs",
+      "quote": "Push down 4cm (for a baby or infant)"
+    },
+    "child-depth": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "nhs",
+      "quote": "or 5cm (a child)"
+    },
+    "compressions": {
+      "amount": 30,
+      "unit": "count",
+      "source": "abls",
+      "quote": "30 chest compressions"
+    },
+    "trained-compressions": {
+      "amount": 15,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 15:2"
+    },
+    "breaths": {
+      "amount": 2,
+      "unit": "count",
+      "source": "abls",
+      "quote": "2 rescue breaths"
+    },
+    "weight": {
+      "amount": 25,
+      "unit": "kilogram",
+      "source": "pls",
+      "quote": "less than 25 kg"
+    },
+    "breath": {
+      "amount": 1,
+      "unit": "second",
+      "source": "pls",
+      "quote": "for about 1 s"
     }
   },
   "title": {
@@ -123,8 +204,8 @@
     },
     {
       "text": {
-        "en": "No response? Open the airway. Gasps or slow laboured breaths are abnormal. Without normal breathing start CPR now, even if the person seems dead. Follow the dispatcher.\n\nFor children, infants or drowning casualties brought onto land or a rescue boat, give {first-breaths} initial rescue breaths if able. Start chest compressions immediately unless there are clear signs of life. If a child moves or coughs but is not breathing normally, continue rescue breaths. Resume compressions if signs of life stop.\n\nInclude breaths if trained or directed, or if able for children and drowning casualties. Otherwise keep compressing. Keep warming without interrupting CPR.\n\nDry the chest and use an available AED. Follow its prompts. Keep clear during analysis and shock. Resume compressions immediately after shock or no-shock decision. Continue until response, normal breathing, handover or exhaustion.\n\nWith normal breathing protect the airway and monitor breathing. Unless injury is suspected, turn the person on their side or cradle a baby with the head supported slightly lower.",
-        "ru": "Нет реакции? Откройте дыхательные пути. Судорожные вдохи или редкое затруднённое дыхание не норма. Без нормального дыхания сразу начните СЛР, даже если человек кажется мёртвым. Слушайте оператора.\n\nДетям, младенцам и при утоплении после извлечения на сушу или в спасательную лодку по возможности сначала сделайте {first-breaths} искусственных вдохов. При отсутствии явных признаков жизни сразу начните нажатия на грудную клетку. Если ребёнок двигается или кашляет, но не дышит нормально, продолжайте искусственные вдохи. При исчезновении признаков жизни возобновите нажатия.\n\nЧередуйте нажатия с вдохами, если обучены или так сказал оператор. Детям и при утоплении делайте вдохи, если можете. Иначе продолжайте нажатия. Согревайте, не прерывая СЛР.\n\nЕсли есть автоматический дефибриллятор, вытрите грудь и используйте его. Слушайте подсказки. При анализе и разряде не касайтесь человека. После разряда или сообщения, что он не нужен, сразу возобновите нажатия. Продолжайте до восстановления реакции или нормального дыхания, смены спасателя или истощения сил.\n\nПри нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела."
+        "en": "No response? Call on speaker. For airway care and CPR put them on their back. If spinal injury is possible, turn only as needed for the airway or CPR. Keep head, neck and body in line, with help if available. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Look for chest movement, listen and feel for airflow for up to {check} seconds. If the chest moves without airflow, reopen the airway. Gasping, panting, slow or laboured breathing is abnormal. If breathing is abnormal, absent or uncertain, start CPR now, even if the person seems dead. Follow the dispatcher.\n\nWith normal breathing protect the airway and monitor breathing. Unless injury is suspected, turn the person on their side or cradle a baby with the head supported slightly lower.\n\nNo normal breathing and no response? For children, infants or drowning casualties brought onto land or a rescue boat, try {first-breaths} initial rescue breaths if able. Pinch the nose and seal your mouth over theirs. For an infant cover both mouth and nose instead. Blow for about {breath} second until the chest rises, then let it fall. If it does not rise, remove only a visible, easily reached object. Never sweep blindly. Reposition the head and reopen the airway before the next attempt. Do not repeat the series. Unless there are clear signs of life, start compressions immediately after the attempts or now if unable to give breaths. If a child moves or coughs but is not breathing normally, continue rescue breaths. Resume compressions if signs of life stop. Ask a helper to bring an AED. Use it as soon as available.",
+        "ru": "Нет реакции? Вызовите скорую по громкой связи. Для открытия дыхательных путей и СЛР уложите человека на спину. При возможной травме позвоночника поворачивайте только для обеспечения дыхания или СЛР. Держите голову, шею и тело на одной линии, по возможности с помощниками. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Не дольше {check} секунд смотрите, поднимается ли грудь, слушайте и ощущайте поток воздуха. Если грудь движется, но воздух не проходит, снова откройте дыхательные пути. Судорожные вздохи, частые поверхностные вдохи, редкое или затруднённое дыхание не норма. Если дыхание ненормальное, его нет или вы сомневаетесь, сразу начните СЛР, даже если человек кажется мёртвым. Слушайте оператора.\n\nПри нормальном дыхании держите дыхательные пути открытыми и следите за дыханием. Если нет подозрения на травму, поверните человека на бок, а младенца держите на руках, поддерживая голову чуть ниже тела.\n\nНет реакции и нормального дыхания? Детям, младенцам и при утоплении после извлечения на сушу или в спасательную лодку по возможности сначала сделайте {first-breaths} попыток искусственного вдоха. Зажмите нос и обхватите губами рот. У младенца вместо этого охватите рот и нос. Вдувайте воздух около {breath} секунды до подъёма груди. Дайте ей опуститься. Если грудь не поднялась, уберите только видимый предмет, который легко достать. Не ищите вслепую. Перед следующей попыткой поправьте положение головы и снова откройте дыхательные пути. Не повторяйте серию. Если явных признаков жизни нет, сразу после попыток начинайте нажатия. Если вдохи невозможны и признаков жизни нет, начинайте нажатия немедленно. Если ребёнок двигается или кашляет, но не дышит нормально, продолжайте искусственные вдохи. При исчезновении признаков жизни возобновите нажатия.Попросите помощника принести автоматический дефибриллятор. Используйте его сразу, как только он появится."
       },
       "support": [
         {
@@ -166,6 +247,222 @@
         {
           "source": "pls",
           "passage": "Paediatric basic life support, signs of life"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "nhs",
+          "passage": "Chest compressions for children and infants"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Airway and breathing assessment and compression to ventilation ratio"
+        },
+        {
+          "source": "pls",
+          "passage": "Automated external defibrillation"
+        },
+        {
+          "source": "nhs",
+          "passage": "Initial rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Rescue breaths and repositioning the head"
+        },
+        {
+          "source": "pls",
+          "passage": "Opening the airway and rescue breaths"
+        },
+        {
+          "source": "nhs",
+          "passage": "Open the airway"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "abls",
+          "passage": "Start CPR"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "CPR · chest compressions",
+            "ru": "СЛР · нажатия на грудную клетку"
+          }
+        },
+        {
+          "step": 4,
+          "label": {
+            "en": "CPR · AED available",
+            "ru": "СЛР · есть дефибриллятор"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Breathing normally · keep warm",
+            "ru": "Нормальное дыхание · согревание"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Unresponsive with no normal breathing or signs of life? Put the person on their back. Start compressions after the initial breaths for a child or drowning, or now if breaths are not needed or impossible. Press the lower half of the breastbone {rate-min}–{rate-max} times per minute. Allow full recoil. Keep fingers off the ribs. For an adult put the heel of one hand on the breastbone and the other hand on top. For a child use the heel of one or both hands. For adults and adolescents press {depth-min}–{depth-max} cm deep. For infants and children press at least a third of chest depth, about {infant-depth} cm in infants or {child-depth} cm in children. Never exceed {depth-max} cm. For an infant encircle the chest with your hands and press with both thumbs.\n\nIf trained or directed, or if able for children and drowning casualties, alternate {compressions} compressions with {breaths} breaths. Those trained in paediatric basic life support use {trained-compressions} compressions per {breaths} breaths for children and infants. If unable or untrained to give breaths to a non-drowning adult, keep compressing. If breaths are impossible at any age, keep compressing. Keep warming without interrupting CPR. Continue CPR until the person responds or breathes normally, professionals take over or tell you to stop, or you are exhausted. Use an AED as soon as available.",
+        "ru": "Нет реакции, нормального дыхания и других признаков жизни? Уложите человека на спину. У детей и при утоплении начинайте нажатия после попыток начальных вдохов. Если они не нужны или невозможны, начинайте сразу. Нажимайте на нижнюю половину грудины {rate-min}–{rate-max} раз в минуту. Давайте грудной клетке полностью расправляться. Не давите пальцами на рёбра. У взрослого положите основание ладони на грудину, вторую ладонь сверху. У ребёнка нажимайте основанием одной или обеих ладоней. У взрослых и подростков глубина нажатий {depth-min}–{depth-max} см. У младенцев и детей нажимайте минимум на треть глубины грудной клетки, около {infant-depth} см у младенцев и {child-depth} см у детей. Никогда не превышайте {depth-max} см. У младенца обхватите грудную клетку кистями и нажимайте обоими большими пальцами.\n\nЕсли обучены или так сказал оператор, а у детей и при утоплении по возможности, чередуйте {compressions} нажатий с {breaths} вдохами. Обученные детской базовой реанимации делают детям и младенцам {trained-compressions} нажатий на {breaths} вдоха. У взрослого, если это не утопление и вы не обучены вдохам, продолжайте нажатия. Если вдохи невозможны, продолжайте нажатия в любом возрасте. Согревайте, не прерывая СЛР. Продолжайте СЛР, пока не появится реакция или нормальное дыхание, специалисты не сменят вас или не скажут остановиться либо вы не выбьетесь из сил. Сразу используйте доступный дефибриллятор."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest and recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, after removal from the water"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and cervical spinal motion restriction"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, initial rescue breaths"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Airway and breathing"
+        },
+        {
+          "source": "abls",
+          "passage": "Chest compressions, rescue breaths and defibrillation"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, signs of life"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "nhs",
+          "passage": "Chest compressions for children and infants"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Airway and breathing assessment and compression to ventilation ratio"
+        },
+        {
+          "source": "pls",
+          "passage": "Automated external defibrillation"
+        },
+        {
+          "source": "nhs",
+          "passage": "Initial rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Rescue breaths and repositioning the head"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 4,
+          "step": 4,
+          "label": {
+            "en": "Adult · start compressions after initial breaths for drowning, or now if not needed or impossible",
+            "ru": "Взрослый · начать нажатия после начальных вдохов при утоплении или сразу, если вдохи не нужны или невозможны"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child or infant without signs of life · initial breaths given or impossible, start compressions",
+            "ru": "Ребёнок или младенец без признаков жизни · начальные вдохи сделаны или невозможны, начать нажатия"
+          }
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 4,
+          "label": {
+            "en": "CPR · AED available",
+            "ru": "СЛР · есть дефибриллятор"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During CPR use the AED as soon as available. Dry the chest. Follow its prompts. Below {weight} kg use child mode if available. For adult pads below {weight} kg put one on the bare chest just left of the breastbone at mid-chest and one on the back between the shoulder blades. Keep pads apart. Continue CPR while a helper attaches pads. Keep clear during analysis and shock. Resume compressions immediately after shock or no-shock decision. Continue until response, normal breathing, handover or exhaustion.",
+        "ru": "При СЛР сразу используйте доступный автоматический дефибриллятор. Вытрите грудь. Слушайте подсказки. При весе менее {weight} кг включите детский режим, если есть. При весе менее {weight} кг взрослые электроды наклейте на голую кожу посередине груди сразу слева от грудины и на спине между лопатками. Электроды не должны касаться друг друга. Пока помощник наклеивает электроды, продолжайте СЛР. При анализе и разряде не касайтесь человека. После разряда или сообщения, что он не нужен, сразу возобновите нажатия. Продолжайте до восстановления реакции или нормального дыхания, смены спасателя или истощения сил."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, initial rescue breaths"
+        },
+        {
+          "source": "abls",
+          "passage": "Chest compressions, rescue breaths and defibrillation"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, signs of life"
+        },
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support"
+        },
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Airway and breathing assessment and compression to ventilation ratio"
+        },
+        {
+          "source": "pls",
+          "passage": "Automated external defibrillation"
+        },
+        {
+          "source": "pls",
+          "passage": "Rescue breaths and repositioning the head"
         }
       ]
     },

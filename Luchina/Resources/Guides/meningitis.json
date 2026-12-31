@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "id": "meningitis",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "meningitis": {
+      "title": "Meningitis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/meningitis/",
+      "region": "GB",
+      "published": "2026-06-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "seizure": {
+      "title": "What to do if someone has a seizure (fit)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/",
+      "region": "GB",
+      "published": "2023-12-19",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "age": {
+      "amount": 5,
+      "unit": "year",
+      "source": "meningitis",
+      "quote": "under 5 years"
+    },
+    "young": {
+      "amount": 3,
+      "unit": "month",
+      "source": "meningitis",
+      "quote": "under 3 months"
+    },
+    "older": {
+      "amount": 6,
+      "unit": "month",
+      "source": "meningitis",
+      "quote": "3 to 6 months"
+    },
+    "fever": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "meningitis",
+      "quote": "38C or more"
+    },
+    "high": {
+      "amount": 39,
+      "unit": "celsius",
+      "source": "meningitis",
+      "quote": "39C or more"
+    },
+    "low": {
+      "amount": 36,
+      "unit": "celsius",
+      "source": "meningitis",
+      "quote": "less than 36C"
+    }
+  },
+  "title": {
+    "en": "Possible meningitis",
+    "ru": "Возможный менингит"
+  },
+  "scope": {
+    "en": "For any age. The signs can appear in any order.",
+    "ru": "В любом возрасте. Признаки могут появиться в любом порядке."
+  },
+  "terms": {
+    "en": "meningitis stiff neck non fading rash light hurts",
+    "ru": "менингит шея не сгибается сыпь светобоязнь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call an ambulance immediately if you suspect meningitis. Do not wait for a rash or all the symptoms. Watch for fever, severe headache, stiff neck, light sensitivity, vomiting, drowsiness or seizures. Confusion or fast breathing are also dangerous. Do not drive yourself. Very high or low temperature, chills or slurred or incoherent speech also require emergency help. Always call for a first seizure.",
+        "ru": "При подозрении на менингит сразу вызывайте скорую. Не ждите сыпи или всех признаков. Возможны жар, сильная головная боль, скованность шеи, светобоязнь, рвота, сонливость или судороги. Спутанность сознания или частое дыхание тоже опасны. Не садитесь за руль. При очень высокой или низкой температуре, ознобе, невнятной или бессвязной речи тоже вызывайте скорую. При первых в жизни судорогах всегда вызывайте скорую."
+      },
+      "support": [
+        {
+          "source": "meningitis",
+          "passage": "Symptoms and emergency action"
+        },
+        {
+          "source": "seizure",
+          "passage": "When to call an ambulance"
+        }
+      ],
+      "links": [
+        {
+          "guide": "sepsis",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Possible sepsis",
+            "ru": "Возможный сепсис"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Under {age} years call now for a weak, high or constant cry, not feeding, reduced response, difficulty waking, floppiness or a bulging soft spot. Call if cold or shivering, below {low} °C, from {fever} °C under {young} months or from {high} °C at {young} to {older} months.",
+        "ru": "До {age} лет вызывайте скорую при слабом, пронзительном или непрерывном плаче, отказе от кормления, слабой реакции, трудностях с пробуждением, вялости или выбухании родничка. Звоните при холодной коже или ознобе, температуре ниже {low} °C, от {fever} °C до {young} месяцев или от {high} °C в возрасте от {young} до {older} месяцев."
+      },
+      "support": [
+        {
+          "source": "meningitis",
+          "passage": "Symptoms in babies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A rash that stays visible under pressure is an emergency. It can be hard to see on dark skin. A rash that fades does not rule out meningitis. Get help again if symptoms worsen after advice. Check palms and soles. A clear glass pressed firmly against the rash can help you see if it fades. Never delay the call.",
+        "ru": "Сыпь, которая не бледнеет при надавливании, требует экстренной помощи. На тёмной коже её бывает трудно заметить. Если сыпь бледнеет, это не исключает менингит. При ухудшении после консультации снова обратитесь за помощью. Проверьте ладони и подошвы. Плотно прижмите прозрачный стакан к сыпи, чтобы увидеть, бледнеет ли она. Не откладывайте вызов."
+      },
+      "support": [
+        {
+          "source": "meningitis",
+          "passage": "Meningitis rash"
+        }
+      ]
+    }
+  ]
+}

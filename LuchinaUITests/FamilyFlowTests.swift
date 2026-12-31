@@ -113,6 +113,41 @@ final class FamilyFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["family.paper"].exists)
     }
 
+    private func openContactAlarms(_ locale: String = "en-001", large: Bool = false, arguments: [String] = []) -> XCUIElement {
+        openFamily(locale, large: large, arguments: arguments)
+        tap(app.buttons["family.windows"])
+        tap(app.buttons["window.add"])
+        save()
+        let toggle = app.switches["window.alarms"].firstMatch
+        XCTAssertTrue(app.reach(toggle))
+        return toggle
+    }
+
+    func testContactAlarmsShowTheirLastTime() {
+        let until = app.staticTexts["window.alarms.until"]
+        for (locale, large) in [("en-001", false), ("ru-GE", true), ("de-DE", false)] {
+            let toggle = openContactAlarms(locale, large: large, arguments: ["-alarmStandIn"])
+            toggle.switches.firstMatch.tap()
+            XCTAssertTrue(until.appears(timeout: 8))
+            capture("contact-alarms-" + locale)
+            XCTAssertTrue(app.reach(toggle))
+            toggle.switches.firstMatch.tap()
+            XCTAssertTrue(until.disappears(timeout: 8))
+        }
+    }
+
+    /// The simulator of iOS 27.3 refuses AlarmKit without a question.
+    func testRefusedAlarmsStayOff() {
+        let toggle = openContactAlarms()
+        toggle.switches.firstMatch.tap()
+        let refuse = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Don’t Allow"]
+        if refuse.appears(timeout: 3) { refuse.tap() }
+        let message = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "The app could not update the alarms.")).firstMatch
+        XCTAssertTrue(message.appears(timeout: 8))
+        XCTAssertEqual(toggle.value as? String, "0")
+        capture("contact-alarms-refused")
+    }
+
     /// The rhythm turns off Auto-Lock, so the plan is covered while it runs and locked when the guide closes.
     func testRhythmLocksFamilyScreens() {
         for start in ["member", "preview"] {
@@ -148,9 +183,10 @@ final class FamilyFlowTests: XCTestCase {
     func testLockClosesPrintAndSharePanels() {
         let share = app.otherElements["ActivityListView"]
         let print = app.navigationBars["Options"]
+        let save = app.buttons["DOCPicker.actionButton"]
         // The share sheet can open another panel above it.
         for (id, action, panel) in [("paper.share", nil, share), ("paper.print", nil, print), ("paper.share", "Print", print),
-                                    ("paper.share", "Save to Files", app.buttons["Save"])] as [(String, String?, XCUIElement)] {
+                                    ("paper.share", "Save to Files", save)] as [(String, String?, XCUIElement)] {
             openFamily()
             tap(app.buttons["family.paper"])
             tap(app.buttons["paper.preview"])
@@ -162,12 +198,16 @@ final class FamilyFlowTests: XCTestCase {
                 row.tap()
             }
             XCTAssertTrue(panel.appears(timeout: 15), app.debugDescription)
+            if action == "Save to Files" {
+                XCTAssertEqual(save.label, "Save")
+                XCTAssertTrue(app.textFields["DOCPicker.filenameTextField"].exists)
+            }
             capture("before-lock-\(id)-\(action ?? "alone")")
             app.sendToBackground()
             app.activate()
             XCTAssertTrue(app.tabBars.buttons["Family"].appears(timeout: 8))
             capture("after-lock-\(id)-\(action ?? "alone")")
-            XCTAssertFalse(panel.exists || share.exists)
+            XCTAssertFalse(panel.exists || share.exists || app.textFields["DOCPicker.filenameTextField"].exists)
             app.openTab(1)
             XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
         }

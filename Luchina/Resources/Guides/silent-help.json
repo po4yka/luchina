@@ -1,13 +1,13 @@
 {
   "format": 1,
   "id": "silent-help",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
   "symbol": "ear.badge.waveform",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "silent": {
       "title": "I'm a victim of domestic abuse (adult)",
@@ -51,7 +51,7 @@
       "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
       "region": "GB",
       "published": "2026-11-25",
-      "checked": "2026-12-29",
+      "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
     "stanford": {
@@ -71,9 +71,40 @@
       "published": "2025-12-09",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukcall": {
+      "title": "Silent Solution",
+      "publisher": "Independent Office for Police Conduct",
+      "url": "https://www.policeconduct.gov.uk/our-work/key-areas-of-work/silent-solution",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "callback": {
+      "title": "The two-digit number everyone needs to know in an emergency",
+      "publisher": "Office of the Police and Crime Commissioner for Surrey",
+      "url": "https://www.surrey-pcc.gov.uk/two-digit-number-everyone-needs-to-know-in-an-emergency/",
+      "region": "GB",
+      "published": "2023-06-18",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "prompt": {
+      "amount": 55,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "press 55"
+    },
+    "call": {
+      "amount": 999,
+      "unit": "count",
+      "source": "ukcall",
+      "quote": "Dial 999"
+    }
+  },
   "title": {
     "en": "I cannot speak to call for help",
     "ru": "Не могу говорить и вызвать помощь"
@@ -89,8 +120,8 @@
   "steps": [
     {
       "text": {
-        "en": "The operator’s voice could give you away. Messages may be monitored. In an emergency, if safe and you can hear prompts, call local emergency services now and follow the prompts. Otherwise use a verified emergency chat or ask someone you trust to call, if safe. Give your location and the danger only if safe. Silence alone may not bring help.",
-        "ru": "Голос оператора может вас выдать, а сообщения могут прочитать. В экстренной ситуации, если безопасно и вы слышите подсказки, сразу звоните в местную экстренную службу и следуйте подсказкам. Иначе, если безопасно, используйте проверенный экстренный чат или попросите надёжного человека позвонить. Укажите место и угрозу, только если безопасно. На молчаливый звонок помощь может не приехать."
+        "en": "The operator’s voice or a call back could give you away. Messages may be monitored. In an emergency, if safe and you can hear prompts, call local emergency services now and follow the prompts. Otherwise use a verified emergency chat or ask someone you trust to call, if safe. Give your location and the danger only if safe. Silence alone may not bring help.",
+        "ru": "Голос оператора или обратный звонок могут вас выдать, а сообщения могут прочитать. В экстренной ситуации, если безопасно и вы слышите подсказки, сразу звоните в местную экстренную службу и следуйте подсказкам. Иначе, если безопасно, используйте проверенный экстренный чат или попросите надёжного человека позвонить. Укажите место и угрозу, только если безопасно. На молчаливый звонок помощь может не приехать."
       },
       "support": [
         {
@@ -108,6 +139,10 @@
         {
           "source": "nnedvplan",
           "passage": "Prioritize Safety and Steps to Increase Security"
+        },
+        {
+          "source": "callback",
+          "passage": "Surrey Police may call back after a silent call"
         }
       ]
     },
@@ -129,7 +164,25 @@
           "source": "stanford",
           "passage": "If you are taken hostage"
         }
-      ]
+      ],
+      "regional": {
+        "GB": {
+          "text": {
+            "en": "In the UK, call {call} as soon as safe. Name the service you need if you can. Otherwise listen and, if safe, whisper your location, cough or tap. If you need police, press {prompt} only on a mobile and only when prompted. If you stay silent and miss this prompt, the call will end. The key presses do not tell police where you are.",
+            "ru": "В Великобритании наберите {call}, как только безопасно. Если можете, назовите нужную службу. Иначе слушайте оператора и, если безопасно, шёпотом назовите место, кашляните или постучите по телефону. Если нужна полиция, нажмите {prompt} только с мобильного и только по подсказке. Если промолчать и не нажать по подсказке, звонок прервётся. Нажатия не передают полиции ваше местоположение."
+          },
+          "support": [
+            {
+              "source": "ukcall",
+              "passage": "What to do on a mobile phone"
+            },
+            {
+              "source": "govuk",
+              "passage": "How to call the police when you can’t speak"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
@@ -153,8 +206,8 @@
     },
     {
       "text": {
-        "en": "Plan ahead in private. If possible use a device and account the person cannot access. Agree on a distress signal and what a trusted person should do, such as call emergency services and give your location. Memorise important numbers.",
-        "ru": "Заранее, в безопасной обстановке, договоритесь с надёжным человеком о сигнале опасности и о том, что ему делать, например вызвать экстренные службы и сообщить, где вы. Для связи по возможности используйте устройство и учётную запись, недоступные преследователю. Выучите важные номера."
+        "en": "Plan ahead in private. If you suspect monitoring, use a device and account the person has never accessed, even remotely. Agree on a distress signal and what a trusted person should do, such as call emergency services and give your location. Memorise important numbers.",
+        "ru": "Подготовьтесь заранее наедине. При подозрении на слежку используйте устройство и аккаунт, к которым у человека никогда не было доступа, даже удалённого. Договоритесь с тем, кому доверяете, о сигнале бедствия и действиях в ответ, например о вызове экстренной помощи с указанием вашего местоположения. Запомните важные номера."
       },
       "support": [
         {

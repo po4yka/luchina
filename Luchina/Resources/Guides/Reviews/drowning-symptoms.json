@@ -1,0 +1,59 @@
+{
+  "content": "3b783a59fd45455c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6-luna",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "621068b65634946c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "621068b65634946c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a259e67e9bef377a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "a259e67e9bef377a",
+      "findings": [
+        {
+          "text": "Step 1, English and Russian, text and speech: the branch 'A child or baby is clearly coughing or moving but not breathing normally? Continue rescue breaths' / 'Ребёнок или младенец явно кашляет или двигается, но дыхание не в норме? Продолжайте искусственные вдохи' is worded as a separate question and does not say that the child is unresponsive or that initial breaths have already been given. This card is for people with a cough or breathlessness after swimming, so a responsive, coughing, breathless child matches the wording exactly, and a rescuer could give mouth-to-mouth breaths to a conscious child. In the NHS child resuscitation passage, 'Continue rescue breathing' applies during resuscitation, when signs of life are checked, and RCUK gives initial breaths only to a person who is unresponsive and not breathing. Limit the branch to a child who was unresponsive and is already receiving rescue breaths. State that a responsive child with breathing trouble needs an emergency call and monitoring, not rescue breaths.",
+          "resolution": "The step now separates a responsive person with breathing difficulty from an unresponsive child during resuscitation. Call, monitor and follow the dispatcher for a responsive person. Both translations and speech explicitly exclude breaths for that person."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3b783a59fd45455c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3b783a59fd45455c",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

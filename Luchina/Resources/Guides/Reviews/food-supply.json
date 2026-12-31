@@ -1,6 +1,332 @@
 {
-  "content": "f7f85a80c2c4114b",
+  "content": "dfc1c47f83049e3e",
   "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "de77abf620d16367",
+      "findings": [
+        {
+          "text": "Step 1, both, 2 medium, 1 low: Food that does not spoil and needs no water or preparation was not fully required, and the Russian was awkward.",
+          "resolution": "Corrected. Step 1. Source: Ready.gov Food, introduction; Be Ready, prepare."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Canned food was not called ready to eat and Russian said and instead of or.",
+          "resolution": "Corrected. Step 2. Source: Ready.gov Food; Be Ready."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits eating utensils, which the source explicitly tells readers to include alongside the manual can opener.",
+          "resolution": "Corrected. Step 3 adds eating utensils. Source: Ready.gov Food."
+        },
+        {
+          "text": "Step 4, both, medium: The 3-litre daily figure follows the UK guidance, but the US source recommends one gallon per person per day for drinking and sanitation. The card does not acknowledge the different recommendations or explain whether the stated supply covers sanitation. Be Ready: 3 litres per person per day of bottled water. Ready.gov kit: one gallon per person per day for drinking and sanitation. The card keeps 3 litres. The owner decides.",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
+        },
+        {
+          "text": "Step 4, both, low: The card makes 3 litres a daily minimum. The UK passage specifies 3 litres per person per day and explicitly applies 'at least' to the number of days.",
+          "resolution": "Corrected. Step 4 no longer puts at least on the litres; at least applies to the days. Source: Be Ready."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 2 low: Optional supplies sounded mandatory; pet water, ready-to-feed formula and bottles were missing.",
+          "resolution": "Corrected. Step 5 starts with if you need them. The powder warning is in card \"Feed an infant without safe water\". Source: Ready.gov kit; Be Ready; FDA."
+        },
+        {
+          "text": "Step 5, ru, low: «Помогут карточка … и карточка …» presents the linked cards as helpful suggestions, whereas the English text directly instructs readers to use them.",
+          "resolution": "Corrected. Russian now says называет обе карточки по точным названиям."
+        },
+        {
+          "text": "Step 6, both, medium: Boxed food had no containers.",
+          "resolution": "No change, left out on purpose. Left out for length: storage detail that changes no action in an emergency."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium: Containers, flood height, water protection and odour were missing.",
+          "resolution": "Corrected. Step 6. Source: Ready.gov kit, Maintaining Your Kit; FDA, prepare before emergencies."
+        },
+        {
+          "text": "Step 6, both, high: The card gives preventive flood-storage advice but no warning against eating food that may have contacted floodwater. The FDA requires disposal of potentially exposed food in non-waterproof packaging and a specific cleaning and sanitizing procedure for eligible undamaged waterproof packages.",
+          "resolution": "Corrected. Step 8 sends to card \"Food after a flood\". Source: FDA."
+        },
+        {
+          "text": "Step 7, both, 2 low: Old food was vague and the yearly review was missing.",
+          "resolution": "Corrected. Step 7. Source: Ready.gov kit, Maintaining Your Kit."
+        },
+        {
+          "text": "Step 7, both, 2 high, 2 medium: The can warning was narrow and said only do not eat from.",
+          "resolution": "Corrected. New step 8: throw away, leaking and holes, even if it looks good, smell, colour, texture, doubt. Source: FDA, Keep Food Safe; Ready.gov Food."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "9c37f3bfbe8df039",
+      "findings": [
+        {
+          "text": "Step card, 1, 3, 6, 7, both, 1 medium, 9 low: Scope, covered containers, utensils, storage place, replacing and review wording.",
+          "resolution": "No change, left out on purpose. None of the five types: step 7 covers expiry and the yearly check; step 6 keeps food and water above flood water."
+        },
+        {
+          "text": "Step 1, both, 3 low: The quantity of food and two Russian phrases were unclear.",
+          "resolution": "Corrected. Step 1. Source: Ready.gov Food; Be Ready."
+        },
+        {
+          "text": "Step 4, 8, both, 1 medium, 1 low: Water quantity and the limit for dented cans differ between sources. Same decisions as before: 3 litres (Be Ready) and the stricter can rule (Ready.gov).",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets. Step 8 follows the FDA precaution on damaged cans."
+        },
+        {
+          "text": "Step 5, both, low: The card specifically lists infant formula but omits the broader recommendation to stock food for infants. Readers may overlook infant food other than formula.",
+          "resolution": "Corrected. Step 5 adds food for babies. Source: Ready.gov Food, suggested supplies."
+        },
+        {
+          "text": "Step 5, 8, both, 1 medium, 2 low: Formula preparation and the linked cards.",
+          "resolution": "No change, the card already covers this. The linked cards exist offline and carry their own sources."
+        },
+        {
+          "text": "Step 6, ru, low: Russian wording about boxed food.",
+          "resolution": "No change, left out on purpose. Left out for length: the sentence about boxed food is not on the card now."
+        },
+        {
+          "text": "Step 8, ru, low: Russian wording about boxed food and the doubt sentence.",
+          "resolution": "Corrected. Steps 6 and 8."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not explicitly say to use only bottled water that has not been exposed to floodwater. Readers could mistake the absence of an odour for evidence that a flood-exposed bottle is safe.",
+          "resolution": "Corrected. Step 6 rejects bottled water that flood water has reached. Source: FDA, Keep Water Safe."
+        },
+        {
+          "text": "Step 8, both, medium: The list of damaged cans omits fractures or cracks that have not produced an obvious hole or leak. It also substitutes rust for the broader term corrosion used by Ready.gov.",
+          "resolution": "Corrected. Step 8 adds cracked cans. Source: FDA, damaged cans."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the explicit warning against eating food that may have contacted floodwater. Referring readers to another card leaves out the immediate precaution and the distinction between packages that must be discarded and those that can be sanitized.",
+          "resolution": "No change, the card already covers this. Step 8 sends to the card \"Food after a flood\", which gives the full rule."
+        },
+        {
+          "text": "Step 8, both, medium: The disposal instructions omit the time limit for perishable food left at room temperature, including leftovers. The FDA specifies two hours or more, reduced to one hour when outdoor temperatures exceed 90°F. The listed sensory checks do not address this risk.",
+          "resolution": "Corrected. Step 8 sends to the card \"Food after a power cut\", which gives the time limits."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4199bfef56abec95",
+      "findings": [
+        {
+          "text": "Step 1, both, low: “Does not spoil” and “не портится” can suggest that the food lasts indefinitely, despite the expiry-date instruction in step 7. The sources recommend non-perishable food and replacement of expired items.",
+          "resolution": "No change, left out on purpose. Step 7 covers expiry dates."
+        },
+        {
+          "text": "Step 1, both, low: The card excludes food that needs any preparation. The source excludes food that needs special preparation, which is a less restrictive condition.",
+          "resolution": "No change, left out on purpose. The stricter condition is safe."
+        },
+        {
+          "text": "Step 1, ru, low: “Такой, что не портится” has an unclear reference to either the supply or the food. “Готовки” and “приготовления” also express substantially the same requirement.",
+          "resolution": "No change, left out on purpose. The Russian reference is clear enough."
+        },
+        {
+          "text": "Step 2, both, 2 low: Ready to eat food and cereal that needs cooking.",
+          "resolution": "No change, the card already covers this. Step 1 requires food without cooking, water or preparation."
+        },
+        {
+          "text": "Step 2, both, low: The unqualified “bars” and “батончики” broaden the source's specific recommendation of protein or fruit bars.",
+          "resolution": "No change, left out on purpose. The kind of bar changes no safety action."
+        },
+        {
+          "text": "Step 4, both, medium: The 3-litre daily allowance follows the UK passage, but the US passage recommends one gallon per person per day for drinking and sanitation. The card does not distinguish these recommendations or say whether the supply must cover sanitation when tap water is unavailable. Be Ready and Ready.gov give different water amounts; open owner point.",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
+        },
+        {
+          "text": "Step 5, ru, low: “Диетическое питание” can mean food marketed for dieting rather than food that meets a person's specific dietary requirements. The English version more clearly indicates a special diet.",
+          "resolution": "No change, the source does not support this. The Russian term normally means a medical diet."
+        },
+        {
+          "text": "Step 6, en, medium: The instruction to store supplies above flood level explicitly covers only food. The FDA also instructs readers to protect their bottled water supply from flooding, and the Russian “запас” can cover both.",
+          "resolution": "Corrected. English step 6 puts only food above flood level, while Russian covers the whole supply with water."
+        },
+        {
+          "text": "Step 6, ru, medium: “Паводок” is narrower than “flood water” and may be understood as a rise in river water. Readers could miss the warning about bottled water exposed to flooding from other causes.",
+          "resolution": "No change, left out on purpose. The Russian flood word is understood here and step 6 starts with the flood risk."
+        },
+        {
+          "text": "Step 6, both, low: The storage instruction omits tightly closed plastic or metal containers for boxed food. A cool, dry location alone does not give the protection specified for these foods.",
+          "resolution": "No change, left out on purpose. Containers for boxed food are left out for length."
+        },
+        {
+          "text": "Step 7, en, 1 medium, 1 low: English step 7 says old food and can be read as a yearly date check.",
+          "resolution": "Corrected. English and Russian differ."
+        },
+        {
+          "text": "Step 7, both, low: The card tells readers to review household needs annually but omits the instruction to update the supplies as those needs change. A review alone may leave the household without newly required food or feeding supplies.",
+          "resolution": "No change, left out on purpose. Updating follows from the review."
+        },
+        {
+          "text": "Step 8, both, medium: The discard list does not explicitly warn against eating food that may have contacted flood water. Readers could rely on normal appearance, smell or texture while waiting to consult the other card.",
+          "resolution": "No change, the card already covers this. Step 8 sends to the flood food card."
+        },
+        {
+          "text": "Step 8, en, medium: “Use the card for it” does not identify the flood and power-cut food safety cards and could refer back to the botulism card. The Russian version names both relevant cards.",
+          "resolution": "Corrected. English does not name the two cards that Russian names."
+        },
+        {
+          "text": "Step 8, ru, low: The Russian instruction joins the two event-specific cards with “и,” which can direct readers to both cards after either event. The English instruction implies selecting the card for the event that occurred.",
+          "resolution": "No change, left out on purpose. The order of events and cards in Russian matches."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c70aeb9bcfc24f4b",
+      "findings": [
+        {
+          "text": "Step 6, ru, 1 medium, 1 low: Height above a flood in Russian",
+          "resolution": "Corrected. English and Russian differ: the step now says above the possible level and speaks of a flood."
+        },
+        {
+          "text": "Step 1, 2, 4, 5, 6, 8, both, 6 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "86b63b4ab00b73ff",
+      "findings": [
+        {
+          "text": "Step 8, both, medium: The card gives no time limit for discarding perishable food left at room temperature, including leftovers once supplies are in use. The FDA specifies two hours, or one hour if the outdoor temperature exceeds 90°F, and appearance or smell alone cannot establish safety.",
+          "resolution": "No change, the card already covers this. The card about food after a power cut has the time limits."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, both, 3 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "86b63b4ab00b73ff",
+      "findings": [
+        {
+          "text": "Step 1, 4, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "756c30733186551a",
+      "findings": [
+        {
+          "text": "Step 1: The three-day value is sourced from a bottled-water quotation, not a food recommendation. Supply evidence for the food minimum or remove the numerical minimum.",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
+        },
+        {
+          "text": "Step 4: The embedded quotations support 3 litres per person per day for at least 3 days as UK guidance, but the underlying passage is absent. Verify the figures and identify their regional context rather than presenting them as universal.",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
+        },
+        {
+          "text": "Step 5: Bottles are recommended without warning that unsafe cleaning water makes bottle feeding hazardous. Include disposable feeding cups and the cleaning restriction on this screen.",
+          "resolution": "Step 5 now includes disposable cups if bottles cannot be cleaned safely. See CDC Cup feeding."
+        },
+        {
+          "text": "Steps 6–8: The cited food-storage, flood-contamination and can-disposal passages are absent. Verify these rules, particularly the blanket rejection of all dented or rusty cans, before approval.",
+          "resolution": "The storage and can checks retain the FDA outage and flood source. A missing excerpt from the first check is not a change to the safety rule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "99ee9f8e7f4629ac",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: The three-day minimum and 3 litres per person per day are UK power-cut guidance. Presenting them without that context can understate other regional recommendations. Identify the UK basis and follow applicable local guidance.",
+          "resolution": "The UK Power cuts paragraph includes non-perishable food with the three-day water supply. The scope identifies the UK basis for 3 litres per person daily and defers to higher local targets."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3b470b8fb769e044",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "628d3c1384360945",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): Ready-to-feed formula is listed without specifying single-serving containers. Larger opened containers may require refrigeration during an outage. Specify single-serving cans or bottles as recommended by CDC.",
+          "resolution": "Step 5 specifies single servings."
+        },
+        {
+          "text": "Step 7 (EN/RU): Annual household review is insufficient for infant formula supplies. CDC recommends checking monthly that the supply meets the growing baby's current needs for several days. Add this exception to the annual review.",
+          "resolution": "Step 7 adds the monthly check of formula needs from the CDC checklist."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "97e81c7ef540f4a3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "97e81c7ef540f4a3",
+      "findings": [
+        {
+          "text": "Step 5: Disposable feeding cups are packed only \"if you cannot wash bottles safely\", which may be unknown when the kit is prepared. In EN and RU, say to pack cups in case safe washing becomes impossible.",
+          "resolution": "Step 5 packs cups before an outage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a34f46e077760712",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "a34f46e077760712",
+      "findings": []
+    },
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
@@ -177,53 +503,6 @@
         {
           "text": "Step 8, ru, low: The Russian instruction joins the two event-specific cards with “и,” which can direct readers to both cards after either event. The English instruction implies selecting the card for the event that occurred.",
           "resolution": "No change, left out on purpose. The order of events and cards in Russian matches."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "c70aeb9bcfc24f4b",
-      "findings": [
-        {
-          "text": "Step 6, ru, 1 medium, 1 low: Height above a flood in Russian",
-          "resolution": "Corrected. English and Russian differ: the step now says above the possible level and speaks of a flood."
-        },
-        {
-          "text": "Step 1, 2, 4, 5, 6, 8, both, 6 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
-          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
-        }
-      ]
-    },
-    {
-      "vendor": "OpenAI",
-      "model": "gpt-6.3-astra",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "86b63b4ab00b73ff",
-      "findings": [
-        {
-          "text": "Step 8, both, medium: The card gives no time limit for discarding perishable food left at room temperature, including leftovers once supplies are in use. The FDA specifies two hours, or one hour if the outdoor temperature exceeds 90°F, and appearance or smell alone cannot establish safety.",
-          "resolution": "No change, the card already covers this. The card about food after a power cut has the time limits."
-        },
-        {
-          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, both, 3 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
-          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
-        }
-      ]
-    },
-    {
-      "vendor": "Anthropic",
-      "model": "claude-sonnet-5-6",
-      "version": 1,
-      "date": "2026-12-28",
-      "content": "86b63b4ab00b73ff",
-      "findings": [
-        {
-          "text": "Step 1, 4, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
-          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     },
@@ -450,6 +729,68 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "f7f85a80c2c4114b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "f3f42a01529f910f",
+      "findings": [
+        {
+          "text": "Step 5 (EN/RU): Merely preferring ready-to-feed formula weakens the CDC Emergency Preparation Checklist instruction. State that powdered formula is not sterile and should be used during emergencies only when ready-to-feed formula is unavailable.",
+          "resolution": "Both languages now restrict powder to emergencies without ready-to-feed formula and explain that powder is not sterile."
+        },
+        {
+          "text": "Step 9 (EN/RU, including speech): Exclude opened or prepared infant formula from the extra-cooling exception. CDC Special Considerations for Emergencies requires discarding refrigerated formula after four hours without power, even if additional cooling maintained the temperature.",
+          "resolution": "Text and speech now exclude opened and prepared infant formula from the extra cooling exception at four hours."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "f3f42a01529f910f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "bef362501e6b08a8",
+      "findings": [
+        {
+          "text": "Step 9 (both languages and speech): CDC Special Considerations, line 149, requires discarding opened or prepared formula if the refrigerator exceeds 40°F, even before four hours. The card checks food temperature instead, potentially retaining unsafe formula.",
+          "resolution": "Both languages and speech now also require disposal as soon as the fridge exceeds the temperature limit."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "bef362501e6b08a8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "dfc1c47f83049e3e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "dfc1c47f83049e3e",
       "findings": []
     }
   ],

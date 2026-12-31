@@ -94,12 +94,24 @@ jobs:
       # The build does not need it. The download mostly waits for the network, so do both at the same time.
       - name: Build while the iOS 27.3 simulator downloads
         run: |
-          xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64 > "$RUNNER_TEMP/simulator.log" 2>&1 &
+          install_runtime() {
+            xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64
+          }
+          log="$RUNNER_TEMP/simulator.log"
+          install_runtime > "$log" 2>&1 &
           download=$!
           # The MLX package compiles Metal shaders. Xcode does not include their compiler.
           xcodebuild -downloadComponent MetalToolchain
           ./scripts/check-app.sh build
-          wait "$download" || { tail -20 "$RUNNER_TEMP/simulator.log"; exit 1; }
+          if ! wait "$download"; then
+            tail -20 "$log"
+            # CoreSimulator can lose the status of the disk image during registration.
+            grep -Fq 'Error Domain=DVTDownloadableErrorDomain Code=32 ' "$log" || exit 1
+            echo "::warning::CoreSimulator lost the image status. Try the installation once more."
+            install_runtime
+          fi
+          xcrun simctl list runtimes --json | jq -e '
+            any(.runtimes[]; .identifier == "com.apple.CoreSimulator.SimRuntime.iOS-27-3" and .isAvailable == true)'
       - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj
       # Linux skips this test. The tool uses files of the app, so a change of the app can break its build.
       - run: python3 -B -m unittest discover -s scripts/tests -p test_package_tool.py

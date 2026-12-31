@@ -188,7 +188,7 @@ final class AccessTests: XCTestCase {
         let urgent = app.buttons["public.urgent"].firstMatch
         XCTAssertTrue(urgent.appears(timeout: 12))
         urgent.tap()
-        open(app.buttons["guide.burns"], in: app)
+        app.openBurnsFromUrgent()
         let timer = app.buttons["guide.timer"]
         open(timer, in: app)
         XCTAssertTrue(app.buttons["Stop the timer"].appears(timeout: 4))
@@ -548,6 +548,52 @@ final class AccessTests: XCTestCase {
             reveal(app.descendants(matching: .any)["units.invalid"].firstMatch, in: app)
             app.terminate()
         }
+    }
+
+    func testLockedFridgeToolSurvivesRelaunch() {
+        // Each language after the first finds the entry of the previous launch.
+        for locale in ["en-001", "ru-GE", "ka-GE"] {
+            let app = openTools(locale, arguments: largeText)
+            open("tool.fridge", in: app)
+            XCTAssertTrue(app.descendants(matching: .any)["fridge.warning"].firstMatch.appears())
+            let start = app.buttons["fridge.start"]
+            let clear = app.buttons["fridge.clear"]
+            if locale == "en-001" {
+                // An earlier failed run can leave an entry.
+                if !start.exists { clearFridge(clear, in: app) }
+                attach(app, "Fridge-start-\(locale)")
+                reveal(start, in: app).tap()
+                reveal(app.buttons["fridge.door"].firstMatch, in: app).tap()
+                app.buttons["Stayed closed"].firstMatch.tap()
+            }
+            let fridge = app.descendants(matching: .any)["fridge.fridge"].firstMatch
+            reveal(fridge, in: app)
+            if locale == "en-001" { XCTAssertTrue(fridge.label.contains("Time left"), fridge.label) }
+            attach(app, "Fridge-\(locale)")
+            let freezer = app.descendants(matching: .any)["fridge.freezer"].firstMatch
+            reveal(freezer, in: app)
+            if locale == "en-001" { XCTAssertTrue(freezer.label.contains("The time left is not known"), freezer.label) }
+            attach(app, "Freezer-\(locale)")
+            if locale == "ka-GE" { clearFridge(clear, in: app) }
+            if locale == "ru-GE" {
+                for guide in ["fridge-without-power", "food-after-power-cut"] {
+                    open("guide.link.\(guide)", in: app)
+                    reveal(app.buttons["guide.tool.fridge"].firstMatch, in: app)
+                    attach(app, "Guide-\(guide)")
+                    app.navigationBars.buttons.element(boundBy: 0).tap()
+                }
+            }
+            app.terminate()
+        }
+    }
+
+    private func clearFridge(_ clear: XCUIElement, in app: XCUIApplication) {
+        reveal(clear, in: app).tap()
+        let confirm = app.buttons["fridge.clear.confirm"].firstMatch
+        XCTAssertTrue(confirm.appears())
+        confirm.tap()
+        XCTAssertTrue(clear.disappears())
+        for _ in 0 ..< 5 where !app.buttons["fridge.start"].isHittable { app.swipeDown() }
     }
 
     private func flip(_ toggle: XCUIElement, in app: XCUIApplication) {
@@ -981,17 +1027,33 @@ extension XCUIElement {
 }
 
 extension XCUIApplication {
+    /// The position of Burns changes when the catalog gets more urgent guides.
+    func openBurnsFromUrgent(file: StaticString = #filePath, line: UInt = #line) {
+        let field = searchFields.firstMatch
+        XCTAssertTrue(field.becomesHittable(timeout: 8), file: file, line: line)
+        field.tap()
+        XCTAssertTrue(keyboards.firstMatch.appears(), file: file, line: line)
+        field.typeText("burns\n")
+        let card = buttons["guide.burns"].firstMatch
+        XCTAssertTrue(card.becomesHittable(timeout: 8), file: file, line: line)
+        card.tap()
+        XCTAssertTrue(buttons["guide.next"].appears(), file: file, line: line)
+        XCTAssertTrue(card.disappears(), file: file, line: line)
+    }
+
     /// The second step of a guide with any number of steps.
     var secondStep: XCUIElement {
         navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH 'Step 2 of '")).firstMatch
     }
 
     /// Scrolls down until a tap can reach the element.
-    func reach(_ element: XCUIElement) -> Bool {
+    func reach(_ element: XCUIElement, shortDrags: Bool = false) -> Bool {
         _ = element.appears(timeout: 4)
         // The list of all guides is long.
         for swipes in 0 ... 40 {
-            if swipes > 0 { scrollDown() }
+            if swipes > 0 {
+                if shortDrags { dragUp() } else { scrollDown() }
+            }
             // The list still moves after XCTest reports that the app is idle.
             let end = Date(timeIntervalSinceNow: 5)
             var frame = CGRect.null

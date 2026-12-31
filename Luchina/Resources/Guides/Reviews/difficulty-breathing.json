@@ -1,0 +1,584 @@
+{
+  "content": "dc1da969a2d99064",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d5d3acaf522b3685",
+      "findings": [
+        {
+          "text": "Step 1: Call immediately for any child struggling to breathe or becoming limp or less responsive. NHS lists these independently of grunting or rib retractions.",
+          "resolution": "Added paediatric distress and reduced responsiveness."
+        },
+        {
+          "text": "Step 3: Add immediate CPR when normal breathing is uncertain and airway protection with continued monitoring when breathing is normal. RCUK requires both branches for unresponsive people.",
+          "resolution": "Added uncertain breathing and airway monitoring."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1f6cdf38780b741f",
+      "findings": [
+        {
+          "text": "Step 2: Do not delay adult choking manoeuvres for the emergency call; RCUK specifies back blows and abdominal thrusts before calling if obstruction persists.",
+          "resolution": "Moved the immediate choking action before the phone call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "810696fcdd1ab93b",
+      "findings": [
+        {
+          "text": "Step 2: Add immediate help with the person's own asthma reliever inhaler, as RCUK recommends for asthma with breathing difficulties.",
+          "resolution": "Added help with the person’s own asthma reliever."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6e661587f9ce8caa",
+      "findings": [
+        {
+          "text": "Step 2 assumes an emergency call is underway, but sudden throat swelling alone requires an immediate ambulance call under NHS Anaphylaxis.",
+          "resolution": "Added sudden throat swelling to immediate ambulance criteria."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "df3f08c038ca6b3f",
+      "findings": [
+        {
+          "text": "Step 1: Check responsiveness before cause-specific treatment to avoid delaying CPR, as RCUK requires immediate attention to responsiveness.",
+          "resolution": "Added initial response and breathing checks."
+        },
+        {
+          "text": "Step 1: Explicitly require an emergency call for suspected anaphylaxis even without throat swelling or other listed emergency signs, as NHS directs.",
+          "resolution": "Included a call for suspected anaphylaxis."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a2d0c36bb11b4bd7",
+      "findings": [
+        {
+          "text": "Step 1: Include sudden lip, mouth or tongue swelling and difficulty swallowing as immediate ambulance triggers, as specified by NHS anaphylaxis guidance.",
+          "resolution": "Expanded the emergency swelling and swallowing criteria."
+        },
+        {
+          "text": "Step 2: Add the NHS anaphylaxis warning against standing or walking even after improvement to prevent collapse.",
+          "resolution": "Added the no-standing precaution even after improvement."
+        },
+        {
+          "text": "Step 2: Include the NHS instruction to use a second available auto-injector if symptoms have not improved after five minutes.",
+          "resolution": "Included a second injector after the NHS interval for persistent symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "115a7f4d115cf8e9",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly call an ambulance for any severe breathing difficulty because the NHS lists gasping, choking and inability to speak as examples of this emergency.",
+          "resolution": "Included severe breathing difficulty as an independent emergency."
+        },
+        {
+          "text": "Step 1: Include blue, grey or very pale lips explicitly, especially in Russian, because the NHS emergency criterion is “your lips or skin are turning very pale, blue or grey”.",
+          "resolution": "Made the lip colour warning explicit."
+        },
+        {
+          "text": "Step 2: Add anaphylaxis positioning because RCUK advises lying down unless breathing difficulties require sitting with legs extended.",
+          "resolution": "Included lying down and the breathing exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a4ef65f7d2656509",
+      "findings": [
+        {
+          "text": "Step 1: Include throat tightness as an immediate ambulance trigger even without visible swelling or difficulty swallowing, as NHS Anaphylaxis specifies “your throat feels tight or you're struggling to swallow”.",
+          "resolution": "Added throat tightness as an independent emergency sign."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "202febc7b482f29b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "202febc7b482f29b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b909d6dcc2abc03b",
+      "findings": [
+        {
+          "text": "Step 1: Add very rapid breathing as an emergency trigger to prevent delayed ambulance calls, as NHS specifies “you're breathing very fast or struggling to breathe”.",
+          "resolution": "Added very fast breathing to the immediate call criteria."
+        },
+        {
+          "text": "Step 2: Specify the outer thigh and follow the injector instructions to prevent incorrect adrenaline administration, as RCUK specifies “via autoinjector into the outer thigh”.",
+          "resolution": "Specified the outside of the thigh and the device instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b909d6dcc2abc03b",
+      "findings": [
+        {
+          "text": "Step 3 (missing critical instruction, EN+RU): for an unresponsive person who is breathing normally, the card says only \"keep the airway open\", without how to do it or the recovery position, risking airway blockage or aspiration; RCUK First Aid 2025, Recovery position: \"Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position\" (not with agonal breathing or trauma).",
+          "resolution": "Specified the side position for a person with no response, normal breathing and no injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e937b9b6373271c9",
+      "findings": [
+        {
+          "text": "Step 1: Add sudden severe drowsiness or dizziness as ambulance triggers to avoid delayed anaphylaxis treatment; NHS lists “you suddenly become very confused, drowsy or dizzy”.",
+          "resolution": "Added sudden drowsiness or dizziness to the ambulance triggers."
+        },
+        {
+          "text": "Step 1: Specify five initial rescue breaths when a choking child becomes unconscious; RCUK says “Start CPR immediately with five rescue breaths as soon as the child becomes unconscious.”",
+          "resolution": "Added initial breaths and a separate link to continue CPR after the attempts."
+        },
+        {
+          "text": "Step 3: Explicitly restrict CPR for uncertain breathing to unresponsive people to prevent compressions on a conscious breathless person; RCUK requires unresponsiveness with abnormal breathing.",
+          "resolution": "Required no response as well as uncertain breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "e937b9b6373271c9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "02674ace3fe380d8",
+      "findings": [
+        {
+          "text": "Step 1: Specify five initial rescue breaths for all children and infants requiring CPR, since limiting this instruction to choking risks delayed ventilation (RCUK: “Give five initial rescue breaths”).",
+          "resolution": "Made the initial breaths apply to any child or infant who needs CPR."
+        },
+        {
+          "text": "Step 1: Include immediate choking actions when optional guides are unavailable, since an ineffective cough requires up to five back blows followed by chest thrusts in infants or abdominal thrusts in children and adults (RCUK choking guidelines).",
+          "resolution": "Added immediate choking care in the same guide with a shortcut."
+        },
+        {
+          "text": "Step 2: Identify sudden breathing difficulty after allergen exposure as suspected anaphylaxis to prevent delayed adrenaline use (RCUK: “A recent exposure to known food allergens or insect stings”).",
+          "resolution": "Added anaphylaxis recognition after exposure."
+        },
+        {
+          "text": "Step 3: Instruct rescuers to use an available AED promptly to avoid delayed defibrillation (RCUK: “As soon as an AED is available, attach it and follow the AED instructions”).",
+          "resolution": "Added prompt AED use to step 3."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "02674ace3fe380d8",
+      "findings": [
+        {
+          "text": "Step 1 (also step 3), EN and RU: five initial rescue breaths are given only for a choking child, so without the optional link a rescuer may start compressions first on any other unresponsive child not breathing normally; RCUK Paediatric BLS says for all children: \"Give five initial rescue breaths. Immediately proceed with chest compressions.\"",
+          "resolution": "Made the initial breaths apply to any child or infant who needs CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c2f4890e9543f94e",
+      "findings": [
+        {
+          "text": "Step 4: Calling first may delay lifesaving choking treatment for a lone adult rescuer; RCUK specifies calling if choking persists after five abdominal thrusts.",
+          "resolution": "Moved calling for the lone adult rescuer after the first unsuccessful series."
+        },
+        {
+          "text": "Step 4: Add safe infant positioning to prevent injury and ineffective blows; RCUK specifies face down on the forearm with the head supported below the chest, then face up for chest thrusts.",
+          "resolution": "Added an infant step with the forearm, head and hand positions."
+        },
+        {
+          "text": "Step 4: Specify abdominal thrust placement and direction to prevent injury; RCUK places the fist between the navel and breastbone and directs thrusts inwards and upwards.",
+          "resolution": "Added hand position and direction of thrust."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c2f4890e9543f94e",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU): \"Call emergency services\" comes before any choking treatment, so a lone rescuer may delay back blows for an adult who cannot breathe, and this conflicts with Step 1's \"start choking first aid at once\"; evidence: RCUK First Aid, Choking in an adult, \"If choking has not been relieved after five abdominal thrusts, call 999 and continue alternating\".",
+          "resolution": "A helper calls while care starts. The lone adult rescuer calls if the first series fails."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "769186a56e8ca6a9",
+      "findings": [
+        {
+          "text": "Step 2: For anaphylaxis, specify sitting up slowly and lying on the left side during pregnancy, as the NHS directs.",
+          "resolution": "Added gradual sitting and the left side for pregnancy."
+        },
+        {
+          "text": "Step 4: Do not treat loud breathing alone as relief in adults, because RCUK requires continuing until choking is relieved or the person becomes unresponsive.",
+          "resolution": "Restricted loud breathing or crying to children."
+        },
+        {
+          "text": "Step 4: If an adult collapses before anyone calls, explicitly require an emergency call alongside CPR, as RCUK says ‘start CPR and ensure 999 has been called’.",
+          "resolution": "Required the emergency call when starting CPR."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "769186a56e8ca6a9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "184d5027b69336b7",
+      "findings": [
+        {
+          "text": "Step 1: Check scene safety before approaching to prevent rescuer injury, as RCUK requires: “Is it safe to approach?”",
+          "resolution": "Added scene safety before the response check."
+        },
+        {
+          "text": "Step 1: Specify opening the child's airway and checking breathing for no longer than 10 seconds to avoid delayed CPR, as RCUK PBLS requires.",
+          "resolution": "Added airway opening and a time limit for the breathing check."
+        },
+        {
+          "text": "Step 3: Explicitly instruct rescuers to begin adult chest compressions immediately if the optional CPR guide is unavailable, as RCUK states: “Start chest compressions as soon as possible.”",
+          "resolution": "Specified immediate adult compressions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "184d5027b69336b7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "06e8b98110963f50",
+      "findings": [
+        {
+          "text": "Step 1: Add sudden inability to speak or cough, especially while eating, as a choking trigger to prevent delayed airway clearance (RCUK: “Suspect choking if a person is suddenly unable to speak or cough”).",
+          "resolution": "Added the sudden onset and eating clues."
+        },
+        {
+          "text": "Steps 4–5: Specify that infants are under one year old to prevent dangerous abdominal thrusts in infants (MedlinePlus: “infants less than 1 year old”).",
+          "resolution": "Added the age limit to both shortcuts and both instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "06e8b98110963f50",
+      "findings": [
+        {
+          "text": "Steps 4-5: \"infant\"/\"младенец\" is never defined as under 1 year, so a rescuer may choose step 4 and give abdominal thrusts to a baby; evidence: MedlinePlus \"Most experts do not recommend abdominal thrusts for infants less than 1 year old\".",
+          "resolution": "Added the age boundary to both shortcuts and actions."
+        },
+        {
+          "text": "Step 2 (French interface, if the 5-minute timer is shown): \"Elapsed time\" and \"Time is up\" are both \"Temps écoulé\", so a running timer may read as finished and prompt a second adrenaline injection too early; evidence: NHS \"If your symptoms have not improved after 5 minutes, use a 2nd adrenaline auto-injector\".",
+          "resolution": "This guide has no timer. The elapsed time input is only visible before starting a timer, never while one runs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "94fdac7d4213d321",
+      "findings": [
+        {
+          "text": "Step 1: Add sudden inability to cry aloud as a choking sign to prevent delayed infant treatment (RCUK: “unable to speak (children and adolescents) or cry aloud (infants or smaller children)”).",
+          "resolution": "Added inability to cry out to recognition for infants and younger children."
+        },
+        {
+          "text": "Step 3: The no-response shortcut bypasses airway opening and the breathing-check limit, risking delayed CPR (RCUK: “open the airway, assess breathing and look for signs of life for no longer than 10 s”).",
+          "resolution": "Added airway opening and the breathing check limit to the no-response step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "94fdac7d4213d321",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "64852165fa6bc295",
+      "findings": [
+        {
+          "text": "Step 4: Add removal of a clearly visible obstruction in a choking child to avoid leaving the airway blocked, as RCUK specifies “use a single sweep to remove a clearly visible obstruction.”",
+          "resolution": "Added removal in one sweep only for a clearly visible, easy to reach obstruction."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "64852165fa6bc295",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb9badc5f04f5a6e",
+      "findings": [
+        {
+          "text": "Step 4: State the pregnancy and obesity exception before instructing abdominal thrusts to prevent injury, as MedlinePlus specifies chest thrusts instead.",
+          "resolution": "Put the chest thrust exception before the abdominal thrust instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb9badc5f04f5a6e",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU): After the 5 initial breaths, a child or infant gets only \"start compressions\" and \"Do not repeat the initial breaths\", which a lay rescuer may read as no more breaths, risking unventilated CPR if the optional link is not installed; evidence, RCUK paediatric: \"Continue CPR. Use a compression-to-ventilation ratio of 15:2 if you are specifically trained in PBLS; otherwise, use a ratio of 30:2.\"",
+          "resolution": "Added the continued CPR sequence with breaths and separate guidance for rescuers trained in paediatric life support."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d466cd2014b2b632",
+      "findings": [
+        {
+          "text": "Step 1: Include a blue, grey or pale tongue as an immediate ambulance trigger, as NHS anaphylaxis guidance explicitly lists “skin, tongue or lips turn blue, grey or pale”.",
+          "resolution": "Included tongue and skin colour changes with changes in lip colour."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d466cd2014b2b632",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9b0363e4ad8f15bc",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9b0363e4ad8f15bc",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "670bdf29cbdf260f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "670bdf29cbdf260f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "739526f773235443",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "739526f773235443",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c205cee715a9170d",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 3 | contradiction | high | “For an adult start chest compressions immediately” / “У взрослого сразу начните нажатия на грудную клетку” includes an adult who developed severe breathing difficulty after drowning and then stopped responding. The linked cpr-adult step 4 instead says “first give 5 rescue breaths” / “сначала сделайте 5 искусственных вдохов”. RCUK First Aid, Drowning, says “immediately give five rescue breaths, then begin standard CPR.”",
+          "resolution": "No change. This is an earlier general sentence and not a part of this change. The button opens the adult CPR card, which now has the exception for drowning."
+        },
+        {
+          "text": "Step 3 | contradiction | high | “For an adult start chest compressions immediately” / “У взрослого сразу начните нажатия на грудную клетку” applies to every adult. The scope includes sudden or severe breathlessness regardless of cause. For an adult who deteriorates after drowning, the linked cpr-adult step 4 instead says “first give 5 rescue breaths in total” / “сначала сделайте всего 5 вдохов”. aid, Drowning: “If so, immediately give five rescue breaths, then begin standard CPR.”",
+          "resolution": "No change. This is an earlier general sentence and not a part of this change. The button opens the adult CPR card, which now has the exception for drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c205cee715a9170d",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "dc1da969a2d99064",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "dc1da969a2d99064",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

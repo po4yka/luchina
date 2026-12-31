@@ -1,0 +1,81 @@
+{
+  "content": "4214686bfb0c4cf0",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c6d4146f1ba64c5d",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly call the local fire service once outside. Telling firefighters about the pet assumes they have already been notified, and this guide has no emergency button.",
+          "resolution": "Step 1 follows USFA escape and call order. Step 2 explicitly excludes a fire before suggesting collection of pets or equipment."
+        },
+        {
+          "text": "Step 2: The general retrieval and kit instructions follow the fire warning on a separate screen. State that they must never delay escape or involve re-entering a burning building.",
+          "resolution": "Step 1 follows USFA escape and call order. Step 2 explicitly excludes a fire before suggesting collection of pets or equipment."
+        },
+        {
+          "text": "Step 4: The shelter advice omits the possible service-animal exception. Distinguish ordinary pets from service animals and check applicable local rules.",
+          "resolution": "Step 4 distinguishes the possible local exception for service animals in the CDC shelter guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "221a2e1556909e7d",
+      "findings": [
+        {
+          "text": "Step 1: Both languages put notifying firefighters before calling them and repeat the call instruction. Get outside, stay outside, call the fire service immediately, then report the pet’s possible location.",
+          "resolution": "Step 1 follows USFA escape and call order. Step 2 explicitly excludes a fire before suggesting collection of pets or equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb1cb71f1bbb50fd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "cb1cb71f1bbb50fd",
+      "findings": [
+        {
+          "text": "Step 1: Says to call the fire service, but animal guides have no regional emergency button. Show the human emergency button or number here.",
+          "resolution": "The first fire screen shows the regional call controls."
+        },
+        {
+          "text": "Step 2: \"Outside a fire\" / \"Если нет пожара\" appears to exclude wildfire evacuation, where pets should be taken if safe, and the EN wording is ambiguous. Limit the step 1 exception explicitly to a fire inside a building.",
+          "resolution": "The distinction now refers to fire in a building and other evacuations."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4214686bfb0c4cf0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "4214686bfb0c4cf0",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

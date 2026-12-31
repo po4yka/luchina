@@ -9,23 +9,23 @@
       "findings": [
         {
           "text": "Step 1, High, EN/RU: Include continuous or spurting bleeding and signs of shock as emergency indications and maintain firm pressure until bleeding stops or help takes over (American Red Cross Bleeding L110–121, L156–164).",
-          "resolution": null
+          "resolution": "Step 1 adds the Red Cross bleeding pattern, shock signs and pressure endpoints."
         },
         {
           "text": "Step 1, High, RU: The pressure instruction only describes bleeding around a fracture or embedded object and omits direct pressure for uncomplicated severe bleeding (American Red Cross Bleeding L131–145).",
-          "resolution": null
+          "resolution": "Both languages now use direct pressure on an uncomplicated wound and pressure around fractures or objects."
         },
         {
           "text": "Step 1, High, EN/RU: Explicitly prohibit removing embedded objects while controlling bleeding around them (American Red Cross Bleeding L171–176).",
-          "resolution": null
+          "resolution": "Step 1 explicitly leaves embedded objects in place per Red Cross."
         },
         {
           "text": "Step 1, Moderate, EN/RU: The supplied fingertip excerpt describes partial and complete amputations but does not establish their emergency referral criteria or preservation procedure (Gloucestershire Fingertip Injuries L137–145).",
-          "resolution": null
+          "resolution": "The fingertip source identifies the injury. RCUK Traumatic amputation supports urgent transfer and preservation only for the detached part. Step 1 links to that procedure after bleeding control."
         },
         {
           "text": "Step 3, Moderate, EN/RU: The excerpts do not establish displaced nails, any open wound or isolated bruising as independent urgent referral criteria (Gloucestershire Fingertip Injuries L141–145 and NHS Broken finger L28–33).",
-          "resolution": null
+          "resolution": "Step 3 uses the NHS combined symptom criteria. Isolated bruising, nail displacement and every open wound are no longer independent urgent indications."
         }
       ]
     },
@@ -36,8 +36,378 @@
       "date": "2026-12-29",
       "content": "56af3651c70e002f",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6ac1e3afcf85f14b",
+      "findings": [
+        {
+          "text": "Step 1 — High — The instruction to maintain pressure precedes the warning to avoid pressure on an embedded object, exposed bone or suspected fracture. Give these precautions before directing pressure. Source: NHS Cuts and grazes L23–25; St John Ambulance Broken bones and fractures L160.",
+          "resolution": "Step 1 distinguishes fractures and objects from direct pressure before telling the user to maintain pressure per Red Cross."
+        },
+        {
+          "text": "Step 1 — High — A clean dressing is presented as necessary for firm pressure without explaining that immediately available material or manual pressure can be used. Searching for supplies can delay bleeding control. Source: American Red Cross Bleeding L91; Resuscitation Council UK L183–185.",
+          "resolution": "Step 1 allows clean material per RCUK."
+        },
+        {
+          "text": "Step 1 — Critical — Persistent life-threatening bleeding is managed with pressure until help arrives, without directing users to escalate when pressure fails or explicitly use the linked severe-bleeding guide. Source: Resuscitation Council UK L183–192; American Red Cross Bleeding L130–133.",
+          "resolution": "Step 1 now links tourniquet guidance for life-threatening bleeding despite pressure."
+        },
+        {
+          "text": "Step 1 — High — Suspected open fractures receive generic emergency-care advice instead of an immediate ambulance call, including when bone is not visible. Source: St John Ambulance Broken bones and fractures L148–154.",
+          "resolution": "Step 1 calls an ambulance for open fractures per St John."
+        },
+        {
+          "text": "Step 1 — High — An embedded object, a very large or deep cut, or impaired movement associated with a cut is not independently identified as requiring immediate emergency care. Source: NHS Cuts and grazes L55–62.",
+          "resolution": "Step 1 treats embedded objects, large or deep cuts and trouble moving after a cut as NHS emergencies."
+        },
+        {
+          "text": "Step 1 — High — Omits the instruction not to drive oneself to emergency care. Source: NHS Broken finger or thumb L46–48; NHS Cuts and grazes L64–66.",
+          "resolution": "Step 1 explicitly prohibits driving to emergency care per NHS."
+        },
+        {
+          "text": "Step 1 — High — Shock recognition is narrowed to pale clammy skin or confusion, missing other emergency signs such as rapid breathing, a rapid weak heartbeat and reduced responsiveness. Source: American Red Cross Shock L105–119.",
+          "resolution": "Step 1 adds breathing and pulse signs of shock per Red Cross."
+        },
+        {
+          "text": "Step 1 — High — After identifying possible shock, the card omits monitoring breathing and responsiveness, maintaining body temperature and withholding food and drink while awaiting help. Source: American Red Cross Shock L128–137; American Red Cross Bleeding L134–140.",
+          "resolution": "Step 2 maintains warmth and monitors for arrest per Red Cross and RCUK."
+        },
+        {
+          "text": "Steps 1–2 — High — After bleeding stops, there is no instruction to secure the dressing, check circulation or watch for renewed bleeding and resume pressure if needed. Source: American Red Cross Bleeding L146–153; NHS Cuts and grazes L28–29.",
+          "resolution": "Step 2 covers the wound and checks circulation and rebleeding per Red Cross."
+        },
+        {
+          "text": "Steps 2–3 — Moderate — Minor open wounds are covered without instructions to clean them after bleeding stops. The generic reference to wound care provides no usable offline procedure or linked guide. Source: NHS Cuts and grazes L30–39; Gloucestershire Hospitals Fingertip Injuries L143–144.",
+          "resolution": "Step 2 includes offline cleaning and coverage of minor cuts per NHS."
+        },
+        {
+          "text": "Step 3 — High — Both languages require stiffness and difficulty moving together for urgent assessment. Either symptom alone qualifies. Source: NHS Broken finger or thumb L28–33.",
+          "resolution": "Step 3 uses the NHS alternatives of stiffness or difficulty moving."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6ac1e3afcf85f14b",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: moderate | Issue: The sequence is wrong for bleeding control. 'Keep pressure until bleeding stops' comes before any instruction to apply pressure, and the ambulance instruction is then repeated before 'Press firmly on the wound'. This delays the key action when the text is read aloud. In RU, 'Сохраняйте давление' without prior context can also be understood as maintaining blood pressure. | Source: American Red Cross Bleeding, 'Applying Direct Pressure to Control Bleeding' (place dressing, apply firm pressure, then hold until bleeding stops); RCUK First Aid Guidelines 2025, 'Control of life-threatening bleeding'.",
+          "resolution": "Step 1 distinguishes fractures and objects from direct pressure before telling the user to maintain pressure per Red Cross."
+        },
+        {
+          "text": "Step 1 | Severity: moderate | Issue: The step says to press around a stuck object and not pull it out, but does not list a stuck object as a reason for emergency care. With light bleeding, the user is left with the step 3 wound care advice. EN and RU are both affected. | Source: NHS Cuts and grazes, 'Call 999 or go to A&E if' (something stuck in the cut).",
+          "resolution": "Step 1 treats embedded objects, large or deep cuts and trouble moving after a cut as NHS emergencies."
+        },
+        {
+          "text": "Steps 1 and 3 | Severity: moderate | Issue: Trouble moving the finger when there is a cut is not listed as an emergency sign. Step 3 gives difficulty moving only as a reason for urgent care, without separating closed injuries from open wounds. The more cautious cited source sends a cut with trouble moving to emergency care. EN and RU are both affected. | Source: NHS Cuts and grazes, 'Call 999 or go to A&E if' (you lose feeling near the wound or have trouble moving it).",
+          "resolution": "Step 1 treats embedded objects, large or deep cuts and trouble moving after a cut as NHS emergencies."
+        },
+        {
+          "text": "Step 1 | Severity: low | Issue: The card sends people to emergency care, including for a numb, crooked or partly detached finger, but never says not to drive themselves. EN and RU are both affected. | Source: NHS Broken finger or thumb, 'Go to A&E if: Information' (do not drive to A&E; ask someone to drive you or call 999).",
+          "resolution": "Step 1 explicitly prohibits driving to emergency care per NHS."
+        },
+        {
+          "text": "Step 3 | Severity: moderate | Issue: 'For an open wound, follow wound care advice' cannot be acted on offline: the step gives no wound care instructions and no linked card. The card never says to rinse a minor wound once bleeding has stopped, and step 2 goes straight to covering it. EN and RU are both affected. | Source: NHS Cuts and grazes, 'How to clean and dress a cut or graze'; Gloucestershire Hospitals Fingertip Injuries, 'Treatment of Fingertip Injuries' (first wash out any open wounds).",
+          "resolution": "Step 2 includes offline cleaning and coverage of minor cuts per NHS."
+        },
+        {
+          "text": "Step 3 | Severity: low | Issue: The urgent care trigger is narrower than the source. The card says 'stiff and difficult to move' (RU 'скован и им трудно двигать'), but the source says 'stiff or difficult to move', so either sign alone is enough. | Source: NHS Broken finger or thumb, 'Urgent advice: Get help from NHS 111 if'.",
+          "resolution": "Step 3 uses the NHS alternatives of stiffness or difficulty moving."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "11d56725d23704b0",
+      "findings": [
+        {
+          "text": "Step 1, high: Both languages use the technical term open fracture without explaining that a wound over a suspected fracture qualifies even when bone is not visible. A layperson may miss the ambulance indication and apply pressure directly over the fracture. Sources: St John Ambulance, Broken bones and fractures L133, L148 and L154–160. NHS, Broken finger or thumb L42–43.",
+          "resolution": "Step 1 identifies a wound near a possible break without requiring visible bone and covers it per St John."
+        },
+        {
+          "text": "Step 1, high: The pressure instruction is unconditional and can be read as requiring firm pressure around a closed, nonbleeding fracture. Restrict pressure to controlling bleeding and explicitly avoid the suspected fracture site or protruding bone. Source: St John Ambulance, Broken bones and fractures L160.",
+          "resolution": "Step 1 applies pressure only when bleeding is present."
+        },
+        {
+          "text": "Steps 1–2, high: After severe bleeding stops, the card omits securing a pressure dressing and gives no action if bleeding restarts. Watching for renewed bleeding alone is insufficient. Sources: Resuscitation Council UK, First Aid Guidelines L184–187. American Red Cross, Life-Threatening External Bleeding L146–153.",
+          "resolution": "Step 2 secures the dressing, identifies circulation checks and gives a rebleeding response per Red Cross."
+        },
+        {
+          "text": "Steps 1–2, moderate: Both languages omit hand hygiene and available disposable gloves before handling blood or cleaning a wound. Include these precautions without delaying lifesaving pressure. Sources: NHS, Cuts and grazes L22–25 and L32–34. American Red Cross, Life-Threatening External Bleeding L104.",
+          "resolution": "Step 1 now includes clean hands and gloves per NHS."
+        },
+        {
+          "text": "Step 2, high: The shock instructions omit lying the person flat when breathing permits and withholding food and drink to reduce aspiration risk. Source: American Red Cross, Shock L131–135.",
+          "resolution": "Step 2 gives safe positioning and no intake for shock per Red Cross."
+        },
+        {
+          "text": "Step 2, moderate: The instruction to check circulation gives no usable method or response to impaired circulation after dressing. Explain how to check beyond the dressing and loosen an overly tight bandage. Sources: NHS, Cuts and grazes L29. American Red Cross, Life-Threatening External Bleeding L168–170.",
+          "resolution": "Step 2 secures the dressing, identifies circulation checks and gives a rebleeding response per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "11d56725d23704b0",
+      "findings": [
+        {
+          "text": "Step 1 | severity: medium | Issue: Translation difference. The English calls an ambulance for 'amputation', which includes a severed fingertip. The Russian says 'отрыве пальца' (finger torn off), and its emergency-care list covers only partial detachment of the tip. A Russian reader with a completely detached fingertip is only referred to the amputation card after bleeding control and is not told in this card to call or get emergency care. The Russian should explicitly include complete loss of the fingertip. | Source: Gloucestershire Hospitals Fingertip Injuries, partial or complete fingertip amputations (L138); RCUK First Aid Guidelines 2025, bleeding control and amputated part (L183, L203-209).",
+          "resolution": "Both languages now explicitly include a detached fingertip."
+        },
+        {
+          "text": "Step 2 | severity: medium | Issue: 'Check circulation' / 'Следите за кровообращением' does not tell a layperson what to check or what to do. The card gives no signs beyond the dressing (pale or blue, cold, numb, slow return of colour) and does not say to loosen a dressing that is too tight. | Source: NHS Cuts and grazes, circulation check every 10 minutes and loosen if colour does not return within 2 seconds (L29); American Red Cross Bleeding, 'How do I check for circulation?' (L170).",
+          "resolution": "Step 2 secures the dressing, identifies circulation checks and gives a rebleeding response per Red Cross."
+        },
+        {
+          "text": "Steps 1-2 | severity: low | Issue: Covering is described only for a minor cut. For the open fracture named in step 1, the user is told to press around the break but never to cover the wound with a sterile dressing or clean non-fluffy cloth and secure it without pressing on the bone. | Source: St John Ambulance Broken bones and fractures, step 1 (L160); NHS Broken finger, cover a cut with a clean dressing (L59).",
+          "resolution": "Step 1 identifies a wound near a possible break without requiring visible bone and covers it per St John."
+        },
+        {
+          "text": "Step 1 | severity: low | Issue: 'Open fracture' is not explained in plain words, so a layperson may not recognise that a cut with bone visible or poking out needs an ambulance and pressure around the bone, not on it. In English, 'around any break' is also ambiguous between broken bone and broken skin. The Russian 'вокруг перелома' is clear. | Source: NHS Broken finger, bone visible or poking out (L42-43); St John Ambulance, definition of open fracture and pressure around the wound (L148, L160).",
+          "resolution": "Step 1 identifies a wound near a possible break without requiring visible bone and covers it per St John."
+        },
+        {
+          "text": "Steps 1-2 | severity: low | Issue: The card lists shock signs and says to keep the person warm and monitor them, but omits the basic positioning step of having them lie flat. | Source: American Red Cross Shock, 'Giving First Aid Care' (L132).",
+          "resolution": "Step 2 gives safe positioning and no intake for shock per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f49b2abfca9f3872",
+      "findings": [
+        {
+          "text": "Step 2, high (EN/RU): The shock instructions omit airway protection for someone breathing normally but vomiting or becoming less alert. Lying flat can leave the airway vulnerable. Use the recovery position when airway protection requires it. Source: American Red Cross Shock L132–133.",
+          "resolution": "Step 2 explicitly protects a threatened airway while limiting trauma movement per RCUK."
+        },
+        {
+          "text": "Step 2, moderate (EN/RU): For recurrent bleeding after bandaging, the instruction to press over the first dressing omits removing the securing bandage and leaving only the original wound dressing before resuming direct pressure. Source: American Red Cross Bleeding L150–153.",
+          "resolution": "Step 2 now secures the dressing between checks and distinguishes the outer bandage from the first pad per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f49b2abfca9f3872",
+      "findings": [
+        {
+          "text": "Step 2 | Severity: low | Issue: Both languages say to check warmth, colour and feeling after securing the dressing, but the only response given is 'Report changes immediately' ('Сразу сообщите об изменениях'). The immediate corrective action, slightly loosening a bandage that is too tight, is missing from the whole card, so a constricting dressing could be left on an injured finger. | Source: NHS Cuts and grazes, What to do if the wound is bleeding a lot, L29 ('If the colour does not come back within 2 seconds, loosen the bandage slightly').",
+          "resolution": "Step 2 now secures the dressing between checks and distinguishes the outer bandage from the first pad per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "df9dc1ba7ac4be9d",
+      "findings": [
+        {
+          "text": "Step 2 — High (EN/RU): Reporting circulation changes alone leaves a potentially constricting bandage in place. Loosen the ordinary bandage slightly if it impairs circulation. NHS Cuts and grazes L29.",
+          "resolution": "Step 2 now describes slight loosening of an ordinary bandage per NHS. This never applies to a tourniquet."
+        },
+        {
+          "text": "Step 2 — Moderate (EN/RU): The renewed-bleeding instruction specifies pressure around fractures or objects but gives no pressure instruction for a simple wound after removing the outer bandage. Reapply direct manual pressure over the original dressing for a simple wound. Red Cross Bleeding L150–153.",
+          "resolution": "Step 2 now covers renewed pressure in a simple wound and around fractures and objects per Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "df9dc1ba7ac4be9d",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU) | Severity: moderate | Issue: The step says to check warmth, colour and feeling, secure the dressing and check again, but the only action given for a change is 'Report changes immediately' ('Сразу сообщите об изменениях'). No step says to loosen a dressing that is too tight, so a constricting bandage may stay on an injured finger. Add: loosen the ordinary bandage slightly if circulation worsens after it is applied. | Source: NHS Cuts and grazes, What to do if the wound is bleeding a lot, item 8, L29 ('If the colour does not come back within 2 seconds, loosen the bandage slightly').",
+          "resolution": "Step 2 now describes slight loosening of an ordinary bandage per NHS. This never applies to a tourniquet."
+        },
+        {
+          "text": "Step 2 (EN and RU) | Severity: low | Issue: 'Give nothing by mouth' ('Ничего не давайте через рот') is a separate, unconditional sentence, so it applies to every trapped finger or nail injury. The supporting passage concerns shock only, and the card's own finger source advises paracetamol while waiting to see a doctor. Limit the instruction to people with shock signs or reduced responsiveness. | Source: Red Cross Shock, Giving First Aid Care, L135 (shock care only); NHS Broken finger or thumb, While you're waiting to see a doctor, L60 ('take paracetamol to help ease the pain').",
+          "resolution": "No oral intake is now limited to shock or suspected fracture per Red Cross and St John."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "662387cbe82ba17a",
+      "findings": [
+        {
+          "text": "Step 1, high: Both languages recognise complete finger amputation but direct users to the amputation guide only for a detached fingertip. A completely severed finger also requires prompt retrieval, protected cooling and transport after bleeding control. Source: RCUK L203–209.",
+          "resolution": "The amputation link now covers the entire finger as well as the tip."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "662387cbe82ba17a",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU) | severity: low | issue: 'For ... possible fracture give nothing by mouth' is not supported for a finger injury by any passage of this card and conflicts with its own NHS source, which advises paracetamol while waiting to see a doctor. The Red Cross restriction covers shock only. The error is on the cautious side, but it wrongly rules out recommended pain relief for a common, usually minor injury. Limit the instruction to shock, or to cases where emergency surgery is likely, and do not exclude paracetamol for a simple suspected finger fracture. | source: NHS Broken finger or thumb L53-L60 (paracetamol at L60); Red Cross Shock L135 (no food or drink, shock only)",
+          "resolution": "Nothing by mouth now applies to shock per Red Cross. The NHS finger guidance does not require fasting for a simple break."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "64f0b597792174ab",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "64f0b597792174ab",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d5200a19b96c75ea",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The first instruction gives unconditional direct pressure until bleeding stops. The exception for a possible fracture or embedded object comes afterwards. A listener could already be pressing on exposed bone or a foreign object. NHS Cuts and grazes, What to do if the wound is bleeding a lot, requires checking for a stuck object before applying pressure. St John Ambulance, What to do, prohibits pressure over a suspected fracture. Replace the opening two sentences.",
+          "resolution": "Step 1 now gives the condition before the action: press on the wound only if nothing is stuck and no bone may be broken."
+        },
+        {
+          "text": "Step 1 | harm | high | The ambulance list omits heavy bleeding as an immediate trigger and uses 'does not stop', which can invite waiting to see whether pressure works. Red Cross, Emergency Steps, identifies dangerous blood volume, continuous flow or spurting as indications for immediate emergency treatment. The later tourniquet instruction does not tell the helper to call immediately. Replace the ambulance sentence and remove 'until the bleeding stops' from the opening sentence.",
+          "resolution": "Step 1 now names heavy bleeding as a reason to call at once and no longer tells the reader to wait for pressure to work."
+        },
+        {
+          "text": "Step 1 | language | medium | English 'confused' describes altered mental status. Russian «растерян» can simply mean frightened or unsure what to do. Red Cross Shock, Emergency Steps, lists confusion and altered responsiveness as emergency signs. Russian «липкий от пота» is also unnatural when describing a person.",
+          "resolution": "The Russian text of step 1 now says that the skin is pale and clammy or that consciousness is confused."
+        },
+        {
+          "text": "Step 2 | harm | high | The instruction to loosen the bandage follows a step that can lead to tourniquet use. It no longer explicitly limits loosening to an ordinary bandage. A helper could release a tourniquet because the finger is cold or numb, restarting life-threatening bleeding. RCUK, Control of life-threatening bleeding, explicitly prohibits releasing a tourniquet. Replace the circulation and loosening sentences.",
+          "resolution": "Step 2 now limits loosening to an ordinary bandage and says never to loosen a tourniquet."
+        },
+        {
+          "text": "Step 2 | error | medium | The rebleeding instruction says to retain the first pad but omits removing the outer bandage before renewed manual pressure. Red Cross, Applying Direct Pressure to Control Bleeding, explicitly says to remove the bandage and leave only the original dressing. The pressure exceptions from step 1 still apply. Replace the rebleeding sentence.",
+          "resolution": "Step 2 now says to take off the outer bandage, keep the first pad and press as in step 1."
+        },
+        {
+          "text": "Step 2 | wording | low | Russian «палец должен ... чувствовать прикосновение» assigns sensation to the finger and sounds unnatural. Red Cross, How do I check for circulation, asks the helper to assess temperature, colour and feeling.",
+          "resolution": "The Russian text of step 2 now asks the helper to check warmth, colour and feeling."
+        },
+        {
+          "text": "Step 3 | error | medium | Both languages change the NHS urgent-care combination 'painful, swollen and bruised' into separate triggers. NHS Broken finger or thumb, Urgent advice, lists that combination or stiffness or difficulty moving. The short version also loses general difficulty moving without a cut. Replace the urgent-care sentence.",
+          "resolution": "Step 3 now uses the NHS combination: painful, swollen and bruised, or stiff or difficult to move."
+        },
+        {
+          "text": "Step 3 | language | medium | English 'stiff' is broader than Russian «плохо сгибается». A person unable to straighten the finger could miss the urgent-care instruction. NHS Broken finger or thumb, Urgent advice, says 'stiff or difficult to move'.",
+          "resolution": "The Russian text of step 3 now says stiff or difficult to move."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d5200a19b96c75ea",
+      "findings": [
+        {
+          "text": "Step 3 | error | low | 'a painful, swollen, bruised or stiff finger' changes the condition to any one sign. NHS (broken finger): 'painful, swollen and bruised' or 'stiff or difficult to move'. This is on the safe side, but it sends each painful finger to urgent care.",
+          "resolution": "Step 3 now uses the NHS combination: painful, swollen and bruised, or stiff or difficult to move."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "51949fc247ac8b07",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | The ambulance instruction covers heavy bleeding but no longer covers continuous or spurting bleeding that the listener may not consider heavy. The American Red Cross, Life-Threatening External Bleeding, Emergency Steps, lists continuous or spurting blood as a separate emergency sign. NHS Cuts and grazes also requires emergency care if bleeding cannot be stopped. No later step gives that escalation. Delayed help could allow significant blood loss. To save words, shorten the opening condition to the equivalent of 'For a simple bleeding wound'.",
+          "resolution": "Step 1 now names heavy, spurting or continuous bleeding."
+        },
+        {
+          "text": "Step 1 | language | medium | English treats pallor and clammy skin as separate warning signs. Russian requires both together. The American Red Cross, Shock, Emergency Steps, lists pale, grey, cool or moist skin as alternatives. A Russian listener could delay calling when only one sign is present.",
+          "resolution": "The Russian text of step 1 now says pale or clammy skin."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "51949fc247ac8b07",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ac709df8a48b5c0c",
+      "findings": [
+        {
+          "text": "Step 1 | language | high | The Russian instruction 'Если давление не помогает' omits the English condition that bleeding is heavy. It could direct someone with a minor persistent fingertip bleed to the tourniquet guide. RCUK, Control of life-threatening bleeding, restricts tourniquets to life-threatening limb bleeding uncontrolled by pressure. Replace the final sentence and shorten 'Вызовите скорую, если кровь идёт сильно, струёй или не останавливается' to 'Вызовите скорую при сильном, пульсирующем или непрерывном кровотечении'.",
+          "resolution": "The Russian text of step 1 now says heavy bleeding."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ac709df8a48b5c0c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "aa3d820b47d21d23",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "aa3d820b47d21d23",
+      "findings": []
     }
   ],
-  "content": "56af3651c70e002f",
+  "content": "aa3d820b47d21d23",
   "decision": null
 }

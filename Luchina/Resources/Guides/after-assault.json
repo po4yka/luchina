@@ -1,14 +1,41 @@
 {
   "format": 1,
   "id": "after-assault",
-  "version": 1,
+  "version": 2,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
+    "aid": {
+      "title": "First Aid Guidelines",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "bmj": {
+      "title": "Was tun nach einer Körperverletzung?",
+      "publisher": "hilfe-info.de, German Federal Ministry of Justice",
+      "url": "https://www.hilfe-info.de/Webs/hilfeinfo/DE/Merkblaetter/17-merkblatt_koerperverletzung.html",
+      "region": "DE",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ifas": {
+      "title": "Information for Victims of Strangulation",
+      "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
+      "url": "https://professionals.lincolnshire.gov.uk/downloads/file/2905/non-fatal-strangulation-leaflet",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "polisen": {
       "title": "Misshandel",
       "publisher": "Polisen (Swedish Police Authority)",
@@ -18,12 +45,12 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "toronto": {
-      "title": "Street Robbery Safety",
-      "publisher": "Toronto Police Service",
-      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
-      "region": "CA",
-      "published": "2026-12-27",
+    "polisennara": {
+      "title": "Om jag anmäler våld i nära relation",
+      "publisher": "Polisen (Swedish Police Authority)",
+      "url": "https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/vald-i-nara-relationer/om-jag-anmaler-vald-i-nara-relation/",
+      "region": "SE",
+      "published": "2026-01-20",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -36,23 +63,23 @@
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "bmj": {
-      "title": "Was tun nach einer Körperverletzung?",
-      "publisher": "hilfe-info.de, German Federal Ministry of Justice",
-      "url": "https://www.hilfe-info.de/Webs/hilfeinfo/DE/Merkblaetter/17-merkblatt_koerperverletzung.html",
-      "region": "DE",
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "polisennara": {
-      "title": "Om jag anmäler våld i nära relation",
-      "publisher": "Polisen (Swedish Police Authority)",
-      "url": "https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/vald-i-nara-relationer/om-jag-anmaler-vald-i-nara-relation/",
-      "region": "SE",
-      "published": "2026-01-20",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
+    "cuts": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {},
@@ -71,8 +98,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number at once if the attack continues or can start again, if police are needed quickly, if children are there or if you or another person is badly injured. If you cannot call safely, first get away, with the children if there are any. Say where you are, which number you call from, what happened and if it continues, who is injured, if children are there, where the attacker is and if there are weapons. Stay in a safe place until help arrives.",
-        "ru": "Сразу звоните в экстренную службу, если нападение продолжается или может повториться, если полиция нужна быстро, если рядом дети или если у вас или у другого человека тяжёлая травма. Если звонить опасно, сначала уйдите, а если с вами дети, то вместе с ними. Скажите, где вы, с какого номера звоните, что случилось и продолжается ли это, кто пострадал, есть ли рядом дети, где нападавший и есть ли оружие. Оставайтесь в безопасном месте, пока не приедет помощь."
+        "en": "Get to safety. Call emergency services now if danger may continue or return, or for serious injury, a stuck object or uncontrolled bleeding. Leave an open chest wound uncovered. Press only where it bleeds. Press on either side of a stuck object. Do not remove it. For other heavy bleeding press firmly on the wound. Follow the dispatcher. Get urgent care after neck pressure even without marks.",
+        "ru": "Уйдите в безопасное место. Если угроза остаётся или может вернуться, при тяжёлой травме, застрявшем в ране предмете или непрекращающемся кровотечении сразу вызовите экстренную помощь. Открытую рану груди не закрывайте. Давите только на кровоточащий участок. Если в ране предмет, давите по обе стороны, не вынимайте его. При другом сильном кровотечении крепко прижмите рану. Слушайте диспетчера. После сдавления шеи срочно обратитесь к врачу даже без следов."
       },
       "support": [
         {
@@ -90,13 +117,103 @@
         {
           "source": "polisennara",
           "passage": "Exempel på frågor som du kan få av operatören"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "cuts",
+          "passage": "What to do if the wound is bleeding a lot"
+        },
+        {
+          "source": "aid",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "ifas",
+          "passage": "When to seek help?"
         }
-      ]
+      ],
+      "links": [
+        "severe-bleeding",
+        "under-attack",
+        "after-strangulation"
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Preserve evidence safely",
+            "ru": "Безопасно сохранить доказательства"
+          }
+        },
+        {
+          "step": 6,
+          "label": {
+            "en": "Report the attack",
+            "ru": "Сообщить о нападении"
+          }
+        },
+        {
+          "step": 7,
+          "label": {
+            "en": "Get support",
+            "ru": "Получить поддержку"
+          }
+        }
+      ],
+      "regional": {
+        "SE": {
+          "text": {
+            "en": "Get to safety. In Sweden, if someone close to you has assaulted or threatened you and children are present now, call emergency services now. Call emergency services now if danger may continue or return, or for serious injury, a stuck object or uncontrolled bleeding. Leave an open chest wound uncovered. Press only where it bleeds. Press on either side of a stuck object. Do not remove it. For other heavy bleeding press firmly on the wound. Follow the dispatcher. Get urgent care after neck pressure even without marks.",
+            "ru": "Уйдите в безопасное место. В Швеции, если близкий человек напал на вас или угрожал вам и сейчас рядом есть дети, сразу звоните в экстренную службу. Если угроза остаётся или может вернуться, при тяжёлой травме, застрявшем в ране предмете или непрекращающемся кровотечении сразу вызовите экстренную помощь. Открытую рану груди не закрывайте. Давите только на кровоточащий участок. Если в ране предмет, давите по обе стороны, не вынимайте его. При другом сильном кровотечении крепко прижмите рану. Слушайте диспетчера. После сдавления шеи срочно обратитесь к врачу даже без следов."
+          },
+          "support": [
+            {
+              "source": "polisen",
+              "passage": "Gör en polisanmälan"
+            },
+            {
+              "source": "toronto",
+              "passage": "If You Are a Victim"
+            },
+            {
+              "source": "polisennara",
+              "passage": "Vill du läsa mer om vad som händer när du ringer 112?"
+            },
+            {
+              "source": "polisennara",
+              "passage": "Exempel på frågor som du kan få av operatören"
+            },
+            {
+              "source": "aid",
+              "passage": "Control of life-threatening bleeding"
+            },
+            {
+              "source": "cuts",
+              "passage": "What to do if the wound is bleeding a lot"
+            },
+            {
+              "source": "aid",
+              "passage": "Open chest wounds"
+            },
+            {
+              "source": "ifas",
+              "passage": "When to seek help?"
+            },
+            {
+              "source": "polisennara",
+              "passage": "Om situationen är akut eller om barn finns närvarande"
+            }
+          ]
+        }
+      }
     },
     {
       "text": {
-        "en": "For severe bleeding, first use the card “Severe bleeding”. If someone squeezed your neck, use the card “Pressure on the neck”. Get medical help for your injuries, and let a doctor examine you, even if you see no injuries. Ask the doctor to record the injuries.",
-        "ru": "При сильном кровотечении сначала откройте карточку «Сильное кровотечение» и действуйте по ней. Если вам сдавили шею, откройте карточку «Сдавили шею» и действуйте по ней. Обратитесь за медицинской помощью. Пусть вас осмотрит врач, даже если травм не видно. Попросите врача записать травмы в медицинские документы."
+        "en": "Seek medical care even if injuries are not visible. Tell the clinician about any pressure on your neck or blow to the head. After pressure on the neck, seek urgent care even without marks. Ask for injuries to be recorded.",
+        "ru": "Обратитесь за медицинской помощью даже без видимых травм. Скажите врачу о сдавлении шеи или ударе по голове. После сдавления шеи помощь нужна срочно даже без следов. Попросите зафиксировать травмы."
       },
       "support": [
         {
@@ -110,7 +227,16 @@
         {
           "source": "polisennara",
           "passage": "Detta kan du själv göra (second list)"
+        },
+        {
+          "source": "ifas",
+          "passage": "When to seek help?"
         }
+      ],
+      "links": [
+        "after-strangulation",
+        "head-injury",
+        "after-sexual-assault"
       ]
     },
     {
@@ -143,8 +269,8 @@
     },
     {
       "text": {
-        "en": "When you are safe, write down what happened and when. Write down what you remember about each attacker: the name if you know it, height, weight, age, hair, tattoos, scars, clothes, the weapons and vehicles that they used, and the direction in which they left. If you can, ask witnesses for their names, addresses and telephone numbers and give them to the police. Keep messages, videos and diary notes about threats or violence, also from earlier times, where the attacker cannot find them.",
-        "ru": "Когда будете в безопасности, запишите, что случилось и когда. Запишите, что помните о каждом нападавшем: имя, если знаете, рост, вес, возраст, волосы, татуировки, шрамы, одежду, какое оружие и транспорт он использовал и в какую сторону скрылся. Если можете, спросите у свидетелей имена, адреса и телефоны и передайте их полиции. Храните сообщения, видео и записи в дневнике об угрозах или насилии, в том числе прежние, там, где нападавший их не найдёт."
+        "en": "If safe, note when and where it happened, what you remember about the attacker, weapons and vehicles, and how to reach witnesses. Store messages and notes somewhere the attacker cannot access.",
+        "ru": "Если безопасно, запишите время, место, приметы нападавшего, сведения об оружии и транспорте, контакты свидетелей. Храните сообщения и записи там, где их не найдёт нападавший."
       },
       "support": [
         {
@@ -171,8 +297,8 @@
     },
     {
       "text": {
-        "en": "Report the attack to the police as soon as you can. You do not have to finish the other steps first. If it is not urgent, go to a police station or use the usual police number, if there is one in your country. Tell them as much as you can about this attack, about earlier violence, about people whom you told about it, and if you are afraid of the attacker or someone puts pressure on you. You can ask if a person whom you trust can be with you. If you are in danger again, call the emergency number at once.",
-        "ru": "Как можно скорее заявите о нападении в полицию. Заканчивать другие шаги для этого не нужно. Если это не срочно, придите в отделение или звоните по обычному номеру полиции, если он есть в вашей стране. Расскажите как можно больше об этом нападении, о прежнем насилии и о том, кому вы о нём говорили. Если вы боитесь нападавшего или на вас давят, скажите и об этом. Можно спросить, разрешат ли быть с вами тому, кому вы доверяете. Если вы снова в опасности, сразу звоните в экстренную службу."
+        "en": "You can tell police without first collecting evidence. Mention earlier threats and any risk of another attack. Ask if someone you trust can accompany you. If danger returns, call emergency services immediately.",
+        "ru": "Для обращения в полицию не нужно сначала собирать доказательства. Расскажите о прошлых угрозах и риске повторного нападения. Уточните, может ли вас сопровождать близкий человек. Если опасность вернулась, сразу вызовите экстренные службы."
       },
       "support": [
         {
@@ -211,6 +337,9 @@
           "source": "proppk",
           "passage": "Hilfe und Unterstützung"
         }
+      ],
+      "links": [
+        "after-trauma"
       ]
     }
   ]

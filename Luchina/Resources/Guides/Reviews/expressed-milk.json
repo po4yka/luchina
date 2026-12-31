@@ -1,0 +1,152 @@
+{
+  "content": "e2738f9c8eddf417",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "daa84a9714ba9f53",
+      "findings": [
+        {
+          "text": "Step 1: Add hand hygiene before expressing or handling milk and ask for a clean area to wash pump parts.",
+          "resolution": "Step 2 distinguishes sanitizer for hands from safe pump cleaning. Use hand expression when cleaning is impossible."
+        },
+        {
+          "text": "Step 2: Frozen milk transport has no explicit cooling instruction because this screen covers freshly expressed milk only. Specify a cooler with frozen gel packs or ice for frozen milk.",
+          "resolution": "Step 3 puts fresh and frozen milk in an insulated cooler with ice packs and calls for another check in transit."
+        },
+        {
+          "text": "Step 3: Checking only on arrival can leave the complete thawing time unknown. Check after a few hours during travel when possible and track when thawing finishes.",
+          "resolution": "Step 3 puts fresh and frozen milk in an insulated cooler with ice packs and calls for another check in transit."
+        },
+        {
+          "text": "Step 3: The final unconditional prohibition on refreezing can contradict the ice-crystal exception on the same screen. Explicitly limit the prohibition to completely thawed milk.",
+          "resolution": "Step 4 allows refreezing only with visible ice crystals. The CDC clock starts at complete thawing."
+        },
+        {
+          "text": "Step 4: Outage precautions appear after three evacuation screens. Put keeping refrigerator and freezer doors closed at the start of the outage path.",
+          "resolution": "Steps 1 and 4 cover closed doors, refrigeration, ice crystals and discarding uncertain milk. Checked against CDC Special Considerations, Power outage."
+        },
+        {
+          "text": "Step 4: The supplied CDC excerpt does not contain the cited breast-milk outage section. Verify milk-specific discard guidance separately and do not apply general food-storage limits to breast milk.",
+          "resolution": "Steps 1 and 4 cover closed doors, refrigeration, ice crystals and discarding uncertain milk. Checked against CDC Special Considerations, Power outage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5a4fff2311ddf313",
+      "findings": [
+        {
+          "text": "Step 1 gives no practical way to assess refrigeration during an outage. Include the CDC guidance that an unopened refrigerator stays cold for about 4 hours and that the refrigerator or cooler should remain at or below 40°F (about 4°C).",
+          "resolution": "Steps 1 and 4 cover closed doors, refrigeration, ice crystals and discarding uncertain milk. Checked against CDC Special Considerations, Power outage."
+        },
+        {
+          "text": "Step 2 omits the CDC hand-hygiene fallback when soap and safe water are unavailable. Specify hand sanitizer containing at least 60% alcohol.",
+          "resolution": "Step 2 distinguishes sanitizer for hands from safe pump cleaning. Use hand expression when cleaning is impossible."
+        },
+        {
+          "text": "Step 2 does not explicitly rule out using a pump whose parts cannot be cleaned safely between uses. Direct caregivers to express by hand in that situation.",
+          "resolution": "Step 2 distinguishes sanitizer for hands from safe pump cleaning. Use hand expression when cleaning is impossible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3e4175ab86d8a0ec",
+      "findings": [
+        {
+          "text": "Step 2: Placing hand sanitizer immediately after pump-cleaning instructions risks suggesting it can replace washing pump parts. Keep sanitizer explicitly limited to hands and require soap and safe water for pump parts.",
+          "resolution": "Step 2 distinguishes sanitizer for hands from safe pump cleaning. Use hand expression when cleaning is impossible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6c02d2bd0d138821",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "6c02d2bd0d138821",
+      "findings": [
+        {
+          "text": "Step 1: It says to check for 40 °F (4 °C) or lower and that a closed fridge stays cold about 4 hours, but not what to do with the milk if either limit is exceeded. State the action, or say that these limits alone do not decide whether breast milk is safe.",
+          "resolution": "Step 1 distinguishes refrigerator limits from evidence of safe storage and requires disposal if uncertain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e29e5487a689a2e6",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e29e5487a689a2e6",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): After the 4-hour and 40 °F checks, the text says they cannot establish safety and to discard milk if safe storage cannot be confirmed. It gives no way to confirm it there, so a reader may discard usable milk before reaching step 4. CDC (Power outage considerations) says milk with ice crystals can be refrozen, and fully thawed but still cold milk can be refrigerated and used within the allowed time. Correction: put these criteria before the discard instruction, and limit discarding to milk that does not meet them or remains in doubt.",
+          "resolution": "Step 1 now gives the milk-specific checks for ice crystals, thawing and use before the discard instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "593d155002b32b6a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "593d155002b32b6a",
+      "findings": [
+        {
+          "text": "Step 1: it says an unopened fridge stays cold for about 4 hours and to check for 40 °F (4 °C) or lower, but gives no action for refrigerated, never-frozen milk when cold may be lost. The thawing advice covers frozen milk only, so warm milk may be left in the fridge. CDC 'Power outage considerations' says the fridge or cooler should be 40 °F or below and to use ice to keep expressed milk cold. Add in both languages: before the fridge warms above this limit, move the milk to a cooler with frozen ice packs.",
+          "resolution": "Step 1 now gives an action for milk in the refrigerator before it warms."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e2738f9c8eddf417",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "e2738f9c8eddf417",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

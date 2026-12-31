@@ -64,7 +64,10 @@
    "terms": "pobili obrażenia zgłoszenie policja"
   },
   "ru": {
-   "names": "избили побои"
+   "names": "избили побои",
+   "exact": [
+    "меня избили"
+   ]
   },
   "uk": {
    "names": "побили побої",
@@ -373,7 +376,12 @@
    "terms": "alergia wstrząs anafilaktyczny anafilaksja użądlenie pszczoła osa orzechy obrzęk gardło język adrenalina wysypka pokrzywka"
   },
   "ru": {
-   "names": "аллергия аллергический анафилаксия ужалила"
+   "names": "аллергия аллергический анафилаксия ужалила",
+   "exact": [
+    "ужалила пчела",
+    "пчела ужалила",
+    "укус пчелы"
+   ]
   },
   "uk": {
    "names": "алергія алергічний анафілаксія вжалила",
@@ -422,7 +430,10 @@
    "terms": "Biss gebissen Hundebiss Hund Katze Fledermaus Fuchs Ratte Tollwut Kratzer Tetanus Wunde Tier"
   },
   "en": {
-   "names": "bite"
+   "names": "bite",
+   "exact": [
+    "dog bit me"
+   ]
   },
   "es": {
    "names": "mordedura",
@@ -445,7 +456,11 @@
    "terms": "ugryzienie ugryzł pogryzienie pies kot nietoperz lis szczur wścieklizna zadrapanie tężec rana zwierzę"
   },
   "ru": {
-   "names": "укус укусила"
+   "names": "укус укусила",
+   "exact": [
+    "собака укусила меня",
+    "укусила собака"
+   ]
   },
   "uk": {
    "names": "укус вкусив",
@@ -459,7 +474,10 @@
   },
   "en": {
    "names": "shooting shooter gunman stabbing terrorist knife stabwound stabbed",
-   "terms": "stab stabbed"
+   "terms": "stab stabbed",
+   "exact": [
+    "shooting in the mall"
+   ]
   },
   "es": {
    "names": "tiroteo atentado terrorista apuñalamiento cuchillo",
@@ -478,12 +496,15 @@
    "terms": "სროლა ისვრიან იარაღი დანა ტერორისტი ტერაქტი გაქცევა დამალვა დაჭრილი"
   },
   "pl": {
-   "names": "strzelanina zamach terrorysta nożownik nóż nożem ranakłuta",
+   "names": "strzelanina zamach terrorysta nożownik nóż nożem kłuta",
    "terms": "strzelanina strzały broń nóż terrorysta zamach uciekać ukryć się kłuta dźgnięty"
   },
   "ru": {
    "names": "стрельба стреляют стрелок теракт террорист нож ножом",
-   "terms": "ножевое пырнули"
+   "terms": "ножевое пырнули",
+   "exact": [
+    "стреляют в торговом центре"
+   ]
   },
   "uk": {
    "names": "стрілянина стріляють теракт терорист ніж ножем",
@@ -568,7 +589,7 @@
    "terms": "Asthma Asthmaanfall Inhalator Atemnot Pfeifen keuchen Atmung Spray Salbutamol"
   },
   "en": {
-   "names": "asthma"
+   "names": "asthma inhaler"
   },
   "es": {
    "names": "asma asmática",
@@ -591,7 +612,7 @@
    "terms": "astma atak astmy inhalator duszność świszczący oddech oddychanie salbutamol"
   },
   "ru": {
-   "names": "астма"
+   "names": "астма астматический"
   },
   "uk": {
    "names": "астма астми",
@@ -639,7 +660,8 @@
    "names": "Lawinemitgerissen",
    "exact": [
     "Lawine reißt mich mit"
-   ]
+   ],
+   "terms": "von Lawine erfasst"
   },
   "en": {
    "names": "caughtinavalanche",
@@ -653,7 +675,8 @@
    "names": "arrastraavalancha",
    "exact": [
     "me arrastra una avalancha"
-   ]
+   ],
+   "terms": "atrapado en avalancha"
   },
   "fr": {
    "names": "emportéavalanche",
@@ -672,7 +695,8 @@
    "names": "ზვავიმიმათრევს",
    "exact": [
     "ზვავი მიმათრევს"
-   ]
+   ],
+   "terms": "ზვავში მოვყევი"
   },
   "pl": {
    "names": "porwałalawina",
@@ -687,13 +711,15 @@
     "попал в лавину",
     "я попал в лавину",
     "меня захватила лавина"
-   ]
+   ],
+   "terms": "попал в лавину несёт лавиной"
   },
   "uk": {
    "names": "неселавина",
    "exact": [
     "мене несе лавина"
-   ]
+   ],
+   "terms": "потрапив під лавину"
   }
  },
  "battery-fire": {
@@ -702,7 +728,7 @@
    "terms": "Lithium Akku Batterie brennt Akkubrand Rauch aufgebläht E-Bike E-Scooter Handy Laptop Ladegerät"
   },
   "en": {
-   "names": "battery lithium"
+   "names": "battery fire smoking burning lithium powerbank"
   },
   "es": {
    "names": "batería litio",
@@ -725,7 +751,7 @@
    "terms": "bateria litowa akumulator pożar pali dym spuchnięta rower elektryczny hulajnoga telefon laptop ładowarka"
   },
   "ru": {
-   "names": "аккумулятор литиевый батарея"
+   "names": "аккумулятор литиевый батарея дымит горит пауэрбанк"
   },
   "uk": {
    "names": "акумулятор літієвий батарея",
@@ -1032,7 +1058,18 @@
    "names": "ожог"
   },
   "uk": {
-   "names": "опік",
+   "names": "опік опіки",
+   "exact": [
+    "опік",
+    "опіки",
+    "термічний опік",
+    "опік окропом",
+    "опік парою",
+    "опік кип'ятком",
+    "опіки окропом",
+    "обпікся окропом",
+    "обпеклася окропом"
+   ],
    "terms": "опік обпікся окріп пара шкіра пухир охолодити кислота луг хімічний"
   }
  },
@@ -1182,6 +1219,13 @@
   },
   "fr": {
    "names": "feu de camp",
+   "exact": [
+    "feu de camp",
+    "un feu de camp",
+    "faire un feu de camp",
+    "comment faire un feu de camp",
+    "sécurité feu de camp"
+   ],
    "terms": "feu de camp allumer bois allumettes foyer"
   },
   "it": {
@@ -1321,7 +1365,7 @@
    "names": "car in flood flooded road water"
   },
   "es": {
-   "names": "coche inundación carretera inundada en el agua",
+   "names": "coche inundación inundada",
    "terms": "coche inundación carretera inundada ventanilla atrapado"
   },
   "fr": {
@@ -1413,7 +1457,10 @@
   },
   "es": {
    "names": "monóxido carbono",
-   "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases"
+   "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases",
+   "exact": [
+    "monoxido de carvono"
+   ]
   },
   "fr": {
    "names": "monoxyde carbone",
@@ -1432,7 +1479,11 @@
    "terms": "tlenek węgla czad zaczadzenie zatrucie czujnik ból głowy piec kocioł agregat spaliny"
   },
   "ru": {
-   "names": "угарный угорел"
+   "names": "угарный угорел",
+   "exact": [
+    "угарный газ",
+    "ugarny gaz"
+   ]
   },
   "uk": {
    "names": "чадний чадом",
@@ -1642,6 +1693,12 @@
   },
   "uk": {
    "terms": "дитина немовля малюк пронос діарея блювання зневоднення підгузок регідратація"
+  },
+  "ru": {
+   "names": "рвёт тошнит вырвало малыша"
+  },
+  "en": {
+   "names": "child vomiting throwing up"
   }
  },
  "child-fever": {
@@ -1687,7 +1744,10 @@
   },
   "en": {
    "names": "choking choke",
-   "terms": "not breathing no pulse"
+   "terms": "not breathing no pulse",
+   "exact": [
+    "my friend is choking"
+   ]
   },
   "es": {
    "names": "atragantamiento atragantado",
@@ -1794,38 +1854,38 @@
  },
  "cold-water": {
   "de": {
-   "names": "kaltes Wasser über Bord",
-   "terms": "kaltes Wasser Kälteschock über Bord schwimmen treiben Boot gekentert"
+   "names": "kaltes Wasser Kälteschock",
+   "terms": "kaltes Wasser Kälteschock über Bord schwimmen treiben"
   },
   "en": {
-   "names": "cold water shock overboard capsized"
+   "names": "cold water shock freezing"
   },
   "es": {
    "names": "agua fría",
-   "terms": "agua fría choque térmico por la borda flotar barco volcó"
+   "terms": "agua fría choque térmico por la borda flotar"
   },
   "fr": {
    "names": "eau froide",
-   "terms": "tombé dans l’eau froide choc thermique par-dessus bord flotter bateau chaviré"
+   "terms": "tombé dans l’eau froide choc thermique par-dessus bord flotter"
   },
   "it": {
    "names": "acqua fredda",
-   "terms": "acqua fredda shock termico fuori bordo galleggiare barca rovesciata"
+   "terms": "acqua fredda shock termico fuori bordo galleggiare"
   },
   "ka": {
    "names": "ცივ წყალში ჩავარდნა",
-   "terms": "ცივი წყალი ნავი გადაბრუნდა ტივტივი"
+   "terms": "ცივი წყალი ტივტივი"
   },
   "pl": {
    "names": "wpadłem do zimnej wody",
-   "terms": "zimna woda szok termiczny za burtą łódź wywróciła"
+   "terms": "zimna woda szok termiczny za burtą"
   },
   "ru": {
-   "names": "холодная вода за бортом лодка перевернулась"
+   "names": "холодная вода холодовой шок"
   },
   "uk": {
    "names": "холодна вода за бортом",
-   "terms": "холодна вода впав за борт човен перекинувся триматися на воді"
+   "terms": "холодна вода впав за борт триматися на воді"
   }
  },
  "contact-plan": {
@@ -1912,7 +1972,7 @@
    "terms": "Küchenbrand Küche brennt Fettbrand Öl Fett Pfanne Herd Fritteuse Toaster Mikrowelle"
   },
   "en": {
-   "names": "kitchen cooking pan fire"
+   "names": "kitchen pan skillet grease oil fire frying saucepan"
   },
   "es": {
    "names": "cocina aceite sartén incendio",
@@ -1935,7 +1995,7 @@
    "terms": "pożar w kuchni olej tłuszcz patelnia kuchenka frytownica toster mikrofalówka"
   },
   "ru": {
-   "names": "кухня масло сковорода пожар"
+   "names": "кухня масло сковорода сковородка кастрюля пожар загорелась"
   },
   "uk": {
    "names": "кухня олія сковорода пожежа",
@@ -1945,7 +2005,10 @@
  "cpr-adult": {
   "de": {
    "names": "Wiederbelebung Reanimation",
-   "terms": "atmet nicht kein Puls Wiederbelebung Reanimation HLW bewusstlos Herzstillstand Herzmassage Herzdruckmassage Defibrillator AED Beatmung zusammengebrochen leblos Herz steht still Bewusstsein ohnmächtig"
+   "terms": "atmet nicht kein Puls Wiederbelebung Reanimation HLW bewusstlos Herzstillstand Herzmassage Herzdruckmassage Defibrillator AED Beatmung zusammengebrochen leblos Herz steht still Bewusstsein ohnmächtig",
+   "exact": [
+    "mein Vater atmet nicht"
+   ]
   },
   "en": {
    "names": "cpr resuscitation",
@@ -2625,7 +2688,11 @@
    "names": "alarmowy telefon pomoc pomocy ratunku SOS ratownicy pogotowie karetka lekarz policja straż pożarna pożar ogień pali dym wybuch wypadek uraz ranny rana krwotok krwawienie krwawi krew nieprzytomny omdlenie zemdlał oddycha dusi dławi krztusi zadławienie zakrztuszenie resuscytacja RKO zatrzymanie krążenia serca zawał ból klatce piersiowej udar paraliż drgawki napad padaczka anafilaksja wstrząs anafilaktyczny alergia astma zatrucie trucizna przedawkowanie tlenek węgla czad zaczadzenie gaz ulatnia wyciek porażenie prądem oparzenie poparzenie hipoglikemia niedocukrzenie wstrząśnienie majaczenie tonie utonął napaść uwięziony trzęsienie powódź"
   },
   "ru": {
-   "names": "экстренный вызов звонок помощь помогите спасите спасатели скорая врач полиция пожар пожарные горит дым взрыв авария дтп травма ранен ранение кровотечение кровь сознание обморок упал дышит дыхание задыхается подавился поперхнулся слр реанимация остановка сердца инфаркт приступ боль в груди инсульт паралич судороги припадок эпилепсия анафилаксия аллергический шок аллергия астма отравление отравился яд передозировка проглотил угарный газ утечка запах газа ток ударило ожог обжёгся гипогликемия сотрясение спутанность бред тонет утонул нападение заблокированы землетрясение наводнение"
+   "names": "экстренный вызов звонок помощь помогите спасите спасатели скорая врач полиция пожар пожарные горит дым взрыв авария дтп травма ранен ранение кровотечение кровь сознание обморок упал дышит дыхание задыхается подавился поперхнулся слр реанимация остановка сердца инфаркт приступ боль в груди инсульт паралич судороги припадок эпилепсия анафилаксия аллергический шок аллергия астма отравление отравился яд передозировка проглотил угарный газ утечка запах газа ток ударило ожог обжёгся гипогликемия сотрясение спутанность бред тонет утонул нападение заблокированы землетрясение наводнение",
+   "exact": [
+    "мужу плохо",
+    "жене плохо"
+   ]
   },
   "uk": {
    "names": "екстрений виклик дзвінок допомога допоможіть рятуйте рятувальники швидка лікар поліція пожежа пожежники горить дим вибух аварія ДТП травма поранення поранений кровотеча кров непритомний непритомність знепритомнів дихає дихання задихається вдавився подавився похлинувся СЛР реанімація зупинка серця інфаркт напад біль у грудях інсульт параліч судоми епілепсія анафілаксія алергічний шок алергія астма отруєння отруївся отрута передозування чадний газ витік запах газу струмом вдарило опік обпікся гіпоглікемія струс сплутаність марення тоне втопився заблоковані землетрус повінь"
@@ -3138,7 +3205,10 @@
   },
   "en": {
    "names": "through ice",
-   "terms": "fell"
+   "terms": "fell",
+   "exact": [
+    "fell through ice"
+   ]
   },
   "es": {
    "names": "se rompió el hielo",
@@ -3161,7 +3231,10 @@
    "terms": "lód załamał wpadł zamarznięte jezioro przerębel"
   },
   "ru": {
-   "names": "провалился под лёд"
+   "names": "провалился под лёд",
+   "exact": [
+    "провалился под лед"
+   ]
   },
   "uk": {
    "names": "провалився під лід",
@@ -3173,7 +3246,15 @@
    "names": "Fähre Schiff sinkt"
   },
   "en": {
-   "names": "ferry ship sinking evacuation"
+   "names": "ferry ship sinking evacuation",
+   "exact": [
+    "ferry evacuation alarm",
+    "ferry sinking",
+    "the ferry is sinking",
+    "the ferry is on fire",
+    "fire on the ferry",
+    "abandon ship"
+   ]
   },
   "es": {
    "names": "ferri barco se hunde"
@@ -3191,7 +3272,15 @@
    "names": "prom statek tonie"
   },
   "ru": {
-   "names": "тонет судно паром корабль"
+   "names": "тонет судно паром корабль",
+   "exact": [
+    "тревога на пароме",
+    "на пароме объявили тревогу куда идти",
+    "жилеты для детей на пароме",
+    "паром тонет",
+    "тонет паром",
+    "пожар на пароме"
+   ]
   },
   "uk": {
    "names": "пором судно тоне"
@@ -4106,10 +4195,10 @@
    "terms": "uraz głowy głowa wstrząśnienie mózgu szyja kręgosłup upadek uderzenie guz czaszka"
   },
   "ru": {
-   "names": "голова сотрясение шея удар"
+   "names": "голова сотрясение шея удар ударпоголове ударилголову ударилпоголове"
   },
   "uk": {
-   "names": "струс голова голови",
+   "names": "струс голова голови ударпоголові",
    "terms": "травма голови голова струс мозку шия хребет впав вдарився гуля череп"
   }
  },
@@ -4434,7 +4523,8 @@
    "terms": "Feuer Brand Hausbrand brennt Rauch Haus Wohnung Rauchmelder fliehen Flammen"
   },
   "en": {
-   "names": "fire"
+   "names": "fire",
+   "terms": "home house"
   },
   "es": {
    "names": "incendio fuego",
@@ -4457,7 +4547,8 @@
    "terms": "pożar ogień pali się dym dom mieszkanie czujnik ewakuacja płomienie"
   },
   "ru": {
-   "names": "пожар"
+   "names": "пожар горит",
+   "terms": "дома квартира дом"
   },
   "uk": {
    "names": "пожежа пожар вогонь",
@@ -4766,6 +4857,12 @@
   },
   "uk": {
    "terms": "немовля годування суміш молоко пляшечка грудне вигодовування вода"
+  },
+  "ru": {
+   "names": "развести смесь приготовить детскую смесь"
+  },
+  "en": {
+   "names": "mix prepare baby formula"
   }
  },
  "intimate-image-threats": {
@@ -5317,25 +5414,75 @@
  },
  "meeting-point": {
   "de": {
-   "terms": "Treffpunkt Familie Verbindung kein Internet"
+   "terms": "Treffpunkt Familie Verbindung kein Internet",
+   "exact": [
+    "Treffpunkt der Familie",
+    "Wo ist unser Treffpunkt"
+   ]
+  },
+  "en": {
+   "exact": [
+    "family meeting point",
+    "our meeting point",
+    "where is our meeting point",
+    "where is the family meeting point",
+    "where should we meet without phone service",
+    "where do we meet if there is no connection",
+    "where can we meet without a signal"
+   ]
   },
   "es": {
-   "terms": "punto de encuentro familia contacto sin internet"
+   "terms": "punto de encuentro familia contacto sin internet",
+   "exact": [
+    "punto de encuentro familiar",
+    "dónde está nuestro punto de encuentro"
+   ]
   },
   "fr": {
-   "terms": "point de rencontre famille contact pas d'internet"
+   "terms": "point de rencontre famille contact pas d'internet",
+   "exact": [
+    "point de rendez-vous familial",
+    "où est notre point de rendez-vous"
+   ]
   },
   "it": {
-   "terms": "punto d'incontro famiglia contatto senza internet"
+   "terms": "punto d'incontro famiglia contatto senza internet",
+   "exact": [
+    "punto di incontro della famiglia",
+    "dove si trova il nostro punto di incontro"
+   ]
   },
   "ka": {
-   "terms": "შეხვედრის ადგილი ოჯახი კავშირი ინტერნეტი"
+   "terms": "შეხვედრის ადგილი ოჯახი კავშირი ინტერნეტი",
+   "exact": [
+    "ოჯახის შეხვედრის ადგილი",
+    "სად არის ჩვენი შეხვედრის ადგილი"
+   ]
   },
   "pl": {
-   "terms": "punkt spotkania rodzina kontakt brak internetu"
+   "terms": "punkt spotkania rodzina kontakt brak internetu",
+   "exact": [
+    "miejsce spotkania rodziny",
+    "gdzie jest nasze miejsce spotkania"
+   ]
+  },
+  "ru": {
+   "exact": [
+    "место встречи семьи",
+    "наше место встречи",
+    "где наше место встречи",
+    "где семейное место встречи",
+    "где встретиться без связи",
+    "где встретиться если нет связи",
+    "где встречаемся без связи"
+   ]
   },
   "uk": {
-   "terms": "місце зустрічі родина зв'язок немає інтернету"
+   "terms": "місце зустрічі родина зв'язок немає інтернету",
+   "exact": [
+    "місце зустрічі родини",
+    "де наше місце зустрічі"
+   ]
   }
  },
  "menstrual-hygiene": {
@@ -5477,15 +5624,15 @@
    "names": "missing child lost child"
   },
   "es": {
-   "names": "niño desaparecido niño perdido",
+   "names": "niño desaparecido perdido niñodesaparecido",
    "terms": "niño desaparecido perdido fugado"
   },
   "fr": {
-   "names": "enfant disparu enfant perdu",
+   "names": "enfant disparu perdu enfantdisparu",
    "terms": "enfant disparu perdu fugue"
   },
   "it": {
-   "names": "bambino scomparso bambino smarrito",
+   "names": "bambino scomparso smarrito bambinoscomparso",
    "terms": "bambino scomparso smarrito fuga"
   },
   "ka": {
@@ -5729,10 +5876,10 @@
    "terms": "upadek starsza osoba senior babcia dziadek wstać biodro podłoga"
   },
   "ru": {
-   "names": "упал упала встать лестницы лестница лестнице"
+   "names": "упал упала встать лестницы лестница лестнице неможетвстать невстаёт"
   },
   "uk": {
-   "names": "впав впала встати сходів сходи",
+   "names": "впав впала встати сходів сходи неможевстати",
    "terms": "впав впала падіння літня людина бабуся дідусь встати стегно підлога"
   }
  },
@@ -5778,7 +5925,10 @@
    "terms": "ertrinkt ertrinken Wasser Rettungsring See Fluss Seil"
   },
   "en": {
-   "names": "drowning drown"
+   "names": "drowning drown",
+   "exact": [
+    "fell in the river drowning"
+   ]
   },
   "es": {
    "names": "se ahoga en el agua ahogamiento",
@@ -5801,7 +5951,10 @@
    "terms": "tonie topi woda koło ratunkowe rzeka jezioro morze lina"
   },
   "ru": {
-   "names": "тонет тонущий"
+   "names": "тонет тонущий",
+   "exact": [
+    "человек тонет"
+   ]
   },
   "uk": {
    "names": "тоне потопає",
@@ -6229,7 +6382,7 @@
    "terms": "drank ate drunk cleaner medicine tablets chemicals"
   },
   "es": {
-   "names": "envenenamiento intoxicación veneno",
+   "names": "envenenamiento intoxicación veneno sobredosis",
    "terms": "envenenamiento intoxicación veneno tragado sobredosis pastillas lejía setas planta pila botón alcohol bebió comió tragó detergente medicamentos limpiador"
   },
   "fr": {
@@ -6241,11 +6394,12 @@
    "terms": "avvelenamento veleno intossicazione ingerito overdose pillole candeggina funghi pianta batteria a bottone alcol bevuto mangiato inghiottito detersivo farmaci medicine pila ingoiato ingoiata"
   },
   "ka": {
-   "exact": [
-    "წამლებით მოწამვლა"
-   ],
    "names": "მოწამვლა მოიწამლა შხამი",
-   "terms": "მოწამვლა შხამი საწამლავი გადაყლაპა დოზის გადაჭარბება აბები მათეთრებელი სოკო მცენარე ელემენტი ალკოჰოლი დალია შეჭამა წამალი ქლორი სარეცხი"
+   "terms": "მოწამვლა შხამი საწამლავი გადაყლაპა დოზის გადაჭარბება აბები მათეთრებელი სოკო მცენარე ელემენტი ალკოჰოლი დალია შეჭამა წამალი ქლორი სარეცხი",
+   "exact": [
+    "წამლებით მოწამვლა",
+    "წამლით მოწამვლა"
+   ]
   },
   "pl": {
    "names": "zatrucie trucizna przedawkowanie",
@@ -6256,7 +6410,7 @@
    "terms": "напился съел проглотила выпила лекарства средство"
   },
   "uk": {
-   "names": "отруєння отруївся отрута",
+   "names": "отруєння отруївся отрута передозування",
    "terms": "отруєння отрута проковтнув випив передозування таблетки відбілювач гриби рослина батарейка алкоголь випила проковтнула з'їв ліки хлорка засіб"
   }
  },
@@ -6541,7 +6695,10 @@
   },
   "es": {
    "names": "resaca",
-   "terms": "resaca arrastra mar adentro mar playa"
+   "terms": "resaca arrastra mar adentro mar playa",
+   "exact": [
+    "corriente de resaca"
+   ]
   },
   "fr": {
    "names": "courant d’arrachement baïne",
@@ -6560,7 +6717,10 @@
    "terms": "prąd wsteczny rozrywający morze plaża znosi"
   },
   "ru": {
-   "names": "отбойное течение уносит в море"
+   "names": "отбойное течение уносит в море",
+   "exact": [
+    "уносит в море течение"
+   ]
   },
   "uk": {
    "names": "відбійна течія",
@@ -6765,7 +6925,8 @@
    "names": "skały",
    "exact": [
     "spadające skały"
-   ]
+   ],
+   "terms": "spadające kamienie"
   },
   "ru": {
    "names": "камнепад камни",
@@ -6959,7 +7120,10 @@
   },
   "ka": {
    "names": "კრუნჩხვა გულყრა ეპილეფსია",
-   "terms": "კრუნჩხვა კრუნჩხვები გულყრა ეპილეფსია შეტევა კანკალებს ქაფი"
+   "terms": "კრუნჩხვა კრუნჩხვები გულყრა ეპილეფსია შეტევა კანკალებს ქაფი",
+   "exact": [
+    "კრუნჩხვა"
+   ]
   },
   "pl": {
    "names": "drgawki padaczka epilepsja",
@@ -6971,7 +7135,10 @@
   },
   "uk": {
    "names": "судоми епілепсія",
-   "terms": "судоми напад епілепсія епілептичний трясе конвульсії смикається піна"
+   "terms": "судоми напад епілепсія епілептичний трясе конвульсії смикається піна",
+   "exact": [
+    "судоми"
+   ]
   }
  },
  "self-defence-law": {
@@ -7057,7 +7224,8 @@
    "names": "bleeding bleed blood tourniquet stab stabbed wound stabwound",
    "terms": "knife",
    "exact": [
-    "my husband hit me and i am bleeding"
+    "my husband hit me and i am bleeding",
+    "knife wound"
    ]
   },
   "es": {
@@ -7082,7 +7250,12 @@
   },
   "ru": {
    "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение хлещеткровь идеткровь",
-   "terms": "удар ударили ножом"
+   "terms": "удар ударили ножом",
+   "exact": [
+    "упал сильное кровотечение",
+    "сильно идет кровь",
+    "ножевое ранение"
+   ]
   },
   "uk": {
    "names": "кровотеча кров джгут ножове ножова рана поранення течекров йдекров",
@@ -7222,32 +7395,40 @@
  },
  "sinking-car": {
   "de": {
-   "names": "Auto sinkt versunken"
+   "names": "Auto sinkt versunken",
+   "terms": "Auto versinkt im Wasser"
   },
   "en": {
-   "names": "sinking car submerged"
+   "names": "sinking car submerged",
+   "terms": "sinking car submerged vehicle"
   },
   "es": {
-   "names": "coche se hunde"
+   "names": "coche se hunde",
+   "terms": "coche hundiéndose"
   },
   "fr": {
-   "names": "voiture coule"
+   "names": "voiture coule",
+   "terms": "voiture qui coule"
   },
   "it": {
-   "names": "auto affonda"
+   "names": "auto affonda",
+   "terms": "auto che affonda"
   },
   "ka": {
-   "names": "მანქანა იძირება"
+   "names": "მანქანა იძირება",
+   "terms": "მანქანა იძირება"
   },
   "pl": {
-   "names": "samochód tonie"
+   "names": "samochód tonie",
+   "terms": "samochód tonie"
   },
   "ru": {
    "names": "машина тонет автомобиль тонущий",
-   "terms": "mashina tonet dveri ne otkryvayutsya"
+   "terms": "машина тонет автомобиль подо льдом"
   },
   "uk": {
-   "names": "машина тоне"
+   "names": "машина тоне",
+   "terms": "машина тоне"
   }
  },
  "snake-bite": {
@@ -7494,6 +7675,9 @@
   },
   "en": {
    "exact": [
+    "wind",
+    "high wind",
+    "high winds",
     "strong wind",
     "severe storm",
     "hurricane",
@@ -7541,7 +7725,10 @@
  },
  "stuck-in-lift": {
   "de": {
-   "terms": "Aufzug Fahrstuhl Lift steckengeblieben eingeschlossen Tür"
+   "terms": "Aufzug Fahrstuhl Lift steckengeblieben eingeschlossen Tür",
+   "exact": [
+    "im Aufzug stecken geblieben"
+   ]
   },
   "en": {
    "names": "trapped in lift stuck elevator"
@@ -7910,7 +8097,7 @@
    "terms": "eingeschlossen Feuer Rauch Ausgang versperrt Fenster Rettung"
   },
   "en": {
-   "names": "trapped fire"
+   "names": "trapped fire blocked exit escape"
   },
   "es": {
    "names": "atrapado incendio",
@@ -7933,7 +8120,10 @@
    "terms": "uwięziony pożar ogień dym zablokowane wyjście okno ratunek"
   },
   "ru": {
-   "names": "пожар отрезал"
+   "names": "пожар отрезал выход заблокирован не могу выйти горит",
+   "exact": [
+    "дом горит не выйти"
+   ]
   },
   "uk": {
    "names": "пожежа відрізала",
@@ -8041,7 +8231,10 @@
    "terms": "napadnięto pobił bije złapał bójka obrona"
   },
   "ru": {
-   "names": "напали нападающий"
+   "names": "напали нападающий",
+   "exact": [
+    "меня ударили"
+   ]
   },
   "uk": {
    "names": "напали нападник",
@@ -8203,7 +8396,10 @@
   },
   "uk": {
    "names": "б'є домашнє насильство погрожує побив вдарив вдарила б'ють партнерпогрожує погрожуємені",
-   "terms": "побиття погрожує"
+   "terms": "побиття погрожує",
+   "exact": [
+    "партнер погрожує мені"
+   ]
   }
  },
  "volcanic-ash": {
@@ -8626,7 +8822,8 @@
    "terms": "Waldbrand Feuer nähert sich Haus Evakuierung Wiese brennt"
   },
   "en": {
-   "names": "wildfire forest fire"
+   "names": "wildfire forest fire",
+   "terms": "near home"
   },
   "es": {
    "names": "incendio forestal",
@@ -8649,7 +8846,8 @@
    "terms": "pożar lasu ogień blisko domu ewakuacja trawa"
   },
   "ru": {
-   "names": "лесной пожар горит лес"
+   "names": "лесной пожар горит лес",
+   "terms": "рядом домом"
   },
   "uk": {
    "names": "лісова пожежа ліс",
@@ -8661,41 +8859,50 @@
    "names": "Wanderwaldbrand",
    "exact": [
     "Waldbrand beim Wandern"
-   ]
+   ],
+   "terms": "Waldbrand Wanderweg"
   },
   "en": {
-   "names": "wildfire outdoors forest fire hiking"
+   "names": "outdoors hiking trail campsite",
+   "terms": "wildfire forest fire camp flames trapped outside on trail"
   },
   "es": {
    "names": "senderismoincendio",
    "exact": [
     "incendio forestal senderismo"
-   ]
+   ],
+   "terms": "incendio forestal sendero"
   },
   "fr": {
    "names": "randonnéefeu",
    "exact": [
     "feu de forêt randonnée",
     "feu de forêt en randonnée"
-   ]
+   ],
+   "terms": "feu de forêt en randonnée"
   },
   "it": {
    "names": "escursioneincendio",
    "exact": [
     "incendio boschivo escursione"
-   ]
+   ],
+   "terms": "incendio bosco sentiero"
   },
   "ka": {
-   "names": "ხანძარი ტყეში"
+   "names": "ტყეში ლაშქრობა",
+   "terms": "ხანძარი ტყის ბილიკზე"
   },
   "pl": {
-   "names": "pożar w lesie"
+   "names": "lesie szlaku",
+   "terms": "pożar w lasu na szlaku"
   },
   "ru": {
-   "names": "пожар в лесу огонь в походе"
+   "names": "походе тропа палатка поход",
+   "terms": "пожар в лесу огонь горит лес лагерь трава склон лесной походе"
   },
   "uk": {
-   "names": "пожежа в лісі"
+   "names": "лісі поході",
+   "terms": "пожежа в лісова поході"
   }
  },
  "wildfire-smoke": {
@@ -8703,7 +8910,7 @@
    "terms": "Waldbrand Rauch Smog Luftqualität Atemschutzmaske Dunst"
   },
   "en": {
-   "names": "wildfire smoke"
+   "names": "wildfire smoke haze air quality"
   },
   "es": {
    "terms": "incendio forestal humo smog calidad del aire mascarilla calima"
@@ -8721,7 +8928,7 @@
    "terms": "pożar lasu dym smog jakość powietrza maska torf"
   },
   "ru": {
-   "names": "дым от природного пожара"
+   "names": "смог лесной дым задымление гарь качество воздуха природного пожара"
   },
   "uk": {
    "terms": "лісова пожежа дим смог гар якість повітря респіратор торф"
@@ -8761,6 +8968,363 @@
   "uk": {
    "names": "піч камін",
    "terms": "піч камін дрова димохід попіл"
+  }
+ },
+ "after-fire": {
+  "de": {
+   "names": "nach Brand Rückkehr Reinigung Asche"
+  },
+  "en": {
+   "names": "after fire return cleanup ashes debris cleaning"
+  },
+  "es": {
+   "names": "después incendio volver limpieza ceniza"
+  },
+  "fr": {
+   "names": "après incendie retour nettoyage cendres"
+  },
+  "it": {
+   "names": "dopo incendio ritorno pulizia cenere"
+  },
+  "ka": {
+   "names": "ხანძრის შემდეგ დაბრუნება დასუფთავება ფერფლი"
+  },
+  "pl": {
+   "names": "po pożarze powrót sprzątanie popiół"
+  },
+  "ru": {
+   "names": "после пожара возвращение уборка зола пепел пепелище"
+  },
+  "uk": {
+   "names": "після пожежі повернення прибирання попіл"
+  }
+ },
+ "battery-warning": {
+  "de": {
+   "names": "Akku aufgebläht überhitzt zischt heiß",
+   "terms": "Akku aufgebläht zischt heiß"
+  },
+  "en": {
+   "names": "swollen bulging overheating hissing leaking hot battery"
+  },
+  "es": {
+   "names": "batería hinchada sobrecalentada silba caliente",
+   "terms": "batería hinchada silba caliente"
+  },
+  "fr": {
+   "names": "batterie gonflée surchauffe siffle brûlante",
+   "terms": "batterie gonflée siffle brûlante"
+  },
+  "it": {
+   "names": "batteria gonfia surriscaldata sibila calda",
+   "terms": "batteria gonfia sibila calda"
+  },
+  "ka": {
+   "names": "ბატარეა გაიბერა გახურდა შიშინი გაბერილი ცხელია შიშინებს",
+   "terms": "ბატარეა გაბერილი ცხელია შიშინებს"
+  },
+  "pl": {
+   "names": "spuchnięta bateria syczy przegrzany akumulator gorąca",
+   "terms": "bateria spuchnięta syczy gorąca"
+  },
+  "ru": {
+   "names": "вздулся вздулась распух шипит перегрелся греется аккумулятор батарея"
+  },
+  "uk": {
+   "names": "здувся акумулятор батарея шипить перегрілась гарячий",
+   "terms": "акумулятор здувся шипить гарячий"
+  }
+ },
+ "electrical-fire": {
+  "de": {
+   "names": "Kabelbrand Elektrobrand Steckdose Funken Sicherungskasten",
+   "terms": "Steckdose Funken Kabelbrand"
+  },
+  "en": {
+   "names": "wires wiring socket outlet fusebox sparks appliance arcing switchboard"
+  },
+  "es": {
+   "names": "incendio eléctrico enchufe chispas cables aparato",
+   "terms": "enchufe chispas incendio eléctrico"
+  },
+  "fr": {
+   "names": "incendie prise étincelles câblage appareil feu électrique",
+   "terms": "prise étincelles feu électrique"
+  },
+  "it": {
+   "names": "incendio elettrico presa scintille cavi apparecchio",
+   "terms": "presa scintille incendio elettrico"
+  },
+  "ka": {
+   "names": "ელექტრო ხანძარი სადენი როზეტი ნაპერწკლები გაყვანილობა იწვის",
+   "terms": "როზეტი ნაპერწკლები გაყვანილობა იწვის"
+  },
+  "pl": {
+   "names": "pożar instalacji elektrycznej gniazdko iskrzy kable",
+   "terms": "gniazdko iskrzy pożar instalacji"
+  },
+  "ru": {
+   "names": "электропроводка проводка горит искрит розетка щиток электроприбор удлинитель"
+  },
+  "uk": {
+   "names": "пожежа електропроводка розетка іскрить проводка горить",
+   "terms": "розетка іскрить проводка горить"
+  }
+ },
+ "home-fire-plan": {
+  "de": {
+   "names": "Brandschutz Fluchtplan Rauchmelder Übung"
+  },
+  "en": {
+   "names": "fire drill smoke alarm escape plan detectors"
+  },
+  "es": {
+   "names": "plan evacuación detector humo simulacro"
+  },
+  "fr": {
+   "names": "plan évacuation détecteur fumée exercice"
+  },
+  "it": {
+   "names": "piano evacuazione rilevatore fumo esercitazione"
+  },
+  "ka": {
+   "names": "ევაკუაციის გეგმა კვამლის დეტექტორი წვრთნა"
+  },
+  "pl": {
+   "names": "plan ewakuacji czujnik dymu ćwiczenia"
+  },
+  "ru": {
+   "names": "план выхода при пожаре пожарная безопасность тренировка датчик извещатель сигнализация"
+  },
+  "uk": {
+   "names": "план евакуації датчик диму тренування"
+  }
+ },
+ "oven-fire": {
+  "de": {
+   "names": "Backofen Mikrowelle brennt Ofenbrand"
+  },
+  "en": {
+   "names": "oven microwave toaster oven fire burning"
+  },
+  "es": {
+   "names": "horno microondas fuego ardiendo"
+  },
+  "fr": {
+   "names": "four micro-ondes feu brûle"
+  },
+  "it": {
+   "names": "forno microonde fuoco brucia"
+  },
+  "ka": {
+   "names": "ღუმელი მიკროტალღური იწვის"
+  },
+  "pl": {
+   "names": "piekarnik mikrofalówka pali ogień"
+  },
+  "ru": {
+   "names": "горит духовка духовке духовки микроволновка микроволновке свч"
+  },
+  "uk": {
+   "names": "духовка мікрохвильовка горить"
+  }
+ },
+ "public-building-fire": {
+  "de": {
+   "names": "HotelbrandFeueralarm",
+   "terms": "Hotel Schule Büro Hotelbrand Feueralarm",
+   "exact": [
+    "Hotelbrand Feueralarm"
+   ]
+  },
+  "en": {
+   "names": "firealarm",
+   "terms": "hotel hostel school office shop public building",
+   "exact": [
+    "fire alarm"
+   ]
+  },
+  "es": {
+   "names": "incendioalarma",
+   "terms": "hotel escuela oficina comercial incendio alarma",
+   "exact": [
+    "incendio alarma"
+   ]
+  },
+  "fr": {
+   "names": "incendiealarme",
+   "terms": "hôtel école bureau incendie alarme",
+   "exact": [
+    "incendie alarme"
+   ]
+  },
+  "it": {
+   "names": "incendio",
+   "terms": "albergo hotel scuola ufficio"
+  },
+  "ka": {
+   "names": "ხანძარი",
+   "terms": "სასტუმროში სკოლაში ოფისში"
+  },
+  "pl": {
+   "names": "pożar",
+   "terms": "hotelu szkole biurze"
+  },
+  "ru": {
+   "names": "пожар",
+   "terms": "гостинице отеле школе офисе кинотеатре общественное здание"
+  },
+  "uk": {
+   "names": "пожежа",
+   "terms": "готелі школі офісі"
+  }
+ },
+ "smoke-inhalation": {
+  "de": {
+   "names": "Rauchvergiftung Rauch eingeatmet",
+   "exact": [
+    "Rauchvergiftung"
+   ]
+  },
+  "en": {
+   "names": "smoke fumes soot hoarse",
+   "terms": "inhaled inhaling inhalation",
+   "exact": [
+    "smoke inhalation"
+   ]
+  },
+  "es": {
+   "names": "inhalación humo inhalé respiré",
+   "exact": [
+    "inhalación de humo"
+   ]
+  },
+  "fr": {
+   "names": "fumée respiré",
+   "exact": [
+    "inhalation de fumée"
+   ]
+  },
+  "it": {
+   "names": "inalazione fumo respirato inalato",
+   "exact": [
+    "inalazione di fumo"
+   ]
+  },
+  "ka": {
+   "names": "კვამლით კვამლი ჩავისუნთქე",
+   "exact": [
+    "კვამლით მოწამვლა"
+   ]
+  },
+  "pl": {
+   "names": "dymem wdychanie nawdychałem",
+   "exact": [
+    "zatrucie dymem"
+   ]
+  },
+  "ru": {
+   "names": "надышался надышалась наглотался вдохнул вдыхание дымом гарью",
+   "exact": [
+    "надышался дымом"
+   ]
+  },
+  "uk": {
+   "names": "надихався надихалась вдихнув димом",
+   "exact": [
+    "надихався димом"
+   ]
+  }
+ },
+ "stairwell-smoke": {
+  "de": {
+   "names": "Rauch Treppenhaus Flur Nachbarwohnung"
+  },
+  "en": {
+   "names": "smoke stairwell stairway corridor hallway",
+   "exact": [
+    "smoke stairwell stairway corridor hallway neighbour apartment block"
+   ]
+  },
+  "es": {
+   "names": "humo escalera pasillo vecinos edificio"
+  },
+  "fr": {
+   "names": "fumée escalier couloir voisins immeuble"
+  },
+  "it": {
+   "names": "fumo scale corridoio condominio",
+   "terms": "vicini"
+  },
+  "ka": {
+   "names": "სადარბაზოში კვამლი კიბეზე მეზობელთან"
+  },
+  "pl": {
+   "names": "dym klatce schodowej korytarzu sąsiadów"
+  },
+  "ru": {
+   "names": "дым подъезде подъезд лестнице лестничная площадка соседи соседей коридоре"
+  },
+  "uk": {
+   "names": "дим підʼїзді сходах сусідів коридор"
+  }
+ },
+ "wildfire-preparation": {
+  "de": {
+   "names": "Waldbrand Vorsorge Vorbereitung Vegetation"
+  },
+  "en": {
+   "names": "prepare wildfire season defensible space vegetation"
+  },
+  "es": {
+   "names": "prevención incendios forestales vegetación preparación"
+  },
+  "fr": {
+   "names": "prévention feux forêt débroussaillage"
+  },
+  "it": {
+   "names": "prevenzione incendi boschivi vegetazione"
+  },
+  "ka": {
+   "names": "ტყის ხანძრის პრევენცია მომზადება მცენარეულობა"
+  },
+  "pl": {
+   "names": "przygotowanie pożar lasu roślinność"
+  },
+  "ru": {
+   "names": "подготовка сезон лесных пожаров расчистка участок"
+  },
+  "uk": {
+   "names": "підготовка лісових пожеж ділянка"
+  }
+ },
+ "wildfire-trapped": {
+  "de": {
+   "names": "eingeschlossen Fluchtweg abgeschnitten"
+  },
+  "en": {
+   "names": "wildfire trapped forest escape blocked surrounded"
+  },
+  "es": {
+   "names": "atrapado rodeado salida bloqueada"
+  },
+  "fr": {
+   "names": "encerclé bloqué piégé"
+  },
+  "it": {
+   "names": "intrappolato circondato strada bloccata"
+  },
+  "ka": {
+   "names": "გზა ჩაკეტილია ალყაში"
+  },
+  "pl": {
+   "names": "odcięta droga uwięziony"
+  },
+  "ru": {
+   "names": "лесной пожар отрезал дорогу окружил огонь лесу ловушка"
+  },
+  "uk": {
+   "names": "відрізала шлях оточив вогонь"
   }
  },
  "abdominal-injury": {
@@ -9080,68 +9644,81 @@
    "names": "ожог медузы"
   },
   "uk": {
-   "names": "опік медузи"
+   "names": "медуза медузи",
+   "exact": [
+    "опік медузи",
+    "опік від медузи"
+   ]
   }
  },
  "minor-wound": {
   "de": {
    "names": "SchnittwundeSchürfwunde",
    "exact": [
-    "Schnittwunde Schürfwunde"
+    "Schnittwunde Schürfwunde",
+    "kleine Schnittwunde"
    ],
    "terms": "Schnittwunde Schürfwunde"
   },
   "en": {
    "names": "smallcutscrape",
    "exact": [
-    "small cut scrape"
+    "small cut scrape",
+    "small cut"
    ]
   },
   "es": {
    "names": "corteraspadura",
    "exact": [
-    "corte raspadura"
+    "corte raspadura",
+    "corte pequeño"
    ],
    "terms": "corte raspadura"
   },
   "fr": {
    "names": "coupureéraflure",
    "exact": [
-    "coupure éraflure"
+    "coupure éraflure",
+    "petite coupure"
    ],
    "terms": "coupure éraflure"
   },
   "it": {
    "names": "taglioabrasione",
    "exact": [
-    "taglio abrasione"
+    "taglio abrasione",
+    "piccolo taglio"
    ],
    "terms": "taglio abrasione"
   },
   "ka": {
    "names": "გაჭრანაკაწრი",
    "exact": [
-    "გაჭრა ნაკაწრი"
+    "გაჭრა ნაკაწრი",
+    "მცირე ჭრილობა"
    ],
    "terms": "გაჭრა ნაკაწრი"
   },
   "pl": {
    "names": "skaleczenieotarcie",
    "exact": [
-    "skaleczenie otarcie"
+    "skaleczenie otarcie",
+    "małe skaleczenie"
    ],
    "terms": "skaleczenie otarcie"
   },
   "ru": {
    "names": "порезссадина",
    "exact": [
-    "порез ссадина"
+    "порез ссадина",
+    "небольшой порез"
    ]
   },
   "uk": {
    "names": "порізсадно",
    "exact": [
-    "поріз садно"
+    "поріз садно",
+    "невеликий поріз"
    ],
    "terms": "поріз садно"
   }
@@ -9157,27 +9734,31 @@
   "en": {
    "names": "openchestwound",
    "exact": [
-    "open chest wound"
+    "open chest wound",
+    "stabbed in the chest"
    ]
   },
   "es": {
    "names": "heridadeltórax",
    "exact": [
-    "herida abierta del tórax"
+    "herida abierta del tórax",
+    "herida torácica abierta"
    ],
    "terms": "herida abierta tórax"
   },
   "fr": {
    "names": "plaiethoraciqueouverte",
    "exact": [
-    "plaie thoracique ouverte"
+    "plaie thoracique ouverte",
+    "plaie du thorax"
    ],
    "terms": "plaie thoracique ouverte"
   },
   "it": {
    "names": "feritaaltorace",
    "exact": [
-    "ferita aperta al torace"
+    "ferita aperta al torace",
+    "ferita al torace"
    ],
    "terms": "ferita aperta torace"
   },
@@ -9198,7 +9779,8 @@
   "ru": {
    "names": "открытаяранагруди",
    "exact": [
-    "открытая рана груди"
+    "открытая рана груди",
+    "ударили ножом в грудь"
    ]
   },
   "uk": {
@@ -9903,11 +10485,11 @@
  },
  "sexual-coercion": {
   "de": {
-   "names": "sexuelle Nötigung",
+   "names": "sexuelle Nötigung sexueller Zwang",
    "terms": "erzwingt Sex Druck Zustimmung Ehe Nein"
   },
   "en": {
-   "names": "sexual coercion pressure",
+   "names": "sexual coercion coerced",
    "terms": "forced sex partner consent marriage refusal"
   },
   "es": {
@@ -10438,35 +11020,35 @@
    "phrase": "Entführungsversuch"
   },
   "en": {
-   "names": "grab drag snatch",
+   "names": "grab drag snatch abducting abducted",
    "phrase": "abduction attempt"
   },
   "es": {
-   "names": "rapto",
+   "names": "rapto intento de secuestro",
    "phrase": "intento de secuestro"
   },
   "fr": {
-   "names": "enlèvement",
+   "names": "enlèvement tentative",
    "phrase": "tentative d’enlèvement"
   },
   "it": {
-   "names": "rapimento",
+   "names": "rapimento tentato",
    "phrase": "tentato rapimento"
   },
   "ka": {
-   "names": "გატაცება",
+   "names": "გატაცება გატაცების მცდელობა",
    "phrase": "გატაცების მცდელობა"
   },
   "pl": {
-   "names": "porwanie",
+   "names": "porwanie próba porwania",
    "phrase": "próba porwania"
   },
   "ru": {
-   "names": "тащат заталкивают схватили",
+   "names": "тащат заталкивают схватили похищают",
    "phrase": "пытаются похитить"
   },
   "uk": {
-   "names": "викрасти",
+   "names": "викрасти спроба викрадення",
    "phrase": "спроба викрадення"
   }
  },
@@ -10632,7 +11214,10 @@
   },
   "en": {
    "names": "forcedtravel takenabroad",
-   "phrase": "forced travel"
+   "phrase": "forced travel",
+   "exact": [
+    "i am at the airport being forced to travel"
+   ]
   },
   "es": {
    "names": "viajeforzado",
@@ -10744,39 +11329,39 @@
  },
  "kidnap-travel": {
   "de": {
-   "names": "Entführungsrisiko",
+   "names": "Entführungsrisiko Reise",
    "phrase": "Entführungsrisiko im Ausland"
   },
   "en": {
-   "names": "kidnapping abroad",
+   "names": "kidnapping abroad abduction prevention",
    "phrase": "kidnapping risk abroad"
   },
   "es": {
-   "names": "secuestro",
+   "names": "secuestro viaje",
    "phrase": "riesgo de secuestro en viaje"
   },
   "fr": {
-   "names": "enlèvement",
+   "names": "enlèvement voyage",
    "phrase": "risque d’enlèvement à l’étranger"
   },
   "it": {
-   "names": "rapimento",
+   "names": "rapimento viaggio",
    "phrase": "rischio rapimento in viaggio"
   },
   "ka": {
-   "names": "გატაცება",
+   "names": "გატაცება მოგზაურობისას",
    "phrase": "გატაცების რისკი საზღვარგარეთ"
   },
   "pl": {
-   "names": "porwanie",
+   "names": "porwanie w podróży",
    "phrase": "ryzyko porwania za granicą"
   },
   "ru": {
-   "names": "похищение поездка",
+   "names": "похищение поездка за рубежом",
    "phrase": "риск похищения в поездке"
   },
   "uk": {
-   "names": "викрадення",
+   "names": "викрадення в подорожі",
    "phrase": "ризик викрадення за кордоном"
   }
  },
@@ -10858,39 +11443,46 @@
  },
  "silent-help": {
   "de": {
-   "names": "gehörlos",
+   "names": "gehörlos stiller Notruf",
    "phrase": "kann nicht sprechen"
   },
   "en": {
-   "names": "silent deaf",
+   "names": "silent deaf SOS",
    "phrase": "cannot speak"
   },
   "es": {
-   "names": "sordo",
+   "names": "sordo llamar sin hablar",
    "phrase": "no puedo hablar"
   },
   "fr": {
-   "names": "muet",
+   "names": "muet appel silencieux",
    "phrase": "je ne peux pas parler"
   },
   "it": {
-   "names": "sordo",
+   "names": "sordo chiamata silenziosa",
    "phrase": "non posso parlare"
   },
   "ka": {
-   "names": "უხმოდ",
+   "names": "უხმოდ ჩუმი გამოძახება",
    "phrase": "ვერ ვლაპარაკობ"
   },
   "pl": {
-   "names": "niesłyszący",
-   "phrase": "nie mogę mówić"
+   "names": "niesłyszący cichewezwanie",
+   "phrase": "nie mogę mówić",
+   "exact": [
+    "ciche wezwanie pomocy"
+   ],
+   "terms": "ciche wezwanie pomocy"
   },
   "ru": {
-   "names": "молча глухой",
-   "phrase": "не могу говорить"
+   "names": "молча глухой беззвучныйвызов",
+   "phrase": "не могу говорить",
+   "exact": [
+    "беззвучный вызов"
+   ]
   },
   "uk": {
-   "names": "мовчки",
+   "names": "мовчки не можу говорити",
    "phrase": "не можу говорити"
   }
  },
@@ -10993,42 +11585,6 @@
    "terms": "зворотне живлення генератор розетка"
   }
  },
- "battery-warning": {
-  "de": {
-   "names": "Akku aufgebläht zischt heiß",
-   "terms": "Akku aufgebläht zischt heiß"
-  },
-  "en": {
-   "names": "swollen hissing"
-  },
-  "es": {
-   "names": "batería hinchada silba caliente",
-   "terms": "batería hinchada silba caliente"
-  },
-  "fr": {
-   "names": "batterie gonflée siffle brûlante",
-   "terms": "batterie gonflée siffle brûlante"
-  },
-  "it": {
-   "names": "batteria gonfia sibila calda",
-   "terms": "batteria gonfia sibila calda"
-  },
-  "ka": {
-   "names": "ბატარეა გაბერილი ცხელია შიშინებს",
-   "terms": "ბატარეა გაბერილი ცხელია შიშინებს"
-  },
-  "pl": {
-   "names": "bateria spuchnięta syczy gorąca",
-   "terms": "bateria spuchnięta syczy gorąca"
-  },
-  "ru": {
-   "names": "вздулся шипит"
-  },
-  "uk": {
-   "names": "акумулятор здувся шипить гарячий",
-   "terms": "акумулятор здувся шипить гарячий"
-  }
- },
  "cold-medicines": {
   "de": {
    "terms": "Medikamente Kühlung Kühlschrank"
@@ -11050,42 +11606,6 @@
   },
   "uk": {
    "terms": "ліки холод холодильник"
-  }
- },
- "electrical-fire": {
-  "de": {
-   "names": "Steckdose Funken Kabelbrand",
-   "terms": "Steckdose Funken Kabelbrand"
-  },
-  "en": {
-   "names": "socket arcing"
-  },
-  "es": {
-   "names": "enchufe chispas incendio eléctrico",
-   "terms": "enchufe chispas incendio eléctrico"
-  },
-  "fr": {
-   "names": "prise étincelles feu électrique",
-   "terms": "prise étincelles feu électrique"
-  },
-  "it": {
-   "names": "presa scintille incendio elettrico",
-   "terms": "presa scintille incendio elettrico"
-  },
-  "ka": {
-   "names": "როზეტი ნაპერწკლები გაყვანილობა იწვის",
-   "terms": "როზეტი ნაპერწკლები გაყვანილობა იწვის"
-  },
-  "pl": {
-   "names": "gniazdko iskrzy pożar instalacji",
-   "terms": "gniazdko iskrzy pożar instalacji"
-  },
-  "ru": {
-   "names": "искрит розетка"
-  },
-  "uk": {
-   "names": "розетка іскрить проводка горить",
-   "terms": "розетка іскрить проводка горить"
   }
  },
  "electricity-water": {
@@ -11406,7 +11926,8 @@
    "terms": "Batteriespeicher Haus Rauch"
   },
   "en": {
-   "names": "BESS"
+   "names": "BESS",
+   "terms": "storage solar garage cabinet vapour"
   },
   "es": {
    "names": "batería doméstica humo",
@@ -11429,7 +11950,8 @@
    "terms": "magazyn energii dym"
   },
   "ru": {
-   "names": "накопитель"
+   "names": "накопитель",
+   "terms": "энергии солнечная гараж"
   },
   "uk": {
    "names": "домашній накопичувач дим",
@@ -11480,6 +12002,5657 @@
   },
   "uk": {
    "terms": "машина зарядка акумулятор"
+  }
+ },
+ "after-leaving": {
+  "de": {
+   "names": "nach Trennung"
+  },
+  "en": {
+   "names": "separation abuse"
+  },
+  "es": {
+   "names": "tras separación"
+  },
+  "fr": {
+   "names": "après séparation"
+  },
+  "it": {
+   "names": "dopo separazione"
+  },
+  "ka": {
+   "names": "განშორების შემდეგ"
+  },
+  "pl": {
+   "names": "po rozstaniu"
+  },
+  "ru": {
+   "names": "уход от агрессора"
+  },
+  "uk": {
+   "names": "після розставання"
+  }
+ },
+ "after-trauma": {
+  "de": {
+   "names": "Traumafolgen"
+  },
+  "en": {
+   "names": "traumatic stress"
+  },
+  "es": {
+   "names": "estrés postraumático"
+  },
+  "fr": {
+   "names": "stress post-traumatique"
+  },
+  "it": {
+   "names": "stress post-traumatico"
+  },
+  "ka": {
+   "names": "პოსტტრავმული სტრესი"
+  },
+  "pl": {
+   "names": "stres pourazowy"
+  },
+  "ru": {
+   "names": "посттравматический стресс"
+  },
+  "uk": {
+   "names": "посттравматичний стрес"
+  }
+ },
+ "aggressive-person": {
+  "de": {
+   "names": "aggressiv Aggression"
+  },
+  "en": {
+   "names": "aggression aggressive"
+  },
+  "es": {
+   "names": "persona agresiva"
+  },
+  "fr": {
+   "names": "personne agressive"
+  },
+  "it": {
+   "names": "persona aggressiva"
+  },
+  "ka": {
+   "names": "აგრესიული ადამიანი"
+  },
+  "pl": {
+   "names": "agresywna osoba"
+  },
+  "ru": {
+   "names": "буянит агрессия"
+  },
+  "uk": {
+   "names": "агресивна людина"
+  }
+ },
+ "blocked-exit": {
+  "de": {
+   "names": "Ausgang blockiert"
+  },
+  "en": {
+   "names": "cornered surrounded"
+  },
+  "es": {
+   "names": "salida bloqueada"
+  },
+  "fr": {
+   "names": "sortie bloquée"
+  },
+  "it": {
+   "names": "uscita bloccata"
+  },
+  "ka": {
+   "names": "გასასვლელი ჩაკეტილია"
+  },
+  "pl": {
+   "names": "zablokowane wyjście"
+  },
+  "ru": {
+   "names": "окружили заблокировали"
+  },
+  "uk": {
+   "names": "перекрили вихід"
+  }
+ },
+ "child-disclosure": {
+  "de": {
+   "names": "Kind berichtet Missbrauch"
+  },
+  "en": {
+   "names": "child disclosure"
+  },
+  "es": {
+   "names": "menor revela abuso"
+  },
+  "fr": {
+   "names": "enfant révèle violences"
+  },
+  "it": {
+   "names": "bambino racconta abusi"
+  },
+  "ka": {
+   "names": "ბავშვი ძალადობაზე საუბრობს"
+  },
+  "pl": {
+   "names": "dziecko ujawnia przemoc"
+  },
+  "ru": {
+   "names": "насилие над ребёнком"
+  },
+  "uk": {
+   "names": "дитина розповіла про насильство"
+  }
+ },
+ "confined-space": {
+  "de": {
+   "names": "GefahrAufzug",
+   "terms": "Gefahr Aufzug Parkhaus",
+   "exact": [
+    "Gefahr Aufzug"
+   ]
+  },
+  "en": {
+   "names": "elevatorentrapment",
+   "exact": [
+    "elevator entrapment"
+   ]
+  },
+  "es": {
+   "names": "peligroascensor",
+   "terms": "peligro ascensor garaje",
+   "exact": [
+    "peligro ascensor"
+   ]
+  },
+  "fr": {
+   "names": "dangerascenseur",
+   "terms": "danger ascenseur parking",
+   "exact": [
+    "danger ascenseur"
+   ]
+  },
+  "it": {
+   "names": "pericoloascensore",
+   "terms": "pericolo ascensore garage",
+   "exact": [
+    "pericolo ascensore"
+   ]
+  },
+  "ka": {
+   "names": "საფრთხელიფტში",
+   "exact": [
+    "საფრთხე ლიფტში"
+   ],
+   "terms": "საფრთხე ლიფტში"
+  },
+  "pl": {
+   "names": "zagrożeniewwindzie",
+   "exact": [
+    "zagrożenie w windzie"
+   ],
+   "terms": "zagrożenie windzie"
+  },
+  "ru": {
+   "names": "опасностьвлифте",
+   "exact": [
+    "опасность в лифте"
+   ]
+  },
+  "uk": {
+   "names": "небезпекавліфті",
+   "exact": [
+    "небезпека в ліфті"
+   ],
+   "terms": "небезпека ліфті"
+  }
+ },
+ "de-escalation": {
+  "de": {
+   "names": "Streit entschärfen"
+  },
+  "en": {
+   "names": "de-escalation"
+  },
+  "es": {
+   "names": "desescalar conflicto"
+  },
+  "fr": {
+   "names": "désamorcer conflit"
+  },
+  "it": {
+   "names": "evitare lite"
+  },
+  "ka": {
+   "names": "კონფლიქტის განმუხტვა"
+  },
+  "pl": {
+   "names": "załagodzić konflikt"
+  },
+  "ru": {
+   "names": "деэскалация"
+  },
+  "uk": {
+   "names": "залагодити конфлікт"
+  }
+ },
+ "doxing": {
+  "de": {
+   "names": "Adresse veröffentlicht Doxing"
+  },
+  "en": {
+   "names": "doxxing doxing"
+  },
+  "es": {
+   "names": "doxing dirección filtrada"
+  },
+  "fr": {
+   "names": "doxing adresse publiée"
+  },
+  "it": {
+   "names": "doxing indirizzo diffuso"
+  },
+  "ka": {
+   "names": "დოქსინგი"
+  },
+  "pl": {
+   "names": "doksing ujawnienie adresu"
+  },
+  "ru": {
+   "names": "доксинг деанон"
+  },
+  "uk": {
+   "names": "доксинг оприлюднили адресу"
+  }
+ },
+ "followed-driving": {
+  "de": {
+   "names": "Verfolgungsfahrt",
+   "terms": "Verfolgung beim Fahren"
+  },
+  "en": {
+   "names": "tailgating tailing"
+  },
+  "es": {
+   "names": "me siguen conduciendo"
+  },
+  "fr": {
+   "names": "poursuite",
+   "terms": "suivi en voiture"
+  },
+  "it": {
+   "names": "inseguito alla guida"
+  },
+  "ka": {
+   "names": "მანქანით მომდევენ"
+  },
+  "pl": {
+   "names": "pościg",
+   "terms": "jadą za mną"
+  },
+  "ru": {
+   "names": "автопогоня"
+  },
+  "uk": {
+   "names": "автопереслідування",
+   "terms": "переслідують за кермом"
+  }
+ },
+ "forced-unlock": {
+  "de": {
+   "names": "Entsperren erzwungen"
+  },
+  "en": {
+   "names": "forced unlock"
+  },
+  "es": {
+   "names": "desbloqueo forzado"
+  },
+  "fr": {
+   "names": "déverrouillage forcé"
+  },
+  "it": {
+   "names": "sblocco forzato"
+  },
+  "ka": {
+   "names": "იძულებითი განბლოკვა"
+  },
+  "pl": {
+   "names": "wymuszone odblokowanie"
+  },
+  "ru": {
+   "names": "вымогают пароль"
+  },
+  "uk": {
+   "names": "змушують розблокувати"
+  }
+ },
+ "public-harassment": {
+  "de": {
+   "names": "Belästigung"
+  },
+  "en": {
+   "names": "harassment groping"
+  },
+  "es": {
+   "names": "acoso callejero"
+  },
+  "fr": {
+   "names": "harcèlement",
+   "terms": "harcèlement de rue"
+  },
+  "it": {
+   "names": "molestie",
+   "terms": "molestie in strada"
+  },
+  "ka": {
+   "names": "შევიწროება",
+   "terms": "შევიწროება ქუჩაში"
+  },
+  "pl": {
+   "names": "molestowanie",
+   "terms": "molestowanie w autobusie"
+  },
+  "ru": {
+   "names": "домогательства пристают"
+  },
+  "uk": {
+   "names": "домагання",
+   "terms": "домагання у транспорті"
+  }
+ },
+ "safety-tools": {
+  "de": {
+   "names": "Taschenalarm"
+  },
+  "en": {
+   "names": "personal alarm"
+  },
+  "es": {
+   "names": "alarma personal"
+  },
+  "fr": {
+   "names": "alarme personnelle"
+  },
+  "it": {
+   "names": "allarme personale"
+  },
+  "ka": {
+   "names": "პირადი სიგნალიზაცია"
+  },
+  "pl": {
+   "names": "alarm osobisty"
+  },
+  "ru": {
+   "names": "личная сирена"
+  },
+  "uk": {
+   "names": "персональна сирена"
+  }
+ },
+ "stalking": {
+  "de": {
+   "names": "Stalking Nachstellung"
+  },
+  "en": {
+   "names": "stalking stalker"
+  },
+  "es": {
+   "names": "acecho reiterado"
+  },
+  "fr": {
+   "names": "harcèlementrépété",
+   "exact": [
+    "harcèlement répété"
+   ],
+   "terms": "harcèlement"
+  },
+  "it": {
+   "names": "atti persecutori"
+  },
+  "ka": {
+   "names": "ადევნება"
+  },
+  "pl": {
+   "names": "uporczywe nękanie"
+  },
+  "ru": {
+   "names": "сталкинг сталкер"
+  },
+  "uk": {
+   "names": "сталкінг"
+  }
+ },
+ "stolen-phone": {
+  "de": {
+   "names": "Handy gestohlen"
+  },
+  "en": {
+   "names": "stolen phone"
+  },
+  "es": {
+   "names": "móvil robado"
+  },
+  "fr": {
+   "names": "téléphone volé"
+  },
+  "it": {
+   "names": "telefono rubato"
+  },
+  "ka": {
+   "names": "მოპარული ტელეფონი"
+  },
+  "pl": {
+   "names": "skradziony telefon"
+  },
+  "ru": {
+   "names": "кража телефона"
+  },
+  "uk": {
+   "names": "вкрали телефон"
+  }
+ },
+ "threat-now": {
+  "de": {
+   "names": "Bedrohung"
+  },
+  "en": {
+   "names": "threatening threatened"
+  },
+  "es": {
+   "names": "amenaza directa"
+  },
+  "fr": {
+   "names": "menace directe"
+  },
+  "it": {
+   "names": "minaccia diretta"
+  },
+  "ka": {
+   "names": "მემუქრებიან"
+  },
+  "pl": {
+   "names": "grożą mi"
+  },
+  "ru": {
+   "names": "угрожают угроза"
+  },
+  "uk": {
+   "names": "залякування погрози"
+  }
+ },
+ "threats-family": {
+  "de": {
+   "names": "Familie bedroht"
+  },
+  "en": {
+   "names": "blackmail intimidation"
+  },
+  "es": {
+   "names": "amenazan familia"
+  },
+  "fr": {
+   "names": "menaces famille"
+  },
+  "it": {
+   "names": "minacce familiari"
+  },
+  "ka": {
+   "names": "ოჯახს ემუქრებიან"
+  },
+  "pl": {
+   "names": "grożą rodzinie"
+  },
+  "ru": {
+   "names": "шантаж расправа"
+  },
+  "uk": {
+   "names": "погрожують родині"
+  }
+ },
+ "unsafe-ride": {
+  "de": {
+   "names": "Taxifahrer bedroht"
+  },
+  "en": {
+   "names": "rideshare taxi"
+  },
+  "es": {
+   "names": "taxi peligroso"
+  },
+  "fr": {
+   "names": "taxi dangereux"
+  },
+  "it": {
+   "names": "taxi pericoloso"
+  },
+  "ka": {
+   "names": "საფრთხე ტაქსიში"
+  },
+  "pl": {
+   "names": "niebezpieczna taksówka"
+  },
+  "ru": {
+   "names": "опасное такси"
+  },
+  "uk": {
+   "names": "небезпека в таксі"
+  }
+ },
+ "weapon-threat": {
+  "de": {
+   "names": "Waffenbedrohung"
+  },
+  "en": {
+   "names": "weapon gunpoint"
+  },
+  "es": {
+   "names": "amenaza armada"
+  },
+  "fr": {
+   "names": "menace armée"
+  },
+  "it": {
+   "names": "minaccia armata"
+  },
+  "ka": {
+   "names": "იარაღით მუქარა"
+  },
+  "pl": {
+   "names": "groźba bronią"
+  },
+  "ru": {
+   "names": "угрожают оружием"
+  },
+  "uk": {
+   "names": "погроза зброєю"
+  }
+ },
+ "witness-attack": {
+  "de": {
+   "names": "Angriff beobachtet"
+  },
+  "en": {
+   "names": "bystander witness"
+  },
+  "es": {
+   "names": "presencio agresión"
+  },
+  "fr": {
+   "names": "témoin agression"
+  },
+  "it": {
+   "names": "testimone aggressione"
+  },
+  "ka": {
+   "names": "თავდასხმის მოწმე"
+  },
+  "pl": {
+   "names": "świadek napaści"
+  },
+  "ru": {
+   "names": "свидетель очевидец"
+  },
+  "uk": {
+   "names": "свідок нападу"
+  }
+ },
+ "accessible-alerts": {
+  "de": {
+   "names": "barrierefreie Warnungen"
+  },
+  "fr": {
+   "names": "alertes accessibles"
+  },
+  "es": {
+   "names": "alertas accesibles"
+  },
+  "it": {
+   "names": "avvisi accessibili"
+  },
+  "pl": {
+   "names": "dostępne alerty"
+  },
+  "uk": {
+   "names": "доступні сповіщення"
+  },
+  "ka": {
+   "names": "ხელმისაწვდომი გაფრთხილებები"
+  },
+  "en": {
+   "names": "accessible alerts"
+  },
+  "ru": {
+   "names": "доступные оповещения"
+  }
+ },
+ "care-interrupted": {
+  "de": {
+   "names": "Pflege ausgefallen"
+  },
+  "fr": {
+   "names": "aidant absent"
+  },
+  "es": {
+   "names": "cuidador ausente"
+  },
+  "it": {
+   "names": "assistente assente"
+  },
+  "pl": {
+   "names": "opiekun nieobecny"
+  },
+  "uk": {
+   "names": "доглядальниця відсутня"
+  },
+  "ka": {
+   "names": "მომვლელი არ მოვიდა"
+  },
+  "en": {
+   "names": "caregiver absent"
+  },
+  "ru": {
+   "names": "нет сиделки"
+  }
+ },
+ "child-coping": {
+  "de": {
+   "names": "KindAngstKatastrophe",
+   "exact": [
+    "Kind Angst Katastrophe"
+   ],
+   "terms": "Kind Angst Katastrophe"
+  },
+  "fr": {
+   "names": "enfantpeurcatastrophe",
+   "exact": [
+    "enfant peur catastrophe"
+   ],
+   "terms": "enfant peur catastrophe"
+  },
+  "es": {
+   "names": "niñomiedodesastre",
+   "exact": [
+    "niño miedo desastre"
+   ],
+   "terms": "niño miedo desastre"
+  },
+  "it": {
+   "names": "bambinopauradisastro",
+   "exact": [
+    "bambino paura disastro"
+   ],
+   "terms": "bambino paura disastro"
+  },
+  "pl": {
+   "names": "dzieckostrachkatastrofa",
+   "exact": [
+    "dziecko strach katastrofa"
+   ],
+   "terms": "dziecko strach katastrofa"
+  },
+  "uk": {
+   "names": "дитинастрахкатастрофа",
+   "exact": [
+    "дитина страх катастрофа"
+   ],
+   "terms": "дитина страх катастрофа"
+  },
+  "ka": {
+   "names": "ბავშვიშიშისტიქია",
+   "exact": [
+    "ბავშვი შიში სტიქია"
+   ],
+   "terms": "ბავშვი შიში სტიქია"
+  },
+  "en": {
+   "names": "childstresstrauma",
+   "exact": [
+    "child stress trauma"
+   ]
+  },
+  "ru": {
+   "names": "детскийстресс",
+   "exact": [
+    "детский стресс"
+   ]
+  }
+ },
+ "child-danger": {
+  "de": {
+   "names": "Kindschwerkrank",
+   "exact": [
+    "Kind schwer krank"
+   ],
+   "terms": "Kind schwer krank"
+  },
+  "fr": {
+   "names": "enfantgravementmalade",
+   "exact": [
+    "enfant gravement malade"
+   ],
+   "terms": "enfant gravement malade"
+  },
+  "es": {
+   "names": "niñomuyenfermo",
+   "exact": [
+    "niño muy enfermo"
+   ],
+   "terms": "niño muy enfermo"
+  },
+  "it": {
+   "names": "bambinomoltomalato",
+   "exact": [
+    "bambino molto malato"
+   ],
+   "terms": "bambino molto malato"
+  },
+  "pl": {
+   "names": "ciężkochoredziecko",
+   "exact": [
+    "ciężko chore dziecko"
+   ],
+   "terms": "ciężko chore dziecko"
+  },
+  "uk": {
+   "names": "дитинідужепогано",
+   "exact": [
+    "дитині дуже погано"
+   ],
+   "terms": "дитині дуже погано"
+  },
+  "ka": {
+   "names": "ბავშვიმძიმედაა",
+   "exact": [
+    "ბავშვი მძიმედაა"
+   ],
+   "terms": "ბავშვი მძიმედაა"
+  },
+  "en": {
+   "names": "seriouslyillchild",
+   "exact": [
+    "seriously ill child"
+   ]
+  },
+  "ru": {
+   "names": "ребёнкуоченьплохо",
+   "exact": [
+    "ребёнку очень плохо"
+   ]
+  }
+ },
+ "child-separated": {
+  "de": {
+   "names": "im Laden verirrt"
+  },
+  "fr": {
+   "names": "perdu au magasin"
+  },
+  "es": {
+   "names": "perdido en la tienda"
+  },
+  "it": {
+   "names": "perso nel negozio"
+  },
+  "pl": {
+   "names": "zgubiłem się w sklepie"
+  },
+  "uk": {
+   "names": "загубився в магазині"
+  },
+  "ka": {
+   "names": "მაღაზიაში დავიკარგე"
+  },
+  "en": {
+   "names": "lost in a shop"
+  },
+  "ru": {
+   "names": "потерялся в магазине"
+  }
+ },
+ "child-support": {
+  "de": {
+   "names": "Autismus Kind Evakuierung"
+  },
+  "fr": {
+   "names": "autisme enfant évacuation"
+  },
+  "es": {
+   "names": "autismo niño evacuación"
+  },
+  "it": {
+   "names": "autismo bambino evacuazione"
+  },
+  "pl": {
+   "names": "autyzm dziecko ewakuacja"
+  },
+  "uk": {
+   "names": "аутизм дитина евакуація"
+  },
+  "ka": {
+   "names": "აუტიზმი ბავშვი ევაკუაცია"
+  },
+  "en": {
+   "names": "autism sensory overload"
+  },
+  "ru": {
+   "names": "аутизм сенсорная нагрузка"
+  }
+ },
+ "cup-feeding": {
+  "de": {
+   "names": "Becherfütterung Baby"
+  },
+  "fr": {
+   "names": "nourrir bébé au gobelet"
+  },
+  "es": {
+   "names": "bebé alimentar vaso"
+  },
+  "it": {
+   "names": "neonato bicchierino"
+  },
+  "pl": {
+   "names": "karmienie kubeczkiem"
+  },
+  "uk": {
+   "names": "годування з чашки"
+  },
+  "ka": {
+   "names": "ჩვილის ჭიქით კვება"
+  },
+  "en": {
+   "names": "cup feeding baby"
+  },
+  "ru": {
+   "names": "кормление из чашки"
+  }
+ },
+ "dementia-evacuation": {
+  "de": {
+   "names": "Demenz Evakuierung"
+  },
+  "fr": {
+   "names": "démence évacuation"
+  },
+  "es": {
+   "names": "demencia evacuación"
+  },
+  "it": {
+   "names": "demenza evacuazione"
+  },
+  "pl": {
+   "names": "demencja ewakuacja"
+  },
+  "uk": {
+   "names": "деменція евакуація"
+  },
+  "ka": {
+   "names": "დემენცია ევაკუაცია"
+  },
+  "en": {
+   "names": "dementia evacuation"
+  },
+  "ru": {
+   "names": "деменция эвакуация"
+  }
+ },
+ "dementia-missing": {
+  "de": {
+   "names": "Demenz vermisst"
+  },
+  "fr": {
+   "names": "démence disparu"
+  },
+  "es": {
+   "names": "demencia desaparecido"
+  },
+  "it": {
+   "names": "demenza scomparsa"
+  },
+  "pl": {
+   "names": "demencja zaginiony"
+  },
+  "uk": {
+   "names": "деменція зник"
+  },
+  "ka": {
+   "names": "დემენცია დაკარგული"
+  },
+  "en": {
+   "names": "missing dementia"
+  },
+  "ru": {
+   "names": "деменция пропал"
+  }
+ },
+ "expressed-milk": {
+  "de": {
+   "names": "Muttermilch aufgetaut"
+  },
+  "fr": {
+   "names": "lait maternel décongelé"
+  },
+  "es": {
+   "names": "leche materna descongelada"
+  },
+  "it": {
+   "names": "latte materno scongelato"
+  },
+  "pl": {
+   "names": "rozmrożone mleko matki"
+  },
+  "uk": {
+   "names": "розморожене грудне молоко"
+  },
+  "ka": {
+   "names": "დედის რძის შენახვა"
+  },
+  "en": {
+   "names": "expressed milk thawed"
+  },
+  "ru": {
+   "names": "сцеженное молоко разморозилось"
+  }
+ },
+ "fall-alone": {
+  "de": {
+   "names": "ichbingestürzt",
+   "exact": [
+    "ich bin gestürzt"
+   ],
+   "terms": "gestürzt"
+  },
+  "fr": {
+   "names": "jesuistombé",
+   "exact": [
+    "je suis tombé seul"
+   ],
+   "terms": "tombé seul"
+  },
+  "es": {
+   "names": "mecaí",
+   "exact": [
+    "me caí solo"
+   ],
+   "terms": "caí solo"
+  },
+  "it": {
+   "names": "solocaduto",
+   "exact": [
+    "sono caduto da solo"
+   ],
+   "terms": "caduto solo"
+  },
+  "pl": {
+   "names": "upadłemsam",
+   "exact": [
+    "upadłem sam"
+   ],
+   "terms": "upadłem sam"
+  },
+  "uk": {
+   "names": "неможувстати",
+   "exact": [
+    "я впав на підлогу"
+   ],
+   "terms": "впав підлогу"
+  },
+  "ka": {
+   "names": "დავეცივერვდგები",
+   "exact": [
+    "დავეცი ვერ ვდგები"
+   ],
+   "terms": "დავეცი ვერ ვდგები"
+  },
+  "en": {
+   "names": "aloneandfell",
+   "exact": [
+    "I fell alone"
+   ]
+  },
+  "ru": {
+   "names": "немогувстать",
+   "exact": [
+    "я упал не встаю"
+   ]
+  }
+ },
+ "fall-prevention": {
+  "de": {
+   "names": "Stürze vermeiden"
+  },
+  "fr": {
+   "names": "prévenir chutes"
+  },
+  "es": {
+   "names": "prevenir caídas"
+  },
+  "it": {
+   "names": "prevenire cadute"
+  },
+  "pl": {
+   "names": "zapobieganie upadkom"
+  },
+  "uk": {
+   "names": "запобігання падінню"
+  },
+  "ka": {
+   "names": "დაცემის პრევენცია"
+  },
+  "en": {
+   "names": "fall prevention"
+  },
+  "ru": {
+   "names": "профилактика падений"
+  }
+ },
+ "febrile-seizure": {
+  "de": {
+   "names": "Fieberkrampf"
+  },
+  "fr": {
+   "names": "convulsion fébrile"
+  },
+  "es": {
+   "names": "convulsión febril"
+  },
+  "it": {
+   "names": "convulsioni febbrili"
+  },
+  "pl": {
+   "names": "drgawki gorączkowe"
+  },
+  "uk": {
+   "names": "фебрильні судоми"
+  },
+  "ka": {
+   "names": "ფებრილური კრუნჩხვა"
+  },
+  "en": {
+   "names": "fever seizure",
+   "exact": [
+    "febrile seizure"
+   ]
+  },
+  "ru": {
+   "names": "судороги при температуре",
+   "exact": [
+    "фебрильные судороги"
+   ]
+  }
+ },
+ "infant-sleep": {
+  "de": {
+   "names": "Baby sicher schlafen"
+  },
+  "fr": {
+   "names": "sommeil sûr bébé"
+  },
+  "es": {
+   "names": "sueño seguro bebé"
+  },
+  "it": {
+   "names": "sonno sicuro neonato"
+  },
+  "pl": {
+   "names": "bezpieczny sen niemowlęcia"
+  },
+  "uk": {
+   "names": "безпечний сон немовляти"
+  },
+  "ka": {
+   "names": "ჩვილის უსაფრთხო ძილი"
+  },
+  "en": {
+   "names": "safe infant sleep"
+  },
+  "ru": {
+   "names": "безопасный сон младенца"
+  }
+ },
+ "medicine-shortage": {
+  "de": {
+   "names": "Medikamente fehlen"
+  },
+  "fr": {
+   "names": "médicaments manquants"
+  },
+  "es": {
+   "names": "faltan medicamentos"
+  },
+  "it": {
+   "names": "farmaci finiti"
+  },
+  "pl": {
+   "names": "brak leków"
+  },
+  "uk": {
+   "names": "закінчуються ліки"
+  },
+  "ka": {
+   "names": "წამალი მთავრდება"
+  },
+  "en": {
+   "names": "medicine shortage"
+  },
+  "ru": {
+   "names": "заканчиваются лекарства"
+  }
+ },
+ "newborn-ill": {
+  "de": {
+   "names": "Neugeborenes krank"
+  },
+  "fr": {
+   "names": "nouveau né malade"
+  },
+  "es": {
+   "names": "recién nacido enfermo"
+  },
+  "it": {
+   "names": "neonato malato"
+  },
+  "pl": {
+   "names": "chory noworodek"
+  },
+  "uk": {
+   "names": "захворіло немовля"
+  },
+  "ka": {
+   "names": "ახალშობილი ავადაა"
+  },
+  "en": {
+   "names": "sick newborn"
+  },
+  "ru": {
+   "names": "новорождённыйвялый",
+   "exact": [
+    "новорождённому плохо"
+   ]
+  }
+ },
+ "older-weather": {
+  "de": {
+   "names": "Senioren Hitze Kälte"
+  },
+  "fr": {
+   "names": "seniors chaleur froid"
+  },
+  "es": {
+   "names": "mayores calor frío"
+  },
+  "it": {
+   "names": "anziani caldo freddo"
+  },
+  "pl": {
+   "names": "seniorzy upał mróz"
+  },
+  "uk": {
+   "names": "літні люди спека холод"
+  },
+  "ka": {
+   "names": "ხანდაზმული სიცხე სიცივე"
+  },
+  "en": {
+   "names": "older adults heat cold"
+  },
+  "ru": {
+   "names": "пожилые жара холод"
+  }
+ },
+ "pet-breathing": {
+  "de": {
+   "names": "HundAtemnot",
+   "exact": [
+    "Hund Katze Atemnot"
+   ],
+   "terms": "Hund Katze Atemnot"
+  },
+  "fr": {
+   "names": "chienrespiremal",
+   "exact": [
+    "chien chat détresse respiratoire"
+   ],
+   "terms": "chien chat détresse respiratoire"
+  },
+  "es": {
+   "names": "perronorespira",
+   "exact": [
+    "perro gato dificultad respirar"
+   ],
+   "terms": "perro gato dificultad respirar"
+  },
+  "it": {
+   "names": "canenonrespira gattononrespira",
+   "exact": [
+    "cane gatto non respira"
+   ],
+   "terms": "cane gatto respira"
+  },
+  "pl": {
+   "names": "piesdusisię",
+   "exact": [
+    "pies kot duszność"
+   ],
+   "terms": "pies kot duszność"
+  },
+  "uk": {
+   "names": "собакакітзадихається",
+   "exact": [
+    "собака кіт задихається"
+   ],
+   "terms": "собака кіт задихається"
+  },
+  "ka": {
+   "names": "ძაღლისუნთქვა",
+   "exact": [
+    "ძაღლი კატა სუნთქვა უჭირს"
+   ],
+   "terms": "ძაღლი კატა სუნთქვა უჭირს"
+  },
+  "en": {
+   "names": "petbreathingcollapse",
+   "exact": [
+    "pet breathing collapse"
+   ]
+  },
+  "ru": {
+   "names": "животноезадыхается",
+   "exact": [
+    "животное задыхается"
+   ]
+  }
+ },
+ "pet-evacuate": {
+  "de": {
+   "names": "Hund Katze Evakuierung"
+  },
+  "fr": {
+   "names": "évacuation chien chat"
+  },
+  "es": {
+   "names": "evacuación perro gato"
+  },
+  "it": {
+   "names": "evacuazione cane gatto"
+  },
+  "pl": {
+   "names": "ewakuacja psa kota"
+  },
+  "uk": {
+   "names": "евакуація тварини"
+  },
+  "ka": {
+   "names": "ცხოველის ევაკუაცია"
+  },
+  "en": {
+   "names": "evacuatepets",
+   "exact": [
+    "evacuate pets now"
+   ]
+  },
+  "ru": {
+   "names": "эвакуация с животными"
+  }
+ },
+ "pet-heat": {
+  "de": {
+   "names": "Hundüberhitzt",
+   "exact": [
+    "Hund Katze Hitzschlag"
+   ],
+   "terms": "Hund Katze Hitzschlag"
+  },
+  "fr": {
+   "names": "chientropchaud",
+   "exact": [
+    "chien chat coup de chaleur"
+   ],
+   "terms": "chien chat coup chaleur"
+  },
+  "es": {
+   "names": "perromuchocalor",
+   "exact": [
+    "perro gato golpe de calor"
+   ],
+   "terms": "perro gato golpe calor"
+  },
+  "it": {
+   "names": "caneaccaldato",
+   "exact": [
+    "cane gatto colpo di calore"
+   ],
+   "terms": "cane gatto colpo calore"
+  },
+  "pl": {
+   "names": "piesprzegrzany",
+   "exact": [
+    "pies kot udar cieplny"
+   ],
+   "terms": "pies kot udar cieplny"
+  },
+  "uk": {
+   "names": "собакакітперегрів",
+   "exact": [
+    "собака кіт перегрів"
+   ],
+   "terms": "собака кіт перегрів"
+  },
+  "ka": {
+   "names": "ძაღლიკატაგადახურება",
+   "exact": [
+    "ძაღლი კატა გადახურება"
+   ],
+   "terms": "ძაღლი კატა გადახურება"
+  },
+  "en": {
+   "names": "petoverheating",
+   "exact": [
+    "pet overheating"
+   ]
+  },
+  "ru": {
+   "names": "перегревпитомца",
+   "exact": [
+    "перегрев питомца"
+   ]
+  }
+ },
+ "pet-injury": {
+  "de": {
+   "names": "HundKatzeverletzt",
+   "exact": [
+    "Hund Katze verletzt"
+   ],
+   "terms": "Hund Katze verletzt"
+  },
+  "fr": {
+   "names": "chienchatblessé",
+   "exact": [
+    "chien chat blessé"
+   ],
+   "terms": "chien chat blessé"
+  },
+  "es": {
+   "names": "perrogatoherido",
+   "exact": [
+    "perro gato herido"
+   ],
+   "terms": "perro gato herido"
+  },
+  "it": {
+   "names": "canegattoferito",
+   "exact": [
+    "cane gatto ferito"
+   ],
+   "terms": "cane gatto ferito"
+  },
+  "pl": {
+   "names": "pieskotranny",
+   "exact": [
+    "pies kot ranny"
+   ],
+   "terms": "pies kot ranny"
+  },
+  "uk": {
+   "names": "собакакіттравма",
+   "exact": [
+    "собака кіт травма"
+   ],
+   "terms": "собака кіт травма"
+  },
+  "ka": {
+   "names": "ძაღლიკატატრავმა",
+   "exact": [
+    "ძაღლი კატა ტრავმა"
+   ],
+   "terms": "ძაღლი კატა ტრავმა"
+  },
+  "en": {
+   "names": "petbleedinginjury",
+   "exact": [
+    "pet bleeding injury"
+   ]
+  },
+  "ru": {
+   "names": "травмаживотного",
+   "exact": [
+    "травма животного"
+   ]
+  }
+ },
+ "pet-livestock": {
+  "de": {
+   "names": "Pferde Vieh Evakuierung"
+  },
+  "fr": {
+   "names": "chevaux bétail évacuation"
+  },
+  "es": {
+   "names": "caballos ganado evacuación"
+  },
+  "it": {
+   "names": "cavalli bestiame evacuazione"
+  },
+  "pl": {
+   "names": "konie bydło ewakuacja"
+  },
+  "uk": {
+   "names": "коні худоба евакуація"
+  },
+  "ka": {
+   "names": "ცხენები პირუტყვი ევაკუაცია"
+  },
+  "en": {
+   "names": "livestock horses"
+  },
+  "ru": {
+   "names": "эвакуация скота"
+  }
+ },
+ "pet-lost": {
+  "de": {
+   "names": "Haustier vermisst"
+  },
+  "fr": {
+   "names": "animal perdu"
+  },
+  "es": {
+   "names": "mascota perdida"
+  },
+  "it": {
+   "names": "animale smarrito"
+  },
+  "pl": {
+   "names": "zaginione zwierzę"
+  },
+  "uk": {
+   "names": "зник улюбленець"
+  },
+  "ka": {
+   "names": "დაკარგული ცხოველი"
+  },
+  "en": {
+   "names": "lost pet"
+  },
+  "ru": {
+   "names": "потерялся питомец"
+  }
+ },
+ "pet-poisoning": {
+  "de": {
+   "names": "Hund Katze Vergiftung"
+  },
+  "fr": {
+   "names": "chien chat empoisonnement"
+  },
+  "es": {
+   "names": "perro gato intoxicación"
+  },
+  "it": {
+   "names": "cane gatto avvelenamento"
+  },
+  "pl": {
+   "names": "pies kot zatrucie"
+  },
+  "uk": {
+   "names": "собака кіт отруєння"
+  },
+  "ka": {
+   "names": "ძაღლი კატა მოწამვლა"
+  },
+  "en": {
+   "names": "pet poisoning"
+  },
+  "ru": {
+   "names": "отравление животного"
+  }
+ },
+ "pet-return": {
+  "de": {
+   "names": "Haustiere Heimkehr"
+  },
+  "fr": {
+   "names": "retour animaux maison"
+  },
+  "es": {
+   "names": "regreso mascotas casa"
+  },
+  "it": {
+   "names": "rientro animali casa"
+  },
+  "pl": {
+   "names": "powrót zwierząt do domu"
+  },
+  "uk": {
+   "names": "повернення тварин додому"
+  },
+  "ka": {
+   "names": "ცხოველის სახლში დაბრუნება"
+  },
+  "en": {
+   "names": "pet return home"
+  },
+  "ru": {
+   "names": "возвращение с питомцем"
+  }
+ },
+ "pet-shelter": {
+  "de": {
+   "names": "Haustiere Notunterkunft"
+  },
+  "fr": {
+   "names": "animaux abri"
+  },
+  "es": {
+   "names": "mascotas refugio"
+  },
+  "it": {
+   "names": "animali rifugio"
+  },
+  "pl": {
+   "names": "zwierzęta schronienie"
+  },
+  "uk": {
+   "names": "тварини укриття"
+  },
+  "ka": {
+   "names": "ცხოველები თავშესაფარი"
+  },
+  "en": {
+   "names": "pets shelter"
+  },
+  "ru": {
+   "names": "питомцы в укрытии"
+  }
+ },
+ "pet-small": {
+  "de": {
+   "names": "Vögel Reptilien Nager"
+  },
+  "fr": {
+   "names": "oiseaux reptiles rongeurs"
+  },
+  "es": {
+   "names": "aves reptiles roedores"
+  },
+  "it": {
+   "names": "uccelli rettili roditori"
+  },
+  "pl": {
+   "names": "ptaki gady gryzonie"
+  },
+  "uk": {
+   "names": "птахи рептилії гризуни"
+  },
+  "ka": {
+   "names": "ფრინველები ქვეწარმავლები მღრღნელები"
+  },
+  "en": {
+   "names": "birds reptiles rodents"
+  },
+  "ru": {
+   "names": "птицы рептилии грызуны"
+  }
+ },
+ "pet-supplies": {
+  "de": {
+   "names": "TierfutterMedikamente",
+   "exact": [
+    "Tierfutter Medikamente"
+   ],
+   "terms": "Tierfutter Medikamente"
+  },
+  "fr": {
+   "names": "nourrituremédicamentsanimaux",
+   "exact": [
+    "nourriture médicaments animaux"
+   ],
+   "terms": "nourriture médicaments animaux"
+  },
+  "es": {
+   "names": "alimentomedicamentosmascotas",
+   "exact": [
+    "alimento medicamentos mascotas"
+   ],
+   "terms": "alimento medicamentos mascotas"
+  },
+  "it": {
+   "names": "cibofarmacianimali",
+   "exact": [
+    "cibo farmaci animali"
+   ],
+   "terms": "cibo farmaci animali"
+  },
+  "pl": {
+   "names": "karmalekizwierząt",
+   "exact": [
+    "karma leki zwierząt"
+   ],
+   "terms": "karma leki zwierząt"
+  },
+  "uk": {
+   "names": "кормлікитварини",
+   "exact": [
+    "корм ліки тварини"
+   ],
+   "terms": "корм ліки тварини"
+  },
+  "ka": {
+   "names": "ცხოველისსაკვებიწამლები",
+   "exact": [
+    "ცხოველის საკვები წამლები"
+   ]
+  },
+  "en": {
+   "names": "petfoodmedicine",
+   "exact": [
+    "pet food medicine"
+   ]
+  },
+  "ru": {
+   "names": "кормлекарствапитомца",
+   "exact": [
+    "корм лекарства питомца"
+   ]
+  }
+ },
+ "school-pickup": {
+  "de": {
+   "names": "Abholplan Schule"
+  },
+  "fr": {
+   "names": "plan de sortie scolaire en urgence"
+  },
+  "es": {
+   "names": "plan de recogida escolar"
+  },
+  "it": {
+   "names": "piano ritiro da scuola"
+  },
+  "pl": {
+   "names": "plan odbioru ze szkoły"
+  },
+  "uk": {
+   "names": "план отримання дитини зі школи"
+  },
+  "ka": {
+   "names": "სკოლიდან წამოყვანის გეგმა"
+  },
+  "en": {
+   "names": "school pickup plan"
+  },
+  "ru": {
+   "names": "план встречи у школы"
+  }
+ },
+ "swallowed-battery-magnet": {
+  "de": {
+   "names": "KnopfzelleMagnetverschluckt",
+   "exact": [
+    "Knopfzelle Magnet verschluckt",
+    "BatterieMagnetverschluckt",
+    "Batterie Magnet verschluckt"
+   ],
+   "terms": "Knopfzelle Magnet verschluckt Batterie"
+  },
+  "fr": {
+   "names": "pileavalée",
+   "exact": [
+    "pile bouton aimant avalé",
+    "pileaimantavalé",
+    "pile aimant avalé"
+   ],
+   "terms": "pile bouton aimant avalé"
+  },
+  "es": {
+   "names": "tragópila tragóimán",
+   "exact": [
+    "pila botón imán tragado",
+    "tragópilaimán",
+    "tragó pila imán"
+   ],
+   "terms": "pila botón imán tragado tragó"
+  },
+  "it": {
+   "names": "pilaingerita",
+   "exact": [
+    "pila bottone magnete ingerito",
+    "pilamagneteingerito",
+    "pila magnete ingerito"
+   ],
+   "terms": "pila bottone magnete ingerito"
+  },
+  "pl": {
+   "names": "połknąłbaterię połknąłmagnes",
+   "exact": [
+    "połknięty magnes bateria guzikowa",
+    "połkniętabateriamagnes",
+    "połknięta bateria magnes"
+   ],
+   "terms": "połknięty magnes bateria guzikowa połknięta"
+  },
+  "uk": {
+   "names": "проковтнувбатарейкумагніт",
+   "exact": [
+    "проковтнув батарейку магніт"
+   ],
+   "terms": "проковтнув батарейку магніт"
+  },
+  "ka": {
+   "names": "ბატარეამაგნიტიგადაყლაპა",
+   "exact": [
+    "ბატარეა მაგნიტი გადაყლაპა",
+    "გადაყლაპაელემენტიმაგნიტი",
+    "გადაყლაპა ელემენტი მაგნიტი"
+   ],
+   "terms": "ბატარეა მაგნიტი გადაყლაპა ელემენტი"
+  },
+  "en": {
+   "names": "swallowedbattery swallowedmagnet",
+   "exact": [
+    "swallowed magnet button battery",
+    "swallowed battery or magnet"
+   ]
+  },
+  "ru": {
+   "names": "проглотилмагнитбатарейку",
+   "exact": [
+    "проглотил магнит батарейку",
+    "проглотилбатарейку проглотилмагнит",
+    "проглотил батарейку или магнит"
+   ]
+  }
+ },
+ "abdominal-pain": {
+  "en": {
+   "names": "severe abdominal pain"
+  },
+  "ru": {
+   "names": "сильная боль в животе"
+  },
+  "de": {
+   "names": "starke Bauchschmerzen"
+  },
+  "fr": {
+   "names": "forte douleur abdominale"
+  },
+  "es": {
+   "names": "dolor abdominal intenso"
+  },
+  "it": {
+   "names": "forte dolore addominale"
+  },
+  "pl": {
+   "names": "silny ból brzucha"
+  },
+  "uk": {
+   "names": "сильний біль у животі"
+  },
+  "ka": {
+   "names": "მუცლის ძლიერი ტკივილი"
+  }
+ },
+ "chemical-burn": {
+  "en": {
+   "names": "chemical burn"
+  },
+  "ru": {
+   "names": "химический ожог"
+  },
+  "de": {
+   "names": "Verätzung"
+  },
+  "fr": {
+   "names": "brûlure chimique"
+  },
+  "es": {
+   "names": "quemadura química"
+  },
+  "it": {
+   "names": "ustione chimica"
+  },
+  "pl": {
+   "names": "oparzenie chemiczne"
+  },
+  "uk": {
+   "names": "хімічний опік"
+  },
+  "ka": {
+   "names": "ქიმიური დამწვრობა"
+  }
+ },
+ "difficulty-breathing": {
+  "en": {
+   "names": "shortnessofbreath",
+   "exact": [
+    "shortness of breath"
+   ]
+  },
+  "ru": {
+   "names": "одышка"
+  },
+  "de": {
+   "names": "Atemnot"
+  },
+  "fr": {
+   "names": "essoufflement"
+  },
+  "es": {
+   "names": "faltadeaire",
+   "exact": [
+    "falta de aire"
+   ],
+   "terms": "falta aire"
+  },
+  "it": {
+   "names": "fiatocorto",
+   "exact": [
+    "fiato corto"
+   ],
+   "terms": "fiato corto"
+  },
+  "pl": {
+   "names": "duszność"
+  },
+  "uk": {
+   "names": "задишка"
+  },
+  "ka": {
+   "names": "ქოშინი"
+  }
+ },
+ "fainting": {
+  "en": {
+   "names": "feelingfaint",
+   "exact": [
+    "feeling faint"
+   ]
+  },
+  "ru": {
+   "names": "предобморочноесостояние",
+   "exact": [
+    "предобморочное состояние"
+   ]
+  },
+  "de": {
+   "names": "Kreislaufschwäche"
+  },
+  "fr": {
+   "names": "malaisevagal",
+   "exact": [
+    "malaise vagal"
+   ],
+   "terms": "malaise vagal"
+  },
+  "es": {
+   "names": "sensacióndedesmayo",
+   "exact": [
+    "sensación de desmayo"
+   ],
+   "terms": "sensación desmayo"
+  },
+  "it": {
+   "names": "svenimento"
+  },
+  "pl": {
+   "names": "zasłabnięcie"
+  },
+  "uk": {
+   "names": "переднепритомнийстан",
+   "exact": [
+    "переднепритомний стан"
+   ],
+   "terms": "переднепритомний стан"
+  },
+  "ka": {
+   "names": "გულისწასვლა",
+   "exact": [
+    "გულის წასვლა"
+   ],
+   "terms": "გულის წასვლა"
+  }
+ },
+ "ketoacidosis": {
+  "en": {
+   "names": "ketoacidosis"
+  },
+  "ru": {
+   "names": "кетоацидоз"
+  },
+  "de": {
+   "names": "Ketoazidose"
+  },
+  "fr": {
+   "names": "acidocétose"
+  },
+  "es": {
+   "names": "cetoacidosis"
+  },
+  "it": {
+   "names": "chetoacidosi"
+  },
+  "pl": {
+   "names": "kwasica ketonowa"
+  },
+  "uk": {
+   "names": "кетоацидоз"
+  },
+  "ka": {
+   "names": "კეტოაციდოზი"
+  }
+ },
+ "maternal-emergency": {
+  "en": {
+   "names": "pregnancy warning signs"
+  },
+  "ru": {
+   "names": "осложнения беременности"
+  },
+  "de": {
+   "names": "Schwangerschaft Warnzeichen"
+  },
+  "fr": {
+   "names": "grossesse signes de danger"
+  },
+  "es": {
+   "names": "embarazo signos de alarma"
+  },
+  "it": {
+   "names": "gravidanza segnali di pericolo"
+  },
+  "pl": {
+   "names": "zagrożenie ciąży"
+  },
+  "uk": {
+   "names": "ускладнення вагітності"
+  },
+  "ka": {
+   "names": "ორსულობის გართულება"
+  }
+ },
+ "meningitis": {
+  "en": {
+   "names": "meningitis"
+  },
+  "ru": {
+   "names": "менингит"
+  },
+  "de": {
+   "names": "Hirnhautentzündung"
+  },
+  "fr": {
+   "names": "méningite"
+  },
+  "es": {
+   "names": "meningitis"
+  },
+  "it": {
+   "names": "meningite"
+  },
+  "pl": {
+   "names": "zapalenieoponmózgowych",
+   "exact": [
+    "zapalenie opon mózgowych"
+   ],
+   "terms": "zapalenie opon mózgowych"
+  },
+  "uk": {
+   "names": "менінгіт"
+  },
+  "ka": {
+   "names": "მენინგიტი"
+  }
+ },
+ "opioid-overdose": {
+  "en": {
+   "names": "opioidoverdose",
+   "exact": [
+    "opioid overdose"
+   ]
+  },
+  "ru": {
+   "names": "опиоиды героин",
+   "exact": [
+    "передозировка опиоидов"
+   ]
+  },
+  "de": {
+   "names": "Opioide Heroin"
+  },
+  "fr": {
+   "names": "opioïdes héroïne",
+   "exact": [
+    "surdose opioïdes"
+   ],
+   "terms": "surdose"
+  },
+  "es": {
+   "names": "opioides heroína",
+   "exact": [
+    "sobredosis opioides"
+   ],
+   "terms": "sobredosis"
+  },
+  "it": {
+   "names": "oppioidi eroina",
+   "exact": [
+    "overdose oppioidi"
+   ],
+   "terms": "overdose"
+  },
+  "pl": {
+   "names": "opioidy heroina",
+   "exact": [
+    "przedawkowanie opioidów"
+   ],
+   "terms": "przedawkowanie opioidów"
+  },
+  "uk": {
+   "names": "опіоїди героїн",
+   "exact": [
+    "передозування опіоїдів"
+   ],
+   "terms": "передозування опіоїдів"
+  },
+  "ka": {
+   "names": "ოპიოიდებისზედოზირება",
+   "exact": [
+    "ოპიოიდების ზედოზირება"
+   ],
+   "terms": "ოპიოიდების ზედოზირება"
+  }
+ },
+ "sepsis": {
+  "en": {
+   "names": "sepsis"
+  },
+  "ru": {
+   "names": "сепсис"
+  },
+  "de": {
+   "names": "Sepsis"
+  },
+  "fr": {
+   "names": "septicémie"
+  },
+  "es": {
+   "names": "sepsis"
+  },
+  "it": {
+   "names": "sepsi"
+  },
+  "pl": {
+   "names": "sepsa"
+  },
+  "uk": {
+   "names": "сепсис"
+  },
+  "ka": {
+   "names": "სეფსისი"
+  }
+ },
+ "suicide-risk": {
+  "en": {
+   "names": "suiciderisk",
+   "exact": [
+    "suicide risk"
+   ]
+  },
+  "ru": {
+   "names": "рисксуицида",
+   "exact": [
+    "риск суицида"
+   ]
+  },
+  "de": {
+   "names": "Suizidgefahr",
+   "exact": [
+    "Suizidgefahr"
+   ]
+  },
+  "fr": {
+   "names": "risquesuicidaire",
+   "exact": [
+    "risque suicidaire"
+   ]
+  },
+  "es": {
+   "names": "riesgosuicida",
+   "exact": [
+    "riesgo suicida"
+   ]
+  },
+  "it": {
+   "names": "rischiosuicidio",
+   "exact": [
+    "rischio suicidio"
+   ]
+  },
+  "pl": {
+   "names": "ryzykosamobójstwa",
+   "exact": [
+    "ryzyko samobójstwa"
+   ]
+  },
+  "uk": {
+   "names": "ризиксамогубства",
+   "exact": [
+    "ризик самогубства"
+   ]
+  },
+  "ka": {
+   "names": "სუიციდისრისკი",
+   "exact": [
+    "სუიციდის რისკი"
+   ]
+  }
+ },
+ "unresponsive": {
+  "en": {
+   "names": "not responding"
+  },
+  "ru": {
+   "names": "не реагирует"
+  },
+  "de": {
+   "names": "reagiert nicht"
+  },
+  "fr": {
+   "names": "ne répond pas"
+  },
+  "es": {
+   "names": "no responde"
+  },
+  "it": {
+   "names": "non risponde"
+  },
+  "pl": {
+   "names": "nie reaguje"
+  },
+  "uk": {
+   "names": "не реагує"
+  },
+  "ka": {
+   "names": "არ რეაგირებს"
+  }
+ },
+ "avalanche-self": {
+  "de": {
+   "names": "Lawinentraining Selbstrettung üben"
+  },
+  "en": {
+   "names": "avalanche self rescue practice training"
+  },
+  "es": {
+   "names": "práctica de autorrescate en avalanchas"
+  },
+  "fr": {
+   "names": "entraînement au sauvetage en avalanche"
+  },
+  "it": {
+   "names": "esercitazione di autosoccorso in valanga"
+  },
+  "ka": {
+   "names": "ზვავში თვითგადარჩენის ვარჯიში"
+  },
+  "pl": {
+   "names": "ćwiczenia samoratowania w lawinie"
+  },
+  "ru": {
+   "names": "тренировка самоспасения в лавине подготовка"
+  },
+  "uk": {
+   "names": "тренування самопорятунку в лавині"
+  }
+ },
+ "await-rescue": {
+  "de": {
+   "names": "auf Rettung warten"
+  },
+  "en": {
+   "names": "waiting for rescuers"
+  },
+  "es": {
+   "names": "esperar rescate"
+  },
+  "fr": {
+   "names": "attendre les secours"
+  },
+  "it": {
+   "names": "attesa soccorsi"
+  },
+  "ka": {
+   "names": "მაშველების მოლოდინი"
+  },
+  "pl": {
+   "names": "czekam na ratowników"
+  },
+  "ru": {
+   "names": "жду спасателей"
+  },
+  "uk": {
+   "names": "чекаю на рятувальників"
+  }
+ },
+ "bear-encounter": {
+  "de": {
+   "names": "Bär Begegnung"
+  },
+  "en": {
+   "names": "bear encounter"
+  },
+  "es": {
+   "names": "encuentro oso"
+  },
+  "fr": {
+   "names": "rencontre ours"
+  },
+  "it": {
+   "names": "incontro orso"
+  },
+  "ka": {
+   "names": "დათვთან შეხვედრა"
+  },
+  "pl": {
+   "names": "spotkanie z niedźwiedziem"
+  },
+  "ru": {
+   "names": "встреча с медведем медведь"
+  },
+  "uk": {
+   "names": "зустріч з ведмедем"
+  }
+ },
+ "camp-hygiene": {
+  "de": {
+   "names": "Lagerhygiene Abfälle"
+  },
+  "en": {
+   "names": "camp hygiene waste food"
+  },
+  "es": {
+   "names": "higiene campamento residuos"
+  },
+  "fr": {
+   "names": "hygiène camping déchets"
+  },
+  "it": {
+   "names": "igiene campeggio rifiuti"
+  },
+  "ka": {
+   "names": "ბანაკის ჰიგიენა ნარჩენები"
+  },
+  "pl": {
+   "names": "higiena obozu odpady"
+  },
+  "ru": {
+   "names": "гигиена лагеря отходы еда"
+  },
+  "uk": {
+   "names": "гігієна табору відходи"
+  }
+ },
+ "canyon-flood": {
+  "de": {
+   "names": "Sturzflut Schlucht"
+  },
+  "en": {
+   "names": "flash flood canyon"
+  },
+  "es": {
+   "names": "riada cañón"
+  },
+  "fr": {
+   "names": "crue soudaine canyon"
+  },
+  "it": {
+   "names": "piena improvvisa gola"
+  },
+  "ka": {
+   "names": "უეცარი წყალდიდობა ხეობაში"
+  },
+  "pl": {
+   "names": "powódź błyskawiczna wąwóz"
+  },
+  "ru": {
+   "names": "паводок ущелье затопило каньон"
+  },
+  "uk": {
+   "names": "раптовий паводок ущелина"
+  }
+ },
+ "exposed-heat": {
+  "de": {
+   "names": "Hitze ohne Schatten"
+  },
+  "en": {
+   "names": "heat no shade steppe"
+  },
+  "es": {
+   "names": "calor sin sombra"
+  },
+  "fr": {
+   "names": "chaleur sans ombre"
+  },
+  "it": {
+   "names": "caldo senza ombra"
+  },
+  "ka": {
+   "names": "სიცხე ჩრდილის გარეშე"
+  },
+  "pl": {
+   "names": "upał bez cienia"
+  },
+  "ru": {
+   "names": "жара степь без тени"
+  },
+  "uk": {
+   "names": "спека без тіні"
+  }
+ },
+ "find-water": {
+  "de": {
+   "names": "Trinkwasser finden"
+  },
+  "en": {
+   "names": "find drinking water trail"
+  },
+  "es": {
+   "names": "buscar agua potable"
+  },
+  "fr": {
+   "names": "trouver eau potable"
+  },
+  "it": {
+   "names": "trovare acqua potabile"
+  },
+  "ka": {
+   "names": "სასმელი წყლის პოვნა"
+  },
+  "pl": {
+   "names": "szukanie wody pitnej"
+  },
+  "ru": {
+   "names": "источник где найти воду"
+  },
+  "uk": {
+   "names": "знайти питну воду"
+  }
+ },
+ "forest-night": {
+  "de": {
+   "names": "Übernachtung Wald"
+  },
+  "en": {
+   "names": "night in forest"
+  },
+  "es": {
+   "names": "noche en bosque"
+  },
+  "fr": {
+   "names": "nuit en forêt"
+  },
+  "it": {
+   "names": "notte nel bosco"
+  },
+  "ka": {
+   "names": "ტყეში ღამისთევა"
+  },
+  "pl": {
+   "names": "nocleg w lesie"
+  },
+  "ru": {
+   "names": "ночёвка в лесу"
+  },
+  "uk": {
+   "names": "ночівля в лісі"
+  }
+ },
+ "hiking-kit": {
+  "de": {
+   "names": "Wanderausrüstung"
+  },
+  "en": {
+   "names": "hiking gear pack"
+  },
+  "es": {
+   "names": "equipo senderismo"
+  },
+  "fr": {
+   "names": "équipement randonnée"
+  },
+  "it": {
+   "names": "attrezzatura escursione"
+  },
+  "ka": {
+   "names": "სალაშქრო აღჭურვილობა"
+  },
+  "pl": {
+   "names": "ekwipunek turystyczny"
+  },
+  "ru": {
+   "names": "собрать рюкзак в поход"
+  },
+  "uk": {
+   "names": "спорядження в похід"
+  }
+ },
+ "lost-child-outdoors": {
+  "de": {
+   "names": "imWaldverirrt",
+   "exact": [
+    "Kind im Wald verirrt"
+   ],
+   "terms": "Kind Wald verirrt"
+  },
+  "en": {
+   "names": "lostinwoods",
+   "exact": [
+    "child lost in woods",
+    "I got separated from adults",
+    "I got separated from the adults"
+   ]
+  },
+  "es": {
+   "names": "niñoperdidobosque",
+   "exact": [
+    "niño perdido bosque"
+   ],
+   "terms": "niño perdido bosque"
+  },
+  "fr": {
+   "names": "enfantperduforêt",
+   "exact": [
+    "enfant perdu forêt"
+   ],
+   "terms": "enfant perdu forêt"
+  },
+  "it": {
+   "names": "bambinopersobosco",
+   "exact": [
+    "bambino perso bosco"
+   ],
+   "terms": "bambino perso bosco"
+  },
+  "ka": {
+   "names": "ბავშვიტყეშიდაიკარგა",
+   "exact": [
+    "ბავშვი ტყეში დაიკარგა"
+   ],
+   "terms": "ბავშვი ტყეში დაიკარგა"
+  },
+  "pl": {
+   "names": "lesiezgubiłem",
+   "exact": [
+    "dziecko zgubiło się w lesie"
+   ],
+   "terms": "dziecko zgubiło lesie"
+  },
+  "ru": {
+   "names": "лесупотерялся",
+   "exact": [
+    "отстал от взрослых ребёнок потерялся в лесу"
+   ]
+  },
+  "uk": {
+   "names": "лісізагубився",
+   "exact": [
+    "дитина загубилася в лісі"
+   ],
+   "terms": "дитина загубилася лісі"
+  }
+ },
+ "map-compass": {
+  "de": {
+   "names": "Karte Kompass Orientierung"
+  },
+  "en": {
+   "names": "map compass navigation"
+  },
+  "es": {
+   "names": "mapa brújula orientación"
+  },
+  "fr": {
+   "names": "carte boussole orientation"
+  },
+  "it": {
+   "names": "mappa bussola orientamento"
+  },
+  "ka": {
+   "names": "რუკა კომპასი ორიენტაცია"
+  },
+  "pl": {
+   "names": "mapa kompas orientacja"
+  },
+  "ru": {
+   "names": "карта компас ориентирование"
+  },
+  "uk": {
+   "names": "карта компас орієнтування"
+  }
+ },
+ "out-of-water": {
+  "de": {
+   "names": "Wasseraufgebraucht",
+   "exact": [
+    "Wasser aufgebraucht"
+   ],
+   "terms": "Wasser aufgebraucht"
+  },
+  "en": {
+   "names": "outofwater",
+   "exact": [
+    "ran out of water"
+   ]
+  },
+  "es": {
+   "names": "cantimploravacía",
+   "exact": [
+    "sin agua en ruta"
+   ],
+   "terms": "sin agua ruta"
+  },
+  "fr": {
+   "names": "gourdevide",
+   "exact": [
+    "plus d’eau en randonnée"
+   ],
+   "terms": "plus d’eau randonnée"
+  },
+  "it": {
+   "names": "finitaacquaescursione",
+   "exact": [
+    "finita acqua escursione"
+   ],
+   "terms": "finita acqua escursione"
+  },
+  "ka": {
+   "names": "წყალიგამითავდა",
+   "exact": [
+    "წყალი გამითავდა"
+   ],
+   "terms": "წყალი გამითავდა"
+  },
+  "pl": {
+   "names": "zabrakłowody",
+   "exact": [
+    "zabrakło wody"
+   ],
+   "terms": "zabrakło wody"
+  },
+  "ru": {
+   "names": "закончиласьвода",
+   "exact": [
+    "закончилась вода в походе"
+   ]
+  },
+  "uk": {
+   "names": "закінчиласявода",
+   "exact": [
+    "закінчилася вода"
+   ],
+   "terms": "закінчилася вода"
+  }
+ },
+ "report-coordinates": {
+  "de": {
+   "names": "Koordinaten Breitengrad Längengrad"
+  },
+  "en": {
+   "names": "coordinates latitude longitude"
+  },
+  "es": {
+   "names": "coordenadas latitud longitud"
+  },
+  "fr": {
+   "names": "coordonnées latitude longitude"
+  },
+  "it": {
+   "names": "coordinate latitudine longitudine"
+  },
+  "ka": {
+   "names": "კოორდინატები განედი გრძედი"
+  },
+  "pl": {
+   "names": "współrzędne geograficzne"
+  },
+  "ru": {
+   "names": "координаты широта долгота"
+  },
+  "uk": {
+   "names": "координати широта довгота"
+  }
+ },
+ "river-rescue": {
+  "de": {
+   "names": "Flussrettung Person mitgerissen",
+   "exact": [
+    "Person im Fluss mitgerissen"
+   ],
+   "terms": "Person Fluss mitgerissen"
+  },
+  "en": {
+   "names": "river rescue person swept away",
+   "exact": [
+    "someone swept away in river"
+   ]
+  },
+  "es": {
+   "names": "persona arrastrada rescate río",
+   "exact": [
+    "persona arrastrada por el río"
+   ],
+   "terms": "persona arrastrada río"
+  },
+  "fr": {
+   "names": "secourir personne emportée rivière",
+   "exact": [
+    "personne emportée par la rivière"
+   ],
+   "terms": "personne emportée rivière"
+  },
+  "it": {
+   "names": "persona trascinata soccorso fiume",
+   "exact": [
+    "persona trascinata dal fiume"
+   ],
+   "terms": "persona trascinata fiume"
+  },
+  "ka": {
+   "names": "მდინარემწაიღო",
+   "exact": [
+    "ადამიანი მდინარემ წაიღო"
+   ],
+   "terms": "ადამიანი მდინარემ წაიღო"
+  },
+  "pl": {
+   "names": "ratowanie porwanego przez rzekę",
+   "exact": [
+    "człowiek porwany przez nurt"
+   ],
+   "terms": "człowiek porwany nurt"
+  },
+  "ru": {
+   "names": "спасениенареке",
+   "exact": [
+    "человека уносит рекой спасение на реке",
+    "человека уносит рекой"
+   ]
+  },
+  "uk": {
+   "names": "людину несе річкою",
+   "exact": [
+    "людину відносить річкою"
+   ],
+   "terms": "людину відносить річкою"
+  }
+ },
+ "separated-hiker": {
+  "de": {
+   "names": "Wanderer vermisst Gruppe getrennt"
+  },
+  "en": {
+   "names": "missing hiker separated group"
+  },
+  "es": {
+   "names": "excursionista desaparecido grupo"
+  },
+  "fr": {
+   "names": "randonneur disparu groupe séparé"
+  },
+  "it": {
+   "names": "escursionista disperso gruppo"
+  },
+  "ka": {
+   "names": "დაკარგული მოლაშქრე ჯგუფი"
+  },
+  "pl": {
+   "names": "zaginiony turysta grupa"
+  },
+  "ru": {
+   "names": "отсталотгруппы пропалтурист",
+   "exact": [
+    "отстал пропал участник похода"
+   ]
+  },
+  "uk": {
+   "names": "зник учасник походу"
+  }
+ },
+ "stranded-injury": {
+  "de": {
+   "names": "Wanderer verletzt gehunfähig"
+  },
+  "en": {
+   "names": "injured hiker cannot walk"
+  },
+  "es": {
+   "names": "senderista herido no camina"
+  },
+  "fr": {
+   "names": "randonneur blessé ne marche plus"
+  },
+  "it": {
+   "names": "escursionista ferito non cammina"
+  },
+  "ka": {
+   "names": "დაშავებული მოლაშქრე ვერ დადის"
+  },
+  "pl": {
+   "names": "ranny turysta nie chodzi"
+  },
+  "ru": {
+   "names": "неможетидти",
+   "exact": [
+    "травма поход не может идти"
+   ]
+  },
+  "uk": {
+   "names": "травма в поході не може йти"
+  }
+ },
+ "swept-downstream": {
+  "de": {
+   "names": "Flussreißtmich",
+   "exact": [
+    "Fluss reißt mich mit"
+   ],
+   "terms": "Fluss reißt"
+  },
+  "en": {
+   "names": "sweptdownstreamrapids",
+   "exact": [
+    "swept downstream",
+    "swept away by a river",
+    "swept away by the river current",
+    "swept away in a river",
+    "swept away at a river crossing",
+    "river current sweeping me away",
+    "i fell into rapids",
+    "fast river dragging me",
+    "lost my footing fording a river",
+    "how to float down a fast river",
+    "swept downstream rapids",
+    "swept downstream river"
+   ]
+  },
+  "es": {
+   "names": "mearrastra",
+   "exact": [
+    "me arrastra el río"
+   ],
+   "terms": "arrastra río"
+  },
+  "fr": {
+   "names": "larivièreemporte",
+   "exact": [
+    "emporté par la rivière",
+    "emporté par le courant du fleuve"
+   ],
+   "terms": "emporté rivière courant fleuve"
+  },
+  "it": {
+   "names": "mitrascina",
+   "exact": [
+    "mi trascina il fiume"
+   ],
+   "terms": "trascina fiume"
+  },
+  "ka": {
+   "names": "მდინარემწამიღო",
+   "exact": [
+    "მდინარემ წამიღო",
+    "მდინარის დინებამ წამიღო"
+   ],
+   "terms": "მდინარემ წამიღო მდინარის დინებამ"
+  },
+  "pl": {
+   "names": "porwałmnienurt",
+   "exact": [
+    "porwał mnie nurt rzeki"
+   ],
+   "terms": "porwał nurt rzeki"
+  },
+  "ru": {
+   "names": "уноситрекой уноситрека сноситтечением",
+   "exact": [
+    "меня уносит река",
+    "меня унесло течением реки",
+    "меня уносит течением реки",
+    "снесло на переправе",
+    "унесло течением в реке",
+    "уносит речным течением",
+    "я упал в пороги",
+    "сильное течение реки тащит меня",
+    "сбило с ног на переправе",
+    "как держаться на воде в бурной реке",
+    "меня уносит река поток",
+    "меня сносит течением реки"
+   ]
+  },
+  "uk": {
+   "names": "мененесерічкою",
+   "exact": [
+    "мене несе річкою",
+    "мене несе течія річки"
+   ],
+   "terms": "несе річкою течія річки"
+  }
+ },
+ "trail-wildfire": {
+  "de": {
+   "names": "Waldbrandgefahr vor der Wanderung Fluchtwege planen"
+  },
+  "en": {
+   "names": "hike preparation wildfire risk escape plan"
+  },
+  "es": {
+   "names": "plan de evacuación por incendio antes de la excursión"
+  },
+  "fr": {
+   "names": "préparer une randonnée risque incendie itinéraire de secours"
+  },
+  "it": {
+   "names": "preparazione escursione rischio incendi vie di fuga"
+  },
+  "ka": {
+   "names": "ლაშქრობის დაგეგმვა ტყის ხანძრის საფრთხე"
+  },
+  "pl": {
+   "names": "planowanie wycieczki zagrożenie pożarowe drogi ewakuacji"
+  },
+  "ru": {
+   "names": "подготовка к походу пожарная опасность пути отхода"
+  },
+  "uk": {
+   "names": "підготовка до походу пожежна небезпека шляхи відходу"
+  }
+ },
+ "trip-plan": {
+  "de": {
+   "names": "Tourenplan Rückkehrzeit"
+  },
+  "en": {
+   "names": "trip plan return time"
+  },
+  "es": {
+   "names": "itinerario hora regreso"
+  },
+  "fr": {
+   "names": "itinéraire heure de retour"
+  },
+  "it": {
+   "names": "itinerario ora rientro"
+  },
+  "ka": {
+   "names": "მარშრუტი დაბრუნების დრო"
+  },
+  "pl": {
+   "names": "plan trasy godzina powrotu"
+  },
+  "ru": {
+   "names": "маршрут контрольное время возвращения"
+  },
+  "uk": {
+   "names": "маршрут час повернення"
+  }
+ },
+ "wet-clothes": {
+  "de": {
+   "names": "nasse Kleidung"
+  },
+  "en": {
+   "names": "wet clothes soaked"
+  },
+  "es": {
+   "names": "ropa mojada"
+  },
+  "fr": {
+   "names": "vêtements trempés"
+  },
+  "it": {
+   "names": "vestiti bagnati"
+  },
+  "ka": {
+   "names": "სველი ტანსაცმელი"
+  },
+  "pl": {
+   "names": "przemoczona odzież"
+  },
+  "ru": {
+   "names": "промокла одежда насквозь"
+  },
+  "uk": {
+   "names": "мокрий одяг"
+  }
+ },
+ "whiteout": {
+  "de": {
+   "names": "Schneesturm keine Sicht"
+  },
+  "en": {
+   "names": "whiteout blizzard visibility"
+  },
+  "es": {
+   "names": "ventisca sin visibilidad"
+  },
+  "fr": {
+   "names": "blizzard visibilité nulle"
+  },
+  "it": {
+   "names": "bufera di neve visibilità"
+  },
+  "ka": {
+   "names": "ქარბუქი ხილვადობა"
+  },
+  "pl": {
+   "names": "zamieć śnieżna widoczność"
+  },
+  "ru": {
+   "names": "метель пурга белая мгла"
+  },
+  "uk": {
+   "names": "хуртовина видимість"
+  }
+ },
+ "wild-animals": {
+  "de": {
+   "names": "aggressives Wildtier Wildschwein"
+  },
+  "en": {
+   "names": "aggressive wild animal boar"
+  },
+  "es": {
+   "names": "animal salvaje jabalí"
+  },
+  "fr": {
+   "names": "animal sauvage sanglier"
+  },
+  "it": {
+   "names": "animale selvatico cinghiale"
+  },
+  "ka": {
+   "names": "გარეული ცხოველი გარეული ღორი"
+  },
+  "pl": {
+   "names": "dzikie zwierzę dzik"
+  },
+  "ru": {
+   "names": "дикий зверь кабан волк"
+  },
+  "uk": {
+   "names": "дика тварина кабан"
+  }
+ },
+ "wilderness-no-signal": {
+  "de": {
+   "names": "kein Empfang Wandern"
+  },
+  "en": {
+   "names": "no signal hiking"
+  },
+  "es": {
+   "names": "sin cobertura senderismo"
+  },
+  "fr": {
+   "names": "aucun réseau randonnée"
+  },
+  "it": {
+   "names": "senza segnale escursione"
+  },
+  "ka": {
+   "names": "ლაშქრობაში კავშირი არ არის"
+  },
+  "pl": {
+   "names": "brak zasięgu szlak"
+  },
+  "ru": {
+   "names": "нет связи в походе"
+  },
+  "uk": {
+   "names": "немає зв’язку в поході"
+  }
+ },
+ "after-drowning": {
+  "de": {
+   "names": "nachErtrinkenwiederbeleben",
+   "exact": [
+    "nach Ertrinken wiederbeleben"
+   ],
+   "terms": "Ertrinken wiederbeleben"
+  },
+  "en": {
+   "names": "resuscitationafterdrowning",
+   "exact": [
+    "resuscitation after drowning"
+   ]
+  },
+  "es": {
+   "names": "reanimacióntrasahogamiento",
+   "exact": [
+    "reanimación tras ahogamiento"
+   ],
+   "terms": "reanimación tras ahogamiento"
+  },
+  "fr": {
+   "names": "réanimationaprèsnoyade",
+   "exact": [
+    "réanimation après noyade"
+   ],
+   "terms": "réanimation après noyade"
+  },
+  "it": {
+   "names": "rianimazionedopoannegamento",
+   "exact": [
+    "rianimazione dopo annegamento"
+   ],
+   "terms": "rianimazione dopo annegamento"
+  },
+  "ka": {
+   "names": "წყლიდანამოიყვანეს",
+   "exact": [
+    "წყლიდან ამოიყვანეს"
+   ],
+   "terms": "წყლიდან ამოიყვანეს"
+  },
+  "pl": {
+   "names": "resuscytacjapopodtopieniu",
+   "exact": [
+    "resuscytacja po podtopieniu"
+   ],
+   "terms": "resuscytacja podtopieniu"
+  },
+  "ru": {
+   "names": "вытащилиизводы",
+   "exact": [
+    "вытащили из воды"
+   ]
+  },
+  "uk": {
+   "names": "витяглизводи",
+   "exact": [
+    "витягли з води"
+   ],
+   "terms": "витягли води"
+  }
+ },
+ "bath-safety": {
+  "de": {
+   "names": "Baby sicher baden"
+  },
+  "en": {
+   "names": "baby bath safety"
+  },
+  "es": {
+   "names": "baño seguro bebé"
+  },
+  "fr": {
+   "names": "bain bébé sécurité"
+  },
+  "it": {
+   "names": "bagnetto sicuro neonato"
+  },
+  "ka": {
+   "names": "ბავშვის უსაფრთხო დაბანა"
+  },
+  "pl": {
+   "names": "bezpieczna kąpiel niemowlęcia"
+  },
+  "ru": {
+   "names": "ребёнок ванна безопасность"
+  },
+  "uk": {
+   "names": "безпечне купання немовляти"
+  }
+ },
+ "boating-safety": {
+  "de": {
+   "names": "Bootsfahrt vorbereiten"
+  },
+  "en": {
+   "names": "boat trip checklist"
+  },
+  "es": {
+   "names": "preparar salida en barco"
+  },
+  "fr": {
+   "names": "préparer sortie en bateau"
+  },
+  "it": {
+   "names": "preparare uscita in barca"
+  },
+  "ka": {
+   "names": "ნავით გასვლის მომზადება"
+  },
+  "pl": {
+   "names": "przygotowanie rejsu łodzią"
+  },
+  "ru": {
+   "names": "подготовка к выходу на лодке"
+  },
+  "uk": {
+   "names": "підготовка до виходу на човні"
+  }
+ },
+ "capsized-boat": {
+  "de": {
+   "names": "Boot gekentert Kajak"
+  },
+  "en": {
+   "names": "boat capsized kayak overturned"
+  },
+  "es": {
+   "names": "barco volcado kayak"
+  },
+  "fr": {
+   "names": "bateau chaviré kayak"
+  },
+  "it": {
+   "names": "barca capovolta kayak"
+  },
+  "ka": {
+   "names": "ნავი გადაბრუნდა კაიაკი"
+  },
+  "pl": {
+   "names": "wywrócona łódź kajak"
+  },
+  "ru": {
+   "names": "лодка перевернулась каяк сап"
+  },
+  "uk": {
+   "names": "човен перекинувся каяк"
+  }
+ },
+ "children-near-water": {
+  "de": {
+   "names": "Kinder am Pool beaufsichtigen"
+  },
+  "en": {
+   "names": "child pool supervision"
+  },
+  "es": {
+   "names": "vigilar niños piscina"
+  },
+  "fr": {
+   "names": "surveillance enfants piscine"
+  },
+  "it": {
+   "names": "sorveglianza bambini piscina"
+  },
+  "ka": {
+   "names": "ბავშვების მეთვალყურეობა აუზთან"
+  },
+  "pl": {
+   "names": "opieka nad dziećmi na basenie"
+  },
+  "ru": {
+   "names": "дети у бассейна присмотр"
+  },
+  "uk": {
+   "names": "нагляд за дітьми біля басейну"
+  }
+ },
+ "cracking-ice": {
+  "de": {
+   "names": "Eis knackt unter mir"
+  },
+  "en": {
+   "names": "icecracking icecracks",
+   "exact": [
+    "ice cracking underfoot"
+   ]
+  },
+  "es": {
+   "names": "hielo se agrieta bajo mis pies"
+  },
+  "fr": {
+   "names": "glace se fissure sous mes pieds"
+  },
+  "it": {
+   "names": "ghiaccio si crepa sotto i piedi"
+  },
+  "ka": {
+   "names": "ყინული ფეხქვეშ სკდება"
+  },
+  "pl": {
+   "names": "lód pęka pod nogami"
+  },
+  "ru": {
+   "names": "лёд трещит под ногами"
+  },
+  "uk": {
+   "names": "лід тріщить під ногами"
+  }
+ },
+ "cut-off-by-tide": {
+  "de": {
+   "names": "Flut schneidet Rückweg ab"
+  },
+  "en": {
+   "names": "cut off by tide"
+  },
+  "es": {
+   "names": "atrapado por la marea"
+  },
+  "fr": {
+   "names": "piégé par la marée"
+  },
+  "it": {
+   "names": "bloccato dalla marea"
+  },
+  "ka": {
+   "names": "მოქცევამ გზა გადაკეტა"
+  },
+  "pl": {
+   "names": "przypływ odciął drogę"
+  },
+  "ru": {
+   "names": "прилив отрезал путь"
+  },
+  "uk": {
+   "names": "приплив відрізав шлях"
+  }
+ },
+ "dam-danger": {
+  "de": {
+   "names": "Wehr Staudamm Gefahr"
+  },
+  "en": {
+   "names": "weir dam spillway"
+  },
+  "es": {
+   "names": "peligro presa aliviadero"
+  },
+  "fr": {
+   "names": "danger barrage déversoir"
+  },
+  "it": {
+   "names": "pericolo diga sfioratore"
+  },
+  "ka": {
+   "names": "კაშხლის საფრთხე"
+  },
+  "pl": {
+   "names": "zagrożenie jaz zapora"
+  },
+  "ru": {
+   "names": "опасность плотины водосброс"
+  },
+  "uk": {
+   "names": "небезпека греблі водоскид"
+  }
+ },
+ "diving-injury": {
+  "de": {
+   "names": "KopfsprungNackenverletzung",
+   "exact": [
+    "Kopfsprung Nackenverletzung"
+   ],
+   "terms": "Kopfsprung Nackenverletzung"
+  },
+  "en": {
+   "names": "divingneckinjury",
+   "exact": [
+    "diving neck injury"
+   ]
+  },
+  "es": {
+   "names": "zambullirsecervical zambullidacabeza",
+   "exact": [
+    "lesión cervical al zambullirse"
+   ],
+   "terms": "lesión cervical zambullirse"
+  },
+  "fr": {
+   "names": "plongeonblessurecervicale",
+   "exact": [
+    "plongeon blessure cervicale"
+   ],
+   "terms": "plongeon blessure cervicale"
+  },
+  "it": {
+   "names": "traumacervicaletuffo",
+   "exact": [
+    "trauma cervicale tuffo"
+   ],
+   "terms": "trauma cervicale tuffo"
+  },
+  "ka": {
+   "names": "თავითგადახტომა",
+   "exact": [
+    "თავით გადახტომა კისრის ტრავმა"
+   ],
+   "terms": "თავით გადახტომა კისრის ტრავმა"
+  },
+  "pl": {
+   "names": "skokudowody",
+   "exact": [
+    "uraz szyi po skoku do wody"
+   ],
+   "terms": "uraz szyi skoku wody"
+  },
+  "ru": {
+   "names": "нырнулударился",
+   "exact": [
+    "нырнул ударился головой шея"
+   ]
+  },
+  "uk": {
+   "names": "пірнувударився",
+   "exact": [
+    "пірнув ударився головою шия"
+   ],
+   "terms": "пірнув ударився головою шия"
+  }
+ },
+ "drifting-ice": {
+  "de": {
+   "names": "Eisscholle treibt ab"
+  },
+  "en": {
+   "names": "stranded drifting ice floe"
+  },
+  "es": {
+   "names": "témpano a la deriva"
+  },
+  "fr": {
+   "names": "plaque de glace dérive"
+  },
+  "it": {
+   "names": "lastra di ghiaccio alla deriva"
+  },
+  "ka": {
+   "names": "მცურავი ყინული მოწყდა"
+  },
+  "pl": {
+   "names": "dryfująca kra"
+  },
+  "ru": {
+   "names": "оторвалась льдина уносит"
+  },
+  "uk": {
+   "names": "крижину віднесло"
+  }
+ },
+ "drowning-symptoms": {
+  "de": {
+   "names": "HustennachBaden Wassergeschluckt",
+   "exact": [
+    "Husten nach Baden Wasser geschluckt"
+   ],
+   "terms": "Husten Baden Wasser geschluckt"
+  },
+  "en": {
+   "names": "coughafterswimming swallowedwater",
+   "exact": [
+    "cough after swimming swallowed water",
+    "coughing after swimming"
+   ]
+  },
+  "es": {
+   "names": "tragóagua",
+   "exact": [
+    "tos después de nadar tragó agua"
+   ],
+   "terms": "tos después nadar tragó agua"
+  },
+  "fr": {
+   "names": "bulatasse",
+   "exact": [
+    "toux après baignade bu la tasse"
+   ],
+   "terms": "toux après baignade tasse"
+  },
+  "it": {
+   "names": "acquaingerita",
+   "exact": [
+    "tosse dopo il bagno acqua ingerita"
+   ],
+   "terms": "tosse dopo bagno acqua ingerita"
+  },
+  "ka": {
+   "names": "წყალიგადაყლაპა",
+   "exact": [
+    "ხველა ცურვის შემდეგ წყალი გადაყლაპა"
+   ],
+   "terms": "ხველა ცურვის შემდეგ წყალი გადაყლაპა"
+  },
+  "pl": {
+   "names": "kaszelpokąpieli",
+   "exact": [
+    "kaszel po kąpieli zachłysnął się"
+   ],
+   "terms": "kaszel kąpieli zachłysnął"
+  },
+  "ru": {
+   "names": "наглоталсяводы",
+   "exact": [
+    "кашель после купания наглотался воды"
+   ]
+  },
+  "uk": {
+   "names": "наковтавсяводи",
+   "exact": [
+    "кашель після купання наковтався води"
+   ],
+   "terms": "кашель після купання наковтався води"
+  }
+ },
+ "ice-fishing": {
+  "de": {
+   "names": "Eisfischen"
+  },
+  "en": {
+   "names": "ice fishing"
+  },
+  "es": {
+   "names": "pesca en hielo"
+  },
+  "fr": {
+   "names": "pêche sur glace"
+  },
+  "it": {
+   "names": "pesca sul ghiaccio"
+  },
+  "ka": {
+   "names": "ყინულზე თევზაობა"
+  },
+  "pl": {
+   "names": "wędkarstwo podlodowe"
+  },
+  "ru": {
+   "names": "зимняя рыбалка"
+  },
+  "uk": {
+   "names": "зимова риболовля"
+  }
+ },
+ "ice-safety": {
+  "de": {
+   "names": "dünnes Eis Sicherheit"
+  },
+  "en": {
+   "names": "thin ice safety"
+  },
+  "es": {
+   "names": "hielo fino seguridad"
+  },
+  "fr": {
+   "names": "glace mince sécurité"
+  },
+  "it": {
+   "names": "ghiaccio sottile sicurezza"
+  },
+  "ka": {
+   "names": "თხელი ყინულის საფრთხე"
+  },
+  "pl": {
+   "names": "bezpieczeństwo cienki lód"
+  },
+  "ru": {
+   "names": "тонкий лёд опасность"
+  },
+  "uk": {
+   "names": "безпека на тонкому льоду"
+  }
+ },
+ "ice-self-rescue": {
+  "de": {
+   "names": "ichbineingebrochen",
+   "exact": [
+    "ich bin ins Eis eingebrochen"
+   ],
+   "terms": "Eis eingebrochen"
+  },
+  "en": {
+   "names": "icepicks",
+   "exact": [
+    "I fell through the ice"
+   ]
+  },
+  "es": {
+   "names": "salirdelhielo",
+   "exact": [
+    "caí al romperse el hielo"
+   ],
+   "terms": "caí romperse hielo"
+  },
+  "fr": {
+   "names": "troudeglace",
+   "exact": [
+    "je suis tombé sous la glace"
+   ]
+  },
+  "it": {
+   "names": "usciredalghiaccio",
+   "exact": [
+    "sono caduto sotto il ghiaccio"
+   ]
+  },
+  "ka": {
+   "names": "ყინულშიჩავვარდი",
+   "exact": [
+    "ყინულში ჩავვარდი"
+   ],
+   "terms": "ყინულში ჩავვარდი"
+  },
+  "pl": {
+   "names": "wpadłempodlód",
+   "exact": [
+    "wpadłem pod lód"
+   ],
+   "terms": "wpadłem pod lód"
+  },
+  "ru": {
+   "names": "выбратьсяизполыньи",
+   "exact": [
+    "я провалился под лёд"
+   ]
+  },
+  "uk": {
+   "names": "вибратисязополонки",
+   "exact": [
+    "я провалився під лід"
+   ],
+   "terms": "провалився під лід"
+  }
+ },
+ "life-jacket": {
+  "de": {
+   "names": "RettungswesteGröße",
+   "exact": [
+    "Rettungsweste Größe"
+   ],
+   "terms": "Rettungsweste Größe"
+  },
+  "en": {
+   "names": "lifejacketfit",
+   "exact": [
+    "life jacket fit"
+   ]
+  },
+  "es": {
+   "names": "tallachalecosalvavidas",
+   "exact": [
+    "talla chaleco salvavidas"
+   ],
+   "terms": "talla chaleco salvavidas"
+  },
+  "fr": {
+   "names": "giletdesauvetage",
+   "exact": [
+    "taille gilet de sauvetage"
+   ],
+   "terms": "taille gilet sauvetage"
+  },
+  "it": {
+   "names": "tagliagiubbottosalvagente",
+   "exact": [
+    "taglia giubbotto salvagente"
+   ],
+   "terms": "taglia giubbotto salvagente"
+  },
+  "ka": {
+   "names": "სამაშველოჟილეტისზომა",
+   "exact": [
+    "სამაშველო ჟილეტის ზომა"
+   ],
+   "terms": "სამაშველო ჟილეტის ზომა"
+  },
+  "pl": {
+   "names": "rozmiarkamizelkiratunkowej",
+   "exact": [
+    "rozmiar kamizelki ratunkowej"
+   ],
+   "terms": "rozmiar kamizelki ratunkowej"
+  },
+  "ru": {
+   "names": "спасательныйжилетразмер",
+   "exact": [
+    "спасательный жилет размер"
+   ]
+  },
+  "uk": {
+   "names": "розміррятувальногожилета",
+   "exact": [
+    "розмір рятувального жилета"
+   ],
+   "terms": "розмір рятувального жилета"
+  }
+ },
+ "man-overboard": {
+  "de": {
+   "names": "MenschüberBord",
+   "exact": [
+    "Mensch über Bord"
+   ],
+   "terms": "Mensch über Bord"
+  },
+  "en": {
+   "names": "manoverboard",
+   "exact": [
+    "man overboard"
+   ]
+  },
+  "es": {
+   "names": "hombrealagua",
+   "exact": [
+    "hombre al agua"
+   ]
+  },
+  "fr": {
+   "names": "chutedubateau",
+   "exact": [
+    "homme à la mer"
+   ],
+   "terms": "homme mer"
+  },
+  "it": {
+   "names": "uomoinmare",
+   "exact": [
+    "uomo in mare"
+   ],
+   "terms": "uomo mare"
+  },
+  "ka": {
+   "names": "ადამიანიბორტსმიღმა",
+   "exact": [
+    "ადამიანი ბორტს მიღმა"
+   ],
+   "terms": "ადამიანი ბორტს მიღმა"
+  },
+  "pl": {
+   "names": "człowiekzaburtą",
+   "exact": [
+    "człowiek za burtą"
+   ],
+   "terms": "człowiek burtą"
+  },
+  "ru": {
+   "names": "человекзабортом",
+   "exact": [
+    "человек за бортом"
+   ]
+  },
+  "uk": {
+   "names": "людиназабортом",
+   "exact": [
+    "людина за бортом"
+   ],
+   "terms": "людина бортом"
+  }
+ },
+ "marine-injury": {
+  "de": {
+   "names": "Quallenstich Seeigel"
+  },
+  "en": {
+   "names": "jellyfish sting sea urchin"
+  },
+  "es": {
+   "names": "picadura medusa erizo de mar"
+  },
+  "fr": {
+   "names": "piqûre méduse oursin"
+  },
+  "it": {
+   "names": "puntura medusa riccio di mare"
+  },
+  "ka": {
+   "names": "მედუზის დასუსხვა ზღვის ზღარბი"
+  },
+  "pl": {
+   "names": "poparzenie meduzy jeżowiec"
+  },
+  "ru": {
+   "names": "ожог медузы морской ёж"
+  },
+  "uk": {
+   "names": "ужалила медуза морський їжак",
+   "exact": [
+    "опік медузи морський їжак",
+    "опік невідомої медузи"
+   ]
+  }
+ },
+ "pet-in-water": {
+  "de": {
+   "names": "HundimWasser",
+   "exact": [
+    "Hund ins Wasser gefallen"
+   ]
+  },
+  "en": {
+   "names": "doginwater",
+   "exact": [
+    "dog fell in water"
+   ]
+  },
+  "es": {
+   "names": "perroseahoga",
+   "exact": [
+    "perro cayó al agua"
+   ],
+   "terms": "perro cayó agua"
+  },
+  "fr": {
+   "names": "chiensenoie",
+   "exact": [
+    "chien tombé à l’eau"
+   ],
+   "terms": "chien tombé l’eau"
+  },
+  "it": {
+   "names": "caneinacqua",
+   "exact": [
+    "cane caduto in acqua"
+   ],
+   "terms": "cane caduto acqua"
+  },
+  "ka": {
+   "names": "ძაღლიწყალშიჩავარდა",
+   "exact": [
+    "ძაღლი წყალში ჩავარდა"
+   ],
+   "terms": "ძაღლი წყალში ჩავარდა"
+  },
+  "pl": {
+   "names": "piestonie",
+   "exact": [
+    "pies wpadł do wody"
+   ],
+   "terms": "pies wpadł wody"
+  },
+  "ru": {
+   "names": "собакатонет",
+   "exact": [
+    "собака провалилась в воду"
+   ]
+  },
+  "uk": {
+   "names": "собакатоне",
+   "exact": [
+    "собака впала у воду"
+   ],
+   "terms": "собака впала воду"
+  }
+ },
+ "quarry-swimming": {
+  "de": {
+   "names": "Baden Steinbruch Stausee"
+  },
+  "en": {
+   "names": "quarry reservoir swimming"
+  },
+  "es": {
+   "names": "nadar cantera embalse"
+  },
+  "fr": {
+   "names": "baignade carrière réservoir"
+  },
+  "it": {
+   "names": "nuotare cava bacino"
+  },
+  "ka": {
+   "names": "ცურვა კარიერში წყალსაცავში"
+  },
+  "pl": {
+   "names": "kąpiel kamieniołom zbiornik"
+  },
+  "ru": {
+   "names": "купание в карьере водохранилище"
+  },
+  "uk": {
+   "names": "купання у кар’єрі водосховищі"
+  }
+ },
+ "safe-swimming": {
+  "de": {
+   "names": "sicher schwimmen Strandflaggen"
+  },
+  "en": {
+   "names": "safe swimming beach flags"
+  },
+  "es": {
+   "names": "baño seguro banderas playa"
+  },
+  "fr": {
+   "names": "baignade surveillée drapeaux"
+  },
+  "it": {
+   "names": "nuoto sicuro bandiere spiaggia"
+  },
+  "ka": {
+   "names": "უსაფრთხო ცურვა პლაჟის დროშები"
+  },
+  "pl": {
+   "names": "bezpieczna kąpiel flagi na plaży"
+  },
+  "ru": {
+   "names": "безопасное купание флаги пляжа"
+  },
+  "uk": {
+   "names": "безпечне купання прапори пляжу"
+  }
+ },
+ "self-rescue-water": {
+  "de": {
+   "names": "ichertrinke",
+   "exact": [
+    "ich ertrinke"
+   ],
+   "terms": "ertrinke"
+  },
+  "en": {
+   "names": "amdrowning",
+   "exact": [
+    "I am drowning"
+   ]
+  },
+  "es": {
+   "names": "meestoyahogando",
+   "exact": [
+    "me estoy ahogando"
+   ],
+   "terms": "estoy ahogando"
+  },
+  "fr": {
+   "names": "jemenoie",
+   "exact": [
+    "je me noie"
+   ],
+   "terms": "noie"
+  },
+  "it": {
+   "names": "stoannegando",
+   "exact": [
+    "sto annegando"
+   ],
+   "terms": "sto annegando"
+  },
+  "ka": {
+   "names": "ვიხრჩობიწყალში",
+   "exact": [
+    "ვიხრჩობი წყალში"
+   ],
+   "terms": "ვიხრჩობი წყალში"
+  },
+  "pl": {
+   "names": "tonę"
+  },
+  "ru": {
+   "names": "ятону",
+   "exact": [
+    "я тону"
+   ]
+  },
+  "uk": {
+   "names": "ятону",
+   "exact": [
+    "я тону"
+   ],
+   "terms": "тону"
+  }
+ },
+ "spot-drowning": {
+  "de": {
+   "names": "Ertrinken erkennen"
+  },
+  "en": {
+   "exact": [
+    "how to spot drowning"
+   ],
+   "names": "signs of drowning"
+  },
+  "es": {
+   "names": "señales de ahogamiento"
+  },
+  "fr": {
+   "names": "reconnaître une noyade"
+  },
+  "it": {
+   "names": "riconoscere annegamento"
+  },
+  "ka": {
+   "names": "დახრჩობის ნიშნები"
+  },
+  "pl": {
+   "names": "oznaki tonięcia"
+  },
+  "ru": {
+   "exact": [
+    "как понять, что человек тонет"
+   ],
+   "names": "как понять что тонет"
+  },
+  "uk": {
+   "names": "ознаки утоплення"
+  }
+ },
+ "storm-on-water": {
+  "de": {
+   "names": "Gewitter beim Schwimmen Boot"
+  },
+  "en": {
+   "names": "thunderstorm afloat",
+   "exact": [
+    "thunderstorm while swimming boating",
+    "thunderstorm while swimming"
+   ],
+   "terms": "swimming boating"
+  },
+  "es": {
+   "names": "tormenta nadando barco"
+  },
+  "fr": {
+   "names": "orage en bateau baignade"
+  },
+  "it": {
+   "names": "temporale in barca nuoto"
+  },
+  "ka": {
+   "names": "ჭექა ქუხილი ნავში ცურვისას"
+  },
+  "pl": {
+   "names": "burza na wodzie w łodzi"
+  },
+  "ru": {
+   "names": "гроза на воде в лодке"
+  },
+  "uk": {
+   "names": "гроза на воді в човні"
+  }
+ },
+ "submerged-person": {
+  "de": {
+   "names": "nichtaufgetaucht",
+   "exact": [
+    "untergegangen nicht aufgetaucht"
+   ],
+   "terms": "untergegangen aufgetaucht"
+  },
+  "en": {
+   "names": "didnotresurface",
+   "exact": [
+    "did not resurface"
+   ]
+  },
+  "es": {
+   "names": "bajoelagua",
+   "exact": [
+    "desapareció bajo el agua"
+   ],
+   "terms": "desapareció bajo agua"
+  },
+  "fr": {
+   "names": "neremontepas",
+   "exact": [
+    "disparu sous l’eau"
+   ],
+   "terms": "disparu sous l’eau"
+  },
+  "it": {
+   "names": "nonriemerge",
+   "exact": [
+    "scomparso sott’acqua"
+   ],
+   "terms": "scomparso sott’acqua"
+  },
+  "ka": {
+   "names": "წყალშიგაუჩინარდა",
+   "exact": [
+    "წყალში გაუჩინარდა"
+   ],
+   "terms": "წყალში გაუჩინარდა"
+  },
+  "pl": {
+   "names": "zniknąłpodwodą",
+   "exact": [
+    "zniknął pod wodą"
+   ],
+   "terms": "zniknął pod wodą"
+  },
+  "ru": {
+   "names": "невсплывает",
+   "exact": [
+    "нырнул не всплывает"
+   ]
+  },
+  "uk": {
+   "names": "пірнувневипливає",
+   "exact": [
+    "пірнув не випливає"
+   ],
+   "terms": "пірнув випливає"
+  }
+ },
+ "swept-off-rocks": {
+  "de": {
+   "names": "Welle von Felsen gespült"
+  },
+  "en": {
+   "names": "wave swept off rocks"
+  },
+  "es": {
+   "names": "ola arrastró desde las rocas"
+  },
+  "fr": {
+   "names": "emporté des rochers par une vague"
+  },
+  "it": {
+   "names": "onda trascina dagli scogli"
+  },
+  "ka": {
+   "names": "ტალღამ კლდიდან გადარეცხა"
+  },
+  "pl": {
+   "names": "fala zmyła ze skał"
+  },
+  "ru": {
+   "names": "волна смыла со скал"
+  },
+  "uk": {
+   "names": "хвиля змила зі скель"
+  }
+ },
+ "water-seizure": {
+  "de": {
+   "names": "WasserKrampfanfall",
+   "exact": [
+    "Krampfanfall im Wasser"
+   ],
+   "terms": "Krampfanfall Wasser"
+  },
+  "en": {
+   "names": "seizureinwater swimmingseizure",
+   "exact": [
+    "seizure while swimming"
+   ]
+  },
+  "es": {
+   "names": "aguaconvulsión",
+   "exact": [
+    "convulsión en el agua"
+   ],
+   "terms": "convulsión agua"
+  },
+  "fr": {
+   "names": "eauconvulsions",
+   "exact": [
+    "crise épileptique dans l’eau"
+   ],
+   "terms": "crise épileptique l’eau"
+  },
+  "it": {
+   "names": "acquaconvulsioni",
+   "exact": [
+    "crisi epilettica in acqua"
+   ]
+  },
+  "ka": {
+   "names": "წყალშიკრუნჩხვა",
+   "exact": [
+    "კრუნჩხვა წყალში"
+   ],
+   "terms": "კრუნჩხვა წყალში"
+  },
+  "pl": {
+   "names": "wodziepadaczka",
+   "exact": [
+    "napad padaczki w wodzie"
+   ]
+  },
+  "ru": {
+   "names": "водесудороги",
+   "exact": [
+    "приступ судороги в воде"
+   ]
+  },
+  "uk": {
+   "names": "водісудоми",
+   "exact": [
+    "судоми у воді"
+   ],
+   "terms": "судоми воді"
+  }
+ },
+ "offline-communication": {
+  "de": {
+   "exact": ["Kommunikation ohne Internet"],
+   "names": "Offlinekommunikation",
+   "terms": "Kommunikation ohne Internet"
+  },
+  "en": {
+   "exact": ["communicate offline", "communicate without the internet", "communication without internet", "offline communication"],
+   "names": "offline",
+   "terms": "communicate offline"
+  },
+  "es": {
+   "exact": ["comunicación sin internet"],
+   "names": "comunicación",
+   "terms": "comunicación sin internet"
+  },
+  "fr": {
+   "exact": ["communiquer sans internet"],
+   "names": "communiquer",
+   "terms": "communiquer sans internet"
+  },
+  "it": {
+   "exact": ["comunicare senza internet"],
+   "names": "comunicare",
+   "terms": "comunicare senza internet"
+  },
+  "ka": {
+   "exact": ["კომუნიკაცია ინტერნეტის გარეშე"],
+   "names": "კომუნიკაცია",
+   "terms": "კომუნიკაცია ინტერნეტის გარეშე"
+  },
+  "pl": {
+   "exact": ["komunikacja bez internetu"],
+   "names": "komunikacja",
+   "terms": "komunikacja bez internetu"
+  },
+  "ru": {
+   "exact": ["связь без интернета", "связь без интернета: что выбрать"],
+   "names": "офлайн",
+   "terms": "связь без интернета"
+  },
+  "uk": {
+   "exact": ["зв’язок без інтернету"],
+   "names": "офлайн",
+   "terms": "зв’язок без інтернету"
+  }
+ },
+ "backup-communication": {
+  "de": {
+   "names": "Notfallkommunikation Reservekanal"
+  },
+  "en": {
+   "names": "backup communication"
+  },
+  "es": {
+   "names": "canal de comunicación de reserva"
+  },
+  "fr": {
+   "names": "moyens de communication de secours"
+  },
+  "it": {
+   "names": "canale di comunicazione di riserva"
+  },
+  "ka": {
+   "names": "სარეზერვო კავშირი"
+  },
+  "pl": {
+   "names": "zapasowa łączność"
+  },
+  "ru": {
+   "names": "запасной канал связи"
+  },
+  "uk": {
+   "names": "резервний канал зв’язку"
+  }
+ },
+ "walkie-talkies": {
+  "de": {
+   "names": "Funkgerät Walkie-Talkie PMR"
+  },
+  "en": {
+   "exact": ["two-way radio", "two-way radios"],
+   "names": "walkie-talkie PMR"
+  },
+  "es": {
+   "names": "walkie-talkie radioteléfono PMR"
+  },
+  "fr": {
+   "names": "talkie-walkie PMR"
+  },
+  "it": {
+   "names": "walkie-talkie ricetrasmittente PMR"
+  },
+  "ka": {
+   "names": "რაცია"
+  },
+  "pl": {
+   "names": "krótkofalówka walkie-talkie PMR"
+  },
+  "ru": {
+   "names": "рация PMR"
+  },
+  "uk": {
+   "names": "рація PMR"
+  }
+ },
+ "nearby-messengers": {
+  "de": {
+   "names": "Bluetooth-Messenger Briar bitchat Bridgefy"
+  },
+  "en": {
+   "names": "offline messenger Briar bitchat Bridgefy"
+  },
+  "es": {
+   "names": "mensajería Bluetooth Briar bitchat Bridgefy"
+  },
+  "fr": {
+   "names": "messagerie Bluetooth Briar bitchat Bridgefy"
+  },
+  "it": {
+   "names": "messaggistica Bluetooth Briar bitchat Bridgefy"
+  },
+  "ka": {
+   "names": "ბლუთუს მესენჯერი Briar bitchat Bridgefy"
+  },
+  "pl": {
+   "names": "komunikator Bluetooth Briar bitchat Bridgefy"
+  },
+  "ru": {
+   "names": "офлайн мессенджер Briar bitchat Bridgefy"
+  },
+  "uk": {
+   "names": "офлайн месенджер Briar bitchat Bridgefy"
+  }
+ },
+ "radio-mesh": {
+  "de": {
+   "names": "LoRa Meshtastic Mesh-Netz"
+  },
+  "en": {
+   "names": "LoRa Meshtastic mesh"
+  },
+  "es": {
+   "names": "LoRa Meshtastic red de malla"
+  },
+  "fr": {
+   "names": "LoRa Meshtastic réseau maillé"
+  },
+  "it": {
+   "names": "LoRa Meshtastic rete mesh"
+  },
+  "ka": {
+   "names": "LoRa Meshtastic მეშ ქსელი"
+  },
+  "pl": {
+   "names": "LoRa Meshtastic sieć mesh"
+  },
+  "ru": {
+   "names": "LoRa Meshtastic Мештастик"
+  },
+  "uk": {
+   "names": "LoRa Meshtastic Мештастік"
+  }
+ },
+ "satellite-communication": {
+  "de": {
+   "names": "Satellitentelefon Starlink inReach"
+  },
+  "en": {
+   "exact": ["satellite phone"],
+   "names": "satellite Starlink inReach"
+  },
+  "es": {
+   "names": "teléfono satelital Starlink inReach"
+  },
+  "fr": {
+   "names": "téléphone satellite Starlink inReach"
+  },
+  "it": {
+   "names": "telefono satellitare Starlink inReach"
+  },
+  "ka": {
+   "names": "სატელიტური ტელეფონი Starlink inReach"
+  },
+  "pl": {
+   "names": "telefon satelitarny Starlink inReach"
+  },
+  "ru": {
+   "names": "спутниковая связь Starlink Старлинк inReach"
+  },
+  "uk": {
+   "names": "супутниковий зв’язок Starlink Старлінк inReach"
+  }
+ },
+ "local-network": {
+  "de": {
+   "names": "lokales Netzwerk Router LAN"
+  },
+  "en": {
+   "names": "local network router LAN"
+  },
+  "es": {
+   "names": "red local router LAN"
+  },
+  "fr": {
+   "names": "réseau local routeur LAN"
+  },
+  "it": {
+   "names": "rete locale router LAN"
+  },
+  "ka": {
+   "names": "ლოკალური ქსელი როუტერი LAN"
+  },
+  "pl": {
+   "names": "sieć lokalna router LAN"
+  },
+  "ru": {
+   "names": "локальная сеть роутер LAN"
+  },
+  "uk": {
+   "names": "локальна мережа роутер LAN"
+  }
+ },
+ "radio-news": {
+  "de": {
+   "names": "Batterieradio Kurbelradio UKW"
+  },
+  "en": {
+   "exact": ["battery radio", "wind-up radio", "hand crank radio"],
+   "names": "radio FM"
+  },
+  "es": {
+   "names": "radio a pilas FM"
+  },
+  "fr": {
+   "names": "radio à piles FM"
+  },
+  "it": {
+   "names": "radio a batterie FM"
+  },
+  "ka": {
+   "names": "რადიომიმღები FM"
+  },
+  "pl": {
+   "names": "radio na baterie FM"
+  },
+  "ru": {
+   "exact": ["радиоприёмник на батарейках"],
+   "names": "радиоприёмник FM"
+  },
+  "uk": {
+   "names": "радіоприймач на батарейках FM"
+  }
+ },
+ "amateur-radio": {
+  "de": {
+   "names": "Amateurfunk Rufzeichen"
+  },
+  "en": {
+   "exact": ["amateur radio", "ham radio"],
+   "names": "radioamateur ham"
+  },
+  "es": {
+   "names": "radioafición indicativo"
+  },
+  "fr": {
+   "names": "radioamateur indicatif"
+  },
+  "it": {
+   "names": "radioamatore nominativo"
+  },
+  "ka": {
+   "names": "რადიომოყვარული"
+  },
+  "pl": {
+   "names": "krótkofalarstwo radioamator"
+  },
+  "ru": {
+   "names": "радиолюбитель любительская радиосвязь"
+  },
+  "uk": {
+   "names": "радіоаматор аматорський радіозв’язок"
+  }
+ },
+ "offline-file-transfer": {
+  "de": {
+   "names": "AirDrop USB-Stick Dateien übertragen"
+  },
+  "en": {
+   "names": "AirDrop USB file transfer"
+  },
+  "es": {
+   "names": "AirDrop memoria USB archivos"
+  },
+  "fr": {
+   "names": "AirDrop clé USB fichiers"
+  },
+  "it": {
+   "names": "AirDrop chiavetta USB file"
+  },
+  "ka": {
+   "names": "AirDrop ფლეშმეხსიერება ფაილები"
+  },
+  "pl": {
+   "names": "AirDrop pendrive pliki"
+  },
+  "ru": {
+   "names": "AirDrop флешка передать файлы"
+  },
+  "uk": {
+   "names": "AirDrop флешка передати файли"
+  }
+ },
+ "communication-privacy": {
+  "de": {
+   "names": "Abhören Funkortung Verschlüsselung"
+  },
+  "en": {
+   "exact": ["radio privacy"],
+   "names": "eavesdropping privacy encryption"
+  },
+  "es": {
+   "names": "escuchas cifrado privacidad"
+  },
+  "fr": {
+   "names": "écoutes chiffrement confidentialité"
+  },
+  "it": {
+   "names": "intercettazione crittografia riservatezza"
+  },
+  "ka": {
+   "names": "მიყურადება დაშიფვრა"
+  },
+  "pl": {
+   "names": "podsłuch szyfrowanie prywatność"
+  },
+  "ru": {
+   "names": "прослушка пеленгация шифрование"
+  },
+  "uk": {
+   "names": "прослуховування пеленгація шифрування"
+  }
+ },
+ "communication-drill": {
+  "de": {
+   "names": "Kommunikationsübung Funkprobe"
+  },
+  "en": {
+   "exact": ["communication drill", "radio check"],
+   "names": "communicationdrill",
+   "terms": "communication drill radio check"
+  },
+  "es": {
+   "names": "simulacro de comunicación"
+  },
+  "fr": {
+   "names": "exercice de communication"
+  },
+  "it": {
+   "names": "esercitazione di comunicazione"
+  },
+  "ka": {
+   "names": "კავშირის ვარჯიში"
+  },
+  "pl": {
+   "names": "ćwiczenie łączności"
+  },
+  "ru": {
+   "exact": ["проверка связи", "тренировка связи"],
+   "names": "радиопроверка",
+   "terms": "проверка связи тренировка"
+  },
+  "uk": {
+   "names": "тренування зв’язку"
+  }
+ },
+ "short-message": {
+  "de": {
+   "exact": ["Kurze Nachricht senden"],
+   "terms": "Kurze Nachricht senden"
+  },
+  "en": {
+   "exact": ["short message", "Send a short update"],
+   "terms": "short message"
+  },
+  "es": {
+   "exact": ["enviar un mensaje breve"],
+   "terms": "enviar un mensaje breve"
+  },
+  "fr": {
+   "exact": ["envoyer un message court"],
+   "terms": "envoyer un message court"
+  },
+  "it": {
+   "exact": ["inviare un messaggio breve"],
+   "terms": "inviare un messaggio breve"
+  },
+  "ka": {
+   "exact": ["მოკლე შეტყობინების გაგზავნა"],
+   "terms": "მოკლე შეტყობინების გაგზავნა"
+  },
+  "pl": {
+   "exact": ["wyślij krótką wiadomość"],
+   "terms": "wyślij krótką wiadomość"
+  },
+  "ru": {
+   "exact": ["короткое сообщение", "короткая весть", "Как передать короткую весть"],
+   "terms": "короткое сообщение"
+  },
+  "uk": {
+   "exact": ["коротке повідомлення"],
+   "terms": "коротке повідомлення"
+  }
+ },
+ "communication-schedule": {
+  "de": {
+   "exact": ["Kontaktzeiten vereinbaren"],
+   "terms": "Kontaktzeiten vereinbaren"
+  },
+  "en": {
+   "exact": ["check-in schedule", "contact schedule", "Agree on check-in times"],
+   "terms": "check-in schedule"
+  },
+  "es": {
+   "exact": ["horario de contacto"],
+   "terms": "horario de contacto"
+  },
+  "fr": {
+   "exact": ["horaires de contact"],
+   "terms": "horaires de contact"
+  },
+  "it": {
+   "exact": ["orari di contatto"],
+   "terms": "orari di contatto"
+  },
+  "ka": {
+   "exact": ["კავშირის განრიგი"],
+   "terms": "კავშირის განრიგი"
+  },
+  "pl": {
+   "exact": ["harmonogram kontaktów"],
+   "terms": "harmonogram kontaktów"
+  },
+  "ru": {
+   "exact": ["расписание связи", "график связи", "Расписание сеансов связи"],
+   "terms": "расписание связи"
+  },
+  "uk": {
+   "exact": ["розклад зв’язку"],
+   "terms": "розклад зв’язку"
+  }
+ },
+ "message-relay": {
+  "de": {
+   "exact": ["Nachricht übermitteln lassen"],
+   "terms": "Nachricht übermitteln lassen"
+  },
+  "en": {
+   "exact": ["relay a message", "Pass a message through someone you trust"],
+   "terms": "relay a message"
+  },
+  "es": {
+   "exact": ["transmitir un mensaje por otra persona"],
+   "terms": "transmitir un mensaje por otra persona"
+  },
+  "fr": {
+   "exact": ["faire passer un message"],
+   "terms": "faire passer un message"
+  },
+  "it": {
+   "exact": ["far recapitare un messaggio"],
+   "terms": "far recapitare un messaggio"
+  },
+  "ka": {
+   "exact": ["შეტყობინების გადაცემა შუამავლით"],
+   "terms": "შეტყობინების გადაცემა შუამავლით"
+  },
+  "pl": {
+   "exact": ["przekaż wiadomość przez kogoś"],
+   "terms": "przekaż wiadomość przez kogoś"
+  },
+  "ru": {
+   "exact": ["передать через посредника", "передать сообщение", "Как передать весть через посредника"],
+   "terms": "передать через посредника"
+  },
+  "uk": {
+   "exact": ["передати через посередника"],
+   "terms": "передати через посередника"
+  }
+ },
+ "communication-log": {
+  "de": {
+   "exact": ["Funkprotokoll"],
+   "terms": "Funkprotokoll"
+  },
+  "en": {
+   "exact": ["communication log", "Keep a paper communication log"],
+   "terms": "communication log"
+  },
+  "es": {
+   "exact": ["registro de comunicaciones"],
+   "terms": "registro de comunicaciones"
+  },
+  "fr": {
+   "exact": ["journal des communications"],
+   "terms": "journal des communications"
+  },
+  "it": {
+   "exact": ["registro delle comunicazioni"],
+   "terms": "registro delle comunicazioni"
+  },
+  "ka": {
+   "exact": ["კავშირის ჟურნალი"],
+   "terms": "კავშირის ჟურნალი"
+  },
+  "pl": {
+   "exact": ["dziennik łączności"],
+   "terms": "dziennik łączności"
+  },
+  "ru": {
+   "exact": ["журнал связи", "бумажный журнал связи"],
+   "terms": "журнал связи"
+  },
+  "uk": {
+   "exact": ["журнал зв’язку"],
+   "terms": "журнал зв’язку"
+  }
+ },
+ "radio-procedure": {
+  "de": {
+   "exact": ["Sprechfunkregeln"],
+   "terms": "Sprechfunkregeln"
+  },
+  "en": {
+   "exact": ["radio procedure", "radio alphabet", "Speak clearly on a walkie-talkie"],
+   "terms": "radio procedure"
+  },
+  "es": {
+   "exact": ["cómo hablar por radio"],
+   "terms": "cómo hablar por radio"
+  },
+  "fr": {
+   "exact": ["parler au talkie-walkie"],
+   "terms": "parler au talkie-walkie"
+  },
+  "it": {
+   "exact": ["come parlare alla radio"],
+   "terms": "come parlare alla radio"
+  },
+  "ka": {
+   "exact": ["რაციით საუბარი"],
+   "terms": "რაციით საუბარი"
+  },
+  "pl": {
+   "exact": ["jak mówić przez radiotelefon"],
+   "terms": "jak mówić przez radiotelefon"
+  },
+  "ru": {
+   "exact": ["как говорить по рации", "радиообмен"],
+   "terms": "как говорить по рации"
+  },
+  "uk": {
+   "exact": ["як говорити по рації"],
+   "terms": "як говорити по рації"
+  }
+ },
+ "neighbourhood-communication": {
+  "de": {
+   "exact": ["Kontakt mit Nachbarn"],
+   "terms": "Kontakt mit Nachbarn"
+  },
+  "en": {
+   "exact": ["neighbourhood communication", "neighborhood communication", "Organise contact with neighbours"],
+   "terms": "neighbourhood communication"
+  },
+  "es": {
+   "exact": ["comunicación con vecinos"],
+   "terms": "comunicación con vecinos"
+  },
+  "fr": {
+   "exact": ["contacter les voisins"],
+   "terms": "contacter les voisins"
+  },
+  "it": {
+   "exact": ["contattare i vicini"],
+   "terms": "contattare i vicini"
+  },
+  "ka": {
+   "exact": ["კავშირი მეზობლებთან"],
+   "terms": "კავშირი მეზობლებთან"
+  },
+  "pl": {
+   "exact": ["kontakt z sąsiadami"],
+   "terms": "kontakt z sąsiadami"
+  },
+  "ru": {
+   "exact": ["связь с соседями", "Связь между соседями"],
+   "terms": "связь с соседями"
+  },
+  "uk": {
+   "exact": ["зв’язок із сусідами"],
+   "terms": "зв’язок із сусідами"
+  }
+ },
+ "paper-message": {
+  "de": {
+   "exact": ["Zettel hinterlassen"],
+   "terms": "Zettel hinterlassen"
+  },
+  "en": {
+   "exact": ["leave a note", "paper note", "Leave a written message"],
+   "terms": "leave a note"
+  },
+  "es": {
+   "exact": ["dejar una nota"],
+   "terms": "dejar una nota"
+  },
+  "fr": {
+   "exact": ["laisser un mot"],
+   "terms": "laisser un mot"
+  },
+  "it": {
+   "exact": ["lasciare un biglietto"],
+   "terms": "lasciare un biglietto"
+  },
+  "ka": {
+   "exact": ["წერილის დატოვება"],
+   "terms": "წერილის დატოვება"
+  },
+  "pl": {
+   "exact": ["zostaw kartkę"],
+   "terms": "zostaw kartkę"
+  },
+  "ru": {
+   "exact": ["оставить записку", "Как оставить записку"],
+   "terms": "оставить записку"
+  },
+  "uk": {
+   "exact": ["залишити записку"],
+   "terms": "залишити записку"
+  }
+ },
+ "verify-alert": {
+  "de": {
+   "exact": ["Warnmeldung prüfen"],
+   "terms": "Warnmeldung prüfen"
+  },
+  "en": {
+   "exact": ["verify an alert", "check an emergency alert"],
+   "terms": "verify an alert"
+  },
+  "es": {
+   "exact": ["verificar una alerta"],
+   "terms": "verificar una alerta"
+  },
+  "fr": {
+   "exact": ["vérifier une alerte"],
+   "terms": "vérifier une alerte"
+  },
+  "it": {
+   "exact": ["verificare un avviso"],
+   "terms": "verificare un avviso"
+  },
+  "ka": {
+   "exact": ["გაფრთხილების გადამოწმება"],
+   "terms": "გაფრთხილების გადამოწმება"
+  },
+  "pl": {
+   "exact": ["sprawdź ostrzeżenie"],
+   "terms": "sprawdź ostrzeżenie"
+  },
+  "ru": {
+   "exact": ["проверить оповещение", "проверить предупреждение", "Как проверить экстренное оповещение"],
+   "terms": "проверить оповещение"
+  },
+  "uk": {
+   "exact": ["перевірити сповіщення"],
+   "terms": "перевірити сповіщення"
+  }
+ },
+ "conflicting-reports": {
+  "de": {
+   "exact": ["Widersprüchliche Meldungen"],
+   "terms": "Widersprüchliche Meldungen"
+  },
+  "en": {
+   "exact": ["conflicting reports", "When reports disagree"],
+   "terms": "conflicting reports"
+  },
+  "es": {
+   "exact": ["informes contradictorios"],
+   "terms": "informes contradictorios"
+  },
+  "fr": {
+   "exact": ["informations contradictoires"],
+   "terms": "informations contradictoires"
+  },
+  "it": {
+   "exact": ["notizie contrastanti"],
+   "terms": "notizie contrastanti"
+  },
+  "ka": {
+   "exact": ["ურთიერთგამომრიცხავი ცნობები"],
+   "terms": "ურთიერთგამომრიცხავი ცნობები"
+  },
+  "pl": {
+   "exact": ["sprzeczne informacje"],
+   "terms": "sprzeczne informacje"
+  },
+  "ru": {
+   "exact": ["противоречивые сообщения", "проверить слухи", "Если сообщения противоречат друг другу"],
+   "terms": "противоречивые сообщения"
+  },
+  "uk": {
+   "exact": ["суперечливі повідомлення"],
+   "terms": "суперечливі повідомлення"
+  }
+ },
+ "verify-contact": {
+  "de": {
+   "exact": ["Stimme gefälscht"],
+   "terms": "Stimme gefälscht"
+  },
+  "en": {
+   "exact": ["cloned voice", "voice cloning", "Is it really your relative?"],
+   "terms": "cloned voice"
+  },
+  "es": {
+   "exact": ["voz clonada"],
+   "terms": "voz clonada"
+  },
+  "fr": {
+   "exact": ["voix clonée"],
+   "terms": "voix clonée"
+  },
+  "it": {
+   "exact": ["voce clonata"],
+   "terms": "voce clonata"
+  },
+  "ka": {
+   "exact": ["გაყალბებული ხმა"],
+   "terms": "გაყალბებული ხმა"
+  },
+  "pl": {
+   "exact": ["sklonowany głos"],
+   "terms": "sklonowany głos"
+  },
+  "ru": {
+   "exact": ["подделка голоса", "проверить личность собеседника", "Как проверить, что на связи близкий"],
+   "terms": "подделка голоса"
+  },
+  "uk": {
+   "exact": ["підробка голосу"],
+   "terms": "підробка голосу"
+  }
+ },
+ "disaster-scams": {
+  "de": {
+   "exact": ["Spendenbetrug"],
+   "terms": "Spendenbetrug"
+  },
+  "en": {
+   "exact": ["disaster scams", "donation scam", "Spot disaster relief scams"],
+   "terms": "disaster scams"
+  },
+  "es": {
+   "exact": ["estafas con donaciones"],
+   "terms": "estafas con donaciones"
+  },
+  "fr": {
+   "exact": ["arnaques aux dons"],
+   "terms": "arnaques aux dons"
+  },
+  "it": {
+   "exact": ["truffe sulle donazioni"],
+   "terms": "truffe sulle donazioni"
+  },
+  "ka": {
+   "exact": ["თაღლითობა შემოწირულობებით"],
+   "terms": "თაღლითობა შემოწირულობებით"
+  },
+  "pl": {
+   "exact": ["oszustwa przy zbiórkach"],
+   "terms": "oszustwa przy zbiórkach"
+  },
+  "ru": {
+   "exact": ["мошенничество при бедствии", "Мошенничество во время бедствия"],
+   "terms": "мошенничество при бедствии"
+  },
+  "uk": {
+   "exact": ["шахрайство під час лиха"],
+   "terms": "шахрайство під час лиха"
+  }
+ },
+ "public-posts": {
+  "de": {
+   "exact": ["Fotos sicher teilen"],
+   "terms": "Fotos sicher teilen"
+  },
+  "en": {
+   "exact": ["posting during an emergency", "Check before posting about an emergency"],
+   "terms": "posting during an emergency"
+  },
+  "es": {
+   "exact": ["publicar durante una emergencia"],
+   "terms": "publicar durante una emergencia"
+  },
+  "fr": {
+   "exact": ["publier en cas d’urgence"],
+   "terms": "publier en cas d’urgence"
+  },
+  "it": {
+   "exact": ["pubblicare durante un’emergenza"],
+   "terms": "pubblicare durante un’emergenza"
+  },
+  "ka": {
+   "exact": ["ფოტოების უსაფრთხოდ გაზიარება"],
+   "terms": "ფოტოების უსაფრთხოდ გაზიარება"
+  },
+  "pl": {
+   "exact": ["publikowanie w sytuacji kryzysowej"],
+   "terms": "publikowanie w sytuacji kryzysowej"
+  },
+  "ru": {
+   "exact": ["что нельзя публиковать", "Что проверить перед публикацией о ЧС"],
+   "terms": "что нельзя публиковать"
+  },
+  "uk": {
+   "exact": ["що не можна публікувати"],
+   "terms": "що не можна публікувати"
+  }
+ },
+ "alert-updates": {
+  "de": {
+   "exact": ["Entwarnung prüfen"],
+   "terms": "Entwarnung prüfen"
+  },
+  "en": {
+   "exact": ["warning cancelled", "warning canceled", "Check for a change or cancellation"],
+   "terms": "warning cancelled"
+  },
+  "es": {
+   "exact": ["alerta cancelada"],
+   "terms": "alerta cancelada"
+  },
+  "fr": {
+   "exact": ["fin de l’alerte"],
+   "terms": "fin de l’alerte"
+  },
+  "it": {
+   "exact": ["allarme revocato"],
+   "terms": "allarme revocato"
+  },
+  "ka": {
+   "exact": ["გაფრთხილების გაუქმება"],
+   "terms": "გაფრთხილების გაუქმება"
+  },
+  "pl": {
+   "exact": ["odwołanie ostrzeżenia"],
+   "terms": "odwołanie ostrzeżenia"
+  },
+  "ru": {
+   "exact": ["отмена предупреждения", "отбой тревоги", "Как узнать об изменении или отмене предупреждения"],
+   "terms": "отмена предупреждения"
+  },
+  "uk": {
+   "exact": ["скасування попередження"],
+   "terms": "скасування попередження"
+  }
+ },
+ "borrowed-phone": {
+  "de": {
+   "exact": ["Fremdes Telefon benutzen"],
+   "terms": "Fremdes Telefon benutzen"
+  },
+  "en": {
+   "exact": ["borrowed phone", "Use a borrowed or shared phone"],
+   "terms": "borrowed phone"
+  },
+  "es": {
+   "exact": ["teléfono prestado"],
+   "terms": "teléfono prestado"
+  },
+  "fr": {
+   "exact": ["téléphone emprunté"],
+   "terms": "téléphone emprunté"
+  },
+  "it": {
+   "exact": ["telefono in prestito"],
+   "terms": "telefono in prestito"
+  },
+  "ka": {
+   "exact": ["სხვისი ტელეფონი"],
+   "terms": "სხვისი ტელეფონი"
+  },
+  "pl": {
+   "exact": ["pożyczony telefon"],
+   "terms": "pożyczony telefon"
+  },
+  "ru": {
+   "exact": ["чужой телефон", "Как воспользоваться чужим телефоном"],
+   "terms": "чужой телефон"
+  },
+  "uk": {
+   "exact": ["чужий телефон"],
+   "terms": "чужий телефон"
+  }
+ },
+ "offline-phone": {
+  "de": {
+   "exact": ["Handy offline vorbereiten"],
+   "terms": "Handy offline vorbereiten"
+  },
+  "en": {
+   "exact": ["prepare phone for offline use", "Prepare your phone for an internet outage"],
+   "terms": "prepare phone for offline use"
+  },
+  "es": {
+   "exact": ["preparar el móvil sin internet"],
+   "terms": "preparar el móvil sin internet"
+  },
+  "fr": {
+   "exact": ["préparer son téléphone hors ligne"],
+   "terms": "préparer son téléphone hors ligne"
+  },
+  "it": {
+   "exact": ["preparare il telefono offline"],
+   "terms": "preparare il telefono offline"
+  },
+  "ka": {
+   "exact": ["ტელეფონის მომზადება ინტერნეტის გარეშე"],
+   "terms": "ტელეფონის მომზადება ინტერნეტის გარეშე"
+  },
+  "pl": {
+   "exact": ["przygotuj telefon do pracy offline"],
+   "terms": "przygotuj telefon do pracy offline"
+  },
+  "ru": {
+   "exact": ["подготовить телефон без интернета", "Как подготовить телефон к отключению интернета"],
+   "terms": "подготовить телефон без интернета"
+  },
+  "uk": {
+   "exact": ["підготувати телефон без інтернету"],
+   "terms": "підготувати телефон без інтернету"
+  }
+ },
+ "account-backup": {
+  "de": {
+   "exact": ["Ersatzcodes"],
+   "terms": "Ersatzcodes"
+  },
+  "en": {
+   "exact": ["backup codes", "Keep access to important accounts"],
+   "terms": "backup codes"
+  },
+  "es": {
+   "exact": ["códigos de respaldo"],
+   "terms": "códigos de respaldo"
+  },
+  "fr": {
+   "exact": ["codes de secours"],
+   "terms": "codes de secours"
+  },
+  "it": {
+   "exact": ["codici di backup"],
+   "terms": "codici di backup"
+  },
+  "ka": {
+   "exact": ["სარეზერვო კოდები"],
+   "terms": "სარეზერვო კოდები"
+  },
+  "pl": {
+   "exact": ["kody zapasowe"],
+   "terms": "kody zapasowe"
+  },
+  "ru": {
+   "exact": ["резервные коды", "Как сохранить доступ к важным аккаунтам"],
+   "terms": "резервные коды"
+  },
+  "uk": {
+   "exact": ["резервні коди"],
+   "terms": "резервні коди"
+  }
+ },
+ "spare-phone": {
+  "de": {
+   "exact": ["Ersatzhandy"],
+   "terms": "Ersatzhandy"
+  },
+  "en": {
+   "exact": ["spare phone", "Prepare a spare phone"],
+   "terms": "spare phone"
+  },
+  "es": {
+   "exact": ["teléfono de repuesto"],
+   "terms": "teléfono de repuesto"
+  },
+  "fr": {
+   "exact": ["téléphone de secours"],
+   "terms": "téléphone de secours"
+  },
+  "it": {
+   "exact": ["telefono di riserva"],
+   "terms": "telefono di riserva"
+  },
+  "ka": {
+   "exact": ["სათადარიგო ტელეფონი"],
+   "terms": "სათადარიგო ტელეფონი"
+  },
+  "pl": {
+   "exact": ["zapasowy telefon"],
+   "terms": "zapasowy telefon"
+  },
+  "ru": {
+   "exact": ["запасной телефон", "Как подготовить запасной телефон"],
+   "terms": "запасной телефон"
+  },
+  "uk": {
+   "exact": ["запасний телефон"],
+   "terms": "запасний телефон"
+  }
+ },
+ "communication-kit": {
+  "de": {
+   "exact": ["Kommunikationsausrüstung"],
+   "terms": "Kommunikationsausrüstung"
+  },
+  "en": {
+   "exact": ["communication kit", "Pack a home communication kit"],
+   "terms": "communication kit"
+  },
+  "es": {
+   "exact": ["equipo de comunicación"],
+   "terms": "equipo de comunicación"
+  },
+  "fr": {
+   "exact": ["kit de communication"],
+   "terms": "kit de communication"
+  },
+  "it": {
+   "exact": ["kit di comunicazione"],
+   "terms": "kit di comunicazione"
+  },
+  "ka": {
+   "exact": ["კავშირის აღჭურვილობა"],
+   "terms": "კავშირის აღჭურვილობა"
+  },
+  "pl": {
+   "exact": ["zestaw łączności"],
+   "terms": "zestaw łączności"
+  },
+  "ru": {
+   "exact": ["комплект связи", "домашний комплект связи"],
+   "terms": "комплект связи"
+  },
+  "uk": {
+   "exact": ["комплект зв’язку"],
+   "terms": "комплект зв’язку"
+  }
+ },
+ "offline-library": {
+  "de": {
+   "exact": ["Offline-Bibliothek"],
+   "terms": "Offline-Bibliothek"
+  },
+  "en": {
+   "exact": ["offline library", "Kiwix", "ZIM", "Build an offline reference library"],
+   "terms": "offline library"
+  },
+  "es": {
+   "exact": ["biblioteca sin conexión"],
+   "terms": "biblioteca sin conexión"
+  },
+  "fr": {
+   "exact": ["bibliothèque hors ligne"],
+   "terms": "bibliothèque hors ligne"
+  },
+  "it": {
+   "exact": ["biblioteca offline"],
+   "terms": "biblioteca offline"
+  },
+  "ka": {
+   "exact": ["ოფლაინ ბიბლიოთეკა"],
+   "terms": "ოფლაინ ბიბლიოთეკა"
+  },
+  "pl": {
+   "exact": ["biblioteka offline"],
+   "terms": "biblioteka offline"
+  },
+  "ru": {
+   "exact": ["офлайн библиотека", "офлайн архив знаний", "Как собрать офлайн-библиотеку"],
+   "terms": "офлайн библиотека"
+  },
+  "uk": {
+   "exact": ["офлайн бібліотека"],
+   "terms": "офлайн бібліотека"
+  }
+ },
+ "communication-power": {
+  "de": {
+   "exact": ["Strom für Funkgeräte"],
+   "terms": "Strom für Funkgeräte"
+  },
+  "en": {
+   "exact": ["power for radios", "Plan power for communication equipment"],
+   "terms": "power for radios"
+  },
+  "es": {
+   "exact": ["energía para radios"],
+   "terms": "energía para radios"
+  },
+  "fr": {
+   "exact": ["alimentation des radios"],
+   "terms": "alimentation des radios"
+  },
+  "it": {
+   "exact": ["alimentazione delle radio"],
+   "terms": "alimentazione delle radio"
+  },
+  "ka": {
+   "exact": ["რაციების კვება"],
+   "terms": "რაციების კვება"
+  },
+  "pl": {
+   "exact": ["zasilanie radiotelefonów"],
+   "terms": "zasilanie radiotelefonów"
+  },
+  "ru": {
+   "exact": ["питание средств связи", "Как обеспечить питание средств связи"],
+   "terms": "питание средств связи"
+  },
+  "uk": {
+   "exact": ["живлення засобів зв’язку"],
+   "terms": "живлення засобів зв’язку"
+  }
+ },
+ "food-plan": {
+  "de": {
+   "names": "Speiseplan für den Notfall"
+  },
+  "en": {
+   "names": "meal planning"
+  },
+  "es": {
+   "names": "menú de emergencia"
+  },
+  "fr": {
+   "names": "menus de secours"
+  },
+  "it": {
+   "names": "menu di emergenza"
+  },
+  "ka": {
+   "names": "კვების გეგმა"
+  },
+  "pl": {
+   "names": "jadłospis awaryjny"
+  },
+  "ru": {
+   "exact": [
+    "меню без магазинов"
+   ],
+   "names": "план питания"
+  },
+  "uk": {
+   "exact": [
+    "меню без магазинів"
+   ],
+   "names": "план харчування"
+  }
+ },
+ "dry-food": {
+  "de": {
+   "exact": [
+    "Mehl"
+   ],
+   "names": "Lebensmittelmotten"
+  },
+  "en": {
+   "exact": [
+    "flour"
+   ],
+   "names": "pantry pests"
+  },
+  "es": {
+   "exact": [
+    "harina"
+   ],
+   "names": "polillas de la despensa"
+  },
+  "fr": {
+   "exact": [
+    "farine"
+   ],
+   "names": "mites alimentaires"
+  },
+  "it": {
+   "exact": [
+    "farina"
+   ],
+   "names": "tarme alimentari"
+  },
+  "ka": {
+   "exact": [
+    "ფქვილი"
+   ],
+   "names": "მწერები ფქვილში"
+  },
+  "pl": {
+   "exact": [
+    "mąka"
+   ],
+   "names": "mole spożywcze"
+  },
+  "ru": {
+   "exact": [
+    "мука"
+   ],
+   "names": "жучки в крупе"
+  },
+  "uk": {
+   "exact": [
+    "борошно"
+   ],
+   "names": "жучки в крупі"
+  }
+ },
+ "food-dates": {
+  "de": {
+   "names": "Haltbarkeitsdatum"
+  },
+  "en": {
+   "names": "expiry date"
+  },
+  "es": {
+   "names": "fecha de caducidad"
+  },
+  "fr": {
+   "names": "date de péremption"
+  },
+  "it": {
+   "names": "data di scadenza"
+  },
+  "ka": {
+   "names": "ვარგისიანობის ვადა"
+  },
+  "pl": {
+   "names": "termin ważności"
+  },
+  "ru": {
+   "names": "срок годности"
+  },
+  "uk": {
+   "names": "термін придатності"
+  }
+ },
+ "thawed-food": {
+  "de": {
+   "exact": [
+    "Fleisch aufgetaut"
+   ],
+   "names": "aufgetautes Fleisch"
+  },
+  "en": {
+   "exact": [
+    "defrosted meat",
+    "refreeze meat",
+    "defrosted chicken",
+    "meat thawed"
+   ],
+   "names": "thawed meat"
+  },
+  "es": {
+   "exact": [
+    "pollo descongelado"
+   ],
+   "names": "carne descongelada"
+  },
+  "fr": {
+   "exact": [
+    "poulet décongelé"
+   ],
+   "names": "viande décongelée"
+  },
+  "it": {
+   "exact": [
+    "pollo scongelato"
+   ],
+   "names": "carne scongelata"
+  },
+  "ka": {
+   "exact": [
+    "ხორცი გალღვა"
+   ],
+   "names": "გალღობილი ხორცი"
+  },
+  "pl": {
+   "exact": [
+    "rozmrożony kurczak"
+   ],
+   "names": "rozmrożone mięso"
+  },
+  "ru": {
+   "exact": [
+    "оттаяло мясо",
+    "разморозилась еда",
+    "повторная заморозка",
+    "разморозилась курица",
+    "мясо разморозилось",
+    "разморозившееся мясо",
+    "разморозился фарш"
+   ],
+   "names": "разморозилось мясо"
+  },
+  "uk": {
+   "exact": [
+    "розмерзлося м’ясо"
+   ],
+   "names": "розморозилося м’ясо"
+  }
+ },
+ "cooking-temperatures": {
+  "de": {
+   "names": "Kerntemperatur Fleisch"
+  },
+  "en": {
+   "names": "meat temperature"
+  },
+  "es": {
+   "names": "temperatura de cocción"
+  },
+  "fr": {
+   "names": "température de cuisson"
+  },
+  "it": {
+   "names": "temperatura di cottura"
+  },
+  "ka": {
+   "names": "ხორცის ტემპერატურა"
+  },
+  "pl": {
+   "names": "temperatura mięsa"
+  },
+  "ru": {
+   "names": "температура готовности мяса"
+  },
+  "uk": {
+   "names": "температура готовності м’яса"
+  }
+ },
+ "food-hygiene": {
+  "de": {
+   "names": "roher Fleischsaft"
+  },
+  "en": {
+   "names": "raw meat juices"
+  },
+  "es": {
+   "names": "jugo de carne cruda"
+  },
+  "fr": {
+   "names": "jus de viande crue"
+  },
+  "it": {
+   "names": "succo di carne cruda"
+  },
+  "ka": {
+   "names": "უმი ხორცის წვენი"
+  },
+  "pl": {
+   "names": "sok z surowego mięsa"
+  },
+  "ru": {
+   "names": "сок сырого мяса"
+  },
+  "uk": {
+   "names": "сік сирого м’яса"
+  }
+ },
+ "leftovers": {
+  "de": {
+   "exact": [
+    "gekochter Reis"
+   ],
+   "names": "Reis aufwärmen"
+  },
+  "en": {
+   "exact": [
+    "can i eat rice",
+    "leftovers",
+    "cooked rice",
+    "reheat rice",
+    "can you eat leftover rice"
+   ],
+   "names": "reheating rice"
+  },
+  "es": {
+   "exact": [
+    "arroz cocido"
+   ],
+   "names": "recalentar arroz"
+  },
+  "fr": {
+   "exact": [
+    "riz cuit"
+   ],
+   "names": "réchauffer du riz"
+  },
+  "it": {
+   "exact": [
+    "riso cotto"
+   ],
+   "names": "riscaldare il riso"
+  },
+  "ka": {
+   "exact": [
+    "მოხარშული ბრინჯი"
+   ],
+   "names": "ბრინჯის გაცხელება"
+  },
+  "pl": {
+   "exact": [
+    "ugotowany ryż"
+   ],
+   "names": "odgrzewanie ryżu"
+  },
+  "ru": {
+   "exact": [
+    "как хранить рис",
+    "вчерашний рис",
+    "как разогреть еду",
+    "варёный рис",
+    "можно ли есть вчерашний рис",
+    "оставшийся рис",
+    "готовый рис"
+   ],
+   "names": "можно ли есть рис"
+  },
+  "uk": {
+   "exact": [
+    "варений рис"
+   ],
+   "names": "розігріти рис"
+  }
+ },
+ "travel-food": {
+  "de": {
+   "names": "Essen unterwegs"
+  },
+  "en": {
+   "names": "food in hot weather"
+  },
+  "es": {
+   "names": "comida de viaje"
+  },
+  "fr": {
+   "names": "nourriture en voyage"
+  },
+  "it": {
+   "names": "cibo in viaggio"
+  },
+  "ka": {
+   "names": "საკვები გზაში"
+  },
+  "pl": {
+   "names": "jedzenie w podróży"
+  },
+  "ru": {
+   "names": "еда в дороге"
+  },
+  "uk": {
+   "names": "їжа в дорозі"
+  }
+ },
+ "food-allergies": {
+  "de": {
+   "names": "Allergene auf dem Etikett"
+  },
+  "en": {
+   "names": "allergen labels"
+  },
+  "es": {
+   "names": "etiquetado de alérgenos"
+  },
+  "fr": {
+   "names": "étiquetage des allergènes"
+  },
+  "it": {
+   "names": "allergeni in etichetta"
+  },
+  "ka": {
+   "names": "ალერგენები ეტიკეტზე"
+  },
+  "pl": {
+   "names": "alergeny na etykiecie"
+  },
+  "ru": {
+   "names": "аллергены в составе"
+  },
+  "uk": {
+   "names": "алергени у складі"
+  }
+ },
+ "kitchen-cleaning": {
+  "de": {
+   "names": "Küche desinfizieren"
+  },
+  "en": {
+   "names": "disinfect kitchen"
+  },
+  "es": {
+   "names": "desinfectar la cocina"
+  },
+  "fr": {
+   "names": "désinfecter la cuisine"
+  },
+  "it": {
+   "names": "disinfettare la cucina"
+  },
+  "ka": {
+   "names": "სამზარეულოს დეზინფექცია"
+  },
+  "pl": {
+   "names": "dezynfekcja kuchni"
+  },
+  "ru": {
+   "names": "обеззаразить кухню"
+  },
+  "uk": {
+   "names": "дезінфекція кухні"
   }
  },
  "botulism": {
@@ -11555,242 +17728,6 @@
    "names": "ботулізм"
   }
  },
- "cooking-temperatures": {
-  "de": {
-   "names": "Kerntemperatur Fleisch"
-  },
-  "en": {
-   "names": "meat temperature"
-  },
-  "es": {
-   "names": "temperatura de cocción"
-  },
-  "fr": {
-   "names": "température de cuisson"
-  },
-  "it": {
-   "names": "temperatura di cottura"
-  },
-  "ka": {
-   "names": "ხორცის ტემპერატურა"
-  },
-  "pl": {
-   "names": "temperatura mięsa"
-  },
-  "ru": {
-   "names": "температура готовности мяса"
-  },
-  "uk": {
-   "names": "температура готовності м’яса"
-  }
- },
- "dry-food": {
-  "de": {
-   "exact": [
-    "Mehl"
-   ],
-   "names": "Lebensmittelmotten"
-  },
-  "en": {
-   "exact": [
-    "flour"
-   ],
-   "names": "pantry pests"
-  },
-  "es": {
-   "exact": [
-    "harina"
-   ],
-   "names": "polillas de la despensa"
-  },
-  "fr": {
-   "exact": [
-    "farine"
-   ],
-   "names": "mites alimentaires"
-  },
-  "it": {
-   "exact": [
-    "farina"
-   ],
-   "names": "tarme alimentari"
-  },
-  "ka": {
-   "exact": [
-    "ფქვილი"
-   ],
-   "names": "მწერები ფქვილში"
-  },
-  "pl": {
-   "exact": [
-    "mąka"
-   ],
-   "names": "mole spożywcze"
-  },
-  "ru": {
-   "exact": [
-    "мука"
-   ],
-   "names": "жучки в крупе"
-  },
-  "uk": {
-   "exact": [
-    "борошно"
-   ],
-   "names": "жучки в крупі"
-  }
- },
- "food-after-fire": {
-  "de": {
-   "names": "Essen nach Brand"
-  },
-  "en": {
-   "names": "food after fire"
-  },
-  "es": {
-   "names": "alimentos tras incendio"
-  },
-  "fr": {
-   "names": "aliments après incendie"
-  },
-  "it": {
-   "names": "cibo dopo incendio"
-  },
-  "ka": {
-   "names": "საკვები ხანძრის შემდეგ"
-  },
-  "pl": {
-   "names": "żywność po pożarze"
-  },
-  "ru": {
-   "names": "еда после пожара"
-  },
-  "uk": {
-   "names": "їжа після пожежі"
-  }
- },
- "food-allergies": {
-  "de": {
-   "names": "Allergene auf dem Etikett"
-  },
-  "en": {
-   "names": "allergen labels"
-  },
-  "es": {
-   "names": "etiquetado de alérgenos"
-  },
-  "fr": {
-   "names": "étiquetage des allergènes"
-  },
-  "it": {
-   "names": "allergeni in etichetta"
-  },
-  "ka": {
-   "names": "ალერგენები ეტიკეტზე"
-  },
-  "pl": {
-   "names": "alergeny na etykiecie"
-  },
-  "ru": {
-   "names": "аллергены в составе"
-  },
-  "uk": {
-   "names": "алергени у складі"
-  }
- },
- "food-dates": {
-  "de": {
-   "names": "Haltbarkeitsdatum"
-  },
-  "en": {
-   "names": "expiry date"
-  },
-  "es": {
-   "names": "fecha de caducidad"
-  },
-  "fr": {
-   "names": "date de péremption"
-  },
-  "it": {
-   "names": "data di scadenza"
-  },
-  "ka": {
-   "names": "ვარგისიანობის ვადა"
-  },
-  "pl": {
-   "names": "termin ważności"
-  },
-  "ru": {
-   "names": "срок годности"
-  },
-  "uk": {
-   "names": "термін придатності"
-  }
- },
- "food-hygiene": {
-  "de": {
-   "names": "roher Fleischsaft"
-  },
-  "en": {
-   "names": "raw meat juices"
-  },
-  "es": {
-   "names": "jugo de carne cruda"
-  },
-  "fr": {
-   "names": "jus de viande crue"
-  },
-  "it": {
-   "names": "succo di carne cruda"
-  },
-  "ka": {
-   "names": "უმი ხორცის წვენი"
-  },
-  "pl": {
-   "names": "sok z surowego mięsa"
-  },
-  "ru": {
-   "names": "сок сырого мяса"
-  },
-  "uk": {
-   "names": "сік сирого м’яса"
-  }
- },
- "food-plan": {
-  "de": {
-   "names": "Speiseplan für den Notfall"
-  },
-  "en": {
-   "names": "meal planning"
-  },
-  "es": {
-   "names": "menú de emergencia"
-  },
-  "fr": {
-   "names": "menus de secours"
-  },
-  "it": {
-   "names": "menu di emergenza"
-  },
-  "ka": {
-   "names": "კვების გეგმა"
-  },
-  "pl": {
-   "names": "jadłospis awaryjny"
-  },
-  "ru": {
-   "exact": [
-    "меню без магазинов"
-   ],
-   "names": "план питания"
-  },
-  "uk": {
-   "exact": [
-    "меню без магазинів"
-   ],
-   "names": "план харчування"
-  }
- },
  "food-poisoning": {
   "de": {
    "names": "Lebensmittelvergiftung"
@@ -11824,195 +17761,6 @@
   },
   "uk": {
    "names": "харчове отруєння"
-  }
- },
- "kitchen-cleaning": {
-  "de": {
-   "names": "Küche desinfizieren"
-  },
-  "en": {
-   "names": "disinfect kitchen"
-  },
-  "es": {
-   "names": "desinfectar la cocina"
-  },
-  "fr": {
-   "names": "désinfecter la cuisine"
-  },
-  "it": {
-   "names": "disinfettare la cucina"
-  },
-  "ka": {
-   "names": "სამზარეულოს დეზინფექცია"
-  },
-  "pl": {
-   "names": "dezynfekcja kuchni"
-  },
-  "ru": {
-   "names": "обеззаразить кухню"
-  },
-  "uk": {
-   "names": "дезінфекція кухні"
-  }
- },
- "leftovers": {
-  "de": {
-   "exact": [
-    "gekochter Reis"
-   ],
-   "names": "Reis aufwärmen"
-  },
-  "en": {
-   "exact": [
-    "can i eat rice",
-    "leftovers",
-    "cooked rice",
-    "reheat rice",
-    "can you eat leftover rice"
-   ],
-   "names": "reheating rice"
-  },
-  "es": {
-   "exact": [
-    "arroz cocido"
-   ],
-   "names": "recalentar arroz"
-  },
-  "fr": {
-   "exact": [
-    "riz cuit"
-   ],
-   "names": "réchauffer du riz"
-  },
-  "it": {
-   "exact": [
-    "riso cotto"
-   ],
-   "names": "riscaldare il riso"
-  },
-  "ka": {
-   "exact": [
-    "მოხარშული ბრინჯი"
-   ],
-   "names": "ბრინჯის გაცხელება"
-  },
-  "pl": {
-   "exact": [
-    "ugotowany ryż"
-   ],
-   "names": "odgrzewanie ryżu"
-  },
-  "ru": {
-   "exact": [
-    "как хранить рис",
-    "вчерашний рис",
-    "как разогреть еду",
-    "варёный рис",
-    "можно ли есть вчерашний рис",
-    "оставшийся рис",
-    "готовый рис"
-   ],
-   "names": "можно ли есть рис"
-  },
-  "uk": {
-   "exact": [
-    "варений рис"
-   ],
-   "names": "розігріти рис"
-  }
- },
- "thawed-food": {
-  "de": {
-   "exact": [
-    "Fleisch aufgetaut"
-   ],
-   "names": "aufgetautes Fleisch"
-  },
-  "en": {
-   "exact": [
-    "defrosted meat",
-    "refreeze meat",
-    "defrosted chicken",
-    "meat thawed"
-   ],
-   "names": "thawed meat"
-  },
-  "es": {
-   "exact": [
-    "pollo descongelado"
-   ],
-   "names": "carne descongelada"
-  },
-  "fr": {
-   "exact": [
-    "poulet décongelé"
-   ],
-   "names": "viande décongelée"
-  },
-  "it": {
-   "exact": [
-    "pollo scongelato"
-   ],
-   "names": "carne scongelata"
-  },
-  "ka": {
-   "exact": [
-    "ხორცი გალღვა"
-   ],
-   "names": "გალღობილი ხორცი"
-  },
-  "pl": {
-   "exact": [
-    "rozmrożony kurczak"
-   ],
-   "names": "rozmrożone mięso"
-  },
-  "ru": {
-   "exact": [
-    "оттаяло мясо",
-    "разморозилась еда",
-    "повторная заморозка",
-    "разморозилась курица",
-    "мясо разморозилось",
-    "разморозившееся мясо",
-    "разморозился фарш"
-   ],
-   "names": "разморозилось мясо"
-  },
-  "uk": {
-   "exact": [
-    "розмерзлося м’ясо"
-   ],
-   "names": "розморозилося м’ясо"
-  }
- },
- "travel-food": {
-  "de": {
-   "names": "Essen unterwegs"
-  },
-  "en": {
-   "names": "food in hot weather"
-  },
-  "es": {
-   "names": "comida de viaje"
-  },
-  "fr": {
-   "names": "nourriture en voyage"
-  },
-  "it": {
-   "names": "cibo in viaggio"
-  },
-  "ka": {
-   "names": "საკვები გზაში"
-  },
-  "pl": {
-   "names": "jedzenie w podróży"
-  },
-  "ru": {
-   "names": "еда в дороге"
-  },
-  "uk": {
-   "names": "їжа в дорозі"
   }
  },
  "wild-food": {
@@ -12050,6 +17798,35 @@
   },
   "uk": {
    "names": "отруйні гриби"
+  }
+ },
+ "food-after-fire": {
+  "de": {
+   "names": "Essen nach Brand"
+  },
+  "en": {
+   "names": "food after fire"
+  },
+  "es": {
+   "names": "alimentos tras incendio"
+  },
+  "fr": {
+   "names": "aliments après incendie"
+  },
+  "it": {
+   "names": "cibo dopo incendio"
+  },
+  "ka": {
+   "names": "საკვები ხანძრის შემდეგ"
+  },
+  "pl": {
+   "names": "żywność po pożarze"
+  },
+  "ru": {
+   "names": "еда после пожара"
+  },
+  "uk": {
+   "names": "їжа після пожежі"
   }
  }
 }

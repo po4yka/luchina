@@ -67,7 +67,7 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertFalse(app.alerts.firstMatch.exists || app.navigationBars["Settings"].exists)
 
         // Here the request arrives before the app is active. The guides replace the step that returns after a call.
-        tap(app.buttons["guide.burns"].firstMatch)
+        app.openBurnsFromUrgent()
         app.buttons["guide.next"].tap()
         XCTAssertTrue(app.secondStep.appears())
         app.sendToBackground()
@@ -164,6 +164,43 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["tour.skip"].appears())
         app.buttons["tour.skip"].tap()
         XCTAssertTrue(any("settings.tour").appears())
+    }
+
+    /// The screen needs no plan and no network. The current country is first, then the travel destination.
+    func testSatelliteScreenWorksWithALockedPlan() {
+        launch(#"v2:{"homeRegion":"GE","language":"en","region":"GE","travelRegions":["US"]}"#)
+        tap(any("now.readiness"))
+        XCTAssertTrue(app.reach(app.buttons["readiness.unlock"].firstMatch))
+        tap(any("readiness.satellite"))
+        XCTAssertTrue(any("satellite.GE.sos").appears())
+        XCTAssertTrue(any("satellite.GE.sos").label.contains("Not in the list of Apple"))
+        capture("Satellite-GE")
+        XCTAssertTrue(app.reach(any("satellite.US.messages")))
+        XCTAssertTrue(any("satellite.US.messages").label.contains("In the list of Apple"))
+        let step = app.switches["satellite.step.update"].firstMatch
+        XCTAssertTrue(app.reach(step))
+        step.switches.firstMatch.tap()
+        XCTAssertEqual(step.value as? String, "1")
+        capture("Satellite-steps")
+        // The mark stays after the screen closes.
+        back()
+        tap(any("readiness.satellite"))
+        XCTAssertTrue(app.reach(step))
+        XCTAssertEqual(step.value as? String, "1")
+        XCTAssertTrue(app.buttons["public.urgent"].firstMatch.isHittable)
+    }
+
+    func testSatelliteScreenWithLargeText() {
+        launch("ru-DE", large: true)
+        tap(any("now.readiness"))
+        tap(any("readiness.satellite"))
+        capture("Satellite-large")
+        for page in 1 ... 20 where !any("satellite.source").isHittable {
+            app.swipeUp()
+            capture("Satellite-large-\(page)")
+        }
+        XCTAssertTrue(any("satellite.source").isHittable)
+        XCTAssertTrue(app.buttons["public.urgent"].firstMatch.isHittable)
     }
 
     func testOutageLinksAndVehicleChoice() {

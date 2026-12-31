@@ -9,19 +9,19 @@
       "findings": [
         {
           "text": "Step 1 | High | Both languages tell users to stop bleeding first immediately after directing CPR, obscuring that bleeding control takes priority over retrieving the detached part (RCUK 69–71, 203–204).",
-          "resolution": null
+          "resolution": "Step 1 puts bleeding control before collecting the part, as in RCUK traumatic amputation. CPR remains immediate."
         },
         {
           "text": "Steps 1–2 | High | Both languages condition tourniquet use on failed direct pressure without clarifying that pressure must remain around a suspected fracture (St John Fractures 160, RCUK 187).",
-          "resolution": null
+          "resolution": "Steps 1 and 2 keep pressure around a possible fracture, per St John and RCUK."
         },
         {
           "text": "Step 3 | Moderate | Russian specifies a watertight container but does not explicitly instruct users to seal it before cooling, unlike English (RCUK 206–208).",
-          "resolution": null
+          "resolution": "Step 3 now explicitly seals the waterproof container in both languages before cooling, per RCUK."
         },
         {
           "text": "Steps 3–4 | Moderate | Both languages give no care instructions for the partially attached part included in scope, and the supplied preservation excerpt does not establish such care (RCUK 203–209).",
-          "resolution": null
+          "resolution": "RCUK preservation applies to a detached part. Scope and step 3 now explicitly limit handling to complete separation. Severe bleeding still requires emergency care."
         }
       ]
     },
@@ -32,8 +32,274 @@
       "date": "2026-12-29",
       "content": "ff3c7200e5b1bd9f",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fa16ded4623fce33",
+      "findings": [
+        {
+          "text": "Step 1 — High: Initial firm pressure excludes fractures but not embedded objects. The warning to press around an object comes too late, and neither step prohibits removing it. Source: Red Cross Bleeding L171–177.",
+          "resolution": "Both steps leave objects in place and press beside them per Red Cross."
+        },
+        {
+          "text": "Steps 1–2 — High: Tourniquet instructions omit the training requirement or emergency-service direction for an untrained rescuer. Source: RCUK L55–58 and Red Cross Bleeding L132.",
+          "resolution": "Both steps now require training or dispatcher instruction under RCUK first aid principles."
+        },
+        {
+          "text": "Step 2 shortcut — Critical: Direct entry for uncontrolled life-threatening bleeding omits the immediate ambulance call. Step 6 calls only if cardiac arrest develops. Source: RCUK L183 and Red Cross Bleeding L116–121.",
+          "resolution": "Step 2 repeats the ambulance call on the shortcut."
+        },
+        {
+          "text": "Step 2 — High: The opening instruction to continue pressure until bleeding stops can delay tourniquet application when pressure has already failed. Specify immediate escalation while maintaining pressure until the tourniquet is ready. Source: RCUK L187 and Red Cross Bleeding L145.",
+          "resolution": "Step 2 starts immediate escalation when pressure fails and maintains pressure during application per Red Cross and RCUK."
+        },
+        {
+          "text": "Steps 1–3 — High: The card moves from bleeding control to collecting the detached part without securing a pressure dressing or monitoring for renewed bleeding. Explain how to maintain control and resume pressure if bleeding recurs. Source: RCUK L185–186, L203 and Red Cross Bleeding L146–153.",
+          "resolution": "Before retrieval steps 1 and 2 use clean material, secure the dressing and monitor for new bleeding per RCUK."
+        },
+        {
+          "text": "Step 5 — High: Shock care omits lying the person flat when appropriate, allowing a position that supports breathing, and avoiding leg elevation after trauma. Source: Red Cross Shock L130–133.",
+          "resolution": "Step 5 covers flat positioning, breathing and comfort without post-trauma leg elevation per Red Cross Shock."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "fa16ded4623fce33",
+      "findings": [
+        {
+          "text": "Step 2 (shortcut \"Life-threatening limb bleeding despite pressure\") | high | The step has no instruction to call an ambulance if not already done. From this shortcut, the only later call instruction is step 6, for a person who is unresponsive and not breathing normally. | Source: RCUK L183; Red Cross Bleeding L121",
+          "resolution": "Step 2 repeats the ambulance call on the shortcut."
+        },
+        {
+          "text": "Step 2 | moderate | The tourniquet condition is a detached fragment in both languages: \"Only for life-threatening limb bleeding despite firm pressure, around any suspected fracture. Place the tourniquet...\" / \"...при возможном переломе — вокруг него. Наложите жгут...\". Read aloud, the tourniquet can sound unconditional, or as if it goes around the fracture. State the condition and the tourniquet action in one sentence, and keep pressure around a fracture separate. | Source: RCUK L187-188; St John Ambulance L160",
+          "resolution": "Step 2 starts immediate escalation when pressure fails and maintains pressure during application per Red Cross and RCUK."
+        },
+        {
+          "text": "Steps 1-2 | moderate | The card never says to put a dressing or clean material on the wound, or to apply a pressure dressing once bleeding is controlled. It goes from manual pressure to packing the detached part, so the wound may be left uncovered and bleed again. | Source: RCUK L185-186; Red Cross Bleeding L143-148",
+          "resolution": "Before retrieval steps 1 and 2 use clean material, secure the dressing and monitor for new bleeding per RCUK."
+        },
+        {
+          "text": "Step 5 | moderate | The cited shock care is incomplete: there is no instruction to have the person lie flat on their back, unless another position is better for comfort or breathing. Shock is a direct risk of this injury. | Source: Red Cross Shock L132",
+          "resolution": "Step 5 covers flat positioning, breathing and comfort without post-trauma leg elevation per Red Cross Shock."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e915ac59cae4e464",
+      "findings": [
+        {
+          "text": "Step 1 | High | English specifies pressure around a fracture or object but never clearly instructs direct pressure on an otherwise unobstructed bleeding stump. Russian explicitly directs pressure on the wound. Source: RCUK lines 184–185 and Red Cross Bleeding lines 131, 142–145.",
+          "resolution": "Both texts direct pressure on the bleeding wound and around fractures or objects per Red Cross."
+        },
+        {
+          "text": "Steps 1–2 | High | Step 2 unconditionally repeats the ambulance call already required in step 1, before urgent tourniquet application. This can delay control of life-threatening bleeding. Make the repeat call conditional. Source: RCUK lines 183–187.",
+          "resolution": "Step 2 now calls only if not already done."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e915ac59cae4e464",
+      "findings": [
+        {
+          "text": "Step 1 (wording repeated in step 2) | medium | EN never says to press on the bleeding wound or stump. \"Press firmly with clean cloth around any suspected fracture or object\" can be read as pressing only beside the injury, which may leave the bleeding stump without direct pressure. RU step 1 does say to press the wound (\"прижмите рану\"), so the languages differ. State direct pressure on the bleeding wound first, then the exception for protruding bone or objects. | Source: RCUK Control of life-threatening bleeding L184-185; Red Cross Bleeding L131, L144; St John Ambulance L160.",
+          "resolution": "Both texts direct pressure on the bleeding wound and around fractures or objects per Red Cross."
+        },
+        {
+          "text": "Step 5 | low | The casualty is told to lie flat, with exceptions only for breathing or comfort. There is no airway instruction if they become drowsy or vomit, which is foreseeable in shock from blood loss. | Source: Red Cross Shock L133; RCUK L177 (airway has priority). RCUK L83 advises against the recovery position in trauma, so any wording should be limited to a threatened airway.",
+          "resolution": "Step 5 protects the airway if alertness decreases. Trauma limits turning per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "11f011e20d78a46f",
+      "findings": [
+        {
+          "text": "Step 2 — High — Both languages instruct the rescuer to keep pressing until bleeding stops before explaining tourniquet placement. This can delay application when pressure has already failed. Maintain pressure until the tourniquet is ready and apply it promptly. Source: RCUK L187–189, American Red Cross Bleeding L145.",
+          "resolution": "The step now specifies pressure during application, without waiting to stop bleeding before using the tourniquet per RCUK and Red Cross."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "11f011e20d78a46f",
+      "findings": [
+        {
+          "text": "Step 5 | Severity: low | Issue: Harmful ambiguity in both languages. The text says to turn a less responsive or vomiting person onto the side 'unless trauma is suspected' ('если нет подозрения на травму'), but every person on this card has a traumatic amputation. A layperson cannot tell whether the exception always applies or means a different injury, such as one to the head or spine. They may therefore hesitate to protect the airway. The next sentence (with trauma, turn only if needed to protect the airway) gives the right action but does not resolve the condition. Remove the non-trauma branch or name the injury meant. | Source: RCUK First Aid Guidelines 2025, Recovery position, L82-83; Red Cross Shock, L133; Red Cross Chest Injury, L155-157.",
+          "resolution": "Trauma is explicit. Turn only for a threatened airway per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7c7359e83d30ba6e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7c7359e83d30ba6e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8e1bcc2ece3f9bf0",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | «Возможный перелом или предмет обходите» does not explicitly direct pressure around the injury as English does. The first instruction also precedes the exception. St John Ambulance, Fractures, line 27, and Red Cross, Bleeding, lines 179–180, require pressure around the suspected fracture or object. Replace the first three sentences.",
+          "resolution": "Step 1 gives the pressure-around exception in the first sentence in both languages."
+        },
+        {
+          "text": "Step 2 | language | medium | Russian «опасное кровотечение» is less specific than English «life-threatening». RCUK, line 155, restricts tourniquet use to life-threatening extremity bleeding uncontrolled by direct pressure. Replace the opening question.",
+          "resolution": "The Russian now names life-threatening bleeding that pressure does not stop, as RCUK does."
+        },
+        {
+          "text": "Step 2 | wording | high | The direction of «above» is unclear, and English «5–7 cm above the wound and any object» can suggest measuring the distance from the object as well. RCUK, line 156, measures from the injury. Red Cross, Bleeding, line 183, separately requires placement above the object. Replace «Жгут ставьте» with «Наложите жгут».",
+          "resolution": "The step now says toward the body, which removes the doubt about above on a raised limb."
+        },
+        {
+          "text": "Step 2 | harm | high | «If needed, add a second one above» does not explain the trigger or what it goes above. No other step explains it. A listener may leave uncontrolled bleeding untreated or place the second tourniquet incorrectly. RCUK, lines 157–160, links the second tourniquet to continued bleeding and specifies above the first. Replace the sentences from «Note the time» through «If needed» with the proposed sequence.",
+          "resolution": "The step now says to add the second tourniquet above the first only if blood still flows (RCUK)."
+        },
+        {
+          "text": "Step 2 | language | medium | «Затем перевяжите и следите за кровью» fails to say what to dress and what change to watch for. English specifies the wound and new bleeding. RCUK, line 154, and Red Cross, Bleeding, lines 158–162, specify securing the dressing after control and monitoring for renewed bleeding. Replace the last sentence. Shorten «Пока накладываете, давите» to «Продолжайте давить».",
+          "resolution": "Step 2 now says to dress the wound and watch whether bleeding starts again."
+        },
+        {
+          "text": "Step 4 | wording | medium | The instruction puts the sealed container in ice and then says to keep «it» away from ice. Russian similarly leaves the object of «без ... контакта со льдом» unstated. The listener may avoid cooling the container. RCUK, lines 173–174, keeps the body part itself from direct ice contact while cooling the container. Name the body part explicitly.",
+          "resolution": "Step 4 now names the part that must not freeze or touch ice."
+        },
+        {
+          "text": "Step 4 | wording | low | «Mark the patient’s name and storage time» and «Укажите имя ... и время упаковки» do not say where to write them. English «storage time» may also mean duration. RCUK, line 174, specifies labelling the container with the time the part was stored.",
+          "resolution": "Step 4 now says to write the name and time on the container."
+        },
+        {
+          "text": "Step 5 | error | high | The specific command to turn for drowsiness or vomiting overrides the preceding general warning against unnecessary turning. This card always concerns trauma. RCUK, lines 63–64, excludes routine recovery positioning after trauma. Red Cross, Shock, line 145, recommends it for airway risk. The precise threshold is uncertain across these sources. St John Ambulance, Recovery position, lines 33–37, supports turning when the airway cannot otherwise remain open. Replace both turning sentences.",
+          "resolution": "Step 5 turns only with normal breathing when the airway cannot otherwise stay open (RCUK excludes routine turning after trauma)."
+        },
+        {
+          "text": "Step 5 | wording | low | «Уложите на спину ... или в позе» combines incompatible grammatical constructions. Red Cross, Shock, line 144, permits a different position for comfort or breathing.",
+          "resolution": "Step 5 Russian grammar is fixed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "8e1bcc2ece3f9bf0",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | 'Возможный перелом или предмет обходите' does not say 'press around', as the EN does. SJA: 'Apply pressure around the wound, but not over the protruding bone'.",
+          "resolution": "The Russian now says to press around the fracture or object, as the English does."
+        },
+        {
+          "text": "Step 2 | harm | low | Uncertain. The scope includes a torn-off finger, but 5–7 cm above such a wound and off a joint cannot be done on a finger. The card does not say what to do. RCUK and Red Cross give the tourniquet for a limb ('extremity', 'arms or legs'). Firm pressure is the general instruction.",
+          "resolution": "No change. The tourniquet text applies only to arm or leg bleeding, and step 1 already says to press firmly on the wound."
+        },
+        {
+          "text": "Step 5 | wording | medium | Russian 'Ноги не поднимайте, без нужды не поворачивайте' is heard as 'do not raise the legs and do not turn the legs'. EN says 'Do not turn them [the person] without need'.",
+          "resolution": "The sentence about turning without need was replaced by one explicit condition in step 5."
+        },
+        {
+          "text": "Step 5 | harm | low | Uncertain. 'Drowsy' / 'вялый' does not include a person who does not respond but breathes normally. No step says how to protect that airway. RCUK (Recovery position) uses 'decreased level of responsiveness', with an exception for trauma.",
+          "resolution": "Step 5 now includes a person who does not respond but breathes normally."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cbe4013196fcea7d",
+      "findings": [
+        {
+          "text": "Step 2 | error | high | The instruction to dress the wound follows application of the second tourniquet without requiring bleeding to have stopped. A rescuer could stop active bleeding control while blood is still flowing. RCUK, Control of life-threatening bleeding, line 154, says 'Once bleeding is under control, apply a pressure dressing.' Red Cross, External bleeding, lines 168–170, requires pressure until bleeding stops. Replace the final sentence.",
+          "resolution": "Step 2 now says to bandage the wound only when the bleeding stops."
+        },
+        {
+          "text": "Step 5 | wording | low | The Russian phrase 'помогите лечь на спину, если безопасно, или в позу, где легче дышать' is grammatically awkward and can suggest that the alternative must also be a lying position. Red Cross, Shock, line 144, allows a different position for comfort and breathing. Replace the first sentence.",
+          "resolution": "The Russian text of step 5 now says to help the person take a position in which breathing is easier."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cbe4013196fcea7d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "849ae68fcae7db74",
+      "findings": [
+        {
+          "text": "Step 5 | language | low | English says «alert», while «в сознании» includes a drowsy person. This makes the Russian instruction to lie on the back overlap with the following airway instruction. Red Cross shock, line 145, specifically identifies decreased alertness as an airway risk. Replace «Человеку в сознании» with «При ясном сознании» and shorten «занять позу, в которой легче дышать» to «принять удобную для дыхания позу».",
+          "resolution": "The Russian text now says an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "849ae68fcae7db74",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5285fdba5be28c4b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5285fdba5be28c4b",
+      "findings": []
     }
   ],
-  "content": "ff3c7200e5b1bd9f",
+  "content": "5285fdba5be28c4b",
   "decision": null
 }

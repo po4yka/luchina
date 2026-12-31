@@ -135,40 +135,83 @@ private struct VisualizationsView: View {
     private func links(_ scenes: [VisualScene], preview: Bool = false) -> some View {
         ForEach(scenes) { scene in
             NavigationLink {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
-                        if scene.isDiscreetStudy(in: .bundled) {
-                            Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides"))
-                                .font(.subheadline.bold())
-                        }
-                        if scene.availableNow {
-                            VisualizationPlayer(scene: scene, gallery: true)
-                            if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
-                                Divider()
-                                Text(verbatim: source)
-                                    .font(.body)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                    .accessibilityIdentifier("scene.reviewSource")
-                            }
-                        } else {
-                            ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
-                        }
-                    }
-                    .padding()
-                }
-                .background(Color(uiColor: .systemGroupedBackground))
-                .safeAreaInset(edge: .bottom) {
-                    if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
-                }
-                .navigationTitle(scene.title(app))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+                VisualExample(scene: scene, preview: preview)
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             } label: {
                 Label(scene.title(app), systemImage: scene.symbol).frame(minHeight: 44)
             }
             .accessibilityIdentifier("scene.\(scene.id)")
         }
+    }
+}
+
+/// A sheet keeps the guide session and its step timer active under the example.
+struct OutdoorStudyLink: View {
+    let scene: VisualScene
+    let stopReading: () -> Void
+    @Environment(\.appLocale) private var app
+    @State private var showing = false
+
+    var body: some View {
+        Button {
+            stopReading()
+            showing = true
+        } label: {
+            Label(app.text("Show in 3D", table: "Visualizations") + " · " + scene.title(app.guides), systemImage: "cube")
+                .frame(minHeight: 44, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityIdentifier("guide.study.\(scene.id)")
+        .sheet(isPresented: $showing) {
+            NavigationStack {
+                VisualExample(scene: scene, preview: true, guideLanguage: true)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(app.text("Done")) { showing = false }
+                                .accessibilityIdentifier("scene.returnToStep")
+                        }
+                        ToolbarItem(placement: .topBarTrailing) { CallItem() }
+                    }
+            }
+        }
+    }
+}
+
+private struct VisualExample: View {
+    let scene: VisualScene
+    let preview: Bool
+    var guideLanguage = false
+    @Environment(\.appLocale) private var app
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
+                if scene.isDiscreetStudy(in: .bundled) {
+                    Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides"))
+                        .font(.subheadline.bold())
+                }
+                if scene.availableNow {
+                    VisualizationPlayer(scene: scene, guideLanguage: guideLanguage, gallery: true)
+                    if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
+                        Divider()
+                        Text(verbatim: source)
+                            .font(.body)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("scene.reviewSource")
+                    }
+                } else {
+                    ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
+                }
+            }
+            .padding()
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .safeAreaInset(edge: .bottom) {
+            if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
+        }
+        .navigationTitle(scene.title(guideLanguage ? app.guides : app))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -213,6 +256,7 @@ private struct PreviewNotice: View {
             } else {
                 Text(app.text("These examples show objects and movements. They give no safety instructions.", table: "Visualizations"))
                     .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("scene.previewNotice")
             }
         }
         .font(.subheadline)
@@ -222,25 +266,51 @@ private struct PreviewNotice: View {
 
 /// Stay on the same step so closing the model cannot end the guide session or interrupt its clock.
 struct VisualizationDisclosure: View {
-    let scene: VisualScene
-    var guideLanguage = false
+    private let scenes: [VisualScene]
+    private let guideLanguage: Bool
     @Environment(\.appLocale) private var app
-    @State private var expanded = false
+    @State private var selected: VisualScene?
+
+    init(scene: VisualScene) {
+        scenes = [scene]
+        guideLanguage = false
+    }
+
+    init(guideScenes: [VisualScene]) {
+        scenes = guideScenes
+        guideLanguage = true
+    }
 
     var body: some View {
-        if scene.availableNow {
-            VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(scenes) { scene in
+                let expanded = scene == selected
                 Button {
-                    expanded.toggle()
+                    selected = expanded ? nil : scene
                 } label: {
-                    Label(expanded ? app.text("Hide 3D", table: "Visualizations") : app.text("Show in 3D", table: "Visualizations"),
-                          systemImage: expanded ? "chevron.up" : "cube")
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .contentShape(.rect)
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(expanded ? app.text("Hide 3D", table: "Visualizations") : app.text("Show in 3D", table: "Visualizations"))
+                            if scene.isStudy {
+                                Text(scene.title(app.guides)).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        }
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    } icon: {
+                        Image(systemName: expanded ? "chevron.up" : "cube")
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(.rect)
                 }
                 .buttonStyle(.borderless)
-                .accessibilityIdentifier("scene.disclosure")
-                if expanded { VisualizationPlayer(scene: scene, guideLanguage: guideLanguage) }
+                .accessibilityAddTraits(expanded ? .isSelected : [])
+                .accessibilityIdentifier(scene.isStudy ? "scene.disclosure.\(scene.id)" : "scene.disclosure")
+            }
+            if let selected, scenes.contains(selected) {
+                if selected.isStudy { PreviewNotice(firstAid: selected.firstAidStudy) }
+                VisualizationPlayer(scene: selected, guideLanguage: guideLanguage)
+                    .id(selected)
             }
         }
     }

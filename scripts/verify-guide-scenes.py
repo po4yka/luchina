@@ -80,6 +80,40 @@ def coverage(resources, studies=None):
     return records
 
 
+# The wildfire guide was split. Each record identifies the same model at both exact steps.
+# Moving a different model or losing the original without a current replacement is still a loss.
+WILDFIRE_MOVES = {
+    "wildfireLights": (2, "wildfire-trapped", 2),
+    "smokeRoom": (6, "wildfire-smoke", 2),
+    "clearLot": (8, "wildfire-preparation", 2),
+    "wildfireDrill": (9, "wildfire-preparation", 1),
+    "buriedHeat": (10, "after-fire", 1),
+    "wetRubble": (11, "after-fire", 3),
+}
+
+
+# A split can move a reviewed study to a new card. Match both step numbers
+# and the same model. A hidden, replaced or previously present target cannot
+# compensate for a lost study, and public guide sequences cannot move.
+STUDY_TRANSFERS = {
+    **{("wildfire-near-home", number, scene): (target, step)
+       for scene, (number, target, step) in WILDFIRE_MOVES.items()},
+    ("fell-through-ice", 6, "iceCollar"): ("ice-self-rescue", 1),
+    ("fell-through-ice", 7, "iceLip"): ("ice-self-rescue", 2),
+    ("fell-through-ice", 8, "iceRoll"): ("ice-self-rescue", 3),
+    ("fell-through-ice", 9, "iceScull"): ("ice-self-rescue", 4),
+    ("person-in-water", 7, "bankLayers"): ("after-drowning", 2),
+}
+
+# A detailed scene can take the place of a schematic one at the same step of the same guide.
+# Add a record only after a review compared both with the guide. All new scenes of a record must be available.
+STUDY_REPLACEMENTS = {
+    ("cpr-child", 5, "breathingSeal"): ("childBreaths", "infantBreaths"),
+    ("cpr-child", 6, "visibleAtLip"): ("childObject",),
+    ("cpr-child", 8, "ribReturn"): ("childDepth", "infantDepth"),
+}
+
+
 def compare(before, after):
     """A new study cannot compensate for the loss of a different one."""
     print("## 3D guide scenes\n")
@@ -104,10 +138,34 @@ def compare(before, after):
         print("\n</details>")
 
     withdrawn = {k for k in hidden if after[k][1] == "withdrawn"}
-    lost = previous - current - withdrawn
+    transfers = {}
+    for (old, step, scene), (new, destination) in STUDY_TRANSFERS.items():
+        source = "Study", old, scene
+        target = "Study", new, scene
+        if (source not in after and target not in before and before.get(source) == (step, "available")
+                and after.get(target) == (destination, "available")):
+            transfers[source] = target
+    replacements = {}
+    for (guide, step, scene), names in STUDY_REPLACEMENTS.items():
+        source = "Study", guide, scene
+        targets = [("Study", guide, name) for name in names]
+        if (source not in after and before.get(source) == (step, "available")
+                and all(target not in before and after.get(target) == (step, "available") for target in targets)):
+            replacements[source] = names
+    lost = previous - current - withdrawn - transfers.keys() - replacements.keys()
+    if transfers:
+        print(f"\n<details><summary>Transferred ({len(transfers)})</summary>\n")
+        for source, target in sorted(transfers.items()):
+            print(f"- Study `{source[1]}/{before[source][0]}` → `{target[1]}/{after[target][0]}` · `{source[2]}`")
+        print("\n</details>")
+    if replacements:
+        print(f"\n<details><summary>Replaced ({len(replacements)})</summary>\n")
+        for source, names in sorted(replacements.items()):
+            print(f"- Study `{source[1]}/{before[source][0]}` · `{source[2]}` → {', '.join(f'`{name}`' for name in names)}")
+        print("\n</details>")
     details("Lost", lost)
     details("Withdrawn", previous & withdrawn)
-    details("New", after.keys() - before.keys())
+    details("New", after.keys() - before.keys() - set(transfers.values()))
     details("Restored", (current - previous) & before.keys())
     details("Moved", {k for k in current & previous if before[k][0] != after[k][0]})
     details("Hidden", hidden)
@@ -123,7 +181,7 @@ def compare_with_commit(ref):
     sha = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options", ref + "^{commit}"],
                                   cwd=root, text=True).strip()
     files = ["Guides", "Guides.xcstrings", "DiscreetGuides.xcstrings", "GuideWithdrawals.json",
-             "StudySources.json", "GuideScenes.json"]
+             "StudySources.json", "GuideScenes.json", "GuideBrowser.xcstrings"]
     archive = subprocess.check_output(["git", "archive", sha, "--", *files], cwd=RESOURCES)
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["tar", "-x", "-C", tmp], input=archive, check=True)
@@ -180,7 +238,7 @@ def check_people(groups, boards, studies, revisions=None):
         require(set(board) == keys, f"{family}: check storyboards for {sorted(keys ^ set(board))}")
         for key, row in board.items():
             guide = expected[key][1]
-            require(isinstance(row, dict) and set(row) == set(fields) | {"scene", "content"},
+            require(isinstance(row, dict) and set(row) - {"details"} == set(fields) | {"scene", "content"},
                     f"{key}: invalid storyboard fields")
             require(row["content"] == guide["content"], f"{key}: stale storyboard")
             require(all(isinstance(row[k], str) and row[k].strip() for k in fields)
@@ -190,6 +248,11 @@ def check_people(groups, boards, studies, revisions=None):
             designs[design] = key
             if row["scene"] is not None:
                 bind(key, row["scene"])
+            if "details" in row:
+                require(row["scene"] is not None and isinstance(row["details"], list) and row["details"],
+                        f"{key}: details need a primary study and a nonempty list")
+                for detail in row["details"]:
+                    bind(key, detail)
     movements = len(used)
     for key, scene in boards["objects"].items():
         require(key in steps and key not in expected, f"{key}: expected a nonhuman design")

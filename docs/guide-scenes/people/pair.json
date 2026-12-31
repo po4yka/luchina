@@ -64,52 +64,213 @@
     "scene": "infantTurn"
   },
   "cpr-adult/1": {
-    "content": "dea0d6b0d60e7ab1",
-    "view": "Wide overhead scene, then a closer view of both faces.",
-    "start": "Keep the adult in the original position. The helper starts outside the surrounding hazard area.",
-    "motion": "The helper first turns to inspect the surroundings. Only in the safe example does attention move to a response check.",
-    "check": "Freeze before the check. The unsafe branch must end before approach and the scene cannot establish real safety.",
+    "content": "81e4202218e3e713",
+    "view": "Three-quarter view from the open side of the adult, then a closer view of the shoulders and the face.",
+    "start": "The adult lies on the back. The helper kneels at the shoulder on the other side.",
+    "motion": "Both hands go to the shoulders and shake them gently. The helper looks up to shout for help, then sits back and looks at the face.",
+    "check": "Both palms stay on the shoulders during the movement. The scene cannot show that a real place is safe. Use the text for the immediate call and bleeding control.",
     "scene": "adultResponse"
   },
+  "cpr-adult/2": {
+    "content": "81e4202218e3e713",
+    "view": "Front view of the helper with the phone, then a view from the head of the adult.",
+    "start": "The helper kneels and holds the phone in one hand.",
+    "motion": "One finger turns on the speaker. The phone goes to the floor beside the head. The hands tilt the head and the ear of the helper goes to the mouth.",
+    "check": "The phone does not move after it is on the floor. The chest of the adult does not rise during the check.",
+    "scene": "adultCall"
+  },
+  "cpr-adult/3": {
+    "content": "81e4202218e3e713",
+    "view": "Three-quarter view of the head and the chest.",
+    "start": "The helper kneels beside the head and looks at the chest.",
+    "motion": "The adult gasps two times with a long pause. The hands go directly to the chest and the compressions start.",
+    "check": "The hands start at once. The scene gives no example of normal breathing.",
+    "scene": "adultStart"
+  },
   "cpr-adult/4": {
-    "content": "dea0d6b0d60e7ab1",
-    "view": "Front view of the breastbone and side section through shoulders, hands and support.",
-    "start": "Keep the adult on the original support. Move clothing only if it hides the landmark.",
-    "motion": "Show the first palm heel on the lower half of the breastbone and the other heel above it. Interlock fingers and straighten elbows under the shoulders.",
-    "check": "In the bed view compare chest displacement relative to the back with mattress displacement. No transfer to the floor occurs.",
+    "content": "81e4202218e3e713",
+    "view": "View from the open side, a closer view of the hands and then the full helper.",
+    "start": "The adult lies on the back. The hands of the helper are on their own thighs.",
+    "motion": "The lower hand arrives first. The upper hand follows and its fingers go between the fingers of the lower hand. The trunk then leans until both arms are straight.",
+    "check": "The heel stays on the same point of the breastbone. Both elbows are straight and the shoulders are above the hands.",
     "scene": "adultHeel"
   },
+  "cpr-adult/6": {
+    "content": "81e4202218e3e713",
+    "view": "Full view during compressions, then a view from the head of the adult.",
+    "start": "The hands press the chest.",
+    "motion": "The hands go to the forehead, the nose and the chin. The mouth covers the mouth. The chest rises twice and the hands return.",
+    "check": "The nose is closed during each breath. The helper lifts the head between the breaths.",
+    "scene": "adultBreaths"
+  },
+  "cpr-adult/7": {
+    "content": "81e4202218e3e713",
+    "view": "View from the head of the adult, then the full helper.",
+    "start": "The head is tilted and the nose is closed.",
+    "motion": "The helper blows two times and the chest stays down. The hands go back to the chest at once.",
+    "check": "The chest does not move during both breaths and there is no third one. The scene does not show an object in the airway.",
+    "scene": "adultBlocked"
+  },
+  "cpr-adult/8": {
+    "content": "81e4202218e3e713",
+    "view": "Wide view from the side of the second helper, then a closer view of the device.",
+    "start": "The first helper gives compressions. The second helper stands a few steps away with the device.",
+    "motion": "The second helper walks, kneels, puts the device down, opens the lid and presses the power button.",
+    "check": "The first helper continues during the full scene. The device is a schematic model without a brand.",
+    "scene": "adultDefibrillator"
+  },
+  "cpr-adult/9": {
+    "content": "81e4202218e3e713",
+    "view": "View from the head of the adult, then a view of the left side.",
+    "start": "The chest is bare. The first helper gives compressions.",
+    "motion": "The fingers take each pad by its edge from the lid, bring it to its place and press it on the skin.",
+    "check": "The pads do not overlap the hands of the first helper. The left and right sides are those of the adult. The left pad is in the middle between the front and the back of the chest.",
+    "scene": "adultPads"
+  },
+  "cpr-adult/10": {
+    "content": "81e4202218e3e713",
+    "view": "Wide view of all three people, then a closer view of the device.",
+    "start": "The first helper gives compressions and the device speaks.",
+    "motion": "Both helpers lean back and raise their hands. The second helper looks from the head to the feet. The scene names the device without a shock button first and then shows the shock button. The camera shows the space between the person and the helpers.",
+    "check": "No hand and no knee touches the adult. The body does not jerk after the button.",
+    "scene": "adultClear"
+  },
+  "cpr-adult/11": {
+    "content": "81e4202218e3e713",
+    "view": "Wide view, then a closer view of the chest with the pads.",
+    "start": "Both helpers are away from the adult.",
+    "motion": "The first helper puts both hands on the breastbone and continues the compressions.",
+    "check": "The pads stay in their places.",
+    "scene": "adultResume"
+  },
+  "cpr-adult/12": {
+    "content": "81e4202218e3e713",
+    "view": "Wide view of all three people, then a view from the head of the adult.",
+    "start": "The first helper gives compressions. The pads are on the chest.",
+    "motion": "The adult raises one arm and turns the head. The first helper stops and sits back.",
+    "check": "The scene shows one of the reasons to stop. The caption and the guide give the other ones.",
+    "scene": "adultUntil"
+  },
   "cpr-child/1": {
-    "content": "442d438b56597008",
-    "view": "Oblique view at child height with a close view of the approaching hand.",
-    "start": "Keep the child on the original support. Frame the surroundings before the helper approaches.",
-    "motion": "On the safe branch, show speech and a light touch. Keep the hand visible as it reaches the child and stops.",
-    "check": "Inspect the contact. Do not show shaking, painful stimulation or an automatic response.",
+    "content": "a814fa43e639e259",
+    "view": "Three-quarter view from the open side of the child, then a closer view of the shoulders and the face.",
+    "start": "The child lies on the back. The helper kneels at the shoulder on the other side.",
+    "motion": "One hand goes to the near shoulder and touches it lightly while the helper speaks. The helper then sits back and looks at the child.",
+    "check": "The body of the child does not move. The scene cannot show that a real place is safe. Use the text for the call and the bleeding.",
     "scene": "childResponse"
   },
+  "cpr-child/2": {
+    "content": "a814fa43e639e259",
+    "view": "Front view of the helper with the phone, a closer view of the finger on the phone, then a view of the child and the phone.",
+    "start": "The helper kneels beside the child and holds the phone in one hand.",
+    "motion": "One finger turns on the speaker. The phone goes to the floor beside the child and the helper turns to the child.",
+    "check": "The phone does not move after it is on the floor. The helper stays with the child. The scene shows only the case with a connection.",
+    "scene": "childCall"
+  },
+  "cpr-child/3": {
+    "content": "a814fa43e639e259",
+    "view": "Three-quarter view of the head and the chest, then a closer view of both hands. The second scene has the same views of an infant.",
+    "start": "The child does not respond. The hands of the helper are on their own thighs.",
+    "motion": "One hand goes to the forehead. Two fingertips of the other hand go to the bone of the chin and the head tilts.",
+    "check": "The fingertips stay off the soft part under the chin. The head of the infant stops in line with the neck and the head of the child goes farther back.",
+    "scene": "childAirway",
+    "details": [
+      "infantAirway"
+    ]
+  },
+  "cpr-child/4": {
+    "content": "a814fa43e639e259",
+    "view": "View from the open side with the chest, the face and the ear of the helper.",
+    "start": "The hands keep the airway open.",
+    "motion": "The ear of the helper goes down to the mouth and the eyes look along the chest. The helper then lifts the head.",
+    "check": "The check in the scene takes less than 10 seconds. The chest does not move, so the scene gives no example of normal breathing.",
+    "scene": "childCheck"
+  },
   "cpr-child/5": {
-    "content": "442d438b56597008",
-    "view": "Two profile views with a close view of the face and the chest contour.",
-    "start": "Use independent child and infant models in the airway positions from the breathing check.",
-    "motion": "Compare the closed soft part of the child’s nose and mouth seal with the combined infant seal. Follow the chest up and back down between breaths.",
-    "check": "Compare the seals at the same phase. Keep breath count and timing in the guide. Do not infer a successful breath from a timer.",
-    "scene": "breathingSeal"
+    "content": "a814fa43e639e259",
+    "view": "View from the head of the patient with a closer view of the mouth and the nose. The second scene has the same views of an infant.",
+    "start": "The head is in the correct position and the chin is lifted.",
+    "motion": "For the child, two fingers close the nose and the mouth covers the mouth. For the infant, the mouth covers the mouth and the nose. The chest rises and falls five times.",
+    "check": "The lips stay closed on the face during each breath. The chest falls before the next breath. The pauses in the scene are not a measure of real time.",
+    "scene": "childBreaths",
+    "details": [
+      "infantBreaths"
+    ]
+  },
+  "cpr-child/6": {
+    "content": "a814fa43e639e259",
+    "view": "View from the head of the child with a closer view of the mouth.",
+    "start": "The helper blows and the chest does not rise.",
+    "motion": "The helper looks at the mouth, takes away an object that lies at the lips, corrects the head position and blows again.",
+    "check": "No finger goes into the mouth. The object is a simple ball in full view, because the model cannot open the mouth.",
+    "scene": "childObject"
   },
   "cpr-child/7": {
-    "content": "442d438b56597008",
-    "view": "Overhead chest view with a side inset of the supporting surface.",
-    "start": "Begin at the end of the initial breaths. Keep the nearby firm support option and the lower breastbone visible.",
-    "motion": "Compare hands around the infant chest and both thumbs at the landmark with the one-hand and two-hand options in the applicable branches.",
-    "check": "Switch age and thumb strength independently. Verify the same target region without scaling an adult or inserting a delay.",
-    "scene": "childPalm"
+    "content": "a814fa43e639e259",
+    "view": "View from the open side of the child, then a closer view of the hand. The second scene looks along the chest of an infant.",
+    "start": "The hands of the helper are free and the patient lies on a firm floor.",
+    "motion": "The heel of one hand goes on the lower half of the breastbone of the child, then the second hand goes on top. Both hands go around the chest of the infant with the thumbs on the breastbone, then the heel of one hand replaces them.",
+    "check": "The scene shows the options in a sequence. It does not say that one option comes after another in a real emergency.",
+    "scene": "childPalm",
+    "details": [
+      "infantThumbs"
+    ]
+  },
+  "cpr-child/9": {
+    "content": "a814fa43e639e259",
+    "view": "Full view during compressions, then a view from the head of the child.",
+    "start": "The hands press the chest.",
+    "motion": "The hands go to the forehead, the nose and the chin. The chest rises twice and the hands return for the next compressions.",
+    "check": "The scene shows only a part of each series of compressions. One caption gives both numbers of compressions.",
+    "scene": "childCycle"
+  },
+  "cpr-child/10": {
+    "content": "a814fa43e639e259",
+    "view": "Wide view from the side of the second helper.",
+    "start": "The first helper gives compressions. The second helper stands a few steps away with the device.",
+    "motion": "The second helper walks, kneels and puts the device down beside the child.",
+    "check": "The first helper continues during the full scene. A person who is alone does not leave the child. Only the caption tells this.",
+    "scene": "childDefibrillator"
+  },
+  "cpr-child/11": {
+    "content": "a814fa43e639e259",
+    "view": "Wide view of both helpers, then a closer view of the device.",
+    "start": "The closed device stands beside the child.",
+    "motion": "The second helper opens the lid and presses the power button. The first helper continues the compressions.",
+    "check": "The device is a schematic model without a brand. Its real buttons and the name of the child mode can differ, so the scene does not show how to select the mode.",
+    "scene": "childMode"
   },
   "cpr-child/12": {
-    "content": "442d438b56597008",
-    "view": "Linked front and rear chest views with a fixed marker on the child’s left.",
-    "start": "The same child appears in front and rear views. This example uses adult-size pads in the lower weight group.",
-    "motion": "Move the front pad to the child’s left of the breastbone and the other to the back between the shoulder blades.",
-    "check": "Check each approach from the side. Neither pad passes through the torso. Other cases use the device pictures.",
+    "content": "a814fa43e639e259",
+    "view": "Linked front and rear views of a training torso with a fixed marker on the left side of the child.",
+    "start": "The same torso appears in front and rear views. This example uses adult-size pads in the lower weight group.",
+    "motion": "One pad moves to the left of the breastbone and the other moves to the back between the shoulder blades.",
+    "check": "Neither pad passes through the torso. The torso is a schematic model and has no body details. Other cases use the pictures on the device.",
     "scene": "childPads"
+  },
+  "cpr-child/13": {
+    "content": "a814fa43e639e259",
+    "view": "Wide view from the head of the child with all three people and the device.",
+    "start": "The first helper gives compressions and the pads are in place.",
+    "motion": "Both helpers lean back and raise their hands. The second helper looks along the body and presses the button. The compressions then start again.",
+    "check": "No hand and no knee touches the child from the start of the analysis until after the shock. The body does not jerk.",
+    "scene": "childClear"
+  },
+  "cpr-child/14": {
+    "content": "a814fa43e639e259",
+    "view": "Wide view of the child and the first helper, then a view of the face.",
+    "start": "The first helper gives compressions.",
+    "motion": "The child moves one arm and opens the eyes. The helper stops and sits back. The child then lies still with closed eyes and breathes.",
+    "check": "The scene shows one of the reasons to stop. The caption and the guide give the other ones.",
+    "scene": "childUntil"
+  },
+  "cpr-child/15": {
+    "content": "a814fa43e639e259",
+    "view": "Full view during compressions, then a view from the head of the child.",
+    "start": "The helper gives compressions and the child gasps.",
+    "motion": "The child bends one arm and one knee. The helper gives breaths without compressions. When the signs of life stop, the compressions start again.",
+    "check": "The signs of life are visible before the breaths without compressions. The scene does not give an example of normal breathing.",
+    "scene": "childGasps"
   },
   "gas-smell/6": {
     "content": "7a3c319d3a60b7cc",
@@ -120,7 +281,7 @@
     "scene": "freshAir"
   },
   "head-injury/10": {
-    "content": "aabac06601624ac7",
+    "content": "bf7880ad5c2dcc90",
     "view": "Bedside profile with a close view of the pack, cloth and injury site.",
     "start": "On the minor injury branch, show the resting person and a nearby adult. Keep the watch interval in guide text.",
     "motion": "Follow the wrapped pack to the site and away again. The adult stays in view when the person rests or sleeps.",
@@ -143,24 +304,24 @@
     "check": "The first two changes reveal the call and heatstroke path immediately. The persistent illness branch uses the guide interval, not the animation clock.",
     "scene": "coolingWatch"
   },
-  "hypothermia/4": {
-    "content": "d4b78cfeea710722",
+  "hypothermia/6": {
+    "content": "348424e756363afb",
     "view": "Plan view of the pair, the warm room and an alternate wind barrier.",
     "start": "Keep the people adjacent. Identify the room and the direction of the wind before selecting the available destination.",
     "motion": "Trace a smooth joint path to the warm room. Only when no room is available does the path end on the sheltered side of the barrier.",
     "check": "Follow the person and helper to the same destination. Keep the route schematic and omit any unsupported carrying technique.",
     "scene": "shelteredRoute"
   },
-  "hypothermia/6": {
-    "content": "d4b78cfeea710722",
+  "hypothermia/8": {
+    "content": "348424e756363afb",
     "view": "Blanket section and an abstract front body map.",
     "start": "Select distant help. Show two supported silhouettes close together beneath dry blankets.",
     "motion": "Reveal the shared contact surface under the covers. Locate the chest, neck, head and groin on the separate schematic map.",
     "check": "Check that the cover remains over both figures. Do not add a heat source, warming rate or treatment outcome.",
     "scene": "sharedWarmth"
   },
-  "hypothermia/9": {
-    "content": "d4b78cfeea710722",
+  "hypothermia/11": {
+    "content": "348424e756363afb",
     "view": "Close two-person view at face height.",
     "start": "The helper faces the cold person at speaking distance. Both remain in place.",
     "motion": "Turn the helper’s gaze towards the person and show short speech cues with pauses between them.",
@@ -175,45 +336,69 @@
     "check": "Locate the recovery guide for no response with normal breathing. Abnormal breathing leads to CPR without waiting for the next speech cue.",
     "scene": "conversationCheck"
   },
-  "recovery-position/9": {
-    "content": "101afcf0362886aa",
-    "view": "Long-axis view through head, neck and back with a second view of airway status.",
-    "start": "In this injury example the airway cannot stay open. A helper supports the head and neck.",
-    "motion": "Turn the body onto its side. Keep the head in line with the trunk without a separate backward tilt.",
-    "check": "Check the fixed alignment through the turn. Contrast with step 3, where the airway stays open.",
-    "scene": "alignedRoll"
+  "recovery-position/1": {
+    "content": "e89f36007ca7c6a3",
+    "view": "Near view of the head and chest from the free side.",
+    "start": "The person lies on the back. The helper kneels at the shoulder.",
+    "motion": "The hands open the airway. The helper goes down with the ear at the mouth and the eyes on the chest. The chest rises two times. Then the head sinks a little and the hands open the airway again.",
+    "check": "The hands keep the airway open during the full check. The chest movement is visible past the head of the helper.",
+    "scene": "recoveryBreathing"
   },
   "recovery-position/4": {
-    "content": "101afcf0362886aa",
-    "view": "Side profile of the supported infant in the adult’s arms.",
-    "start": "Use the infant model selected by guide age. Frame the supporting arms, head and chest together.",
-    "motion": "Keep the head angled downwards in the supported hold while the adult’s gaze returns to the breathing check.",
-    "check": "The infant remains in the arms. Only the adult and older child branches continue to the floor sequence.",
+    "content": "e89f36007ca7c6a3",
+    "view": "Near view of the adult and the infant from the front.",
+    "start": "The infant lies level in the arms. One palm is under the head and the other one is under the back.",
+    "motion": "The arms lower the head a little. The chest rises three times while the adult looks at the face and the chest. The scene ends without motion during the text about CPR.",
+    "check": "The infant stays in the arms. The head is lower than the hips, but the neck stays in line with the body.",
     "scene": "infantHold"
   },
   "recovery-position/5": {
-    "content": "101afcf0362886aa",
-    "view": "Overhead view with a fixed marker beside the kneeling helper.",
-    "start": "Show the person on the floor, both legs visible, with glasses and pocket objects in a separate detail view.",
-    "motion": "Straighten the legs and move the glasses and bulky objects clear. Move the near arm out at a right angle to the trunk, bend the elbow and turn the palm up.",
-    "check": "Rotate to the helper’s side. Check the near shoulder, bent elbow and visible palm before the far arm moves.",
+    "content": "e89f36007ca7c6a3",
+    "view": "View from the free side. The camera follows the hands from the feet to the head.",
+    "start": "One knee of the person lies to the side. The person has glasses and an object in the pocket.",
+    "motion": "The helper straightens the leg, takes off the glasses, removes the object from the pocket and moves the near arm along the floor.",
+    "check": "The upper arm has a right angle to the body, the elbow is bent and the palm is up. The loose items are on the floor away from the person.",
     "scene": "recoveryArm"
   },
   "recovery-position/6": {
-    "content": "101afcf0362886aa",
-    "view": "Oblique view from the near cheek to the opposite foot.",
-    "start": "The helper remains on the same side. Keep the prepared near arm on the floor.",
-    "motion": "Bring the far arm across the chest and hold the back of that hand at the near cheek. The helper’s free hand raises the far knee until the foot lies flat.",
-    "check": "Pause when the sole meets the floor. Check the back of the hand at the cheek and the two different roles of the helper’s hands.",
+    "content": "e89f36007ca7c6a3",
+    "view": "Oblique view from above the head to the far foot.",
+    "start": "The near arm is ready on the floor.",
+    "motion": "One hand brings the far arm across the chest and stays with it at the cheek. The other hand pulls up the far knee.",
+    "check": "The back of the far hand is on the near cheek. The sole of the far foot is flat on the floor.",
     "scene": "recoveryCheek"
   },
   "recovery-position/7": {
-    "content": "101afcf0362886aa",
-    "view": "End-on view along the trunk with a close view of cheek contact.",
-    "start": "Begin with the far foot planted and the back of the hand held at the cheek. Mark the helper’s side.",
-    "motion": "Track the far leg and pelvis as the body rolls towards the helper. Keep cheek contact, bend the upper leg to a right angle, then show the head tilt and chin lift.",
-    "check": "Reverse the roll to inspect continuous cheek contact. In the final side view check the upper leg and the order of head and chin movement.",
+    "content": "e89f36007ca7c6a3",
+    "view": "View from the head end that goes up during the turn. At the end it goes to the front of the face.",
+    "start": "One hand of the helper is at the cheek and the other one is on the far knee.",
+    "motion": "The pull on the leg turns the pelvis first and the chest after it. Then both hands bend the upper leg. At the end, one hand tilts the head and two fingers lift the chin.",
+    "check": "The helper stays on the side of the turn. The hip and the knee of the upper leg have right angles. The near arm stays on the floor in front of the body.",
     "scene": "recoveryRoll"
+  },
+  "recovery-position/8": {
+    "content": "e89f36007ca7c6a3",
+    "view": "Near view from the head end.",
+    "start": "The helper kneels behind the head of an injured person with the hands on the thighs.",
+    "motion": "The hands go to both sides of the head, with the fingers along the neck, and stay there. The chest rises two times.",
+    "check": "The head does not turn or tilt when the hands touch it or later.",
+    "scene": "recoveryNeck"
+  },
+  "recovery-position/9": {
+    "content": "e89f36007ca7c6a3",
+    "view": "View from the free side with both helpers in the frame. At the end it goes around the feet to the front of the face.",
+    "start": "One helper kneels behind the head and the other one kneels at the side of an injured person.",
+    "motion": "The first helper holds the head and neck. The second helper prepares the arms and the far leg and turns the body. The first helper turns the head at the same rate and continues to hold it while the chest rises two times.",
+    "check": "The head stays in line with the trunk in each frame. There is no chin lift at the end.",
+    "scene": "alignedRoll"
+  },
+  "recovery-position/10": {
+    "content": "e89f36007ca7c6a3",
+    "view": "Oblique view from the head end, past the helper, with the face of the person in the frame.",
+    "start": "The person is on the side with the airway open. The helper kneels in front of the face.",
+    "motion": "The chest rises several times while the helper watches. The helper puts a hand on the shoulder and speaks. The scene ends without motion during the text about CPR.",
+    "check": "The face and the chest stay visible. The person does not respond to the hand.",
+    "scene": "recoveryWatch"
   },
   "seizure/1": {
     "content": "daa52b8e817f3aeb",
@@ -238,14 +423,6 @@
     "motion": "Show calm speech. Compare partial waking, difficulty breathing and full alertness without having the helper move the food or drink.",
     "check": "Either incomplete waking or difficulty breathing reveals the call. Food and drink stay unavailable until full alertness.",
     "scene": "wakingCheck"
-  },
-  "sudden-confusion/5": {
-    "content": "b9a96b8ce4b92bd6",
-    "view": "Two-person close view with a wider location reference.",
-    "start": "Keep the helper near the person with both faces visible. Use fictional identity and place cues.",
-    "motion": "Show a short introduction and a location cue with pauses. If response stops, interrupt the conversation and select the breathing state.",
-    "check": "The exchange contains no series of questions. Compare the recovery guide with the abnormal breathing path to CPR.",
-    "scene": "introduction"
   },
   "car-in-snow/8": {
     "content": "e23fc68f5f73b10c",
@@ -272,7 +449,7 @@
     "scene": "infantWarmth"
   },
   "eye-injury/2": {
-    "content": "1e543dc6baeadb3c",
+    "content": "d9987a42ae208489",
     "view": "Oblique view of the eye rinse with the caller and container to the side.",
     "start": "Start with the rinse already running for a chemical that can burn. Keep the container visible.",
     "motion": "The helper raises the phone while the rinse continues. In the solo view keep the rinse visible when the call option appears.",
@@ -287,14 +464,6 @@
     "check": "From the side, verify that the hands and bottle stay away from the mouth throughout.",
     "scene": "handSupervision"
   },
-  "infant-feeding/1": {
-    "content": "d55a1726e321025e",
-    "view": "Clothed side view of the caregiver and infant with a separate routine timeline.",
-    "start": "Select an existing breastfeeding routine. Keep the supported infant and caregiver together.",
-    "motion": "Move between a feeding period and the time between feeds. The arms maintain support and the pair remain together.",
-    "check": "No separation, new feeding schedule or invented feeding technique appears.",
-    "scene": "feedingPause"
-  },
   "no-running-water/11": {
     "content": "bb036701bf16d4be",
     "view": "Three-quarter view across two neighbours with the water container on the speaker’s side.",
@@ -302,14 +471,6 @@
     "motion": "The speaker asks about water. After the question, the same person turns and extends an open hand towards the container to offer help.",
     "check": "Pause after the question. Trace the later offer back to the speaker. Neither an answer nor a completed delivery appears.",
     "scene": "waterOffer"
-  },
-  "older-fall/6": {
-    "content": "3986ef5625438b5b",
-    "view": "Low side view showing the floor under the resting person’s hips and shoulders.",
-    "start": "The helper kneels nearby with a cover. Keep the person on the original support.",
-    "motion": "Follow the helper’s hands as the cover settles over the person. Select the ability to rise separately from placement of the cover.",
-    "check": "The helper does not lift the person. The option to assist with rising appears only when the person can get up.",
-    "scene": "coverAtRest"
   },
   "assisted-evacuation/1": {
     "content": "526413a0d7e1552e",
@@ -344,7 +505,7 @@
     "scene": "routePartner"
   },
   "pets/2": {
-    "content": "59a15e1731713d00",
+    "content": "3a221573ef19c3e3",
     "view": "Low oblique doorway view with a top view of the person and both pets.",
     "start": "Start with the adult and pets on the home side. Keep the sill visible between the two floor finishes.",
     "motion": "The adult looks towards the dog as it approaches. Follow the dog on its lead and the cat in the carrier as they cross with the adult.",
@@ -352,7 +513,7 @@
     "scene": "petExit"
   },
   "pets/3": {
-    "content": "59a15e1731713d00",
+    "content": "3a221573ef19c3e3",
     "view": "Two household positions with a shared view of the owner, agreed substitute and pet.",
     "start": "Keep the pet in view. Select the neighbour, friend or relative who agreed to help.",
     "motion": "When the owner is unavailable, turn the selected person towards the pet. Compare care in place with departure together.",
@@ -368,7 +529,7 @@
     "scene": null
   },
   "emergency-shelter/8": {
-    "content": "341575929b144547",
+    "content": "f0a3f899aee5d0f0",
     "view": "Face-to-face view with both sets of hands and the shared ground layer visible.",
     "start": "Two companions rest on insulation with room for ordinary arm movement.",
     "motion": "One looks toward the other. A small tremor or a fumbled everyday object illustrates an observation. Text carries changes in judgment.",
@@ -376,15 +537,15 @@
     "scene": "shelterWatch"
   },
   "fell-through-ice/2": {
-    "content": "ef52524fc767087d",
+    "content": "a4bd6f0a85bf3d20",
     "view": "High side view along the line from the shore over the ice to the hole.",
-    "start": "The caller stands on land. The person is in the hole and faces the side from which they came.",
-    "motion": "The breathing settles. The hands hold the edge, the legs kick and the body slides out flat. In the other case the edge gives no way out and the person reclines to float.",
-    "check": "The person stays flat on the ice and the caller stays off it. The float must not look like the first choice.",
+    "start": "The caller stands on dry ground. Footprints lead across the ice to the broken edge.",
+    "motion": "The caller shouts. The person turns towards the tracks and braces on the ice. A kick brings the trunk onto intact ice. If the lip breaks, both arms move fragments aside.",
+    "check": "The caller stays on the bank. The person never stands. Compare the position of the torso on intact ice and after the edge breaks.",
     "scene": "iceVoice"
   },
   "fell-through-ice/3": {
-    "content": "ef52524fc767087d",
+    "content": "a4bd6f0a85bf3d20",
     "view": "Side view through the reach line with a top inset of the bank boundary.",
     "start": "The helper lies or crouches on the firm bank and holds a pole with no tether.",
     "motion": "The pole reaches the person. The helper draws it toward the bank or opens the grip if pulled toward the hole.",
@@ -392,7 +553,7 @@
     "scene": "iceReach"
   },
   "fell-through-ice/4": {
-    "content": "ef52524fc767087d",
+    "content": "a4bd6f0a85bf3d20",
     "view": "Overhead line of throw and a profile through the chest and ice edge.",
     "start": "The caller remains low on the bank. The person floats in the hole. An untethered float can replace the rope.",
     "motion": "The free end travels beyond the person. The person reclines with the rope across the chest and the helper draws in slack before pulling.",
@@ -408,7 +569,7 @@
     "scene": "listeningPause"
   },
   "person-in-water/3": {
-    "content": "3e1e6496cba82c71",
+    "content": "bd228a61293c412e",
     "view": "Profile across firm bank, both grips and waterline.",
     "start": "The rescuer lies or crouches with weight on the bank. The other person remains waterborne.",
     "motion": "The rescuer extends the pole, then bends the elbows as the other person approaches. The fingers open if pulled in.",
@@ -416,7 +577,7 @@
     "scene": "bankReach"
   },
   "person-in-water/4": {
-    "content": "3e1e6496cba82c71",
+    "content": "bd228a61293c412e",
     "view": "High oblique view of the full throw with a closer view of the chest and rope.",
     "start": "The rescuer stays on land holding one end. The other person is afloat.",
     "motion": "The loose end travels beyond the person. After the shouted cue the person lies back and holds the rope across the chest. A low pull draws them toward safety.",
@@ -424,23 +585,15 @@
     "scene": "bankCast"
   },
   "person-in-water/5": {
-    "content": "3e1e6496cba82c71",
+    "content": "bd228a61293c412e",
     "view": "Side view along the edge at the waterline.",
-    "start": "The rescuer is low on land beside a person who responds. Help is near.",
-    "motion": "A second helper approaches on the bank while the first holds position. The study stops before the lift.",
-    "check": "Confirm that support stays with the water and that no unreviewed lifting technique appears.",
+    "start": "The rescuer crouches on the bank and watches the person with a float under the shoulders.",
+    "motion": "The float follows the shoulders as another helper approaches on dry ground. The action stops before the lift.",
+    "check": "Look along the surface. The float supports the shoulders and leaves the mouth clear. Neither helper enters the water.",
     "scene": "bankWait"
   },
-  "person-in-water/7": {
-    "content": "3e1e6496cba82c71",
-    "view": "Side view of a clothed figure at rest with an observer and a torso detail.",
-    "start": "The person is out of the water and breathing. The observer has a clear view of the chest.",
-    "motion": "The helper watches the chest in a warm location. Wet outer layers give way to a towel and dry cover over the trunk, as in the hypothermia card.",
-    "check": "Keep the observer in view. Check that the cover settles gently and no temperature or warming time is inferred.",
-    "scene": "bankLayers"
-  },
   "river-crossing/5": {
-    "content": "9dcd8ccae54c2c0c",
+    "content": "5ff3533e26c313a7",
     "view": "Raised view across the current with a belt-level inset.",
     "start": "Adults and children stand side by side on dry ground before the crossing.",
     "motion": "Shoulders draw close. Hands close on neighbouring belts or clothes. The line moves together only after practice and agreement.",
@@ -471,12 +624,60 @@
     "check": "The phone stays in the same grip and clears the cheek. Both seats remain occupied. No keypad, real call or reply is shown.",
     "scene": "callBeside"
   },
-  "cook-without-power/7": {
-    "content": "85ca7cf330cb7afd",
+  "cook-without-power/5": {
+    "content": "da99eb6b96b9ad8c",
     "view": "Side view of the pan, nearby lid, adult and boundary of the cooking area.",
     "start": "The adult stands beside the flame. The lid is near the pan and the children are outside the cooking area.",
-    "motion": "Keep the adult’s attention on the pan. Show a separate pan fire state and bring the kitchen fire guide into view.",
+    "motion": "Keep the adult’s attention on the pan. Smoke appears. The adult turns off the burner before a fire starts.",
     "check": "Locate the lid and both age groups throughout. Do not move a child towards the flame or demonstrate an unreviewed fire response.",
     "scene": "watchPan"
+  },
+  "infant-feeding/4": {
+    "content": "8f58350b4c89a6fa",
+    "view": "Clothed side view of the caregiver and infant with a separate routine timeline.",
+    "start": "Select an existing breastfeeding routine. Keep the supported infant and caregiver together.",
+    "motion": "Move between a feeding period and the time between feeds. The arms maintain support and the pair remain together.",
+    "check": "No separation, new feeding schedule or invented feeding technique appears.",
+    "scene": "feedingPause"
+  },
+  "older-fall/7": {
+    "content": "90d89b3c8591129f",
+    "view": "Low side view showing the floor under the resting person’s hips and shoulders.",
+    "start": "The helper kneels nearby with a cover. Keep the person on the original support.",
+    "motion": "Follow the helper’s hands as the cover settles over the person. Select the ability to rise separately from placement of the cover.",
+    "check": "Watch the helper place the cover without lifting the person.",
+    "scene": "coverAtRest"
+  },
+  "sudden-confusion/6": {
+    "content": "85f6a5d15c8a5318",
+    "view": "Two-person close view with a wider location reference.",
+    "start": "Keep the helper near the person with both faces visible. Use fictional identity and place cues.",
+    "motion": "Show a short introduction and a location cue with pauses. If response stops, interrupt the conversation and select the breathing state.",
+    "check": "The exchange contains no series of questions. Compare the recovery guide with the abnormal breathing path to CPR.",
+    "scene": "introduction"
+  },
+  "after-drowning/2": {
+    "content": "5c3164a6e0ebe4ff",
+    "view": "Side view of a clothed figure at rest with an observer and a torso detail.",
+    "start": "The person responds and breathes normally on dry land. The helper can see the chest.",
+    "motion": "The helper watches the chest in a warm location. Wet outer layers give way to a towel and dry cover over the trunk, as in the hypothermia card.",
+    "check": "Keep the observer in view. Check that the cover settles gently and no temperature or warming time is inferred.",
+    "scene": "bankLayers"
+  },
+  "man-overboard/1": {
+    "content": "b56467a543bd2113",
+    "view": "High view across a boat rail towards a person moving in the water.",
+    "start": "The witness has both feet on deck and faces the person overboard.",
+    "motion": "The witness calls out and keeps one arm pointed towards the person as the position changes.",
+    "check": "Compare the direction of the arm with the person at the start and the end. The witness stays aboard.",
+    "scene": "overboardPoint"
+  },
+  "life-jacket/2": {
+    "content": "ecded98b2a269122",
+    "view": "Front and side views of a wearer and a helper on dry land.",
+    "start": "The jacket is fastened below the chin. The helper stands behind the wearer.",
+    "motion": "The wearer raises and lowers both arms. The helper then lifts the jacket gently at the shoulders.",
+    "check": "Inspect the buckle and the gap below the chin. Read what to do if the jacket rides up.",
+    "scene": "jacketFit"
   }
 }

@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "face-injury",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "broken-nose": {
       "title": "Broken nose",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/broken-nose/",
       "region": "GB",
       "published": "2023-08-17",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "face": {
@@ -23,11 +23,33 @@
       "url": "https://medlineplus.gov/ency/article/000019.htm",
       "region": "US",
       "published": "2025-04-03",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
-  "values": {},
+  "values": {
+    "swelling": {
+      "amount": 3,
+      "unit": "day",
+      "source": "broken-nose",
+      "quote": "the swelling has not started to go down after 3 days"
+    },
+    "pinch": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "broken-nose",
+      "quote": "pinch your nose above the nostrils for up to 15 minutes"
+    }
+  },
   "title": {
     "en": "Nose, face or jaw injury",
     "ru": "Травма носа, лица или челюсти"
@@ -43,8 +65,8 @@
   "steps": [
     {
       "text": {
-        "en": "Call emergency services for breathing difficulty, bleeding that will not stop, a deep wound, clear nasal fluid, collapse, vomiting, double vision or neck pain with tingling arms. Also get emergency care for a large open wound, an embedded object, purple swelling inside the nose, speech difficulty or severe headache with blurred vision.",
-        "ru": "Вызовите экстренную помощь при затруднении дыхания, неостановленном кровотечении, глубокой ране, прозрачной жидкости из носа, потере сознания, рвоте, двоении в глазах или боли в шее с покалыванием в руках. Также нужна экстренная помощь при большой открытой ране, застрявшем предмете, багровой припухлости внутри носа, нарушении речи или сильной головной боли с нечётким зрением."
+        "en": "For a skin wound, press firmly on it, but only around a stuck object or possible break. Leave the object in place. Never press on an eye. Call an ambulance if bleeding is heavy or does not stop, or for trouble breathing, clear fluid from the nose, collapse, vomiting, trouble speaking, double vision, or a painful or stiff neck with numb or tingling arms. For a nosebleed without neck pain or stiffness, sit up, lean forward and pinch above the nostrils for up to {pinch} minutes.",
+        "ru": "Рану на коже сильно прижмите, но при застрявшем предмете или возможном переломе давите только вокруг. Предмет не вынимайте. Не давите на глаз. Вызовите скорую, если кровотечение сильное или не останавливается, трудно дышать, из носа течёт прозрачная жидкость, был обморок или рвота, нарушилась речь, двоится в глазах, шея болит или скована, а в руках онемение или покалывание. При крови из носа, если с шеей всё в порядке, сядьте, наклонитесь вперёд и зажмите нос над ноздрями до {pinch} минут."
       },
       "support": [
         {
@@ -58,13 +80,25 @@
         {
           "source": "broken-nose",
           "passage": "Immediate action"
+        },
+        {
+          "source": "face",
+          "passage": "When to contact a medical professional"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Bleeding"
+        },
+        {
+          "source": "broken-nose",
+          "passage": "First aid and emergency advice"
         }
       ]
     },
     {
       "text": {
-        "en": "Get immediate hospital care for purple swelling inside the nose or a suspected jaw fracture. Signs include teeth that no longer line up or trouble closing the mouth.",
-        "ru": "При фиолетовой припухлости внутри носа или возможном переломе челюсти сразу обратитесь в больницу. Признаки перелома — зубы смыкаются иначе или трудно закрыть рот."
+        "en": "Support the jaw gently with your hands. Never try to set it. Go to a hospital now if the jaw may be broken or out of place: it sticks out, the teeth meet differently, it hurts or is difficult to open, close or chew, or the lower lip is numb. Go also for a bad cut on the face, a stuck object, an open wound with a possibly broken nose, purple swelling in the nose, or a severe headache with blurred vision. Do not drive.",
+        "ru": "Осторожно поддерживайте челюсть руками и не вправляйте её. Сразу поезжайте в больницу, если возможен перелом или вывих: челюсть выступает, зубы смыкаются иначе, больно или трудно открыть рот, закрыть его или жевать, онемела нижняя губа. Поезжайте и при серьёзном порезе лица, застрявшем предмете, открытой ране с возможным переломом носа, фиолетовой припухлости в носу или сильной головной боли с нечётким зрением. Не садитесь за руль."
       },
       "support": [
         {
@@ -74,13 +108,25 @@
         {
           "source": "face",
           "passage": "Symptoms and First Aid"
+        },
+        {
+          "source": "face",
+          "passage": "Symptoms of dislocation"
+        },
+        {
+          "source": "face",
+          "passage": "First aid"
+        },
+        {
+          "source": "face",
+          "passage": "Symptoms"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not straighten the nose or jaw. Support the jaw gently with your hands. Do not blow your nose. Get urgent medical advice if the shape of the nose has changed.",
-        "ru": "Не выпрямляйте нос и не вправляйте челюсть. Осторожно поддерживайте челюсть руками. Не сморкайтесь. Если нос изменил форму, срочно обратитесь к врачу."
+        "en": "Do not straighten the nose. Do not blow it until it has healed. Get urgent medical advice if the nose has a new shape, the swelling is not going down after {swelling} days, or medicine does not stop the pain. Do the same if the nose stays blocked after the swelling is gone, nosebleeds come back, or you have a very high temperature or feel hot, cold or shivery.",
+        "ru": "Не выпрямляйте нос. Не сморкайтесь, пока он не заживёт. Срочно обратитесь к врачу, если нос изменил форму, через {swelling} дня отёк не начал спадать или обезболивающее не помогает. Сделайте то же, если отёк прошёл, а нос всё ещё заложен, кровь идёт снова и снова, поднялась очень высокая температура, вам жарко, холодно или знобит."
       },
       "support": [
         {
@@ -90,6 +136,10 @@
         {
           "source": "face",
           "passage": "First Aid"
+        },
+        {
+          "source": "broken-nose",
+          "passage": "Urgent advice and treating a nosebleed"
         }
       ]
     }

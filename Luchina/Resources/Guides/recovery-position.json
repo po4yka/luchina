@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "recovery-position",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "person.fill.turn.right",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "sources": {
     "sjababy": {
       "title": "How to put a baby in the recovery position",
@@ -34,6 +34,87 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eye-injuries": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "abdomen": {
+      "title": "Abdominal Injury",
+      "publisher": "American Red Cross",
+      "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/abdominal-injury",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "cuts-and-grazes": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "fracture": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "assessment": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "drowning": {
+      "title": "Drowning first aid: what to do in an emergency",
+      "publisher": "British Red Cross",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-30",
+      "license": "Facts only, in our own words."
+    },
+    "nhs": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -48,6 +129,24 @@
       "unit": "minute",
       "source": "sja",
       "quote": "in the recovery position for 30 minutes"
+    },
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "child",
+      "quote": "CPR for 1 min"
     }
   },
   "title": {
@@ -65,8 +164,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure that you are safe. Check whether the person responds and breathes. If there is severe bleeding, use the card “Severe bleeding”, then come back here.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Проверьте реакцию и дыхание. Если есть сильное кровотечение, откройте карточку «Сильное кровотечение», а затем вернитесь сюда."
+        "en": "Check for danger, then check response. No response? Call emergency services now on speaker. Control life-threatening bleeding at once. Press firmly where blood escapes, avoiding embedded objects, fractures, injured eyes and open abdominal wounds or exposed organs. Leave chest openings clear. If a neck injury is possible, minimise neck movement. Opening the airway comes first. Lift the chin and gently tilt the head only as needed. For an infant keep the head neutral. Check breathing as you call for up to {check} seconds. Watch the chest. Listen and feel for airflow. Chest moving without airflow? Reopen the airway immediately.",
+        "ru": "Убедитесь в безопасности, затем проверьте реакцию. Нет реакции? Сразу звоните в экстренную службу по громкой связи. Опасное кровотечение останавливайте сразу. Сильно прижмите источник крови, избегайте давления на предметы в ране, переломы, травмированные глаза и открытые раны живота и выпавшие органы. Открытую рану груди не закрывайте. При возможной травме шеи сведите движения шеи к минимуму. Открыть дыхательные пути важнее. Поднимите подбородок, осторожно запрокидывая голову только по необходимости. У младенца держите голову ровно. Пока звоните, проверяйте дыхание не дольше {check} секунд. Смотрите на грудь, слушайте и ощущайте поток воздуха. Грудь движется, но потока нет? Сразу снова откройте дыхательные пути."
       },
       "support": [
         {
@@ -88,13 +187,68 @@
         {
           "source": "rcuk",
           "passage": "Structured first aid assessment"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognition of cardiac arrest"
+        },
+        {
+          "source": "eye-injuries",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "abdomen",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "fracture",
+          "passage": "First aid precautions for bleeding injuries"
+        },
+        {
+          "source": "assessment",
+          "passage": "Open the airway before checking breathing"
+        },
+        {
+          "source": "child",
+          "passage": "Head tilt and chin lift in an infant"
+        },
+        {
+          "source": "abdomen",
+          "passage": "Open abdominal injury"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric life support. Airway and assessment of breathing"
+        },
+        {
+          "source": "assessment",
+          "passage": "Breathing. Look, listen and feel"
+        }
+      ],
+      "links": [
+        {
+          "guide": "severe-bleeding",
+          "version": 4,
+          "step": 1,
+          "label": {
+            "en": "Severe bleeding",
+            "ru": "Сильное кровотечение"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number at once or have somebody call, with the speaker on. If the person does not breathe normally (gasping is not normal), do not use this position and follow the operator. If the person also does not respond, start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "Сразу звоните в экстренную службу или попросите кого-нибудь позвонить, включите громкую связь. Если человек не дышит нормально (судорожные вздохи не норма), не укладывайте его, как описано здесь, и слушайте оператора. Если он к тому же не реагирует, начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "If not already done, call the emergency number at once or have somebody call, with the speaker on. If the person does not breathe normally (gasping, panting or slow, laboured breaths are not normal) or you are unsure, do not use this position and follow the operator. If the person also does not respond, start CPR: card “CPR for an adult” or “CPR for a child or an infant”.\nFor CPR, turn onto the back. Keep the head, neck and body aligned. Send a helper for a defibrillator without delaying CPR. Do not leave to fetch it.\nFor a child or infant, or for anyone after drowning, first try {breaths} rescue breaths. After drowning give this initial set on land or a rescue boat, even after breaths in water. If the initial set has already been attempted here, go straight to compressions unless there are clear signs of life. Start compressions immediately after these attempts or now if breaths are impossible, unless there are clear signs of life. Do not repeat the initial set. If a child or infant has clear signs of life such as movement or coughing but no normal breathing, continue rescue breaths alone. Gasping alone is not a sign of life. If signs stop, resume compressions.\nUse the defibrillator as soon as available without delaying initial breaths or compressions. Quickly dry a wet chest. Apply pads to bare skin and follow the prompts.\nAlone without a phone or signal? Shout for help. If nobody can come, go and call as quickly as possible after the following precautions.\nNo response but normal breathing? Before leaving, keep the airway open. If no injury is suspected, place adults and children aged {infant} year or older on their side. Cradle an uninjured infant in your arms with the head supported a little lower than the body. Keep monitoring breathing while seeking help. If injured, turn only to keep the airway clear and keep the head, neck and body aligned.\nIf a child or infant needs CPR, or anyone needs CPR after drowning, give CPR for {alone} minute before leaving. Return immediately. Recheck response and breathing. Start or resume CPR if needed.",
+        "ru": "Если ещё не звонили, сразу звоните в экстренную службу или попросите кого-нибудь позвонить, включите громкую связь. Если человек не дышит нормально (судорожные вздохи, частое поверхностное или редкое натужное дыхание ненормальны) или вы сомневаетесь, не укладывайте его, как описано здесь, и слушайте оператора. Если он к тому же не реагирует, начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу».\nДля СЛР поверните человека на спину. Держите голову, шею и туловище на одной линии. Не задерживая СЛР, пошлите помощника за дефибриллятором. Сами за ним не уходите.\nРебёнку или младенцу, а после утопления человеку любого возраста сначала попробуйте сделать {breaths} искусственных вдохов. После утопления делайте эту серию на берегу или в спасательной лодке, даже если вдохи делали в воде. Если здесь начальную серию уже пробовали сделать и явных признаков жизни нет, сразу переходите к нажатиям. Если явных признаков жизни нет, начинайте нажатия сразу после этих попыток или немедленно, если вдохи невозможны. Не повторяйте начальную серию. Если у ребёнка или младенца есть явные признаки жизни, например движения или кашель, но нет нормального дыхания, продолжайте только вдохи. Одни судорожные вздохи не признак жизни. Если признаки исчезли, возобновите нажатия.\nКак только появится дефибриллятор, включите его, не задерживая начальные вдохи и нажатия. Если грудь мокрая, быстро вытрите её насухо. Наклейте электроды на голую кожу и следуйте подсказкам.\nВы одни без телефона или связи? Зовите на помощь. Если никто не придёт, как можно скорее отправляйтесь за помощью. Перед уходом учтите следующее.\nНет реакции, но дыхание нормальное? Обеспечьте проходимость дыхательных путей. Если травму не подозреваете, положите взрослого или ребёнка от {infant} года на бок. Младенца без травмы держите на руках, поддерживая голову чуть ниже туловища. Пока ищете помощь, следите за дыханием. При травме поворачивайте только для защиты дыхательных путей, держа голову, шею и туловище на одной линии.\nЕсли СЛР нужна ребёнку или младенцу либо человеку любого возраста после утопления, перед уходом проводите СЛР {alone} минуту. Сразу вернитесь. Снова проверьте реакцию и дыхание. Если нужно, начните или возобновите СЛР."
       },
       "support": [
         {
@@ -112,13 +266,103 @@
         {
           "source": "sja",
           "passage": "What to do: step 8"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning. Initial rescue breaths on land before standard CPR"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical motion restriction when rolling for airway care"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support. Position the child on the back"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest. Abnormal breathing patterns"
+        },
+        {
+          "source": "child",
+          "passage": "Single rescuer without a mobile phone"
+        },
+        {
+          "source": "adult",
+          "passage": "Alerting the ambulance service if alone and unable to connect"
+        },
+        {
+          "source": "drowning",
+          "passage": "Isolated rescuer. CPR before leaving to call"
+        },
+        {
+          "source": "sja",
+          "passage": "Protect the airway before leaving to summon help"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and cervical spinal motion restriction"
+        },
+        {
+          "source": "adult",
+          "passage": "When and how to use an AED. Send a helper and follow prompts"
+        },
+        {
+          "source": "sjababy",
+          "passage": "Cradle an unresponsive baby who is breathing normally and monitor breathing"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support. Initial rescue breaths and immediate compressions"
+        },
+        {
+          "source": "nhs",
+          "passage": "Assess the circulation. Signs of life without normal breathing"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 4,
+          "step": 4,
+          "label": {
+            "en": "Adult compressions · after drowning, give initial breaths first if able",
+            "ru": "Нажатия взрослому · после утопления сначала сделайте начальные вдохи, если можете"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 5,
+          "label": {
+            "en": "Child or infant · initial breaths not yet attempted",
+            "ru": "Ребёнок или младенец · начальные вдохи ещё не пробовали"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child or infant · initial breaths attempted or impossible, start compressions",
+            "ru": "Ребёнок или младенец · попытки вдохов сделаны или невозможны, начать нажатия"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 15,
+          "label": {
+            "en": "Child or infant · signs of life without normal breathing",
+            "ru": "Ребёнок или младенец · признаки жизни без нормального дыхания"
+          }
         }
       ]
     },
     {
       "text": {
-        "en": "If an injury is possible (a fall or dive from a height, a road or sport accident, crushing), do not turn the person while the airway stays open. Do not tilt the head. Ask the person not to move the neck, but do not force. If an injury is possible, now go to the last three steps.",
-        "ru": "Если возможна травма, не поворачивайте человека, пока дыхательные пути свободны. Не запрокидывайте ему голову. Попросите не двигать шеей, но не заставляйте. Травма возможна после падения с высоты, прыжка в воду, ДТП, спортивной травмы, придавливания. Если она возможна, перейдите к трём последним шагам."
+        "en": "If an injury is possible (a fall or dive from a height, a road or sport accident, crushing), do not turn the person while the airway stays open. Minimise neck movement. Keeping the airway open comes first. Ask the person not to move the neck, but do not force. If an injury is possible, now go to the last three steps.",
+        "ru": "Если возможна травма, не поворачивайте человека, пока дыхательные пути свободны. Сведите движения шеи к минимуму. Главное — проходимость дыхательных путей. Попросите не двигать шеей, но не заставляйте. Травма возможна после падения с высоты, прыжка в воду, ДТП, спортивной травмы, придавливания. Если она возможна, перейдите к трём последним шагам."
       },
       "support": [
         {
@@ -137,12 +381,23 @@
           "source": "sja",
           "passage": "When to put someone in the recovery position"
         }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 8,
+          "label": {
+            "en": "Possible injury · keep still",
+            "ru": "Возможна травма · не двигайте"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "Hold an infant under {infant} year in your arms with the head a little lower than the body, and support the head. Until help arrives, keep checking the infant’s breathing and response. If the infant does not respond and does not breathe normally, start CPR. The steps about turning onto the side are only for adults and children from {infant} year.",
-        "ru": "Младенца до {infant} года держите на руках так, чтобы голова была чуть ниже туловища, и придерживайте голову. Следите за дыханием и реакцией младенца до приезда помощи. Если он не реагирует и не дышит нормально, начинайте СЛР. Шаги о повороте на бок — для взрослых и детей от {infant} года."
+        "en": "Hold an infant under {infant} year in your arms with the head a little lower than the body, and support the head. Until help arrives, keep checking the infant’s breathing and response. If the infant does not respond and breathing is abnormal, absent or uncertain, start CPR. Call on speaker if needed. Place on the back. Keep the head neutral, lift the chin and cover mouth and nose with your mouth. Try {breaths} initial breaths if not yet attempted here, each just enough to raise the chest. Unless there are clear signs of life, start compressions immediately after the attempts or now if breaths are impossible. Do not repeat the initial set. If a child or infant has clear signs of life such as movement or coughing but no normal breathing, continue rescue breaths alone. Gasping alone is not a sign of life. If signs stop, resume compressions. The steps about turning onto the side are only for adults and children from {infant} year.",
+        "ru": "Младенца до {infant} года держите на руках так, чтобы голова была чуть ниже туловища, и придерживайте голову. Следите за дыханием и реакцией младенца до приезда помощи. Если младенец не реагирует, а дыхание ненормальное, отсутствует или под сомнением, начинайте СЛР. Если ещё не звонили, вызовите помощь по громкой связи. Положите на спину. Держите голову ровно, поднимите подбородок и охватите губами рот и нос. Если здесь ещё не пробовали сделать начальную серию, сделайте {breaths} попыток вдоха до лёгкого подъёма груди. Если явных признаков жизни нет, сразу после этих попыток начинайте нажатия или, если вдохи невозможны, начинайте их немедленно. Не повторяйте начальную серию. Если у ребёнка или младенца есть явные признаки жизни, например движения или кашель, но нет нормального дыхания, продолжайте только вдохи. Одни судорожные вздохи не признак жизни. Если признаки исчезли, возобновите нажатия. Шаги о повороте на бок — для взрослых и детей от {infant} года."
       },
       "support": [
         {
@@ -152,6 +407,43 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Initial rescue breaths and immediate compressions for an infant"
+        },
+        {
+          "source": "nhs",
+          "passage": "Assess the circulation. Signs of life without normal breathing"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 5,
+          "label": {
+            "en": "Child or infant · initial breaths not yet attempted",
+            "ru": "Ребёнок или младенец · начальные вдохи ещё не пробовали"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child or infant · initial breaths attempted or impossible, start compressions",
+            "ru": "Ребёнок или младенец · попытки вдохов сделаны или невозможны, начать нажатия"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 15,
+          "label": {
+            "en": "Child or infant · signs of life without normal breathing",
+            "ru": "Ребёнок или младенец · признаки жизни без нормального дыхания"
+          }
         }
       ]
     },
@@ -181,13 +473,32 @@
     },
     {
       "text": {
-        "en": "Keep that hand against the cheek and pull the far leg to roll the person towards you onto their side. Bend the top leg at a right angle. If the person is not injured, gently tilt the head back and lift the chin.",
-        "ru": "Не отпуская руку у щеки, потяните за дальнюю ногу и поверните человека к себе на бок. Согните верхнюю ногу под прямым углом. Если травмы нет, осторожно запрокиньте ему голову и поднимите подбородок."
+        "en": "Keep that hand against the cheek and pull the far leg to roll the person towards you onto their side. Bend the top leg at a right angle. If the person is not injured, gently tilt the head back and lift the chin. With suspected injury, keep the neck aligned. If the airway is blocked, lift the chin and gently tilt the head only as much as necessary to open it.",
+        "ru": "Не отпуская руку у щеки, потяните за дальнюю ногу и поверните человека к себе на бок. Согните верхнюю ногу под прямым углом. Если травмы нет, осторожно запрокиньте ему голову и поднимите подбородок. При подозрении на травму держите шею на одной линии с туловищем. Если дыхательные пути закрыты, поднимите подбородок и осторожно запрокиньте голову лишь настолько, чтобы их открыть."
       },
       "support": [
         {
           "source": "sja",
           "passage": "What to do: steps 6 and 7"
+        },
+        {
+          "source": "sja",
+          "passage": "Spinal recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 10,
+          "label": {
+            "en": "No injury · monitor breathing",
+            "ru": "Травмы нет · следите за дыханием"
+          }
         }
       ]
     },
@@ -209,8 +520,8 @@
     },
     {
       "text": {
-        "en": "If the airway of an injured person does not stay open (for example because of vomit), turn the whole body onto the side in one piece, as in the steps above. Do not tilt the head back. If you have a helper, the helper holds the head and neck. If you are alone, still turn the person yourself. An open airway is more important than a straight back.",
-        "ru": "Если дыхательные пути пострадавшего не остаются свободными, например из-за рвоты, поверните его на бок всего целиком, как в шагах выше, не запрокидывая головы. Если есть помощник, пусть держит голову и шею. Если вы одни, всё равно поверните пострадавшего сами. Свободное дыхание важнее ровной спины."
+        "en": "If the airway of an injured person does not stay open (for example because of vomit), turn the whole body onto the side in one piece, as in the steps above. Minimise neck movement. If you have a helper, the helper holds the head and neck. If you are alone, still turn the person yourself. An open airway is more important than a straight back.",
+        "ru": "Если дыхательные пути пострадавшего не остаются свободными, например из-за рвоты, поверните его на бок всего целиком, как в шагах выше, сводя движения шеи к минимуму. Если есть помощник, пусть держит голову и шею. Если вы одни, всё равно поверните пострадавшего сами. Свободное дыхание важнее ровной спины."
       },
       "support": [
         {
@@ -221,12 +532,23 @@
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
         }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 5,
+          "label": {
+            "en": "Alone and airway blocked · turn an adult or child over",
+            "ru": "Вы одни, дыхательные пути закрыты · поворот взрослого или ребёнка от года"
+          }
+        }
       ]
     },
     {
       "text": {
-        "en": "Stay until help arrives; leave only if there is no other way to get help. Keep checking breathing and response. If the person does not respond and does not breathe normally, start CPR. After {turn} minutes, turn an uninjured person into the same position on the other side.",
-        "ru": "Будьте рядом до приезда помощи; отойдите, только если иначе её не вызвать. Проверяйте дыхание и реакцию. Если человек не реагирует и не дышит нормально, начинайте СЛР. Если человек без травмы лежит так {turn} минут, переверните его в такое же положение на другом боку."
+        "en": "Stay until help arrives; leave only if there is no other way to get help. Monitor breathing and response continuously. For a child check at least every minute. If the person does not respond and does not breathe normally, start CPR. After {turn} minutes, turn an uninjured adult or child aged {infant} year or older into the same position on the other side. If the child’s position is unstable or breathing is uncertain, turn them onto their back, tilt the head and lift the chin. For an infant keep the head neutral. After opening the airway, if there is still no response and breathing is abnormal or in doubt, start CPR immediately.\nFor CPR, turn onto the back. Keep the head, neck and body aligned. Send a helper for a defibrillator without delaying CPR. Do not leave to fetch it.\nFor a child or infant, or for anyone after drowning, first try {breaths} rescue breaths. After drowning give this initial set on land or a rescue boat, even after breaths in water. If the initial set has already been attempted here, go straight to compressions unless there are clear signs of life. Start compressions immediately after these attempts or now if breaths are impossible, unless there are clear signs of life. Do not repeat the initial set. If a child or infant has clear signs of life such as movement or coughing but no normal breathing, continue rescue breaths alone. Gasping alone is not a sign of life. If signs stop, resume compressions.\nUse the defibrillator as soon as available without delaying initial breaths or compressions. Quickly dry a wet chest. Apply pads to bare skin and follow the prompts.\nAlone without a phone or signal? Shout for help. If nobody can come, go and call as quickly as possible after the following precautions.\nNo response but normal breathing? Before leaving, keep the airway open. If no injury is suspected, place adults and children aged {infant} year or older on their side. Cradle an uninjured infant in your arms with the head supported a little lower than the body. Keep monitoring breathing while seeking help. If injured, turn only to keep the airway clear and keep the head, neck and body aligned.\nIf a child or infant needs CPR, or anyone needs CPR after drowning, give CPR for {alone} minute before leaving. Return immediately. Recheck response and breathing. Start or resume CPR if needed.",
+        "ru": "Будьте рядом до приезда помощи; отойдите, только если иначе её не вызвать. Непрерывно следите за дыханием и реакцией. У ребёнка проверяйте дыхание как минимум каждую минуту. Если человек не реагирует и не дышит нормально, начинайте СЛР. Если взрослый или ребёнок от {infant} года без травмы лежит так {turn} минут, переверните его в такое же положение на другом боку. Если положение ребёнка неустойчиво или сомневаетесь в дыхании, поверните его на спину, запрокиньте голову и поднимите подбородок. У младенца держите голову ровно. После открытия дыхательных путей, если реакции по-прежнему нет, а дыхание ненормальное или под сомнением, немедленно начинайте СЛР.\nДля СЛР поверните человека на спину. Держите голову, шею и туловище на одной линии. Не задерживая СЛР, пошлите помощника за дефибриллятором. Сами за ним не уходите.\nРебёнку или младенцу, а после утопления человеку любого возраста сначала попробуйте сделать {breaths} искусственных вдохов. После утопления делайте эту серию на берегу или в спасательной лодке, даже если вдохи делали в воде. Если здесь начальную серию уже пробовали сделать и явных признаков жизни нет, сразу переходите к нажатиям. Если явных признаков жизни нет, начинайте нажатия сразу после этих попыток или немедленно, если вдохи невозможны. Не повторяйте начальную серию. Если у ребёнка или младенца есть явные признаки жизни, например движения или кашель, но нет нормального дыхания, продолжайте только вдохи. Одни судорожные вздохи не признак жизни. Если признаки исчезли, возобновите нажатия.\nКак только появится дефибриллятор, включите его, не задерживая начальные вдохи и нажатия. Если грудь мокрая, быстро вытрите её насухо. Наклейте электроды на голую кожу и следуйте подсказкам.\nВы одни без телефона или связи? Зовите на помощь. Если никто не придёт, как можно скорее отправляйтесь за помощью. Перед уходом учтите следующее.\nНет реакции, но дыхание нормальное? Обеспечьте проходимость дыхательных путей. Если травму не подозреваете, положите взрослого или ребёнка от {infant} года на бок. Младенца без травмы держите на руках, поддерживая голову чуть ниже туловища. Пока ищете помощь, следите за дыханием. При травме поворачивайте только для защиты дыхательных путей, держа голову, шею и туловище на одной линии.\nЕсли СЛР нужна ребёнку или младенцу либо человеку любого возраста после утопления, перед уходом проводите СЛР {alone} минуту. Сразу вернитесь. Снова проверьте реакцию и дыхание. Если нужно, начните или возобновите СЛР."
       },
       "support": [
         {
@@ -236,9 +558,107 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "child",
+          "passage": "PBLS assessment of breathing"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning. Initial rescue breaths on land before standard CPR"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical motion restriction when rolling for airway care"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support. Position the child on the back"
+        },
+        {
+          "source": "child",
+          "passage": "Single rescuer without a mobile phone"
+        },
+        {
+          "source": "adult",
+          "passage": "Alerting the ambulance service if alone and unable to connect"
+        },
+        {
+          "source": "drowning",
+          "passage": "Isolated rescuer. CPR before leaving to call"
+        },
+        {
+          "source": "sja",
+          "passage": "Protect the airway before leaving to summon help"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and cervical spinal motion restriction"
+        },
+        {
+          "source": "adult",
+          "passage": "When and how to use an AED. Send a helper and follow prompts"
+        },
+        {
+          "source": "sjababy",
+          "passage": "Cradle an unresponsive baby who is breathing normally and monitor breathing"
+        },
+        {
+          "source": "child",
+          "passage": "Paediatric basic life support. Initial rescue breaths and immediate compressions"
+        },
+        {
+          "source": "nhs",
+          "passage": "Assess the circulation. Signs of life without normal breathing"
         }
       ],
-      "timer": "turn"
+      "timer": "turn",
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 4,
+          "step": 4,
+          "label": {
+            "en": "Adult compressions · after drowning, give initial breaths first if able",
+            "ru": "Нажатия взрослому · после утопления сначала сделайте начальные вдохи, если можете"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 5,
+          "label": {
+            "en": "Child or infant · initial breaths not yet attempted",
+            "ru": "Ребёнок или младенец · начальные вдохи ещё не пробовали"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 7,
+          "label": {
+            "en": "Child or infant · initial breaths attempted or impossible, start compressions",
+            "ru": "Ребёнок или младенец · попытки вдохов сделаны или невозможны, начать нажатия"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 15,
+          "label": {
+            "en": "Child or infant · signs of life without normal breathing",
+            "ru": "Ребёнок или младенец · признаки жизни без нормального дыхания"
+          }
+        }
+      ],
+      "timerAction": {
+        "en": "Only for an uninjured adult or child aged {infant} year or older. Change sides and monitor breathing.",
+        "ru": "Только для взрослого или ребёнка от {infant} года без травмы. Смените сторону, следите за дыханием."
+      }
     }
   ]
 }

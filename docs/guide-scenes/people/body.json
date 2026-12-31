@@ -8,11 +8,11 @@
     "scene": "aftershockHold"
   },
   "allergic-reaction/1": {
-    "content": "70c512672b13f5bb",
+    "content": "ae314f6e8a1f3423",
     "view": "Front and profile of the lips, tongue and throat, with a separate child model.",
     "start": "Pin a reference outline beside the face. Keep the skin and response examples independent.",
-    "motion": "Switch between swelling sites, breathing and swallowing changes. Show the child losing usual posture or response. Use the guide text for sensations and other signs.",
-    "check": "Hide the rash and all but one sign. Suspicion still points to the next step immediately.",
+    "motion": "Switch between swelling sites, breathing and swallowing changes. Show the child going limp. Use the guide text for sensations, other signs, the injection and the call.",
+    "check": "Hide the rash and all but one sign. Suspicion still reveals the injection and the call in this step.",
     "scene": "lipContour"
   },
   "chemical-release/2": {
@@ -32,60 +32,44 @@
     "scene": "eyewearAside"
   },
   "clothes-on-fire/1": {
-    "content": "62813c88e5e9a7cf",
-    "view": "Full profile with the ground and both feet visible.",
-    "start": "Show a flame marker on clothing and an open path ahead. Keep the helper outside the path.",
-    "motion": "Stop the stride and keep both feet in place. Let a voice cue point from the helper to the person.",
-    "check": "The route ends at the feet. The voice cue causes no further running.",
-    "scene": "strideStop"
-  },
-  "clothes-on-fire/2": {
-    "content": "62813c88e5e9a7cf",
-    "view": "Side view for descent, overhead for the face.",
-    "start": "Use the stopped figure from the previous step. Fix the floor plane under the feet.",
-    "motion": "Lower the body to the floor while the shoulders and elbows bring both hands to the face. Keep each wrist connected to its forearm.",
-    "check": "Freeze at floor contact. Both hands cover the face and the body has no forward travel.",
-    "scene": "faceCoverDrop"
+    "content": "41cecb397ba37079",
+    "view": "Full figure, both feet and the floor. Turn to the head for the hand contacts.",
+    "start": "Start with the last stride and a flame marker attached to the clothing.",
+    "motion": "Stop the stride. Lower the body with both hands over the face. Roll to each side without lifting the hands.",
+    "check": "Pause at each reversal. Both hands stay at the face. The flame goes out during the roll. Do not infer a fixed count.",
+    "scene": "stopDropRoll",
+    "details": [
+      "strideStop",
+      "faceCoverDrop",
+      "coveredRoll"
+    ]
   },
   "clothes-on-fire/3": {
-    "content": "62813c88e5e9a7cf",
-    "view": "Along the body axis at floor level, with an overhead alternative.",
-    "start": "Keep both hands against the face and attach a flame marker to the clothing.",
-    "motion": "Roll the shoulders and pelvis together. Move the point of floor contact from the back to one side and back across to the other.",
-    "check": "Pause on either side. Face cover remains in place. The end depends on the fire going out, independent of the roll count.",
-    "scene": "coveredRoll"
-  },
-  "clothes-on-fire/6": {
-    "content": "62813c88e5e9a7cf",
+    "content": "41cecb397ba37079",
     "view": "Close view of a marked patch of skin and the water path.",
     "start": "Use the figure after the fire is out. Keep the marked area in frame.",
-    "motion": "Start the cool water over the marked area immediately. Bring the link to the burns guide into focus next.",
-    "check": "The first water contact precedes the change of guide. The marker does not disappear as a claim of recovery.",
+    "motion": "Start the water over the marked area after the flames have gone out.",
+    "check": "Check that the water reaches the whole patch. The marker does not disappear as a claim of recovery.",
     "scene": "coolPatch"
   },
   "cpr-adult/5": {
-    "content": "dea0d6b0d60e7ab1",
-    "view": "Side view of the chest insert and fixed height line.",
-    "start": "The stacked palms rest on the insert at its initial level.",
-    "motion": "Move the hands with the insert and return to the reference line.",
-    "check": "Inspect the contact through reversal. The line marks a position, not a target depth or rate.",
+    "content": "81e4202218e3e713",
+    "view": "View from the open side with the hands, both arms and the chest.",
+    "start": "The hands are on the chest without pressure.",
+    "motion": "One slow compression, one complete return and then a row of compressions.",
+    "check": "The hands stay on the chest. The chest is at its first level after each return.",
     "scene": "adultRecoil"
   },
-  "cpr-child/3": {
-    "content": "442d438b56597008",
-    "view": "Profile of the school-age model with both fingertips visible.",
-    "start": "The head rests on its support. The chin and the area below it have distinct outlines.",
-    "motion": "The fingers follow the chin bone while the forehead moves with the head.",
-    "check": "Inspect the contact at each end of the movement. The model represents only the school-age child.",
-    "scene": "childAirway"
-  },
   "cpr-child/8": {
-    "content": "442d438b56597008",
-    "view": "Cross-section through the chest with separate child and adolescent models.",
-    "start": "Show each resting chest depth and its own guide limits. Use a fixed back reference.",
-    "motion": "Follow the two chest sections relative to their own fixed backs. Show full return to each reference line.",
-    "check": "Pause in the middle and at the end. Compare travel and return without inferring depth or rhythm from playback.",
-    "scene": "ribReturn"
+    "content": "a814fa43e639e259",
+    "view": "View from the open side with the hands, both arms and the chest. The second scene looks at the thumbs from the side.",
+    "start": "The hands or the thumbs are on the chest without pressure.",
+    "motion": "One slow compression, one complete return and then a row of compressions at the rate of the guide.",
+    "check": "The hands stay on the chest. The chest is at its first level after each return.",
+    "scene": "childDepth",
+    "details": [
+      "infantDepth"
+    ]
   },
   "earthquake/1": {
     "content": "7fb6c7ab435773db",
@@ -120,7 +104,7 @@
     "scene": "seatedCover"
   },
   "head-injury/1": {
-    "content": "aabac06601624ac7",
+    "content": "bf7880ad5c2dcc90",
     "view": "Profile of the head, neck and shoulders with fixed reference marks.",
     "start": "Choose a fall, dive, collision or crush context. Preserve the person's existing comfortable position.",
     "motion": "Move the camera and the helper's voice cue. Keep the relationships between ears and shoulders unchanged as the call option appears.",
@@ -128,7 +112,7 @@
     "scene": "neckReference"
   },
   "head-injury/5": {
-    "content": "aabac06601624ac7",
+    "content": "bf7880ad5c2dcc90",
     "view": "Matched front views before and after the blow, from eyes to feet.",
     "start": "Keep the original posture and level of alertness as references. Allow selection of one reported change.",
     "motion": "Compare wakefulness, movement, senses, speech, understanding or behaviour. Use a separate seizure example without asking the person to walk.",
@@ -136,7 +120,7 @@
     "scene": "wakefulness"
   },
   "head-injury/6": {
-    "content": "aabac06601624ac7",
+    "content": "bf7880ad5c2dcc90",
     "view": "Orbit a stationary head from the eye and nose to behind each ear.",
     "start": "Anchor separate evidence markers to the face, ears and scalp. Keep impact history outside the model.",
     "motion": "Reveal the locations for fluid, blood, bruising, a dent or an embedded object. Switch to the guide's fall limits or high-speed impact.",
@@ -144,7 +128,7 @@
     "scene": "earLandmarks"
   },
   "head-injury/7": {
-    "content": "aabac06601624ac7",
+    "content": "bf7880ad5c2dcc90",
     "view": "Infant scalp from above and in profile, with the supported head stationary.",
     "start": "Use a dedicated infant head and show the guide age condition.",
     "motion": "Compare a bruise, raised swelling and a large cut separately with a neutral scalp outline.",
@@ -175,24 +159,24 @@
     "check": "One selected sign suffices. Damp skin does not remove the call option. The illustration supplies no measured vital signs.",
     "scene": "heatSkin"
   },
-  "home-fire/8": {
-    "content": "93db62defb4550af",
-    "view": "Low side view with space on both sides of the person.",
-    "start": "The clothing example starts with the person still and the face visible.",
-    "motion": "Bring the person to the floor, cover the face and follow the roll without a running approach.",
-    "check": "Inspect the hand position through the roll. The next card is separate from the exit route.",
-    "scene": null
+  "home-fire/3": {
+    "content": "8135f39596af50e0",
+    "view": "Floor-level profile with a cutaway of the smoke layer.",
+    "start": "Show the support points of a low crawling figure and the lower boundary of the smoke.",
+    "motion": "Alternate the planted hands and knees. Keep the face below the smoke layer.",
+    "check": "Check the head height and support points. The example does not establish that the air is safe.",
+    "scene": "smokeCrawl"
   },
   "hypothermia/1": {
-    "content": "d4b78cfeea710722",
+    "content": "348424e756363afb",
     "view": "Full resting figure with separate close views of the lips and chest.",
     "start": "Keep cold exposure visible and let the viewer isolate a single reported sign.",
     "motion": "Show persistent shivering separately from drowsiness, speech, fatigue, confusion, breathing or skin changes. Switch to no response without a staged collapse.",
     "check": "The same call option appears with drowsiness alone, shivering alone or no response. No colour change is required.",
     "scene": "seatedShiver"
   },
-  "hypothermia/3": {
-    "content": "d4b78cfeea710722",
+  "hypothermia/5": {
+    "content": "348424e756363afb",
     "view": "Supported infant in profile, with the face and limbs unobstructed.",
     "start": "Use an infant model and a separate reference for usual posture and feeding response.",
     "motion": "Switch among limpness, unusual quietness with sleepiness, and refusal to feed. Label reported cold skin separately, including the bright red example.",
@@ -248,7 +232,7 @@
     "scene": "oneBodySide"
   },
   "sudden-confusion/3": {
-    "content": "b9a96b8ce4b92bd6",
+    "content": "85f6a5d15c8a5318",
     "view": "Front close-up of mouth corners and both arms, with a speech cue.",
     "start": "Show the same person throughout and keep the stroke guide in view.",
     "motion": "Isolate one drooping mouth corner, one weak arm or a change in speech. Restore the other examples to their reference state.",
@@ -280,7 +264,7 @@
     "scene": "shelteredHead"
   },
   "animal-bite/8": {
-    "content": "5bf3ad6105c2d8de",
+    "content": "1c677f69db5a6ae2",
     "view": "Rotatable full-body map with close views of the hand, foot, face and scalp.",
     "start": "Use a single bite marker. Keep the cause and the vaccination history outside the body map.",
     "motion": "Move the marker among the listed sites. Switch to human bite, debris or the guide vaccination interval as independent cases.",
@@ -288,15 +272,15 @@
     "scene": "biteLocations"
   },
   "broken-bone/4": {
-    "content": "f3e0e58296723139",
-    "view": "Oblique view from the fallen person's hip toward the chest and face.",
+    "content": "552bac5ff463a72a",
+    "view": "Oblique view of the hip, groin and upper leg.",
     "start": "Leave the legs where they lie. Outline the hip and groin separately.",
-    "motion": "Select severe pain after a fall or reported inability to walk or bear weight. Shift focus to each skin or breathing warning independently.",
-    "check": "The emergency option appears even with the leg hidden. No view prompts the person to try to stand.",
+    "motion": "Select pain of any severity after a fall, numbness or tingling, or reported inability to walk or bear weight.",
+    "check": "Mild pain also reveals urgent help. No view raises the legs or prompts the person to try to stand.",
     "scene": "hipLandmarks"
   },
   "broken-bone/9": {
-    "content": "f3e0e58296723139",
+    "content": "552bac5ff463a72a",
     "view": "Floor-level profile from the hip through the knee to the ankle.",
     "start": "Mark the existing leg position at the knee and ankle. Place rolled clothing beside the limb.",
     "motion": "Move the rolls in from the sides to support the leg. Keep the entire limb in its initial pose.",
@@ -304,7 +288,7 @@
     "scene": "legSupport"
   },
   "burns/2": {
-    "content": "4e537f36586e22f8",
+    "content": "5e42992f13ea940f",
     "view": "Wide view of the heat source, then a close view of the burn and adjacent fabric.",
     "start": "The water is already running on a heat burn. Only loose fabric moves.",
     "motion": "Separate the person from heat and begin cooling. Compare running water with bottled water or a wet towel if needed. Remove only loose items during cooling. Use a separate infant view for the nappy.",
@@ -319,24 +303,24 @@
     "check": "The movements stay inside the cabin. The example gives no prescribed exercise count or pace.",
     "scene": "cabinMobility"
   },
-  "child-dehydration/2": {
-    "content": "d103f71734b7e151",
+  "child-dehydration/7": {
+    "content": "7b7b9c4ba2853883",
     "view": "Child face from the front, then infant crown from above.",
     "start": "Use distinct age models and a reference contour for the eyes and soft spot.",
     "motion": "Compare changes in contour without touch. Offer separate examples for tears, wet nappies, alertness, feeding and fluid retention.",
-    "check": "A feeding change alone still leads to urgent help. No animation presses the soft spot or requires all signs.",
+    "check": "Compare the contour from the front and above. No pressing on the head.",
     "scene": "childEyeContour"
   },
-  "child-fever/2": {
-    "content": "633413495a1a6912",
+  "child-fever/1": {
+    "content": "02b7db353a46b9ef",
     "view": "Child chest and face, with close views of the hands and feet.",
     "start": "Keep the child supported and the emergency option visible. Use separate skin tone examples.",
-    "motion": "Compare the listed breathing and skin changes. Select reported cold hands and feet or persistent crying independently.",
-    "check": "Crying alone retains the call path. A temperature or breathing rate cannot be read from animation speed or colour.",
+    "motion": "Compare the chest marker with the fixed reference. Read the breathing signs on the same step.",
+    "check": "Look for the moving chest marker. Keep the emergency action available without waiting for a count.",
     "scene": "childBreathing"
   },
-  "child-fever/7": {
-    "content": "633413495a1a6912",
+  "child-fever/11": {
+    "content": "02b7db353a46b9ef",
     "view": "Side view across a clothed child and the layers above the bed.",
     "start": "Keep the existing clothes on the child. Place a sponge and extra blankets outside the body outline.",
     "motion": "Show the wet sponge and excess layers stopping before contact. Reveal the unchanged clothing underneath.",
@@ -376,7 +360,7 @@
     "scene": "coldDoorway"
   },
   "eye-injury/1": {
-    "content": "1e543dc6baeadb3c",
+    "content": "d9987a42ae208489",
     "view": "Side close-up of the eyelids and water path, with a front alternative.",
     "start": "Use an unobstructed chemical splash example. Exclude penetration and glued lids.",
     "motion": "Begin a continuous gentle stream of clean water immediately. Compare the tap, shower and bottle while keeping the eyelids open.",
@@ -384,15 +368,15 @@
     "scene": "openEye"
   },
   "eye-injury/5": {
-    "content": "1e543dc6baeadb3c",
-    "view": "Front close-up of the eye with the hand at the edge of the frame.",
+    "content": "d9987a42ae208489",
+    "view": "Front close-up of the eye with washed fingers on the lids.",
     "start": "Select dust or shampoo alone. Keep the separate chemical branch out of this example.",
-    "motion": "Show clean water crossing the eye without a rubbing motion. Move to the follow-up point in the guide if discomfort persists.",
-    "check": "The hand stays away from the eye. The wait for improvement never applies to chemical exposure.",
+    "motion": "Clean fingers hold the lids apart while clean water crosses the eye. After the rinse, move to the follow-up point in the guide for redness or pain.",
+    "check": "The fingers touch only the lids and nothing rubs the eye. The time of the dust rinse never applies to chemical exposure.",
     "scene": "dustRinse"
   },
   "frostbite/6": {
-    "content": "04a2857f04290752",
+    "content": "6674cef2489387c9",
     "view": "Front view with an optional cutaway through the warm wrap.",
     "start": "Keep the shoulders and armpits visible. Position the wrap around the body.",
     "motion": "Bend both elbows and draw the cold hands under the arms. Close the wrap around the whole figure.",
@@ -400,7 +384,7 @@
     "scene": "underArms"
   },
   "frostbite/8": {
-    "content": "04a2857f04290752",
+    "content": "6674cef2489387c9",
     "view": "Side close-up of the hand or foot against its initial height.",
     "start": "Select one extremity. Keep the towel and light dressing separate.",
     "motion": "Touch and lift the towel gently. Settle a light bandage, then raise the covered extremity relative to its starting level.",
@@ -408,7 +392,7 @@
     "scene": "dressedHand"
   },
   "frostbite/10": {
-    "content": "04a2857f04290752",
+    "content": "6674cef2489387c9",
     "view": "Both feet from floor level with route choices beside them.",
     "start": "Keep the feet at rest and show whether another option exists.",
     "motion": "Move the camera among alternatives. Reveal the guide exception only when every other option is unavailable.",
@@ -423,36 +407,36 @@
     "check": "Each option has a distinct water path. The viewer need not perform all three in sequence.",
     "scene": "coolCloth"
   },
-  "older-fall/5": {
-    "content": "3986ef5625438b5b",
+  "older-fall/3": {
+    "content": "90d89b3c8591129f",
     "view": "View down toward the floor, including the shoulders, hips and limbs.",
     "start": "Keep the fallen person in the original supported position.",
     "motion": "Move the inspection focus across possible areas of pain or injury. Keep the body at rest during the guide pause.",
     "check": "No rise begins automatically. The end of the pause cannot establish that the person has no injury.",
     "scene": "restAfterFall"
   },
-  "older-fall/7": {
-    "content": "3986ef5625438b5b",
+  "older-fall/8": {
+    "content": "90d89b3c8591129f",
     "view": "Low three-quarter view with the floor and heavy furniture fixed.",
-    "start": "Show the movement only for someone uninjured and able to get up. Mark the stable furniture edge.",
+    "start": "Only start this sequence when the person feels well, is uninjured and able to rise unaided and has no reason to call.",
     "motion": "Roll onto the side, transfer support to hands and knees, then crawl toward the furniture and close the hand on it.",
     "check": "Inspect each change of support. The furniture stays still. An injury or inability to rise blocks the entire movement.",
     "scene": "rollToSupport"
   },
-  "older-fall/8": {
-    "content": "3986ef5625438b5b",
+  "older-fall/9": {
+    "content": "90d89b3c8591129f",
     "view": "Side view showing the full sole, gripping hand and nearby seat.",
     "start": "Continue from the previous supported position and retain the same eligibility conditions.",
     "motion": "Plant one foot flat. Extend the knee and hip slowly while holding the furniture, then lower the pelvis onto the seat.",
     "check": "The grip holds through the rise. The sequence finishes seated at rest with no automatic walk.",
     "scene": "riseToSeat"
   },
-  "older-fall/9": {
-    "content": "3986ef5625438b5b",
+  "older-fall/6": {
+    "content": "90d89b3c8591129f",
     "view": "High oblique view across the shoulder, elbow, wrist and alarm button.",
     "start": "Keep the person on the floor, unable to rise. Place an alarm within the reach of one arm.",
     "motion": "Extend the forearm until the palm meets the button. Depress the button while the head, trunk and legs remain supported.",
-    "check": "No confirmation or rescue follows contact. For unreachable devices plan separate voice and tapping examples. Retain the guide text about available covers.",
+    "check": "Track the supported arm to the alarm. The button does not confirm that a call went through.",
     "scene": "floorReach"
   },
   "stuck-in-lift/6": {
@@ -480,7 +464,7 @@
     "scene": "droopingLids"
   },
   "wildfire-smoke/3": {
-    "content": "07938ffc19aa0e49",
+    "content": "266ac45b0439ec37",
     "view": "Show the chest and one side of the resting adult. Allow a turn to the back.",
     "start": "Keep the torso and both arms still. Start the mark at the front of the chest.",
     "motion": "Extend the line around the side past the stationary arm to the back. Only the marker moves.",
@@ -504,15 +488,15 @@
     "scene": "refugeHands"
   },
   "cold-water/1": {
-    "content": "da7311e230cce281",
+    "content": "ff3426fb5c808879",
     "view": "Waterline profile with the face and upper chest visible.",
     "start": "The clothed swimmer has just entered cold water. The water supports the torso.",
-    "motion": "The chest moves rapidly and then more slowly. Limbs make no forceful strokes.",
-    "check": "Distinguish a change in breathing from a signal to start swimming.",
+    "motion": "As the chest rises and falls, the head tilts back, the hips rise and the arms open. The breathing slows.",
+    "check": "The mouth and nose remain clear as the body reclines. No hard swim starts during the gasp.",
     "scene": "coldGasp"
   },
   "cold-water/2": {
-    "content": "da7311e230cce281",
+    "content": "ff3426fb5c808879",
     "view": "Overhead silhouette and a cut through the water at the head.",
     "start": "The shoulders start high with the torso partly upright in the water.",
     "motion": "The shoulders move back as the hips rise. The arms and legs open, the ears go into the water and the face stays clear.",
@@ -520,7 +504,7 @@
     "scene": "coldRecline"
   },
   "cold-water/3": {
-    "content": "da7311e230cce281",
+    "content": "ff3426fb5c808879",
     "view": "Oblique close view of the water, shoulders and floating object.",
     "start": "Breathing has settled. The face is clear and the object is within reach in one case.",
     "motion": "The caller stays afloat. In the other case hands meet the support before the torso rises and the float settles.",
@@ -528,44 +512,12 @@
     "scene": "coldSupport"
   },
   "cold-water/5": {
-    "content": "da7311e230cce281",
+    "content": "ff3426fb5c808879",
     "view": "Profile of a supported float and a top view of the group.",
     "start": "The person wears a life jacket, cannot reach safety and waits for help in the water.",
     "motion": "The hips and knees flex toward the chin as the arms close. In the group example the shoulders draw together.",
     "check": "Check that each tucked figure has a life jacket and that no head goes under or bears another person’s weight. The pose does not establish flotation for everyone.",
     "scene": "coldHuddle"
-  },
-  "fell-through-ice/6": {
-    "content": "ef52524fc767087d",
-    "view": "Profile across the collar with a small cutaway of the coat.",
-    "start": "The person has fallen in. The coat stays closed around the torso.",
-    "motion": "Chest motion slows before the help signal. Air pockets remain inside the sleeves and coat as water supports the body.",
-    "check": "The diagram cannot predict breathing time or make clothing a substitute for flotation.",
-    "scene": "iceCollar"
-  },
-  "fell-through-ice/7": {
-    "content": "ef52524fc767087d",
-    "view": "Top view of tracks and a section at the lip of the hole.",
-    "start": "Shoulders are above water beside a previous path. Both feet remain in water.",
-    "motion": "The trunk turns, arms bear on the edge and leg strokes bring the hips toward the surface. A broken edge redirects the hands to loose pieces.",
-    "check": "The torso slides only while supported. Clear the pieces before showing slow movement toward the bank in the broken case.",
-    "scene": "iceLip"
-  },
-  "fell-through-ice/8": {
-    "content": "ef52524fc767087d",
-    "view": "Low view across the sheet and overhead view of the way back to the shore.",
-    "start": "The body already lies on the ice outside the opening, with the shore on the opposite side.",
-    "motion": "Shoulders and pelvis roll together about the long axis. Broad support transfers from the front to the side and back as the person moves away.",
-    "check": "Keep the support on the sheet and the distance from the hole increasing. The footprint shows no ice load rating.",
-    "scene": "iceRoll"
-  },
-  "fell-through-ice/9": {
-    "content": "ef52524fc767087d",
-    "view": "Section along the spine with an inset of the spread limbs.",
-    "start": "The exit is unavailable. The figure is in open water within the broken ice.",
-    "motion": "The trunk reclines. The hips rise and the hands and feet sweep gently as the arms and legs extend.",
-    "check": "The nose and mouth stay clear in this example. No arm pushes on a missing ice edge.",
-    "scene": "iceScull"
   },
   "kidnapped/10": {
     "content": "9090474657792187",
@@ -576,7 +528,7 @@
     "scene": "visibleHands"
   },
   "nosebleed/1": {
-    "content": "6fa3dc28782a58dd",
+    "content": "b65a90f3e8a8dcd0",
     "view": "Side view with a second oblique view of the mouth and feet.",
     "start": "Both soles rest flat and the pelvis stays centred on the chair. The forearms rest on the thighs.",
     "motion": "Flex at the hips, incline the head forward and part the lips. Keep the forearms supported as the elbows change angle.",
@@ -584,11 +536,11 @@
     "scene": "forwardSeat"
   },
   "person-in-water/2": {
-    "content": "3e1e6496cba82c71",
+    "content": "bd228a61293c412e",
     "view": "Low side view with the waterline, face and shore visible.",
     "start": "The person hears the caller while supported by the water.",
-    "motion": "The trunk rolls onto the back as the limbs spread. Only the standing case transfers weight to the bottom.",
-    "check": "Check that the face stays above the water in the float and the swimming option points toward the caller.",
+    "motion": "The person leans back and spreads both arms and legs. Compare the float with small movements of the hands and feet.",
+    "check": "The mouth stays above the water in both cases. Neither pose assumes a firm bottom.",
     "scene": "bankVoice"
   },
   "radiation-emergency/2": {
@@ -608,7 +560,7 @@
     "scene": "dustyCoat"
   },
   "rip-current/2": {
-    "content": "4e9ceaeb0d18ccc1",
+    "content": "5bb2de7517eac0ee",
     "view": "Profile section through feet, water and sloping seabed.",
     "start": "The feet can reach the bottom and the water supports part of the body.",
     "motion": "Feet take load, knees and hips extend, then short alternating steps move toward land.",
@@ -616,7 +568,7 @@
     "scene": "ripFooting"
   },
   "rip-current/4": {
-    "content": "4e9ceaeb0d18ccc1",
+    "content": "5bb2de7517eac0ee",
     "view": "Waterline view from the beach with a second view of the ears.",
     "start": "The back and limbs rest in the water without foot support.",
     "motion": "The head settles back with the arms and legs stretched out, the face turns toward shore and one arm rises to signal. The chest remains supported by the water.",
@@ -624,7 +576,7 @@
     "scene": "ripSignal"
   },
   "river-crossing/6": {
-    "content": "9dcd8ccae54c2c0c",
+    "content": "5ff3533e26c313a7",
     "view": "Oblique view from upstream showing both hands, both feet and the pole tip.",
     "start": "Feet support the body before the two hands advance the pole.",
     "motion": "The tip seats in the bed. The trunk leans onto the shaft through both hands. The feet regain firm support before the pole moves again.",
@@ -632,7 +584,7 @@
     "scene": "riverPole"
   },
   "river-crossing/7": {
-    "content": "9dcd8ccae54c2c0c",
+    "content": "5ff3533e26c313a7",
     "view": "High view of the diagonal with a low view across the riverbed.",
     "start": "Feet are wide apart and the side of the body faces the current.",
     "motion": "Weight shifts to the planted foot while the other advances just above the bed. The next transfer keeps the stance wide.",
@@ -640,7 +592,7 @@
     "scene": "riverShuffle"
   },
   "river-crossing/8": {
-    "content": "9dcd8ccae54c2c0c",
+    "content": "5ff3533e26c313a7",
     "view": "Raised view of flow and bank with a side detail of waist and shoulders.",
     "start": "Water supports the person against the pack. Both feet lead with the current.",
     "motion": "Arm and leg movements direct the drift toward the bank. If caught, the belt opens before the arms lift and the shoulders slide free.",
@@ -648,15 +600,15 @@
     "scene": "riverDrift"
   },
   "snake-bite/3": {
-    "content": "8f7be76c5c556b80",
+    "content": "00c1b0d5024b6564",
     "view": "Oblique whole-body view with the affected limb visible.",
-    "start": "Show the UK example only. The person can safely lie on their side. Keep the bitten limb supported.",
-    "motion": "Switch to a separate supported side pose only when feasible. Do not animate a compulsory roll.",
-    "check": "Check shoulder, pelvis and limb supports. The affected segment does not move repeatedly.",
+    "start": "The person lies still. Keep the bitten limb supported.",
+    "motion": "The helper stays near and watches response and breathing. There is no second pose.",
+    "check": "Check shoulder, pelvis and limb supports. Neither the person nor the affected limb changes position.",
     "scene": "snakeSupport"
   },
   "tick-bite/7": {
-    "content": "74a3711095aa0a1d",
+    "content": "18ce779e40653006",
     "view": "Front and rear silhouette views beside a separate garment layer.",
     "start": "Clothing and skin outlines start aligned. The child and pet have separate scales.",
     "motion": "Lift the garment layer in the diagram and move the focus across the surfaces. Show child and pet examples separately.",
@@ -664,7 +616,7 @@
     "scene": "tickInspection"
   },
   "tsunami/2": {
-    "content": "f6f0e040a51fddb5",
+    "content": "1e1b8ac1540937a7",
     "view": "Side view of the head, neck, floor and available hold.",
     "start": "The person is upright as shaking begins.",
     "motion": "Knees and hands reach the ground. The arms shield the head and neck while the person holds on. The legs take weight again once shaking ends.",
@@ -678,5 +630,61 @@
     "motion": "Only the voice cue changes. Both feet and the surrounding people remain where they are.",
     "check": "The voice cue causes no step, turn of the feet or approach by a bystander.",
     "scene": "fieldVoice"
+  },
+  "ice-self-rescue/1": {
+    "content": "a9512f0398f92515",
+    "view": "Profile across the collar with a small cutaway of the coat.",
+    "start": "The person has fallen in. The coat stays closed around the torso.",
+    "motion": "Chest motion slows before the help signal. Air pockets remain inside the sleeves and coat as water supports the body.",
+    "check": "The diagram cannot predict breathing time or make clothing a substitute for flotation.",
+    "scene": "iceCollar"
+  },
+  "ice-self-rescue/2": {
+    "content": "a9512f0398f92515",
+    "view": "Top view of tracks and a section at the lip of the hole.",
+    "start": "Shoulders are above water beside a previous path. Both feet remain in water.",
+    "motion": "The trunk turns, arms bear on the edge and leg strokes bring the hips toward the surface. A broken edge redirects the hands to loose pieces.",
+    "check": "The torso slides only while supported. Clear the pieces before showing slow movement toward the bank in the broken case.",
+    "scene": "iceLip"
+  },
+  "ice-self-rescue/3": {
+    "content": "a9512f0398f92515",
+    "view": "Low view across the sheet and overhead view of the way back to the shore.",
+    "start": "The body already lies on the ice outside the opening, with the shore on the opposite side.",
+    "motion": "Shoulders and pelvis roll together about the long axis. Broad support transfers from the front to the side and back as the person moves away.",
+    "check": "Keep the support on the sheet and the distance from the hole increasing. The footprint shows no ice load rating.",
+    "scene": "iceRoll"
+  },
+  "ice-self-rescue/4": {
+    "content": "a9512f0398f92515",
+    "view": "Section along the spine with an inset of the spread limbs.",
+    "start": "The exit is unavailable. The figure is in open water within the broken ice.",
+    "motion": "The trunk reclines. The hips rise and the hands and feet sweep gently as the arms and legs extend.",
+    "check": "The nose and mouth stay clear in this example. No arm pushes on a missing ice edge.",
+    "scene": "iceScull"
+  },
+  "self-rescue-water/1": {
+    "content": "79ca8f0e7f045fa7",
+    "view": "Oblique view at shoulder height with open water around the hands.",
+    "start": "The person is partly upright in open water. There is no floor for the feet.",
+    "motion": "The head tilts back, the mouth stays clear and the arms open while the person floats.",
+    "check": "Follow the ears down to the water and compare their height with the mouth and nose.",
+    "scene": "floatFirst"
+  },
+  "spot-drowning/1": {
+    "content": "0853e92b66b0d190",
+    "view": "Side section at the level of the mouth and hands.",
+    "start": "The figure is nearly vertical and makes no forward progress.",
+    "motion": "The mouth barely clears the water while the hands press down instead of waving.",
+    "check": "Check the waterline and both palms. This example cannot exclude other signs of distress.",
+    "scene": "lowHead"
+  },
+  "capsized-boat/2": {
+    "content": "b225f572578ee6f4",
+    "view": "View along the side of an inverted floating hull, with the rail in profile.",
+    "start": "The boat remains afloat with a reachable handhold.",
+    "motion": "The hull and the person rise together as both hands keep hold of the rail.",
+    "check": "Inspect both grips through the wave cycle. Read the condition for leaving an unsafe boat.",
+    "scene": "invertedHull"
   }
 }

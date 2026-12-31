@@ -28,6 +28,11 @@ struct RestoreSection: View {
             LabeledContent(app.text("Medicine cabinet"), value: String(plan.medicines.count))
             LabeledContent(app.text("Inventory"), value: String(plan.inventory.batches.count))
             LabeledContent(app.text("Documents", table: "Documents"), value: String(plan.documents?.count ?? 0))
+            LabeledContent(app.text("Rooms and belongings", table: "Belongings"), value: String((plan.belongings?.rooms.count ?? 0) + (plan.belongings?.things.count ?? 0)))
+            if session.household?.belongings?.isEmpty == false {
+                Label(app.text("The record of belongings on this iPhone and its photos are deleted too.", table: "Belongings"), systemImage: "exclamationmark.triangle")
+                    .accessibilityIdentifier("restore.belongings")
+            }
             Button(app.text("Replace plan"), role: .destructive) { confirming = true }.accessibilityIdentifier("restore.replace")
                 .confirmationDialog(app.text("Replace plan"), isPresented: $confirming, titleVisibility: .visible) {
                     Button(app.text("Replace plan"), role: .destructive) {

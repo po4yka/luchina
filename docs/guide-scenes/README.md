@@ -1,12 +1,12 @@
 # Safety examples
 
-The [register](../ROADMAP.md#phase-4-guide-coverage) covers the 45 additional guides. The tables below describe the designs. On 30 December 2026, the gallery can show all 267 studies on 266 steps. See the [current viewer checks](revisions.json) for the restored models. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
+The [register](../ROADMAP.md#phase-4-guide-coverage) covers the additional guides. The tables below describe the designs. See the [current viewer checks](revisions.json) for the revised models. The gallery hides a study if its source changes. Check the current step and scope before each comparison. See also the [56 checks across all groups](step-comparisons.md). Run `python3 scripts/verify-guide-scenes.py rip-current` from the repository root to see the source text, proposed action, viewer test and model name. Substitute any ID below. Step numbers start at 1.
 
 Open **Now → Tools → 3D examples → Safety examples**. This group has 15 studies. Check the part of the step in the table. Always read the full guide before review. A model can omit a condition or a second part of a step. The gallery is available in each build. The sources below support design review only.
 
 ## At home and at camp
 
-The 11 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monoxide`, `mercury-spill`, `radiation-emergency`, `strong-wind`, `wildfire-near-home`, `wood-stove`, `road-crash` and `unexploded-device`.
+The 10 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monoxide`, `mercury-spill`, `radiation-emergency`, `strong-wind`, `wood-stove`, `road-crash` and `unexploded-device`.
 
 | Step | What to inspect in the [models](../../Luchina/Features/Visualizations/CampHazardStudies.swift) | Reference |
 | --- | --- | --- |
@@ -17,9 +17,9 @@ The 11 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. This group shows 81 studies from the 11 guides below and five more about water and sanitation. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. In `crashWarningLights`, the switch is in the driver's own stopped car and within safe reach. Compare the front and rear views. Check that the cap returns and the left and right lights flash together. Other drivers might not stop. Read the full step about calling from safety. See [The Highway Code, Annex 7, section 1](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road). The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. The group has 103 entries, including five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. The four earlier studies above stay in **Safety examples**. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. In `crashWarningLights`, the switch is in the driver's own stopped car and within safe reach. Compare the front and rear views. Check that the cap returns and the left and right lights flash together. Other drivers might not stop. Read the full step about calling from safety. See [The Highway Code, Annex 7, section 1](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road).
 
-Use the same camera position and time when you change a condition. The 36 switches compare states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
+Use the same camera position and time when you change a condition. The comparison switches show states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. Use the references below to check what each study shows and what it omits.
 
 | Guide and new steps | What to inspect | Source for review |
 | --- | --- | --- |
@@ -28,31 +28,55 @@ Use the same camera position and time when you change a condition. The 36 switch
 | campfire-out 1, 2, 4–7 | Check below the surface. Follow the blade along the wood. Check the gap below the hand. When the fire spreads, the people move away before the call symbol. A fixed number of passes cannot establish that the ash is cold. | [Smokey Bear](https://smokeybear.com/campfire-safety) |
 | [camping-carbon-monoxide](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) 1, 3–8 | Locate both people after exit and the driver. Follow the flap, grill, cylinder valve and alarm button. An open flap cannot make indoor use safe. | [NHS](https://www.nhs.uk/conditions/carbon-monoxide-poisoning/), [Cheshire Fire](https://www.cheshirefire.gov.uk/your-safety/outdoor-safety/camping-safety/) |
 | wood-stove 1–8 | Compare the alarm with symptoms alone: both lead outside and to the call. Separate the exit from stove maintenance. Check the flue, the fire that burns down, detector, gap from the stove wall, fuel, door hinge and metal lid. | [EPA installation](https://www.epa.gov/burnwise/wood-burning-installation-and-maintenance), [EPA operation](https://www.epa.gov/burnwise/best-wood-burning-practices) |
-| [wildfire-near-home 1, 2, 6–11](#wildfire-near-your-home) | Compare immediate departure with a blocked exit. Switch the order to leave. Check that a return notice does not remove heat below debris. | [Ready.gov](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
+| [Fire and smoke](#fire-and-smoke) | Compare immediate departure with a blocked exit. Switch the order to leave. Check that a return notice does not remove heat below debris. | [Ready.gov](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
 | [mercury-spill](../../Luchina/Features/Visualizations/HouseholdStudies.swift) 1–3, 5–8 | Trace the exit around the beads. Check the paper folds, tape contact, carpet patch, second bag and open window. | [EPA](https://www.epa.gov/mercury/what-do-if-mercury-thermometer-breaks) |
 | radiation-emergency 1, 2, 5–9 | Follow the indoor route, coat, wash and wipe. Compare a clock with an official notice. Departure and return require separate checks. | [CDC shelter](https://www.cdc.gov/radiation-emergencies/response/get-inside.html), [CDC washing](https://www.cdc.gov/radiation-emergencies/prevention/self-decontaminate.html) |
 | strong-wind 1–5, 7, 8 | Change the flood condition. Compare the shelter, vehicle and road views. Locate the stopping point before a fallen wire and the gap from wet equipment. | [NWS during wind](https://www.weather.gov/safety/wind-during), [NWS after wind](https://www.weather.gov/safety/wind-after) |
 | [road-crash](../../Luchina/Features/Visualizations/RoadsideStudies.swift) 1–6 | Check the approaching traffic, report and helmet. Inspect [both people](../../Luchina/Features/Visualizations/SupportPairStudies.swift) and the [gap between pads](../../Luchina/Features/Visualizations/WoundHandStudies.swift). | [Highway Code](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road) |
 | unexploded-device 1–4, 6–8 | Keep both feet still during a warning. Compare a confirmed path with uncertain ground. A sight line gives no route. Check the car against the sign and road edge. | [UNMAS](https://unmas.org/sites/default/files/handbook_english.pdf#page=81), [3Rs](https://www.denix.osd.mil/uxo/) |
 
-### Wildfire near your home
+### Fire and smoke
 
-On 2026-12-28, we checked eight of the 11 [source steps](../../Luchina/Resources/Guides/wildfire-near-home.json) against the [models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift). Steps 3–5 have no model. They cover shelter while the fire passes, shelter in a car and shelter in the open. Open **Home, camp and roadside → Wildfire near home**. Use the controls below the model to compare the same instant. These checks cover design only.
+The 18 fire guides have 91 steps. The release gallery shows 24 models for 21 steps in 13 of these guides. The other 70 steps keep the text first. Open **Show in 3D** on a matching guide step. The player starts paused. Changing the step or model stops playback. The two regional steps for Georgia in `wildfire-near-home` show the local instructions without the base models. Three detail views share the first step of the complete clothing fire sequence. Two more models refer to cooking without power. To compare the full instruction, run `python3 scripts/verify-guide-scenes.py clothes-on-fire` or use another guide ID from the table. The source record of each [guide](../../Luchina/Resources/Guides) lists the references for each step.
 
-| Step | What to check | US source |
-| --- | --- | --- |
-| 1 | Move the bag out of reach. The people and pet start together at the same time in both views. | [Ready.gov, evacuation](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 2 | Match the house that the caller describes to the windows that light up. The caller stays in the closed building. The phone cannot send a location or confirm a rescue. | [Ready.gov, blocked exit](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 6 | Switch the order to leave. In plan view, the smoke stays by the window and clear of the exit. Only the text gives the respirator rating. | [EPA, indoor air and evacuation](https://www.epa.gov/emergencies-iaq/create-clean-room-protect-indoor-air-quality-during-wildfire) |
-| 7 | Withdraw the opening notice. The check marks disappear. The plug still meets the port before the battery fills. | [Ready.gov, alerts](https://www.ready.gov/wildfires) |
-| 8 | Count 10 intervals of one metre from the wall. The reel feeds the hose around the cleared area to all four corners of this example lot. | [Ready.gov, preparation](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 9 | The two routes pass on different sides of the trees. The family, bag and pet meet at the same destination. | [Ready.gov, routes and pets](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 10 | Lift the barrier. After the smoke clears, heat remains visible below the ground. | [Ready.gov, return](https://www.ready.gov/sites/default/files/2024-08/ready-gov_wildfire_info-sheet.pdf#page=2) |
-| 11 | Check sleeves, trousers, gloves, soles and respirator before the first drop lands. Dust decreases but does not disappear. | [CDC/NIOSH, cleanup hazards](https://www.cdc.gov/niosh/outdoor-workers/about/wildfire-cleanup-hazards.html) |
+Open **Home, camp and roadside → Fire and smoke** for the [new models](../../Luchina/Features/Visualizations/FireStudies.swift) and [continuous movement](../../Luchina/Features/Visualizations/GroundBodyStudies.swift). The eight [wildfire models](../../Luchina/Features/Visualizations/HeatSourceStudies.swift) stay under **Wildfire near home**. The gallery uses the base text of the source step in the selected language. Check regional instructions in the guide. For close views of individual movements, see [Human movement studies](people/README.md).
+
+| Guide and step | What to check |
+| --- | --- |
+| `home-fire/2–3` | In **Hands and objects**, check the back of the hand on the door, then on the handle. Smoke around the closed door keeps the latch still. Smoke behind the door reverses the opening. In **Body movements**, inspect the face below the smoke layer. The model cannot identify a safe route. |
+| `trapped-by-fire/2–3` | The door shuts before the towel covers the gap. Look at the window from outside. The light moves behind the glass. There is no climb or jump. |
+| `clothes-on-fire/1, 3` | Follow the last stride, descent and both turns in one playback. Pause on each side and check both hands. Cooling appears in a separate study after the flames go out. |
+| `battery-warning/3` | Compare the gap under the screen with the [power outage model](#power-outage). No hand presses the cell. |
+| `cooking-fire/1`, `oven-fire/1`, `battery-fire/1` | Follow the person through the opening. The crossed-out drop stays away from the pan. The oven stays shut. The battery stays in place. |
+| `vehicle-fire/2` | Start after the occupants get out. The model does not show the exit with a fallen power line in step 1. Both move away from traffic and the stationary car. Read the distance in the guide. The diagram has no scale. |
+| `wildfire-near-home/1–2` | Compare departure with and without the bag. Remove the shelter opening notice and check that the marks disappear. The example cannot confirm a real opening. Check both Georgian regional instructions separately. The models cover only the base steps. |
+| `wildfire-trapped/2` | Match the house on the phone to the windows that light up. Neither the phone nor the lights confirm rescue. |
+| `wildfire-smoke/2–4` | Compare the room with the purifier and the order to leave. The exit stays clear. Trace the pain marker in **Body movements**. Inspect the closed outside intake and the indoor air path in **Fire and smoke**. |
+| `wildfire-preparation/1–2` | Check two routes to one destination with the pet. Count ten intervals from the house wall. Check the inner strip, the plants farther out and the reach of the hose. The distances are a Canadian example. |
+| `after-fire/1, 3` | Lift the barrier. Heat remains below ground. In the separate cleanup study, check the equipment before the damp cloth wipes the thin layer of cold ash. The example cannot establish safe entry or identify hazardous debris. |
+| `cook-without-power/5, 7` | Check the child’s position at the stove and the opening of the can before heating. The pan fire response is in `cooking-fire/1`. |
+
+The wildfire guide split moved six models to new guides. Run `python3 scripts/verify-guide-scenes.py --compare origin/main` to check that each model remains available. The report checks both guide IDs, both step numbers and the same model ID for each transfer.
+
+After a text change, compare the motion, description and conditions with the revised step in every language. Update the version and content code in the design, the movement storyboard if present and [StudySources.json](../../Luchina/Resources/StudySources.json) only after that comparison. Run `python3 -B -m unittest discover -s scripts/tests -p test_guide_scenes.py`. The fire tests reject a stale source, a missing design, duplicate use of a model and a detail assigned to a different step.
+
+## Outdoor survival studies
+
+Open **Guides → Outdoor survival**. Select a topic, then a guide. On a step with a matching example, open the 3D view. It starts paused. Rotate the scene. Close the view to return to the same step. You can also use **Now → Tools → 3D examples**. Compare the poses at the start, middle and end with the scope and the whole step. A withdrawn guide or a new edition cannot use a study of another edition.
+
+Each of the 24 outdoor scenarios has a dedicated study. [The register](studies.json) and [the test](../../LuchinaTests/BackcountryStudyTests.swift) specify the steps.
+
+| Models | What to check |
+| --- | --- |
+| [Trail navigation](../../Luchina/Features/Visualizations/TrailNavigationStudies.swift) | Distinguish last sighting, planned destination and present location. Compare phone reception with no connection. Distinguish the orienting mark from the magnetic needle. The example uses a fictional magnetic correction. |
+| [Snow, rivers and rockfall](../../Luchina/Features/Visualizations/BackcountryStudies.swift) | Compare the direction of the slide with the escape attempt. Check that both witnesses stay on the bank and that the feet of the person in the current point downstream. A group stays clear of an unsafe approach. |
+| [Camp and wildlife](../../Luchina/Features/Visualizations/WildCampStudies.swift) and [handwashing](../../Luchina/Features/Visualizations/WashHandStudies.swift) | Look under the rain cover. Compare shade, the pack and the ground. Follow the open animal corridor and the stop before contact. Separate the water supply from untreated water. Check that food stays covered during washing. |
+
+The models do not establish distances, time limits or slope angles. Read the current values in the step. Check safety before waiting for rescue. For `iceWait` and `bankWait`, the helper stays out of the water. For `signalDraft`, `signalCadence` and `signalPosition`, the example cannot confirm delivery or apply a local signal worldwide. Compare the harbour and offshore cases in `coastVessel`. Check `snowSearchTeam` for the separate roles of the caller and the searcher. In `slideDeparture`, distinguish a safe route before impact from a building already in the flow.
 
 ## Snow and water
 
-The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distress-signals`, `emergency-shelter`, `fell-through-ice`, `landslide`, `lightning`, `lost-outdoors`, `person-in-water`, `rip-current`, `river-crossing` and `tsunami`.
+The four examples below stay in the safety gallery. The next section lists the other outdoor examples and explains how to check them.
 
 | Step | What to inspect in the [models](../../Luchina/Features/Visualizations/OutdoorHazardStudies.swift) | Reference |
 | --- | --- | --- |
@@ -63,9 +87,9 @@ The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distr
 
 ## Snow, water and natural hazards
 
-Open **Now → Tools → 3D examples → Snow, water and natural hazards**. The 13 guides have 100 steps. This group has 88 studies, including 52 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
+Open **Now → Tools → 3D examples → Snow, water and natural hazards**. The group has 123 studies, including 54 comparisons. In `fell-through-ice/2`, the helper calls from land. Compare the exit over the edge with floating on the back if the exit fails. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
 
-Read the scope and full step below the player. Pause at a contact and turn the model. Switch conditions without changing the time or the camera. With Reduce Motion, compare the start, middle and end positions. The models show selected conditions only. Water levels, flow speed, slope, travel time and distances have no measurement scale. The references below are for review. No study has approval for public use.
+Read the scope and full step below the player. Pause at a contact and turn the model. Switch conditions without changing the time or the camera. With Reduce Motion, compare the start, middle and end positions. The models show selected conditions only. Water levels, flow speed, slope, travel time and distances have no measurement scale. Check the source and conditions in the full guide before you use a model.
 
 | Guide and new steps | What to inspect | Reference for review |
 | --- | --- | --- |
@@ -74,16 +98,37 @@ Read the scope and full step below the player. Pause at a contact and turn the m
 | landslide 1–5, 7, 8 | Compare the direction of the debris with the route up the bank. Check the bridge approach, the changes in the stream and the location of the witness. | [USGS](https://www.usgs.gov/programs/landslide-hazards/what-are-signs-landslide-development-what-do-i-do-if-a-landslide-occurs) |
 | lightning 1, 3–6 | Check the available shelter, the high ground, the people near water and metal, the anchor on the open boat and the connections inside a building. | [National Weather Service, outdoors](https://www.weather.gov/safety/lightning-outdoors) and [indoors](https://www.weather.gov/safety/lightning-indoors) |
 | altitude-sickness 2–6 | Compare the vertical interval with the route. Keep the arrival clock separate from the altitude of the next sleep location. The example cannot assess symptoms. | [NHS](https://www.nhs.uk/conditions/altitude-sickness/) |
-| [cold-water](../../Luchina/Features/Visualizations/IceRescueStudies.swift) 1–7 | Check the initial breath, head position, buoyancy, the reach to shore, the life jackets and the supported posture in the water. Compare the two water levels with the same far bank. | [National Weather Service](https://www.weather.gov/safety/coldwater) |
-| fell-through-ice 1–10 | Check the helper’s position and the release of the pole under load. Inspect the forearms at the edge, kick, contact of the trunk and roll. Compare a failed exit. | [Cheshire Fire and Rescue Service](https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/), [Minnesota DNR](https://files.dnr.state.mn.us/education_safety/safety/ice/dangerthinice.pdf) |
-| [person-in-water](../../Luchina/Features/Visualizations/IceRescueRig.swift) 1–5, 7 | Follow the sight line from shore, the free end of the rope, the grip before tension, the approach of another helper and the dry cover. A wait before the lift is only for a person who responds when help is near. | [Cheshire Fire and Rescue Service](https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/) |
+| [cold-water](../../Luchina/Features/Visualizations/IceRescueStudies.swift) 1–7 | Check the initial breath, head position, buoyancy, the reach to shore, the life jackets and the supported posture in the water. Check that the head tilts back during the initial gasp. Compare a reachable exit with one that is out of reach. | [National Weather Service](https://www.weather.gov/safety/coldwater) |
+| fell-through-ice 1–6, ice-self-rescue 1–4 | In the shore view, check that both feet of the caller stay on land when the ice breaks. In the self-rescue view, inspect the forearms, kick, trunk contact and roll. Check flotation if the exit fails. | [Cheshire Fire and Rescue Service](https://www.cheshirefire.gov.uk/your-safety/water-safety/ice-safety/), [Minnesota DNR](https://files.dnr.state.mn.us/education_safety/safety/ice/dangerthinice.pdf) |
+| [person-in-water](../../Luchina/Features/Visualizations/IceRescueRig.swift) 1–5, after-drowning 2 | Follow the sight line, free end of the rope and grip before tension. The float supports the shoulders while the face stays clear. The dry cover applies to a person who responds and breathes normally. | [Cheshire Fire and Rescue Service](https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/) |
 | [river-crossing](../../Luchina/Features/Visualizations/CurrentStudies.swift) 1, 3–9 | Check the downstream obstruction, pack straps, practice on land and low foot travel. Locate the pole, hands and feet at each change of support. Compare drift with a step on the bed. | [New Zealand Department of Conservation](https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/river-crossing-safety/), [Mountain Safety Council](https://www.mountainsafety.org.nz/learn/skills/river-safety) |
 | [rip-current](../../Luchina/Features/Visualizations/RiverRig.swift) 1, 2, 4–6 | Compare the offshore flow with the breakers. Look for contact with the bottom, a raised hand and the witness on land. The drawing cannot identify a safe place to swim. | [National Weather Service](https://www.weather.gov/safety/ripcurrent-surviving), [HM Coastguard](https://hmcoastguard.uk/on-the-beach) |
 | tsunami 1–6, 8 | Compare independent warnings and starting points. Check support during shaking, the inland route, the obstacle, hand contact on floating wood and hazards below water. | [National Weather Service, during](https://www.weather.gov/safety/tsunami-during) and [after](https://www.weather.gov/safety/tsunami-after) |
 | [lost-outdoors](../../Luchina/Features/Visualizations/SignalStudies.swift) 1–6, 8 | Compare the trail distance with the walker at rest. Interrupt the call after the return number. Rotate the map relative to the compass, inspect the drop and compare the reply ranges and return times. | [AdventureSmart](https://www.adventuresmart.ca/the-three-ts/), [Mountaineering Scotland](https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help) |
-| distress-signals 1–7 | Check the report order, the unsent draft and the registration condition. Compare the silent signal sets with the pause. Look at the size of one letter, the reported location and the condition for beacon use. | [Mountain Rescue England and Wales](https://www.mountain.rescue.org.uk/safety/) |
+| distress-signals 1–7 | Check the report order, the unsent draft and the registration condition. Compare the silent signal sets with the pause. Look at the length of the whole signal, the reported location and the condition for beacon use. | [Mountain Rescue England and Wales](https://www.mountain.rescue.org.uk/safety/) |
 
-Keep these eight steps as text. They cover symptom assessment (altitude-sickness/1), night warnings (landslide/6), a lightning casualty and the wait after thunder (lightning/2, 7), conservation of energy (lost-outdoors/7), the breathing check (person-in-water/6), the cards after an ice rescue (fell-through-ice/11) and alternatives to crossing (river-crossing/2). The app does not start a call, send a message, operate a beacon or use the light or speaker in these studies.
+### Water and ice safety
+
+The 34 water and ice guides have 129 steps. Open any of the 50 studies from the gallery or from the corresponding guide step. The other 79 steps keep the text first. Read the conditions for calling for help, medical care and local hazards in the guide. A model cannot determine symptoms or decide when entry is safe.
+
+The [water models](../../Luchina/Features/Visualizations/WaterSafetyStudies.swift), [flotation studies](../../Luchina/Features/Visualizations/IceRescueStudies.swift) and [river studies](../../Luchina/Features/Visualizations/CurrentStudies.swift) add these checks. Each linked step contains the source and passage for review.
+
+| Step | What to inspect |
+| --- | --- |
+| [self-rescue-water/1](../../Luchina/Resources/Guides/self-rescue-water.json) and [spot-drowning/1](../../Luchina/Resources/Guides/spot-drowning.json) | Compare the face above the water during a back float with the low mouth and downward hand movements of a person in trouble. These are two examples only. |
+| [submerged-person/2](../../Luchina/Resources/Guides/submerged-person.json) and [man-overboard/1](../../Luchina/Resources/Guides/man-overboard.json) | Distinguish the fixed line to the last sighting from a witness pointing at a person who is still visible and moving. |
+| [swept-downstream/1](../../Luchina/Resources/Guides/swept-downstream.json) | Look across the bed. The feet stay high and downstream. Compare this view without a pack with the pack in river-crossing/8. |
+| [river-rescue/1](../../Luchina/Resources/Guides/river-rescue.json) | Compare the [two witnesses](../../Luchina/Features/Visualizations/BackcountryStudies.swift). One calls while the other follows the swimmer with their eyes. Both stay on the bank. |
+| [capsized-boat/2](../../Luchina/Resources/Guides/capsized-boat.json) and [life-jacket/2](../../Luchina/Resources/Guides/life-jacket.json) | Check the hands against the rail as the hull rises. On land, check that the jacket stays below the chin when the helper lifts it. |
+| [sinking-car/1](../../Luchina/Resources/Guides/sinking-car.json) | Pause at the belt buckle. Trace the side glass into the door. The example shows a working window. Read the full first step for the order of exit and help for children. |
+| [ice-safety/1](../../Luchina/Resources/Guides/ice-safety.json) and [drifting-ice/3](../../Luchina/Resources/Guides/drifting-ice.json) | Inspect the thinner section below the snow. Follow the person who signals from the centre of the moving floe. |
+| [pet-in-water/2](../../Luchina/Resources/Guides/pet-in-water.json) and [cut-off-by-tide/2](../../Luchina/Resources/Guides/cut-off-by-tide.json) | The caller stays on shore while the dog is in the water. The person on high ground stays there as the path floods. |
+
+When a guide splits, compare the model, old and new step, scope and conditions. The [coverage check](../../scripts/verify-guide-scenes.py) lists the five transfers to `ice-self-rescue` and `after-drowning` separately. A different model, changed destination step or stale source still fails the comparison.
+
+When a detailed scene takes the place of a schematic one, compare both with the same step of the guide. Then add the exact record to `STUDY_REPLACEMENTS` in the coverage check. The report lists each replacement. A scene that goes away without a record is still a loss.
+
+The app does not start a call, send a message, operate a beacon or use the light or speaker in these studies.
 
 ## Care and home safety
 
@@ -98,7 +143,7 @@ The 10 guides are `armed-attack`, `intruder-at-home`, `kidnapped`, `missing-chil
 
 ## Personal safety
 
-The 11 guides are `abuse-warning-signs`, `after-assault`, `after-sexual-assault`, `after-strangulation`, `being-followed`, `danger-at-home`, `help-someone-abused`, `intimate-image-threats`, `safer-meeting`, `spiked-drink` and `violence-at-home-now`.
+The 10 guides with studies are `abuse-warning-signs`, `after-assault`, `after-strangulation`, `being-followed`, `danger-at-home`, `help-someone-abused`, `intimate-image-threats`, `safer-meeting`, `spiked-drink` and `violence-at-home-now`.
 
 | Step | What to inspect in the [models](../../Luchina/Features/Visualizations/PersonalSafetyStudies.swift) | Reference |
 | --- | --- | --- |
@@ -108,20 +153,20 @@ The 11 guides are `abuse-warning-signs`, `after-assault`, `after-sexual-assault`
 
 ## Care, search and personal safety
 
-Open **Now → Tools → 3D examples → Care, search and personal safety**. This group adds 55 studies for care, search and protection and 28 for personal safety. The two tables above list the seven earlier examples. The 21 guides have 166 steps. They now have 90 models and 76 text steps. All 91 text steps in the 45 guides stay outside the scene list.
+Open **Now → Tools → 3D examples → Care, search and personal safety**. This group adds 55 studies for care, search and protection and 28 for personal safety. The two tables above list the seven earlier examples. Together these 90 studies refer to 20 guides. A separate guide, `after-sexual-assault`, uses text for all steps.
 
 A model can show one part of a step. Read the scope and the full source below it. Compare the 52 pairs at the same playback position. For the other 31, rotate the model and inspect the same contact or path from another angle. The start, middle and end positions remain available with Reduce Motion. The markings show sequence or attention. They do not give a duration, a distance, a dose or a prediction. A source change or withdrawal disables a study until review.
 
 For a list with discreet examples, check **Quick close** on the list and in the example. Both must return to the locked start screen. Check the same return when the app goes to the background. Keep the specialist review notice visible above the player.
 
-The references below support the design checks of 2026-12-28. They do not approve a scene. Use the sources and conditions for the selected region in each guide. A service, address, contact or signal in a model is fictional. No study uses the microphone, opens private content, records a location, sends a message or calls for help.
+The references below support the design checks of 2026-12-28. Use the sources and conditions for the selected region in each guide. A service, address, contact or signal in a model is fictional. No study uses the microphone, opens private content, records a location, sends a message or calls for help.
 
 | Guide and new steps | Viewer check | Reference for review |
 | --- | --- | --- |
 | [nosebleed](../../Luchina/Features/Visualizations/CareSearchStudies.swift) 2–5 | Compare the passenger position with the ambulance. Look below the bridge of the nose for opposed fingertips. Check the interval against the end of bleeding. Keep the reasons for review separate. | [NHS, UK](https://www.nhs.uk/conditions/nosebleed/) |
 | snake-bite 1–4, 7 | Compare the retreat with a stationary snake. The call option does not depend on symptoms. The ambulance leaves the hospital only after the call. Check the support under the leg and the opening in the bracelet before it rises. No observer approaches for a photo. | [NHS, UK](https://www.nhs.uk/conditions/snake-bites/) |
 | tick-bite 1, 2, 4, 6–8 | Compare two independent signs with the same emergency option. Inspect the tips, the cleaning options and the history without a known bite. Follow the inspection of clothing, skin and pets. Look at the trouser cuff inside the sock. | [NHS, UK, anaphylaxis](https://www.nhs.uk/conditions/anaphylaxis/) and [Lyme disease](https://www.nhs.uk/conditions/lyme-disease/) |
-| missing-child 1–4, 6–8 | Compare the first places to check. The call stays available during the search. Compare the two times, urgent details, room boundary, route report and separate folder. No example finds a child. | [NCMEC, US](https://www.missingkids.org/gethelpnow/isyourchildmissing) |
+| missing-child 1–4, 6–8 | Check that the police call starts immediately. A helper can check the first places during the call. Compare the two times, urgent details, room boundary, route report and separate folder. No example finds a child. | [NCMEC, US](https://www.missingkids.org/gethelpnow/isyourchildmissing) |
 | [armed-attack](../../Luchina/Features/Visualizations/RefugeStudies.swift) 1–8 | Follow the exit independently of a second person. Check the line of sight and the door. Compare listening and speaking, the report and the warning outside. The open hands stay still. Keep first aid conditional on safety. | [ProtectUK, UK](https://www.protectuk.police.uk/advice-and-guidance/response/run-hide-tell) |
 | intruder-at-home 1–5 | Check the outside call point and the separate paths. Silence does not unlock the room. The house address comes first in the call. The place of the caller can differ. Only the inspection marks move on the floor. Read in the source that the police first say when it is safe to go in. | [Nashville Police, US](https://www.nashville.gov/departments/police/safety-information/burglary-victim-information) |
 | robbery 2–6 | Check the stop instead of pursuit. In both conditions, the call starts at the safe place and not before. Medical care does not wait for police. Keep the direction separate from unknown details. Trace the card to the bank. Trace the document to its issuer and to the bank. | [Toronto Police, Canada](https://www.tps.ca/crime-prevention/street-robbery-safety/) |

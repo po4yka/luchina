@@ -9,11 +9,11 @@
       "findings": [
         {
           "text": "Step 1 | Moderate | Both languages omit checking for associated chest, pelvic and head injuries after abdominal trauma (Red Cross Abdominal Injury 86–87).",
-          "resolution": null
+          "resolution": "American Red Cross Abdominal Injury, lines 86–87. Step 1 now includes the chest, pelvis and head in the check for associated injuries."
         },
         {
           "text": "Step 2 | Moderate | Both languages omit removing clothing from around the wound before applying moist dressings (Red Cross Abdominal Injury 144–148).",
-          "resolution": null
+          "resolution": "American Red Cross Abdominal Injury, lines 144–148. Step 2 now removes surrounding clothing before applying moist dressings and repeats the warning against pressure."
         }
       ]
     },
@@ -24,8 +24,213 @@
       "date": "2026-12-29",
       "content": "f33e63a3a9472504",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c1ae8256598c4347",
+      "findings": [
+        {
+          "text": "Step 1 — High: Instructions to control severe bleeding elsewhere come after reporting symptoms and checking associated injuries. Prioritize immediate bleeding control and explain firm pressure away from the open abdominal wound. Source: RCUK L74–76, L183–187.",
+          "resolution": "Step 1 puts immediate firm pressure for severe bleeding elsewhere before reporting, with separate dispatcher guidance in both languages per RCUK."
+        },
+        {
+          "text": "Step 3 — High: Requiring helpers to turn someone whose airway is threatened by vomit may make a lone rescuer wait. Make clear that airway protection takes priority even when help is unavailable. Source: RCUK L177–178 and Red Cross Shock L133.",
+          "resolution": "Step 3 specifies a side turn for a threatened airway. Help is optional per RCUK airway priority and Red Cross Shock."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c1ae8256598c4347",
+      "findings": [
+        {
+          "text": "Step 3 | moderate | EN says only \"turn them with help\" if vomit threatens breathing and never says onto their side. RU does (\"на бок\"). An EN reader does not learn the position that protects the airway. | Source: Red Cross Shock L133 (recovery position for active vomiting); RCUK L82, L177-178 (airway has priority)",
+          "resolution": "Step 3 specifies a side turn for a threatened airway. Help is optional per RCUK airway priority and Red Cross Shock."
+        },
+        {
+          "text": "Step 1 | low | Translation changes the instruction. EN gives \"Control severe bleeding elsewhere\" and \"Follow the dispatcher\" as separate actions. RU says to stop severe bleeding \"по указаниям диспетчера\" (as the dispatcher directs), which can delay immediate pressure. Neither language says to press firmly on those other bleeding sites, although the step has just warned against pressing on the abdomen. | Source: RCUK L183-184",
+          "resolution": "Step 1 puts immediate firm pressure for severe bleeding elsewhere before reporting, with separate dispatcher guidance in both languages per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dcd1f9913cf32244",
+      "findings": [
+        {
+          "text": "Steps 1–3 | High | Both languages defer airway protection until after wound dressing. If vomit threatens the airway, protect it immediately, before dressing the wound. Source: RCUK lines 34, 76–77, 177–178 and Red Cross Shock line 133.",
+          "resolution": "Step 2 now puts essential airway protection before covering the wound per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "dcd1f9913cf32244",
+      "findings": [
+        {
+          "text": "Step 3 | medium | EN/RU mismatch: EN tells only an \"alert\" person to lie on their back, but RU says \"человеку в сознании\" (any conscious person). RU therefore puts a drowsy, not fully awake casualty on their back, and EN does not. RU should say fully awake/alert. | Source: Red Cross Chest Injury L156-157 (position of comfort if responsive, recovery position if not fully awake); Red Cross Shock L133 (decreased alertness is an airway risk); RCUK L82-83 limits side positioning in trauma but does not support laying a drowsy person on their back.",
+          "resolution": "The Russian position instruction now specifies full alertness. Reduced response remains a separate airway risk."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "123ba582b56153b7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "123ba582b56153b7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "726e5981c3283cd7",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | The first instruction applies only to an open injury, although the card also covers a hard blow without a wound. The emergency call is applicable to both suspected serious injuries. Red Cross, Abdominal injury, lines 109 and 130–143, identifies possible internal bleeding and calls for emergency help before wound care. Move the existing call sentence first.",
+          "resolution": "Step 1 now starts with the ambulance call."
+        },
+        {
+          "text": "Step 1 | harm | high | «Press severe bleeding elsewhere firmly» includes associated chest or eye injuries. No other step on this card prevents pressing on an injured eye or blocking an open chest wound. The card explicitly tells the rescuer to check the chest and head. Red Cross, Abdominal injury, line 109, describes associated injuries. RCUK, lines 164–165, requires an unobstructed chest opening. MedlinePlus, Eye emergencies, line 118, prohibits eye pressure. The risk is further eye injury or obstructed airflow. Replace the external bleeding sentence and shorten «Осмотрите грудь, таз и голову» to «Проверьте грудь, таз и голову».",
+          "resolution": "Step 1 now excludes the eye and a chest opening from pressure."
+        },
+        {
+          "text": "Step 1 | wording | low | «Сильное кровотечение в других местах прижмите» is unnatural Russian. A rescuer presses a wound or surrounding tissue. RCUK, lines 152–153, specifies pressure at the bleeding site.",
+          "resolution": "Step 1 Russian now says to press the bleeding firmly and around a fracture or object."
+        },
+        {
+          "text": "Step 2 | wording | medium | «Protect the airway» and «защитите дыхательные пути» are abstract commands. The following «if necessary» does not explain the trigger for turning. RCUK, lines 63–64 and 146, and St John Ambulance, Recovery position, lines 33–37, distinguish airway protection from routine turning after trauma. Replace the first two sentences.",
+          "resolution": "Step 2 now gives the trigger: normal breathing and vomit that may block the airway."
+        },
+        {
+          "text": "Step 3 | language | high | Russian omits the condition at the beginning of the English instruction to lie on the back and bend the knees. It gives the movement restriction only afterwards. A listener may move someone with a suspected head, neck or back injury. Red Cross, Abdominal injury, lines 147–148, requires leaving such a person in the position found unless movement is necessary. Replace the first two sentences.",
+          "resolution": "Step 3 Russian now starts with the injury limit, as the English does."
+        },
+        {
+          "text": "Step 3 | wording | medium | The turning instruction omits the normal-breathing condition stated in the previous long version. A listener can interpret gasping with vomiting as a reason to turn instead of starting CPR. RCUK, line 64, excludes agonal breathing from recovery positioning. The card already gives CPR instructions in steps 1 and 5. Replace the final sentence.",
+          "resolution": "Step 3 turns for vomit only with normal breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "726e5981c3283cd7",
+      "findings": [
+        {
+          "text": "Step 1 | first | low | Uncertain. The scope includes a hard blow without a wound. For that person the first sentence is not applicable, and the most urgent action is the ambulance call. The Red Cross abdominal page puts the 9-1-1 call before care.",
+          "resolution": "Step 1 now starts with the ambulance call."
+        },
+        {
+          "text": "Step 1 | language | low | EN 'Call an ambulance now' and 'Press severe bleeding elsewhere firmly'; RU has no 'сразу' and no 'сильно'. 'обходя перелом или предмет' is also unclear when heard.",
+          "resolution": "Step 1 Russian now has at once and firmly, and says to press around."
+        },
+        {
+          "text": "Step 2 | wording | low | RU 'Не давите и не вправляйте органы' is not correct grammar: 'давите' needs 'на', so the listener does not hear what must not be pressed. Red Cross: 'DO NOT push protruding organs back in and do not apply direct pressure'.",
+          "resolution": "Step 2 Russian grammar is fixed."
+        },
+        {
+          "text": "Step 3 | harm | medium | The step tells the person to bend the knees if painless, with no exception for a pelvis or leg injury. Step 1 says that the pelvis can also be injured, and step 3 of internal-bleeding has this exception. Movement can make a pelvic or leg fracture worse. SJA: do not move the casualty until the injured part is secured. The Red Cross abdominal page says that these injuries are 'often accompanied by injuries to the chest, pelvis or head'.",
+          "resolution": "Step 3 now limits knee bending when the pelvis or a leg may be hurt (St John, Red Cross)."
+        },
+        {
+          "text": "Step 3 | language | medium | EN starts with the condition 'If there is no head, neck or back injury'. RU starts with the action without a condition, and the limit comes only after it. A listener can start to move a person with a spine injury. Red Cross: 'If a head, neck or back injury suspected, leave in position found'.",
+          "resolution": "Step 3 Russian now starts with the condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1ce1ad464fd0ecf2",
+      "findings": [
+        {
+          "text": "Step 1 | wording | low | The Russian instruction 'Другое сильное кровотечение сильно прижмите' is unnatural and gives bleeding itself as the object to press. The listener needs to identify the wound. RCUK, Control of life-threatening bleeding, line 152, specifies pressure on the bleeding injury site. Replace the whole sentence and remove the repeated 'сильно'.",
+          "resolution": "Step 1 now names the wound as the place to press."
+        },
+        {
+          "text": "Step 2 | harm | medium | Uncertain because the sources differ on positioning after trauma. This step and step 3 direct a turn whenever vomit may block the airway, even if the airway can be kept open without moving the injured person. RCUK, Recovery position, line 64, advises against routine turning after trauma. St John Ambulance, Spinal recovery position, lines 33–37, permits turning when the airway cannot be maintained. Red Cross, Shock, line 145, gives broader advice. Unnecessary turning could aggravate a spinal injury. Replace the first sentence and use the same condition in step 3.",
+          "resolution": "Steps 2 and 3 now say to turn the person only if the airway cannot otherwise stay open."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1ce1ad464fd0ecf2",
+      "findings": [
+        {
+          "text": "Step 3 | harm | low | Uncertain. Turning onto the side is tied only to vomit. No step says what to do for a person who does not respond but breathes normally and whose airway is not staying open for another reason. Harm: a blocked airway on the back. Source: rcuk, Cervical spinal motion restriction (airway opening always has priority); chest, How do I position a person (unresponsive and breathing: recovery position).",
+          "resolution": "Steps 2 and 3 now give vomit as an example of an airway that cannot otherwise stay open."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "05f55cf34eed9de4",
+      "findings": [
+        {
+          "text": "Step 3 | language | medium | English restricts the back-with-knees-bent position to an alert person. Russian «в сознании» also includes someone who is barely awake. This matters if the person is vomiting or losing responsiveness. Red Cross shock, line 145, identifies both as airway risks. Add «ясном» and remove «это» from «если это не больно».",
+          "resolution": "The Russian text now says an alert person."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "05f55cf34eed9de4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "7f3c6794f3db29b5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "7f3c6794f3db29b5",
+      "findings": []
     }
   ],
-  "content": "f33e63a3a9472504",
+  "content": "7f3c6794f3db29b5",
   "decision": null
 }

@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "id": "ketoacidosis",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "diabetic-ketoacidosis": {
+      "title": "Diabetic ketoacidosis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/diabetic-ketoacidosis/",
+      "region": "GB",
+      "published": "2026-12-04",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    }
+  },
+  "values": {
+    "blood": {
+      "amount": 3,
+      "unit": "mmol-per-litre",
+      "source": "diabetic-ketoacidosis",
+      "quote": "over 3mmol/L"
+    },
+    "urine": {
+      "amount": 2,
+      "unit": "count",
+      "source": "diabetic-ketoacidosis",
+      "quote": "over 2+"
+    },
+    "risk": {
+      "amount": 1.6,
+      "unit": "mmol-per-litre",
+      "source": "diabetic-ketoacidosis",
+      "quote": "1.6 to 3mmol/L"
+    },
+    "min": {
+      "amount": 0.6,
+      "unit": "mmol-per-litre",
+      "source": "diabetic-ketoacidosis",
+      "quote": "0.6 to 1.5mmol/L"
+    },
+    "max": {
+      "amount": 1.5,
+      "unit": "mmol-per-litre",
+      "source": "diabetic-ketoacidosis",
+      "quote": "0.6 to 1.5mmol/L"
+    },
+    "again": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "diabetic-ketoacidosis",
+      "quote": "test again in 2 hours"
+    }
+  },
+  "title": {
+    "en": "High blood sugar and ketoacidosis",
+    "ru": "Высокий сахар и кетоацидоз"
+  },
+  "scope": {
+    "en": "This emergency can be the first sign of diabetes.",
+    "ru": "Это опасное состояние может быть первым признаком диабета."
+  },
+  "terms": {
+    "en": "diabetic ketoacidosis DKA ketones fruity breath thirst high sugar",
+    "ru": "кетоацидоз кетоны ацетон жажда высокий сахар диабет"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call an ambulance if blood ketones exceed {blood} mmol/L or urine ketones exceed {urine}+, or for symptoms of ketoacidosis with unknown ketones or no diabetes diagnosis. Signs include thirst, frequent urination, fruity breath, deep breathing, drowsiness or confusion. Do not drive.",
+        "ru": "Вызывайте скорую, если кетоны в крови выше {blood} ммоль/л или в моче выше {urine}+, а также при признаках кетоацидоза, если уровень кетонов неизвестен или диабет прежде не выявляли. Возможны жажда, частое мочеиспускание, фруктовый запах изо рта, глубокое дыхание, сонливость или спутанность сознания. За руль нельзя."
+      },
+      "support": [
+        {
+          "source": "diabetic-ketoacidosis",
+          "passage": "Immediate action required"
+        }
+      ],
+      "links": [
+        {
+          "guide": "low-blood-sugar",
+          "version": 1,
+          "step": 1,
+          "label": {
+            "en": "Low blood sugar in diabetes",
+            "ru": "Низкий сахар при диабете"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With diabetes and symptoms check blood sugar and, if high, ketones if possible. Get urgent diabetes advice for blood ketones {risk}–{blood} mmol/L even if well, {min}–{max} mmol/L if unwell, or high sugar that insulin does not reduce even with normal ketones. If well with {min}–{max} mmol/L, recheck in {again} hours.",
+        "ru": "При диабете и симптомах измерьте сахар, если он высокий — по возможности кетоны. Срочно свяжитесь с лечащей командой при кетонах в крови {risk}–{blood} ммоль/л даже при хорошем самочувствии, {min}–{max} ммоль/л при плохом или если инсулин не снижает высокий сахар даже при нормальных кетонах. При хорошем самочувствии и уровне {min}–{max} ммоль/л повторите проверку через {again} часа."
+      },
+      "support": [
+        {
+          "source": "diabetic-ketoacidosis",
+          "passage": "Check your ketones and urgent advice"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow your own sick-day plan. Do not stop insulin because you cannot eat. Ask your diabetes team if unsure.",
+        "ru": "Следуйте своему плану на случай болезни. Не отменяйте инсулин из-за того, что не можете есть. При сомнениях свяжитесь с лечащим специалистом."
+      },
+      "support": [
+        {
+          "source": "diabetic-ketoacidosis",
+          "passage": "Preventing DKA"
+        }
+      ]
+    }
+  ]
+}

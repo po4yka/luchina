@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "food-supply",
-  "version": 1,
+  "version": 2,
   "urgency": "plan",
   "medical": true,
   "symbol": "basket.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "sources": {
     "uk": {
       "title": "Power cuts",
@@ -115,6 +115,33 @@
       "published": "2024-08-08",
       "checked": "2026-12-29",
       "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "checklist": {
+      "title": "Emergency Preparation Checklist for Families with Infants and Young Children",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/media/pdfs/emergency-preparation-checklist-IYCF-E-508.pdf",
+      "region": "US",
+      "checked": "2026-12-29",
+      "published": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cup": {
+      "title": "Cup Feeding Infants During Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/cup-feeding.html",
+      "region": "US",
+      "published": "2024-10-10",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "kit": {
+      "title": "Home Preparedness Build a Kit",
+      "publisher": "National Institutes of Health",
+      "url": "https://ors.od.nih.gov/ser/dem/home-preparedness/Pages/build-a-kit.aspx",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -235,13 +262,21 @@
     },
     {
       "text": {
-        "en": "Continue breastfeeding. If formula is needed, prefer single-use ready-to-feed liquid formula. Check the date and packaging. Do not dilute it. Use clean feeding equipment. For powder or concentrate follow the preparation instructions exactly and plan safe water.",
-        "ru": "Продолжайте кормить грудью. Если нужна смесь, предпочтительна готовая жидкая смесь в разовой упаковке. Проверьте срок и упаковку. Не разбавляйте. Используйте чистые принадлежности для кормления. Для порошка или концентрата предусмотрите безопасную воду и точно соблюдайте инструкцию по приготовлению."
+        "en": "Continue breastfeeding. If formula is needed, prefer single-use ready-to-feed liquid formula. Check the date and packaging. Do not dilute it. Use clean feeding equipment. Powder is not sterile. In an emergency use it only if ready-to-feed formula is unavailable. For powder or concentrate follow the preparation instructions exactly and plan safe water. Pack clean disposable feeding cups in case you cannot wash bottles safely.",
+        "ru": "Продолжайте кормить грудью. Если нужна смесь, предпочтительна готовая жидкая смесь в разовой упаковке. Проверьте срок и упаковку. Не разбавляйте. Используйте чистые принадлежности для кормления. Порошок нестерилен. В экстренной ситуации используйте его только при отсутствии готовой смеси. Для порошка или концентрата предусмотрите безопасную воду и точно соблюдайте инструкцию по приготовлению. Запасите чистые одноразовые стаканчики для кормления на случай, если нельзя безопасно вымыть бутылочки."
       },
       "support": [
         {
           "source": "baby",
           "passage": "Special considerations for emergencies, breastfeeding and formula"
+        },
+        {
+          "source": "cup",
+          "passage": "Before cup feeding"
+        },
+        {
+          "source": "checklist",
+          "passage": "For families feeding infant formula"
         }
       ],
       "links": [
@@ -250,8 +285,8 @@
     },
     {
       "text": {
-        "en": "Include pet food. Check the needs of each person when you replace supplies.",
-        "ru": "Добавьте корм для животных. При пополнении запаса сверяйтесь с потребностями каждого члена семьи."
+        "en": "Include pet food and water. Review household needs each year and replace expired supplies. Every month, check that you have enough formula for your baby’s current needs for several days. Replace formula before it expires.",
+        "ru": "Добавьте корм и воду для животных. Ежегодно пересматривайте потребности семьи и заменяйте просроченные запасы. Каждый месяц проверяйте, хватит ли смеси на несколько дней с учётом нынешних потребностей ребёнка. Заменяйте смесь до истечения срока годности."
       },
       "support": [
         {
@@ -261,6 +296,14 @@
         {
           "source": "nj",
           "passage": "Special needs"
+        },
+        {
+          "source": "kit",
+          "passage": "Maintaining your kit"
+        },
+        {
+          "source": "checklist",
+          "passage": "For families feeding infant formula"
         }
       ],
       "links": [
@@ -294,8 +337,8 @@
     },
     {
       "text": {
-        "en": "Never taste suspect food. Discard leaking, damaged or swollen cans and uncertain preserves.",
-        "ru": "Не пробуйте сомнительную еду. Выбросьте протекающие, повреждённые или вздутые банки и сомнительные заготовки."
+        "en": "Never taste suspect food. Discard swollen, dented, cracked, rusty, leaking or punctured cans, doubtful preserves and food with an unusual smell, colour or texture.",
+        "ru": "Не пробуйте сомнительную еду. Выбросьте вздутые, помятые, треснувшие, ржавые, протекающие или пробитые банки, сомнительные заготовки и еду с необычным запахом, цветом или консистенцией."
       },
       "support": [
         {
@@ -321,8 +364,8 @@
     },
     {
       "text": {
-        "en": "Keep the fridge and freezer shut. This rule is for the fridge. Discard perishables if they get warmer than {cold} °C or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} °C or below. Never taste to check.",
-        "ru": "Не открывайте холодильник и морозилку. Далее речь о холодильнике. Выбросьте скоропортящееся при нагреве выше {cold} °C или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не поддерживало температуру продуктов на уровне {cold} °C или ниже. Не пробуйте для проверки."
+        "en": "Keep the fridge and freezer shut. This rule is for the fridge. Discard perishables if they get warmer than {cold} °C or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} °C or below. Discard opened or prepared infant formula from the fridge at that point even with extra cooling, or sooner if the fridge exceeds {cold} °C. Never taste to check.",
+        "ru": "Не открывайте холодильник и морозилку. Далее речь о холодильнике. Выбросьте скоропортящееся при нагреве выше {cold} °C или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не поддерживало температуру продуктов на уровне {cold} °C или ниже. К этому сроку выбросьте открытую или приготовленную детскую смесь из холодильника даже при дополнительном охлаждении. Если в холодильнике выше {cold} °C, выбросьте смесь сразу. Не пробуйте для проверки."
       },
       "support": [
         {
@@ -332,14 +375,18 @@
         {
           "source": "chart",
           "passage": "Refrigerated food"
+        },
+        {
+          "source": "baby",
+          "passage": "Once the power is back on, refrigerated formula"
         }
       ],
       "links": [
         "food-after-power-cut"
       ],
       "speech": {
-        "en": "Keep the fridge and freezer shut. This rule is for the fridge. Discard perishables if they get warmer than {cold} degrees Celsius or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} degrees Celsius or below. Never taste to check.",
-        "ru": "Не открывайте холодильник и морозилку. Далее речь о холодильнике. Выбросьте скоропортящееся при нагреве выше {cold} градусов Цельсия или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не поддерживало температуру продуктов на уровне {cold} градусов Цельсия или ниже. Не пробуйте для проверки."
+        "en": "Keep the fridge and freezer shut. This rule is for the fridge. Discard perishables if they get warmer than {cold} degrees Celsius or storage is uncertain, even early on. After {fridge} hours without power discard them unless extra cooling kept them at {cold} degrees Celsius or below. Discard opened or prepared infant formula from the fridge at that point even with extra cooling, or sooner if the fridge exceeds {cold} degrees Celsius. Never taste to check.",
+        "ru": "Не открывайте холодильник и морозилку. Далее речь о холодильнике. Выбросьте скоропортящееся при нагреве выше {cold} градусов Цельсия или сомнении в хранении даже в начале отключения. Через {fridge} часа без света выбросьте его, если дополнительное охлаждение не поддерживало температуру продуктов на уровне {cold} градусов Цельсия или ниже. К этому сроку выбросьте открытую или приготовленную детскую смесь из холодильника даже при дополнительном охлаждении. Если в холодильнике выше {cold} градусов Цельсия, выбросьте смесь сразу. Не пробуйте для проверки."
       }
     }
   ]

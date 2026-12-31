@@ -75,6 +75,8 @@ final class AnswerModelHost {
         var isLowPower: @MainActor () -> Bool = { ProcessInfo.processInfo.isLowPowerModeEnabled }
         var heat: @MainActor () -> ProcessInfo.ThermalState = { ProcessInfo.processInfo.thermalState }
         var isInBackground: @MainActor () -> Bool = { UIApplication.shared.applicationState == .background }
+        /// The bytes that the app can still use before iOS stops it.
+        var freeMemory: @MainActor () -> Int = { os_proc_available_memory() }
     }
 
     private(set) var pause: Pause?
@@ -94,7 +96,7 @@ final class AnswerModelHost {
         observe(ProcessInfo.thermalStateDidChangeNotification) { $0.check() }
         observe(UIApplication.didEnterBackgroundNotification) { $0.stop(.background) }
         observe(UIApplication.didBecomeActiveNotification) { $0.check() }
-        observe(UIApplication.didReceiveMemoryWarningNotification) { $0.release() }
+        observe(UIApplication.didReceiveMemoryWarningNotification) { $0.saveMemory() }
         check()
     }
 
@@ -120,8 +122,18 @@ final class AnswerModelHost {
         release()
     }
 
+    /// iOS sends the warning also when other apps need memory. Without this limit, each warning stopped a large model before the end of its text.
+    private static let reserve = 300 << 20
+    @ObservationIgnored private var writers = 0
+    @ObservationIgnored private var mustRelease = false
+
+    private func saveMemory() {
+        if writers > 0, conditions.freeMemory() > Self.reserve { mustRelease = true } else { release() }
+    }
+
     /// Stops the work and frees the memory of the model. The library cannot stop while it opens a file, so then the memory is free only after that.
     func release() {
+        mustRelease = false
         work?.cancel()
         if let model { Self.free(model.value) }
         model = nil
@@ -140,6 +152,11 @@ final class AnswerModelHost {
         check()
         guard pause == nil else { throw AnswerModelError.paused }
         work?.cancel()
+        writers += 1
+        defer {
+            writers -= 1
+            if writers == 0, mustRelease { release() }
+        }
         let open = open
         let loaded = model.flatMap { $0.folder == package.folder ? $0.value : nil }
         if loaded == nil { release() }

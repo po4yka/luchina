@@ -108,99 +108,6 @@ extension SceneDrawing {
     mutating func chestGrip(_ t: Float) {
         airwayGrip(t, chest: true)
     }
-
-    /// The amber outline represents the area of lip contact. It does not measure airflow.
-    mutating func breathingSeal(_ t: Float) {
-        let close = phase(t, 0.03, 0.24)
-        let seal = phase(t, 0.21, 0.43) - phase(t, 0.694, 0.878)
-        let rise = phase(t, 0.44, 0.68) - phase(t, 0.711, 0.987)
-        for infant in [false, true] {
-            let baseline: Float = infant ? 0.048 : 0.796
-            let mat = V3(0, baseline - 0.026, 0)
-            box(mat, [1.452, 0.052, 0.603], .slate, radius: 0.022)
-            contact(mat - uprightAirway * 0.026, width: 1.5, depth: 0.622)
-            let head: V3
-            let frame: simd_quatf
-            if infant {
-                let baby = InfantPose(origin: [0.01, baseline + 0.155, 0],
-                                      frame: simd_quatf(angle: .pi, axis: acrossAirway))
-                clothedInfant(baby, resting: true, breath: rise * 0.035)
-                head = baby.point(-0.393, 0, 0)
-                frame = baby.upright
-                box([0.137, baseline + 0.014, 0], [0.713, 0.029, 0.357], .fabric, radius: 0.014)
-            } else {
-                let flat = simd_quatf(simd_float3x3(columns: (-frontAirway, -acrossAirway, uprightAirway)))
-                frame = flat * simd_quatf(angle: -0.224, axis: acrossAirway)
-                let rearRadius = simd_length(frame.inverse.act(uprightAirway) * V3(0.303, 0.371, 0.301) / 2)
-                let rearOffset = frame.act([0, 0.038, -0.05]).y
-                head = [-0.393, baseline + rearRadius - rearOffset, 0]
-                schoolFace(at: head, rotation: frame, closedEyes: true)
-                let thorax = V3(0.225, baseline + 0.158 + rise * 0.022, 0)
-                rod(head, thorax - acrossAirway * 0.261, radius: 0.086, .skin)
-                turned(thorax, [0.463, 0.764, 0.316 + 0.044 * rise], .jacket, .blue, rotation: flat)
-                turned(thorax - acrossAirway * 0.327, [0.249, 0.045, 0.246], .knuckle, .sky, rotation: flat)
-                for s: Float in [-1, 1] {
-                    let shoulder = thorax + V3(-0.205, -0.014, 0.205 * s)
-                    ball(shoulder, [0.18, 0.186, 0.148], .blue)
-                }
-                nosePinch(head: head, frame: frame, close: close)
-            }
-            let center = head + frame.act(infant ? [0, -0.063, 0.154] : [0, -0.094, 0.161])
-            let outline = center + frame.act([0, 0, 0.152 * (1 - seal)])
-            let length: Float = infant ? 0.057 : 0.028
-            func lip(_ index: Int) -> V3 {
-                let a = 2 * Float.pi * Float(index) / 20
-                return outline + frame.act([0.044 * sin(a), length * cos(a), 0])
-            }
-            for i in 0 ..< 20 { rod(lip(i), lip(i + 1), radius: 0.009, .amber) }
-            // A stationary scale line gives a reference for the rise and fall of the chest.
-            let mark = V3(0.13, baseline + (infant ? 0.283 : 0.315), 0.227)
-            rod(mark - acrossAirway * 0.106, mark + acrossAirway * 0.106, radius: 0.006, .gold)
-        }
-    }
-
-    /// This excerpt applies only when an airway cannot be kept open after serious injury.
-    /// The training torso and head rotate around the same long axis with two separate pairs of hands.
-    mutating func alignedRoll(_ t: Float) {
-        let angle = phase(t, 0.142, 0.948) * Float.pi / 2
-        let roll = simd_quatf(angle: -angle, axis: acrossAirway)
-        let flat = simd_quatf(simd_float3x3(columns: (-frontAirway, -acrossAirway, uprightAirway)))
-        let frame = roll * flat
-        let normal = frame.act(frontAirway)
-        let side = frame.act(acrossAirway)
-        // The radius of the elliptical jacket along the floor normal changes during the turn.
-        let clearance = simd_length(V3(AdultFigure.jacket / 2 * sin(angle), 0.2095 * cos(angle), 0))
-        let hip = V3(0.46, clearance + 0.001, -0.205 * sin(angle))
-        let head = hip - acrossAirway * 0.947
-        box([0, -0.036, -0.12], [1.739, 0.072, 1.381], .fabric, radius: 0.03)
-        contact([0, -0.073, -0.12], width: 1.89, depth: 1.5)
-        contact([hip.x - 0.417, 0, hip.z], width: 1.198, depth: 0.637)
-        recoveryTorso(hip, frame, .teal)
-        face(at: head, look: frame, tiedHair: false, closedEyes: true)
-        rod(hip - acrossAirway * 0.68, head, radius: 0.082, .skin)
-        // These three marks share a line parallel to the head, neck and back in every view.
-        let rail = hip + side * -0.372 - normal * 0.035
-        rod(rail, rail - acrossAirway * 0.947, radius: 0.009, .gold)
-        for distance: Float in [0, 0.733, 0.947] {
-            ball(rail - acrossAirway * distance, V3(repeating: 0.048), .amber)
-        }
-        for sign: Float in [-1, 1] {
-            let palm = head + side * (sign * 0.193)
-            let wrist = palm - acrossAirway * 0.049
-            let elbow = wrist - acrossAirway * 0.356 + uprightAirway * 0.119
-            airwayForearm(elbow, wrist, tint: .blue)
-            fingers(wrist: wrist, forward: acrossAirway, palm: -sign * side, side: sign, flex: 0.13)
-        }
-        for shoulder in [true, false] {
-            let reach: Float = shoulder ? 0.554 : 0.006
-            let radial: Float = shoulder ? 0.347 : 0.292
-            let anchor = hip - acrossAirway * reach - side * radial
-            let wrist = anchor + normal * 0.049
-            let elbow = wrist - side * 0.232 + normal * 0.301
-            airwayForearm(elbow, wrist, tint: .sky)
-            fingers(wrist: wrist, forward: -normal, palm: side, side: shoulder ? -1 : 1, flex: 0.32)
-        }
-    }
 }
 
 private extension SceneDrawing {
@@ -252,15 +159,6 @@ private extension SceneDrawing {
         let bend = simd_normalize(pole - axis * simd_dot(pole, axis))
         let elbow = start + axis * along + bend * sqrt(max(0, a * a - along * along))
         recoveryArmLinks(start, elbow, end, .blue)
-    }
-
-    mutating func airwayForearm(_ elbow: V3, _ wrist: V3, tint: SceneTint) {
-        let axis = simd_normalize(elbow - wrist)
-        limb(elbow, wrist, width: 0.142, overlap: 0.038, profile: .forearm, tint: .skin)
-        ball(wrist, V3(repeating: 0.085), .skin)
-        limb(elbow + axis * 0.076, elbow - axis * 0.112, width: 0.17, overlap: 0.063,
-             profile: .sleeve, tint: tint)
-        rod(elbow - axis * 0.131, elbow - axis * 0.095, radius: 0.075, .fabric)
     }
 
     /// The second hand closes over the first. Only the abdominal path has an upward component.
@@ -315,24 +213,4 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func nosePinch(head: V3, frame: simd_quatf, close: Float) {
-        let axis = frame.act(acrossAirway)
-        let nose = head + frame.act([0, -0.05, 0.173])
-        let normal = frame.act(frontAirway)
-        let up = frame.act(uprightAirway)
-        // Each digit hinges around its own fixed root on the hand at the forehead.
-        let center = nose + normal * 0.056 + up * 0.103
-        ball(center + up * 0.044, [0.159, 0.139, 0.091], .skin, rotation: frame)
-        airwayForearm(center + up * 0.315 + normal * 0.163, center + up * 0.098, tint: .blue)
-        for s: Float in [-1, 1] {
-            let root = center + axis * (0.042 * s)
-            let tip = nose + axis * (s * (0.039 + 0.064 * (1 - close)))
-            let delta = tip - root
-            let perpendicular = simd_normalize(simd_cross(delta, axis))
-            let mid = (root + tip) / 2 + perpendicular * sqrt(0.078 * 0.078 - simd_length_squared(delta) / 4)
-            limb(root, mid, width: 0.043, overlap: 0.019, profile: .knuckle, tint: .skin)
-            limb(mid, tip, width: 0.038, overlap: 0.02, profile: .knuckle, tint: .skin)
-            ball(tip, V3(repeating: 0.039), .skin)
-        }
-    }
 }

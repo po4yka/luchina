@@ -1,0 +1,478 @@
+{
+  "format": 2,
+  "id": "marine-injury",
+  "version": 2,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "anzcor": {
+      "title": "Guideline 9.4.5 – First Aid Management of Marine Envenomation",
+      "publisher": "Australian and New Zealand Committee on Resuscitation",
+      "url": "https://www.anzcor.org/assets/generated-anzcor-guideline-pdfs/guideline-9-4-5-first-aid-management-of-marine-envenomation-290.pdf#page=7",
+      "region": "AU",
+      "published": "2026-09-29",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhs": {
+      "title": "Jellyfish and other sea creature stings",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/",
+      "region": "GB",
+      "published": "2024-06-19",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "jelly": {
+      "title": "Jellyfish stings",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/bites-and-stings/jellyfish-stings",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "stings": {
+      "title": "Sea creature bites and stings",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/bites-and-stings/sea-creature-stings",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cuts": {
+      "title": "Cuts and grazes",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+      "region": "GB",
+      "published": "2026-04-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording. No reproduction of the source text."
+    },
+    "nhschild": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-30",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "brc-drowning": {
+      "title": "Drowning first aid: what to do in an emergency",
+      "publisher": "British Red Cross",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "heat": {
+      "amount": 45,
+      "unit": "celsius",
+      "source": "jelly",
+      "quote": "hot water (45ºC)"
+    },
+    "soak": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "jelly",
+      "quote": "for 20 minutes"
+    },
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "pls",
+      "quote": "CPR for 1 min"
+    },
+    "breath": {
+      "amount": 1,
+      "unit": "second",
+      "source": "pls",
+      "quote": "for about 1 s"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    }
+  },
+  "title": {
+    "en": "Emergency after a jellyfish sting or marine animal puncture",
+    "ru": "Опасный ожог медузы или укол морского животного"
+  },
+  "scope": {
+    "en": "For severe symptoms, an unknown or dangerous jellyfish, or a puncture from a sea urchin, fish or stingray. Treatment depends on the species and coast.",
+    "ru": "При тяжёлых симптомах, ожоге неизвестной или опасной медузы, уколе морского ежа, рыбы или ската. Помощь зависит от вида и побережья."
+  },
+  "terms": {
+    "en": "jellyfish sting marine animal box jellyfish tentacles bluebottle sea urchin spine stonefish stingray vinegar",
+    "ru": "медуза ужалила ожог щупальца кубомедуза морской ёж игла шип скат рыба камень уксус укол в море"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Alert a lifeguard. Get out safely. Help from land. Do not enter the water. Trapped or unresponsive? Call emergency services now.\n\nNo response? Shout for help. Open the airway and check airflow while calling, up to {check} seconds. Gasps or doubt mean abnormal breathing. Alone, unable to call and nobody coming? If a child or baby needs CPR, or anyone needs CPR after drowning, first give it for {alone} minute, then get help. Start with the initial breaths if possible. If breaths are impossible, start compressions immediately. In all other cases, get help at once. Return quickly and recheck. No response and no normal breathing? Start CPR now. For an adult without drowning, start compressions immediately. After drowning or for a child or baby, if possible, attempt a total of {breaths} initial breaths on land or in a rescue boat, counting earlier attempts there. Watch for chest rise. During CPR, if a child or baby remains unresponsive with abnormal breathing but is clearly coughing or moving, continue rescue breaths without compressions. Gasps alone do not count. Otherwise, if still unresponsive without normal breathing, start chest compressions immediately, even if breaths are impossible. Follow the dispatcher.\n\nSevere bleeding? Call an ambulance. Apply firm pressure to limb wounds, around any embedded spine. Do not remove it or touch it with bare hands. For other wounds follow the bleeding guide and the dispatcher. Suspect anaphylaxis? Use the available adrenaline auto-injector now, then call an ambulance.\n\nCall immediately for breathing trouble, chest pain, seizures, severe swelling, vomiting, dizziness or collapse. Also call now for a dangerous or unknown jellyfish, any jellyfish in tropical Australia or any fish spine or stingray injury, including suspected stonefish.",
+        "ru": "Позовите спасателя. Безопасно выйдите из воды. Помогайте с берега. Не входите в воду. Не может выбраться или не реагирует? Сразу вызовите экстренную помощь.\n\nНет реакции? Громко зовите на помощь. Во время вызова откройте дыхательные пути и проверьте дыхание, не дольше {check} секунд. Судорожные вздохи или сомнения — дыхание не в норме. Вы одни, вызвать помощь не удаётся и никто не идёт? Если реанимация нужна ребёнку или младенцу либо человеку любого возраста после утопления, сначала проводите её {alone} минуту, затем идите за помощью. По возможности начните с начальных вдохов. Если вдохи невозможны, сразу начинайте нажатия. Во всех остальных случаях идите за помощью сразу. Быстро вернитесь и повторите проверку. Нет реакции и нормального дыхания — сразу начните реанимацию. Взрослому без утопления сразу начинайте нажатия на грудь. После утопления, а также ребёнку или младенцу по возможности сделайте в общей сложности {breaths} начальных вдохов на суше или в спасательной лодке. Учитывайте уже сделанные там попытки. Следите за подъёмом груди. Если во время реанимации ребёнок или младенец по-прежнему не реагирует и дыхание не в норме, но он явно кашляет или двигается, продолжайте искусственные вдохи без нажатий. Одни судорожные вздохи не считаются признаками жизни. В остальных случаях, если по-прежнему нет реакции и нормального дыхания, сразу нажимайте на грудь, даже если вдохи невозможны. Слушайте диспетчера.\n\nСильное кровотечение? Вызовите скорую. Крепко прижмите рану на руке или ноге, при застрявшем шипе — с обеих сторон от него. Не извлекайте шип и не касайтесь его голыми руками. При других ранах следуйте инструкции по остановке кровотечения и указаниям диспетчера. Подозреваете анафилаксию? Сразу используйте автоинъектор адреналина, если он есть, затем вызовите скорую.\n\nСразу вызывайте скорую при затруднённом дыхании, боли в груди, судорогах, сильном отёке, рвоте, головокружении или потере сознания. Также сразу вызывайте её при ожоге опасной или неизвестной медузы, в тропиках Австралии — любой медузы, при уколе шипом рыбы или ската, включая подозрение на укол рыбы-камня."
+      },
+      "speech": {
+        "en": "Alert a lifeguard. Get out safely. Help from land. Do not enter the water. Trapped or unresponsive? Call emergency services now. No response? Shout for help. Open the airway and check airflow while calling, up to {check} seconds. Gasps or doubt mean abnormal breathing. Alone, unable to call and nobody coming? If a child or baby needs CPR, or anyone needs CPR after drowning, first give it for {alone} minute, then get help. Start with the initial breaths if possible. If breaths are impossible, start compressions immediately. In all other cases, get help at once. Return quickly and recheck. No response and no normal breathing? Start CPR now. For an adult without drowning, start compressions immediately. After drowning or for a child or baby, if possible, attempt a total of {breaths} initial breaths on land or in a rescue boat, counting earlier attempts there. Watch for chest rise. During CPR, if a child or baby remains unresponsive with abnormal breathing but is clearly coughing or moving, continue rescue breaths without compressions. Gasps alone do not count. Otherwise, if still unresponsive without normal breathing, start chest compressions immediately, even if breaths are impossible. Follow the dispatcher. Severe bleeding? Call an ambulance. Apply firm pressure to limb wounds, around any embedded spine. Do not remove it or touch it with bare hands. For other wounds follow the bleeding guide and the dispatcher. Suspect anaphylaxis? Use the available adrenaline auto-injector now, then call an ambulance. Call immediately for breathing trouble, chest pain, seizures, severe swelling, vomiting, dizziness or collapse. Also call now for a dangerous or unknown jellyfish, any jellyfish in tropical Australia or any fish spine or stingray injury, including suspected stonefish.",
+        "ru": "Позовите спасателя. Безопасно выйдите из воды. Помогайте с берега. Не входите в воду. Не может выбраться или не реагирует? Сразу вызовите экстренную помощь. Нет реакции? Громко зовите на помощь. Во время вызова откройте дыхательные пути и проверьте дыхание, не дольше {check} секунд. Судорожные вздохи или сомнения — дыхание не в норме. Вы одни, вызвать помощь не удаётся и никто не идёт? Если реанимация нужна ребёнку или младенцу либо человеку любого возраста после утопления, сначала проводите её {alone} минуту, затем идите за помощью. По возможности начните с начальных вдохов. Если вдохи невозможны, сразу начинайте нажатия. Во всех остальных случаях идите за помощью сразу. Быстро вернитесь и повторите проверку. Нет реакции и нормального дыхания — сразу начните реанимацию. Взрослому без утопления сразу начинайте нажатия на грудь. После утопления, а также ребёнку или младенцу по возможности сделайте в общей сложности {breaths} начальных вдохов на суше или в спасательной лодке. Учитывайте уже сделанные там попытки. Следите за подъёмом груди. Если во время реанимации ребёнок или младенец по-прежнему не реагирует и дыхание не в норме, но он явно кашляет или двигается, продолжайте искусственные вдохи без нажатий. Одни судорожные вздохи не считаются признаками жизни. В остальных случаях, если по-прежнему нет реакции и нормального дыхания, сразу нажимайте на грудь, даже если вдохи невозможны. Слушайте диспетчера. Сильное кровотечение? Вызовите скорую. Крепко прижмите рану на руке или ноге, при застрявшем шипе — с обеих сторон от него. Не извлекайте шип и не касайтесь его голыми руками. При других ранах следуйте инструкции по остановке кровотечения и указаниям диспетчера. Подозреваете анафилаксию? Сразу используйте автоинъектор адреналина, если он есть, затем вызовите скорую. Сразу вызывайте скорую при затруднённом дыхании, боли в груди, судорогах, сильном отёке, рвоте, головокружении или потере сознания. Также сразу вызывайте её при ожоге опасной или неизвестной медузы, в тропиках Австралии — любой медузы, при уколе шипом рыбы или ската, включая подозрение на укол рыбы-камня."
+      },
+      "support": [
+        {
+          "source": "anzcor",
+          "passage": "Remove the person from the water"
+        },
+        {
+          "source": "nhs",
+          "passage": "Get local help and emergency symptoms"
+        },
+        {
+          "source": "jelly",
+          "passage": "Tropical waters, call for an ambulance"
+        },
+        {
+          "source": "anzcor",
+          "passage": "Jellyfish stings and fish stings, monitoring and resuscitation, pages 7 and 9"
+        },
+        {
+          "source": "stings",
+          "passage": "Stonefish"
+        },
+        {
+          "source": "stings",
+          "passage": "Anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, rescue from land"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding, direct pressure"
+        },
+        {
+          "source": "cuts",
+          "passage": "What to do if the wound is bleeding a lot, pressure on each side of a stuck object"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and the trauma exception"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, initial rescue breaths on land or in a rescue boat"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Signs of life present without normal breathing"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Child resuscitation, initial rescue breaths"
+        },
+        {
+          "source": "abls",
+          "passage": "Adult basic life support, starting compressions"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, initial rescue breaths"
+        },
+        {
+          "source": "pls",
+          "passage": "Opening the airway, check for airflow for no more than ten seconds"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction and airway priority"
+        },
+        {
+          "source": "brc-drowning",
+          "passage": "Isolated rescuer. CPR before leaving to call"
+        }
+      ],
+      "links": [
+        "person-in-water",
+        "severe-bleeding",
+        "allergic-reaction",
+        "after-drowning"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Unresponsive or less responsive",
+            "ru": "Не реагирует или реакция снижена"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Responsive, jellyfish sting",
+            "ru": "Реагирует, ожог медузы"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Responsive, puncture or other sting",
+            "ru": "Реагирует, укол или другое поражение"
+          },
+          "step": 3
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Potentially lethal or unknown jellyfish? Call an ambulance now, even outside the tropics. In tropical Australia call an ambulance for any jellyfish sting. If none of the emergency indications apply, get local medical advice now. Watch breathing and response continuously. No response? Call emergency services now. Unresponsive and not breathing normally? Start CPR immediately. Follow the dispatcher. If unresponsive but breathing normally, keep the airway open and turn the person on their side unless you suspect trauma. Do not rub or touch tentacles or spines with bare hands. Never rinse a jellyfish sting with fresh water. Do not use heat if the species is uncertain or potentially lethal. In tropical Australia follow the dispatcher or lifeguard for removal of tentacles and use of vinegar. Never use vinegar for a bluebottle. In Australia only, for a confirmed bluebottle sting, rinse with seawater, remove tentacles and consider soaking the affected limb in water at {heat} degrees Celsius for {soak} minutes. Avoid burns. Elsewhere follow local rescue advice.",
+        "ru": "Медуза неизвестна или может быть смертельно опасной? Даже вне тропиков немедленно вызовите скорую. В тропиках Австралии при любом ожоге медузы вызывайте скорую. Если показаний к вызову скорой нет, сразу обратитесь за местной медицинской помощью. Постоянно проверяйте дыхание и реакцию. Нет реакции? Немедленно вызовите экстренную помощь. Нет реакции и нормального дыхания? Сразу начните реанимацию. Слушайте диспетчера. Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и поверните человека на бок, если нет подозрения на травму. Не трите кожу, не трогайте щупальца и шипы голыми руками. Не промывайте ожог медузы пресной водой. Не грейте место ожога, если вид неизвестен или потенциально смертельно опасен. В тропиках Австралии об удалении щупалец и применении уксуса спросите диспетчера или спасателя. При ожоге физалии уксус запрещён. Только в Австралии при подтверждённом ожоге физалии промойте морской водой и удалите щупальца. Можно погрузить поражённую конечность в воду температурой {heat} градусов Цельсия на {soak} минут. Берегитесь ожогов. В других регионах следуйте указаниям местных спасателей."
+      },
+      "support": [
+        {
+          "source": "nhs",
+          "passage": "Ask a lifeguard or a first aider, do not touch with bare hands"
+        },
+        {
+          "source": "jelly",
+          "passage": "Tropical and non-tropical treatment"
+        },
+        {
+          "source": "anzcor",
+          "passage": "Species and regional differences"
+        },
+        {
+          "source": "anzcor",
+          "passage": "Jellyfish stings and treatment of bluebottle sting, pages 7 and 8"
+        },
+        {
+          "source": "jelly",
+          "passage": "First aid for bluebottle jellyfish stings and other non-tropical jellyfish stings"
+        },
+        {
+          "source": "anzcor",
+          "passage": "Jellyfish stings and fish stings, monitoring and resuscitation, pages 7 and 9"
+        },
+        {
+          "source": "abls",
+          "passage": "Adult basic life support, starting compressions"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and the trauma exception"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Unresponsive or less responsive",
+            "ru": "Не реагирует или реакция снижена"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Responsive. Check for urgent care",
+            "ru": "Реагирует. Когда срочно нужен врач"
+          },
+          "step": 3
+        }
+      ],
+      "links": [
+        "marine-sting"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not touch spines with bare hands. Leave an embedded fish or stingray spine in place. For stonefish, remove it only if the ambulance operator directs. Go to hospital for a deep wound or severe pain. Do not drive yourself. For fish spine or stingray injuries use an ambulance. Only if none of the emergency signs or ambulance indications above apply, have someone take you. Get urgent medical help for any stingray or sea urchin injury, a sting near the eyes, on the lips, in or around the mouth or throat, or any sea creature sting in a tropical country. After a sting abroad, seek urgent medical care for fever or a wound that does not improve.\n\nWatch breathing and response continuously. No response? Call emergency services now. Unresponsive and not breathing normally? Start CPR immediately. Follow the dispatcher. If unresponsive but breathing normally, keep the airway open and turn the person on their side unless you suspect trauma.",
+        "ru": "Не касайтесь шипов голыми руками. Не вытаскивайте застрявший шип рыбы или ската. При уколе рыбы-камня удаляйте шип только по указанию диспетчера скорой. При глубокой ране или сильной боли нужна помощь в больнице. Не садитесь за руль. При уколе шипом рыбы или ската нужна скорая. Попросите кого-нибудь отвезти вас только при отсутствии всех перечисленных выше показаний к вызову скорой. Срочно обратитесь за медицинской помощью при уколе ската или морского ежа, поражении у глаз, на губах, во рту, в горле или вокруг них. В тропических странах срочно обращайтесь за медицинской помощью при любом ожоге медузы или уколе морского животного. После такого случая за границей срочно обратитесь к врачу, если поднялась температура или рана не заживает.\n\nПостоянно проверяйте дыхание и реакцию. Нет реакции? Немедленно вызовите экстренную помощь. Нет реакции и нормального дыхания? Сразу начните реанимацию. Слушайте диспетчера. Если реакции нет, но дыхание нормальное, держите дыхательные пути открытыми и поверните человека на бок, если нет подозрения на травму."
+      },
+      "support": [
+        {
+          "source": "stings",
+          "passage": "Stonefish and fish or stingray injuries"
+        },
+        {
+          "source": "nhs",
+          "passage": "Urgent advice for stings near the eyes, mouth or throat or in tropical countries"
+        },
+        {
+          "source": "anzcor",
+          "passage": "Fish stings, management of an embedded object, page 9"
+        },
+        {
+          "source": "stings",
+          "passage": "When to seek urgent care"
+        },
+        {
+          "source": "nhs",
+          "passage": "High temperature or wound that does not improve after travel"
+        },
+        {
+          "source": "nhs",
+          "passage": "Travel to emergency care"
+        },
+        {
+          "source": "nhs",
+          "passage": "Ask a lifeguard or a first aider, do not touch with bare hands"
+        },
+        {
+          "source": "anzcor",
+          "passage": "Jellyfish stings and fish stings, monitoring and resuscitation, pages 7 and 9"
+        },
+        {
+          "source": "abls",
+          "passage": "Adult basic life support, starting compressions"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and the trauma exception"
+        }
+      ],
+      "links": [
+        "allergic-reaction",
+        "cpr-adult",
+        "cpr-child",
+        "after-drowning"
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "CPR already in progress? Do not stop to repeat the checks or initial breaths. If you are alone and could not call, follow the advice below on when to go for help. Otherwise continue until there are clear signs of life, help takes over or the AED tells you to pause.\n\nStill responsive but breathing abnormally? Call an ambulance now. Keep watching for loss of response. Follow the dispatcher.\n\nIf unresponsive, open the airway while calling. Possible neck injury? Try lifting the jaw without tilting the head. If this fails, opening the airway takes priority. Otherwise lift the chin and tilt the head back, keeping a baby’s head neutral. Look, listen and feel for airflow for no more than {check} seconds. Chest moving without airflow? Adjust the airway. Gasps or doubt mean abnormal breathing.\n\nShout for help. Alone, unable to call and nobody coming? If the person responds or breathes normally, or is an adult who did not drown, get help quickly, return and recheck. If an adult after drowning is unresponsive and not breathing normally, give CPR for {alone} minute before leaving to call. Start with the initial breaths if possible. If breaths are impossible, start compressions immediately. For an unresponsive child or baby not breathing normally, give CPR or rescue breaths as indicated for {alone} minute before leaving to call. Return immediately and continue.\n\nFollow the dispatcher. No response and no normal breathing? Do not repeat the initial breaths. For an adult without drowning, start compressions immediately. After drowning or for a child or baby, if possible give {breaths} initial breaths in total out of water before compressions.\n\nFor a child or baby on their back, lift the chin. Keep a baby’s head neutral and seal your mouth over the mouth and nose. For an older child without suspected neck injury tilt the head back. For an older child, pinch the nose and cover the mouth. Blow for about {breath} second to raise the chest and let it fall. If it does not rise, adjust the airway. Remove only an obstruction you can see and reach easily. Never sweep blindly. Stop attempts at the initial total. Count attempts already made out of water.\n\nIf a child or baby moves or coughs but does not breathe normally, continue rescue breaths. Gasps do not count. Otherwise if still unresponsive without normal breathing after all attempts or if breaths are impossible, start compressions immediately. During CPR, if an AED is available, dry the chest quickly, attach the pads and follow the prompts.\n\nReduced or absent response with normal breathing? Call an ambulance, keep the airway open and use the recovery position unless you suspect trauma such as a neck injury. Keep checking breathing and response continuously. If breathing becomes abnormal and there is no response, start CPR immediately.",
+        "ru": "Реанимация уже идёт? Не останавливайтесь, чтобы повторить проверку или начальную серию вдохов. Если вы одни и вызвать помощь не удалось, следуйте совету ниже о том, когда за ней идти. В остальных случаях продолжайте до явных признаков жизни, передачи помощи спасателям или команды дефибриллятора сделать паузу.\n\nЧеловек ещё реагирует, но дышит ненормально? Сразу вызовите скорую. Следите, не пропала ли реакция. Слушайте диспетчера.\n\nЕсли не реагирует, во время вызова откройте дыхательные пути. Возможна травма шеи? Попробуйте выдвинуть нижнюю челюсть без запрокидывания головы. Если это не помогло, важнее открыть дыхательные пути. В остальных случаях поднимите подбородок и запрокиньте голову, у младенца держите её на линии шеи. Не дольше {check} секунд смотрите на грудь, слушайте и ощущайте дыхание щекой. Грудь движется, но воздуха нет? Поправьте положение головы и челюсти. Судорожные вздохи или сомнения — дыхание не в норме.\n\nГромко зовите на помощь. Вы одни, вызвать помощь не удаётся и никто не идёт? Если человек реагирует или дышит нормально либо если это взрослый и утопления не было, быстро сходите за помощью, вернитесь и снова проверьте реакцию и дыхание. Если взрослый после утопления не реагирует и не дышит нормально, проводите реанимацию {alone} минуту, затем отойдите, чтобы вызвать помощь. По возможности начните с начальных вдохов. Если вдохи невозможны, сразу начинайте нажатия. Если ребёнок или младенец не реагирует и не дышит нормально, проводите реанимацию или искусственное дыхание по ситуации {alone} минуту, затем отойдите, чтобы вызвать помощь. Немедленно вернитесь и продолжайте.\n\nСлушайте диспетчера. Нет реакции и нормального дыхания? Не повторяйте начальную серию вдохов. Взрослому без утопления сразу начинайте нажатия на грудь. После утопления, а также ребёнку или младенцу по возможности до нажатий сделайте в общей сложности {breaths} начальных вдохов вне воды.\n\nРебёнку или младенцу на спине поднимите подбородок. Голову младенца держите на одной линии с шеей, обхватите губами рот и нос. Ребёнку постарше запрокиньте голову, если нет подозрения на травму шеи. Ребёнку постарше зажмите нос и обхватите губами рот. Плавно вдувайте воздух около {breath} секунды до подъёма груди. Дайте груди опуститься. Если она не поднимается, поправьте положение головы и челюсти. Уберите изо рта только видимую помеху, которую легко достать. Не ищите вслепую. Считайте и неудачные попытки. Учитывайте уже сделанные вне воды вдохи.\n\nЕсли ребёнок или младенец двигается или кашляет, но не дышит нормально, продолжайте искусственные вдохи. Судорожные вздохи не в счёт. В остальных случаях, если все вдохи вне воды уже пробовали или они невозможны и по-прежнему нет реакции и нормального дыхания, сразу начинайте нажатия. При реанимации, если есть автоматический наружный дефибриллятор, быстро вытрите грудь насухо, наклейте электроды и следуйте подсказкам.\n\nРеакция снижена или отсутствует, дыхание нормальное — вызовите скорую, держите дыхательные пути открытыми. Если нет подозрения на травму, например повреждение шеи, поверните на бок. Непрерывно следите за дыханием и реакцией. Если дыхание стало ненормальным и реакции нет, немедленно начните реанимацию."
+      },
+      "speech": {
+        "en": "CPR already in progress? Do not stop to repeat the checks or initial breaths. If you are alone and could not call, follow the advice below on when to go for help. Otherwise continue until there are clear signs of life, help takes over or the AED tells you to pause. Still responsive but breathing abnormally? Call an ambulance now. Keep watching for loss of response. Follow the dispatcher. If unresponsive, open the airway while calling. Possible neck injury? Try lifting the jaw without tilting the head. If this fails, opening the airway takes priority. Otherwise lift the chin and tilt the head back, keeping a baby’s head neutral. Look, listen and feel for airflow for no more than {check} seconds. Chest moving without airflow? Adjust the airway. Gasps or doubt mean abnormal breathing. Shout for help. Alone, unable to call and nobody coming? If the person responds or breathes normally, or is an adult who did not drown, get help quickly, return and recheck. If an adult after drowning is unresponsive and not breathing normally, give CPR for {alone} minute before leaving to call. Start with the initial breaths if possible. If breaths are impossible, start compressions immediately. For an unresponsive child or baby not breathing normally, give CPR or rescue breaths as indicated for {alone} minute before leaving to call. Return immediately and continue. Follow the dispatcher. No response and no normal breathing? Do not repeat the initial breaths. For an adult without drowning, start compressions immediately. After drowning or for a child or baby, if possible give {breaths} initial breaths in total out of water before compressions. For a child or baby on their back, lift the chin. Keep a baby’s head neutral and seal your mouth over the mouth and nose. For an older child without suspected neck injury tilt the head back. For an older child, pinch the nose and cover the mouth. Blow for about {breath} second to raise the chest and let it fall. If it does not rise, adjust the airway. Remove only an obstruction you can see and reach easily. Never sweep blindly. Stop attempts at the initial total. Count attempts already made out of water. If a child or baby moves or coughs but does not breathe normally, continue rescue breaths. Gasps do not count. Otherwise if still unresponsive without normal breathing after all attempts or if breaths are impossible, start compressions immediately. During CPR, if an AED is available, dry the chest quickly, attach the pads and follow the prompts. Reduced or absent response with normal breathing? Call an ambulance, keep the airway open and use the recovery position unless you suspect trauma such as a neck injury. Keep checking breathing and response continuously. If breathing becomes abnormal and there is no response, start CPR immediately.",
+        "ru": "Реанимация уже идёт? Не останавливайтесь, чтобы повторить проверку или начальную серию вдохов. Если вы одни и вызвать помощь не удалось, следуйте совету ниже о том, когда за ней идти. В остальных случаях продолжайте до явных признаков жизни, передачи помощи спасателям или команды дефибриллятора сделать паузу. Человек ещё реагирует, но дышит ненормально? Сразу вызовите скорую. Следите, не пропала ли реакция. Слушайте диспетчера. Если не реагирует, во время вызова откройте дыхательные пути. Возможна травма шеи? Попробуйте выдвинуть нижнюю челюсть без запрокидывания головы. Если это не помогло, важнее открыть дыхательные пути. В остальных случаях поднимите подбородок и запрокиньте голову, у младенца держите её на линии шеи. Не дольше {check} секунд смотрите на грудь, слушайте и ощущайте дыхание щекой. Грудь движется, но воздуха нет? Поправьте положение головы и челюсти. Судорожные вздохи или сомнения — дыхание не в норме. Громко зовите на помощь. Вы одни, вызвать помощь не удаётся и никто не идёт? Если человек реагирует или дышит нормально либо если это взрослый и утопления не было, быстро сходите за помощью, вернитесь и снова проверьте реакцию и дыхание. Если взрослый после утопления не реагирует и не дышит нормально, проводите реанимацию {alone} минуту, затем отойдите, чтобы вызвать помощь. По возможности начните с начальных вдохов. Если вдохи невозможны, сразу начинайте нажатия. Если ребёнок или младенец не реагирует и не дышит нормально, проводите реанимацию или искусственное дыхание по ситуации {alone} минуту, затем отойдите, чтобы вызвать помощь. Немедленно вернитесь и продолжайте. Слушайте диспетчера. Нет реакции и нормального дыхания? Не повторяйте начальную серию вдохов. Взрослому без утопления сразу начинайте нажатия на грудь. После утопления, а также ребёнку или младенцу по возможности до нажатий сделайте в общей сложности {breaths} начальных вдохов вне воды. Ребёнку или младенцу на спине поднимите подбородок. Голову младенца держите на одной линии с шеей, обхватите губами рот и нос. Ребёнку постарше запрокиньте голову, если нет подозрения на травму шеи. Ребёнку постарше зажмите нос и обхватите губами рот. Плавно вдувайте воздух около {breath} секунды до подъёма груди. Дайте груди опуститься. Если она не поднимается, поправьте положение головы и челюсти. Уберите изо рта только видимую помеху, которую легко достать. Не ищите вслепую. Считайте и неудачные попытки. Учитывайте уже сделанные вне воды вдохи. Если ребёнок или младенец двигается или кашляет, но не дышит нормально, продолжайте искусственные вдохи. Судорожные вздохи не в счёт. В остальных случаях, если все вдохи вне воды уже пробовали или они невозможны и по-прежнему нет реакции и нормального дыхания, сразу начинайте нажатия. При реанимации, если есть автоматический наружный дефибриллятор, быстро вытрите грудь насухо, наклейте электроды и следуйте подсказкам. Реакция снижена или отсутствует, дыхание нормальное — вызовите скорую, держите дыхательные пути открытыми. Если нет подозрения на травму, например повреждение шеи, поверните на бок. Непрерывно следите за дыханием и реакцией. Если дыхание стало ненормальным и реакции нет, немедленно начните реанимацию."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Recovery position and the trauma exception"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, initial rescue breaths on land or in a rescue boat"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Signs of life present without normal breathing"
+        },
+        {
+          "source": "nhschild",
+          "passage": "Child resuscitation, initial rescue breaths"
+        },
+        {
+          "source": "abls",
+          "passage": "Adult basic life support, starting compressions"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric basic life support, initial rescue breaths"
+        },
+        {
+          "source": "anzcor",
+          "passage": "Jellyfish stings and fish stings, monitoring and resuscitation, pages 7 and 9"
+        },
+        {
+          "source": "nhs",
+          "passage": "Get local help and emergency symptoms"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, dry the chest before AED use"
+        },
+        {
+          "source": "pls",
+          "passage": "Paediatric airway opening and rescue breaths without equipment"
+        },
+        {
+          "source": "pls",
+          "passage": "Continuous assessment of breathing in the recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction and airway priority"
+        },
+        {
+          "source": "pls",
+          "passage": "Opening the airway, check for airflow for no more than ten seconds"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning, continue CPR and AED use until signs of life or transfer of care"
+        },
+        {
+          "source": "brc-drowning",
+          "passage": "Isolated rescuer. CPR before leaving to call"
+        }
+      ],
+      "end": true,
+      "links": [
+        "after-drowning",
+        "recovery-position"
+      ],
+      "continuations": [
+        {
+          "guide": "cpr-adult",
+          "step": 4,
+          "content": "81e4202218e3e713",
+          "label": {
+            "en": "Adult unresponsive and not breathing normally. No drowning, or all initial breaths attempted or impossible. Start compressions",
+            "ru": "Взрослый без реакции и нормального дыхания. Утопления не было либо все начальные вдохи уже пробовали или они невозможны. Начать нажатия"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "step": 7,
+          "content": "a814fa43e639e259",
+          "label": {
+            "en": "Child without signs of life. All initial breaths attempted out of water or impossible. Start compressions",
+            "ru": "У ребёнка нет признаков жизни. Все начальные вдохи вне воды уже пробовали или они невозможны. Начать нажатия"
+          }
+        }
+      ]
+    }
+  ]
+}

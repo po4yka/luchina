@@ -1,0 +1,174 @@
+{
+  "format": 1,
+  "id": "opioid-overdose",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "assessment": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
+    }
+  },
+  "title": {
+    "en": "Possible opioid overdose",
+    "ru": "Возможная передозировка опиоидов"
+  },
+  "scope": {
+    "en": "For suspected overdose of opioids, including opioid painkillers.",
+    "ru": "При подозрении на передозировку опиоидов, включая опиоидные обезболивающие."
+  },
+  "terms": {
+    "en": "opioid overdose naloxone pinpoint pupils heroin fentanyl",
+    "ru": "передозировка опиоиды налоксон узкие зрачки героин фентанил"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call emergency services immediately. Look for slow, irregular or absent breathing, extreme sleepiness, no response or very small pupils.",
+        "ru": "Сразу звоните в экстренную службу. Возможные признаки — медленное, неровное или отсутствующее дыхание, сильная сонливость, отсутствие реакции или очень узкие зрачки."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Opioid overdose"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No response? Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Hold the airway open and check breathing for up to {check} seconds. Slow, laboured or irregular breathing, gasping and panting are abnormal. If unsure, treat breathing as abnormal. No response and no normal breathing? Start CPR immediately. Follow the dispatcher. Do not wait for naloxone.",
+        "ru": "Нет реакции? Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Держите дыхательные пути открытыми и проверяйте дыхание не дольше {check} секунд. Редкое, затруднённое или нерегулярное дыхание, судорожные вздохи и частое прерывистое дыхание ненормальны. При сомнении считайте дыхание ненормальным. Нет реакции и нормального дыхания? Сразу начинайте СЛР. Слушайте оператора. Не ждите налоксона."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Opioid overdose and cardiac arrest"
+        },
+        {
+          "source": "child",
+          "passage": "Airway and assessment of breathing"
+        },
+        {
+          "source": "adult",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "assessment",
+          "passage": "Airway and breathing"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 4,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If trained and naloxone is available, use it according to its instructions. Follow the package for when to repeat it. Keep the airway open. Report slow or irregular breathing to the dispatcher immediately and follow instructions. Watch breathing and response continuously. If unresponsive and not breathing normally, start CPR immediately. If barely responsive or unresponsive, with normal breathing and no suspected injury, turn an adult or child onto their side or cradle an infant with the head supported slightly lower than the body.",
+        "ru": "Если есть налоксон и вы обучены его применять, используйте его по инструкции. Указания о повторном применении смотрите на упаковке. Держите дыхательные пути открытыми. Сразу сообщите диспетчеру о редком или нерегулярном дыхании и следуйте его указаниям. Непрерывно следите за дыханием и реакцией. Нет реакции и нормального дыхания — сразу начинайте СЛР. Если реакция слабая или её нет, но дыхание нормальное и нет подозрения на травму, уложите взрослого или ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Opioid overdose"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
+        },
+        {
+          "source": "aid",
+          "passage": "Opioid poisoning and recovery position"
+        },
+        {
+          "source": "assessment",
+          "passage": "Airway and breathing"
+        }
+      ],
+      "links": [
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Unresponsive, breathing normally",
+            "ru": "Нет реакции, дыхание нормальное"
+          }
+        }
+      ]
+    }
+  ]
+}

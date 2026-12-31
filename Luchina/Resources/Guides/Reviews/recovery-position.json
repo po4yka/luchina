@@ -1,5 +1,5 @@
 {
-  "content": "101afcf0362886aa",
+  "content": "e89f36007ca7c6a3",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -330,13 +330,531 @@
           "resolution": "No change, left out on purpose. Severe bleeding comes first in the source, and the next steps hold the breathing."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "7e33196541064f4d",
+      "findings": [
+        {
+          "text": "Step 1: Check scene safety before approaching or assessing responsiveness. RCUK places safety first.",
+          "resolution": "Scene safety now comes first."
+        },
+        {
+          "text": "Step 1: The instruction to open the severe-bleeding card provides no immediate action if the reviewed target is unavailable. State firm direct pressure for life-threatening bleeding, as required by RCUK.",
+          "resolution": "Added pressure and exceptions at first contact."
+        },
+        {
+          "text": "Step 10: Missing instruction for uncertain breathing or an unstable recovery position in a child. RCUK PBLS requires turning the child onto the back and reopening the airway with head tilt and chin lift.",
+          "resolution": "Added the paediatric airway check for an unstable position or uncertain breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "449c194c3989d42d",
+      "findings": [
+        {
+          "text": "Step 1: Open the airway before assessing breathing to avoid mistaking obstruction for respiratory arrest, as required by the St John primary survey.",
+          "resolution": "Added airway opening before checking breathing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "7d658bc4fb37a3b7",
+      "findings": [
+        {
+          "text": "Step 1: Move life-threatening bleeding control before airway assessment to prevent critical blood loss (St John Primary Survey: “before managing their airway”).",
+          "resolution": "Moved bleeding control before the airway check."
+        },
+        {
+          "text": "Step 2: Start CPR if normal breathing is uncertain in an unresponsive person (RCUK: “If there is any doubt, assume cardiac arrest and start CPR”).",
+          "resolution": "Included doubt about normal breathing as a CPR trigger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "51389acfb0035b09",
+      "findings": [
+        {
+          "text": "Step 1: Assess possible neck injury before routine head tilt to avoid unnecessary spinal movement, as RCUK requires minimising neck movement while prioritising airway opening.",
+          "resolution": "Added the neck injury precaution and airway priority."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "241ff153fa6b0d77",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "241ff153fa6b0d77",
+      "findings": [
+        {
+          "text": "Step 7: head tilt and chin lift are limited to uninjured people, but step 9 sends lone rescuers here to turn an injured person with a blocked airway, who may be left obstructed; SJA says to use \"the normal technique\" while \"maintaining an open airway\".",
+          "resolution": "Step 7 now gives the airway priority after a necessary turn with suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d85c97c5596d6233",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d85c97c5596d6233",
+      "findings": [
+        {
+          "text": "Step 10: Explicitly restart CPR if an unresponsive child’s breathing remains uncertain after reopening the airway, as RCUK states “If you have any doubt whether breathing is normal, act as if it were not normal.”",
+          "resolution": "The instruction now specifies CPR if normal breathing remains uncertain after opening the airway."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d85c97c5596d6233",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "760ed7c51e33e4d2",
+      "findings": [
+        {
+          "text": "Step 10: The child CPR link restarts assessment at step 1 despite confirmed abnormal breathing, delaying the five initial rescue breaths required by RCUK.",
+          "resolution": "After reassessment the shortcuts lead to adult compressions or initial child breaths. A separate shortcut leads to child compressions if the initial breaths have already been given."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "760ed7c51e33e4d2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8764b01cf5652342",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8764b01cf5652342",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ca8fb31bf93bc00e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ca8fb31bf93bc00e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "20d04ead921bf139",
+      "findings": [
+        {
+          "text": "Step 2: only gasping is named as abnormal, so slow, laboured or panting breathing may be taken as normal and CPR withheld in cardiac arrest (RCUK Adult BLS, Recognising cardiac arrest: \"Slow, laboured breathing, as well as other abnormal patterns such as agonal gasping or panting, must be recognised as signs of cardiac arrest\").",
+          "resolution": "Added panting and slow laboured breathing in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "20d04ead921bf139",
+      "findings": [
+        {
+          "text": "Step 1: Limit the breathing check to 10 seconds and instruct rescuers to look, listen and feel for airflow to avoid delaying CPR, as specified in SJA Primary Survey and RCUK PBLS.",
+          "resolution": "Added the time limit and airflow check during the call."
+        },
+        {
+          "text": "Steps 2 and 10: The shore link restarts the five initial breaths even if already given on land, delaying compressions contrary to RCUK Drowning’s “then begin standard CPR”.",
+          "resolution": "Removed the shore links. The instructions on this step distinguish the initial breaths from the compression links."
+        },
+        {
+          "text": "Step 10: Direct rescuers to turn a child with absent or abnormal breathing onto their back before CPR because both child CPR links bypass the positioning instruction in step 3.",
+          "resolution": "Added the turn onto the back before CPR with head, neck and body aligned."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "89852b04b0d53fc3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "89852b04b0d53fc3",
+      "findings": [
+        {
+          "text": "Steps 2 and 10: Include rescue boats in the drowning instructions to prevent delayed rescue breaths, as RCUK specifies ‘Once on land or a rescue boat’.",
+          "resolution": "The drowning instructions now cover both land and a rescue boat."
+        },
+        {
+          "text": "Steps 2 and 10: Tell a lone rescuer without a phone to give a child one minute of CPR before leaving for help, as RCUK PBLS requires.",
+          "resolution": "Added the child fallback when isolated without a phone or signal."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "850218f0c4fa502f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "850218f0c4fa502f",
+      "findings": [
+        {
+          "text": "Step 2: A lone rescuer without phone access may start adult CPR without summoning help, whereas RCUK adult BLS says “If you think no one will come to help, then you will have to leave the person and call 999.”",
+          "resolution": "Added the isolated adult call fallback, with separate instructions for drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "470ee21fc48ebb6c",
+      "findings": [
+        {
+          "text": "Step 2 (EN/RU): a lone rescuer without phone or signal is told to leave before steps 4–7 protect the airway, so an uninjured, normally breathing person may be left on their back and choke on vomit; evidence: SJA steps 6–8 roll the person first, then \"Call 999 or 112... if it hasn't already been done\", and NHS 5a says \"Turn them on their side\" before \"Send or go for help\".",
+          "resolution": "Before leaving, protect the airway and place an unresponsive person who breathes normally on their side unless trauma is suspected."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "470ee21fc48ebb6c",
+      "findings": [
+        {
+          "text": "Step 2: Before leaving to summon help, secure the airway of an unresponsive, normally breathing person without suspected trauma, as RCUK recommends lateral positioning to maintain the airway.",
+          "resolution": "Before leaving, protect the airway and place an unresponsive person who breathes normally on their side unless trauma is suspected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "124c3974e74d9814",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "124c3974e74d9814",
+      "findings": [
+        {
+          "text": "Steps 2 and 10: In Russian, apply the absence-of-life-signs condition to immediate compressions when breaths are impossible, matching English and the NHS instruction to continue rescue breathing for definite signs of life.",
+          "resolution": "Applied the same signs-of-life condition to both alternatives in one Russian sentence."
+        },
+        {
+          "text": "Steps 2 and 10: Add instructions to send a helper for an AED and use it promptly if CPR becomes necessary, as RCUK states “As soon as an AED is available, attach it and follow the AED instructions.”",
+          "resolution": "Send a helper for the AED and use it without delaying CPR. Do not leave to fetch it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d4f7c60dee0f658f",
+      "findings": [
+        {
+          "text": "Step 2: the \"CPR for an adult\" link opens cpr-adult step 1, whose step 2 tells a lone rescuer without phone or signal to \"go and call as quickly as possible\" with no drowning exception, contradicting this card and delaying breaths and compressions for a drowned adult (British Red Cross: \"call 999 after you’ve spent one minute giving them rescue breaths and chest compressions\").",
+          "resolution": "The step already includes the call, airway check and drowning sequence. Both adult buttons now open compressions directly after initial breaths if applicable, without imposing the ordinary failed-call sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d4f7c60dee0f658f",
+      "findings": [
+        {
+          "text": "Step 2: Route drowning cases away from adult CPR step 1, whose step 2 directs isolated rescuers to leave immediately, contrary to British Red Cross guidance to give one minute of CPR before leaving to call.",
+          "resolution": "The step already includes the call, airway check and drowning sequence. Both adult buttons now open compressions directly after initial breaths if applicable, without imposing the ordinary failed-call sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a4b0961f57b3b9f6",
+      "findings": [
+        {
+          "text": "Steps 2 and 10: the advice for leaving to call puts any uninjured, normally breathing \"person\" on their side, including infants, but step 4 limits side-turning to age 1 year or older, so a lone rescuer may leave an infant unattended with no valid airway position; evidence (SJA baby): \"Cradle the baby in your arms, with their head tilted downwards to prevent them from choking or inhaling vomit\" and \"continuously monitor their breathing\".",
+          "resolution": "Added the infant hold to the isolated rescuer instructions. Side positioning applies only from age one without suspected injury."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a4b0961f57b3b9f6",
+      "findings": [
+        {
+          "text": "Steps 2, 4 and 10 omit five initial rescue breaths for children and infants outside drowning when CPR links are unavailable, contrary to RCUK PBLS: “Give five initial rescue breaths.”",
+          "resolution": "Added the initial breaths in the child and infant instructions, also outside drowning."
+        },
+        {
+          "text": "Step 4 links infants directly to child CPR step 1 even after initial drowning breaths, risking a repeated set and delayed compressions contrary to RCUK PBLS: “Immediately proceed with chest compressions.”",
+          "resolution": "Separate links open the breath technique or compressions after the initial attempts."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bce5a05ce8c82da3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "bce5a05ce8c82da3",
+      "findings": [
+        {
+          "text": "Step 2: Link initial child rescue breaths to cpr-child step 5 instead of step 1 to avoid repeating assessment and delaying the five breaths required by RCUK PBLS.",
+          "resolution": "The child link opens the initial breath technique directly. A separate link opens compressions after attempts."
+        },
+        {
+          "text": "Steps 2, 4 and 10: If a child or infant shows clear signs of life without normal breathing, instruct rescuers to continue rescue breaths and resume compressions if signs stop, as specified in cpr-child step 7.",
+          "resolution": "Added the child signs-of-life instruction and the link to continued breaths in all three steps."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d90850915a8739bc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d90850915a8739bc",
+      "findings": [
+        {
+          "text": "Steps 2 and 10: Change the child CPR link labels from breaths “given” to “attempted” so failed attempts do not trigger another set and delay compressions (NHS 5c: “Make up to 5 attempts”).",
+          "resolution": "Both options now name attempts, irrespective of success. The same labels apply to children and infants."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8362d364c91dda3b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "8362d364c91dda3b",
+      "findings": [
+        {
+          "text": "Steps 2 and 10: Move AED application after initial rescue breaths for children and drowning casualties to prevent ventilation delay, as RCUK requires five initial breaths followed immediately by compressions.",
+          "resolution": "Keep the request to a helper early. The pad instructions now follow initial breaths and compressions, with no delay for the device."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "723a2a051f8728eb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "723a2a051f8728eb",
+      "findings": [
+        {
+          "text": "Steps 2 and 10: For an adult without drowning, put the lone-rescuer no-connection instructions before the CPR link, which skips the urgent call required by RCUK Adult BLS: “If you think no one will come to help, then you will have to leave the person and call 999.”",
+          "resolution": "The isolated adult call instruction already precedes the button in both steps. GuideView displays the complete step text before place.destinations. In step 2 the first sentence also requires an immediate emergency call. Keep the target at compressions so a rescuer after drowning does not repeat the ordinary adult call sequence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d1208d4fb3ae0031",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d1208d4fb3ae0031",
+      "findings": [
+        {
+          "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "8843327071c2010f",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "8843327071c2010f",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 2 | contradiction | medium | Unchanged text; step 10 has the same sentence. For a lone rescuer without a phone: “If a child or infant needs CPR, or anyone needs CPR after drowning, give CPR for 1 minute before leaving.” / «Если СЛР нужна ребёнку или младенцу либо человеку любого возраста после утопления, перед уходом проводите СЛР 1 минуту.» For the same drowned adult, after-drowning step 5 says “Alone, unable to call and nobody coming? Get help quickly, return and recheck. If still unresponsive without normal breathing, start resuscitation”, and cpr-adult step 2 says “go and call as quickly as possible”. abls (Alerting the ambulance service) supports leaving first for adults in general. The source that recovery-position names for the drowning rule, “drowning (Isolated rescuer. CPR before leaving to call)”, is not in the supplied files, so it is uncertain which card must change.",
+          "resolution": "No change in this change. The cards differ on whether a lone helper leaves before or after one minute of CPR for an adult after drowning. The owner decides on this difference separately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "e89f36007ca7c6a3",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "e89f36007ca7c6a3",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "101afcf0362886aa"
-  }
+  "decision": null
 }

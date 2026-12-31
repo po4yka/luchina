@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "kidnap-prevention",
-  "version": 2,
+  "version": 3,
   "urgency": "plan",
   "medical": true,
   "symbol": "figure.2.and.child.holdinghands",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "bka": {
       "title": "Prevention and coping strategies: kidnapping, hostage-taking, extortion, attacks",
@@ -90,6 +90,29 @@
         {
           "source": "kids",
           "passage": "Rethinking stranger danger and Child abductions"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 2,
+          "label": {
+            "en": "Pickup word",
+            "ru": "Пароль для встречи ребёнка"
+          }
+        },
+        {
+          "step": 3,
+          "label": {
+            "en": "Practise with a child",
+            "ru": "Обсудить с ребёнком"
+          }
+        },
+        {
+          "step": 5,
+          "label": {
+            "en": "Contact and privacy",
+            "ru": "Связь и приватность"
+          }
         }
       ]
     },
@@ -185,5 +208,6 @@
         }
       ]
     }
-  ]
+  ],
+  "discreet": true
 }

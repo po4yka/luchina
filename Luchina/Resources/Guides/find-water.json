@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "find-water",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "waterbottle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "npswater": {
+      "title": "Two Ways to Purify Water",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/2wayspurifywater.htm",
+      "region": "US",
+      "published": "2022-08-24",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "npsheat": {
+      "title": "Beat the Heat: Prevent Heat-Related Illnesses",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/heat-illness.htm",
+      "region": "US",
+      "published": "2023-06-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcblue": {
+      "title": "Preventing Illnesses Caused by Harmful Algal Blooms",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/harmful-algal-blooms/prevention/index.html",
+      "region": "US",
+      "published": "2026-11-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cdcout": {
+      "title": "About Water Treatment Options When Hiking, Camping, or Traveling",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+      "region": "US",
+      "published": "2026-11-10",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Find water on a hike",
+    "ru": "Как найти воду в походе"
+  },
+  "scope": {
+    "en": "For drinking, preparing food and washing on the trail. A clear stream can still carry germs.",
+    "ru": "Для питья, готовки и мытья в походе. Даже в прозрачном ручье могут быть опасные микробы."
+  },
+  "terms": {
+    "en": "drinking water find stream lake river source collect refill spring boil filter purifier",
+    "ru": "вода где найти набрать родник ручей река озеро источник пополнить питьевую воду фильтр кипятить"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Use the safe water you brought or a confirmed drinking water point first. Before leaving, check which points on your route are open and whether there are water warnings. Carry enough if you cannot refill safely.",
+        "ru": "В первую очередь используйте взятую с собой питьевую воду или проверенный источник питьевой воды. Перед выходом уточните, где можно набрать воду и нет ли предупреждений. Если безопасно пополнить запас негде, берите воду на весь маршрут."
+      },
+      "support": [
+        {
+          "source": "npswater",
+          "passage": "Before you head out, check drinking water sources and alerts"
+        },
+        {
+          "source": "npsheat",
+          "passage": "Plan for your water needs"
+        }
+      ],
+      "links": [
+        "safer-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Avoid water with a bad smell, a strange colour, surface scum, algae mats or streaks like paint. If chemicals, fuel, toxins or radioactive material may be present, use a different source. Boiling and disinfection cannot make that water safe.",
+        "ru": "Не берите воду с неприятным запахом, необычного цвета, с пеной, скоплениями водорослей или разводами, похожими на краску. Если подозреваете загрязнение химикатами, топливом, токсинами или радиоактивными веществами, найдите другой источник. Кипячение и обеззараживание такую воду безопасной не сделают."
+      },
+      "support": [
+        {
+          "source": "cdcblue",
+          "passage": "Signs of a harmful algal bloom"
+        },
+        {
+          "source": "cdcout",
+          "passage": "Do not drink water contaminated with harmful chemicals"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you must collect water, find a safe spot on the bank, away from camps and grazing animals. Prefer flowing water near the source. Avoid stagnant pools. Stay out of dangerous currents.",
+        "ru": "Если воду надо набрать в природе, найдите безопасное место на берегу вдали от стоянок и пастбищ. Лучше выбрать проточную воду ближе к истоку. Избегайте застойной воды. Не заходите в опасное течение."
+      },
+      "support": [
+        {
+          "source": "npswater",
+          "passage": "Step 1, select a location and avoid stagnant water"
+        },
+        {
+          "source": "npsheat",
+          "passage": "Strong currents and slippery shorelines"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash your hands or use hand sanitiser first. Use a clean container, preferably one you have disinfected. Fill it just below the surface. Treat water even if it looks clear.",
+        "ru": "Вымойте руки или обработайте антисептиком. Возьмите чистую ёмкость, лучше продезинфицированную. Наберите воду чуть ниже поверхности. Обработайте воду, даже если она выглядит чистой."
+      },
+      "support": [
+        {
+          "source": "npswater",
+          "passage": "Step 1, hand hygiene and collection below the surface"
+        },
+        {
+          "source": "cdcout",
+          "passage": "Clear water can be unsafe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Remove large particles by filtering first. Boiling is the best way to kill germs. If you cannot boil the water, filter it and then disinfect it. Most portable filters do not remove viruses. Follow the card “Make water safer”.",
+        "ru": "Сначала отфильтруйте крупные частицы. Лучше всего уничтожает микробы кипячение. Если воду нельзя вскипятить, сначала профильтруйте её, затем обеззаразьте. Большинство походных фильтров не задерживают вирусы. Следуйте карточке «Как сделать воду безопаснее»."
+      },
+      "support": [
+        {
+          "source": "cdcout",
+          "passage": "Boil, filter and disinfect"
+        },
+        {
+          "source": "npswater",
+          "passage": "Steps 2 and 3, filtration and disinfection"
+        },
+        {
+          "source": "npswater",
+          "passage": "Filtering and treating"
+        }
+      ],
+      "links": [
+        "safer-water"
+      ]
+    }
+  ]
+}

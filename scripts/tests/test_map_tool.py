@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import struct
+import subprocess
 import tempfile
 import unittest
 import zlib
@@ -170,6 +171,7 @@ class MapToolTests(unittest.TestCase):
             def extract(command, check):
                 regions.append(json.loads(Path(command[4].removeprefix("--region=")).read_text()))
                 Path(command[3]).write_bytes(self.archive(gzip.compress(b"tile"), b"{}"))
+                return subprocess.CompletedProcess(command, 0)
 
             with mock.patch.object(tool, "build_places", return_value={"date": "2026-12-25", "places": []}) as places, \
                     mock.patch.object(tool.shutil, "which", return_value="pmtiles"), mock.patch.object(tool.subprocess, "run", extract), \
@@ -195,6 +197,15 @@ class MapToolTests(unittest.TestCase):
         source = (SCRIPT.parents[1] / "Luchina/Data/Maps.swift").read_text(encoding="utf-8")
         kinds = source.split("enum PlaceKind", 1)[1].split("case ", 1)[1].split("\n", 1)[0].split(", ")
         self.assertEqual(kinds, [name for name, _ in tool.KINDS])
+
+    def test_a_failed_extract_starts_again(self):
+        with tempfile.TemporaryDirectory() as folder:
+            # Each start adds one line, and the third start is the first that is correct.
+            command = ["sh", "-c", 'echo x >> "$0/n"; [ $(wc -l < "$0/n") -ge 3 ]', folder]
+            with self.assertRaises(subprocess.CalledProcessError):
+                tool.extract(command, 2, 0)
+            tool.extract(command, 2, 0)
+            self.assertEqual((Path(folder) / "n").read_text(), "x\n" * 3)
 
 
 if __name__ == "__main__":

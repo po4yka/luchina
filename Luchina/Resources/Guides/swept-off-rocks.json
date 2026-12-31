@@ -1,0 +1,164 @@
+{
+  "format": 2,
+  "id": "swept-off-rocks",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "wa": {
+      "title": "Fishing, boating, paddling, snorkelling and diving",
+      "publisher": "Western Australia Department of Biodiversity, Conservation and Attractions",
+      "url": "https://exploreparks.dbca.wa.gov.au/fishing-boating-paddling-snorkelling-and-diving",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rnliwater": {
+      "title": "Open water swimming",
+      "publisher": "Royal National Lifeboat Institution",
+      "url": "https://rnli.org/water-safety/choose-your-activity/open-water-swimming",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rocks": {
+      "title": "Rock fishing",
+      "publisher": "NSW Office of Local Government",
+      "url": "https://www.petregistry.olg.nsw.gov.au/public/laws-and-regulations/rock-fishing",
+      "region": "AU",
+      "published": "2026-08-20",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scot": {
+      "title": "Helping someone in the water",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/outdoors/water-safety/helping-someone-in-the-water/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Swept off the rocks by a wave",
+    "ru": "Волна смыла человека со скал"
+  },
+  "scope": {
+    "en": "If you or someone else has been swept into the sea.",
+    "ru": "Если волна смыла в море вас или другого человека."
+  },
+  "terms": {
+    "en": "wave washed swept rocks ocean fishing shore platform breaking surf",
+    "ru": "смыло волной со скал с камней прибой волна рыбак море берег скалы волнорез"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If a wave sweeps you in, stay afloat. If you are gasping, float on your back and control your breathing. When you can swim, move away from the rocks. If you are on shore, call for rescue now. Stay out of the water.",
+        "ru": "Если вас смыло, удерживайтесь на поверхности. Если перехватило дыхание, лягте на спину и выровняйте его. Как только сможете плыть, отплывите от скал. Если вы на берегу, сразу вызывайте спасателей. Не входите в воду."
+      },
+      "speech": {
+        "en": "If you are in the sea, stay afloat. If gasping, float on your back and control your breathing. Swim away from the rocks as soon as you can. From shore, call for rescue now. Stay out of the water.",
+        "ru": "Если вы в море, держитесь на воде. Если дыхание сбилось, лягте на спину и выровняйте его. Как только сможете, отплывите от скал. С берега немедленно вызывайте спасателей. Не входите в воду."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Rock fishing, washed into the water"
+        },
+        {
+          "source": "rnliwater",
+          "passage": "Float to Live"
+        },
+        {
+          "source": "scot",
+          "passage": "Do not enter the water yourself"
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "I am in the water",
+            "ru": "Я в воде"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "I saw someone swept away",
+            "ru": "Я вижу, как смыло человека"
+          },
+          "step": 3
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look for a safe place to get ashore. If you cannot reach one, float clear of the rocks and call for help. Once ashore, call emergency services if nobody has called yet. Wait for them and get a medical check even if you feel well.",
+        "ru": "Ищите безопасное место для выхода на берег. Если до него не добраться, держитесь на воде вдали от скал и зовите на помощь. На берегу вызовите экстренную помощь, если её ещё не вызвали. Дождитесь помощи и пройдите медицинский осмотр, даже если чувствуете себя хорошо."
+      },
+      "support": [
+        {
+          "source": "wa",
+          "passage": "Rock fishing, plan your escape route"
+        },
+        {
+          "source": "rnliwater",
+          "passage": "Float to Live"
+        },
+        {
+          "source": "scot",
+          "passage": "Medical assessment after being in the water, even if the person feels well"
+        },
+        {
+          "source": "scot",
+          "passage": "Call 999, immediate call to emergency services"
+        }
+      ],
+      "end": true,
+      "links": [
+        "self-rescue-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay out of the water and clear of the waves. Tell rescuers where the person is. Shout to them to float on their back with arms and legs spread and swim away from the rocks as soon as they can. Keep watching them as you look for a lifebuoy or other floating object. Throw it if safe. Once ashore, they should wait for emergency services and get a medical check even if they feel well.",
+        "ru": "Не входите в воду. Стойте вне досягаемости волн. Сообщите спасателям, где человек. Крикните ему, чтобы он лёг на спину, раскинул руки и ноги и оставался на плаву, а как только сможет плыть, отплыл от скал. Ищите спасательный круг или другой плавучий предмет, не теряя человека из виду. Бросьте ему этот предмет, если это безопасно. На берегу человеку нужно дождаться экстренной помощи и пройти медицинский осмотр, даже если он чувствует себя хорошо."
+      },
+      "support": [
+        {
+          "source": "rocks",
+          "passage": "What to do if someone is washed into the ocean"
+        },
+        {
+          "source": "scot",
+          "passage": "Call for emergency services"
+        },
+        {
+          "source": "scot",
+          "passage": "Use your voice to tell the person to roll onto their back and float"
+        },
+        {
+          "source": "wa",
+          "passage": "Rock fishing, swim away from the rocks"
+        },
+        {
+          "source": "scot",
+          "passage": "Maintain visual contact when looking for equipment and wait for medical assessment"
+        }
+      ],
+      "end": true,
+      "links": [
+        "person-in-water",
+        "submerged-person"
+      ]
+    }
+  ]
+}

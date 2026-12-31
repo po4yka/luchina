@@ -14,7 +14,15 @@ The results are in sections. The order is fixed:
 
 Books are always last. If no guide matches, the app says that there are no results in the guides, and the notice above the books stays. The search does not show a distance to a place, because it does not know the position of the user. A place opens on its map. Its details show a distance from the middle of the visible map until the user selects a position there. This map is separate from the map tab, which keeps its area and its route.
 
+## Water and ice
+
+[WaterSearch](../Luchina/Features/Search/WaterSearch.swift) checks short reports before the general index removes pronouns. It uses the complete phrases in the two guide languages and the names in all nine interface languages. Additional English and Russian rules distinguish a swimmer from a witness, a river from a rip current, and a missing person from someone already out of the water. A known urgent match has the same destination in the list and in answers. If the card is hidden, show the regional call when available. Without a verified number, do not substitute a similar guide.
+
+[WaterGuideTests](../LuchinaTests/WaterGuideTests.swift) checks roles, changed conditions, hidden destinations and the absence of a regional number. Keep the general [query controls](../LuchinaTests/Fixtures/search-queries.json) when adding a more specific water term.
+
 ## Guides and urgent terms
+
+The [outdoor collections](GUIDES.md#outdoor-survival) share this index. **Outdoor survival** is a navigation entry. A search still covers the full visible catalog. Each outdoor guide has search words in all nine interface languages and sample questions in English and Russian.
 
 For injury guides, an exact match with a search name or an example phrase selects that guide in the guide list and in the question search. The comparison ignores case and punctuation and treats Russian ё and е alike. It uses the interface language, the guide language and English. For example, “рана груди засасывает воздух” selects `open-chest`. If the guide is unavailable, the list shows a general notice. A dangerous phrase or an urgent subject can still give a verified regional call. Without a verified number the app gives no substitute guide. Other queries use the ordinary index.
 
@@ -22,12 +30,11 @@ For domestic and sexual violence, the full Russian or English phrase can identif
 
 The search reads only the guides that the user can open. The title and the text of a withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
-In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong. If all known words of the query are in the name of the call, for example “emergency call”, and not in the title of another guide, the call is before all guides. In a region without verified numbers, such a query finds no guide.
+In a region with verified numbers, the terms of urgent subjects for people also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong. If all known words of the query are in the name of the call, for example “emergency call”, and not in the title of another guide, the call is before all guides. In a region without verified numbers, such a query finds no guide.
 
 [SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The index reads each word of `names` alone. Thus `names` must contain only words that tell the subject, and not a sentence: with “i lost my parents”, the word “lost” also selected this guide for “lost consciousness”. Put a sentence in `exact`. If only two or three words together tell the subject, write them as one word, for example `caughtinavalanche`. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
 
-For [food topics](FOOD.md), a complete name, an alternative in `exact` or a complete example phrase selects the guide. The match ignores case, punctuation, repeated spaces and the Russian distinction between е and ё. Ambiguous and longer queries go through the regular index. Use names, titles and keywords for food searches. The precautions in a step can describe a different emergency. For botulism, wild food and meal planning, match individual words only in the subject names. An unavailable non-urgent topic gives no substitute. An unavailable urgent topic gives only the regional call if one exists. The same rules apply to nearby matches for questions.
-
+For [food topics](FOOD.md), a complete name, an alternative in `exact` or a complete example phrase selects the guide. The match ignores case, punctuation, repeated spaces and the differences between е and ё in Russian and ß and ss in German. Ambiguous and longer queries go through the regular index. Use names, titles and keywords for food searches. The precautions in a step can describe a different emergency. For botulism, wild food and meal planning, match individual words only in the subject names. An unavailable non-urgent topic gives no substitute. An unavailable urgent topic gives only the regional call if one exists. The same rules apply to nearby matches for questions.
 
 In the abduction collection, `phrase` identifies a reader’s role in the interface language. English and Russian also use the examples in [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json). Only an unambiguous whole phrase can select one guide directly. Case, punctuation and the distinction between е and ё have no effect. A longer sentence goes to the ordinary search. For example, difficulty speaking can be a sign of a stroke.
 
@@ -42,6 +49,32 @@ The search uses the words in the language of the interface, in the language of t
 An optional `exact` array gives whole queries for one guide. The app ignores case, punctuation, extra spaces and the difference between Russian е and ё. Use a complete phrase when a shared word alone can suggest a different emergency. For `lightning-strike` and `swept-away`, the word index uses only hazard names. The app also compares complete entries from [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) for these two subjects. This keeps words such as “hit” and “current” out of the list of isolated triggers.
 
 An exact match selects the same guide in the list, in question suggestions and in subject detection. An unavailable urgent guide gives the regional call if there is one. An unavailable nonurgent guide or a missing call gives no guide for that exact query. A situation filter in Extreme weather has no effect on search.
+
+For first aid, a unique exact name can select the guide before general ranking. For an explicit electric shock with absent breathing, show electrical safety before CPR, including for a child. Otherwise, a child or infant with an explicit report of absent breathing needs the child CPR guide even if the choking guide is hidden. Use the same route for search, related questions and urgent answers. If the CPR guide is unavailable, show the emergency call if the region has a verified number. Otherwise report that the guide is unavailable. Never substitute adult CPR.
+
+### Fire and smoke
+
+Keep separate entries for a burning vehicle and a wildfire around a vehicle,
+a swollen battery and a smoking battery, and a smoke injury and outdoor haze.
+Keep the trail guide under Natural disasters. Use trail and hiking terms to
+distinguish it from a wildfire near a home. Keep the home storage system in
+the power group. Use its storage terms for search. A house fire alone does not
+identify a storage system. Use signs such as arcing, sparks or a burning socket
+to distinguish a wiring fault from a person who received an electric shock.
+Use the complete example phrases in both guide languages before ranking single
+words. Match the full title of a visible fire guide before ranking its words.
+Index the scenario names separately from low-weight words in the full
+instructions. For example, a breathing check by itself does not imply smoke.
+When a withdrawn urgent fire guide wins, show only the regional call if available.
+For a multiword search that selects an immediate fire guide, keep that guide and
+any call result. A second set of instructions can contradict the first one.
+Test both the list and the example phrases in `GuideSearchTests`.
+
+### Children, older adults and pets
+
+The 30 new subjects have a search name in each interface language. The app checks those names separately. It uses separate indexes for their examples in English and Russian and for animal care. This keeps the terms of a new scenario from changing the weights for unrelated questions. For a complete title, keyword list or step copied from a guide, the index returns all exact matches in catalog order. It uses only the guides available in the selected language and region. A withdrawn version can never supply an instruction. When a single word occurs in several instructions, the search also checks the titles and search terms. A word in the body alone cannot select a subject from several guides. The emergency call keeps its priority.
+
+A question about a sick animal can find veterinary guides. If the guide is hidden, do not substitute a human emergency call or first aid for a person. A bite to a person and a question about an injured child still use the search for people. [Search tests](../LuchinaTests/SearchTests.swift) check the distinction with the complete catalog and a catalog with only the app guides.
 
 ## Ranking
 

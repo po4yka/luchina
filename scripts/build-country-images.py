@@ -41,6 +41,14 @@ def get(address, tries=5, pause=5):
             time.sleep(pause)
 
 
+def load(command, environment, tries=8, pause=30):
+    """The storage closes slow connections. The command gets only files that are missing or have a different size, so each start continues."""
+    for left in reversed(range(tries)):
+        if not subprocess.run(command, env=environment, check=not left).returncode:
+            return
+        time.sleep(pause)
+
+
 def box_of(rings):
     longitudes, latitudes = zip(*(point for ring in rings for point in ring))
     return min(longitudes), min(latitudes), max(longitudes), max(latitudes)
@@ -105,9 +113,8 @@ def main():
     environment = os.environ | {"AWS_RESPONSE_CHECKSUM_VALIDATION": "when_required"}
     for number, (name, path) in enumerate(mosaics.items(), 1):
         print(f"{number}/{len(mosaics)} {name}", flush=True)
-        # The command gets only files that are missing or have a different size, so a second start continues.
-        subprocess.run(["aws", "s3", "sync", f"s3:/{path}", folder / "mosaics" / name, "--profile", "copernicus", "--endpoint-url", STORAGE, "--no-progress", "--only-show-errors",
-                        "--exclude", "*", *(word for band in BANDS for word in ("--include", band))], check=True, env=environment)
+        load(["aws", "s3", "sync", f"s3:/{path}", folder / "mosaics" / name, "--profile", "copernicus", "--endpoint-url", STORAGE, "--no-progress", "--only-show-errors",
+              "--exclude", "*", *(word for band in BANDS for word in ("--include", band))], environment)
         if missing := [band for band in BANDS if not (folder / "mosaics" / name / band).exists()]:
             raise SystemExit(f"{name} has no {missing}")
     subprocess.run([HERE / "build-images.py", *(folder / "mosaics" / name for name in mosaics), "--box=" + ",".join(map(str, box)), "--outline", outline,

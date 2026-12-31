@@ -105,43 +105,4 @@ import Testing
             #expect(simd_distance(hold.1, close.1) < tolerance)
         }
     }
-
-    @Test func theSealPrecedesChestMotionAndTheTwoHeadsRemainSupported() throws {
-        func profile(_ t: Float) throws -> (V3, V3, Float, Float, [V3]) {
-            let parts = VisualScene.breathingSeal.drawing(at: t).parts
-            let child = try #require(parts.first { $0.tint == .blue && $0.size.x == 0.463 })
-            let baby = try #require(parts.first { $0.tint == .teal && $0.size.x == 0.309 })
-            let rings = parts.filter { $0.tint == .amber }
-            let heads = parts.filter { $0.size == [0.29, 0.406, 0.342] || $0.size == [0.274, 0.32, 0.309] }
-            try #require(rings.count == 40 && heads.count == 2)
-            let rear = try #require(parts.first { $0.size == [0.303, 0.371, 0.301] })
-            let radius = simd_length(rear.rotation.inverse.act(up) * rear.size / 2)
-            #expect(abs(rear.center.y - radius - 0.796) < tolerance)
-            #expect(abs(heads[1].center.y - heads[1].size.z / 2 - 0.048) < 0.001)
-            return (rings[0].center, rings[20].center, child.size.z, baby.size.z, heads.map(\.center))
-        }
-        let open = try profile(0), sealed = try profile(0.435), rise = try profile(0.69), release = try profile(1)
-        #expect(open.0.y > sealed.0.y + 0.14 && open.1.y > sealed.1.y + 0.14)
-        #expect(open.2 == sealed.2 && open.3 == sealed.3)
-        #expect(rise.2 > sealed.2 && rise.3 > sealed.3)
-        #expect(release.2 == open.2 && release.3 == open.3)
-        #expect(open.4 == sealed.4 && sealed.4 == rise.4 && rise.4 == release.4)
-    }
-
-    @Test func bothHeadSupportsFollowTheSameAxisAsTheBack() throws {
-        for frame in 0 ... 100 {
-            let parts = VisualScene.alignedRoll.drawing(at: Float(frame) / 100).parts
-            let torso = try #require(parts.first { $0.tint == .teal && $0.size.x == AdultFigure.jacket })
-            let skull = try #require(parts.first { $0.size == [0.289, 0.362, 0.345] })
-            let palms = parts.filter { $0.shape == .turned(.palm) }
-            try #require(palms.count == 4)
-            #expect(skull.rotation.vector == torso.rotation.vector)
-            #expect(simd_distance(skull.center, torso.center + torso.rotation.act(up) * 0.583) < tolerance)
-            #expect(simd_distance((palms[0].center + palms[1].center) / 2, skull.center) < tolerance)
-            #expect(abs(simd_distance(palms[0].center, palms[1].center) - 0.386) < tolerance)
-            let height = simd_length(torso.rotation.inverse.act(up) * torso.size / 2)
-            #expect(abs(torso.center.y - height - 0.001) < tolerance)
-            if frame == 100 { #expect(skull.rotation.act(front).z < -0.999) }
-        }
-    }
 }

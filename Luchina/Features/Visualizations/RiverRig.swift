@@ -68,14 +68,15 @@ extension SceneDrawing {
     }
 
     /// Small knee and ankle rotations only. The current translates the whole body.
-    mutating func riverKick(_ model: RiverBody, _ side: Float, beat: Float) {
+    mutating func riverKick(_ model: RiverBody, _ side: Float, beat: Float, feetUp: Bool = false) {
         let hip = model.at(0.146 * side, 0, 0)
-        let thigh = model.frame * simd_quatf(angle: -0.23 - 0.14 * beat * side, axis: [1, 0, 0])
+        let flex: Float = feetUp ? 0.535 : 0.23
+        let thigh = model.frame * simd_quatf(angle: -flex - 0.14 * beat * side, axis: [1, 0, 0])
         let shin = thigh * simd_quatf(angle: 0.38 + 0.12 * side * beat, axis: [1, 0, 0])
         let knee = hip + thigh.act([0, -0.57, 0])
         let ankle = knee + shin.act([0, -0.553, 0])
         recoveryLeg(hip, knee, ankle)
-        riverBoot(ankle, orientation: shin * simd_quatf(angle: 0.45, axis: [1, 0, 0]))
+        riverBoot(ankle, orientation: shin * simd_quatf(angle: feetUp ? 0.11 : 0.45, axis: [1, 0, 0]))
     }
 
     /// Pack straps stay with the pack when it catches. The beacon belongs to the jacket.

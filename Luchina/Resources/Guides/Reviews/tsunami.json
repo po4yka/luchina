@@ -1,5 +1,5 @@
 {
-  "content": "ffeb967fa9997ffa",
+  "content": "1e1b8ac1540937a7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 1, both, 1 low: No numbers for a safe height or distance (100 feet, one mile).",
-          "resolution": "Use signed routes and the local evacuation zone. NWS gives priority to local maps. A fixed height or distance cannot identify the boundary in every location."
+          "resolution": "Use signed routes and the local evacuation zone. NWS gives priority to local maps. A fixed height or distance cannot identify the boundary in every location. The NWS directs people to the local safe area, high ground or inland. A single height or distance cannot replace the local hazard map. The scope now distinguishes locations outside the zone."
         },
         {
           "text": "Step 2, both, 2 medium: 'Go when the shaking stops' has no condition for natural signs and no 'as soon as you can move safely'.",
@@ -341,6 +341,94 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "ffeb967fa9997ffa",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f97df5f2f21d3e60",
+      "findings": [
+        {
+          "text": "Steps 1–2: The first screen delays earthquake protection instructions and mentions only strong or long earthquakes. NWS directs people on beaches or near water to evacuate after an earthquake of any strength. Ready.gov says to protect yourself from shaking first.",
+          "resolution": "The first screen now includes protection during shaking and the rule for any earthquake near water."
+        },
+        {
+          "text": "Step 1: The instruction to wait until shaking stops lacks an explicit alternative for a sea roar or sudden water change without an earthquake. NWS directs immediate evacuation as soon as movement is safe.",
+          "resolution": "A sea roar, a change in water level or an official warning independently triggers departure as soon as safe."
+        },
+        {
+          "text": "Steps 3–4: The card explicitly permits entering a reinforced-concrete building despite visible earthquake damage. NWS advises staying away from buildings when earthquake damage is present. Its preparedness extract describes possible vertical evacuation but provides no such damage exception.",
+          "resolution": "Removed the exception for damage. The remaining vertical route depends on local official instructions."
+        },
+        {
+          "text": "Step 6: Offshore users are told to stay in deep water without explicit instructions to reach a safe depth if currently in shallow water. NWS marine guidance requires moving to a safe depth, which varies by region, and specifies a US minimum of 30 fathoms (180 feet).",
+          "resolution": "Added movement to a safe regional depth offshore. The US minimum cannot be applied worldwide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "47d4cb7123800274",
+      "findings": [
+        {
+          "text": "Steps 1–3: The evacuation instructions do not specify reaching a safe place outside the hazard or evacuation zone. NWS requires leaving that zone and, if the planned destination is unreachable, going as high or as far inland as possible. A small move uphill or inland may leave users exposed.",
+          "resolution": "The first screen and route instructions specify leaving the hazard zone. Step 3 now includes the NWS fallback of maximum attainable height or inland distance."
+        },
+        {
+          "text": "Step 2: 'When the shaking stops, go at once' is unconditional and can prompt evacuation after minor shaking away from the water. Ready.gov conditions evacuation on natural signs or official warnings, and NWS applies the any-strength earthquake rule specifically to beaches and locations near water.",
+          "resolution": "Step 2 restricts evacuation after any earthquake to the beach and areas near water. Elsewhere in the coastal hazard zone it requires strong or long shaking, another natural sign or a warning."
+        },
+        {
+          "text": "Steps 1 and 6: The first screen directs users to leave immediately at a warning without clearly limiting that instruction to people on shore. The scope includes boats, but only step 6 explains that people already offshore should remain at sea. NWS marine guidance explicitly distinguishes these situations.",
+          "resolution": "Step 1 now distinguishes people already offshore from those on land. The first group stays at sea under marine warnings. Step 6 keeps the full instructions for boats."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "72148803d9cca344",
+      "findings": [
+        {
+          "text": "Step 6: The Russian US variant replaces the condition 'if safe' with 'по возможности' (if possible) for going ashore. A feasible landing may still be dangerous. Both the English US variant and the general Russian instructions explicitly require safety.",
+          "resolution": "The US Russian text now explicitly conditions disembarkation and the climb on safety, matching the English and general instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "72148803d9cca344",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1e1b8ac1540937a7",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The evacuation instructions include low coastal areas even when outside the mapped hazard zone. Ready.gov and FEMA explicitly advise people outside the hazard zone who receive a warning to stay put unless officials direct otherwise.",
+          "resolution": "Kept both instructions after checking the complete NWS During a Tsunami page. Its outside-zone advice assumes a safe place. Its sections on official and natural warnings explicitly include low-lying coastal areas as well as mapped zones. Its beach note covers shaking of any strength. Step 1 protects people still exposed at the waterfront or on low ground. Step 3 retains the FEMA rule for people already safe outside the zone and gives priority to local instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1e1b8ac1540937a7",
       "findings": []
     }
   ],

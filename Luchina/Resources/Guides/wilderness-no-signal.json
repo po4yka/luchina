@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "id": "wilderness-no-signal",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "antenna.radiowaves.left.and.right.slash",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "scothelp": {
+      "title": "Calling for help",
+      "publisher": "Mountaineering Scotland",
+      "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "telstra": {
+      "title": "Tips for reaching 000 if you’re having trouble connecting",
+      "publisher": "Telstra",
+      "url": "https://www.telstra.com.au/exchange/tips-for-reaching-000-if-you-re-having-trouble-connecting",
+      "region": "AU",
+      "published": "2026-08-24",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "publisher": "Public Safety Command Center 112",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nz": {
+      "title": "Emergencies and Survival",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/emergency",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/gtgemergencyplan.htm",
+      "region": "US",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nhshypo": {
+      "title": "Hypothermia",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/hypothermia/",
+      "region": "GB",
+      "published": "2023-06-09",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "No mobile signal on the trail",
+    "ru": "Нет мобильной связи в походе"
+  },
+  "scope": {
+    "en": "For an emergency outdoors. A failed call does not confirm that help is on the way.",
+    "ru": "Для экстренной ситуации на природе. Неудачный звонок не означает, что помощь уже в пути."
+  },
+  "terms": {
+    "en": "no network signal coverage mountains emergency phone dead zone",
+    "ru": "нет связи лес горы сеть не ловит телефон вне зоны покрытия не дозвониться"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get away from danger. Give first aid if needed. Ask someone else to call while you help. Try the emergency number even if your own network is unavailable. Where supported, a compatible phone may use another network. An emergency call over a cellular network needs coverage.",
+        "ru": "Уйдите от опасности. При необходимости окажите первую помощь. Попросите другого человека позвонить, пока вы помогаете. Попробуйте экстренный вызов, даже если своей сети нет. Совместимый телефон может использовать другую сеть, если это поддерживается на месте. Даже для экстренного сотового вызова нужно покрытие."
+      },
+      "support": [
+        {
+          "source": "scothelp",
+          "passage": "How to deal with an emergency"
+        },
+        {
+          "source": "telstra",
+          "passage": "Your phone will try to connect to another mobile network"
+        },
+        {
+          "source": "faq",
+          "passage": "Mobile operator coverage"
+        },
+        {
+          "source": "nz",
+          "passage": "What to do in an emergency, apply first aid if required"
+        }
+      ],
+      "shortcuts": [
+        {
+          "step": 3,
+          "label": {
+            "en": "Life at risk, no coverage — beacon",
+            "ru": "Угроза жизни, нет сети — радиомаяк"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the other phones in your group. One may have coverage. Save battery power for the call and for rescuers to call back.",
+        "ru": "Проверьте телефоны спутников. У кого-то может быть связь. Сохраните заряд для вызова и обратного звонка спасателей."
+      },
+      "support": [
+        {
+          "source": "scothelp",
+          "passage": "Check who else in your party has a mobile phone"
+        }
+      ],
+      "links": [
+        "report-coordinates"
+      ]
+    },
+    {
+      "text": {
+        "en": "For danger to life, activate your personal locator beacon as instructed under open sky. Leave it on and stay there until help arrives unless your life is in immediate danger there. Follow instructions for satellite messengers. At a hut, ask staff for help or a radio.",
+        "ru": "При угрозе жизни включите персональный аварийный радиомаяк по инструкции под открытым небом. Не выключайте его и оставайтесь там до прибытия помощи, если там нет непосредственной угрозы жизни. Спутниковое устройство связи используйте по инструкции. В приюте попросите помощи или рацию."
+      },
+      "support": [
+        {
+          "source": "nz",
+          "passage": "How to get help"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Emergency beacons"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Personal Locator Beacons"
+        },
+        {
+          "source": "plan",
+          "passage": "Stay put once you have shared your location, immediate threat to life exception"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask a passing hiker to report your location and injuries. If lost or if rescuers have your location, stay put unless your life is in immediate danger. Keep warm and signal. Otherwise consider a safe nearby place to call from. If no call or signal gets through and an injured person cannot walk, continue first aid. Assess the risks. Only use a known safe route to help. Send a pair if possible and keep someone with the injured person. Never leave someone with suspected hypothermia alone. Use “Hypothermia”. Only if you are their sole companion and they can safely wait alone, stabilise them, protect them from the cold and go for help as a last resort. Use the card “Signal for help”.",
+        "ru": "Попросите встречного туриста передать спасателям ваше место и сведения о травмах. Если заблудились или спасатели знают ваше место, оставайтесь там, если нет непосредственной угрозы жизни. Сохраняйте тепло и подавайте сигналы. Иначе оцените, можно ли безопасно позвонить из другого места поблизости. Если связаться со спасателями не удалось и пострадавший не может идти, продолжайте оказывать первую помощь. Оцените риск. Идите за помощью только по знакомому безопасному пути. По возможности отправьте пару участников, оставьте кого-нибудь с пострадавшим. При подозрении на переохлаждение не оставляйте человека одного. Откройте «Переохлаждение». Только если кроме вас рядом никого нет и пострадавший может безопасно дождаться помощи один, стабилизируйте его состояние, защитите от холода и в крайнем случае идите за помощью. Откройте карточку «Как подать сигнал бедствия»."
+      },
+      "support": [
+        {
+          "source": "plan",
+          "passage": "Await rescue"
+        },
+        {
+          "source": "plan",
+          "passage": "If you cannot call"
+        },
+        {
+          "source": "nz",
+          "passage": "No Communications?"
+        },
+        {
+          "source": "plan",
+          "passage": "If someone in your group gets injured, send others to get help"
+        },
+        {
+          "source": "plan",
+          "passage": "If someone in your group gets injured, first aid and the case of a single companion"
+        },
+        {
+          "source": "scothelp",
+          "passage": "If there is no mobile coverage, consider a different place to call"
+        },
+        {
+          "source": "nhshypo",
+          "passage": "While waiting for help, make sure someone stays with the person"
+        }
+      ],
+      "links": [
+        "distress-signals",
+        "hypothermia"
+      ]
+    }
+  ]
+}

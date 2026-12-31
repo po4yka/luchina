@@ -2,7 +2,7 @@
 
 A package adds public content to the app: a map, satellite images, a book, guide updates, a language model or a model for speech recognition. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
 
-**Forty-six packages are available: the maps and the satellite images of Armenia, Austria, Azerbaijan, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, France, Georgia, Hungary, Latvia, Lithuania, Luxembourg, Malta, Moldova, the Netherlands, Slovakia and Slovenia, and the six [models](MODELS.md).** The images of Armenia, Cyprus, France and Georgia have version 2, which corrects the [colors](MAPS.md#colors-of-neighboring-mosaics). All other packages have version 1. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
+**Fifty-six packages are available: the maps and the satellite images of Armenia, Austria, Azerbaijan, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Estonia, France, Georgia, Germany, Hungary, Italy, Latvia, Lithuania, Luxembourg, Malta, Moldova, the Netherlands, Poland, Slovakia, Slovenia, Spain and Ukraine, and the six [models](MODELS.md).** The images of Armenia, Cyprus, France and Georgia have version 2, which corrects the [colors](MAPS.md#colors-of-neighboring-mosaics). All other packages have version 1. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
 
 ## Files on the server
 
@@ -56,7 +56,7 @@ Never change a file below `<id>/<version>/`. Publish a new version.
 | --- | --- |
 | `format` | `1`. The app refuses a different number. |
 | `id` | 1–64 characters: `a`–`z`, `0`–`9`, `.` and `-`. The first character is a letter or a digit. An ID never changes. |
-| `type` | `map`, `book`, `document`, `guides`, `model`, `images` or `speech` |
+| `type` | `map`, `book`, `document`, `guides`, `model`, `images`, `speech` or [`search`](ANSWERS.md#search-by-meaning) |
 | `version` | A whole number from 1. Each change of the content or the manifest needs a higher number. |
 | `minimumApp` | Three numbers with dots. An earlier app refuses the package. |
 | `name` | Text for each interface language. `en` is required and is the fallback. |

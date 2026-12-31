@@ -5,6 +5,7 @@ struct BatchList: View {
     @Environment(Session.self) private var session
     @State private var query = ""
     @State private var adding = false
+    @State private var scanning = false
 
     var body: some View {
         if let inventory = session.household?.inventory {
@@ -13,6 +14,7 @@ struct BatchList: View {
             }
             List {
                 Button(app.text("Add batch"), systemImage: "plus.circle") { adding = true }
+                Button(app.text("Scan package"), systemImage: "barcode.viewfinder") { scanning = true }
                 if rows.isEmpty { Text(app.text("No results")).foregroundStyle(.secondary) }
                 ForEach(StockGroup.allCases) { group in
                     let matches = rows.filter { $0.item.group == group }
@@ -26,11 +28,17 @@ struct BatchList: View {
                         }
                     }
                 }
+                if inventory.products != nil {
+                    NavigationLink { SavedBarcodes() } label: {
+                        Label(app.text("Saved barcodes", table: "SupplyScan"), systemImage: "barcode")
+                    }.accessibilityIdentifier("inventory.barcodes")
+                }
             }
             .navigationTitle(app.text("Items and history"))
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .searchable(text: $query, prompt: app.text("Item or storage place"))
             .sheet(isPresented: $adding) { ItemEditor() }
+            .sheet(isPresented: $scanning) { ItemEditor(scanning: true) }
         }
     }
 }
@@ -131,6 +139,8 @@ struct ItemEditor: View {
     var purchase: Purchase?
     var shopping = false
     var initialGroup: StockGroup = .water
+    /// Opens the camera first.
+    var scanning = false
     @State private var item = StockItem(name: "", group: .water, unit: .litre)
     @State private var place = ""
     @State private var dated = false
@@ -139,6 +149,17 @@ struct ItemEditor: View {
     @State private var cost = ""
     @State private var currency = "XXX"
     @State private var loaded = false
+    @State private var scanner = SupplyScanner()
+    @State private var remember = false
+    @State private var question: LabelDate?
+    @State private var replacement: Replacement?
+
+    /// A value from the label that differs from the value in the form.
+    private struct Replacement {
+        let old: String
+        let new: String
+        let apply: () -> Void
+    }
 
     private var title: String {
         if batch != nil { return app.text("Edit and review") }
@@ -157,14 +178,30 @@ struct ItemEditor: View {
         return quantity.stockNumber(app)
     }
 
+    /// The quantity of a saved batch comes from its history.
+    private var fixedAmount: Bool { batch != nil || (!shopping && purchase != nil) }
+
+    private var saved: KnownProduct? { scanner.code.flatMap { session.household?.inventory.product($0) } }
+
+    /// What the barcode can keep. An opened batch counts with the quantity that the user received.
+    private var product: KnownProduct? {
+        guard !shopping, let code = scanner.code, let amount = batch?.history.first?.amount ?? amount else { return nil }
+        let product = KnownProduct(code: code, item: item, amount: amount)
+        return product.valid ? product : nil
+    }
+
     private var valid: Bool {
         guard item.valid, let value = amount else { return false }
         return !shopping || (value > 0 && (cost.isEmpty || cost.stockNumber(app) != nil))
     }
 
     var body: some View {
-        Editor(title: title, draft: loaded ? [item, place, (dated ? expiry : nil) as Date?, quantity, cost, currency] as [AnyHashable] : nil,
+        Editor(title: title, draft: loaded ? [item, place, (dated ? expiry : nil) as Date?, quantity, cost, currency, remember] as [AnyHashable] : nil,
                valid: valid, remove: removePurchase, save: save) {
+            if !shopping {
+                SupplyScanSection(scanner: scanner, starts: scanning)
+                if let saved { savedProduct(saved) }
+            }
             Section {
                 if batch == nil, purchase == nil || shopping && purchase?.linked == false {
                     Picker(app.text("Category"), selection: $item.group) {
@@ -179,9 +216,10 @@ struct ItemEditor: View {
                     }
                 }
                 EntryField(title: app.text("Item"), prompt: item.group.title(app), text: $item.name)
-
+                if !shopping { names }
                 EntryField(title: app.text("Quantity") + " · " + item.unit.title(app), prompt: "0", text: $quantity, keyboard: .decimalPad, fieldID: "batch.quantity")
-                    .disabled(batch != nil || (!shopping && purchase != nil))
+                    .disabled(fixedAmount)
+                if !shopping, !fixedAmount { quantities }
             }
             if shopping {
                 Section {
@@ -195,9 +233,48 @@ struct ItemEditor: View {
                     EntryField(title: app.text("Storage place"), prompt: app.text("Optional"), text: $place)
                     Toggle(app.text("Has an expiration date"), isOn: $dated)
                     if dated { DatePicker(app.text("Expiration date"), selection: $expiry, displayedComponents: .date) }
+                    ForEach(scanner.label.dates) { date in
+                        if date.meaning == .production {
+                            DetailLabel(title: date.title(app), detail: date.detail(app), symbol: "hammer", color: .secondary)
+                                .accessibilityIdentifier("supply.production")
+                        } else if !dated || !date.readings.contains(ExpirationDay(expiry)) {
+                            Suggestion(value: date.title(app), detail: date.detail(app), symbol: date.clear ? "calendar" : "questionmark.circle", id: "supply.date") {
+                                if date.clear { use(date.readings[0]) } else { question = date }
+                            }
+                        }
+                    }
+                }
+                if let product, product != saved {
+                    Section {
+                        Toggle(saved == nil ? app.text("Remember the name and quantity for this barcode", table: "SupplyScan")
+                            : app.text("Replace the name and quantity saved for this barcode", table: "SupplyScan"), isOn: $remember)
+                            .accessibilityIdentifier("supply.remember")
+                    } footer: {
+                        Text(product.detail(app))
+                    }
                 }
             }
-        }.onAppear {
+        }
+        .alert(app.text("Replace the current value?", table: "SupplyScan"), isPresented: Binding(
+            get: { replacement != nil }, set: { if !$0 { replacement = nil } }
+        ), presenting: replacement) { value in
+            Button(app.text("Replace", table: "SupplyScan")) { value.apply() }
+            Button(app.text("Cancel"), role: .cancel) {}
+        } message: { Text(verbatim: $0.old + "\n→ " + $0.new) }
+        .alert(app.text("When does this package expire?", table: "SupplyScan"), isPresented: Binding(
+            get: { question != nil }, set: { if !$0 { question = nil } }
+        ), presenting: question) { date in
+            ForEach(date.readings, id: \.self) { day in
+                Button(day.text(app)) { set(day) }
+            }
+            Button(app.text("Cancel"), role: .cancel) {}
+        } message: { date in
+            let current = dated ? "\n" + app.text("Current value: \(ExpirationDay(expiry).text(app))", table: "SupplyScan") : ""
+            Text(verbatim: "“\(date.text)”\n" + date.detail(app) + " " + app.text("If you are not sure, close this question and check the package.", table: "SupplyScan") + current)
+        }
+        .onChange(of: scanner.code) { remember = false }
+        .onDisappear { scanner.reset() }
+        .onAppear {
             guard !loaded else { return }
             loaded = true
             item = batch?.item ?? purchase?.item ?? StockItem(name: "", group: initialGroup, unit: initialGroup.units[0])
@@ -210,10 +287,81 @@ struct ItemEditor: View {
         }
     }
 
+    private func savedProduct(_ saved: KnownProduct) -> some View {
+        Section {
+            if fixedAmount ? item.name != saved.item.name : item != saved.item || amount != saved.amount {
+                Suggestion(value: saved.item.title(app), detail: saved.detail(app), symbol: "barcode", id: "supply.saved") {
+                    if fixedAmount { return use(name: saved.item.name) }
+                    let untouched = item == StockItem(name: "", group: initialGroup, unit: initialGroup.units[0]) && quantity.isEmpty
+                    let old = [item.group.title(app), item.name, quantity + " " + item.unit.title(app)].filter { !$0.isEmpty }.joined(separator: " · ")
+                    offer(saved.summary(app), instead: untouched ? "" : old) {
+                        item = saved.item
+                        quantity = app.quantity(saved.amount)
+                    }
+                }
+            } else {
+                DetailLabel(title: saved.item.title(app), detail: saved.detail(app), symbol: "barcode")
+            }
+        } header: {
+            Text(app.text("Saved for this barcode", table: "SupplyScan"))
+        } footer: {
+            Text(app.text("Read the expiration date on this package. The app does not reuse an earlier date.", table: "SupplyScan"))
+        }
+    }
+
+    @ViewBuilder private var names: some View {
+        ForEach(scanner.label.names.prefix(3).filter { $0 != item.name }, id: \.self) { name in
+            Suggestion(value: name, detail: app.text("Use as the name", table: "SupplyScan"), id: "supply.name") { use(name: name) }
+        }
+        if !scanner.texts.isEmpty {
+            Menu {
+                ForEach(scanner.texts, id: \.self) { text in Button(text) { use(name: text.trimmed) } }
+            } label: {
+                Label(app.text("All text on the label", table: "SupplyScan"), systemImage: "text.alignleft").menuRow()
+            }.accessibilityIdentifier("supply.text")
+        }
+    }
+
+    @ViewBuilder private var quantities: some View {
+        let found = scanner.label.quantities
+        ForEach(found.filter { item.group.units.contains($0.unit) && !($0.amount == amount && $0.unit == item.unit) }.prefix(3)) { value in
+            let title = app.quantity(value.amount) + " " + value.unit.title(app)
+            Suggestion(value: title, detail: app.text("On the label: \(value.text)", table: "SupplyScan"), id: "supply.quantity") {
+                offer(title, instead: quantity.isEmpty ? "" : quantity + " " + item.unit.title(app)) {
+                    item.unit = value.unit
+                    quantity = app.quantity(value.amount)
+                }
+            }
+        }
+        if let other = found.first(where: { !item.group.units.contains($0.unit) }), !found.contains(where: { item.group.units.contains($0.unit) }) {
+            Text(app.text("The label shows \(other.text). This category uses another unit. Enter the quantity yourself.", table: "SupplyScan"))
+                .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("supply.unit")
+        }
+    }
+
+    private func use(name: String) { offer(name, instead: item.name) { item.name = name } }
+
+    private func use(_ day: ExpirationDay) {
+        offer(day.text(app), instead: dated ? ExpirationDay(expiry).text(app) : "") { set(day) }
+    }
+
+    private func set(_ day: ExpirationDay) {
+        guard let date = day.date() else { return }
+        dated = true
+        expiry = date
+    }
+
+    /// Fills an empty value. Asks before it replaces another one.
+    private func offer(_ new: String, instead old: String, apply: @escaping () -> Void) {
+        if old.trimmed.isEmpty || old == new { apply() } else { replacement = Replacement(old: old, new: new, apply: apply) }
+    }
+
     private func save() -> Bool {
         guard valid, let amount else { return false }
         let day = dated ? ExpirationDay(expiry) : nil
+        let known = remember ? product : nil
         return session.update { plan in
+            if let known { plan.inventory.remember(known) }
             if shopping {
                 var row = purchase ?? Purchase(item: item, amount: amount)
                 row.item = item

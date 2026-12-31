@@ -1,5 +1,5 @@
 {
-  "content": "73d8782832124e00",
+  "content": "18ce779e40653006",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -282,43 +282,43 @@
       "findings": [
         {
           "text": "Step 1 · High · Both languages omit wheezing and persistent coughing as warning signs of tick anaphylaxis (autick L85–90).",
-          "resolution": null
+          "resolution": "Step 1 includes wheeze and persistent cough as Healthdirect anaphylaxis signs."
         },
         {
           "text": "Step 1 · High · Both languages place card navigation before immediate adrenaline administration and omit following an available allergy action plan (autick L178–187).",
-          "resolution": null
+          "resolution": "Adrenaline and the action plan precede guide navigation per Healthdirect."
         },
         {
           "text": "Step 2 · High · Both languages omit urgent medical help if freezing is impossible or the Australian tick remains attached after the expected five minutes (autick L144–150).",
-          "resolution": null
+          "resolution": "Step 2 uses the Healthdirect five-minute check and urgent referral if freezing fails or is not possible."
         },
         {
           "text": "Step 2 · Moderate · Both languages omit the separate Australian recommendation for an embedded tick and apply the spray instructions generally (autick L144–146).",
-          "resolution": null
+          "resolution": "The Australian path separates an embedded tick from the ether spray instructions per Healthdirect."
         },
         {
           "text": "Steps 2–3 · High · Both languages split grasping and pulling across screens, delaying the warning against squeezing until after the tick is grasped (tick L39–40).",
-          "resolution": null
+          "resolution": "Step 3 combines close grasp and steady pull with the no-squeeze warning before removal."
         },
         {
           "text": "Step 2 · Moderate · Both languages omit available US alternatives to fine-tipped tweezers despite the instruction to avoid delaying removal (tick L38–39).",
-          "resolution": null
+          "resolution": "For US exposure step 3 includes regular tweezers or fingers when fine tips are unavailable per CDC."
         },
         {
           "text": "Steps 2–3 · Moderate · Both languages omit the warning against heat and substances such as petroleum jelly to force detachment in the US (tick L49–51).",
-          "resolution": null
+          "resolution": "The US step excludes heat, petroleum jelly and other detachment substances per CDC."
         },
         {
           "text": "Step 5 · Moderate · Both languages omit nausea from urgent assessment criteria and omit the one-month TBE and three-month Lyme exposure windows (nhstbe L98–103, nhslyme L108–113).",
-          "resolution": null
+          "resolution": "Step 5 gives NHS nausea and recent-exposure windows for both conditions."
         },
         {
           "text": "Step 6 · Moderate · Both languages suggest Lyme disease without distinguishing Australian exposure, where locally acquired Lyme disease is unsupported (autick L215–219).",
-          "resolution": null
+          "resolution": "Step 6 distinguishes Australian exposure from travel to Lyme areas per Healthdirect."
         },
         {
           "text": "Step 8 · Low · English ambiguously recommends lightweight clothing while Russian correctly specifies light-coloured clothing (nhslyme L107).",
-          "resolution": null
+          "resolution": "Step 8 now specifies light colour for visibility per NHS."
         }
       ]
     },
@@ -339,55 +339,55 @@
       "findings": [
         {
           "text": "Step 1 | High | EN/RU omit wheezing and persistent cough as anaphylaxis signs and require severe dizziness instead of any dizziness (Healthdirect AU L85–90).",
-          "resolution": null
+          "resolution": "Step 1 includes wheezing, persistent cough and dizziness without a severity qualifier per Healthdirect."
         },
         {
           "text": "Step 1 | High | EN/RU place the adrenaline instruction after a referral to another card, which can delay treatment during navigation or read-aloud (Healthdirect AU L135–136).",
-          "resolution": null
+          "resolution": "The first step now puts adrenaline and an ambulance ahead of navigation."
         },
         {
           "text": "Step 2 | High | EN/RU omit urgent medical help if freezing is impossible or the tick remains attached after about five minutes (Healthdirect AU L144–150).",
-          "resolution": null
+          "resolution": "The Australian urgent fallback and time check are on the live-tick shortcut."
         },
         {
           "text": "Steps 2–3 | High | EN/RU provide no Russian removal pathway and present a no-twist technique that conflicts with Moscow guidance for self-removal (Rospotrebnadzor L14–17, CDC L39–40).",
-          "resolution": null
+          "resolution": "Step 3 keeps Moscow rotation separate from the US and UK straight pull. Prefer medical removal in Moscow. Elsewhere use local guidance."
         },
         {
           "text": "Steps 2–3 | High | EN/RU require users to advance screens after grasping the tick, before explaining how to pull without squeezing it (CDC L39–40, NHS Lyme L85–86).",
-          "resolution": null
+          "resolution": "Steps 2 and 3 no longer split the act of grasping from pulling per CDC and NHS."
         },
         {
           "text": "Step 3 | Medium | EN/RU omit the US warning against using heat, petroleum jelly or other substances to detach ticks (CDC L48–51).",
-          "resolution": null
+          "resolution": "Step 3 includes the CDC no-heat and no-substance warning."
         },
         {
           "text": "Steps 3–4 | High | EN/RU give conflicting testing advice without regional boundaries, and the after-removal shortcut bypasses the CDC treatment warning (CDC L120–126, Rospotrebnadzor L23–38, NHS Lyme L86–89).",
-          "resolution": null
+          "resolution": "Step 4 separates US treatment decisions from Moscow laboratory testing and repeats them at shortcut entry."
         },
         {
           "text": "Step 4 | High | EN/RU generalize the Russian 96-hour limit without identifying immunoglobulin, the positive TBE virus test condition or attachment as the starting point (Rospotrebnadzor L38–46).",
-          "resolution": null
+          "resolution": "Step 4 limits immunoglobulin to the Moscow guidance after a positive tick test for encephalitis virus. The limit runs from attachment. No dose is supplied."
         },
         {
           "text": "Step 4 | Medium | EN/RU extend immediate medical consultation to all TBE-risk areas despite NHS advice that asymptomatic UK bites generally require no further action (NHS Lyme L89, NHS TBE L18–28).",
-          "resolution": null
+          "resolution": "Step 4 distinguishes the asymptomatic NHS path from Moscow referral rather than applying the same instruction worldwide."
         },
         {
           "text": "Step 4 | Medium | EN/RU omit handwashing and an immediate check for additional attached ticks after removal (CDC L42–43, Rospotrebnadzor L19).",
-          "resolution": null
+          "resolution": "Step 4 now washes hands and checks for further ticks per CDC and Moscow guidance."
         },
         {
           "text": "Step 5 | High | EN/RU omit nausea from urgent symptoms and fail to specify recent exposure to tick habitat when no bite was noticed (NHS TBE L98–106).",
-          "resolution": null
+          "resolution": "Step 5 includes nausea and exposure to tick habitat even without a recognised bite per NHS."
         },
         {
           "text": "Step 6 | Medium | EN/RU ambiguously attribute the preceding neurological emergency signs to Lyme disease instead of distinguishing possible TBE (NHS TBE L90–113, CDC TBE L45–51).",
-          "resolution": null
+          "resolution": "Step 5 identifies possible encephalitis with neurological signs before step 6 describes the Lyme rash and illness."
         },
         {
           "text": "Step 8 | Medium | EN uses ambiguous wording for light clothing, while RU correctly specifies light-coloured clothing for tick visibility (NHS Lyme L107).",
-          "resolution": null
+          "resolution": "Step 8 uses light-coloured clothing in English and Russian for visibility."
         }
       ]
     },
@@ -400,13 +400,555 @@
       "findings": [
         {
           "text": "Step 1, moderate, missing evidence: the supplied nhsinsect excerpt omits the emergency 999 anaphylaxis section cited to support symptoms such as blue, grey or pale skin, fast breathing and swallowing difficulty (source: nhsinsect).",
-          "resolution": null
+          "resolution": "Checked the complete NHS Insect bites and stings emergency section, lines 189 to 199. It supports colour, breathing and swallowing signs on step 1."
         },
         {
           "text": "Step 3 and Step 4, moderate, inconsistency: Step 3 advises not to rely on tick testing for treatment decisions while Step 4 advises saving the tick for laboratory testing without clarifying that testing is region-specific Russian guidance (sources: tick, rptick).",
-          "resolution": null
+          "resolution": "Step 4 groups the differing CDC and Moscow testing policies under explicit locations."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77f7a726169d505d",
+      "findings": [
+        {
+          "text": "Step 1 — High. Anaphylaxis positioning is missing. Lie the person down, raising the legs where appropriate. If breathing is difficult, allow sitting with legs extended. Sources: autick L182–191, rcuk L100–101.",
+          "resolution": "Step 1 covers lying down, breathing difficulty, reduced response and no standing per RCUK."
+        },
+        {
+          "text": "Step 1 — High. The adrenaline instructions omit the outer-thigh injection site and a second dose if symptoms persist five minutes after the first. Source: rcuk L103–104.",
+          "resolution": "Step 1 adds the RCUK injection site and tested repeat interval."
+        },
+        {
+          "text": "Step 1 — High. No recovery position is given for someone with reduced responsiveness who is breathing normally. Place them on their side unless trauma is suspected. Source: rcuk L78–83.",
+          "resolution": "Step 1 covers lying down, breathing difficulty, reduced response and no standing per RCUK."
+        },
+        {
+          "text": "Step 1 — High. Emergency recognition omits sudden mouth swelling, marked drowsiness and blue, grey or pale lips or tongue. These can independently require an emergency call. Source: nhsinsect L189–196.",
+          "resolution": "Step 1 adds mouth swelling, drowsiness and lip colour changes per NHS."
+        },
+        {
+          "text": "Steps 2, 4 and 5 shortcuts — Critical. Starting from these shortcuts bypasses the only anaphylaxis instructions. Even the Danger signs shortcut omits breathing difficulty, throat swelling, collapse and immediate adrenaline and ambulance action. Sources: autick L74–90, nhsinsect L189–199, rcuk L95–104.",
+          "resolution": "All shortcuts now point immediately to the anaphylaxis action for sudden symptoms."
+        },
+        {
+          "text": "Step 2 — High. Australian instructions prohibit pulling a live tick but omit the separate warnings against squeezing, agitating or twisting it, which can increase saliva injection and trigger a serious reaction. Source: autick L119–141, L166.",
+          "resolution": "Step 2 prohibits disturbing a live Australian tick and unsafe removal substances per Healthdirect."
+        },
+        {
+          "text": "Step 2 — Moderate. For an embedded Australian tick, both languages replace the instruction to apply permethrin cream to the tick with an unspecified request for advice, leaving the immediate treatment unclear. Source: autick L144–150.",
+          "resolution": "The embedded Australian tick path now names application to the tick under local advice per Healthdirect."
+        },
+        {
+          "text": "Steps 3–4 — Moderate. US and UK instructions omit disposal of the removed tick, including the CDC warning against crushing it with fingers. Give a safe disposal method such as sealing it in a container. Sources: tick L41, nhslyme L86.",
+          "resolution": "Step 3 covers safe disposal and no crushing per CDC."
+        },
+        {
+          "text": "Step 4 — Moderate. Moscow instructions omit disinfection of the bite and the specific direction to treat retained black mouthparts with 5% iodine and leave them to come out naturally. Source: rptick L18–20.",
+          "resolution": "Step 4 now covers Moscow disinfection and referral for remnants. No invasive home removal is advised."
+        },
+        {
+          "text": "Step 4 — High. Moscow instructions omit immediate infectious-disease consultation for any positive tick test and clinician-prescribed antibiotic prophylaxis by day five after attachment for the specified bacterial infections. Source: rptick L37–40.",
+          "resolution": "Step 4 gives immediate infectious disease consultation after any positive Moscow result. Treatment decisions stay with the clinician."
+        },
+        {
+          "text": "Step 4 — Moderate. Moscow specimen instructions omit keeping the tick intact with damp cotton, prompt laboratory delivery, reporting the attachment date and location, and refrigeration at 4°C for no more than three days if same-day delivery is impossible. Source: rptick L44–46.",
+          "resolution": "Step 4 now calls for prompt intact delivery in Moscow. The closed-container direction is common to the collection options. Consult the receiving laboratory for storage conditions."
+        },
+        {
+          "text": "Steps 4–5 — High. The US follow-up advice limits the rash trigger to round or oval rashes. CDC advises medical assessment for any rash or fever within several weeks and reporting when and where the bite occurred. Source: tick L133–137.",
+          "resolution": "The US path now escalates any rash or fever per CDC."
+        },
+        {
+          "text": "Steps 4–5 — High. UK reassurance and follow-up omit urgent assessment for a previous serious insect-bite reaction, worsening or persistent symptoms, abdominal pain with vomiting, or other concerning symptoms. Source: nhsinsect L177–188.",
+          "resolution": "The UK path includes previous serious reactions, worsening and worrying symptoms per NHS."
+        },
+        {
+          "text": "Step 5 — Moderate. The danger-sign shortcut omits blurred vision and generalized weakness as possible Australian tick paralysis symptoms, and vomiting and generalized weakness as possible early encephalitis symptoms requiring medical assessment. Sources: autick L202–208, cdctbe L30–44.",
+          "resolution": "Step 5 includes Australian neurological warning signs per Healthdirect."
+        },
+        {
+          "text": "Step 5 — Moderate. The urgent UK symptom list omits fatigue, loss of energy and joint pain as possible flu-like symptoms after exposure. Step 6 mentions flu-like illness without explicitly extending urgent assessment to these symptoms. Sources: nhslyme L41–45, L108–115, nhstbe L82–88, L98–103.",
+          "resolution": "The UK path adds fatigue and joint pain per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "77f7a726169d505d",
+      "findings": [
+        {
+          "text": "Step 1 | severity: moderate | Issue: Anaphylaxis care gives no positioning instruction in either language. The sources say to lie the person down and raise the legs, or let them sit with legs extended if breathing is difficult. The step also gives no action for someone unresponsive but breathing normally (recovery position). It only points to another guide. | Source: autick L182-186; rcuk L82, L101",
+          "resolution": "Step 1 covers lying down, breathing difficulty, reduced response and no standing per RCUK."
+        },
+        {
+          "text": "Step 1 | severity: moderate | Issue: The step does not say to give a second adrenaline dose if symptoms persist 5 minutes after the first. It only defers to an action plan, which the user may not have, and to another guide. | Source: rcuk L103-104",
+          "resolution": "Step 1 adds the RCUK injection site and tested repeat interval."
+        },
+        {
+          "text": "Step 2 | severity: moderate | Issue: For a tick embedded in the skin in Australia, the card says only to 'ask about' permethrin cream (RU 'уточните применение'). The source directly says to use permethrin cream on the tick. The card does not say whom to ask or what to do meanwhile, so an offline user has no usable action and may delay killing the tick. | Source: autick L146",
+          "resolution": "The embedded Australian tick path now names application to the tick under local advice per Healthdirect."
+        },
+        {
+          "text": "Steps 2-3 | severity: moderate | Issue: The warning against heat, petroleum jelly and other substances is limited to the US in both languages. The Australian source also prohibits methylated spirits, kerosene, petroleum jelly, nail polish, oil, alcohol and a lighted match, and says not to squeeze or agitate the tick. Australian users are told only not to pull it, and the US-only wording may imply these methods are acceptable elsewhere. | Source: autick L45, L155-166",
+          "resolution": "Step 2 prohibits disturbing a live Australian tick and unsafe removal substances per Healthdirect."
+        },
+        {
+          "text": "Step 4 | severity: low to moderate | Issue: For Moscow, the card gives a result-specific action only for a tick positive for encephalitis virus. The source says to see an infectious disease doctor immediately after any positive result. For Borrelia, Anaplasma or Ehrlichia, that doctor prescribes preventive antibiotics no later than the fifth day after attachment. This second time limit is missing, although the general advice to contact a doctor promptly partly mitigates it. | Source: rptick L37, L40",
+          "resolution": "Step 4 gives immediate infectious disease consultation after any positive Moscow result. Treatment decisions stay with the clinician."
+        },
+        {
+          "text": "Step 5, shortcut 'Danger signs' | severity: moderate | Issue: A user who starts from this shortcut gets only neurological and infection signs. Trouble breathing, swelling of the throat or tongue, and collapse after a tick bite are missing, and nothing points back to step 1. These signs require an immediate ambulance call and adrenaline if available. | Source: autick L74, L85-90, L178; nhsinsect L189-196",
+          "resolution": "All shortcuts now point immediately to the anaphylaxis action for sudden symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "013bee6451130396",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages place immediate positioning after the five-minute repeat-dose instruction. Lay the person down promptly, allowing sitting with extended legs for breathing difficulty, before describing the repeat dose. Source: rcuk L100–104, autick L182–186.",
+          "resolution": "Step 1 positions immediately before considering the later repeat dose per RCUK."
+        },
+        {
+          "text": "Step 1 — High — Both languages omit very rapid breathing and a blue, grey or pale tongue as emergency signs. These can occur without obvious breathing difficulty or visible skin or lip changes. Source: nhsinsect L189–196.",
+          "resolution": "Step 1 adds rapid breathing and tongue colour change per NHS."
+        },
+        {
+          "text": "Steps 2, 4 and 5 — Moderate — Both languages direct ambulance calls for any sudden allergy signs, including potentially mild local reactions. Specify the severe signs from step 1. Source: autick L76–90, nhsinsect L36 and L189–199.",
+          "resolution": "All shortcut reminders now refer to suspected anaphylaxis, not mild allergy."
+        },
+        {
+          "text": "Step 4 — Moderate — Moscow instructions omit the specific care for a retained black dot. Disinfect it with 5% iodine and leave it to come out naturally. Asking a doctor alone leaves immediate handling unclear. Source: rptick L20.",
+          "resolution": "Moscow disinfection and prompt clinical advice cover remnants. A product concentration for home treatment of an uncertain retained part is outside the lay procedure."
+        },
+        {
+          "text": "Step 4 — Moderate — Moscow specimen instructions omit moist cotton and refrigeration if same-day delivery is impossible. The source specifies storage at +4°C for up to three days, while preserving the earlier prophylaxis deadline. Source: rptick L43–46.",
+          "resolution": "Moscow collection now includes damp cotton and prompt delivery with laboratory guidance on cold storage."
+        },
+        {
+          "text": "Step 4 — High — Moscow guidance gives the encephalitis prophylaxis deadline but omits the separate deadline for clinician-prescribed antibiotic prophylaxis after a positive test for borreliosis, anaplasmosis or ehrlichiosis, no later than day five after attachment. Source: rptick L37–40.",
+          "resolution": "Moscow directs an infectious disease doctor to decide bacterial prophylaxis after specific positive results. Immediate referral for any positive result precedes that deadline. The guide does not give an antibiotic regimen."
+        },
+        {
+          "text": "Step 5 — Moderate — UK urgent-care criteria omit symptoms that are not improving and abdominal pain with vomiting. Neither necessarily qualifies as worsening or as a symptom the reader considers worrying. Source: nhsinsect L177–187.",
+          "resolution": "The UK path now explicitly directs urgent assessment for these NHS symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "013bee6451130396",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: high | The adrenaline instruction switches addressee. The step speaks to a rescuer (call an ambulance, start CPR if unresponsive, limp or poorly responsive child), then says 'Otherwise self-inject adrenaline' (RU 'введите себе адреналин', literally 'inject yourself'). Read or heard in sequence, a rescuer could inject themselves. A parent or bystander holding the patient's own autoinjector is never clearly told to give it to the patient, although a confused, collapsed or very young patient cannot self-inject. The wording should separate 'if you are the patient' from 'if you are helping'. | Source: Healthdirect Tick bites, warning and Tick anaphylaxis ('If you have access to an adrenaline autoinjector, administer it'; 'give an adrenaline injector'); RCUK First Aid 2025, Anaphylaxis (self-administered or given by trained individuals).",
+          "resolution": "Step 1 names the affected person as the recipient."
+        },
+        {
+          "text": "Step 2 | Severity: moderate | The regional branching comes too late and its scope is unclear in both languages. Only the sentence 'In Australia never pull a live tick' names Australia. The next instructions (leave the tick alone with tick or mammalian meat allergy, permethrin cream, ether spray, wait 5 minutes) carry no region. US and UK readers learn only near the end that they should instead remove the tick promptly. Followed in order, they may apply substances or leave the tick in place, contrary to their own guidance. Region selection should come before the actions, or the whole block should be explicitly limited to Australia. | Source: CDC What to Do After a Tick Bite (remove as soon as possible, do not wait for a healthcare provider, no substances to detach the tick); NHS Lyme disease, How to spot and remove ticks; Healthdirect, First-aid (Australian method).",
+          "resolution": "The Australian instructions now form one labelled final block."
+        },
+        {
+          "text": "Step 2 (also step 3) | Severity: moderate | Outside Australia, Moscow, the US and the UK, the only removal instruction is 'Elsewhere follow local advice'. An offline layperson with an attached tick therefore gets no usable default action and may delay removal. The NHS TBE page presents prompt removal with fine-tipped tweezers or a tick tool as risk reduction 'in the UK and abroad', so a cautious default for places without contrary local guidance is supported. | Source: NHS Tick-borne encephalitis, How to reduce your risk and Removing a tick that has bitten you; CDC, How to remove a tick (delay could increase disease risk).",
+          "resolution": "The supplied protocols differ on removal. Outside the named jurisdictions immediate local guidance avoids an unsupported universal technique."
+        },
+        {
+          "text": "Step 2 | Severity: low | Permethrin for 'an embedded tick' (RU 'Если клещ погрузился в кожу') is placed first, with ether freezing only as 'Otherwise'. The card is about ticks attached to the skin, so a layperson may consider every such tick embedded and never reach the freezing instruction, while permethrin is also made dependent on local medical advice that may be unavailable offline. The source presents freezing with an ether-containing product as the main first aid. The card gives no way to tell the two cases apart. | Source: Healthdirect Tick bites, Key facts, How to kill ticks and First-aid.",
+          "resolution": "Step 2 now follows the Healthdirect order for freezing and the embedded tick exception."
+        },
+        {
+          "text": "Step 4 | Severity: low | The Moscow instructions are split. Saving the tick, seeing a doctor and the immunoglobulin limit come first, then 'Elsewhere follow local advice', then more Moscow actions (disinfect the bite, deliver the tick, see an infectious disease doctor for any positive result). A Moscow reader or listener may stop at 'Elsewhere' and miss them. For retained parts the card only says to ask, although the cited Moscow guidance gives a direct instruction: treat the remaining black dot with 5% iodine and leave it to come out naturally. | Source: Rospotrebnadzor Moscow, Как снять клеща (disinfection and retained parts) and the paragraph on positive results.",
+          "resolution": "The Moscow post-removal actions now form one continuous block."
+        },
+        {
+          "text": "Step 5 | Severity: low | The English sentence 'In the UK include fatigue or joint pain' is unclear because it does not say what to include them in or what to do. Read aloud, it does not convey that these can be part of the flu-like illness after a tick bite that needs an urgent GP appointment or NHS 111. The Russian 'учитывайте также' is somewhat clearer but also gives no direct action for these symptoms. | Source: NHS Lyme disease, Symptoms (tiredness, muscle and joint pain) and Urgent advice.",
+          "resolution": "The UK path now explicitly directs urgent assessment for these NHS symptoms."
+        },
+        {
+          "text": "Step 1, Russian | Severity: low | The life-saving instruction uses the unexplained abbreviation 'СЛР', which many Russian-speaking laypeople may not recognise, especially when it is spoken. The English 'CPR' is much more widely understood. The step does not expand the term or say what to do, and its only listed link is to the allergic reaction card. | Source: RCUK First Aid 2025, Cardiac arrest (call and follow the call handler's instructions on how to perform cardiopulmonary resuscitation).",
+          "resolution": "Russian now spells out cardiopulmonary resuscitation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e4b31f62bbcc9ba5",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages can direct adrenaline treatment for isolated confusion or drowsiness developing well after the bite. Distinguish an acute allergic reaction from delayed neurological illness, which requires emergency assessment. Sources: nhsinsect L189–199, rcuk L95–103, nhstbe L90–97 and L107–113.",
+          "resolution": "Step 1 distinguishes an acute allergy from later neurological illness per Healthdirect and NHS."
+        },
+        {
+          "text": "Step 4 — Moderate — Both languages replace Moscow's specific instruction for retained mouthparts with immediate medical consultation. The regional guidance says to treat the remaining black spot with 5% iodine and leave it to come out naturally. Source: rptick L18–20.",
+          "resolution": "The Moscow route explicitly leaves residual mouthparts to come out naturally after disinfection, per Rospotrebnadzor. The clinician advises on the appropriate antiseptic."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "e4b31f62bbcc9ba5",
+      "findings": [
+        {
+          "text": "Step 4 (EN and RU) | Severity: low | Issue: The Moscow instructions say to 'seek prompt medical advice on retained parts' ('по поводу оставшихся частей сразу обратитесь к врачу'). The cited Moscow guidance instead says to treat a remaining black dot (detached head or mouthparts) with 5% iodine and leave it to come out naturally. The card therefore attributes to Moscow an instruction that its source contradicts, and omits the source's actual advice. This is over-cautious rather than dangerous. Fix: for Moscow, say to treat retained parts with 5% iodine and leave them, and seek care if symptoms or signs of infection appear. | Source: rptick L20 ('если осталась черная точка (отрыв головки или хоботка), обработать 5% йодом и оставить до естественной элиминации'); consistent with CDC tick L40 (leave mouthparts that cannot be removed easily).",
+          "resolution": "The Moscow route explicitly leaves residual mouthparts to come out naturally after disinfection, per Rospotrebnadzor. The clinician advises on the appropriate antiseptic."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4c24519f70b74002",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages restrict the anaphylaxis warning to shortly after the bite. Disturbing an attached tick can trigger a severe allergic reaction later. Do not exclude sudden symptoms during or after removal. Source: autick L139–141, L166–178.",
+          "resolution": "Healthdirect warns that disturbance can trigger anaphylaxis. Removal is now explicit."
+        },
+        {
+          "text": "Step 1 — High — Both languages defer positioning until after adrenaline administration and following the allergy plan. Have the person lie down immediately unless breathing difficulty requires sitting with legs extended. Source: rcuk L100–103; autick L182–186.",
+          "resolution": "Immediate positioning precedes the injection and allergy plan per RCUK and Healthdirect. CPR retains priority."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4c24519f70b74002",
+      "findings": [
+        {
+          "text": "Step 5 (RU, last sentence) | Severity: low | Issue: The translation can narrow a trigger for urgent care. English lists three alternatives: 'worsening, persistent or worrying symptoms'. Russian says 'усилении симптомов, если они не проходят или тревожат', which can be read as worsening symptoms only if they also persist or cause worry. A reader whose symptoms are persistent but not worsening could wrongly conclude that urgent advice is not needed. Make them separate alternatives, e.g. 'если симптомы усиливаются, не проходят или вызывают тревогу'. | Source: NHS Insect bites and stings, Urgent advice, L180 ('the symptoms get worse or are not getting any better') and L187 ('any other symptoms you're worried about').",
+          "resolution": "The three independent NHS reasons for urgent advice now have equal weight in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ca1cedc4910421b8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "ca1cedc4910421b8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "772da29db0f42868",
+      "findings": [
+        {
+          "text": "Step 1 | first | high | A long recognition question precedes the emergency action. Healthdirect Tick bites, Tick anaphylaxis warning, calls for an ambulance immediately for breathing difficulty or collapse. Put the action in the opening sentence and remove the separate diagnosis sentence.",
+          "resolution": "Step 1 now gives the ambulance call in the first sentence."
+        },
+        {
+          "text": "Step 1 | harm | high | Persistent cough, wheezing, dizziness and drowsiness are missing from the emergency signs. Healthdirect, Symptoms of anaphylaxis, explicitly includes persistent cough, wheezing and dizziness. NHS Insect bites and stings, Call 999 if, also includes drowsiness. A person with these signs alone could proceed to tick removal during a developing severe reaction. Replace the opening symptom list and remove «Suspect anaphylaxis» as a separate sentence.",
+          "resolution": "Step 1 now includes wheeze, constant cough, dizziness and drowsiness."
+        },
+        {
+          "text": "Step 1 | wording | medium | Russian «человек ... спутанный» is unnatural and «упал» can describe an ordinary fall. NHS Insect bites and stings, Immediate action required, describes confusion, fainting and an unusually unresponsive child. Use explicit symptoms.",
+          "resolution": "Russian step 1 now uses nouns for confusion and fainting."
+        },
+        {
+          "text": "Step 1 | harm | high | Injection and sitting up precede the CPR condition. There is also no recovery-position instruction anywhere on this card for an unresponsive person breathing normally. A rescuer could delay compressions or sit up someone unable to protect their airway. RCUK, Cardiac arrest and Recovery position, distinguishes these cases. Replace the positioning and CPR sentences, placing the CPR condition before injection.",
+          "resolution": "Step 1 now puts the CPR condition before the injector and turns a poorly responding person onto the side."
+        },
+        {
+          "text": "Step 1 | wording | high | The second injection instruction does not identify the start of the five-minute interval. RCUK, Anaphylaxis, specifies five minutes after administration. NHS Anaphylaxis uses lack of improvement, while RCUK uses persistent symptoms. Use the RCUK condition consistently with the linked allergy card. Replace the last fragment.",
+          "resolution": "Step 1 now counts the minutes from the injection."
+        },
+        {
+          "text": "Step 2 | error | high | The Australian instruction tells everyone to freeze the tick before the allergy exception is heard. Healthdirect, Tick allergy, says to get urgent medical help as soon as an attached tick is discovered and not attempt removal without medical help. The previous text placed the exception first. An allergic person could disturb the tick and trigger anaphylaxis. Move the allergy condition before the spray instruction and remove the opening fragment «Live tick».",
+          "resolution": "Step 2 now puts the Australian allergy exception before the freezing spray."
+        },
+        {
+          "text": "Step 2 | error | medium | «Meat allergy» and «аллергия на мясо» broaden the Australian exception beyond the source. Healthdirect, How to kill ticks and Mammalian meat allergy, specifically refers to mammalian meat.",
+          "resolution": "Step 2 now says mammalian meat."
+        },
+        {
+          "text": "Step 2 | error | medium | The condition «no spray» is narrower than inability to freeze the tick. Healthdirect, First-aid, says to leave it and get urgent help if it cannot be frozen or does not drop off. Five minutes refers to the time after freezing. The current wording could encourage repeated attempts or waiting after unsuccessful freezing. Replace the final Australian condition.",
+          "resolution": "Step 2 now says that if freezing is not possible or the tick stays after freezing, leave it and get urgent help."
+        },
+        {
+          "text": "Step 2 | wording | medium | «Впившегося — крем с перметрином» is grammatically incomplete and does not identify where to put the cream. Every attached tick can be described as «впившийся», making the distinction from the spray unclear. Healthdirect, First-aid, describes a tick embedded in the skin and application to the tick. Replace this fragment.",
+          "resolution": "Russian step 2 now says that the cream is for a tick that has gone into the skin."
+        },
+        {
+          "text": "Step 2 | wording | medium | The prohibition on heat, oils and alcohol and the instruction to leave the tick if no spray is available can sound universal after several country names. This conflicts with immediate removal in the US and UK and can confuse the later Moscow disinfection instructions. Healthdirect is Australian guidance. Keep all Australian exceptions together and explicitly repeat the location before the no-spray condition if needed.",
+          "resolution": "Step 2 keeps the heat and oil ban inside the Australian part and names Australia again in English."
+        },
+        {
+          "text": "Step 2 | wording | low | Russian «Москва: лучше у медика» is incomplete when spoken. The Moscow Rospotrebnadzor passage «Как снять клеща» recommends having a clinician remove it at a trauma clinic.",
+          "resolution": "Russian step 2 now says to go to a medic in Moscow."
+        },
+        {
+          "text": "Step 3 | error | medium | Neither language says to pull slowly. NHS Lyme disease, How to spot and remove ticks, specifies slowly pulling upwards. NHS Tick-borne encephalitis adds firm traction and warns that retained mouthparts can cause infection. Russian «без рывков» helps but does not explicitly set the speed. Replace the pulling clause.",
+          "resolution": "Step 3 now says to pull slowly."
+        },
+        {
+          "text": "Step 3 | error | medium | uncertain — «Leave mouthparts that stick» and «застрявшие ротовые части оставьте» remove the previous qualification that the parts do not come out easily. The cited CDC removal page is missing. NHS Tick-borne encephalitis warns that retained mouthparts can cause infection but gives no equivalent blanket instruction to leave them. Do not present this as verified UK guidance. Restore the previous qualification for the US only pending source verification.",
+          "resolution": "Step 3 restores \"mouthparts that do not come out easily\" for the US, as the long text has it."
+        },
+        {
+          "text": "Step 3 | error | medium | uncertain — The previous US instruction allowed regular tweezers or fingers only when fine-tipped tweezers were unavailable. The short version presents them as equally suitable without that condition. The cited CDC page is absent. NHS guidance supports fine-tipped tweezers or a removal tool. Restore the previous fallback condition without extending it to the UK.",
+          "resolution": "Step 3 restores the US condition that regular tweezers or fingers are a fallback."
+        },
+        {
+          "text": "Step 3 | language | medium | English «no heat or jelly» omits petroleum and could mean any jelly. Russian «не мажьте» prohibits applying anything without explaining that this concerns detachment. The previous text specified petroleum jelly and other substances used to detach ticks. The CDC passage is unavailable, so the precise US scope is uncertain. Replace both fragments.",
+          "resolution": "Step 3 now names petroleum jelly and other substances for the US."
+        },
+        {
+          "text": "Step 3 | language | medium | English «hold upright to the skin» is less precise than Russian «перпендикулярно коже». Both omit the instrument for Moscow, immediately after allowing fingers in the US. Moscow Rospotrebnadzor, «Как снять клеща», specifies tweezers or fingers wrapped in clean gauze, perpendicular to the skin, and rotation around the axis. Replace the Moscow clause and shorten the US storage clause to «Seal it in a container».",
+          "resolution": "Step 3 now names tweezers for Moscow and says to hold at a right angle."
+        },
+        {
+          "text": "Step 3 | wording | medium | The instruction changes from no twisting to rotation within the same spoken step. The short geographical transition may be missed. NHS Lyme disease specifies upward removal. Moscow Rospotrebnadzor explicitly specifies rotation. Make the exception audible before giving the opposite action.",
+          "resolution": "Step 3 now says that Moscow uses another method before it says to rotate."
+        },
+        {
+          "text": "Step 4 | error | high | «For encephalitis» and «при энцефалите» imply treatment of established disease. Moscow Rospotrebnadzor specifies emergency prevention when tick-borne encephalitis virus RNA is detected in the tested tick, within 96 hours of attachment. Waiting for human symptoms can lose the prevention window. Replace the two positive-result clauses and shorten «take the tick in a closed container with damp cotton for testing fast» to «promptly submit the tick with damp cotton in a closed container».",
+          "resolution": "Step 4 now says that immunoglobulin depends on the virus found in the tick."
+        },
+        {
+          "text": "Step 4 | wording | medium | «Leave any black dot» and «чёрную точку не выковыривайте» do not explain what the dot is or that the advice applies to a remnant at the bite site. Moscow Rospotrebnadzor describes a retained head or mouthpart and natural elimination after disinfection. Replace the fragment.",
+          "resolution": "Step 4 now says that the black dot is in the bite."
+        },
+        {
+          "text": "Step 4 | wording | medium | «Do not treat by tick tests» is ambiguous and could sound like advice against treatment. Russian «о лечении не судят» is also unclear. The previous US text said not to base treatment decisions on tick test results. The cited CDC source is missing, so source verification is uncertain. Replace the US clause.",
+          "resolution": "Step 4 now says that a tick test does not decide treatment in the US."
+        },
+        {
+          "text": "Step 5 | error | high | The urgent-care list specifies a round rash only. NHS Lyme disease, Urgent advice, explicitly includes round or oval rashes. Step 6 mentions oval rashes but does not restore the urgency. A person with an oval rash may delay assessment. Replace «a round rash» with both shapes.",
+          "resolution": "Step 5 now says any rash, such as round or oval, which covers the NHS and the US advice."
+        },
+        {
+          "text": "Step 5 | harm | high | Only severe headache with a stiff neck is named. A new headache without neck stiffness is absent from the urgent list. NHS Tick-borne encephalitis and NHS Lyme disease, Urgent advice, both include headaches among flu-like symptoms. Healthdirect also lists headache in tick paralysis. A listener could wait for neurological deterioration. Add headache by replacing «aches» with «headache or muscle aches».",
+          "resolution": "Headache is now in the doctor list of step 5."
+        },
+        {
+          "text": "Step 5 | harm | medium | The card identifies weakness in part of the body but omits general weakness. Healthdirect, Tick paralysis, lists weakness, blurred vision, headaches and poor balance. General weakness after an Australian tick bite could be dismissed as ordinary tiredness and delay assessment. Replace «tiredness» with «unusual tiredness or general weakness».",
+          "resolution": "General weakness is now in the doctor list of step 5."
+        },
+        {
+          "text": "Step 5 | error | high | «Odd behaviour» is narrower than a change in behaviour. Loss of movement is also no longer explicit. NHS Tick-borne encephalitis, Call 999 or go to A&E, specifies a change in behaviour and weakness or loss of movement in part of the body. A listener may miss a new behavioural change or paralysis. Replace the corresponding list items.",
+          "resolution": "Step 5 now says changed behaviour and weakness or loss of movement."
+        },
+        {
+          "text": "Step 5 | language | medium | «Light hurting the eyes» describes pain. Russian «боязнь света» may be understood as fear or avoidance of light. NHS Tick-borne encephalitis specifies pain when looking at bright lights. Make the physical symptom explicit.",
+          "resolution": "Step 5 now says pain from bright light."
+        },
+        {
+          "text": "Step 5 | language | medium | Russian «боли в суставах или животе с рвотой» can make vomiting a condition for joint pain as well as abdominal pain. English lists joint pain separately. NHS Lyme disease lists joint pain. NHS Insect bites and stings pairs abdominal pain with vomiting. Separate the conditions.",
+          "resolution": "Step 5 now separates joint pain from belly pain with vomiting."
+        },
+        {
+          "text": "Step 5 | error | medium | uncertain — The previous text required prompt reporting of any rash or fever in the US. The short card limits the rash to a round one. The cited CDC tick-removal and encephalitis pages are absent, so the US-specific recommendation and the additional emergency criterion of poor coordination cannot be checked against them. The supplied NHS passages support round or oval rashes.",
+          "resolution": "Step 5 now asks for any rash, as the long text does for the US; poor coordination is in the long text and stays."
+        },
+        {
+          "text": "Step 5 | wording | low | «Mention ticks, even without a seen bite» and «скажите про клещей» are vague. NHS Lyme disease, Urgent advice, asks patients to report recent woodland or grassy-area exposure. Replace the final sentence.",
+          "resolution": "Step 5 now says to tell where the person may have met ticks."
+        },
+        {
+          "text": "Step 6 | language | medium | Russian omits exposure in grass, although English includes it. NHS Lyme disease, Urgent advice, specifically asks about forests or grassy areas. A person exposed in a meadow or park may fail to report it.",
+          "resolution": "Russian step 6 now includes grass."
+        },
+        {
+          "text": "Step 6 | wording | medium | «A flu-like illness may be it» is difficult to follow aloud. Russian «круглая или овальная сыпь либо „грипп“ могут быть ею» is unnatural and can sound as if actual influenza is Lyme disease. NHS Lyme disease, Symptoms, describes a rash and flu-like symptoms as possible signs. Replace the opening sentence.",
+          "resolution": "Step 6 now says a flu-like illness in natural Russian without quotation marks."
+        },
+        {
+          "text": "Step 6 | language | low | English says the rash may resemble a bruise. Russian states that it does. NHS Lyme disease says it may look like a bruise on brown or black skin. The Russian wording could make a listener dismiss a rash that looks different.",
+          "resolution": "Russian step 6 now says that the rash may look like a bruise."
+        },
+        {
+          "text": "Step 6 | wording | low | «In Australia, mention travel» does not identify the relevant travel or why it matters. Healthdirect, Lyme disease in Australia, says Australian ticks are not known to carry the bacteria responsible for Lyme disease elsewhere. Replace the last sentence and remove the opening geographical example if space is needed.",
+          "resolution": "Step 6 now says to mention travel to places with Lyme disease."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "772da29db0f42868",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | Uncertain. Dizziness and drowsiness are missing in both languages. Healthdirect tick anaphylaxis: 'dizziness or collapse'; NHS: 'very confused, drowsy or dizzy'. Collapse and confusion are there.",
+          "resolution": "Dizziness and drowsiness are now in step 1."
+        },
+        {
+          "text": "Step 2 | wording | medium | The last rules ('Tick or meat allergy, no spray, or still attached after 5 minutes: leave it') are from the Australian page only, but they come after the general ban on heat and oils, so they sound like rules for every country. A person in the UK or US without a spray would leave the tick in, although NHS says to remove it 'as soon as possible'. To make room, remove 'see the next step'.",
+          "resolution": "Step 2 puts the last rules inside the part that starts with Australia and then names other countries."
+        },
+        {
+          "text": "Step 2 | language | medium | Russian 'впившегося — крем с перметрином' means any attached tick, because the scope of the card uses 'клещ впился' for every attached tick. English 'embedded' and healthdirect 'If the tick is embedded in your skin' mean one that has gone into the skin. A Russian reader would never use the spray. The phrase also has no verb.",
+          "resolution": "Russian step 2 now says that the cream is for a tick that has gone into the skin."
+        },
+        {
+          "text": "Step 3 | wording | low | The Moscow method stops at 'rotate' and does not say to take the tick out. Rospotrebnadzor: 'повернуть тело клеща вокруг оси, извлечь его'. English 'hold upright to the skin' is not clear.",
+          "resolution": "Step 3 now says to hold at a right angle, rotate and take the tick out."
+        },
+        {
+          "text": "Step 4 | wording | medium | 'При энцефалите иммуноглобулин вводят' / 'for encephalitis' sounds like treatment of a person who has encephalitis. The source speaks about the virus found in the tick: 'При обнаружении в исследуемом клеще РНК вируса клещевого энцефалита'. A person without symptoms can think that it does not concern him and lose the 96 hours.",
+          "resolution": "Step 4 now speaks about the virus in the tick."
+        },
+        {
+          "text": "Step 4 | wording | low | 'US: do not treat by tick tests' is not natural English.",
+          "resolution": "The US sentence in step 4 is rewritten."
+        },
+        {
+          "text": "Step 5 | harm | low | Uncertain. An ordinary headache is missing from the list for a doctor; only 'aches' / 'ломота' is there. NHS tick-borne encephalitis, urgent advice: 'headaches, aching muscles or feeling sick'. Fever and chills will catch most cases.",
+          "resolution": "Headache is now in step 5."
+        },
+        {
+          "text": "Step 6 | wording | medium | 'Круглая или овальная сыпь либо «грипп» могут быть ею' is not natural, and 'ею' is hard to connect when heard. 'Грипп' in quotes is lost in speech: it sounds like real flu. English says 'a flu-like illness'.",
+          "resolution": "Step 6 Russian is rewritten without quotation marks or an unclear pronoun."
+        },
+        {
+          "text": "Step 6 | language | low | English 'a walk in woods or grass'; Russian only 'в лесу'. NHS: 'forests or grassy areas'. The fix above includes it.",
+          "resolution": "Russian step 6 now says woods or grass."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "9f86e02ed4304339",
+      "findings": [
+        {
+          "text": "Step 1 | harm | high | Heard separately, 'otherwise use their prescribed adrenaline auto-injector now' makes an injection sound appropriate whenever CPR is unnecessary, including an ordinary tick bite. Russian also omits the drug name and changes suspected anaphylaxis to established anaphylaxis. Healthdirect, lines 30 and 94–101, links adrenaline to the severe allergic reaction. Replace the opening sentences together. Remove 'даже при удалении клеща' only if needed for space.",
+          "resolution": "Step 1 now starts with the ordinary bite and links the injection to suspected anaphylaxis."
+        },
+        {
+          "text": "Step 1 | language | medium | Russian drops 'sudden' and changes 'very fast breathing' to 'частое дыхание'. This matters because the card also covers later illness after a bite. NHS Insect bites and stings, lines 106–110, specifies sudden swelling and very fast or difficult breathing. Replace the start of the symptom list.",
+          "resolution": "The Russian text of step 1 now says sudden signs and very fast breathing."
+        },
+        {
+          "text": "Step 1 | error | high | Both versions instruct side positioning for poor response without checking normal breathing or excluding trauma. RCUK, Recovery position, lines 63–64, explicitly excludes agonal breathing and trauma. Russian 'в сознании' also allows a poorly responsive person to be sat up. Replace the positioning sentences together. Shorten the symptom list by replacing 'бледная, синяя, серая кожа' with 'бледность, синюшность или серый цвет кожи' only if space permits.",
+          "resolution": "Step 1 now gives the conditions for the side position: normal breathing and no injury."
+        },
+        {
+          "text": "Step 1 | language | high | Russian 'Без улучшения 5 минут после укола' requires no improvement throughout five minutes. English requires signs to remain at five minutes. A person who improves partially could miss the second dose. RCUK, Anaphylaxis, line 83, says to give a second dose if symptoms persist five minutes after administration. Replace the final sentence.",
+          "resolution": "The Russian text of step 1 now says to use the second injector if the signs remain."
+        },
+        {
+          "text": "Step 3 | language | medium | English limits the US instruction to retained mouthparts. Russian 'части, что выходят с трудом, оставьте' does not identify which parts and could be understood as permission to leave the attached tick. The long version specifies mouthparts in both languages. The CDC tick-removal page is unavailable, so independent source verification is uncertain. Remove 'способ другой' after 'Москва' to make room.",
+          "resolution": "The Russian text of step 3 now names the mouthparts."
+        },
+        {
+          "text": "Step 5 | language | medium | Russian restricts the emergency sign to pain in the eyes. English and NHS Tick-borne encephalitis, lines 65–67, say 'pain when looking at bright lights' without restricting where the pain is felt. Someone whose headache worsens in bright light could miss the emergency instruction.",
+          "resolution": "The Russian text of step 5 now says pain from bright light."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "9f86e02ed4304339",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English says 'use their prescribed adrenaline auto-injector now'. Russian says only 'сразу используйте его автоинъектор': the word adrenaline is missing from the whole Russian step, and no person is named before 'его', so the nearest noun it can refer to is the tick ('при удалении клеща'). A frightened listener may not understand which device to use. Neither language gives the injection site, which rcuk (Anaphylaxis) gives as 'via autoinjector into the outer thigh'. The Russian fix adds about four words; remove 'упорный кашель' or 'свистящее' only if space is needed.",
+          "resolution": "Step 1 now says to inject adrenaline with an auto-injector into the outer thigh."
+        },
+        {
+          "text": "Step 1 | language | low | English says to use the second injector 'if signs remain' 5 minutes after the injection. Russian says 'без улучшения' (without improvement), so with partial improvement the Russian listener would not give the second dose. Source rcuk (Anaphylaxis): 'If symptoms persist five minutes after administration, give a second dose of adrenaline'. NHS says 'have not improved', but the other cards of this set use 'признаки остались' in Russian. The Russian phrase 'Без улучшения 5 минут после укола' is also not grammatical Russian when heard.",
+          "resolution": "The Russian text of step 1 now says to use the second injector if the signs remain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "9905d84766e6a56d",
+      "findings": [
+        {
+          "text": "Step 1 | first | high | The first sentence sends the listener to routine removal before explaining how to recognise an emergency. CPR comes last, even after the five-minute second-dose instruction. Healthdirect Tick bites, line 30, requires an immediate ambulance call for breathing trouble or collapse. RCUK, Cardiac arrest, line 54, requires an emergency call and CPR. Move the existing CPR sentence to the beginning, add the call, and remove the opening routine-navigation sentence. The button already identifies the removal step.",
+          "resolution": "Step 1 now starts with the call and CPR and ends with the way to the next step."
+        },
+        {
+          "text": "Step 1 | language | high | Russian «Реагирует плохо» does not explicitly include someone who does not respond at all but breathes normally. English includes both cases. RCUK, Recovery position, lines 63–64, covers decreased responsiveness without CPR criteria or trauma. Use the space freed by removing the routine-navigation sentence.",
+          "resolution": "Step 1 now sends the reader to the card about a severe allergic reaction, which has the positions."
+        },
+        {
+          "text": "Step 2 | wording | medium | The Russian scope already defines every attached tick as «клещ впился в кожу». Repeating «если впился в кожу» makes permethrin sound necessary for every Australian tick bite. Healthdirect Tick bites, lines 74–75, distinguishes freezing from treatment of an embedded tick. The precise depth intended by 'embedded' is uncertain. Remove «Без аллергии» and use «Иначе» to make room.",
+          "resolution": "The Russian text of step 2 now says that the tick went into the skin."
+        },
+        {
+          "text": "Step 3 | language | low | Russian explicitly prohibits jerking. English prohibits twisting only. The previous English step said 'without twisting or jerking'. NHS Lyme disease, lines 44–46, supports slow upward removal. The exact CDC wording is uncertain because its source file is unavailable. Remove 'Moscow uses another method' and start the next instruction with 'In Moscow' to make room.",
+          "resolution": "The English text of step 3 now says no jerking."
+        },
+        {
+          "text": "Step 5 | wording | medium | In both languages, 'weakness or loss of movement in part of the body' can be heard as any weakness or a local loss of movement. The next sentence sends general weakness to a doctor instead. NHS Tick-borne encephalitis, line 70, attaches the body-part condition to both symptoms. Healthdirect Tick bites, lines 112–116, separately lists weakness in tick paralysis. Remove the rash examples 'such as round or oval' and «например круглой или овальной», which step 6 already explains.",
+          "resolution": "Step 5 now says a part of the body that gets weak or stops moving."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "9905d84766e6a56d",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English says 'If they respond poorly or not at all, but breathe normally ... turn them onto the side'. Russian says only 'Реагирует плохо' (responds poorly) and drops 'not at all'. A Russian listener gets no instruction for a person who does not respond but breathes normally: the CPR sentence does not apply and the side position is given only for a weak response. No other step of this card says it. Source: Resuscitation Council UK first aid guidelines, Recovery position: 'Place adults and children with a decreased level of responsiveness who do NOT meet the criteria for CPR into a lateral (side-lying) recovery position'.",
+          "resolution": "Step 1 now sends the reader to the card about a severe allergic reaction, which has the position for this person in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "18ce779e40653006",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "18ce779e40653006",
+      "findings": []
     }
   ],
   "decision": null

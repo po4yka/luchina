@@ -62,8 +62,8 @@ struct SettingsView: View {
                 if !firstRun {
                     Section {
                         Picker(draft.text("Guide language"), selection: $draft.guideLanguage) {
-                            Text(AppLanguage.guideLanguages.contains(draft.language) ? draft.text("Same as interface") : draft.text("Automatic") + " · " + AppLanguage.english.nativeName).tag(nil as AppLanguage?)
-                            ForEach(AppLanguage.guideLanguages, id: \.self) { language in
+                            Text(draft.text("Same as interface")).tag(nil as AppLanguage?)
+                            ForEach(AppLanguage.allCases, id: \.self) { language in
                                 Text(verbatim: language.nativeName).tag(Optional(language))
                             }
                         }

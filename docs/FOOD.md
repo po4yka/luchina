@@ -10,6 +10,8 @@ The [guide browser](../Luchina/App/GuideTopics.swift) groups the food guides in 
 | Prepare food safely | `cook-without-power`, `cooking-temperatures`, `food-hygiene`, `kitchen-cleaning` |
 | Stock up on food | `food-supply`, `food-plan`, `dry-food`, `food-dates`, `food-allergies` |
 
+The app shows the guides and their search phrases in all nine interface languages. The [translation records](guide-translations/) include the checks of urgent instructions.
+
 ## Decisions for the owner
 
 Use the sources in each [guide file](../Luchina/Resources/Guides) to check the step, scope and conditions. The table explains where two sources differ. The dates, jurisdiction, numerical quotations and passage names are in each file.
@@ -17,6 +19,7 @@ Use the sources in each [guide file](../Luchina/Resources/Guides) to check the s
 | Decision | Basis |
 | --- | --- |
 | Keep the storage history, type of appliance and food category separate. | The [CDC emergency guide](https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html) gives a four-hour limit for an unopened fridge with no additional cooling. Apply the discard rule at the limit. A new cold reading cannot prove safe storage during the outage. |
+| Check refrigerated infant formula separately. | The [CDC emergency checklist](https://www.cdc.gov/infant-feeding-emergencies-toolkit/media/pdfs/emergency-preparation-checklist-IYCF-E-508.pdf) limits the use of powder. The [CDC emergency guidance](https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/special-considerations.html) gives a separate discard rule for opened or prepared formula. Extra cooling does not extend that limit. |
 | Treat 4 °C as a cold target. Check the cooler separately from the freezer. | The [FoodSafety.gov chart](https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage) uses an inclusive warm boundary in its heading and an inclusive cold boundary in its text. Use the cold target consistently. Follow the CDC for thawed food in an ice cooler. Check the freezer for spoilage, contamination and previous warming before allowing refreezing. Ice cream has its own rule. The six-hour exception is for plain frozen vegetables and vegetable juice. |
 | Use separate limits for food left out, stored leftovers and rice. | The [FDA outage guide](https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods) gives limits for food at room temperature. The [UK rice advice](https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker) gives a separate cooling target and storage limit. Independent value keys prevent a change to one source from changing a different rule. |
 | Keep the surface disinfectant separate from the sealed pack procedure. | Use the [CDC table for flooded food surfaces](https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html) only for approved products and surfaces. Follow the label. The FDA immersion and boiling procedure applies only to eligible intact commercial packs after washing. Discard damaged packs. Clean the work area and opener before opening. Do not use flood procedures for toxic chemicals. |

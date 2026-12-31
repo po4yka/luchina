@@ -1,5 +1,5 @@
 {
-  "content": "f5f3803c6994dc61",
+  "content": "5e2947f524652bc0",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -542,6 +542,114 @@
           "resolution": "The guide now uses BC Hydro for the distance. Step two requires dry hands and footing and removes the blanket ban in dry conditions. Follow the dispatcher when safe isolation is impossible. Steps eight and nine keep the emergency route, bottled water and spinal precaution. See hd, electric, burns and rcuk."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fe620018acfdc30d",
+      "findings": [
+        {
+          "text": "Step 3 — High: The spoken sequence tells rescuers to wait for clearance before telling the casualty to remain still or explaining when vehicle occupants must escape. Give these safety instructions immediately from a safe distance. Source: Healthdirect L98; Better Health Channel L218–221.",
+          "resolution": "Step 3 gives immediate line and vehicle instructions before waiting for clearance per Better Health Channel."
+        },
+        {
+          "text": "Steps 1 and 4 — High: The initial assessment omits an explicit airway check before assessing breathing, including through the 'Power is off' shortcut. Source: Better Health Channel L194; RCUK L34, L76–77.",
+          "resolution": "Steps 1 and 4 now check the airway once safe per RCUK."
+        },
+        {
+          "text": "Step 8, Burn shortcut — Critical: Users entering here receive no instruction to avoid touching a potentially energised casualty, disconnect power safely, or start CPR for an unresponsive person who is not breathing normally. The cooling condition alone does not provide these actions. Source: Healthdirect L93–101; Better Health Channel L190–195.",
+          "resolution": "The burn shortcut repeats isolation, safety and arrest checks before cooling per Healthdirect and RCUK."
+        },
+        {
+          "text": "Step 8, Burn shortcut — High: Cooling instructions can lead users to move someone who fell from a height to running water without first receiving the spinal injury precautions in Step 7. Source: Better Health Channel L203; RCUK L174–178.",
+          "resolution": "Step 8 now protects possible spinal injury before cooling per RCUK."
+        },
+        {
+          "text": "Step 8 — Moderate: Omits removal of nearby clothing and jewellery unless stuck to the burn, and the warning against applying ointments or oils. These precautions are absent from the supplied immediate burn instructions. Source: NHS Burns and scalds L27, L71; Better Health Channel L202.",
+          "resolution": "Step 8 gives removal, stuck-item and topical precautions per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fe620018acfdc30d",
+      "findings": [
+        {
+          "text": "Step 8, shortcut 'Burn' | moderate | Cooling is allowed only if the power is off and the person responds and breathes steadily, but the step does not say what to do otherwise. A user who starts here is not told to keep from touching the person while the power is on, or to start CPR if the person is unresponsive and not breathing normally. EN and RU. | Source: Better Health Channel, First aid for electric shock and Treating burns (L191-198); Healthdirect, First aid (L101)",
+          "resolution": "The burn shortcut repeats isolation, safety and arrest checks before cooling per Healthdirect and RCUK."
+        },
+        {
+          "text": "Steps 1 and 2 | moderate | RU translates 'household current' and 'household electricity only' as 'при бытовой травме' (in a household or non-work injury). This describes the type of accident, not the power supply, so it blurs the safety limit on switching off the power and using a broom handle. It should refer to household mains electricity. | Source: EN/RU comparison; Better Health Channel, First aid for electric shock and Fallen powerlines (L191-193, L213)",
+          "resolution": "Both Russian steps now specify household current, not location or type of injury."
+        },
+        {
+          "text": "Step 8 | low | Omits removing clothing and jewellery near the burn, but not anything stuck to it. The Burns card is opened only after at least 20 minutes of cooling, so tight items may stay on while the area swells. EN and RU. | Source: NHS, Burns and scalds, What to do, step 2 (L27)",
+          "resolution": "Step 8 gives removal, stuck-item and topical precautions per NHS."
+        },
+        {
+          "text": "Step 8 | low | The instruction to open the 'Burns and scalds' card comes before the instruction to cover the cooled burn. A user following the spoken order may leave this card before hearing the covering step. EN and RU. | Source: Healthdirect, First aid (L104); Better Health Channel, Treating burns (L200-201)",
+          "resolution": "Step 8 covers the cooled burn directly without earlier navigation per Healthdirect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "599040a345c798ce",
+      "findings": [
+        {
+          "text": "Step 3 — High: On the sequential household-shock path, the instructions to stay back and wait for authorised clearance are not explicitly conditional on a fallen power line. This can delay hands-on care after safe household disconnection. Source: Better Health Channel, L190–195 and L213–221; Healthdirect, L99–101.",
+          "resolution": "Step 3 is explicitly limited to fallen lines per Better Health Channel."
+        },
+        {
+          "text": "Step 8 — Moderate: The unconditional ambulance instruction precedes any indication that this step applies to burns. Sequential readers with a mild shock and no emergency signs are told to call an ambulance despite the earlier triage criteria. Source: Healthdirect, L80–86; NHS Burns and scalds, L29–35.",
+          "resolution": "Step 8 is explicitly limited to burns."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "599040a345c798ce",
+      "findings": [
+        {
+          "text": "Step 3 | Severity: medium | Sequence problem in EN and RU: step 3 has no opening condition limiting it to fallen lines. A household-shock reader going from step 2 to step 3 meets the unconditional \"Wait for authorised clearance\" (\"Дождитесь разрешения специалистов\") before the detailed response, breathing and CPR check in step 4. This could delay CPR after household power is already off. Open with \"Only for a fallen power line\" and send others to step 4. | Source: Healthdirect, First aid for an electric shock or burn, L101; Better Health Channel, First aid, L191-194",
+          "resolution": "Step 3 is explicitly limited to fallen lines per Better Health Channel."
+        },
+        {
+          "text": "Steps 1 and 3 | Severity: medium | Order problem in EN and RU: both steps first say to stay more than 10 metres from fallen lines \"and anything they touch\". Someone inside a vehicle touched by a line could take this as an instruction to get out. The life-critical exception, to stay inside unless in immediate danger, appears only midway through step 3. It should come with or before the distance rule. | Source: Better Health Channel, Powerlines and vehicle accidents, L216-221",
+          "resolution": "Steps 1 and 3 put the vehicle exception before distance instructions per Better Health Channel."
+        },
+        {
+          "text": "Step 4 | Severity: low | Wrong check order in EN and RU: the text says to check the airway first, then repeats \"when it is safe\" and says to talk to the person, touch the shoulder and check breathing. The sources and step 1 use response, then airway, then breathing. This step is also a direct shortcut target (\"Power is off\"), so the order should be corrected and the duplicate safety condition removed. | Source: Better Health Channel, First aid (DRSABCD), L194; Healthdirect, L101",
+          "resolution": "Step 4 checks response before airway and breathing per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d134a354d837986d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "d134a354d837986d",
+      "findings": []
     },
     {
       "vendor": "OpenAI",
@@ -1250,6 +1358,150 @@
       "version": 4,
       "date": "2026-12-30",
       "content": "f5f3803c6994dc61",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 5,
+      "date": "2026-12-30",
+      "content": "035a4921e86f948d",
+      "findings": [
+        {
+          "text": "Step 1 | error | medium | uncertain: steps 1 and 3 permit exactly 10 metres. Better Health Channel, Fallen powerlines, says more than 8–10 metres, while Healthdirect says at least 6 metres. The dedicated line source is missing. The stricter available wording is also used in burns step 5. Use the same distance wording in both electrical steps.",
+          "resolution": "Steps 1 and 3 now say more than the line distance, the same stricter wording as the burns card."
+        },
+        {
+          "text": "Step 2 | wording | high | The combined switching and unplugging sentence lists the panel, hands and floor as the dry items even when the user is handling a socket or plug. The next instruction about a wooden handle is also separated from the condition that power cannot be switched off. A listener could handle a wet connection or try separation unnecessarily and receive a shock. Healthdirect, What should I do while waiting for an ambulance, makes separation conditional on inability to turn off electricity. Better Health Channel warns that water conducts electricity. The detailed wet and Canada sources are missing, so their exact requirements are uncertain. Replace the combined switching and broom instructions, removing «the panel, your hands and the floor» from the shared clause.",
+          "resolution": "Step 2 now requires dry hands, floor and everything touched, and the broom handle comes only after power cannot be cut."
+        },
+        {
+          "text": "Step 3 | harm | high | Steps 1 and 3 both permit leaving a vehicle in immediate danger but neither explains how. The following instruction to shuffle applies to someone already on foot. A person escaping a burning vehicle might step out normally and receive an electric shock. Better Health Channel, Powerlines and vehicle accidents, explicitly says to jump away with feet close together, not walk. Remove «For a fallen line only» and shorten the existing vehicle sentence.",
+          "resolution": "Step 3 now says to jump clear with feet together if danger forces you out, as Better Health and the power line card say."
+        },
+        {
+          "text": "Step 3 | wording | medium | «Пешком держитесь» sounds like an instruction to walk. «Не размыкая стоп» can sound as though the feet must remain fixed together and cannot slide. Better Health Channel says to keep well away and treat fallen lines as live. The precise shuffling technique is uncertain because the cited line and electric files are missing. Preserve the existing technique without implying ordinary walking.",
+          "resolution": "Step 3 now describes small sliding steps for someone on foot who is closer than the line distance."
+        },
+        {
+          "text": "Step 4 | wording | medium | «Опасное кровотечение сильно прижмите, пусть помощник держит» tells the user to press the bleeding and does not say what the helper should hold. The English sentence also lacks the pressure site. RCUK, Control of life-threatening bleeding, says to apply firm direct pressure to the bleeding site. Replace the existing pressure sentence.",
+          "resolution": "Step 4 now says to press on the wound and ask a helper to keep pressing."
+        },
+        {
+          "text": "Step 5 | wording | low | «При сниженной реакции» can be understood as merely slow reactions. RCUK, Recovery position, refers to a decreased level of responsiveness. Describe what the helper observes.",
+          "resolution": "Step 5 now says the person responds poorly or not at all, which the reader can observe."
+        },
+        {
+          "text": "Step 6 | error | low | uncertain: the detailed Healthdirect ambulance list says «very fast, or very slow, or irregular» heartbeat, while its opening warning says «slow or fast heartbeat». The card follows the broader warning. The supplied source is internally inconsistent, so narrowing the emergency criterion is not justified by these files.",
+          "resolution": "No change. The source itself lists both wordings for a slow or fast heartbeat, and the broader criterion in step 6 is more cautious."
+        },
+        {
+          "text": "Step 7 | language | high | English says to roll the person «with help», which can sound mandatory. Russian says preferably with helpers. Waiting for another person can leave the airway blocked. RCUK, Cervical spinal motion restriction, says that airway opening always takes priority. The long step explicitly says «with help if possible». Replace «with help» and the incomplete Russian alignment phrase.",
+          "resolution": "Step 7 now says with help if possible and names the neck line in full."
+        },
+        {
+          "text": "Step 7 | wording | medium | «Перемещайте, только если грозит новая опасность, чтобы открыть дыхательные пути или начать СЛР» can sound as if danger must also be present before moving for the airway or CPR. Better Health Channel warns about further danger after falls. RCUK, Cervical spinal motion restriction, independently prioritises the airway.",
+          "resolution": "Step 7 now lists the three reasons to move as independent reasons."
+        },
+        {
+          "text": "Step 8 | language | medium | English requires a clean non-stick dressing. Russian omits «clean». «Свободные украшения» is also an unnatural way to describe jewellery that comes off easily. Healthdirect, First aid for an electric shock or burn, specifies sterile gauze if available or clean smooth material. NHS says to leave anything stuck in place. Shorten the existing cooling sentence by removing «Человеку» and use the following replacements.",
+          "resolution": "Step 8 now says clean dressing in Russian and removes jewellery and clothing only if they come off easily."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 5,
+      "date": "2026-12-30",
+      "content": "035a4921e86f948d",
+      "findings": [
+        {
+          "text": "Step 1 | harm | medium | Step 1 ends with 'check response and breathing' and does not say what to do if there is none. CPR comes only in step 4, after two steps about switches and power lines; the button 'Power is off' does not mention breathing. Healthdirect: 'If they are not breathing normally, you should start CPR'. Cardiac arrest is the main danger of electric shock, so CPR can start late. To make room, remove the vehicle sentence, which step 3 repeats.",
+          "resolution": "Step 1 now says to start CPR if there is no response and no normal breathing (Healthdirect). The vehicle warning stays because it prevents a shock."
+        },
+        {
+          "text": "Step 2 | language | low | English 'switch off the mains'; Russian 'выключите автомат' is one circuit breaker and may be the wrong one. Healthdirect: 'Switch off the electricity at the mains'.",
+          "resolution": "Russian step 2 now says the main switch, not one circuit breaker (Healthdirect)."
+        },
+        {
+          "text": "Step 8 | language | low | English says 'When safe' before cooling and a 'clean' dressing; Russian has neither. 'Не трогайте, пока ток не отключён' comes earlier.",
+          "resolution": "Russian step 8 now says when safe and clean dressing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 5,
+      "date": "2026-12-30",
+      "content": "399f3d3e176b1b98",
+      "findings": [
+        {
+          "text": "Step 1 | wording | high | The distance instruction precedes the instruction to remain in a vehicle and has no pedestrian qualification. An occupant hearing it first could get out to move away. Better Health Channel, Powerlines and vehicle accidents, says to stay inside unless an immediate safety concern forces an exit. Put the vehicle instruction first and qualify the distance instruction. Remove “from a safe place” if needed because the opening instructions already establish safety.",
+          "resolution": "Step 1 now gives the rule for a vehicle first and limits the distance to a person on foot."
+        },
+        {
+          "text": "Step 3 | language | high | English limits the retreat instruction to people on foot. Russian omits that condition immediately after the vehicle instructions. A vehicle occupant is also closer than 10 metres and could interpret “Стоите ближе — отходите” as an instruction to leave. Better Health Channel, Powerlines and vehicle accidents, distinguishes occupants from bystanders. Shorten the introduction to “Упавший провод считайте под напряжением”.",
+          "resolution": "The Russian text of step 3 now limits the distance and the retreat to a person on foot."
+        },
+        {
+          "text": "Step 7 | wording | low | “Держа шею на одной линии” leaves out what the neck must be aligned with. On this screen the listener has no reference point. RCUK, Cervical spinal motion restriction, specifies “keeping their neck in line with their body”. Remove “всё” and shorten “по возможности с помощниками” to “лучше с помощниками” if needed.",
+          "resolution": "Step 7 now says in line with the body."
+        },
+        {
+          "text": "Step 8 | language | medium | Russian allows cooling with unspecified cool water and only requires consciousness. English specifies running or bottled water and alertness. A poorly responsive person can still be conscious and needs the care in step 5. Better Health Channel, Treating burns, requires responsiveness and steady breathing and specifies cool running water. NHS, Burns and scalds, permits bottled water when running water is unavailable. Shorten “Избегайте высокого напряжения и упавших проводов” to “К высоковольтным и упавшим проводам не подходите”.",
+          "resolution": "The Russian text of step 8 now says running or bottled water, and an alert person who breathes normally."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 5,
+      "date": "2026-12-30",
+      "content": "399f3d3e176b1b98",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 5,
+      "date": "2026-12-30",
+      "content": "5d32f2dd90138079",
+      "findings": [
+        {
+          "text": "Step 3 | language | medium | “Только при обрыве провода” restricts the instructions to a broken wire. A fallen line can remain intact. The English text covers both. Better Health Channel, Powerlines and vehicle accidents, lines 74–78, describes lines draped over vehicles and says to treat all fallen lines as live. The step 1 button has the same problem. Replace “Оборванный провод” there with “Упавший провод”.",
+          "resolution": "The Russian text of step 3 now says a line that fell."
+        },
+        {
+          "text": "Step 8 | wording | low | “Снимите рядом украшения” sounds as though the helper should remove jewellery somewhere nearby. It does not clearly identify which items to remove. NHS, Burns and scalds, What to do, specifies clothing and jewellery near the affected area. Replace the whole sentence.",
+          "resolution": "The Russian text of step 8 now says jewellery and clothing near the burn."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 5,
+      "date": "2026-12-30",
+      "content": "5d32f2dd90138079",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 5,
+      "date": "2026-12-30",
+      "content": "5e2947f524652bc0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 5,
+      "date": "2026-12-30",
+      "content": "5e2947f524652bc0",
       "findings": []
     }
   ],

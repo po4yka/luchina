@@ -1,5 +1,5 @@
 {
-  "content": "8b40195a6c0d8310",
+  "content": "b8d8856ee51fe7d1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -350,6 +350,43 @@
           "resolution": "No change. Steps 1 and 2 keep the priority of the emergency call, also when a heart attack is possible without strong pain."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c89ab728cdd13ab3",
+      "findings": [
+        {
+          "text": "Step 6: Specify the person's prescribed rescue nitroglycerin for known angina. The generic instruction to use prescribed medication could include maintenance medicines. RCUK and NHS identify GTN specifically.",
+          "resolution": "Specified prescribed nitroglycerin for a known angina attack."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a1ed950319fb8126",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b8d8856ee51fe7d1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b8d8856ee51fe7d1",
+      "findings": []
     }
   ],
   "decision": null

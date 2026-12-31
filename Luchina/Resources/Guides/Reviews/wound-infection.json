@@ -9,19 +9,19 @@
       "findings": [
         {
           "text": "Step 1, High, EN/RU: Add airway protection through recovery positioning when alertness decreases or vomiting threatens the airway (American Red Cross Shock L132–133).",
-          "resolution": null
+          "resolution": "Step 1 protects the airway for reduced alertness or vomiting with normal breathing and excludes routine trauma rolling per Red Cross and RCUK."
         },
         {
           "text": "Steps 1–3, High, EN/RU: Move uncontrolled bleeding, embedded objects and large or deep wounds to the first screen and include bleeding control (NHS Bites L29, L46–51 and Red Cross Shock L131).",
-          "resolution": null
+          "resolution": "Step 1 addresses emergency wound signs and immediate bleeding control before routine infection care per NHS and Red Cross."
         },
         {
           "text": "Step 3, High, EN/RU: Add urgent assessment for bites to hands, feet, face or head, human bites, suspected retained material and tetanus vaccination overdue by 10 years (NHS Bites L34–44).",
-          "resolution": null
+          "resolution": "Step 3 covers human bites, high-risk sites, possible retained material and the NHS ten-year vaccination referral."
         },
         {
           "text": "Step 3, High, EN/RU: Include urgent assessment after wild or stray animal bites even without infection symptoms (NHS Cuts and grazes L46–49).",
-          "resolution": null
+          "resolution": "Step 3 includes wild or stray bites even without infection signs per NHS. Possible rabies requires immediate care per WHO."
         }
       ]
     },
@@ -34,11 +34,397 @@
       "findings": [
         {
           "text": "Step 3 (medium): Omits urgent advice for human bites and bites on the hands, feet, face or head (source animal-and-human-bites).",
-          "resolution": null
+          "resolution": "Step 3 specifies hands, feet, face, head and bites by a person in both languages per NHS."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0aa3b200062a4ed9",
+      "findings": [
+        {
+          "text": "Step 1 — High: Both languages instruct users to start CPR without explicitly calling emergency services for cardiac arrest when the preceding bleeding or shock criteria have not been recognized. They also omit CPR continuation and stopping conditions. Source: RCUK L69–71.",
+          "resolution": "Step 1 now explicitly calls emergency services at arrest recognition per RCUK."
+        },
+        {
+          "text": "Steps 1 and 3 — High: Emergency criteria omit a bad cut on the face or palm and bright-red spurting blood that is difficult to control. Users may wait until bleeding becomes completely uncontrollable. Source: NHS Cuts and grazes L55–62.",
+          "resolution": "The opening emergency screen now includes face, palm and spurting blood per NHS."
+        },
+        {
+          "text": "Steps 1 and 3 — High: Emergency care instructions omit the warning against driving oneself to hospital. Arrange another driver or an ambulance. Source: NHS Cuts and grazes L66, NHS Animal and human bites L59.",
+          "resolution": "The emergency step now prohibits self-driving per NHS."
+        },
+        {
+          "text": "Steps 2–3 — High: Urgent assessment is omitted for cuts larger than about 5 cm and wounds containing soil or body fluids or remaining dirty after cleaning. Merely telling a clinician about contamination does not establish when to seek care. Source: NHS Cuts and grazes L46–52.",
+          "resolution": "Step 2 adds the NHS cut length and contamination criteria."
+        },
+        {
+          "text": "Step 3 — Critical: Possible rabies exposure requires prompt, thorough washing with soap and water for at least 15 minutes. Both languages omit this immediate intervention. Source: WHO Rabies L506–509.",
+          "resolution": "Step 3 adds WHO urgent washing with a tested minimum without delaying care."
+        },
+        {
+          "text": "Step 3 — High: The rabies warning does not identify potentially infectious exposures beyond bites, including nonbleeding scratches or abrasions, saliva on broken skin and direct bat contact. These require immediate assessment for post-exposure prophylaxis even without infection symptoms. Source: WHO Rabies L504–518.",
+          "resolution": "Step 3 identifies WHO saliva, scratch and direct bat exposures."
+        },
+        {
+          "text": "Step 4 — Moderate: Both languages assume a dressing is already present and omit initial cleaning and covering of small wounds after bleeding stops. Bites require soap and warm water, drying and a clean dressing. Source: NHS Cuts and grazes L32–39, NHS Animal and human bites L25–31.",
+          "resolution": "Step 4 now covers initial minor wound care per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0aa3b200062a4ed9",
+      "findings": [
+        {
+          "text": "Step 3 (also absent from steps 1 and 4) | severity: high | Issue: EN and RU raise possible rabies but only say to seek immediate care. They omit immediate, extensive washing of the wound with soap and water for at least 15 minutes, which is the first part of post-exposure care. No step tells the user to wash a bite at all. | Source: WHO Rabies, L506-L507 and L516-L517; NHS Animal and human bites, L25.",
+          "resolution": "Step 3 adds WHO urgent washing with a tested minimum without delaying care."
+        },
+        {
+          "text": "Step 1 | severity: moderate | Issue: 'Otherwise lie flat if comfortable', 'No food or drink' and 'Protect from heat and cold' (RU 'Иначе уложите на спину', 'Не давайте есть и пить') are not tied to suspected shock. Read in sequence, they apply to anyone with a possibly infected wound. The source supports them only as shock care, so withholding fluids from a stable person awaiting an urgent appointment is unsupported. | Source: American Red Cross Shock, L128-L135; no such instruction in NHS Cuts and grazes or NHS Animal and human bites.",
+          "resolution": "Step 1 limits the Red Cross shock actions to shock and explicitly avoids routine movement after trauma."
+        },
+        {
+          "text": "Step 1 | severity: moderate | Issue: 'Avoid moving someone after trauma unless necessary... Otherwise lie flat' (RU 'После травмы перемещайте только ради... Иначе уложите на спину') is ambiguous. 'Otherwise' can mean 'if there is no trauma' or 'if none of those reasons applies', and the second reading tells the user to reposition a trauma casualty just after being told not to. 'Trauma' is also undefined, although every cut or bite is an injury, so users cannot tell whether the side-position instruction applies. | Source: Resuscitation Council UK, L82-L83; American Red Cross Shock, L132-L133.",
+          "resolution": "Step 1 limits the Red Cross shock actions to shock and explicitly avoids routine movement after trauma."
+        },
+        {
+          "text": "Step 1 | severity: moderate | Issue: For someone unresponsive and not breathing normally, EN and RU say to start CPR and follow the dispatcher but do not say to call emergency services. The earlier call instructions are limited to specified wounds or possible shock, and unresponsiveness is not listed among the shock signs. | Source: Resuscitation Council UK, L69; American Red Cross Shock, L110 and L119.",
+          "resolution": "Step 1 now explicitly calls emergency services at arrest recognition per RCUK."
+        },
+        {
+          "text": "Step 3 | severity: moderate | Issue: The emergency-care list in EN and RU omits a bad cut on the face or the palm of the hand. The card names face and hand only for bites, and only as a reason for urgent help, so a user with such a cut may choose a lower level of care than the source requires. | Source: NHS Cuts and grazes, L55 and L60.",
+          "resolution": "The opening emergency screen now includes face, palm and spurting blood per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a3ceec73e261c4ff",
+      "findings": [
+        {
+          "text": "Step 1 — High — An unresponsive person breathing normally is directed toward side positioning without an explicit ambulance call. Reduced responsiveness can indicate life-threatening shock even when breathing remains normal. Source: American Red Cross, Shock, L107–119.",
+          "resolution": "Step 1 calls for unresponsiveness even if breathing is normal per RCUK."
+        },
+        {
+          "text": "Step 1 — High — The shock warning requires pale and clammy skin together and omits gray or cool skin, restlessness, irritability, nausea, vomiting and excessive thirst as emergency warning signs. Source: American Red Cross, Shock, L107–119.",
+          "resolution": "Step 1 identifies additional shock signs as examples per Red Cross."
+        },
+        {
+          "text": "Step 1 — Moderate — Unconditional warming, especially the Russian instruction to cover the person, can worsen overheating in someone with fever. Maintain body temperature and cover only if cold. Source: American Red Cross, Shock, L134.",
+          "resolution": "Step 1 protects against both heat and cold per Red Cross."
+        },
+        {
+          "text": "Step 1 — High — Neither language instructs continued monitoring of consciousness and breathing while awaiting emergency help for shock. Deterioration could go unnoticed. Source: American Red Cross, Shock, L137; RCUK L69–71.",
+          "resolution": "Step 1 monitors breathing and response while waiting per RCUK."
+        },
+        {
+          "text": "Steps 3–4 — Moderate — For bites without suspected rabies, the general cleaning instructions provide only a water rinse and soap around the wound. The bite-specific guidance requires cleaning the wound itself with soap and warm water. Source: NHS, Animal and human bites, L25–31.",
+          "resolution": "Step 3 uses NHS warm soapy washing for other bites."
+        },
+        {
+          "text": "Step 3 — High — The rabies exposure list omits nibbling uncovered skin and does not make clear that minor abrasions without bleeding qualify for immediate care. Source: WHO, Rabies, L516–518.",
+          "resolution": "Step 3 includes WHO nibbling and non-bleeding scratches."
+        },
+        {
+          "text": "Step 3 — Moderate — The bite warning omits feeling unusually cold without shivering as a reason for urgent assessment. Source: NHS, Animal and human bites, L39.",
+          "resolution": "Step 3 locates the infection signs at the bite and distinguishes feeling hot, cold or shivery per NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "a3ceec73e261c4ff",
+      "findings": [
+        {
+          "text": "Step 1 | Severity: high | Issue: The conditions 'lie flat if comfortable and no trauma', 'turn onto the side unless injured' and 'after trauma move only for...' contradict the card's own scope, because everyone with a cut, scrape or bite is injured. Read literally, a drowsy or vomiting person with an infected cut is never turned onto their side, and a person in shock is not laid flat. The source also does not restrict lying flat to people without trauma; that condition applies only to raising the feet. The exclusion should refer to suspected serious or spinal trauma, not to the wound itself. RU has the same problem ('если удобно и нет травмы', 'без травмы'). | Source: Red Cross Shock L132-133; RCUK Recovery position L82-83 and Cervical spinal motion restriction L174-175.",
+          "resolution": "Step 1 separates trauma, reduced response and alert positioning per RCUK and Red Cross."
+        },
+        {
+          "text": "Step 1 | Severity: medium | Issue: There is no explicit instruction to call an ambulance for a person who is unresponsive or hard to rouse but breathing normally. The CPR line requires abnormal breathing, the ambulance list names only confusion, rapid breathing, pulse and skin signs, and the reduced-response line only says to turn the person. The source lists unresponsiveness itself as needing immediate emergency treatment. Same gap in EN and RU. | Source: Red Cross Shock L110, L114 and L119.",
+          "resolution": "Step 1 calls for unresponsiveness even if breathing is normal per RCUK."
+        },
+        {
+          "text": "Step 1 | Severity: medium | Issue: Pressure on a bleeding wound comes at the very end of a long step, after shock care, positioning, movement limits and the list of reasons to get help. For spurting or uncontrolled bleeding this delays the key action. The sources give life-threatening bleeding immediate attention and list controlling the cause of shock before positioning. Same order in EN and RU. | Source: RCUK Structured assessment L76 and Control of life-threatening bleeding L183-184; Red Cross Shock L131-132.",
+          "resolution": "Step 1 moves bleeding control directly after arrest action per Red Cross."
+        },
+        {
+          "text": "Step 1 | Severity: low | Issue: 'Keep warm' / 'укройте' (cover them) is unconditional, although fever is an expected feature of this scenario. The source says to maintain body temperature: cover the person if they get cold, and consider removing a layer if they are hot. As written, a hot, feverish person would be covered. RU is more directive than EN. | Source: Red Cross Shock L134.",
+          "resolution": "Step 1 protects against both heat and cold per Red Cross."
+        },
+        {
+          "text": "Steps 3-4 | Severity: medium | Issue: For bites without suspected rabies, the card never says to clean the wound itself with soap and warm water. Step 3 limits soap washing to possible rabies exposure, and step 4 says to rinse the wound with water and use soap only on the surrounding skin. The bite source tells people to clean the bite wound with soap and warm water. Same omission in EN and RU. | Source: NHS Animal and human bites L25.",
+          "resolution": "Step 3 uses NHS warm soapy washing for other bites."
+        },
+        {
+          "text": "Step 3 | Severity: medium | Issue: The rabies instructions are repetitive and hard to act on. A wild or stray animal bite is given 'urgent advice', but possible rabies from a mammal bite is given 'immediately', with no explanation of when rabies should be considered possible, so the same bite can fall into two urgency levels. The time-critical wash of at least 15 minutes comes last in the longest step, and 'without delaying urgent care' does not make clear whether to wash first, or arrange care while washing. Same in EN and RU. | Source: WHO Rabies L482, L506-507 and L513-518; NHS Cuts and grazes L49.",
+          "resolution": "Step 3 now groups exposure, washing and urgent assessment once per WHO."
+        },
+        {
+          "text": "Step 3 | Severity: low | Issue: The EN bite warning signs 'heat, darker skin, leakage' are unclear without a reference to the bite. 'Heat' can be read as weather or fever, and 'darker skin' as skin tone, rather than a hot bite or skin darker than the surrounding area. RU is clearer ('при горячей или потемневшей коже'), so the languages differ. 'Mucosa' is also unexplained for lay readers. | Source: NHS Animal and human bites L38-41; WHO Rabies L517.",
+          "resolution": "Step 3 locates the infection signs at the bite and distinguishes feeling hot, cold or shivery per NHS."
+        },
+        {
+          "text": "Steps 1-3 | Severity: low | Issue: Loss of feeling or trouble moving is an emergency criterion, but it is missing from the emergency list in step 1 and appears only in step 3, after the urgent-advice criteria in step 2. A reader with a small cut who takes a shortcut from step 1 to wound cleaning in step 4 would miss it. Same in EN and RU. | Source: NHS Cuts and grazes L55-62, especially L59.",
+          "resolution": "The initial emergency list includes NHS movement and sensation criteria."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f739c9523e314256",
+      "findings": [
+        {
+          "text": "Step 1 — High — Both languages require a bite wound to be very large or deep for emergency care. The NHS specifies large or deep for animal and human bites. A large but shallow bite could therefore receive insufficiently urgent care. Sources: animal-and-human-bites L46–51, cuts-and-grazes L55–62.",
+          "resolution": "Large bites now independently trigger emergency care per NHS Bites."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f739c9523e314256",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU) | Severity: moderate | Issue: 'If less alert or vomiting with normal breathing turn onto the side unless injured' ('без травмы') is ambiguous in a card whose scope is 'After a cut, scrape or bite', because every patient covered is literally injured. A layperson could leave a drowsy or vomiting person with only a minor or infected wound on their back, risking airway obstruction or aspiration. The next sentence allows movement for 'airway' but does not say that this means turning a vomiting or less alert person onto the side. The same ambiguity affects 'For shock without trauma lie flat'. Fix: limit the exception to serious trauma or possible spinal injury, and state that a minor cut, scrape or bite alone does not prevent the side position. | Source: shock L133 (recovery position for decreased alertness or active vomiting); rcuk L82-83 (recovery position for decreased responsiveness when CPR criteria are not met, with an exception for trauma).",
+          "resolution": "Step 1 distinguishes suspected trauma from routine wound infection and preserves airway priority per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1445828c34810504",
+      "findings": [
+        {
+          "text": "Step 1 — High — Russian limits the recovery-position exclusion to suspected serious trauma, whereas English and the guideline exclude trauma without that severity qualification. This could prompt unnecessary movement of an injured person. Source: rcuk L80–83, L175–178.",
+          "resolution": "Both texts now exclude any suspected trauma from routine recovery positioning per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1445828c34810504",
+      "findings": [
+        {
+          "text": "Step 1 (EN versus RU) | Severity: low | Issue: The languages set different limits for turning a less alert or vomiting person onto the side. English says 'unless trauma is suspected', while Russian says 'без подозрения на серьёзную травму' (serious trauma). Every user of this card has a cut, scrape or bite, so English readers could treat the wound itself as trauma and not use the recovery position. The later airway exception only partly resolves this. Use the same threshold in both languages and make clear that a minor wound alone does not count, e.g. 'unless serious injury is suspected'. | Source: Resuscitation Council UK First Aid Guidelines 2025, Recovery position, L82-83; American Red Cross Shock, L133 (recovery position for decreased alertness or active vomiting).",
+          "resolution": "Both texts now exclude any suspected trauma from routine recovery positioning per RCUK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4a73c364c9c4765f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "4a73c364c9c4765f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5aa76df5c10c3684",
+      "findings": [
+        {
+          "text": "Step 1 | first | high | The opening action addresses any bleeding wound, although the card covers possible infection and shock. An unresponsive person may have no bleeding. RCUK, Structured first aid assessment, lines 57–59, prioritises responsiveness and life-threatening bleeding. Red Cross, Shock, lines 129–138, requires immediate emergency care for unresponsiveness. Move the CPR sentence to the beginning and replace it with the following.",
+          "resolution": "No change. Step 1: the card starts with bleeding by the rule for this set; one CPR sentence in the step is enough."
+        },
+        {
+          "text": "Step 1 | harm | high | No step explicitly calls for an ambulance if the person is unresponsive but breathing normally. The CPR condition does not cover this emergency. Red Cross, Shock, lines 133–138, includes unresponsiveness among the signs requiring immediate emergency care. Replace the last sentence or use the revised opening above.",
+          "resolution": "Step 1: \"no response\" is now one of the signs that need emergency help."
+        },
+        {
+          "text": "Step 1 | language | medium | English says to press firmly and allows for a wound without an object. Russian 'прижмите чистой тканью рядом с предметом' assumes an object exists and omits the strength of pressure. NHS Cuts and grazes, lines 13–14, gives separate instructions for an empty wound and an embedded object. Replace the first two sentences.",
+          "resolution": "Step 1 now separates a wound with nothing stuck from a stuck object, with firm pressure in both languages."
+        },
+        {
+          "text": "Step 1 | error | medium | The emergency list changes the source thresholds. NHS Cuts and grazes, lines 43–44, specifies a bad face or palm cut and a very large or deep wound. NHS Animal and human bites, line 30, specifies a large or deep bite. The short card treats every face or palm cut and every large cut as an emergency. Replace these list items.",
+          "resolution": "Step 1 now says very large or deep wound, large bite and bad face or palm cut (NHS)."
+        },
+        {
+          "text": "Step 1 | wording | medium | Russian 'Вызовите помощь' does not distinguish an emergency ambulance call from asking someone nearby for help. 'Трудно двигаться' can mean difficulty walking rather than inability to move the injured area. NHS Cuts and grazes, lines 39–48, specifies emergency care and movement near the wound. Replace these phrases. Shorten the shock introduction to 'при спутанности сознания, частом дыхании или холодной липкой коже'.",
+          "resolution": "Step 1 now says \"скорую\" and difficulty moving the injured part."
+        },
+        {
+          "text": "Step 2 | harm | medium | The card no longer identifies fluid leaking from a bite as an urgent sign unless there is pus or a bad smell. Neither step 3 nor step 4 restores this distinction. NHS Animal and human bites, lines 20–23, lists leaking fluid separately. A person with a draining bite could delay assessment. Replace 'pus, a bad smell' and shorten 'Also get it for' to 'Also for'.",
+          "resolution": "Step 2 now lists fluid from a bite (NHS bites)."
+        },
+        {
+          "text": "Step 2 | error | low | The 10-year tetanus criterion now appears to apply to every cut and scrape. NHS Animal and human bites, line 26, gives this criterion for bites. NHS Cuts and grazes, line 54, says a tetanus injection may be needed but gives no universal interval here. The CDC file is unavailable, so a broader rule is uncertain. Replace the last clause.",
+          "resolution": "No change. The CDC tetanus page gives a booster after this period for clean minor wounds too, so the rule for any wound is right."
+        },
+        {
+          "text": "Step 2 | wording | low | Russian 'при ... земле или биологических жидкостях в ране, оставшейся грязи' is difficult to understand when spoken. The English 'in it' can refer only to the preceding cut over 5 cm. NHS Cuts and grazes, lines 33–36, treats contamination and wound length as separate reasons. Replace the second sentence through 'dirt that stays'.",
+          "resolution": "Step 2: the Russian and English conditions are now separate and clear."
+        },
+        {
+          "text": "Step 3 | error | medium | The exposure list drops nibbling of uncovered skin. WHO, Exposure risk, line 184, explicitly classifies this and minor scratches without bleeding as exposures. A person may interpret 'bite' as requiring broken skin. Replace the exposure list and shorten 'Get urgent advice after' to 'Also seek urgent care for'.",
+          "resolution": "Step 3 now lists a nibble on bare skin and even a small scratch (WHO)."
+        },
+        {
+          "text": "Step 3 | wording | medium | The 15-minute wash does not explicitly mention water, and 'the skin wound' can be heard as referring to every wound on this infection card. WHO, lines 137 and 177, specifies soap and water for possible rabies exposure. Replace the two washing sentences.",
+          "resolution": "Step 3 now says soap and water."
+        },
+        {
+          "text": "Step 4 | wording | low | The opening condition is difficult to parse aloud in English and Russian. 'Для небольшой раны после остановки крови' is unnatural Russian. NHS Cuts and grazes, lines 20–21, requires a small wound and bleeding that has stopped. Replace the first sentence.",
+          "resolution": "Step 4 now opens with \"If the wound is small and bleeding has stopped\"."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "5aa76df5c10c3684",
+      "findings": [
+        {
+          "text": "Step 1 | wording | medium | Russian 'прижмите её чистой тканью рядом с предметом. Не вынимайте его' speaks as if an object is always in the wound. A person with no object does not know what to press beside. English 'beside any object. Do not remove it' is only a little clearer.",
+          "resolution": "Step 1 now presses on the wound only if nothing is stuck and gives the stuck object its own sentence."
+        },
+        {
+          "text": "Step 1 | language | low | English 'Press firmly', Russian only 'прижмите'. Source shock/cuts: firm pressure. 'Сильно' is missing.",
+          "resolution": "Step 1: \"сильно\" was added."
+        },
+        {
+          "text": "Step 1 | error | low | 'a face or palm cut' / 'порезаны лицо или ладонь' lost the condition 'bad'. Source cuts-and-grazes (Immediate action required): 'you have a bad cut on your face or the palm of your hand'. As written, any scratch on the face or palm needs emergency help.",
+          "resolution": "Step 1 now says bad face or palm cut (NHS cuts)."
+        },
+        {
+          "text": "Step 3 | harm | low | The 15-minute wash has no condition about bleeding. A person with a bleeding bite could release pressure to wash. Source cuts-and-grazes (How to clean and dress): 'If the bleeding has stopped, you can clean a small wound'. Step 4 has the condition, but only for its own wash.",
+          "resolution": "Step 3 now says to wash when bleeding stops."
+        },
+        {
+          "text": "Step 3 | wording | low | The step gives two urgencies for the same event: 'Get help at once' for a mammal bite, then 'Get urgent advice after a ... wild or stray animal bite'. A human is also a mammal. 'Other bites' is then unclear. Remove 'wild or stray animal' from the last sentence and say 'animal' (not human) in the first.",
+          "resolution": "No change. Step 3: a wild or stray bite needs urgent advice also where rabies is not possible, so it stays in the last sentence."
+        },
+        {
+          "text": "Step 3 | harm | low | Uncertain: the step names saliva in eyes, nose or mouth but tells only to wash the skin wound. Nothing in this card says to flush the eyes, nose or mouth with water; the animal-bite card says it. The scope is a cut, scrape or bite, so the case is rare here. If the wording stays, add the flush and remove 'Wash other bites with warm water and soap'.",
+          "resolution": "Step 3 now says to flush saliva from eyes, nose or mouth with water."
+        },
+        {
+          "text": "Step 2 | wording | low | The last Russian sentence mixes 'при' with four nouns and then 'если': 'То же при порезе ..., земле или биологических жидкостях в ране, оставшейся грязи или если 10 лет не было ... или вы не уверены'. Hard to follow when heard once.",
+          "resolution": "Step 2: the Russian sentence was rebuilt with verbs."
+        },
+        {
+          "text": "Step 4 | wording | low | 'протирая от раны' is not clear Russian for 'wiping outwards'; it can be heard as wiping something off the wound. The meaning is the direction: away from the wound (cuts-and-grazes: 'Wipe away from the wound').",
+          "resolution": "Step 4: the Russian now says to wipe from the wound outwards."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fd6ae0580d0869af",
+      "findings": [
+        {
+          "text": "Step 1 | language | medium | English limits firm pressure to a bleeding wound. Russian instructs the listener to press any wound with nothing stuck in it, including a painful, inflamed wound that is not bleeding. NHS Cuts and grazes gives this instruction under “What to do if the wound is bleeding a lot”. Replace the first sentence.",
+          "resolution": "The Russian text of step 1 now limits the pressure to a bleeding wound."
+        },
+        {
+          "text": "Step 3 | wording | low | The Russian list “после укуса человека, дикого или бездомного животного, кисти, стопы, лица или головы” combines who inflicted the bite with where the bite occurred, without marking the change. A listener may miss that location alone warrants urgent advice. NHS Animal and human bites lists “you were bitten on your hands, feet, face or head” separately from “you were bitten by a person”. Replace the last sentence.",
+          "resolution": "The Russian text of step 3 now separates who bit from where the bite is."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "fd6ae0580d0869af",
+      "findings": [
+        {
+          "text": "Step 1 | language | low | The English limits pressure to 'a bleeding wound'. The Russian has no bleeding condition: 'Если в ране ничего не застряло, сильно прижмите её'. This card is for an inflamed wound that usually does not bleed, so a Russian reader is told to press hard on a painful infected wound. NHS Cuts and grazes gives pressure only under 'What to do if the wound is bleeding a lot'. The Russian text of minor-wound step 1 has the condition.",
+          "resolution": "The Russian text of step 1 now limits the pressure to a bleeding wound."
+        },
+        {
+          "text": "Step 3 | wording | low | In the last Russian sentence, 'после укуса человека, дикого или бездомного животного, кисти, стопы, лица или головы' puts the biter and the bitten body part in one genitive list. Heard once, it does not separate 'bite by a person or animal' from 'bite on a hand, foot, face or head'. The English repeats 'or a bite on'.",
+          "resolution": "The Russian text of step 3 now separates who bit from where the bite is."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "28bec58317e9f869",
+      "findings": [
+        {
+          "text": "Step 1 | first | medium | For suspected wound infection, the first instruction addresses any bleeding before checking responsiveness or recognising shock. A listener may spend time treating a minor bleed while the person is unresponsive. RCUK, Structured first aid assessment, line 59, prioritises responsiveness and life-threatening bleeding. Red Cross, Shock, lines 129–139, requires immediate emergency treatment for altered responsiveness. Move the existing shock signs to the beginning and remove them from the later list.",
+          "resolution": "No change. The card is for a wound that is some days old. Step 1 names no response, shock signs and CPR in the same step, and a person who reads it for another person sees them at once."
+        },
+        {
+          "text": "Step 2 | error | low | The ten-year tetanus rule now applies to every cut and scrape. NHS, Animal and human bites, lines 17–26, makes this an urgent referral criterion after a bite. NHS, Cuts and grazes, lines 32–37, does not give that criterion for all cuts. The previous text also limited it to bites. Replace the final tetanus clause.",
+          "resolution": "Step 2 now limits the tetanus rule to a bite."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "28bec58317e9f869",
+      "findings": [
+        {
+          "text": "Step 3 | language | low | English says 'saliva on broken skin', Russian says 'слюна на ране' (saliva on a wound). Broken skin is wider: it includes an abrasion or cracked skin that a listener may not call 'рана'. WHO rabies fact sheet, Category III: 'contamination of mucous membrane or broken skin with saliva from animal licks'. The animal-bite card step 6 uses 'повреждённую кожу'.",
+          "resolution": "The Russian text of step 3 now says broken skin."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "88c0f2cedd8e8913",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "88c0f2cedd8e8913",
+      "findings": []
     }
   ],
-  "content": "2e69db5c7666f514",
+  "content": "88c0f2cedd8e8913",
   "decision": null
 }

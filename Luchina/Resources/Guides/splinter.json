@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "splinter",
-  "version": 1,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "cuts-and-grazes": {
       "title": "Cuts and grazes",
@@ -14,7 +14,7 @@
       "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
       "region": "GB",
       "published": "2026-04-02",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "hook": {
@@ -23,7 +23,7 @@
       "url": "https://medlineplus.gov/ency/article/000055.htm",
       "region": "US",
       "published": "2025-10-14",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     },
     "splinter": {
@@ -32,11 +32,18 @@
       "url": "https://medlineplus.gov/ency/article/002137.htm",
       "region": "US",
       "published": "2025-07-03",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "license": "Facts only. Original wording. No reproduction of the source text."
     }
   },
-  "values": {},
+  "values": {
+    "length": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "cuts-and-grazes",
+      "quote": "a cut is larger than around 5cm"
+    }
+  },
   "title": {
     "en": "Splinter, glass or fishhook",
     "ru": "Заноза, стекло или рыболовный крючок"
@@ -52,8 +59,8 @@
   "steps": [
     {
       "text": {
-        "en": "For a hook or shard in the eye seek emergency care now. Keep the eye still and protect it without pressure or contact. Do not remove it. Get immediate medical help for glass in a wound, a deep hook, or a hook near the eye, artery, tendon or joint. Leave it in place. Get medical help for a splinter near the eye, a deep object or a buried barb.",
-        "ru": "При крючке или осколке в глазу срочно вызовите помощь. Не двигайте глазом, защитите его без давления и контакта с предметом. Не вынимайте предмет. При стекле в ране, глубоко застрявшем крючке или крючке рядом с глазом, артерией, сухожилием или суставом сразу обратитесь за медицинской помощью. Оставьте предмет на месте. Заноза возле глаза, глубокий предмет или застрявшая бородка крючка требуют помощи врача."
+        "en": "Do not pull out anything stuck deep, in a cut, or in or near the eye: get emergency help. Also get it for spurting or uncontrolled bleeding, numbness, trouble moving the injured part, a very large or deep wound, a bad face or palm cut, a fishhook barb under the skin, or a hook near an artery, tendon or joint. If a wound away from the eye bleeds, press the tissue on both sides of the object, not the object. For an object in the eye, lie down with the head raised, keep the eye still and shield it without touching the object or pressing.",
+        "ru": "Застрявшее глубоко, в порезе, в глазу или рядом с ним не вынимайте: вызовите скорую. Скорая нужна и если кровь бьёт или не останавливается, есть онемение, трудно двигать повреждённой частью, рана очень большая или глубокая, сильно порезаны лицо или ладонь, крючок вошёл бородкой или сидит у артерии, сухожилия, сустава. Если рана вдали от глаза кровоточит, прижмите ткани с обеих сторон от предмета, не сам предмет. Предмет в глазу: лягте, приподняв голову, не двигайте глазом, прикройте его, не касаясь предмета и не давя на глаз."
       },
       "support": [
         {
@@ -88,20 +95,24 @@
     },
     {
       "text": {
-        "en": "Only for a tiny surface splinter you can grasp, away from the eye and not glass or a hook, wash your hands with soap and water. Pull it out carefully with tweezers at the angle it entered.",
-        "ru": "Только если заноза маленькая, поверхностная, вдали от глаза, легко захватывается и это не стекло и не крючок, вымойте руки водой с мылом. Осторожно вытяните занозу пинцетом под тем углом, под которым она вошла."
+        "en": "Do not remove glass or a hook. If a splinter is tiny, at the surface, away from the eye and easy to grasp, first wash your hands with soap and water. Then pull the splinter out with tweezers at the angle it entered. If it will not come out, stop and get medical help. Have a clinician assess any fishhook, even if the barb has not entered the skin.",
+        "ru": "Стекло и крючки не вынимайте. Если заноза маленькая, поверхностная, вдали от глаза и её легко захватить, сначала вымойте руки водой с мылом. Потом вытяните занозу пинцетом под тем углом, под которым она вошла. Не получается — остановитесь и обратитесь к врачу. При любом рыболовном крючке обратитесь к врачу, даже если бородка не вошла в кожу."
       },
       "support": [
         {
           "source": "splinter",
           "passage": "Information"
+        },
+        {
+          "source": "hook",
+          "passage": "First Aid and when to seek medical attention"
         }
       ]
     },
     {
       "text": {
-        "en": "Wash with soap and water and pat dry. Cover if the cut may get dirty. See a clinician for redness, swelling or pus. After a fishhook injury contact a clinician if tetanus vaccination is overdue or uncertain.",
-        "ru": "Промойте водой с мылом и промокните. Закройте ранку, если она может загрязниться. При покраснении, отёке или гное обратитесь к врачу. После травмы рыболовным крючком обратитесь к врачу, если прививка от столбняка просрочена или вы не уверены в её сроке."
+        "en": "Only after removal from skin away from the eye: stop the bleeding, wash with soap and water and pat dry. Cover a hook wound loosely with a sterile dressing; do not tape it shut. Ask about tetanus if overdue or unsure. Get urgent help if soil or body fluids got into the wound, dirt stays, or the cut is over about {length} cm. Also for increasing pain, redness, swelling, pus or other fluid, fever or feeling ill.",
+        "ru": "Только после извлечения из кожи вдали от глаза: остановите кровь, промойте с мылом и промокните. Ранку от крючка прикройте свободной стерильной повязкой, не стягивая края пластырем. Если прививка от столбняка просрочена или вы не помните, когда её делали, спросите врача. Срочно к врачу, если в рану попали земля или биологические жидкости, осталась грязь, порез длиннее примерно {length} см, растут боль, краснота или отёк, есть гной или другие выделения, жар, недомогание."
       },
       "support": [
         {
@@ -111,6 +122,18 @@
         {
           "source": "hook",
           "passage": "When to Contact a Medical Professional"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Urgent advice"
+        },
+        {
+          "source": "hook",
+          "passage": "First aid after removal"
+        },
+        {
+          "source": "cuts-and-grazes",
+          "passage": "Bleeding"
         }
       ]
     }

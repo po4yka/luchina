@@ -27,7 +27,17 @@ struct GuideDocument: Decodable {
         let source: String
     }
 
+    /// A link to a numbered step is valid only in the specified edition.
+    struct Link: Decodable {
+        let guide: String
+        let step: Int
+        let content: String
+        let label: GuideText
+    }
+
     struct Step: Decodable {
+        let entries: [Link]?
+        let next: Int?
         struct Support: Decodable {
             let source: String
             let passage: String
@@ -35,43 +45,69 @@ struct GuideDocument: Decodable {
 
         struct Illustration: Decodable {
             let name: String
-            let label: [String: String]
+            let label: GuideText
         }
 
         struct Choice: Decodable {
-            let label: [String: String]
+            let label: GuideText
             let step: Int?
             let guide: String?
         }
 
+        let continuations: [Link]?
         let choices: [Choice]?
         let end: Bool?
 
         struct Shortcut: Decodable {
             let step: Int
-            let label: [String: String]
+            let label: GuideText
         }
 
         struct Regional: Decodable {
-            let text: [String: String]
+            let text: GuideText
             let support: [Support]
         }
 
         let shortcuts: [Shortcut]?
         let regional: [String: Regional]?
-        let text: [String: String]
-        let speech: [String: String]?
+        let text: GuideText
+        let speech: GuideText?
         let support: [Support]?
         let illustration: Illustration?
+        struct StepLink: Decodable {
+            let guide: String
+            let version: Int
+            let step: Int
+            let label: GuideText
+        }
+
+        /// A step uses either named entry points or versioned, labelled destinations.
+        struct Links: Decodable {
+            let names: [String]
+            let destinations: [StepLink]
+
+            init(from decoder: Decoder) throws {
+                let values = try decoder.singleValueContainer()
+                if let names = try? values.decode([String].self) {
+                    self.names = names
+                    destinations = []
+                } else {
+                    names = []
+                    destinations = try values.decode([StepLink].self)
+                }
+            }
+        }
+
+        let links: Links?
+        let timerAction: GuideText?
         let timer: String?
-        let timerEnd: [String: String]?
+        let timerEnd: GuideText?
         let rhythm: String?
         /// A named entry point remains valid when a new version moves the step.
         let anchor: String?
-        let links: [String]?
         /// A choice starts an alternative path. It ends before the next choice.
-        let choice: [String: String]?
-        let category: [String: String]?
+        let choice: GuideText?
+        let category: GuideText?
     }
 
     let format: Int
@@ -82,22 +118,28 @@ struct GuideDocument: Decodable {
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
     /// Discreet warnings use the interface language. Format 2 warnings use the guide language.
-    let callWarning: [String: String]?
+    let callWarning: GuideText?
     let symbol: String
     let license: String
     let updated: String
     let sources: [String: Source]
     let values: [String: Value]
-    let title: [String: String]
-    let scope: [String: String]?
-    let terms: [String: String]
+    let title: GuideText
+    let scope: GuideText?
+    let terms: GuideText
     let steps: [Step]
     fileprivate(set) var bundledContent: String?
 
-    static func load(_ data: Data, id: String) throws -> Self {
-        var guide = try JSONDecoder().decode(Self.self, from: data)
+    private(set) var navigationContent: String?
+
+    /// Only a bundled guide has translations. A package can bring another edition of the text.
+    static func load(_ data: Data, id: String, bundled: Bool = false) throws -> Self {
+        let decoder = JSONDecoder()
+        if bundled { decoder.userInfo[GuideText.guide] = id }
+        var guide = try decoder.decode(Self.self, from: data)
         // Only the library may associate a file with an example in this build.
         guide.bundledContent = nil
+        guide.navigationContent = GuideReview.content(data)
         guard guide.id == id, guide.valid else { throw CocoaError(.fileReadCorruptFile) }
         return guide
     }
@@ -121,9 +163,15 @@ struct GuideDocument: Decodable {
         var reachable: Set = [0]
         for (index, step) in steps.enumerated() {
             guard reachable.contains(index), valid(step, at: index) else { return false }
-            if format == 1, step.choices != nil || step.end != nil { return false }
+            if format == 1, step.continuations != nil || step.choices != nil || step.end != nil { return false }
+            var destinations = Set<String>()
+            for target in step.continuations ?? [] {
+                guard readable(target.label), !target.guide.isEmpty, target.guide != id, target.step > 0,
+                      target.content.wholeMatch(of: /[0-9a-f]{16}/) != nil,
+                      destinations.insert("\(target.guide)/\(target.step)").inserted else { return false }
+            }
             if let end = step.end, !end || step.choices != nil { return false }
-            var links = step.links ?? []
+            var links = step.links?.names ?? []
             if let choices = step.choices {
                 guard choices.count >= 2, choices.contains(where: { $0.step != nil }) else { return false }
                 for choice in choices {
@@ -137,7 +185,7 @@ struct GuideDocument: Decodable {
                         links.append(key)
                     }
                 }
-                for language in AppLanguage.guideLanguages {
+                for language in AppLanguage.sourceLanguages {
                     let labels = choices.compactMap { $0.label[language.rawValue]?.trimmed }
                     guard Set(labels).count == choices.count else { return false }
                 }
@@ -145,12 +193,26 @@ struct GuideDocument: Decodable {
                 reachable.insert(index + 1)
             }
             guard Set(links).count == links.count,
-                  links.isEmpty || discreet != true else { return false }
+                  links.isEmpty || format == 1 || discreet != true else { return false }
         }
         return true
     }
 
     private func valid(_ step: Step, at index: Int) -> Bool {
+        if let next = step.next {
+            guard format == 1, next > index + 1, next <= steps.count,
+                  steps[(index + 1)..<next].allSatisfy({ $0.choice == nil }) else { return false }
+        }
+        if let entries = step.entries {
+            let linked = Set((step.links?.names ?? []).map { String($0.prefix { $0 != "#" }) } + (step.links?.destinations ?? []).map(\.guide))
+            guard format == 1, !entries.isEmpty, Set(entries.map(\.guide)).count == entries.count,
+                  entries.allSatisfy({ entry in
+                      entry.guide != id && !linked.contains(entry.guide) && entry.step > 1 &&
+                      entry.guide.wholeMatch(of: /[a-z]+(-[a-z]+)*/) != nil &&
+                      entry.content.wholeMatch(of: /[0-9a-f]{16}/) != nil && readable(entry.label) &&
+                      !entry.label.values.contains { $0.contains("{") }
+                  }) else { return false }
+        }
         if let shortcuts = step.shortcuts {
             let last = steps.indices.first { $0 > index && steps[$0].choice != nil } ?? steps.count
             guard format == 1, !shortcuts.isEmpty, Set(shortcuts.map(\.step)).count == shortcuts.count,
@@ -169,7 +231,7 @@ struct GuideDocument: Decodable {
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
         if let choice = step.choice, !readable(choice) { return false }
         if let anchor = step.anchor, anchor.wholeMatch(of: /[a-z]+(-[a-z]+)*/) == nil { return false }
-        if let links = step.links {
+        if let links = step.links?.names, step.links?.destinations.isEmpty == true {
             guard !links.isEmpty,
                   links.allSatisfy({ $0 != id && !$0.hasPrefix(id + "#") && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?/) != nil }) else { return false }
         }
@@ -177,21 +239,30 @@ struct GuideDocument: Decodable {
         if let category = step.category, !readable(category) { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
+        if let action = step.timerAction, step.timer == nil || !readable(action) { return false }
+        for link in step.links?.destinations ?? [] {
+            guard !link.guide.isEmpty, link.step > 0, link.version > 0, readable(link.label) else { return false }
+        }
         if let timer = step.timer, seconds(timer) == nil { return false }
         if let rhythm = step.rhythm, values[rhythm]?.unit != "per-minute" { return false }
         return true
     }
 
-    /// Every guide language needs text. A number outside the value table makes the guide invalid.
-    private func readable(_ text: [String: String]) -> Bool {
-        AppLanguage.guideLanguages.allSatisfy { language in
+    /// Both languages of a guide file need text. A number outside the value table makes the guide invalid.
+    private func readable(_ text: GuideText) -> Bool {
+        AppLanguage.sourceLanguages.allSatisfy { language in
             guard let value = text[language.rawValue], !value.isEmpty else { return false }
             return value.replacing(/\{([a-z-]+)\}/) { values[String($0.output.1)] == nil ? "{" : "" }
                 .allSatisfy { !$0.isNumber && $0 != "{" && $0 != "}" }
         }
     }
 
-    func render(_ text: [String: String], _ language: AppLanguage) -> String {
+    /// A guide without a translation is completely in English.
+    func language(_ requested: AppLanguage) -> AppLanguage {
+        title[requested.rawValue] == nil ? .english : requested
+    }
+
+    func render(_ text: GuideText, _ language: AppLanguage) -> String {
         let style = FloatingPointFormatStyle<Double>.number.grouping(.never).locale(Locale(identifier: language.rawValue))
         return (text[language.rawValue] ?? "").replacing(/\{([a-z-]+)\}/) {
             values[String($0.output.1)]?.amount.formatted(style) ?? ""
@@ -213,20 +284,30 @@ struct GuideDocument: Decodable {
 enum GuideReview {
     /// Identifies the guide file and the interface text around the steps in all languages. Only a discreet guide shows the text of the second catalog.
     static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
-        struct Mark: Decodable { let discreet: Bool? }
-        let isDiscreet = (try? JSONDecoder().decode(Mark.self, from: guide))?.discreet == true
-        return SHA256.hash(data: guide + interface + (isDiscreet ? discreet : Data())).prefix(8).map { String(format: "%02x", $0) }.joined()
+        struct Mark: Decodable {
+            struct Step: Decodable { let timerAction: [String: String]? }
+            let discreet: Bool?
+            let steps: [Step]?
+        }
+        let mark = try? JSONDecoder().decode(Mark.self, from: guide)
+        var data = guide + interface
+        if mark?.discreet == true { data += discreet }
+        if mark?.steps?.contains(where: { $0.timerAction != nil }) == true { data += timerInterface }
+        return SHA256.hash(data: data).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
     /// Reads the compiled catalog, so a changed warning or button also needs a new review.
     static let interface = catalog("Guides")
     static let discreetInterface = catalog("DiscreetGuides")
 
-    private static func catalog(_ table: String) -> Data {
+    static let timerInterface = catalog("GuideBrowser", key: "Elapsed time")
+
+    private static func catalog(_ table: String, key: String? = nil) -> Data {
         let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
             let strings = Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: language)
                 .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
-            return [language] + strings.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
+            let included = strings.filter { key == nil || $0.key == key }
+            return [language] + included.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
         }
         return Data(lines.joined(separator: "\n").utf8)
     }
@@ -239,33 +320,47 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "tourniquet", "amputation",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "unresponsive", "difficulty-breathing", "opioid-overdose",
+        "tourniquet", "amputation",
         "open-chest", "abdominal-injury", "internal-bleeding", "embedded-object", "spine-injury", "crush-injury",
-        "person-in-water", "swept-away", "under-attack", "allergic-reaction",
+        "person-in-water", "self-rescue-water", "after-drowning", "submerged-person", "swept-away", "under-attack", "allergic-reaction",
         "armed-attack", "violence-at-home-now", "cannot-call-safely", "unsafe-at-home-child", "child-discloses-abuse",
         "earthquake", "home-fire", "electrical-fire", "storage-fire", "trapped-by-fire", "clothes-on-fire",
-        "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "nuclear-blast",
-        "fell-through-ice", "cold-water", "rip-current",
+        "sinking-car", "car-in-flood", "rail-crossing", "person-on-tracks", "vehicle-fire", "smoke-inhalation", "stairwell-smoke",
+        "public-building-fire", "wildfire-trapped", "nuclear-blast",
+        "fell-through-ice", "ice-self-rescue", "cold-water", "rip-current", "swept-downstream", "river-rescue",
+        "man-overboard", "capsized-boat", "water-seizure", "diving-injury", "drowning-symptoms", "spot-drowning",
+        "cracking-ice", "drifting-ice", "cut-off-by-tide", "swept-off-rocks", "storm-on-water", "pet-in-water", "marine-injury",
         "avalanche-caught", "avalanche", "asthma-attack", "medical-devices-without-power", "recovery-position", "power-line-down", "electricity-water",
         "electric-shock", "heart-attack", "after-strangulation",
-        "flood-warning", "snow-squall", "flash-flood", "dam-failure", "storm-surge", "tsunami",
+        "flood-warning", "snow-squall", "flash-flood", "canyon-flood", "dam-failure", "storm-surge", "tsunami",
         "debris-flow", "rockfall", "landslide",
         "lightning-strike", "tornado", "strong-wind", "dust-storm", "blizzard", "lightning", "road-crash", "crash-occupant",
         "hot-car", "building-explosion", "chemical-decontamination", "hazardous-spill",
         "electric-vehicle-crash", "road-breakdown", "road-tunnel", "train-emergency", "metro-emergency", "bus-emergency",
         "aircraft-emergency", "ferry-emergency", "industrial-incident", "suspicious-item", "radioactive-dust", "rubble-witness", "cable-car",
         "chemical-exposure", "chemical-indoors", "chemical-release", "cannot-evacuate", "leave-now", "evacuate-or-shelter",
-        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "battery-warning", "unexploded-device", "intruder-at-home",
+        "carbon-monoxide", "camping-carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "oven-fire",
+        "battery-fire", "battery-warning", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home",
         "wildfire-outdoors", "volcanic-eruption", "wildfire-near-home", "trapped-under-rubble",
-        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
-        "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk",
+        "child-danger", "newborn-ill", "heatstroke", "hypothermia", "altitude-sickness", "stranded-injury", "whiteout", "bear-encounter",
+        "stroke", "seizure", "febrile-seizure",
+        "swallowed-battery-magnet", "fall-alone", "poisoning", "snake-bite",
+        "insect-sting", "spider-scorpion", "marine-sting", "low-blood-sugar", "head-injury", "sudden-confusion", "dislocation",
+        "sepsis", "meningitis", "maternal-emergency", "ketoacidosis", "chemical-burn", "abdominal-pain",
+        "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk", "suicide-risk",
         "botulism", "wild-food",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
-        "missing-child", "lost-child", "missing-vulnerable-adult", "child-abducted", "family-abduction", "relative-abducted",
+        "missing-child", "lost-child", "lost-child-outdoors", "separated-hiker", "missing-vulnerable-adult", "dementia-missing", "child-abducted", "family-abduction", "relative-abducted",
         "ransom-demand", "virtual-kidnapping",
         "forced-travel", "forced-marriage", "sexual-exploitation", "forced-crime", "after-captivity",
+        "weapon-threat", "child-disclosure", "break-free", "blocked-exit", "robbery", "fight-back",
+        "threat-now", "witness-attack", "sexual-coercion", "threats-family", "unsafe-ride", "followed-driving",
+        "confined-space", "forced-unlock", "aggressive-person", "public-harassment",
+        // These emergencies need a veterinarian.
+        "pet-breathing", "pet-injury", "pet-heat", "pet-poisoning",
     ]
 
     let guides: [GuideDocument]
@@ -328,8 +423,9 @@ struct GuideLibrary {
         }
 
         func visible(_ id: String, _ data: Data, bundled: Bool) -> GuideDocument? {
-            guard var guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
-            if bundled { guide.bundledContent = GuideReview.content(data) }
+            guard var guide = try? GuideDocument.load(data, id: id, bundled: bundled), let code = guide.navigationContent,
+                  !list.contains(id, guide.version) else { return nil }
+            if bundled { guide.bundledContent = code }
             return guide
         }
 
@@ -341,6 +437,14 @@ struct GuideLibrary {
         }
         guides = Array(found.values)
         self.withdrawals = list
+    }
+
+    /// A package can move an instruction. Never enter a different revision by position.
+    func destination(_ id: String, step: Int = 0, content: String? = nil) -> GuideDocument? {
+        guides.first { guide in
+            guide.id == id && guide.discreet != true && guide.steps.indices.contains(step)
+                && (content.map { $0 == guide.navigationContent } ?? (step == 0))
+        }
     }
 
     private static func updates(_ folder: PackageFolder) -> [(id: String, data: Data)] {

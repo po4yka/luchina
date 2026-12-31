@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "fainting",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "adult": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "faint": {
+      "title": "Fainting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fainting/",
+      "region": "GB",
+      "published": "2026-08-17",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "baby": {
+      "title": "How to put a baby in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/baby-recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "assessment": {
+      "title": "How to do a primary survey on an adult or child",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/primary-survey/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Original wording."
+    },
+    "ill": {
+      "title": "When to get urgent medical help for babies and children under 5",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "region": "GB",
+      "published": "2026-08-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "cdcseizure": {
+      "title": "First Aid for Seizures",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+      "region": "US",
+      "published": "2024-05-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "child": {
+      "amount": 5,
+      "unit": "year",
+      "source": "ill",
+      "quote": "A baby or child under 5 years old"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "child",
+      "quote": "no longer than 10 s"
+    }
+  },
+  "title": {
+    "en": "Fainting or feeling faint",
+    "ru": "Обморок или предобморочное состояние"
+  },
+  "scope": {
+    "en": "For a brief loss of consciousness or a feeling that you may faint.",
+    "ru": "При кратковременной потере сознания или если кажется, что вот-вот потеряете сознание."
+  },
+  "terms": {
+    "en": "faint blacked out feeling faint lightheaded",
+    "ru": "обморок дурно предобморок потемнело в глазах"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "No response? Call emergency services now, turn on the speaker. If jerking, do not restrain. As soon as jerking stops, or immediately if none, check breathing as follows. Lift the chin and gently tilt the head back. Keep an infant’s head neutral. Hold the airway open and check breathing for up to {check} seconds. Slow, laboured or irregular breathing, gasping and panting are abnormal. If breathing is abnormal or uncertain, start CPR immediately. If unresponsive but breathing normally, keep the airway open. If no injury is suspected, turn an adult or child onto their side or cradle an infant with the head supported slightly lower than the body. Keep checking breathing even after injury.",
+        "ru": "Не реагирует? Сразу звоните в экстренную службу, включите громкую связь. При судорогах не удерживайте человека. Сразу после них, а если их нет, то немедленно проверьте дыхание. Поднимите подбородок и осторожно запрокиньте голову. У младенца держите голову ровно. Держите дыхательные пути открытыми и проверяйте дыхание не дольше {check} секунд. Редкое, затруднённое или нерегулярное дыхание, судорожные вздохи и частое прерывистое дыхание ненормальны. Если дыхание ненормальное или вы сомневаетесь, сразу начинайте СЛР. Если человек не реагирует, но дышит нормально, держите дыхательные пути открытыми. Если нет подозрения на травму, уложите взрослого или ребёнка на бок, а младенца держите на руках, поддерживая голову чуть ниже туловища. Продолжайте следить за дыханием и при травме."
+      },
+      "support": [
+        {
+          "source": "adult",
+          "passage": "Unresponsive person and abnormal breathing"
+        },
+        {
+          "source": "child",
+          "passage": "Unresponsive person and abnormal breathing"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "baby",
+          "passage": "Recovery position for a baby"
+        },
+        {
+          "source": "assessment",
+          "passage": "Open the airway"
+        },
+        {
+          "source": "child",
+          "passage": "Airway opening in children and infants"
+        },
+        {
+          "source": "child",
+          "passage": "Airway and assessment of breathing"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "What to avoid"
+        }
+      ],
+      "links": [
+        {
+          "guide": "cpr-adult",
+          "version": 4,
+          "step": 1,
+          "label": {
+            "en": "CPR for an adult",
+            "ru": "СЛР взрослому"
+          }
+        },
+        {
+          "guide": "cpr-child",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "CPR for a child or an infant",
+            "ru": "СЛР ребёнку или младенцу"
+          }
+        },
+        {
+          "guide": "unresponsive",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Collapsed and not responding",
+            "ru": "Человек упал и не реагирует"
+          }
+        },
+        {
+          "guide": "recovery-position",
+          "version": 2,
+          "step": 1,
+          "label": {
+            "en": "Unresponsive, breathing normally",
+            "ru": "Нет реакции, дыхание нормальное"
+          }
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a child under {child} years faints, call emergency services immediately even after full recovery. Call an ambulance for incomplete recovery, difficulty speaking or moving, chest pain, palpitations, serious injury, shaking, or fainting during exercise or while lying down. Jerking also counts. Do not drive yourself.",
+        "ru": "При обмороке у ребёнка младше {child} лет сразу вызывайте скорую, даже если он полностью пришёл в себя. Вызывайте скорую, если человек не полностью пришёл в себя, трудно говорить или двигаться, есть боль в груди, сердцебиение, серьёзная травма или судороги, а также при обмороке во время нагрузки или лёжа. При дрожи, подёргиваниях или судорогах тоже вызывайте скорую. Не садитесь за руль сами."
+      },
+      "support": [
+        {
+          "source": "faint",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "ill",
+          "passage": "Call 999 or go to A&E"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a child under {child} years faints, call emergency services immediately even after full recovery. If you feel faint, lie down with your legs raised if safe. If you cannot lie down, sit with your head lowered between your knees. Get medical advice after a faint even if you recover.",
+        "ru": "При обмороке у ребёнка младше {child} лет сразу вызывайте скорую, даже если он полностью пришёл в себя. Если вам дурно, лягте и приподнимите ноги, если это безопасно. Если лечь нельзя, сядьте и опустите голову между коленями. После обморока обратитесь к врачу, даже если стало лучше."
+      },
+      "support": [
+        {
+          "source": "faint",
+          "passage": "If you feel faint and after fainting"
+        },
+        {
+          "source": "ill",
+          "passage": "Call 999 or go to A&E"
+        }
+      ]
+    }
+  ]
+}
