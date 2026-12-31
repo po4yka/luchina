@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Writes the license texts of the Rust libraries and of `scripts/licenses/` to Luchina/Resources/Licenses.txt."""
+"""Writes the license of Luchina, of the Rust libraries and of `scripts/licenses/` to Luchina/Resources/Licenses.txt."""
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = "aarch64-apple-ios"
+SOURCE = "https://github.com/po4yka/luchina"  # The same link is in SettingsView.swift.
 
 data = json.loads(subprocess.run(
     ["cargo", "metadata", "--locked", "--format-version", "1", "--filter-platform", TARGET, "--manifest-path", ROOT / "Core/Cargo.toml"],
@@ -50,6 +52,12 @@ for item in sorted((packages[name] for name in found - {root}), key=lambda item:
 blocks = ["\n".join(titles) + "\n\n" + text for text, titles in texts.items()]
 # Libraries that Cargo does not know. Update a file here together with the version of its library.
 blocks += [path.read_text(encoding="utf-8").strip() for path in sorted((ROOT / "scripts/licenses").glob("*.txt"))]
+# The license of the app comes first. The additional permission is in the README.
+terms = (ROOT / "README.md").read_text(encoding="utf-8").split("\n## License\n")[1].split("\n## ")[0].strip()
+terms = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", terms).replace("**", "")
+if "Additional permission under section 7" not in terms:
+    raise SystemExit("README.md has no additional permission")
+blocks.insert(0, f"Luchina — GPL-3.0-or-later\nSource code: {SOURCE}\n\n{terms}\n\n" + (ROOT / "LICENSE").read_text(encoding="utf-8").strip())
 output = ("\n\n" + "=" * 40 + "\n\n").join(blocks)
 (ROOT / "Luchina/Resources/Licenses.txt").write_text(output + "\n", encoding="utf-8")
 print(len(found) - 1, "libraries")

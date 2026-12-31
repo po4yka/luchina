@@ -80,12 +80,12 @@ Use the checked phrasebook instead of machine translation for Georgian.
 
 The project uses GPL-3.0-or-later with an [additional permission for App Store distribution](../README.md#license). It replaced MIT on 25 December 2026. All selected libraries can be combined with GPL-3.0.
 
-- **Reason** — CoreKiwix is the only selected library that needs this license. It reads the book files of Kiwix and searches them without a separate server or index.
+- **Reason** — CoreKiwix and TinyASR need this license. CoreKiwix reads the book files of Kiwix and searches them without a separate server or index.
 - **Effect** — Anyone who receives the app can get its source code, change it and distribute it under the same license. A closed version with these libraries is not possible. Selling the app is allowed.
 - **Earlier versions** — Published revisions remain available under MIT.
 - **Other authors** — Imported skills and libraries keep their own licenses. The additional permission covers only Luchina code.
-- **App Store risk** — The Free Software Foundation considers the App Store terms incompatible with the GPL. Kiwix and Nomad Pocket distribute apps with these libraries there. This is a precedent, not a guarantee. A rights holder can still object. Keep the reader behind one small Swift interface so that it can be removed.
-- **Before release** — Add a screen with the license, library notices and a link to the source code of the installed version. Compare the wording of the additional permission with the license text.
+- **App Store risk** — The Free Software Foundation considers the App Store terms incompatible with the GPL. Kiwix and Nomad Pocket distribute apps with these libraries there. This is a precedent, not a guarantee. A rights holder can still object. Keep the reader behind one small Swift interface so that it can be removed. TinyASR has the same license and also gives no additional permission for the App Store.
+- **In the app** — **Settings → Licenses** shows the license of Luchina with the additional permission, a link to the source code, and the library notices. `collect-licenses.py` takes the wording from the README. Before a release, publish a tag for the source code of that version.
 - **Content** — Books and maps keep their own licenses. iFixit uses CC BY-NC-SA, which does not permit commercial use.
 
 ## Checks and gaps
