@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "LoRa rádiós mesh hálózat kiépítése",
+    "/scope": "Kis rádiók, amelyek internet és mobilszolgáltatás nélkül továbbítanak rövid szövegeket.",
+    "/terms": "meshtastic lora rádió node csomópont hálózat nélkül szöveges üzenet átjátszó csatorna kulcs nagy hatótáv",
+    "/steps/0/text": "Ehhez a hálózathoz mindenkinek kell egy kis LoRa rádió, amely működik a Meshtastic rendszerrel, és van rajta Bluetooth. A telefon Bluetooth-on csatlakozik hozzá. A rádiók mobilszolgáltatás nélkül adják tovább egymás rövid szövegeit. Hívást, fényképet és weboldalt nem továbbítanak. Egyetlen rádióval senkit sem ér el.",
+    "/steps/1/text": "Mielőtt rádiót vesz vagy bekapcsol, ellenőrizze az engedélyezett frekvenciát, teljesítményt és adásidőt. A más régióba szánt eszköz olyan sávot használhat, amely az Ön lakóhelyén tilos. Ne küldjön semmit, amíg nem állította be a régióját az alkalmazásban. A sorrendet a következő lépés adja meg. Magánhálózathoz ne használja az amatőrrádiós módot: titkosítás nélkül küldi az üzeneteket, és engedély kell hozzá.",
+    "/steps/1/regional/GE/text": "Grúziában, mielőtt rádiót vesz vagy bekapcsol, nézze meg a nemzeti frekvenciatervben az engedélyezett sávot, teljesítményt és adásidőt. A Meshtastic több európai beállítást ismer. Ellenőrizze ezeket a határértékeket a saját típusára és pontosan azokra a beállításokra, amelyeket használni akar. Ha bizonytalan, adás előtt kérdezze meg a grúz Hírközlési Bizottságot. A régiót a következő lépés szerint állítsa be. Magánhálózathoz ne használja az amatőrrádiós módot. Engedély kell hozzá, és titkosítás nélkül küldi az üzeneteket.",
+    "/steps/2/text": "A rádió bekapcsolása előtt csatlakoztassa az antennát. Nélküle a rádió károsodhat. Egyes eszközöket ismétlődő kulcsokkal árultak. Új eszközön telepítse a hivatalos oldalról az aktuális firmware-t, végezzen teljes visszaállítást (ez törli a beállításokat és a kulcsokat), minden csatornán kapcsolja ki a tartózkodási hely megosztását, és csak ezután állítsa be az engedélyezett régiót, és hozzon létre új kulcsokat.",
+    "/steps/3/text": "Hozzon létre saját csatornát új kulccsal, és személyesen adja át. Az alapértelmezett csatornát bárki olvashatja. Minden eszközön ugyanazt a rádiós beállításkészletet és frekvenciahelyet használja. Ha a frekvenciahely automatikus, az elsődleges csatorna neve is legyen azonos. Minden csatornán kapcsolja ki a tartózkodási hely megosztását, különben a hatótávon belül mások láthatják, hol van. Ne küldje a csatornáját az internetre MQTT-n keresztül. A beállításkészlet kiválasztása után ellenőrizze újra a régiót. Automatikusan megváltozhat.",
+    "/steps/4/text": "Hagyja meg az eszköz szokásos szerepét, ennek neve CLIENT. Az egyik rádiót tegye magasabbra, például egy emeleti ablakhoz, és próbálja ki a kapcsolatot a saját címei között. A falak, a dombok és a távolság többet számítanak, mint amit a doboz ígér. Ne dolgozzon tetőn vagy villanyvezeték közelében.",
+    "/steps/5/text": "Rövid üzeneteket küldjön. A továbbítás csak azt jelzi, hogy egy közeli rádió vette az üzenetet. A kézbesítés jele félrevezető lehet, és soha nem jelenti, hogy az illető el is olvasta. Kérje meg, hogy a fontos üzenetekre válaszoljon. A csatornaüzenetben szereplő név nem bizonyítja, ki küldte. Beszéljenek meg bejelentkezési időpontokat.",
+    "/steps/6/text": "Mások titkos kulcs mellett is láthatják, hogy a rádiója ad, és hogy mely rádiók váltanak csomagokat. Ha egy rádió elvész vagy ellopják, az összes többin cserélje le a csatornakulcsot. Ne használjon mesh hálózatot arra, hogy elrejtőzzön valaki elől, aki megpróbálhatja megtalálni a rádiójelet."
+  },
+  "phrases": [
+    "hogyan állítsak be meshtasticot a családnak",
+    "melyik lora régiót válasszam",
+    "ellopták a meshtastic rádiómat mit cseréljek le",
+    "hogyan csináljak privát meshtastic csatornát",
+    "működik a lora mesh térerő nélkül",
+    "hova tegyem a lora rádiót"
+  ]
+}
