@@ -22,6 +22,7 @@ import SwiftUI
         .units,
         .phrasebook,
         .translation,
+        .notice,
         .shelter,
         .books,
         .sharing,

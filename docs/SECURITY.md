@@ -101,6 +101,7 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 - A user checks for [packages](PACKAGES.md) or starts a download. The server can observe the IP address, the selected package and the time. The app sends no household values and no cookies. The app installs only files that a trusted key signed. The key list is empty now, so the app cannot start a request.
 - A [book](BOOKS.md#untrusted-content) cannot use the network. The app shows its links as plain text and does not save the pages or the search text.
 - A [question](ANSWERS.md#rules-for-a-generated-text) and a [translation](TRANSLATION.md#limits) stay on the iPhone, and the app does not save them. A language model gets no record of the plan. Text in a book is data for the model, and the app removes each sentence that no passage supports. iOS downloads the languages for a translation after its own question.
+- The photo of a [notice](NOTICES.md#privacy) and its text stay in memory until the user leaves the screen. Only a copy or Share gives the text to another app.
 - The shopping list preview contains unpurchased item names and amounts. Share sends this plain text to the system share sheet. The recipient can keep a copy. Prices and storage places are omitted.
 - A source link opens an external site. A call link hands a number to iOS. The app does not dispatch help.
 - A status, a message or the plan goes to one trusted iPhone after the user sends it. The recipient keeps a copy. See [Family exchange](#family-exchange).

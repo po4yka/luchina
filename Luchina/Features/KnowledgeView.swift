@@ -1067,6 +1067,12 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.waterStocks")
                 }
+                if step == 0, session?.urgent != true, NoticeView.guides.contains(guide.id) {
+                    NavigationLink { NoticeView() } label: {
+                        Label(app.text("Read a notice", table: "Notice"), systemImage: "text.viewfinder").frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("guide.notice")
+                }
                 Group {
                     if sensitive || !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {

@@ -1,0 +1,121 @@
+import XCTest
+
+@MainActor
+final class NoticeFlowTests: XCTestCase {
+    private let app = XCUIApplication()
+    private static let notice = "WATER SUPPLY NOTICE|There is no water on 14 January 2027 from 08:00 to 18:00.|Water point: Lincoln School, 25 Main Street|Information: 555-0142"
+
+    private func open(_ locale: String, photo: String?, _ arguments: [String] = []) {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + (photo.map { ["-noticeStandIn", $0] } ?? []) + arguments
+        app.launch()
+        tap("now.tools")
+        tap("tool.notice")
+    }
+
+    private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        see(id, file: file, line: line)
+        any(id).tap()
+    }
+
+    private func see(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.reach(any(id)), id, file: file, line: line)
+    }
+
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    private func waitForText() {
+        // The first recognition loads the model.
+        XCTAssertTrue(any("notice.compare").waitForExistence(timeout: 90))
+    }
+
+    /// The plan stays locked during the whole test.
+    func testReadANotice() {
+        open("en-US", photo: Self.notice)
+        see("notice.privacy")
+        capture("start")
+        tap("notice.camera")
+        waitForText()
+        capture("result")
+        XCTAssertTrue(any("notice.photo").exists)
+        see("notice.official")
+        see("notice.text.0")
+        XCTAssertTrue(any("notice.text.0").label.contains("NOTICE"))
+        see("notice.fact.date")
+        XCTAssertTrue(any("notice.fact.date").label.contains("14 January 2027"))
+        see("notice.fact.time")
+        see("notice.fact.phone")
+        // The test must not start a call.
+        see("notice.call")
+        see("notice.unchecked")
+        capture("facts")
+        see("notice.fact.address")
+        // The original opens above the text.
+        for _ in 0 ..< 12 where !any("notice.photo").isHittable { app.swipeDown() }
+        tap("notice.photo")
+        XCTAssertTrue(any("notice.closePhoto").waitForExistence(timeout: 8))
+        capture("photo")
+        tap("notice.closePhoto")
+        // The app keeps nothing after the screen closes.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap("tool.notice")
+        see("notice.camera")
+        XCTAssertFalse(any("notice.compare").exists)
+    }
+
+    func testTranslationShowsTheOriginal() {
+        open("de-DE", photo: "Water supply notice|The water supply stops on Monday in the whole street.|Please keep some water at home.", ["-translationStandIn"])
+        tap("notice.camera")
+        waitForText()
+        see("notice.machine")
+        tap("notice.translate")
+        see("notice.translation.1")
+        let label = any("notice.translation.1").label
+        XCTAssertTrue(label.contains("[de]") && label.hasPrefix("The water supply stops"), label)
+        capture("translation")
+        // A scroll to the photo and back must not remove the translation.
+        for _ in 0 ..< 15 where !any("notice.photo").isHittable { app.swipeDown() }
+        XCTAssertTrue(any("notice.photo").isHittable)
+        see("notice.translation.1")
+    }
+
+    func testStatesWithoutAText() {
+        open("ka-GE", photo: "გაფრთხილება|წყალი არ იქნება ორშაბათს შეკეთების გამო.|წყლის გაცემა სკოლასთან.")
+        tap("notice.camera")
+        XCTAssertTrue(any("notice.script").waitForExistence(timeout: 90))
+        capture("georgian")
+        app.terminate()
+        open("fr-FR", photo: "refused")
+        tap("notice.camera")
+        see("notice.refused")
+        capture("refused")
+        app.terminate()
+        // The simulator has no camera.
+        open("pl-PL", photo: nil)
+        see("notice.noCamera")
+        see("notice.choose")
+        capture("no-camera")
+    }
+
+    func testLargeText() {
+        open("ru-GE", photo: "ОБЪЯВЛЕНИЕ|14 января 2027 года с 8:00 до 18:00 не будет воды.|Справки по телефону 8 (495) 555-01-42.",
+             ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        capture("large-start")
+        tap("notice.camera")
+        waitForText()
+        capture("large-result")
+        see("notice.text.0")
+        capture("large-text")
+        see("notice.fact.date")
+        capture("large-date")
+        see("notice.call")
+        capture("large-call")
+    }
+}
