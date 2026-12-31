@@ -180,7 +180,7 @@ struct WaterView: View {
         }
     }
 
-    static func sources(region: String) -> [(title: String, url: URL)] {
+    nonisolated static func sources(region: String) -> [(title: String, url: URL)] {
         let national = switch region {
         case "UA": [("МОЗ України: Способи знезараження води", "https://moz.gov.ua/uk/sposobi-znezarazhennja-vodi")]
         case "RU": [("Роспотребнадзор: Очистка и обеззараживание воды в быту", "https://cgon.rospotrebnadzor.ru/upload/iblock/921/ki51wri344f1ycilbljs01oxud1epjhl/%D0%9E%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B0%20%D0%B8%20%D0%BE%D0%B1%D0%B5%D0%B7%D0%B7%D0%B0%D1%80%D0%B0%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B2%D0%BE%D0%B4%D1%8B%20%D0%B2%20%D0%B1%D1%8B%D1%82%D1%83.pdf")]
@@ -194,7 +194,7 @@ struct WaterView: View {
 
     // MARK: Input and results
 
-    static func boilingTime(_ altitude: String, unknown: Bool, locale: Locale) -> BoilingTime? {
+    nonisolated static func boilingTime(_ altitude: String, unknown: Bool, locale: Locale) -> BoilingTime? {
         if unknown { return Luchina.boilingTime(altitudeMetres: nil) }
         // An empty or invalid field is not an unknown altitude.
         // “2.500” can mean 2500 or 2.5, so accept only digits. A space can only separate thousands.
@@ -204,7 +204,7 @@ struct WaterView: View {
     }
 
     /// Returns no value while an input is missing.
-    static func dose(volume: String, percent: String, unknown: Bool, condition: WaterCondition?, locale: Locale) -> BleachDose? {
+    nonisolated static func dose(volume: String, percent: String, unknown: Bool, condition: WaterCondition?, locale: Locale) -> BleachDose? {
         func isEmpty(_ text: String) -> Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         // The answer does not depend on the other fields.
         if unknown { return .unknownConcentration }
@@ -216,7 +216,7 @@ struct WaterView: View {
         return result
     }
 
-    static func nationalAdvice(_ app: AppLocale) -> String? {
+    nonisolated static func nationalAdvice(_ app: AppLocale) -> String? {
         guard let time = nationalBoilingTime(country: app.region) else { return nil }
         let minutes = app.decimal(Double(time.minutes), fraction: 0 ... 0)
         let range = time.maximum.map { "\(minutes)–\(app.decimal(Double($0), fraction: 0 ... 0))" } ?? minutes
@@ -227,7 +227,7 @@ struct WaterView: View {
         }
     }
 
-    static func range(_ low: Double, _ high: Double, app: AppLocale) -> String {
+    nonisolated static func range(_ low: Double, _ high: Double, app: AppLocale) -> String {
         func text(_ value: Double) -> String { app.decimal(value, fraction: value < 1 ? 0 ... 2 : 0 ... 1) }
         return app.text("\(text(low)) to \(text(high)) mL", table: "Water")
     }
