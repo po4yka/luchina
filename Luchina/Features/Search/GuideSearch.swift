@@ -526,6 +526,8 @@ struct GuideSearch: Sendable {
     }
 
     func find(_ text: String) -> [Guide] {
+        // A complete instruction can contain the words of another emergency, such as absent breathing.
+        if let matches = completeTexts[text] { return matches.compactMap { guides[$0] } }
         // A violence guide starts with the emergency action. Keep its exact route in ordinary search.
         // The urgent and answer paths still use the danger flag.
         if Self.violenceGuide(text) == nil, let id = priority(text) { return [exactGuide(id, text: text)].compactMap(\.self) }
@@ -534,7 +536,6 @@ struct GuideSearch: Sendable {
             if hidden.contains(id) || danger(text) { return [guides[SearchTerms.call]].compactMap { $0 } }
             return []
         }
-        if let matches = completeTexts[text] { return matches.compactMap { guides[$0] } }
         if let id = WaterSearch.match(text) { return [exactGuide(id, text: text)].compactMap(\.self) }
         if let id = scenarioNames[text.foldedForSearch] {
             if let guide = guides[id] { return [guide] }
