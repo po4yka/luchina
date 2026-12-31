@@ -51,6 +51,14 @@ A step can offer a choice such as self-rescue or help from the bank. **Previous 
 
 Weather steps give the action before the scope. Each related link opens the first step. The current step keeps its position and timer when the reader goes back. A title in quotation marks in the instruction has priority over other related guides. The list excludes unavailable and discreet targets. Check both guide languages, the restricted catalog and all interface languages with `WeatherGuideTests`. Use `AccessTests/testWeatherFromLockedScreen` for the route through Urgent.
 
+### Digital safety
+
+The communication topic has five groups for digital safety and one group for the other communication guides.
+An optional `digitalSection` value selects `tracking`, `accounts`, `threats`, `fraud` or `protection`.
+These guides require `discreet: true`. See [review notes](DIGITAL_SAFETY.md).
+The review code also covers the [digital warnings](../Luchina/Resources/DigitalSafety.xcstrings).
+Use the `version` unit for an iOS release such as 17.5. Keep the dot in all languages. It is a version identifier.
+
 The water and food collection has five [food sections](FOOD.md). It uses the interface language for the section names. It omits empty sections and keeps the other guides in urgency order.
 
 ### Water and ice safety

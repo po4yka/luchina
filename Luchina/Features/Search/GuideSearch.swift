@@ -235,9 +235,12 @@ struct GuideSearch: Sendable {
         if let injury = injuries[Self.key(text)], injury.id == id, guides[id] == nil {
             return injury.danger ? guides[SearchTerms.call] : nil
         }
+        if guides[id] == nil, GuideTopics.membership[id]?.contains(.violence) == true { return guides[SearchTerms.call] }
         return guides[hidden.contains(id) ? SearchTerms.call : id]
     }
     private let phrases: PhraseIndex?
+    static let digitalSimilarity: Float = 0.75
+    private let hasDigitalGuides: Bool
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
@@ -331,7 +334,7 @@ struct GuideSearch: Sendable {
         }
         // A complete safety question can lack a distinctive keyword. Keep ordinary word search for these guides.
         let safety = SafetySection.allCases.flatMap(\.ids).filter { !CoercionTopics.ids.contains($0) }
-        for id in Self.phraseSubjects.union(safety) {
+        for id in Self.phraseSubjects.union(safety).union(DigitalSection.sections.keys).sorted() {
             for language in languages {
                 for phrase in GuidePhrases.bundled[language.rawValue]?[id] ?? [] {
                     let target = phrase.danger && !GuideLibrary.urgentOrder.contains(id) ? SearchTerms.call : id
@@ -340,7 +343,7 @@ struct GuideSearch: Sendable {
             }
         }
         // A complete title must find its guide even when the word index uses only subject names.
-        for guide in guides where FoodGuideSection.allIDs.contains(guide.id)
+        for guide in guides where guide.digitalSection != nil || FoodGuideSection.allIDs.contains(guide.id)
             || SearchTerms.fireSubjects.contains(guide.id) || CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
             candidates[Self.key(guide.title), default: []].insert(guide.id)
         }
@@ -384,6 +387,7 @@ struct GuideSearch: Sendable {
         completeTexts = texts
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue
+        hasDigitalGuides = guides.contains { $0.digitalSection != nil }
         phrases = GuidePhrases.indexes[language]
         specificPhrases = Self.scenarioPhrases[language]
         hidden = Set(SearchTerms.urgent.map(\.id)).subtracting(shown)
@@ -505,13 +509,27 @@ struct GuideSearch: Sendable {
         return match
     }
 
+    // A public library and a collection of offline files can have the same name.
+    // Keep complete local aliases. In a longer question, look for a digital context.
+    private func mentionsOfflineLibrary(_ text: String) -> Bool {
+        let words = Self.key(text).split(separator: " ")
+        if words.count == 1, let word = words.first,
+           let terms = SearchTerms.bundled["offline-library"]?[language]?.terms,
+           Self.key(terms).split(separator: " ").contains(word) { return false }
+        // Only English and Russian have a phrase index for answers.
+        guard words.contains(where: { $0.hasPrefix("librar") || $0.hasPrefix("библиотек") }) else { return true }
+        let hints = ["offline", "kiwix", "zim", "download", "digital", "internet", "wikipedia",
+                     "офлайн", "кивикс", "скача", "цифров", "интернет", "википед", "архив"]
+        return words.contains { word in hints.contains { word.hasPrefix($0) } }
+    }
+
     /// Ranked candidates before the list removes conflicting instructions.
     func matches(_ text: String) -> [String] {
         if let id = GuidePhrases.fireGuide(for: text) {
             if guides[id] != nil { return [id] }
             return hidden.contains(id) ? [SearchTerms.call] : []
         }
-        let ids = index.search(query: text)
+        let ids = index.search(query: text).filter { $0 != "offline-library" || mentionsOfflineLibrary(text) }
         if ids.first == Self.hiddenFire { return [SearchTerms.call] }
         return ids.map { $0 == Self.hiddenFire ? SearchTerms.call : $0 }
     }
@@ -600,6 +618,7 @@ struct GuideSearch: Sendable {
         guard !hasRule(text) else { return near(text).map { Near(guide: $0.guide, isDanger: $0.isDanger, score: $0.score, isAnswer: true) } }
         func guide(_ id: String) -> Guide? { guides[hidden.contains(id) ? SearchTerms.call : id] }
         let found = index.find(text: text, meaning: meaning)
+        if found.first?.id == "offline-library", !mentionsOfflineLibrary(text) { return [] }
         // If the nearest guide is not available, a similar guide can be wrong.
         guard let first = found.first, guide(first.id) != nil else { return [] }
         return found.compactMap { match in guide(match.id).map { Near(guide: $0, isDanger: match.danger, score: match.score, isAnswer: match.isAnswer) } }
@@ -726,7 +745,14 @@ struct GuideSearch: Sendable {
            text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count > 1 {
             return results.filter { $0.id == first.id || $0.id == SearchTerms.call }
         }
-        return results
+        let key = Self.key(text)
+        // A partial match cannot replace an emergency, a hidden guide or a more specific title.
+        guard hasDigitalGuides, key.contains(" "), results.first?.urgency != .immediate,
+              !tellsDanger(text: text, language: language),
+              let best = phrases?.find(text: text, ordinary: []).first, best.score >= Self.digitalSimilarity,
+              !best.danger, let guide = guides[best.id], guide.digitalSection != nil,
+              results.first.map({ Self.key($0.title) }) != key else { return results }
+        return [guide] + results.filter { $0.id != best.id }
     }
 }
 

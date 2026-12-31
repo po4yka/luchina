@@ -117,6 +117,7 @@ struct GuideDocument: Decodable {
     let medical: Bool
     /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
+    let digitalSection: DigitalSection?
     /// Discreet warnings use the interface language. Format 2 warnings use the guide language.
     let callWarning: GuideText?
     let symbol: String
@@ -145,7 +146,7 @@ struct GuideDocument: Decodable {
     }
 
     private var valid: Bool {
-        guard (1...2).contains(format), version > 0, !steps.isEmpty, !license.isEmpty,
+        guard (1...2).contains(format), version > 0, digitalSection == nil || (discreet == true && digitalSection != .communication), !steps.isEmpty, !license.isEmpty,
               sources.values.allSatisfy({ $0.url.scheme == "https" && $0.url.host != nil && !$0.checked.isEmpty }),
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
@@ -265,7 +266,9 @@ struct GuideDocument: Decodable {
     func render(_ text: GuideText, _ language: AppLanguage) -> String {
         let style = FloatingPointFormatStyle<Double>.number.grouping(.never).locale(Locale(identifier: language.rawValue))
         return (text[language.rawValue] ?? "").replacing(/\{([a-z-]+)\}/) {
-            values[String($0.output.1)]?.amount.formatted(style) ?? ""
+            guard let value = values[String($0.output.1)] else { return "" }
+            // A system version uses a dot even when decimal quantities use a comma.
+            return value.amount.formatted(value.unit == "version" ? style.locale(Locale(identifier: "en_US_POSIX")) : style)
         }
     }
 
@@ -287,11 +290,13 @@ enum GuideReview {
         struct Mark: Decodable {
             struct Step: Decodable { let timerAction: [String: String]? }
             let discreet: Bool?
+            let digitalSection: String?
             let steps: [Step]?
         }
         let mark = try? JSONDecoder().decode(Mark.self, from: guide)
         var data = guide + interface
         if mark?.discreet == true { data += discreet }
+        if mark?.digitalSection != nil { data += digitalInterface }
         if mark?.steps?.contains(where: { $0.timerAction != nil }) == true { data += timerInterface }
         return SHA256.hash(data: data).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
@@ -299,6 +304,7 @@ enum GuideReview {
     /// Reads the compiled catalog, so a changed warning or button also needs a new review.
     static let interface = catalog("Guides")
     static let discreetInterface = catalog("DiscreetGuides")
+    static let digitalInterface = catalog("DigitalSafety")
 
     static let timerInterface = catalog("GuideBrowser", key: "Elapsed time")
 

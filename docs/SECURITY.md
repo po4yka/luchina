@@ -88,10 +88,11 @@ An aggressor can take the phone while the reader has a guide about violence open
 
 | Threat | Protection | What remains |
 | --- | --- | --- |
+| Someone sees a search, including an empty result | Quick close is available with a query and in the digital collection with discreet guides. The app clears the query on background entry. | The keyboard, operating system and monitoring software are outside this protection. |
 | The person opens the app after the reader left it | The app closes a discreet guide in the background and does not keep its place. It shows the start screen. The app switcher shows the privacy cover. | The app itself, its name and the list of guides stay visible. The person can find the same guide in the list. |
 | The person comes near while the guide is open | A nonempty search, the violence collection and each discreet guide have Quick close. It needs one tap and no confirmation. It removes the guide, the search text and the open plan from the screen. | The person can see the screen before the tap. A screenshot or a screen recording keeps the text. |
 | People nearby hear the guide | The app asks before it reads a step aloud. Quick close stops speech. | VoiceOver reads the screen without this question. |
-| The person looks for calls | Each discreet step warns that the phone can keep a call record. | The app cannot remove a call from the history. Other devices with the same Apple Account and the bill of the operator can also show it. |
+| The person looks for calls | Each discreet step warns about call history. Digital guides also warn about browser history and microphones. | The app cannot remove a call from the history. Other devices with the same Apple Account and the bill of the operator can also show it. |
 | The person looks in the search of the iPhone, Siri or Shortcuts | The app does not give the names of discreet guides to the system. See [the rules](EXPERIENCE.md#guides-in-the-search-of-the-iphone-and-in-siri). | The other guides show that the app is on the iPhone. The iPhone can keep the text that the reader typed in its search. |
 | The person looks at the browser | None. A source link opens only after a tap. | The browser can keep the page in its history. |
 

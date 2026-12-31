@@ -100,10 +100,18 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertTrue(any("answers.urgent").appears())
         XCTAssertFalse(any("answers.write").exists)
         XCTAssertTrue(any("answers.urgent.guide").appears())
-        XCTAssertTrue(any("answers.review").appears())
+        let notice = any("answers.review")
+        XCTAssertTrue(notice.appears())
         XCTAssertLessThan(any("answers.urgent").frame.minY, any("answers.urgent.guide").frame.minY)
-        XCTAssertLessThan(any("answers.urgent.guide").frame.minY, any("answers.review").frame.minY)
+        XCTAssertLessThan(any("answers.urgent.guide").frame.minY, notice.frame.minY)
         capture("urgent")
+        // Related guides can fill the rest of the screen. The notice must precede them.
+        let allGuides = any("answers.danger.all")
+        XCTAssertTrue(app.reach(allGuides, shortDrags: true))
+        let related = any("answers.danger")
+        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "answers.review").count, 1)
+        XCTAssertLessThan(notice.frame.minY, (related.exists ? related : allGuides).frame.minY)
+        XCTAssertFalse(any("answers.write").exists)
         // After a signed withdrawal, the app asks the same question again and the guide is not a source.
         ask("Add a primary point, an alternate point and an out-of-town point")
         let withdrawn = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'answers.' AND label CONTAINS 'Agree on a meeting point'")).firstMatch

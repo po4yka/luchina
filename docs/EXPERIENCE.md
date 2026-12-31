@@ -107,7 +107,7 @@ An action only opens a screen. It turns nothing on, saves nothing and sends noth
 
 A request for the urgent guides that starts the app or brings it back shows no question, because the background already closed the plan and stopped each rhythm. An unsaved choice in Settings is lost. If a guide returned after a call, the urgent guides replace it, and its step opens again when the user closes them. This rule applies until five seconds after the app becomes active, because the system can send the request before or after that moment.
 
-A request does not stay when the app goes to the background.
+A request waits until the app is active. It expires after 30 seconds, so the app does not open an old request.
 
 The app registers no URL scheme, so only its own widgets can send a link. It accepts only the eight exact links.
 
@@ -123,7 +123,7 @@ The values `urgent`, `light`, `compass`, `water`, `hospital`, `phrases`, `fridge
 
 The search of the iPhone, Siri and the Shortcuts app can open a guide. The action is "Open a guide". The app gives the system the titles and the search words of the guides, not the instructions. An instruction without its conditions can cause harm, and a withdrawal must remove it at once. The index stays on the iPhone. It does not show which guides the user opened.
 
-The [discreet guides](GUIDES.md#discreet-guides) are not in the index, in the suggestions or in the search of the action. The search history of the iPhone could show them to another person. If a discreet guide is the best result for a text in the action, the action finds nothing. The collections about violence and personal safety tell the user about this limit.
+The [discreet guides](GUIDES.md#discreet-guides) are not in the index, in the suggestions or in the search of the action. The search history of the iPhone could show them to another person. If a discreet guide is the best result for a text in the action, the action finds nothing. The collections about violence, personal safety and digital safety tell the user about this limit.
 
 The titles use the guide language. If the iPhone uses another supported language, a guide also has its title and words in that language, because Siri listens in the language of the iPhone. Siri learns the 50 most urgent titles for its phrases. The search of the iPhone and the action find the other guides.
 

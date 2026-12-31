@@ -1,0 +1,350 @@
+{
+  "format": 1,
+  "id": "location-sharing",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "digitalSection": "tracking",
+  "symbol": "location.circle",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "nistalking": {
+      "title": "Stalking",
+      "publisher": "nidirect, Northern Ireland government",
+      "url": "https://www.nidirect.gov.uk/articles/stalking",
+      "region": "GB",
+      "published": "2026-12-17",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "appletracker": {
+      "title": "Detect unwanted trackers",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/detect-unwanted-trackers-ips139b15fd9/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvphone": {
+      "title": "Stalkerware: Phone Surveillance and Safety for Survivors",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
+      "region": "US",
+      "published": "2022-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cloud": {
+      "title": "Cloud Storage and Safety",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/survivorscloud",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "record": {
+      "title": "Documentation Tips for Survivors",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/documentationtips",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gps": {
+      "title": "Location Tracking",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/location-tracking",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "applecheck": {
+      "title": "Use Safety Check",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/safety-check-iphone-ios-16-ips2aad835e1/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "check": {
+      "title": "Safety Check for an iPhone with iOS 16 or later",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-euro/guide/personal-safety/-ips2aad835e1/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mail": {
+      "title": "How To Recover Your Hacked Email or Social Media Account",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+      "region": "US",
+      "published": "2023-08-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "appleid": {
+      "title": "If you think your Apple Account has been compromised",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102560",
+      "region": "001",
+      "published": "2025-12-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "car": {
+      "title": "Connected Cars: Privacy and Security for Survivors",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/connected-cars-privacy",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "photos": {
+      "title": "Manage location metadata in Photos",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web",
+      "region": "001",
+      "published": "2026-09-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "ios": {
+      "amount": 16,
+      "unit": "version",
+      "source": "check",
+      "quote": "iOS 16 or later"
+    }
+  },
+  "title": {
+    "en": "Someone knows where I am",
+    "ru": "Кто-то видит моё местоположение"
+  },
+  "scope": {
+    "en": "Your movements seem known. There may be more than one source.",
+    "ru": "Кто-то знает ваш маршрут. Источников сведений может быть несколько."
+  },
+  "terms": {
+    "en": "location sharing find my tracking my whereabouts ex knows where I am family plan",
+    "ru": "локатор геопозиция геолокация где я семейный доступ видит маршрут знает где я нахожусь слежка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you are in danger now, call emergency services from any phone. Get to a safe public place if you can. Do not wait to collect evidence.",
+        "ru": "Если опасность грозит сейчас, звоните в экстренную службу с любого телефона. Если можете, выйдите в безопасное людное место. Не ждите, пока соберёте доказательства."
+      },
+      "support": [
+        {
+          "source": "nistalking",
+          "passage": "Staying safe and reporting stalking"
+        },
+        {
+          "source": "appletracker",
+          "passage": "Unwanted tracking notifications and safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history.",
+        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A spyware search, a block or a change of access may alert the person and increase danger. If there is any risk, use a safer device to plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Опасность может возрасти. Если есть такой риск, до изменений обсудите план безопасности со службой помощи пострадавшим от насилия или полицией с безопасного устройства."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if safe, privately note dates, times, events and who has access before making changes. Include devices, numbers, sharing and forwarding rules. Shared photos or cloud storage may expose notes. Some apps announce screenshots. Consider paper you can keep safe.",
+        "ru": "Только если безопасно, до изменений запишите даты, время, события и у кого есть доступ. Отметьте устройства, номера, общий доступ и правила пересылки. Общие фото или облако могут выдать записи. Некоторые приложения сообщают о снимках экрана. Можно записать на бумаге и спрятать её."
+      },
+      "support": [
+        {
+          "source": "evidence",
+          "passage": "Safe devices, screenshots and storage"
+        },
+        {
+          "source": "cloud",
+          "passage": "Access to cloud accounts and safer storage"
+        },
+        {
+          "source": "record",
+          "passage": "Incident logs and original evidence"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Document incidents before changing access"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, review Find My, family services, maps and chat locations. On iOS {ios} or later use Settings → Privacy & Security → Safety Check → Manage Sharing & Access if available. Review other services separately. Only if safe, stop unwanted sharing and verify it stopped.",
+        "ru": "Когда безопасно, проверьте «Локатор», семейные сервисы, карты и геопозицию в чатах. На iOS {ios} или новее, если доступно, откройте «Настройки» → «Конфиденциальность и безопасность» → «Проверка безопасности» → «Управление доступом». Остальные сервисы проверьте отдельно. Только если безопасно, закройте ненужный доступ и проверьте результат."
+      },
+      "support": [
+        {
+          "source": "gps",
+          "passage": "Phone, apps, family services and vehicles"
+        },
+        {
+          "source": "applecheck",
+          "passage": "Manage Sharing & Access and Emergency Reset"
+        },
+        {
+          "source": "check",
+          "passage": "Requirements and restrictions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, use a safer device. Keep a way back in that only you control. Change the affected password on this account and on every other account that uses it. Use strong unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not sign back in on a monitored device.",
+        "ru": "Когда это безопасно, используйте другое надёжное устройство для всех этих действий. Сохраните способ входа, который контролируете только вы. Смените пароль затронутой учётной записи и везде, где он повторяется. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не входите снова с устройства под наблюдением."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the email service and mobile carrier. If safe, privately note unfamiliar devices and forwarding rules first. When safe, remove unknown devices and any controlled by someone you do not trust, correct recovery contacts and remove unauthorized mail and SMS forwarding.",
+        "ru": "Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у почтового сервиса и мобильного оператора, что адреса и номера под вашим контролем. Если безопасно, сначала запишите чужие устройства и правила пересылки в недоступном другим месте. Когда безопасно, удалите незнакомые устройства и те, которые контролируют люди, которым вы не доверяете, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        },
+        {
+          "source": "cloud",
+          "passage": "Document devices before changing access"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cars, family phone plans, watches, children’s devices and trackers can reveal your location. Avoid taking a tracker to a private address. Before moving or disabling it, plan with police. Only if safe, first note where and when you found it and photograph it in place.",
+        "ru": "Машина, семейный тариф, часы, устройство ребёнка или трекер могут выдать маршрут. Не везите трекер по частному адресу. До перемещения или отключения обсудите действия с полицией. Только если безопасно, до этих действий запишите место и время находки и сфотографируйте её на месте."
+      },
+      "support": [
+        {
+          "source": "gps",
+          "passage": "Phone, apps, family services and vehicles"
+        },
+        {
+          "source": "car",
+          "passage": "Connected accounts, apps and physical trackers"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "evidence",
+          "passage": "Record the tracker where it was found if safe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not share photos or videos that show your location. In Photos, turn off Location in sharing options and verify that the location is not included. Check visible landmarks too. If unsure, wait. Ask friends not to tag you or post your route.",
+        "ru": "Не отправляйте фото и видео, которые выдают ваше местоположение. В «Фото» выключите геопозицию в параметрах отправки и убедитесь, что она не включена в файл для отправки. Проверьте и видимые ориентиры. Если сомневаетесь, отложите отправку. Попросите друзей не отмечать вас и не публиковать маршрут."
+      },
+      "support": [
+        {
+          "source": "photos",
+          "passage": "Sharing photos and videos"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, report incidents to police. Ask trusted people not to share your details. Avoid confrontation and contact with the stalker. If cutting off contact could put you at risk, get support first.",
+        "ru": "Когда безопасно, сообщите о случившемся полиции. Попросите близких не раскрывать ваши данные. Избегайте конфликтов и общения с преследователем. Если прекращение контакта может быть опасно, сначала обратитесь за поддержкой."
+      },
+      "support": [
+        {
+          "source": "nistalking",
+          "passage": "Staying safe and reporting stalking"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,9 @@ struct SearchTargetView: View {
         case let .record(record): PlanRecordView(target: record)
         case let .place(package, place): FoundPlace(package: current(package), place: place)
         case let .page(package, hit): BookView(package: current(package), page: hit.path)
-        case let .step(guide, step): GuideView(place: OpenGuide(guide: guide, step: step))
+        case let .step(guide, step):
+            // Later steps can depend on an earlier warning about retaliation.
+            GuideView(place: OpenGuide(guide: guide, step: guide.digitalSection == nil ? step : 0))
         case let .passage(package, hit, text): BookView(package: current(package), page: hit.path, passage: text)
         case let .question(text): AnswersView(question: text)
         }

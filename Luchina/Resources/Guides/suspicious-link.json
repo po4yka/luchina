@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "suspicious-link",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "digitalSection": "fraud",
+  "symbol": "link",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "phish": {
+      "title": "How To Recognize and Avoid Phishing Scams",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+      "region": "US",
+      "published": "2022-09-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fraud": {
+      "title": "What To Do if You Were Scammed",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "region": "US",
+      "published": "2026-06-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mail": {
+      "title": "How To Recover Your Hacked Email or Social Media Account",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+      "region": "US",
+      "published": "2023-08-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "redmond": {
+      "title": "RPD Crime Reports from 8/27/18 to 9/2/18",
+      "publisher": "Redmond Police Department",
+      "url": "https://www.redmond.gov/m/newsflash/home/detail/499",
+      "region": "US",
+      "published": "2018-09-05",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "I opened a suspicious link",
+    "ru": "Я открыл подозрительную ссылку"
+  },
+  "scope": {
+    "en": "You opened a link, entered data or installed something. Opening a page alone does not prove an infection.",
+    "ru": "Вы открыли ссылку, ввели сведения или что-то установили. Само открытие страницы не доказывает заражения."
+  },
+  "terms": {
+    "en": "phishing suspicious link clicked scam attachment download fake site",
+    "ru": "фишинг перешёл по ссылке подозрительный сайт открыл файл скачал приложение мошенники"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If a scammer has remote access, disconnect the device from the internet now. Close the page. Do not approve sign-ins, install anything else or call a number in the message. From another safe device, verify the request and contact your bank through a known app or official number.",
+        "ru": "Если у мошенника есть удалённый доступ, сразу отключите устройство от интернета. Закройте страницу. Не подтверждайте вход, ничего больше не устанавливайте и не звоните по номеру из сообщения. С другого безопасного устройства проверьте запрос и свяжитесь с банком через знакомое приложение или по официальному номеру."
+      },
+      "support": [
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        },
+        {
+          "source": "redmond",
+          "passage": "August 28 computer repair scam. Disconnect and get expert help."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Gave bank details or a payment code, or sent money? Contact the bank or payment provider now using a known official number. Ask to stop or reverse the payment. Without internet, use another phone or visit a branch.",
+        "ru": "Сообщили банковские данные, код платежа или отправили деньги? Сразу обратитесь в банк или платёжную службу по известному официальному номеру. Попросите остановить или вернуть платёж. Без сети используйте другой телефон или зайдите в отделение."
+      },
+      "support": [
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        },
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Approved an unfamiliar sign-in or gave a code or password? Open the real service on a safer device. If locked out, use official recovery. Change that password and any copies, end all sessions, correct recovery contacts and remove unauthorized mail forwarding and enable two-factor authentication.",
+        "ru": "Подтвердили чужой вход, сообщили код или пароль? С безопасного устройства откройте настоящий сервис. Если вход закрыт, используйте официальное восстановление. Смените этот пароль и все его повторы, завершите все сеансы, исправьте контакты восстановления и отмените чужую пересылку почты, включите двухфакторную защиту."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Suspect malware or remote access? Disconnect from the internet. From another safe device change your passwords now and check bank activity. Ask official support for help before reconnecting. Install official updates. On a computer, update security software, scan and remove threats. Ignore pop-up scanners.",
+        "ru": "Подозреваете заражение или удалённый доступ? Отключитесь от интернета. С безопасного устройства сразу смените пароли и проверьте операции в банке. До подключения обратитесь в официальную поддержку. Установите официальные обновления. На компьютере обновите защиту, проверьте систему и удалите угрозы. Не берите сканеры из всплывающих окон."
+      },
+      "support": [
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        },
+        {
+          "source": "redmond",
+          "passage": "August 28 computer repair scam. Disconnect and get expert help."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you disclosed identity documents or personal details, contact the issuer or affected service through an official channel. Watch for unauthorized changes and transactions.",
+        "ru": "Если вы раскрыли документы или личные данные, по официальному каналу обратитесь в выдавшую документы организацию или затронутый сервис. Следите за чужими изменениями и операциями."
+      },
+      "support": [
+        {
+          "source": "phish",
+          "passage": "Recognize a message and respond after a click"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        }
+      ]
+    }
+  ]
+}

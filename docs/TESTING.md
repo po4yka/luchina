@@ -10,14 +10,21 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
-| `fast` | All unit tests and five interface tests: urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each pull request that is not a draft |
-| `access` | `AccessTests` | A push to `main`, or a pull request with the label `full-ui` |
-| `maps` | `MapFlowTests`, `ConnectivityFlowTests`, `PackageFlowTests` and `DiscreetFlowTests` | The same |
-| `plan` | The interface tests of supplies, family, exchange and recovery | The same |
+| `fast` | All unit tests and five interface tests: urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
+| `unit` | All unit tests | A push to `main`, or a pull request with the label `full-ui` |
+| `urgent` | Weather, disaster shortcuts, urgent guides, startup and landscape instructions | The same |
+| `access` | All other `AccessTests` | The same |
+| `topics` | Topic names, outdoor guides and water safety in each interface language | The same |
+| `safety` | Digital safety, first aid and personal safety in each interface language | The same |
+| `search` | All other `SearchFlowTests` | The same |
+| `maps` | `MapFlowTests`, `ConnectivityFlowTests` and `DiscreetFlowTests` | The same |
+| `plan` | Inventory, exchange and recovery | The same |
+| `home` | Family, home plan, checklists and belongings | The same |
+| `tools` | Water, water collection, containers, supply tools, notices, earthquakes and departure | The same |
 | `scenes` | `VisualizationFlowTests` and `ExperienceFlowTests` | The same |
-| `flows` | All other tests | The same |
+| `flows` | All other interface test classes, including `PackageFlowTests` | The same |
 
-Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because `fast` does not cover it. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
+Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because `fast` does not cover it. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
 ### 3D guide coverage
 
