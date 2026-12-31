@@ -183,9 +183,10 @@ final class FamilyFlowTests: XCTestCase {
     func testLockClosesPrintAndSharePanels() {
         let share = app.otherElements["ActivityListView"]
         let print = app.navigationBars["Options"]
+        let save = app.buttons["DOCPicker.actionButton"]
         // The share sheet can open another panel above it.
         for (id, action, panel) in [("paper.share", nil, share), ("paper.print", nil, print), ("paper.share", "Print", print),
-                                    ("paper.share", "Save to Files", app.buttons["Save"])] as [(String, String?, XCUIElement)] {
+                                    ("paper.share", "Save to Files", save)] as [(String, String?, XCUIElement)] {
             openFamily()
             tap(app.buttons["family.paper"])
             tap(app.buttons["paper.preview"])
@@ -201,12 +202,16 @@ final class FamilyFlowTests: XCTestCase {
                 tap(row)
             }
             XCTAssertTrue(panel.appears(timeout: 15), app.debugDescription)
+            if action == "Save to Files" {
+                XCTAssertEqual(save.label, "Save")
+                XCTAssertTrue(app.textFields["DOCPicker.filenameTextField"].exists)
+            }
             capture("before-lock-\(id)-\(action ?? "alone")")
             app.sendToBackground()
             app.activate()
             XCTAssertTrue(app.tabBars.buttons["Family"].appears(timeout: 8))
             capture("after-lock-\(id)-\(action ?? "alone")")
-            XCTAssertFalse(panel.exists || share.exists)
+            XCTAssertFalse(panel.exists || share.exists || app.textFields["DOCPicker.filenameTextField"].exists)
             app.openTab(1)
             XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
         }

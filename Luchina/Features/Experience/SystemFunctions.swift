@@ -66,6 +66,7 @@ struct SystemRequests: ViewModifier {
             }
             .onChange(of: urgent) { _, isOpen in if !isOpen { urgentClosed() } }
             .onOpenURL { link in if let target = PublicFunction(url: link) { FunctionRequests.shared.next = target } }
+            // Keep the request until the scene can present a sheet. A background sheet can be lost on return.
             .onChange(of: FunctionRequests.shared.next, initial: true) { _, _ in openPendingRequest() }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in openPendingRequest() }
             // The system can send the request before or after the app becomes active.

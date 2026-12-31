@@ -5,8 +5,8 @@ struct RegionalCatalog: Decodable {
     let version: Int
     let checked: String
     let countries: [String: String]
-    let profiles: [String: RegionalResources]
-    let nonVoice: [String: TextService]?
+    private(set) var profiles: [String: RegionalResources]
+    private(set) var nonVoice: [String: TextService]?
 
     struct TextService: Decodable {
         enum Kind: String, Decodable { case emergency, support }
@@ -14,14 +14,33 @@ struct RegionalCatalog: Decodable {
         let instructions: URL?
         let source: URL
         let checked: String
-        let text: [String: String]
+        var text: [String: String]
     }
 
     static let bundled: RegionalCatalog? = {
         guard let url = Bundle.main.url(forResource: "Regions", withExtension: "json"),
               let data = try? Data(contentsOf: url) else { return nil }
-        return try? load(data)
+        return try? load(data).translated()
     }()
+
+    /// Adds the languages that the catalog does not contain. An incomplete text stays out.
+    private func translated() -> Self {
+        var catalog = self
+        for language in AppLanguage.allCases where !AppLanguage.sourceLanguages.contains(language) {
+            guard let text = GuideTranslation.all(language.rawValue)[GuideTranslation.regions]?.text else { continue }
+            for (key, profile) in profiles {
+                if let steps = profile.instructions?["en"] {
+                    let translated = steps.indices.compactMap { text["/profiles/\(key)/instructions/\($0)"] }
+                    if translated.count == steps.count { catalog.profiles[key]?.instructions?[language.rawValue] = translated }
+                }
+                catalog.profiles[key]?.silentHelp?.text[language.rawValue] = text["/profiles/\(key)/silentHelp/text"]
+            }
+            for key in (nonVoice ?? [:]).keys {
+                catalog.nonVoice?[key]?.text[language.rawValue] = text["/nonVoice/\(key)/text"]
+            }
+        }
+        return catalog
+    }
 
     static func load(_ data: Data) throws -> Self {
         let catalog = try JSONDecoder().decode(Self.self, from: data)
@@ -30,7 +49,7 @@ struct RegionalCatalog: Decodable {
                   code != "001" && catalog.countries[code] != nil && service.source.scheme == "https"
                       && service.source.host != nil && !service.checked.isEmpty
                       && (service.instructions.map { $0.scheme == "https" && $0.host == service.source.host } ?? true)
-                      && AppLanguage.guideLanguages.allSatisfy { service.text[$0.rawValue]?.trimmed.isEmpty == false }
+                      && AppLanguage.sourceLanguages.allSatisfy { service.text[$0.rawValue]?.trimmed.isEmpty == false }
               }),
               catalog.countries["001"] == "world",
               catalog.profiles["world"]?.contacts.isEmpty == true,
@@ -155,7 +174,7 @@ struct Helpline: Decodable, Identifiable {
 struct RegionalResources: Decodable {
     let contacts: [EmergencyContact]
     let emergencySource: URL?
-    let instructions: [String: [String]]?
+    var instructions: [String: [String]]?
     /// Sites in the country for the manual network check.
     let probes: [String]?
     var helplines: [Helpline]?
@@ -163,7 +182,7 @@ struct RegionalResources: Decodable {
     struct SilentHelp: Decodable {
         let source: URL
         let checked: String
-        let text: [String: String]
+        var text: [String: String]
     }
 
     var silentHelp: SilentHelp?
@@ -184,7 +203,7 @@ struct RegionalResources: Decodable {
         if contacts.isEmpty { return emergencySource == nil && instructions == nil && helplines == nil }
         if let help = silentHelp {
             guard help.source.scheme == "https", help.source.host == "112.gov.ge", !help.checked.isEmpty,
-                  AppLanguage.guideLanguages.allSatisfy({ help.text[$0.rawValue]?.trimmed.isEmpty == false }) else { return false }
+                  AppLanguage.sourceLanguages.allSatisfy({ help.text[$0.rawValue]?.trimmed.isEmpty == false }) else { return false }
         }
         let lines = helplines ?? []
         // A number can occur again in another country, but not twice in one country.
@@ -195,7 +214,7 @@ struct RegionalResources: Decodable {
               Set(contacts.map(\.number)).count == contacts.count,
               contacts.allSatisfy({ $0.number.wholeMatch(of: /[0-9]{2,6}/) != nil })
         else { return false }
-        return AppLanguage.guideLanguages.allSatisfy { language in
+        return AppLanguage.sourceLanguages.allSatisfy { language in
             guard let steps = instructions?[language.rawValue], !steps.isEmpty,
                   steps.allSatisfy({ !$0.isEmpty }) else { return false }
             return contacts.allSatisfy { contact in steps.contains { $0.contains(contact.number) } }

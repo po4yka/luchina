@@ -183,11 +183,13 @@ The [injury topic](GUIDES.md#browse-guides) has 34 English and Russian guides. I
 | Gas and carbon monoxide | 4 |
 | Power failure | 6 |
 | Water and sanitation | 8 |
-| Food storage | 6 |
+| Food storage | 20 |
 | Earthquakes and floods | 4 each |
 | Extreme temperatures | 6 |
 | Evacuation and family communication | 5 each |
 | [Children, older adults and pets](#children-older-adults-and-pets) | 6 core |
+
+On 29 December 2026, the [food collection](FOOD.md) expanded from six to twenty guides. The release includes all valid guides except withdrawn versions.
 
 Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, versions, sources, license, dates, review record, search terms, speech, illustrations and timers where useful. Test offline withdrawal of a known bad version after a signed update. Require the medical content review for medical material and the [check of urgent translations](PHRASEBOOK.md#checks-and-approval).
 
@@ -282,6 +284,8 @@ Support scans, PDF and photos, renewal dates and selective sharing. Cover identi
 | LUC-071 | P1 | Add a medical card that a stranger can read without authentication. Keep it off by default and separate from the encrypted plan. Let the user enter each field and preview the public view. Explain who can read it before the user turns it on. Recommend Apple Medical ID as well. Copy nothing from the plan automatically. Remove all card data when the user turns it off. |
 
 Status on 26 December 2026: recovery through a trusted family iPhone with a code on paper, encrypted documents with renewal dates and selective sharing, the optional QR code on paper and LUC-071 are implemented and pass the simulator checks. The transfer between two physical iPhones, the document camera, printing, the file protection of a locked iPhone and an independent review of the design are open. See [Recovery](RECOVERY.md#open-checks).
+
+Status on 31 December 2026: the [record of belongings for insurance](RECOVERY.md#belongings-for-insurance) with photos, comparison after an event and PDF export is implemented. The camera on a physical iPhone, the time of a large backup and the memory for a full record are open.
 
 ## 0.11 — Preparedness experience
 

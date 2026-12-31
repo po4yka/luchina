@@ -96,7 +96,7 @@ import UIKit
         let library = GuideLibrary(files: files, withdrawals: list)
         let document = try #require(library.guides.first)
         #expect(VisualScene.available(in: library) == VisualScene.examples + expected)
-        for language in AppLanguage.guideLanguages {
+        for language in AppLanguage.allCases {
             let open = Guide(document, language)
             #expect(open.steps.count == expected.count)
             for step in expected.indices {
@@ -133,7 +133,7 @@ import UIKit
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
         let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))
         let grouped = Dictionary(grouping: studies) { sources[$0.id]?.guide ?? "" }
-        for language in AppLanguage.guideLanguages {
+        for language in AppLanguage.allCases {
             var found: [VisualScene] = []
             for document in library.guides where document.medical {
                 let guide = Guide(document, language)
@@ -389,7 +389,7 @@ import UIKit
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
             ("earthquake-prepare", [(.householdDrill, 3)]),
             ("after-earthquake", [(.aftershockHold, 4), (.selfCheck, 5)]),
-            ("food-after-flood", [(.floodTin, 4)]),
+            ("food-after-flood", [(.floodTin, 7)]),
             ("after-flood", [(.cleanupHands, 12)]),
             ("home-fire", [(.doorBackCheck, 2), (.smokeCrawl, 3)]),
             ("clothes-on-fire", [(.stopDropRoll, 1), (.strideStop, 1), (.faceCoverDrop, 1), (.coveredRoll, 1), (.coolPatch, 3)]),
@@ -448,7 +448,7 @@ import UIKit
             #expect(!scene.isDiscreetStudy(in: hidden))
             let step = try #require(sources[scene.id]?.step)
             let scope = try #require(guide.scope)
-            for language in AppLanguage.guideLanguages {
+            for language in AppLanguage.allCases {
                 let label = try #require(scene.reviewSource(in: review, language: language))
                 #expect(label.contains(guide.render(scope, language)))
                 #expect(label.hasSuffix(guide.render(guide.steps[step - 1].text, language)))

@@ -1,0 +1,152 @@
+{
+  "content": "3a97b97181eb5e5e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fc59308dc675e69b",
+      "findings": [
+        {
+          "text": "Step 1. CDC (safe) requires handwashing during and after food preparation, including after handling raw flour and eggs. Add these occasions and specify that the 20-second timer covers scrubbing, as directed by FoodSafety.gov (four).",
+          "resolution": "Added handwashing during and after preparation, including eggs and flour."
+        },
+        {
+          "text": "Step 2. FoodSafety.gov (four) and CDC (safe) include raw eggs and all seafood in separation precautions. Add eggs and shellfish to both languages and explicitly separate them from other groceries.",
+          "resolution": "Added eggs and all seafood."
+        },
+        {
+          "text": "Step 3. FoodSafety.gov (four) also prohibits washing raw eggs and seafood. Add both, and expand English «chicken» to all poultry to match Russian and the source.",
+          "resolution": "Added eggs and seafood and aligned the poultry wording."
+        },
+        {
+          "text": "Step 3. FoodSafety.gov (four) specifies rinsing produce before peeling or cutting. Add this order to prevent transferring surface contamination into the flesh.",
+          "resolution": "Rinse produce before peeling or cutting."
+        },
+        {
+          "text": "Step 4. Separating raw from cooked food leaves raw salad produce eligible to share a board with raw meat. FoodSafety.gov (four) specifically separates produce and other foods eaten without cooking from raw meat, poultry and seafood.",
+          "resolution": "Separate equipment for raw animal products also protects salad."
+        },
+        {
+          "text": "Step 4, Russian. «Сок сырого мяса» narrows the English discard instruction to meat juices. Include raw poultry and seafood juices, consistent with the cross-contamination risks identified by CDC (safe).",
+          "resolution": "Both languages cover poultry and seafood juices."
+        },
+        {
+          "text": "Step 5. The blanket instruction to sanitise flooded boards overlooks wooden cutting boards. CDC (cdc, flood cleanup) says to discard them because sanitising cannot effectively remove flood contaminants.",
+          "resolution": "Discard flooded wooden boards before cleaning reusable items."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8c6fe844f0964238",
+      "findings": [
+        {
+          "text": "Step 2 (FoodSafety.gov, four): Both languages suggest repacking eggs in leakproof containers. Specify keeping eggs in their original carton in the main refrigerator compartment, separate from other foods.",
+          "resolution": "Keep eggs in the original carton in the main compartment. Separate packaging is for raw meat, poultry and seafood."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8a00bb284c058946",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8a00bb284c058946",
+      "findings": [
+        {
+          "text": "Step 2 (FSA fridge storage), EN/RU: “Seal/Герметично упакуйте … below/ниже” omits the storage verb and fridge location. Say: seal separately and store on the bottom fridge shelf, below ready-to-eat food.",
+          "resolution": "Specified the bottom refrigerator shelf."
+        },
+        {
+          "text": "Step 5 (CDC flood guidance), EN/RU: the final sanitising sentence lacks an explicit flood condition. Specify reusable food-contact equipment touched by floodwater.",
+          "resolution": "Limited this instruction to reusable food equipment exposed to floodwater."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b1a20f20c916d801",
+      "findings": [
+        {
+          "text": "Step 4: Cited passages (four, ge) support separation and washing, but not discarding ready-to-eat food touched by raw juices. This is a conservative rule, not a hazard; add supporting source.",
+          "resolution": "Added the Lake County instruction on raw meat juices."
+        },
+        {
+          "text": "Step 5 (EN/RU): “Sanitise reusable food equipment” may include flood-contaminated baby bottle nipples or pacifiers. CDC (cdc) says to discard them, as sanitising is ineffective. State this exception.",
+          "resolution": "Explicitly discard nipples and pacifiers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "b1a20f20c916d801",
+      "findings": [
+        {
+          "text": "Step 5 (both languages, CDC cdc): Exclude flood-exposed baby bottle nipples and pacifiers from reusable equipment. CDC requires discarding them because sanitizing cannot reliably remove floodwater contaminants.",
+          "resolution": "Added the two exclusions for infant equipment."
+        },
+        {
+          "text": "Step 5 (both languages, CDC water and bleach): Specify safe water for washing and rinsing food-contact equipment. Hot soapy water alone does not establish that contaminated emergency water is safe to use.",
+          "resolution": "Require safe water for washing and rinsing."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f1fcda0ae6293017",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f1fcda0ae6293017",
+      "findings": [
+        {
+          "text": "Step 4 (Lake County, juices): Both languages restrict disposal to ready-to-eat food. The source advises discarding any refrigerated food contaminated by raw meat juices. Extend the instruction to other contaminated foods.",
+          "resolution": "Expanded the discard rule to other foods exposed to raw juices."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3a97b97181eb5e5e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3a97b97181eb5e5e",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

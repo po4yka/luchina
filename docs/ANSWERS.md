@@ -79,7 +79,7 @@ A missed emergency is worse than a false one, and the passages are below the urg
 
 ## Example phrases
 
-[GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) has phrases for each guide as people type them, in English and Russian. The other languages have none. The phrases are not a part of the content of a guide, and the user does not see them. Programs wrote and reviewed them, so no person has approved them.
+[GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) has phrases for each guide as people type them, in English and Russian. The [translation files](GUIDE_TRANSLATIONS.md) have them in the other languages, where only a complete phrase selects a guide. The phrases are not a part of the content of a guide, and the user does not see them. Programs wrote and reviewed them, so no person has approved them.
 
 [phrases.rs](../Core/src/phrases.rs) compares groups of three, four and five letters of the question with each phrase. A rare group has a larger weight. The value of a guide is the similarity of its nearest phrase, from 0 to 1, and 0.1 divided by the place of the guide in the normal search. The normal search itself does not use the phrases.
 

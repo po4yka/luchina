@@ -214,7 +214,7 @@ The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each
 | 6, 7 | The fingers of the far hand went to the eye. The wrist touched the corner of the mouth in the last position. | Corrected. The knuckles touch the cheek in front of the ear. The wrist is below the jaw. |
 | 7 | The chin lift on the side was not clear. The hand hid the eyes. | Partly corrected. Two fingertips are at the chin and the other hand is on the forehead. The camera shows only one of the fingertips well, and the wrist stays sharply bent. |
 | 7, 10 | The head was above the mat, and the helper hid the bent top leg. | Corrected. The head rests lower and the camera moved. One model still saw a small gap. |
-| 7, 9 | The camera changes its side after the turn. | Not changed. The face and the open airway are visible only from the front. The movement of the camera is slow. |
+| 7, 9 | The camera changes its side after the turn. | Not changed. The face and the open airway are visible only from the front. The movement of the camera is slow. In step 9, the camera goes around the feet. The check on an iPhone 17 Pro Max showed that the back of a helper hid the head on the other way. |
 | 7, 9 | The helper hides the hand at the cheek during the turn. | Not changed. The pictures before and after the turn show the contact. |
 | 8 | "Do not let go" had no condition for a person who is alone. | Corrected. The caption says "while the airway stays open". |
 | 9 | "No helper?" was shown together with two helpers. | Corrected. The caption is removed. The text of the step has this case. |
@@ -379,8 +379,8 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | assisted-evacuation/2 | A key in the palm | — | The key settles on the trusted helper’s palm before release. The owner points to supplies and an inactive device. |
 | home-fire/2 | Back of the hand | Smoke only after opening | Check contact with the door, then the handle. The door stays closed with smoke outside. Compare this with a brief opening and closure when smoke appears behind it. |
 | toilet-without-water/7 | Changing the liner | Partly full at day’s end | The tie closes before the inner bag clears the rim. A new liner seats inside the same support in both cases. |
-| food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
-| cook-without-power/7 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
+| food-after-flood/7 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
+| cook-without-power/7 | Before heating | — | Clean the lid before opening. The heat control stays off. |
 | water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
 | infant-feeding/16 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
 

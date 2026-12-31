@@ -64,6 +64,8 @@ struct SearchCover: View {
                 }
         }
         .overlay { if session.hidden || phase != .active { PrivacyCover() } }
+        // A screen above the record, such as a PDF, keeps its data after a lock.
+        .onChange(of: session.household == nil) { _, locked in if locked, case .record = target { dismiss() } }
     }
 }
 

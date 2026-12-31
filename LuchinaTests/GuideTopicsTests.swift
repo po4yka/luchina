@@ -4,6 +4,20 @@ import Testing
 import UIKit
 
 @Suite struct GuideTopicsTests {
+    @Test func foodSectionsUseVisibleGuidesOnly() {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let app = AppLocale(language: .english, region: "GE")
+        let index = GuideTopics(Guide.catalog(app, library: library))
+        let ids = Set(index[.supplies].map(\.id))
+        #expect(FoodGuideSection.allCases.map(\.ids.count) == [3, 3, 5, 4, 5])
+        #expect(FoodGuideSection.allIDs.isSubset(of: ids))
+        #expect(index[.danger].filter { FoodGuideSection.allIDs.contains($0.id) }.map(\.id) == ["botulism", "wild-food"])
+        for language in AppLanguage.allCases {
+            let locale = AppLocale(language: language, region: "001")
+            #expect(Set(FoodGuideSection.allCases.map { $0.title(locale) }).count == 5)
+        }
+    }
+
     private static let appGuideFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
 
     @Test func trackingAlertRequirementsKeepTheVersionSeparator() throws {
@@ -87,7 +101,7 @@ import UIKit
 
     @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-        for language in AppLanguage.guideLanguages {
+        for language in AppLanguage.allCases {
             let app = AppLocale(language: language, region: "001")
             let catalog = Guide.catalog(app, library: library)
             let topic = GuideTopics(catalog)[.violence]
@@ -255,7 +269,7 @@ import UIKit
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func offlineCommunicationChoicesAndRegionalSteps(_ language: AppLanguage) throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let start = try #require(library.destination("offline-communication"))
@@ -308,7 +322,7 @@ import UIKit
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func coordinationRoutesReachAllGuides(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "001")
         let files = GuideLibrary.bundledFiles
@@ -481,7 +495,7 @@ import UIKit
         #expect(WaterSupplier.directory(region: "GE", guide: "hygiene-without-water").isEmpty)
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func noticesNeverContinueIntoAnotherRestriction(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "001")
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
@@ -666,7 +680,7 @@ func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func regionalInstructionsUseTheCurrentCountry(_ language: AppLanguage) throws {
         var app = AppLocale(language: .german, region: "KG")
         app.homeRegion = "GE"
