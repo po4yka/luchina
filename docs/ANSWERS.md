@@ -1,6 +1,6 @@
 # Answers
 
-A question gives the best passages of the visible guides and the installed books. Each passage shows its source. Safety guides open at the first step. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and Gemma ran only in the simulator, not on an iPhone. The screen is available in each build and each language. It tells the user to use the guides in an emergency and it is not available in an urgent session.
+A question gives the best passages of the visible guides and the installed books. Each passage shows its source. Safety guides open at the first step. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation). The screen is available in each build and each language. It tells the user to use the guides in an emergency and it is not available in an urgent session.
 
 ## Order
 
@@ -8,7 +8,7 @@ The screen "Ask a question" is in the tab Guides. It shows the parts in this ord
 
 1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. Below them are up to two other guides for danger and a button to all urgent guides. In a region without a verified number, the app says so. This part appears before the search in the books starts. The app writes no text here.
 2. If the text is not urgent, the line "In danger now?" with up to two guides for danger and a button to all urgent guides. The app can miss an emergency, so each question shows this line. It also appears before the search in the books starts.
-3. If a passage has sufficient evidence, or the first passage is from a guide about the subject of the question, the best passages. A guide is before a book.
+3. If a passage has sufficient evidence, or a guide is an answer, the best passages. A guide is before a book. In English and Russian, [one index](#index-of-all-guides) selects at most two guides, so that a book can have the third place.
 4. If no passage has sufficient evidence, the text "No answer found", up to three links to near guides, and the nearest passages. The heading of the links says only that these guides may be near the question. A link is not an answer.
 
 VoiceOver reads a passage with a voice for the language of its source. If a book gives no language or more than one, VoiceOver uses the language of the system. For a guide with the medical warning, the search ranks the matching steps, then displays and opens the first step so that the reader sees the safety conditions first. Duplicate links to that step appear only once. The first step does not inherit evidence from a later step. A confirmed subject can still select the guide. The replacement text cannot go to the model. A passage of another guide opens its matching step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. If a download or an update changes the guides or the books, the app searches again for the same question. A damaged book and a book that needs too much time have different messages, and the other books work.
@@ -25,6 +25,23 @@ The app searches while the plan is locked. It does not read the plan. It does no
 4. Give each passage a value for the words that it has. This search accepts other word forms, spelling errors and letters of another writing system, as in [Search](SEARCH.md).
 5. A passage has sufficient evidence only if it has most words of the question and its own text has a part of them. Each word of a question with two or more words must be in a passage that also has another word of the question. Thus, a new guide about another subject does not make an answer. A word with a spelling error and another ending does not count, because Austria is not Australia. A name with a capital letter needs the same word, with at most one other letter at its end, because Niger is not Nigeria. If no passage has a word of the question, there is no answer.
 
+In English and Russian, a step of a guide can be a passage only if the [index](#index-of-all-guides) finds this guide near the question. The text of all guides together has almost each word, so a comparison with all steps found evidence by accident: "What is the capital of Australia?" gave the guide about spiders. A guide that only an installed package has is not in the index, so the search compares its steps as in the other languages.
+
+## Index of all guides
+
+[guides.rs](../Core/src/guides.rs) selects the guides for a question in English and Russian, the languages with [example phrases](#example-phrases). The other seven languages and the questions about animals use only the rules in the other sections.
+
+The index compares groups of three, four and five letters. The value of a guide is the similarity of its profile, from 0 to 1, and a half of the similarity of its nearest phrase. The profile has all example phrases, the title, the scope, the terms and the search names of the guide. The title is also a phrase. A group of letters that no guide has makes the value lower. If the example phrases do not know a Latin word in a Russian question, the index reads it as Russian in Latin letters. In the Russian interface, the English index reads a text in Latin letters if it finds a nearer guide.
+
+| Use | Rule |
+| --- | --- |
+| An answer | The value is at least 0.35, the guide has at least 60 % of the words of the question by weight, and the nearest guide of all is also an answer. An urgent guide is never an answer to an ordinary question. It stays in the part "In danger now?". |
+| A sign of danger | A weak sign, which is a search name or a near phrase, needs a nearest guide with a value of at least 0.15, and guides for danger need 30 % of the values of the first five. A word for a state such as "unconscious" needs no confirmation. |
+| Danger without a sign | The nearest guide is an answer about danger, and guides for danger have 60 % of the values. The guides about coercion do not count, because a station or an airport is near them. |
+| The first urgent guide | The nearest urgent guide with a value of at least 0.3 and at least 70 % of the value of the nearest guide. A guide that the text names is before it if its value is at least 70 % of it: "a person is choking" is not about a baby. |
+
+The two used sets of questions gave these limits. If the nearest guide is withdrawn, the emergency call takes its place if the guide is urgent. If not, or without a number to call, no similar guide takes its place. The check before a generated text does not use the index to remove a sign, because a false mark there costs only the text.
+
 ## Urgent and medical subjects
 
 `subjects` in [search.rs](../Core/src/search.rs) finds the subjects of a complete text. It also reads the guides that wait for a review or have a withdrawal. The answer is only used to show the emergency call and to stop a generated text. A question is urgent if one of these conditions is true:
@@ -35,12 +52,13 @@ The app searches while the plan is locked. It does not read the plan. It does no
 - The text has the word "blood". `BLOOD` has it for each language. There are two exceptions. The first is an exact phrase such as "blood pressure" or "blood group". The second is a word of a donation or a test, at most four words away, if no word such as "losing" is there too. "Pressure" alone is not an exception, because a person also presses on a wound. Thus, "blood from the nose" is urgent for this check. No speaker checked the lists in Ukrainian, Polish and Georgian.
 - One word is in the search names of an urgent guide, and no other guide has it. A word that is only in the title does not count. If the text has two words of the guide, or no other word, a shared name is sufficient: "earthquake" alone is urgent.
 - The nearest example phrase describes danger to life, as in the next section. Only English and Russian have phrases.
+- The [index](#index-of-all-guides) finds danger without another sign. In English and Russian, it must also confirm a search name or a near phrase.
 
 `OTHER_WORDS` has ordinary words that look like another form of a word in a guide, for example "chess" and "chest". They are never a subject, but they count as words of the text.
 
 Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. "With you" in Russian and Ukrainian («с собой») is also in the phrase "to kill oneself". It is ordinary only if a word of `CARRY`, such as "take" or "coffee", is at most three words away. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
 
-The first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth, a wish to die and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
+In English and Russian, the index selects the first card. In the other languages, and if the index finds no near guide, the first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth, a wish to die and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
 
 A missed emergency is worse than a false one, and the passages are below the urgent part. The rule accepts some false marks. For example, "She breathes well" can show the emergency call. The translation does not use the phrases, because a false mark stops it completely.
 
@@ -56,8 +74,8 @@ The app uses this order in these places:
 
 - The two guides for danger. A phrase with `"danger": true` describes danger to life, but its guide is not urgent. If it is the nearest phrase of a guide, this guide can also have a place there.
 - The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. A question about a price never gets the mark from a phrase: “How much does it cost to take a car on the ferry?” The sets of questions gave these limits: a higher one missed more emergencies.
-- The first guide for an urgent question, if no guide is certainly about the text.
-- The answer, if no passage has sufficient evidence. The first guide needs a value of at least 0.45, and it must also be a certain subject of the question. The phrases alone never make an answer, because almost each text has some letters in common with a phrase.
+- The first guide for an urgent question, if the index finds no near guide and no guide is certainly about the text.
+- The answer in the languages without the index and for a question about an animal, if no passage has sufficient evidence. The first guide needs a value of at least 0.45, and it must also be a certain subject of the question. Without phrases, only a complete phrase with its own rule reaches this value.
 - The links below "No answer found". A guide needs a value of at least 0.35. The project's own small set gave this limit. A language without phrases has no links.
 
 If the best guide is an urgent guide that waits for a review, the emergency call takes its place. Without a number to call, the list is empty, because a similar guide can be wrong.
@@ -66,7 +84,7 @@ A tornado has its own urgent guide. If the guide is unavailable, show the region
 
 ## Limits of the search
 
-The search compares words, not meaning. A passage with the words of the question can have a different subject, and an answer in other words can stay without the mark of sufficient evidence.
+The search compares words and letters, not meaning. A passage with the words of the question can have a different subject, and an answer in other words can stay without the mark of sufficient evidence.
 
 ## Rules for a generated text
 
@@ -104,7 +122,7 @@ In a debug build, a package with the file `stand-in.txt` starts a stand-in. It i
 
 ## Selection of the model
 
-The comparison uses published data from 27 December 2026. No candidate ran on an iPhone for this project.
+The comparison uses published data from 27 December 2026. No candidate had run on an iPhone for this project at that time.
 
 | Candidate | Download | License | Languages | Published numbers for an iPhone |
 | --- | --- | --- | --- | --- |
