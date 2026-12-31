@@ -166,6 +166,15 @@ class ImageToolTests(unittest.TestCase):
                         country.get("https://example.org", 3, 0)
                 self.assertEqual(opened.call_count, calls)
 
+    def test_a_failed_download_starts_again(self):
+        with tempfile.TemporaryDirectory() as folder:
+            # Each start adds one line, and the third start is the first that is correct.
+            command = ["sh", "-c", 'echo x >> "$0/n"; [ $(wc -l < "$0/n") -ge 3 ]', folder]
+            with self.assertRaises(subprocess.CalledProcessError):
+                country.load(command, None, 2, 0)
+            country.load(command, None, 2, 0)
+            self.assertEqual((Path(folder) / "n").read_text(), "x\n" * 3)
+
     def test_each_country_has_a_manifest(self):
         self.assertEqual([country.last_day(f"2028-Q{number}") for number in (1, 2, 3, 4)], ["2028-03-31", "2028-06-30", "2028-09-30", "2028-12-31"])
         for slug, values in country.COUNTRIES.items():

@@ -126,6 +126,8 @@ The [water models](../../Luchina/Features/Visualizations/WaterSafetyStudies.swif
 
 When a guide splits, compare the model, old and new step, scope and conditions. The [coverage check](../../scripts/verify-guide-scenes.py) lists the five transfers to `ice-self-rescue` and `after-drowning` separately. A different model, changed destination step or stale source still fails the comparison.
 
+When a detailed scene takes the place of a schematic one, compare both with the same step of the guide. Then add the exact record to `STUDY_REPLACEMENTS` in the coverage check. The report lists each replacement. A scene that goes away without a record is still a loss.
+
 The app does not start a call, send a message, operate a beacon or use the light or speaker in these studies.
 
 ## Care and home safety

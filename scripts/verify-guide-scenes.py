@@ -105,6 +105,14 @@ STUDY_TRANSFERS = {
     ("person-in-water", 7, "bankLayers"): ("after-drowning", 2),
 }
 
+# A detailed scene can take the place of a schematic one at the same step of the same guide.
+# Add a record only after a review compared both with the guide. All new scenes of a record must be available.
+STUDY_REPLACEMENTS = {
+    ("cpr-child", 5, "breathingSeal"): ("childBreaths", "infantBreaths"),
+    ("cpr-child", 6, "visibleAtLip"): ("childObject",),
+    ("cpr-child", 8, "ribReturn"): ("childDepth", "infantDepth"),
+}
+
 
 def compare(before, after):
     """A new study cannot compensate for the loss of a different one."""
@@ -137,11 +145,23 @@ def compare(before, after):
         if (source not in after and target not in before and before.get(source) == (step, "available")
                 and after.get(target) == (destination, "available")):
             transfers[source] = target
-    lost = previous - current - withdrawn - transfers.keys()
+    replacements = {}
+    for (guide, step, scene), names in STUDY_REPLACEMENTS.items():
+        source = "Study", guide, scene
+        targets = [("Study", guide, name) for name in names]
+        if (source not in after and before.get(source) == (step, "available")
+                and all(target not in before and after.get(target) == (step, "available") for target in targets)):
+            replacements[source] = names
+    lost = previous - current - withdrawn - transfers.keys() - replacements.keys()
     if transfers:
         print(f"\n<details><summary>Transferred ({len(transfers)})</summary>\n")
         for source, target in sorted(transfers.items()):
             print(f"- Study `{source[1]}/{before[source][0]}` → `{target[1]}/{after[target][0]}` · `{source[2]}`")
+        print("\n</details>")
+    if replacements:
+        print(f"\n<details><summary>Replaced ({len(replacements)})</summary>\n")
+        for source, names in sorted(replacements.items()):
+            print(f"- Study `{source[1]}/{before[source][0]}` · `{source[2]}` → {', '.join(f'`{name}`' for name in names)}")
         print("\n</details>")
     details("Lost", lost)
     details("Withdrawn", previous & withdrawn)

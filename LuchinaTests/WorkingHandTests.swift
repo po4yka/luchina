@@ -68,17 +68,6 @@ import Testing
         scene.drawing(at: t, alternate: other).parts.filter(\.visible)
     }
 
-    @Test func onlyAnExposedObjectLeavesTheLip() throws {
-        func object(_ t: Float, _ other: Bool = false) -> V3? {
-            parts(.visibleAtLip, t, other).first { $0.tint == .amber && $0.size == [0.045, 0.055, 0.041] }?.center
-        }
-        let initial = try #require(object(0))
-        #expect(object(0.30) == initial)
-        let away = try #require(object(0.55))
-        #expect(away.y > initial.y + 0.30)
-        for i in 0 ... 40 { #expect(object(Float(i) / 40, true) == nil) }
-    }
-
     @Test func theHandStaysClearOfTheEye() throws {
         let end = V3(-0.10, 0.335, 0.283)
         for i in 0 ... 40 {

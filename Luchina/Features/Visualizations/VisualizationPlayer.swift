@@ -93,23 +93,18 @@ struct VisualizationPlayer: View {
         if unavailable {
             ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
         } else {
-            Group {
-                if visible && phase == .active {
-                    SceneSurface(scene: scene, progress: playback.position, alternate: alternate, showsJoints: showsJoints,
-                                 viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: highlight,
-                                 unavailable: $unavailable)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(scene.title(language))
-                        .accessibilityHint(app.text("Rotate the model or choose a viewpoint.", table: "Visualizations"))
-                        .accessibilityAction(named: Text(app.text("Highlight moving parts", table: "Visualizations"))) { highlight.toggle() }
-                        .accessibilityAddTraits(highlight ? .isSelected : [])
-                        .accessibilitySortPriority(1)
-                        .accessibilityIdentifier("scene.surface")
-                } else {
-                    Color.clear
-                }
-            }
-            .frame(height: canvasHeight)
+            // The surface stays when the row goes off screen. A second surface in the same row can stay empty until the row moves.
+            SceneSurface(scene: scene, progress: playback.position, alternate: alternate, showsJoints: showsJoints,
+                         viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: highlight,
+                         visible: visible && phase != .background, unavailable: $unavailable)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(scene.title(language))
+                .accessibilityHint(app.text("Rotate the model or choose a viewpoint.", table: "Visualizations"))
+                .accessibilityAction(named: Text(app.text("Highlight moving parts", table: "Visualizations"))) { highlight.toggle() }
+                .accessibilityAddTraits(highlight ? .isSelected : [])
+                .accessibilitySortPriority(1)
+                .accessibilityIdentifier("scene.surface")
+                .frame(height: canvasHeight)
             // A control that floats over the content is the place for Liquid Glass.
             .overlay(alignment: .topTrailing) { viewMenu.padding(8) }
             .accessibilityElement(children: .contain)
@@ -296,6 +291,7 @@ private struct SceneSurface: View {
     let showsJoints: Bool
     @Binding var viewpoint: SceneViewpoint
     let highlight: Bool
+    let visible: Bool
     @Binding var unavailable: Bool
     @Environment(\.colorScheme) private var scheme
     @Environment(\.colorSchemeContrast) private var contrast
@@ -306,20 +302,19 @@ private struct SceneSurface: View {
         GeometryReader { proxy in
             let aspect = Float(proxy.size.width / max(1, proxy.size.height))
             let view = viewpoint.magnified(by: zoom)
-            RealityView { content in
-                guard let session = try? await SceneRenderer(scene) else {
-                    // A view that went away stops the load. The model itself is not at fault.
-                    unavailable = !Task.isCancelled
-                    return
+            Group {
+                if let renderer {
+                    RealityView { content in
+                        renderer.install(in: &content)
+                        draw(renderer, view: view, aspect: aspect)
+                    } update: { _ in
+                        draw(renderer, view: view, aspect: aspect)
+                    }
+                } else {
+                    ProgressView()
                 }
-                session.install(in: &content)
-                draw(session, view: view, aspect: aspect)
-                renderer = session
-            } update: { _ in
-                if let renderer { draw(renderer, view: view, aspect: aspect) }
-            } placeholder: {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(.rect)
             .gesture(SceneRotation(viewpoint: $viewpoint))
             .simultaneousGesture(MagnifyGesture()
@@ -331,9 +326,16 @@ private struct SceneSurface: View {
                            center: .init(x: 0.45, y: 0.41), startRadius: 8, endRadius: 224)
         }
         .clipShape(.rect(cornerRadius: 22))
+        // A row that goes off screen stops the load. The load starts again when the row returns.
+        .task {
+            guard renderer == nil else { return }
+            do { renderer = try await SceneRenderer(scene) }
+            catch { unavailable = !Task.isCancelled }
+        }
     }
 
     private func draw(_ session: SceneRenderer, view: SceneViewpoint, aspect: Float) {
+        session.visible = visible
         session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, contrast: contrast == .increased, highlight: highlight,
                        alternate: alternate, showsJoints: showsJoints)
     }
