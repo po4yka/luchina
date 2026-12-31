@@ -262,7 +262,12 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
             return try (#require(PDFDocument(data: data)?.string), report)
         }
         let (full, report) = try await text(selection)
-        for value in ["Lamp", "SYN-1", "20 EUR", "Damaged", "Synthetic flood", "Before", "After", "Taken", english.timestamp(start)] { #expect(full.contains(value), "\(value)") }
+        // PDFKit can read the narrow space before AM or PM as a regular space.
+        let created = "Created " + english.timestamp(start)
+        #expect(full.components(separatedBy: .newlines).contains { line in
+            line.replacingOccurrences(of: "\u{202F}", with: " ") == created.replacingOccurrences(of: "\u{202F}", with: " ")
+        })
+        for value in ["Lamp", "SYN-1", "20 EUR", "Damaged", "Synthetic flood", "Before", "After", "Taken"] { #expect(full.contains(value), "\(value)") }
         for value in ["Secret ring", "Synthetic note", "Receipt"] { #expect(!full.contains(value), "\(value)") }
         #expect(report.photoCount == 2)
         (selection.serials, selection.prices, selection.comparison, selection.photos) = (false, false, false, false)
