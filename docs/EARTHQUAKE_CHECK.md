@@ -15,7 +15,7 @@ On an iPhone with LiDAR, "Scan a room" opens the shared scanner and adds the roo
 
 Both ways use the same subjects. Pictures and mirrors, things on shelves, lamps and hanging plants, the water heater and the strength of the wall are always in the list, because a scan does not find them.
 
-Each item is "To do", "Done" or "Not applicable". The user can add up to 50 items. A mark of a scanned item belongs to the furniture in that scan. A new scan has new furniture, so its items start as "To do".
+Each item is "To do", "Done" or "Not applicable". The user can add up to 50 items. A mark of a scanned item belongs to the furniture in that scan. A new scan has new furniture, so its items start as "To do". If the user turns an answer off, its mark goes too.
 
 ## Rules for a scanned room
 
@@ -23,12 +23,15 @@ The app calculates on the floor plan, in metres. No source that we read gives a 
 
 | Rule | Limit of the app |
 | --- | --- |
-| Tall furniture | Storage furniture from 1.2 m high. A fridge is always in the list, and it counts as tall from the same height. |
+| Tall furniture | Storage furniture with its top 1.2 m or more above the floor. This includes a cupboard that hangs on the wall. A fridge is always in the list, and it counts as tall from the same height. |
+| Television | Each television, at any height. |
 | Bed or seat near a window | The gap on the floor plan is 1 m or less. The rule does not use the height of the window. |
 | Bed or seat that furniture could fall on | The furniture covers its own height in front and behind, and 0.5 m at its sides. The scan does not say which side is the front. |
 | Furniture that could fall across a door | The same area touches a door or an opening. |
 
 An item outside these limits is not safe because of that. The scan can also miss furniture or give a wrong size.
+
+If the rules select nothing, the screen says so and still shows the limits.
 
 ## Claims and sources
 

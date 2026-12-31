@@ -49,6 +49,12 @@ struct QuakeRuleTests {
         #expect(try topics([piece(.television, 0, 0, height: 0.7)]) == [.television])
     }
 
+    @Test func `a cupboard that hangs over a bed is in the list`() throws {
+        let cupboard = Item(kind: .storage, center: FloorPoint(x: 0, y: 0), elevation: 1.9, width: 1, height: 0.7, depth: 0.35, angle: 0)
+        let bed = piece(.bed, 0, 0.8, width: 1.5, depth: 2, height: 0.5)
+        #expect(try topics([cupboard, bed]) == [.tall, .bedTall])
+    }
+
     @Test func `a bed or a seat near a window is in the list`() throws {
         let window = opening(.window, 0, 0)
         // The near side of the bed is 0.9 m and 1.1 m from the window.
@@ -135,7 +141,7 @@ struct QuakePlanTests {
                 #expect(!topic.advice(app).isEmpty && !topic.reason(app).isEmpty)
                 if language != .english { #expect(topic.advice(app) != topic.advice(AppLocale(language: .english, region: "GE"))) }
             }
-            let size = QuakeFinding(topic: .tall, items: [], measure: .size(width: 1, height: 2)).measure(app)
+            let size = QuakeFinding(topic: .tall, items: [], measure: .size(width: 1, top: 2)).measure(app)
             #expect(size?.contains("%") == false && size?.contains("2") == true)
         }
     }
@@ -156,10 +162,20 @@ struct QuakeCheckTests {
         var manual = QuakeCheck()
         manual.answers = [.tall, .bedTall, .bedWindow, .door]
         #expect(Set(manual.items(nil).compactMap(\.topic)) == Set(QuakeCheck().items(plan).compactMap(\.topic)))
-        // The scan already found these, so the answers do not repeat them.
-        #expect(manual.items(plan).count == QuakeCheck().items(plan).count)
-        manual.answers.insert(.television)
-        #expect(manual.items(plan).filter { $0.origin == .answer }.map(\.topic) == [.television])
+        // In a scanned room the user can add a second cupboard that the scan missed.
+        manual.answers = [.tall]
+        let both = manual.items(plan).filter { $0.topic == .tall }
+        #expect(both.count == 2 && Set(both.map(\.id)).count == 2)
+    }
+
+    @Test func `an answer that returns starts as to do`() {
+        var check = QuakeCheck()
+        check.answers = [.bedWindow]
+        check.set(.done, for: QuakeTopic.bedWindow.rawValue, room: nil)
+        #expect(check.items(nil).first?.mark == .done)
+        check.answers = []
+        check.answers = [.bedWindow]
+        #expect(check.items(nil).first?.mark == .todo)
     }
 
     @Test func `marks stay with their furniture and leave with it`() throws {

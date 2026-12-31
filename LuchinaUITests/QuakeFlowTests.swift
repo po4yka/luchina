@@ -81,6 +81,11 @@ final class QuakeFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(any("quake.item.tall")))
         XCTAssertTrue(any("quake.item.tall").label.contains("Done"))
         XCTAssertTrue(app.buttons["public.urgent"].firstMatch.isHittable)
+        tap(any("quake.answers"))
+        tap(app.buttons["item.remove"])
+        tap(app.buttons["item.confirmRemove"].firstMatch)
+        XCTAssertTrue(any("quake.addRoom").appears(timeout: 8))
+        XCTAssertFalse(any("quake.room").exists)
     }
 
     func testAScannedRoomShowsWhatTheScanFound() {
@@ -88,15 +93,20 @@ final class QuakeFlowTests: XCTestCase {
         XCTAssertFalse(any("quake.scan").exists)
         tap(any("quake.room"))
         XCTAssertTrue(app.staticTexts["Found in the scan"].exists)
-        XCTAssertTrue(any("quake.item.tall").label.contains("1.2 m wide and 2.0 m high"))
+        XCTAssertTrue(any("quake.item.tall").label.contains("1.2 m wide. Its top is about 2.0 m"))
         capture("Quake scanned room")
         tap(any("quake.item.tall"))
         tap(app.buttons["Done"].firstMatch)
         XCTAssertTrue(any("quake.item.tall").label.contains("Done"))
         tap(any("quake.answers"))
-        XCTAssertFalse(app.switches["quake.answer.tall"].exists)
         XCTAssertTrue(app.switches["quake.answer.fridge"].firstMatch.exists)
         capture("Quake scanned room answers")
+        app.buttons["editor.cancel"].tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // The rules find nothing in the second room. The limits stay on the screen.
+        tap(app.descendants(matching: .any).matching(identifier: "quake.room").element(boundBy: 1))
+        XCTAssertTrue(any("quake.nothing").appears())
+        capture("Quake scanned room without findings")
     }
 
     func testLanguagesAndLargeText() {

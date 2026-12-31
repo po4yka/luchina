@@ -63,7 +63,7 @@ struct FloorRectangle: Equatable {
 /// These limits select the things to look at. They have no source and are not safety limits.
 /// A thing outside a limit is not safe because of that.
 enum QuakeLimits {
-    /// Lower furniture is not in the list as tall furniture.
+    /// The top of the furniture above the floor. A cupboard that hangs on the wall counts too.
     static let tall = 1.2
     static let window = 1.0
     /// Furniture can also move or tip to the side.
@@ -73,7 +73,7 @@ enum QuakeLimits {
 /// One thing that a rule found in a scanned room.
 struct QuakeFinding: Equatable, Identifiable {
     /// The sizes for the reason in the list.
-    enum Measure: Equatable { case size(width: Double, height: Double), gap(Double), none }
+    enum Measure: Equatable { case size(width: Double, top: Double), gap(Double), none }
 
     let topic: QuakeTopic
     /// The furniture in the scan.
@@ -86,7 +86,7 @@ struct QuakeFinding: Equatable, Identifiable {
 extension ScannedRoom {
     /// The things to look at. An empty list does not mean that the room is safe.
     var quakeFindings: [QuakeFinding] {
-        let tall = items.filter { [.storage, .refrigerator].contains($0.kind) && $0.height >= QuakeLimits.tall }
+        let tall = items.filter { [.storage, .refrigerator].contains($0.kind) && $0.top >= QuakeLimits.tall }
         let windows = surfaces.filter { $0.kind == .window }
         let exits = surfaces.filter { [.door, .opening].contains($0.kind) }
         let beds = items.filter { $0.kind == .bed }
@@ -132,5 +132,7 @@ private extension ScannedRoom.Item {
     /// The scan does not say which side is the front.
     var quakeReach: FloorRectangle { floor.expanded(width: QuakeLimits.side, depth: height) }
 
-    var quakeSize: QuakeFinding.Measure { .size(width: width, height: height) }
+    var top: Double { elevation + height / 2 }
+
+    var quakeSize: QuakeFinding.Measure { .size(width: width, top: top) }
 }

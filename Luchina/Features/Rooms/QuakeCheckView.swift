@@ -75,7 +75,7 @@ extension QuakeFinding {
     /// The measured sizes, so that the user can find the furniture.
     func measure(_ app: AppLocale) -> String? {
         switch measure {
-        case let .size(width, height): app.text("The furniture is about \(app.length(width)) wide and \(app.length(height)) high.", table: "Quake")
+        case let .size(width, top): app.text("The furniture is about \(app.length(width)) wide. Its top is about \(app.length(top)) above the floor.", table: "Quake")
         case let .gap(gap): app.text("The distance to the window is about \(app.length(gap)).", table: "Quake")
         case .none: nil
         }
@@ -130,13 +130,12 @@ struct QuakeRoomsView: View {
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .sheet(isPresented: $adding) { QuakeRoomEditor() }
             .fullScreenCover(isPresented: $scanning) {
-                RoomScanner(draw: {
-                    scanning = false
-                    adding = true
-                }, finish: { rooms in session.update { plan in rooms.forEach { plan.saveRoom($0) } } })
+                RoomScanner { rooms in session.update { plan in rooms.forEach { plan.saveRoom($0) } } }
             }
             .saveFailureAlert($failed)
         }
+        // The guides tab has no cover, and the guide opens this screen.
+        .overlay { if session.hidden { PrivacyCover() } }
     }
 
     private func row(_ id: UUID, _ name: String, _ check: QuakeCheck, _ room: ScannedRoom?) -> some View {
@@ -151,8 +150,14 @@ struct QuakeRoomsView: View {
 /// The check of a scanned room or a room without a scan.
 struct QuakeRoomView: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.dismiss) private var dismiss
     @Environment(Session.self) private var session
     let id: UUID
+
+    private var removed: Bool {
+        guard let plan = session.household else { return false }
+        return plan.room(id) == nil && plan.quakeRooms?.contains { $0.id == id } != true
+    }
 
     var body: some View {
         PlanGate { plan in
@@ -166,34 +171,47 @@ struct QuakeRoomView: View {
                     }
                 }
             } else if let room = plan.quakeRooms?.first(where: { $0.id == id }) {
-                QuakeCheckView(name: room.name, check: room.check, room: nil) { edit in
+                QuakeCheckView(name: room.name, check: room.check, room: nil, manual: room) { edit in
                     session.update { plan in
                         guard let index = plan.quakeRooms?.firstIndex(where: { $0.id == id }) else { return }
-                        var room = room
-                        edit(&room.check)
-                        plan.quakeRooms?[index] = room
+                        plan.quakeRooms?[index].change(edit)
                     }
                 }
             } else {
                 ContentUnavailableView(app.text("This room is not in the plan.", table: "Quake"), systemImage: "square.dashed")
             }
         }
+        .overlay { if session.hidden { PrivacyCover() } }
+        .onChange(of: removed) { _, removed in if removed { dismiss() } }
     }
 }
 
+/// Adds or changes a room without a scan.
 private struct QuakeRoomEditor: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
-    @State private var room = QuakeRoom(name: "")
+    @State private var room: QuakeRoom
+    private let isNew: Bool
+
+    init(_ room: QuakeRoom? = nil) {
+        isNew = room == nil
+        _room = State(initialValue: room ?? QuakeRoom(name: ""))
+    }
 
     var body: some View {
-        Editor(title: app.text("Room", table: "Quake"), draft: room, valid: room.valid, save: {
-            session.update { $0.quakeRooms = ($0.quakeRooms ?? []) + [room] }
+        Editor(title: app.text("Room", table: "Quake"), draft: room, valid: room.valid, remove: isNew ? nil : { [id = room.id] in
+            session.update { $0.quakeRooms?.removeAll { $0.id == id } }
+        }, save: {
+            session.update { plan in
+                var rooms = plan.quakeRooms ?? []
+                if let index = rooms.firstIndex(where: { $0.id == room.id }) { rooms[index] = room } else { rooms.append(room) }
+                plan.quakeRooms = rooms
+            }
         }) {
             Section {
                 EntryField(title: app.text("Name", table: "Quake"), prompt: app.text("For example, bedroom", table: "Quake"), text: $room.name, fieldID: "quake.name")
             }
-            QuakeAnswerRows(topics: QuakeTopic.answers, answers: $room.check.answers)
+            QuakeAnswerRows(scanned: false, answers: $room.check.answers)
         }
     }
 }
@@ -201,12 +219,12 @@ private struct QuakeRoomEditor: View {
 /// The questions of the check without LiDAR.
 private struct QuakeAnswerRows: View {
     @Environment(\.appLocale) private var app
-    let topics: [QuakeTopic]
+    let scanned: Bool
     @Binding var answers: Set<QuakeTopic>
 
     var body: some View {
         Section {
-            ForEach(topics) { topic in
+            ForEach(QuakeTopic.answers) { topic in
                 Toggle(topic.question(app), isOn: Binding(get: { answers.contains(topic) }, set: { on in
                     if on { answers.insert(topic) } else { answers.remove(topic) }
                 }))
@@ -216,7 +234,8 @@ private struct QuakeAnswerRows: View {
         } header: {
             Text(app.text("What is in the room", table: "Quake"))
         } footer: {
-            Text(app.text("Turn on each line that is true for this room. The app adds it to the list.", table: "Quake"))
+            Text(scanned ? app.text("Turn on only the lines for things that the scan did not find.", table: "Quake")
+                : app.text("Turn on each line that is true for this room. The app adds it to the list.", table: "Quake"))
         }
     }
 }
@@ -227,29 +246,40 @@ private struct QuakeCheckView: View {
     let name: String
     let check: QuakeCheck
     let room: ScannedRoom?
+    var manual: QuakeRoom?
     /// Saves a change and returns false if the save failed.
     let update: ((inout QuakeCheck) -> Void) -> Bool
     @State private var failed = false
     @State private var answering = false
     @State private var adding = false
+    @State private var removing: String?
 
     var body: some View {
         let items = check.items(room)
+        let found = items.filter { if case .scan = $0.origin { true } else { false } }
         let left = items.count { $0.mark == .todo }
         List {
             Section {
                 QuakeLimitNote()
                 Text(app.text("Left to look at — \(left) of \(items.count)", table: "Quake")).accessibilityIdentifier("quake.left")
             }
-            section(items.filter { if case .scan = $0.origin { true } else { false } }, app.text("Found in the scan", table: "Quake")) {
-                Text(app.text("The scan can miss things or give a wrong size. The app selects furniture from \(app.length(QuakeLimits.tall)) high, beds and seats up to \(app.length(QuakeLimits.window)) from a window, and places that falling furniture could reach. These limits are not safety limits.", table: "Quake"))
+            if room?.source == .scan || !found.isEmpty {
+                Section {
+                    ForEach(found) { row($0) }
+                    // The limits below are most important when the rules find nothing.
+                    if found.isEmpty { Text(app.text("The app selected nothing in this scan. Look around the room yourself.", table: "Quake")).accessibilityIdentifier("quake.nothing") }
+                } header: {
+                    Text(app.text("Found in the scan", table: "Quake"))
+                } footer: {
+                    Text(app.text("The scan can miss things or give a wrong size. The app selects each fridge and television, furniture with its top at \(app.length(QuakeLimits.tall)) or higher, beds and seats up to \(app.length(QuakeLimits.window)) from a window, and places that falling furniture could reach. These limits are not safety limits.", table: "Quake"))
+                }
             }
             section(items.filter { $0.origin == .answer }, app.text("From your answers", table: "Quake")) { EmptyView() }
             Section {
-                Button(app.text("What is in the room", table: "Quake"), systemImage: "checklist") { answering = true }
+                Button(manual == nil ? app.text("What is in the room", table: "Quake") : app.text("Edit the room", table: "Quake"), systemImage: "checklist") { answering = true }
                     .accessibilityIdentifier("quake.answers")
             } footer: {
-                if room != nil { Text(app.text("Add the things that the scan did not find.", table: "Quake")) }
+                if room?.source == .scan { Text(app.text("Add the things that the scan did not find.", table: "Quake")) }
             }
             section(items.filter { $0.origin == .unseen }, app.text("Look at these yourself", table: "Quake")) {
                 Text(app.text("A scan does not find these things, so they are always in the list.", table: "Quake"))
@@ -266,8 +296,12 @@ private struct QuakeCheckView: View {
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        .sheet(isPresented: $answering) { QuakeAnswersEditor(check: check, room: room, update: update) }
+        .sheet(isPresented: $answering) { if let manual { QuakeRoomEditor(manual) } else { QuakeAnswersEditor(answers: check.answers, update: update) } }
         .sheet(isPresented: $adding) { QuakeItemEditor(update: update) }
+        .confirmationDialog(app.text("Remove from the plan?"), isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
+                            titleVisibility: .visible, presenting: removing) { id in
+            Button(app.text("Remove"), role: .destructive) { change { $0.removeOwn(id) } }
+        }
         .saveFailureAlert($failed)
     }
 
@@ -285,7 +319,7 @@ private struct QuakeCheckView: View {
                 ForEach(QuakeCheck.Mark.allCases) { Label($0.title(app), systemImage: $0.symbol).tag($0) }
             }
             if item.topic == nil {
-                Button(app.text("Remove"), systemImage: "trash", role: .destructive) { change { $0.removeOwn(item.id) } }
+                Button(app.text("Remove"), systemImage: "trash", role: .destructive) { removing = item.id }
             }
         } label: {
             Label {
@@ -313,25 +347,15 @@ private struct QuakeCheckView: View {
     }
 }
 
-/// Changes the answers. In a scanned room they add what the scan missed.
+/// Adds what the scan missed.
 private struct QuakeAnswersEditor: View {
     @Environment(\.appLocale) private var app
-    let check: QuakeCheck
-    let room: ScannedRoom?
+    @State var answers: Set<QuakeTopic>
     let update: ((inout QuakeCheck) -> Void) -> Bool
-    @State private var answers: Set<QuakeTopic>
-
-    init(check: QuakeCheck, room: ScannedRoom?, update: @escaping ((inout QuakeCheck) -> Void) -> Bool) {
-        self.check = check
-        self.room = room
-        self.update = update
-        _answers = State(initialValue: check.answers)
-    }
 
     var body: some View {
-        let found = Set((room?.quakeFindings ?? []).map(\.topic))
         Editor(title: app.text("What is in the room", table: "Quake"), draft: answers, save: { update { $0.answers = answers } }) {
-            QuakeAnswerRows(topics: QuakeTopic.answers.filter { !found.contains($0) }, answers: $answers)
+            QuakeAnswerRows(scanned: true, answers: $answers)
         }
     }
 }

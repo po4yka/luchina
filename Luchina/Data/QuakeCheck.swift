@@ -37,7 +37,10 @@ struct QuakeCheck: Codable, Equatable {
     static let textLimit = 200
 
     /// The things that the user says are in the room.
-    var answers: Set<QuakeTopic> = []
+    var answers: Set<QuakeTopic> = [] {
+        // A later answer can be about other furniture, so its old mark must not return.
+        didSet { for topic in oldValue.subtracting(answers) { marks[topic.rawValue] = nil } }
+    }
     /// An item without a mark is "to do". The key of a scan item has the ID of the furniture.
     private(set) var marks: [String: Mark] = [:]
     private(set) var own: [Own] = []
@@ -47,15 +50,14 @@ struct QuakeCheck: Codable, Equatable {
             own.allSatisfy { !$0.text.trimmed.isEmpty && $0.text.count <= Self.textLimit }
     }
 
-    /// The scan comes first. An answer adds a subject only if the scan did not find it.
+    /// The scan comes first. In a scanned room an answer is about a thing that the scan missed.
     func items(_ room: ScannedRoom?) -> [Item] {
         let found = room?.quakeFindings ?? []
-        let known = Set(found.map(\.topic))
         func item(_ id: String, _ topic: QuakeTopic?, _ origin: Item.Origin) -> Item {
             Item(id: id, topic: topic, origin: origin, mark: marks[id] ?? .todo)
         }
         return found.map { item($0.id, $0.topic, .scan($0)) } +
-            QuakeTopic.answers.filter { answers.contains($0) && !known.contains($0) }.map { item($0.rawValue, $0, .answer) } +
+            QuakeTopic.answers.filter { answers.contains($0) }.map { item($0.rawValue, $0, .answer) } +
             QuakeTopic.unseen.map { item($0.rawValue, $0, .unseen) } +
             own.map { item($0.id.uuidString, nil, .own($0.text)) }
     }
@@ -88,6 +90,8 @@ struct QuakeRoom: Identifiable, Codable, Equatable {
     private(set) var id = UUID()
     var name: String
     var check = QuakeCheck()
+
+    mutating func change(_ edit: (inout QuakeCheck) -> Void) { edit(&check) }
 
     var valid: Bool { !name.trimmed.isEmpty && name.count <= Self.nameLimit && check.valid }
 }
