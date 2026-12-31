@@ -107,6 +107,24 @@ import Testing
         }
     }
 
+    /// The camera goes from the back of the patient to the face. No helper is between it and the head on the way.
+    @Test func noHelperHidesTheHeadWhileTheCameraGoesToTheFace() throws {
+        let story = try #require(VisualScene.alignedRoll.story), overview = SceneViewpoint.overview(.alignedRoll)
+        let start = try #require(VisualScene.alignedRoll.keyPoses()?.dropLast().last).position
+        for frame in 0 ... 100 {
+            let stage = story.stage(at: start + (1 - start) * Float(frame) / 100), head = stage.people[0].joints.position("head")
+            let view = SceneViewpoint(yaw: overview.yaw + stage.focus.turn, elevation: overview.elevation + stage.focus.tilt).direction
+            for (person, joints) in stage.people.map(\.joints).enumerated().dropFirst() {
+                for (from, to, radius) in [("root", "spine01", Float(0.13)), ("spine01", "neck01", 0.13), ("neck01", "head", 0.07)] {
+                    for step in 0 ... 4 {
+                        let way = simd_mix(joints.position(from), joints.position(to), V3(repeating: Float(step) / 4)) - head
+                        #expect(simd_length(way - view * simd_dot(way, view)) > radius, "\(frame) \(person) \(from)")
+                    }
+                }
+            }
+        }
+    }
+
     @Test func theHeadOfTheInfantIsALittleLowerThanTheBody() throws {
         let start = try joints(.infantHold, 0), end = try joints(.infantHold, 1)
         #expect(abs(start.position("head").y - start.position("root").y) < 0.03)

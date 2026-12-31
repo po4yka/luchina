@@ -1,0 +1,47 @@
+{
+  "content": "c205841cff2a988b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "78d9acb5798b5a60",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "78d9acb5798b5a60",
+      "findings": [
+        {
+          "text": "Step 1 (EN): \"Do not wait to check a forwarded message\" can be read as \"check it right away\", the opposite of the intent. Suggest \"Do not delay this to check a forwarded message or take a screenshot\".",
+          "resolution": "Do not delay protective action to check the message."
+        },
+        {
+          "text": "Step 1 (EN/RU mismatch): EN says not to delay in order to take a screenshot. RU \"ради проверки пересланного сообщения или снимка экрана\" reads as not delaying in order to check a message or check a screenshot. Suggest \"ради проверки пересланного сообщения или чтобы сделать снимок экрана\".",
+          "resolution": "Both languages distinguish taking a screenshot from checking a message."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c205841cff2a988b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c205841cff2a988b",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

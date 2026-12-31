@@ -1,0 +1,89 @@
+{
+  "content": "1bafae8edbbd8cc9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "55f01da2b758c9ca",
+      "findings": [
+        {
+          "text": "Step 1: Both versions omit checking that participants use the same channel and compatible sub-code settings. The Motorola manual specifies matching settings for communication.",
+          "resolution": "Check the channel and sub-codes before use."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "55f01da2b758c9ca",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): 'filter' and 'фильтр' are too vague to look up. The cited T82 manual calls this a Sub-Code (CTCSS/DCS) and has a Monitor mode. A user who does not recognise the setting may hear silence, assume the channel is free and transmit over others. Name the sub-code and the monitor function.",
+          "resolution": "Name the sub-code and the monitor function."
+        },
+        {
+          "text": "Sources: the City of Eugene guide is titled 'August 2021' but its 'published' date is 2026-12-31, the same as the check date. The metadata contradicts the title.",
+          "resolution": "The August edition has no day on its cover. The date field uses the check date."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8f7ba387c5a59be7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8f7ba387c5a59be7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f6ff7344a9a95b73",
+      "findings": [
+        {
+          "text": "Step 1: The T82 passage describes Monitor mode for weak signals but does not establish that it bypasses sub-code filtering. Verify that the filter is disabled before treating silence as a free channel.",
+          "resolution": "Check the sub-code setting on both radios and switch the filter off. The text no longer relies on Monitor mode."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f6ff7344a9a95b73",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1bafae8edbbd8cc9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1bafae8edbbd8cc9",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

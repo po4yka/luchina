@@ -197,6 +197,17 @@ private let part = "tiles/a.bin"
         #expect(test.store.check == .failed(.invalid))
     }
 
+    @Test func `a search package needs its model and its values and is no language model`() async throws {
+        let test = try Fixture()
+        let files = [MeaningModel.file: bytes(10), MeaningModel.vectorFile: bytes(10)]
+        for name in files.keys {
+            let part = TestPackage(id: "search.test", type: "search", files: files.filter { $0.key != name })
+            #expect(throws: (any Error).self) { try PackageManifest.read(part.manifest, app: "9.0.0") }
+        }
+        try await test.install(TestPackage(id: "search.test", type: "search", files: files))
+        #expect(test.store.installed["search.test"] != nil && AnswerModels.installed(test.store.installed.values) == nil)
+    }
+
     @Test func `a screen offers the speech package of its language`() async throws {
         let test = try Fixture()
         let files = [SpeechModels.model: bytes(10), SpeechModels.voiceDetector: bytes(10)]

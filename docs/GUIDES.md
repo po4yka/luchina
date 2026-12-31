@@ -25,6 +25,14 @@ Select **Evacuation, family and communication** in the menu to find guides by ta
 - Tell the user to check the local law before the user buys or turns on a transmitter. Use `regional` for a country only when the source is about that country.
 - Apple changes the country lists for satellite functions. Check them again when you update `satellite-communication`.
 
+The offline mode also has three starting points for the twenty guides about coordination. The first step of `offline-communication` links to all three. Keep the existing choice of a communication method available.
+
+- [Send a short update](../Luchina/Resources/Guides/short-message.json) covers a family message. Follow the links for a schedule, a messenger, a paper log, a written note, radio procedure and contact with neighbours. A message that a messenger accepts and a reply from the recipient are separate events.
+- [Check an emergency alert](../Luchina/Resources/Guides/verify-alert.json) covers the source, area and time of an alert. Related guides cover conflicting reports, updates and cancellations, identity checks, scams, public posts and borrowed phones. Do not delay an urgent protective action to compare reports.
+- [Prepare your phone](../Luchina/Resources/Guides/offline-phone.json) covers downloads and offline tests. The other preparation guides cover account access, a spare phone, a communication kit, a reference library and power. Never disconnect a device that someone needs for calls, alerts, medical equipment or alarms.
+
+The log and the note are examples to copy on paper. These guides do not save contacts, send messages or check alerts online.
+
 A step can link to a guide by its exact title in the language of the steps. Some steps also offer related actions by ID for that version of the guide. [GuideView](../Luchina/Features/KnowledgeView.swift) resolves each link in the current library. It omits a hidden or withdrawn target. Back returns to the previous step. Keep the first action in the text even if a link is available. A link must never be necessary to start an emergency action.
 
 **Water, hygiene and sanitation** has six shortcuts under **What happened?** and five sections. Each guide in this topic belongs to one section. A shortcut repeats a guide from a section. Add each new ID to `WaterSection.ids` as well as to `GuideTopics.membership`. Check that the shortcuts and sections show only guides from the current catalog.
