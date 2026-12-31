@@ -107,12 +107,18 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
     for guide in guides {
         #expect(!guide.sources.isEmpty)
         let place = try #require(ShelterGuide.all.firstIndex { $0.english == guide.english })
+        let digits = { (text: String) in text.split { !$0.isNumber }.map(String.init) }
+        var app = AppLocale(language: .georgian, region: "GE")
+        app.guideLanguage = .english
+        #expect(guide.text(app) == guide.english)
         for language in translated {
             let text = try #require(GuideTranslation.all(language.rawValue)[GuideTranslation.shelter]?.text["/\(place)"], "\(language) \(place)")
             #expect(guide.text(AppLocale(language: language, region: "GE")) == text && text != guide.english, "\(language) \(place)")
+            app.guideLanguage = language
+            #expect(!text.isEmpty && guide.text(app) == text)
+            #expect(digits(guide.english) == digits(text))
         }
         #expect(guide.text(russian) == guide.russian)
-        let digits = { (text: String) in text.split { !$0.isNumber }.map(String.init) }
         #expect(digits(guide.english) == digits(guide.russian))
     }
     #expect(Set(guides.flatMap(\.sources)) == Set(ShelterSource.allCases))
