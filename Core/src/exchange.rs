@@ -129,6 +129,11 @@ impl Received {
                 .beyond
                 .first()
                 .is_none_or(|&first| self.up_to.checked_add(1).is_some_and(|next| first > next))
+            // The receiver refuses an event that is further away, see `arrive`.
+            && self
+                .beyond
+                .last()
+                .is_none_or(|&last| last - self.up_to <= WINDOW)
     }
 
     fn covers(&self, counter: u64) -> bool {
@@ -281,7 +286,7 @@ pub fn arrive(received: &Received, local_order: u64, counter: u64, order: u64) -
 }
 
 /// Receipts can arrive late or in reverse order, so they only add to the known state.
-/// No value if the receipt names an event that was never made.
+/// No value if the receipt names an event that was never made or is outside the window.
 #[uniffi::export]
 pub fn merge_receipt(known: &Received, receipt: &Received, last_counter: u64) -> Option<Received> {
     let highest = receipt.beyond.last().copied().unwrap_or(receipt.up_to);
@@ -301,7 +306,7 @@ pub fn merge_receipt(known: &Received, receipt: &Received, last_counter: u64) ->
     merged.beyond.dedup();
     merged.beyond.retain(|&item| item > merged.up_to);
     merged.close_gap();
-    Some(merged)
+    merged.valid().then_some(merged)
 }
 
 #[uniffi::export]
@@ -438,6 +443,23 @@ mod tests {
         );
         // An old receipt arrives after a new one.
         assert_eq!(merge_receipt(&claim, &Received::default(), 4), Some(claim));
+    }
+
+    #[test]
+    fn a_receipt_outside_the_window_is_refused() {
+        let received = |beyond: std::ops::RangeInclusive<u64>| Received {
+            up_to: 0,
+            beyond: beyond.collect(),
+        };
+        let known = received(2..=WINDOW);
+        assert!(known.valid());
+        // Together, the two lists would have more items than one receipt can hold.
+        let far = received(2000..=2000 + WINDOW - 1);
+        assert_eq!(merge_receipt(&known, &far, u64::MAX), None);
+        assert_eq!(
+            merge_receipt(&known, &received(2000..=2000), u64::MAX),
+            None
+        );
     }
 
     #[test]
@@ -676,6 +698,13 @@ mod tests {
             for counter in 1..100 {
                 prop_assert_eq!(merged.covers(counter), one.covers(counter) || two.covers(counter));
             }
+        }
+
+        #[test]
+        fn a_merged_receipt_stays_valid(known in 0u64..3000, receipt in 0u64..3000, first in prop::collection::btree_set(2..=WINDOW, 0..40), second in prop::collection::btree_set(2..=WINDOW, 0..40)) {
+            let build = |up_to: u64, items: &std::collections::BTreeSet<u64>| Received { up_to, beyond: items.iter().map(|item| up_to + item).collect() };
+            let merged = merge_receipt(&build(known, &first), &build(receipt, &second), u64::MAX).unwrap();
+            prop_assert!(merged.valid());
         }
 
         #[test]
