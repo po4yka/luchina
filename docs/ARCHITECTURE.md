@@ -289,6 +289,7 @@ The calculations of the other tools are in Rust, one module for each tool. Each 
 | [Pressure](../Luchina/Features/Tools/PressureView.swift) | [pressure](../Core/src/pressure.rs) | Compares the first and last recorded readings if at least 10 minutes separate them. A difference below 1 hPa is not a clear change. The altitude uses the International Standard Atmosphere. |
 | [Height and slope](../Luchina/Features/Tools/MeasureView.swift) | [measure](../Core/src/measure.rs) | Uses the horizontal distance and two angles up to 80°. The range combines an error of 5% in the distance and 1° in each angle. |
 | [Distance to a storm](../Luchina/Features/Tools/StormView.swift) | [storm](../Core/src/storm.rs) | Uses 343 m/s for a delay of up to 120 seconds. |
+| [Collected water](../Luchina/Features/Tools/WaterCollectionView.swift) | [collection](../Core/src/collection.rs) | Gives a range for a roof, a rectangular container, an upright cylinder or a bath, and whole days for a number of people. See [Collected water](#collected-water). |
 | [Sun, Moon and stars](../Luchina/Features/Tools/SkyView.swift) | [sky](../Core/src/sky.rs) | Uses Astronomy Engine and 68 stars. Each function accepts the years 1900 to 2099. |
 | [Unit converter](../Luchina/Features/Tools/UnitsView.swift) | [units](../Core/src/units.rs) | Uses the exact definitions. The factors in Foundation are rounded and change the sixth digit of some results. |
 
@@ -309,6 +310,19 @@ The sky tool sends the limits of the local day to Rust. Swift calculates them in
 The CPR rhythm also turns off Auto-Lock. A lock at the start could close the card during CPR, because an editor below it closes. Therefore the app covers the private screens when the rhythm starts and locks the plan when the card closes. A call sends the app to the background, which locks the plan and rebuilds all screens. The app then opens the same step of the guide and keeps its timer. The user must start the rhythm again. Only `KeepAwake` changes Auto-Lock. It keeps Auto-Lock off until the light, the rhythm and all tools stop. Thus the rhythm in the Urgent sheet continues if a tool below it stops, and the tool continues if the rhythm stops.
 
 The audio session can block its thread for many seconds. Therefore the rhythm, the whistle and Morse code do all audio work on `SoundActor`, one background queue that keeps the order of starts and stops. The visible beat starts at once. If the sound does not start in one second, the card says that there is no sound. A stop cancels a start that is not complete, so no sound follows.
+
+### Collected water
+
+[WaterCollectionView](../Luchina/Features/Tools/WaterCollectionView.swift) opens from Tools and from one step of each guide in `guideSteps`. It needs no open plan and no network. The user enters the number of people and the daily rate. The tool does not read these values from the plan, because a tool must not read the private plan. The result does not change the supplies or the readiness estimate.
+
+- **Rain** — The maximum is 1 litre for 1 mm of rain on 1 m² of horizontal area. The range is 75% to 90% of the maximum. This is the [typical system efficiency](https://www.energy.gov/cmei/femp/rainwater-harvesting-systems-technology-review) of the U.S. Department of Energy. It includes the first flush. The screen tells the user that a light shower or a simple barrel can give less.
+- **Container** — The range assumes an error of 1 cm in each inside dimension. This is an assumption and not a sourced value.
+- **Bath** — The low value uses an ellipse and the high value uses a rectangle. The screen calls the result an approximation.
+- **Days** — The core divides the volume by the total daily use and rounds down. The screen shows a value below one day as less than 1.
+
+An empty field gives no result. Zero rainfall or zero depth gives a known zero. A change of units clears the sizes and the daily rate, because the same digits then have a different meaning. The measurement system of the format region selects US or metric units at the start.
+
+The guides tell the user not to drink water from a rain barrel. Therefore the first warning has no exception. The US CDC lists rainwater as a possible emergency source after treatment. The screen shows this difference near the end, with its conditions. It gives no treatment quantity and opens the guide “Make water safer”.
 
 ## Build boundaries
 

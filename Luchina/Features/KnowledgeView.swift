@@ -1073,6 +1073,7 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.waterStocks")
                 }
+                if WaterCollectionView.guideSteps[guide.id] == step, session?.urgent != true { WaterCollectionGuideLink() }
                 Group {
                     if sensitive || !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {

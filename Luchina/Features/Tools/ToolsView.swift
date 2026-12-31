@@ -19,6 +19,7 @@ import SwiftUI
         .pressure,
         .measure,
         .storm,
+        .waterCollection,
         .units,
         .phrasebook,
         .translation,
