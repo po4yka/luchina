@@ -174,6 +174,7 @@ struct NowView: View {
             }
         }
         Section(app.text("Overview")) {
+            ChecklistsLink()
             NavigationLink {
                 NetworkView()
             } label: {

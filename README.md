@@ -20,6 +20,7 @@ All regions have the same planning tools and general guides. The current country
 - [Security and privacy](docs/SECURITY.md) explains the storage and disclosure risks.
 - [Dependencies](docs/DEPENDENCIES.md) selects libraries for planned features and explains the choice of license.
 - [Guides](docs/GUIDES.md) explains the guide format, the content review and withdrawal.
+- [Checklists](docs/CHECKLISTS.md) describes the ready-made checklists, the marks and the storage.
 - [Packages](docs/PACKAGES.md) specifies the package format, downloads, signing and hosting.
 - [Maps](docs/MAPS.md) describes the map packages, the places, the routes and their limits.
 - [Books](docs/BOOKS.md) describes the library of reference books.

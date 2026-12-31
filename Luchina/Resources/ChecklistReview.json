@@ -1,0 +1,185 @@
+{
+  "content": "8146936a357706e1",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": null,
+      "findings": [
+        {
+          "text": "family-communication note, critical: 'Do not call emergency services' can read as a ban in a real emergency.",
+          "resolution": "The note starts with the real emergency and limits the ban to practice."
+        },
+        {
+          "text": "leaving-home first group, major: the condition 'without delay' is missing, and the title makes help for people look optional.",
+          "resolution": "People and the route have their own first group. The title for belongings has the condition."
+        },
+        {
+          "text": "home-safety alarms, major: a home without enough alarms can pass.",
+          "resolution": "Items for the places of smoke and carbon monoxide alarms were added."
+        },
+        {
+          "text": "home-safety note, major: signs of carbon monoxide poisoning without an alarm are missing.",
+          "resolution": "The note names the signs and the action."
+        },
+        {
+          "text": "leaving-home note, major: the condition for an order to shelter is missing.",
+          "resolution": "The note tells the user to stay inside after such an order."
+        },
+        {
+          "text": "leaving-home utilities, major: the warning about wet electrical equipment is missing.",
+          "resolution": "The item has the warning."
+        },
+        {
+          "text": "leaving-home, major: no item for people left inside.",
+          "resolution": "The item 'everyone' was added."
+        },
+        {
+          "text": "emergency-bag, major: the medicines themselves are missing.",
+          "resolution": "The item 'medicines' was added."
+        },
+        {
+          "text": "family-communication check-in, major: 'who looks for a person' suggests a physical search.",
+          "resolution": "The text says who tries to reach the person and by what other method."
+        },
+        {
+          "text": "home-safety, major: no item about generators, grills and stoves.",
+          "resolution": "No change. This is a rule and not a state to check. The linked guide 'carbon-monoxide-prevention' has it."
+        },
+        {
+          "text": "leaving-home neighbours, major: the item asks for a result and can cause a delay.",
+          "resolution": "The item is now only the question, in the group for spare time."
+        },
+        {
+          "text": "emergency-bag baby, major: the conditions for safe feeding are missing.",
+          "resolution": "The conditions were added."
+        },
+        {
+          "text": "home-safety keys, minor: 'everyone knows where it is' is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "family-communication relatives, minor: the meaning differs between the languages.",
+          "resolution": "Both texts now tell who contacts the relatives and how."
+        },
+        {
+          "text": "emergency-bag, minor: no item for expiry dates.",
+          "resolution": "The item 'dates' was added."
+        },
+        {
+          "text": "Smaller gaps: chimney cleaning, 'if safe' for vents, 'outside' for the safe spot, spare batteries in Russian.",
+          "resolution": "All four texts were corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "4c45e4db27bfd529",
+      "findings": [
+        {
+          "text": "leaving-home note, critical: a fire needs a safe route away from smoke and no lift.",
+          "resolution": "Added to the note, with the action for a blocked exit."
+        },
+        {
+          "text": "leaving-home note, critical: a gas leak needs more than the ban on the phone.",
+          "resolution": "The note names flames, switches, valves, vehicles and the lift. The linked guide has the call to the gas company."
+        },
+        {
+          "text": "home-safety note, critical: suspected poisoning needs fresh air away from exhaust, a call and no return.",
+          "resolution": "All three are in the note."
+        },
+        {
+          "text": "family-communication note, critical: a call at once can delay an evacuation.",
+          "resolution": "The note says to get to safety first if an evacuation is necessary."
+        },
+        {
+          "text": "leaving-home, major: the official route must be used at once and is not a condition for leaving.",
+          "resolution": "The note says to leave now by the official route. The item tells that the user follows it."
+        },
+        {
+          "text": "leaving-home belongings, major: contaminated things must stay.",
+          "resolution": "Added to the title of the group."
+        },
+        {
+          "text": "leaving-home everyone, major: urgency and place are missing, and the languages differ.",
+          "resolution": "Both texts were corrected."
+        },
+        {
+          "text": "emergency-bag medicines, major: refrigerated medicines are not in the bag in advance.",
+          "resolution": "The text says that the medicines and the cooler are ready. The item 'last-things' names those medicines."
+        },
+        {
+          "text": "emergency-bag dates and baby, major: replacement before the date and the amount of formula are missing.",
+          "resolution": "Added to the item 'dates'."
+        },
+        {
+          "text": "emergency-bag place, major: practice with the bag is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "home-safety smoke alarms, major: the link between alarms and the monthly test are missing.",
+          "resolution": "'Linked' was added. The interval stays in the guide, because a mark is for one check."
+        },
+        {
+          "text": "home-safety carbon monoxide alarms, major: the battery supply is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "family-communication offline message, major: the emergency phone must stay connected.",
+          "resolution": "Added to the note and to the item."
+        },
+        {
+          "text": "family-communication places, major: an accessible backup and waiting children are missing.",
+          "resolution": "Added. The side of the street stays in the linked guide."
+        },
+        {
+          "text": "family-communication paper, minor: only numbers belong in the phone, and the copy in the school bag is missing.",
+          "resolution": "Corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "e8543a6805c8a198",
+      "findings": [
+        {
+          "text": "leaving-home note, major: a guide to open delays a person with a blocked exit.",
+          "resolution": "The note tells to try another safe exit and then to call at once."
+        },
+        {
+          "text": "family-communication note, major: 'safety first' for each emergency can delay a call, and the Russian text tells the user to go out.",
+          "resolution": "'Safety first' applies only to an evacuation."
+        },
+        {
+          "text": "emergency-bag baby, ru, major: the text can be read as powder that needs no water.",
+          "resolution": "The text says ready-made single servings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "e8543a6805c8a198",
+      "findings": [
+        {
+          "text": "leaving-home note, critical: a guide to open delays a person with a blocked exit.",
+          "resolution": "The note has the action and the address, floor and room."
+        },
+        {
+          "text": "home-safety note, critical: no action if a fire blocks each exit.",
+          "resolution": "Added from the guide 'home-fire-plan'."
+        },
+        {
+          "text": "family-communication note, major: a call only from safety can delay help.",
+          "resolution": "The note says to call at once, and to get to safety first only if an evacuation is necessary."
+        }
+      ]
+    }
+  ]
+}

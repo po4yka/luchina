@@ -263,7 +263,7 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(app.buttons["now.unlock"]))
         XCTAssertTrue(app.reach(any("now.guide.leave-now")))
         capture("Evacuation-locked")
-        for id in ["now.gathering", "now.route", "now.documents", "now.things", "now.member"] { XCTAssertFalse(any(id).exists, id) }
+        for id in ["now.gathering", "now.route", "now.documents", "now.member"] { XCTAssertFalse(any(id).exists, id) }
         tap(app.buttons["now.simple"])
         XCTAssertTrue(any("simple.call").appears())
         capture("Simple")

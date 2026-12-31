@@ -243,6 +243,7 @@ private struct MainTabs: View {
                 // A start before the first unlock of the iPhone cannot read the packages.
                 PackageStore.shared.refresh()
                 MedicalCardStore.shared.load()
+                ChecklistStore.shared.load()
                 if let place = interrupted {
                     interrupted = nil
                     // The guide was open before. A sheet that moves in loses the first touch.
