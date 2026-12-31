@@ -307,6 +307,7 @@ The calculations of the other tools are in Rust, one module for each tool. Each 
 | [Water in a container](../Luchina/Features/Tools/ContainerView.swift) | [container](../Core/src/container.rs) | Uses sizes from 1 cm to 1000 cm and the height of the water. See [Water in a container](#water-in-a-container). |
 | [Distance to a storm](../Luchina/Features/Tools/StormView.swift) | [storm](../Core/src/storm.rs) | Uses 343 m/s for a delay of up to 120 seconds. |
 | [Fridge without power](../Luchina/Features/Tools/FridgeView.swift) | [fridge](../Core/src/fridge.rs) | Uses 4 hours for a fridge, 48 hours for a full freezer and 24 hours for a half full freezer, with closed doors. An open door, an unknown answer or a doubtful start time gives no time left. |
+| [Collected water](../Luchina/Features/Tools/WaterCollectionView.swift) | [collection](../Core/src/collection.rs) | Gives a range for a roof, a rectangular container, an upright cylinder or a bath, and whole days for a number of people. See [Collected water](#collected-water). |
 | [Sun, Moon and stars](../Luchina/Features/Tools/SkyView.swift) | [sky](../Core/src/sky.rs) | Uses Astronomy Engine and 68 stars. Each function accepts the years 1900 to 2099. |
 | [Unit converter](../Luchina/Features/Tools/UnitsView.swift) | [units](../Core/src/units.rs) | Uses the exact definitions. The factors in Foundation are rounded and change the sixth digit of some results. |
 
@@ -330,6 +331,18 @@ The CPR rhythm also turns off Auto-Lock. A lock at the start could close the car
 
 The audio session can block its thread for many seconds. Therefore the rhythm, the whistle and Morse code do all audio work on `SoundActor`, one background queue that keeps the order of starts and stops. The visible beat starts at once. If the sound does not start in one second, the card says that there is no sound. A stop cancels a start that is not complete, so no sound follows.
 
+### Collected water
+
+[WaterCollectionView](../Luchina/Features/Tools/WaterCollectionView.swift) opens from Tools and from one step of each guide in `guideSteps`. It needs no open plan and no network. The user enters the number of people and the daily rate. The tool does not read these values from the plan, because a tool must not read the private plan. The result does not change the supplies or the readiness estimate.
+
+- **Rain** — The maximum is 1 litre for 1 mm of rain on 1 m² of horizontal area. The range is 75% to 90% of the maximum. This is the [typical system efficiency](https://www.energy.gov/cmei/femp/rainwater-harvesting-systems-technology-review) of the U.S. Department of Energy. It includes the first flush. The screen tells the user that a light shower or a simple barrel can give less.
+- **Container** — The range assumes an error of 1 cm in each inside dimension. This is an assumption and not a sourced value.
+- **Bath** — The low value uses an ellipse and the high value uses a rectangle. The screen calls the result an approximation.
+- **Days** — The core divides the volume by the total daily use and rounds down. The screen shows a value below one day as less than 1.
+
+An empty field gives no result. Zero rainfall or zero depth gives a known zero. A change of units clears the sizes and the daily rate, because the same digits then have a different meaning. The measurement system of the format region selects US or metric units at the start.
+
+The guides tell the user not to drink water from a rain barrel. Therefore the first warning has no exception. The US CDC lists rainwater as a possible emergency source after treatment. The screen shows this difference near the end, with its conditions. It gives no treatment quantity and opens the guide “Make water safer”.
 ### Water in a container
 
 [ContainerView](../Luchina/Features/Tools/ContainerView.swift) opens from Now → Tools with a locked plan, and from the water part of Supplies. The user selects a box, an upright cylinder, a cylinder on its side, or a round container with different diameters at its ends. The shapes on the side and with two diameters are separate, because the level of the water in them is not proportional to the volume. The user must select the water level. The app does not assume a full container.
