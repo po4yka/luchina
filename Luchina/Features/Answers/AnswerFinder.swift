@@ -94,6 +94,8 @@ final class AnswerFinder {
     private nonisolated static let linkedGuide: Float = 0.35
     /// The nearest phrase must be so similar that its guide can be an answer. Lower values gave more false answers in the test sets.
     private nonisolated static let similar: Float = 0.45
+    /// A guide with a lower value is not near the question. Its steps have some of the words only.
+    private nonisolated static let nearStep: Float = 0.3
     private nonisolated static let pageLimit = 6
     /// Each open book needs memory.
     private nonisolated static let bookLimit = 3
@@ -114,7 +116,7 @@ final class AnswerFinder {
         let number = number
         (result, isSearching) = (nil, !question.isEmpty)
         guard !question.isEmpty else { return }
-        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, GuideSearch.Near?) in
+        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, GuideSearch.Near?, [String]?) in
             let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
             let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             // A pet name alone does not indicate an emergency. A question about camp rules
@@ -132,10 +134,17 @@ final class AnswerFinder {
             let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0 : nil }
             // A place and a means of transport can match several steps without indicating coercion.
             // Keep emergency routing independent of this filter for ordinary answers.
+            // The steps of all guides have almost each word, so only the guides near the question can give a passage. The index has no guide that only a package has.
+            let ranked = search.best(question)
+            let nearIDs = ranked.map { Set($0.filter { $0.score >= Self.nearStep }.map(\.guide.id)) }
+            // An urgent guide is not an answer to an ordinary question: "How much is a ferry ticket?" is not about an accident. It is in `danger`.
+            // If the nearest guide is not an answer, a guide after it is about a part of the question only.
+            // Two guides leave the third place for a book.
+            let answers = ranked.map { isUrgent || $0.first?.isAnswer != true ? [] : $0.filter { $0.isAnswer && $0.guide.urgency != .immediate }.prefix(2).map(\.guide.id) }
             let guides = Guide.catalog(app, library: library).filter {
-                relevant($0) && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id))
+                relevant($0) && (nearIDs?.contains($0.id) != false || !GuideSearch.bundled.contains($0.id)) && (isUrgent || !CoercionTopics.ids.contains($0.id) || certain.contains($0.id) || answers?.contains($0.id) == true)
             }
-            return (result, Self.steps(guides, app), certain, best)
+            return (result, Self.steps(guides, app), certain, best, answers)
         }.value
         guard number == self.number else { return }
         var next = found.0
@@ -160,13 +169,13 @@ final class AnswerFinder {
         let all = found.1 + fromBooks
         next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
         guard number == self.number else { return }
-        if let first = next.passages.first, case let .step(guide, _) = first.target {
+        if found.4 == nil, let first = next.passages.first, case let .step(guide, _) = first.target {
             // If the user sees a different step, the nearest example must also confirm the guide.
             next.hasGuide = first == first.safeEntry ? found.2.contains(guide.id) : found.3?.guide.id == guide.id
         }
         // A passage about the same words can rank above a complete guide query.
         // Keep explicit destinations first without changing emergency or evidence checks.
-        if let match = found.3, !next.isEnough || (match.isExact && !next.isUrgent) {
+        if found.4 == nil, let match = found.3, !next.isEnough || (match.isExact && !next.isUrgent) {
             let best = match.guide.id
             let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == best } else { false } }
             if let step = Self.rank(question, steps).first ?? steps.first {
@@ -174,8 +183,20 @@ final class AnswerFinder {
                 next.hasGuide = true
             }
         }
+        let steps = (found.4 ?? []).compactMap { id in
+            let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == id } else { false } }
+            return Self.rank(question, steps).first ?? steps.first
+        }
+        if let answers = found.4 {
+            // The words of a step alone do not make its guide an answer.
+            for index in next.passages.indices {
+                if case let .step(guide, _) = next.passages[index].target, !answers.contains(guide.id), GuideSearch.bundled.contains(guide.id) { next.passages[index].isEnough = false }
+            }
+            next.passages = steps + next.passages
+            next.hasGuide = !steps.isEmpty
+        }
         var seen = Set<String>()
-        next.passages = next.passages.map(\.safeEntry).filter { seen.insert($0.id).inserted }
+        next.passages = Array(next.passages.map(\.safeEntry).filter { seen.insert($0.id).inserted }.prefix(Self.limit))
         (result, isSearching) = (next, false)
     }
 
