@@ -1,0 +1,179 @@
+{
+  "content": "5bcf5ea34341212a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fe53f0a0112701ca",
+      "findings": [
+        {
+          "text": "Steps 2–7. Earlier checks could expose the user or miss physical tags, account access and video coordinates.",
+          "resolution": "Safety Net and Apple support private records before changes, checking both account and physical access, the iOS availability limit and checking location details for photos and videos."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c511f64dc1a51be2",
+      "findings": [
+        {
+          "text": "Step 6 — High. Removing unfamiliar devices without changing a compromised account password can allow renewed access to location data. When safe, change compromised passwords from a safer device and avoid signing back in on monitored devices.",
+          "resolution": "FTC and Safety Net recommend safe credential changes. Added password and session steps before removing access."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d043f03fb304f28f",
+      "findings": [
+        {
+          "text": "Step 7 — High — Checking SMS forwarding alone misses unauthorized email forwarding rules that can expose password-reset links and allow account takeover. When safe, check email forwarding rules and remove unauthorized ones.",
+          "resolution": "FTC guidance covers unauthorized mail rules as well as SMS. Added removal of both."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f23d6ad0c1f4455",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9f23d6ad0c1f4455",
+      "findings": [
+        {
+          "text": "Step 8 | medium | Tells the reader to consider physical trackers in the car or belongings but gives no warning about removing or disabling one. Step 3 names only spyware searches, blocking and access changes. The cited nnedvplan passage says to make a safety plan and document evidence before removing a tracker, because removal can escalate danger and lose evidence. | Correction (EN and RU): add 'If you find a tracker, do not remove or disable it until you have a safety plan and, if safe, have recorded it. Ask police how to preserve it.'",
+          "resolution": "Step 8 now includes the NNEDV and eSafety precautions before removing or disabling a tracker."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb7a15bf6161146c",
+      "findings": [
+        {
+          "text": "Step 9 — High. Checking photo and video metadata alone does not prevent disclosure of a private location. Exclude location metadata before sharing and verify that Photos shows Location Not Included. Withhold images that reveal the location visually.",
+          "resolution": "Step 9 now gives the Photos control, requires a location check and withholds media with visible location clues."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "fb7a15bf6161146c",
+      "findings": [
+        {
+          "text": "Step 6 (RU), medium: 'From another trusted device' applies only to keeping a way to sign in, not to the password change, so new passwords may be entered on a monitored phone. «Независимый способ входа» also loses 'that only you control'. Correction: «Когда это безопасно, делайте всё с другого надёжного устройства. Сохраните способ входа, который контролируете только вы. Смените пароль…».",
+          "resolution": "All recovery actions now use a safer device in Russian. The reader must keep a way back in that only they control."
+        },
+        {
+          "text": "Step 8 (RU), low: 'Document it if safe' became «по возможности безопасно зафиксируйте находку», which reads as 'if possible, safely record/secure the find'. The safety condition is weakened, and «зафиксируйте» can be read as physically securing the tracker, which risks handling evidence. Correction: «если это безопасно, сфотографируйте находку на месте и запишите время».",
+          "resolution": "The Russian text now limits recording to a safe situation and asks for time and details without moving the tracker."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "17433904a03b5450",
+      "findings": [
+        {
+          "text": "Steps 6–7 | High | Signing out all sessions before documenting unfamiliar devices can destroy evidence of unauthorized access. If safe, record suspicious sessions and devices privately before changing passwords or signing out.",
+          "resolution": "Step 4 now records devices and sharing access before the password change or sign-out."
+        },
+        {
+          "text": "Step 8 (Russian) | Medium | The instruction does not clearly require documenting the tracker before removal and omits where it was found. If safe, record its location and photograph it in place before moving or disabling it.",
+          "resolution": "Step 8 now records the location and time and photographs the tracker in place before changes only if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "17433904a03b5450",
+      "findings": [
+        {
+          "text": "Step 8, RU (low): EN says to document the tracker before removing or disabling it. RU puts documentation in a separate sentence with no \"before removal\" timing, and lists only the time and features, not the place where it was found. The evidence passage advises photographing the device and leaving it in place. A Russian reader could move it first and lose evidence of its location. Correction: \"До снятия или отключения, только если безопасно, сфотографируйте находку на месте и запишите место, время и приметы.\"",
+          "resolution": "The location, time and photo in place now explicitly precede any movement or disabling and require a safe situation."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9beaf67af2840849",
+      "findings": [
+        {
+          "text": "Step 5 — High. Reviewing location sharing and changing passwords does not revoke existing sharing permissions. After safety planning and documentation, stop unwanted location sharing when safe and verify the changes.",
+          "resolution": "Step 5 now stops unwanted sharing when safe and checks the result."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9beaf67af2840849",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f7f7f391807f3be2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f7f7f391807f3be2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5bcf5ea34341212a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "5bcf5ea34341212a",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

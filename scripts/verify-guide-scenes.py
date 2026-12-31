@@ -182,6 +182,9 @@ def compare_with_commit(ref):
                                   cwd=root, text=True).strip()
     files = ["Guides", "Guides.xcstrings", "DiscreetGuides.xcstrings", "GuideWithdrawals.json",
              "StudySources.json", "GuideScenes.json", "GuideBrowser.xcstrings"]
+    # Older revisions do not have the digital warning catalog.
+    if subprocess.check_output(["git", "ls-tree", sha, "--", "DigitalSafety.xcstrings"], cwd=RESOURCES):
+        files.append("DigitalSafety.xcstrings")
     archive = subprocess.check_output(["git", "archive", sha, "--", *files], cwd=RESOURCES)
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["tar", "-x", "-C", tmp], input=archive, check=True)

@@ -1,0 +1,174 @@
+{
+  "content": "9975240c700b214b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c5e33d6d666ced0e",
+      "findings": [
+        {
+          "text": "Steps 3–5. Storing only a link after removal can lose evidence. Storage, credentials and location details can expose the reader.",
+          "resolution": "Use eSafety and Safety Net guidance for safer access and incident details before a report. Check photo location, exposed passwords and payments separately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "75a94474138094bc",
+      "findings": [
+        {
+          "text": "Step 5 — High: Notes and a link may be all that remain after removal. When safe, preserve a copy of the original post, threats and surrounding context before reporting, using a method that will not alert the poster.",
+          "resolution": "eSafety recommends saving context before removal. Preserve the original text and threats if safe without copying intimate media."
+        },
+        {
+          "text": "Step 6 — High: 'Secure affected accounts' leaves exposed passwords and existing attacker sessions unaddressed. From a safer device, change exposed and reused passwords, sign out all sessions, enable two-factor authentication and verify recovery details.",
+          "resolution": "FTC guidance covers reused passwords, active sessions and recovery access. Added the corresponding actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b5ef9493ca9e3ed4",
+      "findings": [
+        {
+          "text": "Steps 7–8 — High. Changing passwords and ending sessions before checking linked recovery contacts can alert an abuser and trigger retaliation. Check linked addresses and numbers and plan for notifications before changing access.",
+          "resolution": "Safety Net advises planning for retaliation. Review linked contacts and alert risk before changing access."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "157bf93c8af43c7a",
+      "findings": [
+        {
+          "text": "Steps 6–7 — High: The instruction to restrict profiles and secure accounts precedes the warning that access changes can alert an abuser and provoke retaliation. Move the safety planning and linked-contact checks before the first access change.",
+          "resolution": "Safety Net recommends planning before making changes. The alert and recovery check now precedes even profile restrictions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "59df2c200746d688",
+      "findings": [
+        {
+          "text": "Step 6 (Russian) — High: The translation asks users only to consider retaliation before requesting removal. This weakens the safety safeguard and may expose them to escalating violence. Instruct users to make a safety plan before requesting removal.",
+          "resolution": "The Russian removal step now requires a safety plan before the request, as in the preceding Safety Net precaution."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "aa5155bbbee36f16",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "aa5155bbbee36f16",
+      "findings": [
+        {
+          "text": "Step 9 (medium): Unknown devices and forwarding are removed with no instruction to record them first, so evidence of access can be lost. The card's own cloud source says to document the device list before making changes. Correction: before the removal sentence, add 'If safe, first privately record unknown devices and forwarding settings.' in both languages.",
+          "resolution": "The cloud guidance supports recording device and forwarding details privately before changing access if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ca06325f51b049d5",
+      "findings": [
+        {
+          "text": "Steps 8–9 | High | Signing out all sessions before documenting unknown devices can erase evidence of unauthorized access. Privately record suspicious device and session details first, if safe.",
+          "resolution": "If safe, step 8 now records unfamiliar devices, sessions and forwarding rules privately before sign-out."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ca06325f51b049d5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4483e665909e8e33",
+      "findings": [
+        {
+          "text": "Step 7 — High — Delaying the bank call until after evidence collection, reporting and privacy changes can allow fraudulent payments. Move the instruction to contact the bank immediately after reaching safety and obtaining a safer device.",
+          "resolution": "Step 2 now directs the reader to the bank immediately after the safety instructions."
+        },
+        {
+          "text": "Step 8 — High — Password replacement assumes continued account access. If locked out, start the provider’s official account recovery process from a safer device.",
+          "resolution": "Step 7 now provides official recovery from a safer device."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "4483e665909e8e33",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ce62ec2f8dcb516f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ce62ec2f8dcb516f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9975240c700b214b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9975240c700b214b",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

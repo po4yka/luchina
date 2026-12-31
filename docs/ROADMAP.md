@@ -383,14 +383,14 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the first aid, family, fire, outdoor, water safety, food and offline communication updates, the bundle contains **470 guides and 2,781 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,864 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire, outdoor, water safety, food and offline communication updates, the bundle contains **489 guides and 2,937 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,864 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
 | Current | 259 | 1,534 | 384 | 1,150 |
 | Compare again | 41 | 361 | 105 | 256 |
-| First design needed | 170 | 886 | 0 | 886 |
-| Total | 470 | 2,781 | 489 | 2,292 |
+| First design needed | 189 | 1,042 | 0 | 1,042 |
+| Total | 489 | 2,937 | 489 | 2,448 |
 
 Of the 1,150 current steps without a model, 935 use text first. The other **215 proposals** cover 27 decisions, 56 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 

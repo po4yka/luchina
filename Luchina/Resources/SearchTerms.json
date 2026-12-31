@@ -1223,6 +1223,7 @@
     "feu de camp",
     "un feu de camp",
     "faire un feu de camp",
+    "allumer un feu de camp",
     "comment faire un feu de camp",
     "sécurité feu de camp"
    ],
@@ -1262,6 +1263,10 @@
   },
   "fr": {
    "names": "éteindre un feu de camp",
+   "exact": [
+    "éteindre un feu de camp",
+    "éteindre le feu de camp"
+   ],
    "terms": "éteindre feu de camp braises cendres"
   },
   "it": {
@@ -4499,7 +4504,10 @@
   },
   "pl": {
    "names": "lokalizator AirTag nadajnik",
-   "terms": "lokalizator AirTag nadajnik GPS urządzenie śledzące ukryty torba samochód stalking"
+   "terms": "lokalizator AirTag nadajnik GPS urządzenie śledzące ukryty torba samochód stalking",
+   "exact": [
+    "lokalizator"
+   ]
   },
   "uk": {
    "names": "трекер AirTag маячок",
@@ -4514,7 +4522,8 @@
   "ru": {
    "exact": [
     "трекер"
-   ]
+   ],
+   "names": "эйртаг эйртег аиртаг трекер маячок AirPods"
   }
  },
  "home-fire": {
@@ -4894,7 +4903,7 @@
    "terms": "nagie zdjęcia intymne grozi publikacją pieniądze"
   },
   "ru": {
-   "names": "шантаж интимные фото шантажируют снимками фото интимными фотографиями нюдсы слить"
+   "names": "шантаж интимные фото шантажируют снимками интимными фотографиями нюдсы слить"
   },
   "uk": {
    "names": "шантаж",
@@ -6080,6 +6089,9 @@
   },
   "en": {
    "names": "readsmymessages readingmymessages"
+  },
+  "ru": {
+   "names": "прослушка шпионское сталкерское слежка"
   }
  },
  "phone-unavailable": {
@@ -8279,7 +8291,10 @@
  "under-attack": {
   "de": {
    "names": "Überfall angegriffen",
-   "terms": "greift an Angreifer Schlägerei Notwehr"
+   "terms": "greift an Angreifer Schlägerei Notwehr",
+   "exact": [
+    "ich werde geschlagen"
+   ]
   },
   "en": {
    "names": "attacked attacker assault kill"
@@ -12382,7 +12397,7 @@
    "names": "Entsperren erzwungen"
   },
   "en": {
-   "names": "forced unlock"
+   "names": "forced unlock coercion passcode"
   },
   "es": {
    "names": "desbloqueo forzado"
@@ -12394,13 +12409,13 @@
    "names": "sblocco forzato"
   },
   "ka": {
-   "names": "იძულებითი განბლოკვა"
+   "names": "იძულებითი განბლოკვა ტელეფონის განბლოკვას მაიძულებენ"
   },
   "pl": {
-   "names": "wymuszone odblokowanie"
+   "names": "wymuszone odblokowanie wymuszenie odblokowania"
   },
   "ru": {
-   "names": "вымогают пароль"
+   "names": "вымогают пароль заставляют разблокировать принуждение"
   },
   "uk": {
    "names": "змушують розблокувати"
@@ -16195,6 +16210,527 @@
     "судоми у воді"
    ],
    "terms": "судоми воді"
+  }
+ },
+ "account-access": {
+  "de": {
+   "names": "Konto gehackt"
+  },
+  "es": {
+   "names": "cuenta hackeada"
+  },
+  "fr": {
+   "names": "compte piraté"
+  },
+  "it": {
+   "names": "account violato"
+  },
+  "ka": {
+   "names": "ანგარიში გატეხეს"
+  },
+  "pl": {
+   "names": "włamanie na konto"
+  },
+  "uk": {
+   "names": "зламали акаунт"
+  }
+ },
+ "bank-fraud": {
+  "de": {
+   "names": "Bankbetrug"
+  },
+  "es": {
+   "names": "fraude bancario"
+  },
+  "fr": {
+   "names": "fraude bancaire"
+  },
+  "it": {
+   "names": "truffa bancaria"
+  },
+  "ka": {
+   "names": "საბანკო თაღლითობა"
+  },
+  "pl": {
+   "names": "oszustwo bankowe"
+  },
+  "uk": {
+   "names": "банківське шахрайство"
+  }
+ },
+ "car-tracking": {
+  "de": {
+   "names": "Autowirdgeortet",
+   "exact": [
+    "Auto wird geortet"
+   ]
+  },
+  "es": {
+   "names": "rastreodelcoche",
+   "exact": [
+    "rastreo del coche"
+   ],
+   "terms": "rastreo coche"
+  },
+  "fr": {
+   "names": "suividevoiture",
+   "exact": [
+    "suivi de voiture"
+   ],
+   "terms": "suivi voiture"
+  },
+  "it": {
+   "names": "tracciamentoauto",
+   "exact": [
+    "tracciamento auto"
+   ],
+   "terms": "tracciamento auto"
+  },
+  "ka": {
+   "names": "მანქანისთვალთვალი",
+   "exact": [
+    "მანქანის თვალთვალი"
+   ],
+   "terms": "მანქანის თვალთვალი"
+  },
+  "pl": {
+   "names": "śledzeniesamochodu",
+   "exact": [
+    "śledzenie samochodu"
+   ],
+   "terms": "śledzenie samochodu"
+  },
+  "uk": {
+   "names": "стеженнязаавто",
+   "exact": [
+    "стеження за авто"
+   ],
+   "terms": "стеження авто"
+  }
+ },
+ "child-blackmail": {
+  "de": {
+   "names": "Kind erpresst"
+  },
+  "es": {
+   "names": "chantaje a un menor"
+  },
+  "fr": {
+   "names": "chantage enfant"
+  },
+  "it": {
+   "names": "ricatto a un minore"
+  },
+  "ka": {
+   "names": "ბავშვის შანტაჟი"
+  },
+  "pl": {
+   "names": "szantaż dziecka"
+  },
+  "uk": {
+   "names": "шантаж дитини"
+  }
+ },
+ "digital-evidence": {
+  "de": {
+   "names": "digitale Beweise"
+  },
+  "es": {
+   "names": "pruebas digitales"
+  },
+  "fr": {
+   "names": "preuves numériques"
+  },
+  "it": {
+   "names": "prove digitali"
+  },
+  "ka": {
+   "names": "ციფრული მტკიცებულებები"
+  },
+  "pl": {
+   "names": "dowody cyfrowe"
+  },
+  "uk": {
+   "names": "цифрові докази"
+  }
+ },
+ "doxxing": {
+  "de": {
+   "names": "Adresseveröffentlicht",
+   "exact": [
+    "Adresse veröffentlicht"
+   ],
+   "terms": "Adresse veröffentlicht"
+  },
+  "es": {
+   "names": "direcciónpublicada",
+   "exact": [
+    "dirección publicada"
+   ],
+   "terms": "dirección publicada"
+  },
+  "fr": {
+   "names": "adressepubliée",
+   "exact": [
+    "adresse publiée"
+   ],
+   "terms": "adresse publiée"
+  },
+  "it": {
+   "names": "indirizzopubblicato",
+   "exact": [
+    "indirizzo pubblicato"
+   ],
+   "terms": "indirizzo pubblicato"
+  },
+  "ka": {
+   "names": "მისამართიგამოაქვეყნეს",
+   "exact": [
+    "მისამართი გამოაქვეყნეს"
+   ],
+   "terms": "მისამართი გამოაქვეყნეს"
+  },
+  "pl": {
+   "names": "ujawnionyadres",
+   "exact": [
+    "ujawniony adres"
+   ],
+   "terms": "ujawniony adres"
+  },
+  "uk": {
+   "names": "оприлюднилиадресу",
+   "exact": [
+    "оприлюднили адресу"
+   ],
+   "terms": "оприлюднили адресу"
+  }
+ },
+ "email-access": {
+  "de": {
+   "names": "E-Mail gehackt"
+  },
+  "es": {
+   "names": "correo hackeado"
+  },
+  "fr": {
+   "names": "messagerie piratée"
+  },
+  "it": {
+   "names": "posta elettronica violata"
+  },
+  "ka": {
+   "names": "ელფოსტა გატეხეს"
+  },
+  "pl": {
+   "names": "włamanie na pocztę"
+  },
+  "uk": {
+   "names": "зламали пошту"
+  }
+ },
+ "hidden-camera": {
+  "de": {
+   "names": "versteckte Kamera"
+  },
+  "es": {
+   "names": "cámara oculta"
+  },
+  "fr": {
+   "names": "caméra cachée"
+  },
+  "it": {
+   "names": "telecamera nascosta"
+  },
+  "ka": {
+   "names": "ფარული კამერა"
+  },
+  "pl": {
+   "names": "ukryta kamera"
+  },
+  "uk": {
+   "names": "прихована камера"
+  }
+ },
+ "impersonation": {
+  "de": {
+   "names": "falsches Profil"
+  },
+  "es": {
+   "names": "suplantación identidad"
+  },
+  "fr": {
+   "names": "usurpation identité"
+  },
+  "it": {
+   "names": "falso profilo"
+  },
+  "ka": {
+   "names": "ყალბი პროფილი"
+  },
+  "pl": {
+   "names": "fałszywy profil"
+  },
+  "uk": {
+   "names": "фальшивий профіль"
+  }
+ },
+ "intimate-images-shared": {
+  "de": {
+   "names": "intime Bilder veröffentlicht"
+  },
+  "es": {
+   "names": "fotos íntimas publicadas"
+  },
+  "fr": {
+   "names": "photos intimes diffusées"
+  },
+  "it": {
+   "names": "foto intime diffuse"
+  },
+  "ka": {
+   "names": "ინტიმური ფოტოები გაავრცელეს"
+  },
+  "pl": {
+   "names": "opublikowane intymne zdjęcia"
+  },
+  "uk": {
+   "names": "поширили інтимні фото"
+  }
+ },
+ "known-passcode": {
+  "de": {
+   "names": "Gerätecode bekannt"
+  },
+  "es": {
+   "names": "saben mi código"
+  },
+  "fr": {
+   "names": "code de déverrouillage connu"
+  },
+  "it": {
+   "names": "codice di sblocco noto"
+  },
+  "ka": {
+   "names": "ტელეფონის კოდი იცის"
+  },
+  "pl": {
+   "names": "zna mój kod telefonu"
+  },
+  "uk": {
+   "names": "знає код телефона"
+  }
+ },
+ "leaving-safely-online": {
+  "de": {
+   "names": "Trennung digitale Sicherheit"
+  },
+  "es": {
+   "names": "seguridad digital al separarse"
+  },
+  "fr": {
+   "names": "sécurité numérique séparation"
+  },
+  "it": {
+   "names": "sicurezza digitale separazione"
+  },
+  "ka": {
+   "names": "ციფრული უსაფრთხოება დაშორებისას"
+  },
+  "pl": {
+   "names": "bezpieczne rozstanie"
+  },
+  "uk": {
+   "names": "цифрова безпека при розриві"
+  }
+ },
+ "location-sharing": {
+  "de": {
+   "names": "Standortfreigabe"
+  },
+  "es": {
+   "names": "compartirubicación",
+   "exact": [
+    "compartir ubicación"
+   ],
+   "terms": "compartir ubicación"
+  },
+  "fr": {
+   "names": "partagedeposition",
+   "exact": [
+    "partage de position"
+   ],
+   "terms": "partage position"
+  },
+  "it": {
+   "names": "condivisioneposizione",
+   "exact": [
+    "condivisione posizione"
+   ],
+   "terms": "condivisione posizione"
+  },
+  "ka": {
+   "names": "მდებარეობისგაზიარება",
+   "exact": [
+    "მდებარეობის გაზიარება"
+   ],
+   "terms": "მდებარეობის გაზიარება"
+  },
+  "pl": {
+   "names": "udostępnianielokalizacji",
+   "exact": [
+    "udostępnianie lokalizacji"
+   ],
+   "terms": "udostępnianie lokalizacji"
+  },
+  "uk": {
+   "names": "спільнийдоступдогеопозиції",
+   "exact": [
+    "спільний доступ до геопозиції"
+   ],
+   "terms": "спільний доступ геопозиції"
+  }
+ },
+ "lost-phone": {
+  "de": {
+   "names": "Handy gestohlen"
+  },
+  "es": {
+   "names": "teléfono robado"
+  },
+  "fr": {
+   "names": "téléphone volé"
+  },
+  "it": {
+   "names": "telefono rubato"
+  },
+  "ka": {
+   "names": "ტელეფონი მომპარეს"
+  },
+  "pl": {
+   "names": "skradziony telefon"
+  },
+  "uk": {
+   "names": "вкрали телефон"
+  }
+ },
+ "messenger-access": {
+  "de": {
+   "names": "Messenger gehackt"
+  },
+  "es": {
+   "names": "mensajería hackeada"
+  },
+  "fr": {
+   "names": "messagerie instantanée piratée"
+  },
+  "it": {
+   "names": "chat violate",
+   "exact": [
+    "chat violate",
+    "chat violata",
+    "mi hanno hackerato la chat"
+   ]
+  },
+  "ka": {
+   "names": "მესენჯერი გატეხეს"
+  },
+  "pl": {
+   "names": "przejęty komunikator"
+  },
+  "uk": {
+   "names": "зламали месенджер"
+  }
+ },
+ "phone-preparation": {
+  "de": {
+   "names": "Handy Notfallvorsorge"
+  },
+  "es": {
+   "names": "preparar móvil emergencia"
+  },
+  "fr": {
+   "names": "téléphone préparation urgence"
+  },
+  "it": {
+   "names": "preparare telefono emergenza"
+  },
+  "ka": {
+   "names": "ტელეფონის მომზადება"
+  },
+  "pl": {
+   "names": "telefon na wypadek awarii"
+  },
+  "uk": {
+   "names": "підготувати телефон"
+  }
+ },
+ "sim-takeover": {
+  "de": {
+   "names": "SIM Tausch"
+  },
+  "es": {
+   "names": "duplicado de SIM"
+  },
+  "fr": {
+   "names": "échange de carte SIM"
+  },
+  "it": {
+   "names": "scambio SIM"
+  },
+  "ka": {
+   "names": "სიმ ბარათის შეცვლა"
+  },
+  "pl": {
+   "names": "duplikat karty SIM"
+  },
+  "uk": {
+   "names": "заміна SIM картки"
+  }
+ },
+ "smart-home-access": {
+  "de": {
+   "names": "Smart Home fremder Zugriff"
+  },
+  "es": {
+   "names": "casa inteligente acceso"
+  },
+  "fr": {
+   "names": "maison connectée intrusion"
+  },
+  "it": {
+   "names": "domotica accesso"
+  },
+  "ka": {
+   "names": "ჭკვიანი სახლის მართვა"
+  },
+  "pl": {
+   "names": "inteligentny dom dostęp"
+  },
+  "uk": {
+   "names": "розумний дім контроль"
+  }
+ },
+ "suspicious-link": {
+  "de": {
+   "names": "Phishing Link"
+  },
+  "es": {
+   "names": "enlace sospechoso"
+  },
+  "fr": {
+   "names": "lien frauduleux"
+  },
+  "it": {
+   "names": "link sospetto"
+  },
+  "ka": {
+   "names": "საეჭვო ბმული"
+  },
+  "pl": {
+   "names": "podejrzany link"
+  },
+  "uk": {
+   "names": "підозріле посилання"
   }
  },
  "offline-communication": {

@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "id": "lost-phone",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "digitalSection": "accounts",
+  "symbol": "iphone",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "lost": {
+      "title": "If your iPhone or iPad was stolen",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/120837",
+      "region": "001",
+      "published": "2026-06-24",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fraud": {
+      "title": "What To Do if You Were Scammed",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "region": "US",
+      "published": "2026-06-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "appleid": {
+      "title": "If you think your Apple Account has been compromised",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102560",
+      "region": "001",
+      "published": "2025-12-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Lost or stolen phone",
+    "ru": "Украли или потеряли телефон"
+  },
+  "scope": {
+    "en": "Your phone is missing. The Find My steps apply to iPhone.",
+    "ru": "Вы не можете найти телефон. Инструкции для «Локатора» относятся к iPhone."
+  },
+  "terms": {
+    "en": "lost missing stolen phone iPhone theft find my lost mode",
+    "ru": "потерял айфон украли телефон потеряла смартфон пропажа кража локатор режим пропажи"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get to safety. In immediate danger call emergency services from any phone. Never pursue a thief or retrieve a stolen phone yourself. If a missing phone appears somewhere unfamiliar, do not go there. Ask police for help.",
+        "ru": "Перейдите в безопасное место. При непосредственной угрозе вызовите экстренную помощь с любого телефона. Не преследуйте вора и не пытайтесь сами вернуть украденный телефон. Если пропавший телефон обнаружился в незнакомом месте, не идите туда. Попросите помощи у полиции."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Mark as Lost, report the theft and remotely erase"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Open iCloud.com/find directly on another device. No verification code is needed. Mark the iPhone as lost now, even if the map is blank. For theft, leave no contact details. If Find My was off, change the Apple Account password immediately. An offline phone must reconnect for the command to take effect.",
+        "ru": "С другого устройства откройте напрямую iCloud.com/find. Код подтверждения не нужен. Сразу отметьте iPhone как пропавший, даже если карта пуста. При краже не оставляйте контакты. Если «Локатор» был выключен, немедленно смените пароль Аккаунта Apple. Без сети команда сработает после подключения."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Mark as Lost, report the theft and remotely erase"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call your carrier now to suspend the line. If payment details are at risk, call your bank on its official number. Report theft to police. Borrow a phone if needed. Do not wait for internet.",
+        "ru": "Сразу попросите оператора заблокировать линию. При риске для платёжных данных позвоните в банк по официальному номеру. Заявите о краже в полицию. При необходимости попросите телефон. Не ждите интернета."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Mark as Lost, report the theft and remotely erase"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From a safe device, correct any unauthorized changes to Apple Account email addresses, trusted numbers and recovery methods. Immediately change the password for any unauthorized change or suspected leak. Remove unknown devices. Keep the stolen phone in Find My. If Find My was off, it cannot lock or erase the phone.",
+        "ru": "С безопасного устройства исправьте чужие изменения адресов почты, доверенных номеров и способов восстановления Аккаунта Apple. При любом чужом изменении или подозрении на утечку сразу смените пароль. Удалите чужие устройства. Украденный телефон оставьте в «Локаторе». Если до кражи «Локатор» не был включён, через него нельзя заблокировать телефон или стереть данные."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Mark as Lost, report the theft and remotely erase"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Apple will not contact you to say your phone was found. Never share a passcode, password or verification code.",
+        "ru": "Apple не будет связываться с вами по поводу находки телефона. Никому не сообщайте код‑пароль, пароль или код подтверждения."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Mark as Lost, report the theft and remotely erase"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe recovery fails, you can erase the phone in Find My. Once complete, this cannot be undone. Keep the phone in Find My for Activation Lock. For a theft claim keep it in your Apple Account until approval too.",
+        "ru": "Если безопасно вернуть телефон не удалось, его можно стереть через «Локатор». Завершённое стирание необратимо. Оставьте телефон в «Локаторе» для блокировки активации. До одобрения страховой заявки по краже оставьте его и в Аккаунте Apple."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Mark as Lost, report the theft and remotely erase"
+        }
+      ]
+    }
+  ]
+}

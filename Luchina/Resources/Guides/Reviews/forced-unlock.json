@@ -178,8 +178,453 @@
       "date": "2026-12-30",
       "content": "b6d87e40fe3d054a",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "942d348f036ec22b",
+      "findings": [
+        {
+          "text": "Steps 1–6. The original urgency understated active force. Changes before a safety plan and records can increase danger.",
+          "resolution": "The Toronto Police victim instructions advise against resistance. Mark immediate danger. Move safety and evidence ahead of access changes. Use Apple and FTC guidance for the code, account and sessions after reaching safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e7f9b2b4cb5c9092",
+      "findings": [
+        {
+          "text": "Step 7 — High: The instructions assume the user can still sign in and change the password. If the attacker changed it or blocked access, start official account recovery from a safer device when safe.",
+          "resolution": "FTC and Apple recovery guidance covers people locked out of an account. Added official recovery from another device."
+        },
+        {
+          "text": "Step 8 — High: Checking SMS forwarding alone misses email forwarding rules that can expose password resets. When safe, check email forwarding and remove unauthorized rules.",
+          "resolution": "FTC recovery guidance covers unauthorized mail forwarding. Check and remove it when safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c32fe9fb36c9226b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c32fe9fb36c9226b",
+      "findings": [
+        {
+          "text": "Step 6 (EN), medium: 'Set a private iPhone passcode' does not clearly say to replace the exposed passcode, while the Russian says to change it ('смените код‑пароль'). A user who already has a passcode may leave the known one active. Correction: 'When safe, change your iPhone passcode to a new one that only you know.'",
+          "resolution": "Step 6 now explicitly replaces the old code in both languages before the Apple instructions for expiring it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0f02666b33ca3507",
+      "findings": [
+        {
+          "text": "Steps 5–9 | High | The guide checks connected devices but does not instruct users to preserve suspicious access records before signing out sessions or removing devices. Document those records privately before changes, if safe.",
+          "resolution": "If safe, step 8 now records unfamiliar devices, sessions and forwarding rules privately before sign-out."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0f02666b33ca3507",
+      "findings": [
+        {
+          "text": "Step 9, medium: EN and RU tell the user to remove unknown devices and mail/SMS forwarding without first recording them. This can destroy evidence of who had access. The cloud passage describes capturing the device list before making changes, and the nnedvplan passage says to document evidence before cutting off access. Correction: before the removal sentence add 'If safe, first privately record unknown devices and forwarding rules.' / 'Если безопасно, сначала запишите чужие устройства и правила пересылки в недоступном другим месте.' Cite the cloud source.",
+          "resolution": "If safe, step 8 now records unfamiliar devices, sessions and forwarding rules privately before sign-out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbf2d493d53b984a",
+      "findings": [
+        {
+          "text": "Step 5 — High — Checking location sharing without stopping unauthorized sharing can leave the attacker able to track the victim. After safety planning and documentation, stop unwanted location sharing when safe.",
+          "resolution": "Step 5 now stops unwanted sharing after safety planning and documentation, only when safe."
+        },
+        {
+          "text": "Step 8 — High — Changing only an exposed password misses accounts compromised through the unlocked phone without password disclosure. Change the passwords of compromised accounts and replace any reused passwords.",
+          "resolution": "Step 8 now covers compromised accounts even if their passwords were not disclosed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "cbf2d493d53b984a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "85eec2a2d70f4d17",
+      "findings": [
+        {
+          "text": "Steps 4–5 — High — Evidence collection precedes the urgent bank call, which can delay action against unauthorized payments. Once physically safe, contact the bank immediately if money is at risk, before documenting the incident.",
+          "resolution": "Step 2 now puts the immediate bank call before recording evidence and after physical safety."
+        },
+        {
+          "text": "Step 6 — High — Reviewing biometrics alone does not revoke access through an unauthorized face or fingerprint. When safe, reset Face ID and enroll only your own face, or remove untrusted fingerprints.",
+          "resolution": "Step 6 adds Face ID reset and Touch ID fingerprint removal when safe, with the Apple instructions for both."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "85eec2a2d70f4d17",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2d36200fcf492384",
+      "findings": [
+        {
+          "text": "Step 9 — High. Removing only unknown devices can leave a recognized device controlled by the threatening person trusted. When safe, remove all devices they control after preserving evidence and securing recovery access.",
+          "resolution": "The device review now removes familiar devices controlled by an untrusted person as well as unknown ones, after documentation and recovery checks."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "2d36200fcf492384",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "11cd9d4a0c85617c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "11cd9d4a0c85617c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5e8d5bd48dc433d4",
+      "findings": [
+        {
+          "text": "Step 3 — High. Reporting theft before remote locking can delay protection. When safe, activate Lost Mode immediately. If Find My was disabled, change the Apple Account password immediately.",
+          "resolution": "Step 4 now gives immediate Lost Mode or a password change if Find My was off, before the police report."
+        },
+        {
+          "text": "Step 3 — High. Remote locking may reveal the stolen phone’s location, but the card omits the warning against personal recovery. Do not attempt to retrieve it yourself. Contact police.",
+          "resolution": "Step 4 directs the reader to police and rules out personal recovery."
+        },
+        {
+          "text": "Steps 3 and 9 — High. Removing a stolen iPhone from Find My disables Activation Lock. Explicitly distinguish account removal from Find My removal and instruct users to retain the device in Find My.",
+          "resolution": "The account list and Find My are separate in the last step. The phone stays in Find My, even after erasure."
+        },
+        {
+          "text": "Step 8 — High. Limiting password changes to compromised accounts can leave sensitive accounts exposed after theft. Change passwords for sensitive accounts on the stolen phone, prioritizing email, banking and social media.",
+          "resolution": "The account step now covers sensitive apps on the stolen phone, including email, banking and social media."
+        },
+        {
+          "text": "Step 8 — Medium. The Russian instruction to record only other people's devices and sessions excludes unfamiliar ones whose ownership is uncertain. Specify all unrecognized devices, sessions and forwarding rules before revoking access.",
+          "resolution": "The Russian step now specifies all unfamiliar devices, sessions and forwarding rules."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5e8d5bd48dc433d4",
+      "findings": [
+        {
+          "text": "Step 9 (medium, EN and RU): The step says to remove any device controlled by someone you do not trust, and step 3 covers stolen phones, so a reader may remove a stolen iPhone from Find My. The supplied Apple passage ('lost') warns against this, even after a remote erase, because it removes Activation Lock and makes the phone easier to erase and resell. The passage allows removing the phone from the account device list without removing it from Find My. Correction: add EN 'Do not remove a stolen iPhone from Find My. This turns off Activation Lock.' and RU «Не удаляйте украденный iPhone из «Локатора»: это отключит блокировку активации.» Also cite 'lost' as support for this step.",
+          "resolution": "The last step distinguishes the account list from Find My. Keep the phone in Find My to preserve Activation Lock. It now cites the Apple theft guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3143cf3671445718",
+      "findings": [
+        {
+          "text": "Step 2 — High: For a coerced transfer, calling the bank alone omits the time-sensitive recovery request. Immediately report the payment to the relevant bank or payment provider and request reversal or refund.",
+          "resolution": "Step 2 now calls for an immediate report and a request to reverse or refund the payment through an official channel."
+        },
+        {
+          "text": "Step 4 — High: Lost Mode normally uses the device passcode, which the attacker may know. Warn that without Stolen Device Protection the attacker may regain access. Secure exposed accounts immediately when safe.",
+          "resolution": "Step 4 warns that the known code can still give access and calls for immediate protection of exposed accounts when safe."
+        },
+        {
+          "text": "Step 4 — Medium: The instructions omit Apple's warning against entering contact details in Lost Mode for a stolen device. Leave contact details blank to reduce phishing risk.",
+          "resolution": "Step 4 now says to leave contact details blank."
+        },
+        {
+          "text": "Steps 4 and 7 — High: The scope covers any phone, but remote locking and passcode replacement instructions cover only iPhones. Include Android Remote Lock if previously enabled and replacement of the exposed Android screen lock when safe.",
+          "resolution": "The remote lock step covers Android when previously enabled. The new screen code applies to both platforms."
+        },
+        {
+          "text": "Steps 9–10 — High: Unauthorized email forwarding remains active while other account passwords are changed, potentially exposing reset links. Secure email and remove unauthorized forwarding before recovering other accounts.",
+          "resolution": "The recovery step prioritizes securing email and removing forwarding before other account resets."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "3143cf3671445718",
+      "findings": [
+        {
+          "text": "Step 1, medium: The card is about being forced to unlock the phone, but the step only says to hand it over. It never says what to do about the unlock or passcode demand. The Russian is narrower still, because it applies only if the person demands the phone itself. A victim may give up the phone but refuse to unlock it, and the Toronto Police passage warns that resistance in any form may escalate violence. Correction EN: 'If threatened, unlock or hand over the phone rather than risk injury.' Correction RU: 'Если вам угрожают, разблокируйте или отдайте телефон, чтобы избежать травм.'",
+          "resolution": "Step 1 explicitly covers demands for the device, unlocking or the code. Avoid resistance that could cause injury."
+        },
+        {
+          "text": "Step 4, low: The step tells the user to mark a stolen iPhone as lost but omits Apple's warning about that action: do not enter contact information, because the thief may use it for social engineering. Step 2 warns only against giving codes to callers. Correction EN: 'Do not add a phone number or message when marking a stolen iPhone as lost.' Correction RU: 'Не указывайте номер телефона или сообщение, когда включаете режим пропажи украденного iPhone.'",
+          "resolution": "Step 4 now keeps contact information out of Lost Mode."
+        },
+        {
+          "text": "Step 9, low: 'Change passwords for sensitive accounts on a stolen phone' and 'Смените пароли важных аккаунтов на украденном телефоне' can be read as changing the passwords on the stolen phone itself. Correction EN: 'From the safer device, change passwords for sensitive accounts that were on the stolen phone.' Correction RU: 'С надёжного устройства смените пароли важных аккаунтов, которые были на украденном телефоне.'",
+          "resolution": "Both versions name the safer device as the place to change passwords."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "beac862363b0e401",
+      "findings": [
+        {
+          "text": "Step 2 — High: Reporting a forced payment alone can leave linked accounts exposed to further withdrawals. When safe, immediately contact all affected financial providers and ask them to freeze or block compromised accounts.",
+          "resolution": "Step 2 now includes all affected providers and a request to block exposed accounts."
+        },
+        {
+          "text": "Step 4 — High: The theft instructions omit Apple's warning about fraudulent recovery messages. State that Apple will never contact you to say it found your device. Never disclose passcodes, passwords or verification codes through such messages.",
+          "resolution": "Step 4 warns against false recovery contacts and sharing codes in messages."
+        },
+        {
+          "text": "Step 5 — Medium: Recording events alone may leave original evidence vulnerable to loss. When safe, preserve original threatening messages and emails somewhere the person cannot access.",
+          "resolution": "Step 5 covers original messages and emails with safe storage."
+        },
+        {
+          "text": "Steps 8–9 — High: Account recovery precedes securing email and removing unauthorized forwarding, which can expose password reset links. Recover and secure email first, then recover other accounts.",
+          "resolution": "Step 8 prioritizes email recovery and removal of forwarding before accessing other accounts."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "beac862363b0e401",
+      "findings": [
+        {
+          "text": "Step 6 (ru), medium: \"После оценки рисков и фиксации доступа\" does not clearly match \"After safety planning and documenting access\". \"Фиксации доступа\" can be read as securing or locking access, and \"оценка рисков\" is weaker than making a safety plan. A reader could stop location sharing without a plan or a record, which risks escalation and loss of evidence. Correction: \"Сначала составьте план безопасности и запишите, у кого есть доступ. Затем отключите ненужную передачу геопозиции, только если это безопасно.\"",
+          "resolution": "Step 6 now requires a safety plan and a record of who has access before disabling location sharing."
+        },
+        {
+          "text": "Step 2 (ru), low: \"Сообщите о платеже под угрозой\" can be read as \"report a payment that is at risk\", especially after \"при угрозе деньгам\". The English says to report a forced payment. A reader may not tell the bank that the payment was coerced, which can weaken a reversal or refund request. Correction: \"Сообщите о платеже, который вас заставили сделать, и попросите отменить его или вернуть деньги.\"",
+          "resolution": "Step 2 specifies a payment made under coercion in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1599550f106c3b1b",
+      "findings": [
+        {
+          "text": "Steps 2–3 | High | The warning that blocking access may trigger violence comes after the instruction to block accounts. Move the warning and safety-planning guidance before the blocking instruction.",
+          "resolution": "The risk and safety plan now precede requests for a block."
+        },
+        {
+          "text": "Step 5 | High | The warning covers screenshots only. Screen recordings, downloads and saving files can also notify the abuser. Warn about these actions before collecting evidence.",
+          "resolution": "Evidence instructions now warn about recordings, downloads and saving files."
+        },
+        {
+          "text": "Steps 8–9 | Medium | Unauthorized forwarding rules are deleted before the instruction to document them, risking evidence loss. If safe, record the rules privately before removing them.",
+          "resolution": "Record forwarding rules privately before removing them if safe."
+        },
+        {
+          "text": "Step 9 | High | Email is omitted from the priority password changes for stolen phones. An attacker with mailbox access can reset other passwords. Prioritize securing email alongside banking and social media, even when the user can still sign in.",
+          "resolution": "Email protection applies with and without an active session. Email also appears in the password priority list."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1599550f106c3b1b",
+      "findings": [
+        {
+          "text": "Step 9 (EN and RU), severity medium: The priority list for password changes names only banking and social media. The Police.uk passage says to change email, social media and banking first. Email security appears only in step 8, which is framed for people who are locked out, so someone who still has access may skip it. Anyone who can open the mailbox can then reset the other passwords and take over those accounts. Correction: say 'change your email password first, then banking and social media' and 'сначала смените пароль почты, затем банка и соцсетей'.",
+          "resolution": "Secure email first regardless of lockout. Email, banking and social media are the priority accounts."
+        },
+        {
+          "text": "Step 8 (EN and RU), severity medium: It tells the user to remove unauthorized forwarding, but the instruction to record forwarding rules first appears only in step 9. A user following the steps in order deletes the rule, and possibly the destination address, before documenting it. The NNEDV passages advise documenting evidence before cutting off access. Correction: in step 8 say 'If safe, privately record unauthorized forwarding rules, then remove them before recovering other accounts' and 'Если безопасно, сначала запишите правила посторонней пересылки в недоступном другим месте, затем удалите их до восстановления других аккаунтов'.",
+          "resolution": "Record the rules safely in step 8 before removal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9e5ccb73e4672b03",
+      "findings": [
+        {
+          "text": "Step 3 — High: Reporting only forced payments can leave unauthorized transactions undisputed. Check linked accounts for unfamiliar activity and immediately report unauthorized payments as well.",
+          "resolution": "Check linked accounts and immediately report forced and unauthorized payments. The bank guide opens from that step."
+        },
+        {
+          "text": "Step 4 — High: The card omits remote erasure when a stolen iPhone cannot be recovered. A thief who knows the passcode may retain access. When safe, after exhausting recovery options, remotely erase the device if Find My was enabled. Warn that erasure is irreversible and keep the device in Find My.",
+          "resolution": "The direct lost-phone link on the theft step covers irreversible erasure after safe recovery fails and retention in Find My. Keep erasure in that guide with its prerequisites."
+        },
+        {
+          "text": "Steps 8–9 — High: The instructions remove email forwarding and begin other account recovery before explicitly changing the email password and terminating existing sessions. An attacker could restore forwarding or intercept reset links. Secure email first by changing its password, ending all sessions, enabling two-factor authentication and checking recovery details and forwarding before recovering other accounts.",
+          "resolution": "Step 8 now covers email password change, all sessions, a private recovery method, two-factor protection and forwarding before recovery of other accounts."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9e5ccb73e4672b03",
+      "findings": [
+        {
+          "text": "Step 8 (order continues into step 9), severity medium: The step says to secure email first, but the only concrete action it requires before recovering other accounts is removing forwarding. Changing the email password and signing out other sessions appear only in step 9, after the reader has been sent to Apple Account recovery. Someone still signed in to the mailbox could intercept reset links and take over other accounts (passage 'mail': change password, sign out of all devices, and the warning about reset links). Correction, EN and RU: in step 8, after privately recording unfamiliar devices, sessions and rules, say to change the email password, sign out all other email sessions and remove unauthorized forwarding, and only then recover other accounts.",
+          "resolution": "Step 8 gives explicit steps to secure email before Apple or other account recovery."
+        },
+        {
+          "text": "Step 9, severity low: The languages differ in meaning. RU says 'разные стойкие пароли' (different, strong passwords), while EN says only 'Use unique passwords'. EN readers are not told that the passwords must be strong, although passage 'appleid' requires a 'strong and unique password'. Correction, EN: 'Use strong, unique passwords.'",
+          "resolution": "Both languages now specify strong, unique passwords."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1734599d2d06087a",
+      "findings": [
+        {
+          "text": "Step 10 — High. Removing a stolen iPhone from the Apple Account before approval of an AppleCare+ Theft and Loss claim can jeopardize coverage. Keep it in the Apple Account until the claim is approved, and never remove it from Find My.",
+          "resolution": "Keep a stolen iPhone in the Apple Account until theft claim approval. Keep it in Find My even after erasure."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "1734599d2d06087a",
+      "findings": [
+        {
+          "text": "Steps 9 and 10, severity medium: Step 9 says to sign out all sessions, and step 10 says to remove unknown devices and mail/SMS forwarding, but neither says to record them first. The only such instruction is in step 8, where it reads as applying to email only. Signing out or removing entries can erase evidence of who had access. The cloud passage says to capture the device list before making any changes, and the safety plan passage says to document evidence before cutting off access. Step 9 cites 'Record devices before revoking access' but does not include it. Correction: in both steps, before the sign-out or removal, add 'If safe, first privately record unfamiliar devices, sessions and forwarding rules.'",
+          "resolution": "Steps 9 and 10 now repeat the safe private record before account and device changes."
+        },
+        {
+          "text": "Step 10, severity medium: 'Remove from your account list unknown devices and any controlled by someone you do not trust' also covers a stolen iPhone, and the only exception given is not to remove it from Find My. The linked lost-phone guide (step 6) says that for a theft claim the phone must also stay in the Apple Account until approval. Following step 10 could therefore jeopardize a claim and cost the user money. Correction: add 'If you are making a theft claim, also keep the stolen iPhone in your Apple Account until the claim is approved.'",
+          "resolution": "Step 10 now states the claim exception in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "33c52e5770060697",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "33c52e5770060697",
+      "findings": [
+        {
+          "text": "Step 9 (en and ru), medium: The instruction to change sensitive passwords covers only accounts \"that were on the stolen phone\" (\"на украденном телефоне\"). The card's main scenario is a forced unlock, where the phone may be returned or never taken. Those users could conclude that their banking and social media passwords do not need changing, although the person had access to the unlocked phone. The following sentence about \"compromised\" passwords does not say that a forced unlock counts as exposure. Correction: \"change passwords for sensitive accounts that were accessible on the unlocked or stolen phone, especially email, banking and social media\"; ru: \"важных аккаунтов, доступных на разблокированном или украденном телефоне\".",
+          "resolution": "Both languages now include sensitive accounts accessible during a forced unlock even if the phone was returned."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2cae7254a9c43c15",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "2cae7254a9c43c15",
+      "findings": []
     }
   ],
-  "content": "b6d87e40fe3d054a",
+  "content": "2cae7254a9c43c15",
   "decision": null
 }

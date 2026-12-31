@@ -31,7 +31,7 @@ HELPLINES = {
     "DK": {"1888": ["domesticViolence"]},
     "EE": {"116 006": ["violence"]},
     "FI": {"116 016": ["domesticViolence", "women"]},
-    "FR": {"3919": ["women"]},
+    "FR": {"3919": ["women"], "3018": ["onlineAbuseYouth"]},
     "DE": {"116 016": ["women"]},
     "GR": {"15900": ["women"]},
     "HU": {"06 80 20 55 20": ["domesticViolence"]},
@@ -47,7 +47,7 @@ HELPLINES = {
     "RO": {"0800 500 333": ["domesticViolence", "trafficking"]},
     "SK": {"0800 212 212": ["women"]},
     "SI": {"080 11 55": ["women"]},
-    "ES": {"016": ["women"]},
+    "ES": {"016": ["women"], "017": ["cybersecurity"]},
     "SE": {"116 016": ["women"]},
     "GE": {"116 006": ["domesticViolence", "women", "trafficking"]},
     "RU": {"8 800 7000 600": ["women"], "8 800 2000 122": ["children"]},
@@ -59,12 +59,18 @@ HELPLINES = {
     "UA": {"1547": ["domesticViolence", "trafficking"]},
     "MD": {"0 8008 8008": ["domesticViolence", "women"], "116 111": ["children"], "0 800 77777": ["trafficking"]},
 }
-HELPLINE_GUIDES = {"child-abducted", "family-abduction", "sexual-exploitation", "forced-crime",
-                   "missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
-                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance",
-                   "after-leaving-abuse", "staying-safe-at-home", "financial-abuse", "caregiver-abuse", "partner-stalking",
-                   "after-violence-support", "sexual-coercion", "reproductive-coercion", "after-strangulation", "spiked-drink",
-                   "assault-medical-follow-up", "unsafe-at-home-child", "child-discloses-abuse", "cannot-call-safely"}
+HELPLINE_GUIDES = {
+    "abuse-warning-signs", "account-access", "after-leaving-abuse", "after-sexual-assault", "after-strangulation",
+    "after-violence-support", "assault-medical-follow-up", "bank-fraud", "cannot-call-safely", "car-tracking",
+    "caregiver-abuse", "child-abducted", "child-blackmail", "child-discloses-abuse", "danger-at-home",
+    "digital-evidence", "doxxing", "email-access", "family-abduction", "financial-abuse",
+    "forced-crime", "forced-labour", "forced-marriage", "forced-unlock", "help-someone-abused",
+    "hidden-camera", "hidden-tracker", "impersonation", "intimate-image-threats", "intimate-images-shared",
+    "known-passcode", "leaving-safely-online", "location-sharing", "messenger-access", "missing-child",
+    "partner-stalking", "phone-preparation", "phone-surveillance", "reproductive-coercion", "sexual-coercion",
+    "sexual-exploitation", "sim-takeover", "smart-home-access", "spiked-drink", "staying-safe-at-home",
+    "suspicious-link", "unsafe-at-home-child", "violence-at-home-now",
+}
 
 
 def require(condition, message):
