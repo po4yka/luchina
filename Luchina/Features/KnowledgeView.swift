@@ -1090,6 +1090,7 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.waterStocks")
                 }
+                if WaterCollectionView.guideSteps[guide.id] == step, session?.urgent != true { WaterCollectionGuideLink() }
                 // The link asks for the identity if the plan is locked. The urgent guides must not open the plan.
                 if guide.id == "home-fire-plan", step == 0, !inUrgentGuides, let session, !session.urgent, !session.hidden {
                     // The public tab has no cover, so private screens must not open in its stack.
