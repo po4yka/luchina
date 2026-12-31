@@ -32,7 +32,7 @@ enum InventoryReminders {
         return requests
     }
 
-    static func nextExpiry(_ plan: Household, after now: Date, zone: TimeZone = .current) -> Date? {
+    static func nextExpiry(_ plan: Household, after now: Date, zone: TimeZone = .current, lists: [Checklist] = ChecklistCatalog.bundled.lists) -> Date? {
         let dates = plan.inventory.batches.filter { $0.amount > 0 }.compactMap(\.expires) +
             plan.stocks.values.compactMap(\.expires) +
             plan.medicines.filter(\.hasStock).compactMap(\.expires)
@@ -41,14 +41,15 @@ enum InventoryReminders {
             return early > now ? early : date
         }
         let renewals = (plan.documents ?? []).flatMap { [$0.reminder(in: zone), $0.renewal?.date(in: zone)].compactMap(\.self) }.filter { $0 > now }
-        return (expiries + renewals).min()
+        let checks = lists.filter { !$0.isPublic }.compactMap { plan.nextCheck($0.id, in: zone) }.filter { $0 > now }
+        return (expiries + renewals + checks).min()
     }
 
     @concurrent static func accessDenied() async -> Bool {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
     }
 
-    @concurrent static func refresh(_ plan: Household, app: AppLocale, enabled: Bool, outage: Bool) async throws {
+    @concurrent static func refresh(_ plan: Household, app: AppLocale, enabled: Bool, outage: Bool, lists: [Checklist]) async throws {
         let center = UNUserNotificationCenter.current()
         guard enabled else {
             center.removePendingNotificationRequests(withIdentifiers: [reviewID, expiryID, refillID, storageID])
@@ -77,7 +78,7 @@ enum InventoryReminders {
             try await center.add(UNNotificationRequest(identifier: reviewID, content: content, trigger: review))
         }
         try Task.checkCancellation()
-        if let expiry = nextExpiry(plan, after: .now) {
+        if let expiry = nextExpiry(plan, after: .now, lists: lists) {
             let parts = Calendar.current.dateComponents([.year, .month, .day, .hour], from: expiry)
             let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
             try await center.add(UNNotificationRequest(identifier: expiryID, content: content, trigger: trigger))
@@ -136,7 +137,9 @@ struct ReviewView: View {
                         ForEach(documents) { item in
                             NavigationLink { DocumentView(id: item.id) } label: { DocumentLabel(document: item, plan: plan, date: tick.date) }
                         }
-                        if rows.isEmpty, due.isEmpty, medicines.isEmpty, documents.isEmpty { Text(app.text("No items")) }
+                        let checks = plan.dueChecks(ChecklistCatalog.current(), at: tick.date)
+                        ForEach(checks) { ChecklistLink(id: $0.id, identifier: "review.checklist.\($0.id)") }
+                        if rows.isEmpty, due.isEmpty, medicines.isEmpty, documents.isEmpty, checks.isEmpty { Text(app.text("No items")) }
                     }
                 }
             }.navigationTitle(app.text("Review and reminders"))
