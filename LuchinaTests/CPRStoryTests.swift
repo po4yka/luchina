@@ -4,9 +4,11 @@ import simd
 @testable import Luchina
 import Testing
 
-/// The adult CPR steps on the skinned body. Lengths are in metres.
+/// The steps of both CPR guides on the skinned bodies. Lengths are in metres.
 @Suite struct CPRStoryTests {
     static let scenes = VisualScene.allCases.filter { $0.story != nil }
+    static let child = scenes.filter { $0.childStory != nil }
+    static let adult = scenes.filter { $0.childStory == nil }
     private static let sides = BodyPose.Side.allCases
 
     private func people(_ scene: VisualScene, _ t: Float) -> [SceneDrawing.Figure] { scene.drawing(at: t).people }
@@ -19,8 +21,9 @@ import Testing
     }
 
     @Test func everyStepOfTheGuideHasAStory() {
-        #expect(Self.scenes.count == 12)
-        #expect(BodyRig.adult.names.count == 104)
+        #expect(Self.adult.count == 12 && Self.child.count == 18)
+        // One skeleton for all ages, with its own lengths for each.
+        #expect(BodyRig.adult.names.count == 104 && BodyRig.child.names == BodyRig.adult.names && BodyRig.infant.names == BodyRig.adult.names)
     }
 
     @Test(arguments: scenes)
@@ -83,16 +86,82 @@ import Testing
             let figures = people(scene, poses[step].position), patient = figures[0].joints, helper = figures[1].joints
             // The lips of the helper go around the mouth, so its middle is about 10 mm lower.
             #expect(simd_distance(patient.point("head", CPRPoses.mouth), helper.point("head", CPRPoses.mouth)) < 0.012, "\(step)")
-            let nose = patient.point("head", CPRPoses.nose)
+            let nose = patient.point("head", CPRPoses.Face.adult.nose)
             // The story shows the mirror image, so the left hand is on the forehead.
             let thumb = CPRPoses.tip(helper, "finger1", .left) - nose, index = CPRPoses.tip(helper, "finger2", .left) - nose
             #expect(simd_length(thumb) < 0.03 && simd_length(index) < 0.03 && thumb.z * index.z < 0, "\(step) \(thumb) \(index)")
         }
     }
 
-    @Test func theEarOfTheHelperIsOverTheMouthDuringTheBreathingCheck() {
-        let figures = people(.adultCall, 1)
-        let ear = figures[1].joints.point("head", [0.078, 1.563, -0.034]), mouth = figures[0].joints.point("head", CPRPoses.mouth)
+    @Test func theLipsOfTheHelperMeetTheMouthOfTheChildAndTheMouthAndNoseOfTheInfant() throws {
+        let child = ChildPoses.childFace, infant = ChildPoses.infantFace
+        for (scene, step, place) in [(VisualScene.childBreaths, 2, child.mouth), (.childBreaths, 3, child.mouth), (.childObject, 5, child.mouth),
+                                     (.infantBreaths, 2, (infant.mouth + infant.nose) / 2), (.infantBreaths, 3, (infant.mouth + infant.nose) / 2)] {
+            let figures = people(scene, try #require(scene.keyPoses())[step].position), patient = figures[0].joints, helper = figures[1].joints
+            #expect(simd_distance(patient.point("head", place), helper.point("head", CPRPoses.mouth)) < 0.012, "\(scene) \(step)")
+            guard scene != .infantBreaths else { continue }
+            let nose = patient.point("head", child.nose)
+            let thumb = CPRPoses.tip(helper, "finger1", .left) - nose, index = CPRPoses.tip(helper, "finger2", .left) - nose
+            #expect(simd_length(thumb) < 0.03 && simd_length(index) < 0.03 && thumb.z * index.z < 0, "\(scene) \(step)")
+        }
+    }
+
+    /// The lower half of the breastbone, as a share of the trunk below the collarbones. A larger share is on the soft end or on the belly.
+    @Test func theHandsAreNotTooLowOnTheChest() throws {
+        for (rig, place) in [(BodyRig.adult, CPRPoses.breastbone), (.child, ChildPoses.childChest), (.infant, ChildPoses.infantChest)] {
+            let joints = Dictionary(uniqueKeysWithValues: zip(rig.names, rig.rest.map(\.position.y)))
+            let top = try #require(joints["clavicle_L"]), low = try #require(joints["root"])
+            #expect((0.21 ... 0.28).contains((top - place.y) / (top - low)), "\(place)")
+        }
+    }
+
+    /// One hand or both hands press a child. Both thumbs press an infant, and the fingers go under the back.
+    @Test func theHandsPressTheBreastboneOfTheChildAndTheInfant() {
+        for (scene, chest, depth) in [(VisualScene.childDepth, ChildPoses.childChest, ChildPoses.childDepth), (.infantDepth, ChildPoses.infantChest, ChildPoses.infantDepth)] {
+            var deepest: Float = 0
+            for frame in 0 ... 200 {
+                let figures = people(scene, Float(frame) / 200), patient = figures[0], helper = figures[1]
+                let breastbone = patient.joints.point("spine02", chest) - [0, depth * patient.person.press, 0]
+                deepest = max(deepest, patient.person.press)
+                if scene == .childDepth {
+                    #expect(simd_distance(heel(helper, .right), breastbone) < 0.012, "\(frame)")
+                    continue
+                }
+                let tips = Self.sides.map { CPRPoses.tip(helper.joints, "finger1", $0) }
+                #expect(tips.allSatisfy { simd_distance($0, breastbone) < 0.022 }, "\(frame)")
+                #expect(simd_distance(tips[0], tips[1]) < 0.03, "\(frame)")
+                for side in Self.sides { #expect(CPRPoses.tip(helper.joints, "finger3", side).y < patient.joints.position("spine02").y, "\(frame)") }
+            }
+            #expect(deepest > 0.99, "\(scene)")
+        }
+    }
+
+    /// The airway of an infant is open in line with the neck. The head of a child goes farther back.
+    @Test func theHeadOfTheInfantTiltsLessThanTheHeadOfTheChild() {
+        func tilt(_ scene: VisualScene, _ position: Float) -> Float {
+            // The angle between the face and the trunk. At zero the face looks away from the chest at a right angle to it.
+            let joints = people(scene, position)[0].joints, way = joints.turn("head").act([0, 0, 1])
+            return asin(simd_dot(way, simd_normalize(joints.position("neck01") - joints.position("root"))))
+        }
+        #expect(tilt(.infantAirway, 0) < -0.2 && abs(tilt(.infantAirway, 1)) < 0.2, "\(tilt(.infantAirway, 0)) \(tilt(.infantAirway, 1))")
+        #expect(tilt(.childAirway, 1) > tilt(.infantAirway, 1) + 0.15, "\(tilt(.childAirway, 1))")
+    }
+
+    @Test func theBreathingCheckIsShorterThanTenSeconds() throws {
+        let beats = try #require(VisualScene.childCheck.story).beats
+        #expect(beats.dropFirst().reduce(0) { $0 + $1.travel + $1.hold } < 10)
+    }
+
+    @Test func theHelperGoesBackToTheChestAtOnceAfterTheShock() throws {
+        let beats = try #require(VisualScene.childClear.story).beats
+        let shock = try #require(beats.firstIndex { $0.caption == "Press the shock button only when the device tells you to." })
+        #expect(beats[shock].hold < 0.5 && beats[shock + 1].travel + beats[shock + 1].hold < 1.5)
+    }
+
+    @Test(arguments: [(VisualScene.adultCall, Float(1), CPRPoses.mouth), (.childCheck, 0.6, ChildPoses.childFace.mouth)])
+    func theEarOfTheHelperIsOverTheMouthDuringTheBreathingCheck(_ scene: VisualScene, _ position: Float, _ place: V3) {
+        let figures = people(scene, position)
+        let ear = figures[1].joints.point("head", [0.078, 1.563, -0.034]), mouth = figures[0].joints.point("head", place)
         #expect(simd_distance(ear, mouth) < 0.05 && ear.y > mouth.y)
     }
 
@@ -100,7 +169,7 @@ import Testing
     func objectsMoveWithoutJumps(_ scene: VisualScene) throws {
         let story = try #require(scene.story)
         func places(_ frame: Int) -> [(center: V3, turn: simd_quatf)] {
-            let stage = story.stage(at: Float(frame) / 1000), joints = stage.people.map { BodyJoints($0.pose, rig: .adult) }
+            let stage = story.stage(at: Float(frame) / 1000), joints = stage.people.map(\.joints)
             return stage.props.map { $0.transform(joints) }
         }
         var last = places(0)
@@ -114,13 +183,21 @@ import Testing
         }
     }
 
-    @Test func onlyTheTwoRescueBreathsRaiseTheChestAndTheEyesOpenAtTheEnd() throws {
+    @Test func onlyTheRescueBreathsRaiseTheChestAndTheEyesOpenWithTheSignsOfLife() throws {
         func patient(_ scene: VisualScene) -> [ScenePerson] { (0 ... 400).map { people(scene, Float($0) / 400)[0].person } }
         let rises = patient(.adultBreaths).map { $0.breath > 0.9 }
         #expect(zip(rises, rises.dropFirst()).count { !$0 && $1 } == 2)
         for scene in [VisualScene.adultCall, .adultBlocked, .adultClear] { #expect(patient(scene).allSatisfy { $0.breath == 0 }, "\(scene)") }
-        for scene in Self.scenes where scene != .adultUntil { #expect(patient(scene).allSatisfy { $0.eyesClosed == 1 }, "\(scene)") }
+        for scene in Self.scenes where scene != .adultUntil && scene != .childUntil { #expect(patient(scene).allSatisfy { $0.eyesClosed == 1 }, "\(scene)") }
         #expect(patient(.adultUntil).last?.eyesClosed == 0)
+        // The child shows signs of life. The last step is for a child who breathes but does not respond.
+        let child = patient(.childUntil).map(\.eyesClosed)
+        #expect(child.contains(0) && child.last == 1)
+        // Five breaths before the compressions, two between them, and one after the object is out.
+        for (scene, count) in [(VisualScene.childBreaths, 5), (.infantBreaths, 5), (.childCycle, 2), (.childObject, 1)] {
+            let rises = patient(scene).map { $0.breath > 0.9 }
+            #expect(zip(rises, rises.dropFirst()).count { !$0 && $1 } == count, "\(scene)")
+        }
     }
 
     /// The face of a helper fits the step. The patient stays relaxed until the eyes open.
@@ -130,15 +207,15 @@ import Testing
             for step in 0 ... 200 {
                 let all = people(scene, Float(step) / 200).map(\.person)
                 for (index, person) in all.enumerated() {
-                    let face = person.expression, own = person.look == .patient ? face["Relaxed"] : 1 - face["Relaxed"]!
-                    #expect(own! == (person.look == .patient ? person.eyesClosed : 1), "\(scene) \(step)")
+                    let face = person.expression, own = person.look.isPatient ? face["Relaxed"] : 1 - face["Relaxed"]!
+                    #expect(own! == (person.look.isPatient ? person.eyesClosed : 1), "\(scene) \(step)")
                     #expect(face.weights.min() >= 0 && face.weights.sum() <= 1.001, "\(scene) \(step) \(index)")
                     if index == 0 { #expect(face["Speech"] == 0 && face["RescueBreath"] == 0 && face["Effort"] == 0 && face["Attention"] == 0) }
                 }
                 // Nobody is calm in the middle of the compressions.
                 if all[0].press > 0.9 { #expect(all[1].expression["Effort"]! > 0.5, "\(scene) \(step)") }
                 // Air goes in only when the lips have the shape of a seal.
-                if scene == .adultBreaths, all[0].breath > breath { #expect(all[1].expression["RescueBreath"]! > 0.99, "\(step)") }
+                if [.adultBreaths, .childBreaths, .infantBreaths, .childObject, .childCycle].contains(scene), all[0].breath > breath { #expect(all[1].expression["RescueBreath"]! > 0.99, "\(step)") }
                 breath = all[0].breath
             }
         }
@@ -149,12 +226,14 @@ import Testing
 
     /// The renderer finds the clothes and the shapes by name, so a new model file must keep all names.
     @Test @MainActor func theModelKeepsItsSkeletonClothesAndShapesWithAndWithoutTheShirt() async throws {
-        for (look, bare) in [(ScenePerson.Look.patient, false), (.patient, true), (.helper, false), (.second, false)] {
+        for (look, bare) in [(ScenePerson.Look.patient, false), (.patient, true), (.child, false), (.infant, false), (.helper, false), (.second, false)] {
             let source = try await SceneBody.load(look), mesh = try SceneBody.mesh(source, bareChest: bare), body = try SceneBody(source, mesh: mesh)
-            #expect(body.partNames.isSuperset(of: ["Skin", "SkinUnderShirt", "Eyes", "Hair", "Shirt", "Trousers", "Shoes", "Soles"]))
+            #expect(body.partNames.isSuperset(of: ["Skin", "SkinUnderShirt", "Eyes", "Hair", "Shirt", "Trousers"]))
+            // The trousers of the infant cover the feet.
+            #expect(body.partNames.isSuperset(of: ["Shoes", "Soles"]) == (look != .infant))
             #expect(body.shapeNames.isSuperset(of: ["ChestPress", "ChestRise", "EyesClosed"]))
             #expect(body.shapeNames.isSuperset(of: BodyRig.adult.shapes.keys))
-            #expect(body.shapeNames.intersection(SceneExpression.shapes) == (look == .patient ? ["Relaxed"] : ["Attention", "Effort", "Speech", "RescueBreath"]))
+            #expect(body.shapeNames.intersection(SceneExpression.shapes) == (look.isPatient ? ["Relaxed"] : ["Attention", "Effort", "Speech", "RescueBreath"]))
             #expect(mesh.contents.skeletons.contains { $0.joints.count == BodyRig.adult.names.count })
         }
     }
@@ -163,7 +242,7 @@ import Testing
     @Test(arguments: scenes) func theHighlightKeepsTheHelperApartFromThePatient(_ scene: VisualScene) {
         let acting = SceneLayout(scene).actingPeople, looks = Set(people(scene, 0).enumerated().filter { acting.contains($0.offset) }.map(\.element.person.look))
         #expect(looks.contains(.helper))
-        #expect(looks.contains(.patient) == (scene == .adultUntil))
+        #expect(looks.contains(where: \.isPatient) == [.adultUntil, .childUntil, .childGasps].contains(scene), "\(scene)")
     }
 
     /// The people share the skeleton, so each movement fits each of them. The models are different, so each person has another face.
@@ -179,7 +258,7 @@ import Testing
         #expect(sizes.count == 3)
     }
 
-    @Test(arguments: [ScenePerson.Look.patient, .helper, .second]) @MainActor func theHighlightMarksTheSkinAndTheClothesAreMatte(_ model: ScenePerson.Look) async throws {
+    @Test(arguments: [ScenePerson.Look.patient, .child, .infant, .helper, .second]) @MainActor func theHighlightMarksTheSkinAndTheClothesAreMatte(_ model: ScenePerson.Look) async throws {
         let source = try await SceneBody.load(model), body = try SceneBody(source, mesh: SceneBody.mesh(source, bareChest: false))
         func tints(_ look: ScenePerson.Look, mark: SceneTint?) -> Set<SceneTint> {
             var used = Set<SceneTint>()
@@ -234,7 +313,8 @@ import Testing
 
     /// A caption can only repeat a number that the guide has with its source. A translation cannot change it.
     @Test(arguments: scenes) func theNumbersInTheCaptionsComeFromTheGuide(_ scene: VisualScene) throws {
-        let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles["cpr-adult"]), id: "cpr-adult")
+        let id = scene.childStory == nil ? "cpr-adult" : "cpr-child"
+        let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
         let sourced = Set(guide.values.values.map { Int($0.amount) })
         for caption in try #require(scene.keyPoses()).map(\.caption) {
             func numbers(_ language: AppLanguage) -> [Int] {
@@ -245,10 +325,10 @@ import Testing
         }
     }
 
-    @Test func nobodyTouchesThePatientWhenTheDeviceGivesTheShock() throws {
-        let scene = VisualScene.adultClear, poses = try #require(scene.keyPoses())
-        // The first pose shows the last compression. In all later ones the hands are away.
-        for pose in poses.dropFirst() {
+    @Test(arguments: [(VisualScene.adultClear, 1 ... 4), (.childClear, 2 ... 4)])
+    func nobodyTouchesThePatientWhenTheDeviceGivesTheShock(_ scene: VisualScene, _ clear: ClosedRange<Int>) throws {
+        let poses = try #require(scene.keyPoses())
+        for pose in poses[clear] {
             let figures = people(scene, pose.position), patient = figures[0].joints
             let body = ["head", "neck01", "spine01", "spine03", "root"].map(patient.position) + Self.sides.flatMap { side in
                 ["upperarm01", "lowerarm01", "wrist", "upperleg01", "lowerleg01", "foot"].map { patient.position($0 + side.suffix) }
@@ -265,12 +345,15 @@ import Testing
     }
 
     /// The parts of a body as lines with a radius.
-    private func parts(_ joints: BodyJoints) -> [(from: V3, to: V3, radius: Float)] {
-        [(joints.point("head", [0, 1.56, 0.02]), joints.point("head", [0, 1.62, 0]), 0.095),
-         (joints.position("spine01"), joints.position("spine03"), 0.13), (joints.position("spine03"), joints.position("root"), 0.125)]
+    private func parts(_ person: ScenePerson) -> [(from: V3, to: V3, radius: Float)] {
+        let joints = person.joints, scale = person.look.rig.scale, nose = person.look == .child ? ChildPoses.childFace.nose : person.look == .infant ? ChildPoses.infantFace.nose : CPRPoses.Face.adult.nose
+        // The head of a child is larger in proportion.
+        let head = nose.z / CPRPoses.Face.adult.nose.z
+        return [(joints.point("head", nose + V3(0, 0.007, -0.058) * head), joints.point("head", nose + V3(0, 0.067, -0.078) * head), 0.095 * head),
+         (joints.position("spine01"), joints.position("spine03"), 0.13 * scale), (joints.position("spine03"), joints.position("root"), 0.125 * scale)]
             + Self.sides.flatMap { side in
                 [("upperarm01", "lowerarm01", Float(0.05)), ("lowerarm01", "wrist", 0.035), ("upperleg01", "lowerleg01", 0.08), ("lowerleg01", "foot", 0.055)]
-                    .map { (joints.position($0.0 + side.suffix), joints.position($0.1 + side.suffix), $0.2) }
+                    .map { (joints.position($0.0 + side.suffix), joints.position($0.1 + side.suffix), $0.2 * scale) }
             }
     }
 
@@ -285,7 +368,7 @@ import Testing
                 let stage = story.stage(at: (start + beat.travel * part) / length), point = try #require(stage.point, "\(scene) \(index)")
                 let view = SceneViewpoint(yaw: overview.yaw + stage.focus.turn, elevation: overview.elevation + stage.focus.tilt).direction
                 for (person, figure) in stage.people.enumerated() {
-                    for body in parts(BodyJoints(figure.pose, rig: .adult)) {
+                    for body in parts(figure) {
                         let line = body.to - body.from
                         let near = body.from + line * min(1, max(0, simd_dot(point - body.from, line) / simd_length_squared(line)))
                         // The part of the body that has the point on its skin is not in front of it.
@@ -338,7 +421,7 @@ import Testing
     func onlyTheHelpersMoveInAPause(_ scene: VisualScene) throws {
         let story = try #require(scene.story)
         func joints(_ position: Float, _ clock: Float?) -> [[V3]] {
-            story.stage(at: position, clock: clock).people.map { BodyJoints($0.pose, rig: .adult).positions }
+            story.stage(at: position, clock: clock).people.map(\.joints.positions)
         }
         for position: Float in [0, 0.4, 1] {
             let still = joints(position, nil), early = joints(position, 1.3), late = joints(position, 2.9)

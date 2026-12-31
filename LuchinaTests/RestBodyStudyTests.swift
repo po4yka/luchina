@@ -23,25 +23,6 @@ import Testing
         }
     }
 
-    @Test func theTwoSectionsReturnToTheirOwnRails() throws {
-        func depths(_ t: Float) throws -> [Float] {
-            let sections = VisualScene.ribReturn.drawing(at: t).parts.filter { $0.size.z == 0.451 }
-            try #require(sections.count == 2)
-            #expect(sections.allSatisfy { abs($0.center.y - $0.size.y / 2 - 0.094) < 0.0001 })
-            return sections.map { $0.size.y }
-        }
-        let start = try depths(0)
-        let child = try depths(0.25)
-        let middle = try depths(0.5)
-        let adolescent = try depths(0.72)
-        #expect(abs(child[0] / start[0] - 2.0 / 3.0) < 0.0001 && child[1] == start[1])
-        #expect(adolescent[0] == start[0] && adolescent[1] < start[1])
-        #expect(middle == [child[0], adolescent[1]])
-        #expect(VisualScene.ribReturn.drawing(at: 0.5).parts.allSatisfy { $0.tint != .water || !$0.visible })
-        #expect(try depths(1) == start)
-        #expect(VisualScene.ribReturn.drawing(at: 1).parts.filter { $0.tint == .water && $0.visible }.count == 2)
-    }
-
     @Test func bothRestingPositionsHaveSoleHipAndBackSupport() throws {
         for chair in [false, true] {
             let parts = VisualScene.supportedRest.drawing(at: 0.5, alternate: chair).parts.filter(\.visible)

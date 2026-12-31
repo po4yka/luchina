@@ -46,9 +46,24 @@ struct SceneViewpoint: Equatable {
         case .recoveryArm: (-0.15, 1.06)
         case .recoveryCheek: (-0.35, 0.92)
         case .recoveryRoll: (-0.58, 0.88)
-        case .childResponse: (0.18, 0.84)
-        case .childAirway: (0.06, 0.28)
-        case .childPalm: (0.57, 0.72)
+        case .childResponse: (-0.24, 0.42)
+        case .childCall: (0.42, 0.44)
+        case .childAirway: (0.42, 0.42)
+        case .infantAirway: (0.42, 0.42)
+        case .childCheck: (0.42, 0.42)
+        case .childBreaths: (0.42, 0.4)
+        case .infantBreaths: (0.42, 0.4)
+        case .childObject: (0.42, 0.4)
+        case .childPalm: (-0.55, 0.42)
+        case .infantThumbs: (0.6, 0.55)
+        case .childDepth: (-0.55, 0.42)
+        case .infantDepth: (0.6, 0.5)
+        case .childCycle: (0.42, 0.42)
+        case .childDefibrillator: (0.95, 0.6)
+        case .childMode: (0.95, 0.6)
+        case .childClear: (0.95, 0.6)
+        case .childUntil: (-0.55, 0.55)
+        case .childGasps: (0.42, 0.44)
         case .childPads: (0, 0.16)
         case .infantSupport: (-0.24, 0.24)
         case .infantBack: (-0.12, 0.84)
@@ -62,7 +77,6 @@ struct SceneViewpoint: Equatable {
         case .backSupport: (2.17, 0.56)
         case .abdominalGrip: (0.73, 0.25)
         case .chestGrip: (0.78, 0.26)
-        case .breathingSeal: (0, 0.18)
         case .alignedRoll: (-0.42, 0.72)
         case .clearHazards: (-0.27, 1.07)
         case .freeSpace: (-0.12, 1.09)
@@ -122,7 +136,6 @@ struct SceneViewpoint: Equatable {
         case .wakefulness: (0.13, 0.08)
         case .earLandmarks: (1.02, 0.18)
         case .biteLocations: (0.41, 0.18)
-        case .ribReturn: (0.29, 0.23)
         case .infantScalp: (-0.92, 0.82)
         case .infantTone: (-0.22, 0.52)
         case .childEyeContour: (-0.36, 0.07)
@@ -159,7 +172,6 @@ struct SceneViewpoint: Equatable {
         case .waterproofPatch: (-0.29, 0.67)
         case .powderAway: (0.28, 0.63)
         case .chemicalCall: (0.22, 0.51)
-        case .visibleAtLip: (-0.19, 0.83)
         case .protectEye: (-0.42, 0.31)
         case .freeFinger: (-0.55, 0.66)
         case .waterCheck: (0.21, 1.05)
@@ -556,7 +568,7 @@ struct SceneLayout {
                 for (person, figure) in drawing.people.enumerated() {
                     let far = zip(first.people[person].joints.positions, figure.joints.positions).map { simd_distance($0, $1) }.max() ?? 0
                     if far > 0.002 { movingPeople.insert(person) }
-                    if far > (figure.person.look == .patient ? 0.1 : 0.002) { actingPeople.insert(person) }
+                    if far > (figure.person.look.isPatient ? 0.1 : 0.002) { actingPeople.insert(person) }
                     for (joint, box) in figure.boxes.enumerated() {
                         bodies[person][joint].formUnion(box.center - box.half)
                         bodies[person][joint].formUnion(box.center + box.half)
@@ -636,12 +648,7 @@ extension VisualScene {
     /// Each person has a model with its own face, hair and clothes on the same skeleton. Load each file once.
     /// People with the same look get clones, which share the mesh.
     static func load(_ look: ScenePerson.Look = .patient) async throws -> Entity {
-        let name = switch look {
-        case .patient: "adult"
-        case .helper: "helper"
-        case .second: "second"
-        }
-        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
+        guard let url = Bundle.main.url(forResource: look.file, withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
         return try await Entity(contentsOf: url)
     }
 
@@ -653,7 +660,7 @@ extension VisualScene {
         model.components.set(BlendShapeWeightsComponent(weightsMapping: BlendShapeWeightsMapping(meshResource: mesh)))
         parts = model.model?.materials ?? []
         order = try model.jointNames.map { path in
-            guard let joint = BodyRig.bundled?.find(path.split(separator: "/").last.map(String.init) ?? path) else { throw Failure.unknownJoint }
+            guard let joint = BodyRig.bundled?.adult.find(path.split(separator: "/").last.map(String.init) ?? path) else { throw Failure.unknownJoint }
             return joint
         }
     }
@@ -695,7 +702,7 @@ extension VisualScene {
                 case "ChestPress": figure.person.press
                 case "ChestRise": figure.person.breath
                 case "EyesClosed": max(figure.person.eyesClosed, 1.3 * down)
-                default: figure.person.expression[name] ?? BodyRig.adult.shapes[name].map { $0.weight(local[$0.joint].rotation) } ?? 0
+                default: figure.person.expression[name] ?? figure.person.look.rig.shapes[name].map { $0.weight(local[$0.joint].rotation) } ?? 0
                 }
             }
         }
@@ -725,7 +732,7 @@ extension VisualScene {
             }
             switch part.name {
             case "Skin", "SkinUnderShirt":
-                var skin = surface(mark ?? (look == .patient ? .skin : .helperSkin), roughness: 0.62)
+                var skin = surface(mark ?? (look.isPatient ? .skin : .helperSkin), roughness: 0.62)
                 skin.specular = 0.32
                 if let space = CGColorSpace(name: CGColorSpace.sRGB), let tone = skin.baseColor.tint.cgColor
                     .converted(to: space, intent: .defaultIntent, options: nil)?.components {
@@ -736,10 +743,10 @@ extension VisualScene {
                 }
                 return skin
             case "Hair":
-                let hair: SceneTint = look == .patient ? .grayHair : look == .helper ? .chestnut : .darkHair
+                let hair: SceneTint = look == .patient ? .grayHair : look == .second ? .darkHair : .chestnut
                 return surface(mark == nil ? hair : .graphite, roughness: 0.55)
-            case "Shirt": return cloth(look == .patient ? .sage : look == .helper ? .blue : .teal)
-            case "Trousers": return cloth(look == .patient ? .slate : .graphite)
+            case "Shirt": return cloth(look.isPatient ? .sage : look == .helper ? .blue : .teal)
+            case "Trousers": return cloth(look == .infant ? .sage : look.isPatient ? .slate : .graphite)
             case "Shoes": return cloth(look == .helper ? .slate : .graphite)
             case "Soles": return surface(.porcelain, roughness: 0.8)
             default: return part
@@ -748,7 +755,7 @@ extension VisualScene {
     }
 }
 
-/// One renderer per visible example. The mesh library is needed only during construction.
+/// One renderer per open example. The mesh library is needed only during construction.
 @MainActor final class SceneRenderer {
     private let camera = Entity()
     private let model = Entity()
@@ -762,6 +769,10 @@ extension VisualScene {
     /// The current frame already has its pose, so playback does not solve each body two times.
     private var posed = false
     private var life: EventSubscription?
+    /// Off screen, the people do not move and there is nothing to draw.
+    var visible = true {
+        didSet { if visible != oldValue { model.isEnabled = visible } }
+    }
     private var shadows: [ModelEntity] = []
     private var floor: ModelEntity?
     private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
@@ -842,7 +853,7 @@ extension VisualScene {
 
     /// The people move a little also in a pause. With Reduce Motion, each step is a still picture.
     private func live(_ elapsed: Float) {
-        guard let story = scene.story, let progress else { return }
+        guard visible, let story = scene.story, let progress else { return }
         let still = UIAccessibility.isReduceMotionEnabled
         guard !still || clock != 0 else { return }
         clock = still ? 0 : clock + min(elapsed, 0.1)

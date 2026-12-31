@@ -56,57 +56,6 @@ extension SceneDrawing {
         rod(seam - [0.081, 0, 0], seam + [0.081, 0, 0], radius: 0.009, .amber)
     }
 
-    // The clear location is already selected. The voice cue comes from the helper's side.
-    mutating func childResponse(_ t: Float) {
-        let pose = ChildPose(tilt: 0)
-        childOnSupport(pose, full: true)
-        // Keep the voice cue in the first still position with Reduce Motion.
-        let speech = 1 - phase(t, 0.29, 0.45)
-        group(visible: speech > 0) { drawing in
-            let p = V3(-1.052, 0.557 + speech * 0.059, -0.391)
-            drawing.box(p, [0.364, 0.191, 0.078], .porcelain, radius: 0.039)
-            drawing.box(p + [0.093, -0.08, 0], [0.08, 0.08, 0.061], .porcelain,
-                        radius: 0.018, rotation: simd_quatf(angle: .pi / 4, axis: [0, 0, 1]))
-            for i in -1 ... 1 {
-                drawing.ball(p + [Float(i) * 0.09, 0, 0.04], V3(repeating: 0.042), .blue)
-            }
-        }
-        let gap = 1 - phase(t, 0.21, 0.66)
-        let hand = pose.body([0.262 + 0.187 * gap, 0.604 - 0.088 * gap, 0.116 + 0.247 * gap])
-        let f = V3(-1, 0, 0)
-        adultSleeve(wrist: hand, elbow: hand + [0.295, 0.204, -0.251])
-        fingers(wrist: hand, forward: f, palm: [0, -1, 0], side: -1, flex: 0)
-    }
-
-    // Older child only. The two hands stay in the head frame once contact starts.
-    mutating func childAirway(_ t: Float) {
-        let close = phase(t, 0.055, 0.36)
-        let pose = ChildPose(tilt: 0.312 * phase(t, 0.38, 0.88))
-        childOnSupport(pose, full: false)
-        let gap = 1 - close
-        let forehead = pose.head([0.062, 0.061, 0.205 + 0.13 * gap])
-        let frame = pose.rotation
-        adultSleeve(wrist: forehead, elbow: forehead + frame.act([0.362, 0.133, 0.171]))
-        fingers(wrist: forehead, forward: frame.act([-1, 0, 0]), palm: frame.act([0, 0, -1]),
-                side: 1, flex: 0)
-        chinSupport(pose, gap: gap)
-    }
-
-    // One-hand option. Stop at the heel contact. No force or rhythm is modelled.
-    mutating func childPalm(_ t: Float) {
-        let pose = ChildPose(tilt: 0)
-        childOnSupport(pose, full: false, showLandmark: true)
-        let approach = 1 - phase(t, 0.12, 0.797)
-        let heel = pose.body([0.109 * approach, 0.444, 0.158 + 0.011 + 0.043 + 0.247 * approach])
-        let wrist = heel + V3(0, 0.032, 0)
-        adultSleeve(wrist: wrist, elbow: wrist + [0, 0.439, 0])
-        ball(heel, [0.119, 0.086, 0.113], .skin)
-        let angle = 0.32 + 0.18 * phase(t, 0, 0.51)
-        let forward = V3(0, sin(angle), cos(angle))
-        let palm = V3(0, -cos(angle), sin(angle))
-        fingers(wrist: heel, forward: forward, palm: palm, side: 1, flex: 0)
-    }
-
     // Adult-size pads on two views of one training shell in the lower-weight branch.
     // Markers float in front of the surface. They do not show an attachment procedure.
     mutating func childPads(_ t: Float) {
@@ -151,7 +100,7 @@ extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    mutating func childOnSupport(_ pose: ChildPose, full: Bool, showLandmark: Bool = false, rise: Float = 0) {
+    mutating func childOnSupport(_ pose: ChildPose, full: Bool, rise: Float = 0) {
         let x: Float = full ? 0 : -0.611
         let width: Float = full ? 2.58 : 1.345
         let top = ChildPose.support
@@ -165,9 +114,6 @@ extension SceneDrawing {
         turned(pose.body([0, 0.047, 0]), [0.398, 0.081, 0.291], .knuckle, .fabric, rotation: frame)
         rod(pose.body([0, 0.687, 0]), pose.head([0, -0.112, -0.023]), radius: 0.074, .skin)
         turned(pose.body([0, 0.726, 0]), [0.229, 0.069, 0.237], .knuckle, .fabric, rotation: frame)
-        if showLandmark {
-            childSternum(at: pose.body([0, 0, 0]), frame: frame)
-        }
         schoolFace(at: pose.center, rotation: pose.rotation, closedEyes: true)
         for side: Float in [-1, 1] {
             let shoulder = pose.body([side * 0.262, 0.653, 0])
@@ -251,40 +197,9 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    mutating func adultSleeve(wrist: V3, elbow: V3) {
-        let along = simd_normalize(elbow - wrist)
-        limb(elbow, wrist, width: 0.175, overlap: 0.056, profile: .forearm, tint: .skin)
-        ball(wrist, V3(repeating: 0.087), .skin)
-        limb(elbow + along * 0.073, elbow - along * 0.156, width: 0.206, overlap: 0.062,
-             profile: .sleeve, tint: .blue)
-        rod(elbow - along * 0.188, elbow - along * 0.151, radius: 0.089, .amber)
-        rod(elbow - along * 0.2, elbow - along * 0.186, radius: 0.09, .fabric)
-    }
+
 }
 
 extension SceneDrawing {
-    mutating func chinSupport(_ pose: ChildPose, gap: Float) {
-        // The pads meet the bony tip on either side of its midline, clear of the throat.
-        let frame = pose.rotation
-        let offset = V3(0.054 * gap, -0.064 * gap, 0.124 * gap)
-        func point(_ v: V3) -> V3 { pose.head(v + offset) }
-        let wrist = point([0.024, -0.396, 0.241])
-        adultSleeve(wrist: wrist, elbow: wrist + frame.act([0.234, -0.268, 0.244]))
-        let hand = frame * simd_quatf(angle: -0.415, axis: [1, 0, 0])
-        turned(point([0.018, -0.34, 0.213]), [0.146, 0.141, 0.077], .palm, .skin, rotation: hand)
-        for i in 0 ..< 4 {
-            let x = Float(i) * 0.036 - 0.018
-            let knuckle = point([x, -0.288, 0.189])
-            let joint = point([x, -0.236, 0.164])
-            let extended = i < 2
-            let tip = point([x, extended ? -0.2118 : -0.274, extended ? 0.104 : 0.145])
-            limb(knuckle, joint, width: 0.036, overlap: 0.026, profile: .knuckle, tint: .skin)
-            limb(joint, tip, width: 0.034, overlap: 0.02, profile: .knuckle, tint: .skin)
-            ball(tip, V3(repeating: 0.017 * 2), .skin)
-        }
-        let thumb = point([-0.031, -0.363, 0.217])
-        let joint = point([-0.08, -0.302, 0.203])
-        limb(thumb, joint, width: 0.053, overlap: 0.04, profile: .knuckle, tint: .skin)
-        limb(joint, point([-0.085, -0.245, 0.227]), width: 0.044, overlap: 0.034, profile: .knuckle, tint: .skin)
-    }
+
 }

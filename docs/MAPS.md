@@ -29,7 +29,7 @@ Before the map opens, the app checks each directory of the archive and the metad
 
 ## Make a package
 
-You need `pmtiles`, Python 3, an OpenStreetMap extract, for example from [Geofabrik](https://download.geofabrik.de), and a [Protomaps build](https://maps.protomaps.com/builds/). `--tiles` accepts a file or an HTTPS address. With an address, `pmtiles` downloads only the selected area. The OpenStreetMap extract must cover the complete box. An extract of one country has no places on the other side of the border, but the tiles show that area.
+You need `pmtiles`, Python 3, an OpenStreetMap extract, for example from [Geofabrik](https://download.geofabrik.de), and a [Protomaps build](https://maps.protomaps.com/builds/). `--tiles` accepts a file or an HTTPS address. With an address, `pmtiles` downloads only the selected area. The server stops long requests, so the extract of a large country can fail each time. Then start [tile-relay.py](../scripts/tile-relay.py) with a port, for example `8765`, and use `--tiles http://127.0.0.1:8765/20261225.pmtiles`. The OpenStreetMap extract must cover the complete box. An extract of one country has no places on the other side of the border, but the tiles show that area. The extract of Spain does not contain the Canary Islands, so the map and the images of Spain do not show them.
 
 For a country, use `--outline` with the `.poly` file of the same Geofabrik extract in place of `--box`. The map then has only the tiles that touch the outline. The box of France needs 11 GB, because it has parts of its neighbors, and the outline needs 5.4 GB.
 
@@ -65,8 +65,13 @@ The script leaves out places with the access `private` or `no` and places that a
 | Hungary, zoom 0–15, outline | 512 MB | 4.0 MB | 41,227 |
 | Latvia, zoom 0–15, outline | 294 MB | 0.6 MB | 5,459 |
 | Lithuania, zoom 0–15, outline | 445 MB | 0.7 MB | 6,061 |
+| Germany, zoom 0–15, outline | 5.3 GB | 25 MB | 225,306 |
+| Italy, zoom 0–15, outline | 2.7 GB | 17 MB | 177,216 |
+| Poland, zoom 0–15, outline | 2.9 GB | 12 MB | 112,751 |
+| Spain, zoom 0–15, outline | 2.2 GB | 15 MB | 144,138 |
+| Ukraine, zoom 0–15, outline | 2.0 GB | 11 MB | 96,097 |
 
-The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it keeps the list in memory: the 178,822 places of France need about 160 MB. `build-map.py` stops if an area has more places. Without zoom 15, the tiles of France need 2.5 GB.
+The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it keeps the list in memory: the 225,306 places of Germany need about 200 MB. `build-map.py` stops if an area has more places. Without zoom 15, the tiles of France need 2.5 GB.
 
 ### Road tiles
 
@@ -149,17 +154,22 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Czechia | 22 | 11 GB | 8,417 | 201 MB |
 | Estonia | 20 | 8.0 GB | 12,667 | 118 MB |
 | France | 116 | 53 GB | 70,307 | 1.6 GB |
+| Germany | 70 | 36 GB | 42,621 | 957 MB |
 | Hungary | 22 | 11 GB | 8,874 | 218 MB |
+| Italy | 117 | 51 GB | 54,814 | 924 MB |
 | Latvia | 19 | 7.9 GB | 12,907 | 166 MB |
 | Lithuania | 18 | 8.1 GB | 9,131 | 156 MB |
 | Luxembourg | 5 | 2.5 GB | 320 | 9.0 MB |
 | Malta | 2 | 0.8 GB | 364 | 2.6 MB |
 | Moldova | 11 | 5.3 GB | 3,432 | 63 MB |
 | Netherlands | 17 | 7.7 GB | 6,710 | 113 MB |
+| Poland | 57 | 29 GB | 38,543 | 776 MB |
 | Slovakia | 15 | 7.3 GB | 5,039 | 111 MB |
 | Slovenia | 7 | 3.4 GB | 2,022 | 56 MB |
+| Spain | 112 | 56 GB | 54,763 | 1.5 GB |
+| Ukraine | 111 | 53 GB | 67,382 | 989 MB |
 
-These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan, Croatia and Georgia.
+These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France, Italy or Ukraine. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan, Croatia, Georgia, Italy, Spain and Ukraine.
 
 Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 
@@ -222,6 +232,6 @@ The route engine added at most 20 MB of memory during 700 requests in Andorra, m
 - The search reads all places. The app refuses a list with more than 250,000 places and tells the user that the list cannot be opened.
 - The map gets its places by tile. Below zoom 14, a square of 8 points shows only its most important place, such as a hospital before a shop.
 - A route has no live position, no spoken directions and no traffic. The app finds one route and no alternatives.
-- A search of the 178,822 places of France took less than 0.1 seconds and the read of the list took 0.8 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
+- A search of the 225,306 places of Germany took less than 0.2 seconds and the read of the list took 1.3 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
 - Two saved maps do not show at the same time.
 - VoiceOver cannot read the drawn map. The list of places gives the same places with distance and direction.

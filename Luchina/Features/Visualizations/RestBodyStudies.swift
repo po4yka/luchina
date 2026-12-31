@@ -7,56 +7,6 @@ private let frontRest = V3(0, 0, 1)
 private let restFrame = simd_quatf(real: 1, imag: .zero)
 
 extension SceneDrawing {
-    /// Two schematic sections. The carriage follows the front wall. The back never descends.
-    mutating func ribReturn(_ t: Float) {
-        box([0, 0.047, 0], [2.02, 0.094, 0.71], .slate, radius: 0.043)
-        contact([0, 0, 0], width: 2.26, depth: 0.91)
-        for youth in [false, true] {
-            let x: Float = youth ? 0.44 : -0.53
-            let height: Float = youth ? 0.625 : 0.468
-            let width: Float = youth ? 0.839 : 0.677
-            let base: Float = 0.094
-            // Stagger the motion but show both sections under load in the middle still.
-            let released: Float = youth ? 0.97 : 0.71
-            let fraction = youth ? phase(t, 0.28, 0.48) - phase(t, 0.73, released)
-                                 : phase(t, 0.04, 0.23) - phase(t, 0.52, released)
-            let deflection = (youth ? 0.165 : height / 3) * fraction
-            let depth = height - deflection
-            let surface = base + depth
-            let skin: SceneTint = youth ? .blue : .teal
-            // A spine, a sternum and two curved rib sections identify the front and back.
-            ball([x, base + depth / 2, 0], [width, depth, 0.451], skin)
-            ball([x, base + 0.071, 0.2], [0.116, 0.109, 0.103], .bone)
-            rod([x, base + 0.07, 0.24], [x, base + 0.07, 0.263], radius: 0.022, .slate)
-            for side: Float in [-1, 1] {
-                var last = V3(x + 0.022 * side, base + 0.056, 0.223)
-                for i in 1 ... 12 {
-                    let theta = Float(i) * .pi / 12
-                    let next = V3(x + side * width * 0.41 * sin(theta),
-                                  base + depth / 2 - (depth / 2 - 0.056) * cos(theta), 0.223)
-                    rod(last, next, radius: 0.016, .bone)
-                    last = next
-                }
-            }
-            box([x, surface - 0.047, 0.226], [0.153, 0.042, 0.045], .bone, radius: 0.015)
-            box([x, surface + 0.026, 0], [0.251, 0.052, 0.357], .porcelain, radius: 0.023)
-            cylinder([x, surface + 0.145, 0], radius: 0.044, height: 0.186, .aluminum)
-            cylinder([x, surface + 0.255, 0], radius: 0.136, height: 0.034, .amber)
-            let rail = V3(x - width * 0.5 - 0.04, base, 0.203)
-            rod(rail, rail + upRest * height, radius: 0.012, .silver)
-            rod(rail + upRest * height, rail + V3(width * 0.4, height, 0), radius: 0.01, .sky)
-            let low: Float = 0.18
-            let high: Float = youth ? 0.15 : height / 3
-            rod(rail + upRest * (height - low), rail + upRest * (height - high), radius: 0.025, .gold)
-            let tip = V3(rail.x, surface, 0.266)
-            rod(tip, [x, surface, tip.z], radius: 0.008, .amber)
-            ball(tip, V3(repeating: 0.049), .amber)
-            group(visible: t >= released) { drawing in
-                drawing.ball([rail.x, base + height, 0.262], V3(repeating: 0.072), .water)
-            }
-        }
-    }
-
     /// No transition between two acceptable resting positions. Only the contact cues move.
     mutating func supportedRest(_ t: Float, alternate: Bool) {
         let pose = RestPose(chair: alternate)

@@ -158,8 +158,12 @@ final class FamilyFlowTests: XCTestCase {
             if let action {
                 XCTAssertTrue(share.appears(timeout: 15), app.debugDescription)
                 let row = app.cells[action].firstMatch
-                if !row.appears(timeout: 5) || !row.isHittable { share.swipeUp() }
-                row.tap()
+                // The activity sheet can expose the last row before it finishes moving.
+                // Expand it above the home indicator and wait for a stable tap target.
+                if !row.appears(timeout: 5) || !row.isHittable || row.frame.maxY > app.frame.height * 0.9 {
+                    share.swipeUp()
+                }
+                tap(row)
             }
             XCTAssertTrue(panel.appears(timeout: 15), app.debugDescription)
             capture("before-lock-\(id)-\(action ?? "alone")")
