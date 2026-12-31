@@ -781,7 +781,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .adultRecoil: "arrow.up.and.down"
         case .recoveryBreathing: "wind"
         case .recoveryArm: "figure.arms.open"
-        case .recoveryNeck: "hands.and.sparkles"
+        case .recoveryNeck: "person.bust"
         case .recoveryWatch: "eye"
         case .recoveryCheek: "hand.raised"
         case .recoveryRoll: "arrow.turn.down.right"
