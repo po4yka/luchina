@@ -334,7 +334,7 @@ struct NoticeView: View {
         #if DEBUG && targetEnvironment(simulator)
         if NoticeStandIn.text != nil { return true }
         #endif
-        return UIImagePickerController.isSourceTypeAvailable(.camera)
+        return CameraAccess.current != .missing
     }
 
     private func openCamera() async {

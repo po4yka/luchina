@@ -153,6 +153,9 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
                     line("rąCwuqowy&r₴", 0.2, confidence: 0.32)]
         let regions = weak.map(\.box)
         #expect(NoticeRecognition.result(paragraphs: [weak], regions: regions) == .unknownScript)
+        // One borderline line must not make unrelated letters look like a notice.
+        let borderline = [line(weak[0].text, 0.8, confidence: 0.55), weak[1], weak[2]]
+        #expect(NoticeRecognition.result(paragraphs: [borderline], regions: regions) == .unknownScript)
         let readable = [line("Water supply notice", 0.8, confidence: 0.45),
                         line("There is no water at the station today.", 0.5, confidence: 0.34)]
         guard case let .text(notice) = NoticeRecognition.result(paragraphs: [readable], regions: regions) else { Issue.record(); return }
@@ -202,7 +205,8 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
 
     @Test func doesNotShowGeorgianAsAText() async throws {
         let photo = NoticeStandIn.photo("გაფრთხილება|წყალი არ იქნება ორშაბათს შეკეთების გამო.|წყლის გაცემა სკოლასთან.")
-        #expect(try await NoticeRecognition.read(NoticeRecognition.prepare(photo)) == .unknownScript)
+        let result = try await NoticeRecognition.read(NoticeRecognition.prepare(photo))
+        #expect(result == .unknownScript)
         #expect(try await NoticeRecognition.read(NoticeRecognition.prepare(NoticeStandIn.photo(""))) == .empty)
     }
 }

@@ -381,6 +381,27 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(call == (region == "GE" ? SearchTerms.call : nil))
     }
 
+    @Test(arguments: AppLanguage.allCases.filter { !AppLanguage.sourceLanguages.contains($0) })
+    func aTranslatedFallKeepsTheGuideAndTheDangerFlag(_ language: AppLanguage) throws {
+        let source = try #require(GuidePhrases.bundled["en"]?["older-fall"])
+        let index = try #require(source.firstIndex { $0.text == "fell" && $0.danger })
+        let texts = try examples("older-fall", language)
+        try #require(texts.indices.contains(index))
+        let query = texts[index].uppercased() + "?"
+        let visible = GuideSearch(app(language), library: complete)
+        #expect(visible.find(query).map(\.id) == ["older-fall", SearchTerms.call])
+        #expect(visible.near(query).first?.guide.id == "older-fall")
+        #expect(visible.near(query).first?.isDanger == true)
+        #expect(visible.isNearDanger(query))
+        #expect(visible.urgent(query, certain: ["older-fall"])?.id == SearchTerms.call)
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        #expect(hidden.find(query).map(\.id) == [SearchTerms.call])
+        #expect(hidden.near(query).first?.isDanger == true)
+        let worldwide = GuideSearch(app(language, "001"), library: withdrawn)
+        #expect(worldwide.find(query).isEmpty)
+        #expect(worldwide.urgent(query, certain: []) == nil)
+    }
+
     @Test func specificFirstAidQueriesSelectOneAction() {
         let search = GuideSearch(app(.russian), library: complete)
         for (query, id) in [("ударили ножом в грудь", "open-chest"), ("knife wound", "severe-bleeding"),

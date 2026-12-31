@@ -221,6 +221,14 @@ struct GuideSearch: Sendable {
                 for phrase in GuidePhrases.bundled[code]?[id] ?? [] {
                     add(phrase.text, id, danger: urgent.contains(id) || phrase.danger)
                 }
+                // Keep the injury and its danger flag together, as for the source phrase.
+                // Ordinary search can show the guide. Urgent search still selects the call.
+                if let texts = GuideTranslation.all(code)[id]?.phrases,
+                   let source = GuidePhrases.bundled["en"]?[id], texts.count == source.count {
+                    for (text, phrase) in zip(texts, source) where phrase.danger {
+                        add(text, id, danger: true)
+                    }
+                }
             }
         }
         return result
@@ -703,6 +711,11 @@ struct GuideSearch: Sendable {
         // A violence guide starts with the emergency action. Keep its exact route in ordinary search.
         // The urgent and answer paths still use the danger flag.
         if Self.violenceGuide(text) == nil, let id = priority(text) {
+            // A dangerous injury can have a non-urgent guide. Keep the call next to it.
+            if let injury = injuries[Self.key(text)], injury.id == id, injury.danger,
+               let guide = guides[id], guide.urgency != .immediate {
+                return [guide, guides[SearchTerms.call]].compactMap(\.self)
+            }
             // The example phrases of a translation can be one word, and the call alone would hide the guide.
             let fall = id == SearchTerms.call && Self.falls.contains(Self.key(text)) ? guides["older-fall"] : nil
             return [fall, exactGuide(id, text: text)].compactMap(\.self)
