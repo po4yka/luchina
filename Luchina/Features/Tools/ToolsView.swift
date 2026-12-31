@@ -23,6 +23,7 @@ import SwiftUI
         .measure,
         .container,
         .storm,
+        .fridge,
         .waterCollection,
         .units,
         .water,

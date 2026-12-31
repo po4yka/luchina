@@ -1472,7 +1472,7 @@ extension Guide {
     }
 }
 
-private struct RelatedGuides: View {
+struct RelatedGuides: View {
     @Environment(\.appLocale) private var app
     let links: [String]
     var label: String?
