@@ -16,6 +16,8 @@ pub struct SearchEntry {
     pub names: String,
     /// Words that lead to this entry, in any language.
     pub terms: String,
+    /// The title and the terms of a translation. Nobody compared them with the words of the other entries, so they have less weight than the terms.
+    pub translated: String,
     pub text: String,
     pub urgent: bool,
     /// The card for each emergency. It comes after the urgent cards with an exact subject and before all others. If the query is its title, it is first.
@@ -28,6 +30,8 @@ const NAME: f32 = 1.2;
 const TEXT: f32 = 0.35;
 const FORM: f32 = 0.9;
 pub(crate) const TYPO: f32 = 0.6;
+/// Not more than `TYPO`: a translated word alone does not make a complete text urgent.
+const TRANSLATED: f32 = 0.6;
 
 /// Words without a subject. They are keys, not spellings.
 pub(crate) const STOP: &[&str] = &[
@@ -913,8 +917,8 @@ pub(crate) fn quality(query: &[char], word: &[char], typing: bool, typos: bool) 
     if longer - shorter > allowed + 3 {
         return 0.;
     }
-    // A word can have an error and another ending.
-    let ending = if shorter > 5 { 3 } else { 0 };
+    // A word can have an error and another ending, but not in the first letters: "concert" is not "coincé".
+    let ending = if shorter > 5 && common > 2 { 3 } else { 0 };
     if distance(query, word, ending) <= allowed || distance(word, query, ending) <= allowed {
         return TYPO;
     }
@@ -942,6 +946,7 @@ struct Card {
     title: Part,
     names: Part,
     terms: Part,
+    translated: Vec<Vec<char>>,
     /// The groups of `STATES` in the names.
     states: Vec<usize>,
     /// The guide is only for a baby, or only for a child or a baby.
@@ -959,6 +964,8 @@ struct Match {
     is_name: bool,
     /// The match is in the names, not only in the title.
     is_own_name: bool,
+    /// Only a word of the translation agrees.
+    is_translated: bool,
     score: f32,
 }
 
@@ -975,23 +982,27 @@ impl Card {
             found.is_own_name |= has(&self.names);
             found.subject = if is_same { 1. } else { found.subject.min(1.) };
             found.score = if is_same { 1. } else { found.score.min(1.) };
+            found.is_translated &= !is_same;
         }
         found
     }
 
     fn find_word(&self, word: &[char], typing: bool) -> Match {
-        let best = |words: &[Vec<char>]| {
+        let quality_in = |words: &[Vec<char>], typos: bool| {
             words
                 .iter()
-                .map(|w| quality(word, w, typing, true))
+                .map(|w| quality(word, w, typing, typos))
                 .fold(0., f32::max)
         };
+        let best = |words: &[Vec<char>]| quality_in(words, true);
         // Another form of the word is as good as the word, so the input order decides.
         let level = |quality: f32| if quality > TYPO { 1. } else { quality };
         let (in_title, in_names) = (best(&self.title.words), best(&self.names.words));
         let title = level(in_title);
         let names = level(in_names) * NAME;
-        let subject = title.max(names).max(level(best(&self.terms.words)));
+        let checked = title.max(names).max(level(best(&self.terms.words)));
+        let translated = level(quality_in(&self.translated, false)) * TRANSLATED;
+        let subject = checked.max(translated);
         let score = if subject > 0. {
             subject
         } else {
@@ -1016,6 +1027,7 @@ impl Card {
             // "Cheese" is near to "chest", so a spelling error alone is not a name.
             is_name: in_title.max(in_names) > TYPO,
             is_own_name: in_names > TYPO,
+            is_translated: checked == 0. && translated > 0.,
             score,
         }
     }
@@ -1103,6 +1115,12 @@ impl SearchIndex {
                     person,
                     names: Part::new(&entry.names),
                     terms: Part::new(&entry.terms),
+                    // A person, a blow or a fall is in the translations of many guides and does not tell the subject.
+                    translated: words(&entry.translated)
+                        .into_iter()
+                        .filter(|word| !RANKS.contains_key(word))
+                        .map(|word| word.0)
+                        .collect(),
                     text,
                     id: entry.id,
                     urgent: entry.urgent,
@@ -1147,6 +1165,8 @@ impl SearchIndex {
                         m.is_name
                     }
                 };
+                // A translated word does not tell a subject: "died" in the terms about grief must not hide "I want to die".
+                let is_subject = |m: &Match, least: f32| m.subject > least && !m.is_translated;
                 // They stay in the text, so the other word of "Is the road closed?" is not the only one.
                 let is_no_subject = VOCABULARY.other_words.contains(word)
                     || VOCABULARY.blood(word, language).is_some();
@@ -1157,7 +1177,7 @@ impl SearchIndex {
                         }
                         let found = card.find(Some(&word.0), None, false);
                         return (
-                            found.subject > if card.urgent { TYPO } else { 0. },
+                            is_subject(&found, if card.urgent { TYPO } else { 0. }),
                             is_name(card, &found),
                         );
                     }
@@ -1166,7 +1186,7 @@ impl SearchIndex {
                         // A child is not a subject.
                         .filter(|meaning| !matches!(**meaning, IS_BABY | IS_CHILD))
                         .map(|&meaning| card.find(None, Some(meaning), false))
-                        .filter(|found| found.subject > 0.)
+                        .filter(|found| is_subject(found, 0.))
                         .collect();
                     // A person without breath is always the subject.
                     let is_name =
@@ -1329,6 +1349,16 @@ impl SearchIndex {
             if count == 0 {
                 continue;
             }
+            // The translations and the steps of many guides have the words of a subject, for example "water" in German. The word must not lose its weight for that.
+            let checked = matches
+                .iter()
+                .filter(|m| m.subject > 0. && !m.is_translated)
+                .count();
+            let count = if checked > 0 && matches.iter().any(|m| m.is_translated) {
+                (checked * count).isqrt()
+            } else {
+                count
+            };
             // A rare word tells more about the subject.
             let is_person = matches!(meaning, Some(IS_BABY | IS_CHILD));
             let weight = (1. + self.cards.len() as f32 / count as f32).ln()
@@ -1342,7 +1372,7 @@ impl SearchIndex {
                 in_title[index] += usize::from(m.is_title);
                 has_topic[index] |= !is_person && m.subject > 0.;
                 matched[index] += usize::from(m.score > 0.);
-                is_named[index] |= m.subject > 0.;
+                is_named[index] |= m.subject > 0. && !m.is_translated;
             }
         }
         // The complete query is the title.
@@ -1424,6 +1454,7 @@ mod tests {
             // The first term is the name.
             names: terms.split(' ').next().unwrap_or("").into(),
             terms: terms.into(),
+            translated: String::new(),
             text: String::new(),
             urgent,
             general: id == "call",
@@ -1719,6 +1750,7 @@ mod tests {
             "кровотечения",
             "кровотичение",
             "кравотечение",
+            "кравотечения",
             "крвотечение",
             "krovotechenie",
             "krovotecheniye",
@@ -2123,6 +2155,49 @@ mod tests {
             keys("п’ять п'ять"),
             [key("piat", false), key("piat", false)]
         );
+    }
+
+    #[test]
+    fn a_word_with_an_error_and_another_ending_keeps_its_first_letters() {
+        let index = SearchIndex::new(vec![entry("choking", "", "coincé", true)]);
+        assert!(index.search("concert ").is_empty());
+        assert_eq!(index.search("coimcent "), ["choking"]);
+    }
+
+    #[test]
+    fn a_translated_word_finds_a_guide_but_does_not_displace_a_checked_word() {
+        let translated = |id: &str, terms: &str, translated: &str| SearchEntry {
+            translated: translated.into(),
+            ..entry(id, "", terms, true)
+        };
+        let index = SearchIndex::new(vec![
+            translated("birth", "Geburt", "Blutungen Wehen stoppen"),
+            translated("bleeding", "Blutung", "starke Blutung"),
+            translated("ice", "Eis", "Wasser eingebrochen Person"),
+            translated("cold-water", "kaltes Wasser", "Kälteschock"),
+            translated("tracks", "Gleis", "Bahnsteig gestürzt"),
+        ]);
+        assert_eq!(index.search("Blutung")[0], "bleeding");
+        assert_eq!(index.search("Wasser ")[0], "cold-water");
+        assert_eq!(index.search("Wehen")[0], "birth");
+        // A spelling error is permitted only in a checked word.
+        assert_eq!(index.search("Blutumg "), ["bleeding"]);
+        assert!(index.search("Wahen ").is_empty());
+        // Half of a text is not enough for a guide that is not urgent, and a fall is not about the tracks only.
+        assert!(index.search("Kind gestürzt").is_empty());
+        // A translated word alone is not a subject of a complete text.
+        assert!(index.subjects("Wehen", "de").is_empty());
+
+        let index = SearchIndex::new(vec![
+            entry("suicide", "", "померти", true),
+            SearchEntry {
+                urgent: false,
+                ..translated("grief", "горе", "помер близький померла")
+            },
+        ]);
+        let subjects = index.subjects("Я хочу померти", "uk");
+        assert!(subjects.iter().any(|s| s.id == "suicide" && s.is_certain));
+        assert!(subjects.iter().all(|s| s.id != "grief"));
     }
 
     #[test]
