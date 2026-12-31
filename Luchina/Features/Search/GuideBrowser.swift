@@ -49,6 +49,12 @@ struct GuideBrowser: View {
             case let .collection(group):
                 if session?.urgent != false { EmergencyCall() }
                 guides(group == .health ? catalog : index.collection(group), index: index, label: group.label(app))
+                if [.violence, .safety, .digital].contains(group), index.collection(group).contains(where: \.discreet) {
+                    Section {} footer: {
+                        Text(app.text("The search of the iPhone and Siri do not show guides that have the “Quick close” button.", table: "GuideBrowser"))
+                            .accessibilityIdentifier("browse.systemSearch")
+                    }
+                }
             }
         }
         .discreetExit(page == .collection(.violence) || page == .collection(.safety), identifier: "browse.quickClose")

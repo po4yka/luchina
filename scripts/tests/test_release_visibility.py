@@ -11,7 +11,7 @@ SIMULATOR = "DEBUG && targetEnvironment(simulator)"
 # Do not add a screen, a guide, a scene or a tool that a release does not have.
 TEST_HELPERS = {
     ("Luchina/App/GuideLibrary.swift", SIMULATOR): 2,
-    ("Luchina/App/LuchinaApp.swift", SIMULATOR): 2,
+    ("Luchina/App/LuchinaApp.swift", SIMULATOR): 3,
     ("Luchina/Data/Energy.swift", SIMULATOR): 1,
     ("Luchina/Data/LocalFile.swift", SIMULATOR): 1,
     ("Luchina/Data/NetworkCheck.swift", SIMULATOR): 1,

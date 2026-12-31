@@ -293,7 +293,7 @@ P0. Allow 2–3 weeks. Complete the five mode workflows in the [specification](S
 
 Test widgets, Shortcuts, App Intents, the Action button, timers, notifications and Live Activities without private lock screen data. Confirm the user can always decline suggested modes.
 
-Status on 27 December 2026: the modes, the optional setup, the readiness check, the simple view, one widget, one control and one App Intent are implemented and pass the simulator checks. The widget, the control and the intent open only public functions. Open: the lock screen, the Action button and Siri phrases on a physical iPhone, and signing of the widget extension. See [Preparedness experience](EXPERIENCE.md).
+Status on 27 December 2026: the modes, the optional setup, the readiness check, the simple view, one widget, one control and one App Intent are implemented and pass the simulator checks. The widget, the control and the intent open only public functions. A second App Intent opens the guides from the search of the iPhone and from Siri. Open: the search of the iPhone on a physical iPhone, the lock screen, the Action button and Siri phrases on a physical iPhone, and signing of the widget extension. See [Preparedness experience](EXPERIENCE.md).
 
 Status on 31 December 2026: the fridge and the departure tools can show a [timer on the lock screen](EXPERIENCE.md#timers-notifications-and-live-activities). The check on a physical iPhone is open.
 

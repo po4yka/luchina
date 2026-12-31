@@ -49,7 +49,8 @@ private func walk(ascent: Double? = 0, returns: Bool = false) -> Walk {
     #expect(single.timeZone == zone && single.note == "In danger, leave at once.")
     let back = try #require(try timer(9, returns: true))
     #expect(try #require(back.later).date > back.end.date)
-    #expect(try #require(try #require(try timer(7, ascent: nil)).note).contains("not included"))
+    let withoutClimb = try #require(try timer(7, ascent: nil))
+    #expect(try #require(withoutClimb.note).contains("not included"))
     #expect(try timer(1) == nil, "It is too late")
     #expect(try !#require(try timer(30)).fits(at: start), "iOS ends the timer before the departure")
 }

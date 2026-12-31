@@ -162,6 +162,35 @@ final class ExperienceFlowTests: XCTestCase {
         capture("Search after the request")
     }
 
+    /// The search of the iPhone and Siri can ask for a guide while another guide or the plan is open.
+    func testASystemRequestOpensAGuide() {
+        launch("en-GE")
+        requestGuide("cpr-adult")
+        for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { tap(app.buttons["guide.next"]) }
+        tap(app.buttons["guide.rhythm"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
+        // The same guide is open, so its rhythm must continue.
+        requestGuide("cpr-adult")
+        XCTAssertFalse(app.alerts.firstMatch.appears(timeout: 2))
+        XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
+        // The question names the other guide.
+        requestGuide("burns")
+        XCTAssertTrue(app.alerts["Burns and scalds"].appears(timeout: 12))
+        capture("Question before another guide")
+        app.alerts.buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
+        requestGuide("burns")
+        tap(app.alerts.buttons["Close and open"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].disappears())
+        XCTAssertTrue(app.buttons["guide.next"].appears(timeout: 12))
+        capture("Guide from a system request")
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["public.close"].disappears())
+        XCTAssertTrue(app.tabBars.buttons["Now"].isHittable)
+    }
+
+    private func requestGuide(_ id: String) { notify_post("luchina.guide." + id) }
+
     private func launch(_ locale: String, large: Bool = false, arguments: [String] = []) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments

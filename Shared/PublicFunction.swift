@@ -42,18 +42,25 @@ enum PublicFunction: String, AppEnum {
     }
 }
 
+/// A screen that the system asked for.
+enum SystemRequest: Equatable {
+    case function(PublicFunction)
+    /// The ID of a guide.
+    case guide(String)
+}
+
 /// Keeps the last request until a screen can show it. The system can start the app for a request.
 @Observable @MainActor
 final class FunctionRequests {
     static let shared = FunctionRequests()
     @ObservationIgnored private var received = ContinuousClock.now
-    var next: PublicFunction? {
+    var next: SystemRequest? {
         didSet { received = .now }
     }
 
     // A shortcut can arrive while the previous sheet still closes. Keep it for the
     // foreground transition, but never open it after a long stay in the background.
-    func takeIfActive(_ active: Bool, now: ContinuousClock.Instant = .now) -> PublicFunction? {
+    func takeIfActive(_ active: Bool, now: ContinuousClock.Instant = .now) -> SystemRequest? {
         guard active, let target = next else { return nil }
         defer { next = nil }
         return received.duration(to: now) < .seconds(30) ? target : nil
@@ -65,7 +72,13 @@ final class FunctionRequests {
         for item in PublicFunction.allCases {
             var token: Int32 = 0
             notify_register_dispatch("luchina.function.\(item.rawValue)", &token, .main) { _ in
-                MainActor.assumeIsolated { FunctionRequests.shared.next = item }
+                MainActor.assumeIsolated { FunctionRequests.shared.next = .function(item) }
+            }
+        }
+        for id in ["burns", "cpr-adult"] {
+            var token: Int32 = 0
+            notify_register_dispatch("luchina.guide.\(id)", &token, .main) { _ in
+                MainActor.assumeIsolated { FunctionRequests.shared.next = .guide(id) }
             }
         }
     }
@@ -85,7 +98,7 @@ struct OpenFunctionIntent: AppIntent {
     static var parameterSummary: some ParameterSummary { Summary("Open \(\.$target)", table: "System") }
 
     @MainActor func perform() async throws -> some IntentResult {
-        FunctionRequests.shared.next = target
+        FunctionRequests.shared.next = .function(target)
         return .result()
     }
 }
