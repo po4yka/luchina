@@ -99,16 +99,26 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
     }
 }
 
-@Test func `each shelter instruction has a source and a guide language`() {
-    let guides = ShelterGuide.steps + ShelterPeriod.allCases.map(ShelterGuide.period)
-    let georgian = AppLocale(language: .georgian, region: "GE")
-    let russian = AppLocale(language: .russian, region: "GE")
-    for guide in guides {
+@Test func `each shelter instruction has a source and a guide language`() throws {
+    let guides = ShelterPeriod.allCases.map(ShelterGuide.period) + ShelterGuide.steps
+    let digits = { (text: String) in text.split { !$0.isNumber }.map(String.init) }
+    for (index, guide) in guides.enumerated() {
         #expect(!guide.sources.isEmpty)
-        #expect(guide.text(georgian) == guide.english)
-        #expect(guide.text(russian) == guide.russian)
-        let digits = { (text: String) in text.split { !$0.isNumber }.map(String.init) }
-        #expect(digits(guide.english) == digits(guide.russian))
+        for language in AppLanguage.allCases {
+            var app = AppLocale(language: .georgian, region: "GE")
+            app.guideLanguage = language
+            let expected: String
+            switch language {
+            case .english: expected = guide.english
+            case .russian: expected = guide.russian
+            default:
+                let translation = try #require(GuideTranslation.all(language.rawValue)[GuideTranslation.shelter])
+                expected = try #require(translation.text["/\(index)"])
+                #expect(!expected.isEmpty && expected != guide.english)
+            }
+            #expect(guide.text(app) == expected)
+            #expect(digits(guide.english) == digits(expected))
+        }
     }
     #expect(Set(guides.flatMap(\.sources)) == Set(ShelterSource.allCases))
     #expect(ShelterSource.allCases.allSatisfy { $0.url?.scheme == "https" })
