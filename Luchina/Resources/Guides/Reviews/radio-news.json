@@ -1,0 +1,93 @@
+{
+  "content": "09171bd6fea5e811",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "b7b023b43d59da60",
+      "findings": [
+        {
+          "text": "Listening at set times could miss an urgent order.",
+          "resolution": "The step says to keep listening while there is direct danger."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "b7b023b43d59da60",
+      "findings": [
+        {
+          "text": "The reader could delay evacuation to compare sources.",
+          "resolution": "The step says to act at once on an official order."
+        },
+        {
+          "text": "The test near a window could mislead a sheltering person.",
+          "resolution": "The test is in advance. In shelter, stay away from windows."
+        },
+        {
+          "text": "The step on neighbors had no safety condition.",
+          "resolution": "Added."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "e59231b16a4fb265",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "e59231b16a4fb265",
+      "findings": [
+        {
+          "text": "The Russian text did not say that the test is in advance.",
+          "resolution": "Corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d74a87717e35b909",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d74a87717e35b909",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "09171bd6fea5e811",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "09171bd6fea5e811",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
