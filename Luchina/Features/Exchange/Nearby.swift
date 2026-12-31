@@ -193,7 +193,7 @@ final class Nearby {
         defer { calling.remove(device.id) }
         for peer in exchange.active where running {
             if isConnected(peer.id) { continue }
-            guard let secure = callPeer(own: exchange.keys.link, peer: peer.keys.link), let first = secure.writeHandshake(),
+            guard let secure = callPeer(purpose: .exchange, own: exchange.keys.link, peer: peer.keys.link), let first = secure.writeHandshake(),
                   let link = try? await device.connect() else { continue }
             var packets = link.packets.makeAsyncIterator()
             let limit = closeLater(link)
@@ -220,7 +220,7 @@ final class Nearby {
     }
 
     private func greet(_ link: any PacketLink) async -> (Connection, AsyncStream<Data>.Iterator, Task<Void, Never>)? {
-        guard let exchange = session.household?.exchange, let secure = answerPeer(own: exchange.keys.link) else { return nil }
+        guard let exchange = session.household?.exchange, let secure = answerPeer(purpose: .exchange, own: exchange.keys.link) else { return nil }
         var packets = link.packets.makeAsyncIterator()
         let limit = closeLater(link)
         guard let first = await packets.next(isolation: #isolation), secure.readHandshake(packet: first), let key = secure.peer(),

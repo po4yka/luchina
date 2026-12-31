@@ -6,7 +6,6 @@ use std::sync::{Arc, Mutex, PoisonError};
 use snow::{Builder, HandshakeState, TransportState};
 
 const PATTERN: &str = "Noise_IK_25519_ChaChaPoly_SHA256";
-const PROLOGUE: &[u8] = b"Luchina.link.1";
 const MAX_PACKET: usize = 65535;
 const TAG: usize = 16;
 /// One event with its signature fits.
@@ -22,12 +21,30 @@ enum State {
     Closed,
 }
 
+/// Both protocols use the same keys. The purpose is a part of the handshake, so nobody can lead a connection of one protocol to the other one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum LinkPurpose {
+    /// The events, envelopes and copies of the family.
+    Exchange,
+    /// One large file.
+    File,
+}
+
+impl LinkPurpose {
+    fn prologue(self) -> &'static [u8] {
+        match self {
+            Self::Exchange => b"Luchina.link.1",
+            Self::File => b"Luchina.file.1",
+        }
+    }
+}
+
 #[derive(uniffi::Object)]
 pub struct SecureLink(Mutex<State>);
 
-fn link(own: &[u8], peer: Option<&[u8]>) -> Option<Arc<SecureLink>> {
+fn link(purpose: LinkPurpose, own: &[u8], peer: Option<&[u8]>) -> Option<Arc<SecureLink>> {
     let mut builder = Builder::new(PATTERN.parse().ok()?)
-        .prologue(PROLOGUE)
+        .prologue(purpose.prologue())
         .ok()?
         .local_private_key(own)
         .ok()?;
@@ -45,13 +62,13 @@ fn link(own: &[u8], peer: Option<&[u8]>) -> Option<Arc<SecureLink>> {
 
 /// Starts a connection. Only the owner of `peer` can read the first message.
 #[uniffi::export]
-pub fn call_peer(own: &[u8], peer: &[u8]) -> Option<Arc<SecureLink>> {
-    link(own, Some(peer))
+pub fn call_peer(purpose: LinkPurpose, own: &[u8], peer: &[u8]) -> Option<Arc<SecureLink>> {
+    link(purpose, own, Some(peer))
 }
 
 #[uniffi::export]
-pub fn answer_peer(own: &[u8]) -> Option<Arc<SecureLink>> {
-    link(own, None)
+pub fn answer_peer(purpose: LinkPurpose, own: &[u8]) -> Option<Arc<SecureLink>> {
+    link(purpose, own, None)
 }
 
 impl SecureLink {
@@ -165,8 +182,8 @@ mod tests {
 
     fn connected() -> (Arc<SecureLink>, Arc<SecureLink>) {
         let (first, second) = (keys(), keys());
-        let caller = call_peer(&first.0, &second.1).unwrap();
-        let answer = answer_peer(&second.0).unwrap();
+        let caller = call_peer(LinkPurpose::Exchange, &first.0, &second.1).unwrap();
+        let answer = answer_peer(LinkPurpose::Exchange, &second.0).unwrap();
         assert!(answer.read_handshake(&caller.write_handshake().unwrap()));
         assert_eq!(answer.peer(), Some(first.1));
         assert!(caller.read_handshake(&answer.write_handshake().unwrap()));
@@ -201,8 +218,8 @@ mod tests {
     #[test]
     fn another_device_cannot_answer() {
         let (first, second, other) = (keys(), keys(), keys());
-        let caller = call_peer(&first.0, &second.1).unwrap();
-        let answer = answer_peer(&other.0).unwrap();
+        let caller = call_peer(LinkPurpose::Exchange, &first.0, &second.1).unwrap();
+        let answer = answer_peer(LinkPurpose::Exchange, &other.0).unwrap();
         assert!(!answer.read_handshake(&caller.write_handshake().unwrap()));
         assert_eq!(answer.write_handshake(), None);
     }
@@ -219,6 +236,20 @@ mod tests {
         let mut bytes = caller.encrypt(b"one").unwrap();
         *bytes.last_mut().unwrap() ^= 1;
         assert_eq!(answer.decrypt(&bytes), None);
-        assert!(call_peer(&[1; 3], &[1; 32]).is_none());
+        assert!(call_peer(LinkPurpose::Exchange, &[1; 3], &[1; 32]).is_none());
+    }
+
+    #[test]
+    fn a_connection_for_a_file_cannot_reach_the_exchange() {
+        let (first, second) = (keys(), keys());
+        for (called, answered) in [
+            (LinkPurpose::File, LinkPurpose::Exchange),
+            (LinkPurpose::Exchange, LinkPurpose::File),
+        ] {
+            let caller = call_peer(called, &first.0, &second.1).unwrap();
+            let answer = answer_peer(answered, &second.0).unwrap();
+            assert!(!answer.read_handshake(&caller.write_handshake().unwrap()));
+            assert_eq!(answer.write_handshake(), None);
+        }
     }
 }
