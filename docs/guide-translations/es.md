@@ -112,3 +112,13 @@ source. This was a model check, not a professional review.
 
 In step 6, the sentence now puts the safety condition before the instruction to stop sharing the location.
 The battery phrase retains both swelling and strong heating. It needed no change.
+
+### Digital safety follow-up
+
+On 2026-12-31, OpenAI gpt-6.3-astra and Anthropic Claude Sonnet 5.6 checked
+the updated `forced-unlock` instructions and queries against English and Russian.
+These were model checks.
+
+The warning about a block now covers more than a blocked contact. The query about opening the phone specifies unlocking. The previous passcode action uses the [Apple label](https://support.apple.com/es-es/127950).
+The English query about showing chats has two readings. The translation keeps
+the Russian meaning. Someone uses threats to make the reader show their chats.

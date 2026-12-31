@@ -145,3 +145,13 @@ source. This was a model check, not a professional review.
 
 Step 4 now covers accounts at risk and distinguishes the phone lock from the SIM suspension. The text also clarifies the contact details for Lost Mode. A search phrase now refers to a bank PIN without limiting it to a card.
 The battery phrase retains both swelling and strong heating. It needed no change.
+
+### Digital safety follow-up
+
+On 2026-12-31, OpenAI gpt-6.3-astra and Anthropic Claude Sonnet 5.6 checked
+the updated `forced-unlock` instructions and queries against English and Russian.
+These were model checks.
+
+The first step makes clear when to leave. The instruction gives the time of the action outside the button name. A query now specifies unlocking the phone. The previous passcode action uses the [Apple label](https://support.apple.com/uk-ua/127950).
+The English query about showing chats has two readings. The translation keeps
+the Russian meaning. Someone uses threats to make the reader show their chats.

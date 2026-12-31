@@ -413,3 +413,13 @@ source. This was a model check, not a professional review.
 
 Step 6 now makes safety a condition for ending location sharing. Step 7 now gives the maximum time for use of the old passcode. The same time limit was corrected in the two other affected guides.
 The battery phrase retains both swelling and strong heating. It needed no change.
+
+### Digital safety follow-up
+
+On 2026-12-31, OpenAI gpt-6.3-astra and Anthropic Claude Sonnet 5.6 checked
+the updated `forced-unlock` instructions and queries against English and Russian.
+These were model checks.
+
+The text names the person who makes the threat. It distinguishes a demand from a request. The checks cover actual changes, sensitive accounts and recovery contacts.
+The English query about showing chats has two readings. The translation keeps
+the Russian meaning. Someone uses threats to make the reader show their chats.

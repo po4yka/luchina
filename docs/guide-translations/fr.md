@@ -109,3 +109,13 @@ source. This was a model check, not a professional review.
 
 Steps 8 and 9 now specify email to prevent confusion with chat or voicemail.
 The battery phrase retains both swelling and strong heating. It needed no change.
+
+### Digital safety follow-up
+
+On 2026-12-31, OpenAI gpt-6.3-astra and Anthropic Claude Sonnet 5.6 checked
+the updated `forced-unlock` instructions and queries against English and Russian.
+These were model checks.
+
+The passcode menu now names both biometric options. The bank query specifies the PIN. The instruction gives the time of the action outside the button name. The previous passcode action uses the [Apple label](https://support.apple.com/fr-fr/127950).
+The English query about showing chats has two readings. The translation keeps
+the Russian meaning. Someone uses threats to make the reader show their chats.

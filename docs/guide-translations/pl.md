@@ -122,3 +122,13 @@ source. This was a model check, not a professional review.
 
 Step 2 now separates the safe device from the warning about microphones. Step 4 distinguishes a remote phone lock from a SIM suspension. A search phrase now refers to a partner without specifying gender.
 The battery phrase retains both swelling and strong heating. It needed no change.
+
+### Digital safety follow-up
+
+On 2026-12-31, OpenAI gpt-6.3-astra and Anthropic Claude Sonnet 5.6 checked
+the updated `forced-unlock` instructions and queries against English and Russian.
+These were model checks.
+
+The text now distinguishes recovery contacts from other account details. The banking PIN query has the correct case. The previous passcode action uses the [Apple label](https://support.apple.com/pl-pl/127950).
+The English query about showing chats has two readings. The translation keeps
+the Russian meaning. Someone uses threats to make the reader show their chats.

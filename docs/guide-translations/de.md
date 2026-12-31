@@ -774,3 +774,13 @@ source. This was a model check, not a professional review.
 
 Step 9 now specifies sensitive accounts. The previous wording referred to important accounts.
 The battery phrase retains both swelling and strong heating. It needed no change.
+
+### Digital safety follow-up
+
+On 2026-12-31, OpenAI gpt-6.3-astra and Anthropic Claude Sonnet 5.6 checked
+the updated `forced-unlock` instructions and queries against English and Russian.
+These were model checks.
+
+The passcode menu now names both biometric options. The query about opening a phone specifies unlocking. The previous passcode action uses the [Apple label](https://support.apple.com/de-de/127950).
+The English query about showing chats has two readings. The translation keeps
+the Russian meaning. Someone uses threats to make the reader show their chats.
