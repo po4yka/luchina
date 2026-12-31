@@ -8,6 +8,7 @@
 import argparse
 import importlib.util
 import json
+import os
 import math
 import resource
 import shutil
@@ -356,8 +357,10 @@ def build(sources, box, output, white, quality, rings=None):
         save = []
         return tile, make(tile, save), save
 
-    with closing(sqlite3.connect(output)) as data, data:
+    # On an exFAT disk the identity of an empty file changes at the first write, and SQLite then refuses this connection.
+    with closing(sqlite3.connect(output)) as data:
         data.execute("CREATE TABLE metadata (name TEXT, value TEXT)")
+    with closing(sqlite3.connect(output)) as data, data:
         data.execute("CREATE TABLE tiles (zoom_level INTEGER, tile_column INTEGER, tile_row INTEGER, tile_data BLOB)")
         # The app refuses zoom levels in the metadata. The archive has them in its header.
         rows = dict(name="Luchina images", format="webp", type="baselayer", bounds=",".join(map(str, box)))
@@ -376,6 +379,8 @@ def build(sources, box, output, white, quality, rings=None):
         for tile in sorted(wanted[0]):
             make(tile, save := [], ready)
             write(save)
+        # Without it, pmtiles reads the full table for each tile.
+        data.execute("CREATE UNIQUE INDEX tile_index ON tiles (zoom_level, tile_column, tile_row)")
         count = data.execute("SELECT count(*) FROM tiles").fetchone()[0]
     return count, sum(missing) / (len(wanted[-1]) * SIDE * SIDE)
 
@@ -399,7 +404,8 @@ def main():
     if target.exists():
         raise SystemExit(f"{target} exists")
     options.output.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as folder:
+    # The table and the copy that pmtiles makes have the size of the archive, and the system disk can be too small for them.
+    with tempfile.TemporaryDirectory(dir=options.output, ignore_cleanup_errors=True) as folder:
         table = Path(folder) / "images.mbtiles"
         count, missing = build(options.sources, options.box, table, options.white, options.quality, options.outline and read_outline(options.outline))
         if not count:
@@ -408,8 +414,9 @@ def main():
         part = options.output / "part.pmtiles"
         part.unlink(missing_ok=True)
         for command in (["convert", table, part], ["verify", part]):
-            if subprocess.run(["pmtiles", *command], stdout=subprocess.DEVNULL).returncode:
-                raise SystemExit("pmtiles failed")
+            result = subprocess.run(["pmtiles", *command], env=os.environ | {"TMPDIR": folder}, stdout=subprocess.PIPE, text=True)
+            if result.returncode:
+                raise SystemExit(f"pmtiles failed: {result.stdout[-500:]}")
         part.rename(target)
     print(json.dumps({"tiles": count, "bytes": target.stat().st_size, "without data": f"{missing:.1%}"}))
 
