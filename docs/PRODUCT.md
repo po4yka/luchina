@@ -26,6 +26,8 @@ This page describes the 0.10 development build. See the [specification](SPECIFIC
 
 Set a target and daily use. Enter batches by place and expiration date. Record consumption and disposal. Check shopping suggestions and confirm a purchase before adding it to the inventory. Review the inventory in the app or enable local reminders. Save an encrypted copy and keep its key separately. The file contains one snapshot, with no automatic updates.
 
+Estimate the water in a container from its shape, sizes and water level. Enter the sizes, or measure them with the camera. The result is approximate and has a range. Use a printed volume if the container has one. Confirm the amount and the use before you save it. The app does not check the quality of the water or if the container is suitable.
+
 ### Scan a package
 
 Open Supplies → Scan package, or scan in the form of an existing batch. Take a photo or select one. Add a photo of another side if a value is missing. Select each suggestion that agrees with the package, and type the other values. If the app cannot be sure about a date, it asks you. Turn on the switch below the form to remember the name and the quantity for the barcode. The next scan of that product suggests them, but you must read the new expiration date. The app cannot read Georgian text in a photo. It does not tell you if food is safe to eat.

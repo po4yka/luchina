@@ -57,6 +57,11 @@ struct StocksView: View {
                         .buttonStyle(.plain)
                         .accessibilityHint(missingBatch(kind) == nil ? app.text("Edit quantity or daily use") : app.text("Add batch"))
                         .accessibilityIdentifier("inventory.category.\(kind.rawValue)")
+                        if kind == .water {
+                            NavigationLink { ContainerView() } label: {
+                                Label(app.text("Measure water in a container", table: "Container"), systemImage: "waterbottle")
+                            }.accessibilityIdentifier("inventory.container")
+                        }
                     }
                 } header: {
                     Text(app.text("Daily needs"))
