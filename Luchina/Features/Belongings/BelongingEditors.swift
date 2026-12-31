@@ -16,7 +16,7 @@ struct RoomEditor: View {
     private var saved: Bool { session.household?.belongings?.rooms.contains { $0.id == room.id } == true }
 
     var body: some View {
-        Editor(title: app.text("Room", table: "Belongings"), draft: Draft(value: room, photos: photos), valid: room.valid && photos.loading == 0, remove: saved ? remove : nil, save: save) {
+        Editor(title: app.text("Room", table: "Belongings"), draft: Draft(value: room, photos: photos), valid: room.valid && photos.loading == 0, remove: saved ? { remove() } : nil, save: save) {
             Section {
                 EntryField(title: app.text("Name", table: "Belongings"), prompt: app.text("For example, kitchen", table: "Belongings"),
                            text: $room.name.limited(Belonging.nameLimit), fieldID: "room.name")
@@ -99,7 +99,7 @@ struct ThingEditor: View {
 
     var body: some View {
         Editor(title: app.text("Thing", table: "Belongings"), draft: Draft(value: thing, photos: photos, price: priceText, currency: selectedCurrency ?? ""),
-               valid: thing.valid && entered != nil && photos.loading == 0, remove: saved ? remove : nil, save: save) {
+               valid: thing.valid && entered != nil && photos.loading == 0, remove: saved ? { remove() } : nil, save: save) {
             Section {
                 EntryField(title: app.text("Name", table: "Belongings"), prompt: app.text("For example, washing machine", table: "Belongings"),
                            text: $thing.name.limited(Belonging.nameLimit), fieldID: "thing.name")
