@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "smart-home-access",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "digitalSection": "tracking",
+  "symbol": "house",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nistalking": {
+      "title": "Stalking",
+      "publisher": "nidirect, Northern Ireland government",
+      "url": "https://www.nidirect.gov.uk/articles/stalking",
+      "region": "GB",
+      "published": "2026-12-17",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "appletracker": {
+      "title": "Detect unwanted trackers",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/detect-unwanted-trackers-ips139b15fd9/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvphone": {
+      "title": "Stalkerware: Phone Surveillance and Safety for Survivors",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
+      "region": "US",
+      "published": "2022-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "home": {
+      "title": "Smart Home",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/smart-home",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "iot": {
+      "title": "IoT Evidence",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/iot-evidence",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Someone controls my smart home",
+    "ru": "Кто-то управляет устройствами в доме"
+  },
+  "scope": {
+    "en": "Locks, alarms, lights, cameras or heating change unexpectedly. A fault is also possible.",
+    "ru": "Неожиданно срабатывают замки, сигнализация, свет, камеры или отопление. Возможна и неисправность."
+  },
+  "terms": {
+    "en": "smart home camera doorbell thermostat locks speaker access",
+    "ru": "умный дом замки домофон колонка камеры отопление сигнализация"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you are in danger now, call emergency services from any phone. Get to a safe public place if you can. Do not wait to collect evidence.",
+        "ru": "Если опасность грозит сейчас, звоните в экстренную службу с любого телефона. Если можете, выйдите в безопасное людное место. Не ждите, пока соберёте доказательства."
+      },
+      "support": [
+        {
+          "source": "nistalking",
+          "passage": "Staying safe and reporting stalking"
+        },
+        {
+          "source": "appletracker",
+          "passage": "Unwanted tracking notifications and safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history.",
+        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A spyware search, a block or a change of access may alert the person and increase danger. If there is any risk, use a safer device to plan with a violence support service or police before making changes.",
+        "ru": "Поиск шпионской программы, блокировку или смену доступа могут заметить. Опасность может возрасти. Если есть такой риск, до изменений обсудите план безопасности со службой помощи пострадавшим от насилия или полицией с безопасного устройства."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If access to the home or essential equipment could fail, plan a safe exit and another way to get help before changing anything. Do not switch off a system you rely on for safety.",
+        "ru": "Если можно потерять доступ в дом или к важным устройствам, заранее продумайте выход и другой способ вызова помощи. Не отключайте систему, от которой зависит ваша безопасность."
+      },
+      "support": [
+        {
+          "source": "home",
+          "passage": "Survivor Privacy Risks and Strategies"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A shared account may expose your activity. Check who can see notes before recording anything. When safe, list devices, hubs, apps, unusual events and administrator or guest access.",
+        "ru": "Общий аккаунт может выдать ваши действия. До записи проверьте, кто увидит заметки. Когда безопасно, перечислите устройства, центры управления, приложения, необычные события и доступ администраторов и гостей."
+      },
+      "support": [
+        {
+          "source": "home",
+          "passage": "Survivor Privacy Risks and Strategies"
+        },
+        {
+          "source": "iot",
+          "passage": "Account access and evidence from connected devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From a safe device ask the provider who can see recordings and whether changes send alerts or erase records. Plan with a support service before removing access. Preserve evidence only if safe.",
+        "ru": "С безопасного устройства спросите поставщика, кто видит записи, вызывают ли изменения уведомления или удаление данных. До отзыва доступа обсудите план со службой помощи. Сохраняйте доказательства только если безопасно."
+      },
+      "support": [
+        {
+          "source": "home",
+          "passage": "Survivor Privacy Risks and Strategies"
+        },
+        {
+          "source": "iot",
+          "passage": "Account access and evidence from connected devices"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    }
+  ]
+}

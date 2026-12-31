@@ -48,10 +48,11 @@ struct GuideBrowser: View {
                 guides(outdoors, index: index, label: topic.label(app))
             case let .collection(group):
                 if session?.urgent != false { EmergencyCall() }
-                guides(group == .health ? catalog : index[group], index: index, label: group.label(app))
+                guides(group == .health ? catalog : index.collection(group), index: index, label: group.label(app))
             }
         }
         .discreetExit(page == .collection(.violence) || page == .collection(.safety), identifier: "browse.quickClose")
+        .discreetExit(page == .collection(.digital) && index.collection(.digital).contains(where: \.discreet), identifier: "search.quickClose")
         .navigationTitle(page == .collection(.health) ? app.text("First aid", table: "GuideBrowser")
                          : textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
         .navigationBarTitleDisplayMode(.inline)
@@ -157,6 +158,7 @@ struct GuideBrowser: View {
                 if page != .collection(.health) {
                     rowTitle(label.title, symbol: label.symbol)
                         .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         .accessibilityAddTraits(.isHeader)
                 }
                 if app.guides.language != app.language {
@@ -199,6 +201,21 @@ struct GuideBrowser: View {
             }
         } else if cards.isEmpty {
             empty
+        } else if page == .collection(.digital) {
+            let urgent = cards.filter { $0.urgency == .immediate }
+            if !urgent.isEmpty {
+                Section(heading(.immediate)) {
+                    ForEach(urgent) { GuideLink(guide: $0) }
+                }
+            }
+            ForEach(DigitalSection.allCases, id: \.self) { section in
+                let matches = cards.filter { $0.urgency != .immediate && ($0.digitalSection ?? .communication) == section }
+                if !matches.isEmpty {
+                    Section(section.title(app)) {
+                        ForEach(matches) { GuideLink(guide: $0) }
+                    }
+                }
+            }
         } else if page == .collection(.waterSafety) {
             let visible = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
             ForEach(WaterSafetySection.allCases) { section in

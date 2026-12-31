@@ -765,3 +765,29 @@ These defects were found in the comparison with the English text. All are correc
 On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
 
 Neither check found an urgent translation error. The value check caught an incomplete vegetable rule in thawed-food. The text and speech now give both limits and the conditions for refreezing.
+
+## Digital safety and communication
+
+On 2026-12-31, OpenAI GPT-6 and Anthropic Claude Opus 5.6 compared the translation
+of `forced-unlock` and the new search phrase for `battery-warning` with the English
+source. This was a model check, not a professional review.
+
+Step 9 now specifies sensitive accounts. The previous wording referred to important accounts.
+The battery phrase retains both swelling and strong heating. It needed no change.
+
+### Digital safety follow-up
+
+On 2026-12-31, OpenAI gpt-6.3-astra and Anthropic Claude Sonnet 5.6 checked
+the updated `forced-unlock` instructions and queries against English and Russian.
+These were model checks.
+
+The passcode menu now names both biometric options. The query about opening a phone specifies unlocking. The previous passcode action uses the [Apple label](https://support.apple.com/de-de/127950).
+The English query about showing chats has two readings. The translation keeps
+the Russian meaning. Someone uses threats to make the reader show their chats.
+
+## Targeted check of the digital safety guides
+
+On 2026-12-31, OpenAI `gpt-6.3-astra` compared these guides with the defects that it had found in
+another draft. Anthropic Claude Opus 5.6 examined each finding and changed `car-tracking`, `child-blackmail`, `forced-unlock`, `intimate-image-threats`, `intimate-images-shared`.
+“Public services” now means services that are open to the public. The Android lock has the name from Google Help.
+This was a model check of known defects, not a full or professional review.

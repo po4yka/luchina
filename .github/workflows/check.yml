@@ -36,7 +36,7 @@ jobs:
             grep -qvE '\.md$|^(LICENSE|skills-lock\.json)$|^(docs|\.agents|\.claude)/' <<< "$files" || app=false
           fi
           parts='["fast"]'
-          [ "$FULL" = false ] || parts='["access", "maps", "plan", "scenes", "flows"]'
+          [ "$FULL" = false ] || parts='["unit", "urgent", "access", "topics", "safety", "search", "maps", "plan", "home", "tools", "scenes", "flows"]'
           { echo "app=$app"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
       - name: Check 3D guide scene coverage
         shell: bash
@@ -56,7 +56,7 @@ jobs:
     needs: core
     if: needs.core.outputs.app == 'true' && !github.event.pull_request.draft
     runs-on: xcode-27
-    # The limit frees the runner if the job hangs. A part of the full tests needs about 50 minutes.
+    # The limit frees the runner if the job hangs. Keep long language loops and unit tests in separate jobs.
     timeout-minutes: 75
     strategy:
       fail-fast: false
