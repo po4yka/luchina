@@ -11,7 +11,7 @@ Polish text with the English text. It did not check if the advice is correct.
 
 1. The titles of all cards and a glossary came first. The glossary used the Polish
    strings that the app already had.
-2. Claude Opus 5.6 translated all 425 files. The main session and its subagents did
+2. Claude Opus 5.6 translated the first 425 files. The main session and its subagents did
    the work. A script only assembled the JSON files. No translation service was used.
 3. The same model compared the translations with the English text again.
 4. A model from a second vendor compared the 207 guides with `"urgency": "immediate"`,
@@ -19,7 +19,8 @@ Polish text with the English text. It did not check if the advice is correct.
 5. `python3 scripts/guide-translations.py check pl` examined the format, the values
    and the completeness.
 
-The guides that are not immediate did not get the check from the second vendor.
+The other guides in these 425 files did not get the check from the second vendor.
+The section "Communication guides" records the guides that came later.
 
 ## Second vendor
 
@@ -83,3 +84,26 @@ These last corrections did not get a third pass.
 - `older-weather` and `sudden-confusion` name the card "Heatstroke and heat exhaustion",
   which does not exist. The Polish text names the two cards "Udar cieplny" and
   "Wyczerpanie cieplne".
+
+## Communication guides
+
+Claude Opus 5.6 translated 32 more guides on 2026-12-31, from `account-backup` to
+`walkie-talkies`. The total is now 457 files. None of the 32 guides is immediate, so the check
+from the second vendor was not mandatory. The same model with the same settings compared
+all 32 guides with the English text on the same day, in 3 packets.
+
+It gave 65 findings: 1 high, 22 medium and 42 low.
+
+Most findings were accepted. Examples:
+
+- `offline-file-transfer`: the condition for Bluetooth also applied to nearby sharing. Now it
+  applies only to Bluetooth.
+- `communication-power`: the text said to check the charge after use. Now it says after charging.
+- `offline-communication`: "cannot use a voice call" was only "cannot speak". Now it covers all reasons.
+
+Rejected: the singular in place of the plural for the actions of a group, and an imperative
+in titles that name a kit, a log or a network. Short titles are easier to find in a list.
+The corrections did not get a second pass.
+
+The names of the iOS commands in `offline-file-transfer` and `offline-phone`, and the Briar
+button in `nearby-messengers`, come from the model. They were not compared with the apps in Polish.
