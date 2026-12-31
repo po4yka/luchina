@@ -143,6 +143,7 @@ pub fn departure(walk: Walk, deadline: f64, light: Option<f64>, now: f64) -> Opt
 }
 
 /// The daylight that starts on a local day. Its end can be after midnight.
+/// Near a polar day, the Sun can also set shortly before the first sunrise. The result does not include that earlier light.
 /// `start` and `end` limit the local day, as for `sun_day`.
 #[uniffi::export]
 pub fn daylight_window(

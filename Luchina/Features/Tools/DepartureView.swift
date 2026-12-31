@@ -67,7 +67,21 @@ extension SkyPlace {
     }
 }
 
+extension Date {
+    /// The same date and time on the clock of another zone. The user enters a time on the clock and not an instant.
+    func sameClock(from old: TimeZone, to new: TimeZone) -> Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = old
+        let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: self)
+        calendar.timeZone = new
+        return calendar.date(from: parts) ?? self
+    }
+}
+
 extension WalkTime {
+    /// The Norwegian Trekking Association recommends 1 hour of breaks for each 5 hours of walking.
+    func needsLongerBreaks(than minutes: Int) -> Bool { longest - Double(minutes * 60) > Double(minutes * 60 * 5) }
+
     /// The range opens to both sides, so a rounded value never makes it narrower.
     func text(_ app: AppLocale) -> String {
         let style = Duration.UnitsFormatStyle.units(allowed: [.hours, .minutes], width: .abbreviated).locale(app.locale)
@@ -89,6 +103,9 @@ struct DepartureView: View {
     @State private var longitude = ""
     @State private var zoneName: String?
     @State private var date = Date.now
+    /// `nil` until the user enters a time, so the present time is never an entered time.
+    @State private var deadline: Date?
+    @State private var routeDistance: String?
     /// The distance of a route on the map, in metres.
     var routeMeters: Double?
 
@@ -128,8 +145,17 @@ struct DepartureView: View {
         // The screen asks for the location only after the user selects it.
         .runsWhileVisible(start: { if limit == .sunsetHere { sensor.start() } }, stop: sensor.stop)
         .onChange(of: limit) { if limit == .sunsetHere { sensor.start() } else { sensor.stop() } }
+        .onChange(of: zoneName) { old, _ in
+            let oldZone = old.flatMap(TimeZone.init(identifier:)) ?? .current
+            date = clamped(date.sameClock(from: oldZone, to: zone))
+            deadline = deadline.map { clamped($0.sameClock(from: oldZone, to: zone)) }
+        }
         .onAppear {
-            if let routeMeters, entry.distance.isEmpty { entry.distance = WalkEntry.distance(meters: routeMeters, app) }
+            // The screen also appears again after a picker closes.
+            guard let routeMeters, routeDistance == nil else { return }
+            let text = WalkEntry.distance(meters: routeMeters, app)
+            routeDistance = text
+            entry.distance = text
         }
     }
 
@@ -138,7 +164,7 @@ struct DepartureView: View {
     private var walkSection: some View {
         Section {
             EntryField(title: distanceTitle, prompt: "8", text: $entry.distance, keyboard: .decimalPad, fieldID: "departure.distance")
-            if routeMeters != nil {
+            if let routeDistance, routeDistance == entry.distance {
                 Text(app.text("The distance comes from the route on the map, with the gaps at its start and end. The route does not give the ascent.", table: "Departure"))
                     .font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("departure.route")
             }
@@ -173,11 +199,15 @@ struct DepartureView: View {
             .pickerStyle(.navigationLink)
             .accessibilityIdentifier("departure.limit")
             if let limit {
-                DatePicker(limit == .time ? app.text("Date and time", table: "Sky") : app.text("Date", table: "Departure"), selection: $date, in: Self.dates,
+                DatePicker(limit == .time ? app.text("Date and time", table: "Sky") : app.text("Date", table: "Departure"),
+                           selection: limit == .time ? Binding(get: { deadline ?? date }, set: { deadline = $0 }) : $date, in: Self.dates,
                            displayedComponents: limit == .time ? [.date, .hourAndMinute] : .date)
                     .environment(\.timeZone, zone)
                     .environment(\.locale, app.locale)
                     .accessibilityIdentifier("departure.date")
+                if limit == .time, deadline == nil {
+                    Text(app.text("Set the date and the time.", table: "Departure")).accessibilityIdentifier("departure.noDeadline")
+                }
                 placeRows(limit)
                 NavigationLink {
                     ZonePicker(app: app, title: app.text("Time zone of the place", table: "Sky"), selection: $zoneName)
@@ -238,10 +268,12 @@ struct DepartureView: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("departure.time")
+                if time.needsLongerBreaks(than: entry.breaks) {
+                    Text(app.text("The breaks are short for this walk. Plan at least 1 hour of breaks for each 5 hours of walking.", table: "Departure"))
+                        .accessibilityIdentifier("departure.shortBreaks")
+                }
                 if time.excludesHeight {
-                    Label(app.text("The ascent or the descent is unknown, and the result does not include it. In hills, the walk takes longer and you must leave earlier.", table: "Departure"),
-                          systemImage: "exclamationmark.triangle.fill")
-                        .accessibilityIdentifier("departure.excludesHeight")
+                    unknownHeight.accessibilityIdentifier("departure.excludesHeight")
                 }
             } else {
                 Text(app.text("Check the numbers. The distance must be more than 0 and not more than \(limitText(100, .kilometre)). A height can be from 0 to \(limitText(10000, .metre)).", table: "Departure"))
@@ -254,7 +286,7 @@ struct DepartureView: View {
 
     @ViewBuilder private func resultSection(_ walk: Walk, _ limit: Limit, now: Date) -> some View {
         if limit == .time {
-            departureSection(walk, deadline: date.timeIntervalSince1970, light: nil, now: now)
+            if let deadline { departureSection(walk, deadline: deadline.timeIntervalSince1970, light: nil, now: now) }
         } else if let place {
             switch place.daylight(on: date, zone: zone) {
             case let .light(from, until): departureSection(walk, deadline: until, light: from, now: now)
@@ -289,7 +321,14 @@ struct DepartureView: View {
                     shortage(app.text("The walk with the breaks and the reserve is longer than the daylight on this day. If you can choose, take a shorter walk.", table: "Departure"))
                         .accessibilityIdentifier("departure.tooLong")
                 }
-                if light != nil { LabeledContent(app.text("Sunset", table: "Sky"), value: clock(deadline, now)) }
+                if let light {
+                    // The daylight starts with the day if the Sun is already up at midnight.
+                    if !isMidnight(light) { LabeledContent(app.text("Sunrise", table: "Sky"), value: clock(light, now)) }
+                    LabeledContent(app.text("Sunset", table: "Sky"), value: clock(deadline, now))
+                } else {
+                    LabeledContent(app.text("Arrive before", table: "Departure"), value: clock(deadline, now))
+                }
+                if result.time.excludesHeight { unknownHeight.accessibilityIdentifier("departure.resultExcludesHeight") }
                 if result.state != .longerThanDaylight {
                     row(app.text("Latest departure", table: "Departure"), clock(result.latest, now)).accessibilityIdentifier("departure.latest")
                     if let turnaround = result.turnaround {
@@ -303,13 +342,22 @@ struct DepartureView: View {
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(app.text("The times use the longest estimate and your reserve. Leave earlier if you can.", table: "Departure"))
+                    if light != nil {
+                        Text(app.text("The times use the longest estimate and your reserve. Leave earlier if there is daylight.", table: "Departure"))
+                    } else {
+                        Text(app.text("The times use the longest estimate and your reserve. Leave earlier if you can.", table: "Departure"))
+                    }
                     if light != nil {
                         Text(app.text("The times are for a flat horizon. Mountains, buildings and clouds make the daylight shorter.", table: "Sky"))
                     }
                 }
             }
         }
+    }
+
+    private var unknownHeight: some View {
+        Label(app.text("The ascent or the descent is unknown, and the result does not include it. In hills, the walk takes longer and you must leave earlier.", table: "Departure"),
+              systemImage: "exclamationmark.triangle.fill")
     }
 
     private func shortage(_ text: String) -> some View {
@@ -381,6 +429,15 @@ struct DepartureView: View {
 
     private func minutes(_ value: Int) -> String {
         Duration.seconds(value * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated, zeroValueUnits: .hide).locale(app.locale))
+    }
+
+    private func clamped(_ date: Date) -> Date { min(max(date, Self.dates.lowerBound), Self.dates.upperBound) }
+
+    private func isMidnight(_ time: Double) -> Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let date = Date(timeIntervalSince1970: time)
+        return calendar.startOfDay(for: date) == date
     }
 
     /// The time in the zone of the place, with the date if it is not today.

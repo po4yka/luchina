@@ -84,8 +84,23 @@ private func entry(_ distance: String, ascent: String = "0", descent: String = "
     #expect(tromso.daylight(on: date("2026-12-21T10:00:00Z"), zone: zone) == .noSunrise)
 }
 
-@Test func `the range of the time opens to both sides`() throws {
+@Test func `the range of the time opens to both sides`() {
     let app = AppLocale(language: .english, region: "GE")
     #expect(WalkTime(shortest: 3 * 3600 + 299, longest: 4 * 3600 + 1, excludesHeight: false).text(app) == "3 hr – 4 hr, 5 min")
     #expect(WalkTime(shortest: 100, longest: 100, excludesHeight: false).text(app) == "1 min – 5 min")
+}
+
+@Test func `an entered time stays on the clock after a change of the zone`() throws {
+    let tbilisi = try #require(TimeZone(identifier: "Asia/Tbilisi"))
+    // 18:00 in Berlin is 16:00 UTC, and 18:00 in Tbilisi is 14:00 UTC.
+    #expect(date("2026-07-10T16:00:00Z").sameClock(from: berlinZone, to: tbilisi) == date("2026-07-10T14:00:00Z"))
+    // 23:00 in Berlin stays on the same day.
+    #expect(date("2026-07-10T21:00:00Z").sameClock(from: berlinZone, to: tbilisi) == date("2026-07-10T19:00:00Z"))
+}
+
+@Test func `a long walk needs more breaks`() {
+    let hour = 3600.0
+    #expect(!WalkTime(shortest: hour, longest: 6 * hour, excludesHeight: false).needsLongerBreaks(than: 60))
+    #expect(WalkTime(shortest: hour, longest: 6.5 * hour, excludesHeight: false).needsLongerBreaks(than: 60))
+    #expect(WalkTime(shortest: hour, longest: hour, excludesHeight: false).needsLongerBreaks(than: 0))
 }

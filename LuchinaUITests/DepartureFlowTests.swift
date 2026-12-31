@@ -62,12 +62,12 @@ final class DepartureFlowTests: XCTestCase {
         find(text("departure.latest"))
         XCTAssertFalse(text("departure.turnaround").exists)
         capture("sunset")
-        // The present time is the first value of an entered deadline, so the walk cannot be in time.
+        // The present time is not an entered time.
         for _ in 0 ..< 3 { app.swipeDown() }
         select(3, in: "departure.limit")
-        find(text("departure.past"))
-        find(text("departure.guide.forest-night"))
-        capture("past")
+        find(text("departure.noDeadline"))
+        XCTAssertFalse(text("departure.latest").exists)
+        capture("no deadline")
     }
 
     func testLargeTextAndDeniedLocation() {
@@ -79,12 +79,15 @@ final class DepartureFlowTests: XCTestCase {
             select(1, in: "departure.limit")
             find(text("departure.denied"))
             capture("\(locale) denied")
-            select(3, in: "departure.limit")
+            select(2, in: "departure.limit")
+            type("0", in: "departure.latitude")
+            type("44.8", in: "departure.longitude")
             find(text("departure.time"))
             capture("\(locale) time")
             find(text("departure.latest"))
             capture("\(locale) latest")
             find(text("departure.sources"))
+            capture("\(locale) end")
             text("departure.sources").tap()
             capture("\(locale) sources")
             app.terminate()
