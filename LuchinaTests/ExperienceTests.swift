@@ -17,7 +17,7 @@ private let day = 86400.0
 
 @Test func `a locked plan leaves only public priorities`() {
     let open = Set(Mode.allCases.flatMap(\.priorities).filter { !$0.isPrivate })
-    #expect(open == [.readiness, .updates, .battery, .downloads, .channels, .guides])
+    #expect(open == [.readiness, .updates, .battery, .downloads, .channels, .guides, .things])
 }
 
 @Test func `only a check without an answer gives a suggestion and more serious modes get none`() {

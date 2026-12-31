@@ -243,6 +243,7 @@ private struct MainTabs: View {
                 // A start before the first unlock of the iPhone cannot read the packages.
                 PackageStore.shared.refresh()
                 MedicalCardStore.shared.load()
+                ChecklistStore.shared.load()
                 // Let closeForRequest keep this step until Urgent closes. Two sheets cannot open together.
                 if let place = interrupted, FunctionRequests.shared.next != .urgent {
                     interrupted = nil
