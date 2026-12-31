@@ -123,7 +123,7 @@ For the date regression, use 8 January as the printed date. Check the list befor
 
 [Label tests](../LuchinaTests/SupplyLabelTests.swift) cover dates in the nine languages, ambiguous dates, production dates, quantities and product numbers. [Scanner tests](../LuchinaTests/SupplyScannerTests.swift) cover the barcode memory, old plans, damaged records, encrypted recovery and synthetic photos. [SupplyFlowTests](../LuchinaUITests/SupplyFlowTests.swift) scan a synthetic label, answer the date question, scan the same product again and check that no earlier date returns. They also record the form with large text.
 
-The simulator has no camera. Do these steps on a physical iPhone:
+The simulator has no camera, and it cannot create the barcode detector of Vision. The synthetic label thus has the product number in a QR code. Do these steps on a physical iPhone:
 
 1. Open Supplies → Scan package. Allow the camera. Photograph the front of a package with a barcode. Check that no field changes until you select a suggestion.
 2. Photograph the printed date of the same package. Compare the suggestion with the package. Try a date on metal, on a curved bottle and in dot print.

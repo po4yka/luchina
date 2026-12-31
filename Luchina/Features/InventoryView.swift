@@ -237,7 +237,7 @@ struct ItemEditor: View {
                         if date.meaning == .production {
                             DetailLabel(title: date.title(app), detail: date.detail(app), symbol: "hammer", color: .secondary)
                                 .accessibilityIdentifier("supply.production")
-                        } else if !(date.clear && dated && ExpirationDay(expiry) == date.readings[0]) {
+                        } else if !dated || !date.readings.contains(ExpirationDay(expiry)) {
                             Suggestion(value: date.title(app), detail: date.detail(app), symbol: date.clear ? "calendar" : "questionmark.circle", id: "supply.date") {
                                 if date.clear { use(date.readings[0]) } else { question = date }
                             }
@@ -292,8 +292,9 @@ struct ItemEditor: View {
             if fixedAmount ? item.name != saved.item.name : item != saved.item || amount != saved.amount {
                 Suggestion(value: saved.item.title(app), detail: saved.detail(app), symbol: "barcode", id: "supply.saved") {
                     if fixedAmount { return use(name: saved.item.name) }
-                    let old = [item.name, quantity.isEmpty ? "" : quantity + " " + item.unit.title(app)].filter { !$0.isEmpty }.joined(separator: " · ")
-                    offer(saved.item.title(app) + " · " + app.quantity(saved.amount) + " " + saved.item.unit.title(app), instead: old) {
+                    let untouched = item == StockItem(name: "", group: initialGroup, unit: initialGroup.units[0]) && quantity.isEmpty
+                    let old = [item.group.title(app), item.name, quantity + " " + item.unit.title(app)].filter { !$0.isEmpty }.joined(separator: " · ")
+                    offer(saved.summary(app), instead: untouched ? "" : old) {
                         item = saved.item
                         quantity = app.quantity(saved.amount)
                     }

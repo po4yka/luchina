@@ -3,7 +3,7 @@ import SwiftUI
 /// Reads package photos for one form. It keeps the text and the codes until the form closes. It does not keep a photo.
 @Observable @MainActor
 final class SupplyScanner {
-    enum State { case idle, reading, found, empty, failed }
+    enum State { case idle, reading, found, codeOnly, empty, failed }
 
     private(set) var state = State.idle
     private(set) var label = SupplyLabel([])
@@ -39,7 +39,7 @@ final class SupplyScanner {
         label = SupplyLabel(reading.lines)
         texts = reading.lines.map(\.text)
         codes = reading.codes.compactMap(ProductCode.normalized).reduce(into: []) { if !$0.contains($1) { $0.append($1) } }
-        state = result.isEmpty ? .empty : .found
+        state = result.isEmpty ? .empty : texts.isEmpty ? .codeOnly : .found
     }
 
     func reset() {
@@ -62,6 +62,7 @@ final class SupplyScanner {
         case .idle: ""
         case .reading: app.text("Checking…")
         case .found: app.text("Check the suggestions next to each field. Compare them with the package.", table: "SupplyScan")
+        case .codeOnly: app.text("The photo has a code but no readable text. Add another photo or enter the details manually.", table: "SupplyScan")
         case .empty: app.text("No text or codes found. Enter the details manually.")
         case .failed: app.text("Cannot read this photo. Try another or enter the details manually.")
         }
@@ -76,6 +77,8 @@ struct SupplyScanSection: View {
     var body: some View {
         Section {
             PackagePhotoButtons(photoID: "supply.photo", showsAccess: true, startsCamera: starts) { scanner.load($0, app: app) }
+                // A new photo would stop the reading of the last one.
+                .disabled(scanner.state == .reading)
             if scanner.state == .reading {
                 ProgressView(scanner.status(app))
             } else if scanner.state != .idle {
@@ -83,6 +86,10 @@ struct SupplyScanSection: View {
                     .accessibilityIdentifier("supply.status")
                 Button(app.text("Clear the scan", table: "SupplyScan"), systemImage: "arrow.counterclockwise") { scanner.reset() }
                     .accessibilityIdentifier("supply.clear")
+            }
+            if scanner.codes.count > 1 {
+                Label(app.text("The scan has several barcodes. To use one, clear the scan and photograph one package.", table: "SupplyScan"), systemImage: "barcode")
+                    .accessibilityIdentifier("supply.codes")
             }
             if !scanner.unreadable.isEmpty {
                 Label(app.text("Text recognition does not support: \(scanner.unreadable.formatted(.list(type: .and).locale(app.currentLocale))). Barcodes, digits and Latin letters can still work. Enter the other details manually.", table: "SupplyScan"),
@@ -157,5 +164,8 @@ struct SavedBarcodes: View {
 }
 
 extension KnownProduct {
-    func detail(_ app: AppLocale) -> String { app.quantity(amount) + " " + item.unit.title(app) + " · " + code }
+    /// The category, the name and the quantity.
+    func summary(_ app: AppLocale) -> String { item.group.title(app) + " · " + item.title(app) + " · " + app.quantity(amount) + " " + item.unit.title(app) }
+
+    func detail(_ app: AppLocale) -> String { item.group.title(app) + " · " + app.quantity(amount) + " " + item.unit.title(app) + " · " + code }
 }

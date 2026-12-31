@@ -52,7 +52,8 @@ enum CameraAccess {
     case ready, refused, missing
 
     @MainActor static var current: CameraAccess {
-        guard UIImagePickerController.isSourceTypeAvailable(.camera) else { return .missing }
+        // The simulator reports a source type for a camera that it does not have.
+        guard UIImagePickerController.isSourceTypeAvailable(.camera), AVCaptureDevice.default(for: .video) != nil else { return .missing }
         return [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .video)) ? .refused : .ready
     }
 }
@@ -83,6 +84,9 @@ struct PackagePhotoButtons: View {
                 .task {
                     guard startsCamera, !started else { return }
                     started = true
+                    // SwiftUI can ignore the camera while the form still moves in.
+                    try? await Task.sleep(for: .milliseconds(500))
+                    guard !Task.isCancelled else { return }
                     await scan()
                 }
                 .fullScreenCover(isPresented: $camera, onDismiss: {

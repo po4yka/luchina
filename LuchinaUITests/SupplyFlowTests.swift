@@ -56,7 +56,12 @@ final class SupplyFlowTests: XCTestCase {
         XCTAssertTrue(app.alerts.buttons["4 March 2027"].exists)
         capture("question")
         day.tap()
-        tap(app.switches["supply.remember"].firstMatch.switches.firstMatch)
+        let remember = app.switches["supply.remember"].firstMatch
+        XCTAssertTrue(app.reach(remember))
+        // The element is the full row, and only the control accepts the tap.
+        let control = remember.switches.firstMatch
+        if control.exists { control.tap() } else { remember.tap() }
+        XCTAssertEqual(remember.value as? String, "1")
         capture("filled")
         save()
 

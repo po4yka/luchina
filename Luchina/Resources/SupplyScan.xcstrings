@@ -25,7 +25,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La lecture d’un code-barres enregistré propose ce nom et cette quantité. La date de péremption n’est jamais enregistrée avec un code-barres."
+            "value": "La lecture d’un code-barres enregistré propose ce nom et cette quantité. La date d’expiration n’est jamais enregistrée avec un code-barres."
           }
         },
         "es": {
@@ -320,7 +320,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date de péremption sur l’étiquette : %@"
+            "value": "Date d’expiration sur l’étiquette : %@"
           }
         },
         "es": {
@@ -556,7 +556,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date de fabrication. Ce n’est pas la date de péremption."
+            "value": "Date de fabrication. Ce n’est pas la date d’expiration."
           }
         },
         "es": {
@@ -615,7 +615,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lisez la date de péremption sur cet emballage. L’app ne reprend pas une ancienne date."
+            "value": "Lisez la date d’expiration sur cet emballage. L’app ne reprend pas une ancienne date."
           }
         },
         "es": {
@@ -845,7 +845,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gespeicherten Namen und Menge für diesen Barcode ersetzen"
+            "value": "Gespeicherten Namen und gespeicherte Menge für diesen Barcode ersetzen"
           }
         },
         "fr": {
@@ -1058,7 +1058,7 @@
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "ტექსტის ამოცნობა არ არის მხარდაჭერილი: %@. შტრიხკოდები, ციფრები და ლათინური ასოები შეიძლება მაინც ამოიცნოს. დანარჩენი ხელით შეიყვანეთ."
+            "value": "ტექსტის ამოცნობა ამ ენებს არ უჭერს მხარს: %@. შტრიხკოდების, ციფრებისა და ლათინური ასოების ამოცნობა მაინც შესაძლებელია. დანარჩენი ხელით შეიყვანეთ."
           }
         }
       }
@@ -1211,7 +1211,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La etiqueta indica %@. Esta categoría usa otra unidad. Introduce la cantidad tú mismo."
+            "value": "La etiqueta indica %@. Esta categoría usa otra unidad. Introduce la cantidad por tu cuenta."
           }
         },
         "it": {
@@ -1252,7 +1252,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "На этикетке не удалось определить, срок годности ли это."
+            "value": "По этикетке не удалось определить, срок годности ли это."
           }
         },
         "de": {
@@ -1264,7 +1264,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’étiquette ne permet pas de savoir si c’est la date de péremption."
+            "value": "L’étiquette ne permet pas de savoir si c’est la date d’expiration."
           }
         },
         "es": {
@@ -1295,6 +1295,124 @@
           "stringUnit": {
             "state": "translated",
             "value": "ეტიკეტიდან არ ჩანს, არის თუ არა ეს ვარგისობის ვადა."
+          }
+        }
+      }
+    },
+    "The photo has a code but no readable text. Add another photo or enter the details manually.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo has a code but no readable text. Add another photo or enter the details manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На фото есть код, но нет читаемого текста. Добавьте другое фото или введите данные вручную."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Foto enthält einen Code, aber keinen lesbaren Text. Füge ein weiteres Foto hinzu oder gib die Daten manuell ein."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La photo contient un code, mais aucun texte lisible. Ajoutez une autre photo ou saisissez les informations manuellement."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La foto tiene un código, pero ningún texto legible. Añade otra foto o introduce los datos manualmente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La foto contiene un codice, ma nessun testo leggibile. Aggiungi un’altra foto o inserisci i dati manualmente."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na zdjęciu jest kod, ale nie ma czytelnego tekstu. Dodaj kolejne zdjęcie lub wpisz dane ręcznie."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На фото є код, але немає читабельного тексту. Додайте інше фото або введіть дані вручну."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ფოტოზე არის კოდი, მაგრამ წასაკითხი ტექსტი არ არის. დაამატეთ სხვა ფოტო ან მონაცემები ხელით შეიყვანეთ."
+          }
+        }
+      }
+    },
+    "The scan has several barcodes. To use one, clear the scan and photograph one package.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The scan has several barcodes. To use one, clear the scan and photograph one package."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Распознано несколько штрихкодов. Чтобы использовать один, очистите распознанное и снимите одну упаковку."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurden mehrere Barcodes erkannt. Verwirf den Scan und fotografiere nur eine Packung, um einen Barcode zu verwenden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusieurs codes-barres ont été lus. Pour en utiliser un, effacez la lecture et photographiez un seul emballage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se han leído varios códigos de barras. Para usar uno, borra la lectura y fotografía un solo envase."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono stati letti più codici a barre. Per usarne uno, cancella la lettura e fotografa una sola confezione."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytano kilka kodów kreskowych. Aby użyć jednego, wyczyść odczyt i sfotografuj jedno opakowanie."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розпізнано кілька штрихкодів. Щоб використати один, очистіть розпізнане й сфотографуйте одну упаковку."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ამოცნობილია რამდენიმე შტრიხკოდი. ერთის გამოსაყენებლად გაასუფთავეთ სკანირება და გადაიღეთ ერთი შეფუთვა."
           }
         }
       }

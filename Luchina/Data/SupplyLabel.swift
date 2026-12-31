@@ -14,8 +14,8 @@ struct LabelReading: Equatable {
 
     /// Adds another side of the same package.
     mutating func add(_ other: LabelReading) {
-        codes += other.codes.filter { !codes.contains($0) }
-        lines += other.lines.filter { line in !lines.contains { $0.text == line.text } }
+        for code in other.codes where !codes.contains(code) { codes.append(code) }
+        for line in other.lines where !lines.contains(where: { $0.text == line.text }) { lines.append(line) }
     }
 }
 
@@ -92,7 +92,7 @@ struct SupplyLabel {
         for line in ordered {
             let text = LabelText(line.text)
             let found = text.dates(year: year, before: "").map(\.range)
-            quantities += text.quantities(outside: found).filter { new in !quantities.contains { $0.amount == new.amount && $0.unit == new.unit } }
+            for new in text.quantities(outside: found) where !quantities.contains(where: { $0.amount == new.amount && $0.unit == new.unit }) { quantities.append(new) }
             let value = line.text.trimmed
             let letters = value.count(where: \.isLetter)
             guard found.isEmpty, LabelWords.meanings(value).isEmpty, letters >= 3, value.count <= 60,
@@ -180,12 +180,15 @@ private struct LabelText {
         var result: [(LabelDate, Range<String.Index>)] = []
         var index = 0
         var start = line.startIndex
+        // After "01.02.2026 MFD 01.02.2027 EXP" each word belongs to the date before it.
+        var trailing = false
         while index < parts.count {
             let prefix = String(line[start ..< parts[index].range.lowerBound])
             let labelled = !LabelWords.meanings(prefix).isEmpty || !LabelWords.meanings(before).isEmpty
-            guard let match = DateMatch(parts, at: index, year: year, labelled: labelled) else { index += 1; continue }
+            guard let match = DateMatch(parts, at: index, year: year, labelled: labelled, monthFirst: LabelWords.monthFirst(prefix)) else { index += 1; continue }
             let range = parts[index].range.lowerBound ..< parts[index + match.count - 1].range.upperBound
-            result.append((LabelDate(text: String(line[range]), meaning: LabelWords.meaning(prefix), readings: match.days,
+            if result.isEmpty { trailing = LabelWords.meanings(prefix).isEmpty }
+            result.append((LabelDate(text: String(line[range]), meaning: trailing ? .unknown : LabelWords.meaning(prefix), readings: match.days,
                                      wholeMonth: match.wholeMonth, unsure: match.unsure), range))
             start = range.upperBound
             index += match.count
@@ -194,9 +197,12 @@ private struct LabelText {
     }
 
     func quantities(outside dates: [Range<String.Index>]) -> [LabelQuantity] {
-        tokens.indices.flatMap { index -> [LabelQuantity] in
+        let labelled = !LabelWords.meanings(line).isEmpty
+        return tokens.indices.flatMap { index -> [LabelQuantity] in
             guard tokens[index].kind == .number, !dates.contains(where: { $0.overlaps(tokens[index].range) }), !isFraction(index),
                   let (value, next) = decimal(at: index), let (unit, scale, last) = unit(at: next) else { return [] }
+            // "2027 г." is a year.
+            if labelled, unit == .kilogram, last == next || last == next + 1, let number = Int(tokens[index].text), (1990 ... 2099).contains(number) { return [] }
             // "100 g" after "per" describes the food and not the package.
             if index > 0, tokens[index - 1].kind == .mark, tokens[index - 1].text.contains("/") { return [] }
             if index > 1, tokens[index - 1].text == ":", tokens[index - 2].kind == .number { return [] }
@@ -272,27 +278,30 @@ private struct DateMatch {
 
     private let year: Int
 
-    init?(_ parts: [LabelText.Part], at index: Int, year: Int, labelled: Bool) {
+    /// `monthFirst` is true for words that are usual on packages from the United States.
+    init?(_ parts: [LabelText.Part], at index: Int, year: Int, labelled: Bool, monthFirst: Bool) {
         self.year = year
         func number(_ offset: Int) -> String? { index + offset < parts.count ? parts[index + offset].number : nil }
         func month(_ offset: Int) -> Int? { index + offset < parts.count ? parts[index + offset].month : nil }
         /// Month names accept any usual mark on each side.
         func near(_ offset: Int) -> Bool { index + offset < parts.count && [" ", ".", "-", "/", ",", "'", "’"].contains(parts[index + offset].gap) }
 
-        if let name = month(0) { monthFirst(name, near(1) ? number(1) : nil, near(1) && near(2) ? number(2) : nil, labelled) }
+        if let name = month(0) { afterMonth(name, near(1) ? number(1) : nil, near(1) && near(2) ? number(2) : nil, labelled) }
         else if let first = number(0) {
             if let name = month(1), near(1) {
                 let second = near(2) ? number(2) : nil
                 // In "5 MAR 12 2027" the first number is not part of the date.
                 if let second, second.count <= 2, near(3), number(3)?.count == 4 { return nil }
                 monthInside(first, name, second)
+                // The last number of "03 APR 14.35" can be a time.
+                if second?.count == 2, number(3) != nil { unsure = true }
             } else if let second = number(1) {
                 let mark = parts[index + 1].gap
                 guard [".", "/", "-"].contains(mark) || mark == " " && labelled else { return nil }
                 if index > 0, parts[index - 1].number != nil, parts[index].gap == mark { return nil }
                 if let third = number(2), parts[index + 2].gap == mark {
                     if mark != " ", number(3) != nil, parts[index + 3].gap == mark { return nil }
-                    numbers(first, second, third, mark)
+                    numbers(first, second, third, monthFirst || mark != ".")
                 } else {
                     monthAndYear(first, second, labelled)
                 }
@@ -303,15 +312,15 @@ private struct DateMatch {
         if days.isEmpty { return nil }
     }
 
-    private mutating func numbers(_ a: String, _ b: String, _ c: String, _ mark: String) {
+    private mutating func numbers(_ a: String, _ b: String, _ c: String, _ monthFirst: Bool) {
         guard b.count <= 2 else { return }
         count = 3
         if a.count == 4, c.count <= 2 {
             add(a, b, c)
         } else if a.count <= 2, c.count == 4 || c.count == 2 {
             add(c, b, a)
-            // Points separate the parts only in countries that write the day first.
-            if mark != "." { add(c, a, b) }
+            // Points usually separate the parts in countries that write the day first.
+            if monthFirst { add(c, a, b) }
             if a.count == 2, c.count == 2, recent(a) { add(a, b, c) }
         }
     }
@@ -328,7 +337,7 @@ private struct DateMatch {
         }
     }
 
-    private mutating func monthFirst(_ month: Int, _ b: String?, _ c: String?, _ labelled: Bool) {
+    private mutating func afterMonth(_ month: Int, _ b: String?, _ c: String?, _ labelled: Bool) {
         guard let b else { return }
         if b.count == 4 {
             count = 2
@@ -336,6 +345,11 @@ private struct DateMatch {
         } else if b.count <= 2, let c, c.count == 4 || c.count == 2 {
             count = 3
             add(c, String(month), b)
+            // The last number of "MAR 27 14" can be a line code.
+            if b.count == 2, c.count == 2, recent(b) {
+                unsure = true
+                addMonth(b, month)
+            }
         } else if b.count == 2, labelled, recent(b) {
             (count, unsure) = (2, true)
             addMonth(b, month)
@@ -363,6 +377,13 @@ private struct DateMatch {
         add(end, part(0 ..< 2), part(2 ..< 4))
         let split = digits.count - 4
         if split == 4 || recent(part(0 ..< 2)) { add(part(0 ..< split), part(split ..< split + 2), part(split + 2 ..< split + 4)) }
+        guard digits.count == 6 else { return }
+        // "042027" can also be a month and a year.
+        for (year, month) in [(part(2 ..< 6), part(0 ..< 2)), (part(0 ..< 4), part(4 ..< 6))] where year.hasPrefix("20") && recent(String(year.suffix(2))) {
+            let known = days.count
+            addMonth(year, Int(month))
+            if days.count > known { unsure = true }
+        }
     }
 
     /// The year of a package in use. It only removes readings with the year first and with a year alone.
@@ -377,12 +398,13 @@ private struct DateMatch {
     private mutating func add(_ yearText: String, _ month: String, _ day: String) {
         guard let year = full(yearText), let month = Int(month), let day = Int(day),
               let date = ExpirationDay(year: year, month: month, day: day), !days.contains(date) else { return }
+        wholeMonth = false
         days.append(date)
     }
 
     private mutating func addMonth(_ yearText: String, _ month: Int?) {
         guard let year = full(yearText), let month, let day = ExpirationDay(lastDayOf: month, year: year), !days.contains(day) else { return }
-        wholeMonth = true
+        wholeMonth = wholeMonth || days.isEmpty
         days.append(day)
     }
 }
@@ -454,22 +476,44 @@ private enum LabelWords {
     ]
     private static let phrases = expiry.map { (folded($0), LabelDate.Meaning.expiry) } + production.map { (folded($0), .production) }
 
-    /// The words that give a date its meaning, with the text after each of them.
+    /// The only words that can stand between a phrase and its date. "Ab", "с" and "from" start a period, so they are not here.
+    private static let connectors = Set("""
+    date data datum дата end ende the on by day bis zum am do до конца кінця avant le la fin de du d preference antes del el mes preferentemente preferente
+    entro il fine di preferibilmente przed koncem dnia მდე
+    """.split { $0.isWhitespace }.map { folded(String($0)) })
+    private static let durations = ["month*", "monat*", "мес*", "міс*", "mois", "mes*", "miesi*", "day*", "tag*", "jour*", "dia*", "giorn*", "dni*", "дн*", "ден*", "сут*",
+                                    "год", "года", "лет", "рік", "роки", "років", "year*", "jahr*", "ans", "anos", "anni", "lat", "თვ*", "დღ*", "წელ*"].map(folded)
+    private static let american = ["best by", "best if used", "use by", "exp", "expires", "expiry", "expiration", "sell by"]
+
+    private static func words(_ text: String) -> String {
+        " " + folded(text).split { !$0.isLetter && !$0.isNumber }.joined(separator: " ") + " "
+    }
+
+    /// The text after the last use of a phrase.
+    private static func rest(_ words: String, after phrase: String) -> Substring? {
+        guard phrase.hasSuffix("*") else { return words.range(of: " " + phrase + " ", options: .backwards).map { words[$0.upperBound...] } }
+        return words.range(of: " " + phrase.dropLast(), options: .backwards).map { words[$0.upperBound...].drop { $0 != " " } }
+    }
+
     private static func matches(_ text: String) -> [(meaning: LabelDate.Meaning, rest: Substring)] {
-        let words = " " + folded(text).split { !$0.isLetter && !$0.isNumber }.joined(separator: " ") + " "
-        return phrases.compactMap { phrase, meaning in
-            let open = phrase.hasSuffix("*")
-            return words.range(of: " " + (open ? String(phrase.dropLast()) : phrase + " "), options: .backwards).map { (meaning, words[$0.upperBound...]) }
-        }
+        let words = words(text)
+        return phrases.compactMap { phrase, meaning in rest(words, after: phrase).map { (meaning, $0) } }
     }
 
     static func meanings(_ text: String) -> Set<LabelDate.Meaning> { Set(matches(text).map(\.meaning)) }
 
-    /// "Best within 12 months, 01.02.2026" can show a production date. Then the user must decide.
+    static func monthFirst(_ prefix: String) -> Bool {
+        let words = words(prefix)
+        return american.contains { rest(words, after: $0) != nil }
+    }
+
+    /// Gives a meaning only if nothing unknown stands between the phrase and the date. In "12 months from 01.02.2026" the user must decide.
     static func meaning(_ prefix: String) -> LabelDate.Meaning {
         let found = matches(prefix)
-        guard let first = found.first, found.allSatisfy({ $0.meaning == first.meaning }),
-              found.contains(where: { !$0.rest.contains(where: \.isNumber) }) else { return .unknown }
+        let words = words(prefix)
+        let period = words.contains(where: \.isNumber) && durations.contains { rest(words, after: $0) != nil }
+        guard !period, let first = found.first, found.allSatisfy({ $0.meaning == first.meaning }),
+              found.contains(where: { $0.rest.split(separator: " ").allSatisfy { connectors.contains(String($0)) } }) else { return .unknown }
         return first.meaning
     }
 }

@@ -1,6 +1,7 @@
+import CoreImage.CIFilterBuiltins
 import UIKit
 
-/// Draws a package label with an EAN-13 barcode. It is not a real product.
+/// Draws a package label with the number of an EAN-13 barcode in a QR code. It is not a real product.
 enum SyntheticLabel {
     /// The number is free for tests, because it is the example of the standard.
     static let code = "4006381333931"
@@ -18,19 +19,12 @@ enum SyntheticLabel {
                 ])
             }
             guard let code else { return }
-            UIColor.black.setFill()
-            for (index, bar) in modules(code).enumerated() where bar == "1" {
-                renderer.fill(CGRect(x: 275 + CGFloat(index) * 10, y: 1000, width: 10, height: 400))
-            }
+            // The simulator cannot create the barcode detector of Vision. The app then reads QR codes in another way.
+            let filter = CIFilter.qrCodeGenerator()
+            filter.message = Data(code.utf8)
+            guard let output = filter.outputImage, let image = CIContext().createCGImage(output, from: output.extent) else { return }
+            renderer.cgContext.interpolationQuality = .none
+            UIImage(cgImage: image).draw(in: CGRect(x: 520, y: 950, width: 460, height: 460))
         }
-    }
-
-    private static func modules(_ code: String) -> String {
-        let odd = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"]
-        let parity = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"]
-        let digits = code.compactMap(\.wholeNumberValue)
-        func inverted(_ text: String) -> String { String(text.map { $0 == "0" ? "1" : "0" }) }
-        let left = zip(digits[1 ... 6], parity[digits[0]]).map { digit, set in set == "L" ? odd[digit] : String(inverted(odd[digit]).reversed()) }
-        return "101" + left.joined() + "01010" + digits[7 ... 12].map { inverted(odd[$0]) }.joined() + "101"
     }
 }
