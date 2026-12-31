@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the files and the manifests of the packages for speech recognition for the language models and for the search. See docs/MODELS.md."""
+"""Makes the files and the manifests of the packages for speech recognition, for the language models and for the search. See docs/MODELS.md."""
 
 import argparse
 import gzip

@@ -34,18 +34,22 @@ actor MeaningModel {
         var known = Self.read(saved)
         if let file { known.merge(Self.read(file)) { _, signed in signed } }
         do {
+            var new = 0
             for (index, key) in keys.enumerated() where known[key] == nil {
                 try Task.checkCancellation()
+                // Many new texts can need some minutes. The words find the guides until then.
+                guard !ProcessInfo.processInfo.isLowPowerModeEnabled, ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue else { throw CancellationError() }
                 known[key] = Self.pack(try await vector(texts[index].text))
-                if index % 200 == 0 { try Self.write(keys, known, to: saved) }
+                new += 1
+                if new % 200 == 0 { try? Self.write(keys, known, to: saved) }
             }
+            if new > 0 { try? Self.write(keys, known, to: saved) }
         } catch {
             // The next start continues.
             try? Self.write(keys, known, to: saved)
             await engine.close()
             throw error
         }
-        if keys.contains(where: { known[$0] != nil }) { try Self.write(keys, known, to: saved) }
         vectors = keys.flatMap { Self.unit(known[$0]!.map { Float(Int8(bitPattern: $0)) }) }
     }
 
@@ -53,6 +57,7 @@ actor MeaningModel {
 
     /// The nearest text of each guide.
     func near(_ question: String) async throws -> [GuideMeaning] {
+        try Task.checkCancellation()
         let asked = try await vector(Self.question(question))
         var values = [Float](repeating: 0, count: texts.count)
         vDSP_mmul(vectors, 1, asked, 1, &values, 1, vDSP_Length(texts.count), 1, vDSP_Length(Self.size))
@@ -94,6 +99,8 @@ actor MeaningModel {
 @MainActor
 final class MeaningHost {
     private var model: (folder: URL, value: Task<MeaningModel, any Error>)?
+    /// The last model that closes. Two models must not be in memory at the same time.
+    private var closing: Task<Void, Never>?
     private var observer: (any NSObjectProtocol)?
 
     init() {
@@ -112,18 +119,28 @@ final class MeaningHost {
         guard model?.folder != package.folder else { return }
         release()
         // Next to the signed files, so the removal of this version also removes the cache.
+        let closing = closing
         model = (package.folder, Task.detached(priority: .userInitiated) {
-            try await MeaningModel(url, vectors: package.url(MeaningModel.vectorFile), cache: package.folder.appending(path: "Cache"))
+            await closing?.value
+            try Task.checkCancellation()
+            return try await MeaningModel(url, vectors: package.url(MeaningModel.vectorFile), cache: package.folder.appending(path: "Cache"))
         })
     }
 
     /// Nothing without the package or after an error.
-    func values(_ question: String) async -> [GuideMeaning] { await (try? model?.value.value.near(question)) ?? [] }
+    func values(_ question: String) async -> [GuideMeaning] {
+        guard let current = model else { return [] }
+        do { return try await current.value.value.near(question) } catch {
+            // The next question can try again.
+            if !Task.isCancelled, model?.value == current.value { release() }
+            return []
+        }
+    }
 
     func release() {
         guard let value = model?.value else { return }
         model = nil
         value.cancel()
-        Task.detached { if let model = try? await value.value { await model.close() } }
+        closing = Task.detached { if let model = try? await value.value { await model.close() } }
     }
 }

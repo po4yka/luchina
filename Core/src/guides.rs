@@ -209,14 +209,14 @@ impl GuideIndex {
                 if near.is_empty() {
                     return (guide, letters);
                 }
-                // A guide without a value is not in the files of the model, so nothing is known about its meaning.
-                let score = near.get(self.ids[guide].as_str()).map_or(0., |item| {
-                    if item.score > 0. {
-                        best[guide].1 = item.danger;
-                    }
-                    item.score
-                });
-                let score = letters + MEANING * score - MEANING_START;
+                // Without a value, nothing is known about the meaning of the guide.
+                let Some(item) = near.get(self.ids[guide].as_str()) else {
+                    return (guide, letters);
+                };
+                if item.score > 0. {
+                    best[guide].1 = item.danger;
+                }
+                let score = letters + MEANING * item.score - MEANING_START;
                 (guide, score * MEANING_SCALE)
             })
             .filter(|item| item.1 > 0.)
@@ -516,5 +516,12 @@ mod tests {
         let near = near(&[("tent", f32::NAN, false)]);
         let text = "где поставить палатку";
         assert_eq!(index().find(text, &near), index().find(text, &[]));
+    }
+
+    #[test]
+    fn a_guide_without_a_value_keeps_its_letters() {
+        let text = "где поставить палатку";
+        let found = index().find(text, &near(&[("water", 0.6, false)]));
+        assert_eq!(found[0], index().find(text, &[])[0]);
     }
 }

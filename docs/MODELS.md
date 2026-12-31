@@ -13,6 +13,8 @@ The app downloads three kinds of models as [packages](PACKAGES.md): five package
 
 The app runs Gemma with [LiteRT-LM](DEPENDENCIES.md) for [answers](ANSWERS.md#model-package) only. The value 6 GB for `memory` is an estimate, because the model ran only on an iPhone with 12 GB.
 
+The search model ran on 31 December 2026 on an iPhone 17 Pro Max with iOS 27.3.1, in a small test app with the same code. It opens in 0.1 s and needs 0.04 to 0.05 s for a question. The highest memory of the app was 208 MB. A new text of a guide needs 0.04 s. An iPhone with 8 GB, heat and battery use are not measured.
+
 ## Models in the MLX format
 
 [MLXModel](../Packages/MLXLibrary/Sources/MLXLibrary/MLXModel.swift) runs the Bonsai and LFM3 models on the graphics chip. The packages of these three models are not published.
@@ -76,7 +78,7 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     ./scripts/build-models.py .build/models
     ```
 
-    The package `search.embeddinggemma-2` also needs the values of the guides, so the script builds it only with `--vectors`. The app makes this file. Put `model.litertlm` in a folder. Run the test in a simulator, then copy `Library/Caches/SearchModel/vectors.bin` from the data folder of the app. Without old values, this can take some minutes for all texts.
+    The package `search.embeddinggemma-2` also needs the values of the guides, so the script builds it only with `--vectors`. The app makes this file. Put `model.litertlm` in a folder. Run the test in a simulator, then copy `Library/Caches/SearchModel/vectors.bin` from the data folder of the app. Without old values, this can take some minutes for all texts. Remove the app from the simulator first if the model changed.
 
     ```sh
     TEST_RUNNER_SEARCH_MODEL=<folder> xcodebuild test -project Luchina.xcodeproj -scheme Luchina -destination <simulator> -only-testing:'LuchinaTests/searchModelTimes()'

@@ -11,6 +11,8 @@ struct AnswersView: View {
     @State private var finder = AnswerFinder()
     @State private var host = AnswerModelHost()
     @State private var meaning = MeaningHost()
+    /// A guide of the result covers this screen, and then the model must be closed.
+    @State private var isVisible = false
     @State private var speech = SpeechInput()
     @State private var writing: Writing?
     @State private var asking: Task<Void, Never>?
@@ -84,13 +86,17 @@ struct AnswersView: View {
         .speechInput(speech, language: app.language.rawValue)
         .onChange(of: showsUrgent) { if $1 { speech.cancel(); stopWriting() } }
         .onChange(of: session?.urgent) { if $1 == true { stopWriting() } }
-        .onChange(of: scenePhase, initial: true) { prepare() }
-        .task { if finder.result == nil, !question.trimmed.isEmpty { ask() } }
+        .onChange(of: scenePhase) { prepare() }
+        .task {
+            isVisible = true
+            prepare()
+            if finder.result == nil, !question.trimmed.isEmpty { ask() } }
         // The books can need some seconds, so the urgent part has its own announcement for each question.
         .onChange(of: finder.result?.isUrgent == true ? number : 0) { if $1 > 0 { announce(app.text("Do this first", table: "Answers")) } }
         .urgentGuides(isPresented: $showsUrgent)
         .onDisappear {
             stopWriting()
+            isVisible = false
             meaning.release()
             // The task of the screen asks again when the user returns.
             if finder.isSearching { clear() }
@@ -118,7 +124,7 @@ struct AnswersView: View {
 
     /// The model opens before the first question, so that the question does not wait for it.
     private func prepare() {
-        let isUseful = scenePhase != .background && GuidePhrases.bundled[app.language.rawValue] != nil
+        let isUseful = isVisible && scenePhase != .background && GuidePhrases.bundled[app.language.rawValue] != nil
         meaning.prepare(isUseful ? packages.first { $0.manifest.type == .search } : nil)
     }
 
@@ -289,6 +295,8 @@ struct AnswersView: View {
 
     private func write(_ result: AnswerFinder.Result, _ model: InstalledPackage) {
         writing = .running
+        // The search is complete, and a language model needs the memory.
+        meaning.release()
         asking = Task {
             let evidence = result.evidence
             do {

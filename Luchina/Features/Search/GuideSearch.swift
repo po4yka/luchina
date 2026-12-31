@@ -568,7 +568,8 @@ struct GuideSearch: Sendable {
     func isDanger(_ text: String, isNamed: Bool) -> Bool {
         let hasSign = isNamed || isNearDanger(text)
         guard !hasRule(text), !Self.animalQuery(text), let index = index(for: text) else { return hasSign }
-        guard index.isDanger(text: text, hasSign: hasSign, meaning: meaning) else { return false }
+        // The model can add a danger that the words do not show. It never removes one, because a missed emergency is worse than a false one.
+        guard index.isDanger(text: text, hasSign: hasSign, meaning: []) || !meaning.isEmpty && index.isDanger(text: text, hasSign: hasSign, meaning: meaning) else { return false }
         // The name of a place or of a means of transport is near the guides about coercion.
         return hasSign || index.find(text: text, meaning: meaning).first.map { !CoercionTopics.ids.contains($0.id) } == true
     }

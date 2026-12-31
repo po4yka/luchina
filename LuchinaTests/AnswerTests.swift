@@ -66,6 +66,19 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(found.isUrgent && found.evidence.isEmpty)
     }
 
+    @Test func aModelOfMeaningNeverRemovesADangerThatTheWordsShow() async throws {
+        for (question, app) in [("skovorodka gorit na plite", russian), ("горит сковородка", russian), ("There is smoke in my kitchen", english), ("The house is filling with smoke", english)] {
+            let words = try await ask(question, app, books: [])
+            #expect(words.isUrgent, "\(question)")
+            #expect(try await ask(question, app, books: [], meaning: near("water-supply")).isUrgent, "\(question)")
+        }
+    }
+
+    @Test func aModelOfMeaningDoesNotReplaceAWithdrawnGuide() async throws {
+        let found = try await ask("zzzz qqqq", books: [], library: appGuides, meaning: near("water-supply"))
+        #expect(!GuideLibrary.appGuides.contains("water-supply") && !found.isEnough && found.passages.isEmpty)
+    }
+
     @Test func aModelWithoutValuesOrWithoutAnAnswerKeepsTheWordSearch() async throws {
         for question in ["How much water do I need?", "She is not breathing", "Who won the match?"] {
             let words = try await ask(question, books: [])

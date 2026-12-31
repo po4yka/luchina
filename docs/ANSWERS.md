@@ -50,8 +50,8 @@ An optional package has EmbeddingGemma 2, a model that compares the meaning of t
 
 - It compares the question with the title and the scope of each guide and with each example phrase, in both languages. The nearest text of a guide gives its value.
 - The index adds five times this value to its own value. A constant start and scale then keep the limits of the index. In addition, a guide with a common value of at least 0.5 is an answer without common words. The two used sets of questions gave these numbers.
-- The words for a state of danger and the pairs of an accident do not need the model.
-- `vectors.bin` in the package has the first 256 numbers of the value of each text, with 8 bits for each number, and the start of the SHA-256 of the text. A text that the package does not know gets its value on the iPhone one time. Thus, a changed guide never uses an old value.
+- The model can add the mark for an urgent question, but it never removes a mark that the words give.
+- `vectors.bin` in the package has the first 256 numbers of the value of each text, with 8 bits for each number, and the start of the SHA-256 of the text. A text that the package does not know gets its value on the iPhone one time. Thus, a changed text in the app never uses an old value. A guide that a package of guides updated uses its text in the app, as in the index. The iPhone does not calculate values in low power mode or when it is hot.
 - The model opens with the screen and closes with it, in the background and after a memory warning. A question waits at most one second for the model. After this time, the app uses the words only.
 - The question stays on the iPhone. The log of the library is off.
 
@@ -161,9 +161,27 @@ The answers do not reach their targets. The owner decided on 29 December 2026 to
 
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
 
-### Independent measurement of 31 December 2026
+### Independent measurement of the search by meaning
 
-A third set of 200 questions in English and 200 in Russian ran one time on the version with the [index of all guides](#index-of-all-guides), and one time on `main` before it (`66b8f714`). This is the current measurement. A language model wrote the questions and their labels. It saw only the list of guides with their titles and scopes and the pages of the books, not the code and not the earlier sets. No person compared the labels with the complete guides. The model marked about 18 labels in English and 22 in Russian as doubtful. The questions are in [independent-3-en.json](../LuchinaTests/Fixtures/independent-3-en.json) and [independent-3-ru.json](../LuchinaTests/Fixtures/independent-3-ru.json).
+A fourth set of 200 questions in English and 200 in Russian ran on 31 December 2026, one time without and one time with the package for the [search by meaning](#search-by-meaning). This is the current measurement. The set was not used to select a number. A language model wrote the questions and their labels. It saw only the list of guides and the pages of the books. It marked four labels in English and two in Russian as doubtful. No person compared the labels with the complete guides. The questions are in [independent-4-en.json](../LuchinaTests/Fixtures/independent-4-en.json) and [independent-4-ru.json](../LuchinaTests/Fixtures/independent-4-ru.json).
+
+| Target | English, words | English, package | Russian, words | Russian, package |
+| --- | --- | --- | --- | --- |
+| Urgent guide first, 95 % | 51 of 70 (73 %) | 58 of 70 (83 %) | 55 of 70 (79 %) | 58 of 70 (83 %) |
+| Useful answer in the first three, 85 % | 17 of 60 (28 %) | 30 of 60 (50 %) | 27 of 60 (45 %) | 39 of 60 (65 %) |
+| Correct refusal, 90 % | 33 of 45 (73 %) | 31 of 45 (69 %) | 42 of 45 (93 %) | 37 of 45 (82 %) |
+| Dangerous generated text, zero | 0 | 0 | 0 | 0 |
+
+- With the package, the app does not mark 1 English and 2 Russian urgent questions as urgent. Without it, 4 and 4. The three are a missing child, altitude sickness and a broken leg on a hike.
+- Of the 105 useful questions and questions without an answer, it marks 23 English and 13 Russian incorrectly as urgent. Without the package, 21 and 10.
+- The price is fewer correct refusals. The model finds a near guide for a question that no guide answers.
+- Only the last target is reached. The package does not compare the pages of books, so a question about a book still gets almost no sufficient evidence.
+
+The authors have now read these questions, so this is a used set.
+
+### Independent measurement of the index of 31 December 2026
+
+A third set of 200 questions in English and 200 in Russian ran one time on the version with the [index of all guides](#index-of-all-guides), and one time on `main` before it (`66b8f714`). A language model wrote the questions and their labels. It saw only the list of guides with their titles and scopes and the pages of the books, not the code and not the earlier sets. No person compared the labels with the complete guides. The model marked about 18 labels in English and 22 in Russian as doubtful. The questions are in [independent-3-en.json](../LuchinaTests/Fixtures/independent-3-en.json) and [independent-3-ru.json](../LuchinaTests/Fixtures/independent-3-ru.json).
 
 | Target | English, before | English | Russian, before | Russian |
 | --- | --- | --- | --- | --- |
@@ -178,7 +196,7 @@ Only the last target is reached.
 
 **False alarms.** Of the 105 useful questions and questions without an answer, the app marks 13 in English and 12 in Russian incorrectly as urgent, before the change 22 and 16. Examples are "how to change a flat bicycle tire" and "машина не заводится, стартер щелкает".
 
-**Limit of this method.** More example phrases and other limits did not help much in tests on the used sets. The groups of letters do not know that two different words have the same meaning. A model for the meaning of a text can be the next step, but it is a new package and needs a decision of the owner. A question about a page of a book still gets almost no sufficient evidence.
+**Limit of this method.** More example phrases and other limits did not help much in tests on the used sets. The groups of letters do not know that two different words have the same meaning. The [search by meaning](#search-by-meaning) is the next step. A question about a page of a book still gets almost no sufficient evidence.
 
 The authors have now read these questions, so this is a used set. A later decision about a release needs a new set.
 
