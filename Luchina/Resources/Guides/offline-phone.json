@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "id": "offline-phone",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "iphone",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "maps": {
+      "title": "How to download maps to use offline on your iPhone - Apple Support",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/105084",
+      "region": "001",
+      "published": "2025-12-15",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "lang": {
+      "title": "Change your Translate settings on iPhone",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-euro/guide/iphone/iphddb6e7264/27/ios/27",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "files": {
+      "title": "Transfer files from iPhone to a storage device, a server, or the cloud",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-ie/guide/iphone/iphe9aff429a/27/ios/27",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "filesru": {
+      "title": "Перенос файлов из iPhone в устройство хранения, на сервер или в облако",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/ru-ru/guide/iphone/iphe9aff429a/27/ios/27",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "alert": {
+      "title": "How emergency alerts work - GOV.UK",
+      "publisher": "UK Government",
+      "url": "https://www.gov.uk/alerts/how-alerts-work",
+      "region": "GB",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "ios": {
+      "amount": 17,
+      "unit": "count",
+      "source": "maps",
+      "quote": "With Maps in iOS 17 or later"
+    }
+  },
+  "title": {
+    "en": "Prepare your phone for an internet outage",
+    "ru": "Как подготовить телефон к отключению интернета"
+  },
+  "scope": {
+    "en": "Before a trip or an outage. The examples are for iPhone.",
+    "ru": "Перед поездкой или отключением. Примеры для iPhone."
+  },
+  "terms": {
+    "en": "offline phone preparation download contacts maps translator documents",
+    "ru": "смартфон без сети подготовка карты переводчик контакты документы"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "While online, install the apps you plan to use and check that you can open them. Save essential contacts. Write important numbers, meeting places and the backup plan on paper. Keep the paper separate from the phone.",
+        "ru": "Пока есть интернет, установите нужные приложения и проверьте, что они открываются. Сохраните важные контакты. Выпишите на бумагу нужные номера, места встречи и запасной план. Держите лист отдельно от телефона."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ],
+      "links": [
+        "account-backup",
+        "communication-schedule"
+      ]
+    },
+    {
+      "text": {
+        "en": "In Apple Maps on iOS {ios} or later, download the route area and destination on each phone where available. Offline maps do not sync. Storage optimisation can remove unused maps. For Apple Translate, download both languages if available.",
+        "ru": "В Картах Apple в iOS {ios} и новее скачайте район маршрута и место назначения на каждый телефон, если карты доступны. Офлайн-карты не синхронизируются. При оптимизации хранилища неиспользуемые карты могут удалиться. Для Перевода Apple скачайте оба языка, если они доступны."
+      },
+      "support": [
+        {
+          "source": "maps",
+          "passage": "Availability, downloads and managing offline maps"
+        },
+        {
+          "source": "lang",
+          "passage": "Download languages for offline translation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Save local copies of essential documents on a phone protected by a passcode. In Files, press and hold the file in iCloud Drive. Tap Keep Downloaded if available. Menus vary by system version. Check the file itself offline when safe, even if the command is missing. Do not assume it is available offline just because its name appears in the list.",
+        "ru": "На телефоне с кодом доступа сохраните локальные копии нужных документов. В приложении «Файлы» нажмите и удерживайте файл в iCloud Drive. Если доступно, выберите «Оставить в загрузках». Меню зависит от версии системы. Когда безопасно, проверьте сам файл без сети, даже если команды нет. По одному названию в списке нельзя судить о доступности файла без сети."
+      },
+      "support": [
+        {
+          "source": "files",
+          "passage": "Keep a downloaded file on iPhone"
+        },
+        {
+          "source": "filesru",
+          "passage": "Оставить в загрузках"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ],
+      "links": [
+        "offline-library"
+      ]
+    },
+    {
+      "text": {
+        "en": "Before leaving, test each phone you will use. Keep an emergency phone connected. Never disconnect a phone needed for calls, alerts, medical devices or alarms. On a phone that must stay connected, check downloads and try Only Use Offline Maps in Maps. Restore the previous setting. This does not test other apps offline.",
+        "ru": "Перед поездкой проверьте каждый телефон, которым будете пользоваться. Оставьте на связи телефон для экстренных вызовов. Не отключайте телефон, от которого зависят звонки, оповещения, медицинские приборы или сигнализация. Если телефон должен оставаться на связи, проверьте загрузки и попробуйте режим использования только офлайн-карт в Картах. Верните прежнюю настройку. Это не проверяет работу других приложений без сети."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "alert",
+          "passage": "Reasons you will not get an alert"
+        },
+        {
+          "source": "maps",
+          "passage": "Availability, downloads and managing offline maps"
+        },
+        {
+          "source": "lang",
+          "passage": "Download languages for offline translation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if it is safe to disconnect this phone, turn off Wi-Fi and mobile data. Find your destination on the map, open a document and translate a familiar phrase. Offline translation may be less accurate. Restore the settings, verify the connection and download anything missing. Repeat the check.",
+        "ru": "Только если телефон можно безопасно отключить от сети, выключите Wi-Fi и мобильные данные. Найдите место назначения на карте, откройте документ и переведите знакомую фразу. Без сети перевод может быть менее точным. Верните настройки, проверьте связь и скачайте недостающее. Повторите проверку."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "maps",
+          "passage": "Availability, downloads and managing offline maps"
+        },
+        {
+          "source": "lang",
+          "passage": "Download languages for offline translation"
+        },
+        {
+          "source": "files",
+          "passage": "Keep a downloaded file on iPhone"
+        }
+      ],
+      "links": [
+        "spare-phone",
+        "communication-drill"
+      ]
+    }
+  ]
+}

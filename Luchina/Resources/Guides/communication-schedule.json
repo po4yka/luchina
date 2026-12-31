@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "id": "communication-schedule",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "clock",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "battery": {
+      "title": "Batteries - Maximizing Performance - Apple",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/batteries/maximizing-performance/",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "alert": {
+      "title": "How emergency alerts work - GOV.UK",
+      "publisher": "UK Government",
+      "url": "https://www.gov.uk/alerts/how-alerts-work",
+      "region": "GB",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "police": {
+      "title": "Report a missing person",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/report/missing-people/",
+      "region": "GB",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Agree on check-in times",
+    "ru": "Расписание сеансов связи"
+  },
+  "scope": {
+    "en": "For people in different places or time zones.",
+    "ru": "Если близкие находятся в разных местах или часовых поясах."
+  },
+  "terms": {
+    "en": "contact window time zone check in schedule fallback channel",
+    "ru": "время связи график перекличка часовой пояс запасной канал"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Agree who will contact whom and who can take over. Choose a contact outside your area. Write the date, start and end of each check-in window and the time zone on paper. Ask each person to say when the check-in starts and ends in their local time.",
+        "ru": "Договоритесь, кто с кем свяжется и кто сможет подменить ответственного. Выберите человека за пределами района. На бумаге укажите дату, начало и конец каждого сеанса и часовой пояс. Попросите каждого назвать начало и конец сеанса по своему местному времени."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ],
+      "links": [
+        "contact-plan"
+      ]
+    },
+    {
+      "text": {
+        "en": "Write down the usual method, a backup that can work if the first fails, and when to switch. For example, try a text, then use an agreed radio channel if local rules permit and you have tested it at that distance. Even nearby homes can be out of range. Keep a paper copy with the equipment.",
+        "ru": "Запишите основной способ, запасной на случай отказа основного и время перехода. Например, сначала сообщение, затем условленный канал рации, если местные правила разрешают и вы проверили связь на таком расстоянии. Даже соседние дома могут оказаться вне зоны связи. Храните бумажную копию рядом с оборудованием."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        },
+        {
+          "source": "utah",
+          "passage": "Disaster supply kit and backup tools"
+        }
+      ],
+      "links": [
+        "communication-kit",
+        "radio-procedure"
+      ]
+    },
+    {
+      "text": {
+        "en": "Save power between check-ins. Dim the screen and use the phone only as needed. Keep a way to receive urgent warnings and calls. A phone that is off cannot receive alerts. Airplane mode can also block them.",
+        "ru": "Между сеансами берегите заряд. Уменьшите яркость и пользуйтесь телефоном только по необходимости. Сохраните возможность получать срочные предупреждения и звонки. Выключенный телефон не принимает оповещения. В авиарежиме они тоже могут не прийти."
+      },
+      "support": [
+        {
+          "source": "battery",
+          "passage": "Battery life and long-term storage"
+        },
+        {
+          "source": "alert",
+          "passage": "Reasons you will not get an alert"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        }
+      ],
+      "links": [
+        "communication-power"
+      ]
+    },
+    {
+      "text": {
+        "en": "If anyone is in immediate danger, call emergency services now. If a child is missing, contact police immediately. Never wait for the next window to report a missing person. For a routine missed check-in, try the backup and ask the outside contact.",
+        "ru": "При непосредственной опасности немедленно вызовите экстренную помощь. Если пропал ребёнок, сразу обратитесь в полицию. Чтобы сообщить о пропаже, не ждите следующего сеанса. При обычном пропуске сеанса попробуйте запасной способ и свяжитесь с человеком за пределами района."
+      },
+      "support": [
+        {
+          "source": "police",
+          "passage": "When to report a missing person"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ],
+      "links": [
+        "missed-check-in"
+      ]
+    },
+    {
+      "text": {
+        "en": "Practise the switch together. When clocks change or before a trip, compare local times again and replace old copies of the schedule.",
+        "ru": "Вместе отрепетируйте переход на запасной способ. После перевода часов или перед поездкой снова сверьте местное время и замените старые копии расписания."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ],
+      "links": [
+        "communication-drill"
+      ]
+    }
+  ]
+}

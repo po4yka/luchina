@@ -1,0 +1,131 @@
+{
+  "format": 1,
+  "id": "account-backup",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "key",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "trust": {
+      "title": "About trusted phone numbers and trusted devices for Apple Account - Apple Support",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/122621",
+      "region": "001",
+      "published": "2026-09-14",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "backup": {
+      "title": "Sign in with backup codes - Computer - Google Account Help",
+      "publisher": "Google",
+      "url": "https://support.google.com/accounts/answer/1187538?hl=en",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "code": {
+      "title": "What’s a verification code and why would someone ask me for it?",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it",
+      "region": "US",
+      "published": "2024-03-07",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "files": {
+      "title": "Transfer files from iPhone to a storage device, a server, or the cloud",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-ie/guide/iphone/iphe9aff429a/27/ios/27",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Keep access to important accounts",
+    "ru": "Как сохранить доступ к важным аккаунтам"
+  },
+  "scope": {
+    "en": "Prepare while you still have your phone and can sign in.",
+    "ru": "Подготовьтесь, пока телефон у вас и вход в аккаунты доступен."
+  },
+  "terms": {
+    "en": "account recovery trusted number backup codes sign in authentication",
+    "ru": "восстановление доступа резервные коды доверенный номер вход учётная запись"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "List the accounts you need, starting with email and the account for your phone. For each, check how you would sign in without the usual phone or a text code. Keep extra verification on. Do not write passwords on this list.",
+        "ru": "Перечислите нужные аккаунты, начиная с почты и учётной записи телефона. Для каждого проверьте, как войти без привычного телефона или кода из СМС. Оставьте дополнительную проверку включённой. Не записывайте пароли в этот список."
+      },
+      "support": [
+        {
+          "source": "trust",
+          "passage": "Trusted devices and additional trusted phone numbers"
+        },
+        {
+          "source": "backup",
+          "passage": "Create, store and use backup codes"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For your Apple Account, check your trusted devices and numbers. If possible, add a trusted number you can reach without your main iPhone. Confirm it works before you lose access. A number on the same lost phone may be unavailable too.",
+        "ru": "В Аккаунте Apple проверьте доверенные устройства и номера. По возможности добавьте доверенный номер, к которому есть доступ без основного iPhone. Заранее убедитесь, что он работает. Номер на том же потерянном телефоне тоже может оказаться недоступен."
+      },
+      "support": [
+        {
+          "source": "trust",
+          "passage": "Trusted devices and additional trusted phone numbers"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For Google accounts with two-step verification, create backup codes if the option is available. Print them and store them securely away from the phone. Use each code only once, at sign-in. Never give it to anyone. It replaces the second step only. Keep access to your password. A new set invalidates the old set.",
+        "ru": "Для аккаунта Google с двухэтапной проверкой создайте резервные коды, если эта возможность доступна. Распечатайте их и храните в надёжном месте отдельно от телефона. Каждый код используйте только один раз при входе. Никому не сообщайте его. Код заменяет только второй этап входа. Сохраните доступ к паролю. Новый набор отменяет старый."
+      },
+      "support": [
+        {
+          "source": "backup",
+          "passage": "Create, store and use backup codes"
+        },
+        {
+          "source": "code",
+          "passage": "Keep account verification codes private"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before changing phones or numbers, check the backup method from a trusted device without signing out of your only working session. Follow the provider’s recovery instructions if you lose access. A backup code does not provide internet access. Keep essentials available offline.",
+        "ru": "До смены телефона или номера проверьте запасной способ с доверенного устройства, не выходя из единственного работающего сеанса. При потере доступа следуйте инструкции сервиса по восстановлению. Резервный код не даёт доступа к интернету. Сохраните необходимое для работы без сети."
+      },
+      "support": [
+        {
+          "source": "trust",
+          "passage": "Trusted devices and additional trusted phone numbers"
+        },
+        {
+          "source": "backup",
+          "passage": "Create, store and use backup codes"
+        },
+        {
+          "source": "files",
+          "passage": "Keep a downloaded file on iPhone"
+        }
+      ],
+      "links": [
+        "offline-phone",
+        "verify-contact"
+      ]
+    }
+  ]
+}

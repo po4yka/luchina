@@ -1,0 +1,145 @@
+{
+  "content": "97d8db394b716e21",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2d368bd0739d1b22",
+      "findings": [
+        {
+          "text": "Step 1: English limits the warning against sharing sign-in codes to situations involving pressure. The FTC says never share a verification code. Russian correctly makes this unconditional.",
+          "resolution": "Never share a sign-in or verification code."
+        },
+        {
+          "text": "Step 4: Both languages omit what to do if a bank verification code was disclosed without sending money. Contact the bank immediately through a trusted channel.",
+          "resolution": "Contact the bank immediately even if only a code was disclosed."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2d368bd0739d1b22",
+      "findings": [
+        {
+          "text": "Step 1 (EN, limit weaker than source and RU): in \"Do not send money or give a sign-in code under pressure\", \"under pressure\" also qualifies the code, implying that sharing it is acceptable otherwise. The FTC source says never give a verification code to someone else, and RU forbids it without condition. Suggest a separate sentence: \"Never give anyone a sign-in code\".",
+          "resolution": "Never give anyone a sign-in or verification code."
+        },
+        {
+          "text": "Step 4 (missing safety point, EN and RU): the scope covers demands for secrecy, but no step says to ignore them. The FTC source says to call someone else even if the caller said to keep it secret, and lists secrecy as a scam tactic. Add \"even if you were told to keep it secret\".",
+          "resolution": "Contact another trusted person even if the caller demands secrecy."
+        },
+        {
+          "text": "Step 4 (missing recovery step, EN and RU): the scope covers requests for codes, but the recovery advice covers only payments. Someone who already gave a code or password is not told to contact the bank or secure the account here. That advice appears only in the linked disaster-scams card.",
+          "resolution": "Provide bank contact, password change and account recovery steps."
+        },
+        {
+          "text": "Sources (metadata, not a safety issue): \"published\" is 2026-12-31 for three FTC pages, but the supplied data contradicts this: \"fake\" is marked September 2023, the \"code\" URL is dated 2024/03 and the \"voice\" URL 2023/03. The check date appears to have been used as the publication date.",
+          "resolution": "Use the FTC archive dates for the articles on voices and codes. The general page shows a month only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "0f539f9173134a57",
+      "findings": [
+        {
+          "text": "Step 1: Both languages prohibit sharing sign-in codes but omit other account verification codes covered by the FTC warning.",
+          "resolution": "Do not give out sign-in or verification codes."
+        },
+        {
+          "text": "Step 5: Both languages omit requesting a reversal or refund if the payment has already gone through.",
+          "resolution": "Ask about a reversal or refund."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "0f539f9173134a57",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "4c0e9b3b2a8c670b",
+      "findings": [
+        {
+          "text": "Step 5: For cash sent by mail or courier, the FTC advises contacting the delivery service immediately to try to intercept it. Contacting a bank cannot stop that delivery.",
+          "resolution": "Contact the delivery service immediately to ask if it can stop delivery."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "4c0e9b3b2a8c670b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "91927ab97f797a48",
+      "findings": [
+        {
+          "text": "Step 5: Both languages omit the specific recovery action for cryptocurrency payments. The FTC advises immediately reporting the fraud to the exchange or crypto ATM operator and requesting reversal and a refund.",
+          "resolution": "Report fraud to the exchange or crypto ATM operator immediately and ask for a reversal and refund."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "91927ab97f797a48",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU): recovery advice covers financial services, gift cards and mailed cash but never names cryptocurrency, a payment method the cited FTC sources list as common in these scams. The ftchelp source gives a separate action: immediately contact the cryptocurrency exchange or ATM operator, say the transaction was fraudulent and ask for a reversal. A reader who paid this way may not see that 'financial service' or 'payment provider' applies to them.",
+          "resolution": "Name the exchange or ATM operator and ask for a reversal and refund."
+        },
+        {
+          "text": "Step 2 (RU, minor): EN says a message from a familiar account 'needs a separate check', but RU 'стоит проверить отдельно' means 'is worth checking separately', so the check sounds optional. Use 'нужно проверить отдельно'.",
+          "resolution": "The Russian instruction requires a separate check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "97d8db394b716e21",
+      "findings": [
+        {
+          "text": "Step 6: Both languages omit the FTC's instruction to report cryptocurrency fraud to federal authorities after contacting the exchange or ATM operator.",
+          "resolution": "The federal reporting route in the source is specific to the US. The worldwide text covers immediate contact with the exchange or ATM operator and does not direct other countries to a US agency."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "97d8db394b716e21",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,139 @@
+{
+  "content": "1be372e9a143f8b4",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "03f3f111b4441e3c",
+      "findings": [
+        {
+          "text": "Step 2: Apple Maps offline downloads require iOS 17 or later. Maps do not sync between devices, so each phone needs its own download.",
+          "resolution": "State the minimum system version and require downloads on each device."
+        },
+        {
+          "text": "Step 4: Testing only the spare phone cannot verify downloads on the intended phone. The Russian text also says to open the translator, which does not verify that it can translate offline.",
+          "resolution": "Check each intended device and translate a test phrase."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "03f3f111b4441e3c",
+      "findings": [
+        {
+          "text": "Step 4: the offline test runs only on a spare phone, so it does not show that the phone you will travel with is ready. The cited Apple page says offline maps do not sync across devices, and languages and files must also be checked on the phone that will be used. Passing the test can give false assurance. The same page describes 'Only Use Offline Maps', which tests maps on the main phone without disconnecting it.",
+          "resolution": "Test each intended phone and use the offline map setting if it must remain connected."
+        },
+        {
+          "text": "Step 2: omits two conditions from the cited Apple page. Offline maps need iOS 17 or later, and with Optimize Storage on, unused offline maps are deleted automatically after a time. Maps saved well in advance may be gone when needed.",
+          "resolution": "Include the system requirement and automatic removal of unused maps."
+        },
+        {
+          "text": "Step 4, translation difference: EN says to open 'a translation', RU says to open 'переводчик' (the translator app). The app can open without the languages downloaded, so the RU check can pass when offline translation does not work. RU should say to translate a phrase.",
+          "resolution": "Translate a test phrase in both languages."
+        },
+        {
+          "text": "Step 3, translation difference: EN names the command 'Keep Downloaded', RU only describes it ('команда постоянного хранения на устройстве'), so a Russian reader cannot match it to a menu label. Neither language says that a missing command means the file is already on the iPhone, as the cited Apple page states.",
+          "resolution": "Use the Apple menu name in each language and verify the file on the phone."
+        },
+        {
+          "text": "Step 3, minor: 'Keep only the documents you need' / 'Оставьте только нужные документы' can be read as an instruction to delete the rest. There is no prompt to back up first, although the cited CPJ page pairs removal with backup.",
+          "resolution": "Save local copies. There is no instruction to delete anything."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "6694cf9494d99c41",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "6694cf9494d99c41",
+      "findings": [
+        {
+          "text": "Step 3 (RU, wording): the command is described in Russian, but its only literal label is the English 'Keep Downloaded'. The next sentence says that if there is no such command, the file is already on the phone. A reader with a Russian-language iPhone may look for the English label, not find it and wrongly conclude that the file is stored offline. Give the exact Russian menu label. The supplied sources do not contain that label, so check it on a device or in Apple's Russian guide.",
+          "resolution": "Check the exact menu label against the Russian Apple guide."
+        },
+        {
+          "text": "Step 4 source metadata (minor, not a safety issue): the licence for source 'alert' says 'No reuse of the text', but the supplied GOV.UK page says all content is available under the Open Government Licence v3.0, except where otherwise stated.",
+          "resolution": "Identify the Open Government Licence for the alert page."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7d58f4683d30bbed",
+      "findings": [
+        {
+          "text": "Step 3: Neither language identifies the Keep Downloaded command or explains that its absence means the file is already on the iPhone.",
+          "resolution": "Both languages now give the Apple menu label and explain what it means if the option is absent."
+        },
+        {
+          "text": "Step 5: Both languages omit Apple's warning that offline translations may be less accurate than online translations.",
+          "resolution": "Warn that offline translations can be less accurate."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7d58f4683d30bbed",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "628782047a500be7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "628782047a500be7",
+      "findings": [
+        {
+          "text": "Step 3 (EN and RU): the advice that a missing Keep Downloaded / «Оставить в загрузках» option means the file is already on the phone comes from the iOS 27 edition of Apple's guide, but the step gives no iOS version. Step 2 mentions iOS 17 or later, so readers may assume step 3 covers iOS 17 too. From general knowledge, not the supplied passages, this option arrived in Files with iOS 18. On older versions it can be absent even when the file is only in iCloud, so a reader could wrongly conclude that a document is saved offline. State the iOS version this applies to, or tell users of older versions to download the file and confirm it opens offline.",
+          "resolution": "The menus vary with the system version. An absent command is no longer proof that a file is available. Test the document offline only if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1be372e9a143f8b4",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1be372e9a143f8b4",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

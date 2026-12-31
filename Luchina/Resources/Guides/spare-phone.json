@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "id": "spare-phone",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "iphone",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "region": "GB",
+      "published": "2026-09-30",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
+    },
+    "esim": {
+      "title": "Set up eSIM on iPhone - Apple Support",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/118669",
+      "region": "001",
+      "published": "2026-12-10",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "trust": {
+      "title": "About trusted phone numbers and trusted devices for Apple Account - Apple Support",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/122621",
+      "region": "001",
+      "published": "2026-09-14",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "maps": {
+      "title": "How to download maps to use offline on your iPhone - Apple Support",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/105084",
+      "region": "001",
+      "published": "2025-12-15",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "battery": {
+      "title": "Batteries - Maximizing Performance - Apple",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/batteries/maximizing-performance/",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "temperature": {
+      "amount": 32,
+      "unit": "celsius",
+      "source": "battery",
+      "quote": "less than 90° F (32° C)"
+    },
+    "charge": {
+      "amount": 50,
+      "unit": "percent",
+      "source": "battery",
+      "quote": "charge it to around 50%"
+    },
+    "interval": {
+      "amount": 6,
+      "unit": "month",
+      "source": "battery",
+      "quote": "charge it to 50% every six months"
+    }
+  },
+  "title": {
+    "en": "Prepare a spare phone",
+    "ru": "Как подготовить запасной телефон"
+  },
+  "scope": {
+    "en": "For a spare handset that you own or have permission to use.",
+    "ru": "Для своего запасного устройства или телефона, которым вам разрешили пользоваться."
+  },
+  "terms": {
+    "en": "second handset spare mobile SIM eSIM charger backup phone",
+    "ru": "второй телефон запасной смартфон сим карта электронная симка зарядка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Before using the phone, check for damage. Never use or charge a damaged battery. Decide if the phone must make ordinary calls or only hold offline information. Ask the carrier whether the model accepts your physical SIM or an eSIM and whether the plan is active. A spare handset alone gives no guarantee of service.",
+        "ru": "Перед включением осмотрите телефон. Не используйте и не заряжайте повреждённый аккумулятор. Решите, нужен ли телефон для обычных звонков или только для хранения сведений без сети. Уточните у оператора, поддерживает ли модель вашу обычную сим-карту или eSIM и активен ли тариф. Сам по себе запасной аппарат не гарантирует связь."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        },
+        {
+          "source": "esim",
+          "passage": "Transfer a SIM from your previous iPhone"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not transfer your main number just to test the spare. With eSIM Quick Transfer on iPhone, activation on the new phone deactivates the previous SIM. Agree with your carrier how to activate the spare. Keep another way to receive sign-in codes.",
+        "ru": "Не переносите основной номер ради проверки. При быстром переносе eSIM на iPhone активация на новом телефоне отключает прежнюю сим-карту. Уточните у оператора, как подключить запасной аппарат. Сохраните другой способ получения кодов входа."
+      },
+      "support": [
+        {
+          "source": "esim",
+          "passage": "Transfer a SIM from your previous iPhone"
+        },
+        {
+          "source": "trust",
+          "passage": "Trusted devices and additional trusted phone numbers"
+        }
+      ],
+      "links": [
+        "account-backup"
+      ]
+    },
+    {
+      "text": {
+        "en": "Set a passcode. Save contacts, maps and only the apps and files you need on this phone. Check the files offline. With an active plan, try an ordinary call and an SMS with a willing relative. Never test with emergency services.",
+        "ru": "Установите код доступа. Сохраните на этом телефоне контакты, карты и только нужные приложения и файлы. Проверьте файлы без сети. При активном тарифе проверьте обычный звонок и СМС с согласия близкого. Не звоните и не пишите в экстренные службы для проверки."
+      },
+      "support": [
+        {
+          "source": "maps",
+          "passage": "Availability, downloads and managing offline maps"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ],
+      "links": [
+        "offline-phone"
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack a compatible cable and charger. Never use or charge a damaged battery. Let a sound battery cool before charging. Check that a nearby smoke alarm works. Charge on a hard, flat surface clear of exits and escape routes. Stay awake and nearby. Unplug when charged. Check service and access regularly.",
+        "ru": "Подготовьте подходящие кабель и зарядный блок. Не используйте и не заряжайте повреждённый аккумулятор. Исправному аккумулятору дайте остыть перед зарядкой. Убедитесь, что рядом работает датчик дыма. Заряжайте телефон на твёрдой ровной поверхности вдали от выходов и путей эвакуации. Не засыпайте и оставайтесь рядом. После зарядки отключите зарядное устройство от сети. Регулярно проверяйте связь и доступ."
+      },
+      "support": [
+        {
+          "source": "battery",
+          "passage": "Battery life and long-term storage"
+        },
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is smoke or fire indoors, leave the building, stay out and call emergency services from safety. Stop use immediately for slow or incomplete charging, unusual heat, swelling, a strange smell, hissing or cracking sounds. Disconnect power only if safe. Do not open or repair the battery. Seek manufacturer advice from safety.",
+        "ru": "При дыме или огне в помещении покиньте здание, оставайтесь снаружи и вызовите экстренные службы из безопасного места. При медленной или неполной зарядке, необычном нагреве, вздутии, странном запахе, шипении или треске сразу прекратите использование. Отключите питание, только если это безопасно. Не вскрывайте и не ремонтируйте аккумулятор. Из безопасного места обратитесь за советом к производителю."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        }
+      ],
+      "links": [
+        "battery-warning",
+        "battery-fire"
+      ]
+    },
+    {
+      "text": {
+        "en": "For long storage of an iPhone, Apple recommends switching it off at about {charge}% charge. Keep it in a cool, dry place below {temperature} degrees Celsius. If you store the iPhone for more than {interval} months, charge it to {charge}% every {interval} months. For other phones follow the maker’s storage instructions.",
+        "ru": "Для длительного хранения iPhone Apple рекомендует выключить его при заряде около {charge}%. Храните в сухом прохладном месте при температуре ниже {temperature} градусов Цельсия. Если храните iPhone дольше {interval} месяцев, подзаряжайте его до {charge}% каждые {interval} месяцев. Для других телефонов следуйте указаниям производителя по хранению."
+      },
+      "support": [
+        {
+          "source": "battery",
+          "passage": "Battery life and long-term storage"
+        }
+      ],
+      "links": [
+        "communication-kit"
+      ]
+    }
+  ]
+}

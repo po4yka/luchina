@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "id": "communication-power",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "battery.100",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "wh": {
+      "title": "Secondary Energy Infobook",
+      "publisher": "US Department of Energy",
+      "url": "https://www1.eere.energy.gov/education/pdfs/basics_secondaryenergyinfobook.pdf",
+      "region": "US",
+      "published": "2012-11-12",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
+    },
+    "runtime": {
+      "title": "RIVER 2 portable power station FAQs",
+      "publisher": "EcoFlow",
+      "url": "https://www.ecoflow.com/us/blog/river-2-portable-power-station-faqs",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
+    },
+    "loss": {
+      "title": "What Is a Watt Hour? Understanding Battery Ratings – Jackery",
+      "publisher": "Jackery",
+      "url": "https://www.jackery.com/blogs/knowledge/what-is-a-watt-hour-understanding-battery-ratings",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "battery": {
+      "title": "Batteries - Maximizing Performance - Apple",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/batteries/maximizing-performance/",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "region": "GB",
+      "published": "2026-09-30",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Plan power for communication equipment",
+    "ru": "Как обеспечить питание средств связи"
+  },
+  "scope": {
+    "en": "For several days without mains power. For communication equipment only.",
+    "ru": "На случай отключения электричества на несколько дней. Только для средств связи."
+  },
+  "terms": {
+    "en": "energy budget charging timetable radio router watt hours backup battery",
+    "ru": "запас энергии для связи график зарядки рация роутер ватт часы"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Reserve power for emergency calls and official warnings. Do not take power from medical devices or alarms. Ask the provider how connected alarms and essential landlines will work during an outage. Check with them before changing the power supply. A working router does not guarantee a working network.",
+        "ru": "Сохраните запас для экстренных вызовов и оповещений. Не забирайте питание у медицинских приборов и сигнализации. Уточните у поставщика, как будут работать подключённая сигнализация и необходимый стационарный телефон при отключении электричества. Перед сменой питания сверьтесь с поставщиком. Работающий роутер не гарантирует доступ к сети."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Make a daily list. For each device or charger, multiply its average input power in watts by its hours of use per day. Add the results in watt-hours. For a phone, count the charger input only. Do not add the phone battery capacity to that demand.",
+        "ru": "Составьте список на сутки. Для каждого устройства или зарядного блока умножьте среднюю потребляемую мощность в ваттах на часы работы за сутки. Сложите результаты в ватт-часах. Для телефона учитывайте только потребление на входе зарядного блока. Не прибавляйте к нему ёмкость аккумулятора телефона."
+      },
+      "support": [
+        {
+          "source": "wh",
+          "passage": "Electricity and measuring energy use"
+        },
+        {
+          "source": "runtime",
+          "passage": "Run time and simultaneous loads"
+        }
+      ],
+      "links": [
+        "power-budget"
+      ]
+    },
+    {
+      "text": {
+        "en": "Multiply daily demand by the number of days you plan for. Compare it with the usable watt-hours left at the output after the reserve and conversion losses. Do not deduct losses twice. If short, plan safe recharging or reduce optional use. Add the watts of devices running together. Include starting loads. Check both continuous and peak power limits before connecting them. Never exceed the equipment ratings.",
+        "ru": "Умножьте суточный расход на число дней по плану. Сравните с доступными на выходе ватт-часами за вычетом резерва и потерь при преобразовании. Не вычитайте потери дважды. Если энергии мало, запланируйте безопасную подзарядку или сократите необязательный расход. Сложите мощности одновременно работающих устройств в ваттах. Учтите пусковые нагрузки. До подключения проверьте пределы длительной и пиковой мощности. Не превышайте допустимые нагрузки."
+      },
+      "support": [
+        {
+          "source": "runtime",
+          "passage": "Run time and simultaneous loads"
+        },
+        {
+          "source": "loss",
+          "passage": "Usable energy and conversion losses"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write down who will charge each device and when. Check remaining charge after each session. Dim screens and postpone optional use if power falls faster than planned. Keep urgent alerts available.",
+        "ru": "Запишите, кто и когда заряжает каждое устройство. После сеанса проверьте остаток заряда. Если он падает быстрее, чем ожидали, уменьшите яркость экранов и отложите необязательное использование техники. Сохраните доступ к срочным оповещениям."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "battery",
+          "passage": "Battery life and long-term storage"
+        }
+      ],
+      "links": [
+        "power-saving",
+        "communication-schedule"
+      ]
+    },
+    {
+      "text": {
+        "en": "Never use or charge a damaged battery. Let an undamaged battery cool after use before charging. Check that a nearby smoke alarm works before charging. Use the correct charger. Put both the charger and the device you charge on a hard, flat surface away from exits and escape routes. Stay awake and nearby. Unplug when charged.",
+        "ru": "Не используйте и не заряжайте повреждённый аккумулятор. Исправному аккумулятору после использования дайте остыть перед зарядкой. До зарядки проверьте, что рядом работает датчик дыма. Используйте подходящее зарядное устройство. Поставьте его и прибор, который заряжаете, на твёрдую ровную поверхность вдали от выходов и путей эвакуации. Не засыпайте и оставайтесь поблизости. После зарядки отключите зарядное устройство от сети."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is smoke or fire indoors, leave the building, stay out and call emergency services from safety. Stop use immediately for slow or incomplete charging, unusual heat, swelling, a strange smell, hissing or cracking sounds. Disconnect power only if safe. Do not open or repair the battery. Seek manufacturer advice from safety.",
+        "ru": "При дыме или огне в помещении покиньте здание, оставайтесь снаружи и вызовите экстренные службы из безопасного места. При медленной или неполной зарядке, необычном нагреве, вздутии, странном запахе, шипении или треске сразу прекратите использование. Отключите питание, только если это безопасно. Не вскрывайте и не ремонтируйте аккумулятор. Из безопасного места обратитесь за советом к производителю."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        }
+      ],
+      "links": [
+        "battery-warning",
+        "battery-fire"
+      ]
+    }
+  ]
+}
