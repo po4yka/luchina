@@ -92,6 +92,11 @@ struct UrgentButton: View {
     }
 }
 
+extension EnvironmentValues {
+    /// The screen is in the sheet of the urgent guides. A lock clears `Session.urgent`, but this sheet can stay open above Settings.
+    @Entry var inUrgentGuides = false
+}
+
 private struct UrgentGuides: ViewModifier {
     @Environment(\.appLocale) private var app
     // Setup has no session.
@@ -109,6 +114,7 @@ private struct UrgentGuides: ViewModifier {
                         }
                     }
             }
+            .environment(\.inUrgentGuides, true)
             .onAppear { session?.urgent = true }
             .onDisappear { session?.urgent = false }
         }

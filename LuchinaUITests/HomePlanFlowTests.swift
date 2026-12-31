@@ -125,6 +125,22 @@ final class HomePlanFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["home.paper"].exists)
     }
 
+    /// A lock keeps Settings and the urgent guides above it. A private screen must not open there.
+    func testUrgentGuideAboveSettingsHasNoLinkToThePlan() {
+        open(home: false)
+        app.navigationBars.buttons["Settings"].tap()
+        tap(app.navigationBars["Settings"].buttons["public.urgent"])
+        let search = app.searchFields.firstMatch
+        tap(search)
+        search.typeText("escape plan")
+        tap(app.buttons.containing(NSPredicate(format: "label CONTAINS 'Home fire safety and escape plan'")).firstMatch)
+        XCTAssertTrue(app.buttons["guide.read"].firstMatch.appears())
+        XCTAssertFalse(app.buttons["guide.homePlan"].exists)
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertFalse(app.buttons["guide.homePlan"].waitForExistence(timeout: 3))
+    }
+
     private func look(_ locale: String, _ size: String? = nil) {
         open(locale, size: size, arguments: ["-sampleRooms"])
         XCTAssertTrue(app.buttons["home.arrange"].appears())
