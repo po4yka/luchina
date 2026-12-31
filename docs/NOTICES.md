@@ -31,6 +31,8 @@ Vision on iOS 27.3 does not read Georgian, Armenian, Greek or Hebrew. It can rea
 | Areas with text, but no text or only an unsure one | "The app cannot read this text", with Georgian as an example |
 | A part of the areas has no text, for example a sign in Georgian and English | The text that the app can read, and a message that there is more |
 
+Vision can also fill every area with unrelated letters. If every line has low confidence and at least two lines have three or more letters each, the app checks the language of these lines separately. It shows the text only if it can identify a language for at least two lines. A blurred notice can fail this check even in a supported language. A single uncertain line stays visible with a warning.
+
 A unit test reads the language list of iOS. If a later version adds Georgian, the test fails. Then change the messages.
 
 ## Translation

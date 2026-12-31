@@ -200,6 +200,15 @@ fn tag(text: &str) -> Option<Tag<'_>> {
     let length = body
         .find(|c: char| c.is_whitespace() || c == '>' || c == '/')
         .unwrap_or(body.len());
+    // A plain tag has no attributes to scan for hidden content.
+    if body.as_bytes().get(length) == Some(&b'>') {
+        return Some(Tag {
+            name: body[..length].to_ascii_lowercase(),
+            is_end,
+            is_hidden: false,
+            rest: &body[length + 1..],
+        });
+    }
     let mut quote = None;
     let end = body[length..]
         .char_indices()
@@ -352,9 +361,9 @@ fn clean(text: &str) -> String {
     while let Some(letter) = rest.chars().next() {
         if letter == '['
             // A reference mark is short. A page can have millions of brackets.
+            && rest.as_bytes().get(1).is_some_and(u8::is_ascii_digit)
             && let Some(end) = rest.bytes().take(6).position(|c| c == b']')
-            && end > 1
-            && rest[1..end].chars().all(|c| c.is_ascii_digit())
+            && rest[2..end].bytes().all(|c| c.is_ascii_digit())
         {
             rest = &rest[end + 1..];
             continue;
@@ -441,7 +450,7 @@ impl Page {
     fn lead(&self) -> Lead {
         self.lists
             .last()
-            .map_or(Some("".into()), |list| list.0.clone())
+            .map_or_else(|| Some("".into()), |list| list.0.clone())
     }
 
     fn open_list(&mut self) {
@@ -477,7 +486,11 @@ impl Page {
     }
 
     fn add(&mut self, block: &mut String) {
-        let text = clean(&std::mem::take(block));
+        if block.is_empty() {
+            return;
+        }
+        let text = clean(block);
+        block.clear();
         if text.is_empty() {
             return;
         }
@@ -502,11 +515,11 @@ impl Page {
         self.is_joined = is_after;
         // "However, it is closed." belongs to the paragraph before it.
         let is_limit = self.lists.is_empty()
-            && all.first().is_some_and(|first| is_caveat(first))
             && self
                 .found
                 .last()
-                .is_some_and(|last| last.section == self.section);
+                .is_some_and(|last| last.section == self.section)
+            && all.first().is_some_and(|first| is_caveat(first));
         if (is_after || is_limit)
             && let Some(last) = self.found.last_mut()
             && last.text.len() + text.len() <= TEXT_LIMIT * 2
@@ -954,6 +967,10 @@ fn changes_the_next(sentence: &str) -> bool {
 }
 
 fn denies_the_next(sentence: &str) -> bool {
+    // Punctuation alone cannot contain a denial. Avoid folding a whole page of it.
+    if !sentence.contains(char::is_alphanumeric) {
+        return false;
+    }
     let all = words(sentence);
     let has = |list: &HashSet<String>| all.iter().any(|word| list.contains(&word.1));
     has(&LISTS.denial)
@@ -1581,6 +1598,27 @@ mod tests {
             "Smith owns the ferry.",
             source
         ));
+    }
+
+    #[test]
+    fn only_short_ascii_references_disappear() {
+        assert_eq!(
+            clean("[1]A[1234]B[12345] [٣] [1é] [] [[2] ["),
+            "AB[12345] [٣] [1é] [] [ ["
+        );
+    }
+
+    #[test]
+    fn plain_and_attributed_tags_keep_the_same_list_warning() {
+        let plain =
+            texts("<P>Never do this:</P><UL><LI>Go outside.</LI></UL><script>secret</script>");
+        let styled = texts(
+            "<p class='notice'>Never do this:</p><ul class='list'><li id='item'>Go outside.</li></ul><p hidden>secret</p>",
+        );
+        assert_eq!(plain, styled);
+        assert_eq!(plain.len(), 2);
+        assert_eq!(plain[0].1, "Never do this:");
+        assert_eq!(plain[1].1, "Never do this: Go outside.");
     }
 
     #[test]

@@ -261,6 +261,12 @@ struct GuideSearch: Sendable {
         malysh rebenok kind säugling baby neugeborenes enfant bébé nourrisson niño niña bebé hijo hija
         bambino bambina neonato dziecko niemowlę noworodek дитина дитинка немовля малюк ბავშვი ბავშვმა ჩვილი bavshvi
         """).split(separator: " ").map(String.init))
+    // The name of a building alone does not describe a fire or a collection of files.
+    private static let venues = Set([
+        "hotel", "hotels", "гостиница", "отель", "hôtel", "albergo", "готель", "სასტუმრო",
+        "library", "библиотека", "Bibliothek", "bibliothèque", "biblioteca", "biblioteka", "бібліотека", "ბიბლიოთეკა",
+    ].map(normalize))
+
     private static let absentBreathing = ["not breathing", "stopped breathing", "no breathing", "не дышит", "нет дыхания",
         "перестал дышать", "перестала дышать", "ne dyshit", "atmet nicht", "ne respire plus", "ne respire pas",
         "no respira", "non respira", "nie oddycha", "не дихає", "არ სუნთქავს", "ar suntqavs"]
@@ -707,12 +713,19 @@ struct GuideSearch: Sendable {
             return hidden.contains(id) && !id.hasPrefix("pet-") ? [guides[SearchTerms.call]].compactMap { $0 } : []
         }
         if Self.animalQuery(text) { return animalResults(text) }
+        // Exact titles and phrases above still work. Do not infer a hazard from a venue alone.
+        if Self.venues.contains(Self.normalize(text)) { return [] }
         var found = matches(text)
         // Short questions can have another meaning in isolation ("развести" also means to start a fire).
         let words = text.foldedForSearch.split { !$0.isLetter }
         let prefixes = { (stems: [String]) in words.contains { word in stems.contains { word.hasPrefix($0) } } }
         let first: String?
-        if prefixes(["упал", "fell"]) && prefixes(["бабуш", "дедуш", "grandma", "grandpa"]) && !prefixes(["кров", "bleed", "лед", "ice"]) {
+        // A report of a fall without a cause does not imply ice or a power line.
+        // Keep the call when the guide is unavailable.
+        let fall = ["fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "впав", "впала"]
+        if found.first == SearchTerms.call, words.count == 1, fall.contains(Self.key(text)) {
+            first = "older-fall"
+        } else if prefixes(["упал", "fell"]) && prefixes(["бабуш", "дедуш", "grandma", "grandpa"]) && !prefixes(["кров", "bleed", "лед", "ice"]) {
             first = "older-fall"
         } else if prefixes(["магнит", "magnet", "батарейк"]) && prefixes(["проглот", "съел", "swallow", "ate"]) {
             first = "swallowed-battery-magnet"
@@ -761,10 +774,16 @@ struct GuideSearch: Sendable {
         // A hidden emergency matched above has only the call and cannot enter this path.
         if results.first?.id == SearchTerms.call, results.count > 1,
            results[1].urgency != .immediate, SearchTerms.fireSubjects.contains(results[1].id),
-           let names = SearchTerms.bundled[results[1].id]?[language]?.names {
+           let names = SearchTerms.bundled[results[1].id] {
             let query = Set(text.lowercased().split { !$0.isLetter && !$0.isNumber })
-            let topic = Set(names.lowercased().split { !$0.isLetter && !$0.isNumber })
-            if query.intersection(topic).count >= 2 { results.swapAt(0, 1) }
+            // A reader can use the interface language, the guide language or English.
+            let codes = [language, results[1].language.rawValue, AppLanguage.english.rawValue]
+            let matchesTopic = codes.contains { code in
+                guard let name = names[code]?.names else { return false }
+                let topic = Set(name.lowercased().split { !$0.isLetter && !$0.isNumber })
+                return query.intersection(topic).count >= 2
+            }
+            if matchesTopic { results.swapAt(0, 1) }
         }
         // For a specific fire, a second guide can give the opposite advice. For example,
         // shelter in a car during an external wildfire, but leave a burning car.
