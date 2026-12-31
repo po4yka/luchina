@@ -177,6 +177,32 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertFalse(any("conversation.translation").exists)
     }
 
+    /// With large text, the list moves to the new translation. The people must still see that no person checked it.
+    func testLargeTextShowsTheLabelOfTheTranslation() throws {
+        let server = try PackageServer()
+        defer { server.stop() }
+        server.publish(TestPackage(id: "speech.test", type: "speech", files: ["model.tzf": Data(count: 10), "vad.onnx": Data(count: 10)], changes: ["languages": ["en", "de"]]))
+        launch("de-DE", ["-translationSource", "de", "-translationTarget", "en", "-translationStandIn", "-speechStandIn", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL",
+                         "-packageTest", "ui-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""])
+        tap(any("now.tools"))
+        tap(any("tool.translation"))
+        tap(any("translation.conversation"))
+        tap(app.buttons["speech.download"].firstMatch)
+        XCTAssertTrue(app.buttons["speech.start"].firstMatch.appears(timeout: 20))
+        app.buttons["speech.start"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["speech.stop"].appears())
+        capture("conversation large recording")
+        app.buttons["speech.stop"].tap()
+        XCTAssertTrue(app.staticTexts["[en] Er kommt um 15:30 Uhr."].appears())
+        let label = any("conversation.label")
+        XCTAssertTrue(label.appears())
+        // The voice button comes later and moves the label down.
+        XCTAssertTrue(app.buttons["conversation.speak"].firstMatch.appears(timeout: 60))
+        capture("conversation large")
+        XCTAssertGreaterThan(label.frame.minY, app.staticTexts["[en] Er kommt um 15:30 Uhr."].frame.maxY)
+        XCTAssertLessThan(label.frame.minY + 60, app.tabBars.firstMatch.frame.minY)
+    }
+
     func testTranslationExplainsWhatIsNotPossible() {
         // The simulator supports no pair at all, so this checks only the screen and its message, not the support for Georgian.
         launch("en-001", ["-translationSource", "en", "-translationTarget", "ka"])

@@ -1,12 +1,12 @@
 {
   "format": 2,
   "id": "after-drowning",
-  "version": 1,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -70,6 +70,15 @@
       "published": "2026-05-21",
       "checked": "2026-12-30",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "brc-drowning": {
+      "title": "Drowning first aid: what to do in an emergency",
+      "publisher": "British Red Cross",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -337,7 +346,7 @@
         {
           "guide": "recovery-position",
           "step": 4,
-          "content": "d1208d4fb3ae0031",
+          "content": "e89f36007ca7c6a3",
           "label": {
             "en": "Baby breathing normally, no injury risk. How to hold them",
             "ru": "Младенец дышит нормально, риска травмы нет. Как его держать"
@@ -418,12 +427,12 @@
     },
     {
       "text": {
-        "en": "Adult. Alone, unable to call and nobody coming? Get help quickly, return and recheck. If still unresponsive without normal breathing, start resuscitation.\n\nAll {breaths} initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now. Otherwise give {breaths} initial breaths in total, counting attempts already made out of the water. Open the airway. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise tilt the head back and lift the chin. Pinch the nose, seal over the mouth and blow just enough to raise the chest.\n\nPress the lower half of the breastbone with both hands at {rate-min} to {rate-max} per minute. Let the chest rise fully. If trained and able, repeat {compressions} compressions and {cycle-breaths} breaths. Otherwise keep pressing.\n\nIf they vomit, roll them onto their side to clear the airway and resume as needed.\n\nSwitch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Leave the pads on. Continue until help takes over or clear signs of life return.\n\nRecheck breathing and response continuously. With normal breathing but reduced alertness, use the recovery position unless injury is possible. If again unresponsive without normal breathing, resume resuscitation immediately.",
-        "ru": "Взрослый. Вы одни, вызвать помощь не удалось и никто не придёт? Быстро сходите за помощью, вернитесь и проверьте снова. По-прежнему нет реакции и нормального дыхания — начинайте реанимацию.\n\nВсе {breaths} начальных вдохов уже пробовали на суше или в спасательной лодке либо вдохи невозможны? Сразу нажимайте на грудь. Иначе сделайте всего {breaths} начальных вдохов с учётом попыток вне воды. Откройте дыхательные пути. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. Иначе запрокиньте голову и поднимите подбородок. Зажмите нос, обхватите губами рот и вдувайте воздух до подъёма груди. Сразу нажимайте обеими руками на нижнюю половину грудины от {rate-min} до {rate-max} раз в минуту. Давайте груди расправиться. Если обучены и можете, чередуйте {compressions} нажатий и {cycle-breaths} вдоха. Иначе продолжайте нажатия.\n\nПри рвоте поверните на бок, освободите дыхательные пути и при необходимости продолжайте реанимацию. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Электроды не снимайте. Продолжайте до явных признаков жизни или пока специалисты не сменят вас.\n\nПостоянно проверяйте дыхание и реакцию. При нормальном дыхании и нарушенном сознании придайте устойчивое боковое положение, если нет риска травмы. Если вновь нет реакции и нормального дыхания, сразу возобновите реанимацию."
+        "en": "Adult. Alone, unable to call and nobody coming? Give resuscitation for {alone} minute as described below, then get help quickly. Return and recheck. If still unresponsive without normal breathing, resume resuscitation.\n\nAll {breaths} initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now. Otherwise give {breaths} initial breaths in total, counting attempts already made out of the water. Open the airway. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise tilt the head back and lift the chin. Pinch the nose, seal over the mouth and blow just enough to raise the chest.\n\nPress the lower half of the breastbone with both hands at {rate-min} to {rate-max} per minute. Let the chest rise fully. If able, even without training, repeat {compressions} compressions and {cycle-breaths} breaths. Otherwise keep pressing.\n\nIf they vomit, roll them onto their side to clear the airway and resume as needed.\n\nSwitch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Leave the pads on. Continue until help takes over or clear signs of life return.\n\nRecheck breathing and response continuously. With normal breathing but reduced alertness, use the recovery position unless injury is possible. If again unresponsive without normal breathing, resume resuscitation immediately.",
+        "ru": "Взрослый. Вы одни, вызвать помощь не удалось и никто не придёт? Проводите реанимацию {alone} минуту, как описано ниже, затем быстро сходите за помощью. Вернитесь и проверьте снова. По-прежнему нет реакции и нормального дыхания — возобновите реанимацию.\n\nВсе {breaths} начальных вдохов уже пробовали на суше или в спасательной лодке либо вдохи невозможны? Сразу нажимайте на грудь. Иначе сделайте всего {breaths} начальных вдохов с учётом попыток вне воды. Откройте дыхательные пути. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. Иначе запрокиньте голову и поднимите подбородок. Зажмите нос, обхватите губами рот и вдувайте воздух до подъёма груди. Сразу нажимайте обеими руками на нижнюю половину грудины от {rate-min} до {rate-max} раз в минуту. Давайте груди расправиться. Если можете, даже без обучения, чередуйте {compressions} нажатий и {cycle-breaths} вдоха. Иначе продолжайте нажатия.\n\nПри рвоте поверните на бок, освободите дыхательные пути и при необходимости продолжайте реанимацию. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Электроды не снимайте. Продолжайте до явных признаков жизни или пока специалисты не сменят вас.\n\nПостоянно проверяйте дыхание и реакцию. При нормальном дыхании и нарушенном сознании придайте устойчивое боковое положение, если нет риска травмы. Если вновь нет реакции и нормального дыхания, сразу возобновите реанимацию."
       },
       "speech": {
-        "en": "Adult. Alone, unable to call and nobody coming? Get help quickly, return and recheck. If still unresponsive without normal breathing, start resuscitation. All {breaths} initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now. Otherwise give {breaths} initial breaths in total, counting attempts already made out of the water. Open the airway. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise tilt the head back and lift the chin. Pinch the nose, seal over the mouth and blow just enough to raise the chest. Press the lower half of the breastbone with both hands at {rate-min} to {rate-max} per minute. Let the chest rise fully. If trained and able, repeat {compressions} compressions and {cycle-breaths} breaths. Otherwise keep pressing. If they vomit, roll them onto their side to clear the airway and resume as needed. Switch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Leave the pads on. Continue until help takes over or clear signs of life return. Recheck breathing and response continuously. With normal breathing but reduced alertness, use the recovery position unless injury is possible. If again unresponsive without normal breathing, resume resuscitation immediately.",
-        "ru": "Взрослый. Вы одни, вызвать помощь не удалось и никто не придёт? Быстро сходите за помощью, вернитесь и проверьте снова. По-прежнему нет реакции и нормального дыхания — начинайте реанимацию. Все {breaths} начальных вдохов уже пробовали на суше или в спасательной лодке либо вдохи невозможны? Сразу нажимайте на грудь. Иначе сделайте всего {breaths} начальных вдохов с учётом попыток вне воды. Откройте дыхательные пути. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. Иначе запрокиньте голову и поднимите подбородок. Зажмите нос, обхватите губами рот и вдувайте воздух до подъёма груди. Сразу нажимайте обеими руками на нижнюю половину грудины от {rate-min} до {rate-max} раз в минуту. Давайте груди расправиться. Если обучены и можете, чередуйте {compressions} нажатий и {cycle-breaths} вдоха. Иначе продолжайте нажатия. При рвоте поверните на бок, освободите дыхательные пути и при необходимости продолжайте реанимацию. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Электроды не снимайте. Продолжайте до явных признаков жизни или пока специалисты не сменят вас. Постоянно проверяйте дыхание и реакцию. При нормальном дыхании и нарушенном сознании придайте устойчивое боковое положение, если нет риска травмы. Если вновь нет реакции и нормального дыхания, сразу возобновите реанимацию."
+        "en": "Adult. Alone, unable to call and nobody coming? Give resuscitation for {alone} minute as described below, then get help quickly. Return and recheck. If still unresponsive without normal breathing, resume resuscitation. All {breaths} initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now. Otherwise give {breaths} initial breaths in total, counting attempts already made out of the water. Open the airway. After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still. Otherwise tilt the head back and lift the chin. Pinch the nose, seal over the mouth and blow just enough to raise the chest. Press the lower half of the breastbone with both hands at {rate-min} to {rate-max} per minute. Let the chest rise fully. If able, even without training, repeat {compressions} compressions and {cycle-breaths} breaths. Otherwise keep pressing. If they vomit, roll them onto their side to clear the airway and resume as needed. Switch on the defibrillator as soon as available, dry the chest quickly and follow its prompts. Leave the pads on. Continue until help takes over or clear signs of life return. Recheck breathing and response continuously. With normal breathing but reduced alertness, use the recovery position unless injury is possible. If again unresponsive without normal breathing, resume resuscitation immediately.",
+        "ru": "Взрослый. Вы одни, вызвать помощь не удалось и никто не придёт? Проводите реанимацию {alone} минуту, как описано ниже, затем быстро сходите за помощью. Вернитесь и проверьте снова. По-прежнему нет реакции и нормального дыхания — возобновите реанимацию. Все {breaths} начальных вдохов уже пробовали на суше или в спасательной лодке либо вдохи невозможны? Сразу нажимайте на грудь. Иначе сделайте всего {breaths} начальных вдохов с учётом попыток вне воды. Откройте дыхательные пути. После прыжка в воду или при риске травмы шеи выдвиньте нижнюю челюсть, не запрокидывая голову. Если это не помогло, важнее открыть дыхательные пути, чем сохранять шею неподвижной. Иначе запрокиньте голову и поднимите подбородок. Зажмите нос, обхватите губами рот и вдувайте воздух до подъёма груди. Сразу нажимайте обеими руками на нижнюю половину грудины от {rate-min} до {rate-max} раз в минуту. Давайте груди расправиться. Если можете, даже без обучения, чередуйте {compressions} нажатий и {cycle-breaths} вдоха. Иначе продолжайте нажатия. При рвоте поверните на бок, освободите дыхательные пути и при необходимости продолжайте реанимацию. Сразу включите доставленный дефибриллятор, быстро вытрите грудь и следуйте подсказкам. Электроды не снимайте. Продолжайте до явных признаков жизни или пока специалисты не сменят вас. Постоянно проверяйте дыхание и реакцию. При нормальном дыхании и нарушенном сознании придайте устойчивое боковое положение, если нет риска травмы. Если вновь нет реакции и нормального дыхания, сразу возобновите реанимацию."
       },
       "support": [
         {
@@ -465,6 +474,14 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        },
+        {
+          "source": "sjahelp",
+          "passage": "What to do, step 3"
+        },
+        {
+          "source": "brc-drowning",
+          "passage": "Isolated rescuer. CPR before leaving to call"
         }
       ],
       "end": true,
@@ -472,7 +489,7 @@
         {
           "guide": "cpr-adult",
           "step": 4,
-          "content": "da75573b549b08e8",
+          "content": "81e4202218e3e713",
           "label": {
             "en": "Adult unresponsive, no normal breathing. All initial breaths attempted out of water or impossible. Start compressions",
             "ru": "Взрослый без реакции и нормального дыхания. Все начальные вдохи вне воды уже пробовали или они невозможны. Начать нажатия"
