@@ -1,5 +1,5 @@
 {
-  "content": "a8c8dc384e866326",
+  "content": "9508c632df21731a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -468,6 +468,36 @@
       "date": "2026-12-30",
       "content": "a8c8dc384e866326",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "9508c632df21731a",
+      "findings": [
+        {
+          "text": "Step 5 | contradiction | high | For an untrained rescuer who can give breaths, this card says “If trained and able, repeat 30 compressions and 2 breaths. Otherwise keep pressing” / “Если обучены и можете, чередуйте 30 нажатий и 2 вдоха. Иначе продолжайте нажатия.” The linked cpr-adult step 6 says “after drowning: then give breaths if you can, even without training” / “после утопления: тогда делайте искусственные вдохи, если можете, даже без обучения.” The rescuer receives opposite instructions for the same adult. SJA Drowning step 3 says “After 30 chest compressions, give two rescue breaths.” RCUK Adult BLS explicitly restricts this to trained rescuers. The proposed wording follows the drowning-specific SJA sequence and matches hypothermia step 3.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 5 | contradiction | medium | After a dive or possible neck injury, this step says “lift the jaw without tilting the neck” / “выдвиньте нижнюю челюсть, не запрокидывая голову.” The linked cpr-adult step 6 instructs the same rescuer to “Tilt the head back” / “Запрокиньте человеку голову” for subsequent breaths, even when the jaw lift worked. RCUK First Aid, Cervical spinal motion restriction, says “Minimise movement of the neck” and “Airway opening, if required, always has priority over in-line immobilisation.” Preserve the injury condition during subsequent breaths.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "9508c632df21731a",
+      "findings": [
+        {
+          "text": "Step 5 | contradiction | medium | Step 5 says “If trained and able, repeat 30 compressions and 2 breaths. Otherwise keep pressing.” / «Если обучены и можете, чередуйте 30 нажатий и 2 вдоха. Иначе продолжайте нажатия.» The new cpr-adult step 6 says the opposite to the same untrained rescuer after drowning: “give breaths if you can, even without training” / «делайте искусственные вдохи, если можете, даже без обучения». The buttons connect these two cards in both directions. hypothermia step 3 agrees with the new text (“if able for children and drowning casualties”). sja (What to do, step 3) gives “After 30 chest compressions, give two rescue breaths” with no training condition.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        }
+      ]
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "f0878d096a55f0ba",
+  "content": "65ae7f844162cc5c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -545,6 +545,36 @@
       "date": "2026-12-30",
       "content": "f0878d096a55f0ba",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "65ae7f844162cc5c",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 3 | contradiction | medium | “If trained or directed” / “Если обучены или так сказал оператор” permits an untrained rescuer to give breaths to a non-drowning adult when directed by the dispatcher. The same step later says “If unable or untrained to give breaths to a non-drowning adult, keep compressing”, and linked cpr-adult step 6 says “Give rescue breaths only if you are trained” / “Делайте искусственные вдохи, только если вы обучены”. These instructions conflict for that rescuer. abls, Role of ambulance service 999 call handlers: “The ambulance service call handler should assume the caller does not know how to perform CPR and provide chest-compression-only instructions.”",
+          "resolution": "No change. This is an earlier general sentence and not a part of this change. The button opens the adult CPR card, which now has the exception for drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "65ae7f844162cc5c",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
     }
   ],
   "decision": null

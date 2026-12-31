@@ -1,5 +1,5 @@
 {
-  "content": "739526f773235443",
+  "content": "c205cee715a9170d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -516,6 +516,40 @@
         {
           "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
           "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c205cee715a9170d",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 3 | contradiction | high | “For an adult start chest compressions immediately” / “У взрослого сразу начните нажатия на грудную клетку” includes an adult who developed severe breathing difficulty after drowning and then stopped responding. The linked cpr-adult step 4 instead says “first give 5 rescue breaths” / “сначала сделайте 5 искусственных вдохов”. RCUK First Aid, Drowning, says “immediately give five rescue breaths, then begin standard CPR.”",
+          "resolution": "No change. This is an earlier general sentence and not a part of this change. The button opens the adult CPR card, which now has the exception for drowning."
+        },
+        {
+          "text": "Step 3 | contradiction | high | “For an adult start chest compressions immediately” / “У взрослого сразу начните нажатия на грудную клетку” applies to every adult. The scope includes sudden or severe breathlessness regardless of cause. For an adult who deteriorates after drowning, the linked cpr-adult step 4 instead says “first give 5 rescue breaths in total” / “сначала сделайте всего 5 вдохов”. aid, Drowning: “If so, immediately give five rescue breaths, then begin standard CPR.”",
+          "resolution": "No change. This is an earlier general sentence and not a part of this change. The button opens the adult CPR card, which now has the exception for drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c205cee715a9170d",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "da75573b549b08e8",
+  "content": "9d6dc94f617d3df4",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1711,6 +1711,152 @@
         {
           "text": "Scope of this check. Only the version in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
           "resolution": "No change. The link opens the correct step and the two cards do not contradict each other. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-31",
+      "content": "9d6dc94f617d3df4",
+      "findings": [
+        {
+          "text": "Step 0 | language | medium | The scope says “the person has drowned” / “человек утонул”. In ordinary Russian, “утонул” usually means that the person has died. English can also suggest a fatal outcome. SJA defines drowning as “when someone has difficulty breathing because their nose and mouth are submerged in a liquid.” The exception must be recognisable before anyone knows the outcome.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | harm | high | “Nobody has tried the first rescue breaths yet” / “первые искусственные вдохи ещё никто не пробовал делать” makes any previous attempt cancel the entire initial series. A rescuer can skip the remaining breaths after one attempt on land, or skip all five after breaths in the water. RCUK First Aid separately specifies breaths in water and then says “Once on land or a rescue boat, check if the person is unresponsive and not breathing. If so, immediately give five rescue breaths, then begin standard CPR.” After-drowning step 5 says “give 5 initial breaths in total, counting attempts already made out of the water.” Seizure step 9 also explicitly requires breaths on land after breaths in water.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | error | high | “If the person was taken out of the water” / “Если его достали из воды” uses removal from water as the condition for five breaths. That includes an adult removed from water after a marine injury without drowning, and can exclude someone who got out unaided before collapsing after drowning. SJA defines drowning by breathing difficulty caused by submersion. Marine-injury step 4 explicitly says “For an adult without drowning, start compressions immediately” / “Взрослому без утопления сразу начинайте нажатия на грудь.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | contradiction | high | The new instruction “first give 5 rescue breaths” / “сначала сделайте 5 искусственных вдохов” comes after step 3 has already told a rescuer with an AED to “start compressions” / “начинайте нажатия” or, if alone, to go straight to step 8. The latter route bypasses the initial breaths completely. RCUK First Aid, Drowning, says “immediately give five rescue breaths, then begin standard CPR. If an AED is available, dry the chest quickly and follow the device prompts to apply and use it.” The drowning decision must precede the conflicting instruction and the AED shortcut.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | wording | medium | “The card ‘Someone is out of the water’ shows how. If you cannot, start compressions at once” / “Как их делать, показывает карточка «Человека достали из воды». Если не можете, сразу начинайте нажатия.” When heard once, “cannot” can refer to opening or using the card rather than giving breaths. After-drowning step 5 explicitly says “breaths impossible” / “вдохи невозможны”. SJA CPR step 4 likewise specifies “If you are unable or unwilling to provide rescue breaths, give continuous chest compressions.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | error | high | The new exception “give breaths if you can, even without training” / “делайте искусственные вдохи, если можете, даже без обучения” conflicts with the cited RCUK Adult BLS passage “If you are not trained to provide rescue breaths, perform continuous chest compressions without interruptions.” RCUK First Aid says to give five initial breaths and “then begin standard CPR.” SJA CPR step 4 says “If you are trained to do so, after 30 compressions, provide two rescue breaths.” SJA Drowning step 3 does say “After 30 chest compressions, give two rescue breaths” without a training condition, but does not explicitly address untrained rescuers. The sources differ in how they state this condition. The proposed wording follows the explicit RCUK training rule for ongoing CPR. If the drowning-specific SJA sequence is selected instead, align after-drowning step 5, the scope and all captions with that decision.",
+          "resolution": "No change, decided by the owner. The drowning page of St John Ambulance gives five initial breaths and then 30:2 to each reader, without a condition about training. No source says \"even if you are not trained\"."
+        },
+        {
+          "text": "Step 6 | wording | medium | “Do the same if you are not trained, except after drowning: then give breaths if you can” / “Если вы не обучены, поступайте так же, но не после утопления: тогда делайте искусственные вдохи, если можете” requires the listener to remember the preceding negative instruction and reverse it for drowning. It also leaves an untrained rescuer who is able but unwilling with two competing instructions. SJA CPR step 4 explicitly says “If you are unable or unwilling to provide rescue breaths, give continuous chest compressions.” If retaining the drowning exception, state its conditions directly.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | caption | medium | Spanish “¿No sabe dar ventilaciones?” asks whether the rescuer knows how to give breaths. English “Not trained?” asks whether the rescuer has received training. An untrained person who believes they know how can answer these questions differently. RCUK Adult BLS uses “If you are not trained to provide rescue breaths”. Also, “delas” in “Tras un ahogamiento, delas si puede” can refer to the immediately preceding feminine plural “compresiones” as well as “ventilaciones”. Suggested Spanish: “¿No ha recibido formación? Continúe las compresiones sin pausas. Tras un ahogamiento, dé ventilaciones si puede.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | caption | low | Uncertain. Georgian “დახრჩობის შემდეგ ჩაბერვა გააკეთეთ, თუ შეგიძლიათ” uses a singular breath and an awkward construction, whereas English says “After drowning, give breaths if you can.” The singular may sound like an instruction to give one breath. SJA Drowning step 3 says “After 30 chest compressions, give two rescue breaths.” Suggested Georgian: “დახრჩობის შემდეგ, თუ შეგიძლიათ, გააკეთეთ ხელოვნური ჩაბერვები.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 3 | harm | high | “If the person was drowning, go to the next step now” / “Если человек тонул, сразу перейдите к следующему шагу” precedes the normal-breathing branch and has no breathing or response condition. A listener can follow it even when the adult is breathing normally. Step 4 then instructs them to give breaths. aid, Drowning: “Once on land or a rescue boat, check if the person is unresponsive and not breathing. If so, immediately give five rescue breaths, then begin standard CPR.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 3 | link | high | The text now limits the shortcut to “If there was no drowning” / “Если человек не тонул”, but the button still says “AED here, no helper” / “АНД уже здесь, помощника нет”. A lone rescuer after drowning meets the button's stated conditions. It opens step 8, bypassing the initial breaths. Step 11 then directs the rescuer to compressions. aid, Drowning: “If so, immediately give five rescue breaths, then begin standard CPR. If an AED is available, dry the chest quickly and follow the device prompts to apply and use it.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 3 | wording | medium | “Ask a helper to turn it on while you start compressions” / “попросите помощника включить его, а сами начинайте нажатия” remains unconditional. A listener who hears the entire step receives both the new instruction to start with breaths after drowning and an instruction to start compressions when a helper has an AED. sja, step 4: “ask them to switch it on and follow the voice prompts while you continue with CPR.” aid, Drowning specifies five breaths before standard CPR.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | wording | high | “If all 5 have been tried, or you cannot give breaths, start compressions at once” / “Если все 5 вдохов уже пробовали сделать или вы не можете их делать, сразу начинайте нажатия” omits the adult who did not drown and whose rescuer can give breaths. Neither stated condition applies. A listener can hesitate or infer that five breaths are required before compressions. abls, High-quality chest compressions: “Start chest compressions as soon as possible.” abls, Rescue breaths: “If you have been trained to provide rescue breaths, alternate 30 chest compressions with 2 rescue breaths.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | wording | medium | “First give 5 rescue breaths in total” / “сначала сделайте всего 5 вдохов” comes before the instruction for completed attempts. A rescuer arriving from after-drowning step 5 can begin another set before hearing the exception. The distinction between five successful breaths and five attempts is also unclear on first hearing. The linked card explicitly says “All 5 initial breaths attempted on land or in the rescue boat, or breaths impossible? Start compressions now” and “counting attempts already made out of the water”. aid, Drowning specifies one initial set on land or in a rescue boat, followed by standard CPR.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | harm | high | “Tilt the head back and lift the chin” / “Запрокиньте человеку голову и поднимите подбородок” is an unconditional command immediately before “After a dive or possible neck injury, first try to lift the jaw without tilting the head” / “После прыжка в воду или при возможной травме шеи сначала попробуйте выдвинуть нижнюю челюсть, не запрокидывая голову”. A listener may already have moved the neck. Step 2 also directs everyone to tilt the head during the first airway check, whereas after-drowning step 1 gives the injury precaution first. aid, Cervical spinal motion restriction: “Minimise movement of the neck” and “Airway opening, if required, always has priority over in-line immobilisation”.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | wording | medium | “If you do not give breaths, continue compressions without pauses. If you do, give 2 rescue breaths after every 30 compressions” / “Если вы не делаете вдохи, продолжайте нажатия без пауз. Если делаете, после каждых 30 нажатий делайте 2 искусственных вдоха.” When heard once, “If you do” / “Если делаете” can refer to the immediately preceding action of performing compressions. That reading reverses the instruction for a rescuer giving compressions only. abls, Rescue breaths: “If you are not trained to provide rescue breaths, perform continuous chest compressions without interruptions.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | caption | low | Uncertain. Georgian “ნასწავლი არ გაქვთ?” is a colloquial question about whether the listener has learned something, with the subject left implicit. English “Not trained?” specifically asks about training. “არ გაგივლიათ ტრენინგი?” expresses that condition more directly. abls, Rescue breaths: “If you are not trained to provide rescue breaths, perform continuous chest compressions without interruptions.” Suggested Georgian: “არ გაგივლიათ ტრენინგი? გააგრძელეთ გულმკერდზე დაწოლა შესვენების გარეშე. წყალში დახრჩობის შემდეგ, თუ შეგიძლიათ, გააკეთეთ ხელოვნური ჩაბერვები.”",
+          "resolution": "No change. The words are clear and agree with the earlier caption, which had the same verb."
+        },
+        {
+          "text": "Step 2 | contradiction | high | For the same unresponsive adult after a dive, step 2 says “gently tilt the head back and lift the chin” / “осторожно запрокиньте человеку голову и поднимите подбородок”. After-drowning step 1 says “lift the jaw without tilting the neck” / “выдвиньте нижнюю челюсть, не запрокидывая голову”. The new CPR step 6 also requires the jaw manoeuvre first. A reader starting at CPR step 1 has already moved a potentially injured neck before reaching that precaution. RCUK First Aid, Cervical spinal motion restriction: “Minimise movement of the neck.” “Consider the need to open the person’s airway using the ‘jaw-thrust’ technique.” “Airway opening, if required, always has priority over in-line immobilisation”.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 3 | harm | high | Uncertain. The spoken instructions give a lone rescuer with an AED after drowning two conflicting routes: “If you start CPR after drowning, go to the next step now” / “Если начинаете СЛР после утопления, сразу перейдите к следующему шагу” and “If you are alone with the AED, go to the steps about it at once” / “Если вы с прибором одни, сразу переходите к шагам о нём”. Only the button explicitly excludes drowning from the second route. Following the latter instruction takes the rescuer to step 8 and then step 11, which starts compressions without the five initial breaths. RCUK First Aid, Drowning: “If so, immediately give five rescue breaths, then begin standard CPR.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-31",
+      "content": "9d6dc94f617d3df4",
+      "findings": [
+        {
+          "text": "Step 4 | contradiction | medium | The condition does not say where the first breaths were tried. EN “nobody has tried the first rescue breaths yet”, RU «первые искусственные вдохи ещё никто не пробовал делать». If somebody gave breaths in the water, a reader skips the 5 breaths on land. Source aid (Drowning) gives five breaths in the water and then again: “Once on land or a rescue boat, check if the person is unresponsive and not breathing. If so, immediately give five rescue breaths, then begin standard CPR.” The cards that lead here agree with the source: recovery-position steps 2 and 10 “even after breaths in water”, seizure step 9 “Give the initial breaths on land even after breaths in water”, after-drowning step 5 “counting attempts already made out of the water”.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | wording | low | The new sentences separate the pronoun from its noun. EN now reads “If you cannot, start compressions at once. Do not move them from a bed or another soft surface to the floor.” Heard once, “them” can refer to the compressions or the breaths. RU «Не перекладывайте его с кровати» is clear.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | error | low | Uncertain. No supplied source says “even if you are not trained” / «даже если вы не обучены» (also step 6 “even without training” / «даже без обучения»). sja (What to do, step 3) tells the general reader to give five initial breaths and then 30:2 and names no training condition, so it supports the instruction only by inference. aid puts the five breaths in a list headed “Trained first aiders or lifeguards in the water or on a boat”, and abls says “If you are not trained to provide rescue breaths, perform continuous chest compressions without interruptions.” The exception is a reasonable reading of sja and is not probably harmful, but it is an editorial decision, not a quotation of the sources.",
+          "resolution": "No change, decided by the owner. The drowning page of St John Ambulance gives five initial breaths and then 30:2 to each reader, without a condition about training. No source says \"even if you are not trained\"."
+        },
+        {
+          "text": "Step 3 | contradiction | low | Unchanged text that bypasses the new exception. A rescuer who is alone with a drowned adult and has an AED is told “If the AED is here and you are alone, go to the steps about it at once” / «Если прибор здесь, а вы одни, сразу переходите к шагам о нём». The button opens step 8, so this reader does not see the 5 first breaths of step 4, and steps 8 to 11 do not mention them. aid (Drowning) puts the five breaths first, then standard CPR and the AED; recovery-position step 2 says to use the defibrillator “without delaying initial breaths or compressions”.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | wording | low | The exception is hard to follow when heard once. EN “Do the same if you are not trained, except after drowning: then give breaths if you can”; RU «Если вы не обучены, поступайте так же, но не после утопления: тогда делайте искусственные вдохи». “Then” / «тогда» follows a negated condition, and “the same” / «так же» needs the previous sentence. In Russian the phrase is also clumsy.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | contradiction | low | The text now asks for breaths after drowning but tells every reader “Tilt the head back, lift the chin” / «Запрокиньте человеку голову, поднимите подбородок». A reader who comes from after-drowning step 5 with a person who dived was told there: “After a dive or possible neck injury, lift the jaw without tilting the neck. If this fails, opening the airway takes priority over keeping the neck still.” The two cards give different airway instructions for the same person.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 0 | language | low | Scope (step 0). EN “if you are trained or the person has drowned”, RU «если вы обучены или человек утонул». In everyday use «человек утонул», and to a lesser degree “has drowned”, means that the person is dead. This can suggest that help is useless. Step 4 uses the clear wording “was taken out of the water” / «достали из воды».",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | caption | low | es: “¿No sabe dar ventilaciones?” means “Do you not know how to give breaths?”, not “Not trained?”. The next sentence then tells the same reader to give them (“delas si puede”), so the caption seems to contradict itself. Proposed es: “¿Sin formación? Continúe las compresiones sin pausas. Tras un ahogamiento, dé ventilaciones si puede.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | caption | low | it: “Non si è addestrati?” is an impersonal question and is not natural as an address to the reader. Proposed it: “Senza addestramento? Continuare le compressioni senza pause. Dopo un annegamento, eseguire le ventilazioni se possibile.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | caption | low | Uncertain. de: “Nach dem Ertrinken” normally describes a death by drowning. The usual first aid term is “Ertrinkungsunfall”. Proposed de: “Nach einem Ertrinkungsunfall beatmen, wenn Sie können.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 6 | caption | low | Uncertain. ka: “დახრჩობის შემდეგ” can also mean strangulation or suffocation, because water is not named. That would extend the exception to persons who did not drown. Proposed ka: “წყალში დახრჩობის შემდეგ ჩაბერვა გააკეთეთ, თუ შეგიძლიათ.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 3 | wording | medium | Uncertain. The new sentence has no breathing condition and comes before the exit for normal breathing. EN: \"If the person was drowning, go to the next step now: it starts with rescue breaths.\" RU: «Если человек тонул, сразу перейдите к следующему шагу: он начинается с искусственных вдохов.» Only the sentence after it says what to do if the person clearly breathes normally. A frightened listener with a drowned adult who breathes normally can obey \"now\" and start breaths and compressions. Step 4 does not repeat the condition. Source aid (Drowning): \"check if the person is unresponsive and not breathing. If so, immediately give five rescue breaths\".",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | language | low | Uncertain. EN \"first give 5 rescue breaths in total\" means that earlier attempts out of the water count. RU «сначала сделайте всего 5 вдохов» is naturally heard as \"only 5 breaths\", so the meaning \"in total, with those already given\" is lost. A reader who already gave some breaths on land can give 5 more and delay compressions. The matching sentence in after-drowning step 5 avoids this: «сделайте всего 5 начальных вдохов с учётом попыток вне воды».",
+          "resolution": "Corrected. The new text went to a later check of both models."
         }
       ]
     }

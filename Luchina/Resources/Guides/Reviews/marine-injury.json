@@ -1,5 +1,5 @@
 {
-  "content": "668e5a719b9ebca5",
+  "content": "7ac5c79904965f30",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -891,6 +891,36 @@
       "date": "2026-12-30",
       "content": "668e5a719b9ebca5",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7ac5c79904965f30",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 4 | link | high | The button explicitly includes “No drowning” / “Утопления не было” and promises “Start compressions” / “Начать нажатия”. The originating step says “For an adult without drowning, start compressions immediately.” The destination cpr-adult step 4 instead orders five breaths if the person “was taken out of the water” / “его достали из воды”. An adult taken out after a sting without drowning meets both conditions. SJA defines drowning as breathing difficulty because the nose and mouth were submerged. Correct the destination condition.",
+          "resolution": "Corrected in the adult CPR card. The exception now applies only after drowning, and breaths in the water do not count."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7ac5c79904965f30",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
     }
   ],
   "decision": null

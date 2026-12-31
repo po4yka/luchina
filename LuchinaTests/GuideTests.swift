@@ -178,7 +178,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("fainting", ["child": 5, "check": 10]),
     ("opioid-overdose", ["check": 10]),
     ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "attempts": 2,
-                    "check": 10, "breath": 1, "swap-min": 1, "swap-max": 2]),
+                    "check": 10, "breath": 1, "swap-min": 1, "swap-max": 2, "first-breaths": 5]),
     ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100,
                     "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "trained-compressions": 15, "weight": 25, "age": 8, "infant-depth": 4, "child-depth": 5]),
     ("severe-bleeding", ["breathing": 10, "above-min": 5, "above-max": 7, "check": 10]),

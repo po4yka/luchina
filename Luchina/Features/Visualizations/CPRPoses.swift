@@ -385,7 +385,7 @@ enum CPRStories {
 
     static let breaths: SceneStory = {
         var story = SceneStory("These are the last of the 30 compressions.", hold: 0.3, { var first = stage(P.released); first.focus = press(.adultBreaths, yaw: 0.75); return first }())
-        story.go(5.45, hold: 0.3, "Give rescue breaths only if you are trained. If not, continue compressions without pauses.", cycle: P.compressions(10))
+        story.go(5.45, hold: 0.3, "Not trained? Continue compressions without pauses. After drowning, give breaths if you can.", cycle: P.compressions(10))
         story.go(1.5, hold: 3.5, lift: 0.1, "Slow demonstration. Gently tilt the head back and lift the chin.") {
             $0.people[0].pose = P.patient(back: 0.42)
             $0.people[1].pose = breath.hold
