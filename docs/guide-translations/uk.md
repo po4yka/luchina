@@ -130,3 +130,9 @@ of rejected findings gives a reason.
 - `sewage-spill` 17 repeats an instruction.
 - `recovery-position` 22 has an age limit in Russian that the English button does not have.
 - `spiked-drink` 14 addresses the reader and a helper in the same text.
+
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The corrected text describes a loss of muscle tone in an infant and includes wild berries outside forests. The berry search phrase uses the same scope.

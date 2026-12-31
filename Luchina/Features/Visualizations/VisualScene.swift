@@ -1923,7 +1923,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .doorBackCheck: app.text("The back of the hand touches the door and its handle. Compare smoke around the closed door with smoke behind it.", table: "Visualizations")
         case .linerChange: app.text("The inner bag is tied before it is lifted. A new one goes in its place.", table: "Visualizations")
         case .floodTin: app.text("For an intact all-metal factory can, the record comes first. Two more steps follow cleaning.", table: "Visualizations")
-        case .tinBeforeHeat: app.text("The label comes off. Washing and disinfection precede opening. The heat stays off.", table: "Visualizations")
+        case .tinBeforeHeat: app.text("Clean the lid with safe water before opening the can. Keep the heat off.", table: "Visualizations")
         case .storedWater: app.text("The container tips to pour. In both examples the fingers stay above the water.", table: "Visualizations")
         case .wristDrops: app.text("The bottle tilts above the wrist. The drops do not show the temperature.", table: "Visualizations")
         case .stingClear: app.text("The finger moves sideways if the sting is accessible. The skin stays still.", table: "Visualizations")

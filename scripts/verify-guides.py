@@ -14,7 +14,7 @@ LANGUAGES = {"en", "ru"}
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
-UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
+UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "millilitre", "drop", "percent", "count",
          "day", "week", "month", "degree", "celsius", "fahrenheit", "foot", "yard", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
@@ -227,7 +227,7 @@ def check_guide(guide, stem, resources=RESOURCES):
             f"{name}: invalid anchor")
     branches = [i for i, s in enumerate(guide["steps"]) if "choice" in s]
     require(not branches or (guide["format"] == 1 and branches[0] == 1 and len(branches) > 1), f"{name}: invalid choices")
-    fields = {"text", "speech", "support", "illustration", "timer", "rhythm", "links", "timerEnd", "timerAction", "anchor", "choice", "regional"}
+    fields = {"text", "speech", "support", "illustration", "timer", "rhythm", "links", "timerEnd", "timerAction", "anchor", "choice", "regional", "category"}
     if guide["format"] == 1:
         fields |= {"shortcuts", "entries", "next"}
     else:
@@ -241,6 +241,8 @@ def check_guide(guide, stem, resources=RESOURCES):
             check_text(guide, step["timerEnd"], used)
         if "choice" in step:
             check_text(guide, step["choice"], used)
+        if "category" in step:
+            check_text(guide, step["category"], used)
         if "links" in step and not (isinstance(step["links"], list) and step["links"] and isinstance(step["links"][0], dict)):
             links = step["links"]
             require(isinstance(links, list) and links and all(isinstance(link, str) for link in links)

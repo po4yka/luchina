@@ -388,7 +388,7 @@ import UIKit
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
             ("earthquake-prepare", [(.householdDrill, 3)]),
             ("after-earthquake", [(.aftershockHold, 4), (.selfCheck, 5)]),
-            ("food-after-flood", [(.floodTin, 4)]),
+            ("food-after-flood", [(.floodTin, 7)]),
             ("after-flood", [(.cleanupHands, 12)]),
             ("home-fire", [(.doorBackCheck, 2), (.smokeCrawl, 3)]),
             ("clothes-on-fire", [(.stopDropRoll, 1), (.strideStop, 1), (.faceCoverDrop, 1), (.coveredRoll, 1), (.coolPatch, 3)]),

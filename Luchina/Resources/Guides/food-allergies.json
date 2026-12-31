@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "food-allergies",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "person.2",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "label": {
+      "title": "Have Food Allergies? Read the Label",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/consumers/consumer-updates/have-food-allergies-read-label",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "reaction": {
+      "title": "Anaphylaxis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "region": "GB",
+      "published": "2023-06-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nj": {
+      "title": "Food and Water in an Emergency",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan/preparedness_foodwater.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "contact": {
+      "title": "Precautionary allergen labelling",
+      "publisher": "Food Standards Agency",
+      "url": "https://www.gov.uk/government/publications/precautionary-allergen-labelling/precautionary-allergen-labelling",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "risk": {
+      "title": "People at Increased Risk for Food Poisoning",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/risk-factors/index.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "choices": {
+      "title": "Safer Food Choices",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/safer-food-choices.html",
+      "region": "US",
+      "published": "2025-01-31",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "baby": {
+      "title": "Special Considerations for Emergencies",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/special-considerations.html",
+      "region": "US",
+      "published": "2026-08-12",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "four": {
+      "title": "4 Steps to Food Safety",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "again": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "reaction",
+      "quote": "not improved after 5 minutes"
+    },
+    "older": {
+      "amount": 65,
+      "unit": "year",
+      "source": "risk",
+      "quote": "65 and older"
+    },
+    "young": {
+      "amount": 5,
+      "unit": "year",
+      "source": "risk",
+      "quote": "children under 5"
+    }
+  },
+  "title": {
+    "en": "Food allergies and special diets",
+    "ru": "Аллергии и особые потребности в питании"
+  },
+  "scope": {
+    "en": "Choose emergency food for each person.",
+    "ru": "Как подобрать безопасный запас для каждого."
+  },
+  "terms": {
+    "en": "food allergy allergen ingredients diet pregnancy older immune cross contact",
+    "ru": "аллергия аллергены состав диета питание беременность пожилые иммунитет непереносимость"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Sudden swelling of the mouth, lips, tongue or throat, trouble breathing or swallowing, collapse or a limp child can mean anaphylaxis. If you suspect anaphylaxis, even with mild symptoms, use an available adrenaline auto-injector immediately, then call the emergency number and say anaphylaxis. Without one, call now.",
+        "ru": "Внезапный отёк рта, губ, языка или горла, затруднение дыхания или глотания, обморок или обмякший ребёнок могут означать анафилаксию. При подозрении на анафилаксию даже при лёгких симптомах сразу примените автоинъектор адреналина, если он есть, затем вызовите экстренную службу. Скажите об анафилаксии. Если инъектора нет, звоните немедленно."
+      },
+      "support": [
+        {
+          "source": "label",
+          "passage": "Food allergens and allergic reactions"
+        },
+        {
+          "source": "reaction",
+          "passage": "Emergency action"
+        }
+      ],
+      "links": [
+        "allergic-reaction"
+      ]
+    },
+    {
+      "text": {
+        "en": "For anaphylaxis lie down. If breathing is hard, raise the shoulders or sit up slowly. In pregnancy lie on the left side. Do not stand or walk even if you feel better. If no improvement after {again} minutes, use a second adrenaline auto-injector if available.",
+        "ru": "При анафилаксии лягте. Если трудно дышать, приподнимите плечи или медленно сядьте. При беременности лягте на левый бок. Не вставайте и не ходите, даже если стало лучше. Если через {again} минут не стало лучше, используйте второй автоинъектор адреналина, если он есть."
+      },
+      "links": [
+        "allergic-reaction"
+      ],
+      "support": [
+        {
+          "source": "reaction",
+          "passage": "What to do if you have anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "List each person’s allergies and diet. Check ingredients and warnings every time, even for familiar products. Avoid products containing your allergen. “May contain” means possible cross-contact. Choose a safe alternative. If the label is missing or unclear, choose a known safe alternative. Read the full list. Separate allergen warnings may be absent.",
+        "ru": "Запишите аллергии и диеты каждого. Каждый раз читайте состав и предупреждения даже на привычных продуктах. Исключите продукты со своим аллергеном. «Может содержать» означает риск попадания аллергена. Выберите безопасную замену. Если этикетки нет или она непонятна, выберите заведомо безопасную замену. Прочитайте весь состав. Отдельного предупреждения может не быть."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Special Considerations"
+        },
+        {
+          "source": "label",
+          "passage": "Check the label every time"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Label and separate safe portions. Use clean hands, separate utensils and a clean surface. Removing a visible ingredient or cooking the meal cannot reliably remove allergens. Do not share cooking oil or water.",
+        "ru": "Подпишите безопасные порции и храните отдельно. Вымойте руки и поверхность, используйте отдельные приборы. Нельзя надёжно удалить аллерген, вынув заметный кусок или нагрев еду. Готовьте в отдельном масле или воде."
+      },
+      "support": [
+        {
+          "source": "contact",
+          "passage": "Preventing cross-contact, utensils and storage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Food poisoning poses greater risk to children under {young} years, people aged {older} years or more, pregnant people and those with weak immunity. Choose pasteurised dairy, cook eggs until firm and check meat and fish with a food thermometer.",
+        "ru": "Пищевое отравление особенно опасно для детей младше {young} лет, людей от {older} лет, беременных и людей с ослабленным иммунитетом. Берите пастеризованные молочные продукты. Готовьте яйца до затвердевания белка и желтка. Проверяйте мясо и рыбу пищевым термометром."
+      },
+      "support": [
+        {
+          "source": "risk",
+          "passage": "Groups at risk"
+        },
+        {
+          "source": "choices",
+          "passage": "Safer food choices"
+        },
+        {
+          "source": "four",
+          "passage": "Cook, check the internal temperature"
+        }
+      ],
+      "links": [
+        "cooking-temperatures"
+      ]
+    },
+    {
+      "text": {
+        "en": "Continue breastfeeding. If formula is needed, prefer single-use ready-to-feed liquid formula. Check the date and packaging. Do not dilute it. Use clean feeding equipment.",
+        "ru": "Продолжайте кормить грудью. Если нужна смесь, предпочтительна готовая жидкая смесь в разовой упаковке. Проверьте срок и упаковку. Не разбавляйте. Используйте чистые принадлежности для кормления."
+      },
+      "support": [
+        {
+          "source": "baby",
+          "passage": "Special considerations for emergencies, breastfeeding and formula"
+        }
+      ],
+      "links": [
+        "infant-feeding"
+      ]
+    }
+  ]
+}

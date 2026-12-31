@@ -398,3 +398,9 @@ The column “Result” compares the first wording and the proposed wording with
 | `pet-breathing` | `/steps/1/text` | medium | Restricts the prohibition on blind probing to fingers, leaving out other objects. | Changed in other words |
 | `person-in-water` | `/steps/1/text` | high | The contradictory wording obscures the two conditions for swimming parallel to shore: inability to wade ashore and ability to swim. | Changed in other words |
 | `person-in-water` | `/steps/1/choices/1/label` | medium | “Far away” changes the decision criterion from being beyond reach. A nearby person can also be beyond the reach of the pole. | Changed as proposed |
+
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The text now repeats the prohibition for both food and drink. The driving warning uses the same idiom in both guides.

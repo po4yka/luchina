@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "id": "botulism",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "nhsbot": {
+      "title": "Botulism",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/botulism/",
+      "region": "GB",
+      "published": "2026-03-04",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "sym": {
+      "title": "Symptoms of Botulism",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/botulism/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2024-04-01",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "who": {
+      "title": "Botulism",
+      "publisher": "WHO",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/botulism",
+      "region": "001",
+      "published": "2023-09-25",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "home": {
+      "title": "Home-Canned Foods",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/botulism/prevention/home-canned-foods.html",
+      "region": "US",
+      "published": "2026-12-18",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "report": {
+      "title": "What to Do if You Think You Have Food Poisoning",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/foodborne-outbreaks/what-to-do/index.html",
+      "region": "US",
+      "published": "2025-11-25",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "weeks": {
+      "amount": 4,
+      "unit": "week",
+      "source": "nhsbot",
+      "quote": "in the past 4 weeks"
+    }
+  },
+  "title": {
+    "en": "Suspected botulism",
+    "ru": "Подозрение на ботулизм"
+  },
+  "scope": {
+    "en": "For adults, children and babies. Symptoms may appear later and need not occur together.",
+    "ru": "Для взрослых и детей, включая младенцев. Признаки могут появиться позже и по отдельности."
+  },
+  "terms": {
+    "en": "botulism double vision drooping eyelids trouble swallowing slurred speech home preserves",
+    "ru": "ботулизм двоится в глазах опустились веки трудно глотать невнятная речь после домашних грибов"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number now for suspected botulism. Say you suspect botulism. Do not wait for more signs or drive yourself. Breathing can fail. A limp child or inability to move a body part is an emergency.",
+        "ru": "При подозрении на ботулизм немедленно вызывайте экстренную службу. Скажите о подозрении на ботулизм. Не ждите других симптомов и не садитесь за руль сами. Дыхание может остановиться. Если ребёнок обмяк или человек не может пошевелить частью тела, помощь нужна немедленно."
+      },
+      "support": [
+        {
+          "source": "nhsbot",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "sym",
+          "passage": "When to seek emergency help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Watch breathing. If the person is unresponsive and not breathing normally, start CPR and follow the dispatcher. If unconscious but breathing normally, put them on their side. Give nothing by mouth. Do not induce vomiting.",
+        "ru": "Следите за дыханием. Если человек не реагирует и не дышит нормально, начните реанимацию и следуйте указаниям диспетчера. Если без сознания, но дышит нормально, положите на бок. Ничего не давайте через рот. Не вызывайте рвоту."
+      },
+      "support": [
+        {
+          "source": "sym",
+          "passage": "Signs and symptoms"
+        },
+        {
+          "source": "poison",
+          "passage": "While waiting for help"
+        }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
+      ]
+    },
+    {
+      "text": {
+        "en": "Report double or blurred vision, drooping eyelids, trouble moving the eyes, speaking, swallowing or breathing, or muscle weakness. There may also be vomiting or diarrhoea.",
+        "ru": "Сообщите о двоении или тумане в глазах, опущении век, трудностях с движением глаз, нарушении речи, глотания или дыхания, мышечной слабости. Возможны также рвота или понос."
+      },
+      "support": [
+        {
+          "source": "sym",
+          "passage": "Common signs and symptoms"
+        },
+        {
+          "source": "who",
+          "passage": "Foodborne botulism"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a baby, report poor feeding, a weak or changed cry, unusual floppiness, drooping eyelids or constipation. Do not wait for breathing trouble.",
+        "ru": "У младенца сообщите о трудностях с кормлением, слабом или изменившемся плаче, необычной вялости мышц, опущении век или запоре. Не ждите нарушения дыхания."
+      },
+      "support": [
+        {
+          "source": "sym",
+          "passage": "Signs and symptoms in an infant"
+        },
+        {
+          "source": "nhsbot",
+          "passage": "Symptoms"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report what was eaten, when and by whom, including normal-looking preserves and fermented food. Stop others eating it. Do not handle leftovers. Ask responders about samples without delaying help.",
+        "ru": "Сообщите, кто, когда и что ел, включая консервы и ферментированные продукты обычного вида. Не давайте их другим. Не трогайте остатки. Спросите медиков о пробах, не задерживая помощь."
+      },
+      "support": [
+        {
+          "source": "who",
+          "passage": "Foodborne botulism and outbreak investigation"
+        },
+        {
+          "source": "home",
+          "passage": "Overview"
+        },
+        {
+          "source": "report",
+          "passage": "Write down what you ate"
+        },
+        {
+          "source": "nhsbot",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report any botulinum toxin injections in the past {weeks} weeks, even if no food seems suspect.",
+        "ru": "Сообщите об инъекциях ботулотоксина за последние {weeks} недели, даже если подозрительной еды не было."
+      },
+      "support": [
+        {
+          "source": "nhsbot",
+          "passage": "Immediate action required"
+        }
+      ]
+    }
+  ]
+}

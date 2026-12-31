@@ -282,6 +282,37 @@ class GuideTests(unittest.TestCase):
         self.reject("invalid choices", lambda guide: guide["steps"][0].update(choice=guide["title"]))
         self.reject("timer message without a timer", lambda guide: guide["steps"][-1].update(timerEnd=guide["title"]))
 
+    def test_check_every_title_in_a_list_in_both_languages(self):
+        names = ("food-supply", "infant-feeding", "pets")
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") | {"scope": None, "steps": []} for name in names}
+        for language, sentence in [("en", "See the cards “Feed an infant without safe water” and “Pets in an emergency”."),
+                                   ("ru", "См. карточки «Как кормить младенца без безопасной воды» и «Домашние животные в чрезвычайной ситуации».")]:
+            with self.subTest(language=language):
+                source = guides["food-supply"] | {"scope": None, "steps": [{"text": {language: sentence}}]}
+                with self.assertRaisesRegex(ValueError, "withdrawn card pets"):
+                    verifier["check_references"](guides | {"food-supply": source}, set(guides | {"food-supply": source}) - {"food-supply", "infant-feeding"} - verifier["APP_GUIDES"])
+
+    def test_check_lists_in_speech_and_scope(self):
+        names = ("burns", "pets", "infant-feeding", "food-supply")
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") | {"scope": None, "steps": []} for name in names}
+        labels = [guides[name]["title"]["en"] for name in names[1:]]
+        text = {"en": "See the cards “{}”, “{}”, and “{}”.".format(*labels)}
+        for card in [{"scope": text, "steps": [{"text": {}}]}, {"steps": [{"text": {}, "speech": text}]}]:
+            with self.assertRaisesRegex(ValueError, "withdrawn card food-supply"):
+                verifier["check_references"](guides | {"burns": guides["burns"] | card}, set(guides | {"burns": guides["burns"] | card}) - set(names[:-1]) - verifier["APP_GUIDES"])
+
+    def test_speech_cannot_drop_a_limit(self):
+        self.reject("different values in speech and text", lambda guide: next(step for step in guide["steps"] if "{cooling}" in step["text"]["en"])
+                    .update(speech={"en": "Cool", "ru": "Охладите"}))
+
+    def test_reject_invalid_step_links(self):
+        for links in [[], ["burns"], ["pets", "pets"], "pets", ["???"]]:
+            self.reject("invalid links", lambda guide: guide["steps"][0].update(links=links))
+        for target in ["pets", "unknown-target"]:
+            source = self.guide | {"scope": None, "steps": [{"text": {}, "links": [target]}]}
+            with self.assertRaisesRegex(ValueError, "(withdrawn|unknown) card"):
+                verifier["check_references"]({"burns": source, "pets": verifier["load"](GUIDES / "pets.json")}, set({"burns": source, "pets": verifier["load"](GUIDES / "pets.json")}) - {"burns"} - verifier["APP_GUIDES"])
+
     def test_numbers_come_from_the_quoted_source(self):
         self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))
@@ -393,7 +424,7 @@ class GuideTests(unittest.TestCase):
         units = {
             "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|ден|дн|сут", "week": "week|недел",
             "month": "month|месяц", "year": "year|лет|год", "degree": "degree|градус", "celsius": "°C|degrees? Celsius|градус(?:ов|а)? Цельсия", "fahrenheit": "°F|degrees? Fahrenheit|градус(?:ов|а)? Фаренгейта", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут", "yard": "yard|ярд",
-            "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
+            "cm": "cm|см", "millilitre": "mL|мл|millilitre|миллилитр", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
             "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
         }
         for path in sorted(GUIDES.glob("*.json")):
@@ -409,7 +440,7 @@ class GuideTests(unittest.TestCase):
                         if unit != "count":
                             expected = units[unit]
                             if spoken and unit == "celsius":
-                                expected = "degrees? Celsius" if language == "en" else "градус(?:ов|а)? Цельсия"
+                                expected = "degrees? Celsius" if language == "en" else "градус(?:ов|а|ах)? Цельсия"
                             self.assertRegex(re.split(r"[.,;:] ", words[match.end():])[0][:45], rf"(?<!\w)(?:{expected})", f"{path.stem}: {words[max(0, match.start() - 30):match.end() + 20]}")
 
     def test_a_russian_number_has_the_correct_form_of_its_word(self):

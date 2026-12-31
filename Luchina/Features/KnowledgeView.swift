@@ -42,6 +42,7 @@ struct Guide: Identifiable {
         var continuations: [Continuation] = []
         var choices: [Choice] = []
         var end = false
+        var category: String?
 
         var spoken: String { speech ?? text }
         var hasNext: Bool { !end && choices.isEmpty }
@@ -88,6 +89,15 @@ struct Guide: Identifiable {
     var updated: String?
     var version = 0
     var bundledContent: String?
+
+    /// Do not jump over a warning or a required action between two sets of choices.
+    func categories(at step: Int) -> Range<Int> {
+        guard steps.indices.contains(step), steps[step].category != nil else { return 0 ..< 0 }
+        var start = step, end = step + 1
+        while start > 0, steps[start - 1].category != nil { start -= 1 }
+        while end < steps.count, steps[end].category != nil { end += 1 }
+        return start ..< end
+    }
 
     var isFamily: Bool { GuideTopics.membership[id]?.contains(.family) == true }
     var familyActionFirst: Bool { isFamily && urgency != .plan }
@@ -315,7 +325,8 @@ extension Guide {
                         continuations: continuations,
                         choices: (step.choices ?? []).map {
                             Choice(label: guide.render($0.label, language), step: $0.step.map { $0 - 1 }, guide: $0.guide)
-                        }, end: step.end == true, entries: step.entries ?? [], next: step.next)
+                        }, end: step.end == true, category: step.category.map { guide.render($0, language) },
+                           entries: step.entries ?? [], next: step.next)
         }
     }
 }
@@ -1030,6 +1041,9 @@ struct GuideView: View {
                 if verticalSize != .compact { rhythmControl }
                 VStack(alignment: .leading, spacing: 16) {
                     if !guide.discreet { heading }
+                    if let category = guide.steps[step].category {
+                        Text(category).font(.headline).accessibilityAddTraits(.isHeader)
+                    }
                     Text(guide.steps[step].text)
                         .font(guide.discreet && textSize.isAccessibilitySize ? .body.weight(.medium) : .title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
@@ -1146,6 +1160,12 @@ struct GuideView: View {
                         Label(other.title, systemImage: other.icon).fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityIdentifier("guide.related.\(other.id)")
+                }
+                ForEach(guide.categories(at: step), id: \.self) { index in
+                    if index != step, let category = guide.steps[index].category {
+                        Button(category) { place.step = index }
+                            .accessibilityIdentifier("guide.category.\(index)")
+                    }
                 }
                 let models = VisualScene.guideScenes(for: guide, step: step, in: .bundled)
                 if guide.showsOutdoorSheet {

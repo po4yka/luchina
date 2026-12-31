@@ -1,0 +1,118 @@
+{
+  "content": "7bfa29e5b37786ac",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "22a67f0faf62675b",
+      "findings": [
+        {
+          "text": "Step 1. NHS (poison) includes suspected skin contact with harmful substances as an emergency trigger. Add touching alongside swallowing and inhalation in both languages.",
+          "resolution": "Added skin contact."
+        },
+        {
+          "text": "Steps 1 and 3, Russian. «Ядовитый дым» and «дым» can exclude hazardous vapours without visible smoke. Include toxic gases and vapours explicitly, consistent with NHS (poison) and Ventura County (fire).",
+          "resolution": "Both languages now cover toxic fumes."
+        },
+        {
+          "text": "Step 1. NHS (poison) instructs rescuers to monitor breathing, start CPR if unresponsive and not breathing, and use the recovery position if unconscious but breathing. Add these immediate actions while awaiting help.",
+          "resolution": "Added breathing checks, CPR and side positioning."
+        },
+        {
+          "text": "Step 4. Ventura County (fire) specifically includes home preserves, cardboard formula cartons and permeable closures among chemically exposed foods to discard. Name these examples to prevent users assuming sealed packaging protects them.",
+          "resolution": "Included home preserves and formula containers. The discard rule applies to all exposed food."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18f7123cdb59fd24",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cf6881b0961deb8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0cf6881b0961deb8",
+      "findings": [
+        {
+          "text": "Step 5: “Flood cleaning cannot ensure safety here” is unclear, especially in Russian. State that washing or disinfecting cannot make exposed food safe (County of Ventura, Chemicals in Fire).",
+          "resolution": "Explicitly ruled out washing and disinfection as ways to save this food."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "71f9f7ff8a14d655",
+      "findings": [
+        {
+          "text": "Step 5, Russian (Ventura fire sheet): “Смеси в картоне” omits that this means infant formula. Use “детские смеси в картонных упаковках”.",
+          "resolution": "Named infant formula in cartons in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "71f9f7ff8a14d655",
+      "findings": [
+        {
+          "text": "Step 6 (CDC emergency water): Tell readers to contact their local health department for specific advice if fuel or toxic chemicals may contaminate water. Both languages merely advise following local guidance, omitting this active notification.",
+          "resolution": "Added direct contact with health authorities."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d2ab8ec9a2e96076",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "d2ab8ec9a2e96076",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7bfa29e5b37786ac",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7bfa29e5b37786ac",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

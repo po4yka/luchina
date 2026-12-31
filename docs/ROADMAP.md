@@ -183,11 +183,13 @@ The [injury topic](GUIDES.md#browse-guides) has 34 English and Russian guides. I
 | Gas and carbon monoxide | 4 |
 | Power failure | 6 |
 | Water and sanitation | 8 |
-| Food storage | 6 |
+| Food storage | 20 |
 | Earthquakes and floods | 4 each |
 | Extreme temperatures | 6 |
 | Evacuation and family communication | 5 each |
 | [Children, older adults and pets](#children-older-adults-and-pets) | 6 core |
+
+On 29 December 2026, the [food collection](FOOD.md) expanded from six to twenty guides. The release includes all valid guides except withdrawn versions.
 
 Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, versions, sources, license, dates, review record, search terms, speech, illustrations and timers where useful. Test offline withdrawal of a known bad version after a signed update. Require the medical content review for medical material and the [check of urgent translations](PHRASEBOOK.md#checks-and-approval).
 
@@ -379,16 +381,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the first aid, family, fire, outdoor, water safety and offline communication updates, the bundle contains **455 guides and 2,679 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,861 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire, outdoor, water safety, food and offline communication updates, the bundle contains **469 guides and 2,773 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,864 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 259 | 1,529 | 377 | 1,152 |
-| Compare again | 41 | 363 | 109 | 254 |
-| First design needed | 155 | 787 | 0 | 787 |
-| Total | 455 | 2,679 | 486 | 2,193 |
+| Current | 259 | 1,534 | 384 | 1,150 |
+| Compare again | 41 | 361 | 105 | 256 |
+| First design needed | 169 | 878 | 0 | 878 |
+| Total | 469 | 2,773 | 489 | 2,284 |
 
-Of the 1,152 current steps without a model, 939 use text first. The other **213 proposals** cover 26 decisions, 55 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 1,150 current steps without a model, 935 use text first. The other **215 proposals** cover 27 decisions, 56 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
 The 34 water and ice guides have 129 steps. A study illustrates 50 steps. The other 79 use text and speech. The two river guides also appear in the outdoor section.
 

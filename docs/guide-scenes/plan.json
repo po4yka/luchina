@@ -47,8 +47,8 @@
     ]
   },
   "cook-without-power": {
-    "version": 3,
-    "content": "283b1e1da48e5137",
+    "version": 4,
+    "content": "da99eb6b96b9ad8c",
     "steps": [
       ["decision", "A carbon monoxide alarm sounds or there are signs of poisoning.", "Text first. Check the exit to fresh air, outside call and missing-person report. No search for the source is necessary."],
       ["decision", "The household needs food during a power outage.", "Text first. Check the gas warning before touching a switch. Identify unsafe food without tasting it."],
@@ -56,7 +56,7 @@
       ["decision", "A cartridge needs replacement or a gas leak is suspected.", "Text first. Check the outdoor location for cartridge changes and the exit and call from safety for suspected leaks."],
       ["pair", "An adult watches a pan with the child outside the cooking area.", "Check the child’s distance in both views. With smoke selected, the burner turns off."],
       ["decision", "A pan catches fire during a power outage.", "Text first. Check that the exit takes priority. The pan stays in place and no water is used."],
-      ["hand", "The label comes off an intact can before cleaning and opening.", "Check the order for the in-can option only. The heat stays off. Read the guide for quantities and the separate pan option."],
+      ["hand", "Safe water rinses the lid. The hand opens the clean can with the heat off.", "Move back from the open lid and check that the flow stops before the tab lifts."],
       ["decision", "The cook checks storage, cooking temperature and leftovers.", "Text first. Check when to discard food or select food that needs no cooking."],
       ["decision", "The alarm sounds or someone has symptoms of carbon monoxide poisoning.", "Text first. Check the exit and emergency call without requiring an alarm and symptoms together."],
       ["decision", "A person is in fresh air after possible carbon monoxide exposure.", "Text first. Check for a response and normal breathing in safety."],

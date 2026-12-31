@@ -61,7 +61,8 @@ struct GuidePhrases: Decodable {
     // Match whole phrases before the word index drops details such as who was taken.
     // Do not match a fragment of a longer sentence. It can change the meaning.
     fileprivate static func key(_ text: String) -> String {
-        text.lowercased().replacingOccurrences(of: "ё", with: "е")
+        // German ß becomes SS when the reader types in capitals.
+        text.lowercased().replacingOccurrences(of: "ё", with: "е").replacingOccurrences(of: "ß", with: "ss")
             .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
@@ -175,11 +176,10 @@ struct GuideSearch: Sendable {
     private let injuries: [String: (id: String, danger: Bool)]
     // Verbs such as "hit" and common nouns such as "current" also describe assault or electrical injury.
     // Index the hazard names and complete phrases for these guides, without isolated words from the steps.
-    private static let phraseSubjects: Set<String> = ["lightning-strike", "swept-away"]
+    private static let phraseSubjects: Set<String> = ["lightning-strike", "swept-away", "botulism", "wild-food", "food-plan"]
 
     private static func key(_ text: String) -> String {
-        text.lowercased().replacingOccurrences(of: "ё", with: "е")
-            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+        GuidePhrases.key(text)
     }
 
     /// A complete phrase can describe an assault without any of the words in the title.
@@ -313,12 +313,20 @@ struct GuideSearch: Sendable {
         hasMedical = guides.contains(where: \.medical)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
-        var aliases: [String: String] = [:]
+        // One word of a complete phrase can refer to a different emergency.
+        // A drooping face can indicate a stroke. The Russian word for menu resembles a pronoun.
+        var candidates: [String: Set<String>] = [:]
         for (id, entries) in SearchTerms.bundled {
+            let food = FoodGuideSection.allIDs.contains(id)
             for language in languages {
-                for query in entries[language.rawValue]?.exact ?? [] {
-                    aliases[Self.key(query)] = id
+                let words = entries[language.rawValue]
+                var queries = words?.exact ?? []
+                if food, let name = words?.names { queries.append(name) }
+                if food {
+                    let phrases = GuidePhrases.bundled[language.rawValue]?[id] ?? []
+                    queries.append(contentsOf: phrases.map(\.text))
                 }
+                for query in queries { candidates[Self.key(query), default: []].insert(id) }
             }
         }
         // A complete safety question can lack a distinctive keyword. Keep ordinary word search for these guides.
@@ -326,15 +334,18 @@ struct GuideSearch: Sendable {
         for id in Self.phraseSubjects.union(safety) {
             for language in languages {
                 for phrase in GuidePhrases.bundled[language.rawValue]?[id] ?? [] {
-                    aliases[Self.key(phrase.text)] = phrase.danger && !GuideLibrary.urgentOrder.contains(id) ? SearchTerms.call : id
+                    let target = phrase.danger && !GuideLibrary.urgentOrder.contains(id) ? SearchTerms.call : id
+                    candidates[Self.key(phrase.text), default: []].insert(target)
                 }
             }
         }
         // A complete title must find its guide even when the word index uses only subject names.
-        for guide in guides where SearchTerms.fireSubjects.contains(guide.id) || CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
-            aliases[Self.key(guide.title)] = guide.id
+        for guide in guides where FoodGuideSection.allIDs.contains(guide.id)
+            || SearchTerms.fireSubjects.contains(guide.id) || CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
+            candidates[Self.key(guide.title), default: []].insert(guide.id)
         }
-        let injuryTerms = Self.injuryAliases(languages).filter { aliases[$0.key] == nil || aliases[$0.key] == $0.value.id }
+        let aliases = candidates.compactMapValues { $0.count == 1 ? $0.first : nil }
+        let injuryTerms = Self.injuryAliases(languages).filter { candidates[$0.key] == nil || aliases[$0.key] == $0.value.id }
         injuries = injuryTerms
         exact = aliases.merging(injuryTerms.mapValues { $0.id }) { original, _ in original }
             .merging(languages.reduce(into: [:]) { $0.merge(GuidePhrases.translated($1.rawValue)) { first, _ in first } }) { original, _ in original }
@@ -421,7 +432,7 @@ struct GuideSearch: Sendable {
                                names: isCall ? names + " " + guide.keywords : names,
                                terms: isCall ? callTerms
                                    : (fire ? "" : guide.keywords) + " " + SearchTerms.join(guide.id, languages, \.terms),
-                               text: CoercionTopics.ids.contains(guide.id) ? "" : ([guide.scope ?? "", fire ? guide.title : ""] + guide.steps.map(\.text)).joined(separator: " "),
+                               text: CoercionTopics.ids.contains(guide.id) || FoodGuideSection.allIDs.contains(guide.id) ? "" : ([guide.scope ?? "", fire ? guide.title : ""] + guide.steps.map(\.text)).joined(separator: " "),
                                urgent: guide.urgency == .immediate, general: isCall)
         }
         // Only editorial aliases, never hidden titles or step text, identify a hidden topic.
