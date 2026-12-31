@@ -247,6 +247,20 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(result.isEnough && result.evidence.isEmpty)
     }
 
+    /// Without a known language, each language can have the word about health.
+    @Test(arguments: [[], ["fi", "en"], ["mul"], ["fin"]]) func aHealthWordCountsInEachPossibleLanguageOfABook(_ declared: [String]) {
+        let isMedical = { (languages: [String]) in languages.contains { isAboutHealth(text: "annoksen", language: $0) } }
+        #expect(isMedical(AnswerFinder.healthLanguages(declared, .english)))
+        #expect(!isMedical(AnswerFinder.healthLanguages(["en"], .english)))
+    }
+
+    /// The words of all languages also block some ordinary texts for the model. The reader must still see the passage.
+    @Test func aBookWithoutALanguageStillHasAPassage() async throws {
+        let unknown = try package("book.valley", type: "book", files: ["book.zim": resource("answers-en", "zim")], changes: ["published": "2026-12-01"])
+        let result = try await ask("How much is a ferry ticket?", books: [unknown])
+        #expect(result.isEnough && result.passages.contains { page($0) == "ferry" })
+    }
+
     @Test func anOldSourceHasAMark() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en", published: "2023-05-01")])
         let now = try Date("2026-12-27", strategy: .iso8601.year().month().day())

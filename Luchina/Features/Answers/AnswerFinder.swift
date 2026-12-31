@@ -269,8 +269,8 @@ final class AnswerFinder {
         // A manifest can have "rus" for "ru".
         let language = languages.count == 1 ? Locale.canonicalLanguageIdentifier(from: languages[0]) : nil
         let bookLanguage = language.flatMap { Locale(identifier: $0).language.languageCode?.identifier } ?? app.language.rawValue
-        // The words of both languages, because a missed word about health can hurt a person.
-        let isMedical = { (text: String) in isAboutHealth(text: text, language: bookLanguage) || isAboutHealth(text: text, language: app.language.rawValue) }
+        let healthLanguages = healthLanguages(languages, app.language)
+        let isMedical = { (text: String) in healthLanguages.contains { isAboutHealth(text: text, language: $0) } }
         for hit in pages.prefix(pageLimit) {
             guard !Task.isCancelled else { return [] }
             guard let page = await reader.page(hit.path), page.type.hasPrefix("text/html") else { continue }
@@ -291,6 +291,14 @@ final class AnswerFinder {
             guard isMedical(all) || addressesAModel(text: all) else { return passage }
             return AnswerPassage(target: passage.target, title: passage.title, section: passage.section, text: passage.text, date: passage.date, language: passage.language, isForModel: false)
         }
+    }
+
+    /// The languages whose words about health count in a book, because a missed word can hurt a person.
+    /// A book that does not tell its language can be in any of them.
+    nonisolated static func healthLanguages(_ declared: [String], _ app: AppLanguage) -> [String] {
+        let known = declared.compactMap { Locale(identifier: Locale.canonicalLanguageIdentifier(from: $0)).language.languageCode?.identifier }
+        let isKnown = !known.isEmpty && known.count == declared.count && !known.contains { ["und", "mul"].contains($0) }
+        return Array(Set(known + [app.rawValue] + (isKnown ? [] : AppLanguage.allCases.map(\.rawValue)))).sorted()
     }
 
     /// The index of a book finds only pages with all words. A question has more words than its answer, so each next text has fewer.
