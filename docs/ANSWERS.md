@@ -40,6 +40,8 @@ The index compares groups of three, four and five letters. The value of a guide 
 | Danger without a sign | The nearest guide is an answer about danger, and guides for danger have 60 % of the values. The guides about coercion do not count, because a station or an airport is near them. |
 | The first urgent guide | The nearest urgent guide with a value of at least 0.3 and at least 70 % of the value of the nearest guide. A guide that the text names is before it if its value is at least 70 % of it: "a person is choking" is not about a baby. |
 
+A library is a building and also a collection of saved files. The two guides about an offline library are an answer only if the question also has a word about files, such as "offline", "download" or "internet": "When was the library built?" does not find them.
+
 The two used sets of questions gave these limits. If the nearest guide is withdrawn, the emergency call takes its place if the guide is urgent. If not, or without a number to call, no similar guide takes its place. The check before a generated text does not use the index to remove a sign, because a false mark there costs only the text.
 
 ## Search by meaning

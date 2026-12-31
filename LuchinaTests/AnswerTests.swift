@@ -419,6 +419,15 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         let matches = GuideSearch(app, library: everyGuide).near(question)
         #expect(matches.first?.guide.id == id, "\(question) -> \(matches.map(\.guide.id))")
     }
+    /// The name of a building is also the name of two guides about saved files.
+    @Test(arguments: [("en", "When was the library built?", false), ("en", "What is the wifi password of the library?", false), ("en", "Build an offline library", true),
+                      ("ru", "До скольки открыта библиотека?", false), ("ru", "Какой номер телефона библиотеки?", false), ("ru", "Как собрать офлайн-библиотеку", true)])
+    func aQuestionAboutABuildingDoesNotFindSavedFiles(_ language: String, _ question: String, _ isAnswer: Bool) async throws {
+        let result = try await ask(question, language == "en" ? english : russian, books: [])
+        let guides = result.passages.compactMap { passage in if case let .step(guide, _) = passage.target { guide.id } else { nil } }
+        #expect(result.isEnough == isAnswer && LibraryTopics.ids.isDisjoint(with: guides) == !isAnswer, "\(guides)")
+    }
+
     @Test func eachGuideHasItsOwnPhrases() {
         let guides = Set(GuideLibrary.bundledFiles.keys).union(SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") })
         #expect(Set(GuidePhrases.bundled.keys) == ["en", "ru"])
