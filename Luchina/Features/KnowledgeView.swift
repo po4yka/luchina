@@ -1067,6 +1067,13 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.waterStocks")
                 }
+                // These steps are about the furniture. The urgent guides must not open the plan.
+                if guide.id == "earthquake-prepare", (3 ... 5).contains(step), let session, !session.urgent, !session.hidden {
+                    NavigationLink { QuakeRoomsView() } label: {
+                        Label(app.text("Check my rooms", table: "Quake"), systemImage: "checklist").fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityIdentifier("guide.quakeCheck")
+                }
                 Group {
                     if sensitive || !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {

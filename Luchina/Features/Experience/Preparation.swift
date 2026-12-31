@@ -104,6 +104,10 @@ struct PreparationView: View {
                 DetailLabel(title: app.text("Satellite connection", table: "Satellite"),
                             detail: app.text("Check before a trip what works without mobile coverage.", table: "Satellite"), symbol: "antenna.radiowaves.left.and.right")
             }.accessibilityIdentifier("prepare.satellite")
+            NavigationLink { QuakeRoomsView() } label: {
+                DetailLabel(title: app.text("Earthquake check", table: "Quake"),
+                            detail: app.text("Look for things in your rooms that can fall.", table: "Quake"), symbol: "checklist")
+            }.accessibilityIdentifier("prepare.quake")
         }
         .onAppear { rehearsal = PublicSettings.date(PublicSettings.rehearsalDate) }
         .navigationTitle(app.text("Get ready", table: "Experience"))

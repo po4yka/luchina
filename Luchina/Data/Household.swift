@@ -144,6 +144,8 @@ struct Household: Codable, Equatable {
     var recovery: FamilyRecovery?
     /// Rooms from a scan or a drawing. No value before the first use.
     var rooms: [ScannedRoom]?
+    /// Rooms of the earthquake check without a scan. No value before the first use.
+    var quakeRooms: [QuakeRoom]?
 
     init() {
         let member = Member()
@@ -183,7 +185,7 @@ struct Household: Codable, Equatable {
     var valid: Bool {
         guard (1 ... 99).contains(people), pets.count <= 99, familyValid,
               medicines.allSatisfy(\.valid), Set(medicines.map(\.id)).count == medicines.count,
-              outagePlan?.valid != false, inventory.valid, documentsValid, recoveryValid, roomsValid, exchange?.relay?.valid != false,
+              outagePlan?.valid != false, inventory.valid, documentsValid, recoveryValid, roomsValid, quakeValid, exchange?.relay?.valid != false,
               Set(points.map(\.id)).count == points.count, Set(history.map(\.id)).count == history.count,
               points.allSatisfy({ (-90 ... 90).contains($0.latitude ?? 0) && (-180 ... 180).contains($0.longitude ?? 0) }),
               inventory.individual.keys.allSatisfy({ stocks[$0] != nil }) else { return false }
@@ -258,7 +260,7 @@ struct PlanSnapshot: Codable {
             case 5 ... Self.current:
                 plan = try fields.decode(Household.self, forKey: .plan)
                 guard version > 5 || (plan.documents == nil && plan.recovery == nil), version > 6 || plan.exchange?.relay == nil,
-                      version > 7 || plan.rooms == nil else { throw CocoaError(.fileReadCorruptFile) }
+                      version > 7 || (plan.rooms == nil && plan.quakeRooms == nil) else { throw CocoaError(.fileReadCorruptFile) }
             case 2 ... 4: plan = try fields.decode(LegacyHousehold.self, forKey: .plan).upgraded(from: version)
             default: throw CocoaError(.fileReadUnsupportedScheme)
             }

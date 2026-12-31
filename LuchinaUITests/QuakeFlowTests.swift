@@ -1,0 +1,133 @@
+import XCTest
+
+@MainActor
+final class QuakeFlowTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
+        element.tap()
+    }
+
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    private func enter(_ value: String, in id: String) {
+        tap(any(id))
+        any(id).typeText(value)
+    }
+
+    private func save() {
+        let button = app.buttons["editor.save"]
+        XCTAssertTrue(button.isEnabled)
+        button.tap()
+        XCTAssertTrue(button.disappears(timeout: 8))
+    }
+
+    /// Opens the check from the Now tab. The plan is locked and empty.
+    private func open(_ locale: String, large: Bool = false, arguments: [String] = []) {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments
+        if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
+        app.launch()
+        tap(any("now.prepare"))
+        tap(any("prepare.quake"))
+        XCTAssertFalse(any("quake.addRoom").exists)
+        tap(app.buttons["private.unlock"])
+        XCTAssertTrue(any("quake.limit").appears(timeout: 12))
+    }
+
+    private func addRoom(_ name: String, answers: [String]) {
+        tap(any("quake.addRoom"))
+        XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+        enter(name, in: "quake.name")
+        for answer in answers {
+            let row = app.switches["quake.answer.\(answer)"].firstMatch
+            XCTAssertTrue(app.reach(row))
+            row.switches.firstMatch.tap()
+            XCTAssertEqual(row.value as? String, "1")
+        }
+        capture("Quake answers")
+        save()
+    }
+
+    func testARoomWithoutAScanKeepsItsMarksAndOwnItems() {
+        open("en-GE")
+        addRoom("Bedroom", answers: ["tall", "bedTall"])
+        tap(any("quake.room"))
+        XCTAssertTrue(any("quake.limit").label.contains("does not show that a room"))
+        XCTAssertEqual(any("quake.left").label, "Left to look at — 7 of 7")
+        capture("Quake list")
+        tap(any("quake.item.tall"))
+        tap(app.buttons["Done"].firstMatch)
+        tap(any("quake.item.waterHeater"))
+        tap(app.buttons["Not applicable"].firstMatch)
+        tap(any("quake.add"))
+        enter("Fish tank", in: "quake.text")
+        save()
+        XCTAssertTrue(app.reach(any("quake.item.own")))
+        XCTAssertTrue(any("quake.item.own").label.contains("Fish tank"))
+        capture("Quake own item")
+        // The list comes from the plan again.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(any("quake.room").label.contains("6 of 8"))
+        tap(any("quake.room"))
+        XCTAssertTrue(app.reach(any("quake.item.tall")))
+        XCTAssertTrue(any("quake.item.tall").label.contains("Done"))
+        XCTAssertTrue(app.buttons["public.urgent"].firstMatch.isHittable)
+    }
+
+    func testAScannedRoomShowsWhatTheScanFound() {
+        open("en-GE", arguments: ["-sampleRooms"])
+        XCTAssertFalse(any("quake.scan").exists)
+        tap(any("quake.room"))
+        XCTAssertTrue(app.staticTexts["Found in the scan"].exists)
+        XCTAssertTrue(any("quake.item.tall").label.contains("1.2 m wide and 2.0 m high"))
+        capture("Quake scanned room")
+        tap(any("quake.item.tall"))
+        tap(app.buttons["Done"].firstMatch)
+        XCTAssertTrue(any("quake.item.tall").label.contains("Done"))
+        tap(any("quake.answers"))
+        XCTAssertFalse(app.switches["quake.answer.tall"].exists)
+        XCTAssertTrue(app.switches["quake.answer.fridge"].firstMatch.exists)
+        capture("Quake scanned room answers")
+    }
+
+    func testLanguagesAndLargeText() {
+        for (locale, large) in [("ru-GE", true), ("de-DE", false), ("ka-GE", false), ("ka-GE", true)] {
+            open(locale, large: large)
+            capture("Quake \(locale) \(large) rooms")
+            addRoom("Test", answers: ["bedWindow", "door"])
+            tap(any("quake.room"))
+            for page in 1 ... 14 where !any("quake.add").isHittable {
+                capture("Quake \(locale) \(large) \(page)")
+                app.swipeUp()
+            }
+            XCTAssertTrue(any("quake.add").isHittable, locale)
+            capture("Quake \(locale) \(large) end")
+            app.terminate()
+        }
+    }
+
+    func testTheGuideOpensTheCheck() {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", "en-GE", "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
+        app.launch()
+        app.openTab(4)
+        let field = app.searchFields.firstMatch
+        tap(field)
+        field.typeText("Prepare for an earthquake\n")
+        tap(any("guide.earthquake-prepare"))
+        XCTAssertFalse(any("guide.quakeCheck").exists)
+        for _ in 0 ..< 3 { app.buttons["guide.next"].tap() }
+        tap(any("guide.quakeCheck"))
+        XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
+        capture("Quake from the guide")
+    }
+}
