@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 
 /// One field finds a guide, a place, a page of a book and a record of the plan. All data is synthetic, except the map of Andorra.
@@ -81,6 +82,25 @@ final class SearchFlowTests: XCTestCase {
                 tap(any("guide.previous"))
                 XCTAssertTrue(any("guide.choices").appears(), locale)
             }
+            app.terminate()
+        }
+    }
+
+    func testCommunicationLogFromUrgentAccess() {
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            search("communication log")
+            tap(any("guide.communication-log"))
+            let instruction = any("guide.instruction")
+            XCTAssertTrue(instruction.appears(), locale)
+            tap(any("guide.next"))
+            let header = locale.hasPrefix("ru") ? "От кого" : "From"
+            XCTAssertTrue(instruction.label.contains(header), instruction.label)
+            capture("Paper log " + locale)
+            tap(any("guide.previous"))
+            XCTAssertTrue(any("guide.next").appears(), locale)
+            XCTAssertFalse(any("inventory.add").exists)
             app.terminate()
         }
     }
@@ -545,10 +565,13 @@ final class SearchFlowTests: XCTestCase {
     }
 
     func testGasLeakShowsOneWarningAndTheExitWithLargeText() {
-        for locale in ["ru-GE", "en-001", "en-GE", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE"] {
+        for (locale, query) in [("ru-GE", "утечка газа"), ("en-001", "gas leak"), ("en-GE", "gas leak"),
+                                ("de-DE", "Gasleck"), ("fr-FR", "fuite de gaz"), ("es-ES", "fuga de gas"),
+                                ("it-IT", "fuga di gas"), ("pl-PL", "wyciek gazu"), ("uk-UA", "витік газу"),
+                                ("ka-GE", "გაზის გაჟონვა")] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             tap(any("public.urgent"))
-            search(locale.hasPrefix("ru") ? "утечка газа" : "gas leak")
+            search(query)
             tap(any("guide.gas-smell"))
             let warning = app.staticTexts["guide.callWarning"].firstMatch
             let instruction = app.staticTexts["guide.instruction"].firstMatch
@@ -558,6 +581,14 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertLessThan(instruction.frame.minY + 60, next.frame.minY, locale)
             XCTAssertTrue(instruction.label.contains(warning.label), locale)
             capture("Gas-leak-\(locale)")
+            if locale == "ka-GE", !AVSpeechSynthesisVoice.speechVoices().contains(where: {
+                $0.language.hasPrefix("ka-") && !$0.voiceTraits.contains(.isNoveltyVoice)
+            }) {
+                tap(any("guide.read"))
+                XCTAssertTrue(any("guide.voiceUnavailable").appears(), locale)
+                XCTAssertFalse(any("guide.stopReading").exists, locale)
+                capture("Gas-missing-voice-\(locale)")
+            }
             app.terminate()
         }
     }

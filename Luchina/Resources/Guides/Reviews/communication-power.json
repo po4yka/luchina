@@ -1,0 +1,185 @@
+{
+  "content": "fb3a684244471cf0",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "56d5ac74debaf92a",
+      "findings": [
+        {
+          "text": "Step 3: Comparing one day's demand with total usable energy does not establish whether the supply will last several days. Multiply daily demand by the planned duration or calculate how many days the supply covers.",
+          "resolution": "Multiply daily energy by the number of days."
+        },
+        {
+          "text": "Steps 2–3: If consumption is measured at the backup battery, subtracting the same conversion losses again understates available runtime.",
+          "resolution": "Use only the input to the charger and account for losses once."
+        },
+        {
+          "text": "Step 4: Charging precautions omit letting batteries cool after use, keeping escape routes clear, checking nearby smoke alarms and unplugging chargers when charging finishes.",
+          "resolution": "Add cooling, clear escape routes, smoke alarm checks and disconnection."
+        },
+        {
+          "text": "Step 4: The guide omits instructions to stop use and disconnect charging if a battery becomes unusually hot, swells, smells unusual, hisses or shows other signs of failure.",
+          "resolution": "Add signs of failure, stop use and disconnect only if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "56d5ac74debaf92a",
+      "findings": [
+        {
+          "text": "Step 3: the scope is several days without mains power, but the card only compares one day's demand with the available energy. It never multiplies by the number of days, divides stored energy by daily demand or plans for recharging. A battery that lasts one day can appear sufficient.",
+          "resolution": "Multiply daily energy by the planned number of days."
+        },
+        {
+          "text": "Step 4: 'away from exits' / 'вдали от выходов' narrows the cited fire service rule, which says never to charge near exits or on escape routes. Hallways and stairs should be covered too.",
+          "resolution": "Keep chargers away from exits and escape routes."
+        },
+        {
+          "text": "Step 3, source gap: deducting conversion losses is sound advice, but the supplied EcoFlow extract contains no statement about losses and divides the full 256 Wh by the load. The support label 'energy losses' is not backed by the supplied text.",
+          "resolution": "Added the Jackery explanation of conversion losses."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2a01054ea2cedf54",
+      "findings": [
+        {
+          "text": "Step 3: Both languages omit the need to add the wattages of simultaneous loads before checking the power source's output limits.",
+          "resolution": "Add watts for simultaneous loads and check start-up power."
+        },
+        {
+          "text": "Step 6: Both languages omit slow or incomplete charging and cracking sounds as warning signs that require immediate cessation of use.",
+          "resolution": "Include charging faults and cracking sounds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2a01054ea2cedf54",
+      "findings": [
+        {
+          "text": "Step 3 (EN and RU, minor omission): the text says to check continuous and starting power limits but never says to add up the watts of devices running at the same time. Step 2 adds only watt-hours. The cited EcoFlow source says the combined wattage of connected devices must not exceed the AC output limit. A reader could check each device separately and still overload the power source.",
+          "resolution": "Add the wattages of simultaneous loads."
+        },
+        {
+          "text": "Step 5 (RU, translation error with safety relevance): 'Не заряжайте повреждённый аккумулятор. После использования дайте ему остыть.' The pronoun 'ему' refers to the damaged battery, so the text implies that a damaged battery may be used and then cooled. EN refers to batteries in general, and the source says to stop using a failing battery immediately. Use, for example, 'Исправному аккумулятору после использования дайте остыть, прежде чем заряжать'. This also restores the source condition 'before recharging', which is not explicit in either language.",
+          "resolution": "Only an undamaged battery may be charged after cooling."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "73c91dfa8969eaaf",
+      "findings": [
+        {
+          "text": "Step 6: Both languages omit two battery failure warning signs identified by the fire service: slow or incomplete charging and cracking sounds. These also require immediate cessation of use.",
+          "resolution": "Add slow or incomplete charging and cracking sounds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "73c91dfa8969eaaf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d331f6e15b9d099f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d331f6e15b9d099f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "67c84273bf65137a",
+      "findings": [
+        {
+          "text": "Step 1: Both languages make the provider check conditional on changing the power supply. The UK sources also advise checking how connected alarms and essential landlines will function during an outage even if their power arrangements remain unchanged.",
+          "resolution": "Ask how alarms and essential landlines will work even if the supply does not change."
+        },
+        {
+          "text": "Step 5: Both languages put charger use before the smoke alarm check. Confirm that a nearby alarm works before charging.",
+          "resolution": "Check the smoke alarm before charging."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "67c84273bf65137a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "074f6b5fb8b43c3f",
+      "findings": [
+        {
+          "text": "Step 5: Both languages specify a hard, flat surface for the charger but do not clearly require the device or battery being charged to be on that surface.",
+          "resolution": "Put the device and charger on the same hard, flat surface."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "074f6b5fb8b43c3f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "fb3a684244471cf0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "fb3a684244471cf0",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

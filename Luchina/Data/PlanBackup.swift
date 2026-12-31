@@ -6,13 +6,14 @@ struct PlanBackup {
     /// Files from before the documents. The complete rest is the sealed plan.
     private static let firstHeader = Data("Luchina.backup.1\n".utf8)
     private static let lengthSize = 4
-    /// The plan without documents.
+    /// The plan without its files.
     static let limit = 16 * 1024 * 1024
-    static let fileLimit = limit + FamilyDocument.totalLimit + FamilyDocument.countLimit * FamilyDocument.overhead
+    static let fileLimit = limit + FamilyDocument.totalLimit + FamilyDocument.countLimit * FamilyDocument.overhead +
+        BelongingPhoto.totalLimit + BelongingPhoto.countLimit * BelongingPhoto.overhead
     // Combined AES-GCM stores the 12-byte nonce and the 16-byte tag with the ciphertext.
     static func fits(_ snapshot: Data, reserve: Int = 0) -> Bool { snapshot.count <= limit - header.count - lengthSize - 28 - reserve }
 
-    /// A checked plan with its sealed documents.
+    /// A checked plan with its sealed documents and photos.
     struct Content {
         let plan: Household
         let files: [UUID: Data]
@@ -48,12 +49,14 @@ struct PlanBackup {
         let start = header + withUnsafeBytes(of: UInt32(snapshot.count + 28).bigEndian) { Data($0) }
         guard let payload = try AES.GCM.seal(snapshot, using: key, authenticating: start).combined else { throw VaultError.corrupted }
         var file = start + payload
-        for document in plan.documents ?? [] {
-            guard let sealed = files[document.id] else { throw VaultError.corrupted }
+        let records = plan.sealedRecords
+        file.reserveCapacity(file.count + records.reduce(0) { $0 + $1.sealedSize })
+        for record in records {
+            guard let sealed = files[record.id] else { throw VaultError.corrupted }
             file += sealed
         }
-        // Also proves that each document can be opened.
-        guard try open(file, key: key).plan == plan else { throw VaultError.corrupted }
+        // Also proves that each file can be opened. A second copy of all files would need too much memory.
+        guard try open(file, key: key, keepsFiles: false).plan == plan else { throw VaultError.corrupted }
         return file
     }
 
@@ -67,7 +70,7 @@ struct PlanBackup {
         return try open(data, key: SymmetricKey(data: bytes))
     }
 
-    private static func open(_ data: Data, key: SymmetricKey) throws -> Content {
+    private static func open(_ data: Data, key: SymmetricKey, keepsFiles: Bool = true) throws -> Content {
         guard data.count <= fileLimit else { throw VaultError.corrupted }
         var rest = data[...]
         let start: Data
@@ -90,12 +93,14 @@ struct PlanBackup {
         // The device record from the conversion stands for no known iPhone.
         if snapshot.version < 5 { plan.devices[0].replaced = .now }
         var files: [UUID: Data] = [:]
-        for document in plan.documents ?? [] {
-            guard rest.count >= document.sealedSize else { throw VaultError.corrupted }
-            let sealed = Data(rest.prefix(document.sealedSize))
-            _ = try document.open(sealed)
-            files[document.id] = sealed
-            rest = rest.dropFirst(document.sealedSize)
+        for record in plan.sealedRecords {
+            guard rest.count >= record.sealedSize else { throw VaultError.corrupted }
+            try autoreleasepool {
+                let sealed = Data(rest.prefix(record.sealedSize))
+                _ = try record.open(sealed)
+                if keepsFiles { files[record.id] = sealed }
+            }
+            rest = rest.dropFirst(record.sealedSize)
         }
         guard rest.isEmpty else { throw VaultError.corrupted }
         return Content(plan: plan, files: files, created: snapshot.created)

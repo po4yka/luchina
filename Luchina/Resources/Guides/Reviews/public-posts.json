@@ -1,0 +1,56 @@
+{
+  "content": "b72a8aeb18cffeb1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "6555810d51677876",
+      "findings": [
+        {
+          "text": "Step 3: Russian asks whether location tags are visible, which can miss location information attached automatically to a post. Check location-sharing settings and attached geolocation data before publishing.",
+          "resolution": "Check location settings and attached data in addition to the image."
+        },
+        {
+          "text": "Step 3: Russian says to omit the photograph if identification creates a risk, leaving video out of that instruction. Apply the same restriction to both photos and videos.",
+          "resolution": "Both languages cover videos as well as photos."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "6555810d51677876",
+      "findings": [
+        {
+          "text": "Title (EN/RU mismatch): EN \"Check before posting about an emergency\" is a pre-posting check. RU \"Что нельзя публиковать во время ЧС\" means \"What must not be published during an emergency\" and suggests a list of official or legal prohibitions, which the card and sources do not provide. Suggest \"Что проверить перед публикацией о ЧС\".",
+          "resolution": "Both titles describe a check before publication."
+        },
+        {
+          "text": "Step 3 (EN/RU mismatch): \"street signs\" is translated as \"вывески\", which means shop or business signs. RU readers may miss street name plates and road signs that reveal a location. Suggest \"таблички с названиями улиц, указатели, вывески\".",
+          "resolution": "Check street names and other details in the picture."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "b72a8aeb18cffeb1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "b72a8aeb18cffeb1",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

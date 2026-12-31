@@ -29,7 +29,7 @@ The job summary counts the six app guide models and the studies separately. Both
 
 ### Local checks
 
-[Recovery, documents and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
+[Recovery, documents, belongings and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
 
 For Rust changes, run the core tests without a simulator.
 
@@ -76,8 +76,10 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Connectivity](../LuchinaTests/ConnectivityTests.swift), [energy](../LuchinaTests/EnergyTests.swift) and [UI tests](../LuchinaUITests/ConnectivityFlowTests.swift) | The [network check and energy](CONNECTIVITY.md) with a local server and a locked plan |
 | [Map tests](../LuchinaTests/MapTests.swift) and [map UI tests](../LuchinaUITests/MapFlowTests.swift) | The [map](MAPS.md) without network requests, damaged files, the search in several scripts, the letters, and a hospital, a water point and a meeting point with a locked plan. |
 | [Experience tests](../LuchinaTests/ExperienceTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The [modes, tour, readiness check and simple view](EXPERIENCE.md), and the public lines with a locked plan |
+| [Earthquake check tests](../LuchinaTests/QuakeTests.swift) | The geometry and rules with synthetic rooms, the list without a scan, marks after a new scan, own items and plans from earlier versions |
 | [Satellite tests](../LuchinaTests/SatelliteTests.swift) | The lists of countries, damaged data, the models, the steps for the selected countries and the readiness line |
 | [Phrasebook tests](../LuchinaTests/PhrasebookTests.swift) | Files and review records of 22 languages, suggested language, direction, fonts and voices |
+| [Notice tests](../LuchinaTests/NoticeTests.swift) and [notice UI tests](../LuchinaUITests/NoticeFlowTests.swift) | Values in eight languages, unclear numbers, recognition of a drawn notice, Georgian text, a refused camera and a locked plan, see [Notices and signs](NOTICES.md#checks) |
 | [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, plan lock, background entry, light failure and tool registration |
 | [Family UI tests](../LuchinaUITests/FamilyFlowTests.swift) | Members, a report with its origin, contact times, plan confirmation, PDF preview, lock, the CPR rhythm over a private screen, and large text in three languages |
 | [Shelter tests](../LuchinaTests/ShelterTests.swift) | Elapsed time after a relaunch, restart, clock change and time zone change, a future explosion time, period limits, generic reminders, a source for each step and a current review record |
@@ -118,6 +120,19 @@ For the date regression, use 8 January as the printed date. Check the list befor
 4. Search by place and item. Check a stale entry, an expired batch and the next expiry. Deny notifications and verify that review still works. Enable notifications and check the lock screen for generic text only. Change the interval and turn reminders off. Check the pending requests.
 5. Export a test plan. Keep the recovery key separate. Check a wrong key, a changed byte, a truncated file, an invalid schema, a cancelled replacement and a failed write. Reopen the old plan. Restore on a different device with a fresh installation and compare the records. Check background lock during import.
 6. Repeat with all nine interfaces. Check English guide fallback, explicit Russian guides, comma input, a trip between countries, narrow windows, large text and VoiceOver. Confirm that no names, stock values or recovery keys remain visible after locking.
+
+## Supply scanner checks
+
+[Label tests](../LuchinaTests/SupplyLabelTests.swift) cover dates in the nine languages, ambiguous dates, production dates, quantities and product numbers. [Scanner tests](../LuchinaTests/SupplyScannerTests.swift) cover the barcode memory, old plans, damaged records, encrypted recovery and synthetic photos. [SupplyFlowTests](../LuchinaUITests/SupplyFlowTests.swift) scan a synthetic label, answer the date question, scan the same product again and check that no earlier date returns. They also record the form with large text.
+
+The simulator has no camera, and it cannot create the barcode detector of Vision. The synthetic label thus has the product number in a QR code. Do these steps on a physical iPhone:
+
+1. Open Supplies → Scan package. Allow the camera. Photograph the front of a package with a barcode. Check that no field changes until you select a suggestion.
+2. Photograph the printed date of the same package. Compare the suggestion with the package. Try a date on metal, on a curved bottle and in dot print.
+3. Turn on the switch for the barcode and save. Scan the same product again. Check the name and the quantity. The expiration date must be empty.
+4. Refuse the camera in Settings and scan again. Check the message, the button for Settings, the photo selection and manual entry.
+5. Turn on airplane mode and repeat step 1. Lock the iPhone during a scan and check that the form closes.
+6. Use VoiceOver. Check that the iPhone speaks the result of the scan and the source of each suggestion.
 
 ## Medicine cabinet checks for 0.4
 
@@ -173,7 +188,7 @@ Record the iPhone models, times and battery use. Check VoiceOver on the code, st
 
 [Tool tests](../LuchinaTests/ToolTests.swift) replace the light and the waits, so they check the SOS timing without hardware. A simulator has no light. The Tools screen hides the flashlight there. Use the debug launch argument `-simulateLight` to show its controls. This argument does nothing on a device or in a release build.
 
-[Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. The core tests check the calculations with known values. Use the debug launch argument `-simulateSensors on` to show the compass, pressure and height tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. Use `-simulateSound YES` to start a signal without sound. These arguments do nothing on a device or in a release build.
+[Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. [Container tests](../LuchinaTests/ContainerTests.swift) check the form, the points, the camera states and the use of the saved water. The [container flow test](../LuchinaUITests/ContainerFlowTests.swift) measures by hand and saves both kinds of water. A simulator cannot track the world, so no test checks an AR measurement. The core tests check the calculations with known values. [Collected water tests](../LuchinaTests/WaterCollectionTests.swift) check missing and invalid input, the units and the linked guide steps. Use the debug launch argument `-simulateSensors on` to show the compass, pressure, height and container tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. Use `-simulateSound YES` to start a signal without sound. These arguments do nothing on a device or in a release build.
 
 ## Physical device checks
 
@@ -196,14 +211,18 @@ Other core tests check invalid coordinates and dates, the poles, ±180° and cal
 - Compare the compass with a reference compass in portrait and landscape, near metal and after the figure eight. Compare the coordinates with a known point. Check the time of the position outdoors and indoors.
 - At night in airplane mode, open Sun, Moon and stars. Compare the chart, the list and the direction of north with the sky and a reference compass. Check the red display outdoors, with the largest text and with VoiceOver. By day, compare the direction from the shadow with the reference compass. Repeat with location access off.
 - In airplane mode with silent mode on, open Phrasebook. Play a phrase in each language that has a voice, also with headphones. For a language without a voice, check the message. Install a voice in the iPhone settings and check the card again. Let VoiceOver read a phrase.
+- In airplane mode with the plan locked, open Read a notice. Take a photo of a printed notice, a letter with small print, a sign from an angle and a Georgian notice. Compare the text, the dates and the numbers with the paper. Play the text. Translate a notice in an installed language. Tap Call and cancel the question of iOS. Refuse the camera in the iPhone settings and check the message. Look at the app switcher.
 - Compare the pressure with a nearby weather station and the altitude with a known height. Keep the screen open for more than 10 minutes, then come back an hour later. The change must show only the recorded period.
 - Measure an object of known height and a surface of known angle. The known height must be inside the range. Check the angle with and without a case.
+- In airplane mode with the plan locked, open Now → Tools → Collected water. Fill a bucket with a known volume and measure it. The known volume must be inside the range. Change the units and check that the sizes are empty.
+- Fill a box or a bucket of known volume with water to the top, for example with a bottle of 1 L. Open Now → Tools → Water in a container with the plan locked and in airplane mode. Measure the inside sizes with a tape. The known volume must be inside the range. Then measure the same sizes with the camera, on an iPhone with LiDAR and on one without it. Write down the difference for each size. If a difference is larger than 3 cm, change `cameraError`. Pour out half of the water and repeat. Cover the camera, move the iPhone fast, and start a call during a measurement. The app must show the reason, block new points and keep the confirmed sizes. Refuse the camera and check the explanation.
 - Time a recorded flash and its sound with a delay of 10 seconds. The result must be about 3.4 km.
 - In airplane mode with the plan locked, open Now → Tools → Flashlight. Check the steady light and time several SOS cycles of 7.5 seconds. Leave the iPhone untouched for longer than its Auto-Lock time. The signal must continue. Stop it, then repeat and go back, open another app and press the side button. The light must turn off each time. Check that no camera permission appears. Turn off the steady light in Control Center and check that its control turns off. Start the light while another app uses the camera and check the message.
 - Open Now → Tools → Shelter timer in airplane mode with the plan locked and start it. Lock the iPhone for one hour, change the clock by several hours, then change the time zone. The elapsed time must stay correct. Set the clock back to automatic and restart the iPhone. The timer must continue and ask you to check the explosion time. Refuse notifications and check the explanation. With an explosion time 23 hours and 58 minutes ago, allow notifications and check the message on the lock screen. It must not contain household data or say that it is safe to go outside.
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.
+- On an iPhone with LiDAR, do the [room scan checks](HOME_PLAN.md#verification).
 - Use controlled network responses to check timeouts, redirects, cancellation, repeated checks and unknown results. Measure battery use on hardware.
 
 Record the build, device, OS, language, region, observations and untested cases. Keep private data out of reports and captures.

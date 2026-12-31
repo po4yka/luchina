@@ -25,6 +25,14 @@ Select **Evacuation, family and communication** in the menu to find guides by ta
 - Tell the user to check the local law before the user buys or turns on a transmitter. Use `regional` for a country only when the source is about that country.
 - Apple changes the country lists for satellite functions. Check them again when you update `satellite-communication`.
 
+The offline mode also has three starting points for the twenty guides about coordination. The first step of `offline-communication` links to all three. Keep the existing choice of a communication method available.
+
+- [Send a short update](../Luchina/Resources/Guides/short-message.json) covers a family message. Follow the links for a schedule, a messenger, a paper log, a written note, radio procedure and contact with neighbours. A message that a messenger accepts and a reply from the recipient are separate events.
+- [Check an emergency alert](../Luchina/Resources/Guides/verify-alert.json) covers the source, area and time of an alert. Related guides cover conflicting reports, updates and cancellations, identity checks, scams, public posts and borrowed phones. Do not delay an urgent protective action to compare reports.
+- [Prepare your phone](../Luchina/Resources/Guides/offline-phone.json) covers downloads and offline tests. The other preparation guides cover account access, a spare phone, a communication kit, a reference library and power. Never disconnect a device that someone needs for calls, alerts, medical equipment or alarms.
+
+The log and the note are examples to copy on paper. These guides do not save contacts, send messages or check alerts online.
+
 A step can link to a guide by its exact title in the language of the steps. Some steps also offer related actions by ID for that version of the guide. [GuideView](../Luchina/Features/KnowledgeView.swift) resolves each link in the current library. It omits a hidden or withdrawn target. Back returns to the previous step. Keep the first action in the text even if a link is available. A link must never be necessary to start an emergency action.
 
 **Water, hygiene and sanitation** has six shortcuts under **What happened?** and five sections. Each guide in this topic belongs to one section. A shortcut repeats a guide from a section. Add each new ID to `WaterSection.ids` as well as to `GuideTopics.membership`. Check that the shortcuts and sections show only guides from the current catalog.
@@ -94,7 +102,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 
 1. Copy a similar file and set a new ID with lowercase letters and hyphens. Use version 1.
 2. Find a current official source for each step. Record its title, publisher, HTTPS link, region, publication date, date checked and license. `published` is the date that the page prints for its last update or review. If the page prints no date, use the date from the server or the site map. If that date is not available or changes each day, use the date checked. In the pull request, name the pages with such a technical date.
-3. Write each step in your own words, in English and Russian. In `support`, name the source and the section that contains the passage. Do not copy a passage into this public repository if the license does not permit it.
+3. Write each step in your own words, in English and Russian. Add [the translations](GUIDE_TRANSLATIONS.md) for the other languages. In `support`, name the source and the section that contains the passage. Do not copy a passage into this public repository if the license does not permit it.
 4. Put each time, rate, age and quantity in `values`. Write `{name}` in the text. The verifier rejects a digit in the text. Add a `quote` of fewer than 15 words that contains the number. For a value inside a published range, add `within`. Do not calculate a value and do not state a medicine dose. The verifier compares each amount with its quote.
 5. Add the review record with `content`, an empty list of `checks` and `null` as the `decision`. Run `python3 scripts/verify-guides.py`. It gives the code for `content`.
 6. Complete the content review below and resolve each finding before the merge. The guide is visible to users as soon as the change merges.

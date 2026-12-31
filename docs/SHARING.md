@@ -91,7 +91,7 @@ The X25519 sealing key of an iPhone has three uses: codes, envelopes and the tag
 
 ## Private plan version 7
 
-The optional field `relay` of the exchange contains the permission, the carried envelopes and the given envelopes. A version 5 or 6 plan opens without a change and without this field. A version 5 or 6 plan with this field is damaged. The next successful save writes version 7. A read failure never changes the stored row.
+The optional field `relay` of the exchange contains the permission, the carried envelopes and the given envelopes. A version 5 or 6 plan opens without a change and without this field. A version 5 or 6 plan with this field is damaged. The next successful save writes the current version. A read failure never changes the stored row.
 
 A backup and a family copy do not contain the envelopes. They depend on the keys of this iPhone, which a backup also does not contain, and they expire after 72 hours. The author still has each message in the queue.
 

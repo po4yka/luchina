@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Ein LoRa-Funknetz aufbauen",
+    "/scope": "Kleine Funkgeräte, die kurze Texte ohne Internet und Mobilfunk weitergeben.",
+    "/terms": "Meshtastic LoRa Node Knoten Funknetz Mesh Textfunk Repeater Kanalschlüssel Reichweite ohne Netz",
+    "/steps/0/text": "Für dieses Netz braucht jede Person ein kleines LoRa-Funkgerät, das mit Meshtastic funktioniert und Bluetooth hat. Ein Telefon verbindet sich damit über Bluetooth. Die Funkgeräte geben ihre kurzen Texte ohne Mobilfunk untereinander weiter. Sie übertragen keine Anrufe, Fotos oder Webseiten. Ein einzelnes Funkgerät verbindet dich mit niemandem.",
+    "/steps/1/text": "Prüfe die erlaubte Frequenz, Leistung und Sendezeit, bevor du ein Funkgerät kaufst oder einschaltest. Ein Gerät für eine andere Region nutzt vielleicht ein Band, das bei dir verboten ist. Sende nichts, bevor du in der App deine Region eingestellt hast. Die Reihenfolge steht im nächsten Schritt. Verwende für ein privates Netz nicht den Amateurfunkmodus: Er sendet Nachrichten ohne Verschlüsselung und braucht eine Lizenz.",
+    "/steps/1/regional/GE/text": "Prüfe in Georgien, bevor du ein Funkgerät kaufst oder einschaltest, im nationalen Frequenzplan das erlaubte Band, die Leistung und die Sendezeit. Meshtastic hat mehrere europäische Einstellungen. Prüfe diese Grenzen für dein Modell und genau die Einstellungen, die du verwenden willst. Wenn du unsicher bist, frage bei der Kommunikationskommission nach, bevor du sendest. Folge dem nächsten Schritt, um die Region einzustellen. Verwende für ein privates Netz nicht den Amateurfunkmodus. Er braucht eine Lizenz und sendet Nachrichten ohne Verschlüsselung.",
+    "/steps/2/text": "Schließe die Antenne an, bevor du das Funkgerät einschaltest. Ohne sie kann das Funkgerät beschädigt werden. Manche Geräte wurden mit mehrfach vergebenen Schlüsseln verkauft. Installiere auf einem neuen Gerät die aktuelle Firmware von der offiziellen Website, setze es vollständig zurück (das löscht Einstellungen und Schlüssel), schalte die Standortfreigabe auf jedem Kanal aus und stelle erst dann die erlaubte Region ein und erzeuge neue Schlüssel.",
+    "/steps/3/text": "Erstelle einen eigenen Kanal mit einem neuen Schlüssel und gib ihn persönlich weiter. Den Standardkanal kann jeder lesen. Verwende auf jedem Gerät dieselbe Funkvoreinstellung und denselben Frequenzslot. Wenn der Slot automatisch gewählt wird, verwende auch denselben Namen für den Hauptkanal. Schalte die Standortfreigabe auf jedem Kanal aus, sonst können andere in Reichweite sehen, wo du bist. Leite deinen Kanal nicht über MQTT ins Internet. Prüfe die Region erneut, nachdem du die Voreinstellung gewählt hast. Sie kann sich automatisch ändern.",
+    "/steps/4/text": "Lass die übliche Geräterolle eingestellt, sie heißt CLIENT. Stell ein Funkgerät höher auf, zum Beispiel an ein oberes Fenster, und teste die Verbindung zwischen euren Adressen. Wände, Hügel und Entfernung machen mehr aus, als auf der Verpackung steht. Arbeite nicht auf einem Dach oder in der Nähe von Stromleitungen.",
+    "/steps/5/text": "Sende kurze Nachrichten. Eine Weiterleitung sagt dir nur, dass ein Funkgerät in der Nähe die Nachricht empfangen hat. Eine Zustellanzeige kann täuschen und sagt dir nie, dass die Person die Nachricht gelesen hat. Bitte bei wichtigen Nachrichten um eine Antwort. Ein Name an einer Kanalnachricht beweist nicht, wer sie gesendet hat. Vereinbart Zeiten für Meldungen.",
+    "/steps/6/text": "Auch mit einem privaten Schlüssel können andere sehen, dass dein Funkgerät sendet und welche Funkgeräte Pakete austauschen. Wenn ein Funkgerät verloren geht oder gestohlen wird, ändere den Kanalschlüssel auf allen anderen. Verwende kein Mesh-Netz, um dich vor jemandem zu verstecken, der nach dem Signal suchen könnte."
+  },
+  "phrases": [
+    "meshtastic für die familie einrichten",
+    "welche lora region soll ich einstellen",
+    "mein meshtastic gerät wurde gestohlen was muss ich ändern",
+    "wie mache ich einen privaten meshtastic kanal",
+    "funktioniert lora mesh ohne mobilfunk",
+    "wo stelle ich ein lora gerät am besten auf"
+  ]
+}

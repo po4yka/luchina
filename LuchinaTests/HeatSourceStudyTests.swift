@@ -19,7 +19,7 @@ import Testing
         }
     }
 
-    @MainActor @Test func heatingStudiesRenderWithTheCurrentGuideInBothLanguages() async throws {
+    @MainActor @Test func heatingStudiesRenderWithTheCurrentGuideInEveryLanguage() async throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let available = Set(VisualScene.studies(in: library))
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
@@ -31,7 +31,7 @@ import Testing
         for id in sources.keys.sorted() {
             let scene = try #require(VisualScene(rawValue: id))
             #expect(available.contains(scene))
-            for language in [AppLanguage.english, .russian] {
+            for language in AppLanguage.allCases {
                 let label = try #require(scene.reviewSource(in: library, language: language))
                 #expect(!label.contains("{"))
             }

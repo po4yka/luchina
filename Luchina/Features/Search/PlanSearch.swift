@@ -3,7 +3,7 @@ import SwiftUI
 /// A record of the unlocked plan. The app makes it from the plan for each search and never saves it.
 struct PlanRecord: Identifiable, Equatable {
     enum Target: Hashable {
-        case members, contacts, points, medicines
+        case members, contacts, points, medicines, home, belongings, quake
         case batch(UUID), document(UUID)
     }
 
@@ -40,6 +40,10 @@ struct PlanRecord: Identifiable, Equatable {
         let points = plan.points.map {
             PlanRecord(id: "point.\($0.id)", title: $0.name, group: app.text("Meeting points"), symbol: "mappin.and.ellipse", target: .points)
         }
+        let rooms = (plan.rooms ?? []).map {
+            PlanRecord(id: "room.\($0.id)", title: $0.title(app), group: app.text("Home plan", table: "Home"), symbol: "square.split.bottomrightquarter", target: .home,
+                       words: app.text("Home plan", table: "Home"))
+        }
         let medicines = plan.medicines.map {
             PlanRecord(id: "medicine.\($0.id)", title: $0.name, group: app.text("Medicines"), symbol: "pills", target: .medicines,
                        words: words($0.genericName, $0.owner, $0.manufacturer, $0.package, $0.code, $0.place))
@@ -52,7 +56,12 @@ struct PlanRecord: Identifiable, Equatable {
             PlanRecord(id: "document.\($0.id)", title: $0.name, group: app.text("Documents", table: "Documents"), symbol: $0.kind.symbol, target: .document($0.id),
                        words: words($0.kind.title(app), $0.person.map { plan.name(of: $0, app) }))
         }
-        return members + pets + contacts + points + medicines + batches + documents
+        let record = plan.belongings ?? BelongingsRecord()
+        let things = record.things.map { thing in
+            PlanRecord(id: "belonging.\(thing.id)", title: thing.name, group: app.text("Belongings for insurance", table: "Belongings"), symbol: "camera.on.rectangle",
+                       target: .belongings, words: words(thing.serial, record.rooms.first { $0.id == thing.room }?.name))
+        }
+        return members + pets + contacts + points + rooms + medicines + batches + documents + things
     }
 }
 
@@ -77,6 +86,9 @@ struct PlanRecordView: View {
                     PointsView(plan: plan).navigationTitle(app.text("Meeting points")).navigationBarTitleDisplayMode(.inline)
                         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
                 case .medicines: MedicineCabinet()
+                case .home: HomePlanView()
+                case .quake: QuakeRoomsView()
+                case .belongings: BelongingsView()
                 case let .batch(id): BatchDetail(id: id)
                 case let .document(id): DocumentView(id: id)
                 }

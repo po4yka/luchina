@@ -283,6 +283,8 @@ Support scans, PDF and photos, renewal dates and selective sharing. Cover identi
 
 Status on 26 December 2026: recovery through a trusted family iPhone with a code on paper, encrypted documents with renewal dates and selective sharing, the optional QR code on paper and LUC-071 are implemented and pass the simulator checks. The transfer between two physical iPhones, the document camera, printing, the file protection of a locked iPhone and an independent review of the design are open. See [Recovery](RECOVERY.md#open-checks).
 
+Status on 31 December 2026: the [record of belongings for insurance](RECOVERY.md#belongings-for-insurance) with photos, comparison after an event and PDF export is implemented. The camera on a physical iPhone, the time of a large backup and the memory for a full record are open.
+
 ## 0.11 — Preparedness experience
 
 P0. Allow 2–3 weeks. Complete the five mode workflows in the [specification](SPECIFICATION.md). Add optional setup for household, outside contact, first meeting point, package size, second phone and offline rehearsal. Check stale supplies, installed voices and maps, storage, backup, last exchange and unavailable functions. Add a simple view for status, help, a trusted call, a meeting point and an urgent guide.
@@ -377,14 +379,14 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the first aid, family, fire, outdoor, heating, water safety and offline communication updates, the bundle contains **442 guides and 2,605 steps**. The [design register](guide-scenes/README.md) has 308 records with 1,885 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire, outdoor, heating, water safety and offline communication updates, the bundle contains **462 guides and 2,699 steps**. The [design register](guide-scenes/README.md) has 308 records with 1,885 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
 | Current | 270 | 1,579 | 398 | 1,181 |
 | Compare again | 38 | 339 | 103 | 236 |
-| First design needed | 134 | 687 | 0 | 687 |
-| Total | 442 | 2,605 | 501 | 2,104 |
+| First design needed | 154 | 781 | 0 | 781 |
+| Total | 462 | 2,699 | 501 | 2,198 |
 
 Of the 1,181 current steps without a model, 966 use text first. The other **215 proposals** cover 27 decisions, 56 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 
