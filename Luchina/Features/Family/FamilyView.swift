@@ -20,6 +20,9 @@ struct FamilyView: View {
                 NavigationLink { ContactPlanView() } label: {
                     Label(app.text("Contact times and rules", table: "Family"), systemImage: "calendar.badge.clock")
                 }.accessibilityIdentifier("family.windows")
+                NavigationLink { CommunicationView() } label: {
+                    Label(app.text("Communication tools", table: "Communication"), systemImage: "bubble.left.and.bubble.right")
+                }.accessibilityIdentifier("family.communication")
                 if session.contactAlarms == .failed {
                     Label(app.text("The alarms for contact times are not up to date. Open Contact times and rules.", table: "Family"),
                           systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)

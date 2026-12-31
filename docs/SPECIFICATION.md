@@ -96,7 +96,7 @@ Use the five native tabs in [DESIGN.md](../DESIGN.md). The user selects a mode. 
 | Preparation | Next 24 hours, charging, downloads, cash and plan review |
 | No internet | Available channels, communication guides, family updates, contacts and meeting points |
 | Power outage | Battery budget, water, food, medicine storage and applicable safety guides |
-| Evacuation | Evacuation and family guides, gathering point, expected people, route, documents and things to take |
+| Evacuation | Evacuation and family guides, gathering point, expected people, route, documents and the [checklist](CHECKLISTS.md) of things to take |
 
 Only the selected mode and a suggested next action exist in 0.2. The complete mode workflows and simplified view are due in 0.11.
 

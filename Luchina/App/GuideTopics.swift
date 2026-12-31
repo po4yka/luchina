@@ -557,6 +557,7 @@ struct GuideTopics {
         "sewer-backup": [.wash, .hours, .home, .noWater],
         "sexual-coercion": [.violence, .myself, .hours, .home],
         "sexual-exploitation": [.safety, .home, .work, .child, .myself],
+        "shared-offline-library": [.digital, .home, .noSignal, .familyPreparation, .extended],
         "share-status": [.digital, .hours, .stayInTouch],
         "shelter-hygiene": [.wash, .day, .extended, .shelter, .noWater],
         "short-message": [.digital, .noSignal, .hours, .stayInTouch],

@@ -261,8 +261,7 @@ struct GuideBrowser: View {
                 }
             }
         } else {
-            let isSupplies = page == .collection(.supplies)
-            if isSupplies {
+            if page == .collection(.supplies) {
                 ForEach(FoodGuideSection.allCases, id: \.self) { section in
                     let matches = cards.filter { section.ids.contains($0.id) }
                     if !matches.isEmpty {
@@ -272,7 +271,7 @@ struct GuideBrowser: View {
                     }
                 }
             }
-            let remaining = isSupplies ? cards.filter { !FoodGuideSection.allIDs.contains($0.id) } : cards
+            let remaining = page == .collection(.supplies) ? cards.filter { !FoodGuideSection.allIDs.contains($0.id) } : cards
             ForEach(GuideDocument.Urgency.allCases, id: \.self) { urgency in
                 let matches = remaining.filter { $0.urgency == urgency }
                 if !matches.isEmpty {

@@ -129,6 +129,7 @@ struct Household: Codable, Equatable {
     var medicines: [Medicine] = []
     var inventory = Inventory()
     var outagePlan: StoredPowerPlan?
+    var privateBook: CommunicationBook?
 
     var devices: [Device]
     var thisDevice: UUID
@@ -150,6 +151,8 @@ struct Household: Codable, Equatable {
     var quakeRooms: [QuakeRoom]?
     /// The places of the rooms, the ways out and the marks. No value before the first use.
     var home: HomePlan?
+    /// Marks and own items. No value before the first use.
+    var checklists: [ChecklistRecord]?
 
     init() {
         let member = Member()
@@ -189,7 +192,8 @@ struct Household: Codable, Equatable {
     var valid: Bool {
         guard (1 ... 99).contains(people), pets.count <= 99, familyValid,
               medicines.allSatisfy(\.valid), Set(medicines.map(\.id)).count == medicines.count,
-              outagePlan?.valid != false, inventory.valid, documentsValid, belongings?.valid != false, recoveryValid, roomsValid, homeValid, quakeValid, exchange?.relay?.valid != false,
+              privateBook?.valid != false, outagePlan?.valid != false, inventory.valid, documentsValid, belongings?.valid != false,
+              recoveryValid, roomsValid, homeValid, quakeValid, checklistsValid, exchange?.relay?.valid != false,
               Set(points.map(\.id)).count == points.count, Set(history.map(\.id)).count == history.count,
               points.allSatisfy({ (-90 ... 90).contains($0.latitude ?? 0) && (-180 ... 180).contains($0.longitude ?? 0) }),
               inventory.individual.keys.allSatisfy({ stocks[$0] != nil }) else { return false }
@@ -243,14 +247,15 @@ struct Household: Codable, Equatable {
 
 /// The envelope is inside the authenticated payload. A read never rewrites a plan.
 struct PlanSnapshot: Codable {
-    static let current = 8
+    static let current = 10
     let version: Int
     let plan: Household
     /// Only a backup or a family copy has it.
     let created: Date?
 
     init(plan: Household, created: Date? = nil) {
-        version = Self.current
+        // Keep a plan without the newer data readable by an older app.
+        version = plan.checklists != nil ? Self.current : plan.privateBook != nil ? 9 : 8
         self.created = created
         self.plan = plan
     }
@@ -264,7 +269,9 @@ struct PlanSnapshot: Codable {
             case 5 ... Self.current:
                 plan = try fields.decode(Household.self, forKey: .plan)
                 guard version > 5 || (plan.documents == nil && plan.recovery == nil), version > 6 || plan.exchange?.relay == nil,
-                      version > 7 || (plan.rooms == nil && plan.home == nil && plan.quakeRooms == nil && plan.belongings == nil) else { throw CocoaError(.fileReadCorruptFile) }
+                      version > 7 || (plan.rooms == nil && plan.home == nil && plan.quakeRooms == nil && plan.belongings == nil),
+                      version != 9 || plan.privateBook != nil, version > 8 || plan.privateBook == nil,
+                      (version == 10) == (plan.checklists != nil) else { throw CocoaError(.fileReadCorruptFile) }
             case 2 ... 4: plan = try fields.decode(LegacyHousehold.self, forKey: .plan).upgraded(from: version)
             default: throw CocoaError(.fileReadUnsupportedScheme)
             }
