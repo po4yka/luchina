@@ -90,6 +90,12 @@ struct RouteView: View {
                 .accessibilityIdentifier("route.warning")
             if model.mode == .walking {
                 Label(app.text("The way can follow a main road without a sidewalk.", table: "Maps"), systemImage: "figure.walk").accessibilityIdentifier("route.walking")
+                // The other screen has no privacy cover, so it does not get the distance to a meeting point.
+                if !destination.isPrivate {
+                    NavigationLink { DepartureView(routeMeters: route.meters + route.startGap + route.endGap) } label: {
+                        Label(app.text("Departure time for a walk", table: "Departure"), systemImage: "figure.walk.departure")
+                    }.accessibilityIdentifier("route.departure")
+                }
             }
             Button(app.text("Show on the map", table: "Maps"), systemImage: "map") {
                 model.showRoute()
