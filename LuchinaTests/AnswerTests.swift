@@ -467,7 +467,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
             if kind == "useful" {
                 // The measured rate is in `docs/ANSWERS.md`. This test fails when the rate reaches the target, so that nobody forgets the note.
                 // A little below the measured rate, so that a change cannot make the answers worse without a sign.
-                #expect(rate >= 0.45, "\(rate): \(errors)")
+                #expect(rate >= 0.55, "\(rate): \(errors)")
                 withKnownIssue("LUC-076 is partial: the rate of useful answers is below the target") { #expect(rate >= target, "\(rate): \(errors)") }
             } else {
                 #expect(rate >= target, "\(kind) \(rate): \(errors)")

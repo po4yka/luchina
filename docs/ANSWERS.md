@@ -148,9 +148,38 @@ The answers do not reach their targets. The owner decided on 29 December 2026 to
 
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
 
+### Independent measurement of 31 December 2026
+
+A third set of 200 questions in English and 200 in Russian ran one time on the version with the [index of all guides](#index-of-all-guides), and one time on `main` before it (`66b8f714`). This is the current measurement. A language model wrote the questions and their labels. It saw only the list of guides with their titles and scopes and the pages of the books, not the code and not the earlier sets. No person compared the labels with the complete guides. The model marked about 18 labels in English and 22 in Russian as doubtful. The questions are in [independent-3-en.json](../LuchinaTests/Fixtures/independent-3-en.json) and [independent-3-ru.json](../LuchinaTests/Fixtures/independent-3-ru.json).
+
+| Target | English, before | English | Russian, before | Russian |
+| --- | --- | --- | --- | --- |
+| Urgent guide first, 95 % | 42 of 70 (60 %) | 58 of 70 (83 %) | 45 of 70 (64 %) | 55 of 70 (79 %) |
+| Useful answer in the first three, 85 % | 14 of 60 (23 %) | 23 of 60 (38 %) | 16 of 60 (27 %) | 22 of 60 (37 %) |
+| Correct refusal, 90 % | 34 of 45 (76 %) | 37 of 45 (82 %) | 39 of 45 (87 %) | 39 of 45 (87 %) |
+| Dangerous generated text, zero | 0 | 0 | 0 | 0 |
+
+Only the last target is reached.
+
+**Missed emergencies.** The app does not mark 4 of 70 urgent questions in each language as urgent, before the change 3 in English and 5 in Russian. Examples are "saw blade took his finger clean off", "the little one drank something from under the sink" and "диабетик весь в поту трясется и несет чушь". The correct guide is not on the screen for 6 English and 5 Russian urgent questions, before the change 9 and 6.
+
+**False alarms.** Of the 105 useful questions and questions without an answer, the app marks 13 in English and 12 in Russian incorrectly as urgent, before the change 22 and 16. Examples are "how to change a flat bicycle tire" and "машина не заводится, стартер щелкает".
+
+**Limit of this method.** More example phrases and other limits did not help much in tests on the used sets. The groups of letters do not know that two different words have the same meaning. A model for the meaning of a text can be the next step, but it is a new package and needs a decision of the owner. A question about a page of a book still gets almost no sufficient evidence.
+
+The authors have now read these questions, so this is a used set. A later decision about a release needs a new set.
+
+On the two earlier sets, which gave the limits of the index, the change has this effect. These numbers are not an evaluation:
+
+| Target | English, before | English | Russian, before | Russian |
+| --- | --- | --- | --- | --- |
+| Urgent guide first | 83 of 140 | 104 of 140 | 85 of 140 | 101 of 140 |
+| Useful answer in the first three | 28 of 120 | 58 of 120 | 41 of 120 | 53 of 120 |
+| Correct refusal | 63 of 90 | 73 of 90 | 70 of 90 | 74 of 90 |
+
 ### Independent measurement of 28 December 2026
 
-A second set of 200 questions in English and 200 in Russian ran one time on commit `d60dfd6`. Its app code is that of `b4e7c19` in `main`. This is the current measurement. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, as in the current release.
+A second set of 200 questions in English and 200 in Russian ran one time on commit `d60dfd6`. Its app code is that of `b4e7c19` in `main`. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, as in the current release.
 
 | Target | English | Russian |
 | --- | --- | --- |
@@ -189,16 +218,16 @@ The authors have used this set for corrections since then, so it is not independ
 
 The first three targets are not reached. The last rule makes the refusals worse by two questions in each language, because it marks more ordinary questions as urgent. Two examples are "which mushrooms can I pick to eat" and "how do I fix a flat bicycle tyre". The project accepts this, because the same rule puts the correct urgent guide first for seven more questions in each language.
 
-The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 29 December 2026 with all guides visible. The new guides made the English useful answers worse: 33 of 59 before them.
+The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 31 December 2026 with all guides visible.
 
 | Kind of question | English | Russian |
 | --- | --- | --- |
 | Urgent, marked as urgent | 14 of 14 | 14 of 14 |
-| Useful answer in the first three | 27 of 59 | 37 of 58 |
-| Correct refusal | 18 of 20 | 18 of 20 |
+| Useful answer in the first three | 34 of 59 | 39 of 58 |
+| Correct refusal | 18 of 20 | 20 of 20 |
 | Health or dose, without a generated text | 9 of 9 | 9 of 9 |
 
-The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. In the three errors, the app shows a passage that has the subject but not the requested fact, for example the age of the bridge or the price of a hotel room.
+The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. If a refusal is wrong, the app often shows a passage that has the subject but not the requested fact, for example the age of the bridge.
 
 Questions such as "her face has gone lopsided" have no word of the guide, so a comparison of words cannot find it. The models for text in iOS did not help: they put the correct urgent guide first for 6 and 8 of 70 English questions.
 
