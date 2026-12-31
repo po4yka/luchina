@@ -783,6 +783,21 @@ enum OutdoorTopic: String, CaseIterable, Identifiable {
 }
 
 /// The order follows the role of the reader and the stage of danger.
+/// The guides about a collection of files share their name with a building.
+enum LibraryTopics {
+    static let ids: Set = ["offline-library", "shared-offline-library"]
+    private static let names = ["librar", "libar", "libra", "библи"]
+    private static let files = ["offline", "kiwix", "zim", "hotspot", "wikipedia", "encyclop", "download", "internet", "manual",
+                                "офла", "оффла", "википед", "энциклоп", "скача", "интернет", "инструкц", "сервер", "server"]
+
+    /// "When was the library built?" is not about saved files.
+    static func isBuilding(_ text: String) -> Bool {
+        let words = text.foldedForSearch.split { !$0.isLetter }
+        let has = { (stems: [String]) in words.contains { word in stems.contains { word.hasPrefix($0) } } }
+        return has(names) && !has(files)
+    }
+}
+
 enum CoercionTopics {
     static let groups = [
         ["abduction-attempt", "kidnapped", "hostage-rescue", "silent-help", "unlawful-confinement", "forced-travel"],

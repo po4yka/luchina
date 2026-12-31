@@ -7,6 +7,7 @@ struct LuchinaWidgets: WidgetBundle {
     var body: some Widget {
         FunctionWidget()
         FunctionControl()
+        LiveTimerWidget()
     }
 }
 

@@ -125,8 +125,10 @@ final class AnswerFinder {
             let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             // A pet name alone does not indicate an emergency. A question about camp rules
             // can match the text of a veterinary guide before it matches the book.
+            let isBuilding = LibraryTopics.isBuilding(question)
             func relevant(_ guide: Guide) -> Bool {
-                isUrgent || !guide.isAnimal || guide.urgency != .immediate || certain.contains(guide.id)
+                if isBuilding, LibraryTopics.ids.contains(guide.id) { return false }
+                return isUrgent || !guide.isAnimal || guide.urgency != .immediate || certain.contains(guide.id)
             }
             let near = search.near(question).filter { relevant($0.guide) }
             let urgent = isUrgent ? search.urgent(question, certain: certain) : nil
@@ -264,7 +266,10 @@ final class AnswerFinder {
         for hit in pages.prefix(pageLimit) {
             guard !Task.isCancelled else { return [] }
             guard let page = await reader.page(hit.path), page.type.hasPrefix("text/html") else { continue }
-            found += pagePassages(html: page.data).prefix(passageLimit - found.count).map { part in
+            let parts = pagePassages(html: page.data)
+            // A general book also has medical articles. The first passage tells the subject, and a later one can have no word about health.
+            let isForModel = isForModel && !isAboutHealth(text: hit.title + ". " + (parts.first?.text ?? ""))
+            found += parts.prefix(passageLimit - found.count).map { part in
                 AnswerPassage(target: .passage(book, hit, start(part.text)), title: hit.title, section: part.section == hit.title ? "" : part.section, text: part.text,
                               date: book.manifest.published, language: language, isForModel: isForModel)
             }

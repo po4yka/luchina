@@ -91,6 +91,8 @@ struct CheckIn: Identifiable, Codable, Equatable {
 
     /// A wrong clock cannot make a report newer than its receipt.
     var time: Date { received.map { min($0, created) } ?? created }
+    /// When this iPhone learned about the report. It does not depend on the clock of another iPhone.
+    var known: Date { received ?? created }
 
     mutating func acknowledge(_ member: UUID, at date: Date = .now) {
         guard !acknowledgements.contains(where: { $0.member == member }) else { return }
@@ -157,11 +159,26 @@ extension Household {
     }
 
     func state(of member: UUID, at date: Date) -> MemberState {
-        var state = state(latest(of: member), missed: missedContact(member, at: date) != nil, at: date)
-        if state.kind == .lost, let contact = latest(history.filter { $0.member == member && $0.kind.isContact }), contact.kind == .help {
-            state.help = contact
+        let reports = history.filter { $0.member == member }
+        if let help = lateHelp(reports) { return self.state(help, at: date) }
+        var state = state(latest(reports), missed: missedContact(member, at: date) != nil, at: date)
+        if state.kind == .lost {
+            let contacts = reports.filter(\.kind.isContact)
+            if let contact = lateHelp(contacts) ?? latest(contacts), contact.kind == .help { state.help = contact }
         }
         return state
+    }
+
+    /// A request for help that arrived after all other news. If the clock of its iPhone is slow, it looks older than a report from another source.
+    /// It can also be an old request that arrived late. The app cannot tell the difference, so the user sees the request until a new report.
+    private func lateHelp(_ reports: [CheckIn]) -> CheckIn? {
+        guard let arrival = reports.map(\.known).max() else { return nil }
+        // One bundle can bring several reports. Its iPhone gives their order.
+        let last = Dictionary(grouping: reports.filter { $0.known == arrival }, by: \.device).values
+        guard last.count == 1, let device = last.first?.first?.device,
+              let report = latest(reports.filter { $0.device == device }),
+              report.kind == .help, report.received == arrival else { return nil }
+        return report
     }
 
     func state(_ last: CheckIn?, missed: Bool = false, at date: Date) -> MemberState {

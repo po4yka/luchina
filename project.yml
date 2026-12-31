@@ -83,6 +83,7 @@ targets:
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Show your position on the map, your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it.
         INFOPLIST_KEY_NSMicrophoneUsageDescription: Write down your speech as text on this iPhone when you tap Speak.
         INFOPLIST_KEY_NSMotionUsageDescription: Read the air pressure sensor to show the pressure and altitude on this iPhone.
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
@@ -98,7 +99,7 @@ targets:
         RC:
           ASSETCATALOG_COMPILER_APPICON_NAME: AppIconRC
           PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.rc
-  # Contains only public functions. It has no app group and no access to the Keychain, so it cannot read the plan.
+  # Contains only public functions and timers without data of the plan. It has no app group and no access to the Keychain, so it cannot read the plan.
   LuchinaWidgets:
     type: app-extension
     platform: iOS

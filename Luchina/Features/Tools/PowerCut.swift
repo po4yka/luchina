@@ -118,6 +118,14 @@ struct PowerCut: Codable, Equatable {
     /// The time is doubtful until the user confirms or changes the start.
     var needsCheck: Bool { duration == nil ? clockChanged : endedInDoubt }
 
+    /// The fridge limit for the lock screen. Without a known time there is no timer.
+    /// The limits for a freezer are longer than iOS shows a timer.
+    func liveTimer(_ app: AppLocale) -> LiveTimerAttributes.ContentState? {
+        guard duration == nil, let fridge, fridge.doubts.isEmpty else { return nil }
+        return .init(start: start, end: .init(label: app.text("Limit if the door stayed closed", table: "Fridge"), date: start.addingTimeInterval(fridge.limit)),
+                     title: app.text("Fridge without power", table: "Fridge"), passed: app.text("The time limit has passed", table: "Fridge"), locale: app.locale.identifier)
+    }
+
     var fridge: ColdEstimate? { fridgeColdTime(elapsed: length, door: fridgeDoor.core, timeKnown: !needsCheck) }
 
     var freezer: ColdEstimate? {

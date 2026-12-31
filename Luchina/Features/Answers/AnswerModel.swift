@@ -37,7 +37,7 @@ protocol AnswerModel: Sendable {
     func close() async
 }
 
-enum AnswerModelError: Error { case unknownFormat, paused, incomplete }
+enum AnswerModelError: Error { case unknownFormat, paused, incomplete, noMemory }
 
 /// A generated text after the check. Each statement has the passages that support it.
 struct GeneratedAnswer: Equatable {
@@ -94,7 +94,7 @@ final class AnswerModelHost {
         (self.conditions, self.open) = (conditions, open)
         observe(.NSProcessInfoPowerStateDidChange) { $0.check() }
         observe(ProcessInfo.thermalStateDidChangeNotification) { $0.check() }
-        observe(UIApplication.didEnterBackgroundNotification) { $0.stop(.background) }
+        observe(UIApplication.didEnterBackgroundNotification) { $0.enterBackground() }
         observe(UIApplication.didBecomeActiveNotification) { $0.check() }
         observe(UIApplication.didReceiveMemoryWarningNotification) { $0.saveMemory() }
         check()
@@ -120,6 +120,31 @@ final class AnswerModelHost {
     private func stop(_ reason: Pause) {
         pause = reason
         release()
+    }
+
+    /// The library can finish a step or a file after the stop. iOS must not suspend the app in the middle of it.
+    private func enterBackground() {
+        stop(.background)
+        guard let last = Self.last else { return }
+        var id = UIBackgroundTaskIdentifier.invalid
+        let end = { @MainActor in
+            guard id != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(id)
+            id = .invalid
+        }
+        id = UIApplication.shared.beginBackgroundTask(withName: "Close the language model") { MainActor.assumeIsolated(end) }
+        Task {
+            await last.value
+            end()
+        }
+    }
+
+    /// MLX keeps all weights in memory. Without enough memory, iOS stops the app in the middle of the file.
+    private func hasMemory(for package: InstalledPackage) -> Bool {
+        guard package.url(MLXModel.file) != nil else { return true }
+        let free = conditions.freeMemory()
+        // The simulator gives no value.
+        return free == 0 || Int64(free) > package.manifest.size + Int64(Self.reserve)
     }
 
     /// iOS sends the warning also when other apps need memory. Without this limit, each warning stopped a large model before the end of its text.
@@ -164,7 +189,10 @@ final class AnswerModelHost {
         let earlier = Self.last
         let task = Task { [weak self] in
             await earlier?.value
-            if loaded == nil { try Task.checkCancellation() }
+            if loaded == nil {
+                try Task.checkCancellation()
+                guard self?.hasMemory(for: package) != false else { throw AnswerModelError.noMemory }
+            }
             let value: any AnswerModel = if let loaded { loaded } else { try await open(package) }
             guard !Task.isCancelled, self != nil else {
                 await value.close()

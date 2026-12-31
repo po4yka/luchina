@@ -88,7 +88,7 @@ struct SharePipe {
 
     static func call(_ channel: ShareChannel, _ access: ShareAccess) async throws -> SharePipe {
         guard case let .trusted(own, peer) = access else { return SharePipe(channel: channel) }
-        guard let secure = callPeer(own: own, peer: peer), let first = secure.writeHandshake() else { throw ShareError.refused }
+        guard let secure = callPeer(purpose: .file, own: own, peer: peer), let first = secure.writeHandshake() else { throw ShareError.refused }
         try await channel.send(first)
         guard try await secure.readHandshake(packet: channel.receive(limit: 1024)) else { throw ShareError.refused }
         return SharePipe(channel: channel, secure: secure)
@@ -97,7 +97,7 @@ struct SharePipe {
     /// An unknown iPhone gets no answer.
     static func answer(_ channel: ShareChannel, _ access: ShareAccess) async throws -> SharePipe {
         guard case let .trusted(own, peer) = access else { return SharePipe(channel: channel) }
-        guard let secure = answerPeer(own: own), try await secure.readHandshake(packet: channel.receive(limit: 1024)), secure.peer() == peer,
+        guard let secure = answerPeer(purpose: .file, own: own), try await secure.readHandshake(packet: channel.receive(limit: 1024)), secure.peer() == peer,
               let reply = secure.writeHandshake() else { throw ShareError.refused }
         try await channel.send(reply)
         return SharePipe(channel: channel, secure: secure)

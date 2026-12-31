@@ -1,5 +1,7 @@
 //! Speech to text with tinyasr. The app gives the files of an installed package, so the core contains no model.
 
+use std::panic::{UnwindSafe, catch_unwind};
+
 /// The rate that `transcribe` expects: one channel, 16 kHz.
 #[uniffi::export]
 pub fn speech_sample_rate() -> u32 {
@@ -37,12 +39,28 @@ pub fn transcribe(
     language: String,
     samples: Vec<f32>,
 ) -> Result<String, SpeechError> {
+    guarded(|| write_down(&model, &voice_detector, &language, &samples))
+}
+
+/// The decoder expects a complete model. A file with a missing part can stop it with a panic, and the app must show a usual error.
+fn guarded(
+    work: impl FnOnce() -> Result<String, SpeechError> + UnwindSafe,
+) -> Result<String, SpeechError> {
+    catch_unwind(work).unwrap_or(Err(SpeechError::Model))
+}
+
+fn write_down(
+    model: &str,
+    voice_detector: &str,
+    language: &str,
+    samples: &[f32],
+) -> Result<String, SpeechError> {
     let mut models =
         tinyasr::Models::load_file(model, voice_detector).map_err(|_| SpeechError::Model)?;
     models.set_threads(THREADS);
-    let mut recording = tinyasr::Transcription::new(&models, &language, tinyasr::DEFAULT_BEAM)
+    let mut recording = tinyasr::Transcription::new(&models, language, tinyasr::DEFAULT_BEAM)
         .map_err(|_| SpeechError::Language)?;
-    recording.push(&samples);
+    recording.push(samples);
     recording.finish();
     Ok(join(
         recording
@@ -96,5 +114,12 @@ mod tests {
         let result = transcribe(path.clone(), path, "ru".into(), vec![0.0; 16_000]);
         std::fs::remove_file(&file).unwrap();
         assert_eq!(result, Err(SpeechError::Model));
+    }
+
+    #[test]
+    fn a_panic_of_the_decoder_is_a_model_error() {
+        let result = guarded(|| panic!("a table of the model is empty"));
+        assert_eq!(result, Err(SpeechError::Model));
+        assert_eq!(guarded(|| Ok("text".into())), Ok("text".into()));
     }
 }

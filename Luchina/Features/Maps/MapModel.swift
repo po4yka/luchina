@@ -60,8 +60,10 @@ final class MapModel {
     private(set) var route = RouteState.none
     private(set) var isLocating = false
     private(set) var locationFailed = false
-    /// The map moved to a private route. This stays after the user removes the route.
-    @ObservationIgnored private var isAtPrivateRoute = false
+    /// The map showed the meeting points or a private route, so its position can tell where they are. This stays after the user removes the route.
+    @ObservationIgnored private var showedPrivate = false
+    /// After a lock, the start stays only for the public route.
+    @ObservationIgnored private var keepsStart = false
     @ObservationIgnored private var request = 0
     @ObservationIgnored private let settings: UserDefaults
     private static let areaKey = "mapArea"
@@ -153,7 +155,7 @@ final class MapModel {
         // The engine keeps the file of the old map open.
         Task { await RouteEngine.shared.close() }
         (origin, selected, center, zoom, command) = (.center, nil, nil, nil, nil)
-        (isDrawn, drawingFailed, locationFailed, isAtPrivateRoute) = (false, false, false, false)
+        (isDrawn, drawingFailed, locationFailed, showedPrivate) = (false, false, false, false)
     }
 
     func show(_ place: Place) {
@@ -169,18 +171,26 @@ final class MapModel {
         self.destination = destination
     }
 
+    /// The user can move the map to a meeting point without a route.
+    func showPrivatePins() { showedPrivate = true }
+
     /// A lock can occur while the map is not visible.
     func forgetPrivateRoute() {
         if case let .route(destination) = opening, destination.isPrivate { opening = nil }
         if destination?.isPrivate == true { removeRoute() }
-        guard isAtPrivateRoute else { return }
-        isAtPrivateRoute = false
-        // The position of the map, and a start from its middle, tell where the meeting point is.
-        if case .point = origin { origin = .center }
+        guard showedPrivate else { return }
+        showedPrivate = false
+        // The position of the map, and a start from its middle, tell where the meeting point is. A public route keeps its start.
+        if destination == nil, case .point = origin { origin = .center }
+        keepsStart = destination != nil
         (center, zoom, command) = (nil, nil, Command(action: .area))
     }
 
-    func removeRoute() { (destination, route) = (nil, .none) }
+    func removeRoute() {
+        (destination, route) = (nil, .none)
+        if keepsStart, case .point = origin { origin = .center }
+        keepsStart = false
+    }
 
     var routeQuery: RouteQuery? {
         guard let area, let destination else { return nil }
@@ -203,7 +213,7 @@ final class MapModel {
 
     func showRoute() {
         guard case let .found(route) = route else { return }
-        if destination?.isPrivate == true { isAtPrivateRoute = true }
+        if destination?.isPrivate == true { showedPrivate = true }
         command = Command(action: .fit(route.line))
     }
 
