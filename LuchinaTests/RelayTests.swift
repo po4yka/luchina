@@ -458,7 +458,7 @@ private extension Household {
         #expect(session.household == trio.ann && row.payload == bytes)
         #expect(session.update { $0.setCarrying(true) })
         let saved = try AES.GCM.open(.init(combined: context.fetch(FetchDescriptor<EncryptedPlan>())[0].payload), using: vault.key)
-        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 9)
+        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 8)
         // The carrier did not connect for 4 days. The next unlock deletes the envelope.
         var old = trio.cid
         let gone = Date.now.addingTimeInterval(-96 * hour)

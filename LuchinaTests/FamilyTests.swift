@@ -64,7 +64,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         try vault.write(plan)
         #expect(try Vault(context: vault.context, key: vault.key).read() == plan)
         let saved = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: vault.key)
-        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 9)
+        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 8)
     }
 
     @Test func `empty contact fields do not create records`() throws {
@@ -92,7 +92,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
     }
 
     @Test(arguments: [
-        #"{"version":10,"plan":{}}"#, #"{"version":9,"plan":{}}"#, #"{"version":8,"plan":{}}"#, #"{"version":7,"plan":{}}"#, #"{"version":6,"plan":{}}"#, #"{"version":0,"plan":{}}"#, #"{"version":5,"plan":{"city":"Test"}}"#, #"{"version":5}"#, "[]", "",
+        #"{"version":9,"plan":{}}"#, #"{"version":8,"plan":{}}"#, #"{"version":7,"plan":{}}"#, #"{"version":6,"plan":{}}"#, #"{"version":0,"plan":{}}"#, #"{"version":5,"plan":{"city":"Test"}}"#, #"{"version":5}"#, "[]", "",
     ]) @MainActor func `unreadable plans stay unchanged`(_ text: String) async throws {
         let vault = try store(Data(text.utf8))
         let row = try #require(vault.context.fetch(FetchDescriptor<EncryptedPlan>()).first)

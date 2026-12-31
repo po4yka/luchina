@@ -19,9 +19,10 @@ struct PaperView: View {
     @State private var selection: PaperSelection
     @State private var preview = false
 
-    init(plan: Household, app: AppLocale) {
+    init(plan: Household, app: AppLocale, communication: Bool = false) {
         self.plan = plan
-        _selection = State(initialValue: PaperSelection(plan, app: app))
+        _selection = State(initialValue: PaperSelection(plan, app: app, communication: communication))
+        _format = State(initialValue: communication ? .wallet : .a4)
     }
 
     /// Without a selected contact or meeting point, the paper has no code.
@@ -54,7 +55,7 @@ struct PaperView: View {
                     ForEach(plan.contacts) { toggle($0.name.isEmpty ? $0.phone : $0.name, $0.id, \.contacts) }
                 }
             }
-            if !plan.points.isEmpty {
+            if selection.messageRules == nil && !plan.points.isEmpty {
                 Section(app.text("Meeting points")) {
                     ForEach(plan.points) { toggle($0.name, $0.id, \.points) }
                     Toggle(app.text("Coordinates in degrees"), isOn: $selection.coordinates)
@@ -75,9 +76,23 @@ struct PaperView: View {
                     }
                 }
             }
+            if let rules = Binding($selection.messageRules) {
+                if !plan.communication.sessions.isEmpty {
+                    Section(app.text("Radio schedule", table: "Communication")) {
+                        ForEach(plan.communication.sessions) { slot in
+                            toggle(slot.details(app), slot.id, \.radioSlots)
+                        }
+                    }
+                }
+                Section {
+                    EntryField(title: app.text("Message rules", table: "Communication"), prompt: app.text("Optional"), text: rules, fieldID: "paper.rules")
+                }
+            }
             Section {
                 Toggle(app.text("If there is no news"), isOn: $selection.rules)
-                Toggle(app.text("Responsibilities", table: "Family"), isOn: $selection.duties)
+                if selection.messageRules == nil {
+                    Toggle(app.text("Responsibilities", table: "Family"), isOn: $selection.duties)
+                }
                 if canPrintCode {
                     Toggle(app.text("QR code with contacts and meeting points", table: "Documents"), isOn: $selection.code)
                         .accessibilityIdentifier("paper.code")
@@ -99,11 +114,12 @@ struct PaperView: View {
                     .accessibilityIdentifier("paper.preview")
             }
         }
-        .navigationTitle(app.text("Print or share PDF", table: "Family"))
+        .navigationTitle(selection.messageRules == nil ? app.text("Print or share PDF", table: "Family") : app.text("Contact card", table: "Communication"))
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $preview) {
-            PaperPreview(data: PaperPlan(plan: plan, selection: selection, format: format, app: app).pdf(), title: app.text("Family plan"))
+            let document = PaperPlan(plan: plan, selection: selection, format: format, app: app)
+            PaperPreview(data: document.pdf(), title: document.documentTitle)
         }
     }
 

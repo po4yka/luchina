@@ -70,18 +70,29 @@ import Testing
         #expect(!plan.valid)
     }
 
-    @Test func `a version 7 plan opens without checklists and a relabeled plan is rejected`() throws {
+    @Test func `only a plan with checklists uses version 10`() throws {
+        func text(_ plan: Household) throws -> String { String(decoding: try JSONEncoder().encode(PlanSnapshot(plan: plan)), as: UTF8.self) }
+        func open(_ text: String) throws -> Household { try JSONDecoder().decode(PlanSnapshot.self, from: Data(text.utf8)).plan }
         var plan = Household()
         plan.city = "Test"
-        let current = String(decoding: try JSONEncoder().encode(PlanSnapshot(plan: plan)), as: UTF8.self)
-        #expect(current.contains(#""version":9"#))
-        let old = current.replacingOccurrences(of: #""version":9"#, with: #""version":8"#)
-        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: Data(old.utf8)).plan == plan)
+        let old = try text(plan)
+        #expect(old.contains(#""version":8"#))
+        #expect(try open(old) == plan)
+        #expect(throws: (any Error).self) { try open(old.replacingOccurrences(of: #""version":8"#, with: #""version":10"#)) }
         plan[checklist: "home-safety"].marks = ["exits": .done]
-        let saved = String(decoding: try JSONEncoder().encode(PlanSnapshot(plan: plan)), as: UTF8.self)
-        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: Data(saved.utf8)).plan == plan)
-        let relabeled = saved.replacingOccurrences(of: #""version":9"#, with: #""version":8"#)
-        #expect(throws: (any Error).self) { try JSONDecoder().decode(PlanSnapshot.self, from: Data(relabeled.utf8)) }
+        for book in [nil, CommunicationBook()] {
+            plan.privateBook = book
+            let saved = try text(plan)
+            #expect(saved.contains(#""version":10"#))
+            #expect(try open(saved) == plan)
+            // An older app does not know the checklists, so it must not get them in an older envelope.
+            for version in [7, 8, 9] {
+                #expect(throws: (any Error).self) { try open(saved.replacingOccurrences(of: #""version":10"#, with: #""version":\#(version)"#)) }
+            }
+        }
+        let backup = try PlanBackup(plan)
+        let restored = try PlanBackup.open(backup.file, code: backup.recoveryCode).plan
+        #expect(restored.checklists == plan.checklists && restored.privateBook == nil)
     }
 
     @Test func `marks stay after a lock and a failed save keeps the old marks`() async throws {

@@ -82,7 +82,7 @@ struct RoomTests {
         var plan = Household()
         let old = try JSONEncoder().encode(PlanSnapshot(plan: plan))
         #expect(!String(decoding: old, as: UTF8.self).contains("rooms"))
-        let previous = String(decoding: old, as: UTF8.self).replacingOccurrences(of: #""version":9"#, with: #""version":7"#)
+        let previous = String(decoding: old, as: UTF8.self).replacingOccurrences(of: #""version":8"#, with: #""version":7"#)
         #expect(try JSONDecoder().decode(PlanSnapshot.self, from: Data(previous.utf8)).plan == plan)
         var room = ScannedRoom.samples[0]
         room.name = "Synthetic room"
@@ -94,7 +94,7 @@ struct RoomTests {
         let backup = try PlanBackup(plan)
         #expect(try PlanBackup.open(backup.file, code: backup.recoveryCode).plan.rooms == [room])
         // An older app does not know the rooms, so it must not get them in an older envelope.
-        let relabeled = try String(decoding: JSONEncoder().encode(PlanSnapshot(plan: plan)), as: UTF8.self).replacingOccurrences(of: #""version":9"#, with: #""version":7"#)
+        let relabeled = try String(decoding: JSONEncoder().encode(PlanSnapshot(plan: plan)), as: UTF8.self).replacingOccurrences(of: #""version":8"#, with: #""version":7"#)
         #expect(throws: (any Error).self) { try JSONDecoder().decode(PlanSnapshot.self, from: Data(relabeled.utf8)) }
     }
 
