@@ -355,6 +355,21 @@ struct GuideSearch: Sendable {
                 texts[text, default: []].append(guide.id)
             }
         }
+        // A reader can paste an English instruction into a translated catalog.
+        // Use only the current library and the same regional variant as the visible guide.
+        if app.guides.language != .english {
+            let documents = Dictionary(uniqueKeysWithValues: library.guides.map { ($0.id, $0) })
+            for guide in guides where guide.language != .english {
+                guard let document = documents[guide.id] else { continue }
+                let source = [document.title, document.terms] + document.steps.map { $0.regional?[app.region]?.text ?? $0.text }
+                for field in source {
+                    let text = document.render(field, .english)
+                    if !text.isEmpty, !texts[text, default: []].contains(document.id) {
+                        texts[text, default: []].append(document.id)
+                    }
+                }
+            }
+        }
         completeTexts = texts
         let shown = Set(guides.map(\.id))
         language = app.language.rawValue

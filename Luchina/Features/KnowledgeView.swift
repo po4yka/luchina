@@ -1123,6 +1123,15 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.waterStocks")
                 }
+                if step == 0, !sensitive {
+                    ForEach(Tool.all.filter { $0.guides.contains(guide.id) && $0.isAvailable() }) { tool in
+                        NavigationLink { tool.screen() } label: {
+                            Label(tool.title(app), systemImage: tool.symbol)
+                                .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                        }
+                        .accessibilityIdentifier("guide.tool.\(tool.id)")
+                    }
+                }
                 if WaterCollectionView.guideSteps[guide.id] == step, session?.urgent != true { WaterCollectionGuideLink() }
                 // The link asks for the identity if the plan is locked. The urgent guides must not open the plan.
                 if guide.id == "home-fire-plan", step == 0, !inUrgentGuides, let session, !session.urgent, !session.hidden {
@@ -1510,7 +1519,7 @@ extension Guide {
     }
 }
 
-private struct RelatedGuides: View {
+struct RelatedGuides: View {
     @Environment(\.appLocale) private var app
     let links: [String]
     var label: String?

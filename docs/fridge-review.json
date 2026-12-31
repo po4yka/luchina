@@ -1,0 +1,29 @@
+{
+  "content": "67b685addf59df9144f40816ae80a3a0e6e46f309dd0967f214a0ecb58adce73",
+  "checked": "2026-12-31",
+  "reviews": [
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-31",
+      "findings": "6 findings on the patch. Resolved: the advice to check each package while the power is off could make the user open the freezer, a start after the end was accepted, ice cream was missing, and two labels for a closed door were not exact. Left: a finished entry must be cleared before a new one starts."
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "findings": "English text: 1 critical, 7 major, 2 minor. Translations: 5 major, 4 minor. Resolved: frozen yoghurt, the label of the limit, the freezer that is less than half full, the thermometer, infant feeds, continuous cooling, and the wording in German, Spanish, Polish and Georgian. Rejected: soft cheese has support in the FoodSafety.gov chart of the food guides, and the limit counts as passed at the exact time. The text for a finished power cut already tells the user to discard food if the warm time is unknown."
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "findings": "Repeated check of the complete text: 3 major. Resolved: the scope of the FSANZ time and the Italian word for infants."
+    }
+  ],
+  "notes": [
+    "After the repeated check, only the text about FSANZ and one Italian word changed.",
+    "FSANZ gives about 24 hours for any closed freezer. The guides use 48 hours for a full freezer. The tool keeps 48 hours and shows the shorter time in Australia.",
+    "The FoodSafety.gov and USDA pages refused an automated read on 2026-12-31. The food guides record their check on 2026-12-26."
+  ]
+}

@@ -51,18 +51,23 @@ func `every guide is in the list and in the search unless its version is withdra
     let worldwide = GuideSearch(AppLocale(language: language, region: AppLocale.worldwide))
     let withdrawn = try GuideWithdrawals.read(GuideLibrary.bundledWithdrawals)
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
-        let guide = try GuideDocument.load(data, id: id)
+        let guide = try GuideDocument.load(data, id: id, bundled: true)
         #expect(guide.medical)
         let isCurrent = !withdrawn.contains(id, guide.version)
         #expect(shown.contains(id) == isCurrent, "\(id)")
-        let item = Guide(guide, app.guides.language, region: app.region)
-        #expect(search.find(item.title).contains { $0.id == id } == isCurrent, "\(id) title")
-        #expect(search.find(item.keywords).contains { $0.id == id } == isCurrent, "\(id) keywords")
-        for (index, step) in item.steps.enumerated() {
-            #expect(search.find(step.text).contains { $0.id == id } == isCurrent, "\(id) step \(index + 1)")
-            if step.isRegional {
-                let original = Guide(guide, app.guides.language).steps[index]
-                #expect(worldwide.find(original.text).contains { $0.id == id } == isCurrent, "\(id) worldwide step \(index + 1)")
+        // The English source and the text on screen must both find the same guide.
+        for queryLanguage in language == .english ? [language] : [language, .english] {
+            let item = Guide(guide, queryLanguage, region: app.region)
+            #expect(item.language == queryLanguage, "\(id)")
+            let name = "\(id) \(queryLanguage.rawValue)"
+            #expect(search.find(item.title).contains { $0.id == id } == isCurrent, "\(name) title")
+            #expect(search.find(item.keywords).contains { $0.id == id } == isCurrent, "\(name) keywords")
+            for (index, step) in item.steps.enumerated() {
+                #expect(search.find(step.text).contains { $0.id == id } == isCurrent, "\(name) step \(index + 1)")
+                if step.isRegional {
+                    let original = Guide(guide, queryLanguage).steps[index]
+                    #expect(worldwide.find(original.text).contains { $0.id == id } == isCurrent, "\(name) worldwide step \(index + 1)")
+                }
             }
         }
     }
@@ -359,7 +364,7 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
     #expect(!(russian + english).contains("{"))
 }
 
-@Test func `water and hygiene timers use the displayed duration in both languages`() throws {
+@Test func `water and hygiene timers use the displayed duration in every language`() throws {
     let expected: [String: [TimeInterval]] = [
         "safer-water": [60, 180, 1800, 900],
         "water-containers": [30],
@@ -380,9 +385,11 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
     #expect(sectionIDs.count == 30)
     #expect(Set(wash.keys) == Set(sectionIDs))
     for id in Array(wash.keys) + ["infant-feeding"] {
-        let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+        let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id, bundled: true)
         for language in AppLanguage.allCases {
-            let timers = Guide(guide, language).steps.compactMap(\.timer)
+            let item = Guide(guide, language)
+            #expect(item.language == language, "\(id)")
+            let timers = item.steps.compactMap(\.timer)
             #expect(timers == (expected[id] ?? []), "\(id), \(language)")
             for step in guide.steps {
                 if let key = step.timer {
@@ -911,7 +918,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
 
 @Suite struct FireGuideTests {
     private func load(_ id: String) throws -> GuideDocument {
-        try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+        try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id, bundled: true)
     }
 
     @Test func everyRouteIsReachableAndHasASafeEnd() throws {
@@ -921,6 +928,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
             #expect(document.format == 2 && document.medical, "\(id)")
             for language in AppLanguage.allCases {
                 let guide = Guide(document, language)
+                #expect(guide.language == language, "\(id)")
                 let scope = try #require(guide.scope)
                 #expect(OpenGuide(guide: guide).spoken.hasSuffix(" " + scope), "\(id)")
                 var visited = Set<Int>()

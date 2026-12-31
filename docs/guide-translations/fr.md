@@ -109,4 +109,4 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 | OpenAI | `gas-cylinder/phrase/11` | The translation omits the gas tank as the suspected source of the smell, losing the cylinder-specific search intent. | Updated the translation. |
 | OpenAI | `generator-safety/phrase/8` | The translation omits petrol as the generator’s fuel, losing a specific search detail. | Updated the translation. |
 | OpenAI | `stove-season-preparation/terms` | The explicit chimney search term is missing. The French terms cover chimney sweeping but omit the chimney itself. | Updated the translation. |
-| OpenAI | `gas-cylinder/phrase/11` | The term for a cylinder excluded a fixed tank. | Used the term for a gas tank. |
+| OpenAI | `gas-cylinder/phrase/11` | The term for a cylinder excluded a fixed tank. | Used the term for a gas tank and made the plan to cook imminent. |
