@@ -71,7 +71,7 @@ final class AccessTests: XCTestCase {
             let urgent = app.buttons["public.urgent"].firstMatch
             XCTAssertTrue(urgent.appears(timeout: 12))
             urgent.tap()
-            open(app.buttons["guide.earthquake"], in: app)
+            app.findUrgentGuide("earthquake", query: locale == "ru-KG" ? "Землетрясение" : "Earthquake")
             let instruction = app.staticTexts["guide.instruction"].firstMatch
             XCTAssertTrue(instruction.appears(timeout: 8))
             XCTAssertTrue(instruction.label.contains(word))
@@ -188,7 +188,7 @@ final class AccessTests: XCTestCase {
         let urgent = app.buttons["public.urgent"].firstMatch
         XCTAssertTrue(urgent.appears(timeout: 12))
         urgent.tap()
-        open(app.buttons["guide.burns"], in: app)
+        app.findUrgentGuide("burns", query: "burns")
         let timer = app.buttons["guide.timer"]
         open(timer, in: app)
         XCTAssertTrue(app.buttons["Stop the timer"].appears(timeout: 4))
@@ -981,6 +981,17 @@ extension XCUIElement {
 }
 
 extension XCUIApplication {
+    /// Use the public search when the test starts at a specific guide. The list grows with each release.
+    func findUrgentGuide(_ id: String, query: String, file: StaticString = #filePath, line: UInt = #line) {
+        let field = searchFields.firstMatch
+        XCTAssertTrue(field.becomesHittable(timeout: 8), file: file, line: line)
+        field.tap()
+        field.typeText(query + "\n")
+        let guide = buttons["guide.\(id)"].firstMatch
+        XCTAssertTrue(guide.becomesHittable(timeout: 8), id, file: file, line: line)
+        guide.tap()
+    }
+
     /// The second step of a guide with any number of steps.
     var secondStep: XCUIElement {
         navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH 'Step 2 of '")).firstMatch

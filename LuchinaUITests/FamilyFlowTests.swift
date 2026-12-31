@@ -160,6 +160,11 @@ final class FamilyFlowTests: XCTestCase {
                 let row = app.cells[action].firstMatch
                 if !row.appears(timeout: 5) || !row.isHittable { share.swipeUp() }
                 row.tap()
+                if action == "Save to Files" {
+                    // Files starts in a separate process. Wait for its browser before checking Save.
+                    let browser = app.otherElements["Browse View (Picker)"].firstMatch
+                    XCTAssertTrue(browser.appears(timeout: 30), app.debugDescription)
+                }
             }
             XCTAssertTrue(panel.appears(timeout: 15), app.debugDescription)
             capture("before-lock-\(id)-\(action ?? "alone")")
