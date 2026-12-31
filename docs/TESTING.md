@@ -29,7 +29,7 @@ The job summary counts the six app guide models and the studies separately. Both
 
 ### Local checks
 
-[Recovery, documents and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
+[Recovery, documents, belongings and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
 
 For Rust changes, run the core tests without a simulator.
 
@@ -76,6 +76,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Connectivity](../LuchinaTests/ConnectivityTests.swift), [energy](../LuchinaTests/EnergyTests.swift) and [UI tests](../LuchinaUITests/ConnectivityFlowTests.swift) | The [network check and energy](CONNECTIVITY.md) with a local server and a locked plan |
 | [Map tests](../LuchinaTests/MapTests.swift) and [map UI tests](../LuchinaUITests/MapFlowTests.swift) | The [map](MAPS.md) without network requests, damaged files, the search in several scripts, the letters, and a hospital, a water point and a meeting point with a locked plan. |
 | [Experience tests](../LuchinaTests/ExperienceTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The [modes, tour, readiness check and simple view](EXPERIENCE.md), and the public lines with a locked plan |
+| [Earthquake check tests](../LuchinaTests/QuakeTests.swift) | The geometry and rules with synthetic rooms, the list without a scan, marks after a new scan, own items and plans from earlier versions |
 | [Satellite tests](../LuchinaTests/SatelliteTests.swift) | The lists of countries, damaged data, the models, the steps for the selected countries and the readiness line |
 | [Phrasebook tests](../LuchinaTests/PhrasebookTests.swift) | Files and review records of 22 languages, suggested language, direction, fonts and voices |
 | [Notice tests](../LuchinaTests/NoticeTests.swift) and [notice UI tests](../LuchinaUITests/NoticeFlowTests.swift) | Values in eight languages, unclear numbers, recognition of a drawn notice, Georgian text, a refused camera and a locked plan, see [Notices and signs](NOTICES.md#checks) |
@@ -222,6 +223,7 @@ Other core tests check invalid coordinates and dates, the poles, ±180° and cal
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.
+- On an iPhone with LiDAR, do the [room scan checks](HOME_PLAN.md#verification).
 - Use controlled network responses to check timeouts, redirects, cancellation, repeated checks and unknown results. Measure battery use on hardware.
 
 Record the build, device, OS, language, region, observations and untested cases. Keep private data out of reports and captures.

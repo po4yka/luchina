@@ -7,8 +7,8 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 | Data | Storage and lifetime |
 | --- | --- |
 | Languages, formats, home and current country, travel favorites and home zone | App preferences under `appLocale`. Available before authentication. These choices can reveal travel preferences. The private directory's backup exclusion does not cover these preferences. |
-| Household | One versioned JSON snapshot including members, contacts, reports, messages, device IDs, trusted iPhones, the private keys of the exchange and balances, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
-| Documents, family copies and the medical card | See [Recovery, documents and the medical card](RECOVERY.md). |
+| Household | One versioned JSON snapshot including members, contacts, reports, messages, the [home plan](HOME_PLAN.md#storage-and-privacy), device IDs, trusted iPhones, the private keys of the exchange and balances, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
+| Documents, photos of belongings, family copies and the medical card | See [Recovery, documents, belongings and the medical card](RECOVERY.md). |
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
 | Shelter timer | The time since the explosion, clock readings and the reminder choice are in the app preferences under `shelterTimer`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Stop the timer. |
 | Contact alarms | iOS keeps up to 20 alarm times and a generic text outside the plan. A person who sees an alarm learns the contact time, but no name, method or group. The switch is in the app preferences under `contactAlarms`. The alarms are off until the user turns them on. |
@@ -29,7 +29,7 @@ See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgradin
 
 ### Simulator test isolation
 
-Only a Debug simulator build accepts `-isolatedInventoryTests`. That mode uses an empty in-memory SwiftData container and a temporary key for the life of the test app process. Lock drops the session. Unlock reads a new context in the same test container. This mode cannot open the private database or read the device key. It does not schedule reminders. Device builds and Release builds exclude the test store. These tests do not verify device authentication. With `-trustedPeer`, the test store starts with a synthetic trusted iPhone. With `-simulateCodes <file>`, a Debug simulator build writes the text of its QR codes to that file and can read it as the camera of a second simulator. Use only synthetic data with it.
+Only a Debug simulator build accepts `-isolatedInventoryTests`. That mode uses an empty in-memory SwiftData container and a temporary key for the life of the test app process. Lock drops the session. Unlock reads a new context in the same test container. This mode cannot open the private database or read the device key. It does not schedule reminders. Device builds and Release builds exclude the test store. These tests do not verify device authentication. With `-trustedPeer`, the test store starts with a synthetic trusted iPhone. With `-sampleRooms`, it starts with two synthetic rooms. With `-simulateCodes <file>`, a Debug simulator build writes the text of its QR codes to that file and can read it as the camera of a second simulator. Use only synthetic data with it.
 
 ## Medicine labels
 
@@ -95,7 +95,7 @@ This mode does not hide the app and does not remove all traces. It gives no prot
 
 ## User-controlled backups and reminders
 
-Only the unlocked private plan can create or restore a file. The file includes personal history, contact details, coordinates, inventory, purchases, cabinet records and saved label photos. A new random key protects each export. Record the key separately before saving the file. A clipboard, a screenshot or a shared password manager can expose it. Anyone who obtains the file and key can read that snapshot. Losing the key prevents recovery. File providers may sync the encrypted file outside this phone. Use local storage for an offline exercise.
+Only the unlocked private plan can create or restore a file. The file includes personal history, contact details, coordinates, the home plan, inventory, purchases, cabinet records and saved label photos. A new random key protects each export. Record the key separately before saving the file. A clipboard, a screenshot or a shared password manager can expose it. Anyone who obtains the file and key can read that snapshot. Losing the key prevents recovery. File providers may sync the encrypted file outside this phone. Use local storage for an offline exercise.
 
 Review the summary before replacement. The file can contain older data. The app does not prove recency or who created a file. A confirmed restore replaces all current private records, including newer entries. Keep a separate copy first. Recovery cannot overwrite a store that failed to open. Test on a fresh destination. See [the format and limits](ARCHITECTURE.md#reminders-and-recovery).
 
@@ -113,6 +113,7 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 - A status, a message or the plan goes to one trusted iPhone after the user sends it. The recipient keeps a copy. See [Family exchange](#family-exchange).
 - The system message composer receives a plain text status, an optional place, optional coordinates and a timestamp. The user selects the recipient and confirms sending. The message can remain in Messages and on the recipient's devices. The plan's encryption does not cover those copies.
 - The user can print or share a PDF of the family plan. The user selects the contacts, points, times and numbers and sees the final document first. The file and the paper are not encrypted. Anyone who gets them can read them. The share sheet writes a copy to the temporary folder of the app. The app deletes the files in this folder when the plan locks and when the app starts. A printer, a print service or the target app can keep a copy. The PDF contains no supplies, medicines, reports or city.
+- The user can print or share a separate PDF of the [home plan](HOME_PLAN.md#storage-and-privacy). It shows the rooms and, if the user selects them, the ways out, shutoffs, notes and the name of the meeting point. The same limits apply to the file and the paper.
 - Reading a guide aloud can reveal it to people nearby. The app asks first if the guide is discreet. The app does not read the private plan through this action.
 
 The design assumes an uncompromised operating system. It cannot protect a plan from someone who can authenticate as the device owner. The prototype has no independent security audit. Check Keychain behavior and lifecycle transitions on a physical device before release. Follow [Verification](TESTING.md) and use only synthetic records.

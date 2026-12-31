@@ -66,6 +66,8 @@ struct RecoveryHelper: Identifiable, Codable, Equatable {
     let documents: Bool
     /// A later code does not open this copy.
     let code: Date
+    /// The copy has the record of belongings. No value for a copy from an earlier version.
+    var belongings: Bool?
 }
 
 /// Recovery with family iPhones. A backup or a copy does not contain it.
@@ -85,7 +87,7 @@ struct FamilyRecovery: Codable, Equatable {
 extension Household {
     var recoveryValid: Bool {
         // A row belongs to one record only.
-        recovery?.valid != false && files.count == (documents ?? []).count + (recovery?.kept ?? []).count
+        recovery?.valid != false && files.count == sealedRecords.count + (recovery?.kept ?? []).count
     }
 
     mutating func changeRecovery(_ edit: (inout FamilyRecovery) throws -> Void) rethrows {
@@ -124,7 +126,7 @@ extension Household {
             // The helper still has the copy that it gave back.
             recovery.helpers = source.flatMap { copy in
                 exchange?.peer(copy.device).map {
-                    [RecoveryHelper(id: $0.id, person: $0.person, created: copy.created, documents: documents != nil, code: code.created)]
+                    [RecoveryHelper(id: $0.id, person: $0.person, created: copy.created, documents: documents != nil, code: code.created, belongings: belongings != nil)]
                 }
             } ?? []
         }
