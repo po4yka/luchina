@@ -16,27 +16,33 @@ No medical, legal or rescue specialist and no native speaker read these texts fo
 
 ## Scope
 
-- The translation has all 425 IDs, with `app.regions` and `app.shelter`.
-- The first check by the second vendor covered all 425 IDs. This includes all 207 guides
+- The translation has all 457 IDs, with `app.regions` and `app.shelter`. The first part had 425 IDs.
+  Then 32 guides about communication were added. None of them has the urgency `immediate`.
+- The first check by the second vendor covered the first 425 IDs. This includes all 207 guides
   with the urgency `immediate`, `app.regions` and `app.shelter`.
 - A second pass by the translation model compared the texts with the English.
   It did not cover the last group: `wildfire-trapped`, `witness-attack`, `wood-stove`,
   `wound-infection`, `app.regions` and `app.shelter`. The second vendor checked that group.
+- The 32 communication guides also had no full second pass by the translation model. It compared only the number
+  of sentences and negations with the English. The second vendor checked all 32 guides.
 - The second vendor checked the search phrases of all guides separately.
 
 ## Results
 
 | Check | Texts | Findings | Resolution |
 | --- | --- | --- | --- |
-| First | All 425 IDs | 325 (6 critical, 247 major, 72 minor) | 282 accepted, 43 rejected |
+| First | The first 425 IDs | 325 (6 critical, 247 major, 72 minor) | 282 accepted, 43 rejected |
 | Second | 396 changed texts in 214 guides | 54 | All accepted |
 | Third | 63 changed texts in 40 guides | 6 | All accepted |
 | Fourth | 41 changed texts in 30 guides | 4 | All accepted |
-| Search phrases | All guides | 146 | 142 accepted, 4 rejected |
+| Search phrases | The first 425 IDs | 146 | 142 accepted, 4 rejected |
+| Communication guides | 32 guides | 13 | All accepted |
+| Search phrases of the communication guides | 12 guides with phrases | 2 | All accepted |
+| Last | 49 texts in 37 guides, changed or checked again | 2 | All accepted |
 
 Of the 43 rejected findings, 19 were resolved later by a change of the text. 24 stay rejected.
-The changes after the fourth check are in `marine-injury`, `marine-sting`, `person-in-water`,
-`stairwell-smoke` and `dehydration`. The second vendor did not check these last changes.
+The last check included the changes after the fourth check and the corrections in the communication guides.
+The second vendor did not check the changes after the last check. They are in `stairwell-smoke` and `dam-danger`.
 "Accepted with other wording" means
 that the defect was corrected, but not with the exact text that the model proposed.
 
@@ -48,8 +54,8 @@ that the defect was corrected, but not with the exact text that the model propos
 - "Lifeguard" as a person to call is "Rettungsschwimmer". "Wasserrettung" stays for the service
   at a beach and for rescue training.
 - `stairwell-smoke`, `/steps/0` and `/steps/3`: two checks disagreed about the place for "crawl low under smoke inside".
-  One proposed "im Gebäude" and the other "in der Wohnung". The text now has "drinnen",
-  which does not limit the place.
+  One proposed "im Gebäude" and the other "in der Wohnung". The text now has "in der Wohnung",
+  because the English text of `/steps/3` and the Russian text of both steps name the flat.
 
 ## Open points
 
@@ -73,6 +79,13 @@ Most of these points come from the English text. The source is unchanged.
 - The value `{size}` in `campfire` is 0.5. German needs a decimal comma, so the app must format the number.
 - Some German names of iPhone functions, such as "Wo ist?" and "Modus „Verloren“", were not compared
   with a German iPhone.
+
+- These German names of buttons and functions are also not confirmed on a device: "Geladen behalten",
+  "Nur Offline-Karten verwenden", "eSIM-Schnellübertragung" and "Notruf SOS" on the iPhone,
+  and "Über Bluetooth verbinden" in Briar. Only web search results, which are not official Apple pages in German,
+  support "Geladen behalten" and "Nur Offline-Karten verwenden".
+- "After each session" in `communication-power` can mean a charging session or a use session.
+  The German text has "danach jedes Mal", which permits the two meanings.
 
 ## Findings of the first check
 
@@ -723,3 +736,26 @@ These defects were found in the comparison with the English text. All are correc
 - water-restored /phrases/8: The translation loses the reference to the ice maker and asks about making ice cubes in general. Accepted.
 - witness-attack /phrases/4: “überfall” suggests a raid or robbery rather than a physical assault in general. Accepted.
 - wood-stove /phrases/1: “ofenklappe” can mean the stove door rather than the damper that controls airflow. Accepted.
+
+## Findings for the communication guides
+
+- alert-updates /steps/1/text (major): The German asks whether start and end times are specified instead of checking the actual times, and implies that both must be present. Accepted with other wording.
+- backup-communication /steps/6/text (major): “Hausnotruf” narrows “personal alarm” to a home emergency call system, excluding other personal alarm devices. Accepted.
+- communication-drill /steps/4/text (major): The German omits the instruction to repeat messages back to the sender for verification. Accepted with other wording.
+- communication-kit /steps/2/text (major): “Akku” restricts the prohibition on using damaged batteries to rechargeable batteries, although the step covers both types. Accepted.
+- communication-power /steps/3/text (major): The German specifies checking the remaining charge after each use instead of after each charging session. Accepted with other wording.
+- communication-power /steps/4/text (major): “Akku” excludes damaged non-rechargeable batteries from the prohibition on use. Accepted.
+- conflicting-reports /steps/2/text (major): “Eigene Beobachtungen” restricts direct observations to the reader’s own observations, excluding those of other eyewitnesses. Accepted.
+- disaster-scams /steps/0/text (major): “Ausgezahlt” restricts the warning to monetary aid and excludes the release of aid in kind. Accepted with other wording.
+- local-network /steps/0/text (major): The relative clause is ambiguous and can reverse the dependency, suggesting that phones and routers need medical devices or alarms. Accepted with other wording.
+- radio-mesh /steps/1/regional/GE/text (major): “Nach dem nächsten Schritt” tells the reader to set the region after the next step instead of following that step to set it. Accepted with other wording.
+- satellite-communication /scope (minor): “SMS” narrows text messages to a specific service, excluding other satellite messaging methods covered by the guide. Accepted.
+- verify-contact /steps/3/text (major): “Keine Antwort beweist nichts” has an ambiguous double negation that can reverse the intended meaning that receiving no reply proves nothing. Accepted.
+- walkie-talkies /steps/4/text (minor): The sentence incorrectly coordinates two indirect questions with a noun phrase, leaving the instruction to give a short message grammatically unclear. Accepted.
+- backup-communication /phrases/3: “zweiter weg zur familie” suggests a physical route to the family rather than another way to contact them. Accepted.
+- walkie-talkies /phrases/1: “funkgeräte” omits the handheld requirement and includes other types of radios. Accepted.
+
+## Findings of the last check
+
+- stairwell-smoke /steps/3/text (major): “Drinnen” loses the restriction to crawling inside the flat and could be understood to include smoke-filled communal areas. Accepted with other wording.
+- dam-danger /steps/0/speech (minor): “Losfährst” narrows the instruction to people travelling by vehicle or boat, excluding those setting out on foot. Accepted.
