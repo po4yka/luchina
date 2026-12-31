@@ -31,7 +31,7 @@ struct SystemFunctionTests {
     @Test func `an intent only asks for the screen`() async throws {
         defer { FunctionRequests.shared.next = nil }
         _ = try await OpenFunctionIntent(.compass).perform()
-        #expect(FunctionRequests.shared.next == .compass)
+        #expect(FunctionRequests.shared.next == .function(.compass))
     }
 
     @Test func `the widget extension has the version and the identifier of the app`() throws {

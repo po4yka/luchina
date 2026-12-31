@@ -86,6 +86,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Family UI tests](../LuchinaUITests/FamilyFlowTests.swift) | Members, a report with its origin, contact times, plan confirmation, PDF preview, lock, the CPR rhythm over a private screen, and large text in three languages |
 | [Shelter tests](../LuchinaTests/ShelterTests.swift) | Elapsed time after a relaunch, restart, clock change and time zone change, a future explosion time, period limits, generic reminders, a source for each step and a current review record |
 | [Fridge tests](../LuchinaTests/FridgeTests.swift) | Time limits, doubtful answers, relaunch, restart, clock change, time zone change, the end of the power cut and agreement with the food guides |
+| [System guide tests](../LuchinaTests/SystemGuideTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The guides that the search of the iPhone and Siri can open, no discreet guide and no instruction in the index, withdrawal, the second language and the screen that opens |
 | [Timer tests](../LuchinaTests/LiveTimerTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The limits of the timers on the lock screen, doubtful times, the size of the data in each language, relaunch, a changed answer and the screen that opens |
 | [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools, light controls and shelter timer, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 

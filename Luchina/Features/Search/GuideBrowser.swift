@@ -49,6 +49,12 @@ struct GuideBrowser: View {
             case let .collection(group):
                 if session?.urgent != false { EmergencyCall() }
                 guides(group == .health ? catalog : index[group], index: index, label: group.label(app))
+                if group == .violence || group == .safety {
+                    Section {} footer: {
+                        Text(app.text("The search of the iPhone and Siri do not show the guides about violence, threats and suicide.", table: "GuideBrowser"))
+                            .accessibilityIdentifier("browse.systemSearch")
+                    }
+                }
             }
         }
         .discreetExit(page == .collection(.violence) || page == .collection(.safety), identifier: "browse.quickClose")

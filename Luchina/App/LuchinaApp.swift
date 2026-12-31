@@ -99,7 +99,11 @@ struct RootView: View {
                 PublicSettings.store.set(true, forKey: PublicSettings.tourPending)
                 identifier = $0.identifier
             }
-            .modifier(SystemRequests())
+            .modifier(SystemRequests(prepare: { _ in
+                // The urgent guides of the setup can be open.
+                NotificationCenter.default.post(name: .quickClose, object: nil)
+                return nil
+            }))
             // The setup can show a discreet guide.
             .modifier(SceneCover())
             .environment(\.appLocale, .suggested)
@@ -108,6 +112,11 @@ struct RootView: View {
             Color(uiColor: .systemGroupedBackground)
         }
     }
+}
+
+private struct SystemGuideSettings: Equatable {
+    let app: AppLocale
+    let revision: Int
 }
 
 private struct MainTabs: View {
@@ -129,7 +138,7 @@ private struct MainTabs: View {
     @State private var map = MapModel()
     @State private var interrupted: OpenGuide?
     @State private var resumed: OpenGuide?
-    /// The returned guide that a request for Urgent replaced. It opens again after Urgent closes.
+    /// The returned guide that a request for Urgent or for another guide replaced. It opens again after that screen closes.
     @State private var replaced: OpenGuide?
 
     init(save: @escaping (AppLocale) -> Void) {
@@ -190,6 +199,12 @@ private struct MainTabs: View {
             let state = await ContactAlarms.refresh(plan, app: app, enabled: alarms, store: ContactAlarms.system)
             if !Task.isCancelled { session.contactAlarms = state }
         }
+        .task(id: SystemGuideSettings(app: app, revision: PackageStore.shared.guideRevision)) {
+            #if DEBUG && targetEnvironment(simulator)
+            if Vault.usesTestStore { return }
+            #endif
+            await SystemGuides.shared.update(app)
+        }
         .sheet(isPresented: $showSettings) {
             SettingsView(draft: app, firstRun: false, save: save)
         }
@@ -214,7 +229,7 @@ private struct MainTabs: View {
                     }
             }
         }
-        .modifier(SystemRequests(prepare: closeForRequest, urgentClosed: { if let place = replaced { (replaced, resumed) = (nil, place) } }, openPlace: open))
+        .modifier(SystemRequests(prepare: closeForRequest, guidesClosed: { if let place = replaced { (replaced, resumed) = (nil, place) } }, openPlace: open))
         .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
             // No other guide opens instead of the closed one.
             (showSettings, tour, interrupted, resumed, replaced) = (false, false, nil, nil, nil)
@@ -244,8 +259,8 @@ private struct MainTabs: View {
                 PackageStore.shared.refresh()
                 MedicalCardStore.shared.load()
                 ChecklistStore.shared.load()
-                // Let closeForRequest keep this step until Urgent closes. Two sheets cannot open together.
-                if let place = interrupted, FunctionRequests.shared.next != .urgent {
+                // Let closeForRequest keep this step until the requested guide closes. Two sheets cannot open together.
+                if let place = interrupted, !replacesGuide(FunctionRequests.shared.next) {
                     interrupted = nil
                     // The guide was open before. A sheet that moves in loses the first touch.
                     var transaction = Transaction()
@@ -271,10 +286,22 @@ private struct MainTabs: View {
     }
 
     /// The function must be visible, so the app closes the other screens, as it does in the background.
-    private func closeForRequest(_ target: PublicFunction) {
-        replaced = target == .urgent ? interrupted ?? (resumed == nil ? nil : session.guide ?? resumed) : nil
+    private func closeForRequest(_ target: SystemRequest) -> OpenGuide? {
+        let place = replacesGuide(target) ? interrupted ?? (resumed == nil ? nil : session.guide ?? resumed) ?? replaced : nil
+        // The user can come back from a call through the search of the iPhone. Keep the step of the same guide.
+        let isSame = place.map { target == .guide($0.guide.id) } ?? false
+        replaced = isSame ? nil : place
         (showSettings, tour, interrupted, resumed) = (false, false, nil, nil)
         lock()
+        return isSame ? place : nil
+    }
+
+    private func replacesGuide(_ target: SystemRequest?) -> Bool {
+        switch target {
+        case .guide: true
+        case let .function(item): item == .urgent
+        case nil: false
+        }
     }
 
     private func open(_ kind: PlaceKind) {

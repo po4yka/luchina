@@ -119,6 +119,20 @@ The system uses the language of the iPhone for these names. The language that th
 
 The values `urgent`, `light`, `compass`, `water`, `hospital`, `phrases`, `fridge` and `departure`, the name `OpenFunctionIntent` and the kinds `function` and `function.control` are in the saved shortcuts and widgets of the user. Do not change them.
 
+### Guides in the search of the iPhone and in Siri
+
+The search of the iPhone, Siri and the Shortcuts app can open a guide. The action is "Open a guide". The app gives the system the titles and the search words of the guides, not the instructions. An instruction without its conditions can cause harm, and a withdrawal must remove it at once. The index stays on the iPhone. It does not show which guides the user opened.
+
+The [discreet guides](GUIDES.md#discreet-guides) are not in the index, in the suggestions or in the search of the action. The search history of the iPhone could show them to another person. If a discreet guide is the best result for a text in the action, the action finds nothing. The collections about violence and personal safety tell the user about this limit.
+
+The titles use the guide language. If the iPhone uses another supported language, a guide also has its title and words in that language, because Siri listens in the language of the iPhone. Siri learns the 50 most urgent titles for its phrases. The search of the iPhone and the action find the other guides.
+
+The app replaces the whole index when the titles, the words or the language change, for example after a guide update or a withdrawal. The app must start for this. A request for a guide that is withdrawn opens no guide.
+
+A request for a guide obeys the rules for the urgent guides: it shows no question if it starts the app or brings it back and no rhythm runs. If a guide returned after a call, the requested guide replaces it, and the first guide opens again at its step after the user closes the requested guide. If the request is for the same guide, the guide keeps its step. If the guide is already on the screen, a request for it changes nothing.
+
+The names `OpenGuideIntent` and `GuideEntity` and the IDs of the guides are in the saved shortcuts of the user. Do not change them.
+
 ### Timers, notifications and Live Activities
 
 The app keeps its two local notification groups: the supply review and the shelter timer. Their text contains no names and no quantities. Optional [contact alarms](ARCHITECTURE.md) use AlarmKit and not notifications, because an alarm also sounds in silent mode and with a Focus.
