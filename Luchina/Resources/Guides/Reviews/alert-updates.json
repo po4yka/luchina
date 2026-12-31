@@ -1,0 +1,64 @@
+{
+  "content": "487d214fa82ca60e",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "6732244092a44779",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "6732244092a44779",
+      "findings": [
+        {
+          "text": "Step 4 (EN): \"Ask the recipient to repeat the new action\" can be read as performing the action again instead of saying it back. RU \"повторить новое указание\" is clearer. Suggest \"Ask the recipient to repeat the new instruction back to you\".",
+          "resolution": "Ask the recipient to repeat the instruction back."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "797fe281a0f50faf",
+      "findings": [
+        {
+          "text": "Step 3: Russian says a cancellation does not cancel other warnings, whereas English limits this statement to unrelated warnings. This could cause readers to disregard a cancellation covering multiple related warnings.",
+          "resolution": "The Russian wording distinguishes unrelated warnings."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "797fe281a0f50faf",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "487d214fa82ca60e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "487d214fa82ca60e",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

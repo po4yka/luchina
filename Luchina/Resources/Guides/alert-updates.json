@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "id": "alert-updates",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bell.badge",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "clear": {
+      "title": "Australian Warning System",
+      "publisher": "Department of Fire and Emergency Services, Western Australia",
+      "url": "https://dfes.wa.gov.au/hazard-information/warning-systems/australian-warning-system",
+      "region": "AU",
+      "published": "2025-04-17",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cap": {
+      "title": "Common Alerting Protocol Version 1.2",
+      "publisher": "OASIS",
+      "url": "https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html",
+      "region": "001",
+      "published": "2010-07-01",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "msg": {
+      "title": "General Message (ICS 213)",
+      "publisher": "FEMA",
+      "url": "https://training.fema.gov/emiweb/is/icsresource/assets/ics%20forms/ics%20form%20213%2C%20general%20message%20%28v3%29.pdf",
+      "region": "US",
+      "published": "2019-06-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Check for a change or cancellation",
+    "ru": "Как узнать об изменении или отмене предупреждения"
+  },
+  "scope": {
+    "en": "For an alert that you have already received.",
+    "ru": "Если вы уже получили предупреждение."
+  },
+  "terms": {
+    "en": "warning cancelled update all clear evacuation lifted expiry",
+    "ru": "отбой тревоги отмена предупреждения обновление запрет снят"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep following the current instructions for your area. A quieter street, an expired message or a lower warning level does not prove that it is safe to return. Do not delay a new urgent action to compare notices.",
+        "ru": "Продолжайте выполнять действующие указания для вашего района. Затишье на улице, истечение срока сообщения или снижение уровня угрозы не доказывают, что можно вернуться. Не откладывайте новое срочное действие ради сравнения сообщений."
+      },
+      "support": [
+        {
+          "source": "clear",
+          "passage": "Warning levels, action statements and reduced threats"
+        },
+        {
+          "source": "cap",
+          "passage": "Alert, info and area segments, updates and cancellations"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Find the latest notice from the responsible authority. Match the incident and area. Check the issue time, any start and end times, and which earlier notice it changes or cancels.",
+        "ru": "Найдите последнее сообщение ответственной службы. Сверьте происшествие и район. Проверьте время выпуска, начало и конец действия, если они указаны, и какое прежнее сообщение уточнили или отменили."
+      },
+      "support": [
+        {
+          "source": "cap",
+          "passage": "Alert, info and area segments, updates and cancellations"
+        },
+        {
+          "source": "utah",
+          "passage": "Emergency information sources"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Read what you must do now. An update can change the route or leave restrictions in place. A cancellation for one area or hazard does not cancel unrelated warnings. If unsure, listen for clarification on local radio.",
+        "ru": "Прочитайте, что делать теперь. В уточнении могут изменить маршрут или сохранить ограничения. Отмена для одного района или вида угрозы не отменяет не связанные с ней предупреждения. При сомнении слушайте разъяснения по местному радио."
+      },
+      "support": [
+        {
+          "source": "clear",
+          "passage": "Warning levels, action statements and reduced threats"
+        },
+        {
+          "source": "cap",
+          "passage": "Alert, info and area segments, updates and cancellations"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        }
+      ],
+      "links": [
+        "conflicting-reports",
+        "radio-news"
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, tell the people who got your earlier message what changed. Give the source, time and area again. Mark the old note as replaced. Ask the recipient to repeat the new instruction back to you.",
+        "ru": "Когда будет безопасно, сообщите тем, кому передали старую весть, что изменилось. Снова назовите источник, время и район. Пометьте старую запись как заменённую. Попросите адресата повторить новое указание."
+      },
+      "support": [
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        },
+        {
+          "source": "msg",
+          "passage": "Fields for sender, recipient, date, time, message and reply"
+        },
+        {
+          "source": "cap",
+          "passage": "Alert, info and area segments, updates and cancellations"
+        }
+      ],
+      "links": [
+        "communication-log",
+        "neighbourhood-communication"
+      ]
+    }
+  ]
+}

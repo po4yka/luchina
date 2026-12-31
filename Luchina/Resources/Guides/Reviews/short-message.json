@@ -1,0 +1,205 @@
+{
+  "content": "ceefb2bbf23973e0",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "431e976fd2bbca74",
+      "findings": [
+        {
+          "text": "Step 2: Both versions omit the CPJ warning that SMS and phone calls can expose sensitive information. Users may assume a direct text is private.",
+          "resolution": "Name SMS, calls and open radio channels in the warning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "431e976fd2bbca74",
+      "findings": [
+        {
+          "text": "Scope: EN and RU differ. EN says 'text', while RU says 'по телефону' (by phone), which also covers voice calls. EN 'messenger' can be read as a messaging app, while RU 'через посредника' clearly means a person.",
+          "resolution": "Specify a text or a trusted person in both languages."
+        },
+        {
+          "text": "Step 2 (EN and RU): the privacy warning covers only 'open channels', which many readers will take to mean radio or public posts. The cited CPJ source says SMS and phone calls are also insecure and should be avoided for sensitive information. Step 1 recommends a text, so the warning should name SMS and calls.",
+          "resolution": "Name SMS, calls and open radio channels in the warning."
+        },
+        {
+          "text": "UI (ru, uk; not specific to this card): 'Следите за ударами на экране' and 'Стежте за ударами на екрані' can be read as 'watch the beats'. EN 'Follow the visible beat' means keep time with it. Minor, but the wording should tell the user to act in time with the beat.",
+          "resolution": "The log and short message use no rhythm control. The beat instruction is not shown here."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "bbc3aefd4cd28cd0",
+      "findings": [
+        {
+          "text": "Step 1 (scope): Russian omits the requirement to use a trusted intermediary, allowing a family update to be entrusted to an unknown person.",
+          "resolution": "The Russian scope specifies a trusted intermediary."
+        },
+        {
+          "text": "Steps 2–3: Russian promises renewed contact, while English promises only an attempt. During an outage, this can create false expectations.",
+          "resolution": "The Russian example promises an attempt only."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "bbc3aefd4cd28cd0",
+      "findings": [
+        {
+          "text": "Step 2: The list of what to say (EN and RU) leaves out where the sender is. The cited Utah passage tells separated family members to text the contact that they are safe and to share their location. The step 3 example has the same gap: it asks for drinking water but gives no place, so the recipient cannot act on it. Add the location, if it is safe to share.",
+          "resolution": "The example gives an agreed place. Share a location only when necessary and safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "72b2b51a1671bb3c",
+      "findings": [
+        {
+          "text": "Step 2: For radio updates, both languages omit listening before transmitting and pausing for emergency traffic. A routine family message could interfere with an emergency transmission.",
+          "resolution": "Listen before transmitting and give priority to emergency messages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "72b2b51a1671bb3c",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): Missing fallback if the emergency call fails. The card tells a person in immediate danger to call the emergency number but gives no next action if the call does not connect, which is likely in the outages this card is used in. The cited ukphone passage says to try both a mobile and a landline and then, if it is safe, to go to emergency responders or the nearest police, fire or ambulance station or hospital. The message-relay (step 1) and neighbourhood-communication (step 4) cards include this. The linked offline-communication guide may cover it, but it was not supplied for checking.",
+          "resolution": "Try both types of phone. Name possible destinations only for a safe route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f11a0091e046a7c5",
+      "findings": [
+        {
+          "text": "Step 2: Russian narrows emergency radio traffic to people calling for help, potentially excluding urgent responder communications. Give priority to all emergency traffic.",
+          "resolution": "The Russian text gives priority to all emergency traffic."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f11a0091e046a7c5",
+      "findings": [
+        {
+          "text": "Step 2 (RU, minor): \"уступите тем, кто зовёт на помощь\" (yield to those calling for help) is narrower than EN \"give priority to emergency traffic\". It leaves out emergency messages that are not calls for help, such as responders passing urgent information. Suggest \"уступите канал экстренным сообщениям\".",
+          "resolution": "The Russian text now covers all emergency traffic."
+        },
+        {
+          "text": "Step 2 (RU, minor): the step opens with radio instructions, but \"Напишите, как вы, что нужно...\" tells the reader to write, while EN uses the neutral \"Say\". Use \"Сообщите\" so the instruction also fits radio and spoken messages.",
+          "resolution": "Use the Russian verb for communicating information, including speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c1861ba2e9fcee93",
+      "findings": [
+        {
+          "text": "Step 2: Russian says to identify yourself instead of the original sender. A person relaying a message could misattribute it.",
+          "resolution": "Identify the original sender in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c1861ba2e9fcee93",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d776c608daf72f9c",
+      "findings": [
+        {
+          "text": "Step 2: Both languages omit the radio guide's instruction to transmit numbers digit by digit, which matters when communicating dates and times.",
+          "resolution": "Say each digit separately on the radio."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d776c608daf72f9c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1531cca9d29ff857",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Try the other phone only if the first emergency call fails. The current wording could prompt an unnecessary second emergency call.",
+          "resolution": "Try the other phone only if the first call fails."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1531cca9d29ff857",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ceefb2bbf23973e0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ceefb2bbf23973e0",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
