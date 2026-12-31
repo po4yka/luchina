@@ -1,5 +1,5 @@
 {
-  "content": "8f96954c2e469a77",
+  "content": "e751393702387e15",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -885,6 +885,62 @@
       "date": "2026-12-30",
       "content": "8f96954c2e469a77",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "9482b04c9f35b70b",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 2 | contradiction | medium | For an infant who is unresponsive, breathing normally and has no suspected injury, “turn them onto their side” / “поверните на бок” conflicts with the card opened by the normal-breathing button. recovery-position step 4 says “Hold an infant under 1 year in your arms with the head a little lower than the body” / “Младенца до 1 года держите на руках так, чтобы голова была чуть ниже туловища” and explicitly limits the side-turning steps to people aged 1 year or older. The same conflict recurs in smoke-inhalation steps 3 and 4. The supplied aid recovery-position passage does not specify a separate infant technique.",
+          "resolution": "No change. This is an earlier general sentence and not a part of this change. The button opens the adult CPR card, which now has the exception for drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "9482b04c9f35b70b",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "e751393702387e15",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "e751393702387e15",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
     }
   ],
   "decision": null

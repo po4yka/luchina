@@ -2,6 +2,7 @@ mod answers;
 mod codes;
 mod energy;
 mod exchange;
+mod guides;
 mod link;
 mod measure;
 mod morse;

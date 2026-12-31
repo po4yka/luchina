@@ -116,14 +116,14 @@ class GuideTests(unittest.TestCase):
             self.reject("true or false in discreet", lambda guide: guide.update(discreet=value))
 
     def test_a_card_can_only_name_a_visible_card(self):
-        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child", "recovery-position", "severe-bleeding",
-                                                                                 "embedded-object", "open-chest", "amputation")}
-        verifier["check_references"](guides)
-        with self.assertRaisesRegex(ValueError, "withdrawn card cpr-child"):
-            verifier["check_references"](guides, {"cpr-child"})
+        guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
+        codes = {name: verifier["content"]((GUIDES / f"{name}.json").read_bytes()) for name in guides}
+        verifier["check_references"](guides, codes=codes)
+        with self.assertRaisesRegex(ValueError, "(withdrawn|approved) card cpr-child"):
+            verifier["check_references"](guides, {"cpr-child"}, codes=codes)
         guides["cpr-child"]["title"]["ru"] = "Другое"
         with self.assertRaisesRegex(ValueError, "unknown card"):
-            verifier["check_references"](guides)
+            verifier["check_references"](guides, codes=codes)
 
     def test_paths_are_forward_reachable_and_localized(self):
         original = verifier["load"](GUIDES / "power-line-down.json")

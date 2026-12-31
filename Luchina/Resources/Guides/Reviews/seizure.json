@@ -1,5 +1,5 @@
 {
-  "content": "bbb0e6b4d4b71ddb",
+  "content": "34142c1ab8af3880",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -698,6 +698,66 @@
       "date": "2026-12-30",
       "content": "bbb0e6b4d4b71ddb",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "bec03a8fce60154a",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        },
+        {
+          "text": "Step 9 | contradiction | high | “Give the initial breaths on land even after breaths in water” / “Начальные вдохи на суше нужны и после вдохов в воде” conflicts with the destination cpr-adult step 4 condition “nobody has tried the first rescue breaths yet” / “первые искусственные вдохи ещё никто не пробовал делать”. A rescuer following the button after in-water breaths can skip the required on-land series. RCUK First Aid specifies “provide five rescue breaths in the water” when feasible and separately says “Once on land or a rescue boat ... immediately give five rescue breaths, then begin standard CPR.” Correct the destination condition.",
+          "resolution": "Corrected in the adult CPR card. The exception now applies only after drowning, and breaths in the water do not count."
+        },
+        {
+          "text": "Step 9 | contradiction | medium | The step explicitly distinguishes “If drowning is possible” from “Otherwise”, but then says “If they do not respond and do not breathe normally, give 5 rescue breaths at once” / “Если он не реагирует и не дышит нормально, сразу сделайте 5 искусственных вдохов” for both groups. An adult who had a seizure in water with their face kept above water and no drowning receives a different sequence from linked cpr-adult step 4, which reserves initial breaths for drowning. aid, Drowning specifies five initial breaths after drowning. abls, High-quality chest compressions says “Start chest compressions as soon as possible.”",
+          "resolution": "No change. This is an earlier general sentence and not a part of this change. The button opens the adult CPR card, which now has the exception for drowning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "bec03a8fce60154a",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "34142c1ab8af3880",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "34142c1ab8af3880",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
     }
   ],
   "decision": null
