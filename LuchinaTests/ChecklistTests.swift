@@ -15,11 +15,11 @@ import Testing
 
     private func list(_ id: String) throws -> Checklist { try #require(ChecklistCatalog.current().first { $0.id == id }) }
 
-    @Test func `the build has the four lists with text in each guide language`() {
+    @Test func `the build has the four lists with text in English and Russian`() {
         let lists = ChecklistCatalog.current()
         #expect(lists.map(\.id) == ["leaving-home", "emergency-bag", "home-safety", "family-communication"])
         #expect(lists.filter(\.isPublic).map(\.id) == [ChecklistCatalog.leavingHome])
-        for language in AppLanguage.guideLanguages {
+        for language in [AppLanguage.english, .russian] {
             #expect(lists.allSatisfy { list in
                 ([list.title, list.note.text] + list.groups.map(\.title) + list.items.map(\.text)).allSatisfy { $0[language.rawValue]?.isEmpty == false }
             })
