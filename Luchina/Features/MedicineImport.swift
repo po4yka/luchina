@@ -80,7 +80,7 @@ struct MedicineImport: View {
         .alert(app.text("Camera unavailable. Choose a photo or enter the details manually."), isPresented: $cameraError) {
             Button(app.text("OK")) {}
         }
-        .sheet(item: $viewing) { MedicinePhotoViewer(photo: $0) }
+        .sheet(item: $viewing) { PhotoViewer(jpeg: $0.jpeg, label: app.text("Label photos")) }
         .sheet(item: $input) { source in
             LabelReview(input: source, draft: draft) { draft = $0 }
         }
@@ -110,7 +110,7 @@ private struct LabelReview: View {
             if let photo {
                 Section {
                     Button { viewing = true } label: { MedicineImage(photo: photo) }
-                        .sheet(isPresented: $viewing) { MedicinePhotoViewer(photo: photo) }
+                        .sheet(isPresented: $viewing) { PhotoViewer(jpeg: photo.jpeg, label: app.text("Label photos")) }
                     if !draft.photos.contains(where: { $0.id == photo.id }) {
                         Toggle(app.text("Keep photo"), isOn: $keep)
                     }
@@ -182,21 +182,22 @@ struct MedicineImage: View {
     }
 }
 
-struct MedicinePhotoViewer: View {
+struct PhotoViewer: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase
-    let photo: LabelPhoto
+    let jpeg: Data
+    let label: String
     @State private var zoom = 1.0
 
     var body: some View {
         NavigationStack {
-            if let image = UIImage(data: photo.jpeg) {
+            if let image = UIImage(data: jpeg) {
                 GeometryReader { bounds in
                     ScrollView([.horizontal, .vertical]) {
                         Image(uiImage: image).resizable().scaledToFit()
                             .frame(width: bounds.size.width * zoom)
-                            .accessibilityLabel(app.text("Label photos")).privacySensitive()
+                            .accessibilityLabel(label).privacySensitive()
                     }
                 }
                 .toolbar {
@@ -213,7 +214,7 @@ struct MedicinePhotoViewer: View {
     }
 }
 
-private struct PackageCamera: UIViewControllerRepresentable {
+struct PackageCamera: UIViewControllerRepresentable {
     let finish: (Result<Data?, any Error>) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(finish: finish) }

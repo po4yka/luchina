@@ -438,6 +438,22 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         #expect(new.household?.recovery?.kept.isEmpty != false)
     }
 
+    @Test func `a copy has the belongings only if the user selects them`() async throws {
+        let family = try await Family()
+        #expect(family.ann.update { $0.changeBelongings { record in
+            record.things = [Belonging()]
+            record.things[0].name = "Synthetic lamp"
+        } })
+        for selected in [false, true] {
+            let date = start.addingTimeInterval(selected ? 60 : 0)
+            try await family.sender.prepare(for: family.benDevice, documents: true, belongings: selected, app: english, at: date)
+            try move(family.sender, family.annDevice, to: family.helper, family.benDevice, at: date)
+            let content = try PlanBackup.open(family.ben.file(#require(family.kept).id), code: family.code.text)
+            #expect((content.plan.belongings != nil) == selected)
+            #expect(family.ann.household?.recovery?.helpers.first?.belongings == selected)
+        }
+    }
+
     @Test func `the code on paper is easy to enter and strict`() throws {
         let code = RecoveryCode(at: start)
         #expect(code.text.count == 39 && code.text != RecoveryCode().text)
@@ -467,7 +483,7 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
     @Test func `each document has its own key and its own row`() async throws {
         let session = try await open(Household())
         let (first, second) = try (add("One", to: session), add("Two", to: session))
-        let files = try session.documentFiles()
+        let files = try session.files(of: #require(session.household))
         #expect(files.count == 2 && files[first.id]?.range(of: Data("%PDF".utf8)) == nil)
         #expect(fails(try first.open(files[second.id]!)))
         #expect(PDFDocument(data: try first.open(files[first.id]!))?.string?.contains("One") == true)
@@ -516,10 +532,10 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
         let session = try await open(Household())
         let item = try add("Policy", to: session)
         let plan = try #require(session.household)
-        let backup = try PlanBackup(plan, files: session.documentFiles(), at: start)
+        let backup = try PlanBackup(plan, files: session.files(of: #require(session.household)), at: start)
         #expect(fails(try PlanBackup(plan)))
         let content = try PlanBackup.open(backup.file, code: backup.recoveryCode)
-        #expect(try content.plan == plan && content.files == session.documentFiles() && content.created == start)
+        #expect(try content.plan == plan && content.files == session.files(of: #require(session.household)) && content.created == start)
         for file in [backup.file.dropLast(), backup.file + [0], backup.file.dropLast(item.sealedSize)] {
             #expect(fails(try PlanBackup.open(Data(file), code: backup.recoveryCode)))
         }

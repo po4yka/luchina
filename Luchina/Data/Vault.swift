@@ -10,7 +10,7 @@ final class EncryptedPlan {
     init(payload: Data) { self.payload = payload }
 }
 
-/// One sealed document or family copy. The record with its ID is in the plan.
+/// One sealed document, photo or family copy. The record with its ID is in the plan.
 @Model
 final class StoredFile {
     var id: UUID
@@ -225,14 +225,15 @@ final class Session {
         error = nil
     }
 
-    /// The sealed bytes of a document or a family copy.
+    /// The sealed bytes of a document, a photo or a family copy.
     func file(_ id: UUID) throws -> Data {
         guard let vault else { throw VaultError.keyUnavailable }
         return try vault.file(id)
     }
 
-    func documentFiles() throws -> [UUID: Data] {
-        try Dictionary(uniqueKeysWithValues: (household?.documents ?? []).map { try ($0.id, file($0.id)) })
+    /// The sealed files that a backup of this plan needs.
+    func files(of plan: Household) throws -> [UUID: Data] {
+        try Dictionary(uniqueKeysWithValues: plan.sealedRecords.map { try ($0.id, file($0.id)) })
     }
 
     /// `reserve` keeps space for the changes of the user when another iPhone sends data.

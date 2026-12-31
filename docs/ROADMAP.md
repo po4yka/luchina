@@ -283,6 +283,8 @@ Support scans, PDF and photos, renewal dates and selective sharing. Cover identi
 
 Status on 26 December 2026: recovery through a trusted family iPhone with a code on paper, encrypted documents with renewal dates and selective sharing, the optional QR code on paper and LUC-071 are implemented and pass the simulator checks. The transfer between two physical iPhones, the document camera, printing, the file protection of a locked iPhone and an independent review of the design are open. See [Recovery](RECOVERY.md#open-checks).
 
+Status on 31 December 2026: the [record of belongings for insurance](RECOVERY.md#belongings-for-insurance) with photos, comparison after an event and PDF export is implemented. The camera on a physical iPhone, the time of a large backup and the memory for a full record are open.
+
 ## 0.11 — Preparedness experience
 
 P0. Allow 2–3 weeks. Complete the five mode workflows in the [specification](SPECIFICATION.md). Add optional setup for household, outside contact, first meeting point, package size, second phone and offline rehearsal. Check stale supplies, installed voices and maps, storage, backup, last exchange and unavailable functions. Add a simple view for status, help, a trusted call, a meeting point and an urgent guide.

@@ -1,6 +1,6 @@
-# Recovery, documents and the medical card
+# Recovery, documents, belongings and the medical card
 
-This page specifies how a person gets the plan back after the loss of an iPhone, how the app stores documents, and how the medical card stays apart from the plan. [Security and privacy](SECURITY.md) covers the plan itself and [Family exchange](ARCHITECTURE.md#family-exchange) covers trust and transport.
+This page specifies how a person gets the plan back after the loss of an iPhone, how the app stores documents and the record of belongings, and how the medical card stays apart from the plan. [Security and privacy](SECURITY.md) covers the plan itself and [Family exchange](ARCHITECTURE.md#family-exchange) covers trust and transport.
 
 ## Recovery with a family iPhone
 
@@ -22,7 +22,7 @@ Two separate things are necessary: the sealed copy, which only the helper has, a
 | The copy is old | The date of the copy is inside the authenticated data. The new iPhone shows it before the plan is replaced. A helper refuses a copy that is older than the one it has. The new iPhone keeps one returned copy from each helper, so a wrong or old copy does not remove the correct one. | Changes after that date are lost. The app cannot know how many. |
 | The connection breaks | The new part continues at the last complete position while both apps stay open. A lock starts the transfer again. Nothing changes before the complete copy is checked. | A large copy over Bluetooth can take many minutes. |
 | The helper deleted the copy | The owner sees only the date of the last confirmed copy. | The owner gets no message. Ask the helper, and use more than one helper. |
-| The recovery fails or stops | The code, the complete copy and the documents are checked first. One transaction then replaces the plan and its documents. An error, such as full storage, cancels the complete transaction. | None. The earlier plan stays. |
+| The recovery fails or stops | The code, the complete copy and the documents are checked first. One transaction then replaces the plan, its documents and its photos. An error, such as full storage, cancels the complete transaction. | None. The earlier plan stays. |
 
 ### Decision
 
@@ -91,9 +91,40 @@ A document with a renewal date is in the review list from 60 days before this da
 - Sharing from the list starts with an empty selection, and sharing from an open document starts with that document. The user selects the documents and confirms a list. The app then writes the selected PDF files to its temporary folder for the share sheet. The files there are not encrypted. The app deletes them after the share sheet closes, when the plan locks and when the app starts. The recipient keeps a copy.
 - The family exchange never sends documents. A recovery copy contains them only if the user turns this on.
 
+## Belongings for insurance
+
+The record has rooms with general photos and things with a name, photos, a serial number, a purchase date, a price, photos of the receipt and a note. Only the name is necessary. [Belongings.swift](../Luchina/Data/Belongings.swift) contains the rules.
+
+- A missing price stays missing. The app shows a sum for each currency and the number of things without a price. It does not convert currencies.
+- The app reads text from a photo and suggests serial numbers. A number goes into the form only after the user confirms it.
+- After an event, the user adds new photos and selects a condition for each thing: unknown, undamaged, damaged or lost. The two sides of the comparison show the photos from before and after the event. The app does not judge damage, estimate a value or promise that an insurer accepts the record.
+- If the user deletes the comparison, the new photos, the conditions and the damage notes go. The record from before the event stays.
+
+### Photos
+
+The app makes a JPEG with at most 1800 pixels on the longer side. The new file has no location and no other metadata. The app keeps the date from the original photo as a separate value, if there is one. It shows this date as "taken" and the date of the import as "added". It cannot check these dates.
+
+Each photo is a sealed row with its own key, as for a [document](#storage). The plan opens without the photos. A screen opens a photo when it is visible.
+
+| Value | Limit |
+| --- | --- |
+| One photo | 500 KiB |
+| All photos | 150 MiB and 500 photos |
+| Photos of one type for one room or thing | 12 |
+| Rooms and things | 100 and 1000 |
+
+The screen shows the number of photos and the storage in use.
+
+### Copies and the PDF
+
+- The record is not in iPhone backups. A backup file from the app includes the record and all photos. A recovery copy includes them only if the user turns this on. The family exchange does not send them.
+- A restore replaces the record. The restore screen shows a warning if this iPhone has one.
+- After the first entry, the app recommends a copy outside the home and shows the backup screen. This message goes away when the user closes it and does not come back.
+- For the PDF, the user selects the rooms, things and types of data. Receipts and notes are off at first. The user sees the PDF before the share button. The PDF has the dates of the photos and the date of creation. It is not encrypted, and the screen says this. An unreadable photo stops the export.
+
 ## Backup files
 
-Version 2 of the file has the text `Luchina.backup.2` and a line break, the length of the sealed plan as 4 bytes, the sealed plan and the sealed documents in the order of the plan. The header and the length are authenticated with the plan. Each document has its own tag and its size is in the plan, so a shortened, extended or changed file is refused. The app still reads version 1, which has no documents.
+Version 2 of the file has the text `Luchina.backup.2` and a line break, the length of the sealed plan as 4 bytes, the sealed plan the sealed documents and the sealed photos of belongings, in the order of the plan. The header and the length are authenticated with the plan. Each file has its own tag and its size is in the plan, so a shortened, extended or changed file is refused. The app still reads version 1, which has no documents.
 
 A file backup uses its own random 256-bit key. A family copy uses the key from the recovery code. The restore screen accepts both.
 
@@ -114,4 +145,4 @@ The medical card is for a helper who does not know the user. It is off at first.
 
 ## Open checks
 
-Two physical iPhones are necessary for a transfer over Bluetooth and Wi-Fi, a broken connection, the document camera, printing, the file protection of a locked iPhone and the time of a large copy. No independent person reviewed this design or its implementation.
+Two physical iPhones are necessary for a transfer over Bluetooth and Wi-Fi, a broken connection, the document camera, photos of belongings with the camera, printing, the file protection of a locked iPhone and the time of a large copy. No independent person reviewed this design or its implementation.

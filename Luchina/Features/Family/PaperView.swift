@@ -103,7 +103,7 @@ struct PaperView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $preview) {
-            PaperPreview(data: PaperPlan(plan: plan, selection: selection, format: format, app: app).pdf())
+            PaperPreview(data: PaperPlan(plan: plan, selection: selection, format: format, app: app).pdf(), title: app.text("Family plan"))
         }
     }
 
@@ -117,13 +117,22 @@ struct PaperView: View {
     }
 }
 
-private struct PaperPreview: View {
+/// The print and share controls for one open PDF.
+struct PaperPreview: View {
     @Environment(\.appLocale) private var app
     @State var data: Data
+    /// The share sheet shows it.
+    let title: String
+    var warning: String?
     @State private var failed = false
 
     var body: some View {
         PDFPage(data: data)
+            .safeAreaInset(edge: .top) {
+                if let warning {
+                    Label(warning, systemImage: "lock.open").font(.footnote).padding(10).frame(maxWidth: .infinity, alignment: .leading).background(.bar)
+                }
+            }
             .ignoresSafeArea(edges: .bottom)
             .navigationTitle(app.text("Preview", table: "Family"))
             .navigationBarTitleDisplayMode(.inline)
@@ -133,7 +142,7 @@ private struct PaperPreview: View {
                     Button(app.text("Print", table: "Family"), systemImage: "printer") { printPaper() }
                         .accessibilityIdentifier("paper.print")
                     Spacer()
-                    ShareLink(item: PaperFile(data: data), preview: SharePreview(app.text("Family plan"))) {
+                    ShareLink(item: PaperFile(data: data), preview: SharePreview(title)) {
                         Label(app.text("Share", table: "Family"), systemImage: "square.and.arrow.up")
                     }.accessibilityIdentifier("paper.share")
                 }

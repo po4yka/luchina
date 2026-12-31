@@ -101,6 +101,9 @@ struct FamilyView: View {
                 NavigationLink { DocumentsView() } label: {
                     Label(app.text("Documents", table: "Documents"), systemImage: "doc.on.doc")
                 }.accessibilityIdentifier("family.documents")
+                NavigationLink { BelongingsView() } label: {
+                    Label(app.text("Belongings for insurance", table: "Belongings"), systemImage: "camera.on.rectangle")
+                }.accessibilityIdentifier("family.belongings")
                 NavigationLink { AgreementView() } label: {
                     DetailLabel(title: app.text("Plan confirmation", table: "Family"),
                                 detail: app.text("Plan version \(plan.revision.number)", table: "Family"), symbol: "checkmark.seal")

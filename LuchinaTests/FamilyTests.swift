@@ -64,7 +64,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         try vault.write(plan)
         #expect(try Vault(context: vault.context, key: vault.key).read() == plan)
         let saved = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: vault.key)
-        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 7)
+        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 8)
     }
 
     @Test func `empty contact fields do not create records`() throws {

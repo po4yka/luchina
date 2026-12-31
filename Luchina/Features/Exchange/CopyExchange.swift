@@ -12,6 +12,7 @@ final class CopyExchange {
         let offer: CopyOffer
         let file: Data
         let documents: Bool
+        let belongings: Bool?
         let code: Date?
         /// A later trust with the same iPhone needs a new decision.
         let trusted: Date
@@ -65,15 +66,16 @@ final class CopyExchange {
     // MARK: Sending
 
     /// Prepares a copy of my plan. Nothing goes out before a connection.
-    func prepare(for peer: UUID, documents: Bool, app: AppLocale, at date: Date = .now) async throws {
+    func prepare(for peer: UUID, documents: Bool, belongings: Bool = false, app: AppLocale, at date: Date = .now) async throws {
         guard var plan = session.household, let code = plan.recovery?.code, let trusted = plan.exchange?.peer(peer), trusted.removed == nil else { throw ExchangeError.notSaved }
-        let files = documents ? try session.documentFiles() : [:]
         if !documents { plan.documents = nil }
+        if !belongings { plan.belongings = nil }
+        let files = try session.files(of: plan)
         let request = generation
         let file = try await PlanBackup.copy(plan, files: files, code: code, at: date)
         guard request == generation, session.household?.exchange?.peer(peer)?.trusted == trusted.trusted else { throw CancellationError() }
         let person = String(plan.name(of: plan.me, app).prefix(DeviceCard.nameLimit))
-        start(file, .keep, person: person, created: date, peer: peer, documents: documents, code: code.created, trusted: trusted.trusted)
+        start(file, .keep, person: person, created: date, peer: peer, documents: documents, belongings: belongings, code: code.created, trusted: trusted.trusted)
     }
 
     /// The helper gives a kept copy to the new iPhone of its owner.
@@ -84,11 +86,11 @@ final class CopyExchange {
         start(file, .giveBack, person: copy.person, created: copy.created, peer: peer, documents: false, code: nil, trusted: trusted.trusted, kept: copy.id)
     }
 
-    private func start(_ file: Data, _ purpose: CopyOffer.Purpose, person: String, created: Date, peer: UUID, documents: Bool, code: Date?,
+    private func start(_ file: Data, _ purpose: CopyOffer.Purpose, person: String, created: Date, peer: UUID, documents: Bool, belongings: Bool? = nil, code: Date?,
                        trusted: Date, kept: UUID? = nil) {
         let offer = CopyOffer(copy: UUID(), purpose: purpose, person: person, created: created.milliseconds, size: file.count,
                               digest: Data(SHA256.hash(data: file)))
-        outgoing[peer] = Outgoing(offer: offer, file: file, documents: documents, code: code, trusted: trusted, kept: kept)
+        outgoing[peer] = Outgoing(offer: offer, file: file, documents: documents, belongings: belongings, code: code, trusted: trusted, kept: kept)
         returning[peer] = kept
         states[peer] = .waiting
     }
@@ -164,7 +166,7 @@ final class CopyExchange {
         case let .message(.stored(copy)):
             guard let item = outgoing[id], item.offer.copy == copy else { return nil }
             if item.offer.purpose == .keep, let code = item.code {
-                let helper = RecoveryHelper(id: id, person: peer.person, created: Date(milliseconds: item.offer.created), documents: item.documents, code: code)
+                let helper = RecoveryHelper(id: id, person: peer.person, created: Date(milliseconds: item.offer.created), documents: item.documents, code: code, belongings: item.belongings)
                 guard session.update({ plan in
                     plan.changeRecovery { $0.helpers.removeAll { $0.id == id }; $0.helpers.append(helper) }
                 }) else { return nil }
