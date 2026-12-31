@@ -139,7 +139,7 @@ struct BelongingsView: View {
                         NavigationLink { ComparisonView() } label: {
                             Label(app.text("After an event", table: "Belongings"), systemImage: "rectangle.split.2x1")
                         }.accessibilityIdentifier("record.compare")
-                        NavigationLink { ReportView(plan: plan, record: record, app: app) } label: {
+                        NavigationLink { BelongingsReportView(plan: plan, record: record, app: app) } label: {
                             Label(app.text("Create a PDF", table: "Belongings"), systemImage: "doc.richtext")
                         }.accessibilityIdentifier("record.export")
                     }

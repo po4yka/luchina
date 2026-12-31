@@ -260,7 +260,7 @@ struct BelongingsReport {
 }
 
 /// The user selects the content, sees the PDF and only then can share it.
-struct ReportView: View {
+struct BelongingsReportView: View {
     private struct Preview: Hashable { let data: Data }
 
     @Environment(\.appLocale) private var app
