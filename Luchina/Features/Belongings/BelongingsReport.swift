@@ -5,6 +5,7 @@ struct ReportSelection: Equatable {
     var rooms: Set<UUID>
     var things: Set<UUID>
     var photos = true
+    var plans = true
     var serials = true
     var purchases = true
     var prices = true
@@ -40,14 +41,17 @@ struct BelongingsReport {
         var lines: [String] = []
         /// At most two in one row.
         var rows: [[Picture?]] = []
+        var plan: ScannedRoom?
     }
 
     let record: BelongingsRecord
     let selection: ReportSelection
     let app: AppLocale
     let date: Date
+    let plans: [ScannedRoom]
 
-    init(record: BelongingsRecord, selection: ReportSelection, app: AppLocale, date: Date = .now) {
+    init(record: BelongingsRecord, plans: [ScannedRoom] = [], selection: ReportSelection, app: AppLocale, date: Date = .now) {
+        self.plans = plans
         self.record = record
         self.selection = selection
         var localized = app
@@ -76,7 +80,9 @@ struct BelongingsReport {
         for room in record.rooms {
             let own = things.filter { $0.room == room.id }
             guard selection.rooms.contains(room.id) || !own.isEmpty else { continue }
-            blocks.append(Block(title: room.name, isRoom: true, rows: selection.rooms.contains(room.id) ? rows(room.photos) : []))
+            let included = selection.rooms.contains(room.id)
+            let plan = included && selection.plans ? plans.first { $0.id == room.plan } : nil
+            blocks.append(Block(title: room.name, isRoom: true, lines: plan.map { [$0.summary(app), $0.origin(app)] } ?? [], rows: included ? rows(room.photos) : [], plan: plan))
             blocks += own.map(block)
         }
         let loose = things.filter { $0.room == nil }
@@ -143,10 +149,13 @@ struct BelongingsReport {
         for line in introduction { writer.text(line, size: 10) }
         for block in blocks {
             // A title must not stay alone at the end of a page.
-            writer.reserve(block.rows.isEmpty ? 60 : 60 + ReportWriter.rowHeight)
+            writer.reserve(block.rows.isEmpty && block.plan == nil ? 60 : 60 + ReportWriter.rowHeight)
             writer.space(block.isRoom ? 14 : 8)
             writer.text(block.title, size: block.isRoom ? 15 : 12, bold: true)
             for line in block.lines { writer.text(line, size: 10) }
+            if let plan = block.plan {
+                writer.row([(RoomSketch(room: plan).image(width: 900), app.text("Plan of the room from above", table: "Belongings"))])
+            }
             for row in block.rows {
                 var images: [(image: UIImage, caption: String)?] = []
                 for picture in row {
@@ -255,25 +264,30 @@ struct ReportView: View {
 
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
+    let plan: Household
     let record: BelongingsRecord
     @State private var selection: ReportSelection
     @State private var preview: Preview?
     @State private var work: Task<Void, Never>?
     @State private var failed = false
 
-    init(record: BelongingsRecord, app: AppLocale) {
+    init(plan: Household, record: BelongingsRecord, app: AppLocale) {
+        self.plan = plan
         self.record = record
         _selection = State(initialValue: ReportSelection(record, app: app))
     }
 
     var body: some View {
-        let report = BelongingsReport(record: record, selection: selection, app: app)
+        let report = BelongingsReport(record: record, plans: plan.rooms ?? [], selection: selection, app: app)
         Form {
             Section {
                 Picker(app.text("Language"), selection: $selection.language) {
                     ForEach(AppLanguage.allCases, id: \.self) { Text($0.nativeName).tag($0) }
                 }
                 Toggle(app.text("Photos", table: "Belongings"), isOn: $selection.photos).accessibilityIdentifier("report.photos")
+                if record.rooms.contains(where: { $0.plan != nil }) {
+                    Toggle(app.text("Room plans", table: "Belongings"), isOn: $selection.plans).accessibilityIdentifier("report.plans")
+                }
                 Toggle(app.text("Serial numbers", table: "Belongings"), isOn: $selection.serials)
                 Toggle(app.text("Purchase dates", table: "Belongings"), isOn: $selection.purchases)
                 Toggle(app.text("Prices", table: "Belongings"), isOn: $selection.prices).accessibilityIdentifier("report.prices")

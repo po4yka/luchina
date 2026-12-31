@@ -59,6 +59,11 @@ struct Vault {
             }
             try vault.write(plan)
         }
+        if ProcessInfo.processInfo.arguments.contains("-sampleRooms"), try vault.read().rooms == nil {
+            var plan = try vault.read()
+            plan.rooms = ScannedRoom.samples
+            try vault.write(plan)
+        }
         return vault
     }
     #endif

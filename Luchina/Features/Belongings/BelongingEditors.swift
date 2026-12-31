@@ -21,6 +21,16 @@ struct RoomEditor: View {
             } footer: {
                 if saved { Text(app.text("If you remove the room, its photos are deleted. Its things stay in the record without a room.", table: "Belongings")) }
             }
+            if let plans = session.household?.rooms, !plans.isEmpty {
+                Section {
+                    Picker(app.text("Room plan", table: "Belongings"), selection: $room.plan) {
+                        Text(app.text("Not set")).tag(UUID?.none)
+                        ForEach(plans) { Text($0.title(app)).tag(Optional($0.id)) }
+                    }.accessibilityIdentifier("room.planPicker")
+                } footer: {
+                    Text(app.text("A room plan shows the size and the large furniture. It does not replace photos.", table: "Belongings"))
+                }
+            }
             PhotoSection(draft: $photos, role: .before, title: app.text("General photos", table: "Belongings"),
                          footer: app.text("The app makes a smaller copy and removes the place from it. The original stays in Photos.", table: "Belongings"))
         }

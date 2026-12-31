@@ -83,6 +83,7 @@ struct BelongingsView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @State private var edit: RecordEdit?
+    @State private var scanning = false
 
     var body: some View {
         if let plan = session.household {
@@ -97,6 +98,9 @@ struct BelongingsView: View {
                     }
                     if record.rooms.count < BelongingsRecord.roomLimit {
                         Button(app.text("Add a room", table: "Belongings"), systemImage: "plus") { edit = .room(RecordedRoom()) }.accessibilityIdentifier("record.addRoom")
+                        if RoomScanner.isSupported {
+                            Button(app.text("Scan rooms", table: "Belongings"), systemImage: "viewfinder") { scanning = true }.accessibilityIdentifier("record.scan")
+                        }
                     }
                 } header: {
                     Text(app.text("Rooms", table: "Belongings"))
@@ -117,7 +121,7 @@ struct BelongingsView: View {
                         NavigationLink { ComparisonView() } label: {
                             Label(app.text("After an event", table: "Belongings"), systemImage: "rectangle.split.2x1")
                         }.accessibilityIdentifier("record.compare")
-                        NavigationLink { ReportView(record: record, app: app) } label: {
+                        NavigationLink { ReportView(plan: plan, record: record, app: app) } label: {
                             Label(app.text("Create a PDF", table: "Belongings"), systemImage: "doc.richtext")
                         }.accessibilityIdentifier("record.export")
                     }
@@ -137,6 +141,9 @@ struct BelongingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .sheet(item: $edit) { RecordEditor(edit: $0) }
+            .fullScreenCover(isPresented: $scanning) {
+                RoomScanner { rooms in session.update { $0.recordRooms(rooms) { $0.title(app) } } }
+            }
         }
     }
 
@@ -185,6 +192,14 @@ struct RoomRecordView: View {
                         }.frame(height: 120)
                     }
                     Button(app.text("Edit the room", table: "Belongings"), systemImage: "pencil") { edit = .room(room) }.accessibilityIdentifier("room.edit")
+                }
+                if let plan = room.plan.flatMap({ session.household?.room($0) }) {
+                    Section(app.text("Room plan", table: "Belongings")) {
+                        Image(uiImage: RoomSketch(room: plan).image(width: 600)).resizable().scaledToFit().frame(maxHeight: 220).frame(maxWidth: .infinity)
+                            .accessibilityLabel(app.text("Plan of the room from above", table: "Belongings")).accessibilityIdentifier("room.plan")
+                        Text(plan.summary(app))
+                        Text(plan.origin(app)).foregroundStyle(.secondary)
+                    }
                 }
                 Section(app.text("Things", table: "Belongings")) {
                     ForEach(things) { thing in

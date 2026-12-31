@@ -83,6 +83,8 @@ struct RecordedRoom: Identifiable, Codable, Equatable {
     private(set) var id = UUID()
     var name = ""
     var photos: [BelongingPhoto] = []
+    /// The scanned or drawn room of the household. Each iPhone can keep the record without it.
+    var plan: UUID?
 
     var valid: Bool { !name.trimmed.isEmpty && name.count <= Belonging.nameLimit && photos.allSatisfy { $0.role != .receipt } }
 }
@@ -229,6 +231,17 @@ enum SerialNumber {
 }
 
 extension Household {
+    /// Saves the rooms of one scan and adds each one to the record.
+    mutating func recordRooms(_ scanned: [ScannedRoom], name: (ScannedRoom) -> String) {
+        for room in scanned {
+            saveRoom(room)
+            var recorded = RecordedRoom()
+            recorded.name = String(name(room).prefix(Belonging.nameLimit))
+            recorded.plan = room.id
+            changeBelongings { $0.save(recorded) }
+        }
+    }
+
     mutating func changeBelongings(_ edit: (inout BelongingsRecord) throws -> Void) rethrows {
         var value = belongings ?? BelongingsRecord()
         try edit(&value)

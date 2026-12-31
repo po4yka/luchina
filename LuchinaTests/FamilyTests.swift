@@ -92,7 +92,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
     }
 
     @Test(arguments: [
-        #"{"version":8,"plan":{}}"#, #"{"version":7,"plan":{}}"#, #"{"version":6,"plan":{}}"#, #"{"version":0,"plan":{}}"#, #"{"version":5,"plan":{"city":"Test"}}"#, #"{"version":5}"#, "[]", "",
+        #"{"version":9,"plan":{}}"#, #"{"version":8,"plan":{}}"#, #"{"version":7,"plan":{}}"#, #"{"version":6,"plan":{}}"#, #"{"version":0,"plan":{}}"#, #"{"version":5,"plan":{"city":"Test"}}"#, #"{"version":5}"#, "[]", "",
     ]) @MainActor func `unreadable plans stay unchanged`(_ text: String) async throws {
         let vault = try store(Data(text.utf8))
         let row = try #require(vault.context.fetch(FetchDescriptor<EncryptedPlan>()).first)

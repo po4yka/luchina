@@ -273,6 +273,24 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         await #expect(throws: (any Error).self) { try await broken.pdf { _ in throw VaultError.corrupted } }
     }
 
+    @Test func `a scanned room gets a record and a plan in the PDF`() async throws {
+        let session = try await open()
+        let rooms = ScannedRoom.samples
+        #expect(session.update { $0.recordRooms(rooms) { $0.title(english) } })
+        let plan = try #require(session.household)
+        let record = try #require(plan.belongings)
+        #expect(record.rooms.map(\.plan) == rooms.map(\.id) && record.valid)
+        var selection = ReportSelection(record, app: english)
+        let full = try await BelongingsReport(record: record, plans: plan.rooms ?? [], selection: selection, app: english).pdf { _ in Data() }
+        #expect(PDFDocument(data: full)?.string?.contains("Plan of the room from above") == true)
+        selection.plans = false
+        let short = try await BelongingsReport(record: record, plans: plan.rooms ?? [], selection: selection, app: english).pdf { _ in Data() }
+        #expect(PDFDocument(data: short)?.string?.contains("Area") == false)
+        // The record stays if the user removes the room from the home.
+        #expect(session.update { $0.removeRoom(rooms[0].id) })
+        #expect(session.household?.belongings?.rooms.count == rooms.count && session.household?.belongings?.rooms[0].plan == nil)
+    }
+
     @Test func `a long record continues on the next page`() async throws {
         var record = BelongingsRecord()
         record.things = (0 ..< 80).map { thing("Synthetic thing \($0)") }
