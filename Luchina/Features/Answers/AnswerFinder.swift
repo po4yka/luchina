@@ -125,8 +125,10 @@ final class AnswerFinder {
             let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             // A pet name alone does not indicate an emergency. A question about camp rules
             // can match the text of a veterinary guide before it matches the book.
+            let isBuilding = LibraryTopics.isBuilding(question)
             func relevant(_ guide: Guide) -> Bool {
-                isUrgent || !guide.isAnimal || guide.urgency != .immediate || certain.contains(guide.id)
+                if isBuilding, LibraryTopics.ids.contains(guide.id) { return false }
+                return isUrgent || !guide.isAnimal || guide.urgency != .immediate || certain.contains(guide.id)
             }
             let near = search.near(question).filter { relevant($0.guide) }
             let urgent = isUrgent ? search.urgent(question, certain: certain) : nil
