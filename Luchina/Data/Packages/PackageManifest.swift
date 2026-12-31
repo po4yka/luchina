@@ -10,7 +10,7 @@ enum PackageError: String, Error, Codable, CaseIterable {
 /// `docs/PACKAGES.md` describes each field. Every value is untrusted until `SignedPackage.open` returns it.
 struct PackageManifest: Codable, Equatable, Sendable {
     enum Kind: String, Codable, CaseIterable, Sendable {
-        case map, book, document, guides, model, images, speech
+        case map, book, document, guides, model, images, speech, search
     }
 
     struct File: Codable, Equatable, Sendable {
@@ -81,6 +81,8 @@ struct PackageManifest: Codable, Equatable, Sendable {
               type == .model ? (1 ... 64).contains(memory ?? 0) : memory == nil,
               // The model and the voice detector, see `docs/SPEECH.md`.
               type != .speech || (languages?.isEmpty == false && Set(files.map(\.path)).isSuperset(of: ["model.tzf", "vad.onnx"])),
+              // The model of meaning and its values for the guides, see `docs/ANSWERS.md`.
+              type != .search || Set(files.map(\.path)).isSuperset(of: ["model.litertlm", "vectors.bin"]),
               (1 ... 1000).contains(files.count) else { return false }
         let limit: Int64 = 1_000_000_000_000
         guard files.allSatisfy({
