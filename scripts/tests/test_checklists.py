@@ -38,6 +38,7 @@ class ChecklistTests(unittest.TestCase):
         self.rejects(lambda d: item(d)["basis"].clear())
         self.rejects(lambda d: item(d)["basis"][0].update(step=2))
         self.rejects(lambda d: d["groups"][0]["items"].append(item(d)))
+        self.rejects(lambda d: item(d).update(buy=[{"group": "water", "text": item(d)["text"]}]))
         self.rejects(lambda d: d.update(kind="later"))
         self.rejects(lambda d: None, {("bag", 1)})
 

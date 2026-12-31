@@ -4,6 +4,7 @@ extension Checklist.Kind {
     func title(_ app: AppLocale) -> String {
         switch self {
         case .now: app.text("Do now", table: "Checklists")
+        case .prepare: app.text("Prepare for a threat", table: "Checklists")
         case .pack: app.text("Pack", table: "Checklists")
         case .regular: app.text("Check regularly", table: "Checklists")
         }
@@ -17,19 +18,27 @@ extension AppLocale {
     func detail(_ state: ChecklistState) -> String {
         guard let remaining = state.remaining else { return text("Unlock your plan to see the marks", table: "Checklists") }
         let count = remaining == 0 ? text("All items are marked", table: "Checklists") : text("Items left — \(remaining)", table: "Checklists")
-        guard let checked = state.checked else { return count }
-        return count + "\n" + text("Last check — \(timestamp(checked))", table: "Checklists")
+        guard let checked = state.checked, let next = state.next else { return count }
+        return count + "\n" + text("Last check — \(timestamp(checked))", table: "Checklists") + "\n"
+            + (state.isDue(at: .now) ? text("Time to check again", table: "Checklists") : nextCheck(next))
+    }
+
+    func nextCheck(_ date: Date) -> String {
+        text("Next check — \(date.formatted(.dateTime.day().month().year().locale(locale)))", table: "Checklists")
     }
 }
 
-/// The way from Now to all lists. It shows no value from the plan.
+/// The way from Now to all lists. With an unlocked plan, it shows the number of overdue checks.
 struct ChecklistsLink: View {
     @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
 
     var body: some View {
+        let due = session.household?.dueChecks(ChecklistCatalog.current(), at: .now).count ?? 0
         NavigationLink { ChecklistsView() } label: {
             DetailLabel(title: app.text("Checklists", table: "Checklists"),
-                        detail: app.text("Leaving home, emergency bag, home safety and family communication", table: "Checklists"), symbol: "checklist", color: .green)
+                        detail: due > 0 ? app.text("Time to check again — \(due)", table: "Checklists")
+                            : app.text("Leaving home, emergency bag, power cut, storm and other lists", table: "Checklists"), symbol: "checklist", color: .green)
         }.accessibilityIdentifier("now.checklists")
     }
 }
@@ -105,12 +114,12 @@ struct ChecklistView: View {
                     Label(app.text("The saved marks are not readable. Clear all marks to start again.", table: "Checklists"), systemImage: "exclamationmark.triangle")
                         .accessibilityIdentifier("checklist.damaged")
                 }
-                Label(app.checklist(list.note.text), systemImage: list.isPublic ? "exclamationmark.triangle.fill" : "info.circle")
-                    .foregroundStyle(list.isPublic ? .red : .primary)
+                Label(app.checklist(list.note.text), systemImage: list.hasUrgentNote ? "exclamationmark.triangle.fill" : "info.circle")
+                    .foregroundStyle(list.hasUrgentNote ? .red : .primary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("checklist.note")
                 // The first guide of the note tells what to do without this list.
-                if list.isPublic, let card = Guide.catalog(app).first(where: { $0.id == list.note.basis.first?.guide }) {
+                if list.hasUrgentNote, let card = Guide.catalog(app).first(where: { $0.id == list.note.basis.first?.guide }) {
                     NavigationLink { GuideView(guide: card) } label: { Label(card.title, systemImage: card.icon) }
                         .accessibilityIdentifier("checklist.urgentGuide")
                 }
@@ -132,7 +141,9 @@ struct ChecklistView: View {
                     Label(app.text("Items in your supplies — \(plan.inventory.batches.count { $0.amount > 0 })", table: "Experience"), systemImage: "shippingbox")
                 }
             }
+            if session.household != nil, list.items.contains(where: { $0.buy != nil }) { shopping(state) }
             if state.canMark { actions(state) }
+            if let plan = session.household, !list.isPublic { repetition(plan) }
             guides(list)
         }
         .navigationTitle(app.checklist(list.title))
@@ -183,7 +194,7 @@ struct ChecklistView: View {
                         let text = draft.trimmed
                         if update({ $0.own.append(OwnChecklistItem(text: text)) }) { draft = "" }
                     }
-                    .disabled(!OwnChecklistItem(text: draft.trimmed).valid)
+                    .inactive(!OwnChecklistItem(text: draft.trimmed).valid)
                     .accessibilityIdentifier("checklist.add")
                 }
             }
@@ -196,14 +207,42 @@ struct ChecklistView: View {
         }
     }
 
+    private func shopping(_ state: ChecklistState) -> some View {
+        let items = state.missing(app.checklist)
+        return Section {
+            Button(app.text("Add to the shopping list — \(items.count)", table: "Checklists"), systemImage: "cart.badge.plus") {
+                if !session.update({ $0.inventory.purchases += items.map { Purchase(item: $0, amount: 1) } }) { failed = true }
+            }
+            .inactive(items.isEmpty).accessibilityIdentifier("checklist.shop")
+            NavigationLink { PlanGate { _ in ShoppingView() } } label: { Label(app.text("Shopping list"), systemImage: "cart") }
+                .accessibilityIdentifier("checklist.shopping")
+        } footer: {
+            Text(app.text("The app adds the things from items without a mark, one of each. First mark the items that you do not need. The supplies calculate water, food and power.", table: "Checklists"))
+        }
+    }
+
+    private func repetition(_ plan: Household) -> some View {
+        Section {
+            Picker(app.text("Check again after", table: "Checklists"), selection: Binding(get: { plan[checklist: id].interval }, set: { days in update { $0.interval = days } })) {
+                Text(app.text("As for the supplies — \(app.days(plan.inventory.reviewDays))", table: "Checklists")).tag(Int?.none)
+                ForEach([30, 90, 180, 365], id: \.self) { Text(app.days($0)).tag(Int?.some($0)) }
+            }
+            .accessibilityIdentifier("checklist.interval")
+            NavigationLink { PlanGate { _ in ReviewView() } } label: { Label(app.text("Review and reminders"), systemImage: "bell") }
+                .accessibilityIdentifier("checklist.reminders")
+        } footer: {
+            Text(app.text("The time starts from the saved date of the check. A reminder does not show the name of the list.", table: "Checklists"))
+        }
+    }
+
     private func actions(_ state: ChecklistState) -> some View {
         Section {
             if !state.list.isPublic {
                 Button(app.text("Save the date of the check", table: "Checklists"), systemImage: "calendar.badge.checkmark") { update { $0.checked = .now } }
-                    .disabled(state.remaining != 0).accessibilityIdentifier("checklist.finish")
+                    .inactive(state.remaining != 0).accessibilityIdentifier("checklist.finish")
             }
             Button(app.text("Clear all marks", table: "Checklists"), systemImage: "arrow.counterclockwise") { clearing = true }
-                .disabled(!state.hasMarks && !(state.list.isPublic && store.damaged)).accessibilityIdentifier("checklist.clear")
+                .inactive(!state.hasMarks && !(state.list.isPublic && store.damaged)).accessibilityIdentifier("checklist.clear")
                 .confirmationDialog(app.text("Clear all marks?", table: "Checklists"), isPresented: $clearing, titleVisibility: .visible) {
                     Button(app.text("Clear all marks", table: "Checklists"), role: .destructive) { clear(state) }.accessibilityIdentifier("checklist.confirmClear")
                 } message: {
@@ -312,5 +351,12 @@ private struct ChecklistRow: View {
         .confirmationDialog(app.text("Remove from the plan?"), isPresented: $asking, titleVisibility: .visible) {
             Button(app.text("Remove"), role: .destructive) { remove?() }.accessibilityIdentifier("item.confirmRemove")
         }
+    }
+}
+
+private extension View {
+    /// A form keeps the title of a disabled button black, so the button looks as if it works.
+    func inactive(_ inactive: Bool) -> some View {
+        disabled(inactive).foregroundStyle(inactive ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
     }
 }

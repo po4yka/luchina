@@ -9,7 +9,7 @@ The user selects one of five modes on Now. The app never changes the mode. The m
 | Mode | Lines with a locked plan | Lines that need the plan |
 | --- | --- | --- |
 | Normal | Readiness check, package updates | Review of supplies, medicines and documents, plans to check |
-| Preparation | Battery, offline packages | Next contact time, cash, plan confirmation |
+| Preparation | [Checklists for a threat](CHECKLISTS.md), battery, offline packages | Next contact time, cash, plan confirmation |
 | No internet | Communication | Trusted iPhones, family status, trusted contacts, meeting points |
 | Power outage | Battery, [household power budget and six guide groups](POWER.md) | Water, food, medicine storage |
 | Evacuation | Guides, when the library has a reviewed evacuation guide, [things to take](CHECKLISTS.md) | Meeting point, expected people, route, documents |
@@ -71,6 +71,7 @@ Each line shows its evidence or "Unknown". The check reads only the iPhone and d
 | Line | Evidence | Needs attention |
 | --- | --- | --- |
 | Supplies | Categories with an estimate, the date of the oldest entry and items for review | A missing category or an item for review |
+| Checklists | The date of the nearest [next check](CHECKLISTS.md#next-check) | A saved check that is due. Without a saved date, the line is only information |
 | Voice for guides | An installed voice for the guide language | No voice |
 | Voices for phrases | Languages with an installed voice | Never, because iOS has no voice for some languages |
 | Saved maps | Name and publication date | No map, if the build can download packages |
@@ -81,7 +82,7 @@ Each line shows its evidence or "Unknown". The check reads only the iPhone and d
 | Satellite connection | The functions in the lists of Apple for the current country and the travel destinations | Never. The line is only information, because many countries do not have these functions and the app cannot check the steps |
 | Not available now | Tools, SMS, downloads and withdrawn guides | Never |
 
-The review interval is the one that the user selected for the supplies. A date in the future shows as unknown, because the clock was wrong.
+The review interval is the one that the user selected for the supplies. A date in the future shows as unknown, because the clock was wrong. A checklist with such a date needs a new check. A checklist can have its own interval.
 
 With a locked plan the backup shows as unknown, because the app cannot compare the file with the plan. The app has no date for a change of the supplies, medicines or documents, so the line asks the user to save a new file after such a change.
 
