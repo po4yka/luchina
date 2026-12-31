@@ -51,6 +51,15 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.switches["light.steady"].firstMatch.appears(timeout: 12))
         app.buttons["function.close"].tap()
         XCTAssertTrue(app.buttons["setup.continue"].appears())
+        // The request closes the urgent guides of the setup.
+        app.buttons["public.urgent"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["public.close"].appears())
+        request("light")
+        tap(app.alerts.buttons["Close and open"])
+        XCTAssertTrue(app.switches["light.steady"].firstMatch.appears(timeout: 12))
+        XCTAssertFalse(app.buttons["public.close"].exists)
+        app.buttons["function.close"].tap()
+        XCTAssertTrue(app.buttons["setup.continue"].appears())
         request("water")
         XCTAssertTrue(app.staticTexts["No saved map"].appears(timeout: 12))
     }
@@ -79,8 +88,7 @@ final class ExperienceFlowTests: XCTestCase {
         request("fridge")
         XCTAssertTrue(app.descendants(matching: .any)["fridge.warning"].firstMatch.appears(timeout: 12))
         XCTAssertTrue(app.reach(shown))
-        app.swipeDown()
-        app.swipeDown()
+        scrollUp(to: app.buttons["fridge.door"].firstMatch)
         select("Was opened")
         XCTAssertTrue(shown.disappears())
         XCTAssertFalse(app.buttons["timer.show"].exists)
@@ -105,7 +113,14 @@ final class ExperienceFlowTests: XCTestCase {
         app.buttons["fridge.clear"].tap()
         XCTAssertTrue(app.buttons["fridge.clear.confirm"].firstMatch.appears())
         app.buttons["fridge.clear.confirm"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["fridge.clear"].disappears())
+        scrollUp(to: app.buttons["fridge.start"])
         XCTAssertTrue(app.buttons["fridge.start"].appears())
+    }
+
+    /// At the top of the list, one more swipe closes the sheet.
+    private func scrollUp(to element: XCUIElement) {
+        for _ in 0 ..< 6 where !(element.exists && element.isHittable) { app.swipeDown() }
     }
 
     /// The urgent widget on the lock screen brings the app back. The background already closed the plan, so there is no question.
