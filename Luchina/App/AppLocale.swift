@@ -121,7 +121,10 @@ struct AppLocale: Equatable, Codable {
     }
 
     func timestamp(_ date: Date) -> String {
-        date.formatted(.dateTime.day().month().year().hour().minute().locale(locale))
+        // Read the default zone for each timestamp. It can change while the app runs.
+        var style = Date.FormatStyle.dateTime.day().month().year().hour().minute().locale(locale)
+        style.timeZone = NSTimeZone.default
+        return date.formatted(style)
     }
 
     var resources: RegionalResources { RegionalCatalog.bundled?.resources(for: region) ?? .general }

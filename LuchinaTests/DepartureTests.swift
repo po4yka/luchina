@@ -34,10 +34,14 @@ private func entry(_ distance: String, ascent: String = "0", descent: String = "
     let british = try #require(entry("5", ascent: "300").walk(Locale(identifier: "en-GB")))
     #expect(abs(british.kilometres - 8.04672) < 1e-9 && british.ascent == 300)
     // The distance of a route goes up and can be read again.
-    for (id, text) in [("de-DE", "12,35"), ("en-US", "7.68"), ("ru-GE", "12,35"), ("en-GE", "12.35")] {
+    for (id, distance) in [("de-DE", 12.35), ("en-US", 7.68), ("ru-GE", 12.35), ("en-GE", 12.35)] {
         let app = try #require(AppLocale(identifier: id))
-        #expect(WalkEntry.distance(meters: 12345, app) == text, "\(id)")
-        #expect(entry(text).walk(app.locale) != nil)
+        let locale = Locale(identifier: id)
+        let text = WalkEntry.distance(meters: 12345, app)
+        #expect(text == distance.formatted(.number.precision(.fractionLength(2)).locale(locale)), "\(id)")
+        let walk = try #require(entry(text).walk(app.locale))
+        let expected = id == "en-US" ? distance * 1.609344 : distance
+        #expect(abs(walk.kilometres - expected) < 1e-9, "\(id)")
     }
 }
 
@@ -85,10 +89,16 @@ private func entry(_ distance: String, ascent: String = "0", descent: String = "
     #expect(tromso.daylight(on: date("2026-12-21T10:00:00Z"), zone: zone) == .noSunrise)
 }
 
-@Test func `the range of the time opens to both sides`() {
-    let app = AppLocale(language: .english, region: "GE")
-    #expect(WalkTime(shortest: 3 * 3600 + 299, longest: 4 * 3600 + 1, excludesHeight: false).text(app) == "3 hr – 4 hr, 5 min")
-    #expect(WalkTime(shortest: 100, longest: 100, excludesHeight: false).text(app) == "1 min – 5 min")
+@Test func `the range of the time opens to both sides`() throws {
+    for id in ["en-GE", "en-US", "de-DE", "ru-GE"] {
+        let app = try #require(AppLocale(identifier: id))
+        // The system chooses the spelling of the units. Check both exact bounds in that locale.
+        let style = Duration.UnitsFormatStyle.units(allowed: [.hours, .minutes], width: .abbreviated).locale(Locale(identifier: id))
+        let range = WalkTime(shortest: 3 * 3600 + 299, longest: 4 * 3600 + 1, excludesHeight: false)
+        #expect(range.text(app) == Duration.seconds(10800).formatted(style) + " – " + Duration.seconds(14700).formatted(style), "\(id)")
+        let short = WalkTime(shortest: 100, longest: 100, excludesHeight: false)
+        #expect(short.text(app) == Duration.seconds(60).formatted(style) + " – " + Duration.seconds(300).formatted(style), "\(id)")
+    }
 }
 
 @Test func `an entered time stays on the clock after a change of the zone`() throws {

@@ -693,7 +693,18 @@ func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
         let linked = try #require(decision.related(at: 1, in: app, library: library).first)
         #expect(linked.id == local.id)
         #expect(linked.steps[0].isRegional && linked.steps[0].text == local.steps[0].text)
-        #expect(local.steps[0].text.contains(language == .english ? "Kyrgyzstan" : "Кыргызстан"))
+        // The name can change with the grammatical case in the instruction.
+        let country = switch language {
+        case .english: "Kyrgyzstan"
+        case .russian: "Кыргызстане"
+        case .german: "Kirgisistan"
+        case .french, .italian: "Kirghizistan"
+        case .spanish: "Kirguistán"
+        case .polish: "Kirgistanie"
+        case .ukrainian: "Киргизстані"
+        case .georgian: "ყირგიზეთში"
+        }
+        #expect(local.language == language && local.steps[0].text.contains(country))
         #expect(local.steps[0].isRegional && local.steps[2].isRegional)
         #expect(local.instruction(at: 0).hasSuffix(local.steps[0].text))
         app.region = "GE"

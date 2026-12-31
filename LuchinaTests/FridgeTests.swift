@@ -125,7 +125,8 @@ private func closed(at hours: Double = 0) throws -> PowerCut {
     // The text of the tool uses these numbers. The guides show degrees Celsius only, so the source confirms the value in Fahrenheit.
     #expect(outage["cold"] == 4 && after["cold"] == 4 && after["warm"] == 2)
     for id in ["fridge-without-power", "food-after-power-cut"] {
-        let guide = try #require(JSONSerialization.jsonObject(with: #require(GuideLibrary.bundledFiles[id])) as? [String: Any])
+        let data = try #require(GuideLibrary.bundledFiles[id])
+        let guide = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let cold = try #require((guide["values"] as? [String: [String: Any]])?["cold"])
         #expect(cold["quote"] as? String == "40°F (4°C) or below", "\(id)")
     }
