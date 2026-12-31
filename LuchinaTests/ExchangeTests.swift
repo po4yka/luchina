@@ -373,6 +373,30 @@ private extension Household {
         try from.receive(from: to)
     }
 
+    @Test func `a new time from another iPhone does not start as a missed contact`() throws {
+        var (ann, ben) = try family()
+        // `start` is 08:00 GMT.
+        ann.windows = [ContactWindow(hour: 20, zone: "GMT", agreed: start.addingTimeInterval(-9 * 86400))]
+        try send(&ann, &ben)
+        try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start.addingTimeInterval(-5 * 86400))
+        let other = ann.members[0].id, agreed = ben.windows[0].agreed
+        ben.history.append(CheckIn(kind: .safe, place: "", created: start.addingTimeInterval(-10 * 3600), member: other))
+        #expect(ben.missedContact(other, at: start) == nil)
+        // A change of another value keeps the start of the window.
+        ann.change { $0.city = "Another city" }
+        try send(&ann, &ben)
+        try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start)
+        #expect(ben.windows[0].agreed == agreed)
+        ann.change { $0.windows[0].hour = 6 }
+        try send(&ann, &ben)
+        let old = ben
+        try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start)
+        ben.updateExpectations(from: old, at: start)
+        #expect(ben.windows[0].hour == 6 && ben.missedContact(other, at: start) == nil)
+        // The first missed contact is the one of the next day.
+        #expect(ben.missedContact(other, at: start.addingTimeInterval(86400)) != nil)
+    }
+
     @Test func `a new iPhone takes the plan and keeps its own values`() throws {
         var (ann, ben) = try family()
         let own = ben.report(.safe)
