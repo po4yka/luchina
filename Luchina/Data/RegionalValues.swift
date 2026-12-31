@@ -19,6 +19,19 @@ struct ExpirationDay: Codable, Hashable {
         day = calendar.component(.day, from: date)
     }
 
+    /// Fails for a day that is not in the calendar.
+    init?(year: Int, month: Int, day: Int) {
+        guard (1 ... 9999).contains(year), (1 ... 12).contains(month), (1 ... 31).contains(day),
+              let date = Self.calendar(in: .gmt).date(from: DateComponents(year: year, month: month, day: day)) else { return nil }
+        self.init(date, zone: .gmt)
+        guard self.month == month, self.day == day else { return nil }
+    }
+
+    init?(lastDayOf month: Int, year: Int) {
+        guard let day = [31, 30, 29, 28].lazy.compactMap({ ExpirationDay(year: year, month: month, day: $0) }).first else { return nil }
+        self = day
+    }
+
     init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         // 0.1 encoded an absolute Date and did not record the original time zone.
@@ -27,12 +40,8 @@ struct ExpirationDay: Codable, Hashable {
             return
         }
         let values = try container.decode([Int].self)
-        guard values.count == 3, (1 ... 9999).contains(values[0]),
-              (1 ... 12).contains(values[1]), (1 ... 31).contains(values[2]),
-              let date = Self.calendar(in: .gmt).date(from: DateComponents(year: values[0], month: values[1], day: values[2]))
-        else { throw CocoaError(.fileReadCorruptFile) }
-        self.init(date, zone: .gmt)
-        guard [year, month, day] == values else { throw CocoaError(.fileReadCorruptFile) }
+        guard values.count == 3, let day = Self(year: values[0], month: values[1], day: values[2]) else { throw CocoaError(.fileReadCorruptFile) }
+        self = day
     }
 
     func encode(to encoder: Encoder) throws {

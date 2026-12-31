@@ -167,6 +167,16 @@ struct Purchase: Identifiable, Codable, Equatable {
     }
 }
 
+/// What the user confirmed for a barcode. It has no date, because each package has its own.
+struct KnownProduct: Codable, Equatable, Identifiable {
+    let code: String
+    var item: StockItem
+    var amount: Double
+    var id: String { code }
+
+    var valid: Bool { ProductCode.normalized(code) == code && item.valid && amount.isStockNumber && amount > 0 }
+}
+
 struct ConsumerRate: Codable, Equatable, Identifiable {
     /// The ID of a member or a pet.
     let id: UUID
@@ -204,13 +214,28 @@ struct Inventory: Codable, Equatable {
     var batches: [Batch] = []
     var purchases: [Purchase] = []
     var individual: [Category: IndividualUse] = [:]
+    /// No value before the user saves the first barcode.
+    private(set) var products: [KnownProduct]?
 
     var valid: Bool {
         return (1 ... 365).contains(target) && (1 ... 365).contains(reviewDays) &&
             batches.allSatisfy(\.valid) && purchases.allSatisfy(\.valid) &&
             Set(batches.map(\.id)).count == batches.count &&
             Set(purchases.map(\.id)).count == purchases.count &&
+            products?.allSatisfy(\.valid) != false && Set((products ?? []).map(\.code)).count == (products ?? []).count &&
             individual.allSatisfy { $0.key != .medicine && $0.key != .cash && $0.value.valid }
+    }
+
+    func product(_ code: String) -> KnownProduct? { products?.first { $0.code == code } }
+
+    mutating func remember(_ product: KnownProduct) {
+        forget(product.code)
+        products = (products ?? []) + [product]
+    }
+
+    mutating func forget(_ code: String) {
+        products?.removeAll { $0.code == code }
+        if products?.isEmpty == true { products = nil }
     }
 
     mutating func receive(_ id: UUID, place: String, expires: ExpirationDay?) throws {
