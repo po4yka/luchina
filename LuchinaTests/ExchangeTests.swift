@@ -728,6 +728,36 @@ private extension Household {
         #expect(nearby.copies.states.isEmpty && nearby.copies.offer(for: peer) == nil && first.household != nil)
     }
 
+    @Test func `a fast sender waits and loses no packet`() async throws {
+        let stream = PacketStream(), packet = Data(count: 100_000)
+        var isReady = false
+        for _ in 0 ..< 12 { #expect(stream.add(FrameBuffer.frame(packet))) }
+        stream.whenReady { isReady = true }
+        #expect(!isReady)
+        var packets = stream.packets.makeAsyncIterator()
+        for _ in 0 ..< 12 { #expect(await packets.next(isolation: #isolation) == packet) }
+        #expect(isReady)
+        // The reader can wait first, and the end arrives after the last packet.
+        let reader = Task { var packets = stream.packets.makeAsyncIterator(); return await packets.next(isolation: #isolation) }
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(stream.add(FrameBuffer.frame(Data([1]))) && stream.add(FrameBuffer.frame(Data([2]))))
+        stream.finish()
+        #expect(await reader.value == Data([1]))
+        #expect(await packets.next(isolation: #isolation) == Data([2]))
+        #expect(await packets.next(isolation: #isolation) == nil)
+        // Bluetooth cannot wait, so too much data ends the connection.
+        let flooded = PacketStream()
+        #expect((0 ..< 60).contains { _ in !flooded.add(FrameBuffer.frame(packet)) })
+    }
+
+    @Test func `a stopped reader does not wait for a packet`() async throws {
+        let stream = PacketStream()
+        let reader = Task { var packets = stream.packets.makeAsyncIterator(); return await packets.next(isolation: #isolation) }
+        try await Task.sleep(for: .milliseconds(20))
+        reader.cancel()
+        #expect(await reader.value == nil)
+    }
+
     @Test func `a locked plan stops the exchange`() async throws {
         let (first, second) = try await sessions()
         let packet = try #require(second.household?.waiting.first)
