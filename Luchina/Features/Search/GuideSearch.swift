@@ -168,6 +168,7 @@ struct GuideSearch: Sendable {
     private let index: SearchIndex
     private let scenarioNames: [String: String]
     private let topicIndex: SearchIndex
+    private let translatedIndex: SearchIndex?
     private let specificIndex: SearchIndex
     private let specificPhrases: PhraseIndex?
     private let animalIndex: SearchIndex
@@ -418,7 +419,12 @@ struct GuideSearch: Sendable {
         // A general seizure must precede the more specific seizure in water on a tie.
         let specialized = Set(WaterSafetySection.allCases.flatMap(\.ids)).subtracting(["person-in-water", "fell-through-ice", "rip-current", "cold-water", "river-crossing"])
         let ranked = guides.filter { !specialized.contains($0.id) } + guides.filter { specialized.contains($0.id) }
-        let entries = ranked.map { guide in
+        // Keep the same emergency ranking when a full translation adds incidental words.
+        // The editorial names and terms still use the reader’s languages.
+        let translated = !AppLanguage.sourceLanguages.contains(app.guides.language)
+        let documents = translated ? Dictionary(uniqueKeysWithValues: library.guides.map { ($0.id, $0) }) : [:]
+        let entries = ranked.map { visible in
+            let guide = documents[visible.id].map { Guide($0, .english, region: app.region) } ?? visible
             let isCall = guide.id == SearchTerms.call
             let names = SearchTerms.join(guide.id, languages, \.names)
             if Self.phraseSubjects.contains(guide.id) || Self.hasRolePhrase(guide.id) {
@@ -451,6 +457,15 @@ struct GuideSearch: Sendable {
         animalIndex = SearchIndex(entries: entries.filter { $0.id.hasPrefix("pet-") || $0.id == "pets" })
         let ordinary = subjects + calls + missing + entries.filter { !SearchTerms.specific.contains($0.id) }
         index = SearchIndex(entries: ordinary)
+        // Only visible guides can match a fragment of a translated instruction.
+        translatedIndex = translated ? SearchIndex(entries: ranked.compactMap { guide in
+            guard !AppLanguage.sourceLanguages.contains(guide.language), guide.id != SearchTerms.call,
+                  !SearchTerms.specific.contains(guide.id), !Self.hasRolePhrase(guide.id),
+                  !CoercionTopics.ids.contains(guide.id) else { return nil }
+            return SearchEntry(id: guide.id, title: guide.title, names: "", terms: guide.keywords,
+                               text: guide.steps.map(\.text).joined(separator: " "),
+                               urgent: guide.urgency == .immediate, general: false)
+        }) : nil
         // Preserve prefix and spelling matches in titles and editorial terms.
         topicIndex = SearchIndex(entries: ordinary.map {
             SearchEntry(id: $0.id, title: $0.title, names: $0.names, terms: $0.terms, text: "", urgent: $0.urgent, general: $0.general)
@@ -507,6 +522,7 @@ struct GuideSearch: Sendable {
 
     /// Ranked candidates before the list removes conflicting instructions.
     func matches(_ text: String) -> [String] {
+        if let ids = completeTexts[text] { return ids }
         if let id = GuidePhrases.fireGuide(for: text) {
             if guides[id] != nil { return [id] }
             return hidden.contains(id) ? [SearchTerms.call] : []
@@ -700,8 +716,19 @@ struct GuideSearch: Sendable {
         if words.count >= 2 && !found.isEmpty { found += specificIndex.search(query: text) }
         // An isolated word in several unrelated instructions (for example a hotel in
         // travel safety and animal care) is insufficient to identify a subject.
-        if words.count == 1, found.count > 1, !found.contains(SearchTerms.call),
+        if words.count == 1, !found.isEmpty, !found.contains(SearchTerms.call),
            topicIndex.search(query: text).isEmpty { return [] }
+        if found.isEmpty, let translatedIndex {
+            let query = Self.normalize(text)
+            // A word in the body alone is not enough to infer an emergency.
+            found = translatedIndex.search(query: text).filter { id in
+                guard let guide = guides[id], !query.isEmpty else { return false }
+                let topic = " " + Self.normalize(guide.title + " " + guide.keywords)
+                return topic.contains(" " + query) || (words.count > 1 && guide.steps.contains {
+                    Self.normalize($0.text).contains(query)
+                })
+            }
+        }
         if let id = Self.violenceGuide(text) {
             // Never replace a hidden card with an unrelated emergency such as CPR.
             guard guides[id] != nil else { return [guides[SearchTerms.call]].compactMap { $0 } }
