@@ -295,7 +295,7 @@ const SIGNS: [(&str, &str, usize, bool); 20] = [
     ),
     (
         "smoke smoking smokes дым дымит дымится дыму дима димить rauch raucht qualmt fumée fume humo humea fumo dym dymi კვამლი",
-        "house home flat apartment basement stairs stairwell corridor battery charger oven socket дом доме квартире подъезде лестнице коридоре подвале батарея аккумулятор зарядка розетка будинку квартирі під'їзді коридорі батарея акумулятор haus wohnung treppenhaus keller akku steckdose maison appartement escalier cave batterie prise casa piso escalera sótano batería enchufe appartamento scale cantina batteria presa domu mieszkaniu klatce piwnicy bateria gniazdko სახლში ბინაში სადარბაზოში ბატარეა",
+        "kitchen кухне кухні küche cuisine cocina cucina kuchni სამზარეულოში house home flat apartment basement stairs stairwell corridor battery charger oven socket дом доме квартире подъезде лестнице коридоре подвале батарея аккумулятор зарядка розетка будинку квартирі під'їзді коридорі батарея акумулятор haus wohnung treppenhaus keller akku steckdose maison appartement escalier cave batterie prise casa piso escalera sótano batería enchufe appartamento scale cantina batteria presa domu mieszkaniu klatce piwnicy bateria gniazdko სახლში ბინაში სადარბაზოში ბატარეა",
         6,
         true,
     ),
@@ -2309,6 +2309,8 @@ mod tests {
             "Змея укусила брата",
             "We were prepared, but he is not breathing",
             "Has the house caught fire?",
+            "There is smoke in my kitchen",
+            "На кухне дым",
         ] {
             let language = if text.is_ascii() { "de" } else { "ru" };
             let language = if text.contains("fille") {
@@ -2322,6 +2324,7 @@ mod tests {
             "My phone does not respond",
             "Which brand is good?",
             "How often should I test the smoke alarm in my house?",
+            "How often should I test the smoke alarm in my kitchen?",
             "Где хранить инсулин?",
             "I fell in love near the window seat of a cafe in the old town",
             "",
