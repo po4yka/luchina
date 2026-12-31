@@ -9,6 +9,7 @@ import re
 import shutil
 import struct
 import subprocess
+import time
 import zlib
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
@@ -283,6 +284,14 @@ def without_duplicates(places):
     return sorted(kept, key=lambda item: item["id"])
 
 
+def extract(command, tries=5, pause=30):
+    """One lost connection stops the extract, and the places before it take long. Each start writes the file again."""
+    for left in reversed(range(tries)):
+        if not subprocess.run(command, check=not left).returncode:
+            return
+        time.sleep(pause)
+
+
 def build_places(path, box):
     with ProcessPoolExecutor() as pool:
         # A chunk has one copy of the wanted objects. One copy for each block of a large country never ends.
@@ -379,8 +388,8 @@ def main():
     (work / "places.json").write_text(json.dumps(places, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     region = work / "region.json"
     region.write_text(json.dumps({"type": "MultiPolygon", "coordinates": [[ring] for ring in rings]}))
-    subprocess.run(["pmtiles", "extract", options.tiles, work / "map.pmtiles",
-                    f"--region={region}" if rings else "--bbox=" + ",".join(map(str, box)), f"--maxzoom={options.maxzoom}"], check=True)
+    extract(["pmtiles", "extract", options.tiles, work / "map.pmtiles",
+             f"--region={region}" if rings else "--bbox=" + ",".join(map(str, box)), f"--maxzoom={options.maxzoom}"])
     region.unlink()
     tiles_date = check_tiles(work / "map.pmtiles")
     work.rename(options.output)

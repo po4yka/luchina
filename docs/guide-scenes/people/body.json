@@ -53,28 +53,23 @@
     "scene": "coolPatch"
   },
   "cpr-adult/5": {
-    "content": "da75573b549b08e8",
+    "content": "81e4202218e3e713",
     "view": "View from the open side with the hands, both arms and the chest.",
     "start": "The hands are on the chest without pressure.",
     "motion": "One slow compression, one complete return and then a row of compressions.",
     "check": "The hands stay on the chest. The chest is at its first level after each return.",
     "scene": "adultRecoil"
   },
-  "cpr-child/3": {
-    "content": "442d438b56597008",
-    "view": "Profile of the school-age model with both fingertips visible.",
-    "start": "The head rests on its support. The chin and the area below it have distinct outlines.",
-    "motion": "The fingers follow the chin bone while the forehead moves with the head.",
-    "check": "Inspect the contact at each end of the movement. The model represents only the school-age child.",
-    "scene": "childAirway"
-  },
   "cpr-child/8": {
-    "content": "442d438b56597008",
-    "view": "Cross-section through the chest with separate child and adolescent models.",
-    "start": "Show each resting chest depth and its own guide limits. Use a fixed back reference.",
-    "motion": "Follow the two chest sections relative to their own fixed backs. Show full return to each reference line.",
-    "check": "Pause in the middle and at the end. Compare travel and return without inferring depth or rhythm from playback.",
-    "scene": "ribReturn"
+    "content": "a814fa43e639e259",
+    "view": "View from the open side with the hands, both arms and the chest. The second scene looks at the thumbs from the side.",
+    "start": "The hands or the thumbs are on the chest without pressure.",
+    "motion": "One slow compression, one complete return and then a row of compressions at the rate of the guide.",
+    "check": "The hands stay on the chest. The chest is at its first level after each return.",
+    "scene": "childDepth",
+    "details": [
+      "infantDepth"
+    ]
   },
   "earthquake/1": {
     "content": "7fb6c7ab435773db",
@@ -173,7 +168,7 @@
     "scene": "smokeCrawl"
   },
   "hypothermia/1": {
-    "content": "f0878d096a55f0ba",
+    "content": "348424e756363afb",
     "view": "Full resting figure with separate close views of the lips and chest.",
     "start": "Keep cold exposure visible and let the viewer isolate a single reported sign.",
     "motion": "Show persistent shivering separately from drowsiness, speech, fatigue, confusion, breathing or skin changes. Switch to no response without a staged collapse.",
@@ -181,7 +176,7 @@
     "scene": "seatedShiver"
   },
   "hypothermia/5": {
-    "content": "f0878d096a55f0ba",
+    "content": "348424e756363afb",
     "view": "Supported infant in profile, with the face and limbs unobstructed.",
     "start": "Use an infant model and a separate reference for usual posture and feeding response.",
     "motion": "Switch among limpness, unusual quietness with sleepiness, and refusal to feed. Label reported cold skin separately, including the bright red example.",
@@ -541,7 +536,7 @@
     "scene": "forwardSeat"
   },
   "person-in-water/2": {
-    "content": "d554652a072177b3",
+    "content": "bd228a61293c412e",
     "view": "Low side view with the waterline, face and shore visible.",
     "start": "The person hears the caller while supported by the water.",
     "motion": "The person leans back and spreads both arms and legs. Compare the float with small movements of the hands and feet.",
