@@ -6,7 +6,7 @@ import notify
 /// The functions that the system can open. All of them are public, so they also work with a locked plan.
 /// A saved shortcut keeps the raw value, so do not change it.
 enum PublicFunction: String, AppEnum {
-    case urgent, light, compass, water, hospital, phrases
+    case urgent, light, compass, water, hospital, phrases, fridge, departure
 
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("Function", table: "System"))
     static let caseDisplayRepresentations: [Self: DisplayRepresentation] = [
@@ -16,6 +16,8 @@ enum PublicFunction: String, AppEnum {
         .water: DisplayRepresentation(title: LocalizedStringResource("Water", table: "System"), image: .init(systemName: "drop.fill")),
         .hospital: DisplayRepresentation(title: LocalizedStringResource("Hospital", table: "System"), image: .init(systemName: "cross.fill")),
         .phrases: DisplayRepresentation(title: LocalizedStringResource("Phrases", table: "System"), image: .init(systemName: "character.bubble")),
+        .fridge: DisplayRepresentation(title: LocalizedStringResource("Fridge without power", table: "System"), image: .init(systemName: "refrigerator.fill")),
+        .departure: DisplayRepresentation(title: LocalizedStringResource("Departure time for a walk", table: "System"), image: .init(systemName: "figure.walk.departure")),
     ]
 
     /// A widget can open the app only with a link. The app registers no scheme, so another app cannot use the link.
@@ -34,6 +36,8 @@ enum PublicFunction: String, AppEnum {
         case .water: "drop.fill"
         case .hospital: "cross.fill"
         case .phrases: "character.bubble"
+        case .fridge: "refrigerator.fill"
+        case .departure: "figure.walk.departure"
         }
     }
 }

@@ -16,6 +16,7 @@ VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "millilitre", "drop", "percent", "count",
          "day", "week", "month", "degree", "celsius", "fahrenheit", "foot", "yard", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
+GAPS = Path(__file__).with_name("guide-review-gaps.json")
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
 
@@ -92,6 +93,17 @@ def check_value(guide, key, value):
         require({low, high} <= quoted and low <= value["amount"] <= high, f"{name} is outside the quoted range")
     else:
         require(value["amount"] in quoted, f"{name} is not in the quote from the source")
+
+
+def check_vendors(name, checks, content, gaps, code):
+    """Two vendors must check the current content. A gap is an old text that did not have these checks when the rule started."""
+    vendors = {check["vendor"] for check in checks if check["content"] == content}
+    if len(vendors) >= 2:
+        require(name not in gaps, f"{name} now has checks by two vendors. Remove it from {GAPS.name}")
+        return
+    found = " and ".join(sorted(vendors)) or "no vendor"
+    require(name in gaps, f"{name} needs checks of the current content by models from two vendors. It has {found}")
+    require(gaps[name] == code, f"{name} changed, so its gap is not valid. It needs checks by models from two vendors and has {found}")
 
 
 def check_review(review, guide, code):
@@ -373,13 +385,22 @@ def main():
         check_guide(guide, path.stem)
         guides[path.stem] = guide
     require(APP_GUIDES <= set(guides), "A guide about the app is missing")
+    gaps = load(GAPS)
+    require(set(gaps) <= set(guides) | {"shelter"}, f"{GAPS.name} names a missing guide")
     reviews = {path.stem for path in (folder / "Reviews").iterdir()}
     require(reviews == set(guides) - APP_GUIDES, f"Guides and review records differ: {reviews ^ (set(guides) - APP_GUIDES)}")
     for name, guide in guides.items():
         code = codes[name] = content((folder / f"{name}.json").read_bytes())
         if name in reviews:
-            check_review(load(folder / "Reviews" / f"{name}.json"), guide, code)
+            review = load(folder / "Reviews" / f"{name}.json")
+            check_review(review, guide, code)
+            # The code of the file alone: a change of the interface text must not hide a change of the guide.
+            check_vendors(name, review["checks"], code, gaps, hashlib.sha256((folder / f"{name}.json").read_bytes()).hexdigest())
         print(f"{name} version {guide['version']}, content {code}")
+    # ShelterTests.swift compares this code with the current text of the card.
+    shelter = load(RESOURCES / "ShelterReview.json")
+    check_vendors("shelter", shelter["reviews"], shelter["content"], gaps, shelter["content"])
+    print(f"{len(gaps)} texts still need checks by models from two vendors")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
     check_references(guides, withdrawn, codes=codes)
 

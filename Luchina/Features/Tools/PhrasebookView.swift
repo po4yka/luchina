@@ -61,7 +61,15 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        let finished = ObjectIdentifier(utterance)
+        finish(ObjectIdentifier(utterance))
+    }
+
+    /// The system can also end the speech.
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        finish(ObjectIdentifier(utterance))
+    }
+
+    private nonisolated func finish(_ finished: ObjectIdentifier) {
         Task { @MainActor in
             // The user can start the next phrase before this runs.
             guard current == finished else { return }

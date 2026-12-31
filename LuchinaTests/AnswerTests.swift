@@ -753,6 +753,19 @@ private final class SlowModel: AnswerModel {
         #expect(answer.statements.isEmpty && answer.removed == 2)
     }
 
+    /// MLX keeps all weights in memory.
+    @Test func aModelThatDoesNotFitInTheMemoryDoesNotOpen() async throws {
+        let large = try package("model.large", type: "model", files: [MLXModel.file: Data("{}".utf8)], changes: ["memory": 1])
+        let opened = Mutex(0)
+        let host = host { _ in opened.withLock { $0 += 1 }; throw AnswerModelError.unknownFormat }
+        phone.freeMemory = 100 << 20
+        await #expect(throws: AnswerModelError.noMemory) { try await host.write(prompt, with: large) }
+        #expect(opened.withLock { $0 } == 0)
+        phone.freeMemory = 1 << 30
+        await #expect(throws: AnswerModelError.unknownFormat) { try await host.write(prompt, with: large) }
+        #expect(opened.withLock { $0 } == 1)
+    }
+
     @Test func lowPowerHeatAndBackgroundStopTheModel() async throws {
         let changes: [(AnswerModelHost.Pause, (Phone) -> Void, Notification.Name)] = [
             (.lowPower, { $0.isLowPower = true }, .NSProcessInfoPowerStateDidChange),

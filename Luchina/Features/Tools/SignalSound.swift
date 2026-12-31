@@ -78,6 +78,15 @@ final class SignalSound {
         AVAudioSession.sharedInstance().currentRoute.outputs.contains { $0.portType != .builtInSpeaker }
     }
 
+    /// The signal is as loud as possible, so it must not reach headphones. The screen gets the same notification later on the main thread.
+    /// Without a queue, this code runs at once on the thread of the notification.
+    private nonisolated static func silenceOnExternalOutput(_ player: AVAudioPlayer) -> any NSObjectProtocol {
+        nonisolated(unsafe) let player = player
+        return NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: nil) { _ in
+            if AVAudioSession.sharedInstance().currentRoute.outputs.contains(where: { $0.portType != .builtInSpeaker }) { player.pause() }
+        }
+    }
+
     @SoundActor static func playOnSpeaker(_ sound: Data, audible: Bool) throws -> Playback {
         #if DEBUG && targetEnvironment(simulator)
         // A UI test uses this argument, because the simulator plays through the Mac.
@@ -101,8 +110,15 @@ final class SignalSound {
             player.numberOfLoops = -1
             player.volume = audible ? 1 : 0
             guard player.play() else { throw Problem.failed }
+            let guardian = silenceOnExternalOutput(player)
+            // The output can change between the first check and the observer.
+            if usesExternalOutput {
+                player.stop()
+                NotificationCenter.default.removeObserver(guardian)
+                throw Problem.externalOutput
+            }
             return Playback(setAudible: { player.setVolume($0 ? 1 : 0, fadeDuration: 0.005) },
-                            stop: { player.stop(); release() })
+                            stop: { NotificationCenter.default.removeObserver(guardian); player.stop(); release() })
         } catch {
             release()
             throw error
@@ -163,8 +179,11 @@ extension View {
                 let context = note.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext
                 if context?.source != .app { sound.interrupt(.interrupted) }
             }
-            .onReceive(center.publisher(for: AVAudioSession.routeChangeNotification).receive(on: DispatchQueue.main)) { _ in
+            .onReceive(center.publisher(for: AVAudioSession.routeChangeNotification).receive(on: DispatchQueue.main)) { note in
                 guard sound.isPlaying else { return }
+                // The player already stopped, also if the new device is away again.
+                let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt).flatMap(AVAudioSession.RouteChangeReason.init)
+                if reason == .newDeviceAvailable { return sound.interrupt(.externalOutput) }
                 Task { if await SignalSound.usesExternalOutput { sound.interrupt(.externalOutput) } }
             }
             .onReceive(center.publisher(for: AVAudioSession.mediaServicesWereResetNotification).receive(on: DispatchQueue.main)) { _ in

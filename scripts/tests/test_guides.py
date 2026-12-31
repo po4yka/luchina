@@ -70,6 +70,19 @@ class GuideTests(unittest.TestCase):
         for change in ({"by": "model"}, {"result": "rejected"}):
             self.reject_review("invalid decision", lambda review: review.update(decision=decision | change))
 
+    def test_a_text_needs_current_checks_by_two_vendors(self):
+        def check(checks, gaps, code="file"):
+            verifier["check_vendors"]("burns", checks, "code", gaps, code)
+
+        both = self.review["checks"]
+        old = [both[0], {**both[1], "content": "old"}]
+        check(both, {})
+        check(old, {"burns": "file"})
+        for message, checks, gaps in (("It has no vendor", [], {}), ("It has Anthropic", old, {}), ("It has OpenAI", [both[1], both[1]], {}),
+                                      ("its gap is not valid", old, {"burns": "earlier file"}), ("Remove it", both, {"burns": "file"})):
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                check(checks, gaps)
+
     def test_content_code_covers_the_guide_and_the_interface(self):
         around = verifier["interface"]()
         for warning in ("Not reviewed by a medical professional.", "Не проверено медицинским специалистом."):

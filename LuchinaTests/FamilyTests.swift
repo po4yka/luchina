@@ -585,6 +585,43 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(plan.state(of: ben.id, at: now).help == nil && !plan.isCurrent(plan.history[0], at: now))
     }
 
+    @Test func `a slow clock does not hide a request for help`() throws {
+        var plan = Household()
+        let ben = Member()
+        plan.save(ben)
+        let safe = try report(.safe, "2027-01-01T10:00:00Z", ben.id)
+        // The iPhone of Ben is three hours slow. It sent the request at 12:00.
+        var help = try report(.help, "2027-01-01T09:00:00Z", ben.id, received: "2027-01-01T12:00:00Z")
+        help.device = UUID()
+        help.order = 7
+        let now = try date("2027-01-01T12:01:00Z")
+        for history in [[safe, help], [help, safe]] {
+            plan.history = history
+            #expect(plan.state(of: ben.id, at: now).kind == .help && plan.isCurrent(help, at: now) && !plan.isCurrent(safe, at: now))
+        }
+        // One bundle brings two reports with the same receipt time.
+        var moving = try report(.moving, "2027-01-01T08:50:00Z", ben.id, received: "2027-01-01T12:00:00Z")
+        moving.device = help.device
+        moving.order = 6
+        for history in [[safe, moving, help], [help, moving, safe]] {
+            plan.history = history
+            #expect(plan.state(of: ben.id, at: now).kind == .help)
+        }
+        // A later loss of contact does not remove the request.
+        plan.history = try [safe, help, CheckIn(kind: .lost, place: "", created: date("2027-01-01T12:20:00Z"), member: ben.id)]
+        let lost = try plan.state(of: ben.id, at: date("2027-01-01T12:21:00Z"))
+        #expect(lost.kind == .lost && lost.help?.id == help.id)
+        // A new report ends the request.
+        plan.history = try [safe, help, report(.safe, "2027-01-01T12:30:00Z", ben.id)]
+        #expect(try plan.state(of: ben.id, at: date("2027-01-01T12:31:00Z")).kind == .safe)
+        // The same iPhone already sent a later report, so its old request is not new.
+        var later = try report(.safe, "2027-01-01T09:30:00Z", ben.id, received: "2027-01-01T11:00:00Z")
+        later.device = help.device
+        later.order = 8
+        plan.history = [later, help]
+        #expect(plan.state(of: ben.id, at: now).kind == .safe)
+    }
+
     @Test func `a late old report and a wrong clock do not hide newer news`() throws {
         var plan = Household()
         let ben = Member()

@@ -42,8 +42,9 @@ struct LegacyHousehold: Decodable {
         plan.pets = (0 ..< pets).map { _ in Pet() }
         // With several people the plan does not say who uses this iPhone.
         plan.devices[0].owner = people == 1 ? plan.members[0].id : nil
-        if !contact.trimmed.isEmpty || internationalPhone != nil {
-            plan.contacts = [TrustedContact(name: contact, phone: internationalPhone ?? "", anotherRegion: true)]
+        let phone = (internationalPhone ?? "").trimmed
+        if !contact.trimmed.isEmpty || !phone.isEmpty {
+            plan.contacts = [TrustedContact(name: contact, phone: phone, anotherRegion: true)]
         }
         plan.windowNote = window
         if !fallback.isEmpty || hours != 6 { plan.rules = [MissedRule(hours: hours, action: fallback)] }

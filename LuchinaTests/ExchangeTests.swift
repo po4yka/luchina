@@ -373,6 +373,30 @@ private extension Household {
         try from.receive(from: to)
     }
 
+    @Test func `a new time from another iPhone does not start as a missed contact`() throws {
+        var (ann, ben) = try family()
+        // `start` is 08:00 GMT.
+        ann.windows = [ContactWindow(hour: 20, zone: "GMT", agreed: start.addingTimeInterval(-9 * 86400))]
+        try send(&ann, &ben)
+        try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start.addingTimeInterval(-5 * 86400))
+        let other = ann.members[0].id, agreed = ben.windows[0].agreed
+        ben.history.append(CheckIn(kind: .safe, place: "", created: start.addingTimeInterval(-10 * 3600), member: other))
+        #expect(ben.missedContact(other, at: start) == nil)
+        // A change of another value keeps the start of the window.
+        ann.change { $0.city = "Another city" }
+        try send(&ann, &ben)
+        try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start)
+        #expect(ben.windows[0].agreed == agreed)
+        ann.change { $0.windows[0].hour = 6 }
+        try send(&ann, &ben)
+        let old = ben
+        try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start)
+        ben.updateExpectations(from: old, at: start)
+        #expect(ben.windows[0].hour == 6 && ben.missedContact(other, at: start) == nil)
+        // The first missed contact is the one of the next day.
+        #expect(ben.missedContact(other, at: start.addingTimeInterval(86400)) != nil)
+    }
+
     @Test func `a new iPhone takes the plan and keeps its own values`() throws {
         var (ann, ben) = try family()
         let own = ben.report(.safe)
@@ -714,6 +738,48 @@ private extension Household {
         #expect(second.household?.link.outgoing.last?.state != .received && first.household == nil)
         a.stop()
         b.stop()
+    }
+
+    @Test func `a lock removes the prepared copy before the plan closes`() async throws {
+        let (first, _) = try await sessions()
+        let peer = try #require(first.household?.peer)
+        #expect(first.update { $0.changeRecovery { $0.code = RecoveryCode() } })
+        let nearby = Nearby(session: first) { [] }
+        try await nearby.copies.prepare(for: peer, documents: false, app: AppLocale(language: .english, region: "US"))
+        nearby.stop()
+        #expect(nearby.copies.states[peer] == .waiting)
+        nearby.stop(forLock: true)
+        #expect(nearby.copies.states.isEmpty && nearby.copies.offer(for: peer) == nil && first.household != nil)
+    }
+
+    @Test func `a fast sender waits and loses no packet`() async throws {
+        let stream = PacketStream(), packet = Data(count: 100_000)
+        var isReady = false
+        for _ in 0 ..< 12 { #expect(stream.add(FrameBuffer.frame(packet))) }
+        stream.whenReady { isReady = true }
+        #expect(!isReady)
+        var packets = stream.packets.makeAsyncIterator()
+        for _ in 0 ..< 12 { #expect(await packets.next(isolation: #isolation) == packet) }
+        #expect(isReady)
+        // The reader can wait first, and the end arrives after the last packet.
+        let reader = Task { var packets = stream.packets.makeAsyncIterator(); return await packets.next(isolation: #isolation) }
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(stream.add(FrameBuffer.frame(Data([1]))) && stream.add(FrameBuffer.frame(Data([2]))))
+        stream.finish()
+        #expect(await reader.value == Data([1]))
+        #expect(await packets.next(isolation: #isolation) == Data([2]))
+        #expect(await packets.next(isolation: #isolation) == nil)
+        // Bluetooth cannot wait, so too much data ends the connection.
+        let flooded = PacketStream()
+        #expect((0 ..< 60).contains { _ in !flooded.add(FrameBuffer.frame(packet)) })
+    }
+
+    @Test func `a stopped reader does not wait for a packet`() async throws {
+        let stream = PacketStream()
+        let reader = Task { var packets = stream.packets.makeAsyncIterator(); return await packets.next(isolation: #isolation) }
+        try await Task.sleep(for: .milliseconds(20))
+        reader.cancel()
+        #expect(await reader.value == nil)
     }
 
     @Test func `a locked plan stops the exchange`() async throws {

@@ -130,7 +130,8 @@ import Network
                 guard let self else { return }
                 if let data, !self.stream.add(data) { return self.close() }
                 if complete || error != nil { return self.close() }
-                self.receive()
+                // TCP makes the other iPhone wait.
+                self.stream.whenReady { [weak self] in self?.receive() }
             }
         }
     }
