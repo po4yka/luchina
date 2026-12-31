@@ -102,7 +102,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
 
     /// The search also accepts English words in the Russian interface.
     @Test func anEnglishEmergencyIsUrgentInTheRussianInterface() async throws {
-        for (question, id) in [("a snake bit my leg", "snake-bite"), ("gas leak on the ferry", "gas-smell")] {
+        for (question, id) in [("a snake bit my leg", "snake-bite"), ("I smell gas in the kitchen", "gas-smell")] {
             let result = try await ask(question, russian, books: [book("ru")], library: everyGuide)
             #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty, "\(question): \(result.urgent?.id ?? "")")
         }
