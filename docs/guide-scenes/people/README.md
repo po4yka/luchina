@@ -214,7 +214,7 @@ The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each
 | 6, 7 | The fingers of the far hand went to the eye. The wrist touched the corner of the mouth in the last position. | Corrected. The knuckles touch the cheek in front of the ear. The wrist is below the jaw. |
 | 7 | The chin lift on the side was not clear. The hand hid the eyes. | Partly corrected. Two fingertips are at the chin and the other hand is on the forehead. The camera shows only one of the fingertips well, and the wrist stays sharply bent. |
 | 7, 10 | The head was above the mat, and the helper hid the bent top leg. | Corrected. The head rests lower and the camera moved. One model still saw a small gap. |
-| 7, 9 | The camera changes its side after the turn. | Not changed. The face and the open airway are visible only from the front. The movement of the camera is slow. |
+| 7, 9 | The camera changes its side after the turn. | Not changed. The face and the open airway are visible only from the front. The movement of the camera is slow. In step 9, the camera goes around the feet. The check on an iPhone 17 Pro Max showed that the back of a helper hid the head on the other way. |
 | 7, 9 | The helper hides the hand at the cheek during the turn. | Not changed. The pictures before and after the turn show the contact. |
 | 8 | "Do not let go" had no condition for a person who is alone. | Corrected. The caption says "while the airway stays open". |
 | 9 | "No helper?" was shown together with two helpers. | Corrected. The caption is removed. The text of the step has this case. |

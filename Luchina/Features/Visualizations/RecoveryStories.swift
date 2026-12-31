@@ -494,10 +494,18 @@ enum RecoveryStories {
         walk(&story, 2, hold: 0.1, 2, to: bend(2).body(turned))
         move(&story, 1.6, hold: 0.2, nil, turned, angled, steps: 2, by: [bend(2)])
         // The view goes to the front, because the face and the open airway are what the helpers watch.
-        story.go(3.4, hold: 0.2) {
-            $0.people[2].pose = R.helper(0.40, knees: -0.88, back: 0.24, look: turned.joints.position("head"), least: 0.3)
-            $0.point = angled.joints.point("head", P.mouth)
-            $0.focus = shot(scene, [-0.04, 0.26, -0.24], 0.80, yaw: 2.75, up: 0.40)
+        // It goes around the feet and a little higher on the way. On the other way, the back of the first helper hides the head.
+        let start = story.beats[story.beats.count - 1].stage
+        var front = start
+        front.people[2].pose = R.helper(0.40, knees: -0.88, back: 0.24, look: turned.joints.position("head"), least: 0.3)
+        front.point = angled.joints.point("head", P.mouth)
+        front.focus = shot(scene, [-0.04, 0.26, -0.24], 0.80, yaw: 2.75 - 2 * .pi, up: 0.40)
+        for step in 1 ... 8 {
+            let share = Float(step) / 8
+            story.go(4.4 / 8, hold: step == 8 ? 0.2 : 0) {
+                $0 = .mix(start, front, share)
+                $0.focus.tilt += 0.3 * sin(.pi * share)
+            }
         }
         story.go(6.4, "Keep holding the head and neck. Watch the breathing.", cycle: breaths(2))
         story.mirror = true
@@ -604,7 +612,7 @@ enum RecoveryStories {
             (stage.people[0].pose, stage.people[1].pose) = (baby(low), hold(low))
         }) {
             ($0.people[0].pose, $0.people[1].pose) = (baby(1), hold(1))
-            $0.focus = shot(scene, [0, 0.68, -0.18], 0.44, yaw: 0.3, up: 0.42)
+            $0.focus = shot(scene, [0, 0.70, -0.18], 0.50, yaw: 0.3, up: 0.42)
         }
         story.go(6, hold: 0.4, "Keep checking the breathing and the response until help arrives.", cycle: breaths(3))
         story.go(6.4, "No response and the breathing is absent, not normal or uncertain: place on the back and start CPR.")
