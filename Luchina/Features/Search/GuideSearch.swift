@@ -701,7 +701,15 @@ struct GuideSearch: Sendable {
         if let matches = completeTexts[text] { return matches.compactMap { guides[$0] } }
         // A violence guide starts with the emergency action. Keep its exact route in ordinary search.
         // The urgent and answer paths still use the danger flag.
-        if Self.violenceGuide(text) == nil, let id = priority(text) { return [exactGuide(id, text: text)].compactMap(\.self) }
+        let fall = ["fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "впав", "впала"]
+        if Self.violenceGuide(text) == nil, let id = priority(text) {
+            // A translated report of a fall can have a danger flag. Offer the visible
+            // guide alongside the regional call. Urgent search still uses the flag.
+            if id == SearchTerms.call, fall.contains(Self.key(text)) {
+                return [guides["older-fall"], guides[SearchTerms.call]].compactMap(\.self)
+            }
+            return [exactGuide(id, text: text)].compactMap(\.self)
+        }
         if let id = rolePhrase(text) {
             if let guide = guides[id] { return [guide] }
             if hidden.contains(id) || danger(text) { return [guides[SearchTerms.call]].compactMap { $0 } }
@@ -722,7 +730,6 @@ struct GuideSearch: Sendable {
         let first: String?
         // A report of a fall without a cause does not imply ice or a power line.
         // Keep the call when the guide is unavailable.
-        let fall = ["fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "впав", "впала"]
         if found.first == SearchTerms.call, words.count == 1, fall.contains(Self.key(text)) {
             first = "older-fall"
         } else if prefixes(["упал", "fell"]) && prefixes(["бабуш", "дедуш", "grandma", "grandpa"]) && !prefixes(["кров", "bleed", "лед", "ice"]) {

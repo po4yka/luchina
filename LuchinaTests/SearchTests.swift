@@ -481,6 +481,15 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test(arguments: [(AppLanguage.german, "gestürzt"), (.french, "tombé")])
+    func aTranslatedFallKeepsTheGuideAndTheEmergencyCall(_ language: AppLanguage, _ query: String) {
+        let search = GuideSearch(app(language), library: complete)
+        #expect(search.find(query).map(\.id) == ["older-fall", SearchTerms.call])
+        #expect(search.urgent(query, certain: []).map(\.id) == SearchTerms.call)
+        #expect(GuideSearch(app(language), library: withdrawn).find(query).map(\.id) == [SearchTerms.call])
+        #expect(GuideSearch(app(language, "001"), library: withdrawn).find(query).isEmpty)
+    }
+
     /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.
     @Test(arguments: AppLanguage.allCases)
     func theUrgentGuideIsFirst(_ language: AppLanguage) throws {
