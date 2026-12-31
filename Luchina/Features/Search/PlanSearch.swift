@@ -3,7 +3,7 @@ import SwiftUI
 /// A record of the unlocked plan. The app makes it from the plan for each search and never saves it.
 struct PlanRecord: Identifiable, Equatable {
     enum Target: Hashable {
-        case members, contacts, points, medicines, home, belongings
+        case members, contacts, points, medicines, home, belongings, quake
         case batch(UUID), document(UUID)
     }
 
@@ -87,6 +87,7 @@ struct PlanRecordView: View {
                         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
                 case .medicines: MedicineCabinet()
                 case .home: HomePlanView()
+                case .quake: QuakeRoomsView()
                 case .belongings: BelongingsView()
                 case let .batch(id): BatchDetail(id: id)
                 case let .document(id): DocumentView(id: id)

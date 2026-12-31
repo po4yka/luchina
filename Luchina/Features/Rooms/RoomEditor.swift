@@ -54,6 +54,9 @@ struct RoomEditor: View {
         }
 
         func save(in plan: inout Household) {
+            var room = room
+            // The check opens from this editor and saves its own changes, so the draft can have an old value.
+            room.quake = plan.room(room.id)?.quake
             plan.saveRoom(room)
             plan.updateHome { home in
                 if let index = home.places.firstIndex(where: { $0.room == room.id }) { home.places[index] = place }
@@ -92,6 +95,14 @@ struct RoomEditor: View {
             }
             openings
             ways
+            if saved {
+                Section {
+                    NavigationLink { QuakeRoomView(id: draft.room.id) } label: { Label(app.text("Earthquake check", table: "Quake"), systemImage: "checklist") }
+                        .accessibilityIdentifier("room.quake")
+                } footer: {
+                    Text(app.text("The check uses the saved room.", table: "Quake"))
+                }
+            }
         }
     }
 
