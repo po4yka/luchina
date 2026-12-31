@@ -42,6 +42,11 @@ FACES = {
         "shape": {"head/head-round": 0.4, "eyes/eye-scale-incr": 0.8, "eyes/eye-bag-decr": 0.6, "eyes/eye-corner2-up": 0.7,
                   "mouth/mouth-angles-up": 1.0},
         "lips": [0.96, 0.72, 0.73], "full": (0.0060, 0.0092), "warm": 1.0, "iris": [0.46, 0.33, 0.21], "brow": (0.0205, 0.0050, 0.0238, 0.0027), "lash": 0.0010},
+    "infant": {
+        "mix": {},
+        "units": {"mouthSmile": 0.40},
+        "shape": {"head/head-round": 0.4, "eyes/eye-bag-decr": 0.6, "mouth/mouth-angles-up": 0.6},
+        "lips": [0.97, 0.74, 0.75], "full": (0.0060, 0.0088), "warm": 1.0, "iris": [0.42, 0.48, 0.54], "brow": (0.0205, 0.0040, 0.0230, 0.0018), "lash": 0.0007},
 }
 # The shapes that the app mixes into a face. A patient lies with closed eyes, so such a face needs only the relaxed shape.
 # Each one is small: it must look like a person who works with care, not like fear or pain.
@@ -52,7 +57,7 @@ EXPRESSIONS = {
     "RescueBreath": {"jawOpen": 0.40, "mouthFunnel": 0.85, "mouthPucker": 0.40, "mouthSmile": -0.30},
 }
 RELAXED = {"mouthSmile": -0.35}
-PATIENTS = ("adult", "child")
+PATIENTS = ("adult", "child", "infant")
 
 
 def expressions(name):
@@ -84,7 +89,7 @@ def reshape(body, normal, plain, other, patient):
     """Take the head of another mix. `plain` is that mix without the details of the person.
     The middle of the mouth stays in its place, because the lips of the helper and of the patient meet there. The mouth, nose, chin
     and forehead of a patient stay within 2 mm of the shared figure, because hands and rescue breaths touch them."""
-    s, k = body.source, body.scale
+    s, k = body.source, body.face
     head = np.array([m in ("head", "neck03", "neck02") or m.startswith("eye") for m in body.main]) | s.is_eye
     middle = (body.at("eye.L") + body.at("eye.R")) / 2
     size = np.ptp(body.points[head, 1]) / np.ptp(plain.points[head, 1])
@@ -143,7 +148,7 @@ def rims(body, layout):
         elif layout.kind[f] == "inside":
             inner.update(face)
     edge = body.points[sorted(outer & inner)]
-    high = edge[:, 1] > body.at("eye.L")[1] - 0.03 * body.scale
+    high = edge[:, 1] > body.at("eye.L")[1] - 0.03 * body.face
     steps, out = np.linspace(0, 1, 12)[:, None], {}
 
     def loop(points, center, flat=1):
@@ -165,7 +170,7 @@ def rims(body, layout):
 
 def paint(body, layout, person, p, n, head, color, height):
     """Warm places, lips, brows, lashes and soft lines of age. All edges are soft, so no line looks like a cut."""
-    k, face = body.scale, FACES[person]
+    k, face = body.face, FACES[person]
     old, hair = person == "adult", tint_ratio(body.look["hair"], body.look["skin"])
     strands, edge = Noise(4), rims(body, layout)
     left, right = body.at("eye.L"), body.at("eye.R")

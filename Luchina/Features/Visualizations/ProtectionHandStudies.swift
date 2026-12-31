@@ -7,34 +7,6 @@ private let toward = V3(0, 0, 1)
 private let neutral = simd_quatf(real: 1, imag: .zero)
 
 extension SceneDrawing {
-    /// School-age child only. The model starts after a breath with no visible rise.
-    /// The only reachable object projects outside the lip. There is no inward sweep.
-    mutating func visibleAtLip(_ t: Float, alternate: Bool) {
-        let approach = phase(t, 0.02, 0.18)
-        let close = phase(t, 0.19, 0.29)
-        let out = phase(t, 0.31, 0.56)
-        let adjust = phase(t, 0.75, 0.98)
-        let pose = ChildPose(tilt: 0.063 + 0.205 * adjust)
-        childOnSupport(pose, full: false)
-        let lip = pose.head([0, -0.094, 0.159])
-        let object = lip + V3(-0.088 * out, 0.024 + 0.316 * out, 0.128 * out)
-        group(visible: !alternate && t < 0.58) { d in
-            d.ball(lip, [0.05, 0.009, 0.082], .leather)
-            d.ball(object, [0.045, 0.055, 0.041], .amber)
-            let p = object + upright * (0.177 * (1 - approach))
-            d.workingHand(at: p, .pinch(gap: 0.041, open: 1 - close),
-                          rotation: simd_quatf(angle: 1.36, axis: toward), scale: 0.287)
-        }
-        let support = phase(t, alternate ? 0.12 : 0.59, 0.74)
-        group(visible: alternate || t >= 0.58) { d in
-            d.chinSupport(pose, gap: 1 - support)
-            let forehead = pose.head([0, 0.061, 0.165 + 0.148 * (1 - support)])
-            d.workingHand(at: forehead, .palm(curl: 0.06, spread: 0.15),
-                          rotation: pose.rotation * simd_quatf(angle: -.pi / 2, axis: lateral),
-                          side: -1, scale: 0.239)
-        }
-    }
-
     /// The hand has an open posture even at its nearest point. The object is stationary.
     mutating func protectEye(_ t: Float) {
         let come = phase(t, 0, 0.27)

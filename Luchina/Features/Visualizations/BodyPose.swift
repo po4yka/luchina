@@ -91,15 +91,26 @@ struct BodyRig {
         return (fingers, simd_normalize(simd_cross(across, fingers)) * side.sign)
     }
 
-    /// The bundled adult, or nothing if the file is missing or damaged. An example then has no story.
-    static let bundled = Bundle.main.url(forResource: "adult", withExtension: "json")
-        .flatMap { try? Data(contentsOf: $0) }.flatMap { try? BodyRig(json: $0) }
+    /// The bundled people, or nothing if a file is missing or damaged. An example then has no story.
+    static let bundled: (adult: BodyRig, child: BodyRig, infant: BodyRig)? = {
+        func load(_ name: String) -> BodyRig? {
+            Bundle.main.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) }.flatMap { try? BodyRig(json: $0) }
+        }
+        guard let adult = load("adult"), let child = load("child"), let infant = load("infant") else { return nil }
+        return (adult, child, infant)
+    }()
 
-    /// Only a story and its people use this model, and there is no story without it.
-    static var adult: BodyRig {
-        guard let bundled else { preconditionFailure("A story started without the body model") }
+    /// Only a story and its people use these models, and there is no story without them.
+    private static var people: (adult: BodyRig, child: BodyRig, infant: BodyRig) {
+        guard let bundled else { preconditionFailure("A story started without the body models") }
         return bundled
     }
+    static var adult: BodyRig { people.adult }
+    static var child: BodyRig { people.child }
+    static var infant: BodyRig { people.infant }
+
+    /// The size of the trunk and the limbs, as a part of the adult.
+    var scale: Float { position("neck01").y / 1.457 }
 }
 
 /// A pose by its contacts. State where the hands and feet are. The joints between them follow.
