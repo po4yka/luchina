@@ -1,0 +1,106 @@
+{
+  "content": "16dcd9a7e3d2459b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "78511e83e14a9da2",
+      "findings": [
+        {
+          "text": "Going outside for a signal can be dangerous.",
+          "resolution": "A safety condition added in steps 1 and 5."
+        },
+        {
+          "text": "The Russian text limited the call to danger to life, and step 7 discouraged calls for others.",
+          "resolution": "Step 1 covers any emergency, for yourself or others. Step 7 keeps the call for help."
+        },
+        {
+          "text": "The iOS version, iMessage and the country of purchase were missing.",
+          "resolution": "Added to step 2 and the Georgian text."
+        },
+        {
+          "text": "Dense trees can block the message completely.",
+          "resolution": "Added to step 5."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "78511e83e14a9da2",
+      "findings": [
+        {
+          "text": "The step on danger gave no way to lower the risk.",
+          "resolution": "Links to the privacy card. Contact with rescuers has priority."
+        },
+        {
+          "text": "The Georgian text lost the country of purchase.",
+          "resolution": "Added. The app does not list the countries, because the list can change."
+        },
+        {
+          "text": "The languages differed in step 1.",
+          "resolution": "Both say emergency and a clear view of the sky."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "639f8d231454de43",
+      "findings": [
+        {
+          "text": "The advice to move away could break contact during an SOS.",
+          "resolution": "Step 7 says to stay in contact and follow instructions."
+        },
+        {
+          "text": "The ban on leaving shelter contradicted the instruction to go outside.",
+          "resolution": "The condition is now danger outside."
+        },
+        {
+          "text": "Satellite SMS always needs the carrier.",
+          "resolution": "Corrected in step 2."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "639f8d231454de43",
+      "findings": [
+        {
+          "text": "After an SOS, the reader moved without telling the rescuers.",
+          "resolution": "Step 7 tells the reader to inform them."
+        },
+        {
+          "text": "The Russian word meant any interference.",
+          "resolution": "Changed to jamming."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "16dcd9a7e3d2459b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "16dcd9a7e3d2459b",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
