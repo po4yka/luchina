@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "local-network",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "wifi.router",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eff": {
+      "title": "A Hacker's Guide to Circumventing Internet Shutdowns",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://www.eff.org/deeplinks/2026/05/hackers-guide-circumventing-internet-shutdowns",
+      "region": "001",
+      "published": "2026-05-12",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    },
+    "witness": {
+      "title": "File Sharing and Communication During an Internet Shutdown",
+      "publisher": "WITNESS",
+      "url": "https://blog.witness.org/2020/02/file-sharing-communication-internet-shutdown/",
+      "region": "001",
+      "published": "2022-09-22",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kasp": {
+      "title": "Messaging apps that work without an internet connection or cell service",
+      "publisher": "Kaspersky",
+      "url": "https://www.kaspersky.com/blog/mesh-messengers/54192/",
+      "region": "001",
+      "published": "2026-09-03",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "briar": {
+      "title": "Briar Quick Start Guide",
+      "publisher": "Briar Project",
+      "url": "https://briarproject.org/quick-start/",
+      "region": "001",
+      "published": "2024-06-18",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "synapse": {
+      "title": "Welcome and Overview",
+      "publisher": "Synapse, Matrix homeserver documentation",
+      "url": "https://element-hq.github.io/synapse/latest/welcome_and_overview.html",
+      "region": "001",
+      "published": "2026-12-23",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Use Wi-Fi without the internet",
+    "ru": "Локальная сеть без интернета"
+  },
+  "scope": {
+    "en": "Share files and messages inside a home or building when the internet is down.",
+    "ru": "Обмен файлами и сообщениями в доме или здании, когда интернет не работает."
+  },
+  "terms": {
+    "en": "LAN router USB drive local server hotspot home network share files building",
+    "ru": "роутер ЛВС домашняя сеть локальный сервер точка доступа флешка в роутере подъезд обмен файлами"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Know what still works. A router can link phones and computers near it even without the internet. Ordinary messengers, cloud files and most smart home apps may still need the internet. Before a test, make sure that no alarm or medical device depends on this connection. Then unplug the internet cable, leave the router on and turn off mobile data on the phones.",
+        "ru": "Узнайте, что останется доступно. Роутер связывает телефоны и компьютеры рядом даже без интернета. Обычным мессенджерам, облачным файлам и многим приложениям умного дома интернет может быть нужен. Перед проверкой убедитесь, что от этой связи не зависит ни сигнализация, ни тревожная кнопка, ни медицинский прибор. Затем отключите кабель интернета, оставьте роутер включённым и выключите мобильные данные на телефонах."
+      },
+      "support": [
+        {
+          "source": "witness",
+          "passage": "Share files over a local network (no internet required)"
+        },
+        {
+          "source": "briar",
+          "passage": "Wi-Fi hotspot without Internet access"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Medical or personal alarm devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Prepare power. The router stops when the electricity fails. Connect it to a suitable UPS or backup battery and check how long it lasts. Do not run a generator indoors, in a garage or near windows, doors or vents.",
+        "ru": "Подготовьте питание. Без электричества роутер выключится. Подключите его к подходящему ИБП или резервному аккумулятору и проверьте, на сколько хватает заряда. Не запускайте генератор в помещении, гараже, рядом с окнами, дверями и вентиляцией."
+      },
+      "support": [
+        {
+          "source": "ukpower",
+          "passage": "Home internet won’t work without power"
+        },
+        {
+          "source": "cohome",
+          "passage": "Never use a generator indoors"
+        }
+      ],
+      "links": [
+        "ups"
+      ]
+    },
+    {
+      "text": {
+        "en": "For shared files, use a wireless drive, or a router that can share a USB drive. Connect the drive, turn on sharing and set a password. Put maps, contact sheets, manuals and household instructions there. Learn to open the drive from each phone. This may need a file manager app that you install earlier.",
+        "ru": "Для общих файлов подойдёт беспроводной накопитель или роутер, который умеет открывать доступ к USB-накопителю. Подключите накопитель, включите общий доступ и задайте пароль. Положите туда карты, списки контактов, инструкции и семейные памятки. Научитесь открывать накопитель с каждого телефона. Для этого может понадобиться файловый менеджер — установите его заранее."
+      },
+      "support": [
+        {
+          "source": "witness",
+          "passage": "Wireless drive and USB drive in a router"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For messages between Android phones, Briar works over the same Wi-Fi without the internet. Install it in advance and add each other as contacts. If there is no router, one phone can create a Wi-Fi hotspot. The hotspot does not need internet access, but it uses battery.",
+        "ru": "Для переписки между телефонами Android подойдёт Briar: он работает в одной сети Wi-Fi без интернета. Установите его заранее и добавьте друг друга в контакты. Если роутера нет, точку доступа может создать один из телефонов. Интернет ей не нужен, но заряд она расходует."
+      },
+      "support": [
+        {
+          "source": "briar",
+          "passage": "Wi-Fi hotspot without Internet access"
+        },
+        {
+          "source": "kasp",
+          "passage": "Battery drains faster"
+        }
+      ],
+      "links": [
+        "nearby-messengers"
+      ]
+    },
+    {
+      "text": {
+        "en": "A group with technical skills can run its own message server on a small computer in the local network. Set it up, add users and test it with the internet cable unplugged. Choose one person to update it and a second person who can restart it. If nobody can maintain it, use a simpler method.",
+        "ru": "Если в группе есть технически подготовленный человек, можно запустить свой сервер сообщений на небольшом компьютере в локальной сети. Настройте его, добавьте пользователей и проверьте с отключённым кабелем интернета. Выберите, кто будет его обновлять, и второго человека, который сможет его перезапустить. Если поддерживать сервер некому, возьмите способ проще."
+      },
+      "support": [
+        {
+          "source": "synapse",
+          "passage": "Installation: run your own homeserver"
+        },
+        {
+          "source": "eff",
+          "passage": "Viable solution must be accessible and sustainable"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a strong Wi-Fi password and give it only to people you trust. Anyone on the network may try to open shared files. Do not keep passport scans or keys in a shared folder without encryption.",
+        "ru": "Задайте надёжный пароль Wi-Fi и давайте его только тем, кому доверяете. Любой, кто подключён к сети, может попробовать открыть общие файлы. Не храните сканы паспортов и ключи в общей папке без шифрования."
+      },
+      "support": [
+        {
+          "source": "witness",
+          "passage": "Set a password on the drive"
+        },
+        {
+          "source": "cpj",
+          "passage": "Encrypt data on external drives"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During an outage, tell neighbors what the network can do and how long its power will last. Turn off devices you do not need. Check for the internet from time to time. It may return in part.",
+        "ru": "При отключении расскажите соседям, что доступно в сети и на сколько хватит питания. Выключите ненужные устройства. Время от времени проверяйте интернет: он может вернуться частично."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Check in on neighbours"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Use your devices sparingly"
+        },
+        {
+          "source": "ukphone",
+          "passage": "An outage might affect only certain networks"
+        }
+      ]
+    }
+  ]
+}

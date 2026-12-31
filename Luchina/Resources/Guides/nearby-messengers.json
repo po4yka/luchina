@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "id": "nearby-messengers",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "iphone.radiowaves.left.and.right",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eff": {
+      "title": "A Hacker's Guide to Circumventing Internet Shutdowns",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://www.eff.org/deeplinks/2026/05/hackers-guide-circumventing-internet-shutdowns",
+      "region": "001",
+      "published": "2026-05-12",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    },
+    "kasp": {
+      "title": "Messaging apps that work without an internet connection or cell service",
+      "publisher": "Kaspersky",
+      "url": "https://www.kaspersky.com/blog/mesh-messengers/54192/",
+      "region": "001",
+      "published": "2026-09-03",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "briar": {
+      "title": "Briar Quick Start Guide",
+      "publisher": "Briar Project",
+      "url": "https://briarproject.org/quick-start/",
+      "region": "001",
+      "published": "2024-06-18",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "briarman": {
+      "title": "Briar User Manual",
+      "publisher": "Briar Project",
+      "url": "https://briarproject.org/manual/",
+      "region": "001",
+      "published": "2024-07-09",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bitchat": {
+      "title": "bitchat README",
+      "publisher": "Permissionless Tech",
+      "url": "https://raw.githubusercontent.com/permissionlesstech/bitchat/main/README.md",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "tob": {
+      "title": "Building secure messaging is hard: A nuanced take on the Bitchat security debate",
+      "publisher": "Trail of Bits",
+      "url": "https://blog.trailofbits.com/2025/07/18/building-secure-messaging-is-hard-a-nuanced-take-on-the-bitchat-security-debate/",
+      "region": "001",
+      "published": "2025-07-18",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "barghest": {
+      "title": "BitChat Android Bluetooth mesh DoS vulnerability chain",
+      "publisher": "BARGHEST",
+      "url": "https://barghest.asia/research/bitchat-android-mesh-dos/",
+      "region": "001",
+      "published": "2026-06-15",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bridgefy": {
+      "title": "Breaking Bridgefy, again: Adopting libsignal is not enough",
+      "publisher": "USENIX",
+      "url": "https://www.usenix.org/conference/usenixsecurity22/presentation/albrecht",
+      "region": "001",
+      "published": "2022-08-10",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "range": {
+      "amount": 100,
+      "unit": "metre",
+      "source": "kasp",
+      "quote": "must be within 100 meters of you in an open area"
+    },
+    "near": {
+      "amount": 10,
+      "unit": "metre",
+      "source": "briar",
+      "quote": "range of Bluetooth and Wi-Fi is around 10 metres"
+    }
+  },
+  "title": {
+    "en": "Message phones nearby offline",
+    "ru": "Мессенджеры, которые работают без интернета"
+  },
+  "scope": {
+    "en": "Apps that send messages from phone to phone over Bluetooth or Wi-Fi.",
+    "ru": "Приложения, которые передают сообщения с телефона на телефон по Bluetooth или Wi-Fi."
+  },
+  "terms": {
+    "en": "Briar bitchat Bridgefy mesh app peer-to-peer Bluetooth chat no internet Android iPhone",
+    "ru": "Briar bitchat Bridgefy меш мессенджер блютус чат без сети Android iPhone соседний телефон"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Know the limit first. Phones may link at up to {range} metres in the open, but often only at about {near} metres, and walls shorten this. Some apps pass messages on through other phones. That works only if people between you use the same app. This is not a replacement for a city network.\n\nPhones nearby can notice your device. If being found is dangerous, do not use these apps.",
+        "ru": "Сначала узнайте предел. На открытом месте телефоны могут связаться на расстоянии до {range} метров, но часто — лишь около {near} метров, а стены его сокращают. Некоторые приложения передают сообщения через другие телефоны. Это сработает, только если люди между вами пользуются тем же приложением. Городскую сеть это не заменит.\n\nУстройства рядом могут заметить ваш телефон. Если опасно, чтобы вас нашли, не пользуйтесь такими приложениями."
+      },
+      "support": [
+        {
+          "source": "kasp",
+          "passage": "Range is limited by Bluetooth and Wi-Fi power"
+        },
+        {
+          "source": "briar",
+          "passage": "The range of Bluetooth and Wi-Fi is around 10 metres"
+        },
+        {
+          "source": "eff",
+          "passage": "Almost nobody has the app installed"
+        },
+        {
+          "source": "bitchat",
+          "passage": "Privacy First: persistent per-device identifier"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Install the app while the internet works and only from the official store or the developer’s site. Fake copies can steal your messages. The whole group needs the same app.",
+        "ru": "Установите приложение, пока есть интернет, и только из официального магазина или с сайта разработчика. Поддельная копия может украсть переписку. Одно и то же приложение нужно всей группе."
+      },
+      "support": [
+        {
+          "source": "bitchat",
+          "passage": "Install from the App Store, or build from source you have verified"
+        },
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: APK files"
+        },
+        {
+          "source": "eff",
+          "passage": "If a mesh chat app isn’t already widely installed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If everyone has Android, consider Briar. It works over Bluetooth, Wi-Fi or a memory card and encrypts messages end to end. Add contacts in person by scanning each other’s codes. A private message needs a direct link between the two phones. For a group, create a forum in advance. Everyone must add everyone else as a contact, invite them to the forum and accept their invitations. There is no iPhone version.\n\nRemember the password. If you forget it or delete the app, the account cannot be restored.",
+        "ru": "Если у всех Android, подойдёт Briar. Он работает по Bluetooth, Wi-Fi и через карту памяти и использует сквозное шифрование. Добавьте контакты при встрече: отсканируйте коды друг друга. Для личного сообщения два телефона должны связаться напрямую. Для группы заранее создайте форум. Каждый должен добавить всех остальных в контакты, пригласить их на форум и принять их приглашения. Версии для iPhone нет.\n\nЗапомните пароль. Если забыть его или удалить приложение, аккаунт не восстановить."
+      },
+      "support": [
+        {
+          "source": "briar",
+          "passage": "Add contact nearby"
+        },
+        {
+          "source": "briar",
+          "passage": "If the Internet’s down, Briar can sync via Bluetooth or Wi-Fi"
+        },
+        {
+          "source": "briarman",
+          "passage": "Your Briar account cannot be recovered"
+        },
+        {
+          "source": "briarman",
+          "passage": "Install Briar on Android; removable media"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the group has iPhones, bitchat works on iPhone and Android over Bluetooth. Use it for simple coordination, not secrets. Researchers have found serious flaws in it, including one that let a person nearby crash the app on Android. Keep it updated. Without the internet, use the local Bluetooth chat. The location channels need the internet.\n\nOpen the app and keep it on the screen when you expect a message.",
+        "ru": "Если в группе есть iPhone, на iPhone и Android по Bluetooth работает bitchat. Используйте его для простых договорённостей, но не для секретов. Исследователи находили в нём серьёзные уязвимости: одна позволяла человеку поблизости вызвать сбой приложения на Android. Обновляйте его. Без интернета используйте местный чат по Bluetooth: каналы по местоположению работают только через интернет.\n\nКогда ждёте сообщения, откройте приложение и держите его на экране."
+      },
+      "support": [
+        {
+          "source": "bitchat",
+          "passage": "Dual Transport Architecture: Bluetooth mesh"
+        },
+        {
+          "source": "tob",
+          "passage": "Users should not rely on Bitchat for sensitive communications"
+        },
+        {
+          "source": "barghest",
+          "passage": "Unauthenticated attacker within Bluetooth range could crash a peer"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not trust Bridgefy with private information. Researchers showed that its messages could be read and its users impersonated, even after a security update.",
+        "ru": "Не доверяйте Bridgefy личную информацию. Исследователи показали, что его сообщения можно прочитать, а себя выдать за другого пользователя, даже после обновления защиты."
+      },
+      "support": [
+        {
+          "source": "bridgefy",
+          "passage": "Abstract"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Practice before you need it. On both phones, turn on airplane mode and then Bluetooth. If you also test Wi-Fi, use a network with no internet. Check that both phones are offline, or the test proves nothing. Send a message from the next room, another floor and across the street. Ask for a reply each time. Write down where it stops working and restore the usual settings.",
+        "ru": "Потренируйтесь заранее. На обоих телефонах включите авиарежим, затем Bluetooth. Для проверки Wi-Fi возьмите сеть без интернета. Убедитесь, что оба телефона не в интернете, иначе проверка ничего не покажет. Отправьте сообщение из соседней комнаты, с другого этажа и через улицу. Каждый раз просите ответить. Запишите, где связь пропадает, и верните обычные настройки."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "Practice using these methods"
+        },
+        {
+          "source": "kasp",
+          "passage": "Range is limited by Bluetooth and Wi-Fi power"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During an outage, move closer, open the app on both phones and wait. Constant Bluetooth and Wi-Fi use drains the battery faster, so keep a power bank ready. When you finish, close the app. Turn off Bluetooth if neither you nor a medical device needs it.",
+        "ru": "При отключении подойдите ближе, откройте приложение на обоих телефонах и подождите. Постоянная работа Bluetooth и Wi-Fi быстрее сажает батарею, поэтому держите рядом пауэрбанк. Закончив, закройте приложение. Отключите Bluetooth, если он не нужен ни вам, ни медицинскому прибору."
+      },
+      "support": [
+        {
+          "source": "kasp",
+          "passage": "Battery drains faster"
+        },
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: turn off immediately after use"
+        }
+      ],
+      "links": [
+        "communication-privacy",
+        "power-bank"
+      ]
+    }
+  ]
+}

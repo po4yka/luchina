@@ -1,0 +1,314 @@
+{
+  "format": 2,
+  "id": "offline-communication",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "point.3.connected.trianglepath.dotted",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eff": {
+      "title": "A Hacker's Guide to Circumventing Internet Shutdowns",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://www.eff.org/deeplinks/2026/05/hackers-guide-circumventing-internet-shutdowns",
+      "region": "001",
+      "published": "2026-05-12",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    },
+    "witness": {
+      "title": "File Sharing and Communication During an Internet Shutdown",
+      "publisher": "WITNESS",
+      "url": "https://blog.witness.org/2020/02/file-sharing-communication-internet-shutdown/",
+      "region": "001",
+      "published": "2022-09-22",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "briar": {
+      "title": "Briar Quick Start Guide",
+      "publisher": "Briar Project",
+      "url": "https://briarproject.org/quick-start/",
+      "region": "001",
+      "published": "2024-06-18",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "applemsg": {
+      "title": "Use Messages via satellite on your iPhone",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/120930",
+      "region": "001",
+      "published": "2026-05-15",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "applesos": {
+      "title": "Use Emergency SOS via satellite on your iPhone",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/101573",
+      "region": "001",
+      "published": "2026-10-05",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "garmin": {
+      "title": "Get adventure-ready: Basic tips to prepare your inReach device",
+      "publisher": "Garmin",
+      "url": "https://www.garmin.com/en-NZ/blog/get-adventure-ready-basic-tips-to-prepare-your-inreach-device/",
+      "region": "NZ",
+      "published": "2025-09-18",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pmr": {
+      "title": "ECC Decision (15)05 on PMR446",
+      "publisher": "CEPT",
+      "url": "https://docdb.cept.org/download/1491",
+      "region": "001",
+      "published": "2018-03-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Communicate without the internet",
+    "ru": "Связь без интернета: что выбрать"
+  },
+  "scope": {
+    "en": "If the internet is down or only some sites open. Choose by what still works.",
+    "ru": "Если интернета нет или открываются не все сайты. Выберите способ по тому, что ещё работает."
+  },
+  "terms": {
+    "en": "offline messaging no internet blackout shutdown blocked sites alternative channel text without internet",
+    "ru": "офлайн мессенджер отключили интернет белые списки не открываются сайты запасной канал написать без интернета"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For urgent help, call the local emergency number first, even if your carrier has no signal. Another network may carry the call. If it fails, try another phone, a landline or satellite SOS if your device offers it. If you still cannot get through and it is safe, go to emergency crews, a police or fire station or a hospital.\n\nOtherwise save battery and choose what still works.",
+        "ru": "Нужна срочная помощь — сначала звоните по местному экстренному номеру, даже если у вашего оператора нет сигнала. Вызов может пройти через другую сеть. Не получилось — попробуйте другой телефон, стационарный или спутниковый SOS, если он есть на устройстве. Всё равно не дозвонились, а дорога безопасна — обратитесь к спасателям, в полицию, пожарную часть или больницу.\n\nВ остальных случаях берегите заряд и выберите, что ещё работает."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions to take during a phone and broadband outage"
+        },
+        {
+          "source": "applesos",
+          "passage": "Text emergency services via satellite"
+        }
+      ],
+      "links": [
+        "no-communication"
+      ],
+      "choices": [
+        {
+          "label": {
+            "en": "Calls or texts work",
+            "ru": "Работают звонки или SMS"
+          },
+          "step": 2
+        },
+        {
+          "label": {
+            "en": "Only Wi-Fi works",
+            "ru": "Работает только Wi-Fi"
+          },
+          "step": 3
+        },
+        {
+          "label": {
+            "en": "Only some sites open",
+            "ru": "Открываются не все сайты"
+          },
+          "step": 4
+        },
+        {
+          "label": {
+            "en": "Nothing works, people are nearby",
+            "ru": "Ничего не работает, люди рядом"
+          },
+          "step": 5
+        },
+        {
+          "label": {
+            "en": "Nothing works, people are far away",
+            "ru": "Ничего не работает, люди далеко"
+          },
+          "step": 6
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Calls or texts work. Send a short text first, because messages may get through when calls do not. Say who you are, whether you are safe and when you will write again. Ask for a reply. Without one, do not assume the text arrived.\n\nThe phone company and authorities may be able to read texts and listen to calls. Do not send passwords, documents or anything that could put someone at risk.",
+        "ru": "Работают звонки или SMS. Сначала отправьте короткое сообщение: оно может дойти, когда звонок не проходит. Напишите, кто вы, в безопасности ли вы и когда напишете снова. Попросите ответить. Пока ответа нет, не считайте, что сообщение дошло.\n\nОператор и власти могут прочитать SMS и прослушать звонок. Не отправляйте пароли, документы и то, что может кому-то навредить."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions to take during a phone and broadband outage"
+        },
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: insecure communications methods"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans"
+        }
+      ],
+      "links": [
+        "overloaded-networks",
+        "share-status"
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "Wi-Fi works but the mobile network does not. Turn on Wi-Fi calling if your phone and carrier support it. A messaging app may also work. Public Wi-Fi in a cafe, office or station may still be available.\n\nIf Wi-Fi connects but has no internet, it can still link devices inside the building.",
+        "ru": "Wi-Fi работает, а мобильная сеть нет. Включите звонки по Wi-Fi, если их поддерживают телефон и оператор. Может работать и мессенджер. В кафе, офисе или на вокзале может остаться общедоступный Wi-Fi.\n\nЕсли Wi-Fi подключается, но интернета нет, он всё равно может связать устройства внутри здания."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Actions to take during a phone and broadband outage"
+        },
+        {
+          "source": "witness",
+          "passage": "Share files over a local network"
+        },
+        {
+          "source": "briar",
+          "passage": "Wi-Fi hotspot without Internet access"
+        }
+      ],
+      "links": [
+        "local-network"
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "Only some sites or apps open. Luchina cannot tell you why. Try a call, a text or another app that both of you already have. The phone company and authorities may read texts and hear calls. A service that opens is not always private. Before sending anything sensitive, check that end-to-end encryption is on in this chat. If you are not sure, leave the details out.\n\nAgree on a second channel while the first one works. Check local law before you use a tool that is new to you.",
+        "ru": "Открываются не все сайты или приложения. Luchina не может определить причину. Попробуйте позвонить, отправить SMS или написать в другом приложении, которое уже есть у вас обоих. Оператор и власти могут прочитать SMS и услышать звонок. Если сервис открылся, это не значит, что переписка в нём защищена. Прежде чем отправлять личное, проверьте, включено ли в этом чате сквозное шифрование. Если не уверены, не пишите лишнего.\n\nДоговоритесь о втором канале, пока работает первый. Прежде чем пользоваться незнакомым средством связи, узнайте местные законы."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "Plan ahead: end-to-end encrypted messaging apps"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Actions to take during a phone and broadband outage"
+        },
+        {
+          "source": "eff",
+          "passage": "Before you download or use any of the tools"
+        }
+      ],
+      "links": [
+        "communication-privacy",
+        "backup-communication"
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "People are within walking distance. If it is safe, meet or pass a note through someone you trust. This needs no equipment.\n\nWalkie-talkies carry voice over a short distance. Phones side by side can often exchange files with built-in sharing. Messages need the same app on both phones. For news, turn on a battery radio.",
+        "ru": "До людей можно дойти пешком. Если это безопасно, встретьтесь или передайте записку через того, кому доверяете. Для этого не нужна техника.\n\nРации передают голос на небольшое расстояние. Телефоны рядом часто могут обменяться файлами встроенными средствами. Для сообщений нужно одно и то же приложение на обоих телефонах. Новости слушайте по радио на батарейках."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        },
+        {
+          "source": "pmr",
+          "passage": "Short range peer-to-peer mode"
+        },
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: Bluetooth, WiFi Direct or NFC"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Keep a wind-up or battery FM radio"
+        }
+      ],
+      "links": [
+        "walkie-talkies",
+        "nearby-messengers",
+        "offline-file-transfer",
+        "radio-news",
+        "meeting-point"
+      ],
+      "end": true
+    },
+    {
+      "text": {
+        "en": "People are far away and there is no network. For emergency help, use satellite SOS if your device offers it. Ordinary satellite texts may not reach emergency services. They also need a device, a service and often a subscription that work where you are. A LoRa radio mesh, such as Meshtastic, carries short texts between its own radios. Amateur radio reaches farther but usually needs a licence.\n\nThese need equipment and practice before the outage. If you have none, follow your meeting plan and watch for service to return. Do not travel into danger to find a signal.",
+        "ru": "Люди далеко, сети нет. Для вызова помощи используйте спутниковый SOS, если он есть на устройстве. Обычное сообщение через спутник может не попасть в экстренную службу. Для него нужны устройство и услуга, которые работают там, где вы находитесь, а часто и подписка. Радиосеть LoRa, например Meshtastic, передаёт короткие тексты между своими устройствами. Любительская радиосвязь работает дальше, но обычно нужна лицензия.\n\nОборудование и навык нужны заранее. Если их нет, действуйте по плану встречи и проверяйте, не появилась ли связь. Не идите в опасное место ради сигнала."
+      },
+      "support": [
+        {
+          "source": "applemsg",
+          "passage": "How Messages via satellite works"
+        },
+        {
+          "source": "applesos",
+          "passage": "Text emergency services via satellite"
+        },
+        {
+          "source": "garmin",
+          "passage": "Check Your Subscription Plan"
+        },
+        {
+          "source": "eff",
+          "passage": "Meshtastic and amateur radio"
+        },
+        {
+          "source": "cpj",
+          "passage": "Plan ahead: where and when to meet"
+        }
+      ],
+      "links": [
+        "satellite-communication",
+        "radio-mesh",
+        "amateur-radio",
+        "no-communication"
+      ],
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "content": "47944fc54a43d0d9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "6e1f5694fddad113",
+      "findings": [
+        {
+          "text": "The Georgian text relied on a European table that does not prove national permission.",
+          "resolution": "Replaced with the national frequency plan of Georgia, Annex 1, which lists PMR radios and their limits."
+        },
+        {
+          "text": "The steps omitted the talk button.",
+          "resolution": "Hold and release of the talk button added."
+        },
+        {
+          "text": "The power limit applies to radiated power of licence-free PMR radios.",
+          "resolution": "The text says licence-free PMR and radiated power. The number in the name PMR stays out, because the format allows numbers only as values."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "6e1f5694fddad113",
+      "findings": [
+        {
+          "text": "The advice on addresses had no exception for rescue.",
+          "resolution": "Step 7 says to give your place if you need rescue."
+        },
+        {
+          "text": "The Georgian claim was not in the attached table.",
+          "resolution": "Replaced with the national frequency plan of Georgia."
+        },
+        {
+          "text": "Different sub-codes can make radios on one channel silent.",
+          "resolution": "Added to step 3. The PMR decision names these systems."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d8a86172b4bcaf7a",
+      "findings": [
+        {
+          "text": "The national plan of Georgia lists PMR radios.",
+          "resolution": "We read Annex 1 and changed the Georgian text."
+        },
+        {
+          "text": "Sub-codes can hide other people on the channel.",
+          "resolution": "The monitor button added to step 5."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d8a86172b4bcaf7a",
+      "findings": [
+        {
+          "text": "The scope promised use without a licence.",
+          "resolution": "The scope says that many countries allow it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f5619253b68faed0",
+      "findings": [
+        {
+          "text": "The name PMR alone does not identify the licence-free standard, and Georgia changed its plan in 2026.",
+          "resolution": "The band number is in the text as a value. We read Annex 1 of the plan of 30 July 2026, which keeps these limits."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f5619253b68faed0",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

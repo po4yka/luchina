@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "id": "walkie-talkies",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "antenna.radiowaves.left.and.right",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pmr": {
+      "title": "ECC Decision (15)05 on PMR446",
+      "publisher": "CEPT",
+      "url": "https://docdb.cept.org/download/1491",
+      "region": "001",
+      "published": "2018-03-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "frs": {
+      "title": "Family Radio Service, 47 CFR Part 95 Subpart B",
+      "publisher": "US Electronic Code of Federal Regulations",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-B",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "US public domain"
+    },
+    "gelaw": {
+      "title": "Law of Georgia on Electronic Communications",
+      "publisher": "Legislative Herald of Georgia",
+      "url": "https://matsne.gov.ge/en/document/download/29620/26/en/pdf",
+      "region": "GE",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "geplan": {
+      "title": "National Radio Frequency Allocation Plan, Resolution No 4 of 2026",
+      "publisher": "Communications Commission of Georgia",
+      "url": "https://matsne.gov.ge/ka/document/view/6960074",
+      "region": "GE",
+      "published": "2026-07-30",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "band": {
+      "amount": 446,
+      "unit": "count",
+      "source": "pmr",
+      "quote": "PMR 446 is intended to operate on collective frequencies"
+    },
+    "pmr": {
+      "amount": 500,
+      "unit": "count",
+      "source": "pmr",
+      "quote": "not exceeding 500 mW"
+    }
+  },
+  "title": {
+    "en": "Use walkie-talkies",
+    "ru": "Как пользоваться рациями"
+  },
+  "scope": {
+    "en": "Simple handheld radios for a short distance. Many countries allow them without a licence.",
+    "ru": "Простые портативные рации для небольшого расстояния. Во многих странах лицензия для них не нужна."
+  },
+  "terms": {
+    "en": "two-way radio handheld PMR FRS channel push to talk range neighborhood hike licence-free",
+    "ru": "радиостанция портативная переговоры канал дальность PMR FRS безлицензионная поход двор соседи"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Buy radios made for the country where you will use them. In many European countries this is a licence-free PMR {band} radio with a radiated power of up to {pmr} milliwatts and a fixed antenna. The United States has a different service, FRS. Its radios use other frequencies and may be illegal elsewhere. Do not change the antenna or raise the power.",
+        "ru": "Покупайте рации, предназначенные для страны, где будете ими пользоваться. Во многих странах Европы это безлицензионные рации PMR {band} с излучаемой мощностью до {pmr} мВт и несъёмной антенной. В США действует другая служба, FRS. Её рации работают на других частотах и в другой стране могут быть запрещены. Не меняйте антенну и не повышайте мощность."
+      },
+      "support": [
+        {
+          "source": "pmr",
+          "passage": "Decides 9: 500 mW and integral antenna"
+        },
+        {
+          "source": "frs",
+          "passage": "FRS channels and transmitter rules"
+        }
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "In Georgia, the national frequency plan lists handheld PMR {band} radios with a built-in antenna and up to {pmr} milliwatts of radiated power for use under a general permission. Check that the box says PMR {band} and that the model meets these limits. Do not use US FRS radios: they use other frequencies. Do not change the antenna or raise the power. If you are not sure, ask the Communications Commission.",
+            "ru": "В Грузии национальный частотный план допускает по общему разрешению портативные рации PMR {band} со встроенной антенной и излучаемой мощностью до {pmr} мВт. Проверьте, что на упаковке указано PMR {band} и модель укладывается в эти пределы. Не используйте американские рации FRS: они работают на других частотах. Не меняйте антенну и не повышайте мощность. Если не уверены, спросите Комиссию по коммуникациям."
+          },
+          "support": [
+            {
+              "source": "geplan",
+              "passage": "Annex 1: handheld PMR radio, integrated antennas, power limit"
+            },
+            {
+              "source": "pmr",
+              "passage": "Decides 9: 500 mW and integral antenna"
+            },
+            {
+              "source": "frs",
+              "passage": "FRS channels and transmitter rules"
+            },
+            {
+              "source": "gelaw",
+              "passage": "Use of radio frequency spectrum without authorisation, licence, permit or assignment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": {
+        "en": "Give one radio to each person or group that may be apart. Pick simple models with the same standard. Check that spare batteries or a cable from your power bank fit.",
+        "ru": "Дайте по рации каждому, кто может оказаться отдельно, или каждой группе. Берите простые модели одного стандарта. Проверьте, что к ним подходят запасные батарейки или кабель от вашего пауэрбанка."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Two-way radios"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Keep spare batteries"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree on a main channel, a backup channel and times to listen. Set the same channel and the same sub-code (CTCSS or DCS) on every radio, or turn the codes off. Give each person a short call name that does not reveal a surname or address. Write this down and tape it to the radio.",
+        "ru": "Договоритесь об основном канале, запасном канале и времени, когда все слушают. Установите на всех рациях одинаковый канал и одинаковый субкод (CTCSS или DCS) либо отключите субкоды. Дайте каждому короткий позывной без фамилии и адреса. Запишите это и приклейте к рации."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "Plan ahead: Create a plan"
+        },
+        {
+          "source": "pmr",
+          "passage": "Collective frequencies shared by many users"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Test the radios where you need them: between home, school, the yard and the meeting point. Buildings and hills shorten the range. Note where the link disappears.",
+        "ru": "Проверьте рации там, где они понадобятся: между домом, школой, двором и местом встречи. Здания и холмы сокращают дальность. Отметьте, где связь пропадает."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Two-way radios"
+        },
+        {
+          "source": "pmr",
+          "passage": "Short range peer-to-peer mode"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Listen first so you do not interrupt. If sub-codes are on, use the monitor button, or you may not hear other people. Hold down the talk button while you speak and release it to hear the reply. Say who you call, who you are and one short message. Ask the other person to repeat what matters. Then listen again. No reply means the message may not have arrived.",
+        "ru": "Сначала послушайте, свободен ли канал. Если включены субкоды, нажмите кнопку мониторинга, иначе можете не услышать других. Говорите, удерживая кнопку передачи, и отпустите её, чтобы услышать ответ. Назовите, кого вызываете, кто вы, и передайте одно короткое сообщение. Попросите повторить важное. Затем снова слушайте. Если ответа нет, сообщение могло не дойти."
+      },
+      "support": [
+        {
+          "source": "pmr",
+          "passage": "Collective frequencies shared by many users"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If nobody answers, move a little higher or into the open if it is safe, and try again at the agreed time. Do not climb roofs or cliffs for a better signal. Turn the radio off between sessions if the battery is low.",
+        "ru": "Если никто не отвечает, выйдите на открытое или чуть более высокое место, если это безопасно, и повторите вызов в условленное время. Не лезьте ради сигнала на крышу или скалу. Если заряда мало, выключайте рацию между сеансами."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Two-way radios"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Use your devices sparingly"
+        }
+      ],
+      "links": [
+        "missed-check-in"
+      ]
+    },
+    {
+      "text": {
+        "en": "Anyone with a similar radio may hear you, because many people share these channels. In ordinary talk, do not say your address, that a home is empty or that a child is alone. If you need rescue, say where you are. A walkie-talkie does not call emergency services. Use a phone or ask people nearby.",
+        "ru": "Вас может услышать любой, у кого похожая рация: этими каналами пользуются многие. В обычном разговоре не называйте адрес, не говорите, что дом пуст или ребёнок один. Если нужна помощь, скажите, где вы. По рации нельзя вызвать экстренные службы. Звоните по телефону или просите помощи у людей рядом."
+      },
+      "support": [
+        {
+          "source": "pmr",
+          "passage": "Collective frequencies shared by many users"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Seek help directly from emergency responders"
+        }
+      ],
+      "links": [
+        "communication-privacy",
+        "distress-signals"
+      ]
+    }
+  ]
+}

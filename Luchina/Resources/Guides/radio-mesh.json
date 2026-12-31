@@ -1,0 +1,271 @@
+{
+  "format": 1,
+  "id": "radio-mesh",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "dot.radiowaves.left.and.right",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eff": {
+      "title": "A Hacker's Guide to Circumventing Internet Shutdowns",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://www.eff.org/deeplinks/2026/05/hackers-guide-circumventing-internet-shutdowns",
+      "region": "001",
+      "published": "2026-05-12",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    },
+    "meshstart": {
+      "title": "Getting Started",
+      "publisher": "Meshtastic",
+      "url": "https://meshtastic.org/docs/getting-started/",
+      "region": "001",
+      "published": "2026-12-28",
+      "checked": "2026-12-31",
+      "license": "Meshtastic documentation licence. Facts only, in our own words."
+    },
+    "meshintro": {
+      "title": "Introduction",
+      "publisher": "Meshtastic",
+      "url": "https://meshtastic.org/docs/introduction/",
+      "region": "001",
+      "published": "2026-12-28",
+      "checked": "2026-12-31",
+      "license": "Meshtastic documentation licence. Facts only, in our own words."
+    },
+    "meshconf": {
+      "title": "Initial Configuration",
+      "publisher": "Meshtastic",
+      "url": "https://meshtastic.org/docs/getting-started/initial-config/",
+      "region": "001",
+      "published": "2026-12-28",
+      "checked": "2026-12-31",
+      "license": "Meshtastic documentation licence. Facts only, in our own words."
+    },
+    "meshtips": {
+      "title": "Configuration Tips",
+      "publisher": "Meshtastic",
+      "url": "https://meshtastic.org/docs/configuration/tips/",
+      "region": "001",
+      "published": "2026-12-28",
+      "checked": "2026-12-31",
+      "license": "Meshtastic documentation licence. Facts only, in our own words."
+    },
+    "meshenc": {
+      "title": "Encryption",
+      "publisher": "Meshtastic",
+      "url": "https://meshtastic.org/docs/overview/encryption/",
+      "region": "001",
+      "published": "2026-12-28",
+      "checked": "2026-12-31",
+      "license": "Meshtastic documentation licence. Facts only, in our own words."
+    },
+    "meshcve": {
+      "title": "Repeated Public/Private Keypairs, GHSA-gq7v-jr8c-mfr7",
+      "publisher": "Meshtastic",
+      "url": "https://github.com/meshtastic/firmware/security/advisories/GHSA-gq7v-jr8c-mfr7",
+      "region": "001",
+      "published": "2025-06-18",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "srd": {
+      "title": "ERC Recommendation 70-03 on short range devices",
+      "publisher": "CEPT",
+      "url": "https://docdb.cept.org/download/4831",
+      "region": "001",
+      "published": "2025-10-30",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "geplan": {
+      "title": "National Radio Frequency Allocation Plan, Resolution No 4 of 2026",
+      "publisher": "Communications Commission of Georgia",
+      "url": "https://matsne.gov.ge/ka/document/view/6960074",
+      "region": "GE",
+      "published": "2026-07-30",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Set up a LoRa radio mesh",
+    "ru": "Радиосеть LoRa: Meshtastic"
+  },
+  "scope": {
+    "en": "Small radios that pass short texts without the internet or mobile service.",
+    "ru": "Небольшие радиоустройства, которые передают короткие тексты без интернета и сотовой сети."
+  },
+  "terms": {
+    "en": "Meshtastic LoRa node off-grid text radio repeater channel key long range",
+    "ru": "Meshtastic Мештастик ЛоРа узел нода радиомодем меш сеть ключ канала ретранслятор"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "For this setup, each person needs a small LoRa radio that works with Meshtastic and has Bluetooth. A phone connects to it over Bluetooth. The radios pass on each other’s short texts without mobile service. They do not carry calls, photos or web pages. One radio alone connects you to nobody.",
+        "ru": "Для этой схемы каждому нужно небольшое радиоустройство LoRa с Bluetooth, совместимое с Meshtastic. Телефон подключается к нему по Bluetooth. Устройства передают короткие тексты друг через друга без сотовой сети. Звонки, фото и сайты так не работают. Одно устройство ни с кем вас не свяжет."
+      },
+      "support": [
+        {
+          "source": "meshintro",
+          "passage": "How it works; Features"
+        },
+        {
+          "source": "eff",
+          "passage": "Link it to your phone and send text messages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the permitted frequency and power before you buy. A device for another region may use a band that is illegal where you live. Do not send anything until you have set your region in the app. The next step gives the order. Do not use the amateur radio mode for a private network: it sends messages without encryption and needs a licence.",
+        "ru": "До покупки узнайте разрешённые частоту и мощность. Устройство для другого региона может работать в диапазоне, запрещённом там, где вы живёте. Ничего не отправляйте, пока не зададите в приложении свой регион. Порядок — в следующем шаге. Не используйте для закрытой сети радиолюбительский режим: сообщения в нём не шифруются, и нужна лицензия."
+      },
+      "support": [
+        {
+          "source": "meshconf",
+          "passage": "Set Regional Settings"
+        },
+        {
+          "source": "srd",
+          "passage": "Annex 1: non-specific short range devices"
+        }
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "In Georgia, the national frequency plan lists the European LoRa band for use under a general permission, with limits on power and on how long a device may transmit. Before you buy, check that the model supports the European band. If you are not sure, ask the Communications Commission. Do not send anything until you have set the European region in the app. The next step gives the order. Do not use the amateur radio mode for a private network: it sends messages without encryption and needs a licence.",
+            "ru": "В Грузии национальный частотный план допускает европейский диапазон LoRa по общему разрешению, с ограничениями мощности и времени передачи. До покупки проверьте, что модель поддерживает европейский диапазон. Если не уверены, спросите Комиссию по коммуникациям. Ничего не отправляйте, пока не зададите в приложении европейский регион. Порядок — в следующем шаге. Не используйте для закрытой сети радиолюбительский режим: сообщения в нём не шифруются, и нужна лицензия."
+          },
+          "support": [
+            {
+              "source": "geplan",
+              "passage": "Annex 1: band for non-specific short range devices, duty cycle and power limit"
+            },
+            {
+              "source": "meshconf",
+              "passage": "Set Regional Settings"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": {
+        "en": "Attach the antenna before you turn on the radio. Without it, the radio can be damaged. Some devices were sold with repeated keys. So install the current firmware from the official site, do a full reset, turn off location sharing on every channel, and only then set the permitted region and create new keys.",
+        "ru": "Подключите антенну до включения. Без неё устройство может выйти из строя. Некоторые устройства продавались с одинаковыми ключами. Поэтому установите актуальную прошивку с официального сайта, выполните полный сброс, отключите передачу местоположения во всех каналах и только потом задайте разрешённый регион и создайте новые ключи."
+      },
+      "support": [
+        {
+          "source": "meshstart",
+          "passage": "Never power on the radio without attaching an antenna"
+        },
+        {
+          "source": "meshcve",
+          "passage": "Impact, Patches and Workarounds"
+        },
+        {
+          "source": "meshtips",
+          "passage": "(Not) Sharing Your Location"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Create your own channel with a new key and share it in person. Anyone can read the default channel. Use the same radio preset and frequency slot on every device, or they will not hear each other. Turn off location sharing on every channel, or others in range may see where you are. Do not send your channel to the internet through MQTT.",
+        "ru": "Создайте свой канал с новым ключом и передайте его при встрече. Канал по умолчанию может прочитать любой. На всех устройствах выберите одинаковые режим радио и частотный слот, иначе они не услышат друг друга. Отключите передачу местоположения во всех каналах, иначе другие в зоне приёма смогут увидеть, где вы. Не передавайте свой канал в интернет через MQTT."
+      },
+      "support": [
+        {
+          "source": "meshenc",
+          "passage": "The default primary channel key is published"
+        },
+        {
+          "source": "meshtips",
+          "passage": "(Not) Sharing Your Location"
+        },
+        {
+          "source": "meshtips",
+          "passage": "MQTT"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the usual device role, called CLIENT. Place one radio higher, for example at an upper window, and test the link between your own addresses. Walls, hills and distance matter more than the box says. Do not work on a roof or near power lines.",
+        "ru": "Оставьте обычную роль устройства — CLIENT. Одно устройство поставьте выше, например у окна верхнего этажа, и проверьте связь между своими адресами. Стены, холмы и расстояние важнее обещаний на упаковке. Не работайте на крыше и рядом с линиями электропередачи."
+      },
+      "support": [
+        {
+          "source": "meshtips",
+          "passage": "Roles: Recommended Roles"
+        },
+        {
+          "source": "meshtips",
+          "passage": "Test before you install in a hard-to-reach place"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Keep away from hazards such as power lines"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Send short messages. A confirmation from the recipient’s radio shows that a direct message reached the device, not that the person read it. If another radio passed it on, it may still not arrive. For anything important, ask the person to reply. Agree on times to check in.",
+        "ru": "Пишите коротко. Подтверждение от устройства получателя означает, что личное сообщение дошло до устройства. Прочитал ли его человек, неизвестно. Если сообщение передал другой узел, оно может и не дойти. В важных случаях просите человека ответить. Договоритесь о времени связи."
+      },
+      "support": [
+        {
+          "source": "meshtips",
+          "passage": "Message acknowledgement"
+        },
+        {
+          "source": "cpj",
+          "passage": "Plan ahead: Create a plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Even with a private key, others can see that your radio transmits and which radios exchange packets. If a radio is lost or stolen, change the channel key on all the others. Do not use a mesh to hide from someone who may search for the signal.",
+        "ru": "Даже со своим ключом посторонние могут заметить передачу и увидеть, какие устройства обмениваются пакетами. Если устройство потеряно или украдено, смените ключ канала на всех остальных. Не полагайтесь на такую сеть, если кто-то может искать вас по сигналу."
+      },
+      "support": [
+        {
+          "source": "meshenc",
+          "passage": "The packet header is never encrypted"
+        },
+        {
+          "source": "meshenc",
+          "passage": "Channel keys: anyone with the key"
+        }
+      ],
+      "links": [
+        "communication-privacy"
+      ]
+    }
+  ]
+}

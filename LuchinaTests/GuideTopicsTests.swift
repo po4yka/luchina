@@ -181,6 +181,27 @@ import UIKit
         }
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func offlineCommunicationGuidesAreConnected(_ language: AppLanguage) throws {
+        let ids = ["offline-communication", "backup-communication", "walkie-talkies", "nearby-messengers", "radio-mesh", "satellite-communication",
+                   "local-network", "radio-news", "amateur-radio", "offline-file-transfer", "communication-privacy", "communication-drill"]
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let catalog = Guide.catalog(app, library: library)
+        let index = GuideTopics(catalog)
+        for group in [GuideGroup.digital, .noSignal] {
+            #expect(Set(index[group].map(\.id)).isSuperset(of: ids))
+        }
+        #expect(Mode.offline.availableGuides(in: catalog).contains { $0.id == "offline-communication" })
+        let outage = try #require(catalog.first { $0.id == "no-communication" })
+        #expect(outage.related(at: 0, in: app, library: library).first?.id == "offline-communication")
+        // Brand names are the same in every interface language.
+        let search = GuideSearch(app, library: library)
+        for (query, id) in [("Meshtastic", "radio-mesh"), ("Briar", "nearby-messengers"), ("Starlink", "satellite-communication"), ("AirDrop", "offline-file-transfer")] {
+            #expect(search.find(query).first?.id == id, "\(language) \(query)")
+        }
+    }
+
     @Test func correctedChildSearchKeepsTheCallAvailable() throws {
         let app = AppLocale(language: .russian, region: "GE")
         let list = GuideLibrary.bundledWithdrawals

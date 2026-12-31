@@ -1,0 +1,103 @@
+{
+  "content": "97a34c8812a2688a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c44cee62632032f2",
+      "findings": [
+        {
+          "text": "Step 1 promised that an emergency call roams on every network and asked for both phones even if the first call works.",
+          "resolution": "The step says that another network may carry the call. Another phone comes next only after a failed call."
+        },
+        {
+          "text": "Step 6 did not separate ordinary satellite messages from satellite SOS.",
+          "resolution": "The step names satellite SOS for help and says that ordinary texts may not reach emergency services."
+        },
+        {
+          "text": "Step 4 asked if an app offers encryption, not if it is on in the chat.",
+          "resolution": "The step now asks if end-to-end encryption is on in this chat."
+        },
+        {
+          "text": "Step 6 omitted service and subscription, and the languages named the radio mesh differently.",
+          "resolution": "Both added. Both languages say LoRa radio mesh, such as Meshtastic."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c44cee62632032f2",
+      "findings": [
+        {
+          "text": "The branch for blocked sites did not say that calls and texts can be intercepted.",
+          "resolution": "Added to step 4."
+        },
+        {
+          "text": "Satellite texts lacked the SOS warning and the subscription.",
+          "resolution": "Both added to step 6."
+        },
+        {
+          "text": "Step 5 implied that file sharing needs an app.",
+          "resolution": "The step says that phones often have built-in sharing."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8ec6f31754935bae",
+      "findings": [
+        {
+          "text": "Satellite SOS was only in the branch without urgency.",
+          "resolution": "Added to step 1."
+        },
+        {
+          "text": "An app can be installed offline.",
+          "resolution": "Step 5 only asks for the same app on both phones."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8ec6f31754935bae",
+      "findings": [
+        {
+          "text": "“The app” in step 4 could mean the app that failed.",
+          "resolution": "The text names Luchina."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "5dc62593e424d40e",
+      "findings": [
+        {
+          "text": "Not every country requires a licence for amateur radio.",
+          "resolution": "The step says that a licence is usually necessary."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "5dc62593e424d40e",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

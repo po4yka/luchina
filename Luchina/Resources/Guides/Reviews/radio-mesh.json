@@ -1,0 +1,102 @@
+{
+  "content": "c2a39243971f72a1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "9cf98fe45beb4173",
+      "findings": [
+        {
+          "text": "A licence seemed sufficient to use the amateur mode for a private channel, but that mode has no encryption.",
+          "resolution": "The step says not to use that mode for a private network."
+        },
+        {
+          "text": "A device acknowledgement does not prove that a person read the message.",
+          "resolution": "The step says so and asks for a reply in important cases."
+        },
+        {
+          "text": "The Georgian text relied on a European table.",
+          "resolution": "Replaced with the national frequency plan of Georgia, Annex 1."
+        },
+        {
+          "text": "Preset and frequency slot, Bluetooth and the order of update, reset and region were missing.",
+          "resolution": "All added in steps 1, 3 and 4."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "9cf98fe45beb4173",
+      "findings": [
+        {
+          "text": "Step 2 needed power before step 3 told the reader to attach the antenna.",
+          "resolution": "Step 2 refers to the order in step 3, which starts with the antenna."
+        },
+        {
+          "text": "The settings that must be the same on all radios were missing.",
+          "resolution": "Added to step 4."
+        },
+        {
+          "text": "The Georgian text did not say when to ask.",
+          "resolution": "The check now comes before the purchase."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f9fe0f45bc116a8e",
+      "findings": [
+        {
+          "text": "The region came before the reset in step 2.",
+          "resolution": "Step 2 refers to the order in step 3."
+        },
+        {
+          "text": "The device could share its location before the setting changed.",
+          "resolution": "Step 3 turns off location sharing before the region."
+        },
+        {
+          "text": "Broken Russian grammar in step 6.",
+          "resolution": "Corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f9fe0f45bc116a8e",
+      "findings": [
+        {
+          "text": "Steps 2 and 3 gave a different order for the region.",
+          "resolution": "Step 2 refers to step 3."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "aa3fefe6f79c5710",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "aa3fefe6f79c5710",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

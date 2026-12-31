@@ -1,0 +1,102 @@
+{
+  "content": "d14e9dc6a8000612",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2aa335818bed974b",
+      "findings": [
+        {
+          "text": "Briar does not relay private messages through strangers.",
+          "resolution": "Step 3 says that a private message needs a direct link."
+        },
+        {
+          "text": "The practice could pass through the internet.",
+          "resolution": "The step asks for a network with no internet and a check that both phones are offline."
+        },
+        {
+          "text": "The range of one hundred metres was too general, because Briar gives about ten.",
+          "resolution": "Both values are in step 1."
+        },
+        {
+          "text": "The bitchat location channels need the internet.",
+          "resolution": "Added to step 4."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2aa335818bed974b",
+      "findings": [
+        {
+          "text": "Briar syncs only with contacts, and private messages need direct range.",
+          "resolution": "Added to step 3."
+        },
+        {
+          "text": "The test could pass through the internet.",
+          "resolution": "Corrected in step 6."
+        },
+        {
+          "text": "The privacy warning was in the last step.",
+          "resolution": "Moved to step 1."
+        },
+        {
+          "text": "The range was too optimistic.",
+          "resolution": "The lower value from Briar added."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "209096930a9bf7e2",
+      "findings": [
+        {
+          "text": "Step 1 required all apps to be open.",
+          "resolution": "The step only asks for the same app."
+        },
+        {
+          "text": "A Briar forum needs invitations between all members.",
+          "resolution": "Added to step 3."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "209096930a9bf7e2",
+      "findings": [
+        {
+          "text": "Step 7 did not say what to turn off.",
+          "resolution": "The step names the app and Bluetooth."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d14e9dc6a8000612",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d14e9dc6a8000612",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
