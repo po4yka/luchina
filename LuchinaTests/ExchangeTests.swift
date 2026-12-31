@@ -716,6 +716,18 @@ private extension Household {
         b.stop()
     }
 
+    @Test func `a lock removes the prepared copy before the plan closes`() async throws {
+        let (first, _) = try await sessions()
+        let peer = try #require(first.household?.peer)
+        #expect(first.update { $0.changeRecovery { $0.code = RecoveryCode() } })
+        let nearby = Nearby(session: first) { [] }
+        try await nearby.copies.prepare(for: peer, documents: false, app: AppLocale(language: .english, region: "US"))
+        nearby.stop()
+        #expect(nearby.copies.states[peer] == .waiting)
+        nearby.stop(forLock: true)
+        #expect(nearby.copies.states.isEmpty && nearby.copies.offer(for: peer) == nil && first.household != nil)
+    }
+
     @Test func `a locked plan stops the exchange`() async throws {
         let (first, second) = try await sessions()
         let packet = try #require(second.household?.waiting.first)

@@ -124,10 +124,11 @@ final class Nearby {
         }
     }
 
-    func stop() {
+    /// The caller stops before it locks the plan, because the events that did not arrive get their state in the open plan.
+    func stop(forLock: Bool = false) {
         // A lock removes the copies from memory. The Stop button keeps the parts for the next connection.
-        if session.household == nil || session.hidden { files.stop() }
-        if session.household == nil { copies.reset() } else { copies.pause() }
+        if forLock || session.household == nil || session.hidden { files.stop() }
+        if forLock || session.household == nil { copies.reset() } else { copies.pause() }
         guard running else { return }
         giveUp()
         running = false
