@@ -25,6 +25,7 @@ struct StocksView: View {
     @State private var selected: Category?
 
     @State private var adding: StockGroup?
+    @State private var scanning = false
     @State private var goal = false
 
     var body: some View {
@@ -64,6 +65,7 @@ struct StocksView: View {
                 }
                 Section(app.text("Inventory")) {
                     Button(app.text("Add batch"), systemImage: "plus.circle") { adding = .water }.accessibilityIdentifier("inventory.add")
+                    Button(app.text("Scan package"), systemImage: "barcode.viewfinder") { scanning = true }.accessibilityIdentifier("inventory.scan")
                     NavigationLink { BatchList() } label: {
                         Label(app.text("Items and history"), systemImage: "archivebox")
                     }
@@ -81,6 +83,7 @@ struct StocksView: View {
             else { RateEditor(kind: kind, plan: plan, app: app) }
         }
         .sheet(item: $adding) { ItemEditor(initialGroup: $0) }
+        .sheet(isPresented: $scanning) { ItemEditor(scanning: true) }
         .sheet(isPresented: $goal) { TargetEditor(days: plan.inventory.target) }
     }
 

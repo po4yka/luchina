@@ -37,6 +37,10 @@ The camera permission prompt follows a scan request. The system photo picker sup
 
 The app reads codes and text locally. It never opens a scanned URL or sends label content to a product service. Vision can make errors. Confirm each value against the source. Only explicitly retained, resized images enter the encrypted plan. Visible details in a photo can still identify a person. Images and personal notes are excluded from shopping lists, messages and notification text.
 
+## Supply labels
+
+The iPhone reads the photo of a supply package without internet. The app does not save the photo or the text. The barcode, the name and the quantity stay in the encrypted plan only if the user turns on the switch for that barcode. They are also in an encrypted backup and in a sealed copy of the plan. The user can remove each barcode in Supplies → Items and history → Saved barcodes. The app does not open a link from a code. In a Debug simulator build, `-labelStandIn` gives the path of a synthetic label, because the simulator has no camera.
+
 ## Family records
 
 A member record can contain the data of another person. Ask that person before you enter it. The choice to share a location is off by default. It is only a note for a later version. The app does not request a location for it and stores no position of a member.
