@@ -194,7 +194,7 @@ struct ChecklistView: View {
                         let text = draft.trimmed
                         if update({ $0.own.append(OwnChecklistItem(text: text)) }) { draft = "" }
                     }
-                    .disabled(!OwnChecklistItem(text: draft.trimmed).valid)
+                    .inactive(!OwnChecklistItem(text: draft.trimmed).valid)
                     .accessibilityIdentifier("checklist.add")
                 }
             }
@@ -213,7 +213,7 @@ struct ChecklistView: View {
             Button(app.text("Add to the shopping list — \(items.count)", table: "Checklists"), systemImage: "cart.badge.plus") {
                 if !session.update({ $0.inventory.purchases += items.map { Purchase(item: $0, amount: 1) } }) { failed = true }
             }
-            .disabled(items.isEmpty).accessibilityIdentifier("checklist.shop")
+            .inactive(items.isEmpty).accessibilityIdentifier("checklist.shop")
             NavigationLink { PlanGate { _ in ShoppingView() } } label: { Label(app.text("Shopping list"), systemImage: "cart") }
                 .accessibilityIdentifier("checklist.shopping")
         } footer: {
@@ -239,10 +239,10 @@ struct ChecklistView: View {
         Section {
             if !state.list.isPublic {
                 Button(app.text("Save the date of the check", table: "Checklists"), systemImage: "calendar.badge.checkmark") { update { $0.checked = .now } }
-                    .disabled(state.remaining != 0).accessibilityIdentifier("checklist.finish")
+                    .inactive(state.remaining != 0).accessibilityIdentifier("checklist.finish")
             }
             Button(app.text("Clear all marks", table: "Checklists"), systemImage: "arrow.counterclockwise") { clearing = true }
-                .disabled(!state.hasMarks && !(state.list.isPublic && store.damaged)).accessibilityIdentifier("checklist.clear")
+                .inactive(!state.hasMarks && !(state.list.isPublic && store.damaged)).accessibilityIdentifier("checklist.clear")
                 .confirmationDialog(app.text("Clear all marks?", table: "Checklists"), isPresented: $clearing, titleVisibility: .visible) {
                     Button(app.text("Clear all marks", table: "Checklists"), role: .destructive) { clear(state) }.accessibilityIdentifier("checklist.confirmClear")
                 } message: {
@@ -351,5 +351,12 @@ private struct ChecklistRow: View {
         .confirmationDialog(app.text("Remove from the plan?"), isPresented: $asking, titleVisibility: .visible) {
             Button(app.text("Remove"), role: .destructive) { remove?() }.accessibilityIdentifier("item.confirmRemove")
         }
+    }
+}
+
+private extension View {
+    /// A form keeps the title of a disabled button black, so the button looks as if it works.
+    func inactive(_ inactive: Bool) -> some View {
+        disabled(inactive).foregroundStyle(inactive ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
     }
 }
