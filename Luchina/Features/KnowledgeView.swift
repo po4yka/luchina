@@ -1073,6 +1073,15 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.waterStocks")
                 }
+                if step == 0, !sensitive {
+                    ForEach(Tool.all.filter { $0.guides.contains(guide.id) && $0.isAvailable() }) { tool in
+                        NavigationLink { tool.screen() } label: {
+                            Label(tool.title(app), systemImage: tool.symbol)
+                                .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                        }
+                        .accessibilityIdentifier("guide.tool.\(tool.id)")
+                    }
+                }
                 Group {
                     if sensitive || !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
@@ -1422,7 +1431,7 @@ extension Guide {
     }
 }
 
-private struct RelatedGuides: View {
+struct RelatedGuides: View {
     @Environment(\.appLocale) private var app
     let links: [String]
     var label: String?

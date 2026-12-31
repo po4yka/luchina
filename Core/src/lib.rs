@@ -2,6 +2,7 @@ mod answers;
 mod codes;
 mod energy;
 mod exchange;
+mod fridge;
 mod guides;
 mod link;
 mod measure;
