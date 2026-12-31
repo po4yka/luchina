@@ -1,0 +1,114 @@
+{
+  "content": "411d35c0b32af23d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "356793b96527d413",
+      "findings": [
+        {
+          "text": "Step 1: Both languages omit the emergency fallback if the borrowed phone also fails. Try another available phone type and, if calls still fail and travel is safe, seek help directly from responders.",
+          "resolution": "Try mobile and landline calls and seek help in person only if safe."
+        },
+        {
+          "text": "Steps 3–4: Closing only your own private tabs may leave a shared Chrome Incognito session active. Chrome requires all Incognito windows to close. Avoid signing in if an existing private session cannot be ended without disturbing the owner's data.",
+          "resolution": "Start only a separate private session that the reader can close completely."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "356793b96527d413",
+      "findings": [
+        {
+          "text": "Step 2 (missing step, EN and RU): the user is told to say the phone is borrowed but not to say who they are. The recipient sees an unknown number, so a text without a name may be ignored or treated as a scam. The cited ICS 213 form has a sender name field. RU \"Не передавайте личных подробностей\" could further discourage giving a name. Add \"Give your name\".",
+          "resolution": "Give the sender name and explain the borrowed number."
+        },
+        {
+          "text": "Step 3 (claim not in the supplied sources, EN and RU): the Google passages do not say that private browsing fails to protect against monitoring software. The claim is true in general but needs a source. The limit they do state, that a network manager, employer, school or internet provider may see activity, is omitted.",
+          "resolution": "Use the documented limits for sites and network operators."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2e21f98ea122cdde",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2e21f98ea122cdde",
+      "findings": [
+        {
+          "text": "Step 2 (ru): «Не передавайте личных подробностей» does not match 'Avoid sensitive details'. It bans personal details outright, which may lead someone to withhold their whereabouts or condition from family, and it does not clearly cover sensitive non-personal data such as codes or passwords. Use wording such as «Избегайте конфиденциальных сведений».",
+          "resolution": "The Russian text now covers sensitive information of any kind."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "fafb05e20539f277",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "fafb05e20539f277",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ef73d3de37c0ed18",
+      "findings": [
+        {
+          "text": "Step 4: Both languages unconditionally instruct users to close all private tabs and windows. If they skipped web sign-in because the owner already had private tabs open, this could close the owner's session. Apply this instruction only to the session started in step 3.",
+          "resolution": "Sign out and close the private session only if you started it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ef73d3de37c0ed18",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "411d35c0b32af23d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "411d35c0b32af23d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

@@ -1,0 +1,189 @@
+{
+  "content": "7e6d225eab021483",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8c2f88cf21daadf5",
+      "findings": [
+        {
+          "text": "Step 3: Check for damaged equipment and batteries before testing each combination, especially before connecting a charger.",
+          "resolution": "Check for damage before connecting the equipment."
+        },
+        {
+          "text": "Step 4: The storage instructions omit removing replaceable batteries from unused devices to prevent leakage and replacing stored batteries before expiry.",
+          "resolution": "Remove replaceable cells as permitted and replace them before expiry."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8c2f88cf21daadf5",
+      "findings": [
+        {
+          "text": "Step 4: upkeep covers only replacing missing supplies after an exercise. The cited Utah page says to recharge devices with built-in batteries every 3 to 4 months, replace stored batteries before they expire and keep batteries out of unused devices because they can leak. Without this, the power bank and radio may fail when needed.",
+          "resolution": "Remove replaceable batteries when permitted, check expiry and follow the maker’s charging schedule."
+        },
+        {
+          "text": "Step 4, translation difference and omission: EN 'radio settings' can include the news receiver, but RU 'настройки раций' means two-way radios only. Neither language tells the reader to write down broadcast station frequencies, which the UK power cuts page cited in this guide recommends keeping on paper.",
+          "resolution": "Include broadcast frequencies and radio settings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "bd88f08113491686",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "bd88f08113491686",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "3ba5e35749f0cf42",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU): Charging tests omit key fire precautions. Charge on a hard, flat surface away from escape routes, stay awake and at home, and unplug when charging is complete.",
+          "resolution": "Add safe charging conditions, supervision and disconnection after the test."
+        },
+        {
+          "text": "Step 5 (EN/RU): Utah recommends storing spare batteries in a cool, dark, dry place. Both versions omit protection from light.",
+          "resolution": "Store spare cells away from light."
+        },
+        {
+          "text": "Step 5 (EN/RU): Both versions omit Utah’s recommended 3–4-month recharge interval for built-in batteries, leaving no fallback when the manufacturer gives no schedule.",
+          "resolution": "Give the Utah interval in the value table only when the manufacturer gives no schedule."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "3ba5e35749f0cf42",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "b1786c0c9c38eeb3",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): A charged phone may still fail during a network outage. The guide omits a backup way to request help if phone service fails.",
+          "resolution": "Add an agreement with a neighbour for help if calls fail."
+        },
+        {
+          "text": "Step 4 (EN/RU): For a failing battery, both versions omit the instructions never to open or repair it yourself and to contact the manufacturer for advice.",
+          "resolution": "Never open or repair the battery. Ask the manufacturer from safety."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "b1786c0c9c38eeb3",
+      "findings": [
+        {
+          "text": "Step 4 (EN and RU): missing safety step. For a failing battery, the Cheshire source also says never to open or fix it yourself and to contact the manufacturer for advice. The card stops at 'stop use' and 'disconnect power only if safe'. Add both instructions unless the linked battery-warning card is meant to carry them.",
+          "resolution": "Keep both instructions in the step."
+        },
+        {
+          "text": "Step 4 (RU): translation difference. 'вызовите экстренную помощь' can be read as calling medical help, while EN says 'call emergency services' for smoke or fire. Use 'вызовите экстренные службы' or name the fire service.",
+          "resolution": "Call emergency services after leaving the building."
+        },
+        {
+          "text": "Step 4 (RU): 'При дыме или огне выйдите' does not say what to leave and can be read as leaving only the room. The source's 'get out, stay out' is about leaving the building. Use 'выйдите из здания' or 'покиньте дом'.",
+          "resolution": "Leave the building and do not return."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "71e5e7c6eeb1360d",
+      "findings": [
+        {
+          "text": "Steps 2–3: Both languages instruct users to test walkie-talkies before inspecting the equipment and checking for damaged batteries, despite step 3 requiring inspection before testing.",
+          "resolution": "Inspect the equipment before the radio test."
+        },
+        {
+          "text": "Step 4: Both languages put the charger test before the smoke alarm check. Confirm that a nearby alarm works before charging.",
+          "resolution": "Check the nearby alarm before using the charger."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "71e5e7c6eeb1360d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7bd62ebe9eb0c775",
+      "findings": [
+        {
+          "text": "Steps 2–3: Russian limits the damaged-battery warning to rechargeable batteries (аккумуляторы), leaving out damaged disposable batteries used in radios.",
+          "resolution": "Name disposable cells and rechargeable batteries in the Russian warning."
+        },
+        {
+          "text": "Step 4: Both languages specify a hard, flat surface for the charger but do not clearly require the device or battery being charged to be on that surface.",
+          "resolution": "Put the device and charger on the same hard, flat surface."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7bd62ebe9eb0c775",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7e6d225eab021483",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "7e6d225eab021483",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

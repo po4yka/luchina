@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "disaster-scams",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "exclamationmark.shield",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "aid": {
+      "title": "Spot and avoid FEMA impersonators",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2025/07/spot-avoid-fema-impersonators",
+      "region": "US",
+      "published": "2025-07-14",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "code": {
+      "title": "What’s a verification code and why would someone ask me for it?",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it",
+      "region": "US",
+      "published": "2024-03-07",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "clear": {
+      "title": "Australian Warning System",
+      "publisher": "Department of Fire and Emergency Services, Western Australia",
+      "url": "https://dfes.wa.gov.au/hazard-information/warning-systems/australian-warning-system",
+      "region": "AU",
+      "published": "2025-04-17",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fake": {
+      "title": "Scammers Use Fake Emergencies To Steal Your Money",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "donate": {
+      "title": "When donating, support those in need, not a scammer",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/08/when-donating-support-those-need-not-scammer",
+      "region": "US",
+      "published": "2026-08-27",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ftchelp": {
+      "title": "What To Do if You Were Scammed",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "region": "US",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Spot disaster relief scams",
+    "ru": "Мошенничество во время бедствия"
+  },
+  "scope": {
+    "en": "For unexpected requests about aid, compensation or donations.",
+    "ru": "Если вам неожиданно предлагают помощь, компенсацию или просят пожертвование."
+  },
+  "terms": {
+    "en": "fake fundraiser charity donation relief grant compensation scam volunteer",
+    "ru": "ложный сбор пожертвования лжеспасатели компенсация мошенник код из СМС"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Follow urgent safety instructions from responders. If someone asks for payment to release aid or compensation, do not pay the person. Check directly with the agency. Never give anyone your password or verification code. Do not give bank details to an unexpected visitor, caller or sender.",
+        "ru": "Выполняйте срочные указания спасателей о безопасности. Если за получение помощи или компенсации требуют плату, не платите этому человеку. Уточните условия в самой организации. Никому не сообщайте пароль или код подтверждения. Не передавайте банковские данные при неожиданном визите, звонке или в ответ на незапрошенное сообщение."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Check identity and avoid unexpected requests for payment"
+        },
+        {
+          "source": "code",
+          "passage": "Keep account verification codes private"
+        },
+        {
+          "source": "clear",
+          "passage": "Warning levels, action statements and reduced threats"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A uniform, badge or logo alone cannot prove who sent someone. When safe, check a claim to represent a relief agency directly with that agency. Find its number independently. Do not use a link or number from the request.",
+        "ru": "Форма, удостоверение или эмблема сами по себе не доказывают, кто прислал человека. Когда будет безопасно, уточните в самой организации, направляла ли она представителя. Найдите её номер самостоятельно. Не используйте ссылку или телефон из обращения."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Check identity and avoid unexpected requests for payment"
+        },
+        {
+          "source": "fake",
+          "passage": "How scammers convince you and what to do"
+        }
+      ],
+      "links": [
+        "verify-contact"
+      ]
+    },
+    {
+      "text": {
+        "en": "Before donating, check what the organisation has done and find its own donation page. Compare the payment details. If you cannot check them during an outage, wait. Do not donate if they accept only cash, gift cards, money transfer services or cryptocurrency.",
+        "ru": "До пожертвования проверьте, чем занималась организация, и найдите её собственную страницу для сборов. Сверьте реквизиты. Если из-за отключения проверить их нельзя, отложите платёж. Не жертвуйте, если от вас принимают только наличные, подарочные карты, переводы через службы денежных переводов или криптовалюту."
+      },
+      "support": [
+        {
+          "source": "donate",
+          "passage": "Research a charity and confirm its details"
+        },
+        {
+          "source": "fake",
+          "passage": "How scammers convince you and what to do"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you paid through a financial service or shared bank details or a bank verification code, contact your bank or payment provider immediately through a trusted channel. Ask them to protect the account and try to stop or reverse the payment.",
+        "ru": "Если заплатили через финансовую службу, передали банковские данные или код подтверждения от банка, немедленно свяжитесь с банком или платёжной службой по проверенному каналу. Попросите защитить счёт и попытаться остановить платёж или вернуть деньги."
+      },
+      "support": [
+        {
+          "source": "ftchelp",
+          "passage": "If you paid a scammer or gave personal information"
+        },
+        {
+          "source": "code",
+          "passage": "Keep account verification codes private"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a gift card, contact its issuer immediately, ask for a refund and keep the card and receipt. For cash sent by mail or courier, immediately ask the delivery service whether it can stop delivery. For cryptocurrency, report the fraud to the exchange or crypto ATM operator immediately and ask for a reversal and refund. Recovery is uncertain.",
+        "ru": "В случае подарочной карты сразу обратитесь к её эмитенту за возвратом и сохраните карту и чек. Если отправили наличные почтой или курьером, сразу узнайте в службе доставки, можно ли остановить отправление. Если заплатили криптовалютой, сразу сообщите о мошенничестве бирже или оператору криптомата и попросите отменить операцию и вернуть деньги. Возврат не гарантирован."
+      },
+      "support": [
+        {
+          "source": "ftchelp",
+          "passage": "If you paid a scammer or gave personal information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you disclosed a password or sign-in code, secure the account from a trusted device. Change the password wherever you used it. Use distinct strong passwords and turn on two-factor authentication. If locked out, start recovery with the service itself.",
+        "ru": "Если раскрыли пароль или код входа, защитите аккаунт с доверенного устройства. Смените пароль везде, где его использовали. Выберите разные надёжные пароли и включите двухфакторную защиту. Если войти не удаётся, начните восстановление через сам сервис."
+      },
+      "support": [
+        {
+          "source": "ftchelp",
+          "passage": "If you paid a scammer or gave personal information"
+        },
+        {
+          "source": "code",
+          "passage": "Keep account verification codes private"
+        }
+      ],
+      "links": [
+        "account-backup"
+      ]
+    }
+  ]
+}

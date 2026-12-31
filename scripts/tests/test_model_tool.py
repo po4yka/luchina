@@ -50,6 +50,15 @@ class ModelToolTests(unittest.TestCase):
             self.assertLessEqual({"config.json", "model.safetensors", "tokenizer.json", "chat_template.jinja"}, set(model["files"]))
             self.assertTrue(any(file.startswith("LICENSE") for file in model["files"]))
 
+    def test_the_search_package_needs_the_values_of_the_guides(self):
+        self.assertEqual(len(tool.search_manifest(1)["name"]), 9)
+        with tempfile.TemporaryDirectory() as folder:
+            vectors = Path(folder) / "vectors.bin"
+            for data in (b"", b"0" * (tool.VECTOR_SIZE + 1)):
+                vectors.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    tool.fill_search(Path(folder), vectors)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -85,6 +85,25 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    func testCommunicationLogFromUrgentAccess() {
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            search("communication log")
+            tap(any("guide.communication-log"))
+            let instruction = any("guide.instruction")
+            XCTAssertTrue(instruction.appears(), locale)
+            tap(any("guide.next"))
+            let header = locale.hasPrefix("ru") ? "От кого" : "From"
+            XCTAssertTrue(instruction.label.contains(header), instruction.label)
+            capture("Paper log " + locale)
+            tap(any("guide.previous"))
+            XCTAssertTrue(any("guide.next").appears(), locale)
+            XCTAssertFalse(any("inventory.add").exists)
+            app.terminate()
+        }
+    }
+
     func testWaterTopicInAllInterfaceLanguages() {
         let languages = [
             ("en-US", "Water and ice safety"),

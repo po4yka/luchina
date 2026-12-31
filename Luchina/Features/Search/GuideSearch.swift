@@ -96,6 +96,25 @@ struct GuidePhrases: Decodable {
     }
 }
 
+/// The texts of the guides for people that a model of meaning compares with a question: the title with the scope, and each phrase.
+struct GuideText: Sendable {
+    let id: String
+    let danger: Bool
+    let text: String
+
+    static let bundled: [Self] = {
+        let documents = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
+        let urgent = Set(SearchTerms.urgent.map(\.id))
+        return GuidePhrases.bundled.sorted { $0.key < $1.key }.flatMap { language, guides in
+            documents.compactMap { guide in
+                guide.title[language].map { Self(id: guide.id, danger: urgent.contains(guide.id), text: MeaningModel.document($0 + ". " + (guide.scope?[language] ?? ""))) }
+            } + guides.filter { !$0.key.hasPrefix("pet-") }.sorted { $0.key < $1.key }.flatMap { id, phrases in
+                phrases.map { Self(id: id.hasPrefix("call.") ? SearchTerms.call : id, danger: $0.danger || id.hasPrefix("call.") || urgent.contains(id), text: MeaningModel.question($0.text)) }
+            }
+        }
+    }()
+}
+
 /// All guides for people in one index, for the answers. `docs/ANSWERS.md` describes it. It also has withdrawn guides, so that a similar guide does not take their place.
 private let guideIndexes: [String: GuideIndex] = {
     let documents = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
@@ -211,6 +230,8 @@ struct GuideSearch: Sendable {
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
+    /// The values of a model of meaning for one question. Empty without the package.
+    private let meaning: [GuideMeaning]
     private let direct: [String: String]
 
     private static func normalize(_ text: String) -> String {
@@ -275,7 +296,8 @@ struct GuideSearch: Sendable {
         SearchTerms.bundled[id]?["en"]?.phrase != nil && id != "kidnapped"
     }
 
-    init(_ app: AppLocale, library: GuideLibrary = .bundled) {
+    init(_ app: AppLocale, library: GuideLibrary = .bundled, meaning: [GuideMeaning] = []) {
+        self.meaning = meaning
         let guides = Guide.catalog(app, library: library)
         hasMedical = guides.contains(where: \.medical)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
@@ -529,7 +551,7 @@ struct GuideSearch: Sendable {
         // Do not build the indexes for a language without phrases.
         guard GuidePhrases.bundled[language] != nil, let own = guideIndexes[language] else { return nil }
         guard language == AppLanguage.russian.rawValue, text.contains(where: { $0.isASCII && $0.isLetter }), let english = guideIndexes[AppLanguage.english.rawValue] else { return own }
-        return (english.find(text: text).first?.score ?? 0) > (own.find(text: text).first?.score ?? 0) ? english : own
+        return (english.find(text: text, meaning: []).first?.score ?? 0) > (own.find(text: text, meaning: []).first?.score ?? 0) ? english : own
     }
 
     private func isUrgentID(_ id: String) -> Bool { id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate }
@@ -540,7 +562,7 @@ struct GuideSearch: Sendable {
         guard let index = index(for: text) else { return nil }
         guard !hasRule(text) else { return near(text).map { Near(guide: $0.guide, isDanger: $0.isDanger, score: $0.score, isAnswer: true) } }
         func guide(_ id: String) -> Guide? { guides[hidden.contains(id) ? SearchTerms.call : id] }
-        let found = index.find(text: text)
+        let found = index.find(text: text, meaning: meaning)
         // If the nearest guide is not available, a similar guide can be wrong.
         guard let first = found.first, guide(first.id) != nil else { return [] }
         return found.compactMap { match in guide(match.id).map { Near(guide: $0, isDanger: match.danger, score: match.score, isAnswer: match.isAnswer) } }
@@ -550,9 +572,10 @@ struct GuideSearch: Sendable {
     func isDanger(_ text: String, isNamed: Bool) -> Bool {
         let hasSign = isNamed || isNearDanger(text)
         guard !hasRule(text), !Self.animalQuery(text), let index = index(for: text) else { return hasSign }
-        guard index.isDanger(text: text, hasSign: hasSign) else { return false }
+        // The model can add a danger that the words do not show. It never removes one, because a missed emergency is worse than a false one.
+        guard index.isDanger(text: text, hasSign: hasSign, meaning: []) || !meaning.isEmpty && index.isDanger(text: text, hasSign: hasSign, meaning: meaning) else { return false }
         // The name of a place or of a means of transport is near the guides about coercion.
-        return hasSign || index.find(text: text).first.map { !CoercionTopics.ids.contains($0.id) } == true
+        return hasSign || index.find(text: text, meaning: meaning).first.map { !CoercionTopics.ids.contains($0.id) } == true
     }
 
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
@@ -578,7 +601,7 @@ struct GuideSearch: Sendable {
         if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return exactGuide(id, text: text) }
         if Self.animalQuery(text) { return animalResults(text).first { $0.urgency == .immediate } }
         if let match = scenario(text), match.danger { return guides[match.id] ?? guides[SearchTerms.call] }
-        let found = index(for: text)?.find(text: text) ?? []
+        let found = index(for: text)?.find(text: text, meaning: meaning) ?? []
         let nearest = found.filter { isUrgentID($0.id) && $0.score >= Self.nearUrgent }
         if let first = nearest.first {
             // The guide that the text names is before a guide for a special case that is only a little nearer: "a person is choking" is not about a baby.
@@ -684,8 +707,8 @@ struct SubjectCheck: Sendable {
     private let search: GuideSearch
     private let language: String
 
-    init(_ app: AppLocale) {
-        search = GuideSearch(app, library: Self.guides)
+    init(_ app: AppLocale, meaning: [GuideMeaning] = []) {
+        search = GuideSearch(app, library: Self.guides, meaning: meaning)
         language = app.language.rawValue
     }
 

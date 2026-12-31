@@ -287,6 +287,60 @@ import UIKit
         }
     }
 
+    private static let coordination: Set<String> = [
+        "short-message", "communication-schedule", "message-relay", "communication-log", "radio-procedure",
+        "neighbourhood-communication", "paper-message", "verify-alert", "conflicting-reports", "verify-contact",
+        "disaster-scams", "public-posts", "alert-updates", "borrowed-phone", "offline-phone", "account-backup",
+        "spare-phone", "communication-kit", "offline-library", "communication-power",
+    ]
+
+    @Test(arguments: AppLanguage.allCases)
+    func coordinationGuidesHaveLocalSearchPhrases(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "GE")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let search = GuideSearch(app, library: library)
+        for id in Self.coordination {
+            let phrases = try #require(SearchTerms.bundled[id]?[language.rawValue]?.exact)
+            #expect(!phrases.isEmpty)
+            for phrase in phrases {
+                #expect(search.find(phrase).first?.id == id, "\(language) \(phrase)")
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.guideLanguages)
+    func coordinationRoutesReachAllGuides(_ language: AppLanguage) throws {
+        let app = AppLocale(language: language, region: "001")
+        let files = GuideLibrary.bundledFiles
+        let library = GuideLibrary(files: files, withdrawals: GuideLibrary.bundledWithdrawals)
+        let catalog = Guide.catalog(app, library: library)
+        let index = GuideTopics(catalog)
+        for group in [GuideGroup.digital, .noSignal] {
+            #expect(Set(index[group].map(\.id)).isSuperset(of: Self.coordination))
+        }
+
+        let start = try #require(catalog.first { $0.id == "offline-communication" })
+        let roots = start.related(at: 0, in: app, library: library).map(\.id).filter(Self.coordination.contains)
+        #expect(roots == ["short-message", "verify-alert", "offline-phone"])
+        #expect(Set(Mode.offline.availableGuides(in: catalog).map(\.id)).isSuperset(of: roots))
+        var pending = roots
+        var seen = Set<String>()
+        while let id = pending.popLast() {
+            guard seen.insert(id).inserted else { continue }
+            let guide = try #require(catalog.first { $0.id == id })
+            for step in guide.steps.indices {
+                #expect(!guide.spokenStep(step).isEmpty && !guide.spokenStep(step).contains("{"))
+                pending += guide.steps[step].links.filter(Self.coordination.contains)
+            }
+        }
+        #expect(seen == Self.coordination)
+
+        let limited = GuideLibrary(files: files.filter { $0.key != "verify-alert" }, withdrawals: GuideLibrary.bundledWithdrawals)
+        let links = start.related(at: 0, in: app, library: limited).map(\.id)
+        #expect(!links.contains("verify-alert") && links.contains("short-message"))
+        #expect(!Mode.offline.availableGuides(in: Guide.catalog(app, library: limited)).contains { $0.id == "verify-alert" })
+    }
+
     @Test func correctedChildSearchKeepsTheCallAvailable() throws {
         let app = AppLocale(language: .russian, region: "GE")
         let list = GuideLibrary.bundledWithdrawals
