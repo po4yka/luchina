@@ -26,7 +26,7 @@ The 0.1 preference `ru-GE` still works. It sets both home and current country to
 
 ## Package labels
 
-The interface and camera permission text have nine localizations. Keep package codes, names, instructions and schedules in the original language. Do not translate recognized text. Recognition depends on the scripts and models available on the device. It is independent of the country catalog. Manual entry must always work.
+The interface and camera permission text have nine localizations. Keep package codes, names, instructions and schedules in the original language. Do not translate recognized text from a package. Recognition depends on the scripts and models available on the device. It is independent of the country catalog. Manual entry must always work.
 
 ## Regional data
 

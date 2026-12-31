@@ -276,7 +276,8 @@ struct MedicinePhotoViewer: View {
     }
 }
 
-private struct PackageCamera: UIViewControllerRepresentable {
+/// Takes one photo with the camera of iOS. The app gets the photo in memory.
+struct PackageCamera: UIViewControllerRepresentable {
     let finish: (Result<Data?, any Error>) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(finish: finish) }
