@@ -32,7 +32,8 @@ private func recordedContent(_ data: Data) throws -> String {
             #expect(UIImage(systemName: guide.symbol) != nil, "\(id)")
             #expect(Set(guide.sources.values.map(\.url)).count == guide.sources.count, "\(id)")
             for step in guide.steps {
-                #expect((step.links ?? []).allSatisfy { files[$0] != nil && $0 != id })
+                let linked = (step.links?.names ?? []).map { String($0.prefix { $0 != "#" }) } + (step.links?.destinations ?? []).map(\.guide)
+                #expect(linked.allSatisfy { files[$0] != nil && $0 != id })
             }
         }
     }
@@ -72,11 +73,11 @@ private func recordedContent(_ data: Data) throws -> String {
         #expect(kitchen.steps[3].text.contains(ru ? "не смешивайте" : "Never mix"))
         #expect(kitchen.steps[5].text.contains(ru ? "3,8" : "3.8"))
         #expect(try card("unsafe-cans").steps.allSatisfy { $0.timer == nil })
-        #expect(try card("unsafe-cans").steps.first?.links == ["botulism"])
-        #expect(try card("cook-without-power").steps.first?.links == ["carbon-monoxide", "gas-smell"])
+        #expect(try card("unsafe-cans").steps.first?.links?.names == ["botulism"])
+        #expect(try card("cook-without-power").steps.first?.links?.names == ["carbon-monoxide", "gas-smell"])
         let cooking = try card("cook-without-power")
-        #expect(cooking.steps[6].links?.contains("unsafe-cans") == true)
-        #expect(cooking.steps[7].links?.contains("cooking-temperatures") == true)
+        #expect(cooking.steps[6].links?.names.contains("unsafe-cans") == true)
+        #expect(cooking.steps[7].links?.names.contains("cooking-temperatures") == true)
         let supply = Guide(try card("food-supply"), language)
         #expect(supply.steps[8].speech?.contains(ru ? "даже при дополнительном охлаждении" : "even with extra cooling") == true)
         let illness = Guide(try card("food-poisoning"), language)
