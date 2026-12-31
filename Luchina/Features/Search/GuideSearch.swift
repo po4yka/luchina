@@ -268,7 +268,7 @@ struct GuideSearch: Sendable {
 
     // A report of a fall without a cause does not imply ice or a power line.
     // Keep the call when the guide is unavailable.
-    private static let falls: Set = ["fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "upadek", "впав", "впала", "падіння"]
+    private static let falls: Set = ["fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "upadek", "впав", "впала", "падіння", "დაეცა"]
 
     private static let absentBreathing = ["not breathing", "stopped breathing", "no breathing", "не дышит", "нет дыхания",
         "перестал дышать", "перестала дышать", "ne dyshit", "atmet nicht", "ne respire plus", "ne respire pas",

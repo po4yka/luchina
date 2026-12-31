@@ -1327,6 +1327,9 @@ impl SearchIndex {
         let asked = terms.len();
         let mut matched = vec![0; self.cards.len()];
         let mut is_named = vec![false; self.cards.len()];
+        // The words about the subject, without a person.
+        let mut asked_topics = 0;
+        let mut topics = vec![0; self.cards.len()];
         for (word, meaning, rank) in terms {
             let is_related = rank > subject_rank;
             if is_related && rank == Rank::Spouse {
@@ -1345,6 +1348,9 @@ impl SearchIndex {
                     found
                 })
                 .collect();
+            let is_person = matches!(meaning, Some(IS_BABY | IS_CHILD));
+            let is_topic = !is_related && !is_person;
+            asked_topics += usize::from(is_topic);
             let count = matches.iter().filter(|m| m.score > 0.).count();
             if count == 0 {
                 continue;
@@ -1360,7 +1366,6 @@ impl SearchIndex {
                 count
             };
             // A rare word tells more about the subject.
-            let is_person = matches!(meaning, Some(IS_BABY | IS_CHILD));
             let weight = (1. + self.cards.len() as f32 / count as f32).ln()
                 * if is_person { PERSON } else { 1. };
             total += weight;
@@ -1372,7 +1377,9 @@ impl SearchIndex {
                 in_title[index] += usize::from(m.is_title);
                 has_topic[index] |= !is_person && m.subject > 0.;
                 matched[index] += usize::from(m.score > 0.);
-                is_named[index] |= m.subject > 0. && !m.is_translated;
+                let is_checked = m.subject > 0. && !m.is_translated;
+                is_named[index] |= is_checked;
+                topics[index] += usize::from(is_topic && is_checked);
             }
         }
         // The complete query is the title.
@@ -1393,6 +1400,17 @@ impl SearchIndex {
             })
         };
         let asks_general = is_title(true) && !is_title(false);
+        // The general card has the words of all urgent entries, so "chlorine for water" finds it with words of different emergencies.
+        // It gives way only to an ordinary entry that has each word as its topic. A long report of an emergency almost never has such an entry.
+        let is_ordinary = (0..self.cards.len()).any(|index| {
+            !self.cards[index].urgent
+                && !self.cards[index].general
+                && asked_topics > 0
+                && topics[index] == asked_topics
+        }) && !(0..self.cards.len()).any(|index| {
+            let card = &self.cards[index];
+            card.urgent && !card.general && has_topic[index] && subject[index] >= best * 0.85
+        });
         let mut hits: Vec<(u8, f32, usize)> = (0..self.cards.len())
             .filter(|&index| {
                 let card = &self.cards[index];
@@ -1406,6 +1424,8 @@ impl SearchIndex {
                 // An entry with the name of the subject comes before an urgent entry with only a term.
                 let level = if card.general && asks_general {
                     0
+                } else if card.general && is_ordinary {
+                    4
                 } else if is_urgent && subject[index] >= best * 0.85 {
                     1 + u8::from(card.general)
                 } else {
@@ -1713,6 +1733,35 @@ mod tests {
         assert_eq!(index().search("огонь"), ["fire", "burns"]);
         // Only this title has the word, so an urgent card with a weaker match is not first.
         assert_eq!(index().search("воду")[0], "water");
+    }
+
+    #[test]
+    fn words_of_different_emergencies_do_not_put_the_general_card_first() {
+        let index = SearchIndex::new(vec![
+            entry(
+                "call",
+                "Экстренный вызов",
+                "авария газ хлор наводнение вода утонул",
+                true,
+            ),
+            entry("chemical", "Химическая авария", "газ хлор", true),
+            entry("flood", "Наводнение", "наводнение вода", true),
+            entry(
+                "safer",
+                "Как сделать воду безопаснее",
+                "вода хлор кипятить",
+                false,
+            ),
+            entry("filter", "Фильтр", "фильтр", false),
+        ]);
+        let found = index.search("хлор для воды");
+        assert_eq!(found[0], "safer");
+        assert!(found.contains(&"call".into()));
+        // No entry has all the words, so the general card stays first.
+        assert_eq!(index.search("хлор вода утонул фильтр")[0], "call");
+        // One emergency has all the words.
+        assert_eq!(index.search("газ хлор")[..2], ["chemical", "call"]);
+        assert_eq!(index.search("наводнение")[..2], ["flood", "call"]);
     }
 
     #[test]

@@ -32,6 +32,8 @@ The search reads only the guides that the user can open. The title and the text 
 
 In a region with verified numbers, the terms of urgent subjects for people also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong. If all known words of the query are in the name of the call, for example “emergency call”, and not in the title of another guide, the call is before all guides. In a region without verified numbers, such a query finds no guide.
 
+The entry of the call has the words of different emergencies, so "chlorine for water" finds it although no urgent guide has both words. The call then gives way to an ordinary guide that has each word of the subject in its title, names or terms. If an urgent guide is near, or if no ordinary guide has all the words, the call keeps its place. Do not relax this rule: with a weaker one, "My baby is turning blue" found a guide about trackers first.
+
 For a complete English or Russian example from a digital guide, the search ignores punctuation, case and the Russian spelling difference between е and ё.
 Search and Answers use the same complete examples and visible titles.
 For a digital guide, Answers requires a score of at least 0.75 for a regular link and also a certain subject for a passage. Emergency results use their own rules.
