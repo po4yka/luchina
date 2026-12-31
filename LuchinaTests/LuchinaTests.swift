@@ -142,3 +142,14 @@ private struct QuestionScreen: View {
     #expect(cover() == nil)
     #expect(host.presentedViewController === question && !question.isBeingDismissed)
 }
+
+/// The emergency call has the words of all urgent guides, so these words alone are not an emergency.
+@Test(arguments: [(AppLanguage.english, "chlorine for water"), (.english, "bleach for water"), (.russian, "хлор для воды"), (.russian, "отбеливатель для воды"), (.russian, "таблетки для воды")])
+func aQuestionAboutSafeWaterIsNotAnEmergency(_ language: AppLanguage, _ query: String) {
+    #expect(Guide.matching(query, in: AppLocale(language: language, region: "GE")).first?.id == "safer-water")
+}
+
+@Test(arguments: [(AppLanguage.english, "smell of chlorine", "chemical-release"), (.russian, "пахнет хлором", "chemical-release"), (.english, "My baby is turning blue", "emergency-call")])
+func aSignOfAnEmergencyStaysFirst(_ language: AppLanguage, _ query: String, _ first: String) {
+    #expect(Guide.matching(query, in: AppLocale(language: language, region: "GE")).first?.id == first)
+}
