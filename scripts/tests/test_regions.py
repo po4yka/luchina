@@ -117,3 +117,27 @@ class StringCatalogTests(unittest.TestCase):
     def test_catalog_must_be_known(self):
         self.reject("unknown catalog", code='app.text("Use \\(3)", table: "Missing")')
         self.reject("literal table", code='app.text("Use \\(3)", table: name)')
+
+
+class SatelliteDataTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog = verifier["load"]("Satellite.json")
+
+    def reject(self, message):
+        with self.assertRaisesRegex(ValueError, message):
+            verifier["check_satellite"](self.catalog)
+
+    def test_bundled_lists(self):
+        verifier["check_satellite"](self.catalog)
+
+    def test_a_new_country_needs_review(self):
+        self.catalog["services"][0]["countries"].append("GE")
+        self.reject("source review")
+
+    def test_source_must_be_apple(self):
+        self.catalog["services"][1]["source"] = "https://example.org/satellite"
+        self.reject("source of Apple")
+
+    def test_source_is_not_newer_than_the_check(self):
+        self.catalog["services"][2]["published"] = "2027-01-01"
+        self.reject("newer")

@@ -100,6 +100,10 @@ struct PreparationView: View {
             } footer: {
                 Text(app.text("Each step is optional. The plan stays on this iPhone.", table: "Experience"))
             }
+            NavigationLink { SatelliteView() } label: {
+                DetailLabel(title: app.text("Satellite connection", table: "Satellite"),
+                            detail: app.text("Check before a trip what works without mobile coverage.", table: "Satellite"), symbol: "antenna.radiowaves.left.and.right")
+            }.accessibilityIdentifier("prepare.satellite")
         }
         .onAppear { rehearsal = PublicSettings.date(PublicSettings.rehearsalDate) }
         .navigationTitle(app.text("Get ready", table: "Experience"))

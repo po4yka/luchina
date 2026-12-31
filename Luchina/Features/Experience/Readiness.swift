@@ -3,7 +3,7 @@ import MessageUI
 import SwiftUI
 
 struct ReadinessLine: Identifiable, Equatable {
-    enum Kind: CaseIterable { case supplies, guideVoice, phraseVoices, maps, storage, backup, exchange, rehearsal, unavailable }
+    enum Kind: CaseIterable { case supplies, guideVoice, phraseVoices, maps, storage, backup, exchange, rehearsal, satellite, unavailable }
 
     /// `info` is a fact that needs no action, or that the user cannot change in this build.
     enum State { case good, attention, unknown, info }
@@ -67,6 +67,7 @@ struct ReadinessLine: Identifiable, Equatable {
             case .backup: backup(app, date)
             case .exchange: exchange(app, date)
             case .rehearsal: rehearsal(app, date)
+            case .satellite: Self.satellite(app, catalog: .bundled, isSupported: SatelliteDevice.isSupported())
             case .unavailable: unavailable(app)
             }
             return ReadinessLine(id: kind, detail: detail, state: state)
@@ -170,6 +171,7 @@ extension ReadinessLine.Kind {
         case .backup: app.text("Backup", table: "Experience")
         case .exchange: app.text("Exchange with a trusted iPhone", table: "Experience")
         case .rehearsal: app.text("Offline rehearsal", table: "Experience")
+        case .satellite: app.text("Satellite connection", table: "Satellite")
         case .unavailable: app.text("Not available now", table: "Experience")
         }
     }
@@ -245,6 +247,7 @@ struct ReadinessView: View {
             case .backup: NavigationLink { PlanGate { _ in RecoveryView() } } label: { label }
             case .exchange: NavigationLink { PlanGate { _ in ExchangeView() } } label: { label }
             case .rehearsal: NavigationLink { RehearsalView() } label: { label }
+            case .satellite: NavigationLink { SatelliteView() } label: { label }
             case .guideVoice, .phraseVoices, .unavailable: label
             }
         }.accessibilityIdentifier("readiness.\(line.id)")
