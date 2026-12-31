@@ -78,12 +78,28 @@ struct ThingLabel: View {
     }
 }
 
+/// Shows why a change outside a form was not saved.
+struct SaveFailure: ViewModifier {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    @Binding var failed: Bool
+
+    func body(content: Content) -> some View {
+        content.alert(app.text("Could not save"), isPresented: $failed) {
+            Button(app.text("OK")) { session.error = nil }
+        } message: {
+            Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
+        }
+    }
+}
+
 /// The record of rooms and valuable things.
 struct BelongingsView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @State private var edit: RecordEdit?
     @State private var scanning = false
+    @State private var failed = false
 
     var body: some View {
         if let plan = session.household {
@@ -98,7 +114,9 @@ struct BelongingsView: View {
                     }
                     if record.rooms.count < BelongingsRecord.roomLimit {
                         Button(app.text("Add a room", table: "Belongings"), systemImage: "plus") { edit = .room(RecordedRoom()) }.accessibilityIdentifier("record.addRoom")
-                        if RoomScanner.isSupported {
+                        if RoomScanner.isSupported, (plan.rooms?.count ?? 0) >= ScannedRoom.countLimit {
+                            Text(app.text("There is no space for more room plans. To delete a plan, open a room and select the plan.", table: "Belongings")).foregroundStyle(.secondary)
+                        } else if RoomScanner.isSupported {
                             Button(app.text("Scan rooms", table: "Belongings"), systemImage: "viewfinder") { scanning = true }.accessibilityIdentifier("record.scan")
                         }
                     }
@@ -141,6 +159,7 @@ struct BelongingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .sheet(item: $edit) { RecordEditor(edit: $0) }
+            .modifier(SaveFailure(failed: $failed))
             .fullScreenCover(isPresented: $scanning) {
                 RoomScanner { rooms in session.update { $0.recordRooms(rooms) { $0.title(app) } } }
             }
@@ -154,7 +173,7 @@ struct BelongingsView: View {
                         symbol: "externaldrive.badge.exclamationmark", color: .orange)
                 .accessibilityIdentifier("record.advice")
             NavigationLink { RecoveryView() } label: { Text(app.text("Create backup")) }.accessibilityIdentifier("record.advice.backup")
-            Button(app.text("Do not show this again", table: "Belongings")) { session.update { $0.changeBelongings { $0.copyAdviceSeen = true } } }
+            Button(app.text("Do not show this again", table: "Belongings")) { failed = !session.update { $0.changeBelongings { $0.copyAdviceSeen = true } } }
                 .accessibilityIdentifier("record.advice.close")
         }
     }

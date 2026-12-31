@@ -90,7 +90,7 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         let first = try await add("Lamp", to: session)
         let second = try await add("Radio", to: session)
         let sealed = try session.file(first.photos[0].id)
-        #expect(UIImage(data: sealed) == nil && UIImage(data: try first.photos[0].open(sealed)) != nil)
+        #expect(try UIImage(data: sealed) == nil && UIImage(data: first.photos[0].open(sealed)) != nil)
         #expect(fails(try second.photos[0].open(sealed)))
         let snapshot = try JSONEncoder().encode(PlanSnapshot(plan: #require(session.household)))
         #expect(snapshot.count < 10000)
@@ -222,9 +222,10 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         let item = try await add("Lamp", [.before, .receipt], to: session)
         let plan = try #require(session.household)
         #expect(fails(try PlanBackup(plan)))
-        let backup = try PlanBackup(plan, files: session.files(of: plan), at: start)
+        let stored = try await session.files(of: plan)
+        let backup = try PlanBackup(plan, files: stored, at: start)
         let content = try PlanBackup.open(backup.file, code: backup.recoveryCode)
-        #expect(try content.plan == plan && content.files == session.files(of: plan))
+        #expect(try content.plan == plan && content.files == stored)
         for file in [backup.file.dropLast(), backup.file.dropLast(item.photos[1].sealedSize)] {
             #expect(fails(try PlanBackup.open(Data(file), code: backup.recoveryCode)))
         }

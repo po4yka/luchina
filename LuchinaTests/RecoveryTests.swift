@@ -483,7 +483,7 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
     @Test func `each document has its own key and its own row`() async throws {
         let session = try await open(Household())
         let (first, second) = try (add("One", to: session), add("Two", to: session))
-        let files = try session.files(of: #require(session.household))
+        let files = try await session.files(of: #require(session.household))
         #expect(files.count == 2 && files[first.id]?.range(of: Data("%PDF".utf8)) == nil)
         #expect(fails(try first.open(files[second.id]!)))
         #expect(PDFDocument(data: try first.open(files[first.id]!))?.string?.contains("One") == true)
@@ -532,10 +532,11 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
         let session = try await open(Household())
         let item = try add("Policy", to: session)
         let plan = try #require(session.household)
-        let backup = try PlanBackup(plan, files: session.files(of: #require(session.household)), at: start)
+        let stored = try await session.files(of: #require(session.household))
+        let backup = try PlanBackup(plan, files: stored, at: start)
         #expect(fails(try PlanBackup(plan)))
         let content = try PlanBackup.open(backup.file, code: backup.recoveryCode)
-        #expect(try content.plan == plan && content.files == session.files(of: #require(session.household)) && content.created == start)
+        #expect(try content.plan == plan && content.files == stored && content.created == start)
         for file in [backup.file.dropLast(), backup.file + [0], backup.file.dropLast(item.sealedSize)] {
             #expect(fails(try PlanBackup.open(Data(file), code: backup.recoveryCode)))
         }

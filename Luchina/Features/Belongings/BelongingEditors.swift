@@ -5,6 +5,8 @@ struct RoomEditor: View {
     @Environment(Session.self) private var session
     @State private var room: RecordedRoom
     @State private var photos: PhotoDraft
+    @State private var deleting = false
+    @State private var failed = false
 
     init(_ room: RecordedRoom) {
         _room = State(initialValue: room)
@@ -14,12 +16,13 @@ struct RoomEditor: View {
     private var saved: Bool { session.household?.belongings?.rooms.contains { $0.id == room.id } == true }
 
     var body: some View {
-        Editor(title: app.text("Room", table: "Belongings"), draft: Draft(value: room, photos: photos), valid: room.valid, remove: saved ? remove : nil, save: save) {
+        Editor(title: app.text("Room", table: "Belongings"), draft: Draft(value: room, photos: photos), valid: room.valid && photos.loading == 0, remove: saved ? remove : nil, save: save) {
             Section {
                 EntryField(title: app.text("Name", table: "Belongings"), prompt: app.text("For example, kitchen", table: "Belongings"),
                            text: $room.name.limited(Belonging.nameLimit), fieldID: "room.name")
             } footer: {
                 if saved { Text(app.text("If you remove the room, its photos are deleted. Its things stay in the record without a room.", table: "Belongings")) }
+                if saved, room.plan != nil { Text(app.text("If you remove the room, its plan stays in the home. Delete the plan first if you do not need it.", table: "Belongings")) }
             }
             if let plans = session.household?.rooms, !plans.isEmpty {
                 Section {
@@ -27,6 +30,18 @@ struct RoomEditor: View {
                         Text(app.text("Not set")).tag(UUID?.none)
                         ForEach(plans) { Text($0.title(app)).tag(Optional($0.id)) }
                     }.accessibilityIdentifier("room.planPicker")
+                    if let id = room.plan, plans.contains(where: { $0.id == id }) {
+                        Button(app.text("Delete the room plan", table: "Belongings"), systemImage: "trash", role: .destructive) { deleting = true }
+                            .accessibilityIdentifier("room.deletePlan")
+                            .confirmationDialog(app.text("Delete the room plan", table: "Belongings"), isPresented: $deleting, titleVisibility: .visible) {
+                                Button(app.text("Delete the room plan", table: "Belongings"), role: .destructive) {
+                                    if session.update({ $0.removeRoom(id) }) { room.plan = nil } else { failed = true }
+                                }.accessibilityIdentifier("room.deletePlan.confirm")
+                            } message: {
+                                Text(app.text("The plan is deleted from the whole home plan. The room, its photos and its things stay in the record.", table: "Belongings"))
+                            }
+                            .modifier(SaveFailure(failed: $failed))
+                    }
                 } footer: {
                     Text(app.text("A room plan shows the size and the large furniture. It does not replace photos.", table: "Belongings"))
                 }
@@ -61,6 +76,9 @@ struct ThingEditor: View {
     @State private var price: String?
     @State private var selectedCurrency: String?
     @State private var reading = false
+    /// The alert can open only after the sheet closes.
+    @State private var rejected: String?
+    @State private var problem: String?
 
     init(_ thing: Belonging) {
         _thing = State(initialValue: thing)
@@ -81,7 +99,7 @@ struct ThingEditor: View {
 
     var body: some View {
         Editor(title: app.text("Thing", table: "Belongings"), draft: Draft(value: thing, photos: photos, price: priceText, currency: selectedCurrency ?? ""),
-               valid: thing.valid && entered != nil, remove: saved ? remove : nil, save: save) {
+               valid: thing.valid && entered != nil && photos.loading == 0, remove: saved ? remove : nil, save: save) {
             Section {
                 EntryField(title: app.text("Name", table: "Belongings"), prompt: app.text("For example, washing machine", table: "Belongings"),
                            text: $thing.name.limited(Belonging.nameLimit), fieldID: "thing.name")
@@ -123,10 +141,12 @@ struct ThingEditor: View {
                 EntryField(title: app.text("Note", table: "Belongings"), prompt: app.text("Not set"), text: $thing.note.limited(Belonging.noteLimit), fieldID: "thing.note")
             }
         }
-        .sheet(isPresented: $reading) {
+        .alert(problem ?? "", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) { Button(app.text("OK")) {} }
+        .sheet(isPresented: $reading, onDismiss: { (problem, rejected) = (rejected, nil) }) {
             SerialReader(current: thing.serial, photos: photos) { value, photo in
                 thing.serial = value
-                if let photo { try? photos.add(photo, role: .before, saved: record) }
+                guard let photo else { return }
+                do { try photos.add(photo, role: .before, saved: record) } catch { rejected = app.photoProblem(error) }
             }
         }
     }

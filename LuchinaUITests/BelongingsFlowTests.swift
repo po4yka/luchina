@@ -5,10 +5,11 @@ import XCTest
 final class BelongingsFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func launch(_ locale: String = "en-001", large: Bool = false) {
+    private func launch(_ locale: String = "en-001", large: Bool = false, rooms: Bool = false) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
+        if rooms { app.launchArguments.append("-sampleRooms") }
         app.launch()
         open()
     }
@@ -114,6 +115,42 @@ final class BelongingsFlowTests: XCTestCase {
         open()
         XCTAssertTrue(any("record.room").appears())
         XCTAssertFalse(any("record.advice").exists)
+    }
+
+    /// A room of the record can use a room that the household already has.
+    func testRoomPlan() {
+        launch(rooms: true)
+        tap(any("record.addRoom"))
+        type("Synthetic room", in: "room.name")
+        tap(any("room.planPicker"))
+        let options = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Living room'"))
+        XCTAssertTrue(options.firstMatch.appears())
+        options.firstMatch.tap()
+        capture("plan-picker")
+        tap(any("editor.save"))
+        XCTAssertTrue(any("record.advice.close").appears())
+        tap(any("record.advice.close"))
+        tapAbove(any("record.room"))
+        XCTAssertTrue(app.reach(any("room.plan")))
+        capture("room-plan")
+        back()
+        tap(any("record.export"))
+        XCTAssertTrue(app.reach(any("report.plans")))
+        XCTAssertTrue(app.reach(any("report.preview")))
+        tap(any("report.preview"))
+        XCTAssertTrue(any("paper.page").appears(timeout: 20))
+        capture("pdf-plan")
+        app.sendToBackground()
+        app.activate()
+        open()
+        // The user can delete the plan, and the room stays.
+        tap(any("record.room"))
+        tap(any("room.edit"))
+        tap(any("room.deletePlan"))
+        tap(any("room.deletePlan.confirm"))
+        XCTAssertTrue(any("room.deletePlan").disappears())
+        tap(any("editor.save"))
+        XCTAssertFalse(any("room.plan").exists)
     }
 
     private func look(_ locale: String, large: Bool) {

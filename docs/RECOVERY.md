@@ -97,7 +97,7 @@ The record has rooms with general photos and things with a name, photos, a seria
 
 - A missing price stays missing. The app shows a sum for each currency and the number of things without a price. It does not convert currencies.
 - The app reads text from a photo and suggests serial numbers. A number goes into the form only after the user confirms it.
-- A room can have a plan from a LiDAR scan or a drawing. The scan is optional. The app keeps the plan of the room with the household, thus each feature uses the same room. Photos and lists work on each iPhone.
+- A room can have a plan from a LiDAR scan or a drawing. The scan is optional. The app keeps the plan of the room with the household, thus each feature uses the same room. Photos and lists work on each iPhone. The user can delete the plan in the form of the room. A family copy always has the room plans of the household.
 - After an event, the user adds new photos and selects a condition for each thing: unknown, undamaged, damaged or lost. The two sides of the comparison show the photos from before and after the event. The app does not judge damage, estimate a value or promise that an insurer accepts the record.
 - If the user deletes the comparison, the new photos, the conditions and the damage notes go. The record from before the event stays.
 

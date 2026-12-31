@@ -1,3 +1,4 @@
+import ImageIO
 import SwiftUI
 
 /// Only selected values reach the document.

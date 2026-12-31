@@ -70,8 +70,8 @@ final class CopyExchange {
         guard var plan = session.household, let code = plan.recovery?.code, let trusted = plan.exchange?.peer(peer), trusted.removed == nil else { throw ExchangeError.notSaved }
         if !documents { plan.documents = nil }
         if !belongings { plan.belongings = nil }
-        let files = try session.files(of: plan)
         let request = generation
+        let files = try await session.files(of: plan)
         let file = try await PlanBackup.copy(plan, files: files, code: code, at: date)
         guard request == generation, session.household?.exchange?.peer(peer)?.trusted == trusted.trusted else { throw CancellationError() }
         let person = String(plan.name(of: plan.me, app).prefix(DeviceCard.nameLimit))

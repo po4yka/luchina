@@ -237,8 +237,15 @@ final class Session {
     }
 
     /// The sealed files that a backup of this plan needs.
-    func files(of plan: Household) throws -> [UUID: Data] {
-        try Dictionary(uniqueKeysWithValues: plan.sealedRecords.map { try ($0.id, file($0.id)) })
+    func files(of plan: Household) async throws -> [UUID: Data] {
+        var files: [UUID: Data] = [:]
+        for record in plan.sealedRecords {
+            // A plan can have hundreds of files. The interface and the lock must work between them.
+            await Task.yield()
+            try Task.checkCancellation()
+            files[record.id] = try file(record.id)
+        }
+        return files
     }
 
     /// `reserve` keeps space for the changes of the user when another iPhone sends data.

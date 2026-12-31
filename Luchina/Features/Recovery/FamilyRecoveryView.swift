@@ -78,6 +78,7 @@ struct FamilyRecoveryView: View {
             if let record = plan.belongings, !record.isEmpty, !peers.isEmpty {
                 Toggle(app.text("Include the record of belongings", table: "Belongings") + " · " + app.bytes(Int64(record.photos.reduce(0) { $0 + $1.size })), isOn: $belongings)
                     .accessibilityIdentifier("recovery.belongings")
+                if plan.rooms != nil { Text(app.text("Room plans are part of the home. Each copy includes them.", table: "Belongings")).font(.footnote).foregroundStyle(.secondary) }
             }
             ForEach(peers) { peer in
                 let helper = recovery.helpers.first { $0.id == peer.id }

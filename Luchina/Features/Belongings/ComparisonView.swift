@@ -6,6 +6,7 @@ struct ComparisonView: View {
     @Environment(Session.self) private var session
     @State private var editingEvent = false
     @State private var removing = false
+    @State private var failed = false
     @State private var edit: ComparisonTarget?
 
     var body: some View {
@@ -39,11 +40,13 @@ struct ComparisonView: View {
                         Button(app.text("Delete the comparison", table: "Belongings"), systemImage: "trash", role: .destructive) { removing = true }
                             .confirmationDialog(app.text("Delete the comparison", table: "Belongings"), isPresented: $removing, titleVisibility: .visible) {
                                 Button(app.text("Delete the comparison", table: "Belongings"), role: .destructive) {
-                                    session.update { $0.changeBelongings { $0.removeComparison() } }
+                                    failed = !session.update { $0.changeBelongings { $0.removeComparison() } }
                                 }.accessibilityIdentifier("comparison.delete.confirm")
                             } message: {
                                 Text(app.text("The new photos, the conditions and the damage notes are deleted. The record from before the event stays.", table: "Belongings"))
-                            }.accessibilityIdentifier("comparison.delete")
+                            }
+                            .modifier(SaveFailure(failed: $failed))
+                            .accessibilityIdentifier("comparison.delete")
                     }
                 } else {
                     Section {
@@ -131,7 +134,7 @@ private struct ComparisonEditor: View {
     }
 
     var body: some View {
-        Editor(title: target.name, draft: draft, save: save) {
+        Editor(title: target.name, draft: draft, valid: draft.photos.loading == 0, save: save) {
             Section {
                 HStack(alignment: .top, spacing: 12) {
                     PhotoColumn(title: app.text("Before", table: "Belongings"), photos: draft.photos.photos(.before), fresh: draft.photos.fresh)

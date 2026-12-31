@@ -9,10 +9,26 @@ extension BelongingPhoto {
     }
 }
 
+extension AppLocale {
+    func photoProblem(_ error: Error) -> String {
+        switch error {
+        case BelongingPhoto.Problem.tooMany:
+            return text("You can add at most \(BelongingPhoto.groupLimit) photos here.", table: "Belongings")
+        case BelongingPhoto.Problem.noSpace:
+            let limit = bytes(Int64(BelongingPhoto.totalLimit))
+            return text("There is no space for this photo. The record keeps at most \(BelongingPhoto.countLimit) photos and \(limit).", table: "Belongings")
+        default:
+            return text("Cannot read this photo.", table: "Belongings")
+        }
+    }
+}
+
 /// The photos of a form. New photos stay in memory until the user saves the form.
 struct PhotoDraft: Equatable {
     var photos: [BelongingPhoto]
     private(set) var fresh: [UUID: Data] = [:]
+    /// Imports that still run. The form cannot save before they end.
+    var loading = 0
 
     init(_ photos: [BelongingPhoto]) { self.photos = photos }
 
@@ -87,7 +103,8 @@ struct PhotoSource: View {
     @Environment(\.scenePhase) private var phase
     var limit = BelongingPhoto.groupLimit
     let id: String
-    let add: (Data, Date?) async -> Void
+    var busy: Binding<Int> = .constant(0)
+    let add: @MainActor (Data, Date?) async -> Void
     @State private var selection: [PhotosPickerItem] = []
     @State private var camera = false
     @State private var capture: Data?
@@ -107,7 +124,32 @@ struct PhotoSource: View {
             }
             PhotosPicker(selection: $selection, maxSelectionCount: limit, matching: .images) {
                 Label(app.text("Choose photo"), systemImage: "photo")
-            }.accessibilityIdentifier(id + ".choose")
+            }
+            .accessibilityIdentifier(id + ".choose")
+            // A group applies a modifier to each of its rows, so one row has the sheet, the alert and the import.
+            .onChange(of: selection) { _, items in
+                guard !items.isEmpty else { return }
+                selection = []
+                load {
+                    for item in items {
+                        guard session.household != nil else { return }
+                        // An unreadable photo gives the message of the form.
+                        await add((try? item.loadTransferable(type: Data.self)) ?? Data(), nil)
+                    }
+                }
+            }
+            .fullScreenCover(isPresented: $camera, onDismiss: {
+                guard let data = capture else { return }
+                capture = nil
+                load { await add(data, .now) }
+            }) {
+                PackageCamera { result in
+                    camera = false
+                    if case let .success(data) = result { capture = data }
+                    if case .failure = result { cameraError = true }
+                }.ignoresSafeArea().overlay { if phase != .active { PrivacyCover() } }
+            }
+            .alert(app.text("Camera unavailable. Choose a photo or enter the details manually."), isPresented: $cameraError) { Button(app.text("OK")) {} }
             #if DEBUG && targetEnvironment(simulator)
             // The system picker is outside the app, so the interface tests use a synthetic photo.
             if Vault.usesTestStore {
@@ -117,36 +159,15 @@ struct PhotoSource: View {
             if loading { ProgressView() }
         }
         .disabled(loading)
-        .onChange(of: selection) { _, items in
-            guard !items.isEmpty else { return }
-            selection = []
-            load {
-                for item in items {
-                    guard session.household != nil else { return }
-                    // An unreadable photo gives the message of the form.
-                    await add((try? item.loadTransferable(type: Data.self)) ?? Data(), nil)
-                }
-            }
-        }
-        .fullScreenCover(isPresented: $camera, onDismiss: {
-            guard let data = capture else { return }
-            capture = nil
-            load { await add(data, .now) }
-        }) {
-            PackageCamera { result in
-                camera = false
-                if case let .success(data) = result { capture = data }
-                if case .failure = result { cameraError = true }
-            }.ignoresSafeArea().overlay { if phase != .active { PrivacyCover() } }
-        }
-        .alert(app.text("Camera unavailable. Choose a photo or enter the details manually."), isPresented: $cameraError) { Button(app.text("OK")) {} }
     }
 
-    private func load(_ work: @escaping () async -> Void) {
+    private func load(_ work: @escaping @MainActor () async -> Void) {
         loading = true
+        busy.wrappedValue += 1
         Task {
             await work()
             loading = false
+            busy.wrappedValue -= 1
         }
     }
 
@@ -186,7 +207,9 @@ struct PhotoSection: View {
                 }.accessibilityIdentifier("record.photo.\(role.rawValue)")
             }
             if draft.photos(role).count < BelongingPhoto.groupLimit {
-                PhotoSource(limit: BelongingPhoto.groupLimit - draft.photos(role).count, id: "record.\(role.rawValue)") { data, taken in await add(data, taken) }
+                PhotoSource(limit: BelongingPhoto.groupLimit - draft.photos(role).count, id: "record.\(role.rawValue)", busy: $draft.loading) { data, taken in await add(data, taken) }
+            } else {
+                Text(app.text("You can add at most \(BelongingPhoto.groupLimit) photos here.", table: "Belongings")).foregroundStyle(.secondary)
             }
         } header: {
             Text(title)
@@ -208,13 +231,6 @@ struct PhotoSection: View {
             let photo = try await PreparedPhoto.make(data, taken: taken)
             guard let plan = session.household else { return }
             try draft.add(photo, role: role, saved: plan.belongings ?? BelongingsRecord())
-        } catch BelongingPhoto.Problem.tooMany {
-            problem = app.text("You can add at most \(BelongingPhoto.groupLimit) photos here.", table: "Belongings")
-        } catch BelongingPhoto.Problem.noSpace {
-            let limit = app.bytes(Int64(BelongingPhoto.totalLimit))
-            problem = app.text("There is no space for this photo. The record keeps at most \(BelongingPhoto.countLimit) photos and \(limit).", table: "Belongings")
-        } catch {
-            problem = app.text("Cannot read this photo.", table: "Belongings")
-        }
+        } catch { problem = app.photoProblem(error) }
     }
 }
