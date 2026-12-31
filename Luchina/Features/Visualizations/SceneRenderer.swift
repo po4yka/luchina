@@ -43,9 +43,12 @@ struct SceneViewpoint: Equatable {
         case .adultBreaths, .adultBlocked: (0.42, 0.40)
         case .adultDefibrillator, .adultPads, .adultClear, .adultResume: (0.95, 0.60)
         case .adultUntil: (-1.7, 0.66)
-        case .recoveryArm: (-0.15, 1.06)
-        case .recoveryCheek: (-0.35, 0.92)
-        case .recoveryRoll: (-0.58, 0.88)
+        case .recoveryBreathing: (0.30, 0.42)
+        case .recoveryArm: (-0.10, 0.60)
+        case .recoveryCheek: (0.35, 0.60)
+        case .recoveryRoll: (0.70, 0.72)
+        case .recoveryNeck: (0.45, 0.50)
+        case .recoveryWatch: (1.90, 0.52)
         case .childResponse: (-0.24, 0.42)
         case .childCall: (0.42, 0.44)
         case .childAirway: (0.42, 0.42)
@@ -68,7 +71,7 @@ struct SceneViewpoint: Equatable {
         case .infantSupport: (-0.24, 0.24)
         case .infantBack: (-0.12, 0.84)
         case .infantTurn: (-0.22, 0.83)
-        case .infantHold: (-0.28, 0.2)
+        case .infantHold: (0.30, 0.38)
         case .bleedContact: (-0.48, 0.69)
         case .clothContact: (0.25, 0.51)
         case .clearWrist: (-0.27, 0.7)
@@ -77,7 +80,7 @@ struct SceneViewpoint: Equatable {
         case .backSupport: (2.17, 0.56)
         case .abdominalGrip: (0.73, 0.25)
         case .chestGrip: (0.78, 0.26)
-        case .alignedRoll: (-0.42, 0.72)
+        case .alignedRoll: (0.20, 0.70)
         case .clearHazards: (-0.27, 1.07)
         case .freeSpace: (-0.12, 1.09)
         case .wakingCheck: (-0.38, 0.54)
@@ -525,7 +528,7 @@ struct SceneLayout {
     private(set) var movingJoints = Set<Int>()
     private(set) var movingPeople = Set<Int>()
     /// The people that the highlight marks. A helper tilts the head of the patient by 5 cm at most.
-    /// Such a patient stays neutral, so the hands of the helper stay clear on the skin.
+    /// Such a patient stays neutral, so the hands of the helper stay clear on the skin. The same is true for a patient whom the helpers turn.
     private(set) var actingPeople = Set<Int>()
     /// The largest size of each part during the motion. It selects the detail of the mesh.
     private(set) var reach: [V3] = []
@@ -544,6 +547,7 @@ struct SceneLayout {
         var bodies = first.people.map { Array(repeating: BoundingBox(), count: $0.boxes.count) }
         var boxes = Array(repeating: BoundingBox(), count: start.count)
         var largest = start.map(\.size)
+        let patient: Float = scene.story?.helpersMovePatient == true ? .infinity : 0.1
         // Both paths must use the same framing, including parts visible only in the second path.
         for alternate in scene.comparison != nil ? [false, true] : [false] {
             for frame in 0 ... 16 {
@@ -568,7 +572,7 @@ struct SceneLayout {
                 for (person, figure) in drawing.people.enumerated() {
                     let far = zip(first.people[person].joints.positions, figure.joints.positions).map { simd_distance($0, $1) }.max() ?? 0
                     if far > 0.002 { movingPeople.insert(person) }
-                    if far > (figure.person.look.isPatient ? 0.1 : 0.002) { actingPeople.insert(person) }
+                    if far > (figure.person.look.isPatient ? patient : 0.002) { actingPeople.insert(person) }
                     for (joint, box) in figure.boxes.enumerated() {
                         bodies[person][joint].formUnion(box.center - box.half)
                         bodies[person][joint].formUnion(box.center + box.half)

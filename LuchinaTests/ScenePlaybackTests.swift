@@ -191,7 +191,7 @@ import UIKit
                             .cabinBreath, .floorReach, .exitRehearsal, .quietCorner, .petExit, .waterOffer,
                             .adultResponse, .adultCall, .adultStart, .adultHeel, .adultRecoil, .adultBreaths, .adultBlocked,
                             .adultDefibrillator, .adultPads, .adultClear, .adultResume, .adultUntil,
-                            .recoveryArm, .recoveryCheek, .recoveryRoll,
+                            .recoveryBreathing, .recoveryArm, .recoveryCheek, .recoveryRoll, .recoveryNeck, .recoveryWatch,
                             .childResponse, .childCall, .childAirway, .infantAirway, .childCheck,
                             .childBreaths, .infantBreaths, .childObject, .childPalm, .infantThumbs,
                             .childDepth, .infantDepth, .childCycle, .childDefibrillator, .childMode,
@@ -314,7 +314,7 @@ import UIKit
                             .listeningPause, .offerChoices, .supportRemains,
                             .imageFingerprint, .otherDevice,
                             .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal]
-        #expect(all.filter(\.firstAidStudy).count == 170)
+        #expect(all.filter(\.firstAidStudy).count == 173)
         #expect(all.filter(\.interactionStudy).count == 30)
         let body = all.filter(\.bodyStudy)
         #expect(body.count == 54)
@@ -381,8 +381,8 @@ import UIKit
                            (.childBreaths, 5), (.infantBreaths, 5), (.childObject, 6), (.childPalm, 7), (.infantThumbs, 7),
                            (.childDepth, 8), (.infantDepth, 8), (.childCycle, 9), (.childDefibrillator, 10), (.childMode, 11),
                            (.childPads, 12), (.childClear, 13), (.childUntil, 14), (.childGasps, 15)]),
-            ("recovery-position", [(.infantHold, 4), (.recoveryArm, 5), (.recoveryCheek, 6),
-                                   (.recoveryRoll, 7), (.alignedRoll, 9)]),
+            ("recovery-position", [(.recoveryBreathing, 1), (.infantHold, 4), (.recoveryArm, 5), (.recoveryCheek, 6),
+                                   (.recoveryRoll, 7), (.recoveryNeck, 8), (.alignedRoll, 9), (.recoveryWatch, 10)]),
             ("severe-bleeding", [(.bleedContact, 1)]),
             ("heart-attack", [(.responseWatch, 3)]),
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),

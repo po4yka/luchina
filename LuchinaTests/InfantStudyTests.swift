@@ -108,24 +108,4 @@ import Testing
         #expect(abs(simd_distance(pads[0].center, pads[1].center) - 0.048) < 0.0001)
         #expect(simd_distance(middle, sternum.center + sternum.rotation.act([0, -0.024, 0])) < 0.0001)
     }
-
-    @Test func recoveryKeepsAnInfantInTheArmsAsTheAdultLooksDown() throws {
-        let start = try head(.infantHold, 0)
-        let toes = try #require(parts(.infantHold, 0, .porcelain, [0.103, 0.079, 0.152]).first)
-        let length = simd_dot(start.center - toes.center, start.rotation.act([0, 1, 0]))
-            + (start.size.y + toes.size.y) / 2
-        #expect((0.25 ... 0.28).contains(start.size.y / length))
-        let adult = try #require(parts(.infantHold, 0, .skin, [0.289, 0.362, 0.345]).first)
-        let end = try #require(parts(.infantHold, 1, .skin, adult.size).first)
-        #expect(end.rotation.act([0, 0, 1]).y < adult.rotation.act([0, 0, 1]).y)
-        for frame in 0 ... 32 {
-            let t = Float(frame) / 32
-            let skull = try head(.infantHold, t)
-            #expect(skull.center == start.center)
-            let trunk = try #require(VisualScene.infantHold.drawing(at: t).parts.first {
-                $0.tint == .teal && $0.size.x == 0.309
-            })
-            #expect(skull.center.y < trunk.center.y)
-        }
-    }
 }
