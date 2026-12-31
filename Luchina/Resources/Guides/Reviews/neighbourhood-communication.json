@@ -1,0 +1,84 @@
+{
+  "content": "a4a50bb23698e624",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8eddd37bfa553c1e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8eddd37bfa553c1e",
+      "findings": [
+        {
+          "text": "Step 3: EN 'Ask the listener to repeat the action' can be read as asking them to perform the action again. The intended meaning is to say back what they must do, which RU states clearly ('повторить, что нужно сделать'). Reword EN.",
+          "resolution": "The listener says what to do."
+        },
+        {
+          "text": "Step 4 (EN and RU): there is no fallback if emergency services cannot be reached by phone. The cited UK outage source says to try both a mobile and a landline. If that fails and it is safe, it says to seek help directly from responders or go to the nearest police, fire or ambulance station or hospital.",
+          "resolution": "Try a mobile and a landline. Seek help in person only if safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2b9740ce261c4914",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2b9740ce261c4914",
+      "findings": [
+        {
+          "text": "Step 4: The fallback when neither phone works is incomplete in EN and RU. The cited UK source also says to go to the nearest police station, fire station, ambulance station or hospital. The card says only to speak to responders directly, which does not help if none are nearby. RU 'спасателям' also narrows 'responders', because it usually means rescue crews and not police or ambulance staff.",
+          "resolution": "Give possible destinations and require a safe route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "cd7b9f4ea97c7c2f",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "cd7b9f4ea97c7c2f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "a4a50bb23698e624",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "a4a50bb23698e624",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

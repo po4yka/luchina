@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "id": "verify-alert",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bell",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "clear": {
+      "title": "Australian Warning System",
+      "publisher": "Department of Fire and Emergency Services, Western Australia",
+      "url": "https://dfes.wa.gov.au/hazard-information/warning-systems/australian-warning-system",
+      "region": "AU",
+      "published": "2025-04-17",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cap": {
+      "title": "Common Alerting Protocol Version 1.2",
+      "publisher": "OASIS",
+      "url": "https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html",
+      "region": "001",
+      "published": "2010-07-01",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "news": {
+      "title": "Understanding Misinformation, Disinformation and Malinformation",
+      "publisher": "Tamworth Borough Council",
+      "url": "https://community.tamworth.gov.uk/misinformation",
+      "region": "GB",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Check an emergency alert",
+    "ru": "Как проверить экстренное оповещение"
+  },
+  "scope": {
+    "en": "For a warning received directly or passed on by someone else.",
+    "ru": "Если вы получили предупреждение напрямую или через знакомых."
+  },
+  "terms": {
+    "en": "warning authenticity source check forwarded alert notice",
+    "ru": "проверить оповещение предупреждение рассылка фейк источник"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Follow urgent instructions from local authorities for your area immediately. If you are in danger, take protective action now. Do not delay protective action to check a forwarded message or take a screenshot.",
+        "ru": "Сразу выполняйте срочные указания местных служб для вашего района. Если вам угрожает опасность, защитите себя сейчас. Не откладывайте защитные действия, чтобы проверить пересланное сообщение или сделать снимок экрана."
+      },
+      "support": [
+        {
+          "source": "clear",
+          "passage": "Warning levels, action statements and reduced threats"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, find the original notice. Who issued it? When? Which area and hazard does it cover? What action does it require? Check whether it is a test, an update or a cancellation. The time of a repost can differ from the original time.",
+        "ru": "Когда будет безопасно, найдите исходное объявление. Кто и когда его выпустил? О какой территории и угрозе идёт речь? Что нужно сделать? Проверьте, не учебное ли это сообщение, уточнение или отмена. Время пересылки может отличаться от времени выпуска."
+      },
+      "support": [
+        {
+          "source": "cap",
+          "passage": "Alert, info and area segments, updates and cancellations"
+        },
+        {
+          "source": "news",
+          "passage": "Red flags and how to check if something is reliable"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use an official channel you know or a local radio station that carries official notices. Look for the current version. An old photo, a cropped video or many copies of a post do not confirm a new event.",
+        "ru": "Откройте знакомый официальный канал или настройтесь на местную радиостанцию, которая передаёт сообщения служб. Ищите последнюю версию. Старое фото, обрезанное видео или множество копий записи не подтверждают новое событие."
+      },
+      "support": [
+        {
+          "source": "news",
+          "passage": "Red flags and how to check if something is reliable"
+        },
+        {
+          "source": "utah",
+          "passage": "Emergency information sources"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        }
+      ],
+      "links": [
+        "radio-news",
+        "conflicting-reports"
+      ]
+    },
+    {
+      "text": {
+        "en": "When passing on a confirmed notice, keep the source, time, area, action and exceptions together. If you cannot verify it, do not present it as an order. Keep listening for changes.",
+        "ru": "Передавая проверенное оповещение, сохраните источник, время, район, действие и исключения. Если подтвердить сообщение не удалось, не выдавайте его за распоряжение. Продолжайте следить за обновлениями."
+      },
+      "support": [
+        {
+          "source": "cap",
+          "passage": "Alert, info and area segments, updates and cancellations"
+        },
+        {
+          "source": "news",
+          "passage": "Red flags and how to check if something is reliable"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        }
+      ],
+      "links": [
+        "alert-updates",
+        "public-posts"
+      ]
+    }
+  ]
+}

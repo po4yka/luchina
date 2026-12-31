@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "id": "conflicting-reports",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "doc.on.doc",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "clear": {
+      "title": "Australian Warning System",
+      "publisher": "Department of Fire and Emergency Services, Western Australia",
+      "url": "https://dfes.wa.gov.au/hazard-information/warning-systems/australian-warning-system",
+      "region": "AU",
+      "published": "2025-04-17",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cap": {
+      "title": "Common Alerting Protocol Version 1.2",
+      "publisher": "OASIS",
+      "url": "https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html",
+      "region": "001",
+      "published": "2010-07-01",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "news": {
+      "title": "Understanding Misinformation, Disinformation and Malinformation",
+      "publisher": "Tamworth Borough Council",
+      "url": "https://community.tamworth.gov.uk/misinformation",
+      "region": "GB",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "warn": {
+      "title": "What to do in an emergency - Victoria State Emergency Service - VICSES",
+      "publisher": "Victoria State Emergency Service",
+      "url": "https://www.ses.vic.gov.au/plan-and-stay-safe/what-to-do-in-an-emergency",
+      "region": "AU",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "When reports disagree",
+    "ru": "Если сообщения противоречат друг другу"
+  },
+  "scope": {
+    "en": "For different accounts of the same emergency.",
+    "ru": "Когда об одном происшествии сообщают по-разному."
+  },
+  "terms": {
+    "en": "conflicting reports rumours contradictory advice eyewitness news",
+    "ru": "слухи противоречивые новости разные указания очевидцы дезинформация"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you are in immediate danger, take protective action now and call emergency services as soon as it is safe. If a current official instruction applies to you, follow it without delay. A neighbour’s message that the danger has passed does not cancel an order to shelter. Do not go out to check a report.",
+        "ru": "При непосредственной опасности сразу примите меры защиты и при первой безопасной возможности вызовите экстренную помощь. Если к вам относится действующее указание служб, выполняйте его без промедления. Сообщение соседа, что опасность миновала, не отменяет приказ оставаться в укрытии. Не выходите наружу для проверки сообщения."
+      },
+      "support": [
+        {
+          "source": "clear",
+          "passage": "Warning levels, action statements and reduced threats"
+        },
+        {
+          "source": "utah",
+          "passage": "Emergency information sources"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Compare the hazard, district, issue time and source of each report. A different street or a later stage of the incident may have different instructions. Check the full notices, including any exceptions.",
+        "ru": "Сопоставьте вид угрозы, район, время выпуска и источник каждого сообщения. Для соседней улицы или на другом этапе происшествия указания могут отличаться. Прочитайте объявления целиком, включая исключения."
+      },
+      "support": [
+        {
+          "source": "cap",
+          "passage": "Alert, info and area segments, updates and cancellations"
+        },
+        {
+          "source": "news",
+          "passage": "Red flags and how to check if something is reliable"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Separate direct observations from conclusions. “I saw traffic on the bridge” does not mean “the bridge is open to everyone”. Look for an independent source. Copies of the same post add no evidence.",
+        "ru": "Отделите наблюдение от вывода. «Я видел машины на мосту» не означает «мост открыт для всех». Найдите независимый источник. Копии одной записи ничего не подтверждают."
+      },
+      "support": [
+        {
+          "source": "news",
+          "passage": "Red flags and how to check if something is reliable"
+        },
+        {
+          "source": "utah",
+          "passage": "Emergency information sources"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If official instructions still conflict, ask the responsible local service for clarification through its public information channel if available. Listen for updates by radio. Do not combine incompatible instructions or pass on a guess.",
+        "ru": "Если указания служб всё ещё противоречат друг другу, обратитесь за уточнением в местную службу по доступному справочному каналу. Слушайте обновления по радио. Не совмещайте несовместимые указания и не передавайте догадки."
+      },
+      "support": [
+        {
+          "source": "warn",
+          "passage": "Public information and emergency information hotline"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        },
+        {
+          "source": "clear",
+          "passage": "Warning levels, action statements and reduced threats"
+        }
+      ],
+      "links": [
+        "alert-updates",
+        "radio-news"
+      ]
+    }
+  ]
+}
