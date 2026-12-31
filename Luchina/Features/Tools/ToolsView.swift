@@ -18,6 +18,7 @@ import SwiftUI
         .morse,
         .compass,
         .sky,
+        .departure,
         .pressure,
         .measure,
         .container,
