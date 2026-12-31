@@ -43,7 +43,7 @@ struct WaterCollectionForm {
         Self.read([area, rainfall], locale: locale) { rainCollection(area: $0[0], rainfall: $0[1], units: units) }
     }
 
-    func container(_ units: CollectionUnits, locale: Locale) -> Result<VolumeRange> {
+    func container(_ units: CollectionUnits, locale: Locale) -> Result<CollectedVolume> {
         let fields = shape == .cylinder ? [width, depth] : [width, depth, length]
         return Self.read(fields, locale: locale) { values in
             let container: WaterContainer = switch shape {
@@ -51,11 +51,11 @@ struct WaterCollectionForm {
             case .cylinder: .cylinder(diameter: values[0], depth: values[1])
             case .bath: .bath(length: values[2], width: values[0], depth: values[1])
             }
-            return containerVolume(container: container, units: units)
+            return collectedVolume(container: container, units: units)
         }
     }
 
-    func volume(_ units: CollectionUnits, locale: Locale) -> Result<VolumeRange> {
+    func volume(_ units: CollectionUnits, locale: Locale) -> Result<CollectedVolume> {
         switch source {
         case .container: container(units, locale: locale)
         case .rain:
@@ -67,7 +67,7 @@ struct WaterCollectionForm {
         }
     }
 
-    func days(_ volume: VolumeRange, _ units: CollectionUnits, locale: Locale) -> Result<DayRange> {
+    func days(_ volume: CollectedVolume, _ units: CollectionUnits, locale: Locale) -> Result<DayRange> {
         Self.read([people, rate], locale: locale) { values in
             UInt32(exactly: values[0]).flatMap { collectionDays(volume: volume, people: $0, rate: values[1], units: units) }
         }
@@ -91,7 +91,7 @@ struct WaterCollectionForm {
 
     private static func gallon(_ units: CollectionUnits) -> MeasureUnit { units == .us ? .usGallon : .imperialGallon }
 
-    static func text(_ volume: VolumeRange, _ units: CollectionUnits, app: AppLocale) -> String {
+    static func text(_ volume: CollectedVolume, _ units: CollectionUnits, app: AppLocale) -> String {
         func range(_ unit: MeasureUnit) -> (String, String) {
             (digits(volume.low, unit, largest: volume.high, app: app), digits(volume.high, unit, largest: volume.high, app: app))
         }
@@ -108,7 +108,7 @@ struct WaterCollectionForm {
     }
 
     /// No water is a known zero. A small volume is not.
-    static func text(_ days: DayRange, of volume: VolumeRange, app: AppLocale) -> String {
+    static func text(_ days: DayRange, of volume: CollectedVolume, app: AppLocale) -> String {
         if volume.high == 0 { return app.decimal(0) }
         if days.high == 0 { return app.text("Less than 1", table: "WaterCollection") }
         let high = app.decimal(Double(days.high))

@@ -30,7 +30,7 @@ impl CollectionUnits {
 
 /// Litres.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
-pub struct VolumeRange {
+pub struct CollectedVolume {
     pub low: f64,
     pub high: f64,
 }
@@ -38,7 +38,7 @@ pub struct VolumeRange {
 /// Litres. The maximum has no losses, so no roof can supply it.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct RainEstimate {
-    pub range: VolumeRange,
+    pub range: CollectedVolume,
     pub maximum: f64,
 }
 
@@ -86,7 +86,7 @@ pub fn rain_collection(area: f64, rainfall: f64, units: CollectionUnits) -> Opti
     }
     let maximum = area * rainfall;
     Some(RainEstimate {
-        range: VolumeRange {
+        range: CollectedVolume {
             low: maximum * EFFICIENCY.0,
             high: maximum * EFFICIENCY.1,
         },
@@ -97,7 +97,10 @@ pub fn rain_collection(area: f64, rainfall: f64, units: CollectionUnits) -> Opti
 /// The range allows an error of 1 cm in each dimension. A bath has rounded corners, so its low value
 /// uses an ellipse and its high value uses a rectangle.
 #[uniffi::export]
-pub fn container_volume(container: WaterContainer, units: CollectionUnits) -> Option<VolumeRange> {
+pub fn collected_volume(
+    container: WaterContainer,
+    units: CollectionUnits,
+) -> Option<CollectedVolume> {
     use WaterContainer::*;
     let (length, width, depth, low_shape, high_shape) = match container {
         Rectangular {
@@ -122,7 +125,7 @@ pub fn container_volume(container: WaterContainer, units: CollectionUnits) -> Op
         return None;
     }
     if depth == 0. {
-        return Some(VolumeRange { low: 0., high: 0. });
+        return Some(CollectedVolume { low: 0., high: 0. });
     }
     let volume = |error: f64| {
         [sides[0], sides[1], depth]
@@ -130,7 +133,7 @@ pub fn container_volume(container: WaterContainer, units: CollectionUnits) -> Op
             .map(|side| (side + error).max(0.))
             .product::<f64>()
     };
-    Some(VolumeRange {
+    Some(CollectedVolume {
         low: volume(-DIMENSION_ERROR) * low_shape,
         high: volume(DIMENSION_ERROR) * high_shape,
     })
@@ -139,7 +142,7 @@ pub fn container_volume(container: WaterContainer, units: CollectionUnits) -> Op
 /// Uses the daily rate for one person in litres or gallons. This is not a supply estimate of the household.
 #[uniffi::export]
 pub fn collection_days(
-    volume: VolumeRange,
+    volume: CollectedVolume,
     people: u32,
     rate: f64,
     units: CollectionUnits,
@@ -214,11 +217,11 @@ mod tests {
             width,
             depth,
         };
-        let tank = container_volume(rectangular(50., 40., 30.), Metric).unwrap();
+        let tank = collected_volume(rectangular(50., 40., 30.), Metric).unwrap();
         assert!(close(tank.low, 4.9 * 3.9 * 2.9) && close(tank.high, 5.1 * 4.1 * 3.1));
         assert!(tank.low < 60. && 60. < tank.high);
 
-        let drum = container_volume(
+        let drum = collected_volume(
             Cylinder {
                 diameter: 60.,
                 depth: 80.,
@@ -229,7 +232,7 @@ mod tests {
         assert!(drum.low < 226.195 && 226.195 < drum.high);
         assert!(close(drum.low, FRAC_PI_4 * 5.9 * 5.9 * 7.9));
 
-        let bath = container_volume(
+        let bath = collected_volume(
             Bath {
                 length: 150.,
                 width: 60.,
@@ -242,17 +245,17 @@ mod tests {
         assert!(close(bath.high, 15.1 * 6.1 * 3.1));
 
         // 231 cubic inches are one US gallon.
-        let gallon = container_volume(rectangular(11., 7., 3.), Us).unwrap();
+        let gallon = collected_volume(rectangular(11., 7., 3.), Us).unwrap();
         assert!(gallon.low < 3.785_411_784 && 3.785_411_784 < gallon.high);
         assert_eq!(
-            container_volume(rectangular(11., 7., 3.), Imperial),
+            collected_volume(rectangular(11., 7., 3.), Imperial),
             Some(gallon)
         );
     }
 
     #[test]
     fn small_and_empty_containers() {
-        let small = container_volume(
+        let small = collected_volume(
             Cylinder {
                 diameter: 10.,
                 depth: 0.5,
@@ -267,8 +270,8 @@ mod tests {
             depth: 0.,
         };
         assert_eq!(
-            container_volume(empty, Metric),
-            Some(VolumeRange { low: 0., high: 0. })
+            collected_volume(empty, Metric),
+            Some(CollectedVolume { low: 0., high: 0. })
         );
     }
 
@@ -295,20 +298,20 @@ mod tests {
                     depth,
                 },
             ] {
-                assert_eq!(container_volume(container, Metric), None);
+                assert_eq!(collected_volume(container, Metric), None);
             }
         }
         let thin = Cylinder {
             diameter: 0.,
             depth: 30.,
         };
-        assert_eq!(container_volume(thin, Metric), None);
+        assert_eq!(collected_volume(thin, Metric), None);
     }
 
     #[test]
     fn whole_days() {
         let days = |low, high, people, rate, units| {
-            collection_days(VolumeRange { low, high }, people, rate, units)
+            collection_days(CollectedVolume { low, high }, people, rate, units)
                 .map(|days| (days.low, days.high))
         };
         assert_eq!(days(750., 900., 4, 15., Metric), Some((12, 15)));
@@ -324,7 +327,7 @@ mod tests {
 
     #[test]
     fn invalid_days() {
-        let volume = VolumeRange {
+        let volume = CollectedVolume {
             low: 10.,
             high: 20.,
         };
@@ -340,7 +343,7 @@ mod tests {
         }
         for (low, high) in [(-1., 2.), (3., 2.), (f64::NAN, 2.), (1., f64::INFINITY)] {
             assert_eq!(
-                collection_days(VolumeRange { low, high }, 1, 3., Metric),
+                collection_days(CollectedVolume { low, high }, 1, 3., Metric),
                 None
             );
         }

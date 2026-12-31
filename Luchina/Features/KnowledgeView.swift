@@ -34,6 +34,8 @@ struct Guide: Identifiable {
         var rhythm: Double?
         var shortcuts: [(step: Int, label: String)] = []
         var isRegional = false
+        /// From the English text, because the languages use different names.
+        var mentionsCPR = false
         var anchor: String?
         var links: [String] = []
         var choice: String?
@@ -78,7 +80,9 @@ struct Guide: Identifiable {
     var showsViolenceNotice: Bool {
         discreet && !["suicidal-thoughts", "suicide-concern", "self-harm-risk", "suicide-risk"].contains(id)
     }
-    var callWarning: [String: String]?
+    var callWarning: GuideText?
+    /// English if the requested language has no translation of this edition.
+    var language = AppLanguage.english
     var sources: [Source] = []
     var license = "GPL-3.0-or-later"
     var updated: String?
@@ -121,8 +125,7 @@ struct Guide: Identifiable {
             default: break
             }
         }
-        let text = steps[index].text
-        if text.contains("CPR") || text.contains("СЛР") { ids.insert(contentsOf: ["cpr-adult", "cpr-child"], at: 0) }
+        if steps[index].mentionsCPR { ids.insert(contentsOf: ["cpr-adult", "cpr-child"], at: 0) }
         return ids
     }
 
@@ -192,12 +195,11 @@ struct Guide: Identifiable {
         }
         if isInjury && !library.guides.contains(where: { $0.id == id && $0.version == version }) { return [] }
         var ids = discreet ? GuideTopics.routes[id] ?? [] : routes + injuryRoutes(at: step)
-        guard !ids.isEmpty || text.contains("“") || text.contains("«") else { return [] }
+        guard !ids.isEmpty || text.contains(where: "“«„".contains) else { return [] }
         let language = app.guides.language
-        if text.contains("“") || text.contains("«") {
+        if text.contains(where: "“«„".contains) {
             for other in library.guides where !ids.contains(other.id) && other.id != id {
-                guard let title = other.title[language.rawValue],
-                      text.contains("“\(title)”") || text.contains("«\(title)»") else { continue }
+                guard let title = other.title[language.rawValue] ?? other.title["en"], Self.names(title, in: text) else { continue }
                 ids.append(other.id)
             }
         }
@@ -222,9 +224,11 @@ struct Guide: Identifiable {
               let steps = resources.instructions?[app.language.rawValue] else { return nil }
         let contacts = resources.contacts.map { "\($0.number) \($0.service.title(app))" }
         let terms = app.text("fire accident police ambulance rescue help injury bleeding breathing gas")
-        return Guide(id: "emergency-call", title: app.text("Emergency call · \(app.regionName(app.region))"), icon: "phone.fill",
+        var call = Guide(id: "emergency-call", title: app.text("Emergency call · \(app.regionName(app.region))"), icon: "phone.fill",
                      keywords: (contacts + [terms]).joined(separator: " "), steps: steps.map { Step(text: $0) },
                      sources: [Source(title: source.host ?? "", publisher: "", region: app.region, checked: checked, url: source)])
+        call.language = app.language
+        return call
     }
 
     /// Older cards refer to other guides by their translated titles. New links use stable IDs.
@@ -233,7 +237,7 @@ struct Guide: Identifiable {
         let text = (index == 0 ? scope ?? "" : "") + " " + step.text
         var links = step.links
         for other in catalog where other.id != id && !links.contains(where: { $0 == other.id || $0.hasPrefix(other.id + "#") }) {
-            if text.contains("«" + other.title + "»") || text.contains("“" + other.title + "”") {
+            if Self.names(other.title, in: text) {
                 links.append(other.id)
             }
         }
@@ -254,7 +258,14 @@ extension Guide {
         return isInjury ? action + " " + scope : scope + " " + action
     }
 
-    init(_ guide: GuideDocument, _ language: AppLanguage, region: String = AppLocale.worldwide) {
+    /// Finds an exact card title in the quotation marks of the guide languages.
+    static func names(_ title: String, in text: String) -> Bool {
+        ["“\(title)”", "«\(title)»", "„\(title)“", "„\(title)”"].contains { text.contains($0) }
+    }
+
+    init(_ guide: GuideDocument, _ requested: AppLanguage, region: String = AppLocale.worldwide) {
+        let language = guide.language(requested)
+        self.language = language
         id = guide.id
         title = guide.render(guide.title, language)
         icon = guide.symbol
@@ -297,7 +308,8 @@ extension Guide {
                         timerEnd: step.timerEnd.map { guide.render($0, language) },
                         rhythm: step.rhythm.flatMap { guide.values[$0]?.amount },
                         shortcuts: (step.shortcuts ?? []).map { ($0.step - 1, guide.render($0.label, language)) },
-                        isRegional: regional != nil, anchor: step.anchor, links: step.links?.names ?? [],
+                        isRegional: regional != nil,
+                        mentionsCPR: (regional?.text ?? step.text)["en"]?.contains("CPR") == true, anchor: step.anchor, links: step.links?.names ?? [],
                         choice: step.choice.map { guide.render($0, language) },
                         continuations: continuations,
                         choices: (step.choices ?? []).map {
@@ -826,6 +838,8 @@ struct GuideView: View {
     @State private var reader = GuideReader()
     @State private var rhythm = Rhythm()
     @State private var asksToRead = false
+    @State private var showsHomePlan = false
+    @Environment(\.inUrgentGuides) private var inUrgentGuides
     @AccessibilityFocusState private var reading: Bool
     @AccessibilityFocusState private var focusedChoice: Int?
     private var guide: Guide { place.guide }
@@ -911,6 +925,7 @@ struct GuideView: View {
         .id(place.position)
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn || place.selecting ? guide.title : app.text("Step \(position) of \(count)"))
+        .fullScreenCover(isPresented: $showsHomePlan) { SearchCover(target: .record(.home)) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { if guide.showsEmergencyCall(at: step) { CallItem() } } }
         .onChange(of: place.position) {
@@ -968,7 +983,7 @@ struct GuideView: View {
 
     private func readAloud() {
         let text = [place.spoken, step == 0 ? guide.localHelp : nil].compactMap { $0 }.joined(separator: " ")
-        reader.read(text, language: app.guides.language.voice)
+        reader.read(text, language: guide.language.voice)
     }
 
     private func open(_ next: OpenGuide) {
@@ -1074,6 +1089,21 @@ struct GuideView: View {
                     .accessibilityIdentifier("guide.waterStocks")
                 }
                 if WaterCollectionView.guideSteps[guide.id] == step, session?.urgent != true { WaterCollectionGuideLink() }
+                // The link asks for the identity if the plan is locked. The urgent guides must not open the plan.
+                if guide.id == "home-fire-plan", step == 0, !inUrgentGuides, let session, !session.urgent, !session.hidden {
+                    // The public tab has no cover, so private screens must not open in its stack.
+                    Button { showsHomePlan = true } label: {
+                        Label(app.text("Home plan", table: "Home"), systemImage: "square.split.bottomrightquarter")
+                            .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("guide.homePlan")
+                }
+                if step == 0, session?.urgent != true, NoticeView.guides.contains(guide.id) {
+                    NavigationLink { NoticeView() } label: {
+                        Label(app.text("Read a notice", table: "Notice"), systemImage: "text.viewfinder").frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("guide.notice")
+                }
                 Group {
                     if sensitive || !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {

@@ -36,7 +36,7 @@ import UIKit
 
     @Test func relatedGuidesRespectTheCatalogAndKeepQuickClose() throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-        for language in AppLanguage.guideLanguages {
+        for language in AppLanguage.allCases {
             let app = AppLocale(language: language, region: "001")
             let catalog = Guide.catalog(app, library: library)
             let topic = GuideTopics(catalog)[.violence]
@@ -204,7 +204,7 @@ import UIKit
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func offlineCommunicationChoicesAndRegionalSteps(_ language: AppLanguage) throws {
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         let start = try #require(library.destination("offline-communication"))
@@ -257,7 +257,7 @@ import UIKit
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func coordinationRoutesReachAllGuides(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "001")
         let files = GuideLibrary.bundledFiles
@@ -430,7 +430,7 @@ import UIKit
         #expect(WaterSupplier.directory(region: "GE", guide: "hygiene-without-water").isEmpty)
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func noticesNeverContinueIntoAnotherRestriction(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "001")
         let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
@@ -615,7 +615,7 @@ func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func regionalInstructionsUseTheCurrentCountry(_ language: AppLanguage) throws {
         var app = AppLocale(language: .german, region: "KG")
         app.homeRegion = "GE"

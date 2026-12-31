@@ -56,7 +56,7 @@ import Testing
     @Test(arguments: [("0", "3"), ("1.5", "3"), ("-1", "3"), ("2", "0"), ("2", "x"), ("5000000000", "3")])
     func `invalid people and rates have no days`(_ people: String, _ rate: String) {
         let form = WaterCollectionForm(people: people, rate: rate)
-        #expect(isInvalid(form.days(VolumeRange(low: 10, high: 20), .metric, locale: english.locale)))
+        #expect(isInvalid(form.days(CollectedVolume(low: 10, high: 20), .metric, locale: english.locale)))
     }
 
     @Test func `each shape uses its own sizes`() throws {
