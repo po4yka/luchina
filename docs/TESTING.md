@@ -29,7 +29,7 @@ The job summary counts the six app guide models and the studies separately. Both
 
 ### Local checks
 
-[Recovery, documents and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
+[Recovery, documents, belongings and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
 
 For Rust changes, run the core tests without a simulator.
 

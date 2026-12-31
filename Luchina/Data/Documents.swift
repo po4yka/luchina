@@ -3,8 +3,34 @@ import Foundation
 import ImageIO
 import PDFKit
 
+/// A record in the plan whose sealed content is in a separate row. The key is only in the encrypted plan.
+protocol SealedRecord {
+    var id: UUID { get }
+    /// The size of the content before the encryption.
+    var size: Int { get }
+    var key: Data { get }
+}
+
+extension SealedRecord {
+    /// AES-GCM adds the nonce and the tag.
+    static var overhead: Int { 28 }
+    var sealedSize: Int { size + Self.overhead }
+
+    func seal(_ content: Data) throws -> Data {
+        guard content.count == size, let sealed = try AES.GCM.seal(content, using: SymmetricKey(data: key), authenticating: id.data).combined else {
+            throw VaultError.corrupted
+        }
+        return sealed
+    }
+
+    func open(_ sealed: Data) throws -> Data {
+        guard sealed.count == sealedSize else { throw VaultError.corrupted }
+        return try AES.GCM.open(AES.GCM.SealedBox(combined: sealed), using: SymmetricKey(data: key), authenticating: id.data)
+    }
+}
+
 /// The record of one PDF. The sealed file is in a separate row, so a save of the plan does not write it again.
-struct FamilyDocument: Identifiable, Codable, Equatable {
+struct FamilyDocument: SealedRecord, Identifiable, Codable, Equatable {
     enum Kind: String, Codable, CaseIterable, Identifiable {
         case identity, insurance, prescription, authorization, child, pet, other
         var id: Self { self }
@@ -14,8 +40,6 @@ struct FamilyDocument: Identifiable, Codable, Equatable {
     static let totalLimit = 100 * 1024 * 1024
     static let countLimit = 200
     static let nameLimit = 200
-    /// AES-GCM adds the nonce and the tag.
-    static let overhead = 28
 
     private(set) var id = UUID()
     var kind = Kind.identity
@@ -26,7 +50,7 @@ struct FamilyDocument: Identifiable, Codable, Equatable {
     let pages: Int
     let size: Int
     let added: Date
-    private let key: Data
+    let key: Data
 
     init(_ pdf: DocumentPDF, at date: Date = .now) {
         pages = pdf.pages
@@ -34,8 +58,6 @@ struct FamilyDocument: Identifiable, Codable, Equatable {
         added = date
         key = SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
     }
-
-    var sealedSize: Int { size + Self.overhead }
 
     var valid: Bool {
         (1 ... Self.sizeLimit).contains(size) && pages > 0 && key.count == 32 && !name.trimmed.isEmpty && name.count <= Self.nameLimit
@@ -52,18 +74,6 @@ struct FamilyDocument: Identifiable, Codable, Equatable {
     }
 
     func needsRenewal(at date: Date) -> Bool { reminder().map { Calendar.current.startOfDay(for: $0) <= date } ?? false }
-
-    func seal(_ pdf: Data) throws -> Data {
-        guard pdf.count == size, let sealed = try AES.GCM.seal(pdf, using: SymmetricKey(data: key), authenticating: id.data).combined else {
-            throw VaultError.corrupted
-        }
-        return sealed
-    }
-
-    func open(_ sealed: Data) throws -> Data {
-        guard sealed.count == sealedSize else { throw VaultError.corrupted }
-        return try AES.GCM.open(AES.GCM.SealedBox(combined: sealed), using: SymmetricKey(data: key), authenticating: id.data)
-    }
 }
 
 /// A PDF that the app can show. A scan or a photo becomes a PDF without the metadata of the photo.
@@ -136,6 +146,9 @@ extension Household {
             items.reduce(0) { $0 + $1.size } <= FamilyDocument.totalLimit
     }
 
+    /// The records whose files a backup has, in the order of the files.
+    var sealedRecords: [any SealedRecord] { (documents ?? []) + (belongings?.photos ?? []) }
+
     /// The rows that belong to this plan.
-    var files: Set<UUID> { Set((documents ?? []).map(\.id) + (recovery?.kept ?? []).map(\.id)) }
+    var files: Set<UUID> { Set(sealedRecords.map(\.id) + (recovery?.kept ?? []).map(\.id)) }
 }

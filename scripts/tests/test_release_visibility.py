@@ -20,6 +20,7 @@ TEST_HELPERS = {
     ("Luchina/Data/RoomSamples.swift", "DEBUG"): 1,
     ("Luchina/Data/Vault.swift", SIMULATOR): 2,
     ("Luchina/Features/Answers/AnswerModel.swift", "DEBUG"): 2,
+    ("Luchina/Features/Belongings/RecordPhotos.swift", SIMULATOR): 2,
     ("Luchina/Features/Documents/DocumentsView.swift", SIMULATOR): 2,
     ("Luchina/Features/Exchange/CodeView.swift", SIMULATOR): 3,
     ("Luchina/Features/Experience/PublicSettings.swift", SIMULATOR): 1,

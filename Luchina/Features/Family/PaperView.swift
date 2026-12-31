@@ -117,15 +117,22 @@ struct PaperView: View {
     }
 }
 
+/// The print and share controls for one open PDF.
 struct PaperPreview: View {
     @Environment(\.appLocale) private var app
     @State var data: Data
     /// The name in the share sheet.
     let title: String
+    var warning: String?
     @State private var failed = false
 
     var body: some View {
         PDFPage(data: data)
+            .safeAreaInset(edge: .top) {
+                if let warning {
+                    Label(warning, systemImage: "lock.open").font(.footnote).padding(10).frame(maxWidth: .infinity, alignment: .leading).background(.bar)
+                }
+            }
             .ignoresSafeArea(edges: .bottom)
             .navigationTitle(app.text("Preview", table: "Family"))
             .navigationBarTitleDisplayMode(.inline)

@@ -188,8 +188,8 @@ extension Household {
                 parts.append(app.text("Middle of the room", table: "Home"))
             } else if let part = room.nearest(to: mark.spot) {
                 let name = room.openings.firstIndex { $0.id == part.id }.map { room.name(ofOpening: $0, app) } ?? part.kind.title(app)
-                let near = name + ", " + place.side(of: part, in: room).title(app)
-                parts.append(app.text("Near: \(near)", table: "Home"))
+                let position = name + ", " + place.side(of: part, in: room).title(app)
+                parts.append(app.text("Near: \(position)", table: "Home"))
             }
         }
         return (parts + [mark.note]).filter { !$0.trimmed.isEmpty }.joined(separator: " — ")
