@@ -32,6 +32,8 @@ The search reads only the guides that the user can open. The title and the text 
 
 In a region with verified numbers, the terms of urgent subjects for people also belong to the emergency call. Thus an urgent term finds the call, also when the matching guide is withdrawn. The app never shows the title of a withdrawn guide. If a visible urgent guide is the best match, it is before the call. If the best match is a withdrawn urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a withdrawn urgent guide, the search finds no guide, because a similar guide can be wrong. If all known words of the query are in the name of the call, for example “emergency call”, and not in the title of another guide, the call is before all guides. In a region without verified numbers, such a query finds no guide.
 
+The entry of the call has the words of different emergencies, so "chlorine for water" finds it although no urgent guide has both words. The call then gives way to an ordinary guide that has each word of the subject in its title, names or terms. If an urgent guide is near, or if no ordinary guide has all the words, the call keeps its place. Do not relax this rule: with a weaker one, "My baby is turning blue" found a guide about trackers first.
+
 For a complete English or Russian example from a digital guide, the search ignores punctuation, case and the Russian spelling difference between е and ё.
 Search and Answers use the same complete examples and visible titles.
 For a digital guide, Answers requires a score of at least 0.75 for a regular link and also a certain subject for a passage. Emergency results use their own rules.
@@ -55,6 +57,10 @@ The prefix `call.` identifies a subject without a guide. For example, `call.birt
 The previous `call.suicide` queries now test two routes. A person who needs help can find `suicidal-thoughts`. A person who is worried about someone else can find `suicide-concern`. A separate guide covers `self-harm-risk`. The original queries still test the call when the guides are unavailable.
 
 The search uses the words in the language of the interface, in the language of the guides and in English.
+
+The [translations of the guides](GUIDE_TRANSLATIONS.md) also give words: the title, the terms and the steps. A translator writes them for one guide and does not compare them with the other guides. For example, the German terms of the guide about pregnancy contain “Blutung”, the word for bleeding. Thus the title and the terms of a translation go into a separate part of the index with less weight, and the English title and terms stay in the index. A translated word finds its guide, but the words of `SearchTerms.json` decide between two guides. If an urgent guide is hidden, its translated terms lead to the emergency call.
+
+Before you add a word to `SearchTerms.json`, check its other meanings. “Stillen” is also “to breastfeed” in German, and “perso” is also “lost” in Italian. If only two or three words together tell the subject, put the complete query in `exact`. One joined word in `names` also finds the guide from its first letters, while the reader writes.
 
 An optional `exact` array gives whole queries for one guide. The app ignores case, punctuation, extra spaces and the difference between Russian е and ё. Use a complete phrase when a shared word alone can suggest a different emergency. For `lightning-strike` and `swept-away`, the word index uses only hazard names. The app also compares complete entries from [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) for these two subjects. This keeps words such as “hit” and “current” out of the list of isolated triggers.
 
@@ -103,7 +109,8 @@ A question about a sick animal can find veterinary guides. If the guide is hidde
 - A word for a blow, such as "hit", "удар" or "golpe", follows the same rule, because it is a part of many emergencies. The other word tells the subject: the current, the lightning, the heat or the head.
 - Two words that together are a word of a title or a name count as this word. Thus "heat stroke" finds the guide for heatstroke, and "stroke" finds the guide for a stroke.
 - The last part of a compound word has the value of a spelling error. Thus "кровотечение" is stronger than "течение".
-- A rare word has more weight than a frequent one. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
+- A word that only the title or the terms of a translation have gets the weight of a spelling error. It must be correct, although another ending is permitted. It does not tell the subject of a complete text: “died” in the terms about grief must not hide “I want to die”.
+- A rare word has more weight than a frequent one. If a word is in a translation and also in the checked words of a guide, the matches in other translations and in steps count less. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
 - A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them. If only the text of its steps has the words, the result must have more than half of all words. Thus “concert tickets” does not find a guide that tells about bus tickets.
 - In the text of a guide, two forms of a word must have more equal letters than in a name. Thus “recette” does not find “recede”.
 
@@ -136,7 +143,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1718 queries: 1177 urgent texts, 414 other texts and 127 texts that have no guide. Each language has between 114 and 147 urgent texts with spelling errors, other word forms and other writing systems. The file also has 46 texts about a birth or a suicide, 215 texts that need the correct first guide, about falls, knife wounds, electric shock, lightning, heatstroke, head injury and choking, ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1743 queries: 1218 urgent texts, 414 other texts and 111 texts that have no guide. Each language has between 118 and 154 urgent texts with spelling errors, other word forms and other writing systems. The file also has 46 texts about a birth or a suicide, 215 texts that need the correct first guide, about falls, knife wounds, electric shock, lightning, heatstroke, head injury and choking, ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 
@@ -151,7 +158,7 @@ Limits of the control set:
 
 - Two authors wrote the queries. No native speaker checked them.
 - The [specification](SPECIFICATION.md) requires 200 questions for each language. The set does not have them, so the release targets are not measured.
-- 22 of the 127 texts without a guide find a guide, because a word such as "hotel" is in its text.
+- 15 of the 111 texts without a guide find a guide, because a word such as "hotel" is in its text. The test permits one third of them in each language.
 - An ordinary word that is also a word of a guide can be stronger than the condition. For example, a text with "kitchen" and "stroke" can show the guide for a cooking fire first. The control set does not measure this.
 
 ## Measurements

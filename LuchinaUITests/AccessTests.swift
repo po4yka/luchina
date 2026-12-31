@@ -126,8 +126,9 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(rhythm.wait(for: \.label, toEqual: running, timeout: 4))
             attach(app, "Rhythm-\(locale)")
             let disclaimer = app.staticTexts["guide.disclaimer"]
-            for _ in 0 ..< 6 where !(disclaimer.exists && disclaimer.isHittable) { app.swipeUp(velocity: .slow) }
-            XCTAssertTrue(disclaimer.isHittable)
+            // Translated CPR instructions take more space at accessibility sizes.
+            XCTAssertTrue(app.reach(disclaimer, shortDrags: true), locale)
+            XCTAssertTrue(disclaimer.isHittable, locale)
             attach(app, "Source-\(locale)")
             app.terminate()
         }

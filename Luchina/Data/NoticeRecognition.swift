@@ -92,7 +92,8 @@ enum NoticeRecognition {
         if average < clear, unread >= lines.count { return .unknownScript }
         // Vision can fill every area with unrelated letters. One line can give a
         // false language for the whole page. Check the weak lines separately.
-        if lines.count > 1, lines.allSatisfy({ $0.confidence < certain }) {
+        // One borderline line cannot establish that the rest of the page is readable.
+        if lines.count > 1, average < certain, lines.allSatisfy({ $0.confidence < clear }) {
             let samples = lines.filter { $0.text.filter(\.isLetter).count >= 3 }
             if samples.count > 1, samples.lazy.compactMap({ NoticeText.language(of: $0.text) }).prefix(2).count < 2 {
                 return .unknownScript

@@ -157,11 +157,12 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["speech.start"].firstMatch.isEnabled)
         capture("conversation recording")
         app.buttons["speech.stop"].tap()
+        // The short utterance can finish while the test reads the text and warning.
+        // Observe playback first, then check the persistent rows.
+        let voice = app.buttons["conversation.speak"].firstMatch
+        XCTAssertTrue(voice.wait(for: \.label, toEqual: "Stop", timeout: 60))
         XCTAssertTrue(app.staticTexts["[de] Where is the station?"].appears())
         XCTAssertTrue(any("conversation.label").label.contains("Machine translation"))
-        // The app reads the first sentence too, although it finds the voices only now.
-        let isSpoken = expectation(for: NSPredicate(format: "exists == true AND label == 'Stop'"), evaluatedWith: app.buttons["conversation.speak"].firstMatch)
-        wait(for: [isSpoken], timeout: 60)
         capture("conversation first")
         buttons.element(boundBy: 1).tap()
         tap(app.buttons["speech.stop"])
@@ -191,13 +192,15 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["speech.stop"].appears())
         capture("conversation large recording")
         app.buttons["speech.stop"].tap()
-        XCTAssertTrue(app.staticTexts["[en] Er kommt um 15:30 Uhr."].appears())
+        // The voice button appears after the safety check and can move the label.
+        // Check the final layout as soon as all three rows are present.
+        let translation = app.staticTexts["[en] Er kommt um 15:30 Uhr."]
         let label = any("conversation.label")
-        XCTAssertTrue(label.appears())
-        // The voice button comes later and moves the label down.
-        XCTAssertTrue(app.buttons["conversation.speak"].firstMatch.appears(timeout: 60))
+        let rows = [translation, label, app.buttons["conversation.speak"].firstMatch]
+        let visible = rows.map { expectation(for: NSPredicate(format: "exists == true"), evaluatedWith: $0) }
+        wait(for: visible, timeout: 60)
         capture("conversation large")
-        XCTAssertGreaterThan(label.frame.minY, app.staticTexts["[en] Er kommt um 15:30 Uhr."].frame.maxY)
+        XCTAssertGreaterThan(label.frame.minY, translation.frame.maxY)
         XCTAssertLessThan(label.frame.minY + 60, app.tabBars.firstMatch.frame.minY)
     }
 

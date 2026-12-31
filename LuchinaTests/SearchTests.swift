@@ -430,6 +430,27 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(call == (region == "GE" ? SearchTerms.call : nil))
     }
 
+    @Test(arguments: AppLanguage.allCases.filter { !AppLanguage.sourceLanguages.contains($0) })
+    func aTranslatedFallKeepsTheGuideAndTheDangerFlag(_ language: AppLanguage) throws {
+        let source = try #require(GuidePhrases.bundled["en"]?["older-fall"])
+        let index = try #require(source.firstIndex { $0.text == "fell" && $0.danger })
+        let texts = try examples("older-fall", language)
+        try #require(texts.indices.contains(index))
+        let query = texts[index].uppercased() + "?"
+        let visible = GuideSearch(app(language), library: complete)
+        #expect(visible.find(query).map(\.id) == ["older-fall", SearchTerms.call])
+        #expect(visible.near(query).first?.guide.id == "older-fall")
+        #expect(visible.near(query).first?.isDanger == true)
+        #expect(visible.isNearDanger(query))
+        #expect(visible.urgent(query, certain: ["older-fall"])?.id == SearchTerms.call)
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        #expect(hidden.find(query).map(\.id) == [SearchTerms.call])
+        #expect(hidden.near(query).first?.isDanger == true)
+        let worldwide = GuideSearch(app(language, "001"), library: withdrawn)
+        #expect(worldwide.find(query).isEmpty)
+        #expect(worldwide.urgent(query, certain: []) == nil)
+    }
+
     @Test func specificFirstAidQueriesSelectOneAction() {
         let search = GuideSearch(app(.russian), library: complete)
         for (query, id) in [("ударили ножом в грудь", "open-chest"), ("knife wound", "severe-bleeding"),
@@ -723,6 +744,25 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    @Test func onlyATranslationHasTheWord() throws {
+        #expect(GuideSearch(app(.german), library: complete).find("Hornisse").first?.id == "insect-sting")
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { $0.key != "insect-sting" }, withdrawals: GuideLibrary.bundledWithdrawals)
+        #expect(GuideSearch(app(.german), library: library).find("Hornisse").first?.id == SearchTerms.call)
+    }
+
+    @Test(arguments: [(AppLanguage.german, "gestürzt"), (.polish, "upadek"), (.ukrainian, "падіння")])
+    func oneWordAboutAFallShowsTheGuideAndTheCall(_ language: AppLanguage, _ text: String) {
+        #expect(GuideSearch(app(language), library: complete).find(text).prefix(2).map(\.id) == ["older-fall", SearchTerms.call])
+        #expect(GuideSearch(app(language), library: withdrawn).find(text).map(\.id) == [SearchTerms.call])
+    }
+
+    /// “Stillen” is also “stop” in German, “perso” is also a part of “unconscious” in Italian, and “perro” (“dog”) is near “pero” (“but”) in Spanish.
+    @Test(arguments: [(AppLanguage.german, "Baby stillen", "severe-bleeding"), (.italian, "mi sono perso", "recovery-position"), (.spanish, "mordedura de perro", "recovery-position"),
+                      (.french, "mon partenaire est tombé", "violence-at-home-now"), (.polish, "ktoś puka do drzwi", "choking")])
+    func anOrdinaryWordDoesNotFindAnUrgentGuide(_ language: AppLanguage, _ text: String, _ id: String) {
+        #expect(!GuideSearch(app(language), library: complete).find(text).prefix(3).map(\.id).contains(id))
+    }
+
     @Test(arguments: AppLanguage.allCases)
     func otherTextsFindNoUrgentGuide(_ language: AppLanguage) throws {
         let queries = try Queries.load(language).none, search = GuideSearch(app(language), library: complete)
@@ -807,10 +847,8 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             let words = try #require(SearchTerms.bundled[id]?[language.rawValue])
             let name = try #require(words.names)
             let urgent = ["botulism", "wild-food"].contains(id)
-            let examples = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text)
-                ?? GuideTranslation.all(language.rawValue)[id]?.phrases ?? []
             let aliases = words.exact ?? []
-            for query in [name] + aliases + examples {
+            for query in [name] + aliases + (try examples(id, language)) {
                 let text = "  \(query.uppercased())?"
                 #expect(all.find(text).first?.id == id, "\(language) \(query)")
                 #expect(all.near(text).first?.guide.id == id)

@@ -66,6 +66,14 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(calls.texts.isEmpty)
     }
 
+    @Test func theInterfaceLanguageStillProtectsAnUrgentText() async {
+        let translator = translator()
+        let russian = AppLocale(language: .russian, region: "GE")
+        await translator.check("de", "en")
+        await translator.translate("У отца боль в груди", from: "de", to: "en", app: russian)
+        #expect(translator.output == .urgent && calls.texts.isEmpty)
+    }
+
     @Test(arguments: [Translator.Pair.unsupported, .needsDownload]) func nothingRunsWithoutTheLanguages(_ pair: Translator.Pair) async {
         let translator = translator(pair)
         await translator.check("en", "ka")

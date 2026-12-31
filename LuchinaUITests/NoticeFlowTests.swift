@@ -100,6 +100,7 @@ final class NoticeFlowTests: XCTestCase {
         // The simulator has no camera.
         open("pl-PL", photo: nil)
         see("notice.noCamera")
+        XCTAssertFalse(any("notice.camera").exists)
         see("notice.choose")
         capture("no-camera")
     }
