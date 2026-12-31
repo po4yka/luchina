@@ -119,6 +119,19 @@ For the date regression, use 8 January as the printed date. Check the list befor
 5. Export a test plan. Keep the recovery key separate. Check a wrong key, a changed byte, a truncated file, an invalid schema, a cancelled replacement and a failed write. Reopen the old plan. Restore on a different device with a fresh installation and compare the records. Check background lock during import.
 6. Repeat with all nine interfaces. Check English guide fallback, explicit Russian guides, comma input, a trip between countries, narrow windows, large text and VoiceOver. Confirm that no names, stock values or recovery keys remain visible after locking.
 
+## Supply scanner checks
+
+[Label tests](../LuchinaTests/SupplyLabelTests.swift) cover dates in the nine languages, ambiguous dates, production dates, quantities and product numbers. [Scanner tests](../LuchinaTests/SupplyScannerTests.swift) cover the barcode memory, old plans, damaged records, encrypted recovery and synthetic photos. [SupplyFlowTests](../LuchinaUITests/SupplyFlowTests.swift) scan a synthetic label, answer the date question, scan the same product again and check that no earlier date returns. They also record the form with large text.
+
+The simulator has no camera, and it cannot create the barcode detector of Vision. The synthetic label thus has the product number in a QR code. Do these steps on a physical iPhone:
+
+1. Open Supplies → Scan package. Allow the camera. Photograph the front of a package with a barcode. Check that no field changes until you select a suggestion.
+2. Photograph the printed date of the same package. Compare the suggestion with the package. Try a date on metal, on a curved bottle and in dot print.
+3. Turn on the switch for the barcode and save. Scan the same product again. Check the name and the quantity. The expiration date must be empty.
+4. Refuse the camera in Settings and scan again. Check the message, the button for Settings, the photo selection and manual entry.
+5. Turn on airplane mode and repeat step 1. Lock the iPhone during a scan and check that the form closes.
+6. Use VoiceOver. Check that the iPhone speaks the result of the scan and the source of each suggestion.
+
 ## Medicine cabinet checks for 0.4
 
 [Medicine tests](../LuchinaTests/MedicineTests.swift) cover manual values, isolated confirmations, expiry, threshold boundaries, outage state, photo limits, encrypted recovery and version 3 migration. The image test generates a synthetic printed label and a QR code. The notification test checks the triggers and the generic content in all nine languages. It does not deliver alerts. [InventoryFlowTests](../LuchinaUITests/AccessTests.swift) checks the protected cabinet, generic name confirmation, cancelled edits, removal, storage checks and entry at large text sizes. [Layout tests](../LuchinaTests/LocalizationTests.swift) check that the Urgent button stays outside the form in every language.

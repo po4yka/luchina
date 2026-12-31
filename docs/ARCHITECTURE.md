@@ -30,6 +30,7 @@ flowchart TD
     Plan --> Cabinet[Private medicine cabinet]
     Input[Camera or selected photo] --> Vision[Local text and code recognition]
     Vision -->|User confirms each value| Cabinet
+    Vision -->|User confirms each value| Inventory
     Cabinet -->|Generic message and time| Local[Local notifications]
     Inventory -->|Generic message and time| Local
     Plan -->|Explicit export| Backup[PlanBackup]
@@ -111,6 +112,19 @@ Each batch stores a stable ID, an item with a group and unit, a storage place, a
 Rust accepts one estimate per base category. It calculates total daily use in thousandths. In order of earliest expiry, add each lot to the usable amount and cap the running sum at demand through that lot’s last day. Undated lots come last. Divide only the final amount to find whole days. The gap in thousandths is the positive difference between target demand and usable stock. Cash uses one balance. Medicine uses the household’s whole days. Other groups never change the minimum. Invalid or duplicate entries are unknown. The minimum requires all five valid estimates.
 
 [Shopping](../Luchina/Features/ShoppingView.swift) derives suggestions from physical gaps. Editing or marking a suggestion saves a linked row with its own ID. Subtract all linked quantities in that resource from the current gap in thousandths. Stop at zero. Show the remainder as one new suggestion. Keep saved amounts, prices and purchase marks when the target changes. Manual rows stay separate. The preview includes all unpurchased rows, including the remainder. The receipt action consumes one marked row and adds its batch in the same session update. If a gap remains it appears again. Prices are line estimates grouped by currency. No exchange rate or deduction from cash is implied.
+
+## Supply scanner
+
+[SupplyScanner](../Luchina/Features/SupplyScanner.swift) reads one or more photos for the batch form. It uses [label recognition](../Luchina/Data/LabelRecognition.swift) and the photo buttons of the medicine import. It keeps the text and the codes only while the form is open. It does not keep a photo.
+
+[SupplyLabel](../Luchina/Data/SupplyLabel.swift) finds possible values in the text. It is a pure function of the lines and the current date, so tests need no photo.
+
+- **Dates** — It accepts numbers, month names in the nine languages, a month with a year and dates without separators. It keeps every reading of an ambiguous date. `03/04/27` can be 3 April or 4 March. `26.03.27` can start with the day or the year. Points show that the day is first, but not after words such as `EXP` or `BEST BY`, because packages from the United States can put the month first. A month without a day gives the last day of that month, and the form says so.
+- **Meaning** — Only words before the date on the same line give it a meaning. Between that word and the date, the parser accepts only known connecting words, such as `до`, `bis` or `avant le`. The meaning is unknown for all other text, for a line with words for both dates before one date, for a period such as 12 months and for a line that starts with a date. Thus, `Haltbar ab 01.02.2026` is a question.
+- **Quantities** — Values change to litres, kilograms, pieces, servings or watt-hours in whole thousandths. `1.500 ml` is ambiguous, so the app does not suggest it. A unit that the category does not use gives only a note.
+- **Barcodes** — `ProductCode` accepts EAN-8, EAN-13, UPC-A, UPC-E and GTIN-14 numbers with a correct check digit. UPC-A, EAN-13 and GTIN-14 forms of one number are equal. The app does not remember the numbers that shops give to their own goods, because another shop can use the same number.
+
+`Inventory.products` is an optional list of `KnownProduct` with a code, an item and a quantity. The type has no date. The form saves it with the batch in one session update. A plan without the field opens as before. The snapshot version stays at 7. An earlier build that reads such a plan ignores the list and removes it at the next save. No other data changes.
 
 ## Medicine cabinet
 

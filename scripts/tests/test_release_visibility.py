@@ -24,6 +24,7 @@ TEST_HELPERS = {
     ("Luchina/Features/Experience/PublicSettings.swift", SIMULATOR): 1,
     ("Luchina/Features/Family/ContactAlarms.swift", SIMULATOR): 2,
     ("Luchina/Features/MedicalCard/MedicalCardView.swift", SIMULATOR): 1,
+    ("Luchina/Features/MedicineImport.swift", SIMULATOR): 1,
     ("Luchina/Features/Sharing/FileTransfer.swift", SIMULATOR): 1,
     ("Luchina/Features/Sharing/FilesView.swift", SIMULATOR): 1,
     ("Luchina/Features/Speech/SpeechInput.swift", "DEBUG"): 2,

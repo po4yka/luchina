@@ -2,7 +2,7 @@ import AVFoundation
 import PhotosUI
 import SwiftUI
 
-private struct PhotoInput: Identifiable {
+struct PhotoInput: Identifiable {
     enum Source {
         case library(PhotosPickerItem)
         case camera(Data)
@@ -24,31 +24,13 @@ private struct PhotoInput: Identifiable {
 
 struct MedicineImport: View {
     @Environment(\.appLocale) private var app
-    @Environment(Session.self) private var session
-    @Environment(\.scenePhase) private var phase
     @Binding var draft: Medicine
-    @State private var selection: PhotosPickerItem?
-    @State private var camera = false
-    @State private var capture: Data?
     @State private var input: PhotoInput?
-    @State private var cameraError = false
     @State private var viewing: LabelPhoto?
 
     var body: some View {
-        let choosePhoto = app.text("Choose photo")
         Section(app.text("Label photos")) {
-            if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                Button(app.text("Scan package"), systemImage: "camera") {
-                    Task {
-                        let allowed = await AVCaptureDevice.requestAccess(for: .video)
-                        guard session.household != nil else { return }
-                        if allowed { camera = true } else { cameraError = true }
-                    }
-                }
-            }
-            PhotosPicker(selection: $selection, matching: .images) {
-                Label(choosePhoto, systemImage: "photo")
-            }.accessibilityIdentifier("medicine.photo")
+            PackagePhotoButtons(photoID: "medicine.photo") { input = PhotoInput(source: $0) }
             ForEach(draft.photos) { photo in
                 Button { viewing = photo } label: { MedicineImage(photo: photo) }
                 Button(app.text("Read label"), systemImage: "text.viewfinder") {
@@ -59,31 +41,112 @@ struct MedicineImport: View {
                 }
             }
         }
-        .onChange(of: selection) {
-            if let selection {
-                input = PhotoInput(source: .library(selection))
-                self.selection = nil
-            }
-        }
-        .fullScreenCover(isPresented: $camera, onDismiss: {
-            if let capture {
-                input = PhotoInput(source: .camera(capture))
-                self.capture = nil
-            }
-        }) {
-            PackageCamera { result in
-                camera = false
-                if case .success(let data) = result { capture = data }
-                if case .failure = result { cameraError = true }
-            }.ignoresSafeArea().overlay { if phase != .active { PrivacyCover() } }
-        }
-        .alert(app.text("Camera unavailable. Choose a photo or enter the details manually."), isPresented: $cameraError) {
-            Button(app.text("OK")) {}
-        }
         .sheet(item: $viewing) { MedicinePhotoViewer(photo: $0) }
         .sheet(item: $input) { source in
             LabelReview(input: source, draft: draft) { draft = $0 }
         }
+    }
+}
+
+enum CameraAccess {
+    case ready, refused, missing
+
+    @MainActor static var current: CameraAccess {
+        // The simulator reports a source type for a camera that it does not have.
+        guard UIImagePickerController.isSourceTypeAvailable(.camera), AVCaptureDevice.default(for: .video) != nil else { return .missing }
+        return [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .video)) ? .refused : .ready
+    }
+}
+
+/// The two sources of a package photo. Use it as rows of a form.
+struct PackagePhotoButtons: View {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.openURL) private var openURL
+    let photoID: String
+    /// Explains why the camera does not work before the user tries it.
+    var showsAccess = false
+    /// Opens the camera without another tap.
+    var startsCamera = false
+    let load: (PhotoInput.Source) -> Void
+    @State private var selection: PhotosPickerItem?
+    @State private var camera = false
+    @State private var capture: Data?
+    @State private var cameraError = false
+    @State private var started = false
+
+    var body: some View {
+        let choosePhoto = app.text("Choose photo")
+        if LabelStandIn.photo != nil || CameraAccess.current != .missing {
+            Button(app.text("Scan package"), systemImage: "camera") { Task { await scan() } }
+                .accessibilityIdentifier("package.scan")
+                .task {
+                    guard startsCamera, !started else { return }
+                    started = true
+                    // SwiftUI can ignore the camera while the form still moves in.
+                    try? await Task.sleep(for: .milliseconds(500))
+                    guard !Task.isCancelled else { return }
+                    await scan()
+                }
+                .fullScreenCover(isPresented: $camera, onDismiss: {
+                    if let capture {
+                        load(.camera(capture))
+                        self.capture = nil
+                    }
+                }) {
+                    PackageCamera { result in
+                        camera = false
+                        if case .success(let data) = result { capture = data }
+                        if case .failure = result { cameraError = true }
+                    }.ignoresSafeArea().overlay { if phase != .active { PrivacyCover() } }
+                }
+                .alert(app.text("Camera unavailable. Choose a photo or enter the details manually."), isPresented: $cameraError) {
+                    Button(app.text("OK")) {}
+                }
+        }
+        if showsAccess, LabelStandIn.photo == nil {
+            switch CameraAccess.current {
+            case .ready: EmptyView()
+            case .refused:
+                Label(app.text("The app has no access to the camera. Allow it in Settings, choose a photo or enter the details manually.", table: "SupplyScan"), systemImage: "camera.badge.ellipsis")
+                    .accessibilityIdentifier("package.refused")
+                Button(app.text("Open iPhone settings", table: "Exchange"), systemImage: "gear") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+            case .missing:
+                Label(app.text("This device has no camera. Choose a photo or enter the details manually.", table: "SupplyScan"), systemImage: "camera")
+                    .accessibilityIdentifier("package.missing")
+            }
+        }
+        PhotosPicker(selection: $selection, matching: .images) {
+            Label(choosePhoto, systemImage: "photo")
+        }
+        .accessibilityIdentifier(photoID)
+        .onChange(of: selection) {
+            if let selection {
+                load(.library(selection))
+                self.selection = nil
+            }
+        }
+    }
+
+    private func scan() async {
+        if let photo = LabelStandIn.photo { return load(.camera(photo)) }
+        let allowed = await AVCaptureDevice.requestAccess(for: .video)
+        guard session.household != nil else { return }
+        if allowed { camera = true } else { cameraError = true }
+    }
+}
+
+/// The simulator has no camera. A UI test gives the path of a synthetic label.
+enum LabelStandIn {
+    static var photo: Data? {
+        #if DEBUG && targetEnvironment(simulator)
+        UserDefaults.standard.string(forKey: "labelStandIn").flatMap { try? Data(contentsOf: URL(filePath: $0)) }
+        #else
+        nil
+        #endif
     }
 }
 

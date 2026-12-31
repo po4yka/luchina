@@ -45,6 +45,19 @@ enum LabelRecognition {
     }
 
     @concurrent static func candidates(_ photo: LabelPhoto) async throws -> [LabelCandidate] {
+        let reading = try await read(photo)
+        var seen = Set<LabelCandidate>()
+        return (reading.codes.map { LabelCandidate(value: $0, isCode: true) } + reading.lines.map { LabelCandidate(value: $0.text, isCode: false) })
+            .filter { seen.insert($0).inserted }
+    }
+
+    /// The languages that this iPhone cannot read in a photo.
+    @concurrent static func unreadable(_ languages: Set<String>) async -> [String] {
+        let known = Set(RecognizeTextRequest().supportedRecognitionLanguages.compactMap(\.languageCode?.identifier))
+        return languages.subtracting(known).sorted()
+    }
+
+    @concurrent static func read(_ photo: LabelPhoto) async throws -> LabelReading {
         var text = RecognizeTextRequest()
         text.automaticallyDetectsLanguage = true
         text.usesLanguageCorrection = false
@@ -60,9 +73,9 @@ enum LabelRecognition {
         }
         try Task.checkCancellation()
         guard codes != nil || lines != nil || !payloads.isEmpty else { throw VaultError.corrupted }
-        var results = payloads.map { LabelCandidate(value: $0, isCode: true) }
-        results += (lines ?? []).compactMap { $0.topCandidates(1).first?.string }.map { LabelCandidate(value: $0, isCode: false) }
-        var seen = Set<LabelCandidate>()
-        return results.filter { !$0.value.trimmed.isEmpty && seen.insert($0).inserted }
+        let printed = (lines ?? []).compactMap { line in
+            line.topCandidates(1).first.map { LabelLine(text: $0.string, height: line.boundingBox.height) }
+        }
+        return LabelReading(codes: payloads.filter { !$0.trimmed.isEmpty }, lines: printed.filter { !$0.text.trimmed.isEmpty })
     }
 }
