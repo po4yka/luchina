@@ -227,6 +227,7 @@ struct SpeechRows: View {
                         AccessibilityNotification.Announcement(spoken).post()
                     }
                 }
+                .dimmedWhenDisabled()
                 .disabled(input.state == .starting)
                 .accessibilityLabel(label)
                 .accessibilityIdentifier("speech.start")
@@ -265,6 +266,7 @@ private struct SpeechOffer: View {
             TransferRows(store: store, transfer: transfer)
         } else {
             Button(app.text("Download speech recognition", table: "Speech"), systemImage: "arrow.down.circle", action: download)
+                .dimmedWhenDisabled()
                 .disabled(store.check == .running)
                 .accessibilityIdentifier("speech.download")
             if asked {
@@ -305,6 +307,12 @@ extension SpeechRows {
     }
 }
 
+private struct DimmedWhenDisabled: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View { content.opacity(isEnabled ? 1 : 0.4) }
+}
+
 extension SpeechInput.Problem {
     func message(_ app: AppLocale) -> String {
         switch self {
@@ -318,6 +326,9 @@ extension SpeechInput.Problem {
 extension View {
     /// Deletes the recording when the user leaves the screen or the app, opens the urgent guides, or selects another language.
     /// It is on the screen and not on a row, because a row also disappears when its state changes or the list scrolls.
+    /// In a list, iOS shows a disabled button as usual text with a coloured symbol. Use this before `disabled`.
+    func dimmedWhenDisabled() -> some View { modifier(DimmedWhenDisabled()) }
+
     func speechInput(_ input: SpeechInput, language: String) -> some View { modifier(SpeechLife(input: input, language: language)) }
 }
 

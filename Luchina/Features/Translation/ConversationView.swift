@@ -89,14 +89,16 @@ struct ConversationView: View {
             person(myInput, other: theirInput, from: mine, to: theirs)
             person(theirInput, other: myInput, from: theirs, to: mine)
             problem
-            if !conversation.turns.isEmpty { warning }
+            if !conversation.turns.isEmpty, !textSize.isAccessibilitySize { warning }
             ForEach(conversation.turns) { turn in
                 TurnRows(turn: turn, isNewest: turn == conversation.turns.first, isRecording: isRecording, isSpeaking: spoken == turn.id,
                          voice: voices[turn.target], isVoiceKnown: areVoicesKnown,
                          speak: { read(turn, $0) }, stop: speaker.stop)
+                // With large text, the list moves to the translation, so a label above it is not visible.
+                if textSize.isAccessibilitySize, turn == conversation.turns.first { warning }
             }
             Section {} footer: {
-                Text(app.text("Tap Speak in your language. One recording is at most one minute. Check the text above the translation, especially numbers. The app deletes the conversation when you leave this screen. Do not use it for urgent help.", table: "Translation"))
+                Text(app.text("Tap the microphone button under your language. One recording is at most one minute. Check the text above the translation, especially numbers. The app deletes the conversation when you leave this screen. Do not use it for urgent help.", table: "Translation"))
                     .accessibilityIdentifier("conversation.limits")
             }
         }
@@ -238,6 +240,7 @@ private struct TurnRows: View {
                 Button(isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"), systemImage: isSpeaking ? "stop.fill" : "speaker.wave.2.fill") {
                     if isSpeaking { stop() } else { speak(voice) }
                 }
+                .dimmedWhenDisabled()
                 .disabled(isRecording)
                 .accessibilityIdentifier("conversation.speak")
             } else if isNewest, isVoiceKnown {
