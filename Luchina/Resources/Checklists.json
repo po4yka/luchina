@@ -261,6 +261,620 @@
       ]
     },
     {
+      "id": "power-cut",
+      "kind": "prepare",
+      "symbol": "bolt.slash",
+      "title": {
+        "en": "Power cut",
+        "ru": "Отключение света"
+      },
+      "note": {
+        "text": {
+          "en": "Fire, smoke, suspected gas or carbon monoxide, sudden dizziness near a fuel appliance, or a carbon monoxide alarm that you are not testing? Get out now without the lift, stay out and call emergency services from outside. For gas, do not touch switches or phones inside. If fire blocks the way out, close the door and call at once.\nIf life depends on a medical device and its power fails, call emergency services at once from a safe place, even if the backup works.\nThis list is for preparation. If the power is already off, open the guide below.",
+          "ru": "Огонь, дым, подозрение на утечку газа или угарный газ, внезапное головокружение рядом с топливным прибором или сигнал датчика угарного газа не во время проверки? Сразу выйдите без лифта, не возвращайтесь и вызовите экстренную службу снаружи. При утечке газа не трогайте выключатели и телефон внутри. Если огонь отрезал выход, закройте дверь и сразу звоните.\nЕсли от медицинского прибора зависит жизнь, а питание пропало, сразу вызовите экстренную службу из безопасного места, даже если работает резерв.\nЭтот список нужен для подготовки. Если света уже нет, откройте карточку ниже."
+        },
+        "basis": [
+          {
+            "guide": "power-cut",
+            "step": 1,
+            "code": "2528e1161e2d140b"
+          },
+          {
+            "guide": "outage-plan",
+            "step": 1,
+            "code": "e7c09406e6780ed1"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "If someone depends on power",
+            "ru": "Если кто-то зависит от электричества"
+          },
+          "items": [
+            {
+              "id": "devices",
+              "text": {
+                "en": "Backup power, a place for care and accessible transport are agreed with the care team and the supplier",
+                "ru": "С медиками и поставщиком согласованы резервное питание приборов, место лечения и доступный транспорт"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 1,
+                  "code": "e7c09406e6780ed1"
+                },
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 6,
+                  "code": "ee885478dfbe6179"
+                }
+              ]
+            },
+            {
+              "id": "notified",
+              "text": {
+                "en": "The electricity company and the fire service know about the medical equipment. For this, use their non-emergency numbers",
+                "ru": "Сетевая компания и пожарная служба знают о медицинских приборах. Для этого звоните по обычным, не экстренным номерам"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 1,
+                  "code": "e7c09406e6780ed1"
+                },
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 6,
+                  "code": "ee885478dfbe6179"
+                }
+              ]
+            },
+            {
+              "id": "cold-medicines",
+              "text": {
+                "en": "You asked a pharmacist how long the refrigerated medicines keep without cooling, and agreed with the care team how to cool them",
+                "ru": "Вы узнали у фармацевта, как долго лекарства из холодильника можно хранить без холода, и согласовали с медиками, как их охлаждать"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 1,
+                  "code": "e7c09406e6780ed1"
+                }
+              ]
+            },
+            {
+              "id": "route",
+              "text": {
+                "en": "You agreed on a way out that needs no lift",
+                "ru": "Вы договорились о пути к выходу без лифта"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 1,
+                  "code": "e7c09406e6780ed1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Supplies",
+            "ru": "Запасы"
+          },
+          "items": [
+            {
+              "id": "lights",
+              "text": {
+                "en": "Battery lights, spare batteries and a battery radio are easy to find in the dark",
+                "ru": "Фонари, запасные батарейки и радио на батарейках легко найти в темноте"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 2,
+                  "code": "0651e6033c1d6622"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Flashlight",
+                    "ru": "Фонарик"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Spare batteries",
+                    "ru": "Запасные батарейки"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Battery radio",
+                    "ru": "Радио на батарейках"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "power-bank",
+              "text": {
+                "en": "The power banks are charged, and you tested how much they add to your phone. You know which phone to keep for emergency calls",
+                "ru": "Внешние аккумуляторы заряжены, и вы проверили, сколько заряда они дают телефону. Вы решили, какой телефон сохранить для экстренных звонков"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 2,
+                  "code": "0651e6033c1d6622"
+                },
+                {
+                  "guide": "power-bank",
+                  "step": 4,
+                  "code": "3f4f4b444d041212"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Power bank",
+                    "ru": "Внешний аккумулятор"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "text": {
+                "en": "Water and food that keeps without a refrigerator and needs no cooking",
+                "ru": "Вода и еда, которая хранится без холодильника и не требует готовки"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 2,
+                  "code": "0651e6033c1d6622"
+                }
+              ]
+            },
+            {
+              "id": "fridge",
+              "text": {
+                "en": "Thermometers are in the refrigerator and the freezer, and water is frozen in bottles",
+                "ru": "В холодильнике и морозильнике лежат термометры, а в морозильнике заморожена вода в бутылках"
+              },
+              "basis": [
+                {
+                  "guide": "fridge-without-power",
+                  "step": 8,
+                  "code": "16a30b0a8b322320"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Refrigerator thermometer",
+                    "ru": "Термометр для холодильника"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Freezer thermometer",
+                    "ru": "Термометр для морозильника"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Home",
+            "ru": "Дом"
+          },
+          "items": [
+            {
+              "id": "dependence",
+              "text": {
+                "en": "You know if the heating, water or a drain pump needs power, and arranged an alternative if needed. Never heat with a gas stove or oven",
+                "ru": "Вы знаете, зависят ли от электричества отопление, вода и дренажный насос, и подготовили замену, если она нужна. Не грейтесь газовой плитой или духовкой"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 3,
+                  "code": "b592bf1f2f0a6a45"
+                }
+              ]
+            },
+            {
+              "id": "warm-place",
+              "text": {
+                "en": "You agreed where to go to get warm or cool",
+                "ru": "Вы договорились, где сможете согреться или охладиться"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 3,
+                  "code": "b592bf1f2f0a6a45"
+                }
+              ]
+            },
+            {
+              "id": "alarms",
+              "text": {
+                "en": "The smoke and carbon monoxide alarms work in a test, also on their backup batteries",
+                "ru": "Датчики дыма и угарного газа проверены и работают, в том числе от резервных батарей"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 3,
+                  "code": "b592bf1f2f0a6a45"
+                }
+              ]
+            },
+            {
+              "id": "co-outage-placement",
+              "text": {
+                "en": "Audible carbon monoxide alarms with batteries or battery backup are on every level and outside sleeping areas. In rooms with fuel appliances, placement follows local rules and the alarm instructions. No alarm is directly above a fuel appliance",
+                "ru": "Звуковые датчики угарного газа с питанием или резервным питанием от батарей есть на каждом этаже и снаружи у входа в спальни. В помещениях с топливными приборами они установлены по местным правилам и инструкции к датчику. Ни один датчик не стоит прямо над топливным прибором"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 3,
+                  "code": "b592bf1f2f0a6a45"
+                },
+                {
+                  "guide": "light-and-heat-without-power",
+                  "step": 7,
+                  "code": "7e07aa02a98f0cea"
+                },
+                {
+                  "guide": "carbon-monoxide-prevention",
+                  "step": 2,
+                  "code": "c821c98ac62d7386"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Carbon monoxide alarm with battery backup",
+                    "ru": "Датчик угарного газа с резервной батареей"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Contact and practice",
+            "ru": "Связь и тренировка"
+          },
+          "items": [
+            {
+              "id": "contacts",
+              "text": {
+                "en": "The contacts of the electricity company and the suppliers are written down, and those of the care team if someone depends on a medical device",
+                "ru": "Записаны контакты сетевой компании и поставщиков, а если кто-то зависит от медицинского прибора, то и медиков"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 4,
+                  "code": "97fadb5d39865f10"
+                },
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 6,
+                  "code": "ee885478dfbe6179"
+                }
+              ]
+            },
+            {
+              "id": "calls",
+              "text": {
+                "en": "You asked the providers if emergency calls and personal alarms work without mains power",
+                "ru": "Вы узнали у поставщиков, будут ли при отключении электричества работать экстренные звонки и тревожная кнопка"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 4,
+                  "code": "97fadb5d39865f10"
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "text": {
+                "en": "You agreed when to check in and practised finding the lights and using the backup equipment as instructed",
+                "ru": "Вы договорились, когда выходить на связь, и потренировались находить фонари и пользоваться резервным оборудованием по инструкции"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 4,
+                  "code": "97fadb5d39865f10"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "kind": "prepare",
+      "symbol": "wind",
+      "title": {
+        "en": "Storm",
+        "ru": "Шторм"
+      },
+      "note": {
+        "text": {
+          "en": "Told to evacuate, or does flooding threaten? Stop and leave now by a dry way to high ground. If water blocks the way out, do not go through it. Call emergency services and go to the highest safe floor, not a closed attic.\nHas the wind risen? Do not go outside for things. If you do not need to evacuate, stay in a sturdy building, in a small inner room on the lowest safe floor, away from windows, glass doors and skylights. Avoid a basement that can flood.",
+          "ru": "Велели эвакуироваться или угрожает затопление? Бросьте список и сразу уходите по сухому пути на возвышенность. Если вода отрезала выход, не идите через неё. Звоните в экстренную службу и поднимитесь на самый высокий безопасный этаж, но не на закрытый чердак.\nВетер уже усилился? Не выходите за вещами. Если эвакуация не нужна, оставайтесь в прочном здании, в небольшой внутренней комнате на самом нижнем безопасном этаже, подальше от окон, стеклянных дверей и окон в крыше. Избегайте подвала, который может затопить."
+        },
+        "basis": [
+          {
+            "guide": "strong-wind",
+            "step": 1,
+            "code": "5c4fe7a8eed85a29"
+          },
+          {
+            "guide": "strong-wind",
+            "step": 6,
+            "code": "43323563f5a74348"
+          },
+          {
+            "guide": "strong-wind",
+            "step": 7,
+            "code": "31857ebd147cdfee"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "Before the wind rises",
+            "ru": "До усиления ветра"
+          },
+          "items": [
+            {
+              "id": "warnings",
+              "text": {
+                "en": "You follow the official warnings",
+                "ru": "Вы следите за официальными предупреждениями"
+              },
+              "basis": [
+                {
+                  "guide": "strong-wind",
+                  "step": 7,
+                  "code": "31857ebd147cdfee"
+                }
+              ]
+            },
+            {
+              "id": "loose",
+              "text": {
+                "en": "Loose objects outside are secured. Do this only before the wind rises",
+                "ru": "Предметы на улице закреплены. Делайте это только до усиления ветра"
+              },
+              "basis": [
+                {
+                  "guide": "strong-wind",
+                  "step": 7,
+                  "code": "31857ebd147cdfee"
+                }
+              ]
+            },
+            {
+              "id": "mobile-home",
+              "text": {
+                "en": "Everyone who was in a mobile home moved to a strong building before the wind got strong",
+                "ru": "Все, кто был в передвижном доме, перешли в прочное здание до того, как ветер усилился"
+              },
+              "basis": [
+                {
+                  "guide": "strong-wind",
+                  "step": 2,
+                  "code": "32faa56fc8277c43"
+                }
+              ]
+            },
+            {
+              "id": "room",
+              "text": {
+                "en": "Everyone knows the inner room where you will shelter if you do not need to evacuate",
+                "ru": "Все знают внутреннюю комнату, где вы укроетесь, если эвакуация не нужна"
+              },
+              "basis": [
+                {
+                  "guide": "strong-wind",
+                  "step": 1,
+                  "code": "5c4fe7a8eed85a29"
+                }
+              ]
+            },
+            {
+              "id": "coast",
+              "text": {
+                "en": "If you are in a low coastal area, you know a way out of it and told your family where you will go. If told to evacuate or if flooding threatens, leave at once",
+                "ru": "Если вы в прибрежной низине, вы знаете путь из неё и сказали близким, куда направитесь. Если велят эвакуироваться или угрожает затопление, уходите сразу"
+              },
+              "basis": [
+                {
+                  "guide": "storm-surge",
+                  "step": 2,
+                  "code": "73e9b6a9ebef3188"
+                },
+                {
+                  "guide": "strong-wind",
+                  "step": 1,
+                  "code": "5c4fe7a8eed85a29"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "In advance, for a power cut or evacuation",
+            "ru": "Заранее, на случай отключения света или эвакуации"
+          },
+          "items": [
+            {
+              "id": "lights",
+              "text": {
+                "en": "Battery lights, spare batteries and a battery radio are easy to find in the dark",
+                "ru": "Фонари, запасные батарейки и радио на батарейках легко найти в темноте"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 2,
+                  "code": "0651e6033c1d6622"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Flashlight",
+                    "ru": "Фонарик"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Spare batteries",
+                    "ru": "Запасные батарейки"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Battery radio",
+                    "ru": "Радио на батарейках"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "power-bank",
+              "text": {
+                "en": "The power banks are charged, and you tested how much they add to your phone. You know which phone to keep for emergency calls",
+                "ru": "Внешние аккумуляторы заряжены, и вы проверили, сколько заряда они дают телефону. Вы решили, какой телефон сохранить для экстренных звонков"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 2,
+                  "code": "0651e6033c1d6622"
+                },
+                {
+                  "guide": "power-bank",
+                  "step": 4,
+                  "code": "3f4f4b444d041212"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Power bank",
+                    "ru": "Внешний аккумулятор"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "text": {
+                "en": "Water and food that keeps without a refrigerator and needs no cooking",
+                "ru": "Вода и еда, которая хранится без холодильника и не требует готовки"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 2,
+                  "code": "0651e6033c1d6622"
+                }
+              ]
+            },
+            {
+              "id": "devices",
+              "text": {
+                "en": "If someone depends on a medical device, its backup power, a place for care and accessible transport are agreed with the care team and the supplier. If life depends on it and its power fails, call emergency services at once from a safe place, even if the backup works",
+                "ru": "Если кто-то зависит от медицинского прибора, с медиками и поставщиком согласованы резервное питание, место лечения и доступный транспорт. Если от прибора зависит жизнь, а питание пропало, сразу вызовите экстренную службу из безопасного места, даже если работает резерв"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 1,
+                  "code": "e7c09406e6780ed1"
+                },
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 6,
+                  "code": "ee885478dfbe6179"
+                },
+                {
+                  "guide": "power-cut",
+                  "step": 1,
+                  "code": "2528e1161e2d140b"
+                }
+              ]
+            },
+            {
+              "id": "cold-medicines",
+              "text": {
+                "en": "If someone needs refrigerated medicines, you asked a pharmacist how long they keep without cooling and agreed with the care team how to cool them",
+                "ru": "Если кому-то нужны лекарства из холодильника, вы узнали у фармацевта, как долго их можно хранить без холода, и согласовали с медиками, как их охлаждать"
+              },
+              "basis": [
+                {
+                  "guide": "outage-plan",
+                  "step": 1,
+                  "code": "e7c09406e6780ed1"
+                }
+              ]
+            },
+            {
+              "id": "bag",
+              "text": {
+                "en": "The emergency bag is within easy reach",
+                "ru": "Тревожную сумку легко взять"
+              },
+              "basis": [
+                {
+                  "guide": "go-bag",
+                  "step": 10,
+                  "code": "8ec1351d1ca343c6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "emergency-bag",
       "kind": "pack",
       "symbol": "backpack.fill",
@@ -328,6 +942,15 @@
                   "step": 3,
                   "code": "baa1c31eeb6182b3"
                 }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "First aid kit",
+                    "ru": "Аптечка"
+                  }
+                }
               ]
             },
             {
@@ -384,6 +1007,36 @@
                   "step": 5,
                   "code": "c0fea107513d2b5b"
                 }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Flashlight",
+                    "ru": "Фонарик"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Battery radio",
+                    "ru": "Радио на батарейках"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Spare batteries",
+                    "ru": "Запасные батарейки"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Whistle",
+                    "ru": "Свисток"
+                  }
+                }
               ]
             },
             {
@@ -397,6 +1050,22 @@
                   "guide": "go-bag",
                   "step": 5,
                   "code": "c0fea107513d2b5b"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Phone charger",
+                    "ru": "Зарядка для телефона"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Power bank",
+                    "ru": "Внешний аккумулятор"
+                  }
                 }
               ]
             },
@@ -431,6 +1100,15 @@
                   "step": 6,
                   "code": "23b9338e14c8c7ac"
                 }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Warm blanket",
+                    "ru": "Тёплое одеяло"
+                  }
+                }
               ]
             },
             {
@@ -444,6 +1122,36 @@
                   "guide": "go-bag",
                   "step": 7,
                   "code": "2eea094fa0c1b16c"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "hygiene",
+                  "text": {
+                    "en": "Soap",
+                    "ru": "Мыло"
+                  }
+                },
+                {
+                  "group": "hygiene",
+                  "text": {
+                    "en": "Hand sanitizer",
+                    "ru": "Антисептик для рук"
+                  }
+                },
+                {
+                  "group": "hygiene",
+                  "text": {
+                    "en": "Wet wipes",
+                    "ru": "Влажные салфетки"
+                  }
+                },
+                {
+                  "group": "hygiene",
+                  "text": {
+                    "en": "Rubbish bags",
+                    "ru": "Мусорные пакеты"
+                  }
                 }
               ]
             }
@@ -486,6 +1194,15 @@
                   "step": 8,
                   "code": "11ce962941f19989"
                 }
+              ],
+              "buy": [
+                {
+                  "group": "baby",
+                  "text": {
+                    "en": "Nappies",
+                    "ru": "Подгузники"
+                  }
+                }
               ]
             },
             {
@@ -499,6 +1216,15 @@
                   "guide": "go-bag",
                   "step": 8,
                   "code": "11ce962941f19989"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "pets",
+                  "text": {
+                    "en": "Pet food",
+                    "ru": "Корм для питомцев"
+                  }
                 }
               ]
             }
@@ -606,6 +1332,15 @@
                   "step": 2,
                   "code": "c400b779bdef5a5d"
                 }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Smoke alarm",
+                    "ru": "Датчик дыма"
+                  }
+                }
               ]
             },
             {
@@ -652,6 +1387,15 @@
                   "guide": "carbon-monoxide-prevention",
                   "step": 2,
                   "code": "c821c98ac62d7386"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Carbon monoxide alarm with battery backup",
+                    "ru": "Датчик угарного газа с резервной батареей"
+                  }
                 }
               ]
             },

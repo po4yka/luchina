@@ -1,5 +1,5 @@
 {
-  "content": "32eabb05303621f7",
+  "content": "c71a7478bbc24555",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -185,6 +185,121 @@
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
       "date": "2026-12-31",
+      "content": "672c2756f00cd2a9",
+      "findings": [
+        {
+          "text": "power-cut note, critical: the call for a medical device has no condition of a safe place.",
+          "resolution": "Added in both languages."
+        },
+        {
+          "text": "power-cut calls, ru, major: 'without network' can mean no telephone coverage.",
+          "resolution": "The text names the power cut."
+        },
+        {
+          "text": "power-cut cold-medicines, route and warm-place, minor: the Russian texts do not say that people agreed.",
+          "resolution": "The Russian texts now say it."
+        },
+        {
+          "text": "storm mobile-home, minor: the text puts the person in two places.",
+          "resolution": "The text now tells about everyone who was in a mobile home."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "672c2756f00cd2a9",
+      "findings": [
+        {
+          "text": "power-cut note, major: the escape for fire, smoke, gas and carbon monoxide is missing.",
+          "resolution": "Added as the first part of the note."
+        },
+        {
+          "text": "power-cut dependence, major: the ban on heating with a gas stove or oven is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-cut calls, ru, major: 'without network' can mean no telephone coverage.",
+          "resolution": "The text names the power cut."
+        },
+        {
+          "text": "storm coast, major: only an order starts the evacuation, and not a threat of flooding.",
+          "resolution": "Both conditions are in the text."
+        },
+        {
+          "text": "storm devices, major: the immediate call is missing, and so are the supplier and accessible transport.",
+          "resolution": "All three were added."
+        },
+        {
+          "text": "storm second group, minor: the title reads as actions during the storm.",
+          "resolution": "The title now says 'In advance'."
+        },
+        {
+          "text": "storm note, minor: no action if water blocks the way out.",
+          "resolution": "Added from step 6 of the guide."
+        },
+        {
+          "text": "storm mobile-home, minor: the text contradicts itself and has no time limit.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "storm, minor: no item for refrigerated medicines.",
+          "resolution": "The item 'cold-medicines' was added."
+        },
+        {
+          "text": "power-cut contacts, minor: the care team is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-cut alarms, ru, minor: wrong wording for the batteries.",
+          "resolution": "Corrected in both languages."
+        },
+        {
+          "text": "power-cut co-levels, minor: rooms with burning fuel and sleeping places are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-cut cold-medicines and practice, ru, minor: unclear wording.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "power-cut fridge, minor: the shopping list has one thermometer and not two.",
+          "resolution": "The list has one for each compartment."
+        },
+        {
+          "text": "power-bank, minor: the test of the charge for the phone is missing.",
+          "resolution": "Added in both lists."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "06bd01c7679a2057",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "06bd01c7679a2057",
+      "findings": [
+        {
+          "text": "power-cut note, critical: suspected carbon monoxide without an alarm is missing.",
+          "resolution": "Added in both languages."
+        },
+        {
+          "text": "storm mobile-home, major: the text applies only to residents and not to visitors.",
+          "resolution": "The text now applies to everyone who was in a mobile home."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
       "content": "624f7901b76e9e60",
       "findings": [
         {
@@ -257,6 +372,20 @@
       "model": "claude-opus-5-6",
       "date": "2026-12-31",
       "content": "32eabb05303621f7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "c71a7478bbc24555",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "c71a7478bbc24555",
       "findings": []
     }
   ]
