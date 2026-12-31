@@ -2,16 +2,19 @@ import SwiftUI
 
 struct PowerPlannerLink: View {
     @Environment(\.appLocale) private var app
+    var communication = false
     var body: some View {
         NavigationLink {
-            PowerPlanner()
+            PowerPlanner(communication: communication)
         } label: {
-            Label(app.text("Household power budget", table: "Outage"), systemImage: "bolt.house")
-        }.accessibilityIdentifier("outage.planner")
+            Label(communication ? app.text("Communication runtime", table: "Communication") : app.text("Household power budget", table: "Outage"),
+                  systemImage: communication ? "battery.100" : "bolt.house")
+        }.accessibilityIdentifier(communication ? "comms.power" : "outage.planner")
     }
 }
 
 private struct PowerPlanner: View {
+    let communication: Bool
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
     @Environment(Session.self) private var session: Session?
@@ -19,11 +22,12 @@ private struct PowerPlanner: View {
     var body: some View {
         Group {
             if let session, let household = session.household, !session.hidden, phase == .active {
-                PowerSheet(plan: household.outagePlan ?? StoredPowerPlan(), session: session)
+                let saved = communication ? household.communication.power : household.outagePlan
+                PowerSheet(plan: saved ?? StoredPowerPlan(), session: session, communication: communication)
                     .id(household.thisDevice)
                     .privacySensitive()
             } else if session?.household == nil {
-                PowerSheet(plan: StoredPowerPlan(), session: nil)
+                PowerSheet(plan: StoredPowerPlan(), session: nil, communication: communication)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -36,6 +40,7 @@ private struct PowerSheet: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State var plan: StoredPowerPlan
     let session: Session?
+    let communication: Bool
     @State private var failed = false
     @State private var essentialsOnly = false
     @Environment(\.dismiss) private var dismiss
@@ -55,10 +60,13 @@ private struct PowerSheet: View {
                     Text(label("Temporary calculation. Unlock the plan to save equipment and contacts."))
                         .accessibilityIdentifier("outage.temporary")
                 }
+                if communication {
+                    Text(app.text("Add the radio, router and chargers separately. Use the average hours per day for each device.", table: "Communication"))
+                }
                 Toggle(label("Essential loads only"), isOn: $essentialsOnly)
                 estimate
             } header: {
-                Text(label("Household power budget"))
+                Text(communication ? app.text("Communication runtime", table: "Communication") : label("Household power budget"))
                     .font(.title2.bold())
                     .foregroundStyle(.primary)
                     .textCase(nil)
@@ -92,23 +100,30 @@ private struct PowerSheet: View {
             }
             Button(label("Add appliance"), systemImage: "plus") { plan.appliances.append(.init()) }
                 .disabled(plan.appliances.count >= 32)
-            Section(label("Generator fuel")) {
-                field("Fuel (L)", $plan.fuel)
-                field("Consumption at this load (L/h)", $plan.consumption)
-                LabeledContent(label("Fuel runtime (h)"), value: plan.fuelTime(in: locale).map(value) ?? app.text("No data"))
+            if !communication {
+                Section(label("Generator fuel")) {
+                    field("Fuel (L)", $plan.fuel)
+                    field("Consumption at this load (L/h)", $plan.consumption)
+                    LabeledContent(label("Fuel runtime (h)"), value: plan.fuelTime(in: locale).map(value) ?? app.text("No data"))
+                }
             }
             if let session {
-                Section(label("Local contacts")) {
-                    TextField(label("Network operator"), text: $plan.network)
-                    TextField(label("Equipment supplier"), text: $plan.supplier)
-                    Button(app.text("Save")) {
-                        var candidate = plan
-                        candidate.format = locale.identifier
-                        if candidate.valid, !session.hidden, session.update({ $0.outagePlan = candidate }) {
-                            dismiss()
-                        } else { failed = true }
-                    }.accessibilityIdentifier("outage.save")
+                if !communication {
+                    Section(label("Local contacts")) {
+                        TextField(label("Network operator"), text: $plan.network)
+                        TextField(label("Equipment supplier"), text: $plan.supplier)
+                    }
                 }
+                Button(app.text("Save")) {
+                    var candidate = plan
+                    candidate.format = locale.identifier
+                    guard candidate.valid, !session.hidden else { failed = true; return }
+                    let saved = session.update {
+                        if communication { $0.communication.power = candidate }
+                        else { $0.outagePlan = candidate }
+                    }
+                    if saved { dismiss() } else { failed = true }
+                }.accessibilityIdentifier("outage.save")
             }
         }
         .scrollDismissesKeyboard(.interactively)

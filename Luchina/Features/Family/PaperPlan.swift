@@ -24,15 +24,25 @@ struct PaperSelection: Equatable {
     var windows: Set<UUID>
     var rules = true
     var duties = false
+    var radioSlots = Set<UUID>()
+    var messageRules: String?
     var language: AppLanguage
 
-    init(_ plan: Household, app: AppLocale) {
+    init(_ plan: Household, app: AppLocale, communication: Bool = false) {
         regions = [app.region]
         members = Set(plan.members.map(\.id))
         contacts = Set(plan.contacts.map(\.id))
         points = Set(plan.points.map(\.id))
         windows = Set(plan.windows.map(\.id))
         language = app.language
+        if communication {
+            members.removeAll()
+            contacts.removeAll()
+            points.removeAll()
+            windows.removeAll()
+            rules = false
+            messageRules = ""
+        }
     }
 }
 
@@ -63,9 +73,14 @@ struct PaperPlan {
         let lines: [String]
     }
 
+    var documentTitle: String {
+        selection.messageRules == nil ? app.text("Family plan") : app.text("Contact card", table: "Communication")
+    }
+
     var heading: String {
         let day = date.formatted(.dateTime.day().month().year().locale(app.locale))
-        return app.text("Family plan") + " · " + day + " · " + app.text("Plan version \(plan.revision.number)", table: "Family")
+        if selection.messageRules != nil { return documentTitle + " · " + day }
+        return documentTitle + " · " + day + " · " + app.text("Plan version \(plan.revision.number)", table: "Family")
     }
 
     var blocks: [Block] {
@@ -96,6 +111,12 @@ struct PaperPlan {
                 return line
             })
         add(app.text("Contact times", table: "Family"), plan.windows.filter { selection.windows.contains($0.id) }.flatMap(lines))
+        if let rules = selection.messageRules {
+            add(app.text("Radio schedule", table: "Communication"), plan.communication.sessions
+                .filter { selection.radioSlots.contains($0.id) }.map { $0.details(app) })
+            let instructions = [app.text("Repeat the message back. Record the time and any reply.", table: "Communication"), rules.trimmed]
+            add(app.text("Message rules", table: "Communication"), instructions.filter { !$0.isEmpty })
+        }
         if selection.rules {
             add(app.text("If there is no news"), plan.rules.sorted { $0.hours < $1.hours }.map {
                 app.text("Wait \($0.hours) h after the contact time.", table: "Family") + " " + $0.action
@@ -193,7 +214,7 @@ struct PaperPlan {
         storage.addLayoutManager(layout)
         let inset: CGFloat = format == .a4 ? 0 : 10
         let settings = UIGraphicsPDFRendererFormat()
-        settings.documentInfo = [kCGPDFContextTitle as String: app.text("Family plan")]
+        settings.documentInfo = [kCGPDFContextTitle as String: documentTitle]
         // The layout manager does not keep its text storage.
         return withExtendedLifetime(storage) { UIGraphicsPDFRenderer(bounds: Self.page, format: settings).pdfData { context in
             var drawn = 0

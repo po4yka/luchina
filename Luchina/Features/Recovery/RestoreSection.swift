@@ -33,6 +33,10 @@ struct RestoreSection: View {
                 Label(app.text("The record of belongings on this iPhone and its photos are deleted too.", table: "Belongings"), systemImage: "exclamationmark.triangle")
                     .accessibilityIdentifier("restore.belongings")
             }
+            if session.household?.privateBook != nil {
+                Text(app.text("Communication tools", table: "Communication")).bold()
+                Text(app.text("Only on this iPhone. These tools are excluded from backups and family copies. Restoring a plan clears their data.", table: "Communication"))
+            }
             Button(app.text("Replace plan"), role: .destructive) { confirming = true }.accessibilityIdentifier("restore.replace")
                 .confirmationDialog(app.text("Replace plan"), isPresented: $confirming, titleVisibility: .visible) {
                     Button(app.text("Replace plan"), role: .destructive) {

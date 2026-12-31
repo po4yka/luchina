@@ -77,6 +77,91 @@ final class FamilyFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No acknowledgement"].disappears(timeout: 8))
     }
 
+    func testCommunicationDraftStaysPrivateAndSurvivesLock() {
+        openFamily()
+        tap(app.buttons["family.communication"])
+        tap(app.buttons["comms.compose"])
+        XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+        enter("Sample Alice", in: "comms.sender")
+        tap(app.buttons["comms.status"])
+        tap(app.buttons["I need help"])
+        enter("Sample water", in: "comms.needs")
+        save()
+        tap(app.buttons["comms.queue"])
+        let body = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Sample water'")).firstMatch
+        XCTAssertTrue(body.appears())
+        XCTAssertTrue(body.label.contains("Sample Alice") && body.label.contains("UTC"))
+        capture("Communication queue")
+        tap(app.buttons["comms.entry"].firstMatch)
+        XCTAssertTrue(app.buttons["editor.save"].appears())
+        app.sendToBackground()
+        app.activate()
+        app.openTab(1)
+        XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
+        XCTAssertFalse(app.buttons["family.communication"].exists || body.exists || app.buttons["editor.save"].exists)
+        tap(app.buttons["private.unlock"])
+        tap(app.buttons["family.communication"])
+        tap(app.buttons["comms.queue"])
+        XCTAssertTrue(body.appears())
+    }
+
+    func testCommunicationRecordsAndPreview() {
+        openFamily()
+        tap(app.buttons["family.communication"])
+        tap(app.buttons["comms.log"])
+        tap(app.buttons["comms.add"])
+        enter("Radio", in: "comms.method")
+        enter("Sample call", in: "comms.body")
+        save()
+        XCTAssertTrue(app.staticTexts["Sample call"].appears())
+        back()
+        tap(app.buttons["comms.alerts"])
+        tap(app.buttons["alert.add"])
+        enter("Station", in: "alert.source")
+        enter("Area A", in: "alert.area")
+        enter("Test notice", in: "alert.body")
+        save()
+        tap(app.buttons["alert.entry"].firstMatch)
+        let cancelled = app.switches["alert.cancelled"].firstMatch
+        XCTAssertTrue(app.reach(cancelled))
+        cancelled.flip()
+        enter("Next bulletin", in: "alert.cancelSource")
+        save()
+        XCTAssertTrue(app.staticTexts["Test notice"].appears())
+        capture("Communication alerts")
+        back()
+        tap(app.buttons["comms.radio"])
+        tap(app.buttons["radio.add"])
+        enter("Channel A", in: "radio.channel")
+        enter("Call B", in: "radio.backup")
+        save()
+        let slot = app.buttons["radio.slot"].firstMatch
+        XCTAssertTrue(slot.appears() && slot.label.contains("Call B"))
+        capture("Communication radio")
+        back()
+        tap(app.buttons["comms.card"])
+        tap(app.buttons["paper.preview"])
+        XCTAssertTrue(app.buttons["paper.print"].appears(timeout: 8))
+        capture("Communication card")
+        back()
+        back()
+        tap(app.buttons["comms.power"])
+        XCTAssertTrue(app.descendants(matching: .any)["outage.unknown"].firstMatch.appears())
+        capture("Communication power")
+    }
+
+    func testCommunicationToolsWithLargeText() {
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            openFamily(locale, arguments: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(app.buttons["family.communication"])
+            XCTAssertTrue(app.buttons["comms.compose"].appears(), locale)
+            capture("Communication tools " + locale)
+            XCTAssertTrue(app.reach(app.buttons["comms.power"], shortDrags: true), locale)
+            capture("Communication tools end " + locale)
+            app.terminate()
+        }
+    }
+
     func testContactTimeConfirmationAndPaper() {
         openFamily()
         tap(app.buttons["family.windows"])

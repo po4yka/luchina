@@ -42,6 +42,7 @@ struct PlanBackup {
     private static func seal(_ plan: Household, files: [UUID: Data], key: SymmetricKey, at date: Date) throws -> Data {
         guard plan.valid else { throw VaultError.corrupted }
         var plan = plan
+        plan.privateBook = nil
         plan.exchange = nil
         plan.recovery = nil
         let snapshot = try JSONEncoder().encode(PlanSnapshot(plan: plan, created: date))
@@ -89,6 +90,7 @@ struct PlanBackup {
         rest = rest.dropFirst(length)
         let snapshot = try JSONDecoder().decode(PlanSnapshot.self, from: clear)
         guard (3 ... PlanSnapshot.current).contains(snapshot.version) else { throw VaultError.corrupted }
+        guard snapshot.plan.privateBook == nil else { throw VaultError.corrupted }
         var plan = snapshot.plan
         // The device record from the conversion stands for no known iPhone.
         if snapshot.version < 5 { plan.devices[0].replaced = .now }
