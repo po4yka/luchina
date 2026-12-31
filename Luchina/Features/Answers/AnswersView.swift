@@ -67,6 +67,7 @@ struct AnswersView: View {
             }
             if let result = finder.result {
                 if result.isUrgent, result.urgent != nil || !GuideSearch.animalQuery(result.question) { urgent(result.urgent) }
+                if result.isUrgent && result.needsReview { Section { reviewNotice } }
                 danger(result.danger, isUrgent: result.isUrgent)
             }
             if finder.isSearching {
@@ -164,6 +165,13 @@ struct AnswersView: View {
         }
     }
 
+    private var reviewNotice: some View {
+        DetailLabel(title: model == nil ? app.text("Read the complete source", table: "Answers") : app.text("The app does not write its own text about this", table: "Answers"),
+                    detail: app.text("The question can be about health or safety. Read the complete source. The app never calculates a dose.", table: "Answers"),
+                    symbol: "hand.raised", color: .orange)
+            .accessibilityIdentifier("answers.review")
+    }
+
     // MARK: Passages
 
     @ViewBuilder private func passages(_ result: AnswerFinder.Result) -> some View {
@@ -185,12 +193,7 @@ struct AnswersView: View {
             }
         }
         Section {
-            if result.needsReview {
-                DetailLabel(title: model == nil ? app.text("Read the complete source", table: "Answers") : app.text("The app does not write its own text about this", table: "Answers"),
-                            detail: app.text("The question can be about health or safety. Read the complete source. The app never calculates a dose.", table: "Answers"),
-                            symbol: "hand.raised", color: .orange)
-                    .accessibilityIdentifier("answers.review")
-            }
+            if !result.isUrgent && result.needsReview { reviewNotice }
             if result.passages.contains(where: { !$0.isGuide }) {
                 Label(app.text("Luchina did not review the books. Do not use them as instructions in an emergency.", table: "Search"), systemImage: "exclamationmark.triangle.fill")
                     .font(.subheadline).accessibilityIdentifier("answers.books.note")
