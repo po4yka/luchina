@@ -45,17 +45,25 @@ struct RoomTests {
         #expect(room.openings.map(\.wall) == [nil])
     }
 
-    @Test func `a drawing makes walls and keeps the doors that still fit`() throws {
+    @Test func `a drawing makes walls and its doors move with them`() throws {
         var room = try #require(ScannedRoom(drawing: square.map { $0 + FloorPoint(x: 7, y: 7) }))
         #expect(room.source == .drawing && room.walls.count == 4 && abs(room.area - 12) < 0.001 && room.outline == square)
         room.surfaces.append(ScannedRoom.opening(.door, on: room.walls[0], distance: 1, width: 0.9))
         room.surfaces.append(ScannedRoom.opening(.window, on: room.walls[1], distance: 9, width: 1))
         #expect((room.openings[1].center - FloorPoint(x: 4, y: 2.5)).length < 0.001)
-        let door = room.openings[0].id
+        let (door, window) = (room.openings[0].id, room.openings[1].id)
         // The right wall moves, and a new corner on the left moves the start of the room.
         let shift = room.redraw([FloorPoint(x: -1, y: 0), FloorPoint(x: 3, y: 0), FloorPoint(x: 3, y: 3), FloorPoint(x: -1, y: 3)])
-        #expect(shift == FloorPoint(x: -1, y: 0) && room.openings.map(\.id) == [door])
+        #expect(shift == FloorPoint(x: -1, y: 0) && room.openings.map(\.id) == [door, window])
         #expect(room.openings[0].center == FloorPoint(x: 2, y: 0) && room.openings[0].wall == room.walls[0].id && room.valid)
+        #expect(room.openings[1].center == FloorPoint(x: 4, y: 2.5) && room.openings[1].wall == room.walls[1].id)
+        // A new corner divides the wall below the door. The door goes to the nearest part.
+        let corners = [FloorPoint(x: 0, y: 0), FloorPoint(x: 2, y: 0), FloorPoint(x: 4, y: 0), FloorPoint(x: 4, y: 3), FloorPoint(x: 0, y: 3)]
+        _ = room.redraw(corners)
+        #expect(room.openings.map(\.id) == [door, window] && room.valid && abs(room.openings[0].center.y) < 0.001)
+        // The right wall is now shorter than the window.
+        _ = room.redraw([corners[0], corners[1], corners[2], FloorPoint(x: 4, y: 0.5), corners[4]])
+        #expect(room.openings.map(\.id) == [door])
         var scanned = try #require(ScannedRoom.samples.first)
         #expect(scanned.redraw(square) == nil)
     }
@@ -114,6 +122,27 @@ struct RoomTests {
         let refused = RoomScan()
         await refused.open(supported: true) { false }
         #expect(refused.stage == .denied && refused.rooms.isEmpty)
+    }
+
+    @Test func `the urgent guides stop the camera and keep the finished rooms`() async {
+        let scan = RoomScan()
+        await scan.open(supported: true) { true }
+        scan.interrupt()
+        #expect(scan.stage == .failed(.other) && scan.rooms.isEmpty)
+        scan.again()
+        scan.receive(RoomParts.sampleWalk[0])
+        scan.interrupt()
+        #expect(scan.stage == .failed(.other) && scan.rooms.count == 1)
+        scan.receive(RoomParts.sampleWalk[1])
+        scan.again()
+        #expect(scan.stage == .scanning && scan.rooms.count == 1)
+    }
+
+    @Test func `an L-shaped room has its middle inside`() throws {
+        let corners = [(0.0, 0.0), (1, 0), (1, 4), (5, 4), (5, 5), (0, 5)].map { FloorPoint(x: $0.0, y: $0.1) }
+        let room = try #require(ScannedRoom(drawing: corners))
+        #expect(!room.contains(room.size * 0.5) && room.contains(room.middle))
+        #expect(room.spot(near: FloorPoint(x: 4, y: 1)) == nil && room.spot(near: FloorPoint(x: -0.2, y: 2)) == FloorPoint(x: 0, y: 2))
     }
 
     @Test func `the next room stays in the space of the walk until a failure`() async {

@@ -161,7 +161,7 @@ struct BelongingsView: View {
             .sheet(item: $edit) { RecordEditor(edit: $0) }
             .modifier(SaveFailure(failed: $failed))
             .fullScreenCover(isPresented: $scanning) {
-                RoomScanner { rooms in session.update { $0.recordRooms(rooms) { $0.title(app) } } }
+                RoomScanner(limit: min(ScannedRoom.countLimit - (plan.rooms?.count ?? 0), BelongingsRecord.roomLimit - record.rooms.count)) { rooms in session.update { $0.recordRooms(rooms) { $0.title(app) } } }
             }
         }
     }
@@ -248,7 +248,7 @@ private struct RecordEditor: View {
 
     var body: some View {
         switch edit {
-        case let .room(room): RoomEditor(room)
+        case let .room(room): RecordedRoomEditor(room)
         case let .thing(thing): ThingEditor(thing)
         }
     }

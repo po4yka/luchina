@@ -240,6 +240,8 @@ extension Household {
             recorded.plan = room.id
             changeBelongings { $0.save(recorded) }
         }
+        // Each room also gets its place on the home plan.
+        updateHome { _ in }
     }
 
     mutating func changeBelongings(_ edit: (inout BelongingsRecord) throws -> Void) rethrows {

@@ -128,6 +128,14 @@ final class RoomScan {
         stage = .failed(problem)
     }
 
+    /// The urgent guides cover the scanner, so the camera stops. The finished rooms stay.
+    func interrupt() {
+        guard [.scanning, .processing, .found].contains(stage) else { return }
+        if let current { walks[walks.count - 1].append(current) }
+        current = nil
+        stage = .failed(.other)
+    }
+
     /// Keeps the room and continues in the same space.
     func nextRoom() {
         guard stage == .found, let current else { return }
@@ -156,6 +164,8 @@ struct RoomScanner: View {
     @Environment(\.scenePhase) private var phase
     @Environment(Session.self) private var session
     var draw: (() -> Void)?
+    /// The number of rooms that the plan can still keep.
+    var limit = ScannedRoom.countLimit
     let finish: ([ScannedRoom]) -> Bool
     @State private var scan = RoomScan()
     @State private var notSaved = false
@@ -170,7 +180,7 @@ struct RoomScanner: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { CancelButton(changed: !scan.rooms.isEmpty) }
-                    ToolbarItem(placement: .topBarTrailing) { UrgentButton() }
+                    ToolbarItem(placement: .topBarTrailing) { UrgentButton { scan.interrupt() } }
                 }
         }
         .interactiveDismissDisabled()
@@ -203,15 +213,21 @@ struct RoomScanner: View {
             }
         case let .failed(problem):
             message(app.text("The scan did not finish", table: "Rooms"), "exclamationmark.triangle.fill", text(problem)) {
-                Button(app.text("Scan again", table: "Rooms")) { scan.again() }.buttonStyle(.borderedProminent)
-                if !scan.rooms.isEmpty { saveButton }
-                drawButton
+                if scan.rooms.count < limit { Button(app.text("Scan again", table: "Rooms")) { scan.again() }.buttonStyle(.borderedProminent) }
+                // The drawing closes the scanner, so it must not take the place of finished rooms.
+                if scan.rooms.isEmpty { drawButton } else { saveButton }
             }
         case .scanning, .processing, .found:
             RoomCamera(scan: scan, stage: scan.stage).id(scan.session)
                 .ignoresSafeArea(edges: .horizontal)
                 .accessibilityLabel(app.text("Camera with the room outline", table: "Rooms"))
-                .safeAreaInset(edge: .bottom) { controls }
+                .safeAreaInset(edge: .bottom) {
+                    // With the largest text, the buttons can need more than one screen.
+                    ViewThatFits(in: .vertical) {
+                        controls
+                        ScrollView { controls }
+                    }.background(.regularMaterial)
+                }
         }
     }
 
@@ -243,11 +259,10 @@ struct RoomScanner: View {
         .controlSize(.large)
         .frame(maxWidth: .infinity)
         .padding()
-        .background(.regularMaterial)
     }
 
     @ViewBuilder private var moreButtons: some View {
-        Button(app.text("Scan the next room", table: "Rooms")) { scan.nextRoom() }
+        if scan.rooms.count < limit { Button(app.text("Scan the next room", table: "Rooms")) { scan.nextRoom() } }
         Button(app.text("Scan again", table: "Rooms")) { scan.again() }
     }
 
@@ -274,7 +289,7 @@ struct RoomScanner: View {
             Text(text)
         } actions: {
             actions()
-        }.accessibilityIdentifier("scan.message")
+        }
     }
 
     private func text(_ problem: RoomScan.Problem) -> String {

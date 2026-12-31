@@ -121,7 +121,7 @@ struct PaperView: View {
 struct PaperPreview: View {
     @Environment(\.appLocale) private var app
     @State var data: Data
-    /// The share sheet shows it.
+    /// The name in the share sheet.
     let title: String
     var warning: String?
     @State private var failed = false

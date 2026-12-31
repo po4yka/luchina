@@ -98,6 +98,9 @@ struct FamilyView: View {
                 NavigationLink { ContactsView() } label: {
                     Label(app.text("Trusted contacts", table: "Family"), systemImage: "person.crop.circle")
                 }.accessibilityIdentifier("family.contacts")
+                NavigationLink { HomePlanView() } label: {
+                    Label(app.text("Home plan", table: "Home"), systemImage: "square.split.bottomrightquarter")
+                }.accessibilityIdentifier("family.home")
                 NavigationLink { DocumentsView() } label: {
                     Label(app.text("Documents", table: "Documents"), systemImage: "doc.on.doc")
                 }.accessibilityIdentifier("family.documents")

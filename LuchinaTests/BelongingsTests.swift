@@ -281,6 +281,7 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         let plan = try #require(session.household)
         let record = try #require(plan.belongings)
         #expect(record.rooms.map(\.plan) == rooms.map(\.id) && record.valid)
+        #expect(rooms.allSatisfy { plan.home?.place(of: $0.id) != nil })
         var selection = ReportSelection(record, app: english)
         let full = try await BelongingsReport(record: record, plans: plan.rooms ?? [], selection: selection, app: english).pdf { _ in Data() }
         #expect(PDFDocument(data: full)?.string?.contains("Plan of the room from above") == true)

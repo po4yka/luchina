@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct RoomEditor: View {
+struct RecordedRoomEditor: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @State private var room: RecordedRoom
