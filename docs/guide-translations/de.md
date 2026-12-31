@@ -765,3 +765,12 @@ These defects were found in the comparison with the English text. All are correc
 On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
 
 Neither check found an urgent translation error. The value check caught an incomplete vegetable rule in thawed-food. The text and speech now give both limits and the conditions for refreezing.
+
+## Digital safety and communication
+
+On 2026-12-31, OpenAI GPT-6 and Anthropic Claude Opus 5.6 compared the translation
+of `forced-unlock` and the new search phrase for `battery-warning` with the English
+source. This was a model check, not a professional review.
+
+Step 9 now specifies sensitive accounts. The previous wording referred to important accounts.
+The battery phrase retains both swelling and strong heating. It needed no change.

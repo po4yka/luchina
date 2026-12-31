@@ -509,13 +509,27 @@ struct GuideSearch: Sendable {
         return match
     }
 
+    // A public library and a collection of offline files can have the same name.
+    // Keep complete local aliases. In a longer question, look for a digital context.
+    private func mentionsOfflineLibrary(_ text: String) -> Bool {
+        let words = Self.key(text).split(separator: " ")
+        if words.count == 1, let word = words.first,
+           let terms = SearchTerms.bundled["offline-library"]?[language]?.terms,
+           Self.key(terms).split(separator: " ").contains(word) { return false }
+        // Only English and Russian have a phrase index for answers.
+        guard words.contains(where: { $0.hasPrefix("librar") || $0.hasPrefix("библиотек") }) else { return true }
+        let hints = ["offline", "kiwix", "zim", "download", "digital", "internet", "wikipedia",
+                     "офлайн", "кивикс", "скача", "цифров", "интернет", "википед", "архив"]
+        return words.contains { word in hints.contains { word.hasPrefix($0) } }
+    }
+
     /// Ranked candidates before the list removes conflicting instructions.
     func matches(_ text: String) -> [String] {
         if let id = GuidePhrases.fireGuide(for: text) {
             if guides[id] != nil { return [id] }
             return hidden.contains(id) ? [SearchTerms.call] : []
         }
-        let ids = index.search(query: text)
+        let ids = index.search(query: text).filter { $0 != "offline-library" || mentionsOfflineLibrary(text) }
         if ids.first == Self.hiddenFire { return [SearchTerms.call] }
         return ids.map { $0 == Self.hiddenFire ? SearchTerms.call : $0 }
     }
@@ -604,6 +618,7 @@ struct GuideSearch: Sendable {
         guard !hasRule(text) else { return near(text).map { Near(guide: $0.guide, isDanger: $0.isDanger, score: $0.score, isAnswer: true) } }
         func guide(_ id: String) -> Guide? { guides[hidden.contains(id) ? SearchTerms.call : id] }
         let found = index.find(text: text, meaning: meaning)
+        if found.first?.id == "offline-library", !mentionsOfflineLibrary(text) { return [] }
         // If the nearest guide is not available, a similar guide can be wrong.
         guard let first = found.first, guide(first.id) != nil else { return [] }
         return found.compactMap { match in guide(match.id).map { Near(guide: $0, isDanger: match.danger, score: match.score, isAnswer: match.isAnswer) } }

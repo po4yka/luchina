@@ -113,3 +113,12 @@ button in `nearby-messengers`, come from the model. They were not compared with 
 On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
 
 The text now distinguishes poor feeding in an infant from food quality. It specifies driving. Search phrases now refer to home preserves and poisonous mushrooms.
+
+## Digital safety and communication
+
+On 2026-12-31, OpenAI GPT-6 and Anthropic Claude Opus 5.6 compared the translation
+of `forced-unlock` and the new search phrase for `battery-warning` with the English
+source. This was a model check, not a professional review.
+
+Step 2 now separates the safe device from the warning about microphones. Step 4 distinguishes a remote phone lock from a SIM suspension. A search phrase now refers to a partner without specifying gender.
+The battery phrase retains both swelling and strong heating. It needed no change.

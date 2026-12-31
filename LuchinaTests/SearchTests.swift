@@ -108,6 +108,19 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(GuideSearch(app(.russian), library: withdrawn).find("хочу покончить с собой").first?.id == SearchTerms.call)
     }
 
+    @Test func anOfflineLibraryNeedsMoreThanTheNameOfAPlace() {
+        for (language, place, collection) in [(AppLanguage.english, "library", "offline library"),
+                                               (.french, "bibliothèque", "bibliothèque hors ligne"),
+                                               (.russian, "библиотека", "офлайн библиотека")] {
+            let search = GuideSearch(app(language), library: complete)
+            #expect(!search.find(place).contains { $0.id == "offline-library" })
+            #expect(search.find(collection).first?.id == "offline-library")
+        }
+        let search = GuideSearch(app(.english), library: complete)
+        #expect(search.best("Where is the closest library?")?.first?.guide.id != "offline-library")
+        #expect(search.best("How do I open a ZIM archive without internet?")?.first?.guide.id == "offline-library")
+    }
+
     @Test func radioNamesDoNotReplaceWindWarnings() {
         let search = GuideSearch(app(.english), library: complete)
         for query in ["wind", "high wind", "high winds"] {

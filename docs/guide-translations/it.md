@@ -117,3 +117,12 @@ The Italian text follows the English text in these places.
 On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
 
 The instructions now exclude driving in all cases, refer to wild berries explicitly and tell the reader to ask responders what to do about samples.
+
+## Digital safety and communication
+
+On 2026-12-31, OpenAI GPT-6 and Anthropic Claude Opus 5.6 compared the translation
+of `forced-unlock` and the new search phrase for `battery-warning` with the English
+source. This was a model check, not a professional review.
+
+Step 7 now covers the possibility that another person added biometric data. Step 8 makes clear that the reader must use a safer device to secure email.
+The battery phrase retains both swelling and strong heating. It needed no change.

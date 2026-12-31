@@ -404,3 +404,12 @@ The column “Result” compares the first wording and the proposed wording with
 On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
 
 The text now repeats the prohibition for both food and drink. The driving warning uses the same idiom in both guides.
+
+## Digital safety and communication
+
+On 2026-12-31, OpenAI GPT-6 and Anthropic Claude Opus 5.6 compared the translation
+of `forced-unlock` and the new search phrase for `battery-warning` with the English
+source. This was a model check, not a professional review.
+
+Step 6 now makes safety a condition for ending location sharing. Step 7 now gives the maximum time for use of the old passcode. The same time limit was corrected in the two other affected guides.
+The battery phrase retains both swelling and strong heating. It needed no change.
