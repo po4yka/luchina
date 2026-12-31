@@ -48,9 +48,11 @@ import Testing
         #expect(georgia.resources.contacts.first?.number == "112")
         #expect(georgia.resources.probeHosts.first == "www.tsu.ge")
         #expect(Guide.catalog(georgia).first?.sources.first?.url.host == "112.gov.ge")
-        #expect(Guide.catalog(georgia).first?.steps.first?.text.contains(georgia.guides.language == .english ? "Georgia" : "Грузии") == true)
+        #expect(Guide.catalog(georgia).first?.steps.first?.text == georgia.resources.instructions?[language.rawValue]?.first)
+        #expect(georgia.resources.instructions?[language.rawValue]?.contains { $0.contains("112") } == true)
         let russia = AppLocale(language: language, region: "RU")
-        #expect(Guide.catalog(russia).first?.steps.first?.text.contains(russia.guides.language == .english ? "Russia" : "России") == true)
+        #expect(Guide.catalog(russia).first?.steps.first?.text == russia.resources.instructions?[language.rawValue]?.first)
+        #expect(russia.resources.instructions?[language.rawValue]?.contains { $0.contains("112") } == true)
         #expect(russia.resources.contacts.first?.number == "112")
         #expect(russia.resources.probeHosts.first == "www.msu.ru")
     }

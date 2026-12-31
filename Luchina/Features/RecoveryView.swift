@@ -107,7 +107,7 @@ struct RecoveryView: View {
         Task {
             defer { creating = false }
             do {
-                let result = try await PlanBackup.make(plan, files: session.documentFiles())
+                let result = try await PlanBackup.make(plan, files: await session.files(of: plan))
                 guard session.household != nil else { return }
                 backup = result
             } catch { failed = true }

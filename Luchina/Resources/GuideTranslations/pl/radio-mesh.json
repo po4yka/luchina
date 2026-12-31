@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Radiowa sieć mesh LoRa",
+    "/scope": "Małe radia, które przekazują krótkie teksty bez internetu i sieci komórkowej.",
+    "/terms": "Meshtastic LoRa węzeł node poza siecią radio tekstowe przekaźnik kanał klucz daleki zasięg",
+    "/steps/0/text": "W tym rozwiązaniu każda osoba potrzebuje małego radia LoRa, które działa z Meshtastic i ma Bluetooth. Telefon łączy się z nim przez Bluetooth. Radia przekazują sobie nawzajem krótkie teksty bez sieci komórkowej. Nie przesyłają rozmów, zdjęć ani stron internetowych. Jedno radio samo z nikim Cię nie połączy.",
+    "/steps/1/text": "Zanim kupisz lub włączysz radio, sprawdź dozwoloną częstotliwość, moc i czas nadawania. Urządzenie na inny region może używać pasma, które tam, gdzie mieszkasz, jest nielegalne. Niczego nie wysyłaj, dopóki nie ustawisz w aplikacji swojego regionu. Kolejność podaje następny krok. Nie używaj trybu krótkofalarskiego w prywatnej sieci: wysyła wiadomości bez szyfrowania i wymaga pozwolenia.",
+    "/steps/1/regional/GE/text": "W Gruzji, zanim kupisz lub włączysz radio, sprawdź w krajowym planie częstotliwości dozwolone pasmo, moc i czas nadawania. Meshtastic ma kilka ustawień europejskich. Sprawdź te limity dla swojego modelu i dokładnych ustawień, których zamierzasz używać. Jeśli nie masz pewności, zapytaj Komisję Łączności, zanim zaczniesz nadawać. Żeby ustawić region, wykonaj następny krok. Nie używaj trybu krótkofalarskiego w prywatnej sieci. Wymaga pozwolenia i wysyła wiadomości bez szyfrowania.",
+    "/steps/2/text": "Podłącz antenę, zanim włączysz radio. Bez niej radio może się uszkodzić. Niektóre urządzenia sprzedano z powtarzającymi się kluczami. W nowym urządzeniu zainstaluj aktualne oprogramowanie z oficjalnej strony, wykonaj pełny reset (kasuje on ustawienia i klucze), wyłącz udostępnianie lokalizacji na każdym kanale i dopiero wtedy ustaw dozwolony region i utwórz nowe klucze.",
+    "/steps/3/text": "Utwórz własny kanał z nowym kluczem i przekaż go osobiście. Kanał domyślny może czytać każdy. Na każdym urządzeniu ustaw ten sam profil radiowy (preset) i ten sam numer częstotliwości (frequency slot). Jeśli jest on wybierany automatycznie, użyj też tej samej nazwy kanału głównego. Wyłącz udostępnianie lokalizacji na każdym kanale, inaczej osoby w zasięgu mogą zobaczyć, gdzie jesteś. Nie wysyłaj swojego kanału do internetu przez MQTT. Po wybraniu profilu ponownie sprawdź region. Może się zmienić automatycznie.",
+    "/steps/4/text": "Zostaw zwykłą rolę urządzenia o nazwie CLIENT. Umieść jedno radio wyżej, na przykład przy oknie na górnym piętrze, i sprawdź łączność między własnymi adresami. Ściany, wzgórza i odległość znaczą więcej niż to, co podaje opakowanie. Nie pracuj na dachu ani w pobliżu linii energetycznych.",
+    "/steps/5/text": "Wysyłaj krótkie wiadomości. Przekazanie dalej mówi Ci tylko, że radio w pobliżu usłyszało wiadomość. Wskaźnik dostarczenia może wprowadzać w błąd i nigdy nie mówi, że osoba ją przeczytała. Poproś o odpowiedź na ważne wiadomości. Nazwa przy wiadomości na kanale nie dowodzi, kto ją wysłał. Ustalcie godziny kontaktu.",
+    "/steps/6/text": "Nawet przy prywatnym kluczu inni mogą zobaczyć, że Twoje radio nadaje i które radia wymieniają pakiety. Jeśli radio zginie lub ktoś je ukradnie, zmień klucz kanału na wszystkich pozostałych. Nie używaj sieci mesh, żeby ukryć się przed kimś, kto może szukać sygnału."
+  },
+  "phrases": [
+    "jak ustawić meshtastic dla rodziny",
+    "który region lora wybrać",
+    "ukradli mi węzeł meshtastic co zmienić",
+    "jak zrobić prywatny kanał meshtastic",
+    "czy lora mesh działa bez sieci komórkowej",
+    "gdzie postawić węzeł lora"
+  ]
+}
