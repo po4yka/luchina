@@ -60,7 +60,8 @@ private func entry(_ distance: String, ascent: String = "0", descent: String = "
 
 @Test func `a departure on the day before has its date`() throws {
     let deadline = date("2026-06-21T01:00:00Z")
-    let result = try #require(departure(walk: #require(entry("9").walk(metric)), deadline: deadline.timeIntervalSince1970, light: nil, now: 0))
+    let walk = try #require(entry("9").walk(metric))
+    let result = try #require(departure(walk: walk, deadline: deadline.timeIntervalSince1970, light: nil, now: 0))
     // 03:00 local time without 3 hours, 1 hour of breaks and 1 hour of reserve
     #expect(SkyView.clock(Date(timeIntervalSince1970: result.latest), deadline, berlinZone, Locale(identifier: "de-DE")).contains("22:00"))
     #expect(SkyView.clock(Date(timeIntervalSince1970: result.latest), deadline, berlinZone, Locale(identifier: "de-DE")).contains("20"))
