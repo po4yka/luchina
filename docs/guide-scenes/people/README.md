@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 208 movement storyboards in 85 guides. The original 145 models and the additional groups below describe the design history. All 214 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 211 movement storyboards in 85 guides. The original 145 models and the additional groups below describe the design history. All 217 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,8 +15,8 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 208 mo
 | --- | ---: | ---: | ---: | ---: |
 | Hands and objects | 6 | 42 | 42 | 42 |
 | Body position and movement | 24 | 85 | 89 | 89 |
-| People together | 33 | 81 | 83 | 83 |
-| Total | 63 | 208 | 214 | 214 |
+| People together | 36 | 84 | 86 | 86 |
+| Total | 66 | 211 | 217 | 217 |
 
 One storyboard has no model link. The step on consent in `after-sexual-assault/9` keeps the text first. For `fell-through-ice/2`, check the position of the caller on land and compare both paths in the water. In [Fire and smoke](../README.md#fire-and-smoke), the complete clothing fire sequence and three detail views refer to the same step.
 
@@ -70,15 +70,13 @@ Each model shows only part of a procedure. Do not infer force, depth, frequency 
 | Guide and step | Model | What to inspect |
 | --- | --- | --- |
 | cpr-adult | [Adult CPR](../../../Luchina/Features/Visualizations/CPRPoses.swift) | Twelve scenes with complete people. Check each contact from the front, from the side and from above, also between two steps. The patient gives no reply. |
-| recovery-position/5 | [Two adults](../../../Luchina/Features/Visualizations/RecoveryStudies.swift) | The near elbow bends. Check the direction of the palm. The helper stays on both knees. |
-| recovery-position/6 | Cheek and knee | Follow the far hand across the body. Check the contact at the cheek while the far knee rises. |
-| recovery-position/7 | Turn | Both people start in the last pose of step 6. Check the hand at the cheek, the bent leg and the clearance between the two bodies. |
+| recovery-position | [Recovery position](../../../Luchina/Features/Visualizations/RecoveryStories.swift) | Eight scenes with complete people for steps 1 and 4 to 10. Check the back of the far hand at the near cheek, the free mouth and nose, the grip on the far knee, and the turn as one movement. In step 9, check that the hands of the first helper stay on the head. |
 | cpr-child | [Child and infant CPR](../../../Luchina/Features/Visualizations/ChildCPRStories.swift) | Eighteen scenes with complete people. Steps 3, 5, 7 and 8 have one scene for a child and one for an infant. Check the size of each patient, the contacts of the mouth, the hands and the thumbs, and the movement between two steps. |
 | cpr-child/12 | [Front and back](../../../Luchina/Features/Visualizations/ChildStudies.swift) | Compare the two sides of the same training torso. The torso stays schematic, because the app shows no undressed child. The marks show adult-size pads only for the lower weight group in the guide. Check that the front mark stays on the child’s left and the rear mark stays on the midline. They do not show how to use a device. |
 | choking-infant/3 | [Infant](../../../Luchina/Features/Visualizations/InfantStudies.swift) | Follow the support from the head to the hand and from the forearm to the thigh. |
 | choking-infant/3 | Back contact | Check the location of the hand before and after contact. There is no impact or count. |
 | choking-infant/4 | Change of support | Check the head and trunk through the turn, then both thumbs. The model shows no thrust. This branch assumes the infant is still conscious and the earlier action did not help. |
-| recovery-position/4 | In the arms | This is a separate example. The infant has no response and breathes normally. Compare the direction of the adult's gaze with the movement of the chest. |
+| recovery-position/4 | In the arms | This is a separate example. The infant has no response and breathes normally. Check the hand under the head and that the head is a little lower than the body. |
 | severe-bleeding/1 | [Forearm](../../../Luchina/Features/Visualizations/LimbAidStudies.swift) | The hand covers the marker directly. The example shows no dressing or result. |
 | broken-bone/6 | Dressing | No bone is exposed and no fracture is suspected under this wound. The dressing reaches the marker before the palm meets the dressing. The arm stays on the support. |
 | broken-bone/7 | Watch and ring | Check the open strap and the clearance at the finger. The model assumes both items come off freely. |
@@ -198,6 +196,34 @@ The fourth round checked the scenes after these corrections. The model of OpenAI
 
 Known limits: the children always wear clothes, so the pads are under the shirt and only the cables are visible. The scene of step 12 keeps the training torso. The mouth of the models does not open, so the object in step 6 lies at the lips. A row of compressions in a scene is a part of a series and not a count. The movement does not show the real force. The approval of the owner for this card is open.
 
+#### Recovery position, 8 scenes
+
+Comparison on 2026-12-31 of the scenes with the text of the [card](../../../Luchina/Resources/Guides/recovery-position.json). The region is the UK. The [review record](../../../Luchina/Resources/Guides/Reviews/recovery-position.json) has the checks of the card with its sources. The scenes add no facts to the card. This is a check by two models. It is not a medical review.
+
+The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read the card, all captions and one picture for each caption. Neither saw the answer of the other. They did five rounds. The fifth round also covered the translations of all captions into the eight other languages. The corrections of these translations did not have a new check.
+
+| Step | Finding | Result from the card |
+| --- | --- | --- |
+| 1 | "Open the airway first" could delay the call. | Corrected. The first caption names the call and the speaker. The check of breathing starts with "While you call". |
+| 1 | The case "chest moving without airflow" was missing. Then it looked the same as the first opening of the airway. | Corrected. The head sinks a little and the hands open the airway again. |
+| 1 | The rule for the head of an infant was missing. | Corrected. The caption gives it. |
+| 1, 2 | The last caption sent the reader to the next steps without the case of abnormal breathing. | Corrected. Normal breathing and breathing that is not normal have separate captions. The second one says not to turn the person, to follow the operator and to start CPR if there is no response. |
+| 4 | The infant lay too flat. | Corrected. The head is about 5 cm lower than the hips. |
+| 4, 10 | The caption about CPR was shown over calm breathing. After it, "keep checking the breathing" looked like the next action after the start of CPR. | Corrected. The order is the order of the card. The caption about CPR is the last one, and the picture is still. |
+| 5 | The object from the pocket lay where the knee comes down. | Corrected. It lies farther from the person. |
+| 6, 7 | The fingers of the far hand went to the eye. The wrist touched the corner of the mouth in the last position. | Corrected. The knuckles touch the cheek in front of the ear. The wrist is below the jaw. |
+| 7 | The chin lift on the side was not clear. The hand hid the eyes. | Partly corrected. Two fingertips are at the chin and the other hand is on the forehead. The camera shows only one of the fingertips well, and the wrist stays sharply bent. |
+| 7, 10 | The head was above the mat, and the helper hid the bent top leg. | Corrected. The head rests lower and the camera moved. One model still saw a small gap. |
+| 7, 9 | The camera changes its side after the turn. | Not changed. The face and the open airway are visible only from the front. The movement of the camera is slow. |
+| 7, 9 | The helper hides the hand at the cheek during the turn. | Not changed. The pictures before and after the turn show the contact. |
+| 8 | "Do not let go" had no condition for a person who is alone. | Corrected. The caption says "while the airway stays open". |
+| 9 | "No helper?" was shown together with two helpers. | Corrected. The caption is removed. The text of the step has this case. |
+| 9 | The hands of the first helper went up when the other helper moved. | Corrected in the player. A test measures the contact. |
+| 10 | "Again and again" could mean separate checks. | Corrected. The caption says "keep checking". |
+| All | Some translations lost a part of the meaning. For example, the French word for the far leg could mean the opposite leg, and the Polish text did not name the emergency number. | Corrected, 26 corrections in the eight languages. |
+
+Known limits: there is no picture for steps 2 and 3, for the turn from the face onto the back in step 8, for a person who is alone in step 9, and for the change of side after 30 minutes and the unstable position of a child in step 10. The text covers them. The movement does not show the real force or time. The approval of the owner for this card is open.
+
 ### Working together
 
 Each of the 31 models below shows one part of the step. Together with the 15 earlier studies, these cover the original 46 entries in [pair.json](pair.json). Select **Working together** in the gallery. For eight models, a switch changes the situation and pauses the current pose. Drag the slider back to compare what came before. With Reduce Motion, select a still position before changing the switch. A turn or a hand movement shows a change of support. The models do not calculate forces, detect symptoms or show that a person has recovered.
@@ -208,7 +234,7 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | choking/3 | The front hand reaches the chest before the torso tilts. The second hand approaches the back and leaves. | Ineffective cough. One contact on a trainer. No impact. |
 | choking/4 | Follow the grip from the sides to the abdomen, then inward and up. The hands stay together. | Back blows did not help. Excludes pregnancy and obesity. |
 | choking/5 | The fist moves back from a higher point. Check the height against the chest. | Separate pregnancy or obesity example after unsuccessful back blows. |
-| recovery-position/9 | One pair of hands follows the head while the other supports the trunk. Check the alignment marks through the roll. | Serious injury, only if the airway cannot stay open. This is a training torso. |
+| recovery-position/9 | One helper holds the head and neck. The other one prepares the arms and the far leg and turns the body. Check the line of the head, neck and body through the turn. | Injury, only if the airway does not stay open. |
 | seizure/1 | The helper moves the hazard before the pad reaches the head. Check the fingers along the near seam and the collar opening. | Floor support, no transfer to a different location. |
 | seizure/3 | The helper stays on the knee pads. Check the clearance from the moving arms and mouth. | Limited movement for a clearance check only. |
 | seizure/10 | The helper stays in position during speech. The cup and food remain on the tray. | Full alertness is unknown. |

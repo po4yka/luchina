@@ -9,6 +9,7 @@ enum PublicSettings {
     static let storageLevel = "storageLevel"
     static let rehearsalSteps = "rehearsalSteps"
     static let rehearsalDate = "rehearsalDate"
+    static let satelliteSteps = "satelliteSteps"
     static let backupDate = "backupDate"
 
     /// `UserDefaults` is safe to use from each thread.

@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "id": "radio-news",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "radio",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcradstay": {
+      "title": "What to Do to Shelter in Place for a Chemical Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+      "region": "US",
+      "published": "2026-06-17",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Get news from a battery radio",
+    "ru": "Новости по радио на батарейках"
+  },
+  "scope": {
+    "en": "Receive official information when phones, internet and power are down.",
+    "ru": "Как получать официальные сообщения без телефона, интернета и электричества."
+  },
+  "terms": {
+    "en": "FM receiver wind-up hand crank broadcast station emergency announcements information blackout",
+    "ru": "FM приёмник динамо станция вещание оповещение объявления радиоприёмник без электричества"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get a radio that runs on batteries or a hand crank. Choose one that receives the FM stations in your area. Keep spare batteries of the right size with it. A phone or internet radio app does not replace it.",
+        "ru": "Возьмите приёмник на батарейках или с ручным генератором. Он должен принимать FM-станции вашего района. Рядом держите запасные батарейки нужного размера. Приложение с интернет-радио приёмник не заменит."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Keep a wind-up or battery FM radio"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Keep a battery or wind-up radio and spare batteries"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Find the stations now. Look for a public or local station that gives emergency news. Write its name and frequency on paper and keep the note with the radio. Note other stations you can receive too.",
+        "ru": "Найдите станции заранее. Выберите общественную или местную станцию, которая передаёт экстренные сообщения. Запишите название и частоту на бумаге и храните записку вместе с приёмником. Запишите и другие доступные станции."
+      },
+      "support": [
+        {
+          "source": "ukpower",
+          "passage": "Write down on paper the radio frequencies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Test it now in the room where you would shelter. Pull out the antenna, turn the radio and try it near a window. If officials later tell you to take shelter, do that first and stay away from windows.",
+        "ru": "Проверьте приём заранее в комнате, где будете укрываться. Выдвиньте антенну, поверните приёмник, попробуйте у окна. Если во время опасности службы велят укрыться, сначала укройтесь и не подходите к окнам."
+      },
+      "support": [
+        {
+          "source": "ukpower",
+          "passage": "Search for stations that are still broadcasting"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Stay informed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "While there is direct danger, keep listening to official instructions. When it has passed, listen at set times to save batteries, unless officials ask you to keep the radio on. If your station is silent, search for others. A car radio also works, but do not go out to the car if it is dangerous. Do not run the engine in a garage.",
+        "ru": "Пока есть прямая угроза, не выключайте радио и слушайте указания служб. Когда она миновала, включайте его в определённое время, чтобы беречь батарейки, если службы не просят слушать постоянно. Если ваша станция молчит, поищите другие. Подойдёт и радио в машине, но не выходите к ней, если снаружи опасно. Не заводите двигатель в гараже."
+      },
+      "support": [
+        {
+          "source": "ukpower",
+          "passage": "Use a battery or wind-up radio; car radio"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Stay informed"
+        },
+        {
+          "source": "cohome",
+          "passage": "Never run a vehicle in a garage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If an official station tells you to take shelter or leave, act at once. Write down the time, the area and the exact instruction. Compare other news with a second official source. Do not pass on a rumor as an official order.",
+        "ru": "Если официальная станция велит укрыться или уходить, действуйте сразу. Запишите время, район и точное указание. Остальные новости сверяйте с другим официальным источником. Не передавайте слух как официальный приказ."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: document information"
+        },
+        {
+          "source": "utah",
+          "passage": "Emergency information sources"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If it is safe, tell neighbors what you heard, above all people who live alone or cannot hear the radio. Say where the news came from and when. Radio only brings you information. The sender does not know that you need help.",
+        "ru": "Если это безопасно, расскажите соседям, что услышали, прежде всего тем, кто живёт один или не слышит радио. Скажите, откуда новость и когда её передали. Радио только сообщает новости: на станции не узнают, что вам нужна помощь."
+      },
+      "support": [
+        {
+          "source": "ukphone",
+          "passage": "Check in on neighbours"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Pass on any important information"
+        }
+      ],
+      "links": [
+        "accessible-alerts",
+        "no-communication"
+      ]
+    }
+  ]
+}

@@ -105,21 +105,4 @@ import Testing
             #expect(simd_distance(hold.1, close.1) < tolerance)
         }
     }
-
-    @Test func bothHeadSupportsFollowTheSameAxisAsTheBack() throws {
-        for frame in 0 ... 100 {
-            let parts = VisualScene.alignedRoll.drawing(at: Float(frame) / 100).parts
-            let torso = try #require(parts.first { $0.tint == .teal && $0.size.x == AdultFigure.jacket })
-            let skull = try #require(parts.first { $0.size == [0.289, 0.362, 0.345] })
-            let palms = parts.filter { $0.shape == .turned(.palm) }
-            try #require(palms.count == 4)
-            #expect(skull.rotation.vector == torso.rotation.vector)
-            #expect(simd_distance(skull.center, torso.center + torso.rotation.act(up) * 0.583) < tolerance)
-            #expect(simd_distance((palms[0].center + palms[1].center) / 2, skull.center) < tolerance)
-            #expect(abs(simd_distance(palms[0].center, palms[1].center) - 0.386) < tolerance)
-            let height = simd_length(torso.rotation.inverse.act(up) * torso.size / 2)
-            #expect(abs(torso.center.y - height - 0.001) < tolerance)
-            if frame == 100 { #expect(skull.rotation.act(front).z < -0.999) }
-        }
-    }
 }

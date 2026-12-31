@@ -123,7 +123,24 @@ extension SceneDrawing {
         case .pad: padProp(bend: prop.bend)
         // A small part of a toy.
         case .bead: ball(.zero, V3(repeating: 0.015), .amber)
+        case .glasses: glassesProp()
+        // A thick object from a pocket.
+        case .wallet: box(.zero, [0.095, 0.024, 0.075], .wood, radius: 0.007)
         }
+    }
+
+    /// The bridge is at the origin. The lenses face positive Z and the temples go back to the ears.
+    private mutating func glassesProp() {
+        for side: Float in [-1, 1] {
+            func rim(_ step: Int) -> V3 {
+                let angle = Float(step) * .pi / 6
+                return [side * 0.0335 + 0.0245 * cos(angle), 0.0195 * sin(angle), -0.004 * abs(side * 0.0335 + 0.0245 * cos(angle)) / 0.058]
+            }
+            for step in 0 ..< 12 { rod(rim(step), rim(step + 1), radius: 0.0016, .ink) }
+            rod([side * 0.058, 0.006, -0.004], [side * 0.076, 0.006, -0.020], radius: 0.0016, .ink)
+            rod([side * 0.076, 0.006, -0.020], [side * 0.080, 0.002, -0.095], radius: 0.0016, .ink)
+        }
+        rod([-0.009, 0.004, 0], [0.009, 0.004, 0], radius: 0.0016, .ink)
     }
 
     /// The back of the phone is at the origin. The screen faces positive Y.
@@ -182,7 +199,7 @@ extension SceneDrawing {
 
 /// An object that lies in the scene or moves with a hand.
 struct SceneProp {
-    enum Kind { case phone, defibrillator, pad, bead }
+    enum Kind { case phone, defibrillator, pad, bead, glasses, wallet }
     enum Place {
         case scene(V3, simd_quatf)
         /// The offset and the turn from the wrist of a person, in the axes of the hand at rest.
@@ -327,6 +344,8 @@ struct SceneStory {
     private(set) var beats: [Beat]
     /// Show the mirror image of all poses. A helper then works on the other side of the patient.
     var mirror = false
+    /// The patient does not act, although the helpers move the whole body.
+    var helpersMovePatient = false
 
     init(_ caption: String.LocalizationValue, hold: Float, _ stage: SceneStage) {
         beats = [Beat(travel: 0, hold: hold, caption: caption, stage: stage)]
@@ -435,7 +454,9 @@ struct SceneStory {
                 pose.walk(body.from, body.to, carries ? arms.part : trunk.part)
                 pose.head = simd_slerp(face.from.head, face.to.head, carries ? arms.part : head.part)
                 pose.nod = simd_mix(face.from.nod, face.to.nod, carries ? arms.part : head.part)
-                let arc = V3(0, beats[arms.index].lift * sin(.pi * arms.part), 0)
+                // Hands that stay in place do not go up with the hands of another person.
+                let hands = ends(arms), rest = hands.from.left.wrist == hands.to.left.wrist && hands.from.right.wrist == hands.to.right.wrist
+                let arc = V3(0, rest ? 0 : beats[arms.index].lift * sin(.pi * arms.part), 0)
                 pose.left.wrist += arc
                 pose.right.wrist += arc
                 if !carries { pose.keepHandsInReach() }

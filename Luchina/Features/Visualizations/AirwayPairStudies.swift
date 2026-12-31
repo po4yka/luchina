@@ -108,49 +108,6 @@ extension SceneDrawing {
     mutating func chestGrip(_ t: Float) {
         airwayGrip(t, chest: true)
     }
-
-    /// This excerpt applies only when an airway cannot be kept open after serious injury.
-    /// The training torso and head rotate around the same long axis with two separate pairs of hands.
-    mutating func alignedRoll(_ t: Float) {
-        let angle = phase(t, 0.142, 0.948) * Float.pi / 2
-        let roll = simd_quatf(angle: -angle, axis: acrossAirway)
-        let flat = simd_quatf(simd_float3x3(columns: (-frontAirway, -acrossAirway, uprightAirway)))
-        let frame = roll * flat
-        let normal = frame.act(frontAirway)
-        let side = frame.act(acrossAirway)
-        // The radius of the elliptical jacket along the floor normal changes during the turn.
-        let clearance = simd_length(V3(AdultFigure.jacket / 2 * sin(angle), 0.2095 * cos(angle), 0))
-        let hip = V3(0.46, clearance + 0.001, -0.205 * sin(angle))
-        let head = hip - acrossAirway * 0.947
-        box([0, -0.036, -0.12], [1.739, 0.072, 1.381], .fabric, radius: 0.03)
-        contact([0, -0.073, -0.12], width: 1.89, depth: 1.5)
-        contact([hip.x - 0.417, 0, hip.z], width: 1.198, depth: 0.637)
-        recoveryTorso(hip, frame, .teal)
-        face(at: head, look: frame, tiedHair: false, closedEyes: true)
-        rod(hip - acrossAirway * 0.68, head, radius: 0.082, .skin)
-        // These three marks share a line parallel to the head, neck and back in every view.
-        let rail = hip + side * -0.372 - normal * 0.035
-        rod(rail, rail - acrossAirway * 0.947, radius: 0.009, .gold)
-        for distance: Float in [0, 0.733, 0.947] {
-            ball(rail - acrossAirway * distance, V3(repeating: 0.048), .amber)
-        }
-        for sign: Float in [-1, 1] {
-            let palm = head + side * (sign * 0.193)
-            let wrist = palm - acrossAirway * 0.049
-            let elbow = wrist - acrossAirway * 0.356 + uprightAirway * 0.119
-            airwayForearm(elbow, wrist, tint: .blue)
-            fingers(wrist: wrist, forward: acrossAirway, palm: -sign * side, side: sign, flex: 0.13)
-        }
-        for shoulder in [true, false] {
-            let reach: Float = shoulder ? 0.554 : 0.006
-            let radial: Float = shoulder ? 0.347 : 0.292
-            let anchor = hip - acrossAirway * reach - side * radial
-            let wrist = anchor + normal * 0.049
-            let elbow = wrist - side * 0.232 + normal * 0.301
-            airwayForearm(elbow, wrist, tint: .sky)
-            fingers(wrist: wrist, forward: -normal, palm: side, side: shoulder ? -1 : 1, flex: 0.32)
-        }
-    }
 }
 
 private extension SceneDrawing {
@@ -202,15 +159,6 @@ private extension SceneDrawing {
         let bend = simd_normalize(pole - axis * simd_dot(pole, axis))
         let elbow = start + axis * along + bend * sqrt(max(0, a * a - along * along))
         recoveryArmLinks(start, elbow, end, .blue)
-    }
-
-    mutating func airwayForearm(_ elbow: V3, _ wrist: V3, tint: SceneTint) {
-        let axis = simd_normalize(elbow - wrist)
-        limb(elbow, wrist, width: 0.142, overlap: 0.038, profile: .forearm, tint: .skin)
-        ball(wrist, V3(repeating: 0.085), .skin)
-        limb(elbow + axis * 0.076, elbow - axis * 0.112, width: 0.17, overlap: 0.063,
-             profile: .sleeve, tint: tint)
-        rod(elbow - axis * 0.131, elbow - axis * 0.095, radius: 0.075, .fabric)
     }
 
     /// The second hand closes over the first. Only the abdominal path has an upward component.
