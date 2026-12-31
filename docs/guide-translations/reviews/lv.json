@@ -1,0 +1,71 @@
+{
+ "content": "84f9647f7b6809f4",
+ "checks": [
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "14a9e7d4776783c9",
+   "findings": [
+    {
+     "text": "gas-cylinder: the condition says that gas flows, not that a leak is possible.",
+     "resolution": "Changed to \"Ja iespējama gāzes noplūde, nelietojiet tālruni tās tuvumā.\" in all three guides with this warning."
+    },
+    {
+     "text": "gas-smell: the condition says that gas flows, not that a leak is possible.",
+     "resolution": "Changed to \"Ja iespējama gāzes noplūde, nelietojiet tālruni tās tuvumā.\" in all three guides with this warning."
+    },
+    {
+     "text": "sinking-car: \"ārpus automašīnas\" can mean on the car. The source says away from the car.",
+     "resolution": "Changed to \"Zvaniet, kad esat prom no automašīnas.\""
+    },
+    {
+     "text": "suspicious-item: the text says that the item must be out of sight. The source says that the person must get behind cover, out of its line of sight.",
+     "resolution": "Changed to \"paejiet aiz aizsega, ārpus tiešas redzamības no priekšmeta\"."
+    },
+    {
+     "text": "unexploded-device: \"munīcijas vai sprāgstvielas\" extends the prohibition to explosives in general. The source names ordnance.",
+     "resolution": "Changed to \"no sprādzienbīstama priekšmeta vai tad, ja šaubāties. Nekur neejiet, lai piezvanītu.\""
+    },
+    {
+     "text": "unexploded-device: \"Nekustieties, lai zvanītu\" can be read as an order to stay still in order to call.",
+     "resolution": "Changed to \"no sprādzienbīstama priekšmeta vai tad, ja šaubāties. Nekur neejiet, lai piezvanītu.\""
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "14a9e7d4776783c9",
+   "findings": [
+    {
+     "text": "unexploded-device: \"Nekustieties, lai zvanītu\" can be read as an order to stay still in order to call.",
+     "resolution": "Changed to \"no sprādzienbīstama priekšmeta vai tad, ja šaubāties. Nekur neejiet, lai piezvanītu.\""
+    },
+    {
+     "text": "unexploded-device: \"rāciju\" differs from the word for radio in the other rows.",
+     "resolution": "Changed to \"radiostaciju\"."
+    },
+    {
+     "text": "building-explosion: \"tālāk no noplūdes vietas\" can be read as only a little farther away.",
+     "resolution": "Changed to \"zvaniet no vietas, kas ir prom no noplūdes\"."
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "84f9647f7b6809f4",
+   "findings": []
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "84f9647f7b6809f4",
+   "findings": []
+  }
+ ]
+}
