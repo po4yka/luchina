@@ -7,11 +7,13 @@ This document describes the ready-made checklists, the marks and the storage. Th
 | List | Kind | Marks |
 | --- | --- | --- |
 | Leaving home | Do now | On this iPhone, also with a locked plan |
+| Power cut | Prepare for a threat | In the plan |
+| Storm | Prepare for a threat | In the plan |
 | Emergency bag | Pack | In the plan |
 | Home safety | Check regularly | In the plan |
 | Family communication | Check regularly | In the plan |
 
-Open **Now → Checklists**. In the Evacuation mode, **Leaving home** replaces the link to all supplies in the priorities. With an unlocked plan, the list has a link to the supplies.
+Open **Now → Checklists**. In the Evacuation mode, **Leaving home** replaces the link to all supplies in the priorities. In the Preparation mode, **Power cut** and **Storm** are the first priorities. With an unlocked plan, the list has a link to the supplies.
 
 ## Rules
 
@@ -20,11 +22,21 @@ Open **Now → Checklists**. In the Evacuation mode, **Leaving home** replaces t
 - The user can save the date of a check when each item has a mark. The marks stay until the user clears them. The date and the items of the user stay after that.
 - The user can add items of up to 200 characters to each list. They are always in the plan.
 - A list for an urgent situation starts with the reason not to use it. Do not make a checklist from a guide in which a mark delays the action, such as CPR.
-- The lists have no reminders in this version.
+- The note of a list for an urgent situation or a threat is red. The first guide of its `basis` opens from the note.
+
+## Next check
+
+The user selects the time between two checks for each list that has a date. Without a selection, a list uses the interval of the supplies. The time starts from the saved date, not from a mark. The next check is due at 09:00 on that day. If the saved date is in the future, the clock was wrong and the check is due.
+
+The [reminder](../Luchina/Features/ReviewView.swift) for dates of supplies and documents also uses the nearest check. Thus one notification covers all of them, and it has no name of a list. iOS gets only the nearest date. The app sets the next one after the user unlocks the plan, because the dates are in the plan. The user turns it on in **Review and reminders**, and that screen shows each list that is due. Now and the readiness check show the number of these lists.
+
+## Shopping list
+
+**Add to the shopping list** adds the things of each item without a mark, one of each. A name in each language counts. It does not add a thing with the same name and group from the shopping list or the supplies. The supplies calculate water, food and power, so the lists do not add them. A purchase does not set a mark.
 
 ## Storage
 
-The encrypted plan has the marks, the dates and the items of the user. A plan with the optional field `checklists` uses version 10. A plan without it keeps version 8, or version 9 with the private book, so an older app can still open it. The decoder rejects checklists in an older version, and version 10 without checklists. A backup contains the checklists. The agreed plan that goes to other iPhones does not.
+The encrypted plan has the marks, the dates and the items of the user. A plan with the optional field `checklists` uses version 10. A plan without it keeps version 8, or version 9 with the private book, so an older app can still open it. The decoder rejects checklists in an older version, and version 10 without checklists. A plan with an interval of a checklist uses version 11, because a version 10 reader would remove the interval. A backup contains the checklists. The agreed plan that goes to other iPhones does not.
 
 The marks of **Leaving home** must work without authentication. They are in a [protected local file](../Luchina/Data/LocalFile.swift) that is not in a backup. The file has only the IDs of the ready-made items. A person who holds the unlocked iPhone can see these marks, and the screen tells the user. If the file is not readable, a mark does not replace it. **Clear all marks** does.
 
@@ -35,6 +47,7 @@ The lists have the same languages as the guides. The interface around them has n
 - `id` identifies a list or an item. If the meaning of an item changes, give it a new ID. Thus an old mark does not apply to the new text.
 - `basis` names each guide step that supports the text. The `code` identifies the text of that step in both languages. After a change of the step, compare the texts and then set the new code.
 - `fact` is `contact` or `point`. It selects the value of the plan next to the item.
+- `buy` gives the short names and the supply groups of the things for the shopping list.
 - Do not write a number in a text. Keep it in the value table of the guide.
 
 If a guide is withdrawn, the app hides each item that it supports. A list without the support for its note does not show.

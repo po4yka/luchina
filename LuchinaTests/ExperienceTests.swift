@@ -10,7 +10,7 @@ private let day = 86400.0
 
 @Test func `each mode shows the priorities of the specification`() {
     #expect(Mode.normal.priorities == [.readiness, .expiring, .updates])
-    #expect(Mode.preparing.priorities == [.nextDay, .battery, .downloads, .cash, .confirmation])
+    #expect(Mode.preparing.priorities == [.threats, .nextDay, .battery, .downloads, .cash, .confirmation])
     #expect(Mode.offline.priorities == [.channels, .guides, .exchange, .family, .contacts, .points])
     #expect(Mode.blackout.priorities == [.battery, .water, .food, .medicines, .guides])
     #expect(Mode.evacuating.priorities == [.guides, .gathering, .people, .route, .documents, .things])
@@ -18,7 +18,7 @@ private let day = 86400.0
 
 @Test func `a locked plan leaves only public priorities`() {
     let open = Set(Mode.allCases.flatMap(\.priorities).filter { !$0.isPrivate })
-    #expect(open == [.readiness, .updates, .battery, .downloads, .channels, .guides, .things])
+    #expect(open == [.readiness, .updates, .battery, .downloads, .channels, .guides, .things, .threats])
 }
 
 @Test func `only a check without an answer gives a suggestion and more serious modes get none`() {
