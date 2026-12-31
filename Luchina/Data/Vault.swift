@@ -173,6 +173,8 @@ final class Session {
     private(set) var opening = false
     var error: String.LocalizationValue?
     var reminderFailed = false
+    /// No value means that the alarms are off or not checked yet.
+    var contactAlarms: ContactAlarms.State?
     /// Private screens stay covered until the session is locked.
     private(set) var hidden = false
     /// The urgent guides are open. A lock can remove the screen below them and close them, so it waits.

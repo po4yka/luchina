@@ -114,6 +114,7 @@ private struct MainTabs: View {
     @Environment(\.appLocale) private var app
     let save: (AppLocale) -> Void
     @AppStorage(InventoryReminders.preference) private var reminders = false
+    @AppStorage(ContactAlarms.preference) private var alarms = false
     @State private var showSettings = false
     @Environment(\.scenePhase) private var phase
     @State private var session: Session
@@ -183,6 +184,11 @@ private struct MainTabs: View {
             } catch is CancellationError {
                 return
             } catch { session.reminderFailed = true }
+        }
+        .task(id: AlarmSettings(plan: session.household, enabled: alarms, app: app)) {
+            guard let plan = session.household else { return }
+            let state = await ContactAlarms.refresh(plan, app: app, enabled: alarms, store: ContactAlarms.system)
+            if !Task.isCancelled { session.contactAlarms = state }
         }
         .sheet(isPresented: $showSettings) {
             SettingsView(draft: app, firstRun: false, save: save)
@@ -356,6 +362,22 @@ struct UnlockView: View {
         }
         // At the largest size, a long word is wider than a small iPhone and breaks before its last letter.
         .dynamicTypeSize(...DynamicTypeSize.accessibility4)
+    }
+}
+
+private struct AlarmSettings: Equatable {
+    let windows: [ContactWindow]?
+    let groups: [Set<UUID>]
+    let me: UUID?
+    let enabled: Bool
+    let app: AppLocale
+
+    init(plan: Household?, enabled: Bool, app: AppLocale) {
+        windows = plan?.windows
+        groups = plan?.groups.map { Set($0.members) } ?? []
+        me = plan?.me
+        self.enabled = enabled
+        self.app = app
     }
 }
 

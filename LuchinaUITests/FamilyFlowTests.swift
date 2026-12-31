@@ -113,6 +113,41 @@ final class FamilyFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["family.paper"].exists)
     }
 
+    private func openContactAlarms(_ locale: String = "en-001", large: Bool = false, arguments: [String] = []) -> XCUIElement {
+        openFamily(locale, large: large, arguments: arguments)
+        tap(app.buttons["family.windows"])
+        tap(app.buttons["window.add"])
+        save()
+        let toggle = app.switches["window.alarms"].firstMatch
+        XCTAssertTrue(app.reach(toggle))
+        return toggle
+    }
+
+    func testContactAlarmsShowTheirLastTime() {
+        let until = app.staticTexts["window.alarms.until"]
+        for (locale, large) in [("en-001", false), ("ru-GE", true), ("de-DE", false)] {
+            let toggle = openContactAlarms(locale, large: large, arguments: ["-alarmStandIn"])
+            toggle.switches.firstMatch.tap()
+            XCTAssertTrue(until.appears(timeout: 8))
+            capture("contact-alarms-" + locale)
+            XCTAssertTrue(app.reach(toggle))
+            toggle.switches.firstMatch.tap()
+            XCTAssertTrue(until.disappears(timeout: 8))
+        }
+    }
+
+    /// The simulator of iOS 27.3 refuses AlarmKit without a question.
+    func testRefusedAlarmsStayOff() {
+        let toggle = openContactAlarms()
+        toggle.switches.firstMatch.tap()
+        let refuse = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Don’t Allow"]
+        if refuse.appears(timeout: 3) { refuse.tap() }
+        let message = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "The app could not update the alarms.")).firstMatch
+        XCTAssertTrue(message.appears(timeout: 8))
+        XCTAssertEqual(toggle.value as? String, "0")
+        capture("contact-alarms-refused")
+    }
+
     /// The rhythm turns off Auto-Lock, so the plan is covered while it runs and locked when the guide closes.
     func testRhythmLocksFamilyScreens() {
         for start in ["member", "preview"] {

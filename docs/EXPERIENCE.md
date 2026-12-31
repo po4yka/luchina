@@ -107,7 +107,7 @@ The values `urgent`, `light`, `compass`, `water`, `hospital` and `phrases`, the 
 
 ### Timers, notifications and Live Activities
 
-The app keeps its two local notification groups: the supply review and the shelter timer. Their text contains no names and no quantities. No new notification is necessary for the functions of this version.
+The app keeps its two local notification groups: the supply review and the shelter timer. Their text contains no names and no quantities. Optional [contact alarms](ARCHITECTURE.md) use AlarmKit and not notifications, because an alarm also sounds in silent mode and with a Focus.
 
 There is no Live Activity. The only timer of the app that continues in the background is the shelter timer, and its shortest period is 24 hours. [iOS ends a Live Activity after a maximum of eight hours](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities). A shelter countdown that disappears before the period ends can look like a permission to go outside.
 

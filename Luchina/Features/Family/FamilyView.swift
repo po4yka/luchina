@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FamilyView: View {
     @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
     let plan: Household
     @State private var edit = false
     @State private var checkIn: StatusKind?
@@ -19,6 +20,10 @@ struct FamilyView: View {
                 NavigationLink { ContactPlanView() } label: {
                     Label(app.text("Contact times and rules", table: "Family"), systemImage: "calendar.badge.clock")
                 }.accessibilityIdentifier("family.windows")
+                if session.contactAlarms == .failed {
+                    Label(app.text("The alarms for contact times are not up to date. Open Contact times and rules.", table: "Family"),
+                          systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                }
                 if app.homeTimeZone != nil {
                     TimelineView(.everyMinute) { tick in
                         if let time = app.homeTimestamp(tick.date) { LabeledContent(app.text("Time at home"), value: time) }
