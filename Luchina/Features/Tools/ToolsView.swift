@@ -26,6 +26,7 @@ import SwiftUI
         .fridge,
         .waterCollection,
         .units,
+        .water,
         .phrasebook,
         .translation,
         .notice,

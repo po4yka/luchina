@@ -19,6 +19,7 @@ mod sky;
 mod speech;
 mod storm;
 mod units;
+mod water;
 
 uniffi::setup_scaffolding!();
 

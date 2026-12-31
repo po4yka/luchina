@@ -192,6 +192,8 @@ Record the iPhone models, times and battery use. Check VoiceOver on the code, st
 
 [Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. [Container tests](../LuchinaTests/ContainerTests.swift) check the form, the points, the camera states and the use of the saved water. The [container flow test](../LuchinaUITests/ContainerFlowTests.swift) measures by hand and saves both kinds of water. A simulator cannot track the world, so no test checks an AR measurement. The core tests check the calculations with known values. [Collected water tests](../LuchinaTests/WaterCollectionTests.swift) check missing and invalid input, the units and the linked guide steps. Use the debug launch argument `-simulateSensors on` to show the compass, pressure, height and container tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. Use `-simulateSound YES` to start a signal without sound. These arguments do nothing on a device or in a release build.
 
+[Water tool tests](../LuchinaTests/WaterToolTests.swift) compare the calculator with the guide and check missing, invalid and unsupported input. The [water flow tests](../LuchinaUITests/WaterFlowTests.swift) use the locked app with large text.
+
 ## Physical device checks
 
 The [sky tests](../Core/src/sky.rs) compare the core with [published values](../Core/src/sky/reference.rs) of the U.S. Naval Observatory, read on 26 December 2026. The largest accepted differences are larger than the measured differences:
