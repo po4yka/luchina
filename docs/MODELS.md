@@ -1,10 +1,11 @@
 # Models
 
-The app downloads two kinds of models as [packages](PACKAGES.md): five packages for [speech recognition](SPEECH.md#package) and four language models for [answers](ANSWERS.md#model-package). The owner selected Hugging Face as the server for them on 28 December 2026.
+The app downloads three kinds of models as [packages](PACKAGES.md): five packages for [speech recognition](SPEECH.md#package), four language models for [answers](ANSWERS.md#model-package) and one model for the [search by meaning](ANSWERS.md#search-by-meaning). The owner selected Hugging Face as the server for them on 28 December 2026.
 
 | Package | Content | Download |
 | --- | --- | --- |
 | `speech.en-ru-uk`, `speech.ka-hy`, `speech.fr-de`, `speech.en-es-it-pt`, `speech.pl-cs-sk` | TinyASR and Silero VAD | 39 to 43 MB each |
+| `search.embeddinggemma-2` | [EmbeddingGemma 2](https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm), text, 270M, as `model.litertlm`, and `vectors.bin`, Apache-2.0 | 167 MB |
 | `model.gemma-4-e2b` | `gemma-4-E2B-it.litertlm` as `model.litertlm`, Apache-2.0 | 2.48 GB |
 | `model.bonsai-8b` | [Ternary Bonsai 8B](https://huggingface.co/prism-ml/Ternary-Bonsai-8B-mlx-2bit), 2 bits, Apache-2.0 | 2.32 GB |
 | `model.bonsai-27b` | [Bonsai 27B](https://huggingface.co/prism-ml/Bonsai-27B-mlx-1bit), 1 bit, Apache-2.0 | 5.15 GB |
@@ -75,7 +76,16 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     ./scripts/build-models.py .build/models
     ```
 
-2. Check that `minimumApp` in the script is the first released version that can use the package. An earlier app does not know the type `speech` and shows the package as not valid.
+    The package `search.embeddinggemma-2` also needs the values of the guides, so the script builds it only with `--vectors`. The app makes this file. Put `model.litertlm` in a folder. Run the test in a simulator, then copy `Library/Caches/SearchModel/vectors.bin` from the data folder of the app. Without old values, this can take some minutes for all texts.
+
+    ```sh
+    TEST_RUNNER_SEARCH_MODEL=<folder> xcodebuild test -project Luchina.xcodeproj -scheme Luchina -destination <simulator> -only-testing:'LuchinaTests/searchModelTimes()'
+    ./scripts/build-models.py .build/models search.embeddinggemma-2 --vectors <vectors.bin>
+    ```
+
+    Make a new version of the package when many guides or phrases change. An older package still works, because the iPhone calculates the missing values.
+
+2. Check that `minimumApp` in the script is the first released version that can use the package. An earlier app does not know the types `speech` and `search` and shows the package as not valid.
 3. Use the output folder that has the published packages. Its `catalog.json` must be the same as the one on the server. Without the old entries, the upload removes the maps from the app. Sign with the production key that signed them. Do not create a new key.
 
     ```sh

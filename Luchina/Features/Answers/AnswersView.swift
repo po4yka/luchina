@@ -3,12 +3,14 @@ import SwiftUI
 /// Answers a question with passages of guides and books. A generated text is an addition on request. `docs/ANSWERS.md` describes the limits.
 struct AnswersView: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var scenePhase
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
     var store = PackageStore.shared
     @State var question = ""
     @State private var finder = AnswerFinder()
     @State private var host = AnswerModelHost()
+    @State private var meaning = MeaningHost()
     @State private var speech = SpeechInput()
     @State private var writing: Writing?
     @State private var asking: Task<Void, Never>?
@@ -82,18 +84,20 @@ struct AnswersView: View {
         .speechInput(speech, language: app.language.rawValue)
         .onChange(of: showsUrgent) { if $1 { speech.cancel(); stopWriting() } }
         .onChange(of: session?.urgent) { if $1 == true { stopWriting() } }
+        .onChange(of: scenePhase, initial: true) { prepare() }
         .task { if finder.result == nil, !question.trimmed.isEmpty { ask() } }
         // The books can need some seconds, so the urgent part has its own announcement for each question.
         .onChange(of: finder.result?.isUrgent == true ? number : 0) { if $1 > 0 { announce(app.text("Do this first", table: "Answers")) } }
         .urgentGuides(isPresented: $showsUrgent)
         .onDisappear {
             stopWriting()
+            meaning.release()
             // The task of the screen asks again when the user returns.
             if finder.isSearching { clear() }
         }
         // A signed update can withdraw a guide or remove a book of the result.
         .onChange(of: store.guideRevision) { askAgain() }
-        .onChange(of: store.installed) { askAgain() }
+        .onChange(of: store.installed) { prepare(); askAgain() }
     }
 
     private func clear() {
@@ -112,14 +116,22 @@ struct AnswersView: View {
         isEditing = wasEditing
     }
 
+    /// The model opens before the first question, so that the question does not wait for it.
+    private func prepare() {
+        let isUseful = scenePhase != .background && GuidePhrases.bundled[app.language.rawValue] != nil
+        meaning.prepare(isUseful ? packages.first { $0.manifest.type == .search } : nil)
+    }
+
     private func ask() {
         guard !question.trimmed.isEmpty else { return }
         number += 1
         isEditing = false
         clear()
         asked = question.trimmed
+        prepare()
+        let meaning = meaning
         asking = Task {
-            await finder.ask(question, app: app, packages: packages)
+            await finder.ask(question, app: app, packages: packages, meaning: { await meaning.values($0) })
             guard let result = finder.result, !Task.isCancelled else { return }
             if !result.isUrgent { announce(headline(result)) }
         }

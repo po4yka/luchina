@@ -42,6 +42,19 @@ The index compares groups of three, four and five letters. The value of a guide 
 
 The two used sets of questions gave these limits. If the nearest guide is withdrawn, the emergency call takes its place if the guide is urgent. If not, or without a number to call, no similar guide takes its place. The check before a generated text does not use the index to remove a sign, because a false mark there costs only the text.
 
+## Search by meaning
+
+An optional package has EmbeddingGemma 2, a model that compares the meaning of texts. The user downloads it in the list of packages. Without it, or if it does not open, the search works as in the other sections. The model writes no text.
+
+[MeaningModel](../Luchina/Features/Search/MeaningModel.swift) runs the model on the processor with [LiteRT-LM](DEPENDENCIES.md). It works for English and Russian, the languages with an index:
+
+- It compares the question with the title and the scope of each guide and with each example phrase, in both languages. The nearest text of a guide gives its value.
+- The index adds five times this value to its own value. A constant start and scale then keep the limits of the index. In addition, a guide with a common value of at least 0.5 is an answer without common words. The two used sets of questions gave these numbers.
+- The words for a state of danger and the pairs of an accident do not need the model.
+- `vectors.bin` in the package has the first 256 numbers of the value of each text, with 8 bits for each number, and the start of the SHA-256 of the text. A text that the package does not know gets its value on the iPhone one time. Thus, a changed guide never uses an old value.
+- The model opens with the screen and closes with it, in the background and after a memory warning. A question waits at most one second for the model. After this time, the app uses the words only.
+- The question stays on the iPhone. The log of the library is off.
+
 ## Urgent and medical subjects
 
 `subjects` in [search.rs](../Core/src/search.rs) finds the subjects of a complete text. It also reads the guides that wait for a review or have a withdrawal. The answer is only used to show the emergency call and to stop a generated text. A question is urgent if one of these conditions is true:

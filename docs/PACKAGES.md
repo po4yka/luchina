@@ -56,7 +56,7 @@ Never change a file below `<id>/<version>/`. Publish a new version.
 | --- | --- |
 | `format` | `1`. The app refuses a different number. |
 | `id` | 1–64 characters: `a`–`z`, `0`–`9`, `.` and `-`. The first character is a letter or a digit. An ID never changes. |
-| `type` | `map`, `book`, `document`, `guides`, `model`, `images` or `speech` |
+| `type` | `map`, `book`, `document`, `guides`, `model`, `images`, `speech` or [`search`](ANSWERS.md#search-by-meaning) |
 | `version` | A whole number from 1. Each change of the content or the manifest needs a higher number. |
 | `minimumApp` | Three numbers with dots. An earlier app refuses the package. |
 | `name` | Text for each interface language. `en` is required and is the fallback. |
