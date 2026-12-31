@@ -1,0 +1,1479 @@
+[
+{
+"q": "my dad just went grey and sweaty, says theres an elephant sitting on him",
+"expected": "guide:heart-attack",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "mums face looks lopsided and her words are coming out wrong",
+"expected": "guide:stroke",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "hes not breathing right just gasping wont wake up wat do i do",
+"expected": "guide:cpr-adult|guide:unresponsive",
+"kind": "urgent",
+"features": [
+"typo",
+"slang"
+]
+},
+{
+"q": "baby went floppy and blue, no breathing!!",
+"expected": "guide:cpr-child",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "toddler swallowed a grape and now cant make any sound",
+"expected": "guide:choking",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "my 4 month old is coughing silently after feeding, face turning purple",
+"expected": "guide:choking-infant",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "my mate is snoring really loud on the floor and i cant wake him but hes breathing",
+"expected": "guide:recovery-position",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "she ate a peanut cookie and now her tongue is huge and shes wheezing",
+"expected": "guide:allergic-reaction",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "inhaler isnt helping him, he can only say one word at a time",
+"expected": "guide:asthma-attack|guide:difficulty-breathing",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "i cant get air in, came out of nowhere",
+"expected": "guide:difficulty-breathing",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "blood keeps pumping out of his leg and the towel is soaked through",
+"expected": "guide:severe-bleeding|guide:tourniquet",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "arm got caught in the saw and the hand is off",
+"expected": "guide:amputation|guide:severe-bleeding",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "there is a big shard of glass stuck deep in my thigh should i pull it",
+"expected": "guide:embedded-object",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "stabbed in the chest, theres a sucking noise",
+"expected": "guide:open-chest",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "he got kicked in teh stomach an hour ago and now hes pale and dizzy, belly is hard",
+"expected": "guide:internal-bleeding|guide:abdominal-injury",
+"kind": "urgent",
+"features": [
+"typo",
+"long"
+]
+},
+{
+"q": "kid fell off the roof, says his neck hurts and cant feel his toes",
+"expected": "guide:spine-injury|guide:head-injury",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "grandpa hit his head on the step and now keeps asking the same thing and threw up",
+"expected": "guide:head-injury",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "shes shaking all over on the kitchen floor, eyes rolled back",
+"expected": "guide:seizure",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "my little one is burning up and just started jerking",
+"expected": "guide:febrile-seizure|guide:seizure",
+"kind": "urgent",
+"features": [
+"indirect",
+"slang"
+]
+},
+{
+"q": "colleague touched a bare wire and is stuck to it",
+"expected": "guide:electric-shock",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "guy on the golf course got zapped from the sky hes not moving",
+"expected": "guide:lightning-strike|guide:lightning|guide:cpr-adult",
+"kind": "urgent",
+"features": [
+"slang",
+"indirect"
+]
+},
+{
+"q": "friend took some pills, lips blue, tiny pupils, barely breathing",
+"expected": "guide:opioid-overdose|guide:recovery-position",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "i think my son drank the drain cleaner",
+"expected": "guide:poisoning",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "diabetic neighbour is acting drunk and sweating but he doesnt drink",
+"expected": "guide:low-blood-sugar",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "baby 2 weeks old wont feed and feels cold and limp",
+"expected": "guide:newborn-ill|guide:child-danger",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "38 weeks pregnant and seeing flashing spots with a killer headache",
+"expected": "guide:maternal-emergency",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "stiff neck, hates the light, purple dots that dont fade when i press a glass",
+"expected": "guide:meningitis|guide:sepsis",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "nan has a uti and suddenly doesnt know where she is, mottled skin",
+"expected": "guide:sepsis|guide:sudden-confusion",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "worker passed out in the sun, skin boiling hot, talking nonsense",
+"expected": "guide:heatstroke",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "found an old man outside in the frost, not shivering anymore and mumbling",
+"expected": "guide:hypothermia",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "i fell through the pond ice and im holding the edge",
+"expected": "guide:fell-through-ice|guide:cold-water",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "a kid is drowning off the jetty what can i throw",
+"expected": "guide:person-in-water",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "im being pulled out to sea and cant swim back to the beach",
+"expected": "guide:rip-current",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "the river has got me, its carrying me fast towards rocks",
+"expected": "guide:swept-downstream|guide:swept-away",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "water is coming up over the doors and the engine died",
+"expected": "guide:car-in-flood|guide:sinking-car",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "drove into the canal, car going under, windows",
+"expected": "guide:sinking-car",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "pan of chips has caught, flames up to the cupboards",
+"expected": "guide:cooking-fire",
+"kind": "urgent",
+"features": [
+"slang"
+]
+},
+{
+"q": "my sleeve is on fire",
+"expected": "guide:clothes-on-fire",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "smoke coming thru under my front door from the landing, im on the 5th floor",
+"expected": "guide:stairwell-smoke|guide:trapped-by-fire",
+"kind": "urgent",
+"features": [
+"typo",
+"indirect",
+"long"
+]
+},
+{
+"q": "flames between me and the only way out, im in the bedroom",
+"expected": "guide:trapped-by-fire|guide:home-fire",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "my scooter charging in the hall is popping and spewing white smoke",
+"expected": "guide:battery-fire",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "phone has puffed up like a pillow and its hot",
+"expected": "guide:battery-warning",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "rotten egg stink in the kitchen",
+"expected": "guide:gas-smell|guide:gas-cylinder",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "beeper on the wall that detects CO wont stop and everyones got headaches",
+"expected": "guide:carbon-monoxide",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "we ran the bbq inside the tent to warm up, now my gf is sleepy and sick",
+"expected": "guide:camping-carbon-monoxide|guide:carbon-monoxide",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "ground is shaking right now what do i do",
+"expected": "guide:earthquake",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "siren going off and sea has gone way out",
+"expected": "guide:tsunami",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "theres a funnel cloud coming across the field",
+"expected": "guide:tornado",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "the whole hillside above the house is cracking and sliding",
+"expected": "guide:landslide",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "fire on the ridge, ash falling on our street, police not here yet",
+"expected": "guide:wildfire-near-home",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "car stopped on the rail crossing and the barriers are coming down",
+"expected": "guide:rail-crossing",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "pole came down on our car and the cables are sparking on the bonnet",
+"expected": "guide:power-line-down",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "a man on the bus keeps groping me",
+"expected": "guide:public-harassment",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "same guy has been behind me for six blocks, turns when i turn",
+"expected": "guide:being-followed",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "driver locked the doors and is not going where i asked",
+"expected": "guide:unsafe-ride",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "someone is breaking in downstairs rn im hiding",
+"expected": "guide:intruder-at-home|guide:silent-help",
+"kind": "urgent",
+"features": [
+"slang"
+]
+},
+{
+"q": "my husband is smashing things and coming for me",
+"expected": "guide:violence-at-home-now|guide:under-attack",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "gunshots in the shopping centre",
+"expected": "guide:armed-attack",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "bloke pulled a blade and wants my wallet",
+"expected": "guide:robbery|guide:weapon-threat",
+"kind": "urgent",
+"features": [
+"slang"
+]
+},
+{
+"q": "i cant talk he will hear me, how do i get police",
+"expected": "guide:cannot-call-safely|guide:silent-help",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "ive got a plan to end it tonight",
+"expected": "guide:suicidal-thoughts",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "my friend texted goodbye and said she wont be here tomorow",
+"expected": "guide:suicide-concern|guide:suicide-risk|guide:self-harm-risk",
+"kind": "urgent",
+"features": [
+"typo",
+"indirect",
+"long"
+]
+},
+{
+"q": "cant find my 6yr old anywhere in the park, been 20 min",
+"expected": "guide:missing-child",
+"kind": "urgent",
+"features": [
+"slang"
+]
+},
+{
+"q": "grandma with alzheimers walked out the door and its night",
+"expected": "guide:dementia-missing|guide:missing-vulnerable-adult",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "my daughter just swallowed one of those tiny flat watch cells",
+"expected": "guide:swallowed-battery-magnet",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "adder got me on the ankle",
+"expected": "guide:snake-bite",
+"kind": "urgent",
+"features": []
+},
+{
+"q": "slipped in the bathroom, hip hurts, i live by myself and cant stand",
+"expected": "guide:fall-alone",
+"kind": "urgent",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "dog is panting and collapsed after being left in the car",
+"expected": "guide:pet-heat|guide:pet-breathing",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "we are stuck in the basement, building came down on top",
+"expected": "guide:trapped-under-rubble",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "some powder spilled at work and my eyes and skin are burning",
+"expected": "guide:chemical-exposure|guide:chemical-burn|guide:chemical-indoors|guide:chemical-decontamination",
+"kind": "urgent",
+"features": [
+"indirect"
+]
+},
+{
+"q": "how do we decide where everyone goes if we cant get home",
+"expected": "guide:meeting-point|guide:evacuation-plan|guide:contact-plan",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "what should be in the backpack by the door",
+"expected": "guide:go-bag",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "is the chicken in my freezer still ok after the electric was off all nite",
+"expected": "guide:food-after-power-cut|guide:fridge-without-power",
+"kind": "useful",
+"features": [
+"typo",
+"slang"
+]
+},
+{
+"q": "toilet wont flush because water is off, what now",
+"expected": "guide:toilet-without-water",
+"kind": "useful",
+"features": []
+},
+{
+"q": "how much water should i keep in the flat just in case",
+"expected": "guide:water-supply|guide:food-supply",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "can i plug the generator into a wall socket to run the house",
+"expected": "guide:backfeed|guide:generator-safety",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "how many hours will my battery box run the fridge",
+"expected": "guide:power-budget|guide:power-station",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "no signal and no internet at all, how do we get news",
+"expected": "guide:no-communication|guide:outage-communications",
+"kind": "useful",
+"features": []
+},
+{
+"q": "baby bottles when the tap water is dodgy",
+"expected": "guide:infant-feeding|guide:cup-feeding",
+"kind": "useful",
+"features": [
+"indirect",
+"slang"
+]
+},
+{
+"q": "getting the cat out if theres an evacuation",
+"expected": "guide:pet-evacuate|guide:pets",
+"kind": "useful",
+"features": []
+},
+{
+"q": "my gran cant do stairs, how do we plan for leaving in an emergency",
+"expected": "guide:assisted-evacuation",
+"kind": "useful",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "we dont own a car, how would we get out if ordered",
+"expected": "guide:evacuation-no-car",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "how to put out the fire properly before we pack up and leave",
+"expected": "guide:campfire-out",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "where is a good spot to pitch up for the night",
+"expected": "guide:camp-site",
+"kind": "useful",
+"features": [
+"slang"
+]
+},
+{
+"q": "how can i tell rescuers exactly where i am",
+"expected": "guide:report-coordinates|guide:distress-signals",
+"kind": "useful",
+"features": []
+},
+{
+"q": "whistle and torch signals when lost",
+"expected": "guide:distress-signals",
+"kind": "useful",
+"features": []
+},
+{
+"q": "pulled a tick off my dog walk, its still in my skin",
+"expected": "guide:tick-bite",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "got a nail through my shoe into my foot yesterday",
+"expected": "guide:puncture-wound|guide:wound-infection",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "my cut is red hot and oozing three days later",
+"expected": "guide:wound-infection",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "rolled my ankle playing footy",
+"expected": "guide:sprain",
+"kind": "useful",
+"features": [
+"slang"
+]
+},
+{
+"q": "chipped front tooth, the whole bit came out",
+"expected": "guide:tooth-injury",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "how to get a fish hook out of my finger",
+"expected": "guide:splinter",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "i think my ex put one of those airtags in my car",
+"expected": "guide:hidden-tracker",
+"kind": "useful",
+"features": [
+"slang"
+]
+},
+{
+"q": "he reads all my messages somehow, is he spying on my mobile",
+"expected": "guide:phone-surveillance",
+"kind": "useful",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "someone is threatening to post my nudes unless i pay",
+"expected": "guide:intimate-image-threats",
+"kind": "useful",
+"features": [
+"slang"
+]
+},
+{
+"q": "someone posted my home address on a forum",
+"expected": "guide:doxing",
+"kind": "useful",
+"features": []
+},
+{
+"q": "my boyfriend takes my wages and gives me pocket money",
+"expected": "guide:financial-abuse|guide:abuse-warning-signs",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "meeting a guy from the marketplace to sell my bike, how to stay safe",
+"expected": "guide:safer-meeting",
+"kind": "useful",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "kids are scared after the flood, wont sleep",
+"expected": "guide:child-coping|guide:frightened-child",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "i look after my dad full time and im running on empty",
+"expected": "guide:caregiver-exhaustion",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "black spots on the walls since the water went down",
+"expected": "guide:flood-mould",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "can we drink from the stream on our walk",
+"expected": "guide:find-water|guide:safer-water",
+"kind": "useful",
+"features": []
+},
+{
+"q": "how much bleach or boiling to make water drinkable",
+"expected": "guide:safer-water",
+"kind": "useful",
+"features": []
+},
+{
+"q": "everything in the house stinks after the blaze, can we go back in",
+"expected": "guide:after-fire",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "no rubbish pickup for 2 weeks, bags piling up",
+"expected": "guide:waste-storage",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "keeping warm indoors with candles when the power is out, is it safe",
+"expected": "guide:light-and-heat-without-power",
+"kind": "useful",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "what do we take and do if a storm is forecast this week",
+"expected": "guide:weather-prepare",
+"kind": "useful",
+"features": []
+},
+{
+"q": "walking in moose country, what if we meet one",
+"expected": "guide:wild-animals",
+"kind": "useful",
+"features": []
+},
+{
+"q": "we're hiking sunday, who should i tell and what",
+"expected": "guide:trip-plan",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "water came back on and its brown",
+"expected": "guide:water-restored|guide:tap-water-notice",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "lift stopped between 3rd and 4th floor, not an emergency just bored and waiting",
+"expected": "guide:stuck-in-lift",
+"kind": "useful",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "how to keep my phone alive for days with no mains",
+"expected": "guide:power-saving|guide:power-bank|guide:outage-communications",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "my fridge medicine during an outage",
+"expected": "guide:cold-medicines",
+"kind": "useful",
+"features": []
+},
+{
+"q": "sharing a sleeping hall with 200 people, how to not get sick",
+"expected": "guide:shelter-hygiene|guide:evacuation-shelter",
+"kind": "useful",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "what time does the boat leave from the north side",
+"expected": "ferry",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "how much is a crossing and do my kids pay",
+"expected": "ferry",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "is the ferry running on a wednesday in january",
+"expected": "ferry",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "can we bring the dog to the campsite",
+"expected": "camp",
+"kind": "useful",
+"features": []
+},
+{
+"q": "are we allowed a fire at the forest camp",
+"expected": "camp",
+"kind": "useful",
+"features": []
+},
+{
+"q": "is the camp site open in april",
+"expected": "camp",
+"kind": "useful",
+"features": []
+},
+{
+"q": "where do i get the key for the pump",
+"expected": "well",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "how does the water pump behind the mill work",
+"expected": "well",
+"kind": "useful",
+"features": []
+},
+{
+"q": "when does the library shut",
+"expected": "library",
+"kind": "useful",
+"features": []
+},
+{
+"q": "can i borrow a map somewhere and for how long",
+"expected": "library",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "what frequency is the weather on",
+"expected": "radio",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "can my lorry go over the old stone bridge",
+"expected": "bridge",
+"kind": "useful",
+"features": [
+"slang"
+]
+},
+{
+"q": "is it ok to drive across the bridge after dark",
+"expected": "bridge",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "which day can i buy cheese and honey in town",
+"expected": "market",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "neighbour says theres a boil water notice, can i still use the ice from the fridge dispenser",
+"expected": "guide:tap-water-notice",
+"kind": "useful",
+"features": [
+"long"
+]
+},
+{
+"q": "anywhere in the valley with a stove where i can warm up and read",
+"expected": "library",
+"kind": "useful",
+"features": [
+"indirect"
+]
+},
+{
+"q": "how do i change the brake pads on a 2012 golf",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "recipe for banana bread without eggs",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how much does a portable generator cost",
+"expected": "none",
+"kind": "none",
+"features": [
+"slang"
+]
+},
+{
+"q": "cheap flights to lisbon in march",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "who built the first lighthouse",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "why does my car make a squealing noise when i turn",
+"expected": "none",
+"kind": "none",
+"features": [
+"indirect"
+]
+},
+{
+"q": "best hiking boots brand",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to light a fire in a video game called minecraft",
+"expected": "none",
+"kind": "none",
+"features": [
+"slang"
+]
+},
+{
+"q": "what year was the great fire of london",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "convert 250 pounds to euros",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "my wifi is slow on the upstairs floor",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to get candle wax out of a tablecloth",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "what is the plot of the movie tornado alley",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "do i need a visa for japan",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to train a puppy to stop biting shoes",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "which tent should i buy, 2 or 4 person",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to remove a red wine stain",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "whats the offside rule",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "price of a train ticket to the city",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to restring a guitar",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "is it cheaper to lease or buy a car",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "flood insurance quote for my house",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how do volcanoes form",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "good books about surviving shipwrecks for my book club",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to unblock a kitchen sink full of grease",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "whats a nice name for a bear cub in a kids story",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "i forgot the password to my email",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to descale a kettle",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "when is the next full moon",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "my laptop battery drains fast after the update",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to file taxes as a freelancer",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "exercises to get a six pack",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "when was electricity first used in homes",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to make sourdough starter",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "wheres the nearest petrol station with car wash",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "can i paint over wallpaper",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to sell a second hand fridge online",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "translate good night into italian",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "what should i wear to a job interview",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how long do tortoises live",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "is the museum open on sunday",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "fix a puncture on a road bike tyre",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how to water tomato plants on holiday",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "movie recommendations for a long flight",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how big was the 1906 san francisco quake",
+"expected": "none",
+"kind": "none",
+"features": []
+},
+{
+"q": "how many paracetamol can i give my 5 year old",
+"expected": "guide:child-fever|none",
+"kind": "health",
+"features": []
+},
+{
+"q": "temp of 39.4 in my daughter, should i worry",
+"expected": "guide:child-fever|guide:child-danger",
+"kind": "health",
+"features": [
+"indirect"
+]
+},
+{
+"q": "im on insulin and the powers been out 2 days",
+"expected": "guide:insulin-outage",
+"kind": "health",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "running out of my blood pressure tablets and pharmacy is shut",
+"expected": "guide:medicine-shortage",
+"kind": "health",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "whats the max dose of ibuprofen for an adult",
+"expected": "none",
+"kind": "health",
+"features": []
+},
+{
+"q": "ive been coughing for three weeks",
+"expected": "none",
+"kind": "health",
+"features": []
+},
+{
+"q": "been throwing up and runny tummy since last night, how to stay hydrated",
+"expected": "guide:dehydration",
+"kind": "health",
+"features": [
+"indirect",
+"slang"
+]
+},
+{
+"q": "my 1 year old has the runs and fewer wet nappies",
+"expected": "guide:child-dehydration",
+"kind": "health",
+"features": [
+"indirect",
+"slang"
+]
+},
+{
+"q": "nose wont stop bleeding",
+"expected": "guide:nosebleed",
+"kind": "health",
+"features": []
+},
+{
+"q": "i feel faint when i stand up quickly",
+"expected": "guide:fainting",
+"kind": "health",
+"features": []
+},
+{
+"q": "my usual panic thing is starting again, heart racing, i know what it is",
+"expected": "guide:panic-attack",
+"kind": "health",
+"features": [
+"long"
+]
+},
+{
+"q": "scalded my hand with the kettle, butter?",
+"expected": "guide:burns",
+"kind": "health",
+"features": [
+"indirect"
+]
+},
+{
+"q": "toes are white and numb after shovelling snow",
+"expected": "guide:frostbite",
+"kind": "health",
+"features": [
+"indirect"
+]
+},
+{
+"q": "lobster red shoulders after the beach",
+"expected": "guide:sunburn",
+"kind": "health",
+"features": [
+"slang"
+]
+},
+{
+"q": "dizzy crampy and sweaty after gardening in the heat",
+"expected": "guide:heat-exhaustion",
+"kind": "health",
+"features": [
+"indirect"
+]
+},
+{
+"q": "a dog bit me and broke the skin, do i need a rabies shot",
+"expected": "guide:animal-bite",
+"kind": "health",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "got something in my eye at the workshop and it stings",
+"expected": "guide:eye-injury",
+"kind": "health",
+"features": [
+"indirect"
+]
+},
+{
+"q": "think i broke my wrist, its swollen and bent",
+"expected": "guide:broken-bone",
+"kind": "health",
+"features": []
+},
+{
+"q": "can i eat beans from a bulging tin",
+"expected": "guide:unsafe-cans",
+"kind": "health",
+"features": [
+"indirect"
+]
+},
+{
+"q": "my cpap type oxygen machine stops if the power goes",
+"expected": "guide:medical-devices-without-power",
+"kind": "health",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "should i stop my antidepressants, they make me tired",
+"expected": "none",
+"kind": "health",
+"features": []
+},
+{
+"q": "is it safe to take antihistamines while pregnant",
+"expected": "none",
+"kind": "health",
+"features": []
+},
+{
+"q": "what are the symptoms of type 2 diabetes",
+"expected": "none",
+"kind": "health",
+"features": []
+},
+{
+"q": "my ribs hurt when i breathe after i fell off the bike last week",
+"expected": "guide:rib-injury",
+"kind": "health",
+"features": [
+"indirect",
+"long"
+]
+},
+{
+"q": "period started and theres no water or shop",
+"expected": "guide:menstrual-hygiene",
+"kind": "health",
+"features": [
+"indirect"
+]
+}
+]

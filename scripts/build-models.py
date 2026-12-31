@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the files and the manifests of the packages for speech recognition and for the language models. See docs/MODELS.md."""
+"""Makes the files and the manifests of the packages for speech recognition, for the language models and for the search. See docs/MODELS.md."""
 
 import argparse
 import gzip
@@ -27,6 +27,15 @@ GEMMA = {
     "sha256": "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
 }
 LANGUAGE_MODEL = "model.gemma-4-e2b"
+# The model of meaning for the search. The app must make its values for the guides, see docs/MODELS.md.
+SEARCH = {
+    "address": "https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm",
+    "revision": "9be6e8b90982095dc05c2bd162e4b954ee4dbac7",
+    "file": "embeddinggemma-2-text-270m.litertlm",
+    "sha256": "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+}
+SEARCH_MODEL = "search.embeddinggemma-2"
+VECTOR_SIZE = 8 + 256
 # Models in the MLX format. The app needs only these files. The licenses must go with the weights.
 MLX_MODELS = {
     "model.bonsai-8b": {
@@ -160,6 +169,33 @@ def gemma_manifest(version):
     }
 
 
+def fill_search(files, vectors):
+    data = vectors.read_bytes()
+    if not data or len(data) % VECTOR_SIZE:
+        raise ValueError(f"{vectors} is not a file with the values of the guides")
+    download_large(SEARCH, SEARCH["file"], SEARCH["sha256"], files / "model.litertlm")
+    (files / "vectors.bin").write_bytes(data)
+
+
+def search_manifest(version):
+    texts = json.loads((ROOT / "Luchina/Resources/Packages.xcstrings").read_text())["strings"]["Search by meaning"]["localizations"]
+    return {
+        "format": 1,
+        "id": SEARCH_MODEL,
+        "type": "search",
+        "version": version,
+        # The first version of the app with the type `search`.
+        "minimumApp": "0.10.0",
+        "name": {language: text["stringUnit"]["value"] + ": EmbeddingGemma 2" for language, text in texts.items()},
+        "published": "2026-10-06",
+        # The languages with example phrases.
+        "languages": ["en", "ru"],
+        "license": "Apache-2.0",
+        "attribution": "EmbeddingGemma 2, Google. LiteRT-LM version by the LiteRT community.",
+        "source": f"{SEARCH['address']}/tree/{SEARCH['revision']}",
+    }
+
+
 def write(output, text, fill):
     """The folder of a package appears only when it is complete."""
     target = output / text["id"]
@@ -200,17 +236,24 @@ def manifest(model, version):
 
 
 def main():
-    names = [f"speech.{model}" for model in PACKAGES] + [LANGUAGE_MODEL, *MLX_MODELS]
+    names = [f"speech.{model}" for model in PACKAGES] + [LANGUAGE_MODEL, SEARCH_MODEL, *MLX_MODELS]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="the folder for the packages")
     parser.add_argument("packages", nargs="*", metavar="package", help=f"all packages, or some of: {', '.join(names)}")
     parser.add_argument("--version", type=int, default=1, help="the version of the packages")
+    parser.add_argument("--vectors", type=Path, help=f"the values of the guides for {SEARCH_MODEL}")
     options = parser.parse_args()
     if unknown := set(options.packages) - set(names):
         parser.error(f"unknown package: {', '.join(sorted(unknown))}")
+    if options.vectors is None:
+        if SEARCH_MODEL in options.packages:
+            parser.error(f"{SEARCH_MODEL} needs --vectors")
+        names.remove(SEARCH_MODEL)
     for name in options.packages or names:
         if name == LANGUAGE_MODEL:
             write(options.output, gemma_manifest(options.version), lambda files: download_large(GEMMA, GEMMA["file"], GEMMA["sha256"], files / "model.litertlm"))
+        elif name == SEARCH_MODEL:
+            write(options.output, search_manifest(options.version), lambda files: fill_search(files, options.vectors))
         elif name in MLX_MODELS:
             write(options.output, mlx_manifest(name, options.version), lambda files: fill_mlx(files, MLX_MODELS[name]))
         else:

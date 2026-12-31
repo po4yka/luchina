@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "id": "communication-kit",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "backpack",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukpower": {
+      "title": "Power cuts",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "charging": {
+      "title": "Lithium-ion Batteries",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/home-safety/stay-safe-at-home/rechargeable-lithium-ion-battery-safety-advice/",
+      "region": "GB",
+      "published": "2026-09-30",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
+    },
+    "t82": {
+      "title": "Talkabout T82 Owner’s Manual",
+      "publisher": "Motorola Solutions",
+      "url": "https://docs-be.motorolasolutions.com/bundle/18784/raw/resource/enus/MN003923A01-AF_enus_T82_Owners_Manual.pdf?save_local=true",
+      "region": "001",
+      "published": "2020-11-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "low": {
+      "amount": 3,
+      "unit": "month",
+      "source": "utah",
+      "quote": "Charge devices with built-in rechargeable batteries every 3 to 4 months"
+    },
+    "high": {
+      "amount": 4,
+      "unit": "month",
+      "source": "utah",
+      "quote": "Charge devices with built-in rechargeable batteries every 3 to 4 months"
+    }
+  },
+  "title": {
+    "en": "Pack a home communication kit",
+    "ru": "Домашний комплект связи"
+  },
+  "scope": {
+    "en": "For your home and the people who may have to use the kit.",
+    "ru": "Для дома и тех, кто будет пользоваться комплектом."
+  },
+  "terms": {
+    "en": "communications kit radio receiver batteries cables checklist",
+    "ru": "набор связи дома приёмник кабели батарейки список оборудования"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Separate receiving news from asking for help. Pack a battery radio with spare batteries and a way to contact others, such as a phone with a charged power bank. A broadcast receiver cannot send your request. A charged phone still needs service. Agree how to ask a neighbour for help if calls fail.",
+        "ru": "Разделите способы получать новости и просить о помощи. Подготовьте радиоприёмник с запасными батарейками и средство связи с другими людьми, например телефон с заряженным внешним аккумулятором. Через вещательный приёмник нельзя отправить просьбу. Даже заряженному телефону нужна сеть. Договоритесь, как попросить помощи у соседа, если звонки не проходят."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Disaster supply kit and backup tools"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "utah",
+          "passage": "Messengers and notes"
+        }
+      ],
+      "links": [
+        "radio-news"
+      ]
+    },
+    {
+      "text": {
+        "en": "If you plan to use walkie-talkies, check the local rules before purchase or use. Check that both ends can use the same permitted channel and matching sub-codes. Inspect the equipment first. Never use or charge damaged batteries. Test from the actual places where you plan to talk, when safe.",
+        "ru": "Если нужны рации, до покупки или включения проверьте местные правила. Убедитесь, что с обеих сторон можно выбрать один разрешённый канал и одинаковые субкоды. Сначала осмотрите оборудование. Не используйте повреждённые батарейки или аккумуляторы. Не заряжайте повреждённые аккумуляторы. Когда безопасно, проверьте связь из тех мест, где будете разговаривать."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        },
+        {
+          "source": "t82",
+          "passage": "Talking and Listening, Selecting the Sub-Code, Advanced Scan"
+        },
+        {
+          "source": "utah",
+          "passage": "Disaster supply kit and backup tools"
+        }
+      ],
+      "links": [
+        "radio-procedure",
+        "walkie-talkies"
+      ]
+    },
+    {
+      "text": {
+        "en": "Match each device to its batteries, cable and approved charger. Check the manuals and label the cables. Inspect equipment before testing. Never use or charge a damaged battery. Let a sound battery cool before charging.",
+        "ru": "Для каждого устройства подберите батарейки, кабель и одобренный производителем зарядный блок. Сверьтесь с инструкцией и подпишите кабели. До проверки осмотрите технику. Не используйте повреждённые батарейки или аккумуляторы. Не заряжайте повреждённые аккумуляторы. Исправному аккумулятору перед зарядкой дайте остыть."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "First check that a nearby smoke alarm works. At home, put both the charger and the device you charge on a hard, flat surface away from exits and escape routes. Stay awake and nearby. Unplug after charging. If there is smoke or fire, leave the building, stay out and call emergency services from safety. For swelling, unusual heat, smell or noise, or slow or incomplete charging, stop use. Disconnect power only if safe. Never open or repair the battery. Ask the manufacturer for advice from safety.",
+        "ru": "Сначала убедитесь, что рядом работает датчик дыма. Дома поставьте зарядное устройство и прибор, который заряжаете, на твёрдую ровную поверхность вдали от выходов и путей эвакуации. Не засыпайте и оставайтесь рядом. После зарядки отключите устройство от сети. При дыме или огне покиньте здание, не возвращайтесь и вызовите экстренные службы из безопасного места. При вздутии, необычном нагреве, запахе, шуме, медленной или неполной зарядке прекратите использование. Отключите питание, только если безопасно. Не вскрывайте и не ремонтируйте аккумулятор. Из безопасного места обратитесь к производителю."
+      },
+      "support": [
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        }
+      ],
+      "links": [
+        "communication-power",
+        "battery-warning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Add paper contacts, a pencil, the check-in schedule, broadcast frequencies, walkie-talkie settings and simple operating notes. Store the kit where the intended users can reach it. Ask each person to find the kit and use it without your help. Replace missing supplies after each exercise.",
+        "ru": "Добавьте бумажный список контактов, карандаш, расписание связи, частоты радиостанций, настройки раций и краткие инструкции. Держите набор в доступном для его пользователей месте. Попросите каждого найти комплект и воспользоваться им без подсказки. После тренировки восполните недостающее."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Disaster supply kit and backup tools"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Actions before and during a phone and broadband outage"
+        },
+        {
+          "source": "ukpower",
+          "passage": "Preparing for a power cut and receiving updates"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For unused equipment, remove replaceable batteries as the manual permits to prevent leak damage. Store them in a cool, dark, dry place and replace them before expiry. Follow the maker’s recharge schedule for built-in batteries. If none is given, Be Ready Utah suggests recharging every {low} to {high} months.",
+        "ru": "Из неиспользуемых устройств выньте сменные батарейки, если инструкция это допускает, чтобы протечка не испортила технику. Храните батарейки в тёмном сухом прохладном месте и заменяйте до окончания срока годности. Подзаряжайте встроенные аккумуляторы по графику производителя. Если его нет, служба Be Ready Utah советует подзарядку каждые {low}–{high} месяца."
+      },
+      "support": [
+        {
+          "source": "utah",
+          "passage": "Disaster supply kit and backup tools"
+        },
+        {
+          "source": "charging",
+          "passage": "Charging safety tips and signs of damage"
+        }
+      ],
+      "links": [
+        "communication-drill",
+        "communication-log"
+      ]
+    }
+  ]
+}
