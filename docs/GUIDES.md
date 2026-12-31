@@ -18,6 +18,13 @@ An injury guide puts the first action before the scope on screen and in speech. 
 
 Select **Evacuation, family and communication** in the menu to find guides by task. You can act now, find each other, contact your family, leave the danger area, check what to do after evacuation or prepare as a family. A task can include guides from different topics. The **Evacuation** and **No internet** modes on **Now** also show relevant guides with the plan locked.
 
+**Communicate without the internet** (`offline-communication`) is the start of a group of twelve guides. Its choices tell what still works: calls, Wi-Fi, some sites or nothing. The other guides cover preparation, walkie-talkies, messengers for phones nearby, LoRa radio, satellite devices, a local network, radio news, amateur radio, file transfer, privacy and practice. Keep these rules when you change the group:
+
+- Do not tell the user why a network does not work. Do not give a method to bypass a block.
+- Do not promise a range, delivery or privacy. A test between the user's own addresses is the only useful measure of range.
+- Tell the user to check the local law before the user buys or turns on a transmitter. Use `regional` for a country only when the source is about that country.
+- Apple changes the country lists for satellite functions. Check them again when you update `satellite-communication`.
+
 A step can link to a guide by its exact title in the language of the steps. Some steps also offer related actions by ID for that version of the guide. [GuideView](../Luchina/Features/KnowledgeView.swift) resolves each link in the current library. It omits a hidden or withdrawn target. Back returns to the previous step. Keep the first action in the text even if a link is available. A link must never be necessary to start an emergency action.
 
 **Water, hygiene and sanitation** has six shortcuts under **What happened?** and five sections. Each guide in this topic belongs to one section. A shortcut repeats a guide from a section. Add each new ID to `WaterSection.ids` as well as to `GuideTopics.membership`. Check that the shortcuts and sections show only guides from the current catalog.
