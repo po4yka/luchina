@@ -188,7 +188,8 @@ extension Household {
                 parts.append(app.text("Middle of the room", table: "Home"))
             } else if let part = room.nearest(to: mark.spot) {
                 let name = room.openings.firstIndex { $0.id == part.id }.map { room.name(ofOpening: $0, app) } ?? part.kind.title(app)
-                parts.append(app.text("Near: \(name + ", " + place.side(of: part, in: room).title(app))", table: "Home"))
+                let near = name + ", " + place.side(of: part, in: room).title(app)
+                parts.append(app.text("Near: \(near)", table: "Home"))
             }
         }
         return (parts + [mark.note]).filter { !$0.trimmed.isEmpty }.joined(separator: " — ")
@@ -196,7 +197,8 @@ extension Household {
 
     func neighbourNames(of id: UUID, _ app: AppLocale) -> String? {
         let names = neighbours(of: id).map { "\(number(of: $0.room.id) ?? 0) · " + $0.room.title(app) + ", " + $0.side.title(app) }
-        return names.isEmpty ? nil : app.text("Next to it: \(names.joined(separator: "; "))", table: "Home")
+        let list = names.joined(separator: "; ")
+        return names.isEmpty ? nil : app.text("Next to it: \(list)", table: "Home")
     }
 }
 
