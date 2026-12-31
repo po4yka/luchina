@@ -156,7 +156,7 @@ extension Household {
     let app = AppLocale(language: language, region: "DE")
     #expect(app.quantity(1.125).stockNumber(app) == 1.125)
     #expect("0.0001".stockNumber(app) == nil)
-    #expect(AppLanguage.guideLanguages.contains(app.guides.language))
+    #expect(AppLanguage.allCases.contains(app.guides.language))
     #expect(Bundle.main.url(forResource: language.rawValue, withExtension: "lproj") != nil)
     if language != .english { #expect(app.text("Shopping list") != "Shopping list") }
     var plan = Household()

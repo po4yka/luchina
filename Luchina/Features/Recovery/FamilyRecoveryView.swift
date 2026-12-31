@@ -8,6 +8,7 @@ struct FamilyRecoveryView: View {
     @State private var showsCode = false
     @State private var renewing = false
     @State private var documents = false
+    @State private var belongings = false
     @State private var preparing: UUID?
     @State private var failed = false
     @State private var giving: KeptCopy?
@@ -74,9 +75,14 @@ struct FamilyRecoveryView: View {
             if let items = plan.documents, !items.isEmpty, !peers.isEmpty {
                 Toggle(app.text("Include documents", table: "Recovery") + " · " + app.bytes(Int64(items.reduce(0) { $0 + $1.size })), isOn: $documents)
             }
+            if let record = plan.belongings, !record.isEmpty, !peers.isEmpty {
+                Toggle(app.text("Include the record of belongings", table: "Belongings") + " · " + app.bytes(Int64(record.photos.reduce(0) { $0 + $1.size })), isOn: $belongings)
+                    .accessibilityIdentifier("recovery.belongings")
+                if plan.rooms != nil { Text(app.text("Room plans are part of the home. Each copy includes them.", table: "Belongings")).font(.footnote).foregroundStyle(.secondary) }
+            }
             ForEach(peers) { peer in
                 let helper = recovery.helpers.first { $0.id == peer.id }
-                DetailLabel(title: peer.person, detail: detail(helper, recovery), symbol: helper == nil ? "iphone" : "checkmark.shield",
+                DetailLabel(title: peer.person, detail: detail(helper, plan, recovery), symbol: helper == nil ? "iphone" : "checkmark.shield",
                             color: helper.map { $0.code == recovery.code?.created } == true ? .green : .orange)
                 if nearby.copies.returning[peer.id] == nil, let state = nearby.copies.states[peer.id] {
                     Text(title(state)).font(.subheadline).accessibilityIdentifier("recovery.state")
@@ -156,10 +162,11 @@ struct FamilyRecoveryView: View {
         }
     }
 
-    private func detail(_ helper: RecoveryHelper?, _ recovery: FamilyRecovery) -> String {
+    private func detail(_ helper: RecoveryHelper?, _ plan: Household, _ recovery: FamilyRecovery) -> String {
         guard let helper else { return app.text("No copy", table: "Recovery") }
         var text = app.text("Last confirmed copy: \(app.timestamp(helper.created))", table: "Recovery")
         if !helper.documents { text += " · " + app.text("without documents", table: "Recovery") }
+        if plan.belongings?.isEmpty == false, helper.belongings != true { text += " · " + app.text("without the record of belongings", table: "Belongings") }
         if helper.code != recovery.code?.created { text += " · " + app.text("opens only with an earlier code", table: "Recovery") }
         return text
     }
@@ -185,7 +192,7 @@ struct FamilyRecoveryView: View {
         Task {
             defer { preparing = nil }
             do {
-                try await nearby.copies.prepare(for: peer, documents: documents, app: app)
+                try await nearby.copies.prepare(for: peer, documents: documents, belongings: belongings, app: app)
                 connect()
             } catch is CancellationError {} catch { failed = true }
         }

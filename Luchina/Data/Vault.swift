@@ -10,7 +10,7 @@ final class EncryptedPlan {
     init(payload: Data) { self.payload = payload }
 }
 
-/// One sealed document or family copy. The record with its ID is in the plan.
+/// One sealed document, photo or family copy. The record with its ID is in the plan.
 @Model
 final class StoredFile {
     var id: UUID
@@ -57,6 +57,11 @@ struct Vault {
                 plan.members.append(other)
                 try plan.trust(DeviceCard(device: UUID(), keys: DeviceKeys().open, person: other.name), member: other.id, knowsMeAs: plan.members[0].id)
             }
+            try vault.write(plan)
+        }
+        if ProcessInfo.processInfo.arguments.contains("-sampleRooms"), try vault.read().rooms == nil {
+            var plan = try vault.read()
+            plan.rooms = ScannedRoom.samples
             try vault.write(plan)
         }
         return vault
@@ -225,14 +230,22 @@ final class Session {
         error = nil
     }
 
-    /// The sealed bytes of a document or a family copy.
+    /// The sealed bytes of a document, a photo or a family copy.
     func file(_ id: UUID) throws -> Data {
         guard let vault else { throw VaultError.keyUnavailable }
         return try vault.file(id)
     }
 
-    func documentFiles() throws -> [UUID: Data] {
-        try Dictionary(uniqueKeysWithValues: (household?.documents ?? []).map { try ($0.id, file($0.id)) })
+    /// The sealed files that a backup of this plan needs.
+    func files(of plan: Household) async throws -> [UUID: Data] {
+        var files: [UUID: Data] = [:]
+        for record in plan.sealedRecords {
+            // A plan can have hundreds of files. The interface and the lock must work between them.
+            await Task.yield()
+            try Task.checkCancellation()
+            files[record.id] = try file(record.id)
+        }
+        return files
     }
 
     /// `reserve` keeps space for the changes of the user when another iPhone sends data.
