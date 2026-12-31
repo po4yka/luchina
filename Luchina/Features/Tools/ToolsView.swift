@@ -26,6 +26,7 @@ import SwiftUI
         .water,
         .phrasebook,
         .translation,
+        .notice,
         .shelter,
         .books,
         .sharing,
