@@ -155,7 +155,9 @@ final class PackageServer: Sendable {
     }
 
     private func body(_ connection: NWConnection, _ path: String, _ data: Data, _ from: Int) {
-        let end = min(data.count, from + (1 << 16), state.withLock { $0.holds[path] } ?? data.count)
+        // A request for the last byte is only the check that the server answers.
+        let hold = from == data.count - 1 ? nil : state.withLock { $0.holds[path] }
+        let end = min(data.count, from + (1 << 16), hold ?? data.count)
         guard end > from else {
             if case .cancelled = connection.state { return }
             if case .failed = connection.state { return }
