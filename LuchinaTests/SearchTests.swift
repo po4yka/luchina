@@ -201,6 +201,24 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    // A missing carbon monoxide guide must not lead to the guide for an unknown alarm.
+    @Test(arguments: AppLanguage.allCases)
+    func carbonMonoxideWithoutItsGuideUsesOnlyTheRegionalCall(_ language: AppLanguage) throws {
+        let queries = try #require(SearchTerms.bundled["carbon-monoxide"]?[language.rawValue]?.exact)
+        #expect(!queries.isEmpty)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter {
+            $0.key != "carbon-monoxide"
+        }, withdrawals: GuideLibrary.bundledWithdrawals)
+        let visible = GuideSearch(app(language, "001"), library: complete)
+        let local = GuideSearch(app(language), library: library)
+        let worldwide = GuideSearch(app(language, "001"), library: library)
+        for query in queries {
+            #expect(visible.find(query).first?.id == "carbon-monoxide", "\(query)")
+            #expect(local.find(query).map(\.id) == [SearchTerms.call], "\(query)")
+            #expect(worldwide.find(query).isEmpty, "\(query)")
+        }
+    }
+
     @Test(arguments: AppLanguage.allCases)
     func gasLeakQueriesRespectWithdrawalsAndTheCurrentRegion(_ language: AppLanguage) throws {
         let queries = try #require(SearchTerms.bundled["gas-smell"]?[language.rawValue]?.exact)
