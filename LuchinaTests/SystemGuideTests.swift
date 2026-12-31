@@ -6,7 +6,7 @@ import Testing
 
 @MainActor
 struct SystemGuideTests {
-    private static let languages = AppLanguage.allCases
+    private nonisolated static let languages = AppLanguage.allCases
 
     /// A person who takes the phone must not find these guides in the search, in the suggestions or in a saved shortcut.
     @Test(arguments: languages) func `the system does not get a discreet guide`(language: AppLanguage) {
