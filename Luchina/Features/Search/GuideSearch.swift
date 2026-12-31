@@ -35,6 +35,11 @@ struct SearchTerms {
     }
 }
 
+extension String {
+    /// Armenian has the signs of a question, a stress and an exclamation inside a word.
+    fileprivate var withoutArmenianSigns: String { filter { !"\u{55B}\u{55C}\u{55E}".contains($0) } }
+}
+
 /// Example phrases for each guide, as people type them, in English and Russian. They are not a part of the content of a guide. `docs/ANSWERS.md` describes the file.
 struct GuidePhrases: Decodable {
     let text: String
@@ -63,7 +68,7 @@ struct GuidePhrases: Decodable {
     fileprivate static func key(_ text: String) -> String {
         // German ß becomes SS when the reader types in capitals.
         text.lowercased().replacingOccurrences(of: "ё", with: "е").replacingOccurrences(of: "ß", with: "ss")
-            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+            .withoutArmenianSigns.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
     fileprivate static let exact: [String: [String: String]] = {
@@ -142,7 +147,7 @@ private let guideIndexes: [String: GuideIndex] = {
             let terms = SearchTerms.bundled[guide.id]?[language]
             return GuideWords(id: guide.id, text: [guide.title[language], guide.scope?[language], guide.terms[language], terms?.names, terms?.terms].compactMap(\.self).joined(separator: " "))
         }
-        return (language, GuideIndex(phrases: phrases, words: words))
+        return (language, GuideIndex(phrases: phrases, words: words, language: language))
     })
 }()
 
@@ -256,9 +261,19 @@ struct GuideSearch: Sendable {
     private let meaning: [GuideMeaning]
     private let direct: [String: String]
 
+    private static func normalize(_ text: String, language: String) -> String {
+        switch language {
+        // These signs are a part of the letters "oʻ" and "gʻ" and of a word.
+        case "uz": normalize(text.filter { !"'’‘ʻʼ`".contains($0) })
+        // Without its accent, "fața" (the face) is "fata" (the girl).
+        case "ro": normalize(text.lowercased().replacing(/[țţ]/, with: "tz"))
+        default: normalize(text)
+        }
+    }
+
     private static func normalize(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
-            .split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+            .withoutArmenianSigns.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
     // A hidden choking guide can otherwise displace the available child CPR guide.
@@ -301,19 +316,47 @@ struct GuideSearch: Sendable {
         "після утоплення", "витягли з води", "წყლიდან ამოიყვანეს", "დახრჩობის შემდეგ",
     ].map(normalize)
 
+    /// The prepared `LanguageWords`. "Kan" is blood in Uzbek and "can" in Swedish, so only the language of the interface counts.
+    private struct OwnWords {
+        let children: Set<String>
+        let absentBreathing, electricShock, afterDrowning: [String]
+        let animals: Set<Substring>
+        /// The first letters of words for a bite and for a person. With them, the question is about a person.
+        let notAnimals: [Substring]
+    }
+
+    /// A Latin word of another language can be an ordinary word: "cat" is "how much" in Romanian and "son" is "last" in Azerbaijani.
+    /// So only the common words in other scripts stay.
+    private static let ownWords: [String: OwnWords] = LanguageWords.bundled.reduce(into: [:]) { result, item in
+        let words = item.value
+        func plain(_ text: String) -> String { normalize(text, language: item.key) }
+        func isLatin(_ word: String) -> Bool { word.unicodeScalars.allSatisfy(\.isASCII) }
+        let children = plain(words.children).split(separator: " ").map(String.init)
+        let animals = words.animals.foldedForSearch.split(whereSeparator: \.isWhitespace)
+        result[item.key] = OwnWords(
+            children: Set(children).union(Self.children.filter { !isLatin($0) }),
+            absentBreathing: words.absentBreathing.map(plain), electricShock: words.electricShock.map(plain), afterDrowning: words.afterDrowning.map(plain),
+            animals: Set(animals).union(Self.animals.filter { !isLatin(String($0)) }),
+            notAnimals: (words.bites + " " + words.people).foldedForSearch.split(whereSeparator: \.isWhitespace)
+        )
+    }
+
     private func priority(_ text: String) -> String? {
-        let query = Self.normalize(text)
+        let query = Self.normalize(text, language: language)
         guard !query.isEmpty else { return nil }
-        let words = " \(query) "
-        if Self.absentBreathing.contains(where: { words.contains(" \($0) ") }) {
-            if Self.electricShock.contains(where: { words.contains(" \($0) ") }) { return "electric-shock" }
-            if !Self.animalQuery(text), WaterSearch.match(text) == "after-drowning" || Self.afterDrowning.contains(where: { words.contains(" \($0) ") }) {
+        let words = " \(query) ", own = Self.ownWords[language]
+        func has(_ common: [String], _ list: KeyPath<OwnWords, [String]>) -> Bool {
+            (common + (own?[keyPath: list] ?? [])).contains { words.contains(" \($0) ") }
+        }
+        if has(Self.absentBreathing, \.absentBreathing) {
+            if has(Self.electricShock, \.electricShock) { return "electric-shock" }
+            if !Self.animalQuery(text, language: language), WaterSearch.match(text) == "after-drowning" || has(Self.afterDrowning, \.afterDrowning) {
                 return "after-drowning"
             }
-            if !Self.children.isDisjoint(with: query.split(separator: " ").map(String.init)) { return "cpr-child" }
+            if !(own?.children ?? Self.children).isDisjoint(with: query.split(separator: " ").map(String.init)) { return "cpr-child" }
         }
         if let id = exact[Self.key(text)] { return id }
-        guard let id = direct[query], guides[id] != nil || hidden.contains(id) else { return nil }
+        guard let id = direct[Self.normalize(text)], guides[id] != nil || hidden.contains(id) else { return nil }
         return id
     }
 
@@ -481,14 +524,14 @@ struct GuideSearch: Sendable {
         // A veterinary emergency must not compete with first aid for a person.
         specificIndex = SearchIndex(entries: entries.filter { SearchTerms.specific.contains($0.id) && !$0.id.hasPrefix("pet-") }.map {
             SearchEntry(id: $0.id, title: $0.title, names: $0.names, terms: $0.terms, translated: $0.translated, text: "", urgent: $0.urgent, general: false)
-        })
-        animalIndex = SearchIndex(entries: entries.filter { $0.id.hasPrefix("pet-") || $0.id == "pets" })
+        }, language: app.language.rawValue)
+        animalIndex = SearchIndex(entries: entries.filter { $0.id.hasPrefix("pet-") || $0.id == "pets" }, language: app.language.rawValue)
         let ordinary = subjects + calls + missing + entries.filter { !SearchTerms.specific.contains($0.id) }
-        index = SearchIndex(entries: ordinary)
+        index = SearchIndex(entries: ordinary, language: app.language.rawValue)
         // Preserve prefix and spelling matches in titles and editorial terms.
         topicIndex = SearchIndex(entries: ordinary.map {
             SearchEntry(id: $0.id, title: $0.title, names: $0.names, terms: $0.terms, translated: $0.translated, text: "", urgent: $0.urgent, general: $0.general)
-        })
+        }, language: app.language.rawValue)
     }
 
     private static let animals: Set<Substring> = Set("""
@@ -501,14 +544,15 @@ struct GuideSearch: Sendable {
         """.foldedForSearch.split(whereSeparator: \.isWhitespace))
 
     private static let bites = ["bite", "bit", "scratch", "укус", "куса", "царап", "biss", "gebissen", "mord", "mors", "gryz", "ugry", "pogry", "вкус", "უკბ"]
-    static func animalQuery(_ text: String) -> Bool {
+    static func animalQuery(_ text: String, language: String) -> Bool {
+        let own = ownWords[language]
         let words = text.foldedForSearch.split { !$0.isLetter }
         // A pet can be the reason someone wants to go back into a burning home.
         // Keep the full fire phrase ahead of a match on the animal alone.
-        guard !animals.isDisjoint(with: words), GuidePhrases.fireGuide(for: text) == nil else { return false }
+        guard !(own?.animals ?? animals).isDisjoint(with: words), GuidePhrases.fireGuide(for: text) == nil else { return false }
         let people = ["child", "baby", "man", "woman", "person", "ребен", "младен", "человек", "женщин", "мужчин"]
         return !words.contains { word in
-            bites.contains { word.hasPrefix($0) } || people.contains { word.hasPrefix($0) }
+            bites.contains { word.hasPrefix($0) } || people.contains { word.hasPrefix($0) } || own?.notAnimals.contains { word.hasPrefix($0) } == true
         }
     }
 
@@ -579,7 +623,7 @@ struct GuideSearch: Sendable {
             guard id != SearchTerms.call, let guide = guides[id] else { return [] }
             return [(guide, TextSubject(id: id, isCertain: true))]
         }
-        return (Self.animalQuery(text) ? animalIndex : index).subjects(text: text, language: language).compactMap { subject in guides[subject.id].map { ($0, subject) } }
+        return (Self.animalQuery(text, language: language) ? animalIndex : index).subjects(text: text, language: language).compactMap { subject in guides[subject.id].map { ($0, subject) } }
     }
 
     /// A guide for a question. `isDanger` is true if the question can be about danger to life now.
@@ -610,7 +654,7 @@ struct GuideSearch: Sendable {
             guard let guide = exactGuide(id, text: text) else { return [] }
             return [Near(guide: guide, isDanger: guide.urgency == .immediate, score: 1)]
         }
-        if Self.animalQuery(text) {
+        if Self.animalQuery(text, language: language) {
             return animalResults(text).map { Near(guide: $0, isDanger: $0.urgency == .immediate, score: 0) }
         }
         if let match = scenario(text) {
@@ -644,7 +688,7 @@ struct GuideSearch: Sendable {
 
     /// The guides for an answer, best first, and how near each one is. Only English and Russian have an index. A text about an animal has its own search.
     func best(_ text: String) -> [Near]? {
-        if !hasRule(text), Self.animalQuery(text) { return nil }
+        if !hasRule(text), Self.animalQuery(text, language: language) { return nil }
         guard let index = index(for: text) else { return nil }
         guard !hasRule(text) else { return near(text).map { Near(guide: $0.guide, isDanger: $0.isDanger, score: $0.score, isAnswer: true) } }
         func guide(_ id: String) -> Guide? { guides[hidden.contains(id) ? SearchTerms.call : id] }
@@ -658,7 +702,7 @@ struct GuideSearch: Sendable {
     /// `isNamed` is true if a word of the text is a name of an urgent guide. A complete phrase and a text about an animal have their own rules.
     func isDanger(_ text: String, isNamed: Bool) -> Bool {
         let hasSign = isNamed || isNearDanger(text)
-        guard !hasRule(text), !Self.animalQuery(text), let index = index(for: text) else { return hasSign }
+        guard !hasRule(text), !Self.animalQuery(text, language: language), let index = index(for: text) else { return hasSign }
         // The model can add a danger that the words do not show. It never removes one, because a missed emergency is worse than a false one.
         guard index.isDanger(text: text, hasSign: hasSign, meaning: []) || !meaning.isEmpty && index.isDanger(text: text, hasSign: hasSign, meaning: meaning) else { return false }
         // The name of a place or of a means of transport is near the guides about coercion.
@@ -670,8 +714,8 @@ struct GuideSearch: Sendable {
         if let id = priority(text) { return id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate || injuries[Self.key(text)]?.danger == true }
         if let match = rolePhrase(text) { return hidden.contains(match) || guides[match]?.urgency == .immediate || danger(text) }
         if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return true }
-        if Self.animalQuery(text) { return specificPhrases?.isDanger(text: text, ordinary: animalIndex.search(query: text)) ?? false }
-        return scenario(text)?.danger == true || (phrases?.isDanger(text: text, ordinary: matches(text)) ?? false)
+        if Self.animalQuery(text, language: language) { return specificPhrases?.isDanger(text: text, ordinary: animalIndex.search(query: text), language: language) ?? false }
+        return scenario(text)?.danger == true || (phrases?.isDanger(text: text, ordinary: matches(text), language: language) ?? false)
     }
 
     /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
@@ -686,7 +730,7 @@ struct GuideSearch: Sendable {
             if let match = guides[id], match.urgency == .immediate { return match }
         }
         if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return exactGuide(id, text: text) }
-        if Self.animalQuery(text) { return animalResults(text).first { $0.urgency == .immediate } }
+        if Self.animalQuery(text, language: language) { return animalResults(text).first { $0.urgency == .immediate } }
         if let match = scenario(text), match.danger { return guides[match.id] ?? guides[SearchTerms.call] }
         let found = index(for: text)?.find(text: text, meaning: meaning) ?? []
         let nearest = found.filter { isUrgentID($0.id) && $0.score >= Self.nearUrgent }
@@ -730,7 +774,7 @@ struct GuideSearch: Sendable {
             if let guide = guides[id] { return [guide] }
             return hidden.contains(id) && !id.hasPrefix("pet-") ? [guides[SearchTerms.call]].compactMap { $0 } : []
         }
-        if Self.animalQuery(text) { return animalResults(text) }
+        if Self.animalQuery(text, language: language) { return animalResults(text) }
         // Exact titles and phrases above still work. Do not infer a hazard from a venue alone.
         if Self.venues.contains(Self.normalize(text)) { return [] }
         var found = matches(text)
@@ -820,7 +864,7 @@ struct SubjectCheck: Sendable {
 
     /// The index reads only a short text, so a long one has several parts.
     private func parts(_ text: String) -> [String] {
-        text.split(whereSeparator: { ".!?;\n".contains($0) }).flatMap { sentence in
+        text.split(whereSeparator: { ".!?;։\n".contains($0) }).flatMap { sentence in
             stride(from: 0, to: sentence.count, by: 150).map { String(sentence.dropFirst($0).prefix(200)) }
         }
     }
@@ -845,7 +889,7 @@ struct SubjectCheck: Sendable {
 
     /// A subject that needs a review of its medical and safety content.
     /// A generated text needs the wide check, because the index can reject a sign of danger.
-    func needsReview(_ text: String) -> Bool { isAboutHealth(text: text) || namesDanger(text) || parts(text).contains(where: search.isNearDanger) || isUrgent(text) || parts(text).contains { search.subjects($0).contains { $0.guide.medical && $0.subject.isCertain } } }
+    func needsReview(_ text: String) -> Bool { isAboutHealth(text: text, language: language) || namesDanger(text) || parts(text).contains(where: search.isNearDanger) || isUrgent(text) || parts(text).contains { search.subjects($0).contains { $0.guide.medical && $0.subject.isCertain } } }
 }
 
 /// Finds the kinds of places for a text, also with another word form or writing system.
@@ -856,7 +900,7 @@ struct PlaceKindSearch: Sendable {
         index = SearchIndex(entries: PlaceKind.allCases.map { kind in
             SearchEntry(id: kind.rawValue, title: kind.title(app), names: kind.single(app), terms: SearchTerms.join("place." + kind.rawValue, [app.language, .english], \.terms),
                         translated: "", text: "", urgent: false, general: false)
-        })
+        }, language: app.language.rawValue)
     }
 
     func find(_ text: String) -> [PlaceKind] { index.search(query: text).compactMap(PlaceKind.init) }

@@ -10,7 +10,7 @@ The [guide browser](../Luchina/App/GuideTopics.swift) groups the food guides in 
 | Prepare food safely | `cook-without-power`, `cooking-temperatures`, `food-hygiene`, `kitchen-cleaning` |
 | Stock up on food | `food-supply`, `food-plan`, `dry-food`, `food-dates`, `food-allergies` |
 
-The app shows the guides and their search phrases in all nine interface languages. The [translation records](guide-translations/) include the checks of urgent instructions.
+The app shows the guides and their search phrases in all interface languages. The [translation records](guide-translations/) include the checks of urgent instructions.
 
 ## Decisions for the owner
 

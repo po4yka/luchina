@@ -7,6 +7,7 @@ mod energy;
 mod exchange;
 mod fridge;
 mod guides;
+mod languages;
 mod link;
 mod measure;
 mod morse;

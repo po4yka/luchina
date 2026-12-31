@@ -29,7 +29,7 @@ In English and Russian, a step of a guide can be a passage only if the [index](#
 
 ## Index of all guides
 
-[guides.rs](../Core/src/guides.rs) selects the guides for a question in English and Russian, the languages with [example phrases](#example-phrases). The other seven languages and the questions about animals use only the rules in the other sections.
+[guides.rs](../Core/src/guides.rs) selects the guides for a question in English and Russian, the languages with [example phrases](#example-phrases). The other languages and the questions about animals use only the rules in the other sections.
 
 The index compares groups of three, four and five letters. The value of a guide is the similarity of its profile, from 0 to 1, and a half of the similarity of its nearest phrase. The profile has all example phrases, the title, the scope, the terms and the search names of the guide. The title is also a phrase. A group of letters that no guide has makes the value lower. If the example phrases do not know a Latin word in a Russian question, the index reads it as Russian in Latin letters. In the Russian interface, the English index reads a text in Latin letters if it finds a nearer guide.
 
@@ -61,7 +61,7 @@ An optional package has EmbeddingGemma 2, a model that compares the meaning of t
 
 `subjects` in [search.rs](../Core/src/search.rs) finds the subjects of a complete text. It also reads the guides that wait for a review or have a withdrawal. The answer is only used to show the emergency call and to stop a generated text. A question is urgent if one of these conditions is true:
 
-- The text has a word for a state in which a person needs help at once, such as "unconscious", "choking", "bleeding", "poisoned", "drowning" or "fire". `STATES` has these words for each of the nine languages, and the app uses only the language of the interface and English. "Brand" is a fire in German, but not in English. The length of the sentence and a question word have no effect.
+- The text has a word for a state in which a person needs help at once, such as "unconscious", "choking", "bleeding", "poisoned", "drowning" or "fire". `STATES` and [languages.rs](../Core/src/languages.rs) have these words for each language, and the app uses only the language of the interface and English. "Brand" is a fire in German, but not in English. The length of the sentence and a question word have no effect.
 - A negation is near a sign of life: "does not breathe", "won't wake up", "is not moving". A text about a phone, a lift or a letter that does not answer is not urgent.
 - Two words of an accident are near: a fall and a window, a snake and a bite, a car and a hit, pills and "swallowed". `SIGNS` has these pairs.
 - The text has the word "blood". `BLOOD` has it for each language. There are two exceptions. The first is an exact phrase such as "blood pressure" or "blood group". The second is a word of a donation or a test, at most four words away, if no word such as "losing" is there too. "Pressure" alone is not an exception, because a person also presses on a wound. Thus, "blood from the nose" is urgent for this check. No speaker checked the lists in Ukrainian, Polish and Georgian.
@@ -71,7 +71,7 @@ An optional package has EmbeddingGemma 2, a model that compares the meaning of t
 
 `OTHER_WORDS` has ordinary words that look like another form of a word in a guide, for example "chess" and "chest". They are never a subject, but they count as words of the text.
 
-Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. "With you" in Russian and Ukrainian («с собой») is also in the phrase "to kill oneself". It is ordinary only if a word of `CARRY`, such as "take" or "coffee", is at most three words away. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
+Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` and `languages.rs` have them, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. "With you" in Russian and Ukrainian («с собой») is also in the phrase "to kill oneself". It is ordinary only if a word of `CARRY`, such as "take" or "coffee", is at most three words away. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
 
 In English and Russian, the index selects the first card. In the other languages, and if the index finds no near guide, the first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth, a wish to die and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
 

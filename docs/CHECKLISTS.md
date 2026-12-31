@@ -42,7 +42,7 @@ The marks of **Leaving home** must work without authentication. They are in a [p
 
 ## Text
 
-The lists have the same languages as the guides. The interface around them has nine languages.
+The lists have the same languages as the guides. The interface around them has 28 languages.
 
 - `id` identifies a list or an item. If the meaning of an item changes, give it a new ID. Thus an old mark does not apply to the new text.
 - `basis` names each guide step that supports the text. The `code` identifies the text of that step in both languages. After a change of the step, compare the texts and then set the new code.

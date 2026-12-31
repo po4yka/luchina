@@ -1,7 +1,7 @@
 # Digital safety review
 
 Review dates 2026-12-29 and 2026-12-30. The [guides](../Luchina/Resources/Guides) contain English and Russian instructions.
-The interface and search vocabulary support nine languages. Region selection is independent of language.
+The interface and search vocabulary support 28 languages. Region selection is independent of language.
 
 ## Changes and repeat checks
 
@@ -22,14 +22,14 @@ The interface and search vocabulary support nine languages. Region selection is 
 | Fraud | suspicious-link, bank-fraud, impersonation |
 | Planning | digital-evidence, leaving-safely-online, phone-preparation |
 
-The 23 files contain 190 steps. The [translations](GUIDE_TRANSLATIONS.md) make all steps available in the nine interface languages. Each step has a source reference. The files reference 49 distinct source URLs.
+The 23 files contain 190 steps. The [translations](GUIDE_TRANSLATIONS.md) make all steps available in all interface languages. Each step has a source reference. The files reference 49 distinct source URLs.
 The immediate danger of forced access puts that guide ahead of all five sections.
 Related links use the visible catalog. A related guide opens at the start. A reader can go back to a previous step.
 Quick close does not clear the call log, the browser, the keyboard or monitoring software.
 VoiceOver can read the text without the in-app speech confirmation.
 
-The [search checks](../LuchinaTests/SearchTests.swift) use 138 example queries in each of the nine languages.
-A complete phrase selects a guide in all nine. The Answers index uses only English and Russian.
+The [search checks](../LuchinaTests/SearchTests.swift) use 138 example queries in each language.
+A complete phrase selects a guide in all of them. The Answers index uses only English and Russian.
 These include the original 48 questions. The two questions about a son now refer to the child guide.
 The [regional checks](../LuchinaTests/GuideTopicsTests.swift) distinguish the emergency call, abuse support and help with fraud.
 At least one digital guide has a support line in 36 of 39 countries.

@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1] / "Luchina"
 RESOURCES = ROOT / "Resources"
 GUIDES = {"en", "ru"}
-LANGUAGES = GUIDES | {"de", "fr", "es", "it", "pl", "uk", "ka"}
+LANGUAGES = GUIDES | {"de", "fr", "es", "it", "pl", "uk", "ka", "ro", "pt", "el", "hu", "cs", "uz", "kk", "lt", "lv", "et", "sv", "da", "fi", "sl", "hy", "az", "ky", "tg", "tk"}
 EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
 # The lists of Apple for each satellite function. `docs/COUNTRY_SUPPORT.md` records the review.
 SATELLITE = {

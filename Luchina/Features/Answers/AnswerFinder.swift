@@ -19,7 +19,7 @@ struct AnswerPassage: Identifiable, Equatable {
 
     var isGuide: Bool { if case .step = target { true } else { false } }
 
-    var input: Passage { Passage(context: title + " " + section, terms: terms, text: text) }
+    var input: Passage { Passage(context: title + " " + section, terms: terms, text: text, language: language) }
 
     /// A match on a later instruction cannot establish that the first step answers the question.
     /// The guide can still qualify through its subject. Always start with the safety conditions.
@@ -178,7 +178,7 @@ final class AnswerFinder {
             guard number == self.number else { return }
         }
         let all = found.1 + fromBooks
-        next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
+        next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all, language: app.language.rawValue) }.value
         guard number == self.number else { return }
         if found.4 == nil, let first = next.passages.first, case let .step(guide, _) = first.target {
             // If the user sees a different step, the nearest example must also confirm the guide.
@@ -189,14 +189,14 @@ final class AnswerFinder {
         if found.4 == nil, let match = found.3, !next.isEnough || (match.isExact && !next.isUrgent) {
             let best = match.guide.id
             let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == best } else { false } }
-            if let step = Self.rank(question, steps).first ?? steps.first {
+            if let step = Self.rank(question, steps, language: app.language.rawValue).first ?? steps.first {
                 next.passages = Array(([step] + next.passages.filter { $0 != step }).prefix(Self.limit))
                 next.hasGuide = true
             }
         }
         let steps = (found.4 ?? []).compactMap { id in
             let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == id } else { false } }
-            return Self.rank(question, steps).first ?? steps.first
+            return Self.rank(question, steps, language: app.language.rawValue).first ?? steps.first
         }
         if let answers = found.4 {
             // The words of a step alone do not make its guide an answer.
@@ -217,8 +217,8 @@ final class AnswerFinder {
     }
 
     /// Reviewed guides are before books, and passages with enough evidence are before all others.
-    nonisolated static func rank(_ question: String, _ all: [AnswerPassage]) -> [AnswerPassage] {
-        let ranked = rankPassages(question: question, passages: all.map(\.input)).map { item in
+    nonisolated static func rank(_ question: String, _ all: [AnswerPassage], language: String) -> [AnswerPassage] {
+        let ranked = rankPassages(question: question, passages: all.map(\.input), language: language).map { item in
             var passage = all[Int(item.index)]
             passage.isEnough = item.isEnough
             return passage
@@ -254,7 +254,7 @@ final class AnswerFinder {
     private nonisolated static func passages(_ question: String, in book: InstalledPackage, _ app: AppLocale) async -> [AnswerPassage]? {
         guard let url = book.book, let reader = await BookReader.open(url) else { return nil }
         var pages: [BookHit] = []
-        for query in queries(questionWords(question: question)) {
+        for query in queries(questionWords(question: question, language: app.language.rawValue)) {
             // Without an answer, a newer search in this book replaced this one, for example the last one of an earlier question.
             var answer = await reader.search(query)
             for _ in 0 ..< 3 where answer == nil && !Task.isCancelled { answer = await reader.search(query) }
@@ -268,12 +268,15 @@ final class AnswerFinder {
         let isForModel = !BookSet.isMedical(book.id), languages = book.manifest.languages ?? []
         // A manifest can have "rus" for "ru".
         let language = languages.count == 1 ? Locale.canonicalLanguageIdentifier(from: languages[0]) : nil
+        let bookLanguage = language.flatMap { Locale(identifier: $0).language.languageCode?.identifier } ?? app.language.rawValue
+        // The words of both languages, because a missed word about health can hurt a person.
+        let isMedical = { (text: String) in isAboutHealth(text: text, language: bookLanguage) || isAboutHealth(text: text, language: app.language.rawValue) }
         for hit in pages.prefix(pageLimit) {
             guard !Task.isCancelled else { return [] }
             guard let page = await reader.page(hit.path), page.type.hasPrefix("text/html") else { continue }
-            let parts = pagePassages(html: page.data)
+            let parts = pagePassages(html: page.data, language: bookLanguage)
             // A general book also has medical articles. The first passage tells the subject, and a later one can have no word about health.
-            let isForModel = isForModel && !isAboutHealth(text: hit.title + ". " + (parts.first?.text ?? ""))
+            let isForModel = isForModel && !isMedical(hit.title + ". " + (parts.first?.text ?? ""))
             found += parts.prefix(passageLimit - found.count).map { part in
                 AnswerPassage(target: .passage(book, hit, start(part.text)), title: hit.title, section: part.section == hit.title ? "" : part.section, text: part.text,
                               date: book.manifest.published, language: language, isForModel: isForModel)
@@ -281,11 +284,11 @@ final class AnswerFinder {
         }
         guard !Task.isCancelled else { return [] }
         // The best of this book are sufficient for the common order.
-        return rankPassages(question: question, passages: found.map(\.input)).prefix(20).map { item in
+        return rankPassages(question: question, passages: found.map(\.input), language: app.language.rawValue).prefix(20).map { item in
             let passage = found[Int(item.index)]
             // The title can have the only word about health, for example the name of a medicine.
             let all = [passage.title, passage.section, passage.text].joined(separator: ". ")
-            guard isAboutHealth(text: all) || addressesAModel(text: all) else { return passage }
+            guard isMedical(all) || addressesAModel(text: all) else { return passage }
             return AnswerPassage(target: passage.target, title: passage.title, section: passage.section, text: passage.text, date: passage.date, language: passage.language, isForModel: false)
         }
     }

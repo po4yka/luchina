@@ -29,13 +29,23 @@ import Testing
         }
     }
 
+    /// The cards that each step of the English text opens. All languages use them, so the test finds them one time.
+    private static let englishCards: [String: [Set<String>]] = {
+        let english = AppLocale(language: .english, region: "GE")
+        let catalog = Guide.catalog(english)
+        return Dictionary(uniqueKeysWithValues: catalog.map { guide in
+            (guide.id, guide.steps.indices.map { Set(guide.related(at: $0, in: english, catalog: catalog).map(\.id)) })
+        })
+    }()
+
     @Test(arguments: translated)
     func aNamedCardStillOpens(language: AppLanguage) {
-        let app = AppLocale(language: language, region: "GE"), english = AppLocale(language: .english, region: "GE")
-        let originals = Dictionary(uniqueKeysWithValues: Guide.catalog(english).map { ($0.id, $0) })
-        for guide in Guide.catalog(app) {
-            for index in guide.steps.indices {
-                let missing = Set(originals[guide.id]?.related(at: index, in: english).map(\.id) ?? []).subtracting(guide.related(at: index, in: app).map(\.id))
+        let app = AppLocale(language: language, region: "GE")
+        let catalog = Guide.catalog(app)
+        for guide in catalog {
+            let originals = Self.englishCards[guide.id] ?? []
+            for index in guide.steps.indices where originals.indices.contains(index) && !originals[index].isEmpty {
+                let missing = originals[index].subtracting(guide.related(at: index, in: app, catalog: catalog).map(\.id))
                 #expect(missing.isEmpty, "\(guide.id) \(index + 1)")
             }
         }

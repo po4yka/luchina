@@ -90,6 +90,19 @@ class GuideTests(unittest.TestCase):
         codes = {verifier["digest"](guide, text) for guide in (b"a", b"b") for text in (around, around + b"x")}
         self.assertEqual(len(codes), 4)
 
+    def test_an_added_language_needs_checks_of_its_text_by_two_vendors(self):
+        rows = [["Guides", "Start", "Start", "Start"]]
+        code = verifier["around_code"]("ro", rows)
+        self.assertNotEqual(code, verifier["around_code"]("ro", [["Guides", "Start", "Start", "Stop"]]))
+        checks = [{"vendor": vendor, "model": "model", "date": "2026-12-31", "content": code, "findings": []} for vendor in ("Anthropic", "OpenAI")]
+        check = lambda checks, content=code: verifier["check_around"]("ro", {"content": content, "checks": checks}, code)
+        check(checks)
+        finding = {"text": "Wrong word", "resolution": None}
+        for message, wrong, content in (("two vendors", checks[:1], code), ("two vendors", [checks[0], checks[1] | {"content": "earlier"}], code),
+                                        ("new text", checks, "earlier"), ("open finding", [checks[0] | {"findings": [finding]}, checks[1]], code)):
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                check(wrong, content)
+
     def test_only_a_discreet_guide_includes_the_discreet_text_in_its_code(self):
         around, discreet = verifier["interface"](), verifier["interface"](table="DiscreetGuides")
         self.assertIn("Не проверено специалистом по помощи пострадавшим от насилия.".encode(), discreet)

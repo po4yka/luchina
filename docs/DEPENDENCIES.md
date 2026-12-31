@@ -25,7 +25,7 @@ After a change of the libraries, run `./scripts/collect-licenses.py`. It writes 
 
 - **Library** — `astronomy.c`, `astronomy.h` and `LICENSE` are exact copies from the release archive [v2.1.19](https://github.com/cosinekitty/astronomy/releases/tag/v2.1.19), which has the SHA-256 code `ee466bca06c18bb0c54b30c0617c22a119c9ad9cf1fb8ae6f315824f49205fbe`. Do not edit them. The Rust binding package needs a binding generator and a compiler setting for the simulator. The app uses only 11 functions, so it declares them itself and compiles the file with the build tool `cc` 1.13.0 (MIT or Apache-2.0). `cc` is not in the app. The compiled library for iPhone has 155 KB before the linker removes the functions that the app does not use.
 - **Star catalog** — [stars.rs](../Core/src/sky/stars.rs) has 68 stars in 3 KB: the 57 navigation stars of the Nautical Almanac, Polaris, and 10 stars that complete the Big Dipper, Cassiopeia and the Southern Cross. The names, positions (J2000) and visual magnitudes come from [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), read on 26 December 2026. Its data has the CC0 1.0 license, which agrees with GPL-3.0-or-later and has no terms against App Store distribution. The magnitudes of the double stars Acamar and Mizar are for both stars together and were entered by hand.
-- **Names** — [Stars.xcstrings](../Luchina/Resources/Stars.xcstrings) has the names in nine languages. If a language has no common name, it shows the international name. A person has not checked the names.
+- **Names** — [Stars.xcstrings](../Luchina/Resources/Stars.xcstrings) has the names in all interface languages. If a language has no common name, it shows the international name. A person has not checked the names.
 - **Not selected** — HYG 4.4 uses CC BY-SA 4.0, which does not permit technical protection such as that of the App Store. Its 120,000 stars are not necessary to find north.
 - **Notices** — The app shows the license of Astronomy Engine and the source of the stars in Tools → Sun, Moon and stars → Sources and licenses.
 - **Accuracy** — The core tests compare the results with the tables of the U.S. Naval Observatory. See [Tool checks](TESTING.md#tool-checks).
@@ -54,7 +54,7 @@ Do not use Multipeer Connectivity. Apple deprecated it in 2026 and recommends th
 
 ## Language gaps
 
-The table shows the nine interface languages. System results come from macOS 27.3. Repeat the check on an iPhone.
+The table shows the first nine interface languages. The 19 languages from December 2026 are not in it. System results come from macOS 27.3. Repeat the check on an iPhone.
 
 | Function | Works | Does not work |
 | --- | --- | --- |
