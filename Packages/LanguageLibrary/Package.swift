@@ -3,7 +3,7 @@ import PackageDescription
 
 // LiteRT-LM 0.21.0 (Apache-2.0). The package of that project needs its complete Git history (more than 500 MB).
 // `Sources/LiteRTLM` has exact copies of files from the folder `swift` of the tag v0.21.0. Do not edit them.
-// `ModelSync.swift` is not here, because it downloads files. The embedding files are not here, because the app does not use them.
+// `ModelSync.swift` is not here, because it downloads files.
 let package = Package(
     name: "LanguageLibrary",
     platforms: [.iOS(.v18)],
