@@ -1,0 +1,113 @@
+{
+  "content": "52c110ef2b2443ce",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1bb2ba0ca747c7cd",
+      "findings": [
+        {
+          "text": "Step 1: The Russian wording can mean stating the current local time instead of reading back the scheduled check-in time in each person's time zone.",
+          "resolution": "Read back both ends of the check-in window in local time."
+        },
+        {
+          "text": "Step 5: Russian says to compare times after a trip, while English says when someone travels. Waiting until the trip ends can cause missed check-ins.",
+          "resolution": "Check local times before a trip."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "1bb2ba0ca747c7cd",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): 'read back their local time' and 'назвать время у себя' can be understood as stating the current local time. The useful check is the check-in window converted to each person's local time. As worded, a conversion error can go unnoticed.",
+          "resolution": "Read back the start and end of the window in local time."
+        },
+        {
+          "text": "Step 2: EN says to keep a 'paper copy' with the equipment, but RU says only 'копию' (a copy). A RU reader may keep a digital copy that is lost when the phone has no power.",
+          "resolution": "Specify a paper copy in Russian."
+        },
+        {
+          "text": "Step 3: RU 'отложите необязательные дела' means 'postpone non-essential tasks' and does not mention the phone. EN 'limit optional use' refers to device use. The RU battery-saving instruction is unclear.",
+          "resolution": "Limit phone use in both languages."
+        },
+        {
+          "text": "Step 3 (EN and RU): 'can miss alerts' is weaker than the GOV.UK source, which says a device that is turned off will not receive alerts. The source also says alerts may not arrive in airplane mode, a likely power-saving choice that the card does not mention. Minor.",
+          "resolution": "Both texts say that an off phone cannot receive alerts. They also warn about airplane mode."
+        },
+        {
+          "text": "Step 4 (EN and RU): the instruction to call emergency services for immediate danger comes third, after trying the backup and asking the outside contact. A reader who follows the sentences in order could delay an emergency call. Put immediate danger first.",
+          "resolution": "Immediate danger and missing children come before routine follow-up."
+        },
+        {
+          "text": "Step 5: EN says to compare times when 'someone travels', but RU says 'После ... поездки' (after a trip). A RU reader may not check times while someone is away in another time zone, which can cause missed check-ins.",
+          "resolution": "Compare local times before travel."
+        },
+        {
+          "text": "Sources: the 'published' dates for the Apple, GOV.UK alerts and Avon and Somerset Police pages all equal the check date, 2026-12-31. The supplied passages show no such publication dates, so these look like placeholders.",
+          "resolution": "The pages have no complete publication date in the available text. The field uses the check date under the guide rules."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "dca6634043754ea1",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "dca6634043754ea1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "714cc0e6237fbc02",
+      "findings": [
+        {
+          "text": "Step 2: The radio fallback example omits the range limitation. Utah warns that ordinary two-way radios may not even cover a neighbourhood, making them unreliable for distant contacts.",
+          "resolution": "Use a legal channel only after testing that distance. Even nearby buildings may be out of range."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "714cc0e6237fbc02",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "52c110ef2b2443ce",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "52c110ef2b2443ce",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
