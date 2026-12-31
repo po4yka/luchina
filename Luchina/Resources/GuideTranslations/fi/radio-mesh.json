@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Ota käyttöön LoRa-radioverkko",
+    "/scope": "Pieniä radioita, jotka välittävät lyhyitä tekstejä ilman internetiä tai matkapuhelinverkkoa.",
+    "/terms": "Meshtastic LoRa solmu node mesh verkoton teksti radio toistin kanava avain pitkä kantama",
+    "/steps/0/text": "Tätä verkkoa varten jokainen tarvitsee pienen LoRa-radion, joka toimii Meshtasticin kanssa ja jossa on Bluetooth. Puhelin yhdistetään siihen Bluetoothilla. Radiot välittävät toistensa lyhyitä tekstejä ilman matkapuhelinverkkoa. Ne eivät välitä puheluja, valokuvia tai verkkosivuja. Yhdellä radiolla et saa yhteyttä kehenkään.",
+    "/steps/1/text": "Tarkista sallittu taajuus, teho ja lähetysaika, ennen kuin ostat radion tai kytket sen päälle. Toiselle alueelle tarkoitettu laite voi käyttää taajuusaluetta, joka on kielletty asuinpaikassasi. Älä lähetä mitään, ennen kuin olet asettanut alueesi sovelluksessa. Seuraava vaihe kertoo järjestyksen. Älä käytä radioamatööritilaa yksityiseen verkkoon: se lähettää viestit ilman salausta ja vaatii luvan.",
+    "/steps/1/regional/GE/text": "Tarkista Georgiassa kansallisesta taajuussuunnitelmasta sallittu taajuusalue, teho ja lähetysaika, ennen kuin ostat radion tai kytket sen päälle. Meshtasticissa on useita eurooppalaisia asetuksia. Tarkista nämä rajat omalle mallillesi ja juuri niille asetuksille, joita aiot käyttää. Jos et ole varma, kysy viestintäkomissiolta ennen lähettämistä. Aseta alue seuraavan vaiheen mukaan. Älä käytä radioamatööritilaa yksityiseen verkkoon. Se vaatii luvan ja lähettää viestit ilman salausta.",
+    "/steps/2/text": "Kiinnitä antenni, ennen kuin kytket radion päälle. Ilman antennia radio voi vaurioitua. Joitakin laitteita on myyty niin, että niissä oli samat avaimet. Asenna uuteen laitteeseen ajantasainen laiteohjelmisto viralliselta sivustolta, tee täysi nollaus (se poistaa asetukset ja avaimet), poista sijainnin jakaminen käytöstä jokaiselta kanavalta ja aseta vasta sitten sallittu alue ja luo uudet avaimet.",
+    "/steps/3/text": "Luo oma kanava uudella avaimella ja jaa se kasvotusten. Kuka tahansa voi lukea oletuskanavaa. Käytä jokaisessa laitteessa samaa radion esiasetusta ja taajuuspaikkaa. Jos taajuuspaikka valitaan automaattisesti, käytä myös samaa pääkanavan nimeä. Poista sijainnin jakaminen käytöstä jokaiselta kanavalta. Muuten muut kantaman sisällä olevat voivat nähdä, missä olet. Älä lähetä kanavaasi internetiin MQTT:n kautta. Tarkista alue uudelleen, kun olet valinnut esiasetuksen. Se voi muuttua automaattisesti.",
+    "/steps/4/text": "Pidä laitteen tavallinen rooli, jonka nimi on CLIENT. Sijoita yksi radio korkeammalle, esimerkiksi yläkerran ikkunan ääreen, ja kokeile yhteyttä omien osoitteidenne välillä. Seinät, mäet ja etäisyys vaikuttavat enemmän kuin pakkauksessa kerrotaan. Älä työskentele katolla tai sähkölinjojen lähellä.",
+    "/steps/5/text": "Lähetä lyhyitä viestejä. Välitysmerkintä kertoo vain, että lähellä oleva radio kuuli viestin. Toimitusmerkintä voi johtaa harhaan, eikä se koskaan kerro, että ihminen on lukenut viestin. Pyydä vastaanottajaa vastaamaan tärkeisiin viesteihin. Kanavaviestissä oleva nimi ei todista, kuka viestin lähetti. Sopikaa yhteydenottoajoista.",
+    "/steps/6/text": "Vaikka käytössä olisi yksityinen avain, muut voivat nähdä, että radiosi lähettää ja mitkä radiot vaihtavat paketteja. Jos radio katoaa tai varastetaan, vaihda kanavan avain kaikkiin muihin radioihin. Älä käytä verkkoa piiloutuaksesi ihmiseltä, joka voi etsiä signaalia."
+  },
+  "phrases": [
+    "miten meshtastic otetaan käyttöön perheelle",
+    "mikä lora-alue pitää valita",
+    "meshtastic-laite varastettiin mitä pitää vaihtaa",
+    "miten teen yksityisen meshtastic-kanavan",
+    "toimiiko lora-verkko ilman matkapuhelinverkkoa",
+    "mihin lora-laite kannattaa sijoittaa"
+  ]
+}
