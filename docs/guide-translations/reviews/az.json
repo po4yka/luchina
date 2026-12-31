@@ -1,0 +1,111 @@
+{
+ "content": "7aa999ef1b96880b",
+ "checks": [
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "e8370833d7e861de",
+   "findings": [
+    {
+     "text": "unexploded-device: the two conditions do not have the same grammar, and the text does not say what the person is unsure of.",
+     "resolution": "Changed. The final text has two equal conditions and keeps \"unsure\" general, as in English."
+    },
+    {
+     "text": "rubble-witness: the text does not say what to move away from.",
+     "resolution": "Changed to «həmin yerdən uzaqlaşın»."
+    },
+    {
+     "text": "The condition \"If gas may be leaking\" has two different translations.",
+     "resolution": "Changed to «Qaz sızması ehtimalı varsa» in building-explosion, gas-cylinder, gas-smell, poisoning and trapped-under-rubble."
+    },
+    {
+     "text": "crash-occupant: the singular «buxar» suggests steam.",
+     "resolution": "Changed to «buxarlardan»."
+    }
+   ]
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "e8370833d7e861de",
+   "findings": [
+    {
+     "text": "Read aloud: a microphone cannot \"hear\".",
+     "resolution": "Changed. The final text says that a microphone can pick up the sound."
+    },
+    {
+     "text": "«Qaz sıza bilərsə» can mean a possible later leak and not a leak now (building-explosion, gas-cylinder, gas-smell, poisoning, trapped-under-rubble).",
+     "resolution": "Changed to «Qaz sızması ehtimalı varsa» in building-explosion, gas-cylinder, gas-smell, poisoning and trapped-under-rubble."
+    },
+    {
+     "text": "rubble-witness: the text does not say what to move away from.",
+     "resolution": "Changed to «həmin yerdən uzaqlaşın»."
+    },
+    {
+     "text": "suspicious-item: the text said that the reader must not see the item, and not that the reader must be out of sight.",
+     "resolution": "Changed. The text now says to hide behind an obstacle that can protect the reader."
+    },
+    {
+     "text": "«Rasiya» is a loan word from Russian (suspicious-item, unexploded-device).",
+     "resolution": "Not changed. «Rasiya» is the usual Azerbaijani word for a two-way radio, and all the guides use it."
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "410fe2ec1aeb9ca6",
+   "findings": []
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "410fe2ec1aeb9ca6",
+   "findings": [
+    {
+     "text": "Read aloud: «yaza bilər» says that the microphone records.",
+     "resolution": "Changed to «tuta bilər»."
+    },
+    {
+     "text": "suspicious-item: an obstacle does not always give protection.",
+     "resolution": "Changed to «sizi qoruya biləcək maneənin arxasına»."
+    },
+    {
+     "text": "unexploded-device: the limit did not include the exact distance.",
+     "resolution": "Changed to «{phone} metr və ya daha az məsafədəsinizsə»."
+    },
+    {
+     "text": "unexploded-device: \"unsure\" was only about the distance.",
+     "resolution": "Changed to «yaxud əmin deyilsinizsə»."
+    },
+    {
+     "text": "«Rasiya» is a loan word from Russian (suspicious-item, unexploded-device).",
+     "resolution": "Not changed. «Rasiya» is the usual Azerbaijani word for a two-way radio, and all the guides use it."
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "7aa999ef1b96880b",
+   "findings": []
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "7aa999ef1b96880b",
+   "findings": [
+    {
+     "text": "«Rasiya» is a loan word from Russian and names only a walkie-talkie (suspicious-item, unexploded-device).",
+     "resolution": "Not changed. «Rasiya» is the usual Azerbaijani word for a two-way radio, and all the guides use it."
+    }
+   ]
+  }
+ ]
+}
