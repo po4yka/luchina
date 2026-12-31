@@ -65,7 +65,10 @@ struct SystemRequests: ViewModifier {
             }
             .onChange(of: urgent) { _, isOpen in if !isOpen { urgentClosed() } }
             .onOpenURL { link in if let target = PublicFunction(url: link) { FunctionRequests.shared.next = target } }
-            .onChange(of: FunctionRequests.shared.next, initial: true) { _, target in if let target { open(target) } }
+            // Keep the request until the scene can present a sheet. A background sheet can be lost on return.
+            .onChange(of: phase == .active ? FunctionRequests.shared.next : nil, initial: true) { _, target in
+                if let target { open(target) }
+            }
             // The system can send the request before or after the app becomes active.
             .task(id: phase) {
                 guard phase == .active else { return }
