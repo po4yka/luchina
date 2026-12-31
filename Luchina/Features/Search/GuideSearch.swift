@@ -222,6 +222,14 @@ struct GuideSearch: Sendable {
                 for phrase in GuidePhrases.bundled[code]?[id] ?? [] {
                     add(phrase.text, id, danger: urgent.contains(id) || phrase.danger)
                 }
+                // Keep the injury and its danger flag together, as for the source phrase.
+                // Ordinary search can show the guide. Urgent search still selects the call.
+                if let texts = GuideTranslation.all(code)[id]?.phrases,
+                   let source = GuidePhrases.bundled["en"]?[id], texts.count == source.count {
+                    for (text, phrase) in zip(texts, source) where phrase.danger {
+                        add(text, id, danger: true)
+                    }
+                }
             }
         }
         return result
@@ -720,12 +728,7 @@ struct GuideSearch: Sendable {
         let words = text.foldedForSearch.split { !$0.isLetter }
         let prefixes = { (stems: [String]) in words.contains { word in stems.contains { word.hasPrefix($0) } } }
         let first: String?
-        // A report of a fall without a cause does not imply ice or a power line.
-        // Keep the call when the guide is unavailable.
-        let fall = ["fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "впав", "впала"]
-        if found.first == SearchTerms.call, words.count == 1, fall.contains(Self.key(text)) {
-            first = "older-fall"
-        } else if prefixes(["упал", "fell"]) && prefixes(["бабуш", "дедуш", "grandma", "grandpa"]) && !prefixes(["кров", "bleed", "лед", "ice"]) {
+        if prefixes(["упал", "fell"]) && prefixes(["бабуш", "дедуш", "grandma", "grandpa"]) && !prefixes(["кров", "bleed", "лед", "ice"]) {
             first = "older-fall"
         } else if prefixes(["магнит", "magnet", "батарейк"]) && prefixes(["проглот", "съел", "swallow", "ate"]) {
             first = "swallowed-battery-magnet"
