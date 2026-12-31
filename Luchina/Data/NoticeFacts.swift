@@ -77,7 +77,7 @@ struct NoticeFact: Equatable, Sendable {
         addDotted(Pattern.dotted.ranges(in: text))
         add(.date, Pattern.slashed.ranges(in: text).filter { isDate(text.part($0)) })
         // Days such as "tomorrow" in the languages that iOS knows.
-        add(.date, system.dates)
+        add(.date, system.dates.filter { !text.part($0).contains("24/7") })
         add(.date, Pattern.weekday.ranges(in: text))
         return found.sorted { $0.range.location < $1.range.location }.map {
             NoticeFact(kind: $0.kind, text: text.part($0.range).replacing("\n", with: " ").trimmed, line: block.source(of: $0.range), isUncertain: $0.isUncertain)
