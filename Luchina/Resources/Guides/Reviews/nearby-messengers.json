@@ -1,0 +1,299 @@
+{
+  "content": "db5ad6c340c9cef8",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2aa335818bed974b",
+      "findings": [
+        {
+          "text": "Briar does not relay private messages through strangers.",
+          "resolution": "Step 3 says that a private message needs a direct link."
+        },
+        {
+          "text": "The practice could pass through the internet.",
+          "resolution": "The step asks for a network with no internet and a check that both phones are offline."
+        },
+        {
+          "text": "The range of one hundred metres was too general, because Briar gives about ten.",
+          "resolution": "Both values are in step 1."
+        },
+        {
+          "text": "The bitchat location channels need the internet.",
+          "resolution": "Added to step 4."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2aa335818bed974b",
+      "findings": [
+        {
+          "text": "Briar syncs only with contacts, and private messages need direct range.",
+          "resolution": "Added to step 3."
+        },
+        {
+          "text": "The test could pass through the internet.",
+          "resolution": "Corrected in step 6."
+        },
+        {
+          "text": "The privacy warning was in the last step.",
+          "resolution": "Moved to step 1."
+        },
+        {
+          "text": "The range was too optimistic.",
+          "resolution": "The lower value from Briar added."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "209096930a9bf7e2",
+      "findings": [
+        {
+          "text": "Step 1 required all apps to be open.",
+          "resolution": "The step only asks for the same app."
+        },
+        {
+          "text": "A Briar forum needs invitations between all members.",
+          "resolution": "Added to step 3."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "209096930a9bf7e2",
+      "findings": [
+        {
+          "text": "Step 7 did not say what to turn off.",
+          "resolution": "The step names the app and Bluetooth."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d14e9dc6a8000612",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d14e9dc6a8000612",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "4076632294383860",
+      "findings": [
+        {
+          "text": "Step 3: The unconditional requirement for a direct phone connection overlooks Briar's encrypted message synchronization via removable media.",
+          "resolution": "The text now distinguishes relay by other contacts from storage on removable media."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "4076632294383860",
+      "findings": [
+        {
+          "text": "Step 3 (EN+RU): 'A private message needs a direct link between the two phones' contradicts the same step's statement that Briar works via a memory card, and the briar source, which says encrypted messages can be synced using a USB stick or SD card. Readers may wrongly rule out the removable-media route. It should say that other contacts' phones do not relay private messages.",
+          "resolution": "The text now explains that other contacts do not relay private messages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d460d28b53400edc",
+      "findings": [
+        {
+          "text": "Step 3: The Briar setup omits the initial 'Connect via Bluetooth' action. Adding contacts alone may leave users waiting for an automatic connection that has not been established.",
+          "resolution": "Added the initial Bluetooth connection in the conversation screen."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d460d28b53400edc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f03806c5ec34c6e3",
+      "findings": [
+        {
+          "text": "Step 6: Bluetooth remains enabled during the Wi-Fi test, so a successful exchange may use Bluetooth and falsely appear to confirm Wi-Fi connectivity.",
+          "resolution": "The new test separates Bluetooth from Wi-Fi."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f03806c5ec34c6e3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2b5b634c0582e19d",
+      "findings": [
+        {
+          "text": "Step 2: Missing EFF's advice to check local legal risks before downloading or using these tools.",
+          "resolution": "Step 2 now starts with a local law check."
+        },
+        {
+          "text": "Step 3: Omits Briar's password requirement of at least eight characters and advice to choose a hard-to-guess password.",
+          "resolution": "The setup now asks for a hard-to-guess password. The app controls the minimum length."
+        },
+        {
+          "text": "Step 5: The study demonstrated impersonation specifically in the broadcast channel. Russian also presents the historical vulnerabilities as current.",
+          "resolution": "Both texts now refer to the tested version and the broadcast channel."
+        },
+        {
+          "text": "Step 7: The Bluetooth shutdown instruction omits personal alarms that depend on Bluetooth, despite protecting them in step 6.",
+          "resolution": "The text now also protects alarms."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "2b5b634c0582e19d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "427f66e75682a73e",
+      "findings": [
+        {
+          "text": "Step 3: Both languages omit Briar’s recommended minimum password length of 8 characters.",
+          "resolution": "The password advice now gives the minimum in the Briar manual."
+        },
+        {
+          "text": "Step 3: Both languages present mutual invitations as mandatory for forum membership. Briar recommends them to ensure synchronization between every pair of members.",
+          "resolution": "The text now explains that the invitations are for synchronization."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "427f66e75682a73e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "700a4b09e9afdab6",
+      "findings": [
+        {
+          "text": "Step 3: Briar requires account creation and a password before adding contacts. Both languages put password selection after contact and forum setup.",
+          "resolution": "Account and password setup now precede contacts and the forum."
+        },
+        {
+          "text": "Step 3: Specify that every member must invite every other member and accept invitations even if already in the forum. Otherwise some pairs may fail to sync.",
+          "resolution": "All members now exchange and accept invitations even after joining."
+        },
+        {
+          "text": "Step 6: The distance and reply tests come after Bluetooth is turned off for Wi-Fi testing. Repeat them separately for each transport to establish both ranges.",
+          "resolution": "The test repeats the distance and reply checks separately for each method."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "700a4b09e9afdab6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "51bea6e6ecc3e8c6",
+      "findings": [
+        {
+          "text": "Step 6 (EN): Unlike the Russian version, the Bluetooth test does not explicitly tell users to enable Bluetooth on both phones. If it is off, the test can falsely indicate that offline messaging fails.",
+          "resolution": "Step 6 now explicitly turns on Bluetooth on both test phones before the first test."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "51bea6e6ecc3e8c6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "db5ad6c340c9cef8",
+      "findings": [
+        {
+          "text": "Step 7: Both languages omit turning off Wi-Fi or the hotspot used for offline messaging when no longer needed. CPJ advises disabling the communication methods used immediately afterward.",
+          "resolution": "CPJ refers to file transfers with Wi-Fi Direct, Bluetooth or NFC. This step uses a shared Wi-Fi network. Turning off the network can disconnect other users and alarms. The reader closes the app and keeps required connections."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "db5ad6c340c9cef8",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
