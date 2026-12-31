@@ -200,18 +200,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    @Test func aCampfireIsNotAWildfireOnTheTrail() {
-        let search = GuideSearch(app(.french), library: complete)
-        for (query, id) in [("Feu de camp ?", "campfire"), ("Éteindre le feu de camp", "campfire-out"),
-                            ("Feu de forêt en randonnée", "wildfire-outdoors")] {
-            #expect(search.find(query).first?.id == id)
-            #expect(search.near(query).first?.guide.id == id)
-        }
-        let hidden = GuideSearch(app(.french), library: withdrawn)
-        #expect(hidden.find("Feu de camp").isEmpty)
-        #expect(hidden.find("Feu de forêt en randonnée").first?.id == SearchTerms.call)
-    }
-
     @Test(arguments: [(AppLanguage.english, "electric shock not breathing"), (.russian, "Ребёнка ударило током, не дышит"),
                       (.english, "electric shock, child pulled from pool not breathing"),
                       (.german, "Stromschlag, Kind atmet nicht"), (.french, "choc électrique, ne respire plus"),

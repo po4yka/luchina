@@ -59,6 +59,8 @@ final class PackageStore {
     @ObservationIgnored private var work: [String: Task<Void, Never>] = [:]
     /// Files that continue from saved data. The data can be unusable, so one new attempt is permitted.
     @ObservationIgnored private var resumed: Set<String> = []
+    /// Requests that make sure that the server answers before a file continues. The user does not wait for them to pause or cancel.
+    @ObservationIgnored private var checks: [String: Task<PackageError?, Never>] = [:]
     @ObservationIgnored private var delivered: Set<String> = []
     @ObservationIgnored private var connected = false
     @ObservationIgnored private var receiving: String?
@@ -177,7 +179,10 @@ final class PackageStore {
     /// Starts a new download or continues a stopped one. The calls for one package run in order.
     @discardableResult func start(_ id: String) -> Task<Void, Never> { enqueue(id) { await $0.begin(id) } }
 
-    @discardableResult func pause(_ id: String) -> Task<Void, Never> { enqueue(id) { await $0.stop(id, nil) } }
+    @discardableResult func pause(_ id: String) -> Task<Void, Never> {
+        checks[id]?.cancel()
+        return enqueue(id) { await $0.stop(id, nil) }
+    }
 
     /// Low power mode stops the downloads. The user can continue each one.
     func pauseAll() {
@@ -186,7 +191,8 @@ final class PackageStore {
 
     /// Deletes the received files. The installed version stays.
     @discardableResult func cancel(_ id: String) -> Task<Void, Never> {
-        enqueue(id) { store in
+        checks[id]?.cancel()
+        return enqueue(id) { store in
             await store.halt(id)
             store.transfers[id] = nil
             try? store.folder.discard(id)
@@ -195,7 +201,8 @@ final class PackageStore {
     }
 
     @discardableResult func remove(_ id: String) -> Task<Void, Never> {
-        enqueue(id) { store in
+        checks[id]?.cancel()
+        return enqueue(id) { store in
             await store.halt(id)
             store.transfers[id] = nil
             try? store.folder.discard(id)
@@ -213,6 +220,7 @@ final class PackageStore {
         cellular = allowed
         settings.set(allowed, forKey: Self.cellularKey)
         for id in transfers.filter({ $0.value.state == .downloading }).keys {
+            checks[id]?.cancel()
             enqueue(id) { store in
                 guard store.transfers[id]?.state == .downloading else { return }
                 await store.halt(id)
@@ -319,13 +327,48 @@ final class PackageStore {
             if let known = offers[id] ?? transfers[id]?.manifest { transfers[id] = Transfer(manifest: known, state: .failed(reason(error)), received: [:]) }
             return
         }
-        folder.setStop(nil, id)
         let missing = folder.missing(manifest)
         transfers[id] = Transfer(manifest: manifest, state: .downloading, received: earlier.merging(complete(manifest, missing)) { $1 })
-        if missing.isEmpty { return await install(id) }
+        if missing.isEmpty {
+            folder.setStop(nil, id)
+            return await install(id)
+        }
         let needed = transfers.values.filter { $0.state == .downloading }.reduce(0) { $0 + max(0, $1.manifest.size - $1.total) }
         guard freeSpace >= needed + Self.reserve else { return await stop(id, .noSpace) }
+        if let file = missing.first(where: { folder.hasResume(id, manifest.version, $0.path) }), let url = address(manifest, file) {
+            // The data for a continuation works only once. If the server then does not answer, iOS deletes the received part.
+            let cellular = cellular
+            let check = Task { await Self.answer(url, file, cellular: cellular) }
+            checks[id] = check
+            let error = await check.value
+            checks[id] = nil
+            // Only an action that then stops or starts the download again cancels the check.
+            if check.isCancelled { return }
+            if let error { return await stop(id, error) }
+        }
+        folder.setStop(nil, id)
         missing.forEach { launch(manifest, $0) }
+    }
+
+    /// Asks for the last byte of the file. The result is nil if the server sends it.
+    private nonisolated static func answer(_ url: URL, _ file: PackageManifest.File, cellular: Bool) async -> PackageError? {
+        let setup = await limit(.ephemeral, cellular: cellular)
+        setup.timeoutIntervalForRequest = 20
+        let session = URLSession(configuration: setup)
+        defer { session.invalidateAndCancel() }
+        var request = URLRequest(url: url)
+        request.setValue("bytes=\(file.size - 1)-", forHTTPHeaderField: "Range")
+        do {
+            // This does not read the body, because a server without ranges sends the full file.
+            let (_, response) = try await session.bytes(for: request)
+            return [200, 206].contains((response as? HTTPURLResponse)?.statusCode) ? nil : .server
+        } catch {
+            return PackageError(transfer: error)
+        }
+    }
+
+    private func address(_ manifest: PackageManifest, _ file: PackageManifest.File) -> URL? {
+        trust.server?.appending(path: "\(manifest.id)/\(manifest.version)/\(file.path)")
     }
 
     private func complete(_ manifest: PackageManifest, _ missing: [PackageManifest.File]) -> [String: Int64] {
@@ -334,14 +377,14 @@ final class PackageStore {
     }
 
     private func launch(_ manifest: PackageManifest, _ file: PackageManifest.File) {
-        guard let server = trust.server else { return }
+        guard let url = address(manifest, file) else { return }
         let session = sessions[cellular ? 1 : 0]
         let task: URLSessionDownloadTask
         if let data = folder.takeResume(id: manifest.id, version: manifest.version, path: file.path) {
             resumed.insert(manifest.id + "/" + file.path)
             task = session.downloadTask(withResumeData: data)
         } else {
-            task = session.downloadTask(with: server.appending(path: "\(manifest.id)/\(manifest.version)/\(file.path)"))
+            task = session.downloadTask(with: url)
         }
         task.taskDescription = PackageTask(manifest, file).description
         task.countOfBytesClientExpectsToReceive = file.size
@@ -364,13 +407,21 @@ final class PackageStore {
                 folder.saveResume(data, id: id, version: file.version, path: file.path)
             }
         }
+        // Without this data, the received part of the file is lost.
+        guard var transfer = transfers[id] else { return }
+        for file in folder.missing(transfer.manifest) where !folder.hasResume(id, transfer.manifest.version, file.path) {
+            transfer.received[file.path] = nil
+        }
+        transfers[id] = transfer
     }
 
     private func stop(_ id: String, _ error: PackageError?) async {
         guard let transfer = transfers[id], transfer.state != .checking || error != nil else { return }
         transfers[id]?.state = error.map(State.failed) ?? .paused
+        // Before the first `await`, so a late event cannot start or install anything.
         folder.setStop(.init(error: error, received: transfer.total), id)
         await halt(id)
+        folder.setStop(.init(error: error, received: transfers[id]?.total ?? 0), id)
     }
 
     private func install(_ id: String) async {
@@ -419,8 +470,6 @@ final class PackageStore {
                 launch(manifest, entry)
                 return
             }
-            // Without resume data, the received part is lost.
-            if let error, error != .offline { transfers[file.id]?.received[file.path] = nil }
             let reason = error.map(reason)
             enqueue(file.id) { store in
                 guard store.isCurrent(file), store.folder.stop(file.id) == nil else { return }

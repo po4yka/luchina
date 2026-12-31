@@ -651,10 +651,46 @@ private let part = "tiles/a.bin"
         test.server.hold(path, nil)
         try await test.wait { !test.store.installed.isEmpty }
         #expect(try test.content() == data)
-        // Each new request asks only for the rest of the file, so no received part loads again.
-        let starts = test.server.requests.filter { $0.path == path }.map { $0.range ?? 0 }
+        // Each new request asks only for the rest of the file, so no received part loads again. The check asks for the last byte.
+        let starts = test.server.requests.filter { $0.path == path }.map { $0.range ?? 0 }.filter { $0 != data.count - 1 }
         #expect(starts.first == 0 && starts.count >= 3 && starts.dropFirst().allSatisfy { $0 > 0 } && starts == starts.sorted(), "\(starts)")
         #expect(starts.last ?? 0 >= 1_000_000, "\(starts)")
+    }
+
+    /// The system can drop the incomplete file of a transfer. This occurred with a map of 5 GB after 3.5 GB.
+    @Test(arguments: ["", "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"])
+    func `a bad connection keeps the received parts`(answer: String) async throws {
+        let test = try Fixture(background: true)
+        let path = "/map.test/1/\(part)"
+        let data = bytes(6_000_000)
+        test.server.publish(TestPackage(files: [part: data]))
+        test.server.hold(path, 1)
+        await test.store.checkForPackages()
+        test.store.start("map.test")
+        try await test.feed([path], until: 3_000_000)
+        await test.store.pause("map.test").value
+
+        // The server is there, but it sends no file.
+        test.server.answer(path, answer)
+        let earlier = test.server.requests.count
+        test.store.start("map.test")
+        try await test.wait { test.server.requests.count > earlier }
+        // A pause does not wait for the answer.
+        let begin = ContinuousClock.now
+        await test.store.pause("map.test").value
+        #expect(ContinuousClock.now - begin < .seconds(5))
+        test.store.start("map.test")
+        try await test.wait(.seconds(40)) { test.store.transfers["map.test"]?.state == .failed(answer.isEmpty ? .offline : .server) }
+        let kept = try #require(test.store.transfers["map.test"]?.total)
+
+        test.server.answer(path, nil)
+        test.server.hold(path, nil)
+        let failed = test.server.requests.count
+        test.store.start("map.test")
+        try await test.wait { !test.store.installed.isEmpty }
+        #expect(try test.content() == data)
+        let starts = test.server.requests.dropFirst(failed).filter { $0.path == path }.map { $0.range ?? 0 }
+        #expect(kept >= 2_000_000 && starts.allSatisfy { $0 >= 2_000_000 }, "\(kept) \(starts)")
     }
 
     @Test(arguments: [false, true, false, true, false, true]) func `cancel and remove stop a background download`(remove: Bool) async throws {
