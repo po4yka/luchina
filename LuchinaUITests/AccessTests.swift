@@ -550,6 +550,52 @@ final class AccessTests: XCTestCase {
         }
     }
 
+    func testLockedFridgeToolSurvivesRelaunch() {
+        // Each language after the first finds the entry of the previous launch.
+        for locale in ["en-001", "ru-GE", "ka-GE"] {
+            let app = openTools(locale, arguments: largeText)
+            open("tool.fridge", in: app)
+            XCTAssertTrue(app.descendants(matching: .any)["fridge.warning"].firstMatch.appears())
+            let start = app.buttons["fridge.start"]
+            let clear = app.buttons["fridge.clear"]
+            if locale == "en-001" {
+                // An earlier failed run can leave an entry.
+                if !start.exists { clearFridge(clear, in: app) }
+                attach(app, "Fridge-start-\(locale)")
+                reveal(start, in: app).tap()
+                reveal(app.buttons["fridge.door"].firstMatch, in: app).tap()
+                app.buttons["Stayed closed"].firstMatch.tap()
+            }
+            let fridge = app.descendants(matching: .any)["fridge.fridge"].firstMatch
+            reveal(fridge, in: app)
+            if locale == "en-001" { XCTAssertTrue(fridge.label.contains("Time left"), fridge.label) }
+            attach(app, "Fridge-\(locale)")
+            let freezer = app.descendants(matching: .any)["fridge.freezer"].firstMatch
+            reveal(freezer, in: app)
+            if locale == "en-001" { XCTAssertTrue(freezer.label.contains("The time left is not known"), freezer.label) }
+            attach(app, "Freezer-\(locale)")
+            if locale == "ka-GE" { clearFridge(clear, in: app) }
+            if locale == "ru-GE" {
+                for guide in ["fridge-without-power", "food-after-power-cut"] {
+                    open("guide.link.\(guide)", in: app)
+                    reveal(app.buttons["guide.tool.fridge"].firstMatch, in: app)
+                    attach(app, "Guide-\(guide)")
+                    app.navigationBars.buttons.element(boundBy: 0).tap()
+                }
+            }
+            app.terminate()
+        }
+    }
+
+    private func clearFridge(_ clear: XCUIElement, in app: XCUIApplication) {
+        reveal(clear, in: app).tap()
+        let confirm = app.buttons["fridge.clear.confirm"].firstMatch
+        XCTAssertTrue(confirm.appears())
+        confirm.tap()
+        XCTAssertTrue(clear.disappears())
+        for _ in 0 ..< 5 where !app.buttons["fridge.start"].isHittable { app.swipeDown() }
+    }
+
     private func flip(_ toggle: XCUIElement, in app: XCUIApplication) {
         for _ in 0 ..< 5 where !(toggle.exists && toggle.isHittable) { app.swipeUp(velocity: .slow) }
         toggle.flip()
