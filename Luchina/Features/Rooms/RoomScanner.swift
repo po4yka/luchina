@@ -289,7 +289,7 @@ struct RoomScanner: View {
             Text(text)
         } actions: {
             actions()
-        }.accessibilityIdentifier("scan.message")
+        }
     }
 
     private func text(_ problem: RoomScan.Problem) -> String {

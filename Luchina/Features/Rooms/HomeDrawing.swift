@@ -193,7 +193,11 @@ struct HomeDrawing {
         guard let image = UIImage(systemName: kind.symbol, withConfiguration: configuration)?.withTintColor(colors.paper, renderingMode: .alwaysOriginal) else { return }
         let fit = min((side - 6) / image.size.width, (side - 6) / image.size.height)
         let size = CGSize(width: image.size.width * fit, height: image.size.height * fit)
-        image.draw(in: CGRect(x: point.x - size.width / 2, y: point.y - size.height / 2, width: size.width, height: size.height))
+        // A PDF draws a tinted symbol as a filled rectangle, so the symbol goes there as pixels.
+        let format = UIGraphicsImageRendererFormat()
+        (format.scale, format.opaque) = (4, false)
+        let pixels = UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+        pixels.draw(in: CGRect(x: point.x - size.width / 2, y: point.y - size.height / 2, width: size.width, height: size.height))
     }
 
     /// A line of one metre in the lower left corner.
