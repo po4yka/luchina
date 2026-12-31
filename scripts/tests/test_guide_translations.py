@@ -28,6 +28,11 @@ class GuideTranslationTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.check(name, self.translate(name))
 
+    def test_every_language_is_complete(self):
+        for language in tool["LANGUAGES"]:
+            with self.subTest(language=language):
+                self.assertEqual(tool["check_language"](language), [])
+
     def test_wrong_data_is_rejected(self):
         named = next((name, path) for name, item in self.items.items() for path, english, _ in item["text"]
                      if any(f"“{other}”" in english for source in self.items.values()

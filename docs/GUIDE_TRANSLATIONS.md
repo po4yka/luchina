@@ -27,3 +27,11 @@ The file `<id>.json` has three fields:
 3. To name a card, use its exact translated title in the quotation marks of the language: „ “ for German and Georgian, „ ” for Polish and « » without inner spaces for the other languages.
 4. Use the words that emergency services in countries with that language use. Address the reader in the same form as the interface.
 5. Check every translation of an `immediate` guide, `app.regions` and `app.shelter` with models from two vendors. Record the models, the dates, the findings and the resolutions in `docs/guide-translations/<language>.md`. A model check is not a professional or human review.
+
+## In the app
+
+[GuideTranslations.swift](../Luchina/App/GuideTranslations.swift) reads one language when a screen needs it. A translation applies only to a bundled guide. An update package can bring a different edition, so the app shows and reads that guide in English.
+
+Search uses the translated titles, terms and steps. A complete search phrase selects its guide. The [index for answers](ANSWERS.md) and its danger limits stay in English and Russian, because no test set confirms the limits for the other languages.
+
+If you change a guide, translate its changed text in all seven languages in the same pull request. The script test in CI fails until the source codes agree.

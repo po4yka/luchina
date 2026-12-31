@@ -38,9 +38,12 @@ targets:
     platform: iOS
     sources:
       - path: Luchina
-        excludes: [Resources/Guides, Resources/Phrasebook, Resources/TimeZones]
+        excludes: [Resources/Guides, Resources/GuideTranslations, Resources/Phrasebook, Resources/TimeZones]
       # A folder reference: a new guide file needs no project change.
       - path: Luchina/Resources/Guides
+        type: folder
+        buildPhase: resources
+      - path: Luchina/Resources/GuideTranslations
         type: folder
         buildPhase: resources
       - path: Luchina/Resources/Phrasebook
