@@ -44,6 +44,7 @@ struct FridgeView: View {
     @State private var entry = Date.now
     @State private var isInvalid = false
     @State private var clearing = false
+    @State private var timer = LiveTimer(.fridge)
 
     private var cut: PowerCut? { PowerCut(stored: stored) }
 
@@ -60,6 +61,8 @@ struct FridgeView: View {
                     let current = cut.advanced()
                     if current.needsCheck { check }
                     if let estimate = current.fridge { result(estimate, of: current, isFreezer: false) }
+                    LiveTimerSection(timer: timer, state: timerState(current),
+                                     note: app.text("The timer is only for the fridge, because iOS shows no timer longer than 8 hours. If the clock of the iPhone changes, open this screen.", table: "LiveTimer"))
                     if let estimate = current.freezer { result(estimate, of: current, isFreezer: true) }
                 }
                 times(cut)
@@ -72,8 +75,19 @@ struct FridgeView: View {
         .navigationTitle(app.text("Fridge without power", table: "Fridge"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        .onChange(of: phase, initial: true) { if phase != .inactive { update() } }
+        .onChange(of: phase, initial: true) {
+            if phase != .inactive { update() }
+            timer.refresh()
+        }
+        // Another answer, a clear entry or the return of the power also changes the lock screen.
+        .onChange(of: stored, initial: true) { timer.correct(cut?.advanced().liveTimer(app)) }
+        .onChange(of: app) { timer.correct(cut?.advanced().liveTimer(app)) }
         .onReceive(NotificationCenter.default.publisher(for: .NSSystemClockDidChange).receive(on: RunLoop.main)) { _ in update() }
+    }
+
+    /// After the limit, a new timer has no use.
+    private func timerState(_ cut: PowerCut) -> LiveTimer.State? {
+        cut.liveTimer(app).flatMap { $0.isOver() ? nil : $0 }
     }
 
     // MARK: Results

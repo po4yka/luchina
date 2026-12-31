@@ -17,7 +17,7 @@ struct SystemFunctionTests {
     }
 
     @Test func `saved shortcuts keep their function`() {
-        #expect(PublicFunction.allCases.map(\.rawValue) == ["urgent", "light", "compass", "water", "hospital", "phrases"])
+        #expect(PublicFunction.allCases.map(\.rawValue) == ["urgent", "light", "compass", "water", "hospital", "phrases", "fridge", "departure"])
         #expect(OpenFunctionIntent.persistentIdentifier == "OpenFunctionIntent")
     }
 

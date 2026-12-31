@@ -10,6 +10,24 @@ extension Tool {
     )
 }
 
+extension Departure {
+    /// Returns nil if it is too late or if the daylight is too short.
+    func liveTimer(_ app: AppLocale, zone: TimeZone, now: Date) -> LiveTimerAttributes.ContentState? {
+        guard state == .inTime else { return nil }
+        var notes = [app.text("In danger, leave at once.", table: "LiveTimer")]
+        if time.excludesHeight { notes.insert(app.text("The time for the ascent and the descent is not included.", table: "LiveTimer"), at: 0) }
+        let end = Date(timeIntervalSince1970: latest)
+        // The lock screen has no other sign that the time belongs to another place.
+        let isAway = zone.secondsFromGMT(for: end) != TimeZone.current.secondsFromGMT(for: end)
+        let place = isAway ? (zone.localizedName(for: .shortGeneric, locale: app.locale) ?? zone.identifier) : nil
+        let label = app.text("Latest departure", table: "Departure") + (place.map { " (\($0))" } ?? "")
+        return .init(start: now, end: .init(label: label, date: end),
+                     later: turnaround.map { .init(label: app.text("Turn back at the latest", table: "Departure"), date: Date(timeIntervalSince1970: $0)) },
+                     title: app.text("Departure time for a walk", table: "Departure"), passed: app.text("The latest departure has passed", table: "LiveTimer"),
+                     note: notes.joined(separator: " "), locale: app.locale.identifier, zone: zone)
+    }
+}
+
 /// The entries for a walk. The distance and the heights are in the units of the region.
 struct WalkEntry {
     /// Kilometres per hour. The sources give 2 to 5. A person with an injury or a small child can be slower.
@@ -96,6 +114,7 @@ struct DepartureView: View {
     private static let dates = Date.now.addingTimeInterval(-86400) ... Date(timeIntervalSince1970: 4_102_358_400)
 
     @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
     @State private var sensor = CompassSensor()
     @State private var entry = WalkEntry()
     @State private var limit: Limit?
@@ -106,6 +125,7 @@ struct DepartureView: View {
     /// `nil` until the user enters a time, so the present time is never an entered time.
     @State private var deadline: Date?
     @State private var routeDistance: String?
+    @State private var timer = LiveTimer(.departure)
     /// The distance of a route on the map, in metres.
     var routeMeters: Double?
 
@@ -133,6 +153,7 @@ struct DepartureView: View {
                 limitSection
                 timeSection
                 if let walk = entry.walk(app.locale), let limit { resultSection(walk, limit, now: context.date) }
+                LiveTimerSection(timer: timer, state: timerState(now: context.date), hasResult: hasResult)
                 Section {
                     NavigationLink(app.text("Method and sources", table: "Departure")) { DepartureSources() }
                         .accessibilityIdentifier("departure.sources")
@@ -144,6 +165,7 @@ struct DepartureView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         // The screen asks for the location only after the user selects it.
         .runsWhileVisible(start: { if limit == .sunsetHere { sensor.start() } }, stop: sensor.stop)
+        .onChange(of: phase, initial: true) { timer.refresh() }
         .onChange(of: limit) { if limit == .sunsetHere { sensor.start() } else { sensor.stop() } }
         .onChange(of: zoneName) { old, _ in
             let oldZone = old.flatMap(TimeZone.init(identifier:)) ?? .current
@@ -157,6 +179,25 @@ struct DepartureView: View {
             routeDistance = text
             entry.distance = text
         }
+    }
+
+    private var hasResult: Bool {
+        guard entry.walk(app.locale) != nil, let limit else { return false }
+        return limit == .time ? deadline != nil : place?.daylight(on: date, zone: zone) != nil
+    }
+
+    /// The latest departure for the lock screen. The entries are not saved, so an empty form does not change a timer.
+    private func timerState(now: Date) -> LiveTimer.State? {
+        guard let walk = entry.walk(app.locale), let limit else { return nil }
+        let result: Departure?
+        if limit == .time {
+            result = deadline.flatMap { Luchina.departure(walk: walk, deadline: $0.timeIntervalSince1970, light: nil, now: now.timeIntervalSince1970) }
+        } else if case let .light(from, until) = place?.daylight(on: date, zone: zone) {
+            result = Luchina.departure(walk: walk, deadline: until, light: from, now: now.timeIntervalSince1970)
+        } else {
+            result = nil
+        }
+        return result?.liveTimer(app, zone: zone, now: now)
     }
 
     // MARK: Entries
