@@ -1,12 +1,12 @@
 {
   "format": 2,
   "id": "cook-without-power",
-  "version": 4,
+  "version": 5,
   "urgency": "plan",
   "medical": true,
   "symbol": "cooktop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "sources": {
     "foodstock": {
       "title": "Food",
@@ -179,15 +179,6 @@
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "cdcstore": {
-      "title": "How to Create an Emergency Water Supply",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
-      "region": "US",
-      "published": "2025-06-27",
-      "checked": "2026-12-30",
-      "license": "US public domain"
-    },
     "sja": {
       "title": "How to put someone in the recovery position",
       "publisher": "St John Ambulance",
@@ -277,6 +268,15 @@
       "published": "2026-12-01",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "water": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
   "values": {
@@ -303,18 +303,6 @@
       "unit": "fahrenheit",
       "source": "foodchart",
       "quote": "40°F (4°C) or above for more than 2 hours"
-    },
-    "bleach": {
-      "amount": 1,
-      "unit": "count",
-      "source": "foodstock",
-      "quote": "one part bleach to 10 parts water"
-    },
-    "water": {
-      "amount": 10,
-      "unit": "count",
-      "source": "foodstock",
-      "quote": "one part bleach to 10 parts water"
     },
     "fridge": {
       "amount": 4,
@@ -362,8 +350,8 @@
   "steps": [
     {
       "text": {
-        "en": "Carbon monoxide alarm, suspected poisoning or gas leak? Get into fresh air away from exhaust now. Help others out only if safe. Near a leak, do not smoke, vape or use flames, switches or phones. Call emergency services from safety outside. Report who is missing and where. Do not look for the source. Stay out until responders allow return. Do not reuse faulty equipment before professional servicing.\nHeadache, dizziness, weakness or nausea can signal poisoning even without an alarm.",
-        "ru": "Сработал датчик угарного газа, подозреваете отравление или утечку газа? Сразу выходите на свежий воздух подальше от выхлопа. Выведите тех, кому можете помочь без риска. Рядом с утечкой не зажигайте огонь, не курите и не используйте электронные сигареты. Не трогайте выключатели и не пользуйтесь телефоном. Из безопасного места на улице вызовите экстренную службу. Скажите, кто остался внутри и где. Не ищите источник. Не возвращайтесь без разрешения спасателей. Не пользуйтесь неисправным оборудованием до ремонта специалистом.\nГоловная боль, головокружение, слабость или тошнота могут указывать на отравление даже без сигнала."
+        "en": "Fire or dangerous smoke? Warn others and get out now. Close doors behind you. Call emergency services from safety. Stay out. Do not enter a smoke-filled route. Use another safe exit. If there is none, close the door and call now. Give your location.\nCarbon monoxide alarm, suspected poisoning or gas leak? Get into fresh air away from exhaust now. Help others out only if safe. Near a leak, do not smoke, vape or use flames, switches or phones. Call emergency services from safety outside. Report who is missing and where. Do not look for the source. Stay out until responders allow return. Do not reuse faulty equipment before professional servicing.\nHeadache, dizziness, weakness or nausea can signal poisoning even without an alarm.",
+        "ru": "Пожар или опасное задымление? Предупредите других и сразу выходите. Закрывайте двери за собой. Из безопасного места вызовите экстренную службу. Не возвращайтесь. Не идите через густой дым. Используйте другой безопасный выход. Если его нет, закройте дверь, сразу вызовите экстренную службу и сообщите, где вы.\nСработал датчик угарного газа, подозреваете отравление или утечку газа? Сразу выходите на свежий воздух подальше от выхлопа. Выведите тех, кому можете помочь без риска. Рядом с утечкой не зажигайте огонь, не курите и не используйте электронные сигареты. Не трогайте выключатели и не пользуйтесь телефоном. Из безопасного места на улице вызовите экстренную службу. Скажите, кто остался внутри и где. Не ищите источник. Не возвращайтесь без разрешения спасателей. Не пользуйтесь неисправным оборудованием до ремонта специалистом.\nГоловная боль, головокружение, слабость или тошнота могут указывать на отравление даже без сигнала."
       },
       "support": [
         {
@@ -393,11 +381,28 @@
         {
           "source": "carbon",
           "passage": "What to do after a CO alarm, malfunctioning appliances"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape, Never go back inside and After you’ve escaped"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "escape",
+          "passage": "Plan your escape, second route if the first is blocked"
         }
       ],
       "links": [
         "carbon-monoxide",
-        "gas-smell"
+        "gas-smell",
+        "trapped-by-fire"
       ],
       "choices": [
         {
@@ -416,15 +421,15 @@
         },
         {
           "label": {
-            "en": "Possible gas leak, no poisoning signs or alarm",
-            "ru": "Возможна утечка, нет признаков отравления и сигнала"
+            "en": "Fire, dangerous smoke, smoke exposure or possible gas leak",
+            "ru": "Пожар, опасное задымление, вдыхание дыма или возможная утечка газа"
           },
           "step": 11
         },
         {
           "label": {
-            "en": "No alarm, no suspected poisoning and no suspected leak. Check food",
-            "ru": "Нет сигнала, нет подозрения на отравление или утечку. Проверить еду"
+            "en": "No fire, smoke, smoke exposure, alarm, suspected poisoning or leak. Check food",
+            "ru": "Нет пожара, дыма, сигнала и подозрений на отравление или утечку. Никто не вдыхал дым. Проверить еду"
           },
           "step": 2
         }
@@ -432,8 +437,8 @@
     },
     {
       "text": {
-        "en": "If safe and no gas leak is suspected, turn off the electric cooker before power returns. Choose food that needs no heat or refrigeration. Wash hands and utensils. Keep raw food separate from ready-to-eat food.\nNever taste food to check it. Discard food with an unusual look, smell or texture and swollen, dented, rusty or leaking cans. Discard food and packages that flood water may have touched. If in doubt, throw it away.\nDiscard perishables from a fridge without power for {fridge} hours or more unless ice kept them cold. Discard perishables from the fridge or freezer if you are unsure they stayed at {cold} °C ({cold-f} °F) or below. Cooking cannot make unsafe food safe.",
-        "ru": "Если безопасно и нет подозрения на утечку газа, выключите электроплиту до возвращения света. Выберите еду, которой не нужны готовка и холодильник. Вымойте руки и посуду. Держите сырые продукты отдельно от готовых.\nНе пробуйте еду для проверки. Выбросьте продукты необычного вида, запаха или консистенции, вздутые, помятые, ржавые или протекающие банки. Выбросьте продукты, если их или упаковки могла коснуться паводковая вода. Сомневаетесь — выбросьте.\nВыбросьте скоропортящиеся продукты из холодильника, если света не было {fridge} часа или дольше и лёд не сохранял холод. Выбросьте такие продукты из холодильника и морозильника, если не уверены, что они всё время оставались при {cold} °C ({cold-f} °F) или ниже. Готовка не сделает их безопасными."
+        "en": "If safe and no gas leak is suspected, turn off the electric cooker before power returns. Choose food that needs no heat or refrigeration. Wash hands and utensils with soap and safe water. If fuel, toxic chemicals or radioactive substances could be in the water, use another safe supply. Boiling or disinfection cannot make it safe. Keep raw food separate from ready-to-eat food.\nNever taste food to check it. Discard food with an unusual look, smell or texture and swollen, dented, rusty or leaking cans. Discard food and packages that flood water may have touched. If in doubt, throw it away.\nDiscard perishables from a fridge without power for {fridge} hours or more unless ice kept them cold. Discard perishables from the fridge or freezer if you are unsure they stayed at {cold} °C ({cold-f} °F) or below. Cooking cannot make unsafe food safe.",
+        "ru": "Если безопасно и нет подозрения на утечку газа, выключите электроплиту до возвращения света. Выберите еду, которой не нужны готовка и холодильник. Вымойте руки и посуду безопасной водой с мылом. Если в воде могут быть топливо, ядовитые химикаты или радиоактивные вещества, найдите другой безопасный источник. Кипячение и обеззараживание такую воду не очистят. Держите сырые продукты отдельно от готовых.\nНе пробуйте еду для проверки. Выбросьте продукты необычного вида, запаха или консистенции, вздутые, помятые, ржавые или протекающие банки. Выбросьте продукты, если их или упаковки могла коснуться паводковая вода. Сомневаетесь — выбросьте.\nВыбросьте скоропортящиеся продукты из холодильника, если света не было {fridge} часа или дольше и лёд не сохранял холод. Выбросьте такие продукты из холодильника и морозильника, если не уверены, что они всё время оставались при {cold} °C ({cold-f} °F) или ниже. Готовка не сделает их безопасными."
       },
       "support": [
         {
@@ -479,12 +484,17 @@
         {
           "source": "propane",
           "passage": "No flames or sparks during a suspected gas leak"
+        },
+        {
+          "source": "water",
+          "passage": "Water with fuel or toxic chemicals in it"
         }
       ],
       "links": [
         "food-after-power-cut",
         "food-after-flood",
-        "fridge-without-power"
+        "fridge-without-power",
+        "safer-water"
       ]
     },
     {
@@ -618,8 +628,8 @@
     },
     {
       "text": {
-        "en": "Stay with the pan. Turn off the burner if you leave, see smoke or notice the grease boiling. Turn pot handles back, keep children out of the cooking area and keep a lid near.",
-        "ru": "Не оставляйте еду без присмотра. Выключите горелку, если отходите, пошёл дым или закипел жир. Ручки кастрюль поверните назад. Не подпускайте детей к месту готовки. Держите крышку рядом."
+        "en": "Stay with the pan. When you finish cooking, turn off the burner before you leave. If grease boils or starts to smoke, turn off the heat only if safe and without delay. In a fire, dangerous smoke or a suspected gas leak, leave immediately without touching the controls. Warn others. Call emergency services from safety. Stay out.\nTurn pot handles back, keep children out of the cooking area and keep a lid near.",
+        "ru": "Не оставляйте еду без присмотра. Закончив готовить, выключите горелку перед уходом. Если жир закипел или задымился, выключите нагрев только без риска и задержки. При пожаре, опасном задымлении или подозрении на утечку газа сразу уходите, не трогая регуляторы. Предупредите других. Из безопасного места вызовите экстренную службу. Не возвращайтесь.\nРучки кастрюль поверните назад. Не подпускайте детей к месту готовки. Держите крышку рядом."
       },
       "support": [
         {
@@ -629,13 +639,29 @@
         {
           "source": "fires",
           "passage": "Cooking"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape, Never go back inside and After you’ve escaped"
+        },
+        {
+          "source": "portable",
+          "passage": "If There are Signs of a Leak"
+        },
+        {
+          "source": "propane",
+          "passage": "Report the leak and Do not return to the building or area"
         }
       ]
     },
     {
       "text": {
-        "en": "Pan on fire? Never use water or move the pan. Do not fight the fire. Turn off the heat only if safe without delay or reaching over the pan. Warn others. Move everyone away from the fire. If indoors, get everyone out now. Close doors behind you. Call emergency services from safety. Report missing people and stay out. If trapped, close the door, call now, give your location, block gaps and signal at a window.",
-        "ru": "Загорелась посуда? Не лейте воду и не двигайте посуду. Не тушите сами. Выключите нагрев только без риска и задержки. Не тянитесь над посудой. Предупредите других. Уведите всех от огня. Если вы в здании, сразу выведите всех наружу. Закрывайте двери за собой. Из безопасного места вызовите экстренную службу. Скажите, кого не хватает. Не возвращайтесь. Если выход отрезан, закройте дверь, сразу позвоните в экстренную службу, назовите своё место, закройте щели и подайте сигнал из окна."
+        "en": "Fire or dangerous smoke? Never use water or move the pan. Do not fight the fire. Warn others and get away from fire and smoke now. If indoors, get out immediately. Help others out only if safe and without delaying your escape. Close doors behind you. Call emergency services from safety. Report missing people and stay out. Do not enter a smoke-filled route. Use another safe exit. If there is none, close the door, call now, give your location, block gaps and signal at a window.",
+        "ru": "Пожар или опасное задымление? Не лейте воду и не двигайте посуду. Не тушите сами. Предупредите других и сразу уходите от огня и дыма. Если вы в здании, сразу выходите наружу. Помогайте другим выйти только без риска и задержки. Закрывайте двери за собой. Из безопасного места вызовите экстренную службу. Скажите, кого не хватает. Не возвращайтесь. Не идите через густой дым. Используйте другой безопасный выход. Если его нет, закройте дверь, сразу позвоните в экстренную службу, назовите своё место, закройте щели и подайте сигнал из окна."
       },
       "support": [
         {
@@ -657,6 +683,18 @@
         {
           "source": "homefire",
           "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "portable",
+          "passage": "If There are Signs of a Leak"
+        },
+        {
+          "source": "propane",
+          "passage": "Report the leak and Do not return to the building or area"
+        },
+        {
+          "source": "escape",
+          "passage": "Plan your escape, second route if the first is blocked"
         }
       ],
       "links": [
@@ -666,15 +704,15 @@
       "choices": [
         {
           "label": {
-            "en": "A pan caught fire",
-            "ru": "Загорелась посуда"
+            "en": "Fire, dangerous smoke, smoke exposure or possible gas leak",
+            "ru": "Пожар, опасное задымление, вдыхание дыма или возможная утечка газа"
           },
           "step": 11
         },
         {
           "label": {
-            "en": "No fire",
-            "ru": "Пожара нет"
+            "en": "No fire, smoke or suspected leak. No one breathed in smoke",
+            "ru": "Нет пожара, дыма и подозрения на утечку. Никто не вдыхал дым"
           },
           "step": 7
         }
@@ -682,8 +720,8 @@
     },
     {
       "text": {
-        "en": "Never heat a sealed can. Discard damaged cans and any that flood water may have touched. For an intact factory can, wash the lid with safe water, use a clean opener and transfer the food to a pan. Eat it cold only if it is ready to eat and needs no refrigeration.\nIf heating food in its can instead, first remove the label, wash with safe water and disinfect the outside with {bleach} part regular unscented liquid household chlorine bleach to {water} parts water. Open before heating.",
-        "ru": "Не нагревайте закрытую банку. Выбросьте повреждённые банки и те, которых могла коснуться паводковая вода. У целой заводской банки вымойте крышку безопасной водой, откройте чистым консервным ножом и переложите еду в кастрюлю. Холодными ешьте только готовые консервы, которым не нужен холодильник.\nЕсли греете еду прямо в банке, сначала снимите этикетку, вымойте банку безопасной водой и обеззаразьте снаружи раствором обычного жидкого бытового хлорного отбеливателя без отдушек ({bleach} часть на {water} частей воды). Перед нагревом откройте банку."
+        "en": "Never heat a sealed can. Discard damaged cans and any that flood water may have touched. For an intact factory can, wash the lid with safe water, use a clean opener and transfer the food to a pan. Eat it cold only if it is ready to eat and needs no refrigeration.",
+        "ru": "Не нагревайте закрытую банку. Выбросьте повреждённые банки и те, которых могла коснуться паводковая вода. У целой заводской банки вымойте крышку безопасной водой, откройте чистым консервным ножом и переложите еду в кастрюлю. Холодными ешьте только готовые консервы, которым не нужен холодильник."
       },
       "support": [
         {
@@ -699,16 +737,13 @@
           "passage": "If Flooding Occurs"
         },
         {
-          "source": "cdcstore",
-          "passage": "Other considerations, unscented liquid household chlorine bleach for general sanitizing"
-        },
-        {
           "source": "handling",
           "passage": "Clean, lids before opening and clean utensils"
         }
       ],
       "links": [
-        "food-after-flood"
+        "food-after-flood",
+        "unsafe-cans"
       ]
     },
     {
@@ -751,7 +786,10 @@
         }
       ],
       "links": [
-        "food-after-power-cut"
+        "food-after-power-cut",
+        "food-hygiene",
+        "cooking-temperatures",
+        "leftovers"
       ],
       "speech": {
         "en": "Check storage before cooking. Discard food if in doubt. Stay with the food. Wash hands and utensils. Keep raw food separate. Cook meat, poultry, fish and eggs thoroughly. Check the required internal temperature with a food thermometer. If you cannot check or do not know the safe temperature, choose ready-to-eat food.\nCheck leftovers too. Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it. Refrigerate leftovers promptly if the fridge stays cold. Count time from preparation for freshly cooked food or from removal from refrigeration for chilled food. Do not wait for food to warm up.",
@@ -838,8 +876,8 @@
     },
     {
       "text": {
-        "en": "Stay away from the fire or leak. If no one has called, call emergency services from safety now. Give aid only in a safe place. No response? Request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing. If breathing normally, keep the airway open and monitor breathing.\nAfter breathing smoke or fumes, get medical help. Call an ambulance for hoarseness, prolonged coughing fits, difficulty breathing or confusion, even if these start later.\nDo not go back to the equipment. After a gas leak, stay out of the area until emergency responders, the gas supplier or a qualified technician say it is safe to return. Have a qualified professional check the equipment before reuse.",
-        "ru": "Оставайтесь вдали от огня или места утечки. Если ещё не звонили, сразу вызовите экстренную службу из безопасного места. Помогайте только в безопасном месте. Нет реакции? Сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием.\nПосле вдыхания дыма или паров обратитесь за медицинской помощью. При осиплости, затяжных приступах кашля, одышке или спутанности сознания вызовите скорую, даже если симптомы появились позже.\nНе возвращайтесь к оборудованию. После утечки газа не возвращайтесь к месту утечки, пока спасатели, поставщик газа или квалифицированный специалист не подтвердят, что там безопасно. Не пользуйтесь оборудованием до проверки специалистом."
+        "en": "Stay away from the fire or leak. If no one has called, call emergency services from safety now. Give aid only in a safe place. No response? Request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start CPR and follow the operator. Gasping is not normal breathing. If breathing normally, keep the airway open and monitor breathing.\nAfter breathing smoke or fumes, get medical help. Call an ambulance for hoarseness, prolonged coughing fits, difficulty breathing or confusion, even if these start later.\nDo not go back to the equipment. After a gas leak, stay out of the area until emergency responders say it is safe to return. Have a qualified professional check the equipment before reuse.",
+        "ru": "Оставайтесь вдали от огня или места утечки. Если ещё не звонили, сразу вызовите экстренную службу из безопасного места. Помогайте только в безопасном месте. Нет реакции? Сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием.\nПосле вдыхания дыма или паров обратитесь за медицинской помощью. При осиплости, затяжных приступах кашля, одышке или спутанности сознания вызовите скорую, даже если симптомы появились позже.\nНе возвращайтесь к оборудованию. После утечки газа не возвращайтесь к месту утечки, пока спасатели не подтвердят, что там безопасно. Не пользуйтесь оборудованием до проверки специалистом."
       },
       "support": [
         {
@@ -894,8 +932,8 @@
         "cpr-child"
       ],
       "speech": {
-        "en": "Stay away from the fire or leak. If no one has called, call emergency services from safety now. Give aid only in a safe place. No response? Request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start cardiopulmonary resuscitation and follow the operator. Gasping is not normal breathing. If breathing normally, keep the airway open and monitor breathing.\nAfter breathing smoke or fumes, get medical help. Call an ambulance for hoarseness, prolonged coughing fits, difficulty breathing or confusion, even if these start later.\nDo not go back to the equipment. After a gas leak, stay out of the area until emergency responders, the gas supplier or a qualified technician say it is safe to return. Have a qualified professional check the equipment before reuse.",
-        "ru": "Оставайтесь вдали от огня или места утечки. Если ещё не звонили, сразу вызовите экстренную службу из безопасного места. Помогайте только в безопасном месте. Нет реакции? Сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием.\nПосле вдыхания дыма или паров обратитесь за медицинской помощью. При осиплости, затяжных приступах кашля, одышке или спутанности сознания вызовите скорую, даже если симптомы появились позже.\nНе возвращайтесь к оборудованию. После утечки газа не возвращайтесь к месту утечки, пока спасатели, поставщик газа или квалифицированный специалист не подтвердят, что там безопасно. Не пользуйтесь оборудованием до проверки специалистом."
+        "en": "Stay away from the fire or leak. If no one has called, call emergency services from safety now. Give aid only in a safe place. No response? Request an ambulance now. Check breathing as you call. If unresponsive and not breathing normally, start cardiopulmonary resuscitation and follow the operator. Gasping is not normal breathing. If breathing normally, keep the airway open and monitor breathing.\nAfter breathing smoke or fumes, get medical help. Call an ambulance for hoarseness, prolonged coughing fits, difficulty breathing or confusion, even if these start later.\nDo not go back to the equipment. After a gas leak, stay out of the area until emergency responders say it is safe to return. Have a qualified professional check the equipment before reuse.",
+        "ru": "Оставайтесь вдали от огня или места утечки. Если ещё не звонили, сразу вызовите экстренную службу из безопасного места. Помогайте только в безопасном месте. Нет реакции? Сразу вызовите скорую. Во время звонка проверьте дыхание. Если нет реакции и нормального дыхания, начните сердечно-лёгочную реанимацию и следуйте указаниям диспетчера. Судорожные вдохи не считаются нормальным дыханием. При нормальном дыхании держите дыхательные пути открытыми и следите за дыханием.\nПосле вдыхания дыма или паров обратитесь за медицинской помощью. При осиплости, затяжных приступах кашля, одышке или спутанности сознания вызовите скорую, даже если симптомы появились позже.\nНе возвращайтесь к оборудованию. После утечки газа не возвращайтесь к месту утечки, пока спасатели не подтвердят, что там безопасно. Не пользуйтесь оборудованием до проверки специалистом."
       }
     }
   ]

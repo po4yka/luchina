@@ -131,6 +131,12 @@ of rejected findings gives a reason.
 - `recovery-position` 22 has an age limit in Russian that the English button does not have.
 - `spiked-drink` 14 addresses the reader and a helper in the same text.
 
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The corrected text describes a loss of muscle tone in an infant and includes wild berries outside forests. The berry search phrase uses the same scope.
+
 ## Gas, carbon monoxide and stove heating
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
@@ -160,3 +166,7 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 | OpenAI | `power-cut/steps/2/text` | The engine prohibition covers starting but misses keeping an engine running. The vehicle restrictions are narrowed to cars. | Updated the translation. |
 | OpenAI | `stove-season-preparation/steps/0/text` | The translation forbids connecting another appliance but does not prohibit using an existing shared flue. | Updated the translation. |
 | OpenAI | `wood-stove/steps/2/text` | The smoke alarm requirement outside sleeping areas is narrowed to locations outside bedrooms. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it.

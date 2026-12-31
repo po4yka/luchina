@@ -760,6 +760,12 @@ These defects were found in the comparison with the English text. All are correc
 - stairwell-smoke /steps/3/text (major): “Drinnen” loses the restriction to crawling inside the flat and could be understood to include smoke-filled communal areas. Accepted with other wording.
 - dam-danger /steps/0/speech (minor): “Losfährst” narrows the instruction to people travelling by vehicle or boat, excluding those setting out on foot. Accepted.
 
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+Neither check found an urgent translation error. The value check caught an incomplete vegetable rule in thawed-food. The text and speech now give both limits and the conditions for refreezing.
+
 ## Gas, carbon monoxide and stove heating
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
@@ -775,3 +781,7 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 | OpenAI | `gas-cylinder/phrase/8` | The search phrase drops the LPG specification and narrows moving the cylinder to carrying it away. | Updated the translation. |
 | OpenAI | `gas-cylinder/phrase/11` | The translation omits the gas tank as the source of the smell and changes the van to a motorhome, weakening the tank-specific search intent. | Updated the translation. |
 | OpenAI | `generator-safety/steps/4/text` | “Niemals selbst etwas” extends the prohibition to connecting anything to the building wiring. The source specifically prohibits connecting the generator yourself. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The text now says to leave the area immediately without touching the controls.

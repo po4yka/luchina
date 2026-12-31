@@ -379,8 +379,8 @@ The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) use
 | assisted-evacuation/2 | A key in the palm | — | The key settles on the trusted helper’s palm before release. The owner points to supplies and an inactive device. |
 | home-fire/2 | Back of the hand | Smoke only after opening | Check contact with the door, then the handle. The door stays closed with smoke outside. Compare this with a brief opening and closure when smoke appears behind it. |
 | toilet-without-water/7 | Changing the liner | Partly full at day’s end | The tie closes before the inner bag clears the rim. A new liner seats inside the same support in both cases. |
-| food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
-| cook-without-power/7 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
+| food-after-flood/7 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
+| cook-without-power/7 | Before heating | — | Clean the lid before opening. The heat control stays off. |
 | water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
 | infant-feeding/16 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
 

@@ -11,7 +11,7 @@ enum Priority: CaseIterable {
     /// A private line is visible only with an unlocked plan.
     var isPrivate: Bool {
         switch self {
-        case .readiness, .updates, .battery, .downloads, .channels, .guides: false
+        case .readiness, .updates, .battery, .downloads, .channels, .guides, .things: false
         default: true
         }
     }
@@ -92,7 +92,7 @@ extension Mode {
     var guides: [String] {
         switch self {
         case .blackout: OutageGroup.allCases.flatMap(\.ids)
-        case .evacuating: ["evacuate-or-shelter", "leave-now", "cannot-evacuate", "evacuation", "family-separated", "meeting-point", "share-status"]
+        case .evacuating: ["evacuate-or-shelter", "leave-now", "cannot-evacuate", "evacuation", "travel-food", "family-separated", "meeting-point", "share-status"]
         case .offline: ["no-communication", "offline-communication", "overloaded-networks", "missed-check-in", "meeting-point", "share-status",
                         "short-message", "verify-alert", "offline-phone"]
         case .normal, .preparing: []
@@ -216,6 +216,7 @@ struct ModeSection: View {
             } else {
                 ForEach(mode.availableGuides(in: catalog)) { card in guideRow(card) }
             }
+        case .things: ChecklistLink(id: ChecklistCatalog.leavingHome, identifier: "now.things")
         default: EmptyView()
         }
     }
@@ -277,9 +278,7 @@ struct ModeSection: View {
         case .route: route(item, plan)
         case .documents:
             link(item, app.text("Saved — \((plan.documents ?? []).count)", table: "Experience"), "doc.on.doc") { PlanGate { _ in DocumentsView() } }
-        case .things:
-            link(item, app.text("Items in your supplies — \(plan.inventory.batches.count { $0.amount > 0 })", table: "Experience"), "backpack") { PlanGate { _ in BatchList() } }
-        case .readiness, .battery, .downloads, .channels, .guides: EmptyView()
+        case .readiness, .battery, .downloads, .channels, .guides, .things: EmptyView()
         }
     }
 

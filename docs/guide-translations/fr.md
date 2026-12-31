@@ -95,6 +95,12 @@ These points were not changed. The source text is not in the scope of a translat
 - `sewage-spill` repeats an instruction in line 17.
 - The meaning is not clear in `avalanche` line 8, `after-drowning` line 10 and `outage-plan` line 5.
 
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The wild-food keywords named one genus. The corrected search terms cover poisonous mushrooms in general.
+
 ## Gas, carbon monoxide and stove heating
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
@@ -110,3 +116,7 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 | OpenAI | `generator-safety/phrase/8` | The translation omits petrol as the generator’s fuel, losing a specific search detail. | Updated the translation. |
 | OpenAI | `stove-season-preparation/terms` | The explicit chimney search term is missing. The French terms cover chimney sweeping but omit the chimney itself. | Updated the translation. |
 | OpenAI | `gas-cylinder/phrase/11` | The term for a cylinder excluded a fixed tank. | Used the term for a gas tank and made the plan to cook imminent. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The displayed and spoken instructions now cover gasping without a frequency limit.

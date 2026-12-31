@@ -135,17 +135,9 @@ private struct WindowLabel: View {
     }
 }
 
-private struct WindowEditor: View {
+struct ContactClock: View {
     @Environment(\.appLocale) private var app
-    @Environment(Session.self) private var session
-    @State var draft: ContactWindow
-    let plan: Household
-
-    private var symbols: [String] {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = app.currentLocale
-        return calendar.weekdaySymbols
-    }
+    @Binding var draft: ContactWindow
 
     /// The picker edits a clock time without a zone.
     private var time: Binding<Date> {
@@ -160,21 +152,57 @@ private struct WindowEditor: View {
     }
 
     var body: some View {
+        DatePicker(app.text("Time", table: "Family"), selection: time, displayedComponents: .hourAndMinute)
+            .environment(\.timeZone, .gmt).environment(\.locale, app.locale)
+        NavigationLink {
+            ZonePicker(app: app, title: app.text("Agreed time zone", table: "Family"), selection: Binding(
+                get: { draft.zone }, set: { if let zone = $0 { draft.zone = zone } }
+            ))
+        } label: {
+            LabeledContent(app.text("Agreed time zone", table: "Family"), value: draft.zone)
+        }.accessibilityIdentifier("window.zone")
+        Stepper(app.text("Duration — \(draft.minutes) min", table: "Family"), value: $draft.minutes, in: 5 ... 1440, step: 5)
+    }
+}
+
+struct ContactDays: View {
+    @Environment(\.appLocale) private var app
+    @Binding var draft: ContactWindow
+
+    private var symbols: [String] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = app.currentLocale
+        return calendar.weekdaySymbols
+    }
+
+    var body: some View {
+        Section(app.text("Days of the week", table: "Family")) {
+            ForEach(1 ... 7, id: \.self) { day in
+                Toggle(symbols[day - 1], isOn: Binding(
+                    get: { draft.weekdays.contains(day) },
+                    set: { on in
+                        draft.weekdays.removeAll { $0 == day }
+                        if on { draft.weekdays = (draft.weekdays + [day]).sorted() }
+                    }
+                ))
+            }
+        }
+    }
+}
+
+private struct WindowEditor: View {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    @State var draft: ContactWindow
+    let plan: Household
+
+    var body: some View {
         Editor(title: app.text("Contact time", table: "Family"), draft: draft, valid: draft.valid && draft.timeZone != nil,
                remove: plan.windows.contains { $0.id == draft.id } ? { session.update { $0.windows.removeAll { $0.id == draft.id } } } : nil,
                save: save) {
             Section {
                 EntryField(title: app.text("Name", table: "Family"), prompt: app.text("Optional"), text: $draft.name, fieldID: "window.name")
-                DatePicker(app.text("Time", table: "Family"), selection: time, displayedComponents: .hourAndMinute)
-                    .environment(\.timeZone, .gmt).environment(\.locale, app.locale)
-                NavigationLink {
-                    ZonePicker(app: app, title: app.text("Agreed time zone", table: "Family"), selection: Binding(
-                        get: { draft.zone }, set: { if let zone = $0 { draft.zone = zone } }
-                    ))
-                } label: {
-                    LabeledContent(app.text("Agreed time zone", table: "Family"), value: draft.zone)
-                }.accessibilityIdentifier("window.zone")
-                Stepper(app.text("Duration — \(draft.minutes) min", table: "Family"), value: $draft.minutes, in: 5 ... 1440, step: 5)
+                ContactClock(draft: $draft)
                 Picker(app.text("Group", table: "Family"), selection: $draft.group) {
                     Text(app.text("All members", table: "Family")).tag(UUID?.none)
                     ForEach(plan.groups) { Text($0.name).tag(UUID?.some($0.id)) }
@@ -182,17 +210,7 @@ private struct WindowEditor: View {
                 EntryField(title: app.text("Method", table: "Family"), prompt: app.text("For example, call first, then SMS", table: "Family"),
                            text: $draft.method, fieldID: "window.method")
             }
-            Section(app.text("Days of the week", table: "Family")) {
-                ForEach(1 ... 7, id: \.self) { day in
-                    Toggle(symbols[day - 1], isOn: Binding(
-                        get: { draft.weekdays.contains(day) },
-                        set: { on in
-                            draft.weekdays.removeAll { $0 == day }
-                            if on { draft.weekdays = (draft.weekdays + [day]).sorted() }
-                        }
-                    ))
-                }
-            }
+            ContactDays(draft: $draft)
             if draft.valid, let zone = draft.timeZone {
                 Section {
                     let now = Date.now

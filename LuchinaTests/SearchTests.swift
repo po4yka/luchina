@@ -32,6 +32,12 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
 @Suite struct GuideSearchTests {
+    private func examples(_ id: String, _ language: AppLanguage) throws -> [String] {
+        let texts = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text)
+            ?? GuideTranslation.all(language.rawValue)[id]?.phrases
+        return try #require(texts)
+    }
+
     @Test func radioNamesDoNotReplaceWindWarnings() {
         let search = GuideSearch(app(.english), library: complete)
         for query in ["wind", "high wind", "high winds"] {
@@ -66,9 +72,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
                 #expect(!speech.contains("{") && !speech.contains("СЛР") && !speech.contains("CPR"))
             }
             #expect(search.find(guide.title).prefix(3).contains { $0.id == id }, "\(guide.title)")
-            let examples = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text)
-                ?? GuideTranslation.all(language.rawValue)[id]?.phrases
-            let phrases = try #require(examples)
+            let phrases = try examples(id, language)
             #expect(!phrases.isEmpty)
             for phrase in phrases {
                 #expect(search.near(phrase).first?.guide.id == id, "\(id) — \(phrase)")
@@ -431,8 +435,8 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
                 #expect(Set(found).isSubset(of: [id, SearchTerms.call]), "\(text) -> \(found)")
             }
             // The answer screen has its own phrase index. Exercise it separately from the list.
-            let phrase = try #require(GuidePhrases.bundled[language.rawValue]?[id]?.first)
-            #expect(search.near(phrase.text).first?.guide.id == id, "\(id): \(phrase.text)")
+            let phrase = try #require(examples(id, language).first)
+            #expect(search.near(phrase).first?.guide.id == id, "\(id): \(phrase)")
         }
     }
 
@@ -447,9 +451,10 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     func eachFirePhraseOpensItsOwnGuide(_ language: AppLanguage) throws {
         let search = GuideSearch(app(language), library: complete)
         for id in SearchTerms.fireSubjects {
-            let phrases = try #require(GuidePhrases.bundled[language.rawValue]?[id])
+            let phrases = try examples(id, language)
+            #expect(!phrases.isEmpty)
             for phrase in phrases {
-                #expect(search.find(phrase.text + "!").first?.id == id, "\(id) — \(phrase.text)")
+                #expect(search.find(phrase + "!").first?.id == id, "\(id) — \(phrase)")
             }
         }
     }
@@ -517,9 +522,9 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             #expect(matches.first == SearchTerms.call, "\(text) -> \(matches)")
             #expect(Set(matches).isDisjoint(with: missing))
             #expect(worldwide.find(text).isEmpty, "\(text)")
-            let phrase = try #require(GuidePhrases.bundled[language.rawValue]?[id]?.first)
-            #expect(georgia.near(phrase.text).first?.guide.id == SearchTerms.call, "\(phrase.text)")
-            #expect(worldwide.near(phrase.text).isEmpty, "\(phrase.text)")
+            let phrase = try #require(examples(id, language).first)
+            #expect(georgia.near(phrase).first?.guide.id == SearchTerms.call, "\(phrase)")
+            #expect(worldwide.near(phrase).isEmpty, "\(phrase)")
         }
     }
 
@@ -671,6 +676,53 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             let found = search.find(query).prefix(3).map(\.id)
             #expect(found.contains(id), "\(query) -> \(found)")
         }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func foodTopicsRespectVisibilityAndRegionalCalls(_ language: AppLanguage) throws {
+        let all = GuideSearch(app(language), library: complete)
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        let worldwide = GuideSearch(app(language, "001"), library: withdrawn)
+        let ids = FoodGuideSection.allCases.flatMap(\.ids)
+        #expect(ids.count == 20 && Set(ids).count == 20)
+        for id in ids {
+            let words = try #require(SearchTerms.bundled[id]?[language.rawValue])
+            let name = try #require(words.names)
+            let urgent = ["botulism", "wild-food"].contains(id)
+            let examples = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text)
+                ?? GuideTranslation.all(language.rawValue)[id]?.phrases ?? []
+            let aliases = words.exact ?? []
+            for query in [name] + aliases + examples {
+                let text = "  \(query.uppercased())?"
+                #expect(all.find(text).first?.id == id, "\(language) \(query)")
+                #expect(all.near(text).first?.guide.id == id)
+                #expect(all.subjects(text).first?.guide.id == id)
+                #expect(hidden.subjects(text).isEmpty)
+                #expect(hidden.find(text).map(\.id) == (urgent ? [SearchTerms.call] : []))
+                #expect(worldwide.find(text).isEmpty)
+                if urgent {
+                    #expect(all.urgent(text, certain: [])?.id == id)
+                    #expect(worldwide.isNearDanger(text))
+                    #expect(worldwide.urgent(text, certain: []) == nil)
+                    #expect(hidden.near(text).first?.isDanger == true)
+                }
+            }
+        }
+    }
+
+    @Test func foodQueriesFromTheAudit() throws {
+        let all = GuideSearch(app(.russian), library: complete)
+        for (text, id) in ["ботулизм": "botulism", "после домашних грибов двоится в глазах": "botulism",
+                           "разморозилось мясо": "thawed-food", "холодильник без света": "fridge-without-power",
+                           "как хранить еду": "food-supply", "можно ли есть рис": "leftovers",
+                           "Вареный рис?": "leftovers", "мука": "dry-food", "мясо разморозилось": "thawed-food"] {
+            #expect(all.find(text).first?.id == id)
+        }
+        let data = Data(#"{"format":1,"withdrawn":[{"id":"botulism","versions":[1]},{"id":"leftovers","versions":[1]}]}"#.utf8)
+        let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: data)
+        let search = GuideSearch(app(.russian), library: withdrawn)
+        #expect(search.find("ботулизм").map(\.id) == [SearchTerms.call])
+        #expect(search.find("можно ли есть рис").isEmpty)
     }
 
     @Test func eachGuideHasWordsInEachLanguage() throws {

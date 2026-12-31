@@ -107,6 +107,7 @@ struct GuideDocument: Decodable {
         let anchor: String?
         /// A choice starts an alternative path. It ends before the next choice.
         let choice: GuideText?
+        let category: GuideText?
     }
 
     let format: Int
@@ -235,6 +236,7 @@ struct GuideDocument: Decodable {
                   links.allSatisfy({ $0 != id && !$0.hasPrefix(id + "#") && $0.wholeMatch(of: /[a-z]+(-[a-z]+)*(#[a-z]+(-[a-z]+)*)?/) != nil }) else { return false }
         }
         if let message = step.timerEnd, step.timer == nil || !readable(message) { return false }
+        if let category = step.category, !readable(category) { return false }
         if let speech = step.speech, !readable(speech) { return false }
         if let image = step.illustration, !readable(image.label) { return false }
         if let action = step.timerAction, step.timer == nil || !readable(action) { return false }
@@ -348,6 +350,7 @@ struct GuideLibrary {
         "insect-sting", "spider-scorpion", "marine-sting", "low-blood-sugar", "head-injury", "sudden-confusion", "dislocation",
         "sepsis", "meningitis", "maternal-emergency", "ketoacidosis", "chemical-burn", "abdominal-pain",
         "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk", "suicide-risk",
+        "botulism", "wild-food",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
         "missing-child", "lost-child", "lost-child-outdoors", "separated-hiker", "missing-vulnerable-adult", "dementia-missing", "child-abducted", "family-abduction", "relative-abducted",

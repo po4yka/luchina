@@ -112,6 +112,12 @@ The Italian text follows the English text in these places.
 - Some search phrases use a masculine or feminine speaker, as a user can type them.
 - `rip-current` uses «corrente di risacca» in the title and «corrente di ritorno» in the text. Both terms are in use.
 
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The instructions now exclude driving in all cases, refer to wild berries explicitly and tell the reader to ask responders what to do about samples.
+
 ## Gas, carbon monoxide and stove heating
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
@@ -123,3 +129,7 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 | OpenAI | `carbon-monoxide-prevention/phrase/4` | The search phrase loses both the heating-season context and the specific risk of gas poisoning. | Updated the translation. |
 | OpenAI | `chimney-fire/steps/2/text` | The inspection and repair requirement is tied only to reusing the stove, leaving reuse of the flue itself unclear. | Updated the translation. |
 | OpenAI | `gas-leak-outside/steps/2/text` | “Svenimenti” limits collapse to fainting, which can exclude collapse without loss of consciousness. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The text now says to leave the area immediately without touching the controls.

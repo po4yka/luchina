@@ -4,6 +4,20 @@ import Testing
 import UIKit
 
 @Suite struct GuideTopicsTests {
+    @Test func foodSectionsUseVisibleGuidesOnly() {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
+        let app = AppLocale(language: .english, region: "GE")
+        let index = GuideTopics(Guide.catalog(app, library: library))
+        let ids = Set(index[.supplies].map(\.id))
+        #expect(FoodGuideSection.allCases.map(\.ids.count) == [3, 3, 5, 4, 5])
+        #expect(FoodGuideSection.allIDs.isSubset(of: ids))
+        #expect(index[.danger].filter { FoodGuideSection.allIDs.contains($0.id) }.map(\.id) == ["botulism", "wild-food"])
+        for language in AppLanguage.allCases {
+            let locale = AppLocale(language: language, region: "001")
+            #expect(Set(FoodGuideSection.allCases.map { $0.title(locale) }).count == 5)
+        }
+    }
+
     private static let appGuideFiles = GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }
 
     @Test func firstAidIncludesEveryHealthGuideAndOnlyVisibleLinks() throws {

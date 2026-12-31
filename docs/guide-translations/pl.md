@@ -108,6 +108,12 @@ The corrections did not get a second pass.
 The names of the iOS commands in `offline-file-transfer` and `offline-phone`, and the Briar
 button in `nearby-messengers`, come from the model. They were not compared with the apps in Polish.
 
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The text now distinguishes poor feeding in an infant from food quality. It specifies driving. Search phrases now refer to home preserves and poisonous mushrooms.
+
 ## Gas, carbon monoxide and stove heating
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
@@ -141,3 +147,7 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 | OpenAI | `wood-stove/steps/2/text` | The smoke alarm placement instruction narrows sleeping areas to bedrooms, losing coverage of other places where people sleep. | Updated the translation. |
 | OpenAI | `wood-stove/phrase/4` | The search phrase omits the critical condition that the stove is still burning. | Updated the translation. |
 | OpenAI | `cook-without-power/steps/10/speech` | The text limited gasping to single gasps. | Removed the limit here, in the previous step and in `sudden-confusion/steps/1/speech`. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The text now says to leave the area immediately without touching the controls. The prohibition on smoking now includes all forms of smoking and vaping. The instruction now excludes any movement of the pan.

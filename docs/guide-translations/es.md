@@ -98,6 +98,12 @@ The English text did not change. The Spanish text follows it, unless the table g
 - The text uses the words of Spain. Some words, such as «móvil» and «coche», are different in Latin America.
 - No person checked the layout or the speech of the Spanish text in the app.
 
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+Neither check found an urgent translation error. The first instruction now repeats the reference to wild berries from the scope.
+
 ## Gas, carbon monoxide and stove heating
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
@@ -110,3 +116,7 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 | OpenAI | `gas-alarm/steps/0/text` | «Maquinaria» narrows the prohibition on operating equipment near the leak to machinery. | Updated the translation. |
 | OpenAI | `gas-cylinder-safety/steps/3/text` | The wording grammatically attaches «sujetas en vertical» to the valves, making it unclear that the cylinders themselves must be secured upright. | Updated the translation. |
 | OpenAI | `gas-leak-outside/steps/1/text` | «Maquinaria» narrows the prohibition on starting or operating equipment near gas to machinery. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The text now says to leave the area immediately without touching the controls.

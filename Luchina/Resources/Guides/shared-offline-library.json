@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "id": "shared-offline-library",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "books.vertical",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "news": {
+      "title": "Understanding Misinformation, Disinformation and Malinformation",
+      "publisher": "Tamworth Borough Council",
+      "url": "https://community.tamworth.gov.uk/misinformation",
+      "region": "GB",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "kiwix": {
+      "title": "Kiwix Get - FAQ",
+      "publisher": "Kiwix",
+      "url": "https://get.kiwix.org/en/faq/",
+      "region": "001",
+      "published": "2026-09-14",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hotspot": {
+      "title": "Kiwix Hotspots",
+      "publisher": "Kiwix",
+      "region": "001",
+      "url": "https://get.kiwix.org/en/solutions/hotspots/",
+      "published": "2026-06-01",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "admin": {
+      "title": "New release: Hotspot Admin Panel",
+      "publisher": "Kiwix",
+      "region": "001",
+      "url": "https://hub.kiwix.org/weblog/2026/1/new-release-hotspot-admin-panel/",
+      "published": "2026-01-07",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Share an offline library",
+    "ru": "Как организовать общую офлайн-библиотеку"
+  },
+  "scope": {
+    "en": "For a group with a separate Kiwix Hotspot and its admin panel. Luchina does not start a server.",
+    "ru": "Для группы с отдельным устройством Kiwix Hotspot и панелью управления. Лучина не запускает сервер."
+  },
+  "terms": {
+    "en": "local server references notices map Wi-Fi ZIM",
+    "ru": "локальный сервер справочники объявления карты вайфай"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Choose a person to maintain the library and a second person who can take over. Prepare only material that you can share with everyone nearby. Leave out private documents, names and locations of people. Keep a paper copy of essential information.",
+        "ru": "Выберите ответственного за библиотеку и его замену. Подготовьте только то, чем можно поделиться со всеми поблизости. Исключите личные документы, имена и сведения о том, где находятся люди. Сохраните самое важное и на бумаге."
+      },
+      "support": [
+        {
+          "source": "hotspot",
+          "passage": "How it connects and what is inside"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information"
+        }
+      ],
+      "links": [
+        "offline-library"
+      ]
+    },
+    {
+      "text": {
+        "en": "The Hotspot is a local server without internet access. Keep a phone available for emergencies. For setup, use and updates, use only devices that nobody needs for calls, alerts, medical equipment or alarms. Join the Hotspot Wi-Fi network. Restore the usual connection after each use.",
+        "ru": "Hotspot — локальный сервер без доступа в интернет. Сохраните связь на телефоне для экстренных случаев. Для настройки, чтения и обновлений используйте только устройства, от которых не зависят звонки, оповещения, медицинское оборудование или сигнализация. Подключитесь к сети Wi-Fi устройства Hotspot. После каждого использования восстанавливайте обычное подключение."
+      },
+      "support": [
+        {
+          "source": "hotspot",
+          "passage": "How it connects and what is inside"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Before a phone and broadband outage, alarms and calls"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "The Wi-Fi network can be open by default. Before adding files, open the admin panel from the bottom of the start page and set a network password. Give the group the network name and Wi-Fi password. Only the maintainers should have any admin credentials. Treat all shared files as public.",
+        "ru": "По умолчанию сеть Wi-Fi может быть открыта. До загрузки файлов откройте панель управления внизу стартовой страницы и задайте пароль сети. Сообщите группе название сети и пароль. Данные для входа в панель управления, если они есть, оставьте у ответственных. Считайте все общие файлы общедоступными."
+      },
+      "support": [
+        {
+          "source": "admin",
+          "passage": "Upload files and protect the network with a password"
+        },
+        {
+          "source": "hotspot",
+          "passage": "How it connects and what is inside"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information"
+        }
+      ],
+      "links": [
+        "local-network"
+      ]
+    },
+    {
+      "text": {
+        "en": "In the admin panel, add the reference books as ZIM archives. Allow time for large uploads over the Hotspot Wi-Fi network. Before sharing a local map or notice, check the source, date and accuracy. Mark each with its source, area and date. Upload them as separate files. Include the time of the next check on the notice.",
+        "ru": "В панели управления добавьте справочники в виде архивов ZIM. Выделите время на передачу больших файлов по сети Wi-Fi устройства Hotspot. До публикации карты местности или объявления проверьте источник, дату и точность сведений. Укажите источник, район и дату на каждом материале. Загрузите их отдельными файлами. В объявлении укажите время следующей проверки."
+      },
+      "support": [
+        {
+          "source": "admin",
+          "passage": "Upload files and protect the network with a password"
+        },
+        {
+          "source": "hotspot",
+          "passage": "How it connects and what is inside"
+        },
+        {
+          "source": "news",
+          "passage": "Check the source and date"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "The Hotspot supplies a local network without internet access. Keep a phone available for emergencies. Test with another device that nobody needs for calls, alerts, medical equipment or alarms. Join the agreed Wi-Fi network. On the start page, open a reference article, the map and the notice. Check that they are readable. Restore the usual connection after the test.",
+        "ru": "Hotspot создаёт локальную сеть без доступа в интернет. Сохраните связь на телефоне для экстренных случаев. Для проверки возьмите другое устройство, от которого не зависят звонки, оповещения, медицинское оборудование или сигнализация. Подключитесь к согласованной сети Wi-Fi. Откройте со стартовой страницы статью, карту и объявление. Проверьте, что всё читается. После проверки восстановите обычное подключение."
+      },
+      "support": [
+        {
+          "source": "hotspot",
+          "passage": "How it connects and what is inside"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Before a phone and broadband outage, alarms and calls"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A saved map or notice can be out of date. Check current warnings with the issuing authority. Mark obsolete notices and tell the group about changes. To update a ZIM archive, download a new copy while online. Follow the same connection precautions. Upload the new file over the Hotspot Wi-Fi network and open it from the Hotspot before removing the old one. Restore the usual connection.",
+        "ru": "Сохранённая карта или объявление могут устареть. Сверяйте предупреждения со службой, которая их выпустила. Помечайте устаревшие объявления и сообщайте группе об изменениях. Для обновления архива ZIM при наличии интернета скачайте новую версию. Соблюдайте те же меры предосторожности при подключении. Загрузите файл по сети Wi-Fi устройства Hotspot и откройте его с сервера, прежде чем удалять старую версию. Восстановите обычное подключение."
+      },
+      "support": [
+        {
+          "source": "kiwix",
+          "passage": "How to update ZIM files"
+        },
+        {
+          "source": "admin",
+          "passage": "Upload files and protect the network with a password"
+        },
+        {
+          "source": "news",
+          "passage": "Check the source and date"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Before a phone and broadband outage, alarms and calls"
+        }
+      ],
+      "links": [
+        "verify-alert",
+        "alert-updates"
+      ]
+    }
+  ]
+}

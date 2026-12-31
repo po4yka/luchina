@@ -31,7 +31,9 @@ The offline mode also has three starting points for the twenty guides about coor
 - [Check an emergency alert](../Luchina/Resources/Guides/verify-alert.json) covers the source, area and time of an alert. Related guides cover conflicting reports, updates and cancellations, identity checks, scams, public posts and borrowed phones. Do not delay an urgent protective action to compare reports.
 - [Prepare your phone](../Luchina/Resources/Guides/offline-phone.json) covers downloads and offline tests. The other preparation guides cover account access, a spare phone, a communication kit, a reference library and power. Never disconnect a device that someone needs for calls, alerts, medical equipment or alarms.
 
-The log and the note are examples to copy on paper. These guides do not save contacts, send messages or check alerts online.
+The log and the note are examples to copy on paper. These guides do not save contacts, send messages or check alerts online. The separate tools are in Family → Communication tools.
+
+The first steps of `offline-library` and `local-network` link to [Share an offline library](../Luchina/Resources/Guides/shared-offline-library.json). The instructions use a separate Kiwix Hotspot. Luchina does not start a file server. The group can use local reference books, maps and notices. Check the source and date before sharing. Keep the iPhone for emergency calls available.
 
 A step can link to a guide by its exact title in the language of the steps. Some steps also offer related actions by ID for that version of the guide. [GuideView](../Luchina/Features/KnowledgeView.swift) resolves each link in the current library. It omits a hidden or withdrawn target. Back returns to the previous step. Keep the first action in the text even if a link is available. A link must never be necessary to start an emergency action.
 
@@ -48,6 +50,8 @@ A step can offer a choice such as self-rescue or help from the bank. **Previous 
 [WeatherGuides](../Luchina/Features/WeatherGuides.swift) groups 27 guides under storms, heat, cold, floods, visibility and preparation or recovery. The situation menu filters these groups for home, street, car, nature or a person who needs help. Other topic lists still include the same guides. Browse by topic, Urgent and setup show the shortcut only if the current catalog has a weather guide. No plan data, location or connection is necessary.
 
 Weather steps give the action before the scope. Each related link opens the first step. The current step keeps its position and timer when the reader goes back. A title in quotation marks in the instruction has priority over other related guides. The list excludes unavailable and discreet targets. Check both guide languages, the restricted catalog and all interface languages with `WeatherGuideTests`. Use `AccessTests/testWeatherFromLockedScreen` for the route through Urgent.
+
+The water and food collection has five [food sections](FOOD.md). It uses the interface language for the section names. It omits empty sections and keeps the other guides in urgency order.
 
 ### Water and ice safety
 
@@ -122,6 +126,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `choice` | Format 1 only. Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `choices` | Format 2 only. Optional list of labelled destinations in place of Next. |
 | `end` | Format 2 only. Set to `true` to finish a path. |
+| `category` | Optional label in both guide languages. The reader can select another step in the same uninterrupted group of labelled steps. Put required safety checks before the group. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in seconds, minutes or hours. The step shows a countdown. The timer does not detect when care starts or ends. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |

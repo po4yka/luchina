@@ -399,6 +399,12 @@ The column “Result” compares the first wording and the proposed wording with
 | `person-in-water` | `/steps/1/text` | high | The contradictory wording obscures the two conditions for swimming parallel to shore: inability to wade ashore and ability to swim. | Changed in other words |
 | `person-in-water` | `/steps/1/choices/1/label` | medium | “Far away” changes the decision criterion from being beyond reach. A nearby person can also be beyond the reach of the pole. | Changed as proposed |
 
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The text now repeats the prohibition for both food and drink. The driving warning uses the same idiom in both guides.
+
 ## Gas, carbon monoxide and stove heating
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
@@ -421,3 +427,7 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 | OpenAI | `gas-smell/phrase/9` | The search query changes an extinguished pilot light into an extinguished boiler burner and introduces a boiler that the source does not specify. | Updated the translation. |
 | OpenAI | `generator-safety/steps/8/text` | The translation compares one combined power figure against both generator ratings without distinguishing the combined running demand from the demand during startup. This can obscure startup overloads. | Updated the translation. |
 | OpenAI | `wood-stove/steps/6/text` | The verb ბჟუტავდეს describes a dim or flickering flame and does not clearly convey hazardous smouldering without a flame. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The prohibition on smoking now includes all forms of smoking and vaping.
