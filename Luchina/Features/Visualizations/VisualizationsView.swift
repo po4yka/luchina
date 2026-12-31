@@ -295,6 +295,7 @@ struct VisualizationDisclosure: View {
                                 Text(scene.title(app.guides)).font(.subheadline).foregroundStyle(.secondary)
                             }
                         }
+                        .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                     } icon: {
                         Image(systemName: expanded ? "chevron.up" : "cube")
