@@ -1153,6 +1153,9 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.notice")
                 }
+                if let session, !session.urgent, !session.hidden {
+                    GuideFunctionLinks(guide: guide.id, step: step)
+                }
                 Group {
                     if sensitive || !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {

@@ -162,3 +162,7 @@ On 2026-12-31, OpenAI `gpt-6.3-astra` compared these guides with the defects tha
 another draft. Anthropic Claude Opus 5.6 examined each finding and changed `account-access`, `email-access`, `hidden-tracker`, `leaving-safely-online`, `location-sharing`, `messenger-access`, `sim-takeover`.
 The password steps apply to each affected account. The names of Find My iPhone and of the Location switch in Photos agree with the iOS files.
 This was a model check of known defects, not a full or professional review.
+
+## Exchange between iPhones
+
+On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the range, the subject of step 3, a sentence that could read as a ban on meeting, and one search phrase. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.

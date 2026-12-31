@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "trusted-iphones",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "iphone.badge.checkmark",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "architecture": {
+      "title": "Architecture: family exchange",
+      "publisher": "Luchina project",
+      "url": "https://github.com/po4yka/luchina/blob/main/docs/ARCHITECTURE.md",
+      "region": "001",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "GPL-3.0-or-later. Facts only, in our own words."
+    },
+    "sharing": {
+      "title": "Relay, local sharing and large files",
+      "publisher": "Luchina project",
+      "url": "https://github.com/po4yka/luchina/blob/main/docs/SHARING.md",
+      "region": "001",
+      "published": "2026-12-27",
+      "checked": "2026-12-31",
+      "license": "GPL-3.0-or-later. Facts only, in our own words."
+    },
+    "airdrop": {
+      "title": "How to use AirDrop on iPhone and iPad",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/119857",
+      "region": "001",
+      "published": "2026-10-05",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "invite": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "architecture",
+      "quote": "an end time after 10 minutes"
+    },
+    "carry": {
+      "amount": 72,
+      "unit": "hour",
+      "source": "sharing",
+      "quote": "72 hours after the start"
+    }
+  },
+  "title": {
+    "en": "Message family iPhones without the internet",
+    "ru": "Как написать семье через «Лучину» без интернета"
+  },
+  "scope": {
+    "en": "Send statuses, messages and the family plan between iPhones with Luchina.",
+    "ru": "Как передать статус, сообщение и семейный план между iPhone с «Лучиной»."
+  },
+  "terms": {
+    "en": "trusted iPhones Luchina exchange Connect nearby codes carrier Bluetooth Wi-Fi family messages offline",
+    "ru": "доверенные айфоны Лучина обмен связаться рядом коды перенос сообщений Bluetooth Wi-Fi семья без сети"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Luchina can pass statuses, messages and the plan between iPhones that are close to each other. It uses Bluetooth or Wi-Fi and needs no internet. It does not work with Android phones and does not reach across a city. It cannot call for help: use your local emergency number.",
+        "ru": "«Лучина» передаёт статусы, сообщения и план между iPhone, которые находятся рядом. Она использует Bluetooth или Wi-Fi, интернет не нужен. С телефонами Android она не работает и через весь город не достаёт. Вызвать помощь она не может: звоните по местному экстренному номеру."
+      },
+      "support": [
+        {
+          "source": "architecture",
+          "passage": "Family exchange"
+        }
+      ],
+      "links": [
+        "offline-communication",
+        "nearby-messengers"
+      ]
+    },
+    {
+      "text": {
+        "en": "Prepare this when you meet, while you have internet. Install Luchina on both iPhones. If Family asks who uses this iPhone, select yourself. One person adds the other to the plan, opens Trusted iPhones and taps Invite a member. The other taps Scan a code, checks the names and taps Trust this iPhone. Then the first person taps Scan the answer, checks the name and also taps Trust this iPhone. The invitation is valid for {invite} minutes.",
+        "ru": "Подготовьтесь при встрече, пока есть интернет. Установите «Лучину» на оба iPhone. Если в разделе «Семья» есть вопрос «Кто пользуется этим iPhone?», выберите себя. Один добавляет другого в план, открывает «Доверенные iPhone» и нажимает «Пригласить участника». Другой нажимает «Сканировать код», проверяет имена и нажимает «Доверять этому iPhone». Затем первый нажимает «Сканировать ответ», проверяет имя и тоже нажимает «Доверять этому iPhone». Приглашение действует {invite} минут."
+      },
+      "support": [
+        {
+          "source": "architecture",
+          "passage": "Trust"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To exchange data, both people open Trusted iPhones, tap Connect nearby and keep the app open. Turn on Bluetooth or Wi-Fi. Allow access if iOS asks. If the iPhones do not find each other, move closer or join the same Wi-Fi network.",
+        "ru": "Для обмена оба открывают «Доверенные iPhone», нажимают «Связаться рядом» и не закрывают приложение. Включите Bluetooth или Wi-Fi. Если iOS запросит доступ, разрешите его. Если iPhone не находят друг друга, подойдите ближе или подключитесь к одной сети Wi-Fi."
+      },
+      "support": [
+        {
+          "source": "architecture",
+          "passage": "Family exchange: live connection"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In Trusted iPhones, select the person to write a message or send the plan. To send a saved status, open Family and tap Send the status under My updates. If the iPhones are apart, the message waits until they connect. The word Received means that the other iPhone got it. It does not mean that the person read it. Ask for a reply.",
+        "ru": "В «Доверенных iPhone» выберите человека, чтобы написать сообщение или отправить план. Чтобы отправить сохранённый статус, откройте раздел «Семья» и в «Моих статусах» нажмите «Отправить статус». Если iPhone далеко друг от друга, сообщение ждёт, пока они свяжутся. Слово «Получено» значит, что сообщение дошло до другого iPhone. Прочитал ли его человек, неизвестно. Попросите ответить."
+      },
+      "support": [
+        {
+          "source": "architecture",
+          "passage": "Family exchange: events and receipts"
+        }
+      ],
+      "links": [
+        "share-status"
+      ]
+    },
+    {
+      "text": {
+        "en": "If Bluetooth and Wi-Fi do not work, select the person in Trusted iPhones and tap Show codes. The other person taps Scan a code and holds the camera on the screen until all parts are read. Their iPhone then shows a code. Tap Scan their code and scan it, so that your iPhone gets a receipt.",
+        "ru": "Если Bluetooth и Wi-Fi не работают, выберите человека в «Доверенных iPhone» и нажмите «Показать коды». Другой человек нажимает «Сканировать код» и держит камеру напротив экрана, пока не прочитаются все части. Затем его iPhone покажет код. Нажмите «Сканировать ответный код» и отсканируйте его: так ваш iPhone получит подтверждение."
+      },
+      "support": [
+        {
+          "source": "architecture",
+          "passage": "Family exchange: codes"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot meet, someone you both trust can carry statuses and messages, but not the plan. All three iPhones must already trust each other. The carrier turns on Carry messages for trusted iPhones. You select the recipient, tap Give the waiting messages to a carrier and choose that person. The carrier uses Connect nearby with you, and later with the recipient.\n\nThe carrier cannot read the text. The copy expires about {carry} hours after you create it, but the message stays on your iPhone and you can send it again. You see Received only after you connect with the carrier or the recipient again. Delivery is not certain, so have another way.",
+        "ru": "Если встретиться нельзя, статусы и сообщения, но не план, может перенести человек, которому доверяете вы оба. Все три iPhone уже должны доверять друг другу. Этот человек включает «Переносить сообщения доверенных iPhone». Вы выбираете получателя, нажимаете «Передать ожидающие сообщения через человека» и указываете, через кого. Он нажимает «Связаться рядом» при встрече с вами, а потом с получателем.\n\nПрочитать текст он не может. Копия перестаёт действовать примерно через {carry} часа после создания, но сообщение остаётся на вашем iPhone, и его можно отправить снова. «Получено» появится, только когда вы снова свяжетесь с этим человеком или с получателем. Доставка не гарантирована, поэтому держите запасной способ."
+      },
+      "support": [
+        {
+          "source": "sharing",
+          "passage": "Relay: rules and limits"
+        }
+      ],
+      "links": [
+        "backup-communication"
+      ]
+    },
+    {
+      "text": {
+        "en": "To send a document or another file, open Large files in Trusted iPhones. Save a photo to the Files app first. Turn on Wi-Fi on both iPhones. One person sends and the other receives, and both keep the app open. The project has not tested a direct connection without a router on real iPhones. Test yours in advance and keep AirDrop as a backup.",
+        "ru": "Чтобы передать документ или другой файл, откройте «Большие файлы» в «Доверенных iPhone». Фото сначала сохраните в приложение «Файлы». Включите Wi-Fi на обоих iPhone. Один отправляет, другой получает, и оба не закрывают приложение. Прямую передачу без роутера разработчики ещё не проверяли на настоящих iPhone. Проверьте её заранее и держите запасным вариантом AirDrop."
+      },
+      "support": [
+        {
+          "source": "sharing",
+          "passage": "Large files"
+        },
+        {
+          "source": "airdrop",
+          "passage": "Share with someone in your contacts"
+        }
+      ],
+      "links": [
+        "offline-file-transfer"
+      ]
+    },
+    {
+      "text": {
+        "en": "If an iPhone is lost or stolen, open it in Trusted iPhones and tap Remove this iPhone. Everyone who trusts it must do this, including people who carry messages for it. The lost iPhone keeps the data that it already has.",
+        "ru": "Если iPhone потерян или украден, откройте его в «Доверенных iPhone» и нажмите «Удалить этот iPhone». Это должен сделать каждый, кто ему доверяет, и тот, кто переносит для него сообщения. Данные, которые уже были на потерянном iPhone, на нём останутся."
+      },
+      "support": [
+        {
+          "source": "sharing",
+          "passage": "Threat model: lost iPhone"
+        }
+      ],
+      "links": [
+        "stolen-phone"
+      ]
+    }
+  ]
+}

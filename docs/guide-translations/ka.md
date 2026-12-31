@@ -423,3 +423,7 @@ These were model checks.
 The text names the person who makes the threat. It distinguishes a demand from a request. The checks cover actual changes, sensitive accounts and recovery contacts.
 The English query about showing chats has two readings. The translation keeps
 the Russian meaning. Someone uses threats to make the reader show their chats.
+
+## Exchange between iPhones
+
+On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the scope, the waiting message, the limit for the plan and the sentence about closing the app. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.
