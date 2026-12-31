@@ -41,6 +41,19 @@ class GuideTests(unittest.TestCase):
             with self.subTest(resource=name):
                 verifier["load"](GUIDES.parent / name)
 
+    def test_search_phrases_cover_every_guide_and_call(self):
+        # Catch a missing subject before the simulator builds the answer index.
+        terms = verifier["load"](GUIDES.parent / "SearchTerms.json")
+        expected = {path.stem for path in GUIDES.glob("*.json")} | {key for key in terms if key.startswith("call.")}
+        phrases = verifier["load"](GUIDES.parent / "GuidePhrases.json")
+        self.assertEqual(set(phrases), {"en", "ru"})
+        for language, subjects in phrases.items():
+            with self.subTest(language=language):
+                self.assertEqual(set(subjects), expected)
+                for name, examples in subjects.items():
+                    self.assertGreaterEqual(len(examples), 5, name)
+                    self.assertTrue(all(example["text"].strip() for example in examples), name)
+
     def test_bundled_guides(self):
         with redirect_stdout(io.StringIO()):
             verifier["main"]()
