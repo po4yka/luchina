@@ -119,3 +119,10 @@ These were model checks.
 The passcode menu now names both biometric options. The bank query specifies the PIN. The instruction gives the time of the action outside the button name. The previous passcode action uses the [Apple label](https://support.apple.com/fr-fr/127950).
 The English query about showing chats has two readings. The translation keeps
 the Russian meaning. Someone uses threats to make the reader show their chats.
+
+## Targeted check of the digital safety guides
+
+On 2026-12-31, OpenAI `gpt-6.3-astra` compared these guides with the defects that it had found in
+another draft. Anthropic Claude Opus 5.6 examined each finding and changed `phone-surveillance`.
+The eSIM text no longer gives the carrier a duty.
+This was a model check of known defects, not a full or professional review.

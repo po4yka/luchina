@@ -132,3 +132,10 @@ These were model checks.
 The text now distinguishes recovery contacts from other account details. The banking PIN query has the correct case. The previous passcode action uses the [Apple label](https://support.apple.com/pl-pl/127950).
 The English query about showing chats has two readings. The translation keeps
 the Russian meaning. Someone uses threats to make the reader show their chats.
+
+## Targeted check of the digital safety guides
+
+On 2026-12-31, OpenAI `gpt-6.3-astra` compared these guides with the defects that it had found in
+another draft. Anthropic Claude Opus 5.6 examined each finding and changed `hidden-tracker`, `location-sharing`, `phone-surveillance`.
+The names of Airplane Mode and of the Location switch in Photos agree with the iOS files.
+This was a model check of known defects, not a full or professional review.

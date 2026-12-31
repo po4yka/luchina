@@ -122,3 +122,10 @@ These were model checks.
 The warning about a block now covers more than a blocked contact. The query about opening the phone specifies unlocking. The previous passcode action uses the [Apple label](https://support.apple.com/es-es/127950).
 The English query about showing chats has two readings. The translation keeps
 the Russian meaning. Someone uses threats to make the reader show their chats.
+
+## Targeted check of the digital safety guides
+
+On 2026-12-31, OpenAI `gpt-6.3-astra` compared these guides with the defects that it had found in
+another draft. Anthropic Claude Opus 5.6 examined each finding and changed `child-blackmail`, `intimate-image-threats`, `intimate-images-shared`, `messenger-access`.
+“Public services” now means services that are open to the public. The text on a stolen registration is clearer.
+This was a model check of known defects, not a full or professional review.
