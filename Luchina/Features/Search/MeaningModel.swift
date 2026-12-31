@@ -19,11 +19,11 @@ actor MeaningModel {
     static func document(_ text: String) -> String { "title: none | text: " + text.trimmed }
 
     private let engine: EmbeddingEngine
-    private let texts: [GuideText]
+    private let texts: [GuideMeaningText]
     private var vectors: [Float] = []
 
     /// The package has the values of the guides. A new text of the app is not in an older package, so the iPhone calculates its value one time and keeps it next to the signed files.
-    init(_ model: URL, vectors file: URL?, cache: URL, texts: [GuideText] = GuideText.bundled) async throws {
+    init(_ model: URL, vectors file: URL?, cache: URL, texts: [GuideMeaningText] = GuideMeaningText.bundled) async throws {
         // The log of the library must not contain a text of the user.
         litert_lm_set_min_log_level(kLiteRtLmLogSeveritySilent)
         try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)

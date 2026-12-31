@@ -380,7 +380,7 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
     #expect(Set(wash.keys) == Set(sectionIDs))
     for id in Array(wash.keys) + ["infant-feeding"] {
         let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
-        for language in AppLanguage.guideLanguages {
+        for language in AppLanguage.allCases {
             let timers = Guide(guide, language).steps.compactMap(\.timer)
             #expect(timers == (expected[id] ?? []), "\(id), \(language)")
             for step in guide.steps {
@@ -676,7 +676,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         let ids = WeatherGuides.groups.flatMap(\.ids)
         #expect(ids.count == 27 && Set(ids).count == 27)
         #expect(Set(ids) == Set(WeatherGuides.related.keys))
-        for language in AppLanguage.guideLanguages {
+        for language in AppLanguage.allCases {
             let app = AppLocale(language: language, region: "001")
             let catalog = Guide.catalog(app, library: library)
             let visible = Set(catalog.map(\.id))
@@ -815,7 +815,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
             ("seizure", 2, "seizure", 7),
             ("seizure", 5, "recovery-position", 0),
         ]
-        for language in AppLanguage.guideLanguages {
+        for language in AppLanguage.allCases {
             for (source, step, target, index) in routes {
                 let document = try #require(library.guides.first { $0.id == source })
                 let reader = OpenGuide(guide: Guide(document, language), step: step)
@@ -885,7 +885,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         for id in GuideTopics.fireIDs {
             let document = try load(id)
             #expect(document.format == 2 && document.medical, "\(id)")
-            for language in AppLanguage.guideLanguages {
+            for language in AppLanguage.allCases {
                 let guide = Guide(document, language)
                 let scope = try #require(guide.scope)
                 #expect(OpenGuide(guide: guide).spoken.hasSuffix(" " + scope), "\(id)")
@@ -916,7 +916,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func aBlockedExitLeadsDirectlyToRescueBeforeAndAfterCheckingThePlan(_ language: AppLanguage) throws {
         let guide = Guide(try load("stairwell-smoke"), language)
         let start = OpenGuide(guide: guide)
@@ -935,7 +935,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func shelterAndRelocationCanBothReachRescueOrSafety(_ language: AppLanguage) throws {
         let guide = Guide(try load("public-building-fire"), language)
         for instruction in [2, 3] {
@@ -961,7 +961,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func cookingEndsOnTheSelectedEmergencyPath(_ language: AppLanguage) throws {
         let guide = Guide(try load("cook-without-power"), language)
         // Follow displayed step numbers. Neither an alarm nor a fire can lead back to cooking.
@@ -980,7 +980,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func fireRoutesKeepRegionalTextAndHistory(_ language: AppLanguage) throws {
         let document = try load("wildfire-near-home")
         let general = Guide(document, language, region: "001")
