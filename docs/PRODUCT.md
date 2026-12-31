@@ -26,6 +26,8 @@ This page describes the 0.10 development build. See the [specification](SPECIFIC
 
 Set a target and daily use. Enter batches by place and expiration date. Record consumption and disposal. Check shopping suggestions and confirm a purchase before adding it to the inventory. Review the inventory in the app or enable local reminders. Save an encrypted copy and keep its key separately. The file contains one snapshot, with no automatic updates.
 
+Estimate the water in a container from its shape, sizes and water level. Enter the sizes, or measure them with the camera. The result is approximate and has a range. Use a printed volume if the container has one. Confirm the amount and the use before you save it. The app does not check the quality of the water or if the container is suitable.
+
 ## Medicine cabinet
 
 Use one entry per package. Type the label or confirm individual values from a photo. Keep the original packaging for reference. You can save photos of the label and instructions, search by owner or code and correct the balance manually. Enter the printed date and your schedule yourself. The schedule is a note. It does not trigger dose reminders. The app cannot verify medicines or give treatment advice.
