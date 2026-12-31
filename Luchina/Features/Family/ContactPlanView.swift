@@ -84,6 +84,7 @@ struct ContactPlanView: View {
                     Text(app.text("The clock time belongs to the agreed time zone. All members enter the same time and zone. Each iPhone then shows the same moment in local time.", table: "Family")
                         + "\n\n" + app.text("A report up to \(ContactWindow.earlyMinutes) min before a contact time also counts for it.", table: "Family"))
                 }
+                ContactAlarmSection()
                 Section {
                     ForEach(plan.rules.sorted { $0.hours < $1.hours }) { item in
                         Button { rule = item } label: {
