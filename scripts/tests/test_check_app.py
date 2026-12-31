@@ -23,8 +23,18 @@ def interface_tests():
 
 class CheckAppTests(unittest.TestCase):
     def setUp(self):
-        # No filter can split or omit a unit suite. Treat the complete unit target as one item.
-        self.tests = {"LuchinaTests", *interface_tests()}
+        # Only these whole suites can move out of the unit target. The target itself
+        # represents all other tests, including new suites and top-level functions.
+        suites = {
+            "GuideSearchTests": "SearchTests.swift",
+            "GuideTranslationTests": "GuideTranslationTests.swift",
+            "AnswerFinderTests": "AnswerTests.swift",
+        }
+        for name, file in suites.items():
+            source = (root / "LuchinaTests" / file).read_text()
+            self.assertRegex(source, rf"@Suite struct {name}\b")
+        self.units = {"LuchinaTests", *(f"LuchinaTests/{name}" for name in suites)}
+        self.tests = self.units | set(interface_tests())
 
     def selected(self, part):
         """Xcode ignores unknown names. Check the filters that the script sends to Xcode."""
@@ -43,8 +53,12 @@ class CheckAppTests(unittest.TestCase):
 
     def test_selected_interface_tests_exist(self):
         self.assertEqual(self.selected("all"), self.tests)
-        self.assertEqual(self.selected("fast"), {
-            "LuchinaTests",
+        self.assertEqual(self.selected("unit"), {"LuchinaTests"})
+        self.assertEqual(self.selected("guide-search"), {"LuchinaTests/GuideSearchTests"})
+        self.assertEqual(self.selected("guide-content"), {
+            "LuchinaTests/GuideTranslationTests", "LuchinaTests/AnswerFinderTests",
+        })
+        self.assertEqual(self.selected("fast"), self.selected("unit") | {
             "LuchinaUITests/AccessTests/testUrgentBeforeSetup",
             "LuchinaUITests/AccessTests/testLockedSuppliesAndUrgentAccess",
             "LuchinaUITests/InventoryFlowTests/testInventoryPurchaseAndReopen",
@@ -52,10 +66,14 @@ class CheckAppTests(unittest.TestCase):
             "LuchinaUITests/ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport",
         })
 
-    def test_full_matrix_runs_each_test_once(self):
+    def test_both_matrices_run_each_required_test_once(self):
         workflow = (root / ".github/workflows/check.yml").read_text()
         fast, full = re.findall(r"parts='(\[.*?\])'", workflow)
-        self.assertEqual(json.loads(fast), ["fast"])
+        self.assertCountEqual(json.loads(fast), ["fast", "guide-search", "guide-content"])
+        self.assertCountEqual(
+            [test for part in json.loads(fast) for test in self.selected(part)],
+            self.units | self.selected("fast"),
+        )
         self.assertCountEqual(
             [test for part in json.loads(full) for test in self.selected(part)], self.tests
         )
