@@ -1,5 +1,5 @@
 {
-  "content": "65ae7f844162cc5c",
+  "content": "348424e756363afb",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -569,6 +569,32 @@
       "version": 1,
       "date": "2026-12-31",
       "content": "65ae7f844162cc5c",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "348424e756363afb",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "348424e756363afb",
       "findings": [
         {
           "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",

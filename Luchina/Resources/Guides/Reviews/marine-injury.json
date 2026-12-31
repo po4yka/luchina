@@ -1,5 +1,5 @@
 {
-  "content": "7ac5c79904965f30",
+  "content": "69207e9535ba1587",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -919,6 +919,56 @@
         {
           "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
           "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "69207e9535ba1587",
+      "findings": [
+        {
+          "text": "Step 4 | contradiction | high | The new restriction “For an adult without drowning, get help quickly, return and recheck” / “Если это взрослый и утопления не было, быстро сходите за помощью, вернитесь и снова проверьте реакцию и дыхание” excludes an unresponsive adult who breathes normally after drowning. The next instruction applies only to abnormal breathing. This leaves the isolated rescuer without an instruction to leave for help in this case. Step 1 says “at once in other cases”, and after-drowning step 3 says “get help quickly and return at once.” ABLS says “If you think no one will come to help, then you will have to leave the person and call 999. Do this as quickly as possible.” BRC introduces the one-minute delay after establishing that the person is not breathing.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | harm | high | The expanded instruction “For a child or baby, or for an adult after drowning ... give CPR or rescue breaths as indicated for 1 minute” / “Если ребёнок, младенец или взрослый после утопления ... проводите реанимацию или искусственное дыхание по ситуации 1 минуту” now offers rescue breaths alone as an apparent option for an unresponsive adult without normal breathing. The later exception for continued breaths alone applies only to children or babies who move or cough. BRC step 3 specifies “one minute giving them rescue breaths and chest compressions”. Aid says “immediately give five rescue breaths, then begin standard CPR.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 1 | wording | high | Uncertain. The question specifies “Alone with an adult” / “Вы одни со взрослым”, but the instruction “In all other cases, get help at once” / “Во всех остальных случаях идите за помощью сразу” can sound like an instruction to leave a child who needs CPR. This step also covers children. Step 4 explicitly requires 1 minute first. PLS says “A single rescuer without a mobile phone should perform CPR for 1 min before going to seek help.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | contradiction | high | The opening instruction for CPR already in progress says “Continue until there are clear signs of life, help takes over or the AED tells you to pause” / “Продолжайте до явных признаков жизни, передачи помощи спасателям или команды дефибриллятора сделать паузу.” A lone rescuer who started CPR in step 1 can follow this instruction indefinitely without calling. The later instruction in the same step requires leaving after 1 minute. BRC step 3 says “If you are on your own, call 999 after you’ve spent one minute giving them rescue breaths and chest compressions.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 1 | wording | medium | Uncertain. The instruction “first give it for 1 minute, then get help” / “сначала проводите её 1 минуту, затем идите за помощью” puts the first explanation of rescue breaths after “Return quickly and recheck” / “Быстро вернитесь и повторите проверку”. An untrained listener could give compressions alone during the first minute and delay the initial breaths until returning. BRC step 3 says “after you’ve spent one minute giving them rescue breaths and chest compressions”. AID says “immediately give five rescue breaths, then begin standard CPR”.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | wording | medium | The new condition “If the person breathes normally, or is an adult who did not drown” / “Если человек дышит нормально или это взрослый и утопления не было” excludes a responsive adult who breathes abnormally after drowning. The next condition requires the adult to be unresponsive. The earlier instruction “Call an ambulance now” / “Сразу вызовите скорую” cannot be followed without a phone. Step 1 directs the isolated helper to get help immediately when CPR is not needed. AID says “Always call for help early and, ideally, use a speakerphone, especially if alone.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "69207e9535ba1587",
+      "findings": [
+        {
+          "text": "Step 4 | error | medium | The change removed the instruction for an adult after drowning who is unresponsive but breathes normally. Before: 'For an adult, get help quickly, return and recheck.' / 'Если это взрослый, быстро позовите на помощь'. Now the first branch covers only 'For an adult without drowning, get help quickly, return and recheck.' / 'Если это взрослый и утопления не было, быстро сходите за помощью', and the second only a person 'who is unresponsive and not breathing normally' / 'не реагирует и не дышит нормально'. A lone helper with a normally breathing adult after drowning gets no instruction to go for help. The rule in TASK.md is to go at once, and step 1 of this card ('or at once in other cases') and after-drowning step 3 say so.",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 1 | wording | low | Uncertain. The two orders are packed into one sentence that is hard to follow when heard once: 'Then, or at once in other cases, get help quickly, return and recheck.' / 'Затем, а в остальных случаях сразу, быстро сходите за помощью, вернитесь и повторите проверку.' The meaning is correct and agrees with the sources, but the drowning and non-drowning branches are not separated.",
+          "resolution": "Corrected. The new text went to a later check of both models."
         }
       ]
     }

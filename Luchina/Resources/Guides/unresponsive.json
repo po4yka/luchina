@@ -1,12 +1,12 @@
 {
   "format": 1,
   "id": "unresponsive",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "cross.case.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "sources": {
     "adult": {
       "title": "Adult basic life support Guidelines 2025",
@@ -97,6 +97,15 @@
       "published": "2025-04-28",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "brc-drowning": {
+      "title": "Drowning first aid: what to do in an emergency",
+      "publisher": "British Red Cross",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -235,7 +244,7 @@
       "links": [
         {
           "guide": "unresponsive",
-          "version": 1,
+          "version": 2,
           "step": 3,
           "label": {
             "en": "Alone without a phone or signal",
@@ -244,7 +253,7 @@
         },
         {
           "guide": "unresponsive",
-          "version": 1,
+          "version": 2,
           "step": 4,
           "label": {
             "en": "Help called · no normal breathing or unsure",
@@ -253,7 +262,7 @@
         },
         {
           "guide": "unresponsive",
-          "version": 1,
+          "version": 2,
           "step": 5,
           "label": {
             "en": "Help called · normal breathing",
@@ -264,8 +273,8 @@
     },
     {
       "text": {
-        "en": "Alone without a connection? Shout for help.\n\nIf someone comes, have them call. While they call, start CPR if there is no response and breathing is abnormal or uncertain.\n\nIf nobody can come and a child or infant is unresponsive with abnormal or uncertain breathing, first do CPR for {alone} minute. Start with {first-breaths} rescue breaths if possible, then compressions. If breaths are impossible start compressions immediately. Then go to call.\n\nIn all other cases without help, go to call now. Before leaving an unresponsive person who breathes normally, keep the airway open. Place them on their side unless injury is suspected.\n\nReturn immediately. Check response and breathing again. If unresponsive and breathing is abnormal or uncertain start or continue CPR.",
-        "ru": "Одни без связи? Зовите на помощь.\n\nЕсли кто-то пришёл, поручите ему вызов. Пока помощник звонит, начинайте СЛР, если реакции нет и дыхание ненормальное или под сомнением.\n\nЕсли некому прийти, а ребёнок или младенец не реагирует и дыхание ненормальное или под сомнением, сначала проводите СЛР {alone} минуту. Сначала {first-breaths} вдохов, если можете, затем нажатия. Если вдохи невозможны, сразу начинайте нажатия. Затем идите за помощью.\n\nВ остальных случаях, если некому помочь, идите за помощью сразу. Если человек не реагирует, но дышит нормально, перед уходом обеспечьте проходимость дыхательных путей. При отсутствии подозрения на травму положите его на бок.\n\nНемедленно вернитесь и снова проверьте реакцию и дыхание. Если реакции нет, а дыхание ненормальное или под сомнением, начинайте или продолжайте СЛР."
+        "en": "Alone without a connection? Shout for help.\n\nIf someone comes, have them call. While they call, start CPR if there is no response and breathing is abnormal or uncertain.\n\nIf nobody can come and a child, an infant or anyone after drowning is unresponsive with abnormal or uncertain breathing, first do CPR for {alone} minute. Start with {first-breaths} rescue breaths if possible, then compressions. If breaths are impossible start compressions immediately. Then go to call.\n\nIn all other cases without help, go to call now. Before leaving an unresponsive person who breathes normally, keep the airway open. Place them on their side unless injury is suspected.\n\nReturn immediately. Check response and breathing again. If unresponsive and breathing is abnormal or uncertain start or continue CPR.",
+        "ru": "Одни без связи? Зовите на помощь.\n\nЕсли кто-то пришёл, поручите ему вызов. Пока помощник звонит, начинайте СЛР, если реакции нет и дыхание ненормальное или под сомнением.\n\nЕсли некому прийти, а ребёнок, младенец или человек любого возраста после утопления не реагирует и дыхание ненормальное или под сомнением, сначала проводите СЛР {alone} минуту. Сначала {first-breaths} вдохов, если можете, затем нажатия. Если вдохи невозможны, сразу начинайте нажатия. Затем идите за помощью.\n\nВ остальных случаях, если некому помочь, идите за помощью сразу. Если человек не реагирует, но дышит нормально, перед уходом обеспечьте проходимость дыхательных путей. При отсутствии подозрения на травму положите его на бок.\n\nНемедленно вернитесь и снова проверьте реакцию и дыхание. Если реакции нет, а дыхание ненормальное или под сомнением, начинайте или продолжайте СЛР."
       },
       "support": [
         {
@@ -295,12 +304,16 @@
         {
           "source": "aid",
           "passage": "Recovery position"
+        },
+        {
+          "source": "brc-drowning",
+          "passage": "Isolated rescuer. CPR before leaving to call"
         }
       ],
       "links": [
         {
           "guide": "cpr-adult",
-          "version": 3,
+          "version": 4,
           "step": 4,
           "label": {
             "en": "CPR for an adult",
@@ -327,7 +340,7 @@
         },
         {
           "guide": "unresponsive",
-          "version": 1,
+          "version": 2,
           "step": 5,
           "label": {
             "en": "Help called · normal breathing",
@@ -338,8 +351,8 @@
     },
     {
       "text": {
-        "en": "No response and breathing abnormal or uncertain? Start CPR at once. For an adult start chest compressions immediately. Follow the dispatcher. For a child start with {first-breaths} rescue breaths if possible. Do not repeat this initial set. Immediately start compressions after the breaths or if breaths are impossible. For a child, if you can, give {breaths} breaths after each set of {compressions} compressions, or {trained-compressions} compressions if trained in child CPR. If you cannot give breaths, keep compressing. Attach an AED as soon as available and follow its prompts. Stand clear during analysis or shock. Immediately restart compressions after a shock or if the AED says no shock is needed.",
-        "ru": "Нет реакции, а дыхание ненормальное или под сомнением? Сразу начинайте СЛР. У взрослого немедленно начинайте нажатия на грудную клетку. Слушайте оператора. У ребёнка начните с {first-breaths} искусственных вдохов, если можете. Начальные вдохи не повторяйте. После вдохов или если вдохи невозможны сразу начинайте нажатия. Если можете, делайте ребёнку {breaths} вдоха после каждых {compressions} нажатий, а если обучены детской СЛР — после каждых {trained-compressions} нажатий. Если вдохи невозможны, продолжайте нажатия. Как только появится дефибриллятор, подключите его и следуйте подсказкам. Не касайтесь человека при анализе и разряде. Сразу возобновите нажатия после разряда или сообщения, что разряд не нужен."
+        "en": "No response and breathing abnormal or uncertain? Start CPR at once. For an adult without drowning start chest compressions immediately. Follow the dispatcher. For a child or anyone after drowning start with {first-breaths} rescue breaths if possible. Do not repeat this initial set. Immediately start compressions after the breaths or if breaths are impossible. For a child, if you can, give {breaths} breaths after each set of {compressions} compressions, or {trained-compressions} compressions if trained in child CPR. If you cannot give breaths, keep compressing. Attach an AED as soon as available and follow its prompts. Stand clear during analysis or shock. Immediately restart compressions after a shock or if the AED says no shock is needed.",
+        "ru": "Нет реакции, а дыхание ненормальное или под сомнением? Сразу начинайте СЛР. Если взрослый не тонул, немедленно начинайте нажатия на грудную клетку. Слушайте оператора. У ребёнка или у любого человека после утопления начните с {first-breaths} искусственных вдохов, если можете. Начальные вдохи не повторяйте. После вдохов или если вдохи невозможны сразу начинайте нажатия. Если можете, делайте ребёнку {breaths} вдоха после каждых {compressions} нажатий, а если обучены детской СЛР — после каждых {trained-compressions} нажатий. Если вдохи невозможны, продолжайте нажатия. Как только появится дефибриллятор, подключите его и следуйте подсказкам. Не касайтесь человека при анализе и разряде. Сразу возобновите нажатия после разряда или сообщения, что разряд не нужен."
       },
       "support": [
         {
@@ -369,12 +382,16 @@
         {
           "source": "child",
           "passage": "PBLS compression to ventilation ratio"
+        },
+        {
+          "source": "brc-drowning",
+          "passage": "Five rescue breaths before chest compressions"
         }
       ],
       "links": [
         {
           "guide": "cpr-adult",
-          "version": 3,
+          "version": 4,
           "step": 4,
           "label": {
             "en": "CPR for an adult",

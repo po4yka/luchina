@@ -1,5 +1,5 @@
 {
-  "content": "8843327071c2010f",
+  "content": "e89f36007ca7c6a3",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -826,6 +826,32 @@
         {
           "text": "Step 2 | contradiction | medium | Unchanged text; step 10 has the same sentence. For a lone rescuer without a phone: “If a child or infant needs CPR, or anyone needs CPR after drowning, give CPR for 1 minute before leaving.” / «Если СЛР нужна ребёнку или младенцу либо человеку любого возраста после утопления, перед уходом проводите СЛР 1 минуту.» For the same drowned adult, after-drowning step 5 says “Alone, unable to call and nobody coming? Get help quickly, return and recheck. If still unresponsive without normal breathing, start resuscitation”, and cpr-adult step 2 says “go and call as quickly as possible”. abls (Alerting the ambulance service) supports leaving first for adults in general. The source that recovery-position names for the drowning rule, “drowning (Isolated rescuer. CPR before leaving to call)”, is not in the supplied files, so it is uncertain which card must change.",
           "resolution": "No change in this change. The cards differ on whether a lone helper leaves before or after one minute of CPR for an adult after drowning. The owner decides on this difference separately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "e89f36007ca7c6a3",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "e89f36007ca7c6a3",
+      "findings": [
+        {
+          "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
+          "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
         }
       ]
     }

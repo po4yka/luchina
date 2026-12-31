@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "cpr-adult",
-  "version": 3,
+  "version": 4,
   "urgency": "immediate",
   "medical": true,
   "symbol": "heart.fill",
@@ -97,6 +97,15 @@
       "published": "2025-04-28",
       "checked": "2026-12-31",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "brc-drowning": {
+      "title": "Drowning first aid: what to do in an emergency",
+      "publisher": "British Red Cross",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/drowning",
+      "region": "GB",
+      "published": "2026-12-30",
+      "checked": "2026-12-31",
+      "license": "Facts only, in our own words."
     }
   },
   "values": {
@@ -181,6 +190,12 @@
       "unit": "count",
       "source": "aid",
       "quote": "immediately give five rescue breaths"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "brc-drowning",
+      "quote": "spent one minute giving them rescue breaths and chest compressions"
     }
   },
   "title": {
@@ -246,8 +261,8 @@
     },
     {
       "text": {
-        "en": "If unresponsive, make sure the emergency call is underway. Use the speaker. For life-threatening bleeding, have a helper apply firm pressure or do it yourself. Avoid embedded objects, fractures, injured eyes and open abdominal wounds or exposed organs. Keep chest openings clear. Do not wait for the operator to answer. After a dive or possible neck injury, first try to lift the jaw without tilting the head. If this does not open the airway, or if there is no such danger, gently tilt the head back and lift the chin. Look, listen and feel for normal breathing for no more than {check} seconds. Slow, laboured breathing, occasional gasps and panting are not normal. If you are alone with no phone or signal and you think that nobody will come, go and call as quickly as possible. Then return, check the person again and go to the next step at once.",
-        "ru": "Нет реакции? Убедитесь, что уже звонят в экстренную службу. Включите громкую связь. При угрожающем жизни кровотечении попросите помощника сильно прижать источник крови или сделайте это сами. Не давите на предметы в ране, переломы, травмированные глаза, открытые раны живота и выпавшие органы. Открытую рану груди не закрывайте. Не ждите ответа оператора. После прыжка в воду или при возможной травме шеи сначала попробуйте выдвинуть нижнюю челюсть, не запрокидывая голову. Если дыхательные пути не открылись или такой опасности нет, осторожно запрокиньте человеку голову и поднимите подбородок. Не дольше {check} секунд смотрите, слушайте и старайтесь почувствовать, нормально ли он дышит. Медленное затруднённое дыхание, редкие судорожные вздохи и частое прерывистое дыхание — это ненормально. Если вы одни, нет телефона или связи и вы думаете, что никто не придёт, как можно быстрее сходите вызвать экстренную службу. Затем вернитесь, снова проверьте человека и сразу переходите к следующему шагу."
+        "en": "If unresponsive, make sure the emergency call is underway. Use the speaker. For life-threatening bleeding, have a helper apply firm pressure or do it yourself. Avoid embedded objects, fractures, injured eyes and open abdominal wounds or exposed organs. Keep chest openings clear. Do not wait for the operator to answer. After a dive or possible neck injury, first try to lift the jaw without tilting the head. If this does not open the airway, or if there is no such danger, gently tilt the head back and lift the chin. Look, listen and feel for normal breathing for no more than {check} seconds. Slow, laboured breathing, occasional gasps and panting are not normal. Are you alone with no phone or signal, and do you think that nobody will come? If the person needs CPR after drowning, first give CPR for {alone} minute as the next steps show, then go and call. In all other cases, go and call as quickly as possible. Then return, check the person again and go to the next step at once.",
+        "ru": "Нет реакции? Убедитесь, что уже звонят в экстренную службу. Включите громкую связь. При угрожающем жизни кровотечении попросите помощника сильно прижать источник крови или сделайте это сами. Не давите на предметы в ране, переломы, травмированные глаза, открытые раны живота и выпавшие органы. Открытую рану груди не закрывайте. Не ждите ответа оператора. После прыжка в воду или при возможной травме шеи сначала попробуйте выдвинуть нижнюю челюсть, не запрокидывая голову. Если дыхательные пути не открылись или такой опасности нет, осторожно запрокиньте человеку голову и поднимите подбородок. Не дольше {check} секунд смотрите, слушайте и старайтесь почувствовать, нормально ли он дышит. Медленное затруднённое дыхание, редкие судорожные вздохи и частое прерывистое дыхание — это ненормально. Вы одни, нет телефона или связи и вы думаете, что никто не придёт? Если СЛР нужна после утопления, сначала проводите её {alone} минуту, как показано в следующих шагах, а потом идите вызывать экстренную службу. Во всех остальных случаях идите вызывать её сразу. Затем вернитесь, снова проверьте человека и сразу переходите к следующему шагу."
       },
       "support": [
         {
@@ -297,6 +312,10 @@
         {
           "source": "aid",
           "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "brc-drowning",
+          "passage": "Isolated rescuer. CPR before leaving to call"
         }
       ],
       "links": [
@@ -389,7 +408,7 @@
       "links": [
         {
           "guide": "cpr-adult",
-          "version": 3,
+          "version": 4,
           "step": 8,
           "label": {
             "en": "AED is here",
@@ -398,7 +417,7 @@
         },
         {
           "guide": "after-drowning",
-          "version": 2,
+          "version": 3,
           "step": 5,
           "label": {
             "en": "Drowning: first breaths",

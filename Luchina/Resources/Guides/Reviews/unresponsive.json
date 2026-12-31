@@ -1,5 +1,5 @@
 {
-  "content": "dc7a600ae0089b23",
+  "content": "b08212d8f97d493f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -400,6 +400,36 @@
         {
           "text": "Scope of this check. Only a version or a code in a link to another card changed. The check compared the button, its step and the current text of the target card. It did not repeat the comparison with the sources.",
           "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "b08212d8f97d493f",
+      "findings": [
+        {
+          "text": "Step 4 | contradiction | high | “For an adult start chest compressions immediately” / “У взрослого немедленно начинайте нажатия на грудную клетку” conflicts with the initial breaths required after drowning in step 3 and in the linked cpr-adult step 4. This matters if an adult was breathing normally when the lone rescuer left to call but is no longer breathing normally on return. No initial breaths have been attempted. The aid drowning passage says “If so, immediately give five rescue breaths, then begin standard CPR.”",
+          "resolution": "Corrected. The new text went to a later check of both models."
+        },
+        {
+          "text": "Step 4 | harm | medium | Uncertain. The new drowning instruction says “For a child or anyone after drowning start with 5 rescue breaths if possible. Do not repeat this initial set.” / “У ребёнка или у любого человека после утопления начните с 5 искусственных вдохов, если можете. Начальные вдохи не повторяйте.” A helper who knows that five breaths were given in the water could skip the required breaths after rescue. RCUK First Aid 2025 says “Once on land or a rescue boat, check if the person is unresponsive and not breathing. If so, immediately give five rescue breaths, then begin standard CPR.” The distinction is explicit in cpr-adult step 4 and recovery-position step 2.",
+          "resolution": "No change. Step 4 of the adult CPR card, which a button of this step opens, already says that breaths in the water do not count."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "b08212d8f97d493f",
+      "findings": [
+        {
+          "text": "Step 4 | contradiction | low | Uncertain; the text is old, and the lone-helper sentence itself is not here. Step 3 now says for anyone after drowning: \"Start with 5 rescue breaths if possible, then compressions\" / «Сначала 5 вдохов, если можете, затем нажатия». Step 4 says for every adult, with no exception for drowning: \"For an adult start chest compressions immediately\" / «У взрослого немедленно начинайте нажатия на грудную клетку». A helper who reaches step 4 with an adult after drowning gets the opposite order. Source brc, steps 4 and 5: \"Give five rescue breaths\", then compressions. The button on this step opens cpr-adult step 4, which does give the drowning exception, so the effect is small.",
+          "resolution": "Corrected. The new text went to a later check of both models."
         }
       ]
     }
