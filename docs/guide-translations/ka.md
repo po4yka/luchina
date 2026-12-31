@@ -8,21 +8,23 @@ A model check is not a professional or human review. No native speaker, doctor, 
 
 | Work | Model | Date | Scope |
 | --- | --- | --- | --- |
-| Translation and comparison with the English text | Claude Opus 5.6 (`claude-opus-5-6`, Anthropic) | 31 December 2026 | 425 of 425 IDs |
-| Check of the card titles | `gpt-6.3-astra` (OpenAI), reasoning level high, read-only mode | 31 December 2026 | 422 of 422 titles |
+| Translation and comparison with the English text | Claude Opus 5.6 (`claude-opus-5-6`, Anthropic) | 31 December 2026 | 457 of 457 IDs |
+| Check of the card titles | `gpt-6.3-astra` (OpenAI), reasoning level high, read-only mode | 31 December 2026 | 454 of 454 titles |
 | Check of the text against the English text | `gpt-6.3-astra` (OpenAI), reasoning level high, read-only mode | 31 December 2026 | 209 of 209: all guides with the urgency `immediate`, `app.regions` and `app.shelter` |
 
-The other 216 items had no check of their text by a model from a second vendor. Only their titles had this check. The model that made a translation also compared it with the English text. That comparison is not independent.
+The other 248 items had no check of their text by a model from a second vendor. Only their titles had this check. The model that made a translation also compared it with the English text. That comparison is not independent.
 
 The second model read each text before the corrections. It did not read the corrected text again, with one exception: it read 9 guides twice (`open-chest`, `opioid-overdose`, `oven-fire`, `person-in-water` and the five `pet-` guides with the urgency `immediate`), because the text changed during the first check. The second check had two findings in `person-in-water`. Both changed the text, and that last change was not checked again.
 
-The first model translated the text in one main session and in parallel sessions. It then compared the text with the English text, but it did not do a second full comparison of each guide.
+The first model translated the text in one main session and in parallel sessions. It then compared the text with the English text, but it did not do a second full comparison of each guide of the first part.
+
+The translation has two parts. The first part has 425 items. The second part has 32 guides about communication, which were added to the app later. None of these 32 guides has the urgency `immediate`. Thus the second model checked only their titles. The first model compared each sentence of the finished text with the English text and corrected the errors.
 
 ## Method
 
 1. The terms and the form of address come from the Georgian interface. The text addresses the reader as „თქვენ“.
 2. All card titles were translated first, so that one card can name another card exactly.
-3. The text was translated from English in 24 batches. The Russian text was used only to resolve an ambiguity.
+3. The text was translated from English in 26 batches. The Russian text was used only to resolve an ambiguity.
 4. Each batch passed `python3 scripts/guide-translations.py check ka <ids>` before its commit.
 5. Each finding of the second model was compared with the English text. When a finding was correct, other guides were searched for the same error.
 
@@ -76,7 +78,7 @@ These errors occurred in more than one guide. The other guides were searched for
 
 ## Findings on the titles
 
-The second model reported 68 findings on the 422 titles. 64 changed the title, some in other words. The titles of `cpr-adult`, `cpr-child`, `camping-carbon-monoxide` and `flood-warning` did not change, because they use the terms of the interface.
+The second model reported 77 findings on the 454 titles: 68 in the first part and 9 in the second part. 73 changed the title, some in other words. The corrected titles were not checked again. The titles of `cpr-adult`, `cpr-child`, `camping-carbon-monoxide` and `flood-warning` did not change, because they use the terms of the interface.
 
 ## Open doubts
 
@@ -89,8 +91,11 @@ A native speaker must read these points first:
 - **Sea animals.** „ქვა-თევზი“ (stonefish) and „ფიზალია (bluebottle)“ are descriptions or scientific names. „ყინულის სადგისები“ (ice picks) is also a description.
 - **iPhone settings.** The names stay in English, because iOS was assumed to have no Georgian interface. This was not checked on an iPhone.
 - **Ambiguous English text.** In `chemical-decontamination`, `low-blood-sugar`, `infant-feeding` and `heat-exhaustion` some English sentences have two possible meanings. The translation uses one of them. Compare these guides with the English and the Russian text.
+- **Communication terms.** These terms have no official Georgian source in this work: „თანამგზავრული კომუნიკატორი“ (satellite messenger), „მეშ-ქსელი“ (mesh network), „ქვეკოდი“ (sub-code of a walkie-talkie), „მოსახმობი სიგნალი“ (call sign), „გამჭოლი დაშიფვრა“ (end-to-end encryption) and „შუამავალი ოპერატორი“ (relay service).
+- **Satellite.** The communication guides and the interface use „თანამგზავრული“. `stranded-injury` uses „სატელიტური კომუნიკატორი“.
+- **Names of app buttons.** The Briar button “Connect via Bluetooth” and the iPhone command names stay in English, with an explanation where necessary. The Georgian version of these apps was not checked.
 - **Feet and yards.** The text keeps the units of the English text. Readers in Georgia use metres.
-- **Informal address.** The words to shout in `fell-through-ice` and the words to a child in `sexual-exploitation` use „შენ“. The instructions to the reader use „თქვენ“.
+- **Informal address.** The words to shout in `fell-through-ice`, the words to a child in `sexual-exploitation` and the example messages to a relative in `paper-message` and `short-message` use „შენ“. The instructions to the reader use „თქვენ“.
 - **`emergency-laundry`, `splinter`, `animal-bite`.** Short English words (“loosely”, “nibbled”) had no exact Georgian word. The translation describes them.
 
 ## All findings on the text
