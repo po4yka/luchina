@@ -1,12 +1,12 @@
 {
   "format": 2,
   "id": "cook-without-power",
-  "version": 3,
+  "version": 4,
   "urgency": "plan",
   "medical": true,
   "symbol": "cooktop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "sources": {
     "foodstock": {
       "title": "Food",
@@ -179,15 +179,6 @@
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "cdcstore": {
-      "title": "How to Create an Emergency Water Supply",
-      "publisher": "US CDC",
-      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
-      "region": "US",
-      "published": "2025-06-27",
-      "checked": "2026-12-30",
-      "license": "US public domain"
-    },
     "sja": {
       "title": "How to put someone in the recovery position",
       "publisher": "St John Ambulance",
@@ -277,6 +268,15 @@
       "published": "2026-12-01",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "water": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
     }
   },
   "values": {
@@ -303,18 +303,6 @@
       "unit": "fahrenheit",
       "source": "foodchart",
       "quote": "40°F (4°C) or above for more than 2 hours"
-    },
-    "bleach": {
-      "amount": 1,
-      "unit": "count",
-      "source": "foodstock",
-      "quote": "one part bleach to 10 parts water"
-    },
-    "water": {
-      "amount": 10,
-      "unit": "count",
-      "source": "foodstock",
-      "quote": "one part bleach to 10 parts water"
     },
     "fridge": {
       "amount": 4,
@@ -432,8 +420,8 @@
     },
     {
       "text": {
-        "en": "If safe and no gas leak is suspected, turn off the electric cooker before power returns. Choose food that needs no heat or refrigeration. Wash hands and utensils. Keep raw food separate from ready-to-eat food.\nNever taste food to check it. Discard food with an unusual look, smell or texture and swollen, dented, rusty or leaking cans. Discard food and packages that flood water may have touched. If in doubt, throw it away.\nDiscard perishables from a fridge without power for {fridge} hours or more unless ice kept them cold. Discard perishables from the fridge or freezer if you are unsure they stayed at {cold} °C ({cold-f} °F) or below. Cooking cannot make unsafe food safe.",
-        "ru": "Если безопасно и нет подозрения на утечку газа, выключите электроплиту до возвращения света. Выберите еду, которой не нужны готовка и холодильник. Вымойте руки и посуду. Держите сырые продукты отдельно от готовых.\nНе пробуйте еду для проверки. Выбросьте продукты необычного вида, запаха или консистенции, вздутые, помятые, ржавые или протекающие банки. Выбросьте продукты, если их или упаковки могла коснуться паводковая вода. Сомневаетесь — выбросьте.\nВыбросьте скоропортящиеся продукты из холодильника, если света не было {fridge} часа или дольше и лёд не сохранял холод. Выбросьте такие продукты из холодильника и морозильника, если не уверены, что они всё время оставались при {cold} °C ({cold-f} °F) или ниже. Готовка не сделает их безопасными."
+        "en": "If safe and no gas leak is suspected, turn off the electric cooker before power returns. Choose food that needs no heat or refrigeration. Wash hands and utensils with soap and safe water. If fuel, toxic chemicals or radioactive substances could be in the water, use another safe supply. Boiling or disinfection cannot make it safe. Keep raw food separate from ready-to-eat food.\nNever taste food to check it. Discard food with an unusual look, smell or texture and swollen, dented, rusty or leaking cans. Discard food and packages that flood water may have touched. If in doubt, throw it away.\nDiscard perishables from a fridge without power for {fridge} hours or more unless ice kept them cold. Discard perishables from the fridge or freezer if you are unsure they stayed at {cold} °C ({cold-f} °F) or below. Cooking cannot make unsafe food safe.",
+        "ru": "Если безопасно и нет подозрения на утечку газа, выключите электроплиту до возвращения света. Выберите еду, которой не нужны готовка и холодильник. Вымойте руки и посуду безопасной водой с мылом. Если в воде могут быть топливо, ядовитые химикаты или радиоактивные вещества, найдите другой безопасный источник. Кипячение и обеззараживание такую воду не очистят. Держите сырые продукты отдельно от готовых.\nНе пробуйте еду для проверки. Выбросьте продукты необычного вида, запаха или консистенции, вздутые, помятые, ржавые или протекающие банки. Выбросьте продукты, если их или упаковки могла коснуться паводковая вода. Сомневаетесь — выбросьте.\nВыбросьте скоропортящиеся продукты из холодильника, если света не было {fridge} часа или дольше и лёд не сохранял холод. Выбросьте такие продукты из холодильника и морозильника, если не уверены, что они всё время оставались при {cold} °C ({cold-f} °F) или ниже. Готовка не сделает их безопасными."
       },
       "support": [
         {
@@ -479,12 +467,17 @@
         {
           "source": "propane",
           "passage": "No flames or sparks during a suspected gas leak"
+        },
+        {
+          "source": "water",
+          "passage": "Water with fuel or toxic chemicals in it"
         }
       ],
       "links": [
         "food-after-power-cut",
         "food-after-flood",
-        "fridge-without-power"
+        "fridge-without-power",
+        "safer-water"
       ]
     },
     {
@@ -682,8 +675,8 @@
     },
     {
       "text": {
-        "en": "Never heat a sealed can. Discard damaged cans and any that flood water may have touched. For an intact factory can, wash the lid with safe water, use a clean opener and transfer the food to a pan. Eat it cold only if it is ready to eat and needs no refrigeration.\nIf heating food in its can instead, first remove the label, wash with safe water and disinfect the outside with {bleach} part regular unscented liquid household chlorine bleach to {water} parts water. Open before heating.",
-        "ru": "Не нагревайте закрытую банку. Выбросьте повреждённые банки и те, которых могла коснуться паводковая вода. У целой заводской банки вымойте крышку безопасной водой, откройте чистым консервным ножом и переложите еду в кастрюлю. Холодными ешьте только готовые консервы, которым не нужен холодильник.\nЕсли греете еду прямо в банке, сначала снимите этикетку, вымойте банку безопасной водой и обеззаразьте снаружи раствором обычного жидкого бытового хлорного отбеливателя без отдушек ({bleach} часть на {water} частей воды). Перед нагревом откройте банку."
+        "en": "Never heat a sealed can. Discard damaged cans and any that flood water may have touched. For an intact factory can, wash the lid with safe water, use a clean opener and transfer the food to a pan. Eat it cold only if it is ready to eat and needs no refrigeration.",
+        "ru": "Не нагревайте закрытую банку. Выбросьте повреждённые банки и те, которых могла коснуться паводковая вода. У целой заводской банки вымойте крышку безопасной водой, откройте чистым консервным ножом и переложите еду в кастрюлю. Холодными ешьте только готовые консервы, которым не нужен холодильник."
       },
       "support": [
         {
@@ -699,16 +692,13 @@
           "passage": "If Flooding Occurs"
         },
         {
-          "source": "cdcstore",
-          "passage": "Other considerations, unscented liquid household chlorine bleach for general sanitizing"
-        },
-        {
           "source": "handling",
           "passage": "Clean, lids before opening and clean utensils"
         }
       ],
       "links": [
-        "food-after-flood"
+        "food-after-flood",
+        "unsafe-cans"
       ]
     },
     {
@@ -751,7 +741,10 @@
         }
       ],
       "links": [
-        "food-after-power-cut"
+        "food-after-power-cut",
+        "food-hygiene",
+        "cooking-temperatures",
+        "leftovers"
       ],
       "speech": {
         "en": "Check storage before cooking. Discard food if in doubt. Stay with the food. Wash hands and utensils. Keep raw food separate. Cook meat, poultry, fish and eggs thoroughly. Check the required internal temperature with a food thermometer. If you cannot check or do not know the safe temperature, choose ready-to-eat food.\nCheck leftovers too. Discard perishables above {cold} degrees Celsius ({cold-f} degrees Fahrenheit) for {warm} hours or more. For food left out in air hotter than {hot} degrees Celsius ({hot-f} degrees Fahrenheit), the limit is {heat} hour. If the time is unknown, discard it. Refrigerate leftovers promptly if the fridge stays cold. Count time from preparation for freshly cooked food or from removal from refrigeration for chilled food. Do not wait for food to warm up.",

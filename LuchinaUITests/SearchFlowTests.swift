@@ -85,6 +85,25 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
+    func testCommunicationLogFromUrgentAccess() {
+        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            search("communication log")
+            tap(any("guide.communication-log"))
+            let instruction = any("guide.instruction")
+            XCTAssertTrue(instruction.appears(), locale)
+            tap(any("guide.next"))
+            let header = locale.hasPrefix("ru") ? "От кого" : "From"
+            XCTAssertTrue(instruction.label.contains(header), instruction.label)
+            capture("Paper log " + locale)
+            tap(any("guide.previous"))
+            XCTAssertTrue(any("guide.next").appears(), locale)
+            XCTAssertFalse(any("inventory.add").exists)
+            app.terminate()
+        }
+    }
+
     func testWaterTopicInAllInterfaceLanguages() {
         let languages = [
             ("en-US", "Water and ice safety"),
@@ -306,6 +325,39 @@ final class SearchFlowTests: XCTestCase {
         tap(any("browse.group.evacuation"))
         tap(any("guide.meeting-point"))
         XCTAssertTrue(any("guide.next").appears())
+    }
+
+    func testFoodSearchAndRelatedEmergencyGuide() {
+        let queries = [
+            ("en-GE", "botulism"), ("ru-KZ", "ботулизм"), ("de-DE", "Botulismus"),
+            ("fr-FR", "botulisme"), ("es-ES", "botulismo"), ("it-IT", "botulismo"),
+            ("pl-PL", "botulizm"), ("uk-UA", "ботулізм"), ("ka-GE", "ბოტულიზმი"),
+        ]
+        for (locale, query) in queries {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            search(query)
+            tap(any("guide.botulism"))
+            let instruction = any("guide.instruction")
+            XCTAssertTrue(instruction.appears(), locale)
+            XCTAssertLessThan(instruction.frame.minY + 60, any("guide.next").frame.minY, locale)
+            capture("Food emergency \(locale)")
+            app.terminate()
+        }
+
+        launch("ru-GE")
+        app.openTab(4)
+        openGuideMenu("guides.browse")
+        tap(any("browse.group.supplies"))
+        XCTAssertTrue(any("guide.botulism").appears())
+        tap(any("guide.unsafe-cans"))
+        let original = any("guide.instruction").label
+        tap(any("guide.link.botulism"))
+        XCTAssertTrue(any("guide.instruction").appears())
+        XCTAssertNotEqual(any("guide.instruction").label, original)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(any("guide.link.botulism").appears())
+        XCTAssertEqual(any("guide.instruction").label, original)
     }
 
     func testCrisisGuideQuickCloseWithLargeText() {

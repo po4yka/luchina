@@ -1,0 +1,153 @@
+{
+  "content": "add5d494555388f2",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "be1fc723297d1a5b",
+      "findings": [
+        {
+          "text": "Step 1 (GOV.UK, Use-by dates). The blanket prohibition is conservative. UK guidance permits properly cooked or frozen food after its original use-by date under specified conditions. Identify the stricter card policy or explain those exceptions and their limits.",
+          "resolution": "Added the exception for food cooked or frozen in time."
+        },
+        {
+          "text": "Step 1 (GOV.UK, Use-by dates). Explicitly warn that incorrect storage can make food unsafe before its use-by date. Checking the printed date alone cannot establish safety.",
+          "resolution": "The first step now warns about unsafe storage before the deadline."
+        },
+        {
+          "text": "Step 3 (GOV.UK, Storage instructions). Specify refrigeration at 5°C or below when the label requires refrigeration after opening. The card omits this temperature limit.",
+          "resolution": "Use the stricter FoodSafety.gov cold target throughout including after opening."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0a97ba7bcbb8e61d",
+      "findings": [
+        {
+          "text": "Step 1 (UK Government, use-by dates): The exception refers to unspecified instructions. State that food cooked by the deadline must be cooled, refrigerated and eaten within 48 hours or frozen. Use defrosted food within 24 hours.",
+          "resolution": "Added UK limits for cooking before the deadline and for thawing. Shorter food-specific limits take precedence."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "25ccc82408ccbe27",
+      "findings": [
+        {
+          "text": "Step 5 (GOV.UK, use-by dates): The cited passage gives no rice-specific storage limit. Cite an authoritative rice-storage source and state the shorter limit so readers do not apply the general 48-hour rule to cooked rice.",
+          "resolution": "Added the FSA rice limit and its own citation and value."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "db4aa988f406bc67",
+      "findings": [
+        {
+          "text": "Step 5 — FSA Home food fact checker: Clarify that cooked rice must be chilled quickly, ideally within one hour, and refrigerated throughout the 24-hour storage period. The time limit alone does not make improperly cooled rice safe.",
+          "resolution": "Added a separate FSA rice step with the cooling target and refrigerated storage limit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2e613e2c8f0c82da",
+      "findings": [
+        {
+          "text": "Step 6 (FSA, Can you reheat rice?): Add that rice should be reheated only once and until steaming hot throughout. The 24-hour storage limit alone does not address repeated or inadequate reheating.",
+          "resolution": "Added the FSA limit of one reheat and the steaming-hot check for the entire portion."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "64164c2ec74a7448",
+      "findings": [
+        {
+          "text": "Step 4: Correct the USDA source metadata. The dry-goods passage lists October 2, 2024 as its last update and does not support December 29, 2026 as its publication date. Keep the check date separate.",
+          "resolution": "Corrected the USDA date to 2024-10-02."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ce9c2dad5644e751",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ce9c2dad5644e751",
+      "findings": [
+        {
+          "text": "Step 3 (dates, storage instructions): “shorter limit” has no comparator, in both languages. Say to follow the label's after-opening time limit, without exceeding the use-by date.",
+          "resolution": "Both the limit after opening and the use-by date apply."
+        },
+        {
+          "text": "Step 5 (dates, freezing): omits following label freezing and defrosting instructions. Add this before the 24-hour limit, so users do not assume any thawing method is safe.",
+          "resolution": "Added freezing and thawing instructions from the label."
+        },
+        {
+          "text": "Step 6, Russian (rice): «до горячего пара по всей толщине» is an unclear calque. Use «разогревайте, пока рис не станет горячим насквозь и от него не пойдёт пар».",
+          "resolution": "Replaced the literal translation with a clear check for heat and steam."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "311df50ae68ecb78",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "311df50ae68ecb78",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "add5d494555388f2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "add5d494555388f2",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

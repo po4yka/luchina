@@ -183,11 +183,13 @@ The [injury topic](GUIDES.md#browse-guides) has 34 English and Russian guides. I
 | Gas and carbon monoxide | 4 |
 | Power failure | 6 |
 | Water and sanitation | 8 |
-| Food storage | 6 |
+| Food storage | 20 |
 | Earthquakes and floods | 4 each |
 | Extreme temperatures | 6 |
 | Evacuation and family communication | 5 each |
 | [Children, older adults and pets](#children-older-adults-and-pets) | 6 core |
+
+On 29 December 2026, the [food collection](FOOD.md) expanded from six to twenty guides. The release includes all valid guides except withdrawn versions.
 
 Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, versions, sources, license, dates, review record, search terms, speech, illustrations and timers where useful. Test offline withdrawal of a known bad version after a signed update. Require the medical content review for medical material and the [check of urgent translations](PHRASEBOOK.md#checks-and-approval).
 
@@ -283,6 +285,8 @@ Support scans, PDF and photos, renewal dates and selective sharing. Cover identi
 
 Status on 26 December 2026: recovery through a trusted family iPhone with a code on paper, encrypted documents with renewal dates and selective sharing, the optional QR code on paper and LUC-071 are implemented and pass the simulator checks. The transfer between two physical iPhones, the document camera, printing, the file protection of a locked iPhone and an independent review of the design are open. See [Recovery](RECOVERY.md#open-checks).
 
+Status on 31 December 2026: the [record of belongings for insurance](RECOVERY.md#belongings-for-insurance) with photos, comparison after an event and PDF export is implemented. The camera on a physical iPhone, the time of a large backup and the memory for a full record are open.
+
 ## 0.11 — Preparedness experience
 
 P0. Allow 2–3 weeks. Complete the five mode workflows in the [specification](SPECIFICATION.md). Add optional setup for household, outside contact, first meeting point, package size, second phone and offline rehearsal. Check stale supplies, installed voices and maps, storage, backup, last exchange and unavailable functions. Add a simple view for status, help, a trusted call, a meeting point and an urgent guide.
@@ -377,14 +381,14 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the first aid, family, fire, outdoor, water safety and offline communication updates, the bundle contains **434 guides and 2,579 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,861 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire, outdoor, water safety and offline communication updates, the bundle contains **454 guides and 2,673 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,861 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
 | Current | 259 | 1,529 | 377 | 1,152 |
 | Compare again | 41 | 363 | 109 | 254 |
-| First design needed | 134 | 687 | 0 | 687 |
-| Total | 434 | 2,579 | 486 | 2,093 |
+| First design needed | 154 | 781 | 0 | 781 |
+| Total | 454 | 2,673 | 486 | 2,187 |
 
 Of the 1,152 current steps without a model, 939 use text first. The other **213 proposals** cover 26 decisions, 55 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
 

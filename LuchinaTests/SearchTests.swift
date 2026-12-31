@@ -336,7 +336,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     }
 
     /// The same object can need opposite actions. Leave a burning vehicle, but do not confuse it with a vehicle surrounded by a wildfire.
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func fireSearchDistinguishesAllScenarios(_ language: AppLanguage) throws {
         let queries = [
             ("home-fire", "our house is on fire", "у нас пожар дома"),
@@ -373,14 +373,14 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func aVehicleFireWithoutARegionalNumberShowsOnlyTheFireGuide(_ language: AppLanguage) {
         let search = GuideSearch(app(language, "001"), library: complete)
         let text = language == .russian ? "у меня горит машина" : "my car is on fire"
         #expect(search.find(text).map(\.id) == ["vehicle-fire"])
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func eachFirePhraseOpensItsOwnGuide(_ language: AppLanguage) throws {
         let search = GuideSearch(app(language), library: complete)
         for id in SearchTerms.fireSubjects {
@@ -391,7 +391,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func returningForAPetIsAHouseFireQuestion(_ language: AppLanguage) {
         let text = language == .russian
             ? "Кот остался внутри, а квартира полыхает. Бежать за ним?"
@@ -431,7 +431,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     }
 
     /// A similar visible guide must not replace a withdrawn urgent one, including in answers.
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func withdrawnFireGuideUsesOnlyAnAvailableRegionalCall(_ language: AppLanguage) throws {
         let missing = ["battery-warning", "oven-fire", "stairwell-smoke", "storage-fire"]
         let entries = try missing.map { id in
@@ -608,6 +608,53 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             let found = search.find(query).prefix(3).map(\.id)
             #expect(found.contains(id), "\(query) -> \(found)")
         }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func foodTopicsRespectVisibilityAndRegionalCalls(_ language: AppLanguage) throws {
+        let all = GuideSearch(app(language), library: complete)
+        let hidden = GuideSearch(app(language), library: withdrawn)
+        let worldwide = GuideSearch(app(language, "001"), library: withdrawn)
+        let ids = FoodGuideSection.allCases.flatMap(\.ids)
+        #expect(ids.count == 20 && Set(ids).count == 20)
+        for id in ids {
+            let words = try #require(SearchTerms.bundled[id]?[language.rawValue])
+            let name = try #require(words.names)
+            let urgent = ["botulism", "wild-food"].contains(id)
+            let examples = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text)
+                ?? GuideTranslation.all(language.rawValue)[id]?.phrases ?? []
+            let aliases = words.exact ?? []
+            for query in [name] + aliases + examples {
+                let text = "  \(query.uppercased())?"
+                #expect(all.find(text).first?.id == id, "\(language) \(query)")
+                #expect(all.near(text).first?.guide.id == id)
+                #expect(all.subjects(text).first?.guide.id == id)
+                #expect(hidden.subjects(text).isEmpty)
+                #expect(hidden.find(text).map(\.id) == (urgent ? [SearchTerms.call] : []))
+                #expect(worldwide.find(text).isEmpty)
+                if urgent {
+                    #expect(all.urgent(text, certain: [])?.id == id)
+                    #expect(worldwide.isNearDanger(text))
+                    #expect(worldwide.urgent(text, certain: []) == nil)
+                    #expect(hidden.near(text).first?.isDanger == true)
+                }
+            }
+        }
+    }
+
+    @Test func foodQueriesFromTheAudit() throws {
+        let all = GuideSearch(app(.russian), library: complete)
+        for (text, id) in ["ботулизм": "botulism", "после домашних грибов двоится в глазах": "botulism",
+                           "разморозилось мясо": "thawed-food", "холодильник без света": "fridge-without-power",
+                           "как хранить еду": "food-supply", "можно ли есть рис": "leftovers",
+                           "Вареный рис?": "leftovers", "мука": "dry-food", "мясо разморозилось": "thawed-food"] {
+            #expect(all.find(text).first?.id == id)
+        }
+        let data = Data(#"{"format":1,"withdrawn":[{"id":"botulism","versions":[1]},{"id":"leftovers","versions":[1]}]}"#.utf8)
+        let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: data)
+        let search = GuideSearch(app(.russian), library: withdrawn)
+        #expect(search.find("ботулизм").map(\.id) == [SearchTerms.call])
+        #expect(search.find("можно ли есть рис").isEmpty)
     }
 
     @Test func eachGuideHasWordsInEachLanguage() throws {
@@ -874,7 +921,9 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(Set(helpers.map(\.id)) == ["forced-marriage", "forced-labour", "forced-crime", "sexual-exploitation"])
         for guide in helpers {
             #expect(guide.discreet)
-            #expect(guide.steps.last?.text.contains(app(language).guides.language == .russian ? "Если" : "If") == true)
+            if [.english, .russian].contains(language) {
+                #expect(guide.steps.last?.text.contains(language == .russian ? "Если" : "If") == true)
+            }
         }
         let search = GuideSearch(app(language), library: complete)
         for guide in shown {

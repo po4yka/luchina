@@ -1,0 +1,114 @@
+{
+  "content": "054fe5c9d3fad054",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "348ef8a415ad441e",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "348ef8a415ad441e",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): there is no fallback if nobody nearby can call, although the card is for communication failures. The cited UK source says to try both a mobile and a landline. If that fails and it is safe, it says to seek help directly from responders or go to the nearest police, fire or ambulance station or hospital.",
+          "resolution": "Try mobile and landline calls, then seek help in person only if safe."
+        },
+        {
+          "text": "Step 3: EN has the messenger say that they have no newer information, if that is the case. RU has them say whether newer information exists ('есть ли более свежие сведения'), which they may not know. Minor translation difference. RU should limit this to what the messenger knows.",
+          "resolution": "Ask whether the messenger has more recent information."
+        },
+        {
+          "text": "Sources: the City of Eugene guide is titled 'August 2021' but its 'published' date is 2026-12-31, the same as the check date. The metadata contradicts the title.",
+          "resolution": "The title identifies the August edition. There is no day on the cover. The date field uses the check date."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8fbf6c8670a2d48b",
+      "findings": [
+        {
+          "text": "Step 4: Both languages switch from addressing the sender to instructing them to notify the sender. Explicitly assign the messenger responsibility for reporting an unconfirmed receipt.",
+          "resolution": "The sender asks the messenger to report lack of confirmation."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8fbf6c8670a2d48b",
+      "findings": [
+        {
+          "text": "Step 1: The fallback when neither phone works is incomplete in EN and RU. The cited UK source says to seek help directly from emergency responders or go to the nearest police station, fire station, ambulance station or hospital. The card says only to seek responders, so a reader with none nearby has no destination. RU 'спасателям' also narrows 'responders', because it usually means rescue crews and not police or ambulance staff.",
+          "resolution": "Give possible destinations and require a safe route."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "712e1bc5379408ab",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "712e1bc5379408ab",
+      "findings": [
+        {
+          "text": "Step 3 (EN, differs from RU): 'Ask the messenger to read the message back and correct any mistakes' can be read as asking the messenger to correct the message, which conflicts with the next sentence, 'pass it on unchanged'. The Russian clearly tells the sender to make the corrections ('исправьте ошибки'). Suggested wording: 'Ask the messenger to read the message back. Correct any mistakes yourself.'",
+          "resolution": "The sender corrects mistakes after the messenger reads the message back."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "cbfb2b9202ecbf77",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "cbfb2b9202ecbf77",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "054fe5c9d3fad054",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "054fe5c9d3fad054",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

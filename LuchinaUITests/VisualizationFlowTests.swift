@@ -115,9 +115,14 @@ import XCTest
             joints.flip()
             XCTAssertTrue(joints.shows("0"))
             XCTAssertEqual(play.label, "Replay")
+            // The four-second replay can end while XCTest locates the switch on a busy runner.
+            let slow = app.descendants(matching: .any)["scene.slow"].firstMatch
+            XCTAssertTrue(slow.isHittable)
+            slow.tap()
             play.tap()
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
             joints.flip()
+            XCTAssertTrue(joints.shows("1"))
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
             app.navigationBars.buttons.element(boundBy: 0).tap()
         }
@@ -131,6 +136,30 @@ import XCTest
         XCTAssertTrue(app.reach(source), file: file, line: line)
         XCTAssertTrue(source.label.components(separatedBy: "\n").first?.hasSuffix(" · " + position) == true,
                       "Expected guide step \(position)", file: file, line: line)
+    }
+
+    func testFoodCanExamples() {
+        for (id, title, position) in [
+            ("tinBeforeHeat", "Before heating", "7/11"),
+            ("floodTin", "Record before peeling", "7/13"),
+        ] {
+            launch("en-GE")
+            tap("now.tools")
+            tap("tool.visualizations")
+            tap("scene.handStudies")
+            tap("scene.\(id)")
+            let slider = app.sliders["scene.progress"]
+            XCTAssertTrue(app.reach(slider))
+            let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
+            XCTAssertTrue(surface.appears())
+            XCTAssertEqual(surface.label, title)
+            for fraction in [0.0, 0.4, 1.0, 0.2] {
+                slider.adjust(toNormalizedSliderPosition: fraction)
+                capture("\(id) at \(fraction)")
+            }
+            checkSource(position)
+            app.terminate()
+        }
     }
 
     func testHandGripKeepsTheSelectedPose() {

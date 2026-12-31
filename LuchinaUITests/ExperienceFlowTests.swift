@@ -67,7 +67,7 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertFalse(app.alerts.firstMatch.exists || app.navigationBars["Settings"].exists)
 
         // Here the request arrives before the app is active. The guides replace the step that returns after a call.
-        tap(app.buttons["guide.burns"].firstMatch)
+        app.openBurnsFromUrgent()
         app.buttons["guide.next"].tap()
         XCTAssertTrue(app.secondStep.appears())
         app.sendToBackground()

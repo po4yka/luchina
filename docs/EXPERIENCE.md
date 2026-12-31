@@ -51,7 +51,7 @@ The package size is a budget from the [storage targets](SPECIFICATION.md#content
 
 The rehearsal is a list of steps. The user can finish it only if all steps are marked and iOS reports no connection. The app cannot check that the user did a step. The rehearsal starts no network request.
 
-"Get ready" also has a link to the [satellite screen](#satellite-connection). It is not a step, because many countries do not have these functions.
+"Get ready" also has a link to the [satellite screen](#satellite-connection). It is not a step, because many countries do not have these functions. The [earthquake check](EARTHQUAKE_CHECK.md) of the rooms is another link.
 
 ## Satellite connection
 

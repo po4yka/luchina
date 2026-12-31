@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "id": "public-posts",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "eye.slash",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "share": {
+      "title": "Think before you share online - GOV.UK",
+      "publisher": "UK Government",
+      "url": "https://www.gov.uk/guidance/think-before-you-share",
+      "region": "GB",
+      "published": "2013-10-21",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "utah": {
+      "title": "Communication",
+      "publisher": "Be Ready Utah",
+      "url": "https://beready.utah.gov/communication/",
+      "region": "US",
+      "published": "2026-12-02",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kids": {
+      "title": "Online Privacy - Kids Online Safety",
+      "publisher": "UK Government",
+      "url": "https://kidsonlinesafety.campaign.gov.uk/support-by-topic/online-safety-basics/online-privacy-2/",
+      "region": "GB",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "news": {
+      "title": "Understanding Misinformation, Disinformation and Malinformation",
+      "publisher": "Tamworth Borough Council",
+      "url": "https://community.tamworth.gov.uk/misinformation",
+      "region": "GB",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Check before posting about an emergency",
+    "ru": "Что проверить перед публикацией о ЧС"
+  },
+  "scope": {
+    "en": "For public posts and large groups, including neighbourhood chats.",
+    "ru": "Для открытых публикаций и больших групп, включая соседские чаты."
+  },
+  "terms": {
+    "en": "public post photos privacy geotag social media children empty home",
+    "ru": "публикация фото чужие документы геометка соцсети пустой дом дети"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you need rescue, contact emergency services directly and tell them where help is needed. Do not rely on a public post. For a family update, choose a trusted recipient and share only what they need.",
+        "ru": "Если нужны спасатели, обратитесь прямо в экстренную службу и сообщите, где нужна помощь. Не полагайтесь на публикацию. Для семейной вести выберите доверенного адресата и передайте только необходимое."
+      },
+      "support": [
+        {
+          "source": "share",
+          "passage": "Pictures, video, location services and geotagging"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        },
+        {
+          "source": "utah",
+          "passage": "Family communication plans and out-of-area emergency contact"
+        }
+      ],
+      "links": [
+        "short-message"
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave out home addresses, phone numbers, documents, travel plans and details that show a home is empty. Do not publish a child’s location, school or route. Consider what someone could learn by combining several posts.",
+        "ru": "Исключите адреса, телефоны, документы, планы поездок и сведения, по которым видно, что дом пуст. Не публикуйте место, школу или маршрут ребёнка. Подумайте, что можно узнать, сопоставив несколько записей."
+      },
+      "support": [
+        {
+          "source": "share",
+          "passage": "Pictures, video, location services and geotagging"
+        },
+        {
+          "source": "kids",
+          "passage": "Personal information and location sharing"
+        },
+        {
+          "source": "cpj",
+          "passage": "Before and during a shutdown, sensitive information and planning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check location settings and attached location data. Look for faces, badges, street signs, reflections and screens in photos and videos. Ask before showing other people. If a child or another person could be identified or put at risk, leave out the photo or video. Text may be enough.",
+        "ru": "Проверьте настройки геолокации и прикреплённые данные о месте. Посмотрите, видны ли на фото и видео лица, пропуска, названия улиц, отражения и экраны. Спросите разрешения у людей в кадре. Если ребёнка или другого человека можно узнать или подвергнуть риску, не прикладывайте фото или видео. Иногда достаточно текста."
+      },
+      "support": [
+        {
+          "source": "share",
+          "passage": "Pictures, video, location services and geotagging"
+        },
+        {
+          "source": "kids",
+          "passage": "Personal information and location sharing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the audience before sending. Allow for someone forwarding the post. For an official notice, use the original source and time. Remove personal comments or details that could identify those affected.",
+        "ru": "Перед отправкой проверьте, кому видна запись. Учитывайте, что её могут переслать. Для сообщения служб укажите первоисточник и время. Уберите личные комментарии и детали, по которым можно узнать пострадавших."
+      },
+      "support": [
+        {
+          "source": "share",
+          "passage": "Pictures, video, location services and geotagging"
+        },
+        {
+          "source": "news",
+          "passage": "Red flags and how to check if something is reliable"
+        }
+      ],
+      "links": [
+        "verify-alert",
+        "communication-privacy"
+      ]
+    }
+  ]
+}

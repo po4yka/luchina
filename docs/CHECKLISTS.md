@@ -24,7 +24,7 @@ Open **Now → Checklists**. In the Evacuation mode, **Leaving home** replaces t
 
 ## Storage
 
-The encrypted plan has the marks, the dates and the items of the user. Version 8 of the plan adds the optional field `checklists`. A version 5, 6 or 7 plan opens without this field, and a plan of these versions with the field is damaged. The next successful save writes version 8. A backup contains the checklists. The agreed plan that goes to other iPhones does not.
+The encrypted plan has the marks, the dates and the items of the user. Version 9 of the plan adds the optional field `checklists`. A version 5 to 8 plan opens without this field, and a plan of these versions with the field is damaged. The next successful save writes version 9. A backup contains the checklists. The agreed plan that goes to other iPhones does not.
 
 The marks of **Leaving home** must work without authentication. They are in a [protected local file](../Luchina/Data/LocalFile.swift) that is not in a backup. The file has only the IDs of the ready-made items. A person who holds the unlocked iPhone can see these marks, and the screen tells the user. If the file is not readable, a mark does not replace it. **Clear all marks** does.
 

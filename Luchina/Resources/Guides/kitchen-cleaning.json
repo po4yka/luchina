@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "id": "kitchen-cleaning",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "sink",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "water": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "fda": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "cdc": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "bleach": {
+      "title": "How to Safely Clean and Sanitize with Bleach",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    }
+  },
+  "values": {
+    "low": {
+      "amount": 5,
+      "unit": "percent",
+      "source": "bleach",
+      "quote": "between 5% and 9%"
+    },
+    "high": {
+      "amount": 9,
+      "unit": "percent",
+      "source": "bleach",
+      "quote": "between 5% and 9%"
+    },
+    "bleach": {
+      "amount": 15,
+      "unit": "millilitre",
+      "source": "bleach",
+      "quote": "1 tablespoon (0.5 ounces or ~15 mL)"
+    },
+    "water": {
+      "amount": 3.8,
+      "unit": "litre",
+      "source": "bleach",
+      "quote": "1 gallon (3.8 L)"
+    }
+  },
+  "title": {
+    "en": "Clean a kitchen after a flood",
+    "ru": "Как обеззаразить кухню после затопления"
+  },
+  "scope": {
+    "en": "For floodwater on kitchen surfaces and utensils. For chemical spills follow the authorities.",
+    "ru": "Для кухни и инвентаря после затопления. При разливе химикатов следуйте указаниям служб."
+  },
+  "terms": {
+    "en": "flood kitchen sanitise sanitize bleach disinfect counters utensils can opener",
+    "ru": "кухня после потопа обеззаразить дезинфекция хлорка отбеливатель стол посуда открывалка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If fuel, toxic chemicals or radioactive substances may be in the water, do not use it. Boiling and disinfection cannot make it safe. Use another safe supply and follow local health advice.",
+        "ru": "Если в воду могли попасть топливо, ядовитые химикаты или радиоактивные вещества, не берите её даже после кипячения или обеззараживания. Найдите безопасный источник. Следуйте указаниям местных служб."
+      },
+      "support": [
+        {
+          "source": "water",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "fda",
+          "passage": "Keep Water Safe"
+        }
+      ],
+      "links": [
+        "safer-water"
+      ]
+    },
+    {
+      "text": {
+        "en": "Before cleanup, open windows and doors. Wear waterproof boots, gloves and eye protection. Do not open flood-exposed food. Check the flood food guide first. Discard flooded wooden cutting boards, bottle nipples and pacifiers. Set aside contaminated equipment.",
+        "ru": "До уборки откройте окна и двери. Наденьте непромокаемые сапоги, перчатки и защитные очки. Не открывайте упаковки после затопления. Сначала проверьте продукты по инструкции о паводке. Выбросьте затопленные деревянные разделочные доски, соски и пустышки. Отложите загрязнённый инвентарь."
+      },
+      "support": [
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a flood"
+        },
+        {
+          "source": "fda",
+          "passage": "Keep Food Safe"
+        },
+        {
+          "source": "bleach",
+          "passage": "Safety guidelines and Step 1"
+        }
+      ],
+      "links": [
+        "food-after-flood"
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash metal pots, ceramic dishes, utensils and can openers with soap and hot safe water. Rinse with safe water. Sanitise by boiling in clean water. Air-dry.",
+        "ru": "Вымойте металлические кастрюли, керамическую посуду, приборы и открывалки горячей безопасной водой с мылом. Ополосните безопасной водой. Обеззаразьте кипячением в чистой воде. Высушите на воздухе."
+      },
+      "support": [
+        {
+          "source": "fda",
+          "passage": "Keep Food Safe, metal pans and ceramic dishes"
+        },
+        {
+          "source": "cdc",
+          "passage": "Clean and sanitise"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the area ventilated and keep protective equipment on. Avoid breathing fumes. Never mix bleach with other cleaners. Wash hard food surfaces with hot soapy water and rinse thoroughly with clean water.",
+        "ru": "Продолжайте проветривать помещение. Не снимайте защитное снаряжение. Не вдыхайте пары. Никогда не смешивайте отбеливатель с другими средствами. Вымойте твёрдые поверхности горячей водой с мылом и тщательно ополосните чистой водой."
+      },
+      "support": [
+        {
+          "source": "bleach",
+          "passage": "Safety guidelines and Step 1"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For hard food surfaces only, check the label permits this use. The US CDC method requires plain unscented household bleach with {low}% to {high}% sodium hypochlorite. If unsure, do not mix.",
+        "ru": "Только для твёрдых поверхностей в контакте с едой. Проверьте, разрешает ли это этикетка. Для метода ЦКЗ США нужен обычный отбеливатель без отдушек с гипохлоритом натрия от {low}% до {high}%. Сомневаетесь — не разводите."
+      },
+      "support": [
+        {
+          "source": "bleach",
+          "passage": "Step 2, Food Cans and Surfaces"
+        }
+      ],
+      "speech": {
+        "en": "For hard food surfaces only, check the label permits this use. The US CDC method requires plain unscented household bleach with {low} percent to {high} percent sodium hypochlorite. If unsure, do not mix.",
+        "ru": "Только для твёрдых поверхностей в контакте с едой. Проверьте, разрешает ли это этикетка. Для метода ЦКЗ США нужен обычный отбеливатель без отдушек с гипохлоритом натрия от {low} процентов до {high} процентов. Сомневаетесь — не разводите."
+      }
+    },
+    {
+      "text": {
+        "en": "US CDC method for these surfaces and this bleach only, use about {bleach} mL in {water} litres of clean water. Apply to the clean counter. Follow the label for contact time and rinsing. Air-dry.",
+        "ru": "Метод ЦКЗ США только для этих поверхностей и такого отбеливателя — около {bleach} мл на {water} литра чистой воды. Обработайте чистую столешницу. Время контакта и ополаскивание — по этикетке. Высушите на воздухе."
+      },
+      "support": [
+        {
+          "source": "bleach",
+          "passage": "Food surfaces that may have touched floodwater"
+        }
+      ],
+      "speech": {
+        "en": "US CDC method for these surfaces and this bleach only, use about {bleach} millilitres in {water} litres of clean water. Apply to the clean counter. Follow the label for contact time and rinsing. Air-dry.",
+        "ru": "Метод ЦКЗ США только для этих поверхностей и такого отбеливателя — около {bleach} миллилитров на {water} литра чистой воды. Обработайте чистую столешницу. Время контакта и ополаскивание — по этикетке. Высушите на воздухе."
+      }
+    },
+    {
+      "text": {
+        "en": "Never use this solution for drinking water, food or cans. If you cannot measure or sanitise safely, use clean unexposed equipment and a clean area instead.",
+        "ru": "Не применяйте этот раствор для питьевой воды, продуктов или банок. Если точно отмерить средство или обеззаразить поверхность нельзя, используйте чистый незатронутый инвентарь в чистом месте."
+      },
+      "support": [
+        {
+          "source": "bleach",
+          "passage": "Food Cans and Surfaces"
+        },
+        {
+          "source": "fda",
+          "passage": "Keep Water Safe"
+        }
+      ]
+    }
+  ]
+}

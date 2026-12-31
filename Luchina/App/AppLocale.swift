@@ -11,7 +11,8 @@ enum AppLanguage: String, CaseIterable, Codable {
     case ukrainian = "uk"
     case georgian = "ka"
 
-    static let guideLanguages: [Self] = [.english, .russian]
+    /// The languages in the guide files. The other languages are in the translation files.
+    static let sourceLanguages: [Self] = [.english, .russian]
 
     var nativeName: String {
         Locale(identifier: rawValue).localizedString(forLanguageCode: rawValue)?.capitalized ?? rawValue
@@ -97,8 +98,7 @@ struct AppLocale: Equatable, Codable {
 
     var guides: Self {
         var value = self
-        let requested = guideLanguage ?? language
-        value.language = AppLanguage.guideLanguages.contains(requested) ? requested : .english
+        value.language = guideLanguage ?? language
         return value
     }
 

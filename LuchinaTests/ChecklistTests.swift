@@ -74,13 +74,13 @@ import Testing
         var plan = Household()
         plan.city = "Test"
         let current = String(decoding: try JSONEncoder().encode(PlanSnapshot(plan: plan)), as: UTF8.self)
-        #expect(current.contains(#""version":8"#))
-        let old = current.replacingOccurrences(of: #""version":8"#, with: #""version":7"#)
+        #expect(current.contains(#""version":9"#))
+        let old = current.replacingOccurrences(of: #""version":9"#, with: #""version":8"#)
         #expect(try JSONDecoder().decode(PlanSnapshot.self, from: Data(old.utf8)).plan == plan)
         plan[checklist: "home-safety"].marks = ["exits": .done]
         let saved = String(decoding: try JSONEncoder().encode(PlanSnapshot(plan: plan)), as: UTF8.self)
         #expect(try JSONDecoder().decode(PlanSnapshot.self, from: Data(saved.utf8)).plan == plan)
-        let relabeled = saved.replacingOccurrences(of: #""version":8"#, with: #""version":7"#)
+        let relabeled = saved.replacingOccurrences(of: #""version":9"#, with: #""version":8"#)
         #expect(throws: (any Error).self) { try JSONDecoder().decode(PlanSnapshot.self, from: Data(relabeled.utf8)) }
     }
 

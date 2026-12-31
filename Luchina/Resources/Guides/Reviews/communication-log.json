@@ -1,0 +1,77 @@
+{
+  "content": "f086ec1cca950482",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "24ac942cd54a9913",
+      "findings": [
+        {
+          "text": "Step 4: English says to mark an old request as replaced whenever a new one arrives. An unrelated request could cancel an outstanding need. Russian correctly requires a replacement message.",
+          "resolution": "Only a message that replaces a request closes it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "24ac942cd54a9913",
+      "findings": [
+        {
+          "text": "Steps 2 and 3 (EN and RU): the template has one date and time column, but step 2 asks for both the original and arrival times of a delayed message. Step 3 also asks to keep 'sent', 'passed on' and 'recipient replied' separate, but there is no status column. Users may mix up sent and received times or treat a relayed message as delivered.",
+          "resolution": "Added separate times and a status column."
+        },
+        {
+          "text": "Step 4: EN says to mark an old request as replaced 'when a new one comes in', with no condition that the new one supersedes it. An unrelated new request could cause an unmet need, such as water, to be closed. RU has the correct condition, 'взамен прежнего' (in place of the previous one). EN should match RU.",
+          "resolution": "Only a new message that replaces the request closes it."
+        },
+        {
+          "text": "Sources: the City of Eugene guide is titled 'August 2021' but its 'published' date is 2026-12-31, the same as the check date. The metadata contradicts the title.",
+          "resolution": "The August edition has no day on its cover. The date field uses the check date."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d27ade5b232a71b9",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "d27ade5b232a71b9",
+      "findings": [
+        {
+          "text": "Step 4: RU drops the restriction in EN. EN says to mark an old request as replaced 'only when' a new message replaces it. RU says to mark it when a new message arrives, with no 'only', and uses 'неактуальную' (no longer relevant) instead of 'replaced'. A Russian reader could close a request that is still unmet. Suggested wording: 'Помечайте старую просьбу как заменённую, только если её заменило новое сообщение'.",
+          "resolution": "The Russian step explicitly requires a replacement message."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f086ec1cca950482",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "f086ec1cca950482",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

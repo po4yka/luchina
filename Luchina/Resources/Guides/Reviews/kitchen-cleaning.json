@@ -1,0 +1,68 @@
+{
+  "content": "26e779974ee4afdd",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dde01d991f5e10e1",
+      "findings": [
+        {
+          "text": "Step 4. CDC (bleach) also requires nonporous boots and advises avoiding product fumes. Add these precautions and specify opening doors and windows during indoor bleach use.",
+          "resolution": "Added boots, open windows and doors, and avoidance of fumes."
+        },
+        {
+          "text": "Steps 5–6. The supplied CDC passages conflict. The bleach guide specifies 15 mL per 3.8 L for flooded food surfaces, while the disaster food guide (cdc) specifies 240 mL per 18.9 L. Identify the selected protocol consistently.",
+          "resolution": "Use only the dedicated CDC food surface table for hard worktops. Do not use the immersion procedure for items or cans on these surfaces."
+        },
+        {
+          "text": "Step 6. FDA (countertops) specifies 5.25% bleach, whereas CDC (bleach) permits 5–9%. Attribute the full concentration range and dilution to CDC alone to avoid implying FDA endorses every concentration.",
+          "resolution": "Removed FDA as the authority for the mixture. Both steps name the dedicated CDC method."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "34fba2ca735db9e8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "34fba2ca735db9e8",
+      "findings": [
+        {
+          "text": "Steps 2–4: Gloves, boots and eye protection appear only in step 4, after users have handled and washed flood-contaminated items. Move protective equipment before step 2. Source: CDC bleach, safety instructions.",
+          "resolution": "Moved protective equipment and ventilation ahead of handling."
+        },
+        {
+          "text": "Step 2 (also 7): \"Before opening food\" gives no warning to discard flood-exposed food and non-waterproof packages, or to clean and sanitise intact cans first. Add this or link a food guide. Sources: CDC food safety; FDA, Keep Food Safe.",
+          "resolution": "Linked the flood guide and instructed users to check before opening."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26e779974ee4afdd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "26e779974ee4afdd",
+      "findings": []
+    }
+  ],
+  "decision": null
+}
