@@ -7,6 +7,8 @@ import SwiftUI
     let title: (AppLocale) -> String
     let detail: (AppLocale) -> String
     var isAvailable: () -> Bool = { true }
+    /// The guides that link to this tool in their first step.
+    var guides: Set<String> = []
     let screen: () -> AnyView
 
     /// Add one line here for each tool. Define the tool next to its screen.
@@ -21,8 +23,10 @@ import SwiftUI
         .measure,
         .container,
         .storm,
+        .fridge,
         .waterCollection,
         .units,
+        .water,
         .phrasebook,
         .translation,
         .notice,

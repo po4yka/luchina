@@ -115,9 +115,14 @@ import XCTest
             joints.flip()
             XCTAssertTrue(joints.shows("0"))
             XCTAssertEqual(play.label, "Replay")
+            // The four-second replay can end while XCTest locates the switch on a busy runner.
+            let slow = app.descendants(matching: .any)["scene.slow"].firstMatch
+            XCTAssertTrue(slow.isHittable)
+            slow.tap()
             play.tap()
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
             joints.flip()
+            XCTAssertTrue(joints.shows("1"))
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
             app.navigationBars.buttons.element(boundBy: 0).tap()
         }

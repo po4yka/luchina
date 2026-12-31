@@ -5,6 +5,7 @@ mod container;
 mod departure;
 mod energy;
 mod exchange;
+mod fridge;
 mod guides;
 mod link;
 mod measure;
@@ -18,6 +19,7 @@ mod sky;
 mod speech;
 mod storm;
 mod units;
+mod water;
 
 uniffi::setup_scaffolding!();
 
