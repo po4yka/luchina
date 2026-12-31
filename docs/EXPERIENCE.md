@@ -51,6 +51,19 @@ The package size is a budget from the [storage targets](SPECIFICATION.md#content
 
 The rehearsal is a list of steps. The user can finish it only if all steps are marked and iOS reports no connection. The app cannot check that the user did a step. The rehearsal starts no network request.
 
+"Get ready" also has a link to the [satellite screen](#satellite-connection). It is not a step, because many countries do not have these functions.
+
+## Satellite connection
+
+The screen shows before a trip which satellite functions Apple lists for the current country and the travel destinations: Emergency SOS, Messages and roadside assistance. It works offline and with a locked plan. The lists are in [Satellite.json](../Luchina/Resources/Satellite.json) and have the date of the check and a link to each source. [Country support](COUNTRY_SUPPORT.md#satellite-functions) records the review.
+
+- "Not in the list of Apple" is not proof that no satellite service exists. A carrier can have its own service.
+- The app reads only the model of the iPhone. It cannot see the country of purchase, the end of the free period or a satellite signal. The screen says so for the country of purchase.
+- On an iPhone without these functions, the screen tells the user not to rely on satellite SOS and gives no satellite instructions.
+- Find My by satellite is not on the screen, because Apple gives no list of countries for it.
+- The user marks the steps before the trip. The app cannot check them. The steps depend on the functions of the selected countries.
+- The app does not start SOS or the demo, and it sends nothing. The screen tells the user to call the local emergency number first.
+
 ## Readiness check
 
 Each line shows its evidence or "Unknown". The check reads only the iPhone and does not prove that the household is ready.
@@ -65,6 +78,7 @@ Each line shows its evidence or "Unknown". The check reads only the iPhone and d
 | Backup | The time when this iPhone saved the last file | Older than the review interval, or the agreed plan changed later |
 | Exchange | The last contact with a trusted iPhone | A trusted iPhone without a contact, or a contact older than the review interval |
 | Offline rehearsal | The time of the last rehearsal | Older than the review interval. No rehearsal is only information |
+| Satellite connection | The functions in the lists of Apple for the current country and the travel destinations | Never. The line is only information, because many countries do not have these functions and the app cannot check the steps |
 | Not available now | Tools, SMS, downloads and withdrawn guides | Never |
 
 The review interval is the one that the user selected for the supplies. A date in the future shows as unknown, because the clock was wrong.
