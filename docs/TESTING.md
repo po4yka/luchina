@@ -175,6 +175,8 @@ Record the iPhone models, times and battery use. Check VoiceOver on the code, st
 
 [Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. The core tests check the calculations with known values. Use the debug launch argument `-simulateSensors on` to show the compass, pressure and height tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. Use `-simulateSound YES` to start a signal without sound. These arguments do nothing on a device or in a release build.
 
+[Water tool tests](../LuchinaTests/WaterToolTests.swift) compare the calculator with the guide and check missing, invalid and unsupported input. The [water flow tests](../LuchinaUITests/WaterFlowTests.swift) use the locked app with large text.
+
 ## Physical device checks
 
 The [sky tests](../Core/src/sky.rs) compare the core with [published values](../Core/src/sky/reference.rs) of the U.S. Naval Observatory, read on 26 December 2026. The largest accepted differences are larger than the measured differences:
